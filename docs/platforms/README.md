@@ -39,6 +39,7 @@
 | [Semrush](semrush.md) | 19 | data API |
 | [Twitter](twitter.md) | 18 | data API |
 | [WeChat MP](wechat-mp.md) | 18 | data API |
+| [ElevenLabs](elevenlabs.md) | 17 | audio model, video generation model |
 | [IMDb](imdb.md) | 17 | data API |
 | [Nasdaq](nasdaq.md) | 17 | data API |
 | [Pipixia](pipixia.md) | 17 | data API |
@@ -50,7 +51,6 @@
 | [Amazon](amazon.md) | 14 | data API |
 | [AAA](aaa.md) | 13 | data API |
 | [MarketBeat](marketbeat.md) | 13 | data API |
-| [ElevenLabs](elevenlabs.md) | 12 | audio model, video generation model |
 | [Epic Games Store](epic-games-store.md) | 12 | data API |
 | [H&M](h-m.md) | 12 | data API |
 | [Open-Meteo](open-meteo.md) | 12 | data API |

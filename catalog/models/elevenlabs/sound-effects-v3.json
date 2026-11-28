@@ -1,0 +1,128 @@
+{
+  "name": "elevenlabs/sound-effects-v3",
+  "display_name": "Sound Effects V3",
+  "type": "audio",
+  "vendor": "ElevenLabs",
+  "vendor_slug": "elevenlabs",
+  "description": "ElevenLabs Sound Effects v3 generates sound effects and ambiences from a text description, 0.5 to 30 seconds long, with optional seamless looping.",
+  "tags": [
+    "text-to-audio"
+  ],
+  "capabilities": [
+    "text-to-audio"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "text"
+    ],
+    "properties": {
+      "loop": {
+        "type": "boolean",
+        "title": "Loop",
+        "default": false,
+        "description": "Whether to create a sound effect that loops smoothly."
+      },
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "examples": [
+          "Spacious braam suitable for high-impact movie trailer moments",
+          "A gentle wind chime tinkling in a soft breeze"
+        ],
+        "description": "The text describing the sound effect to generate."
+      },
+      "duration_seconds": {
+        "type": "number",
+        "title": "Duration (seconds)",
+        "maximum": 30,
+        "minimum": 0.5,
+        "description": "Duration in seconds (0.5-30). If not set, the model picks a duration that fits the prompt."
+      },
+      "prompt_influence": {
+        "type": "number",
+        "title": "Prompt Influence",
+        "default": 0.3,
+        "maximum": 1,
+        "minimum": 0,
+        "description": "How closely to follow the prompt (0-1). Higher values mean less variation."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(params.duration_seconds ?? usage.duration ?? 5.0) * 0.002",
+    "formula_variables": [
+      "params.duration_seconds",
+      "usage.duration"
+    ],
+    "reference_price": 0.01
+  },
+  "readme": "# Sound Effects V3\n\nElevenLabs Sound Effects v3 creates sound effects and ambiences from a description, 0.5–30 seconds long, optionally loopable.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Describe the sound. |\n| `prompt_influence` | number 0–1 | 0.3 | How strictly to follow the description. |\n| `duration_seconds` | number 0.5–30 | auto | Length in seconds; omit to let the model choose. |\n| `loop` | boolean | false | Make the clip loop seamlessly. |\n\n## Billing\n\n$0.002 per second of audio. When `duration_seconds` is omitted, the quote assumes 5 seconds and the final charge uses the measured output length.\n\n| Length | Price |\n|---|---|\n| 2s | $0.004 |\n| 5s | $0.01 |\n| 30s | $0.06 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Be specific about source, space, and texture: “heavy wooden door creaks open in a stone hall”.\n\n## Limits\n\n- Up to 30 seconds.\n",
+  "page_url": "https://www.sandbase.ai/model/elevenlabs/sound-effects-v3",
+  "published_at": "2026-11-02T23:20:57.956Z",
+  "created_at": "2026-11-28T16:08:54.491Z"
+}

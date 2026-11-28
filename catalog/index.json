@@ -1,14 +1,14 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-11-28T16:21:38Z",
+ "generated_at": "2026-11-28T20:21:00Z",
  "base_url": "https://api.sandbase.ai",
- "count": 2849,
+ "count": 2854,
  "counts_by_type": {
   "api": 2247,
   "image": 222,
   "video": 213,
   "llm": 133,
-  "audio": 32,
+  "audio": 37,
   "embedding": 2
  },
  "models": [
@@ -46866,6 +46866,44 @@
    "record": "catalog/models/bytedance/seed-speech/tts/2.0.json"
   },
   {
+   "name": "elevenlabs/audio-isolation",
+   "display_name": "ElevenLabs Audio Isolation",
+   "type": "audio",
+   "vendor": "ElevenLabs",
+   "description": "ElevenLabs Audio Isolation removes background noise and music from an audio or video file and returns the clean speech track.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.11
+   },
+   "record": "catalog/models/elevenlabs/audio-isolation.json"
+  },
+  {
+   "name": "elevenlabs/forced-alignment",
+   "display_name": "ElevenLabs Forced Alignment",
+   "type": "audio",
+   "vendor": "ElevenLabs",
+   "description": "ElevenLabs Forced Alignment matches a known transcript to an audio file and returns start and end timestamps for every word and character.",
+   "tags": [
+    "speech-to-text"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.3
+   },
+   "record": "catalog/models/elevenlabs/forced-alignment.json"
+  },
+  {
    "name": "elevenlabs/multilingual-v2",
    "display_name": "Multilingual V2",
    "type": "audio",
@@ -46985,6 +47023,44 @@
    "record": "catalog/models/elevenlabs/sound-effects-v2.json"
   },
   {
+   "name": "elevenlabs/sound-effects-v3",
+   "display_name": "Sound Effects V3",
+   "type": "audio",
+   "vendor": "ElevenLabs",
+   "description": "ElevenLabs Sound Effects v3 generates sound effects and ambiences from a text description, 0.5 to 30 seconds long, with optional seamless looping.",
+   "tags": [
+    "text-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.01
+   },
+   "record": "catalog/models/elevenlabs/sound-effects-v3.json"
+  },
+  {
+   "name": "elevenlabs/speech-to-text",
+   "display_name": "ElevenLabs Speech to Text",
+   "type": "audio",
+   "vendor": "ElevenLabs",
+   "description": "ElevenLabs Speech to Text (Scribe v1) transcribes audio with word timestamps, speaker labels, and tags for non-speech events such as laughter.",
+   "tags": [
+    "speech-to-text"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.03
+   },
+   "record": "catalog/models/elevenlabs/speech-to-text.json"
+  },
+  {
    "name": "elevenlabs/text-to-dialogue",
    "display_name": "Text To Dialogue",
    "type": "audio",
@@ -47082,6 +47158,25 @@
     "usd_to": 0.04
    },
    "record": "catalog/models/elevenlabs/v4-turbo.json"
+  },
+  {
+   "name": "elevenlabs/voice-changer",
+   "display_name": "ElevenLabs Voice Changer",
+   "type": "audio",
+   "vendor": "ElevenLabs",
+   "description": "ElevenLabs Voice Changer re-voices a recording with a different voice while keeping the original timing, emotion, and delivery.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.3
+   },
+   "record": "catalog/models/elevenlabs/voice-changer.json"
   },
   {
    "name": "google/gemini-3.1-flash-tts",

@@ -1,9 +1,9 @@
 # SandBase capability index
 
-2849 capabilities · generated 2026-11-28T16:21:38Z
+2854 capabilities · generated 2026-11-28T20:21:00Z
 
 - [api](#api) (2247)
-- [audio](#audio) (32)
+- [audio](#audio) (37)
 - [embedding](#embedding) (2)
 - [image](#image) (222)
 - [llm](#llm) (133)
@@ -2268,17 +2268,22 @@
 | [`alibaba/qwen-3-tts/0.6b`](models/alibaba/qwen-3-tts/0.6b.md) | 0.00077 | async | Qwen 3 Tts 0.6b is Alibaba's text-to-speech AI model. Generate human-like voiceovers with expressive intonation,… |
 | [`alibaba/qwen-3-tts/1.7b`](models/alibaba/qwen-3-tts/1.7b.md) | 0.00099 | async | Qwen 3 Tts 1.7b is Alibaba's text-to-speech AI model. Generate human-like voiceovers with expressive intonation,… |
 | [`bytedance/seed-speech/tts/2.0`](models/bytedance/seed-speech/tts/2.0.md) | 0.06 | async | Seed Speech Tts 2.0 is Bytedance's text-to-speech AI model. Generate human-like voiceovers with expressive intonation,… |
+| [`elevenlabs/audio-isolation`](models/elevenlabs/audio-isolation.md) | ~0.11 | async | ElevenLabs Audio Isolation removes background noise and music from an audio or video file and returns the clean speech… |
+| [`elevenlabs/forced-alignment`](models/elevenlabs/forced-alignment.md) | ~0.3 | async | ElevenLabs Forced Alignment matches a known transcript to an audio file and returns start and end timestamps for every… |
 | [`elevenlabs/multilingual-v2`](models/elevenlabs/multilingual-v2.md) | 0.2 | async | Eleven Multilingual v2 is ElevenLabs' stable, lifelike text-to-speech model for 29 languages. Choose a voice, set… |
 | [`elevenlabs/music`](models/elevenlabs/music.md) | 0.6–6 | async | Music is ElevenLabs's AI audio generation model. Produce high-quality music tracks, sound effects, and audio… |
 | [`elevenlabs/music/2`](models/elevenlabs/music/2.md) | 0.75–7.5 | async | ElevenLabs Music v2 generates studio-quality songs and instrumentals with vocals from a text prompt, up to 10 minutes… |
 | [`elevenlabs/music/2.5`](models/elevenlabs/music/2.5.md) | 0.75–7.5 | async | ElevenLabs Music v2.5 generates studio-quality songs and instrumentals with vocals from a text prompt, up to 10… |
 | [`elevenlabs/scribe-v2`](models/elevenlabs/scribe-v2.md) | ~0.008 | async | Scribe V2 is ElevenLabs's speech recognition model. Transcribe audio content with industry-leading accuracy across… |
 | [`elevenlabs/sound-effects-v2`](models/elevenlabs/sound-effects-v2.md) | 0.001–0.044 | async | Sound Effects V2 by ElevenLabs - generate music, sound effects, and audio from text descriptions with AI. Create… |
+| [`elevenlabs/sound-effects-v3`](models/elevenlabs/sound-effects-v3.md) | ~0.01 | async | ElevenLabs Sound Effects v3 generates sound effects and ambiences from a text description, 0.5 to 30 seconds long,… |
+| [`elevenlabs/speech-to-text`](models/elevenlabs/speech-to-text.md) | ~0.03 | async | ElevenLabs Speech to Text (Scribe v1) transcribes audio with word timestamps, speaker labels, and tags for non-speech… |
 | [`elevenlabs/text-to-dialogue`](models/elevenlabs/text-to-dialogue.md) | ~0.2 | async | ElevenLabs Text to Dialogue uses Eleven v3 to turn a list of lines into a multi-speaker conversation, with a separate… |
 | [`elevenlabs/turbo-v2.5`](models/elevenlabs/turbo-v2.5.md) | 0.1 | async | Turbo V2.5 by ElevenLabs - convert text to natural-sounding speech with AI. Supports multiple voices, languages,… |
 | [`elevenlabs/v3`](models/elevenlabs/v3.md) | 0.2 | async | Eleven v3 is ElevenLabs' expressive multilingual text-to-speech model. It follows inline audio tags such as [whispers]… |
 | [`elevenlabs/v4`](models/elevenlabs/v4.md) | 0.08 | async | Eleven v4 is ElevenLabs' most expressive text-to-speech model, with natural pacing, emotion and multilingual delivery. |
 | [`elevenlabs/v4-turbo`](models/elevenlabs/v4-turbo.md) | 0.04 | async | Eleven v4 Turbo is the low-latency tier of ElevenLabs' v4 text-to-speech generation, for real-time and high-volume… |
+| [`elevenlabs/voice-changer`](models/elevenlabs/voice-changer.md) | ~0.3 | async | ElevenLabs Voice Changer re-voices a recording with a different voice while keeping the original timing, emotion, and… |
 | [`google/gemini-3.1-flash-tts`](models/google/gemini-3.1-flash-tts.md) | 0.05 | async | Gemini 3.1 Flash Tts by Google - convert text to natural-sounding speech with AI. Supports multiple voices, languages,… |
 | [`google/gemini-3.8-flash-lite-tts`](models/google/gemini-3.8-flash-lite-tts.md) | 0.03 | async | Gemini 3.8 Flash Lite TTS by Google turns text into expressive speech with 30 prebuilt voices and natural-language… |
 | [`google/gemini-3.8-flash-tts`](models/google/gemini-3.8-flash-tts.md) | 0.045 | async | Gemini 3.8 Flash TTS by Google turns text into expressive speech with 30 prebuilt voices and natural-language style… |

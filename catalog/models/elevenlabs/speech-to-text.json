@@ -1,0 +1,136 @@
+{
+  "name": "elevenlabs/speech-to-text",
+  "display_name": "ElevenLabs Speech to Text",
+  "type": "audio",
+  "vendor": "ElevenLabs",
+  "vendor_slug": "elevenlabs",
+  "description": "ElevenLabs Speech to Text (Scribe v1) transcribes audio with word timestamps, speaker labels, and tags for non-speech events such as laughter.",
+  "tags": [
+    "speech-to-text"
+  ],
+  "capabilities": [
+    "speech-to-text"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "audio"
+    ],
+    "properties": {
+      "audio": {
+        "type": "string",
+        "title": "Audio",
+        "examples": [
+          "https://static.sandbase.ai/examples/elevenlabs/speech-to-text/output_url_0.mp3"
+        ],
+        "description": "Audio or video file or URL to transcribe."
+      },
+      "diarize": {
+        "type": "boolean",
+        "title": "Diarize",
+        "default": true,
+        "description": "Whether to annotate who is speaking."
+      },
+      "language_code": {
+        "type": "string",
+        "title": "Language Code",
+        "examples": [
+          "eng",
+          "spa",
+          "fra",
+          "deu",
+          "jpn"
+        ],
+        "description": "Language code of the audio. Omit to detect automatically."
+      },
+      "tag_audio_events": {
+        "type": "boolean",
+        "title": "Tag Audio Events",
+        "default": true,
+        "description": "Tag audio events like laughter, applause, etc."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "The full transcribed text."
+            },
+            "words": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "description": "Word-level details: text, type, start, end (seconds) and speaker_id."
+            },
+            "language_code": {
+              "type": "string",
+              "description": "Detected or specified language code."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.max(1.0, Math.ceil((media_duration(params.audio) ?? 36000.0) / 60.0)) * 0.03",
+    "formula_variables": [
+      "params.audio"
+    ],
+    "reference_price": 0.03
+  },
+  "readme": "# ElevenLabs Speech to Text\n\nElevenLabs Speech to Text (Scribe v1) transcribes speech with word-level timestamps, speaker labels, and tags for non-speech events. For the newer model see Scribe V2.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Audio or video to transcribe. |\n| `tag_audio_events` | boolean | true | Mark laughter, music, and other events. |\n| `diarize` | boolean | true | Label who is speaking. |\n| `language_code` | string | — | Force a language; omit to detect. |\n\n## Output\n\n`text`, the detected `language_code`, and `words` with start/end times and speaker IDs.\n\n## Billing\n\n$0.03 per started minute of audio. The charge uses the measured audio length.\n\n| Audio | Price |\n|---|---|\n| Up to 1 min | $0.03 |\n| 10 min | $0.30 |\n| 60 min | $1.80 |\n\nFailed runs are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/elevenlabs/speech-to-text",
+  "published_at": "2025-02-27T00:00:00Z",
+  "created_at": "2026-05-16T09:29:24.657Z"
+}
