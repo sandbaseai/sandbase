@@ -1,0 +1,134 @@
+{
+  "name": "mureka/files/upload",
+  "display_name": "Mureka File Upload",
+  "type": "audio",
+  "vendor": "Mureka",
+  "vendor_slug": "mureka",
+  "description": "Mureka File Upload stores an audio, image or video file with Mureka and returns a reusable ID for other Mureka models, such as reference, melody, remix, voice or soundtrack inputs.",
+  "tags": [
+    "audio-to-text"
+  ],
+  "capabilities": [
+    "audio-to-text"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "file",
+      "purpose"
+    ],
+    "properties": {
+      "file": {
+        "type": "string",
+        "title": "File",
+        "description": "Audio file or URL to upload (also accepts video and image files or URLs for purpose `soundtrack`, and images for `lyrics-video`). Up to 10 MB; for purpose `soundtrack`, videos up to 100 MB and images up to 50 MB."
+      },
+      "purpose": {
+        "enum": [
+          "reference",
+          "melody",
+          "instrumental",
+          "voice",
+          "audio",
+          "remix",
+          "soundtrack",
+          "lyrics-video"
+        ],
+        "type": "string",
+        "title": "Purpose",
+        "description": "Where the returned ID will be used: `reference` → `reference_id` and `melody` → `melody_id` in `mureka/9.5/song`, `mureka/9/song`, `mureka/8/song`; `instrumental` → `instrumental_id` in the Mureka instrumental models; `voice` → `voice_id` in `mureka/speech`; `audio` → `upload_audio_id` in `mureka/song/edit`, `mureka/song/recognize`, `mureka/song/transcribe`, `mureka/lyrics-video`, `mureka/8/track`, `mureka/8/song/extend`; `remix` → `upload_audio_id` in `mureka/9.5/song/remix`, `mureka/8/song/remix`; `soundtrack` → `image_id` / `video_id` in the Mureka soundtrack models; `lyrics-video` → `background_id` in `mureka/lyrics-video`. The ID only works where its purpose is accepted."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "id"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Uploaded-file ID. Pass it to the Mureka field that matches the upload purpose."
+            },
+            "bytes": {
+              "type": "integer",
+              "description": "File size in bytes."
+            },
+            "purpose": {
+              "type": "string",
+              "description": "Purpose the file was uploaded for."
+            },
+            "filename": {
+              "type": "string",
+              "description": "Stored file name."
+            },
+            "created_at": {
+              "type": "integer",
+              "description": "Upload time as a Unix timestamp."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.01",
+    "formula_variables": [],
+    "reference_price": 0.01,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.01
+      }
+    ]
+  },
+  "readme": "# Mureka File Upload\n\nMureka File Upload uploads a file to Mureka and returns an `id` that other Mureka models accept as `reference_id`, `melody_id`, `instrumental_id`, `upload_audio_id`, `voice_id`, `image_id`, `video_id` or `background_id`, depending on `purpose`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `file` | audio, video or image file or URL, required | — | Max 10 MB (soundtrack: video 100 MB, image 50 MB). |\n| `purpose` | `reference` / `melody` / `instrumental` / `voice` / `audio` / `remix` / `soundtrack` / `lyrics-video`, required | — | Decides which Mureka field accepts the returned ID. |\n\n## Output\n\n- `id`: uploaded-file ID for the field matching `purpose`.\n- `purpose`, `filename`, `bytes`, `created_at`: upload details.\n\n## Billing\n\n$0.01 per uploaded file.\n\n| Request | Price |\n|---|---|\n| One upload | $0.01 |\n| 100 uploads | $1.00 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `mureka/9.5/song`, `mureka/song/edit`, `mureka/9.5/song/remix`.\n",
+  "page_url": "https://www.sandbase.ai/model/mureka/files/upload",
+  "published_at": "2026-10-30T21:03:13.948Z",
+  "created_at": "2026-11-29T00:50:21.451Z"
+}

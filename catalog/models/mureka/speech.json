@@ -1,0 +1,129 @@
+{
+  "name": "mureka/speech",
+  "display_name": "Mureka Speech",
+  "type": "audio",
+  "vendor": "Mureka",
+  "vendor_slug": "mureka",
+  "description": "Mureka Speech converts up to 500 characters of text into spoken audio with a built-in voice preset or a custom uploaded voice.",
+  "tags": [
+    "text-to-speech"
+  ],
+  "capabilities": [
+    "text-to-speech"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "text"
+    ],
+    "properties": {
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "maxLength": 500,
+        "minLength": 1,
+        "description": "Text to synthesize, up to 500 characters."
+      },
+      "voice": {
+        "enum": [
+          "Ethan",
+          "Victoria",
+          "Jake",
+          "Luna",
+          "Emma"
+        ],
+        "type": "string",
+        "title": "Voice",
+        "description": "Built-in voice preset. One of `voice` or `voice_id` is required; do not send both."
+      },
+      "voice_id": {
+        "type": "string",
+        "title": "Voice ID",
+        "minLength": 1,
+        "description": "Custom voice ID returned by `mureka/files/upload` with purpose `voice`. One of `voice` or `voice_id` is required; do not send both."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated audio can be downloaded from."
+            },
+            "song_id": {
+              "type": "string",
+              "description": "Reusable Mureka song ID. Pass it to Mureka models that accept `song_id` (edit, remix, extend, track, transcribe, lyrics video)."
+            },
+            "lyrics_sections": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "description": "Timed lyric sections when available. Each section has `section_type`, `start` and `end` (milliseconds) and `lines` (each with `text`, `start`, `end` and word-level `words`)."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(usage.duration ?? 30.0) / 60.0 * 0.0817",
+    "formula_variables": [
+      "usage.duration"
+    ],
+    "reference_price": 0.04085
+  },
+  "readme": "# Mureka Speech\n\nMureka Speech reads up to 500 characters of text aloud with one of five built-in voices or a custom voice uploaded through `mureka/files/upload`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required, up to 500 chars | — | Text to speak. |\n| `voice` | `Ethan` / `Victoria` / `Jake` / `Luna` / `Emma` | — | Built-in voice. Send `voice` or `voice_id` (one is required). |\n| `voice_id` | string | — | From `mureka/files/upload` (purpose `voice`). Not with `voice`. |\n\n## Output\n\n- `url`: generated audio file.\n- `song_id`: reusable ID for other Mureka models that accept `song_id`.\n- `lyrics_sections`: timed lyric sections (times in milliseconds), when available.\n\n## Billing\n\n$0.0817 per minute of generated audio, prorated by the second. The quote before submission assumes 30 seconds; the final charge uses the measured output length.\n\n| Audio length | Price |\n|---|---|\n| 30 s | $0.04085 |\n| 1 min | $0.0817 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Pick `voice` for a preset or `voice_id` for your own voice; set only one.\n\n## Also on SandBase\n\nRelated: `mureka/podcast`, `mureka/files/upload`.\n",
+  "page_url": "https://www.sandbase.ai/model/mureka/speech",
+  "published_at": "2026-10-30T21:14:04.49Z",
+  "created_at": "2026-11-29T00:58:23.862Z"
+}

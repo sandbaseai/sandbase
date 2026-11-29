@@ -1,0 +1,166 @@
+{
+  "name": "sonilo/1.1/video-to-sound-effects",
+  "display_name": "Sonilo 1.1 Video to Sound Effects",
+  "type": "audio",
+  "vendor": "Sonilo",
+  "vendor_slug": "sonilo",
+  "description": "Sonilo 1.1 Video to Sound Effects generates synchronized sound effects and foley that match the length of a video, scene by scene or from your own timed prompts.",
+  "tags": [
+    "video-to-audio"
+  ],
+  "capabilities": [
+    "video-to-audio"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "video"
+    ],
+    "properties": {
+      "video": {
+        "type": "string",
+        "title": "Video",
+        "examples": [
+          "https://storage.googleapis.com/falserverless/model_tests/video_models/mmaudio_input.mp4"
+        ],
+        "description": "Video file or URL to add sound to. The generated audio matches the video length."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "description": "Optional description of the sound for every scene. Leave empty to caption the video automatically."
+      },
+      "segments": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "end": {
+              "type": "number",
+              "title": "End",
+              "default": 0,
+              "minimum": 0,
+              "description": "Segment end in seconds. Must equal the next segment's start; the last end must not exceed the video length."
+            },
+            "start": {
+              "type": "number",
+              "title": "Start",
+              "default": 0,
+              "minimum": 0,
+              "description": "Segment start in seconds from the video start. The first segment's start must be 0."
+            },
+            "prompt": {
+              "type": "string",
+              "title": "Prompt",
+              "default": "",
+              "description": "Sound description for this segment."
+            }
+          }
+        },
+        "title": "Segments",
+        "description": "Optional contiguous time ranges, each with its own sound description. Leave empty to split into scenes automatically."
+      },
+      "output_format": {
+        "enum": [
+          "wav",
+          "mp3",
+          "aac",
+          "flac"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "aac",
+        "description": "Audio file format."
+      },
+      "keep_speech_vocal": {
+        "type": "boolean",
+        "title": "Keep Speech Vocal",
+        "default": false,
+        "description": "Keep the original video's speech and vocals and mix the generated sound under them; the rest of the original soundtrack is dropped."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "segments": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "description": "Segments the audio was generated in (index, start, end, meta with tags and skip info)."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.ceil(usage.duration ?? media_duration(params.video) ?? 600.0) * 0.009",
+    "formula_variables": [
+      "params.video",
+      "usage.duration"
+    ],
+    "reference_price": 0.27
+  },
+  "readme": "# Sonilo 1.1 Video to Sound Effects\n\nSonilo 1.1 Video to Sound Effects adds synchronized sound effects and foley to a video, scene by scene or from timed prompts.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video file or URL, required | — | Video to add sound to. |\n| `prompt` | string | — | Optional sound description for all scenes. |\n| `keep_speech_vocal` | boolean | false | Keep the original speech and mix the new sound under it. |\n| `output_format` | `wav` / `mp3` / `aac` / `flac` | `aac` | Output file format. |\n| `segments` | array of objects | — | `{start, end, prompt}` ranges; first starts at 0, no gaps. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | Audio file, same length as the video. |\n| `segments` | Segments used, with start, end, and sound tags. |\n\n## Billing\n\n$0.009 per started second of video. The quote uses the video length; the final charge uses the output length.\n\n| Video length | Price |\n|---|---|\n| 10 s | $0.09 |\n| 30 s | $0.27 |\n| 120 s | $1.08 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use `segments` when different shots need different sounds.\n\n## Also on SandBase\n\nRelated: `sonilo/1.1/text-to-music`, `sonilo/1.1/text-to-sound-effects`, `sonilo/1.1/video-to-music`.\n",
+  "page_url": "https://www.sandbase.ai/model/sonilo/1.1/video-to-sound-effects",
+  "published_at": "2026-07-21T09:44:30.217Z",
+  "created_at": "2026-08-17T09:11:18.039Z"
+}

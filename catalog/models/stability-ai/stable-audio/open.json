@@ -1,0 +1,117 @@
+{
+  "name": "stability-ai/stable-audio/open",
+  "display_name": "Stable Audio Open",
+  "type": "audio",
+  "vendor": "Stability AI",
+  "vendor_slug": "stability-ai",
+  "description": "Stable Audio Open by Stability AI is an open-weight model that generates short music loops, drum beats and sound effects up to 47 seconds from a text prompt.",
+  "tags": [
+    "text-to-audio"
+  ],
+  "capabilities": [
+    "text-to-audio"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "128 BPM tech house drum loop"
+        ],
+        "description": "Text description of the audio to generate."
+      },
+      "duration": {
+        "type": "integer",
+        "title": "Duration",
+        "default": 30,
+        "maximum": 47,
+        "minimum": 1,
+        "description": "Length of the generated audio in seconds (1–47)."
+      },
+      "seconds_start": {
+        "type": "integer",
+        "title": "Seconds Start",
+        "default": 0,
+        "maximum": 47,
+        "minimum": 0,
+        "description": "Start point of the clip to generate, in seconds (0–47)."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.02
+  },
+  "readme": "# Stable Audio Open\n\nOpen-weight model for short music loops, drum beats, and sound effects up to 47 seconds from a text prompt.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text description of the audio to generate. |\n| `duration` | integer 1–47 | 30 | Length of the generated audio in seconds (1–47). |\n| `seconds_start` | integer 0–47 | 0 | Start point of the clip to generate, in seconds. |\n\n## Billing\n\n$0.02 per generation, regardless of duration or settings.\n\n| Request | Price |\n|---|---|\n| One track | $0.02 |\n| 10 tracks | $0.20 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Include tempo and genre (e.g. \"128 BPM tech house drum loop\"); the model works best on loops and one-shots.\n\n## Also on SandBase\n\nRelated: `stability-ai/stable-audio/2.5/text-to-audio`, `stability-ai/stable-audio/3/small/sfx/text-to-audio`.\n",
+  "page_url": "https://www.sandbase.ai/model/stability-ai/stable-audio/open",
+  "published_at": "2024-01-04T00:00:00Z",
+  "created_at": "2026-05-15T23:10:40.165Z"
+}

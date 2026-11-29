@@ -1,6 +1,6 @@
-# xAI models API: 20 endpoints with pricing and code examples
+# xAI models API: 21 endpoints with pricing and code examples
 
-Call 20 xAI models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 21 xAI models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -24,6 +24,7 @@ Call 20 xAI models through SandBase with one API key: no separate account, one b
 | [`xai/grok-imagine-video/video-edit`](../models/xai/grok-imagine-video/video-edit.md) | Grok Imagine Video Edit is xAI's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style… | about $0.3 per call |
 | [`xai/grok-imagine-video/video-extend`](../models/xai/grok-imagine-video/video-extend.md) | Grok Imagine Video Extend is xAI's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style… | from $0.12 to $0.6 per run, depending on parameters |
 | [`xai/grok-tts`](../models/xai/grok-tts.md) | Grok Tts by xAI - convert text to natural-sounding speech with AI. Supports multiple voices, languages, emotions, and speaking styles for… | from $0.015 per run, depending on parameters |
+| [`xai/grok-voice`](../models/xai/grok-voice.md) | Grok Voice listens to a recording of a user's speech and replies as a Grok voice agent with spoken audio and its transcript. Optional… | about $0.0249 per call |
 
 ## Quick start
 

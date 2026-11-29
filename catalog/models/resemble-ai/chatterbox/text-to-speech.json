@@ -1,0 +1,135 @@
+{
+  "name": "resemble-ai/chatterbox/text-to-speech",
+  "display_name": "Chatterbox Text to Speech",
+  "type": "audio",
+  "vendor": "Resemble AI",
+  "vendor_slug": "resemble-ai",
+  "description": "Chatterbox by Resemble AI turns English text into expressive speech, with emotive tags such as <laugh> and <sigh>, an exaggeration control, and zero-shot voice cloning from a reference clip.",
+  "tags": [
+    "text-to-speech"
+  ],
+  "capabilities": [
+    "text-to-speech"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "text"
+    ],
+    "properties": {
+      "seed": {
+        "type": "integer",
+        "title": "Seed",
+        "description": "Random seed for reproducible results. Omit for a random seed."
+      },
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "examples": [
+          "I just found a hidden treasure in the backyard! Check it out!"
+        ],
+        "maxLength": 5000,
+        "minLength": 1,
+        "description": "The text to convert to speech (up to 5,000 characters). Supports emotive tags: <laugh>, <chuckle>, <sigh>, <cough>, <sniffle>, <groan>, <yawn>, <gasp>."
+      },
+      "exaggeration": {
+        "step": 0.01,
+        "type": "number",
+        "title": "Exaggeration",
+        "default": 0.25,
+        "maximum": 1,
+        "minimum": 0,
+        "description": "Exaggeration of the delivery (0 = none, 1 = maximum)."
+      },
+      "reference_audio": {
+        "type": "string",
+        "title": "Reference Audio",
+        "examples": [
+          "https://storage.googleapis.com/chatterbox-demo-samples/prompts/male_rickmorty.mp3"
+        ],
+        "description": "Optional reference voice as an audio file or URL. The model matches its voice, style, and tone. When omitted, a default demo voice is used."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated audio can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "len(params.text ?? \"\") / 1000 * 0.03",
+    "formula_variables": [
+      "params.text"
+    ],
+    "reference_price": 0.03,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0
+      }
+    ]
+  },
+  "readme": "# Chatterbox Text to Speech\n\nResemble AI Chatterbox speaks up to 5,000 characters of English text with emotive tags, an exaggeration control, and zero-shot voice matching from a reference clip.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak; supports tags such as `<laugh>` and `<sigh>`. |\n| `reference_audio` | audio file or URL | — | Voice to match; a default voice is used when omitted. |\n| `exaggeration` | number 0–1 | 0.25 | 0 = neutral, 1 = most exaggerated. |\n| `seed` | integer | — | Fix it to reproduce a result. |\n\n## Billing\n\n$0.03 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.006 |\n| 1,000 characters | $0.03 |\n| 5,000 characters | $0.15 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Add emotive tags inline, e.g. `That's hilarious <laugh>`.\n\n## Also on SandBase\n\nRelated: `resemble-ai/chatterbox/text-to-speech/multilingual`, `resemble-ai/chatterbox-hd/text-to-speech`, `resemble-ai/chatterbox/speech-to-speech`.\n",
+  "page_url": "https://www.sandbase.ai/model/resemble-ai/chatterbox/text-to-speech",
+  "published_at": "2025-06-01T19:53:08.674Z",
+  "created_at": "2026-11-29T01:03:00.155Z"
+}

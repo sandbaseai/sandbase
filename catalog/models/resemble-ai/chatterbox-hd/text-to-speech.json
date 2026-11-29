@@ -1,0 +1,160 @@
+{
+  "name": "resemble-ai/chatterbox-hd/text-to-speech",
+  "display_name": "Chatterbox HD Text to Speech",
+  "type": "audio",
+  "vendor": "Resemble AI",
+  "vendor_slug": "resemble-ai",
+  "description": "Chatterbox HD by Resemble AI generates expressive speech from text with nine preset voices or zero-shot voice cloning, an emotion exaggeration control, and optional 48 kHz output.",
+  "tags": [
+    "text-to-speech"
+  ],
+  "capabilities": [
+    "text-to-speech"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "text"
+    ],
+    "properties": {
+      "seed": {
+        "type": "integer",
+        "title": "Seed",
+        "minimum": 0,
+        "description": "Random seed for reproducible results. Omit for a random seed."
+      },
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "examples": [
+          "My name is Maximus Decimus Meridius, commander of the Armies of the North."
+        ],
+        "minLength": 1,
+        "description": "Text to synthesize into speech."
+      },
+      "voice": {
+        "enum": [
+          "Aurora",
+          "Blade",
+          "Britney",
+          "Carl",
+          "Cliff",
+          "Richard",
+          "Rico",
+          "Siobhan",
+          "Vicky"
+        ],
+        "type": "string",
+        "title": "Voice",
+        "description": "Preset voice. Ignored when `reference_audio` is set; a random voice is used when neither is given."
+      },
+      "exaggeration": {
+        "step": 0.01,
+        "type": "number",
+        "title": "Exaggeration",
+        "default": 0.5,
+        "maximum": 2,
+        "minimum": 0.25,
+        "description": "Emotion exaggeration. 0.5 is neutral; raise it for dramatic delivery."
+      },
+      "high_quality": {
+        "type": "boolean",
+        "title": "High Quality",
+        "default": false,
+        "description": "Upscale the output audio to 48 kHz (slower). Otherwise the output is 24 kHz."
+      },
+      "reference_audio": {
+        "type": "string",
+        "title": "Reference Audio",
+        "examples": [
+          "https://storage.googleapis.com/chatterbox-demo-samples/prompts/male_rickmorty.mp3"
+        ],
+        "description": "Voice sample as an audio file or URL for zero-shot voice cloning. Overrides `voice`."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://storage.googleapis.com/chatterbox-demo-samples/samples/gladiator_rick.wav"
+              ],
+              "description": "The URL where the generated audio can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "len(params.text ?? \"\") / 1000 * 0.04",
+    "formula_variables": [
+      "params.text"
+    ],
+    "reference_price": 0.04,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0
+      }
+    ]
+  },
+  "readme": "# Chatterbox HD Text to Speech\n\nResemble AI Chatterbox HD speaks text with nine preset voices or a voice cloned from a reference clip, with emotion exaggeration and optional 48 kHz output.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | `Aurora` / `Blade` / `Britney` / `Carl` / `Cliff` / `Richard` / `Rico` / `Siobhan` / `Vicky` | — | Preset voice; random when neither `voice` nor `reference_audio` is set. |\n| `reference_audio` | audio file or URL | — | Voice to clone; overrides `voice`. |\n| `exaggeration` | number 0.25–2 | 0.5 | 0.5 is neutral; higher is more dramatic. |\n| `high_quality` | boolean | false | 48 kHz output instead of 24 kHz; slower. |\n| `seed` | integer ≥ 0 | — | Fix it to reproduce a result. |\n\n## Billing\n\n$0.04 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.008 |\n| 1,000 characters | $0.04 |\n| 5,000 characters | $0.20 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- For dramatic delivery raise `exaggeration` to about 0.7–1.0.\n\n## Also on SandBase\n\nRelated: `resemble-ai/chatterbox-hd/speech-to-speech`, `resemble-ai/chatterbox/text-to-speech`.\n",
+  "page_url": "https://www.sandbase.ai/model/resemble-ai/chatterbox-hd/text-to-speech",
+  "published_at": "2025-06-02T19:16:12.548Z",
+  "created_at": "2026-11-29T01:01:36.196Z"
+}

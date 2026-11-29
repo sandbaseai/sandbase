@@ -1,0 +1,137 @@
+{
+  "name": "mureka/9.5/soundtrack",
+  "display_name": "Mureka 9.5 Soundtrack",
+  "type": "audio",
+  "vendor": "Mureka",
+  "vendor_slug": "mureka",
+  "description": "Mureka 9.5 Soundtrack composes a soundtrack that fits an uploaded video or image, with optional style guidance and audio range control.",
+  "tags": [
+    "video-to-audio"
+  ],
+  "capabilities": [
+    "video-to-audio"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "Uplifting cinematic strings that build to a hopeful finale"
+        ],
+        "maxLength": 1024,
+        "minLength": 1,
+        "description": "Optional description of the soundtrack style and mood."
+      },
+      "image_id": {
+        "type": "string",
+        "title": "Image ID",
+        "minLength": 1,
+        "description": "Image ID returned by `mureka/files/upload` with purpose `soundtrack` (images up to 50 MB). Provide exactly one of `video_id` or `image_id`."
+      },
+      "video_id": {
+        "type": "string",
+        "title": "Video ID",
+        "minLength": 1,
+        "description": "Video ID returned by `mureka/files/upload` with purpose `soundtrack` (videos up to 100 MB). Provide exactly one of `video_id` or `image_id`."
+      },
+      "audio_end": {
+        "type": "integer",
+        "title": "Audio End",
+        "description": "End time of the soundtrack audio in milliseconds. Used together with `audio_start`; if it exceeds the song length, generation stops at the end of the song. The segment must be at least 3 seconds; a 1-second fade-out is added."
+      },
+      "audio_start": {
+        "type": "integer",
+        "title": "Audio Start",
+        "description": "Start time of the soundtrack audio in milliseconds. If only `audio_start` is set, generation starts there and runs for the video duration. The segment must be at least 3 seconds; a 1-second fade-in is added."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated audio can be downloaded from."
+            },
+            "song_id": {
+              "type": "string",
+              "description": "Reusable Mureka song ID. Pass it to Mureka models that accept `song_id` (edit, remix, extend, track, transcribe, lyrics video)."
+            },
+            "lyrics_sections": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "description": "Timed lyric sections when available. Each section has `section_type`, `start` and `end` (milliseconds) and `lines` (each with `text`, `start`, `end` and word-level `words`)."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.1",
+    "formula_variables": [],
+    "reference_price": 0.1,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.1
+      }
+    ]
+  },
+  "readme": "# Mureka 9.5 Soundtrack\n\nMureka 9.5 Soundtrack scores a video or image uploaded through `mureka/files/upload` (purpose `soundtrack`), with an optional style prompt.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video_id` | string | — | From `mureka/files/upload` (purpose `soundtrack`). One of `video_id` / `image_id`. |\n| `image_id` | string | — | From `mureka/files/upload` (purpose `soundtrack`). One of `video_id` / `image_id`. |\n| `prompt` | string, up to 1,024 chars | — | Optional style and mood. |\n| `audio_start` | integer (ms) | — | Start of the audio segment in milliseconds. |\n| `audio_end` | integer (ms) | — | End of the audio segment in milliseconds (with `audio_start`). |\n\n## Output\n\n- `url`: generated audio file.\n- `song_id`: reusable ID for other Mureka models that accept `song_id`.\n- `lyrics_sections`: timed lyric sections (times in milliseconds), when available.\n\n## Billing\n\n$0.1 per soundtrack. Each request returns one result.\n\n| Request | Price |\n|---|---|\n| One soundtrack | $0.10 |\n| 10 soundtracks | $1.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Upload the video or image first with `mureka/files/upload` (purpose `soundtrack`), then pass `video_id` or `image_id`.\n\n## Also on SandBase\n\nRelated: `mureka/9/soundtrack`, `mureka/8/soundtrack`, `mureka/files/upload`.\n",
+  "page_url": "https://www.sandbase.ai/model/mureka/9.5/soundtrack",
+  "published_at": "2026-10-30T21:16:35.51Z",
+  "created_at": "2026-11-29T00:46:36.079Z"
+}

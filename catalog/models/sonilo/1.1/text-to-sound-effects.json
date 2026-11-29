@@ -1,0 +1,145 @@
+{
+  "name": "sonilo/1.1/text-to-sound-effects",
+  "display_name": "Sonilo 1.1 Text to Sound Effects",
+  "type": "audio",
+  "vendor": "Sonilo",
+  "vendor_slug": "sonilo",
+  "description": "Sonilo 1.1 Text to Sound Effects generates a sound effect or ambience from 0.5 to 180 seconds long from a text description, in AAC, MP3, WAV, or FLAC.",
+  "tags": [
+    "text-to-audio"
+  ],
+  "capabilities": [
+    "text-to-audio"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "Heavy rain on a tin roof with distant rolling thunder"
+        ],
+        "description": "Describe the sound you want to create."
+      },
+      "duration": {
+        "type": "number",
+        "title": "Duration",
+        "default": 8,
+        "maximum": 180,
+        "minimum": 0.5,
+        "description": "Length of the audio in seconds (0.5–180)."
+      },
+      "output_format": {
+        "enum": [
+          "wav",
+          "mp3",
+          "aac",
+          "flac"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "aac",
+        "description": "Audio file format."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.ceil(params.duration ?? 8.0) * 0.0018",
+    "formula_variables": [
+      "params.duration"
+    ],
+    "reference_price": 0.0144,
+    "price_examples": [
+      {
+        "params": {
+          "duration": 0.5
+        },
+        "usd": 0.0018
+      },
+      {
+        "params": {
+          "duration": 8
+        },
+        "usd": 0.0144
+      },
+      {
+        "params": {
+          "duration": 180
+        },
+        "usd": 0.324
+      }
+    ]
+  },
+  "readme": "# Sonilo 1.1 Text to Sound Effects\n\nSonilo 1.1 Text to Sound Effects generates a sound effect or ambience from 0.5 to 180 seconds from a text prompt.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | The sound, its source, and the space it is in. |\n| `duration` | number 0.5–180 | 8 | Length in seconds. |\n| `output_format` | `wav` / `mp3` / `aac` / `flac` | `aac` | Output file format. |\n\n## Billing\n\n$0.0018 per started second of requested duration.\n\n| Length | Price |\n|---|---|\n| 8 s | $0.0144 |\n| 30 s | $0.054 |\n| 180 s | $0.324 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name the source and the space, e.g. \"rain on a tin roof, distant thunder\".\n\n## Also on SandBase\n\nRelated: `sonilo/1.1/text-to-music`, `sonilo/1.1/video-to-music`, `sonilo/1.1/video-to-sound-effects`.\n",
+  "page_url": "https://www.sandbase.ai/model/sonilo/1.1/text-to-sound-effects",
+  "published_at": "2026-07-21T09:44:15.658Z",
+  "created_at": "2026-08-17T09:11:14.827Z"
+}

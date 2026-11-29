@@ -1,13 +1,13 @@
 # SandBase capability index
 
-2901 capabilities · generated 2026-11-29T00:44:11Z
+2977 capabilities · generated 2026-11-29T04:24:19Z
 
 - [api](#api) (2247)
-- [audio](#audio) (84)
+- [audio](#audio) (159)
 - [embedding](#embedding) (2)
 - [image](#image) (222)
 - [llm](#llm) (133)
-- [video](#video) (213)
+- [video](#video) (214)
 
 ## api
 
@@ -2312,7 +2312,6 @@
 | [`heygen/voice`](models/heygen/voice.md) | 0 | async | HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice… |
 | [`heygen/voice/turbo`](models/heygen/voice/turbo.md) | 0 | async | HeyGen Voice Turbo turns text into natural, expressive speech in 39 languages with 24 public voices or an instant… |
 | [`inworld/tts-1.5-max`](models/inworld/tts-1.5-max.md) | 0 | async | Inworld TTS 1.5 Max converts text into natural, expressive speech with 113 preset voices across 15 languages,… |
-| [`kotoba/stt/1.0`](models/kotoba/stt/1.0.md) | ~0.004167 | async | Kotoba STT 1.0 transcribes short recordings of up to 2 minutes, tuned for Japanese and other East Asian languages. It… |
 | [`kwaivgi/kling-tts`](models/kwaivgi/kling-tts.md) | 0.007 / call | async | Kling TTS by Kuaishou converts up to 500 characters of text into speech with 46 preset Chinese and English voices and… |
 | [`kwaivgi/kling-video/create-voice`](models/kwaivgi/kling-video/create-voice.md) | 0.035 / call | async | Kling Create Voice turns a 5-30 second voice sample into a reusable custom voice ID. Pass the returned voice_id in… |
 | [`kwaivgi/kling-video/video-to-audio`](models/kwaivgi/kling-video/video-to-audio.md) | 0.035 | async | Kling Video to Audio generates sound effects and background music for a 3–20 second video and returns both the MP3… |
@@ -2345,10 +2344,86 @@
 | [`mureka/8/song`](models/mureka/8/song.md) | 0.3 | async | Mureka 8 Song generates a complete song with vocals from your lyrics or from a text description, with genre, vocal… |
 | [`mureka/8/song/extend`](models/mureka/8/song/extend.md) | 0.15 | async | Mureka 8 Song Extend lengthens a Mureka song or uploaded audio from a chosen timestamp with new lyrics, adding to the… |
 | [`mureka/8/song/remix`](models/mureka/8/song/remix.md) | 0.2 | async | Mureka 8 Song Remix re-arranges a Mureka song or uploaded full song into a new style using complete lyrics and a… |
+| [`mureka/8/soundtrack`](models/mureka/8/soundtrack.md) | 0.1 | async | Mureka 8 Soundtrack composes a soundtrack that fits an uploaded video or image, with optional style guidance and audio… |
+| [`mureka/8/track`](models/mureka/8/track.md) | 0.09 | async | Mureka 8 Track generates a new vocal or instrument track, such as drums, bass or strings, for an existing Mureka song… |
+| [`mureka/9.5/instrumental`](models/mureka/9.5/instrumental.md) | 0.225 | async | Mureka 9.5 Instrumental generates instrumental music without vocals from a text description or from an uploaded… |
+| [`mureka/9.5/song`](models/mureka/9.5/song.md) | 0.75 | async | Mureka 9.5 Song generates a complete song with vocals from your lyrics or from a text description, with genre, vocal… |
+| [`mureka/9.5/song/remix`](models/mureka/9.5/song/remix.md) | 0.5 | async | Mureka 9.5 Song Remix re-arranges a Mureka song or uploaded audio into a new style using complete lyrics and a prompt… |
+| [`mureka/9.5/soundtrack`](models/mureka/9.5/soundtrack.md) | 0.1 | async | Mureka 9.5 Soundtrack composes a soundtrack that fits an uploaded video or image, with optional style guidance and… |
+| [`mureka/9/instrumental`](models/mureka/9/instrumental.md) | 0.07 | async | Mureka 9 Instrumental generates instrumental music without vocals from a text description or from an uploaded… |
+| [`mureka/9/song`](models/mureka/9/song.md) | 0.3 | async | Mureka 9 Song generates a complete song with vocals from your lyrics or from a text description, with genre, vocal… |
+| [`mureka/9/soundtrack`](models/mureka/9/soundtrack.md) | 0.1 | async | Mureka 9 Soundtrack composes a soundtrack that fits an uploaded video or image, with optional style guidance and audio… |
+| [`mureka/files/upload`](models/mureka/files/upload.md) | 0.01 | async | Mureka File Upload stores an audio, image or video file with Mureka and returns a reusable ID for other Mureka models,… |
+| [`mureka/lyrics`](models/mureka/lyrics.md) | 0.015 | async | Mureka Lyrics Generation writes a song title and complete structured lyrics from a topic, theme or title. |
+| [`mureka/lyrics/extend`](models/mureka/lyrics/extend.md) | 0.003 | async | Mureka Lyrics Extension continues existing song lyrics while keeping their theme, structure and section labels. |
+| [`mureka/podcast`](models/mureka/podcast.md) | ~0.115 | async | Mureka Podcast generates multi-speaker podcast audio from up to 10 ordered conversation turns, each with its own text… |
+| [`mureka/song/describe`](models/mureka/song/describe.md) | 0.15 | async | Mureka Song Description analyzes a song and returns a written description with its instruments, genres and descriptive… |
+| [`mureka/song/edit`](models/mureka/song/edit.md) | 0.1 | async | Mureka Song Edit rewrites a selected time region of a Mureka song or uploaded audio with replacement lyrics. |
+| [`mureka/song/recognize`](models/mureka/song/recognize.md) | 0.015 | async | Mureka Lyrics Recognition analyzes an uploaded song and returns its duration and the recognized lyrics with timing. |
+| [`mureka/song/stem`](models/mureka/song/stem.md) | 0.09–1.05 | async | Mureka Stem Separation splits a song into separate vocal and instrument stems and returns them as a ZIP archive, with… |
+| [`mureka/song/transcribe`](models/mureka/song/transcribe.md) | 0.2 | async | Mureka Music Transcription converts a Mureka song or uploaded music into a ZIP archive that can include MusicXML, PDF… |
+| [`mureka/speech`](models/mureka/speech.md) | ~0.04085 | async | Mureka Speech converts up to 500 characters of text into spoken audio with a built-in voice preset or a custom… |
+| [`mureka/voice/clone`](models/mureka/voice/clone.md) | 7.5 | async | Mureka Voice Clone creates a reusable singing voice from a 15–30 second vocal recording and returns a vocal ID for… |
+| [`nvidia/nemotron-3-nano-omni/audio`](models/nvidia/nemotron-3-nano-omni/audio.md) | ~0.02 | async | Nemotron 3 Nano Omni Audio by NVIDIA listens to up to 50 minutes of audio and answers an English prompt about it in… |
 | [`openai/wizper`](models/openai/wizper.md) | 0.006 / call | async | Wizper is a fast Whisper v3 speech-to-text model. It transcribes audio or video in about 100 languages, or translates… |
+| [`resemble-ai/chatterbox-hd/speech-to-speech`](models/resemble-ai/chatterbox-hd/speech-to-speech.md) | ~0.02 | async | Chatterbox HD Speech to Speech by Resemble AI converts a speech recording into one of nine preset voices or a voice… |
+| [`resemble-ai/chatterbox-hd/text-to-speech`](models/resemble-ai/chatterbox-hd/text-to-speech.md) | 0 | async | Chatterbox HD by Resemble AI generates expressive speech from text with nine preset voices or zero-shot voice cloning,… |
+| [`resemble-ai/chatterbox/speech-to-speech`](models/resemble-ai/chatterbox/speech-to-speech.md) | ~0.02 | async | Chatterbox Speech to Speech by Resemble AI converts a speech recording into another voice while keeping the words and… |
+| [`resemble-ai/chatterbox/text-to-speech`](models/resemble-ai/chatterbox/text-to-speech.md) | 0 | async | Chatterbox by Resemble AI turns English text into expressive speech, with emotive tags such as <laugh> and <sigh>, an… |
+| [`resemble-ai/chatterbox/text-to-speech/multilingual`](models/resemble-ai/chatterbox/text-to-speech/multilingual.md) | 0 | async | Chatterbox Multilingual by Resemble AI speaks short text in 23 languages with a default voice per language or a cloned… |
+| [`sandbase-ai/audio-understanding`](models/sandbase-ai/audio-understanding.md) | ~0.01 | async | Analyzes an audio recording and answers a question about it in text, such as what is being discussed, who is speaking… |
+| [`sandbase-ai/deepfilternet-3`](models/sandbase-ai/deepfilternet-3.md) | ~0.06 | async | DeepFilterNet 3 enhances speech recordings by removing background noise and upsampling the result to 48 kHz. It suits… |
+| [`sandbase-ai/f5-tts`](models/sandbase-ai/f5-tts.md) | 0 | async | F5 TTS clones a voice from a reference clip and speaks new text in it, using the F5-TTS or E2-TTS flow-matching model,… |
+| [`sandbase-ai/index-tts-2`](models/sandbase-ai/index-tts-2.md) | ~0.02 | async | Index TTS 2.0 from bilibili's IndexTeam speaks text in the voice of a reference recording (zero-shot cloning) and… |
+| [`sandbase-ai/kokoro-tts`](models/sandbase-ai/kokoro-tts.md) | 0 | async | Kokoro TTS American English is a lightweight, fast text-to-speech model that reads American English text with natural… |
+| [`sandbase-ai/kokoro-tts/brazilian-portuguese`](models/sandbase-ai/kokoro-tts/brazilian-portuguese.md) | 0 | async | Kokoro TTS Brazilian Portuguese is a lightweight, fast text-to-speech model that reads Brazilian Portuguese text with… |
+| [`sandbase-ai/kokoro-tts/british-english`](models/sandbase-ai/kokoro-tts/british-english.md) | 0 | async | Kokoro TTS British English is a lightweight, fast text-to-speech model that reads British English text with natural… |
+| [`sandbase-ai/kokoro-tts/french`](models/sandbase-ai/kokoro-tts/french.md) | 0 | async | Kokoro TTS French is a lightweight, fast text-to-speech model that reads French text with natural intonation using 1… |
+| [`sandbase-ai/kokoro-tts/hindi`](models/sandbase-ai/kokoro-tts/hindi.md) | 0 | async | Kokoro TTS Hindi is a lightweight, fast text-to-speech model that reads Hindi text with natural intonation using 4… |
+| [`sandbase-ai/kokoro-tts/italian`](models/sandbase-ai/kokoro-tts/italian.md) | 0 | async | Kokoro TTS Italian is a lightweight, fast text-to-speech model that reads Italian text with natural intonation using 2… |
+| [`sandbase-ai/kokoro-tts/japanese`](models/sandbase-ai/kokoro-tts/japanese.md) | 0 | async | Kokoro TTS Japanese is a lightweight, fast text-to-speech model that reads Japanese text with natural intonation using… |
+| [`sandbase-ai/kokoro-tts/mandarin-chinese`](models/sandbase-ai/kokoro-tts/mandarin-chinese.md) | 0 | async | Kokoro TTS Mandarin Chinese is a lightweight, fast text-to-speech model that reads Mandarin Chinese text with natural… |
+| [`sandbase-ai/kokoro-tts/spanish`](models/sandbase-ai/kokoro-tts/spanish.md) | 0 | async | Kokoro TTS Spanish is a lightweight, fast text-to-speech model that reads Spanish text with natural intonation using 3… |
+| [`sandbase-ai/mmaudio-v2/text-to-audio`](models/sandbase-ai/mmaudio-v2/text-to-audio.md) | 0.001–0.03 | async | MMAudio V2 generates sound effects and ambient audio from a text prompt, up to 30 seconds long. A negative prompt… |
+| [`sandbase-ai/orpheus-tts`](models/sandbase-ai/orpheus-tts.md) | 0 | async | Orpheus TTS is a Llama-based English speech model that reads text with human-like intonation in eight voices and… |
+| [`sandbase-ai/speech-to-text`](models/sandbase-ai/speech-to-text.md) | ~0.048 | async | Transcribes long audio recordings with the NVIDIA Canary speech recognition model. It returns the transcript with… |
+| [`sandbase-ai/speech-to-text/turbo`](models/sandbase-ai/speech-to-text/turbo.md) | ~0.048 | async | A faster variant of the NVIDIA Canary speech-to-text model for long recordings. It returns the transcript with… |
+| [`sandbase-ai/zonos-2`](models/sandbase-ai/zonos-2.md) | ~0.01 | async | Zonos 2 by Zyphra clones a voice from a short reference clip and speaks new text in that voice across many languages,… |
+| [`sonilo/1.1/text-to-music`](models/sonilo/1.1/text-to-music.md) | 0.025–1.5 | async | Sonilo 1.1 Text to Music generates an instrumental music track up to 10 minutes long from a text description of style,… |
+| [`sonilo/1.1/text-to-sound-effects`](models/sonilo/1.1/text-to-sound-effects.md) | 0.0018–0.324 | async | Sonilo 1.1 Text to Sound Effects generates a sound effect or ambience from 0.5 to 180 seconds long from a text… |
+| [`sonilo/1.1/video-to-music`](models/sonilo/1.1/video-to-music.md) | ~0.27 | async | Sonilo 1.1 Video to Music scores a video with a matching music track that follows its pacing and scene changes,… |
+| [`sonilo/1.1/video-to-sound-effects`](models/sonilo/1.1/video-to-sound-effects.md) | ~0.27 | async | Sonilo 1.1 Video to Sound Effects generates synchronized sound effects and foley that match the length of a video,… |
+| [`stability-ai/stable-audio/2.5/audio-to-audio`](models/stability-ai/stable-audio/2.5/audio-to-audio.md) | 0.2 / call | async | Stable Audio 2.5 Audio to Audio by Stability AI transforms an existing clip into new music or sound guided by a text… |
+| [`stability-ai/stable-audio/2.5/inpaint`](models/stability-ai/stable-audio/2.5/inpaint.md) | 0.2 / call | async | Stable Audio 2.5 Inpaint by Stability AI regenerates a chosen time range of an existing clip from a text prompt and… |
+| [`stability-ai/stable-audio/2.5/text-to-audio`](models/stability-ai/stable-audio/2.5/text-to-audio.md) | 0.2 / call | async | Stable Audio 2.5 by Stability AI generates music, ambience and sound effects up to 190 seconds from a text prompt. |
+| [`stability-ai/stable-audio/3/medium/audio-inpainting`](models/stability-ai/stable-audio/3/medium/audio-inpainting.md) | 0.0442 / call | async | Stable Audio 3 Medium by Stability AI regenerates a chosen time range inside an existing clip from a text prompt and… |
+| [`stability-ai/stable-audio/3/medium/audio-outpainting`](models/stability-ai/stable-audio/3/medium/audio-outpainting.md) | 0.0446 / call | async | Stable Audio 3 Medium by Stability AI extends an existing clip with new audio before or after it, guided by a text… |
+| [`stability-ai/stable-audio/3/medium/audio-to-audio`](models/stability-ai/stable-audio/3/medium/audio-to-audio.md) | 0.0417 / call | async | Stable Audio 3 Medium by Stability AI transforms an existing clip into new music, ambience and sound design guided by… |
+| [`stability-ai/stable-audio/3/medium/base/audio-inpainting`](models/stability-ai/stable-audio/3/medium/base/audio-inpainting.md) | 0.0537 / call | async | Stable Audio 3 Medium Base by Stability AI regenerates a chosen time range inside an existing clip from a text prompt… |
+| [`stability-ai/stable-audio/3/medium/base/audio-outpainting`](models/stability-ai/stable-audio/3/medium/base/audio-outpainting.md) | 0.0554 / call | async | Stable Audio 3 Medium Base by Stability AI extends an existing clip with new audio before or after it, guided by a… |
+| [`stability-ai/stable-audio/3/medium/base/audio-to-audio`](models/stability-ai/stable-audio/3/medium/base/audio-to-audio.md) | 0.0523 / call | async | Stable Audio 3 Medium Base by Stability AI transforms an existing clip into new music, ambience and sound design… |
+| [`stability-ai/stable-audio/3/medium/base/text-to-audio`](models/stability-ai/stable-audio/3/medium/base/text-to-audio.md) | 0.0479 / call | async | Stable Audio 3 Medium Base by Stability AI generates music, ambience and sound design up to about 6 minutes from a… |
 | [`stability-ai/stable-audio/3/medium/text-to-audio`](models/stability-ai/stable-audio/3/medium/text-to-audio.md) | 0.0376 / call | async | Stable Audio 3 Medium by Stability AI generates music, ambience and sound design up to about 6 minutes from a text… |
+| [`stability-ai/stable-audio/3/small/music/audio-inpainting`](models/stability-ai/stable-audio/3/small/music/audio-inpainting.md) | 0.026 / call | async | Stable Audio 3 Small Music by Stability AI regenerates a chosen time range inside an existing clip from a text prompt… |
+| [`stability-ai/stable-audio/3/small/music/audio-outpainting`](models/stability-ai/stable-audio/3/small/music/audio-outpainting.md) | 0.0265 / call | async | Stable Audio 3 Small Music by Stability AI extends an existing clip with new audio before or after it, guided by a… |
+| [`stability-ai/stable-audio/3/small/music/audio-to-audio`](models/stability-ai/stable-audio/3/small/music/audio-to-audio.md) | 0.0248 / call | async | Stable Audio 3 Small Music by Stability AI transforms an existing clip into new music guided by a text prompt, with an… |
+| [`stability-ai/stable-audio/3/small/music/base/audio-inpainting`](models/stability-ai/stable-audio/3/small/music/base/audio-inpainting.md) | 0.0333 / call | async | Stable Audio 3 Small Music Base by Stability AI regenerates a chosen time range inside an existing clip from a text… |
+| [`stability-ai/stable-audio/3/small/music/base/audio-outpainting`](models/stability-ai/stable-audio/3/small/music/base/audio-outpainting.md) | 0.0339 / call | async | Stable Audio 3 Small Music Base by Stability AI extends an existing clip with new audio before or after it, guided by… |
+| [`stability-ai/stable-audio/3/small/music/base/audio-to-audio`](models/stability-ai/stable-audio/3/small/music/base/audio-to-audio.md) | 0.032 / call | async | Stable Audio 3 Small Music Base by Stability AI transforms an existing clip into new music guided by a text prompt,… |
+| [`stability-ai/stable-audio/3/small/music/base/text-to-audio`](models/stability-ai/stable-audio/3/small/music/base/text-to-audio.md) | 0.0281 / call | async | Stable Audio 3 Small Music Base by Stability AI generates music up to 2 minutes from a text prompt. It runs the… |
 | [`stability-ai/stable-audio/3/small/music/text-to-audio`](models/stability-ai/stable-audio/3/small/music/text-to-audio.md) | 0.0217 / call | async | Stable Audio 3 Small Music by Stability AI is a fast, low-cost music generator producing tracks up to 2 minutes from a… |
+| [`stability-ai/stable-audio/3/small/sfx/audio-inpainting`](models/stability-ai/stable-audio/3/small/sfx/audio-inpainting.md) | 0.0259 / call | async | Stable Audio 3 Small SFX by Stability AI regenerates a chosen time range inside an existing clip from a text prompt… |
+| [`stability-ai/stable-audio/3/small/sfx/audio-outpainting`](models/stability-ai/stable-audio/3/small/sfx/audio-outpainting.md) | 0.0271 / call | async | Stable Audio 3 Small SFX by Stability AI extends an existing clip with new audio before or after it, guided by a text… |
+| [`stability-ai/stable-audio/3/small/sfx/audio-to-audio`](models/stability-ai/stable-audio/3/small/sfx/audio-to-audio.md) | 0.024 / call | async | Stable Audio 3 Small SFX by Stability AI transforms an existing clip into new sound effects and short sound design… |
+| [`stability-ai/stable-audio/3/small/sfx/base/audio-inpainting`](models/stability-ai/stable-audio/3/small/sfx/base/audio-inpainting.md) | 0.0331 / call | async | Stable Audio 3 Small SFX Base by Stability AI regenerates a chosen time range inside an existing clip from a text… |
+| [`stability-ai/stable-audio/3/small/sfx/base/audio-outpainting`](models/stability-ai/stable-audio/3/small/sfx/base/audio-outpainting.md) | 0.0337 / call | async | Stable Audio 3 Small SFX Base by Stability AI extends an existing clip with new audio before or after it, guided by a… |
+| [`stability-ai/stable-audio/3/small/sfx/base/audio-to-audio`](models/stability-ai/stable-audio/3/small/sfx/base/audio-to-audio.md) | 0.0315 / call | async | Stable Audio 3 Small SFX Base by Stability AI transforms an existing clip into new sound effects and short sound… |
+| [`stability-ai/stable-audio/3/small/sfx/base/text-to-audio`](models/stability-ai/stable-audio/3/small/sfx/base/text-to-audio.md) | 0.0283 / call | async | Stable Audio 3 Small SFX Base by Stability AI generates sound effects and short sound design up to 2 minutes from a… |
+| [`stability-ai/stable-audio/3/small/sfx/text-to-audio`](models/stability-ai/stable-audio/3/small/sfx/text-to-audio.md) | 0.0206 / call | async | Stable Audio 3 Small SFX by Stability AI generates sound effects and short sound design up to 2 minutes from a text… |
+| [`stability-ai/stable-audio/open`](models/stability-ai/stable-audio/open.md) | 0.02 / call | async | Stable Audio Open by Stability AI is an open-weight model that generates short music loops, drum beats and sound… |
+| [`veed/clean-audio`](models/veed/clean-audio.md) | ~0.0125 | async | VEED Clean Audio turns noisy speech recordings of up to 30 minutes into studio-quality 48 kHz voice with loudness… |
 | [`xai/grok-tts`](models/xai/grok-tts.md) | 0.015 | async | Grok Tts by xAI - convert text to natural-sounding speech with AI. Supports multiple voices, languages, emotions, and… |
+| [`xai/grok-voice`](models/xai/grok-voice.md) | ~0.0249 | async | Grok Voice listens to a recording of a user's speech and replies as a Grok voice agent with spoken audio and its… |
 
 ## embedding
 
@@ -2909,6 +2984,7 @@
 | [`minimax/hailuo/2.3/pro/text-to-video`](models/minimax/hailuo/2.3/pro/text-to-video.md) | 0.49 / call | async | MiniMax Hailuo 2.3 Pro by MiniMax turns a text prompt into a 6-second 1080P video with realistic motion and strong… |
 | [`minimax/hailuo/2.3/standard/image-to-video`](models/minimax/hailuo/2.3/standard/image-to-video.md) | 0.28–0.56 | async | MiniMax Hailuo 2.3 Standard by MiniMax animates a still image into a 6 or 10 second 768P video with realistic motion. |
 | [`minimax/hailuo/2.3/standard/text-to-video`](models/minimax/hailuo/2.3/standard/text-to-video.md) | 0.28–0.56 | async | MiniMax Hailuo 2.3 Standard by MiniMax turns a text prompt into a 6 or 10 second 768P video with realistic motion. |
+| [`mureka/lyrics-video`](models/mureka/lyrics-video.md) | 0.1 | async | Mureka Lyrics Video turns a Mureka song or uploaded audio into a lyrics video with selectable layout, aspect ratio,… |
 | [`openimaginglab/flashvsr-plus`](models/openimaginglab/flashvsr-plus.md) | ~0.156 | async | Flashvsr Plus is openimaginglab's video-to-video AI model. Transform, enhance, and edit video content using text… |
 | [`pixverse/c1/image-to-video`](models/pixverse/c1/image-to-video.md) | 0.03–1.8 | async | C1 is PixVerse's image-to-video AI model. Bring static images to life with fluid animation, consistent character… |
 | [`pixverse/v6/image-to-video`](models/pixverse/v6/image-to-video.md) | 0.025–1.725 | async | V6 is PixVerse's image-to-video AI model. Bring static images to life with fluid animation, consistent character… |

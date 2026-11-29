@@ -1,0 +1,146 @@
+{
+  "name": "sandbase-ai/f5-tts",
+  "display_name": "F5 TTS",
+  "type": "audio",
+  "vendor": "SandBase AI",
+  "vendor_slug": "sandbase-ai",
+  "description": "F5 TTS clones a voice from a reference clip and speaks new text in it, using the F5-TTS or E2-TTS flow-matching model, with optional silence removal.",
+  "tags": [
+    "text-to-speech"
+  ],
+  "capabilities": [
+    "text-to-speech"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "text",
+      "reference_audio"
+    ],
+    "properties": {
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "examples": [
+          "I don't really care what you call me. I've been a silent spectator, watching species evolve."
+        ],
+        "maxLength": 5000,
+        "description": "The text to convert to speech (up to 5,000 characters)."
+      },
+      "tts_model": {
+        "enum": [
+          "F5-TTS",
+          "E2-TTS"
+        ],
+        "type": "string",
+        "title": "TTS Model",
+        "default": "F5-TTS",
+        "description": "Model used for synthesis."
+      },
+      "reference_text": {
+        "type": "string",
+        "title": "Reference Text",
+        "default": "",
+        "examples": [
+          "Some call me nature, others call me mother nature."
+        ],
+        "description": "Transcript of the reference audio. When empty, speech recognition generates it."
+      },
+      "remove_silence": {
+        "type": "boolean",
+        "title": "Remove Silence",
+        "default": true,
+        "description": "Remove silence from the output audio."
+      },
+      "reference_audio": {
+        "type": "string",
+        "title": "Reference Audio",
+        "examples": [
+          "https://storage.googleapis.com/falserverless/example_inputs/reference_audio.wav"
+        ],
+        "description": "Reference voice to clone, as an audio file or URL."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated audio can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "len(params.text ?? \"\") / 1000 * 0.05",
+    "formula_variables": [
+      "params.text"
+    ],
+    "reference_price": 0.05,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0
+      }
+    ]
+  },
+  "readme": "# F5 TTS\n\nF5 TTS speaks up to 5,000 characters of text in a voice cloned from a reference clip, using the F5-TTS or E2-TTS model.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `reference_audio` | audio file or URL, required | — | Voice to clone. |\n| `reference_text` | string | `` | Transcript of the reference clip; auto-transcribed when empty. |\n| `tts_model` | `F5-TTS` / `E2-TTS` | `F5-TTS` | Synthesis model. |\n| `remove_silence` | boolean | true | Trim silences from the output. |\n\n## Billing\n\n$0.05 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.01 |\n| 1,000 characters | $0.05 |\n| 5,000 characters | $0.25 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Provide `reference_text` for the clip to avoid transcription errors.\n",
+  "page_url": "https://www.sandbase.ai/model/sandbase-ai/f5-tts",
+  "published_at": "2024-10-17T00:00:00Z",
+  "created_at": "2026-11-29T01:05:58.992Z"
+}

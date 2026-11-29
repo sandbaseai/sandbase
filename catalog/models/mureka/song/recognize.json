@@ -1,0 +1,110 @@
+{
+  "name": "mureka/song/recognize",
+  "display_name": "Mureka Lyrics Recognition",
+  "type": "audio",
+  "vendor": "Mureka",
+  "vendor_slug": "mureka",
+  "description": "Mureka Lyrics Recognition analyzes an uploaded song and returns its duration and the recognized lyrics with timing.",
+  "tags": [
+    "audio-to-text"
+  ],
+  "capabilities": [
+    "audio-to-text"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "upload_audio_id"
+    ],
+    "properties": {
+      "upload_audio_id": {
+        "type": "string",
+        "title": "Upload Audio ID",
+        "minLength": 1,
+        "description": "ID returned by `mureka/files/upload` with purpose `audio`."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "duration"
+          ],
+          "properties": {
+            "duration": {
+              "type": "integer",
+              "description": "Song duration in milliseconds."
+            },
+            "lyrics_sections": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "description": "Timed lyric sections when available. Each section has `section_type`, `start` and `end` (milliseconds) and `lines` (each with `text`, `start`, `end` and word-level `words`)."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.015",
+    "formula_variables": [],
+    "reference_price": 0.015,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.015
+      }
+    ]
+  },
+  "readme": "# Mureka Lyrics Recognition\n\nMureka Lyrics Recognition returns the duration and timed lyrics of a song uploaded through `mureka/files/upload`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `upload_audio_id` | string, required | — | From `mureka/files/upload` (purpose `audio`). |\n\n## Output\n\n- `duration`: song length in milliseconds.\n- `lyrics_sections`: recognized lyric sections with line and word timing (milliseconds), when available.\n\n## Billing\n\n$0.015 per recognized song.\n\n| Request | Price |\n|---|---|\n| One song | $0.015 |\n| 100 songs | $1.50 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `mureka/song/describe`, `mureka/song/transcribe`.\n",
+  "page_url": "https://www.sandbase.ai/model/mureka/song/recognize",
+  "published_at": "2026-10-30T21:04:45.949Z",
+  "created_at": "2026-11-29T00:55:52.942Z"
+}

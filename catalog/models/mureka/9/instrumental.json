@@ -1,0 +1,121 @@
+{
+  "name": "mureka/9/instrumental",
+  "display_name": "Mureka 9 Instrumental",
+  "type": "audio",
+  "vendor": "Mureka",
+  "vendor_slug": "mureka",
+  "description": "Mureka 9 Instrumental generates instrumental music without vocals from a text description or from an uploaded instrumental reference.",
+  "tags": [
+    "text-to-music"
+  ],
+  "capabilities": [
+    "text-to-music"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "Calm lo-fi beat with warm piano and soft vinyl crackle"
+        ],
+        "maxLength": 1024,
+        "minLength": 1,
+        "description": "Description of the desired instrumental. Provide exactly one of `prompt` or `instrumental_id`."
+      },
+      "instrumental_id": {
+        "type": "string",
+        "title": "Instrumental ID",
+        "minLength": 1,
+        "description": "Instrumental reference ID returned by `mureka/files/upload` with purpose `instrumental`. Provide exactly one of `prompt` or `instrumental_id`."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated audio can be downloaded from."
+            },
+            "song_id": {
+              "type": "string",
+              "description": "Reusable Mureka song ID. Pass it to Mureka models that accept `song_id` (edit, remix, extend, track, transcribe, lyrics video)."
+            },
+            "lyrics_sections": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "description": "Timed lyric sections when available. Each section has `section_type`, `start` and `end` (milliseconds) and `lines` (each with `text`, `start`, `end` and word-level `words`)."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.07",
+    "formula_variables": [],
+    "reference_price": 0.07,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.07
+      }
+    ]
+  },
+  "readme": "# Mureka 9 Instrumental\n\nMureka 9 Instrumental composes a vocal-free track from a `prompt` or an uploaded instrumental reference (`instrumental_id`).\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, up to 1,024 chars | — | Describe the instrumental. One of `prompt` / `instrumental_id`. |\n| `instrumental_id` | string | — | From `mureka/files/upload` (purpose `instrumental`). One of `prompt` / `instrumental_id`. |\n\n## Output\n\n- `url`: generated audio file.\n- `song_id`: reusable ID for other Mureka models that accept `song_id`.\n- `lyrics_sections`: timed lyric sections (times in milliseconds), when available.\n\n## Billing\n\n$0.07 per track. Each request returns one result.\n\n| Request | Price |\n|---|---|\n| One track | $0.07 |\n| 10 tracks | $0.70 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name genre, instruments, tempo and mood in `prompt`.\n\n## Also on SandBase\n\nRelated: `mureka/9.5/instrumental`, `mureka/8/instrumental`.\n",
+  "page_url": "https://www.sandbase.ai/model/mureka/9/instrumental",
+  "published_at": "2026-10-30T21:15:41.842Z",
+  "created_at": "2026-11-29T00:47:42.859Z"
+}

@@ -1,0 +1,205 @@
+{
+  "name": "sandbase-ai/index-tts-2",
+  "display_name": "Index TTS 2.0",
+  "type": "audio",
+  "vendor": "sandbase-ai",
+  "vendor_slug": "sandbase-ai",
+  "description": "Index TTS 2.0 from bilibili's IndexTeam speaks text in the voice of a reference recording (zero-shot cloning) and controls emotion separately through a second reference clip, per-emotion strengths, or a text description.",
+  "tags": [
+    "text-to-speech"
+  ],
+  "capabilities": [
+    "text-to-speech"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "text",
+      "audio"
+    ],
+    "properties": {
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "examples": [
+          "Hide! He's coming! He's coming to get us!"
+        ],
+        "description": "The text to speak."
+      },
+      "audio": {
+        "type": "string",
+        "title": "Voice Reference Audio",
+        "examples": [
+          "https://storage.googleapis.com/falserverless/example_inputs/index-tts-2/tts_in.mp3"
+        ],
+        "description": "Reference speech audio file or URL; the output is spoken in this voice (zero-shot cloning)."
+      },
+      "strength": {
+        "step": 0.05,
+        "type": "number",
+        "title": "Strength",
+        "default": 1,
+        "maximum": 1,
+        "minimum": 0,
+        "description": "Strength of the emotional style transfer. Higher values give stronger emotional influence."
+      },
+      "emotion_prompt": {
+        "type": "string",
+        "title": "Emotion Prompt",
+        "examples": [
+          "You scared me to death! What are you, a ghost?"
+        ],
+        "description": "Text whose emotion is used instead of the spoken text. Requires should_use_prompt_for_emotion."
+      },
+      "emotional_audio": {
+        "type": "string",
+        "title": "Emotion Reference Audio",
+        "description": "Optional audio file or URL whose emotional style is transferred to the output."
+      },
+      "emotional_strengths": {
+        "type": "object",
+        "title": "Emotional Strengths",
+        "properties": {
+          "sad": {
+            "type": "number",
+            "default": 0,
+            "maximum": 1,
+            "minimum": 0,
+            "description": "Strength of sadness emotion (0-1)."
+          },
+          "calm": {
+            "type": "number",
+            "default": 0,
+            "maximum": 1,
+            "minimum": 0,
+            "description": "Strength of calm emotion (0-1)."
+          },
+          "angry": {
+            "type": "number",
+            "default": 0,
+            "maximum": 1,
+            "minimum": 0,
+            "description": "Strength of anger emotion (0-1)."
+          },
+          "happy": {
+            "type": "number",
+            "default": 0,
+            "maximum": 1,
+            "minimum": 0,
+            "description": "Strength of happiness emotion (0-1)."
+          },
+          "afraid": {
+            "type": "number",
+            "default": 0,
+            "maximum": 1,
+            "minimum": 0,
+            "description": "Strength of fear emotion (0-1)."
+          },
+          "disgusted": {
+            "type": "number",
+            "default": 0,
+            "maximum": 1,
+            "minimum": 0,
+            "description": "Strength of disgust emotion (0-1)."
+          },
+          "surprised": {
+            "type": "number",
+            "default": 0,
+            "maximum": 1,
+            "minimum": 0,
+            "description": "Strength of surprise emotion (0-1)."
+          },
+          "melancholic": {
+            "type": "number",
+            "default": 0,
+            "maximum": 1,
+            "minimum": 0,
+            "description": "Strength of melancholic emotion (0-1)."
+          }
+        },
+        "description": "Per-emotion strengths (0-1) for fine-grained control: happy, angry, sad, afraid, disgusted, melancholic, surprised, calm."
+      },
+      "should_use_prompt_for_emotion": {
+        "type": "boolean",
+        "title": "Infer Emotion From Text",
+        "default": false,
+        "description": "Derive emotional strengths from the text (or from emotion_prompt when set). Overrides emotional_strengths."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(usage.duration ?? 10.0) * 0.002",
+    "formula_variables": [
+      "usage.duration"
+    ],
+    "reference_price": 0.02
+  },
+  "readme": "# Index TTS 2.0\n\nIndex TTS 2.0 clones the voice in a reference clip and speaks new text with it. Emotion is controlled separately: from a second reference clip, eight per-emotion strengths, or the emotion inferred from text.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `audio` | audio file or URL, required | — | Voice to clone. |\n| `emotional_audio` | audio file or URL | — | Clip whose emotional style is transferred. |\n| `strength` | number 0–1 | 1 | Strength of the emotional style transfer. |\n| `emotional_strengths` | object of numbers 0–1 | — | `happy`, `angry`, `sad`, `afraid`, `disgusted`, `melancholic`, `surprised`, `calm`. |\n| `should_use_prompt_for_emotion` | boolean | false | Infer emotion from the text or `emotion_prompt`; overrides `emotional_strengths`. |\n| `emotion_prompt` | string | — | Text describing the emotion; used when `should_use_prompt_for_emotion` is true. |\n\n## Billing\n\n$0.002 per second of generated audio. The quote before submission assumes 10 seconds; the final charge uses the measured output length.\n\n| Output | Price |\n|---|---|\n| 10 seconds | $0.02 |\n| 30 seconds | $0.06 |\n| 1 minute | $0.12 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use a clean 5–15 second reference clip of a single speaker.\n- Pick one emotion control: a reference clip, `emotional_strengths`, or `should_use_prompt_for_emotion`.\n",
+  "page_url": "https://www.sandbase.ai/model/sandbase-ai/index-tts-2",
+  "published_at": "2025-10-07T17:21:56.69Z",
+  "created_at": "2026-06-01T14:27:56.008Z"
+}

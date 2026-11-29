@@ -1,0 +1,117 @@
+{
+  "name": "stability-ai/stable-audio/2.5/text-to-audio",
+  "display_name": "Stable Audio 2.5 Text to Audio",
+  "type": "audio",
+  "vendor": "Stability AI",
+  "vendor_slug": "stability-ai",
+  "description": "Stable Audio 2.5 by Stability AI generates music, ambience and sound effects up to 190 seconds from a text prompt.",
+  "tags": [
+    "text-to-audio"
+  ],
+  "capabilities": [
+    "text-to-audio"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "seed": {
+        "type": "integer",
+        "title": "Seed",
+        "description": "Random seed for reproducible outputs."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "A beautiful piano arpeggio grows into a grand orchestral climax"
+        ],
+        "description": "Text description of the audio to generate."
+      },
+      "duration": {
+        "type": "integer",
+        "title": "Duration",
+        "default": 190,
+        "maximum": 190,
+        "minimum": 1,
+        "description": "Length of the generated audio in seconds (1–190)."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://static.sandbase.ai/examples/stability-ai/stable-audio/2.5/text-to-audio/output_url_0.wav"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.2
+  },
+  "readme": "# Stable Audio 2.5 Text to Audio\n\nGenerates music, ambience, and sound effects up to 190 seconds from a text prompt.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text description of the audio to generate. |\n| `duration` | integer 1–190 | 190 | Length of the generated audio in seconds (1–190). |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.20 per generation, regardless of duration or settings.\n\n| Request | Price |\n|---|---|\n| One track | $0.20 |\n| 10 tracks | $2.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name genre, instruments, tempo, and mood.\n\n## Also on SandBase\n\nRelated: `stability-ai/stable-audio/2.5/audio-to-audio`, `stability-ai/stable-audio/2.5/inpaint`, `stability-ai/stable-audio/3/medium/text-to-audio`.\n",
+  "page_url": "https://www.sandbase.ai/model/stability-ai/stable-audio/2.5/text-to-audio",
+  "published_at": "2025-09-10T11:50:27.666Z",
+  "created_at": "2026-05-15T14:05:05.985Z"
+}

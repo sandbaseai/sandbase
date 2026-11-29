@@ -1,0 +1,137 @@
+{
+  "name": "sandbase-ai/kokoro-tts/japanese",
+  "display_name": "Kokoro TTS Japanese",
+  "type": "audio",
+  "vendor": "SandBase AI",
+  "vendor_slug": "sandbase-ai",
+  "description": "Kokoro TTS Japanese is a lightweight, fast text-to-speech model that reads Japanese text with natural intonation using 5 preset voices and adjustable speed.",
+  "tags": [
+    "text-to-speech"
+  ],
+  "capabilities": [
+    "text-to-speech"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "text"
+    ],
+    "properties": {
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "examples": [
+          "夢を追いかけることを恐れないでください。努力すれば、必ず道は開けます！"
+        ],
+        "minLength": 1,
+        "description": "The text to convert to speech."
+      },
+      "speed": {
+        "step": 0.1,
+        "type": "number",
+        "title": "Speed",
+        "default": 1,
+        "maximum": 5,
+        "minimum": 0.1,
+        "description": "Speed of the generated audio. 1.0 is normal speed."
+      },
+      "voice": {
+        "enum": [
+          "jf_alpha",
+          "jf_gongitsune",
+          "jf_nezumi",
+          "jf_tebukuro",
+          "jm_kumo"
+        ],
+        "type": "string",
+        "title": "Voice",
+        "default": "jf_alpha",
+        "examples": [
+          "jf_alpha"
+        ],
+        "description": "Voice ID for the desired voice."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated audio can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "len(params.text ?? \"\") / 1000 * 0.02",
+    "formula_variables": [
+      "params.text"
+    ],
+    "reference_price": 0.02,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0
+      }
+    ]
+  },
+  "readme": "# Kokoro TTS Japanese\n\nKokoro TTS Japanese is a lightweight 82M-parameter model that reads Japanese text quickly with 5 preset voices and adjustable speed.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | `jf_alpha` / `jf_gongitsune` / `jf_nezumi` / `jf_tebukuro` / `jm_kumo` | `jf_alpha` | Preset voice (f = female, m = male). |\n| `speed` | number 0.1–5 | 1 | 0.1–5× speaking rate. |\n\n## Billing\n\n$0.02 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.004 |\n| 1,000 characters | $0.02 |\n| 5,000 characters | $0.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation to control pauses; spell out numbers for exact pronunciation.\n\n## Also on SandBase\n\nRelated: `sandbase-ai/kokoro-tts`, `sandbase-ai/kokoro-tts/british-english`, `sandbase-ai/kokoro-tts/brazilian-portuguese`, `sandbase-ai/kokoro-tts/french`.\n",
+  "page_url": "https://www.sandbase.ai/model/sandbase-ai/kokoro-tts/japanese",
+  "published_at": "2025-02-14T00:00:00Z",
+  "created_at": "2026-11-29T01:11:10.97Z"
+}

@@ -1,0 +1,118 @@
+{
+  "name": "sandbase-ai/audio-understanding",
+  "display_name": "Audio Understanding",
+  "type": "audio",
+  "vendor": "SandBase AI",
+  "vendor_slug": "sandbase-ai",
+  "description": "Analyzes an audio recording and answers a question about it in text, such as what is being discussed, who is speaking or what emotions are expressed. An optional detailed mode returns a longer analysis.",
+  "tags": [
+    "audio-to-text"
+  ],
+  "capabilities": [
+    "audio-to-text"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "audio",
+      "prompt"
+    ],
+    "properties": {
+      "audio": {
+        "type": "string",
+        "title": "Audio",
+        "examples": [
+          "https://storage.googleapis.com/falserverless/model_tests/audio-understanding/Title_%20Running%20on%20Fal.mp3"
+        ],
+        "description": "Audio file or URL to analyze."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "What is being discussed in this audio?"
+        ],
+        "maxLength": 10000,
+        "minLength": 1,
+        "description": "The question or prompt about the audio content (1–10,000 characters)."
+      },
+      "detailed_analysis": {
+        "type": "boolean",
+        "title": "Detailed Analysis",
+        "default": false,
+        "description": "Whether to request a more detailed analysis of the audio."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "The analysis of the audio content based on the prompt."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.ceil((media_duration(params.audio) ?? 600.0) / 5.0) * 0.01",
+    "formula_variables": [
+      "params.audio"
+    ],
+    "reference_price": 0.01
+  },
+  "readme": "# Audio Understanding\n\nAsk a question about an audio recording and get a text answer: topics, speakers, emotions, sounds and more.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Recording to analyze. |\n| `prompt` | string, required | — | Question about the audio, up to 10,000 characters. |\n| `detailed_analysis` | boolean | false | Ask for a longer, more detailed answer. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `text` | Answer to the prompt. |\n\n## Billing\n\n$0.01 per started 5 seconds of input audio ($0.12 per minute), using the measured audio length. If the length cannot be read, the quote assumes 10 minutes.\n\n| Audio | Price |\n|---|---|\n| 5 s | $0.01 |\n| 1 min | $0.12 |\n| 5 min | $0.60 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Ask one specific question per request, such as the main topic, the number of speakers or the mood.\n",
+  "page_url": "https://www.sandbase.ai/model/sandbase-ai/audio-understanding",
+  "published_at": "2025-10-24T16:53:57.084Z",
+  "created_at": "2026-11-29T01:04:50.455Z"
+}

@@ -1,0 +1,125 @@
+{
+  "name": "nvidia/nemotron-3-nano-omni/audio",
+  "display_name": "Nemotron 3 Nano Omni Audio",
+  "type": "audio",
+  "vendor": "NVIDIA",
+  "vendor_slug": "nvidia",
+  "description": "Nemotron 3 Nano Omni Audio by NVIDIA listens to up to 50 minutes of audio and answers an English prompt about it in text, for transcription, summarization, and question answering, with an optional reasoning mode.",
+  "tags": [
+    "audio-to-text"
+  ],
+  "capabilities": [
+    "audio-to-text"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "audio",
+      "prompt"
+    ],
+    "properties": {
+      "audio": {
+        "type": "string",
+        "title": "Audio",
+        "examples": [
+          "https://storage.googleapis.com/falserverless/example_inputs/nemotron-3-nano-omni/audio_in.mp3"
+        ],
+        "description": "Audio file or URL to analyze. wav or mp3, up to 50 minutes."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "Transcribe this audio, then summarize it in three bullet points."
+        ],
+        "minLength": 1,
+        "description": "Instruction or question about the audio (English only), e.g. transcribe, summarize, or answer a question."
+      },
+      "reasoning_mode": {
+        "enum": [
+          "think",
+          "no_think"
+        ],
+        "type": "string",
+        "title": "Reasoning Mode",
+        "default": "no_think",
+        "description": "no_think returns a direct answer; think returns a reasoning trace followed by the answer."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "The model's text answer about the audio."
+            },
+            "finish_reason": {
+              "type": "string",
+              "description": "Why generation stopped: stop or length."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.max(1.0, Math.ceil((media_duration(params.audio) ?? 3000.0) / 60.0)) * 0.02",
+    "formula_variables": [
+      "params.audio"
+    ],
+    "reference_price": 0.02
+  },
+  "readme": "# Nemotron 3 Nano Omni Audio\n\nNemotron 3 Nano Omni Audio is NVIDIA's 30B-A3B open multimodal model applied to audio: it takes a wav or mp3 clip up to 50 minutes plus an English prompt and returns text, for transcription, summaries, and questions about the recording.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | wav or mp3, up to 50 minutes. |\n| `prompt` | string, required | — | Instruction or question about the audio, in English. |\n| `reasoning_mode` | `think` / `no_think` | `no_think` | `think` adds a reasoning trace before the answer. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `text` | The answer. |\n| `finish_reason` | `stop`, or `length` if the answer hit the output limit. |\n\n## Billing\n\n$0.02 per started minute of input audio. The charge uses the measured audio length.\n\n| Audio | Price |\n|---|---|\n| 1 minute | $0.02 |\n| 10 minutes | $0.20 |\n| 50 minutes | $1.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Ask for one task per request, e.g. \"Transcribe verbatim\" or \"List the action items\".\n",
+  "page_url": "https://www.sandbase.ai/model/nvidia/nemotron-3-nano-omni/audio",
+  "published_at": "2026-04-28T15:51:13.512Z",
+  "created_at": "2026-06-01T11:49:35.544Z"
+}

@@ -1,0 +1,146 @@
+{
+  "name": "sandbase-ai/mmaudio-v2/text-to-audio",
+  "display_name": "MMAudio V2 Text to Audio",
+  "type": "audio",
+  "vendor": "SandBase AI",
+  "vendor_slug": "sandbase-ai",
+  "description": "MMAudio V2 generates sound effects and ambient audio from a text prompt, up to 30 seconds long. A negative prompt steers the result away from unwanted sounds.",
+  "tags": [
+    "text-to-audio"
+  ],
+  "capabilities": [
+    "text-to-audio"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "seed": {
+        "type": "integer",
+        "title": "Seed",
+        "maximum": 65535,
+        "minimum": 0,
+        "description": "Random seed for reproducible outputs (0–65535). Omit for a random seed."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "Indian holy music"
+        ],
+        "description": "The prompt to generate the audio for."
+      },
+      "duration": {
+        "type": "number",
+        "title": "Duration",
+        "default": 8,
+        "maximum": 30,
+        "minimum": 1,
+        "description": "Length of the generated audio in seconds (1–30)."
+      },
+      "negative_prompt": {
+        "type": "string",
+        "title": "Negative Prompt",
+        "default": "",
+        "description": "Sounds to avoid in the generated audio."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(params.duration ?? 8.0) * 0.001",
+    "formula_variables": [
+      "params.duration"
+    ],
+    "reference_price": 0.008,
+    "price_examples": [
+      {
+        "params": {
+          "duration": 1
+        },
+        "usd": 0.001
+      },
+      {
+        "params": {
+          "duration": 8
+        },
+        "usd": 0.008
+      },
+      {
+        "params": {
+          "duration": 30
+        },
+        "usd": 0.03
+      }
+    ]
+  },
+  "readme": "# MMAudio V2 Text to Audio\n\nMMAudio V2 generates sound effects and ambience from a text prompt, 1 to 30 seconds long.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Sound to generate. |\n| `duration` | number 1–30 | 8 | Length in seconds; sets the price. |\n| `negative_prompt` | string | empty | What to avoid. |\n| `seed` | integer 0–65535 | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.001 per second of generated audio.\n\n| Length | Price |\n|---|---|\n| 8 s (default) | $0.008 |\n| 30 s | $0.03 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the sound source and setting in a short phrase.\n",
+  "page_url": "https://www.sandbase.ai/model/sandbase-ai/mmaudio-v2/text-to-audio",
+  "published_at": "2024-12-20T00:00:00Z",
+  "created_at": "2026-11-29T01:14:40.856Z"
+}

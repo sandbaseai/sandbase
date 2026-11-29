@@ -1,0 +1,110 @@
+{
+  "name": "mureka/lyrics",
+  "display_name": "Mureka Lyrics Generation",
+  "type": "audio",
+  "vendor": "Mureka",
+  "vendor_slug": "mureka",
+  "description": "Mureka Lyrics Generation writes a song title and complete structured lyrics from a topic, theme or title.",
+  "tags": [
+    "text-to-music"
+  ],
+  "capabilities": [
+    "text-to-music"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "Embrace of Night"
+        ],
+        "minLength": 1,
+        "description": "Topic, theme or title to write the lyrics about."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "lyrics"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "description": "The generated song title."
+            },
+            "lyrics": {
+              "type": "string",
+              "description": "The generated lyrics, with section labels."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.015",
+    "formula_variables": [],
+    "reference_price": 0.015,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.015
+      }
+    ]
+  },
+  "readme": "# Mureka Lyrics Generation\n\nMureka Lyrics Generation writes a title and full song lyrics with section labels from a short prompt; the output can go straight into the `lyrics` field of Mureka song models.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Topic, theme or title. |\n\n## Output\n\n- `lyrics`: generated lyrics with section labels.\n- `title`: generated song title.\n\n## Billing\n\n$0.015 per set of lyrics.\n\n| Request | Price |\n|---|---|\n| One request | $0.015 |\n| 100 requests | $1.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- A short theme or title works; add mood or story details to steer the words.\n\n## Also on SandBase\n\nRelated: `mureka/lyrics/extend`, `mureka/9.5/song`.\n",
+  "page_url": "https://www.sandbase.ai/model/mureka/lyrics",
+  "published_at": "2026-10-07T09:39:48.513Z",
+  "created_at": "2026-11-29T00:50:38.95Z"
+}

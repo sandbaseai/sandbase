@@ -1,0 +1,111 @@
+{
+  "name": "resemble-ai/chatterbox/speech-to-speech",
+  "display_name": "Chatterbox Speech to Speech",
+  "type": "audio",
+  "vendor": "Resemble AI",
+  "vendor_slug": "resemble-ai",
+  "description": "Chatterbox Speech to Speech by Resemble AI converts a speech recording into another voice while keeping the words and timing, using a target voice sample.",
+  "tags": [
+    "audio-to-audio"
+  ],
+  "capabilities": [
+    "audio-to-audio"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "audio",
+      "reference_audio"
+    ],
+    "properties": {
+      "audio": {
+        "type": "string",
+        "title": "Audio",
+        "examples": [
+          "https://storage.googleapis.com/chatterbox-demo-samples/samples/duff_stewie.wav"
+        ],
+        "description": "Source speech to convert, as an audio file or URL."
+      },
+      "reference_audio": {
+        "type": "string",
+        "title": "Reference Audio",
+        "description": "Target voice sample as an audio file or URL (required). The output takes this voice."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated audio can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.max(1.0, Math.ceil((media_duration(params.audio) ?? 600.0) / 60.0)) * 0.02",
+    "formula_variables": [
+      "params.audio"
+    ],
+    "reference_price": 0.02
+  },
+  "readme": "# Chatterbox Speech to Speech\n\nResemble AI Chatterbox Speech to Speech re-voices a speech recording with the voice of a target sample, keeping the words and timing.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Speech to re-voice. |\n| `reference_audio` | audio file or URL, required | — | Target voice sample; the output takes this voice. |\n\n## Billing\n\n$0.02 per started minute of source audio, with a one-minute minimum. The charge uses the measured length of `audio`.\n\n| Source audio | Price |\n|---|---|\n| 30 s | $0.02 |\n| 1 min | $0.02 |\n| 2 min 10 s | $0.06 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `resemble-ai/chatterbox-hd/speech-to-speech`, `resemble-ai/chatterbox/text-to-speech`.\n",
+  "page_url": "https://www.sandbase.ai/model/resemble-ai/chatterbox/speech-to-speech",
+  "published_at": "2025-06-01T19:56:11.76Z",
+  "created_at": "2026-11-29T01:01:40.733Z"
+}

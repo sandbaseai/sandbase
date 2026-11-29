@@ -1,6 +1,6 @@
 # Platforms
 
-238 platforms and model makers, each reachable with one SandBase API key.
+241 platforms and model makers, each reachable with one SandBase API key.
 
 | Platform | Capabilities | Types |
 |---|---|---|
@@ -30,12 +30,14 @@
 | [X (Twitter)](x-twitter.md) | 29 | data API |
 | [Facebook](facebook.md) | 28 | data API |
 | [Tencent](tencent.md) | 28 | LLM, image generation model, video generation model |
+| [Stability AI](stability-ai.md) | 26 | audio model |
+| [Mureka](mureka.md) | 25 | audio model, video generation model |
 | [Similarweb](similarweb.md) | 25 | data API |
 | [Financial Datasets](financial-datasets.md) | 24 | data API |
 | [BFL](bfl.md) | 22 | image generation model, video generation model |
 | [CoinGecko](coingecko.md) | 22 | data API |
 | [WeChat Channels](wechat-channels.md) | 22 | data API |
-| [xAI](xai.md) | 20 | LLM, audio model, image generation model, video generation model |
+| [xAI](xai.md) | 21 | LLM, audio model, image generation model, video generation model |
 | [Semrush](semrush.md) | 19 | data API |
 | [HeyGen](heygen.md) | 18 | audio model, video generation model |
 | [Twitter](twitter.md) | 18 | data API |
@@ -44,6 +46,7 @@
 | [IMDb](imdb.md) | 17 | data API |
 | [Nasdaq](nasdaq.md) | 17 | data API |
 | [Pipixia](pipixia.md) | 17 | data API |
+| [SandBase AI](sandbase-ai.md) | 17 | audio model, video generation model |
 | [Anthropic](anthropic.md) | 16 | LLM |
 | [GitHub](github.md) | 16 | data API |
 | [Lemon8](lemon8.md) | 16 | data API |
@@ -107,6 +110,7 @@
 | [hyper3d](hyper3d.md) | 5 | image generation model |
 | [Naver](naver.md) | 5 | data API |
 | [Opoint](opoint.md) | 5 | data API |
+| [Resemble AI](resemble-ai.md) | 5 | audio model |
 | [Vela Breakout](vela-breakout.md) | 5 | data API |
 | [Walmart](walmart.md) | 5 | data API |
 | [WeChat Search](wechat-search.md) | 5 | data API |
@@ -124,10 +128,10 @@
 | [Kalshi](kalshi.md) | 4 | data API |
 | [Minimax](minimax.md) | 4 | LLM |
 | [Moonshotai](moonshotai.md) | 4 | LLM |
-| [Mureka](mureka.md) | 4 | audio model |
 | [Pinterest](pinterest.md) | 4 | data API |
 | [Sand AI](sand-ai.md) | 4 | video generation model |
 | [Shopify](shopify.md) | 4 | data API |
+| [Sonilo](sonilo.md) | 4 | audio model |
 | [Steam](steam.md) | 4 | data API |
 | [TradingView](tradingview.md) | 4 | data API |
 | [trellis](trellis.md) | 4 | image generation model |
@@ -148,6 +152,7 @@
 | [Kelley Blue Book](kelley-blue-book.md) | 3 | data API |
 | [MeiGen-AI](meigen-ai.md) | 3 | video generation model |
 | [Mercari](mercari.md) | 3 | data API |
+| [sandbase-ai](sandbase-ai.md) | 3 | audio model, image generation model |
 | [Scholar](scholar.md) | 3 | data API |
 | [Target](target.md) | 3 | data API |
 | [Tavily](tavily.md) | 3 | data API |
@@ -186,6 +191,7 @@
 | [Trader Joe's](trader-joe-s.md) | 2 | data API |
 | [TypeSafe](typesafe.md) | 2 | LLM |
 | [US Census](us-census.md) | 2 | data API |
+| [VEED](veed.md) | 2 | audio model, video generation model |
 | [Vrbo](vrbo.md) | 2 | data API |
 | [Whole Foods Market](whole-foods-market.md) | 2 | data API |
 | [Xianyu](xianyu.md) | 2 | data API |
@@ -209,7 +215,6 @@
 | [Homes.com](homes-com.md) | 1 | data API |
 | [Hybrid](hybrid.md) | 1 | data API |
 | [Inworld](inworld.md) | 1 | audio model |
-| [Kotoba Technologies](kotoba-technologies.md) | 1 | audio model |
 | [Linktree](linktree.md) | 1 | data API |
 | [LMArena](lmarena.md) | 1 | data API |
 | [LoopNet](loopnet.md) | 1 | data API |
@@ -217,6 +222,7 @@
 | [Midjourney](midjourney.md) | 1 | image generation model |
 | [NAPA](napa.md) | 1 | data API |
 | [Nextdoor](nextdoor.md) | 1 | data API |
+| [NVIDIA](nvidia.md) | 1 | audio model |
 | [openimaginglab](openimaginglab.md) | 1 | video generation model |
 | [OpenTable](opentable.md) | 1 | data API |
 | [Perplexity](perplexity.md) | 1 | data API |
@@ -224,8 +230,6 @@
 | [pixal3d](pixal3d.md) | 1 | image generation model |
 | [Querit](querit.md) | 1 | data API |
 | [reconviagen](reconviagen.md) | 1 | image generation model |
-| [SandBase AI](sandbase-ai.md) | 1 | video generation model |
-| [sandbase-ai](sandbase-ai.md) | 1 | image generation model |
 | [SEC EDGAR](sec-edgar.md) | 1 | data API |
 | [Segari](segari.md) | 1 | data API |
 | [Shopee](shopee.md) | 1 | data API |
@@ -237,7 +241,6 @@
 | [Unsplash](unsplash.md) | 1 | data API |
 | [Upwork](upwork.md) | 1 | data API |
 | [US Congress](us-congress.md) | 1 | data API |
-| [VEED](veed.md) | 1 | video generation model |
 | [Watsons](watsons.md) | 1 | data API |
 | [Wayfair](wayfair.md) | 1 | data API |
 | [Weather Underground](weather-underground.md) | 1 | data API |

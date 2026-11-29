@@ -1444,7 +1444,6 @@ kalshi/trades,api,Kalshi,per_call,0.02,,,,,,sync,POST /v1/run
 kbb/lease-deals,api,Kelley Blue Book,per_call,0.01,,,,,,async,POST /v1/run
 kbb/obd-codes,api,Kelley Blue Book,per_call,0.01,,,,,,async,POST /v1/run
 kbb/years,api,Kelley Blue Book,per_call,0.01,,,,,,async,POST /v1/run
-kotoba/stt/1.0,audio,Kotoba Technologies,formula,,,,0.004167,0.004167,,async,POST /v1/run
 kroger/product,api,Kroger,per_call,0.00015,,,,,,async,POST /v1/run
 kroger/search,api,Kroger,per_call,0.00015,,,,,,async,POST /v1/run
 kuaishou/app/brand-top-list,api,Kuaishou,per_call,0.001,,,,,,sync,POST /v1/run
@@ -1745,6 +1744,27 @@ mureka/8/instrumental,audio,Mureka,formula,,,,0.07,0.07,,async,POST /v1/run
 mureka/8/song,audio,Mureka,formula,,,,0.3,0.3,,async,POST /v1/run
 mureka/8/song/extend,audio,Mureka,formula,,,,0.15,0.15,,async,POST /v1/run
 mureka/8/song/remix,audio,Mureka,formula,,,,0.2,0.2,,async,POST /v1/run
+mureka/8/soundtrack,audio,Mureka,formula,,,,0.1,0.1,,async,POST /v1/run
+mureka/8/track,audio,Mureka,formula,,,,0.09,0.09,,async,POST /v1/run
+mureka/9.5/instrumental,audio,Mureka,formula,,,,0.225,0.225,,async,POST /v1/run
+mureka/9.5/song,audio,Mureka,formula,,,,0.75,0.75,,async,POST /v1/run
+mureka/9.5/song/remix,audio,Mureka,formula,,,,0.5,0.5,,async,POST /v1/run
+mureka/9.5/soundtrack,audio,Mureka,formula,,,,0.1,0.1,,async,POST /v1/run
+mureka/9/instrumental,audio,Mureka,formula,,,,0.07,0.07,,async,POST /v1/run
+mureka/9/song,audio,Mureka,formula,,,,0.3,0.3,,async,POST /v1/run
+mureka/9/soundtrack,audio,Mureka,formula,,,,0.1,0.1,,async,POST /v1/run
+mureka/files/upload,audio,Mureka,formula,,,,0.01,0.01,,async,POST /v1/run
+mureka/lyrics,audio,Mureka,formula,,,,0.015,0.015,,async,POST /v1/run
+mureka/lyrics-video,video,Mureka,formula,,,,0.1,0.1,,async,POST /v1/run
+mureka/lyrics/extend,audio,Mureka,formula,,,,0.003,0.003,,async,POST /v1/run
+mureka/podcast,audio,Mureka,formula,,,,0.115,0.115,,async,POST /v1/run
+mureka/song/describe,audio,Mureka,formula,,,,0.15,0.15,,async,POST /v1/run
+mureka/song/edit,audio,Mureka,formula,,,,0.1,0.1,,async,POST /v1/run
+mureka/song/recognize,audio,Mureka,formula,,,,0.015,0.015,,async,POST /v1/run
+mureka/song/stem,audio,Mureka,formula,,,,0.09,1.05,,async,POST /v1/run
+mureka/song/transcribe,audio,Mureka,formula,,,,0.2,0.2,,async,POST /v1/run
+mureka/speech,audio,Mureka,formula,,,,0.04085,0.04085,,async,POST /v1/run
+mureka/voice/clone,audio,Mureka,formula,,,,7.5,7.5,,async,POST /v1/run
 napa/search,api,NAPA,per_call,0.01,,,,,,sync,POST /v1/run
 nasdaq/cryptocurrency-quote,api,Nasdaq,per_call,0.01,,,,,,async,POST /v1/run
 nasdaq/earnings-calendar,api,Nasdaq,per_call,0.01,,,,,,async,POST /v1/run
@@ -1769,6 +1789,7 @@ naver/blog-search,api,Naver,usage_based,,,,0.032,0.032,,sync,POST /v1/run
 naver/maps,api,Naver,per_call,0.01,,,,,,sync,POST /v1/run
 naver/search,api,Naver,per_call,0.01,,,,,,sync,POST /v1/run
 nextdoor/business,api,Nextdoor,usage_based,,,,0.00242,0.00242,,sync,POST /v1/run
+nvidia/nemotron-3-nano-omni/audio,audio,NVIDIA,formula,,,,0.02,0.02,,async,POST /v1/run
 open-meteo/air-quality,api,Open-Meteo,per_call,0.0001,,,,,,sync,POST /v1/run
 open-meteo/archive,api,Open-Meteo,per_call,0.0001,,,,,,sync,POST /v1/run
 open-meteo/climate,api,Open-Meteo,per_call,0.0001,,,,,,sync,POST /v1/run
@@ -1971,14 +1992,37 @@ reddit/user-comments,api,Reddit,usage_based,,,,0.0006,0.0006,,sync,POST /v1/run
 reddit/user-posts,api,Reddit,usage_based,,,,0.00038,0.00038,,sync,POST /v1/run
 redfin/property,api,Redfin,usage_based,,,,0.0008,0.0008,,sync,POST /v1/run
 redfin/search,api,Redfin,per_call,0.00015,,,,,,async,POST /v1/run
+resemble-ai/chatterbox-hd/speech-to-speech,audio,Resemble AI,formula,,,,0.02,0.02,,async,POST /v1/run
+resemble-ai/chatterbox-hd/text-to-speech,audio,Resemble AI,formula,,,,0,0,,async,POST /v1/run
+resemble-ai/chatterbox/speech-to-speech,audio,Resemble AI,formula,,,,0.02,0.02,,async,POST /v1/run
+resemble-ai/chatterbox/text-to-speech,audio,Resemble AI,formula,,,,0,0,,async,POST /v1/run
+resemble-ai/chatterbox/text-to-speech/multilingual,audio,Resemble AI,formula,,,,0,0,,async,POST /v1/run
 sams-club/product,api,Sam's Club,usage_based,,,,0.00319,0.00319,,sync,POST /v1/run
 sams-club/search,api,Sam's Club,usage_based,,,,0.00319,0.00319,,sync,POST /v1/run
 sandai/magi-2,video,Sand AI,formula,,,,0.32,2.4,,async,POST /v1/run
 sandai/magi-2/image-to-video,video,Sand AI,formula,,,,0.32,2.4,,async,POST /v1/run
 sandai/magi-2/reference-to-video,video,Sand AI,formula,,,,0.32,2.4,,async,POST /v1/run
 sandai/magi-2/text-to-video,video,Sand AI,formula,,,,0.32,2.4,,async,POST /v1/run
+sandbase-ai/audio-understanding,audio,SandBase AI,formula,,,,0.01,0.01,,async,POST /v1/run
 sandbase-ai/cat-vton,image,sandbase-ai,per_call,0.00125,,,,,,async,POST /v1/run
+sandbase-ai/deepfilternet-3,audio,SandBase AI,formula,,,,0.06,0.06,,async,POST /v1/run
+sandbase-ai/f5-tts,audio,SandBase AI,formula,,,,0,0,,async,POST /v1/run
+sandbase-ai/index-tts-2,audio,sandbase-ai,formula,,,,0.02,0.02,,async,POST /v1/run
+sandbase-ai/kokoro-tts,audio,SandBase AI,formula,,,,0,0,,async,POST /v1/run
+sandbase-ai/kokoro-tts/brazilian-portuguese,audio,SandBase AI,formula,,,,0,0,,async,POST /v1/run
+sandbase-ai/kokoro-tts/british-english,audio,SandBase AI,formula,,,,0,0,,async,POST /v1/run
+sandbase-ai/kokoro-tts/french,audio,SandBase AI,formula,,,,0,0,,async,POST /v1/run
+sandbase-ai/kokoro-tts/hindi,audio,SandBase AI,formula,,,,0,0,,async,POST /v1/run
+sandbase-ai/kokoro-tts/italian,audio,SandBase AI,formula,,,,0,0,,async,POST /v1/run
+sandbase-ai/kokoro-tts/japanese,audio,SandBase AI,formula,,,,0,0,,async,POST /v1/run
+sandbase-ai/kokoro-tts/mandarin-chinese,audio,SandBase AI,formula,,,,0,0,,async,POST /v1/run
+sandbase-ai/kokoro-tts/spanish,audio,SandBase AI,formula,,,,0,0,,async,POST /v1/run
+sandbase-ai/mmaudio-v2/text-to-audio,audio,SandBase AI,formula,,,,0.001,0.03,,async,POST /v1/run
+sandbase-ai/orpheus-tts,audio,sandbase-ai,formula,,,,0,0,,async,POST /v1/run
+sandbase-ai/speech-to-text,audio,SandBase AI,formula,,,,0.048,0.048,,async,POST /v1/run
+sandbase-ai/speech-to-text/turbo,audio,SandBase AI,formula,,,,0.048,0.048,,async,POST /v1/run
 sandbase-ai/video-upscaler,video,SandBase AI,formula,,,,0.249,0.249,,async,POST /v1/run
+sandbase-ai/zonos-2,audio,SandBase AI,formula,,,,0.01,0.01,,async,POST /v1/run
 scholar/search-mixed,api,Scholar,per_call,0.0036,,,,,,sync,POST /v1/run
 scholar/search-scholar,api,Scholar,per_call,0.0036,,,,,,sync,POST /v1/run
 scholar/search-web,api,Scholar,per_call,0.0036,,,,,,sync,POST /v1/run
@@ -2053,6 +2097,10 @@ similarweb/website-traffic-trend,api,Similarweb,per_call,0.45,,,,,,sync,POST /v1
 slickdeals/deal,api,Slickdeals,usage_based,,,,0.00213,0.00213,,sync,POST /v1/run
 slickdeals/search,api,Slickdeals,usage_based,,,,0.00213,0.00213,,sync,POST /v1/run
 snapchat/profile,api,Snapchat,usage_based,,,,0.0011,0.0011,,sync,POST /v1/run
+sonilo/1.1/text-to-music,audio,Sonilo,formula,,,,0.025,1.5,,async,POST /v1/run
+sonilo/1.1/text-to-sound-effects,audio,Sonilo,formula,,,,0.0018,0.324,,async,POST /v1/run
+sonilo/1.1/video-to-music,audio,Sonilo,formula,,,,0.27,0.27,,async,POST /v1/run
+sonilo/1.1/video-to-sound-effects,audio,Sonilo,formula,,,,0.27,0.27,,async,POST /v1/run
 soundcloud/track,api,SoundCloud,per_call,0.00015,,,,,,async,POST /v1/run
 speridlabs/idol,image,speridlabs,per_call,0.1,,,,,,async,POST /v1/run
 spotify/album,api,Spotify,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
@@ -2064,8 +2112,34 @@ spotify/search,api,Spotify,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 spotify/track,api,Spotify,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 sprouts/product,api,Sprouts Farmers Market,per_call,0.00015,,,,,,async,POST /v1/run
 sprouts/search,api,Sprouts Farmers Market,per_call,0.00015,,,,,,async,POST /v1/run
+stability-ai/stable-audio/2.5/audio-to-audio,audio,Stability AI,per_call,0.2,,,,,,async,POST /v1/run
+stability-ai/stable-audio/2.5/inpaint,audio,Stability AI,per_call,0.2,,,,,,async,POST /v1/run
+stability-ai/stable-audio/2.5/text-to-audio,audio,Stability AI,per_call,0.2,,,,,,async,POST /v1/run
+stability-ai/stable-audio/3/medium/audio-inpainting,audio,Stability AI,per_call,0.0442,,,,,,async,POST /v1/run
+stability-ai/stable-audio/3/medium/audio-outpainting,audio,Stability AI,per_call,0.0446,,,,,,async,POST /v1/run
+stability-ai/stable-audio/3/medium/audio-to-audio,audio,Stability AI,per_call,0.0417,,,,,,async,POST /v1/run
+stability-ai/stable-audio/3/medium/base/audio-inpainting,audio,Stability AI,per_call,0.0537,,,,,,async,POST /v1/run
+stability-ai/stable-audio/3/medium/base/audio-outpainting,audio,Stability AI,per_call,0.0554,,,,,,async,POST /v1/run
+stability-ai/stable-audio/3/medium/base/audio-to-audio,audio,Stability AI,per_call,0.0523,,,,,,async,POST /v1/run
+stability-ai/stable-audio/3/medium/base/text-to-audio,audio,Stability AI,per_call,0.0479,,,,,,async,POST /v1/run
 stability-ai/stable-audio/3/medium/text-to-audio,audio,stability-ai,per_call,0.0376,,,,,,async,POST /v1/run
+stability-ai/stable-audio/3/small/music/audio-inpainting,audio,Stability AI,per_call,0.026,,,,,,async,POST /v1/run
+stability-ai/stable-audio/3/small/music/audio-outpainting,audio,Stability AI,per_call,0.0265,,,,,,async,POST /v1/run
+stability-ai/stable-audio/3/small/music/audio-to-audio,audio,Stability AI,per_call,0.0248,,,,,,async,POST /v1/run
+stability-ai/stable-audio/3/small/music/base/audio-inpainting,audio,Stability AI,per_call,0.0333,,,,,,async,POST /v1/run
+stability-ai/stable-audio/3/small/music/base/audio-outpainting,audio,Stability AI,per_call,0.0339,,,,,,async,POST /v1/run
+stability-ai/stable-audio/3/small/music/base/audio-to-audio,audio,Stability AI,per_call,0.032,,,,,,async,POST /v1/run
+stability-ai/stable-audio/3/small/music/base/text-to-audio,audio,Stability AI,per_call,0.0281,,,,,,async,POST /v1/run
 stability-ai/stable-audio/3/small/music/text-to-audio,audio,stability-ai,per_call,0.0217,,,,,,async,POST /v1/run
+stability-ai/stable-audio/3/small/sfx/audio-inpainting,audio,Stability AI,per_call,0.0259,,,,,,async,POST /v1/run
+stability-ai/stable-audio/3/small/sfx/audio-outpainting,audio,Stability AI,per_call,0.0271,,,,,,async,POST /v1/run
+stability-ai/stable-audio/3/small/sfx/audio-to-audio,audio,Stability AI,per_call,0.024,,,,,,async,POST /v1/run
+stability-ai/stable-audio/3/small/sfx/base/audio-inpainting,audio,Stability AI,per_call,0.0331,,,,,,async,POST /v1/run
+stability-ai/stable-audio/3/small/sfx/base/audio-outpainting,audio,Stability AI,per_call,0.0337,,,,,,async,POST /v1/run
+stability-ai/stable-audio/3/small/sfx/base/audio-to-audio,audio,Stability AI,per_call,0.0315,,,,,,async,POST /v1/run
+stability-ai/stable-audio/3/small/sfx/base/text-to-audio,audio,Stability AI,per_call,0.0283,,,,,,async,POST /v1/run
+stability-ai/stable-audio/3/small/sfx/text-to-audio,audio,Stability AI,per_call,0.0206,,,,,,async,POST /v1/run
+stability-ai/stable-audio/open,audio,Stability AI,per_call,0.02,,,,,,async,POST /v1/run
 steam/app,api,Steam,per_call,0.00015,,,,,,async,POST /v1/run
 steam/app-reviews,api,Steam,per_call,0.03,,,,,,sync,POST /v1/run
 steam/featured,api,Steam,per_call,0.03,,,,,,sync,POST /v1/run
@@ -2471,6 +2545,7 @@ vaquill/count,api,Vaquill,per_call,0.01,,,,,,async,POST /v1/run
 vaquill/coverage,api,Vaquill,formula,,,,0,0,,async,POST /v1/run
 vaquill/divisions,api,Vaquill,per_call,0.01,,,,,,async,POST /v1/run
 vaquill/resolve,api,Vaquill,usage_based,,,,0.02,0.02,,async,POST /v1/run
+veed/clean-audio,audio,VEED,formula,,,,0.0125,0.0125,,async,POST /v1/run
 veed/lipsync/2.0,video,VEED,formula,,,,0.375,0.375,,async,POST /v1/run
 velabreakout/breakouts,api,Vela Breakout,per_call,0.02,,,,,,async,POST /v1/run
 velabreakout/company,api,Vela Breakout,per_call,0.01,,,,,,async,POST /v1/run
@@ -2648,6 +2723,7 @@ xai/grok-imagine-video/text-to-video,video,xAI,formula,,,,0.05,0.75,,async,POST 
 xai/grok-imagine-video/video-edit,video,xAI,formula,,,,0.3,0.3,,async,POST /v1/run
 xai/grok-imagine-video/video-extend,video,xAI,formula,,,,0.12,0.6,,async,POST /v1/run
 xai/grok-tts,audio,xAI,formula,,,,0.015,0.015,,async,POST /v1/run
+xai/grok-voice,audio,xAI,formula,,,,0.0249,0.0249,,async,POST /v1/run
 xe/all-rates,api,XE,per_call,0.06,,,,,,sync,POST /v1/run
 xe/convert-currency,api,XE,per_call,0.03,,,,,,sync,POST /v1/run
 xe/currency-details,api,XE,per_call,0.03,,,,,,sync,POST /v1/run

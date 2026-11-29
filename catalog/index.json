@@ -1,14 +1,14 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-11-29T00:44:11Z",
+ "generated_at": "2026-11-29T04:24:19Z",
  "base_url": "https://api.sandbase.ai",
- "count": 2901,
+ "count": 2977,
  "counts_by_type": {
   "api": 2247,
   "image": 222,
-  "video": 213,
+  "video": 214,
+  "audio": 159,
   "llm": 133,
-  "audio": 84,
   "embedding": 2
  },
  "models": [
@@ -47744,25 +47744,6 @@
    "record": "catalog/models/inworld/tts-1.5-max.json"
   },
   {
-   "name": "kotoba/stt/1.0",
-   "display_name": "Kotoba STT 1.0",
-   "type": "audio",
-   "vendor": "Kotoba Technologies",
-   "description": "Kotoba STT 1.0 transcribes short recordings of up to 2 minutes, tuned for Japanese and other East Asian languages. It can return word timestamps, speaker labels, katakana names and preferred spellings for custom keywords.",
-   "tags": [
-    "speech-to-text"
-   ],
-   "modes": [
-    "async"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.004167
-   },
-   "record": "catalog/models/kotoba/stt/1.0.json"
-  },
-  {
    "name": "kwaivgi/kling-tts",
    "display_name": "Kling TTS",
    "type": "audio",
@@ -48393,6 +48374,423 @@
    "record": "catalog/models/mureka/8/song/remix.json"
   },
   {
+   "name": "mureka/8/soundtrack",
+   "display_name": "Mureka 8 Soundtrack",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka 8 Soundtrack composes a soundtrack that fits an uploaded video or image, with optional style guidance and audio range control.",
+   "tags": [
+    "video-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.1,
+    "usd_to": 0.1
+   },
+   "record": "catalog/models/mureka/8/soundtrack.json"
+  },
+  {
+   "name": "mureka/8/track",
+   "display_name": "Mureka 8 Track",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka 8 Track generates a new vocal or instrument track, such as drums, bass or strings, for an existing Mureka song or uploaded audio.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.09,
+    "usd_to": 0.09
+   },
+   "record": "catalog/models/mureka/8/track.json"
+  },
+  {
+   "name": "mureka/9.5/instrumental",
+   "display_name": "Mureka 9.5 Instrumental",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka 9.5 Instrumental generates instrumental music without vocals from a text description or from an uploaded instrumental reference.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.225,
+    "usd_to": 0.225
+   },
+   "record": "catalog/models/mureka/9.5/instrumental.json"
+  },
+  {
+   "name": "mureka/9.5/song",
+   "display_name": "Mureka 9.5 Song",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka 9.5 Song generates a complete song with vocals from your lyrics or from a text description, with genre, vocal gender, reference music, cloned voice and melody controls.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.75,
+    "usd_to": 0.75
+   },
+   "record": "catalog/models/mureka/9.5/song.json"
+  },
+  {
+   "name": "mureka/9.5/song/remix",
+   "display_name": "Mureka 9.5 Song Remix",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka 9.5 Song Remix re-arranges a Mureka song or uploaded audio into a new style using complete lyrics and a prompt for genre, mood, instrumentation and vocal gender.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.5,
+    "usd_to": 0.5
+   },
+   "record": "catalog/models/mureka/9.5/song/remix.json"
+  },
+  {
+   "name": "mureka/9.5/soundtrack",
+   "display_name": "Mureka 9.5 Soundtrack",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka 9.5 Soundtrack composes a soundtrack that fits an uploaded video or image, with optional style guidance and audio range control.",
+   "tags": [
+    "video-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.1,
+    "usd_to": 0.1
+   },
+   "record": "catalog/models/mureka/9.5/soundtrack.json"
+  },
+  {
+   "name": "mureka/9/instrumental",
+   "display_name": "Mureka 9 Instrumental",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka 9 Instrumental generates instrumental music without vocals from a text description or from an uploaded instrumental reference.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.07,
+    "usd_to": 0.07
+   },
+   "record": "catalog/models/mureka/9/instrumental.json"
+  },
+  {
+   "name": "mureka/9/song",
+   "display_name": "Mureka 9 Song",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka 9 Song generates a complete song with vocals from your lyrics or from a text description, with genre, vocal gender, reference music, cloned voice and melody controls.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.3,
+    "usd_to": 0.3
+   },
+   "record": "catalog/models/mureka/9/song.json"
+  },
+  {
+   "name": "mureka/9/soundtrack",
+   "display_name": "Mureka 9 Soundtrack",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka 9 Soundtrack composes a soundtrack that fits an uploaded video or image, with optional style guidance and audio range control.",
+   "tags": [
+    "video-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.1,
+    "usd_to": 0.1
+   },
+   "record": "catalog/models/mureka/9/soundtrack.json"
+  },
+  {
+   "name": "mureka/files/upload",
+   "display_name": "Mureka File Upload",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka File Upload stores an audio, image or video file with Mureka and returns a reusable ID for other Mureka models, such as reference, melody, remix, voice or soundtrack inputs.",
+   "tags": [
+    "audio-to-text"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.01,
+    "usd_to": 0.01
+   },
+   "record": "catalog/models/mureka/files/upload.json"
+  },
+  {
+   "name": "mureka/lyrics",
+   "display_name": "Mureka Lyrics Generation",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka Lyrics Generation writes a song title and complete structured lyrics from a topic, theme or title.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.015,
+    "usd_to": 0.015
+   },
+   "record": "catalog/models/mureka/lyrics.json"
+  },
+  {
+   "name": "mureka/lyrics/extend",
+   "display_name": "Mureka Lyrics Extension",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka Lyrics Extension continues existing song lyrics while keeping their theme, structure and section labels.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.003,
+    "usd_to": 0.003
+   },
+   "record": "catalog/models/mureka/lyrics/extend.json"
+  },
+  {
+   "name": "mureka/podcast",
+   "display_name": "Mureka Podcast",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka Podcast generates multi-speaker podcast audio from up to 10 ordered conversation turns, each with its own text and built-in voice.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.115
+   },
+   "record": "catalog/models/mureka/podcast.json"
+  },
+  {
+   "name": "mureka/song/describe",
+   "display_name": "Mureka Song Description",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka Song Description analyzes a song and returns a written description with its instruments, genres and descriptive tags.",
+   "tags": [
+    "audio-to-text"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.15,
+    "usd_to": 0.15
+   },
+   "record": "catalog/models/mureka/song/describe.json"
+  },
+  {
+   "name": "mureka/song/edit",
+   "display_name": "Mureka Song Edit",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka Song Edit rewrites a selected time region of a Mureka song or uploaded audio with replacement lyrics.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.1,
+    "usd_to": 0.1
+   },
+   "record": "catalog/models/mureka/song/edit.json"
+  },
+  {
+   "name": "mureka/song/recognize",
+   "display_name": "Mureka Lyrics Recognition",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka Lyrics Recognition analyzes an uploaded song and returns its duration and the recognized lyrics with timing.",
+   "tags": [
+    "audio-to-text"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.015,
+    "usd_to": 0.015
+   },
+   "record": "catalog/models/mureka/song/recognize.json"
+  },
+  {
+   "name": "mureka/song/stem",
+   "display_name": "Mureka Stem Separation",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka Stem Separation splits a song into separate vocal and instrument stems and returns them as a ZIP archive, with MIDI stems on supported separation models.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.09,
+    "usd_to": 1.05
+   },
+   "record": "catalog/models/mureka/song/stem.json"
+  },
+  {
+   "name": "mureka/song/transcribe",
+   "display_name": "Mureka Music Transcription",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka Music Transcription converts a Mureka song or uploaded music into a ZIP archive that can include MusicXML, PDF sheet music and timestamped lyrics.",
+   "tags": [
+    "audio-to-text"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.2,
+    "usd_to": 0.2
+   },
+   "record": "catalog/models/mureka/song/transcribe.json"
+  },
+  {
+   "name": "mureka/speech",
+   "display_name": "Mureka Speech",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka Speech converts up to 500 characters of text into spoken audio with a built-in voice preset or a custom uploaded voice.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.04085
+   },
+   "record": "catalog/models/mureka/speech.json"
+  },
+  {
+   "name": "mureka/voice/clone",
+   "display_name": "Mureka Voice Clone",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka Voice Clone creates a reusable singing voice from a 15–30 second vocal recording and returns a vocal ID for Mureka song generation.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 7.5,
+    "usd_to": 7.5
+   },
+   "record": "catalog/models/mureka/voice/clone.json"
+  },
+  {
+   "name": "nvidia/nemotron-3-nano-omni/audio",
+   "display_name": "Nemotron 3 Nano Omni Audio",
+   "type": "audio",
+   "vendor": "NVIDIA",
+   "description": "Nemotron 3 Nano Omni Audio by NVIDIA listens to up to 50 minutes of audio and answers an English prompt about it in text, for transcription, summarization, and question answering, with an optional reasoning mode.",
+   "tags": [
+    "audio-to-text"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.02
+   },
+   "record": "catalog/models/nvidia/nemotron-3-nano-omni/audio.json"
+  },
+  {
    "name": "openai/wizper",
    "display_name": "Wizper (Whisper v3)",
    "type": "audio",
@@ -48410,6 +48808,726 @@
     "usd_per_call": 0.006
    },
    "record": "catalog/models/openai/wizper.json"
+  },
+  {
+   "name": "resemble-ai/chatterbox-hd/speech-to-speech",
+   "display_name": "Chatterbox HD Speech to Speech",
+   "type": "audio",
+   "vendor": "Resemble AI",
+   "description": "Chatterbox HD Speech to Speech by Resemble AI converts a speech recording into one of nine preset voices or a voice from a sample, with optional 48 kHz output.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.02
+   },
+   "record": "catalog/models/resemble-ai/chatterbox-hd/speech-to-speech.json"
+  },
+  {
+   "name": "resemble-ai/chatterbox-hd/text-to-speech",
+   "display_name": "Chatterbox HD Text to Speech",
+   "type": "audio",
+   "vendor": "Resemble AI",
+   "description": "Chatterbox HD by Resemble AI generates expressive speech from text with nine preset voices or zero-shot voice cloning, an emotion exaggeration control, and optional 48 kHz output.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "record": "catalog/models/resemble-ai/chatterbox-hd/text-to-speech.json"
+  },
+  {
+   "name": "resemble-ai/chatterbox/speech-to-speech",
+   "display_name": "Chatterbox Speech to Speech",
+   "type": "audio",
+   "vendor": "Resemble AI",
+   "description": "Chatterbox Speech to Speech by Resemble AI converts a speech recording into another voice while keeping the words and timing, using a target voice sample.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.02
+   },
+   "record": "catalog/models/resemble-ai/chatterbox/speech-to-speech.json"
+  },
+  {
+   "name": "resemble-ai/chatterbox/text-to-speech",
+   "display_name": "Chatterbox Text to Speech",
+   "type": "audio",
+   "vendor": "Resemble AI",
+   "description": "Chatterbox by Resemble AI turns English text into expressive speech, with emotive tags such as <laugh> and <sigh>, an exaggeration control, and zero-shot voice cloning from a reference clip.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "record": "catalog/models/resemble-ai/chatterbox/text-to-speech.json"
+  },
+  {
+   "name": "resemble-ai/chatterbox/text-to-speech/multilingual",
+   "display_name": "Chatterbox Multilingual Text to Speech",
+   "type": "audio",
+   "vendor": "Resemble AI",
+   "description": "Chatterbox Multilingual by Resemble AI speaks short text in 23 languages with a default voice per language or a cloned voice from a reference clip, plus an expressiveness control.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "record": "catalog/models/resemble-ai/chatterbox/text-to-speech/multilingual.json"
+  },
+  {
+   "name": "sandbase-ai/audio-understanding",
+   "display_name": "Audio Understanding",
+   "type": "audio",
+   "vendor": "SandBase AI",
+   "description": "Analyzes an audio recording and answers a question about it in text, such as what is being discussed, who is speaking or what emotions are expressed. An optional detailed mode returns a longer analysis.",
+   "tags": [
+    "audio-to-text"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.01
+   },
+   "record": "catalog/models/sandbase-ai/audio-understanding.json"
+  },
+  {
+   "name": "sandbase-ai/deepfilternet-3",
+   "display_name": "DeepFilterNet 3",
+   "type": "audio",
+   "vendor": "SandBase AI",
+   "description": "DeepFilterNet 3 enhances speech recordings by removing background noise and upsampling the result to 48 kHz. It suits voice-overs, interviews and calls recorded in noisy places.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.06
+   },
+   "record": "catalog/models/sandbase-ai/deepfilternet-3.json"
+  },
+  {
+   "name": "sandbase-ai/f5-tts",
+   "display_name": "F5 TTS",
+   "type": "audio",
+   "vendor": "SandBase AI",
+   "description": "F5 TTS clones a voice from a reference clip and speaks new text in it, using the F5-TTS or E2-TTS flow-matching model, with optional silence removal.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "record": "catalog/models/sandbase-ai/f5-tts.json"
+  },
+  {
+   "name": "sandbase-ai/index-tts-2",
+   "display_name": "Index TTS 2.0",
+   "type": "audio",
+   "vendor": "sandbase-ai",
+   "description": "Index TTS 2.0 from bilibili's IndexTeam speaks text in the voice of a reference recording (zero-shot cloning) and controls emotion separately through a second reference clip, per-emotion strengths, or a text description.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.02
+   },
+   "record": "catalog/models/sandbase-ai/index-tts-2.json"
+  },
+  {
+   "name": "sandbase-ai/kokoro-tts",
+   "display_name": "Kokoro TTS American English",
+   "type": "audio",
+   "vendor": "SandBase AI",
+   "description": "Kokoro TTS American English is a lightweight, fast text-to-speech model that reads American English text with natural intonation using 20 preset voices and adjustable speed.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "record": "catalog/models/sandbase-ai/kokoro-tts.json"
+  },
+  {
+   "name": "sandbase-ai/kokoro-tts/brazilian-portuguese",
+   "display_name": "Kokoro TTS Brazilian Portuguese",
+   "type": "audio",
+   "vendor": "SandBase AI",
+   "description": "Kokoro TTS Brazilian Portuguese is a lightweight, fast text-to-speech model that reads Brazilian Portuguese text with natural intonation using 3 preset voices and adjustable speed.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "record": "catalog/models/sandbase-ai/kokoro-tts/brazilian-portuguese.json"
+  },
+  {
+   "name": "sandbase-ai/kokoro-tts/british-english",
+   "display_name": "Kokoro TTS British English",
+   "type": "audio",
+   "vendor": "SandBase AI",
+   "description": "Kokoro TTS British English is a lightweight, fast text-to-speech model that reads British English text with natural intonation using 8 preset voices and adjustable speed.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "record": "catalog/models/sandbase-ai/kokoro-tts/british-english.json"
+  },
+  {
+   "name": "sandbase-ai/kokoro-tts/french",
+   "display_name": "Kokoro TTS French",
+   "type": "audio",
+   "vendor": "SandBase AI",
+   "description": "Kokoro TTS French is a lightweight, fast text-to-speech model that reads French text with natural intonation using 1 preset voice and adjustable speed.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "record": "catalog/models/sandbase-ai/kokoro-tts/french.json"
+  },
+  {
+   "name": "sandbase-ai/kokoro-tts/hindi",
+   "display_name": "Kokoro TTS Hindi",
+   "type": "audio",
+   "vendor": "SandBase AI",
+   "description": "Kokoro TTS Hindi is a lightweight, fast text-to-speech model that reads Hindi text with natural intonation using 4 preset voices and adjustable speed.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "record": "catalog/models/sandbase-ai/kokoro-tts/hindi.json"
+  },
+  {
+   "name": "sandbase-ai/kokoro-tts/italian",
+   "display_name": "Kokoro TTS Italian",
+   "type": "audio",
+   "vendor": "SandBase AI",
+   "description": "Kokoro TTS Italian is a lightweight, fast text-to-speech model that reads Italian text with natural intonation using 2 preset voices and adjustable speed.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "record": "catalog/models/sandbase-ai/kokoro-tts/italian.json"
+  },
+  {
+   "name": "sandbase-ai/kokoro-tts/japanese",
+   "display_name": "Kokoro TTS Japanese",
+   "type": "audio",
+   "vendor": "SandBase AI",
+   "description": "Kokoro TTS Japanese is a lightweight, fast text-to-speech model that reads Japanese text with natural intonation using 5 preset voices and adjustable speed.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "record": "catalog/models/sandbase-ai/kokoro-tts/japanese.json"
+  },
+  {
+   "name": "sandbase-ai/kokoro-tts/mandarin-chinese",
+   "display_name": "Kokoro TTS Mandarin Chinese",
+   "type": "audio",
+   "vendor": "SandBase AI",
+   "description": "Kokoro TTS Mandarin Chinese is a lightweight, fast text-to-speech model that reads Mandarin Chinese text with natural intonation using 8 preset voices and adjustable speed.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "record": "catalog/models/sandbase-ai/kokoro-tts/mandarin-chinese.json"
+  },
+  {
+   "name": "sandbase-ai/kokoro-tts/spanish",
+   "display_name": "Kokoro TTS Spanish",
+   "type": "audio",
+   "vendor": "SandBase AI",
+   "description": "Kokoro TTS Spanish is a lightweight, fast text-to-speech model that reads Spanish text with natural intonation using 3 preset voices and adjustable speed.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "record": "catalog/models/sandbase-ai/kokoro-tts/spanish.json"
+  },
+  {
+   "name": "sandbase-ai/mmaudio-v2/text-to-audio",
+   "display_name": "MMAudio V2 Text to Audio",
+   "type": "audio",
+   "vendor": "SandBase AI",
+   "description": "MMAudio V2 generates sound effects and ambient audio from a text prompt, up to 30 seconds long. A negative prompt steers the result away from unwanted sounds.",
+   "tags": [
+    "text-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.001,
+    "usd_to": 0.03
+   },
+   "record": "catalog/models/sandbase-ai/mmaudio-v2/text-to-audio.json"
+  },
+  {
+   "name": "sandbase-ai/orpheus-tts",
+   "display_name": "Orpheus TTS",
+   "type": "audio",
+   "vendor": "sandbase-ai",
+   "description": "Orpheus TTS is a Llama-based English speech model that reads text with human-like intonation in eight voices and renders inline emotive tags such as <laugh>, <sigh>, and <gasp>.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "record": "catalog/models/sandbase-ai/orpheus-tts.json"
+  },
+  {
+   "name": "sandbase-ai/speech-to-text",
+   "display_name": "Canary Speech to Text",
+   "type": "audio",
+   "vendor": "SandBase AI",
+   "description": "Transcribes long audio recordings with the NVIDIA Canary speech recognition model. It returns the transcript with built-in punctuation and capitalization.",
+   "tags": [
+    "speech-to-text"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.048
+   },
+   "record": "catalog/models/sandbase-ai/speech-to-text.json"
+  },
+  {
+   "name": "sandbase-ai/speech-to-text/turbo",
+   "display_name": "Canary Speech to Text Turbo",
+   "type": "audio",
+   "vendor": "SandBase AI",
+   "description": "A faster variant of the NVIDIA Canary speech-to-text model for long recordings. It returns the transcript with built-in punctuation and capitalization.",
+   "tags": [
+    "speech-to-text"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.048
+   },
+   "record": "catalog/models/sandbase-ai/speech-to-text/turbo.json"
+  },
+  {
+   "name": "sandbase-ai/zonos-2",
+   "display_name": "Zonos 2",
+   "type": "audio",
+   "vendor": "SandBase AI",
+   "description": "Zonos 2 by Zyphra clones a voice from a short reference clip and speaks new text in that voice across many languages, with a switch between closer voice match and more expressive delivery.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.01
+   },
+   "record": "catalog/models/sandbase-ai/zonos-2.json"
+  },
+  {
+   "name": "sonilo/1.1/text-to-music",
+   "display_name": "Sonilo 1.1 Text to Music",
+   "type": "audio",
+   "vendor": "Sonilo",
+   "description": "Sonilo 1.1 Text to Music generates an instrumental music track up to 10 minutes long from a text description of style, mood, and instruments.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.025,
+    "usd_to": 1.5
+   },
+   "record": "catalog/models/sonilo/1.1/text-to-music.json"
+  },
+  {
+   "name": "sonilo/1.1/text-to-sound-effects",
+   "display_name": "Sonilo 1.1 Text to Sound Effects",
+   "type": "audio",
+   "vendor": "Sonilo",
+   "description": "Sonilo 1.1 Text to Sound Effects generates a sound effect or ambience from 0.5 to 180 seconds long from a text description, in AAC, MP3, WAV, or FLAC.",
+   "tags": [
+    "text-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.0018,
+    "usd_to": 0.324
+   },
+   "record": "catalog/models/sonilo/1.1/text-to-sound-effects.json"
+  },
+  {
+   "name": "sonilo/1.1/video-to-music",
+   "display_name": "Sonilo 1.1 Video to Music",
+   "type": "audio",
+   "vendor": "Sonilo",
+   "description": "Sonilo 1.1 Video to Music scores a video with a matching music track that follows its pacing and scene changes, optionally steered by a style prompt.",
+   "tags": [
+    "video-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.27
+   },
+   "record": "catalog/models/sonilo/1.1/video-to-music.json"
+  },
+  {
+   "name": "sonilo/1.1/video-to-sound-effects",
+   "display_name": "Sonilo 1.1 Video to Sound Effects",
+   "type": "audio",
+   "vendor": "Sonilo",
+   "description": "Sonilo 1.1 Video to Sound Effects generates synchronized sound effects and foley that match the length of a video, scene by scene or from your own timed prompts.",
+   "tags": [
+    "video-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.27
+   },
+   "record": "catalog/models/sonilo/1.1/video-to-sound-effects.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/2.5/audio-to-audio",
+   "display_name": "Stable Audio 2.5 Audio to Audio",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 2.5 Audio to Audio by Stability AI transforms an existing clip into new music or sound guided by a text prompt, with a strength control that sets how far it moves from the source.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.2
+   },
+   "record": "catalog/models/stability-ai/stable-audio/2.5/audio-to-audio.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/2.5/inpaint",
+   "display_name": "Stable Audio 2.5 Inpaint",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 2.5 Inpaint by Stability AI regenerates a chosen time range of an existing clip from a text prompt and keeps the rest, producing up to 190 seconds of audio.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.2
+   },
+   "record": "catalog/models/stability-ai/stable-audio/2.5/inpaint.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/2.5/text-to-audio",
+   "display_name": "Stable Audio 2.5 Text to Audio",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 2.5 by Stability AI generates music, ambience and sound effects up to 190 seconds from a text prompt.",
+   "tags": [
+    "text-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.2
+   },
+   "record": "catalog/models/stability-ai/stable-audio/2.5/text-to-audio.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/3/medium/audio-inpainting",
+   "display_name": "Stable Audio 3 Medium Audio Inpainting",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 3 Medium by Stability AI regenerates a chosen time range inside an existing clip from a text prompt and leaves the rest untouched.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.0442
+   },
+   "record": "catalog/models/stability-ai/stable-audio/3/medium/audio-inpainting.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/3/medium/audio-outpainting",
+   "display_name": "Stable Audio 3 Medium Audio Outpainting",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 3 Medium by Stability AI extends an existing clip with new audio before or after it, guided by a text prompt.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.0446
+   },
+   "record": "catalog/models/stability-ai/stable-audio/3/medium/audio-outpainting.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/3/medium/audio-to-audio",
+   "display_name": "Stable Audio 3 Medium Audio to Audio",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 3 Medium by Stability AI transforms an existing clip into new music, ambience and sound design guided by a text prompt, with an adjustable noise level that sets how far it moves from the source.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.0417
+   },
+   "record": "catalog/models/stability-ai/stable-audio/3/medium/audio-to-audio.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/3/medium/base/audio-inpainting",
+   "display_name": "Stable Audio 3 Medium Base Audio Inpainting",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 3 Medium Base by Stability AI regenerates a chosen time range inside an existing clip from a text prompt and leaves the rest untouched. It runs the non-distilled base checkpoint (50 sampling steps), which is slower and costs more than the post-trained version.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.0537
+   },
+   "record": "catalog/models/stability-ai/stable-audio/3/medium/base/audio-inpainting.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/3/medium/base/audio-outpainting",
+   "display_name": "Stable Audio 3 Medium Base Audio Outpainting",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 3 Medium Base by Stability AI extends an existing clip with new audio before or after it, guided by a text prompt. It runs the non-distilled base checkpoint (50 sampling steps), which is slower and costs more than the post-trained version.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.0554
+   },
+   "record": "catalog/models/stability-ai/stable-audio/3/medium/base/audio-outpainting.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/3/medium/base/audio-to-audio",
+   "display_name": "Stable Audio 3 Medium Base Audio to Audio",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 3 Medium Base by Stability AI transforms an existing clip into new music, ambience and sound design guided by a text prompt, with an adjustable noise level that sets how far it moves from the source. It runs the non-distilled base checkpoint (50 sampling steps),…",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.0523
+   },
+   "record": "catalog/models/stability-ai/stable-audio/3/medium/base/audio-to-audio.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/3/medium/base/text-to-audio",
+   "display_name": "Stable Audio 3 Medium Base Text to Audio",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 3 Medium Base by Stability AI generates music, ambience and sound design up to about 6 minutes from a text prompt. It runs the non-distilled base checkpoint (50 sampling steps), which is slower and costs more than the post-trained version.",
+   "tags": [
+    "text-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.0479
+   },
+   "record": "catalog/models/stability-ai/stable-audio/3/medium/base/text-to-audio.json"
   },
   {
    "name": "stability-ai/stable-audio/3/medium/text-to-audio",
@@ -48431,6 +49549,139 @@
    "record": "catalog/models/stability-ai/stable-audio/3/medium/text-to-audio.json"
   },
   {
+   "name": "stability-ai/stable-audio/3/small/music/audio-inpainting",
+   "display_name": "Stable Audio 3 Small Music Audio Inpainting",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 3 Small Music by Stability AI regenerates a chosen time range inside an existing clip from a text prompt and leaves the rest untouched.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.026
+   },
+   "record": "catalog/models/stability-ai/stable-audio/3/small/music/audio-inpainting.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/3/small/music/audio-outpainting",
+   "display_name": "Stable Audio 3 Small Music Audio Outpainting",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 3 Small Music by Stability AI extends an existing clip with new audio before or after it, guided by a text prompt.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.0265
+   },
+   "record": "catalog/models/stability-ai/stable-audio/3/small/music/audio-outpainting.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/3/small/music/audio-to-audio",
+   "display_name": "Stable Audio 3 Small Music Audio to Audio",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 3 Small Music by Stability AI transforms an existing clip into new music guided by a text prompt, with an adjustable noise level that sets how far it moves from the source.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.0248
+   },
+   "record": "catalog/models/stability-ai/stable-audio/3/small/music/audio-to-audio.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/3/small/music/base/audio-inpainting",
+   "display_name": "Stable Audio 3 Small Music Base Audio Inpainting",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 3 Small Music Base by Stability AI regenerates a chosen time range inside an existing clip from a text prompt and leaves the rest untouched. It runs the non-distilled base checkpoint (50 sampling steps), which is slower and costs more than the post-trained version.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.0333
+   },
+   "record": "catalog/models/stability-ai/stable-audio/3/small/music/base/audio-inpainting.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/3/small/music/base/audio-outpainting",
+   "display_name": "Stable Audio 3 Small Music Base Audio Outpainting",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 3 Small Music Base by Stability AI extends an existing clip with new audio before or after it, guided by a text prompt. It runs the non-distilled base checkpoint (50 sampling steps), which is slower and costs more than the post-trained version.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.0339
+   },
+   "record": "catalog/models/stability-ai/stable-audio/3/small/music/base/audio-outpainting.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/3/small/music/base/audio-to-audio",
+   "display_name": "Stable Audio 3 Small Music Base Audio to Audio",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 3 Small Music Base by Stability AI transforms an existing clip into new music guided by a text prompt, with an adjustable noise level that sets how far it moves from the source. It runs the non-distilled base checkpoint (50 sampling steps), which is slower and…",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.032
+   },
+   "record": "catalog/models/stability-ai/stable-audio/3/small/music/base/audio-to-audio.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/3/small/music/base/text-to-audio",
+   "display_name": "Stable Audio 3 Small Music Base Text to Audio",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 3 Small Music Base by Stability AI generates music up to 2 minutes from a text prompt. It runs the non-distilled base checkpoint (50 sampling steps), which is slower and costs more than the post-trained version.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.0281
+   },
+   "record": "catalog/models/stability-ai/stable-audio/3/small/music/base/text-to-audio.json"
+  },
+  {
    "name": "stability-ai/stable-audio/3/small/music/text-to-audio",
    "display_name": "Stable Audio 3 Small Music",
    "type": "audio",
@@ -48448,6 +49699,196 @@
     "usd_per_call": 0.0217
    },
    "record": "catalog/models/stability-ai/stable-audio/3/small/music/text-to-audio.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/3/small/sfx/audio-inpainting",
+   "display_name": "Stable Audio 3 Small SFX Audio Inpainting",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 3 Small SFX by Stability AI regenerates a chosen time range inside an existing clip from a text prompt and leaves the rest untouched.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.0259
+   },
+   "record": "catalog/models/stability-ai/stable-audio/3/small/sfx/audio-inpainting.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/3/small/sfx/audio-outpainting",
+   "display_name": "Stable Audio 3 Small SFX Audio Outpainting",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 3 Small SFX by Stability AI extends an existing clip with new audio before or after it, guided by a text prompt.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.0271
+   },
+   "record": "catalog/models/stability-ai/stable-audio/3/small/sfx/audio-outpainting.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/3/small/sfx/audio-to-audio",
+   "display_name": "Stable Audio 3 Small SFX Audio to Audio",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 3 Small SFX by Stability AI transforms an existing clip into new sound effects and short sound design guided by a text prompt, with an adjustable noise level that sets how far it moves from the source.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.024
+   },
+   "record": "catalog/models/stability-ai/stable-audio/3/small/sfx/audio-to-audio.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/3/small/sfx/base/audio-inpainting",
+   "display_name": "Stable Audio 3 Small SFX Base Audio Inpainting",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 3 Small SFX Base by Stability AI regenerates a chosen time range inside an existing clip from a text prompt and leaves the rest untouched. It runs the non-distilled base checkpoint (50 sampling steps), which is slower and costs more than the post-trained version.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.0331
+   },
+   "record": "catalog/models/stability-ai/stable-audio/3/small/sfx/base/audio-inpainting.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/3/small/sfx/base/audio-outpainting",
+   "display_name": "Stable Audio 3 Small SFX Base Audio Outpainting",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 3 Small SFX Base by Stability AI extends an existing clip with new audio before or after it, guided by a text prompt. It runs the non-distilled base checkpoint (50 sampling steps), which is slower and costs more than the post-trained version.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.0337
+   },
+   "record": "catalog/models/stability-ai/stable-audio/3/small/sfx/base/audio-outpainting.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/3/small/sfx/base/audio-to-audio",
+   "display_name": "Stable Audio 3 Small SFX Base Audio to Audio",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 3 Small SFX Base by Stability AI transforms an existing clip into new sound effects and short sound design guided by a text prompt, with an adjustable noise level that sets how far it moves from the source. It runs the non-distilled base checkpoint (50 sampling…",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.0315
+   },
+   "record": "catalog/models/stability-ai/stable-audio/3/small/sfx/base/audio-to-audio.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/3/small/sfx/base/text-to-audio",
+   "display_name": "Stable Audio 3 Small SFX Base Text to Audio",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 3 Small SFX Base by Stability AI generates sound effects and short sound design up to 2 minutes from a text prompt. It runs the non-distilled base checkpoint (50 sampling steps), which is slower and costs more than the post-trained version.",
+   "tags": [
+    "text-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.0283
+   },
+   "record": "catalog/models/stability-ai/stable-audio/3/small/sfx/base/text-to-audio.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/3/small/sfx/text-to-audio",
+   "display_name": "Stable Audio 3 Small SFX Text to Audio",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio 3 Small SFX by Stability AI generates sound effects and short sound design up to 2 minutes from a text prompt.",
+   "tags": [
+    "text-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.0206
+   },
+   "record": "catalog/models/stability-ai/stable-audio/3/small/sfx/text-to-audio.json"
+  },
+  {
+   "name": "stability-ai/stable-audio/open",
+   "display_name": "Stable Audio Open",
+   "type": "audio",
+   "vendor": "Stability AI",
+   "description": "Stable Audio Open by Stability AI is an open-weight model that generates short music loops, drum beats and sound effects up to 47 seconds from a text prompt.",
+   "tags": [
+    "text-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.02
+   },
+   "record": "catalog/models/stability-ai/stable-audio/open.json"
+  },
+  {
+   "name": "veed/clean-audio",
+   "display_name": "VEED Clean Audio",
+   "type": "audio",
+   "vendor": "VEED",
+   "description": "VEED Clean Audio turns noisy speech recordings of up to 30 minutes into studio-quality 48 kHz voice with loudness normalization. It accepts audio or video files and returns the cleaned audio track.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.0125
+   },
+   "record": "catalog/models/veed/clean-audio.json"
   },
   {
    "name": "xai/grok-tts",
@@ -48468,6 +49909,26 @@
     "usd_to": 0.015
    },
    "record": "catalog/models/xai/grok-tts.json"
+  },
+  {
+   "name": "xai/grok-voice",
+   "display_name": "Grok Voice",
+   "type": "audio",
+   "vendor": "xAI",
+   "description": "Grok Voice listens to a recording of a user's speech and replies as a Grok voice agent with spoken audio and its transcript. Optional instructions set the agent's persona, and 28 built-in xAI voices are available.",
+   "tags": [
+    "audio-to-audio",
+    "audio-to-text"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.0249
+   },
+   "record": "catalog/models/xai/grok-voice.json"
   },
   {
    "name": "alibaba/text-embedding-v4",
@@ -59953,6 +61414,26 @@
     "usd_to": 0.56
    },
    "record": "catalog/models/minimax/hailuo/2.3/standard/text-to-video.json"
+  },
+  {
+   "name": "mureka/lyrics-video",
+   "display_name": "Mureka Lyrics Video",
+   "type": "video",
+   "vendor": "Mureka",
+   "description": "Mureka Lyrics Video turns a Mureka song or uploaded audio into a lyrics video with selectable layout, aspect ratio, title, background and cover.",
+   "tags": [
+    "audio-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.1,
+    "usd_to": 0.1
+   },
+   "record": "catalog/models/mureka/lyrics-video.json"
   },
   {
    "name": "openimaginglab/flashvsr-plus",

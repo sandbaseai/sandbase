@@ -1,0 +1,106 @@
+{
+  "name": "mureka/lyrics/extend",
+  "display_name": "Mureka Lyrics Extension",
+  "type": "audio",
+  "vendor": "Mureka",
+  "vendor_slug": "mureka",
+  "description": "Mureka Lyrics Extension continues existing song lyrics while keeping their theme, structure and section labels.",
+  "tags": [
+    "text-to-music"
+  ],
+  "capabilities": [
+    "text-to-music"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "lyrics"
+    ],
+    "properties": {
+      "lyrics": {
+        "type": "string",
+        "title": "Lyrics",
+        "examples": [
+          "[Verse]\nIn the stormy night, I wander alone\nLost in the rain, feeling like I have been thrown"
+        ],
+        "minLength": 1,
+        "description": "Existing lyrics to continue from, including any section labels such as [Verse] or [Chorus]."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "lyrics"
+          ],
+          "properties": {
+            "lyrics": {
+              "type": "string",
+              "description": "The extended lyrics."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.003",
+    "formula_variables": [],
+    "reference_price": 0.003,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.003
+      }
+    ]
+  },
+  "readme": "# Mureka Lyrics Extension\n\nMureka Lyrics Extension continues lyrics you already have, keeping their theme and section structure.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `lyrics` | string, required | — | Lyrics to continue, with section labels. |\n\n## Output\n\n- `lyrics`: the extended lyrics.\n\n## Billing\n\n$0.003 per extension.\n\n| Request | Price |\n|---|---|\n| One request | $0.003 |\n| 100 requests | $0.30 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Keep section labels in the input so the continuation follows the same structure.\n\n## Also on SandBase\n\nRelated: `mureka/lyrics`, `mureka/9.5/song`.\n",
+  "page_url": "https://www.sandbase.ai/model/mureka/lyrics/extend",
+  "published_at": "2026-10-30T21:03:38.764Z",
+  "created_at": "2026-11-29T00:52:03.021Z"
+}

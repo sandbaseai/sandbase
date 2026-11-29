@@ -1,0 +1,141 @@
+{
+  "name": "mureka/song/edit",
+  "display_name": "Mureka Song Edit",
+  "type": "audio",
+  "vendor": "Mureka",
+  "vendor_slug": "mureka",
+  "description": "Mureka Song Edit rewrites a selected time region of a Mureka song or uploaded audio with replacement lyrics.",
+  "tags": [
+    "audio-to-audio"
+  ],
+  "capabilities": [
+    "audio-to-audio"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "lyrics",
+      "edit_start",
+      "edit_end"
+    ],
+    "properties": {
+      "lyrics": {
+        "type": "string",
+        "title": "Lyrics",
+        "maxLength": 3000,
+        "minLength": 1,
+        "description": "Replacement lyrics for the selected region, up to 3,000 characters."
+      },
+      "song_id": {
+        "type": "string",
+        "title": "Song ID",
+        "minLength": 1,
+        "description": "`song_id` returned by `mureka/9.5/song`, `mureka/9/song` or `mureka/8/song`. Provide exactly one of `song_id` or `upload_audio_id`."
+      },
+      "edit_end": {
+        "type": "integer",
+        "title": "Edit End",
+        "minimum": 0,
+        "description": "End of the region to rewrite, in milliseconds. The region must be at least 3 seconds (3000 ms) long."
+      },
+      "edit_start": {
+        "type": "integer",
+        "title": "Edit Start",
+        "minimum": 0,
+        "description": "Start of the region to rewrite, in milliseconds."
+      },
+      "upload_audio_id": {
+        "type": "string",
+        "title": "Upload Audio ID",
+        "minLength": 1,
+        "description": "ID returned by `mureka/files/upload` with purpose `audio`. Provide exactly one of `song_id` or `upload_audio_id`."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated audio can be downloaded from."
+            },
+            "song_id": {
+              "type": "string",
+              "description": "Reusable Mureka song ID. Pass it to Mureka models that accept `song_id` (edit, remix, extend, track, transcribe, lyrics video)."
+            },
+            "lyrics_sections": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "description": "Timed lyric sections when available. Each section has `section_type`, `start` and `end` (milliseconds) and `lines` (each with `text`, `start`, `end` and word-level `words`)."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.1",
+    "formula_variables": [],
+    "reference_price": 0.1,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.1
+      }
+    ]
+  },
+  "readme": "# Mureka Song Edit\n\nMureka Song Edit replaces the vocals in one region (at least 3 seconds) of a Mureka song or uploaded audio with new lyrics.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `song_id` | string | — | From `mureka/9.5/song`, `mureka/9/song` or `mureka/8/song`. One of `song_id` / `upload_audio_id`. |\n| `upload_audio_id` | string | — | From `mureka/files/upload` (purpose `audio`). One of `song_id` / `upload_audio_id`. |\n| `lyrics` | string, required, up to 3,000 chars | — | New lyrics for the region. |\n| `edit_start` | integer (ms), required | — | Region start in milliseconds. |\n| `edit_end` | integer (ms), required | — | Region end in milliseconds; region ≥ 3 s. |\n\n## Output\n\n- `url`: generated audio file.\n- `song_id`: reusable ID for other Mureka models that accept `song_id`.\n- `lyrics_sections`: timed lyric sections (times in milliseconds), when available.\n\n## Billing\n\n$0.10 per edited region. Each request returns one song.\n\n| Request | Price |\n|---|---|\n| One edit | $0.10 |\n| 10 edits | $1.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Match the replacement lyrics to the length of the region you rewrite.\n\n## Also on SandBase\n\nRelated: `mureka/9.5/song`, `mureka/8/song/extend`.\n",
+  "page_url": "https://www.sandbase.ai/model/mureka/song/edit",
+  "published_at": "2026-10-30T21:13:58.965Z",
+  "created_at": "2026-11-29T00:54:33.861Z"
+}

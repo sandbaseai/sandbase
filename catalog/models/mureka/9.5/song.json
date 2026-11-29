@@ -1,0 +1,188 @@
+{
+  "name": "mureka/9.5/song",
+  "display_name": "Mureka 9.5 Song",
+  "type": "audio",
+  "vendor": "Mureka",
+  "vendor_slug": "mureka",
+  "description": "Mureka 9.5 Song generates a complete song with vocals from your lyrics or from a text description, with genre, vocal gender, reference music, cloned voice and melody controls.",
+  "tags": [
+    "text-to-music"
+  ],
+  "capabilities": [
+    "text-to-music"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "gender": {
+        "enum": [
+          "female",
+          "male"
+        ],
+        "type": "string",
+        "title": "Gender",
+        "description": "Preferred vocal gender for lyrics-to-song generation. A reference or cloned voice takes precedence."
+      },
+      "lyrics": {
+        "type": "string",
+        "title": "Lyrics",
+        "maxLength": 5000,
+        "minLength": 1,
+        "description": "Lyrics to sing, up to 5,000 characters. Provide `lyrics` for lyrics-to-song, or leave it empty and provide `prompt` for prompt-to-song. Supplying lyrics also lowers the price."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "A bright summer love song with a catchy chorus"
+        ],
+        "maxLength": 2000,
+        "minLength": 1,
+        "description": "Describe the song, mood, instrumentation and vocals. Required when `lyrics` is empty (up to 2,000 characters). With `lyrics` it acts as a style control and supports up to 1,024 characters. Cannot be combined with `melody_id`."
+      },
+      "styles": {
+        "type": "array",
+        "items": {
+          "enum": [
+            "pop",
+            "rock",
+            "jazz",
+            "r&b",
+            "edm",
+            "ambient",
+            "folk",
+            "latin",
+            "k-pop",
+            "j-pop",
+            "house",
+            "gospel",
+            "lo-fi"
+          ],
+          "type": "string"
+        },
+        "title": "Styles",
+        "examples": [
+          [
+            "pop",
+            "rock"
+          ]
+        ],
+        "minItems": 1,
+        "description": "One or more genres for prompt-to-song generation. Cannot be used when `lyrics` is provided."
+      },
+      "duration": {
+        "type": "integer",
+        "title": "Duration",
+        "maximum": 300,
+        "minimum": 120,
+        "description": "Target song length in seconds (120–300). If omitted, the model picks the length; the length of the lyrics also affects it."
+      },
+      "vocal_id": {
+        "type": "string",
+        "title": "Vocal ID",
+        "minLength": 1,
+        "description": "Cloned voice ID (`vocal_id`) returned by `mureka/voice/clone`. Cannot be combined with `melody_id`."
+      },
+      "melody_id": {
+        "type": "string",
+        "title": "Melody ID",
+        "minLength": 1,
+        "description": "Melody ID returned by `mureka/files/upload` with purpose `melody`. Cannot be combined with `prompt`, `reference_id` or `vocal_id`; use it with `lyrics`."
+      },
+      "reference_id": {
+        "type": "string",
+        "title": "Reference ID",
+        "minLength": 1,
+        "description": "Reference-music ID returned by `mureka/files/upload` with purpose `reference`. Cannot be combined with `melody_id`."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated audio can be downloaded from."
+            },
+            "song_id": {
+              "type": "string",
+              "description": "Reusable Mureka song ID. Pass it to Mureka models that accept `song_id` (edit, remix, extend, track, transcribe, lyrics video)."
+            },
+            "lyrics_sections": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "description": "Timed lyric sections when available. Each section has `section_type`, `start` and `end` (milliseconds) and `lines` (each with `text`, `start`, `end` and word-level `words`)."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "((params.lyrics ?? \"\") != \"\" ? 0.225 : 0.75)",
+    "formula_variables": [
+      "params.lyrics"
+    ],
+    "reference_price": 0.75,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.75
+      }
+    ]
+  },
+  "readme": "# Mureka 9.5 Song\n\nMureka 9.5 Song writes and sings a full song (target length 120–300 seconds via `duration`) from `lyrics` or from a `prompt` alone, and returns a reusable `song_id`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `lyrics` | string, up to 5,000 chars | — | Lyrics to sing. Provide `lyrics` or `prompt`; with lyrics the song is cheaper. |\n| `prompt` | string, up to 2,000 chars | — | Required without `lyrics`. Style control (≤1,024 chars) with lyrics. Not with `melody_id`. |\n| `styles` | array of `pop` / `rock` / `jazz` / `r&b` / `edm` / `ambient` / `folk` / `latin` / `k-pop` / `j-pop` / `house` / `gospel` / `lo-fi` | — | Prompt-to-song only; not with `lyrics`. |\n| `duration` | integer 120–300 | — | Target length in seconds; omit to let the model decide. |\n| `gender` | `female` / `male` | — | Vocal gender; a cloned voice takes precedence. |\n| `reference_id` | string | — | From `mureka/files/upload` (purpose `reference`). Not with `melody_id`. |\n| `vocal_id` | string | — | From `mureka/voice/clone`. Not with `melody_id`. |\n| `melody_id` | string | — | From `mureka/files/upload` (purpose `melody`). Not with `prompt`, `reference_id` or `vocal_id`. |\n\n## Output\n\n- `url`: generated audio file.\n- `song_id`: reusable ID for other Mureka models that accept `song_id`.\n- `lyrics_sections`: timed lyric sections (times in milliseconds), when available.\n\n## Billing\n\n$0.225 per song when `lyrics` is provided; $0.75 per song when only a prompt (or other inputs without lyrics) is given.\n\n| Request | Price |\n|---|---|\n| Song from your lyrics | $0.225 |\n| Song from a prompt only | $0.75 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Provide `lyrics` for direct control over the words (and a lower price); use `prompt` + `styles` to let the model write them.\n- `melody_id` works with `lyrics` only; leave `prompt`, `reference_id` and `vocal_id` empty.\n\n## Also on SandBase\n\nRelated: `mureka/9/song`, `mureka/8/song`, `mureka/lyrics`, `mureka/voice/clone`.\n",
+  "page_url": "https://www.sandbase.ai/model/mureka/9.5/song",
+  "published_at": "2026-10-30T21:18:28.896Z",
+  "created_at": "2026-11-29T00:44:14.08Z"
+}

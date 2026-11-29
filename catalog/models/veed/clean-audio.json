@@ -1,0 +1,132 @@
+{
+  "name": "veed/clean-audio",
+  "display_name": "VEED Clean Audio",
+  "type": "audio",
+  "vendor": "VEED",
+  "vendor_slug": "veed",
+  "description": "VEED Clean Audio turns noisy speech recordings of up to 30 minutes into studio-quality 48 kHz voice with loudness normalization. It accepts audio or video files and returns the cleaned audio track.",
+  "tags": [
+    "audio-to-audio"
+  ],
+  "capabilities": [
+    "audio-to-audio"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "audio"
+    ],
+    "properties": {
+      "audio": {
+        "type": "string",
+        "title": "Audio",
+        "description": "Audio or video file or URL to clean (wav, mp3, m4a, aac, ogg, mp4, mov, webm, ...). A video's audio track is used; multi-channel input is mixed to mono. Up to 30 minutes and 512 MB."
+      },
+      "strength": {
+        "type": "number",
+        "title": "Strength",
+        "default": 0.874,
+        "maximum": 1,
+        "minimum": 0,
+        "description": "How much background is removed under speech: the suppression floor is 1 - strength (0.874 is about -18 dB). Lower keeps more room tone; silence between words is always cleaned."
+      },
+      "target_lufs": {
+        "type": "number",
+        "title": "Target Loudness (LUFS)",
+        "default": -19,
+        "maximum": -8,
+        "minimum": -40,
+        "description": "Integrated loudness of the output (ITU-R BS.1770), from -40 to -8. True peak is capped at -1.1 dBTP."
+      },
+      "output_format": {
+        "enum": [
+          "flac",
+          "wav"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "flac",
+        "description": "Container for the 48 kHz mono 16-bit output. FLAC is lossless at about half the size of WAV."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            },
+            "audio_duration": {
+              "type": "number",
+              "description": "Input length in seconds."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.max(1.0, Math.ceil((media_duration(params.audio) ?? 1800.0) / 60.0)) * 0.0125",
+    "formula_variables": [
+      "params.audio"
+    ],
+    "reference_price": 0.0125
+  },
+  "readme": "# VEED Clean Audio\n\nVEED Clean Audio turns noisy speech (up to 30 minutes) into studio-quality, loudness-normalized 48 kHz mono voice.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Noisy recording (audio or video), up to 30 minutes and 512 MB. |\n| `strength` | number 0–1 | 0.874 | Noise suppression under speech; lower keeps more room tone. |\n| `target_lufs` | number -40–-8 | -19 | Output loudness in LUFS. |\n| `output_format` | `flac` / `wav` | `flac` | Output file format. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | Cleaned audio (48 kHz mono 16-bit, same length as the input). |\n| `content_type` | MIME type of the file. |\n| `audio_duration` | Input length in seconds. |\n\n## Billing\n\n$0.0125 per started minute of input audio, with a 1-minute minimum, using the measured length. If the length cannot be read, the quote assumes the 30-minute maximum.\n\n| Audio | Price |\n|---|---|\n| 1 min | $0.0125 |\n| 10 min | $0.125 |\n| 30 min | $0.375 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `sandbase-ai/deepfilternet-3`.\n",
+  "page_url": "https://www.sandbase.ai/model/veed/clean-audio",
+  "published_at": "2026-09-30T15:01:28.049Z",
+  "created_at": "2026-11-29T01:43:23.922Z"
+}

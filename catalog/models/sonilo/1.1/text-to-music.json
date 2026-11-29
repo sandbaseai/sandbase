@@ -1,0 +1,133 @@
+{
+  "name": "sonilo/1.1/text-to-music",
+  "display_name": "Sonilo 1.1 Text to Music",
+  "type": "audio",
+  "vendor": "Sonilo",
+  "vendor_slug": "sonilo",
+  "description": "Sonilo 1.1 Text to Music generates an instrumental music track up to 10 minutes long from a text description of style, mood, and instruments.",
+  "tags": [
+    "text-to-music"
+  ],
+  "capabilities": [
+    "text-to-music"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "A blend of R&B warmth, soul depth, neo-soul texture, gospel spirit, pop clarity, and jazz sophistication."
+        ],
+        "description": "Description of the music to generate: style, mood, instruments."
+      },
+      "duration": {
+        "type": "integer",
+        "title": "Duration",
+        "default": 90,
+        "maximum": 600,
+        "minimum": 1,
+        "description": "Length of the track in seconds (1–600). Tracks shorter than 10 seconds are billed as 10 seconds."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.max(10.0, (params.duration ?? 90.0)) * 0.0025",
+    "formula_variables": [
+      "params.duration"
+    ],
+    "reference_price": 0.225,
+    "price_examples": [
+      {
+        "params": {
+          "duration": 1
+        },
+        "usd": 0.025
+      },
+      {
+        "params": {
+          "duration": 90
+        },
+        "usd": 0.225
+      },
+      {
+        "params": {
+          "duration": 600
+        },
+        "usd": 1.5
+      }
+    ]
+  },
+  "readme": "# Sonilo 1.1 Text to Music\n\nSonilo 1.1 Text to Music generates a music track up to 10 minutes from a text prompt.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Style, mood, instruments. |\n| `duration` | integer 1–600 | 90 | Track length in seconds. |\n\n## Billing\n\n$0.0025 per second of requested duration, with a 10-second minimum.\n\n| Length | Price |\n|---|---|\n| 5 s | $0.025 |\n| 90 s | $0.225 |\n| 600 s | $1.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- List genre, mood, and lead instruments in one sentence.\n\n## Also on SandBase\n\nRelated: `sonilo/1.1/text-to-sound-effects`, `sonilo/1.1/video-to-music`, `sonilo/1.1/video-to-sound-effects`.\n",
+  "page_url": "https://www.sandbase.ai/model/sonilo/1.1/text-to-music",
+  "published_at": "2026-06-03T18:40:52.042Z",
+  "created_at": "2026-08-17T09:10:40.204Z"
+}

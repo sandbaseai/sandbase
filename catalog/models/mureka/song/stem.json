@@ -1,0 +1,133 @@
+{
+  "name": "mureka/song/stem",
+  "display_name": "Mureka Stem Separation",
+  "type": "audio",
+  "vendor": "Mureka",
+  "vendor_slug": "mureka",
+  "description": "Mureka Stem Separation splits a song into separate vocal and instrument stems and returns them as a ZIP archive, with MIDI stems on supported separation models.",
+  "tags": [
+    "audio-to-audio"
+  ],
+  "capabilities": [
+    "audio-to-audio"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "audio"
+    ],
+    "properties": {
+      "audio": {
+        "type": "string",
+        "title": "Audio",
+        "description": "MP3 or M4A song file or URL to separate, up to 10 MB."
+      },
+      "stem_model": {
+        "enum": [
+          "audio-separation-1",
+          "audio-separation-2",
+          "audio-separation-3"
+        ],
+        "type": "string",
+        "title": "Stem Model",
+        "default": "audio-separation-3",
+        "description": "Separation model. It decides the available stems, MIDI output and price."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "ZIP archive of the separated audio stems."
+            },
+            "midi_url": {
+              "type": "string",
+              "description": "ZIP archive of separated MIDI stems, when the separation model provides them."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "((params.stem_model ?? \"audio-separation-3\") == \"audio-separation-1\" ? 0.09 : ((params.stem_model ?? \"audio-separation-3\") == \"audio-separation-2\" ? 1.05 : 0.2))",
+    "formula_variables": [
+      "params.stem_model"
+    ],
+    "reference_price": 0.2,
+    "price_examples": [
+      {
+        "params": {
+          "stem_model": "audio-separation-1"
+        },
+        "usd": 0.09
+      },
+      {
+        "params": {
+          "stem_model": "audio-separation-2"
+        },
+        "usd": 1.05
+      },
+      {
+        "params": {
+          "stem_model": "audio-separation-3"
+        },
+        "usd": 0.2
+      }
+    ]
+  },
+  "readme": "# Mureka Stem Separation\n\nMureka Stem Separation splits an MP3 or M4A song (up to 10 MB) into stems; the available stems and MIDI output depend on `stem_model`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | MP3 or M4A, up to 10 MB. |\n| `stem_model` | `audio-separation-1` / `audio-separation-2` / `audio-separation-3` | `audio-separation-3` | Decides stems, MIDI output and price. |\n\n## Output\n\n- `url`: ZIP archive of the separated audio stems.\n- `midi_url`: ZIP archive of MIDI stems, when available.\n\n## Billing\n\nCharged per separated song; the price depends on `stem_model`.\n\n| Stem model | Price |\n|---|---|\n| `audio-separation-1` | $0.09 |\n| `audio-separation-3` (default) | $0.20 |\n| `audio-separation-2` | $1.05 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `mureka/8/track`.\n",
+  "page_url": "https://www.sandbase.ai/model/mureka/song/stem",
+  "published_at": "2026-10-30T21:13:52.581Z",
+  "created_at": "2026-11-29T00:57:18.512Z"
+}
