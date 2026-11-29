@@ -110,7 +110,32 @@
     "model": "per_call",
     "per_call": 0.02
   },
+  "examples": [
+    {
+      "input": {
+        "prompt": "128 BPM tech house drum loop"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/0347ab03-d0e6-4aa6-bb05-d74bd4199aed/output/ffe52cc5-23d7-4b5f-9794-77fb12d53f05.wav"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "duration": 10,
+        "prompt": "Ocean waves crashing on a rocky shore with seagulls"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/d985be60-7c3c-493c-8e96-eb75f38e4ae4/output/50a1f764-39b3-4baf-aa1a-6a743ce6430d.wav"
+        }
+      ]
+    }
+  ],
   "readme": "# Stable Audio Open\n\nOpen-weight model for short music loops, drum beats, and sound effects up to 47 seconds from a text prompt.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text description of the audio to generate. |\n| `duration` | integer 1–47 | 30 | Length of the generated audio in seconds (1–47). |\n| `seconds_start` | integer 0–47 | 0 | Start point of the clip to generate, in seconds. |\n\n## Billing\n\n$0.02 per generation, regardless of duration or settings.\n\n| Request | Price |\n|---|---|\n| One track | $0.02 |\n| 10 tracks | $0.20 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Include tempo and genre (e.g. \"128 BPM tech house drum loop\"); the model works best on loops and one-shots.\n\n## Also on SandBase\n\nRelated: `stability-ai/stable-audio/2.5/text-to-audio`, `stability-ai/stable-audio/3/small/sfx/text-to-audio`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/stability-ai/stable-audio/open/cover-67cea7e0daf1.webp",
   "page_url": "https://www.sandbase.ai/model/stability-ai/stable-audio/open",
   "published_at": "2024-01-04T00:00:00Z",
   "created_at": "2026-05-15T23:10:40.165Z"

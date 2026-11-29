@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "sandbase-ai/deepfilternet-3", "audio": "<audio>"}'
+  -d '{"model": "sandbase-ai/deepfilternet-3", "audio": "https://static.sandbase.ai/examples/4976c0f1-b2e7-4876-835e-b1e5e9fcea04/input/2a35ef4e-7103-4e13-8b4d-eec32b10b8db.mp3"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('sandbase-ai/deepfilternet-3', {'audio': '<audio>'})
+result = SandBase().run('sandbase-ai/deepfilternet-3', {'audio': 'https://static.sandbase.ai/examples/4976c0f1-b2e7-4876-835e-b1e5e9fcea04/input/2a35ef4e-7103-4e13-8b4d-eec32b10b8db.mp3'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("sandbase-ai/deepfilternet-3", {
-  "audio": "<audio>"
+  "audio": "https://static.sandbase.ai/examples/4976c0f1-b2e7-4876-835e-b1e5e9fcea04/input/2a35ef4e-7103-4e13-8b4d-eec32b10b8db.mp3"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "sandbase-ai/deepfilternet-3", sandbase.Params{
-	"audio": "<audio>",
+	"audio": "https://static.sandbase.ai/examples/4976c0f1-b2e7-4876-835e-b1e5e9fcea04/input/2a35ef4e-7103-4e13-8b4d-eec32b10b8db.mp3",
 })
 ```
 

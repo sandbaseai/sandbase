@@ -145,7 +145,34 @@
     "model": "per_call",
     "per_call": 0.0248
   },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/357642b8-c701-4927-a96f-e558bb091ab5/input/5f093d66-d9eb-45c2-8e67-06d55828b03d.wav",
+        "prompt": "bossa nova bassline"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/357642b8-c701-4927-a96f-e558bb091ab5/output/75ae80c1-1a96-405d-be5c-6523c388aa24.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/dbed31d5-24c3-44a9-8e5c-11c5c66b91a2/input/2a0b4611-5249-412d-a6cb-72563c887aa4.mp3",
+        "init_noise_level": 0.6,
+        "prompt": "Reimagine as a lush string quartet arrangement"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/dbed31d5-24c3-44a9-8e5c-11c5c66b91a2/output/6bb6c21c-f898-4d54-90d5-f15111382877.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# Stable Audio 3 Small Music Audio to Audio\n\nReworks a source clip into new music from a prompt, up to 120 s of output.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text description of how the source audio should be transformed. |\n| `audio` | audio file or URL, required | — | Source audio file or URL to transform. |\n| `init_noise_level` | number 0–1 | 0.9 | Edit strength: 1.0 ignores the source, 0.1 stays close to it. |\n| `duration` | integer 1–120 | 30 | Length of the generated audio in seconds (1–120). |\n| `output_format` | `mp3` / `wav` / `flac` / `ogg` / `opus` / `m4a` / `aac` | `mp3` | Output file format. |\n| `negative_prompt` | string | — | What to avoid. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.0248 per generation, regardless of duration or settings.\n\n| Request | Price |\n|---|---|\n| One track | $0.0248 |\n| 10 tracks | $0.248 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the target style; lower `init_noise_level` (around 0.5) to keep more of the source rhythm and melody.\n\n## Also on SandBase\n\nRelated: `stability-ai/stable-audio/3/small/music/text-to-audio`, `stability-ai/stable-audio/3/small/music/audio-inpainting`, `stability-ai/stable-audio/3/small/music/audio-outpainting`, `stability-ai/stable-audio/3/small/music/base/audio-to-audio`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/stability-ai/stable-audio/3/small/music/audio-to-audio/cover-8cc92f71693e.webp",
   "page_url": "https://www.sandbase.ai/model/stability-ai/stable-audio/3/small/music/audio-to-audio",
   "published_at": "2026-06-03T23:38:50.458Z",
   "created_at": "2026-11-29T01:31:26.862Z"

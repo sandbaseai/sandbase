@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "meta/sam-audio/visual-separate", "video": "<video>"}'
+  -d '{"model": "meta/sam-audio/visual-separate", "prompt": "man on the left", "video": "https://static.sandbase.ai/examples/292dd70f-322b-41fd-9461-29162f6bcb60/input/9ed2656d-7461-43a2-85ee-4ea42b2fc92c.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('meta/sam-audio/visual-separate', {'video': '<video>'})
+result = SandBase().run('meta/sam-audio/visual-separate', {'prompt': 'man on the left', 'video': 'https://static.sandbase.ai/examples/292dd70f-322b-41fd-9461-29162f6bcb60/input/9ed2656d-7461-43a2-85ee-4ea42b2fc92c.mp4'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("meta/sam-audio/visual-separate", {
-  "video": "<video>"
+  "prompt": "man on the left",
+  "video": "https://static.sandbase.ai/examples/292dd70f-322b-41fd-9461-29162f6bcb60/input/9ed2656d-7461-43a2-85ee-4ea42b2fc92c.mp4"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +50,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "meta/sam-audio/visual-separate", sandbase.Params{
-	"video": "<video>",
+	"prompt": "man on the left",
+	"video": "https://static.sandbase.ai/examples/292dd70f-322b-41fd-9461-29162f6bcb60/input/9ed2656d-7461-43a2-85ee-4ea42b2fc92c.mp4",
 })
 ```
 

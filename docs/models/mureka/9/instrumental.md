@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "mureka/9/instrumental"}'
+  -d '{"model": "mureka/9/instrumental", "prompt": "Calm lo-fi beat with warm piano and soft vinyl crackle"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('mureka/9/instrumental', {})
+result = SandBase().run('mureka/9/instrumental', {'prompt': 'Calm lo-fi beat with warm piano and soft vinyl crackle'})
 print(result["outputs"])
 ```
 
@@ -42,7 +42,9 @@ print(result["outputs"])
 ```ts
 import { SandBase } from "@sandbaseai/sdk";
 
-const result = await new SandBase().run("mureka/9/instrumental", {});
+const result = await new SandBase().run("mureka/9/instrumental", {
+  "prompt": "Calm lo-fi beat with warm piano and soft vinyl crackle"
+});
 console.log(result.outputs);
 ```
 
@@ -50,7 +52,9 @@ console.log(result.outputs);
 
 ```go
 c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "mureka/9/instrumental", sandbase.Params{})
+run, err := c.Run(ctx, "mureka/9/instrumental", sandbase.Params{
+	"prompt": "Calm lo-fi beat with warm piano and soft vinyl crackle",
+})
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

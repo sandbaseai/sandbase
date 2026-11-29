@@ -151,7 +151,37 @@
     "model": "per_call",
     "per_call": 0.026
   },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/405c3d0b-2271-40b4-a01d-3cae9e3fb05a/input/7443e05b-3f19-4867-8672-199393c8c8e9.wav",
+        "mask_end_seconds": 8,
+        "mask_start_seconds": 4,
+        "prompt": "punchy kick drum fill"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/405c3d0b-2271-40b4-a01d-3cae9e3fb05a/output/ec62c52d-0392-4852-ba80-c3a9506cbfb5.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/8499ed03-fd6a-4c90-afc2-35b2a89194db/input/0f0743dd-c57a-4c43-a2fb-ac5455aab0f3.mp3",
+        "mask_end_seconds": 20,
+        "mask_start_seconds": 12,
+        "prompt": "Soaring electric guitar solo"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/8499ed03-fd6a-4c90-afc2-35b2a89194db/output/bfa95880-df68-4321-a5e6-cf5ebda33dbe.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# Stable Audio 3 Small Music Audio Inpainting\n\nRegenerates one time range of a source clip from a prompt (mask up to 120 s) and keeps the rest.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text description of what the masked region should become. |\n| `audio` | audio file or URL, required | — | Source audio file or URL. Only the masked region is regenerated. |\n| `mask_start_seconds` | number 0–120, required | — | Start of the region to regenerate, in seconds. |\n| `mask_end_seconds` | number 0–120, required | — | End of the region to regenerate; must be after `mask_start_seconds`. |\n| `output_format` | `mp3` / `wav` / `flac` / `ogg` / `opus` / `m4a` / `aac` | `mp3` | Output file format. |\n| `negative_prompt` | string | — | What to avoid. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.026 per generation, regardless of duration or settings.\n\n| Request | Price |\n|---|---|\n| One track | $0.026 |\n| 10 tracks | $0.26 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe only what the masked region should contain; keep the mask short so the edges blend with the source.\n\n## Also on SandBase\n\nRelated: `stability-ai/stable-audio/3/small/music/text-to-audio`, `stability-ai/stable-audio/3/small/music/audio-to-audio`, `stability-ai/stable-audio/3/small/music/audio-outpainting`, `stability-ai/stable-audio/3/small/music/base/audio-inpainting`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/stability-ai/stable-audio/3/small/music/audio-inpainting/cover-5eb2ab586b11.webp",
   "page_url": "https://www.sandbase.ai/model/stability-ai/stable-audio/3/small/music/audio-inpainting",
   "published_at": "2026-06-03T23:39:06.57Z",
   "created_at": "2026-11-29T01:29:39.384Z"

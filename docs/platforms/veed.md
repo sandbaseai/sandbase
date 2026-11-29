@@ -12,7 +12,7 @@ Call 2 VEED models through SandBase with one API key: no separate account, one b
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "veed/clean-audio", "audio": "<audio>"}'
+  -d '{"model": "veed/clean-audio", "audio": "https://static.sandbase.ai/examples/da4e8ed5-e2e4-4fd7-974a-6a9f7a4b77ba/input/ddc7ed57-efbf-4f93-8da9-2a51e2973294.m4a"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

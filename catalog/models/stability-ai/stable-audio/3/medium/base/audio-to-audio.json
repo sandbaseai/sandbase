@@ -145,7 +145,34 @@
     "model": "per_call",
     "per_call": 0.0523
   },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/3932488c-5ce7-4cbd-8c44-e1ee1ac4ad54/input/2ea8ac51-5b8a-4e6b-bb29-decaff9247a3.wav",
+        "prompt": "bossa nova bassline"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/3932488c-5ce7-4cbd-8c44-e1ee1ac4ad54/output/567ab727-3bc7-4646-8bd3-198e4b1fe367.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/9db3f34a-c594-4a98-ad1d-7ad694ecc816/input/741acddb-f7c3-4ebb-85e3-d27c359a3c4d.mp3",
+        "init_noise_level": 0.6,
+        "prompt": "Reimagine as a lush string quartet arrangement"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/9db3f34a-c594-4a98-ad1d-7ad694ecc816/output/ca4f4d24-ff78-40a8-8282-37fe76ba68e7.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# Stable Audio 3 Medium Base Audio to Audio\n\nReworks a source clip into new music, ambience and sound design from a prompt, up to 380 s of output. It uses the non-distilled base checkpoint (50 sampling steps).\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text description of how the source audio should be transformed. |\n| `audio` | audio file or URL, required | — | Source audio file or URL to transform. |\n| `init_noise_level` | number 0–1 | 0.9 | Edit strength: 1.0 ignores the source, 0.1 stays close to it. |\n| `duration` | integer 1–380 | 30 | Length of the generated audio in seconds (1–380). |\n| `output_format` | `mp3` / `wav` / `flac` / `ogg` / `opus` / `m4a` / `aac` | `mp3` | Output file format. |\n| `negative_prompt` | string | — | What to avoid. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.0523 per generation, regardless of duration or settings.\n\n| Request | Price |\n|---|---|\n| One track | $0.0523 |\n| 10 tracks | $0.523 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the target style; lower `init_noise_level` (around 0.5) to keep more of the source rhythm and melody.\n\n## Also on SandBase\n\nRelated: `stability-ai/stable-audio/3/medium/base/text-to-audio`, `stability-ai/stable-audio/3/medium/base/audio-inpainting`, `stability-ai/stable-audio/3/medium/base/audio-outpainting`, `stability-ai/stable-audio/3/medium/audio-to-audio`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/stability-ai/stable-audio/3/medium/base/audio-to-audio/cover-6352a8984946.webp",
   "page_url": "https://www.sandbase.ai/model/stability-ai/stable-audio/3/medium/base/audio-to-audio",
   "published_at": "2026-06-03T23:41:25.351Z",
   "created_at": "2026-11-29T01:28:26.785Z"

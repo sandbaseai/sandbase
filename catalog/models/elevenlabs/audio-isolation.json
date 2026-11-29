@@ -101,7 +101,31 @@
     ],
     "reference_price": 0.11
   },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/e03ada18-3573-498d-99e6-5d385eced84d/input/64b96f9b-a580-4e8d-ab04-63fa843f2d89.mp3"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e03ada18-3573-498d-99e6-5d385eced84d/output/7a7e1e89-d057-4766-9d73-a4d8cce8505f.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "video": "https://static.sandbase.ai/examples/39a30155-62b5-4d07-968b-e2b4c03a1046/input/780779a8-7e61-4db5-803f-62eeca2e5e19.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/39a30155-62b5-4d07-968b-e2b4c03a1046/output/a30901ba-69b6-4f42-9b99-6e4c5c3b0fcf.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# ElevenLabs Audio Isolation\n\nElevenLabs Audio Isolation strips background noise, music, and room sound from a recording and keeps the voice. It accepts an audio file or a video file.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL | — | Recording to clean. |\n| `video` | video file or URL | — | Use instead of `audio` to clean the speech in a video. |\n\nProvide one of `audio` or `video`. The output is an audio file.\n\n## Billing\n\n$0.11 per started minute of input. The charge uses the measured media length.\n\n| Input | Price |\n|---|---|\n| Up to 1 min | $0.11 |\n| 5 min | $0.55 |\n| 30 min | $3.30 |\n\nFailed runs are not charged.\n",
+  "cover_url": "https://static.sandbase.ai/covers/elevenlabs/audio-isolation/cover-d7d9f666882d.webp",
   "page_url": "https://www.sandbase.ai/model/elevenlabs/audio-isolation",
   "published_at": "2025-02-27T00:00:00Z",
   "created_at": "2026-05-16T01:49:20.991Z"

@@ -2,7 +2,7 @@
 
 `sandbase-ai/kokoro-tts/mandarin-chinese` · audio model · SandBase AI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0 per run, depending on parameters · **Modes:** async
+**Price:** from $0.0006 per run, depending on parameters · **Modes:** async
 
 Kokoro TTS Mandarin Chinese is a lightweight, fast text-to-speech model that reads Mandarin Chinese text with natural intonation using 8 preset voices and adjustable speed.
 
@@ -12,7 +12,7 @@ Kokoro TTS Mandarin Chinese is a lightweight, fast text-to-speech model that rea
 
 | parameters | USD |
 |---|---|
-| defaults | 0 |
+| defaults | 0.0006 |
 
 Formula: `len(params.text ?? "") / 1000 * 0.02`
 
@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "sandbase-ai/kokoro-tts/mandarin-chinese", "text": "每一个伟大的旅程，都始于勇敢迈出的第一步。加油，你可以做到！"}'
+  -d '{"model": "sandbase-ai/kokoro-tts/mandarin-chinese", "text": "每一个伟大的旅程，都始于勇敢迈出的第一步。加油，你可以做到！", "voice": "zf_xiaobei"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('sandbase-ai/kokoro-tts/mandarin-chinese', {'text': '每一个伟大的旅程，都始于勇敢迈出的第一步。加油，你可以做到！'})
+result = SandBase().run('sandbase-ai/kokoro-tts/mandarin-chinese', {'text': '每一个伟大的旅程，都始于勇敢迈出的第一步。加油，你可以做到！', 'voice': 'zf_xiaobei'})
 print(result["outputs"])
 ```
 
@@ -43,7 +43,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("sandbase-ai/kokoro-tts/mandarin-chinese", {
-  "text": "每一个伟大的旅程，都始于勇敢迈出的第一步。加油，你可以做到！"
+  "text": "每一个伟大的旅程，都始于勇敢迈出的第一步。加油，你可以做到！",
+  "voice": "zf_xiaobei"
 });
 console.log(result.outputs);
 ```
@@ -54,6 +55,7 @@ console.log(result.outputs);
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "sandbase-ai/kokoro-tts/mandarin-chinese", sandbase.Params{
 	"text": "每一个伟大的旅程，都始于勇敢迈出的第一步。加油，你可以做到！",
+	"voice": "zf_xiaobei",
 })
 ```
 

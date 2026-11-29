@@ -155,7 +155,36 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "duration": 10,
+        "negative_prompt": "music, voices",
+        "prompt": "Heavy rain on a metal roof with distant thunder"
+      },
+      "output": [
+        {
+          "content_type": "audio/wav",
+          "url": "https://static.sandbase.ai/examples/e892a0d3-db8d-41ba-af0e-3e010195a877/output/85edcae5-ba08-4af8-9d61-72105d7f0ce9.wav"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "duration": 5,
+        "prompt": "Heavy wooden door creaking open in an empty hall"
+      },
+      "output": [
+        {
+          "content_type": "audio/wav",
+          "url": "https://static.sandbase.ai/examples/58937170-a92a-473b-9db4-91907eda40eb/output/873ca3d7-cedc-42e6-9aad-da3002f0e4e7.wav"
+        }
+      ]
+    }
+  ],
   "readme": "# Mirelo SFX 2.0 Text to Audio\n\nMirelo SFX 2.0 generates sound effects and ambience from text, from 0.1 to 600 seconds long.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Sound to generate, up to 2,000 characters. |\n| `duration` | number 0.1–600 | 30 | Length in seconds; sets the price. |\n| `negative_prompt` | string | — | Sounds to keep out. |\n| `output_format` | `wav` / `mp3` / `aac` / `flac` | `wav` | Output file format. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.02 per second of requested audio, one file per request.\n\n| Length | Price |\n|---|---|\n| 5 s | $0.10 |\n| 30 s (default) | $0.60 |\n| 120 s | $2.40 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name the sound source, material, space and how it changes over time.\n- Use `negative_prompt` to keep out music or voices.\n\n## Also on SandBase\n\nRelated: `mirelo/sfx2.0/video-to-audio`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/mirelo/sfx2.0/text-to-audio/cover-8ddebadc867a.webp",
   "page_url": "https://www.sandbase.ai/model/mirelo/sfx2.0/text-to-audio",
   "published_at": "2026-10-14T13:00:23.644Z",
   "created_at": "2026-11-29T00:33:51.179Z"

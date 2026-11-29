@@ -126,7 +126,36 @@
     "model": "per_call",
     "per_call": 0.2
   },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/8941ef1e-5a34-4335-ac57-282ce1d36048/input/772c1c3b-ee37-48ce-b0fa-ffba0f0f108f.wav",
+        "duration": 45,
+        "prompt": "Post rock, guitars, bass, strings, euphoric, up-lifting, moody, flowing, raw, epic"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/8941ef1e-5a34-4335-ac57-282ce1d36048/output/47ab3001-917d-48b4-aa0e-819e9dfdfe4b.wav"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/6a0748ad-4986-4978-aec7-20bf8f256970/input/267d0722-4973-4afb-96dc-7452889a3cfa.mp3",
+        "duration": 30,
+        "prompt": "Dreamy lo-fi hip hop beat with dusty drums and warm keys",
+        "strength": 0.6
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/6a0748ad-4986-4978-aec7-20bf8f256970/output/6b24f5f0-56c0-4e58-bb5c-5c89511866db.wav"
+        }
+      ]
+    }
+  ],
   "readme": "# Stable Audio 2.5 Audio to Audio\n\nReworks a source clip into new audio from a prompt, with up to 190 seconds of output.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text description of how the source audio should be transformed. |\n| `audio` | audio file or URL, required | — | Source audio file or URL to transform. |\n| `strength` | number 0.01–1 | 0.8 | Edit strength: near 0 keeps the source, 1 ignores it. |\n| `duration` | integer 1–190 | — | Length of the generated audio in seconds (1–190). Defaults to the length of the source audio. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.20 per generation, regardless of duration or settings.\n\n| Request | Price |\n|---|---|\n| One track | $0.20 |\n| 10 tracks | $2.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the target style; lower `strength` (around 0.5) to keep more of the source rhythm and melody.\n\n## Also on SandBase\n\nRelated: `stability-ai/stable-audio/2.5/text-to-audio`, `stability-ai/stable-audio/2.5/inpaint`, `stability-ai/stable-audio/3/medium/audio-to-audio`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/stability-ai/stable-audio/2.5/audio-to-audio/cover-6218f8d5c077.webp",
   "page_url": "https://www.sandbase.ai/model/stability-ai/stable-audio/2.5/audio-to-audio",
   "published_at": "2025-09-10T11:51:47.856Z",
   "created_at": "2026-06-01T14:34:38.14Z"

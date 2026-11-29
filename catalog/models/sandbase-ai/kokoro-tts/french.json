@@ -122,11 +122,38 @@
     "price_examples": [
       {
         "params": {},
-        "usd": 0
+        "usd": 0.00158
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "text": "La seule limite à nos réalisations de demain, ce sont nos doutes d’aujourd’hui.",
+        "voice": "ff_siwis"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/dd4dd348-e842-451b-be2f-fd186b04ff46/output/54dcf83e-9c93-40fd-a300-93341e18aea7.wav"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "speed": 0.9,
+        "text": "Bienvenue à Paris ! Le prochain train pour Lyon partira dans dix minutes.",
+        "voice": "ff_siwis"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/1bf1e7ef-7799-4f8d-a3a3-913b8804c53c/output/ed8945ee-a6f5-4899-a3fc-b7c2f03d7f7a.wav"
+        }
+      ]
+    }
+  ],
   "readme": "# Kokoro TTS French\n\nKokoro TTS French is a lightweight 82M-parameter model that reads French text quickly with 1 preset voice and adjustable speed.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | `ff_siwis` | `ff_siwis` | Preset voice. |\n| `speed` | number 0.1–5 | 1 | 0.1–5× speaking rate. |\n\n## Billing\n\n$0.02 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.004 |\n| 1,000 characters | $0.02 |\n| 5,000 characters | $0.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation to control pauses; spell out numbers for exact pronunciation.\n\n## Also on SandBase\n\nRelated: `sandbase-ai/kokoro-tts`, `sandbase-ai/kokoro-tts/british-english`, `sandbase-ai/kokoro-tts/brazilian-portuguese`, `sandbase-ai/kokoro-tts/hindi`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/kokoro-tts/french/cover-587cc7174f29.webp",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/kokoro-tts/french",
   "published_at": "2025-02-14T00:00:00Z",
   "created_at": "2026-11-29T01:09:32.026Z"

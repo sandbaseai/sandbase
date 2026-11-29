@@ -2,7 +2,7 @@
 
 `resemble-ai/chatterbox-hd/text-to-speech` · audio model · Resemble AI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0 per run, depending on parameters · **Modes:** async
+**Price:** from $0.00296 per run, depending on parameters · **Modes:** async
 
 Chatterbox HD by Resemble AI generates expressive speech from text with nine preset voices or zero-shot voice cloning, an emotion exaggeration control, and optional 48 kHz output.
 
@@ -12,7 +12,7 @@ Chatterbox HD by Resemble AI generates expressive speech from text with nine pre
 
 | parameters | USD |
 |---|---|
-| defaults | 0 |
+| defaults | 0.00296 |
 
 Formula: `len(params.text ?? "") / 1000 * 0.04`
 
@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "resemble-ai/chatterbox-hd/text-to-speech", "text": "My name is Maximus Decimus Meridius, commander of the Armies of the North."}'
+  -d '{"model": "resemble-ai/chatterbox-hd/text-to-speech", "reference_audio": "https://static.sandbase.ai/examples/5744a1e2-6300-4709-bcc0-233dc8659c56/input/e77346ec-7e70-4595-810a-512a2f34125c.mp3", "text": "My name is Maximus Decimus Meridius, commander of the Armies of the North."}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('resemble-ai/chatterbox-hd/text-to-speech', {'text': 'My name is Maximus Decimus Meridius, commander of the Armies of the North.'})
+result = SandBase().run('resemble-ai/chatterbox-hd/text-to-speech', {'reference_audio': 'https://static.sandbase.ai/examples/5744a1e2-6300-4709-bcc0-233dc8659c56/input/e77346ec-7e70-4595-810a-512a2f34125c.mp3', 'text': 'My name is Maximus Decimus Meridius, commander of the Armies of the North.'})
 print(result["outputs"])
 ```
 
@@ -43,6 +43,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("resemble-ai/chatterbox-hd/text-to-speech", {
+  "reference_audio": "https://static.sandbase.ai/examples/5744a1e2-6300-4709-bcc0-233dc8659c56/input/e77346ec-7e70-4595-810a-512a2f34125c.mp3",
   "text": "My name is Maximus Decimus Meridius, commander of the Armies of the North."
 });
 console.log(result.outputs);
@@ -53,6 +54,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "resemble-ai/chatterbox-hd/text-to-speech", sandbase.Params{
+	"reference_audio": "https://static.sandbase.ai/examples/5744a1e2-6300-4709-bcc0-233dc8659c56/input/e77346ec-7e70-4595-810a-512a2f34125c.mp3",
 	"text": "My name is Maximus Decimus Meridius, commander of the Armies of the North.",
 })
 ```

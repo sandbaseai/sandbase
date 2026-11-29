@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "google/lyria-3-pro-preview", "prompt": "An uplifting indie pop song with bright acoustic guitar, warm female vocals, and a catchy chorus about a summer road trip, 110 BPM."}'
+  -d '{"model": "google/lyria-3-pro-preview", "image": "https://static.sandbase.ai/examples/15c51259-b4ab-44ae-8bfd-e2773cc73f09/input/edee4862-3a49-42d5-a6c4-889ced921910.png", "prompt": "An energetic electronic dance track with soaring synth leads, punchy four-on-the-floor kick drums, and a catchy vocal hook singing '\''Feel the rhythm, feel the night'\''. 128 BPM."}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('google/lyria-3-pro-preview', {'prompt': 'An uplifting indie pop song with bright acoustic guitar, warm female vocals, and a catchy chorus about a summer road trip, 110 BPM.'})
+result = SandBase().run('google/lyria-3-pro-preview', {'image': 'https://static.sandbase.ai/examples/15c51259-b4ab-44ae-8bfd-e2773cc73f09/input/edee4862-3a49-42d5-a6c4-889ced921910.png', 'prompt': "An energetic electronic dance track with soaring synth leads, punchy four-on-the-floor kick drums, and a catchy vocal hook singing 'Feel the rhythm, feel the night'. 128 BPM."})
 print(result["outputs"])
 ```
 
@@ -37,7 +37,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("google/lyria-3-pro-preview", {
-  "prompt": "An uplifting indie pop song with bright acoustic guitar, warm female vocals, and a catchy chorus about a summer road trip, 110 BPM."
+  "image": "https://static.sandbase.ai/examples/15c51259-b4ab-44ae-8bfd-e2773cc73f09/input/edee4862-3a49-42d5-a6c4-889ced921910.png",
+  "prompt": "An energetic electronic dance track with soaring synth leads, punchy four-on-the-floor kick drums, and a catchy vocal hook singing 'Feel the rhythm, feel the night'. 128 BPM."
 });
 console.log(result.outputs);
 ```
@@ -47,7 +48,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "google/lyria-3-pro-preview", sandbase.Params{
-	"prompt": "An uplifting indie pop song with bright acoustic guitar, warm female vocals, and a catchy chorus about a summer road trip, 110 BPM.",
+	"image": "https://static.sandbase.ai/examples/15c51259-b4ab-44ae-8bfd-e2773cc73f09/input/edee4862-3a49-42d5-a6c4-889ced921910.png",
+	"prompt": "An energetic electronic dance track with soaring synth leads, punchy four-on-the-floor kick drums, and a catchy vocal hook singing 'Feel the rhythm, feel the night'. 128 BPM.",
 })
 ```
 

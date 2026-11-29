@@ -114,7 +114,35 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "prompt": "Calm lo-fi beat with warm piano and soft vinyl crackle"
+      },
+      "output": [
+        {
+          "lyrics_sections": null,
+          "song_id": "174588929703938",
+          "url": "https://static.sandbase.ai/examples/b3263242-e1c2-48a7-8a34-b3ce808309b1/output/f363ace7-ad5f-4151-8056-e48569c0ba85.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "prompt": "Epic orchestral battle theme with pounding war drums and heroic brass"
+      },
+      "output": [
+        {
+          "lyrics_sections": null,
+          "song_id": "174588954673153",
+          "url": "https://static.sandbase.ai/examples/5e77d2b2-b4e9-4251-a056-83b99c6677f7/output/bcf549b5-aaa7-441f-a987-f60539464afa.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# Mureka 9 Instrumental\n\nMureka 9 Instrumental composes a vocal-free track from a `prompt` or an uploaded instrumental reference (`instrumental_id`).\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, up to 1,024 chars | — | Describe the instrumental. One of `prompt` / `instrumental_id`. |\n| `instrumental_id` | string | — | From `mureka/files/upload` (purpose `instrumental`). One of `prompt` / `instrumental_id`. |\n\n## Output\n\n- `url`: generated audio file.\n- `song_id`: reusable ID for other Mureka models that accept `song_id`.\n- `lyrics_sections`: timed lyric sections (times in milliseconds), when available.\n\n## Billing\n\n$0.07 per track. Each request returns one result.\n\n| Request | Price |\n|---|---|\n| One track | $0.07 |\n| 10 tracks | $0.70 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name genre, instruments, tempo and mood in `prompt`.\n\n## Also on SandBase\n\nRelated: `mureka/9.5/instrumental`, `mureka/8/instrumental`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/mureka/9/instrumental/cover-7ac92c4789e2.webp",
   "page_url": "https://www.sandbase.ai/model/mureka/9/instrumental",
   "published_at": "2026-10-30T21:15:41.842Z",
   "created_at": "2026-11-29T00:47:42.859Z"

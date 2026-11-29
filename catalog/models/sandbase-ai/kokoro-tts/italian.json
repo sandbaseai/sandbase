@@ -123,11 +123,37 @@
     "price_examples": [
       {
         "params": {},
-        "usd": 0
+        "usd": 0.00172
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "text": "Ogni giorno è una nuova opportunità per scrivere la tua storia. Rendila straordinaria!",
+        "voice": "if_sara"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/6d7b3f21-813f-4422-93ed-b21cc50aeea7/output/987539f7-e302-4eaa-bf23-0db733179a9c.wav"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "text": "Buongiorno! Oggi vi porto a scoprire i segreti della vera pizza napoletana.",
+        "voice": "im_nicola"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/c5c21b98-0fd2-43a0-bf11-fcd3c149eaa1/output/ea0a4b2b-9293-42e4-9c39-b32bfad4df37.wav"
+        }
+      ]
+    }
+  ],
   "readme": "# Kokoro TTS Italian\n\nKokoro TTS Italian is a lightweight 82M-parameter model that reads Italian text quickly with 2 preset voices and adjustable speed.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | `if_sara` / `im_nicola` | `if_sara` | Preset voice (f = female, m = male). |\n| `speed` | number 0.1–5 | 1 | 0.1–5× speaking rate. |\n\n## Billing\n\n$0.02 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.004 |\n| 1,000 characters | $0.02 |\n| 5,000 characters | $0.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation to control pauses; spell out numbers for exact pronunciation.\n\n## Also on SandBase\n\nRelated: `sandbase-ai/kokoro-tts`, `sandbase-ai/kokoro-tts/british-english`, `sandbase-ai/kokoro-tts/brazilian-portuguese`, `sandbase-ai/kokoro-tts/french`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/kokoro-tts/italian/cover-b76a9450a85d.webp",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/kokoro-tts/italian",
   "published_at": "2025-02-14T00:00:00Z",
   "created_at": "2026-11-29T01:11:06.563Z"

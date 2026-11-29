@@ -134,7 +134,38 @@
     ],
     "reference_price": 0.05
   },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/f8fec3d8-ddfe-43e2-98e6-d035d04578a2/input/3d1c2154-d87f-4d9f-b273-269231966b85.wav",
+        "prompt": "piano playing"
+      },
+      "output": [
+        {
+          "duration": 26.6,
+          "residual_url": "https://static.sandbase.ai/examples/f8fec3d8-ddfe-43e2-98e6-d035d04578a2/output/e9790f5d-d910-4921-9a0c-dde0b86aa614.wav",
+          "url": "https://static.sandbase.ai/examples/f8fec3d8-ddfe-43e2-98e6-d035d04578a2/output/071d8150-da2e-4aea-9b6a-4b87c39e8247.wav"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/fea0c27b-e894-4d26-85e7-bdda458a9a9a/input/650c3fdd-11c3-4882-a556-848766bfc6ea.m4a",
+        "predict_spans": true,
+        "prompt": "person talking"
+      },
+      "output": [
+        {
+          "duration": 20.76,
+          "residual_url": "https://static.sandbase.ai/examples/fea0c27b-e894-4d26-85e7-bdda458a9a9a/output/6009c6c0-1fdd-4898-b8e9-0844b7e76ac9.wav",
+          "url": "https://static.sandbase.ai/examples/fea0c27b-e894-4d26-85e7-bdda458a9a9a/output/0375f7f4-1dbd-4569-87b0-422b23a3479c.wav"
+        }
+      ]
+    }
+  ],
   "readme": "# SAM Audio Separate\n\nSAM Audio isolates any sound you describe in text and returns it with the residual track.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Recording to separate (WAV, MP3, FLAC). |\n| `prompt` | string, required | — | Sound to isolate. |\n| `predict_spans` | boolean | false | Detect where the target sound occurs before separating. |\n| `reranking_candidates` | integer 1–7 | 1 | Extra candidates improve quality; each adds $0.025 per 30 s. |\n| `output_format` | `wav` / `mp3` | `wav` | Output file format. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | Isolated target sound. |\n| `residual_url` | Everything else (the input minus the target). |\n| `duration` | Output length in seconds. |\n\n## Billing\n\n$0.05 per started 30 seconds of output audio, plus $0.025 per 30 seconds for each extra reranking candidate. The final charge uses the measured output length; the quote uses the input length (10 minutes if it cannot be read).\n\n| Audio | Price |\n|---|---|\n| 30 s, 1 candidate | $0.05 |\n| 2 min, 1 candidate | $0.20 |\n| 2 min, 3 candidates | $0.40 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name the sound plainly, for example `man singing` or `dog barking`.\n\n## Also on SandBase\n\nRelated: `meta/sam-audio/span-separate`, `meta/sam-audio/visual-separate`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/meta/sam-audio/separate/cover-8c846df2f7fb.webp",
   "page_url": "https://www.sandbase.ai/model/meta/sam-audio/separate",
   "published_at": "2025-12-30T16:38:04.429Z",
   "created_at": "2026-11-29T00:20:58.17Z"

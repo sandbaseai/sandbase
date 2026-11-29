@@ -27,7 +27,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "sonilo/1.1/text-to-music", "prompt": "A blend of R&B warmth, soul depth, neo-soul texture, gospel spirit, pop clarity, and jazz sophistication."}'
+  -d '{"model": "sonilo/1.1/text-to-music", "duration": 30, "prompt": "A blend of R&B warmth, soul depth, neo-soul texture, gospel spirit, pop clarity, and jazz sophistication."}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -35,7 +35,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('sonilo/1.1/text-to-music', {'prompt': 'A blend of R&B warmth, soul depth, neo-soul texture, gospel spirit, pop clarity, and jazz sophistication.'})
+result = SandBase().run('sonilo/1.1/text-to-music', {'duration': 30, 'prompt': 'A blend of R&B warmth, soul depth, neo-soul texture, gospel spirit, pop clarity, and jazz sophistication.'})
 print(result["outputs"])
 ```
 
@@ -45,6 +45,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("sonilo/1.1/text-to-music", {
+  "duration": 30,
   "prompt": "A blend of R&B warmth, soul depth, neo-soul texture, gospel spirit, pop clarity, and jazz sophistication."
 });
 console.log(result.outputs);
@@ -55,6 +56,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "sonilo/1.1/text-to-music", sandbase.Params{
+	"duration": 30,
 	"prompt": "A blend of R&B warmth, soul depth, neo-soul texture, gospel spirit, pop clarity, and jazz sophistication.",
 })
 ```

@@ -112,6 +112,7 @@
     "reference_price": 0.01
   },
   "readme": "# Audio Understanding\n\nAsk a question about an audio recording and get a text answer: topics, speakers, emotions, sounds and more.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Recording to analyze. |\n| `prompt` | string, required | — | Question about the audio, up to 10,000 characters. |\n| `detailed_analysis` | boolean | false | Ask for a longer, more detailed answer. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `text` | Answer to the prompt. |\n\n## Billing\n\n$0.01 per started 5 seconds of input audio ($0.12 per minute), using the measured audio length. If the length cannot be read, the quote assumes 10 minutes.\n\n| Audio | Price |\n|---|---|\n| 5 s | $0.01 |\n| 1 min | $0.12 |\n| 5 min | $0.60 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Ask one specific question per request, such as the main topic, the number of speakers or the mood.\n",
+  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/audio-understanding/cover-4aa4aac87292.webp",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/audio-understanding",
   "published_at": "2025-10-24T16:53:57.084Z",
   "created_at": "2026-11-29T01:04:50.455Z"

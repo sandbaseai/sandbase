@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "stability-ai/stable-audio/3/small/sfx/base/audio-to-audio", "prompt": "bossa nova bassline", "audio": "https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav"}'
+  -d '{"model": "stability-ai/stable-audio/3/small/sfx/base/audio-to-audio", "audio": "https://static.sandbase.ai/examples/85f7639f-b570-47ae-9dc7-2bf4ee3539ef/input/62ef50cb-8db3-4fe7-91c0-caec0ba736d1.wav", "duration": 10, "prompt": "Mechanical factory soundscape with metallic clanks and steam hisses"}'
 ```
 
 **Python** ([sdk/python](../../../../../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('stability-ai/stable-audio/3/small/sfx/base/audio-to-audio', {'prompt': 'bossa nova bassline', 'audio': 'https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav'})
+result = SandBase().run('stability-ai/stable-audio/3/small/sfx/base/audio-to-audio', {'audio': 'https://static.sandbase.ai/examples/85f7639f-b570-47ae-9dc7-2bf4ee3539ef/input/62ef50cb-8db3-4fe7-91c0-caec0ba736d1.wav', 'duration': 10, 'prompt': 'Mechanical factory soundscape with metallic clanks and steam hisses'})
 print(result["outputs"])
 ```
 
@@ -37,8 +37,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("stability-ai/stable-audio/3/small/sfx/base/audio-to-audio", {
-  "prompt": "bossa nova bassline",
-  "audio": "https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav"
+  "audio": "https://static.sandbase.ai/examples/85f7639f-b570-47ae-9dc7-2bf4ee3539ef/input/62ef50cb-8db3-4fe7-91c0-caec0ba736d1.wav",
+  "duration": 10,
+  "prompt": "Mechanical factory soundscape with metallic clanks and steam hisses"
 });
 console.log(result.outputs);
 ```
@@ -48,8 +49,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "stability-ai/stable-audio/3/small/sfx/base/audio-to-audio", sandbase.Params{
-	"prompt": "bossa nova bassline",
-	"audio": "https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav",
+	"audio": "https://static.sandbase.ai/examples/85f7639f-b570-47ae-9dc7-2bf4ee3539ef/input/62ef50cb-8db3-4fe7-91c0-caec0ba736d1.wav",
+	"duration": 10,
+	"prompt": "Mechanical factory soundscape with metallic clanks and steam hisses",
 })
 ```
 

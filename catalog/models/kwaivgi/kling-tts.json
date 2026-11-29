@@ -62,8 +62,6 @@
           "uk_man2",
           "laopopo_speech02",
           "heainainai_speech02",
-          "reader_en_m-v1",
-          "commercial_lady_en_f-v1",
           "tiyuxi_xuedi",
           "tiexin_nanyou",
           "girlfriend_1_speech02",
@@ -162,7 +160,22 @@
     "model": "per_call",
     "per_call": 0.007
   },
+  "examples": [
+    {
+      "input": {
+        "text": "Introducing the all-new SmartBrew. Fresh coffee, ready the moment you wake up.",
+        "voice_id": "genshin_vindi2",
+        "voice_speed": 1.2
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/1379ca9e-1130-43c0-8805-c49a2f558d13/output/87d65f23-5db5-4e6c-a249-8e5a7a00140e.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# Kling TTS\n\nKling TTS reads up to 500 characters of text with one of 46 preset Chinese and English voices, at 0.8–2× speed. The voice IDs match the ones used by Kling lip-sync.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak, up to 500 characters. |\n| `voice_id` | string | `genshin_vindi2` | Preset voice. See the schema for supported values. |\n| `voice_speed` | number 0.8–2 | 1 | Speaking rate. |\n\n## Billing\n\n$0.007 per request.\n\n| Request | Price |\n|---|---|\n| One clip (up to 500 characters) | $0.007 |\n| 10 clips | $0.07 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `kwaivgi/kling-video/create-voice`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-tts/cover-01d0d0565498.webp",
   "page_url": "https://www.sandbase.ai/model/kwaivgi/kling-tts",
   "published_at": "2025-09-13T07:45:11.363Z",
   "created_at": "2026-06-01T13:58:45.188Z"

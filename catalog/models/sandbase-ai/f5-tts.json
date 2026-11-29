@@ -135,11 +135,27 @@
     "price_examples": [
       {
         "params": {},
-        "usd": 0
+        "usd": 0.0081
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "reference_audio": "https://static.sandbase.ai/examples/77d7adfd-d725-4fa8-81ee-54cc99d62db9/input/c576ccbe-4642-4e13-81fc-090e562f1610.wav",
+        "reference_text": "Some call me nature, others call me mother nature.",
+        "text": "I don't really care what you call me. I've been a silent spectator, watching species evolve, empires rise and fall. But always remember, I am mighty and enduring."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/77d7adfd-d725-4fa8-81ee-54cc99d62db9/output/0c775d6e-1e01-4a78-bb0a-85f30bf35e26.wav"
+        }
+      ],
+      "default": true
+    }
+  ],
   "readme": "# F5 TTS\n\nF5 TTS speaks up to 5,000 characters of text in a voice cloned from a reference clip, using the F5-TTS or E2-TTS model.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `reference_audio` | audio file or URL, required | — | Voice to clone. |\n| `reference_text` | string | `` | Transcript of the reference clip; auto-transcribed when empty. |\n| `tts_model` | `F5-TTS` / `E2-TTS` | `F5-TTS` | Synthesis model. |\n| `remove_silence` | boolean | true | Trim silences from the output. |\n\n## Billing\n\n$0.05 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.01 |\n| 1,000 characters | $0.05 |\n| 5,000 characters | $0.25 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Provide `reference_text` for the clip to avoid transcription errors.\n",
+  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/f5-tts/cover-243e3c54f098.webp",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/f5-tts",
   "published_at": "2024-10-17T00:00:00Z",
   "created_at": "2026-11-29T01:05:58.992Z"

@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "elevenlabs/voice-changer", "audio": "https://static.sandbase.ai/examples/elevenlabs/voice-changer/input_audio_0.mp3"}'
+  -d '{"model": "elevenlabs/voice-changer", "audio": "https://static.sandbase.ai/examples/a14c197d-e7d5-4d96-8c74-be8a46b6af2d/input/acfb5f5e-dc78-4737-b0b8-754f06dd0194.mp3", "voice": "Aria"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('elevenlabs/voice-changer', {'audio': 'https://static.sandbase.ai/examples/elevenlabs/voice-changer/input_audio_0.mp3'})
+result = SandBase().run('elevenlabs/voice-changer', {'audio': 'https://static.sandbase.ai/examples/a14c197d-e7d5-4d96-8c74-be8a46b6af2d/input/acfb5f5e-dc78-4737-b0b8-754f06dd0194.mp3', 'voice': 'Aria'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("elevenlabs/voice-changer", {
-  "audio": "https://static.sandbase.ai/examples/elevenlabs/voice-changer/input_audio_0.mp3"
+  "audio": "https://static.sandbase.ai/examples/a14c197d-e7d5-4d96-8c74-be8a46b6af2d/input/acfb5f5e-dc78-4737-b0b8-754f06dd0194.mp3",
+  "voice": "Aria"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +50,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "elevenlabs/voice-changer", sandbase.Params{
-	"audio": "https://static.sandbase.ai/examples/elevenlabs/voice-changer/input_audio_0.mp3",
+	"audio": "https://static.sandbase.ai/examples/a14c197d-e7d5-4d96-8c74-be8a46b6af2d/input/acfb5f5e-dc78-4737-b0b8-754f06dd0194.mp3",
+	"voice": "Aria",
 })
 ```
 

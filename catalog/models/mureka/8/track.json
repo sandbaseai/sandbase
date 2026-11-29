@@ -171,7 +171,41 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "generate_type": "Bass",
+        "prompt": "Punchy funk bass line locked to the kick drum",
+        "song_id": "174557994680323"
+      },
+      "output": [
+        {
+          "lyrics_sections": null,
+          "song_id": "174588835135491",
+          "url": "https://static.sandbase.ai/examples/90f302d7-2d95-4cc2-9f20-5cca03fc89de/output/a2dfa925-d521-4edf-9631-bbae74f8b05a.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "generate_end": 48440,
+        "generate_start": 35800,
+        "generate_type": "Strings",
+        "prompt": "Lush cinematic string section swelling under the chorus",
+        "upload_audio_id": "174588403187713"
+      },
+      "output": [
+        {
+          "lyrics_sections": null,
+          "song_id": "174588820717569",
+          "url": "https://static.sandbase.ai/examples/1d2c9bf7-0fed-429e-891c-458bb04eb327/output/a316ab36-ff2c-4053-8cfd-e0f509ef2758.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# Mureka 8 Track\n\nMureka 8 Track adds one new part (vocals, drums, bass, guitar, strings and more) to an existing song, optionally only in a time region.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `song_id` | string | — | From `mureka/9.5/song`, `mureka/9/song` or `mureka/8/song`. One of `song_id` / `upload_audio_id`. |\n| `upload_audio_id` | string | — | From `mureka/files/upload` (purpose `audio`). One of `song_id` / `upload_audio_id`. |\n| `generate_type` | `Vocals` / `Instrumental` / `Drums` / `Bass` / `Guitar` / `Keyboard` / `Percussion` / `Strings` / `Synth` / `FX` / `Brass` / `Woodwinds`, required | — | Track to add. |\n| `prompt` | string, required, up to 1,024 chars | — | Style of the new track. |\n| `lyrics` | string, up to 5,000 chars | — | For `Vocals` tracks. |\n| `vocal_gender` | `female` / `male` | — | Only with `generate_type` `Vocals`. |\n| `generate_start` | integer (ms) | — | Region start in milliseconds. |\n| `generate_end` | integer (ms) | — | Region end in ms; needs `generate_start`. |\n\n## Output\n\n- `url`: generated audio file.\n- `song_id`: reusable ID for other Mureka models that accept `song_id`.\n- `lyrics_sections`: timed lyric sections (times in milliseconds), when available.\n\n## Billing\n\n$0.09 per track. Each request returns one result.\n\n| Request | Price |\n|---|---|\n| One track | $0.09 |\n| 10 tracks | $0.90 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe how the new part should play (rhythm, tone, energy) in `prompt`.\n\n## Also on SandBase\n\nRelated: `mureka/song/stem`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/mureka/8/track/cover-81195355fc44.webp",
   "page_url": "https://www.sandbase.ai/model/mureka/8/track",
   "published_at": "2026-10-30T21:15:00.972Z",
   "created_at": "2026-11-29T00:43:57.517Z"

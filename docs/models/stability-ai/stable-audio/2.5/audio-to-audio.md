@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "stability-ai/stable-audio/2.5/audio-to-audio", "prompt": "Post rock, guitars, bass, strings, euphoric, up-lifting, moody, flowing, raw, epic", "audio": "https://static.sandbase.ai/examples/stability-ai/stable-audio/2.5/audio-to-audio/input_audio_0.wav"}'
+  -d '{"model": "stability-ai/stable-audio/2.5/audio-to-audio", "audio": "https://static.sandbase.ai/examples/8941ef1e-5a34-4335-ac57-282ce1d36048/input/772c1c3b-ee37-48ce-b0fa-ffba0f0f108f.wav", "duration": 45, "prompt": "Post rock, guitars, bass, strings, euphoric, up-lifting, moody, flowing, raw, epic"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('stability-ai/stable-audio/2.5/audio-to-audio', {'prompt': 'Post rock, guitars, bass, strings, euphoric, up-lifting, moody, flowing, raw, epic', 'audio': 'https://static.sandbase.ai/examples/stability-ai/stable-audio/2.5/audio-to-audio/input_audio_0.wav'})
+result = SandBase().run('stability-ai/stable-audio/2.5/audio-to-audio', {'audio': 'https://static.sandbase.ai/examples/8941ef1e-5a34-4335-ac57-282ce1d36048/input/772c1c3b-ee37-48ce-b0fa-ffba0f0f108f.wav', 'duration': 45, 'prompt': 'Post rock, guitars, bass, strings, euphoric, up-lifting, moody, flowing, raw, epic'})
 print(result["outputs"])
 ```
 
@@ -37,8 +37,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("stability-ai/stable-audio/2.5/audio-to-audio", {
-  "prompt": "Post rock, guitars, bass, strings, euphoric, up-lifting, moody, flowing, raw, epic",
-  "audio": "https://static.sandbase.ai/examples/stability-ai/stable-audio/2.5/audio-to-audio/input_audio_0.wav"
+  "audio": "https://static.sandbase.ai/examples/8941ef1e-5a34-4335-ac57-282ce1d36048/input/772c1c3b-ee37-48ce-b0fa-ffba0f0f108f.wav",
+  "duration": 45,
+  "prompt": "Post rock, guitars, bass, strings, euphoric, up-lifting, moody, flowing, raw, epic"
 });
 console.log(result.outputs);
 ```
@@ -48,8 +49,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "stability-ai/stable-audio/2.5/audio-to-audio", sandbase.Params{
+	"audio": "https://static.sandbase.ai/examples/8941ef1e-5a34-4335-ac57-282ce1d36048/input/772c1c3b-ee37-48ce-b0fa-ffba0f0f108f.wav",
+	"duration": 45,
 	"prompt": "Post rock, guitars, bass, strings, euphoric, up-lifting, moody, flowing, raw, epic",
-	"audio": "https://static.sandbase.ai/examples/stability-ai/stable-audio/2.5/audio-to-audio/input_audio_0.wav",
 })
 ```
 

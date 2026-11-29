@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "resemble-ai/chatterbox-hd/speech-to-speech", "audio": "https://storage.googleapis.com/chatterbox-demo-samples/samples/duff_stewie.wav"}'
+  -d '{"model": "resemble-ai/chatterbox-hd/speech-to-speech", "audio": "https://static.sandbase.ai/examples/3fa47a46-7f9e-421a-9047-e9f028f6392a/input/5fb6e6a0-e664-4125-ad8b-22226237b968.wav", "reference_audio": "https://static.sandbase.ai/examples/3fa47a46-7f9e-421a-9047-e9f028f6392a/input/0228569a-2e7e-4eed-a4eb-a1a13778b043.wav"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('resemble-ai/chatterbox-hd/speech-to-speech', {'audio': 'https://storage.googleapis.com/chatterbox-demo-samples/samples/duff_stewie.wav'})
+result = SandBase().run('resemble-ai/chatterbox-hd/speech-to-speech', {'audio': 'https://static.sandbase.ai/examples/3fa47a46-7f9e-421a-9047-e9f028f6392a/input/5fb6e6a0-e664-4125-ad8b-22226237b968.wav', 'reference_audio': 'https://static.sandbase.ai/examples/3fa47a46-7f9e-421a-9047-e9f028f6392a/input/0228569a-2e7e-4eed-a4eb-a1a13778b043.wav'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("resemble-ai/chatterbox-hd/speech-to-speech", {
-  "audio": "https://storage.googleapis.com/chatterbox-demo-samples/samples/duff_stewie.wav"
+  "audio": "https://static.sandbase.ai/examples/3fa47a46-7f9e-421a-9047-e9f028f6392a/input/5fb6e6a0-e664-4125-ad8b-22226237b968.wav",
+  "reference_audio": "https://static.sandbase.ai/examples/3fa47a46-7f9e-421a-9047-e9f028f6392a/input/0228569a-2e7e-4eed-a4eb-a1a13778b043.wav"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +50,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "resemble-ai/chatterbox-hd/speech-to-speech", sandbase.Params{
-	"audio": "https://storage.googleapis.com/chatterbox-demo-samples/samples/duff_stewie.wav",
+	"audio": "https://static.sandbase.ai/examples/3fa47a46-7f9e-421a-9047-e9f028f6392a/input/5fb6e6a0-e664-4125-ad8b-22226237b968.wav",
+	"reference_audio": "https://static.sandbase.ai/examples/3fa47a46-7f9e-421a-9047-e9f028f6392a/input/0228569a-2e7e-4eed-a4eb-a1a13778b043.wav",
 })
 ```
 

@@ -128,7 +128,32 @@
     "model": "per_call",
     "per_call": 0.0479
   },
+  "examples": [
+    {
+      "input": {
+        "prompt": "An anthemic Pop Rock instrumental that fills your head with nostalgic thoughtfulness"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/a8b92fe3-4cb4-483c-9034-01b9111516e2/output/a08f5b26-f8d7-459a-b01c-33df8593b178.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "duration": 20,
+        "prompt": "Deep house groove with a rolling bassline and airy pads, 122 BPM"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/0eef61f1-3646-40d8-8860-8958822523c1/output/a9050364-1f1e-4599-b320-0f6c38ea4445.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# Stable Audio 3 Medium Base Text to Audio\n\nGenerates music, ambience and sound design up to about 6 minutes (380 s) from a text prompt. It uses the non-distilled base checkpoint (50 sampling steps).\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text description of the audio to generate. |\n| `duration` | integer 1–380 | 30 | Length of the generated audio in seconds (1–380). |\n| `output_format` | `mp3` / `wav` / `flac` / `ogg` / `opus` / `m4a` / `aac` | `mp3` | Output file format. |\n| `negative_prompt` | string | — | What to avoid. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.0479 per generation, regardless of duration or settings.\n\n| Request | Price |\n|---|---|\n| One track | $0.0479 |\n| 10 tracks | $0.479 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name genre, instruments, tempo, and mood.\n\n## Also on SandBase\n\nRelated: `stability-ai/stable-audio/3/medium/base/audio-to-audio`, `stability-ai/stable-audio/3/medium/base/audio-inpainting`, `stability-ai/stable-audio/3/medium/base/audio-outpainting`, `stability-ai/stable-audio/3/medium/text-to-audio`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/stability-ai/stable-audio/3/medium/base/text-to-audio/cover-2e82596a378d.webp",
   "page_url": "https://www.sandbase.ai/model/stability-ai/stable-audio/3/medium/base/text-to-audio",
   "published_at": "2026-06-03T23:41:17.683Z",
   "created_at": "2026-11-29T01:28:39.278Z"

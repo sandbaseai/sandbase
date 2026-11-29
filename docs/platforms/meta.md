@@ -19,7 +19,7 @@ Call 9 Meta models through SandBase with one API key: no separate account, one b
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "meta/demucs", "audio": "https://static.sandbase.ai/examples/meta/demucs/input_audio_0.mp3"}'
+  -d '{"model": "meta/demucs", "audio": "https://static.sandbase.ai/examples/0a0d0297-def8-4c83-b0ea-7c85683384e5/input/495c75cc-ee64-4e72-920b-adf2cee5a542.mp3"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

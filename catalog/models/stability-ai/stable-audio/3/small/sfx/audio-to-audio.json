@@ -145,7 +145,36 @@
     "model": "per_call",
     "per_call": 0.024
   },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/1352a8e8-7dc9-4dc9-91c3-df88cc5f0b6f/input/e957bd63-a7a3-4e5b-87bd-4ac64c52520e.wav",
+        "duration": 10,
+        "prompt": "Mechanical factory soundscape with metallic clanks and steam hisses"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/1352a8e8-7dc9-4dc9-91c3-df88cc5f0b6f/output/d4cd4f18-a2e5-435d-8fd6-2008f080286c.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/869ba2e9-f9b6-4dcf-8a4a-0bbad5abe1eb/input/465b1164-492f-4c5c-b52d-414b4857ace6.mp3",
+        "duration": 6,
+        "init_noise_level": 0.5,
+        "prompt": "Robotic alien radio transmission with crackling static"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/869ba2e9-f9b6-4dcf-8a4a-0bbad5abe1eb/output/1b89d326-e4d9-4093-94ad-f69bb5ca12e4.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# Stable Audio 3 Small SFX Audio to Audio\n\nReworks a source clip into new sound effects and short sound design from a prompt, up to 120 s of output.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text description of how the source audio should be transformed. |\n| `audio` | audio file or URL, required | — | Source audio file or URL to transform. |\n| `init_noise_level` | number 0–1 | 0.9 | Edit strength: 1.0 ignores the source, 0.1 stays close to it. |\n| `duration` | integer 1–120 | 30 | Length of the generated audio in seconds (1–120). |\n| `output_format` | `mp3` / `wav` / `flac` / `ogg` / `opus` / `m4a` / `aac` | `mp3` | Output file format. |\n| `negative_prompt` | string | — | What to avoid. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.024 per generation, regardless of duration or settings.\n\n| Request | Price |\n|---|---|\n| One track | $0.024 |\n| 10 tracks | $0.24 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the target style; lower `init_noise_level` (around 0.5) to keep more of the source rhythm and melody.\n\n## Also on SandBase\n\nRelated: `stability-ai/stable-audio/3/small/sfx/text-to-audio`, `stability-ai/stable-audio/3/small/sfx/audio-inpainting`, `stability-ai/stable-audio/3/small/sfx/audio-outpainting`, `stability-ai/stable-audio/3/small/sfx/base/audio-to-audio`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/stability-ai/stable-audio/3/small/sfx/audio-to-audio/cover-74c50d91c6bd.webp",
   "page_url": "https://www.sandbase.ai/model/stability-ai/stable-audio/3/small/sfx/audio-to-audio",
   "published_at": "2026-06-03T23:38:41.254Z",
   "created_at": "2026-11-29T01:38:30.222Z"

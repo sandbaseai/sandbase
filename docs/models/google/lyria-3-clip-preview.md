@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "google/lyria-3-clip-preview", "prompt": "A 30-second lo-fi hip hop loop with mellow Rhodes chords, vinyl crackle, and a laid-back drum groove."}'
+  -d '{"model": "google/lyria-3-clip-preview", "image": "https://static.sandbase.ai/examples/57247f07-9474-4e9f-82f9-70e88dcb64e7/input/03c81592-53f5-461f-899f-102651d7c235.png", "prompt": "An energetic electronic dance track with soaring synth leads, punchy four-on-the-floor kick drums, and a catchy vocal hook singing '\''Feel the rhythm, feel the night'\''. 128 BPM."}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('google/lyria-3-clip-preview', {'prompt': 'A 30-second lo-fi hip hop loop with mellow Rhodes chords, vinyl crackle, and a laid-back drum groove.'})
+result = SandBase().run('google/lyria-3-clip-preview', {'image': 'https://static.sandbase.ai/examples/57247f07-9474-4e9f-82f9-70e88dcb64e7/input/03c81592-53f5-461f-899f-102651d7c235.png', 'prompt': "An energetic electronic dance track with soaring synth leads, punchy four-on-the-floor kick drums, and a catchy vocal hook singing 'Feel the rhythm, feel the night'. 128 BPM."})
 print(result["outputs"])
 ```
 
@@ -37,7 +37,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("google/lyria-3-clip-preview", {
-  "prompt": "A 30-second lo-fi hip hop loop with mellow Rhodes chords, vinyl crackle, and a laid-back drum groove."
+  "image": "https://static.sandbase.ai/examples/57247f07-9474-4e9f-82f9-70e88dcb64e7/input/03c81592-53f5-461f-899f-102651d7c235.png",
+  "prompt": "An energetic electronic dance track with soaring synth leads, punchy four-on-the-floor kick drums, and a catchy vocal hook singing 'Feel the rhythm, feel the night'. 128 BPM."
 });
 console.log(result.outputs);
 ```
@@ -47,7 +48,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "google/lyria-3-clip-preview", sandbase.Params{
-	"prompt": "A 30-second lo-fi hip hop loop with mellow Rhodes chords, vinyl crackle, and a laid-back drum groove.",
+	"image": "https://static.sandbase.ai/examples/57247f07-9474-4e9f-82f9-70e88dcb64e7/input/03c81592-53f5-461f-899f-102651d7c235.png",
+	"prompt": "An energetic electronic dance track with soaring synth leads, punchy four-on-the-floor kick drums, and a catchy vocal hook singing 'Feel the rhythm, feel the night'. 128 BPM.",
 })
 ```
 

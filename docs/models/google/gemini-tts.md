@@ -26,7 +26,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "google/gemini-tts", "prompt": "Host: Welcome back to AI Frontiers, the podcast where we explore the latest breakthroughs in artificial intelligence. Today we have a very special guest. Doctor Chen, thank you for joining us!\nDrChen: Thanks for having me! I'\''m excited to be here.\nHost: So, let'\''s dive right in. Your recent paper on neural architecture search has been making waves. Can you tell our listeners what inspired this research?\nDrChen: Absolutely. It all started when we noticed that most existing approaches were optimizing for the wrong metrics. We asked ourselves, what if we could let the model design itself?"}'
+  -d '{"model": "google/gemini-tts", "language": "English (US)", "prompt": "Host: Welcome back to AI Frontiers. Today we have a very special guest. Doctor Chen, thank you for joining us!\nDrChen: Thanks for having me! I'\''m excited to be here.", "speakers": [{"speaker_id": "Host", "voice": "Charon"}, {"speaker_id": "DrChen", "voice": "Kore"}], "style_instructions": "Say the following in a warm, conversational tone"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -34,7 +34,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('google/gemini-tts', {'prompt': "Host: Welcome back to AI Frontiers, the podcast where we explore the latest breakthroughs in artificial intelligence. Today we have a very special guest. Doctor Chen, thank you for joining us!\nDrChen: Thanks for having me! I'm excited to be here.\nHost: So, let's dive right in. Your recent paper on neural architecture search has been making waves. Can you tell our listeners what inspired this research?\nDrChen: Absolutely. It all started when we noticed that most existing approaches were optimizing for the wrong metrics. We asked ourselves, what if we could let the model design itself?"})
+result = SandBase().run('google/gemini-tts', {'language': 'English (US)', 'prompt': "Host: Welcome back to AI Frontiers. Today we have a very special guest. Doctor Chen, thank you for joining us!\nDrChen: Thanks for having me! I'm excited to be here.", 'speakers': [{'speaker_id': 'Host', 'voice': 'Charon'}, {'speaker_id': 'DrChen', 'voice': 'Kore'}], 'style_instructions': 'Say the following in a warm, conversational tone'})
 print(result["outputs"])
 ```
 
@@ -44,7 +44,19 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("google/gemini-tts", {
-  "prompt": "Host: Welcome back to AI Frontiers, the podcast where we explore the latest breakthroughs in artificial intelligence. Today we have a very special guest. Doctor Chen, thank you for joining us!\nDrChen: Thanks for having me! I'm excited to be here.\nHost: So, let's dive right in. Your recent paper on neural architecture search has been making waves. Can you tell our listeners what inspired this research?\nDrChen: Absolutely. It all started when we noticed that most existing approaches were optimizing for the wrong metrics. We asked ourselves, what if we could let the model design itself?"
+  "language": "English (US)",
+  "prompt": "Host: Welcome back to AI Frontiers. Today we have a very special guest. Doctor Chen, thank you for joining us!\nDrChen: Thanks for having me! I'm excited to be here.",
+  "speakers": [
+    {
+      "speaker_id": "Host",
+      "voice": "Charon"
+    },
+    {
+      "speaker_id": "DrChen",
+      "voice": "Kore"
+    }
+  ],
+  "style_instructions": "Say the following in a warm, conversational tone"
 });
 console.log(result.outputs);
 ```
@@ -54,7 +66,16 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "google/gemini-tts", sandbase.Params{
-	"prompt": "Host: Welcome back to AI Frontiers, the podcast where we explore the latest breakthroughs in artificial intelligence. Today we have a very special guest. Doctor Chen, thank you for joining us!\nDrChen: Thanks for having me! I'm excited to be here.\nHost: So, let's dive right in. Your recent paper on neural architecture search has been making waves. Can you tell our listeners what inspired this research?\nDrChen: Absolutely. It all started when we noticed that most existing approaches were optimizing for the wrong metrics. We asked ourselves, what if we could let the model design itself?",
+	"language": "English (US)",
+	"prompt": "Host: Welcome back to AI Frontiers. Today we have a very special guest. Doctor Chen, thank you for joining us!\nDrChen: Thanks for having me! I'm excited to be here.",
+	"speakers": []any{map[string]any{
+		"speaker_id": "Host",
+		"voice": "Charon",
+	}, map[string]any{
+		"speaker_id": "DrChen",
+		"voice": "Kore",
+	}},
+	"style_instructions": "Say the following in a warm, conversational tone",
 })
 ```
 
@@ -88,7 +109,7 @@ Gemini 2.5 TTS speaks text with 30 preset voices, supports two-speaker dialogue 
 | `tts_model` | `gemini-2.5-flash-tts` / `gemini-2.5-pro-tts` | `gemini-2.5-flash-tts` | Flash is faster and cheaper; Pro has the best quality. |
 | `voice` | string | `Kore` | Single-speaker voice preset; ignored when `speakers` is set. See the schema for supported values. |
 | `style_instructions` | string | — | Tone, accent, pace, or emotion, up to 4,000 characters. |
-| `speakers` | array of `{speaker_id, voice}` | — | Multi-speaker setup; prefix prompt lines with each `speaker_id`. |
+| `speakers` | array of `{speaker_id, voice}` | — | Multi-speaker setup, up to 10 speakers; prefix prompt lines with each `speaker_id`. |
 | `language` | string | — | Language to speak; omit to auto-detect. See the schema for supported values. |
 | `output_format` | `wav` / `mp3` / `ogg_opus` | `mp3` | Audio file format. |
 

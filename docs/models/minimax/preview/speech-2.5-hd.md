@@ -2,7 +2,7 @@
 
 `minimax/preview/speech-2.5-hd` · audio model · MiniMax · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.0026 per run, depending on parameters · **Modes:** async
+**Price:** from $0.0057 per run, depending on parameters · **Modes:** async
 
 MiniMax Speech 2.5 HD Preview converts text into high-fidelity speech in 40 languages with system or cloned voices, emotion control, and pitch, speed, and volume adjustment.
 
@@ -12,7 +12,7 @@ MiniMax Speech 2.5 HD Preview converts text into high-fidelity speech in 40 lang
 
 | parameters | USD |
 |---|---|
-| defaults | 0.0026 |
+| defaults | 0.0057 |
 
 Formula: `len(params.text ?? "") / 1000 * 0.1`
 

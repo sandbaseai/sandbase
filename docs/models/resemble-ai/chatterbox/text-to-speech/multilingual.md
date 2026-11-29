@@ -2,7 +2,7 @@
 
 `resemble-ai/chatterbox/text-to-speech/multilingual` · audio model · Resemble AI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0 per run, depending on parameters · **Modes:** async
+**Price:** from $0.002125 per run, depending on parameters · **Modes:** async
 
 Chatterbox Multilingual by Resemble AI speaks short text in 23 languages with a default voice per language or a cloned voice from a reference clip, plus an expressiveness control.
 
@@ -12,7 +12,7 @@ Chatterbox Multilingual by Resemble AI speaks short text in 23 languages with a 
 
 | parameters | USD |
 |---|---|
-| defaults | 0 |
+| defaults | 0.002125 |
 
 Formula: `len(params.text ?? "") / 1000 * 0.025`
 
@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "resemble-ai/chatterbox/text-to-speech/multilingual", "text": "Last month, we reached a new milestone with two billion views on our YouTube channel."}'
+  -d '{"model": "resemble-ai/chatterbox/text-to-speech/multilingual", "language": "english", "text": "Last month, we reached a new milestone with two billion views on our YouTube channel."}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('resemble-ai/chatterbox/text-to-speech/multilingual', {'text': 'Last month, we reached a new milestone with two billion views on our YouTube channel.'})
+result = SandBase().run('resemble-ai/chatterbox/text-to-speech/multilingual', {'language': 'english', 'text': 'Last month, we reached a new milestone with two billion views on our YouTube channel.'})
 print(result["outputs"])
 ```
 
@@ -43,6 +43,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("resemble-ai/chatterbox/text-to-speech/multilingual", {
+  "language": "english",
   "text": "Last month, we reached a new milestone with two billion views on our YouTube channel."
 });
 console.log(result.outputs);
@@ -53,6 +54,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "resemble-ai/chatterbox/text-to-speech/multilingual", sandbase.Params{
+	"language": "english",
 	"text": "Last month, we reached a new milestone with two billion views on our YouTube channel.",
 })
 ```

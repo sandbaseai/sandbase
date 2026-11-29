@@ -107,6 +107,7 @@
     "reference_price": 0.0007
   },
   "readme": "# Qwen 3 TTS - Clone Voice [0.6B]\n\nQwen 3 TTS - Clone Voice [0.6B] turns a reference recording (up to 5 minutes) into a speaker embedding file in safetensors format. Use the returned URL as `speaker_voice_embedding_file_url` in `alibaba/qwen-3-tts/0.6b` to synthesize new text in that voice.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Clean speech from one speaker, at most 5 minutes; a short clip is enough. |\n| `reference_text` | string | — | Transcript of the reference audio; improves cloned-voice quality. |\n\n## Billing\n\n$0.0007 per started minute of reference audio. The charge uses the measured audio length.\n\n| Audio | Price |\n|---|---|\n| 30 seconds | $0.0007 |\n| 1 minute | $0.0007 |\n| 5 minutes | $0.0035 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `alibaba/qwen-3-tts/0.6b`, `alibaba/qwen-3-tts/clone-voice/1.7b`, `alibaba/qwen-3-tts/voice-design/1.7b`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/qwen-3-tts/clone-voice/0.6b/cover-444e5330d59f.webp",
   "page_url": "https://www.sandbase.ai/model/alibaba/qwen-3-tts/clone-voice/0.6b",
   "published_at": "2026-01-26T16:19:27.641Z",
   "created_at": "2026-06-01T12:51:46.504Z"

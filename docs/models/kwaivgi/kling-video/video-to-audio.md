@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "kwaivgi/kling-video/video-to-audio", "video": "https://static.sandbase.ai/examples/kwaivgi/kling-video/video-to-audio/output_url_0.mp4"}'
+  -d '{"model": "kwaivgi/kling-video/video-to-audio", "background_music_prompt": "intense car race", "sound_effect_prompt": "Car tires screech as they accelerate in a drag race", "video": "https://static.sandbase.ai/examples/3b3a73f6-f24f-4b0e-ba17-e9b4f96bedf7/input/94835b30-bac0-4910-b049-3063a454780f.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('kwaivgi/kling-video/video-to-audio', {'video': 'https://static.sandbase.ai/examples/kwaivgi/kling-video/video-to-audio/output_url_0.mp4'})
+result = SandBase().run('kwaivgi/kling-video/video-to-audio', {'background_music_prompt': 'intense car race', 'sound_effect_prompt': 'Car tires screech as they accelerate in a drag race', 'video': 'https://static.sandbase.ai/examples/3b3a73f6-f24f-4b0e-ba17-e9b4f96bedf7/input/94835b30-bac0-4910-b049-3063a454780f.mp4'})
 print(result["outputs"])
 ```
 
@@ -43,7 +43,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("kwaivgi/kling-video/video-to-audio", {
-  "video": "https://static.sandbase.ai/examples/kwaivgi/kling-video/video-to-audio/output_url_0.mp4"
+  "background_music_prompt": "intense car race",
+  "sound_effect_prompt": "Car tires screech as they accelerate in a drag race",
+  "video": "https://static.sandbase.ai/examples/3b3a73f6-f24f-4b0e-ba17-e9b4f96bedf7/input/94835b30-bac0-4910-b049-3063a454780f.mp4"
 });
 console.log(result.outputs);
 ```
@@ -53,7 +55,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "kwaivgi/kling-video/video-to-audio", sandbase.Params{
-	"video": "https://static.sandbase.ai/examples/kwaivgi/kling-video/video-to-audio/output_url_0.mp4",
+	"background_music_prompt": "intense car race",
+	"sound_effect_prompt": "Car tires screech as they accelerate in a drag race",
+	"video": "https://static.sandbase.ai/examples/3b3a73f6-f24f-4b0e-ba17-e9b4f96bedf7/input/94835b30-bac0-4910-b049-3063a454780f.mp4",
 })
 ```
 

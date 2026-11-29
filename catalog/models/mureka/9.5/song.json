@@ -181,7 +181,1839 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "prompt": "A bright summer love song with a catchy chorus",
+        "styles": [
+          "pop",
+          "rock"
+        ]
+      },
+      "output": [
+        {
+          "lyrics_sections": [
+            {
+              "end": 29360,
+              "lines": [
+                {
+                  "end": 17800,
+                  "start": 15240,
+                  "text": "Ice cubes rattling in a plastic cup",
+                  "words": [
+                    {
+                      "end": 15160,
+                      "start": 15240,
+                      "text": "Ice "
+                    },
+                    {
+                      "end": 15760,
+                      "start": 15440,
+                      "text": "cubes "
+                    },
+                    {
+                      "end": 16280,
+                      "start": 15840,
+                      "text": "rattling "
+                    },
+                    {
+                      "end": 16600,
+                      "start": 16560,
+                      "text": "in "
+                    },
+                    {
+                      "end": 16720,
+                      "start": 16680,
+                      "text": "a "
+                    },
+                    {
+                      "end": 16880,
+                      "start": 16840,
+                      "text": "plastic "
+                    },
+                    {
+                      "end": 17800,
+                      "start": 17560,
+                      "text": "cup"
+                    }
+                  ]
+                },
+                {
+                  "end": 21600,
+                  "start": 18960,
+                  "text": "Windows down and the volume up",
+                  "words": [
+                    {
+                      "end": 19000,
+                      "start": 18960,
+                      "text": "Windows "
+                    },
+                    {
+                      "end": 19760,
+                      "start": 19720,
+                      "text": "down "
+                    },
+                    {
+                      "end": 20440,
+                      "start": 20400,
+                      "text": "and "
+                    },
+                    {
+                      "end": 20560,
+                      "start": 20520,
+                      "text": "the "
+                    },
+                    {
+                      "end": 20720,
+                      "start": 20680,
+                      "text": "volume "
+                    },
+                    {
+                      "end": 21600,
+                      "start": 21400,
+                      "text": "up"
+                    }
+                  ]
+                },
+                {
+                  "end": 25520,
+                  "start": 22800,
+                  "text": "We left the map in the glove box door",
+                  "words": [
+                    {
+                      "end": 22840,
+                      "start": 22800,
+                      "text": "We "
+                    },
+                    {
+                      "end": 23080,
+                      "start": 23040,
+                      "text": "left "
+                    },
+                    {
+                      "end": 23360,
+                      "start": 23320,
+                      "text": "the "
+                    },
+                    {
+                      "end": 23600,
+                      "start": 23560,
+                      "text": "map "
+                    },
+                    {
+                      "end": 24040,
+                      "start": 24000,
+                      "text": "in "
+                    },
+                    {
+                      "end": 24320,
+                      "start": 24280,
+                      "text": "the "
+                    },
+                    {
+                      "end": 24600,
+                      "start": 24480,
+                      "text": "glove "
+                    },
+                    {
+                      "end": 24880,
+                      "start": 24840,
+                      "text": "box "
+                    },
+                    {
+                      "end": 25520,
+                      "start": 25240,
+                      "text": "door"
+                    }
+                  ]
+                },
+                {
+                  "end": 29360,
+                  "start": 26600,
+                  "text": "Driving where we haven't been before",
+                  "words": [
+                    {
+                      "end": 26960,
+                      "start": 26600,
+                      "text": "Driving "
+                    },
+                    {
+                      "end": 27200,
+                      "start": 27160,
+                      "text": "where "
+                    },
+                    {
+                      "end": 27640,
+                      "start": 27600,
+                      "text": "we "
+                    },
+                    {
+                      "end": 28160,
+                      "start": 27840,
+                      "text": "haven't "
+                    },
+                    {
+                      "end": 28400,
+                      "start": 28360,
+                      "text": "been "
+                    },
+                    {
+                      "end": 29360,
+                      "start": 29040,
+                      "text": "before"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "verse",
+              "start": 15240
+            },
+            {
+              "end": 44360,
+              "lines": [
+                {
+                  "end": 33400,
+                  "start": 30920,
+                  "text": "Sunglasses on the dashboard ledge",
+                  "words": [
+                    {
+                      "end": 31520,
+                      "start": 30920,
+                      "text": "Sunglasses "
+                    },
+                    {
+                      "end": 31760,
+                      "start": 31720,
+                      "text": "on "
+                    },
+                    {
+                      "end": 32000,
+                      "start": 31960,
+                      "text": "the "
+                    },
+                    {
+                      "end": 32560,
+                      "start": 32520,
+                      "text": "dashboard "
+                    },
+                    {
+                      "end": 33400,
+                      "start": 32880,
+                      "text": "ledge"
+                    }
+                  ]
+                },
+                {
+                  "end": 37200,
+                  "start": 34360,
+                  "text": "Everything feels like a cutting edge",
+                  "words": [
+                    {
+                      "end": 34840,
+                      "start": 34360,
+                      "text": "Everything "
+                    },
+                    {
+                      "end": 35480,
+                      "start": 35280,
+                      "text": "feels "
+                    },
+                    {
+                      "end": 35600,
+                      "start": 35560,
+                      "text": "like "
+                    },
+                    {
+                      "end": 35800,
+                      "start": 35760,
+                      "text": "a "
+                    },
+                    {
+                      "end": 36440,
+                      "start": 36040,
+                      "text": "cutting "
+                    },
+                    {
+                      "end": 37200,
+                      "start": 36720,
+                      "text": "edge"
+                    }
+                  ]
+                },
+                {
+                  "end": 41000,
+                  "start": 37720,
+                  "text": "Of a brand new day just starting to bloom",
+                  "words": [
+                    {
+                      "end": 37720,
+                      "start": 37720,
+                      "text": "Of "
+                    },
+                    {
+                      "end": 37840,
+                      "start": 37800,
+                      "text": "a "
+                    },
+                    {
+                      "end": 37960,
+                      "start": 37920,
+                      "text": "brand "
+                    },
+                    {
+                      "end": 38240,
+                      "start": 38200,
+                      "text": "new "
+                    },
+                    {
+                      "end": 38720,
+                      "start": 38680,
+                      "text": "day "
+                    },
+                    {
+                      "end": 39200,
+                      "start": 39160,
+                      "text": "just "
+                    },
+                    {
+                      "end": 39680,
+                      "start": 39640,
+                      "text": "starting "
+                    },
+                    {
+                      "end": 40400,
+                      "start": 40360,
+                      "text": "to "
+                    },
+                    {
+                      "end": 41000,
+                      "start": 40600,
+                      "text": "bloom"
+                    }
+                  ]
+                },
+                {
+                  "end": 44360,
+                  "start": 41720,
+                  "text": "Making some space and making some room",
+                  "words": [
+                    {
+                      "end": 42040,
+                      "start": 41720,
+                      "text": "Making "
+                    },
+                    {
+                      "end": 42280,
+                      "start": 42240,
+                      "text": "some "
+                    },
+                    {
+                      "end": 42760,
+                      "start": 42720,
+                      "text": "space "
+                    },
+                    {
+                      "end": 43240,
+                      "start": 43200,
+                      "text": "and "
+                    },
+                    {
+                      "end": 43480,
+                      "start": 43440,
+                      "text": "making "
+                    },
+                    {
+                      "end": 44200,
+                      "start": 44160,
+                      "text": "some "
+                    },
+                    {
+                      "end": 44360,
+                      "start": 44200,
+                      "text": "room"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "pre-chorus",
+              "start": 30920
+            },
+            {
+              "end": 75480,
+              "lines": [
+                {
+                  "end": 49760,
+                  "start": 47040,
+                  "text": "Blue skies and a heavy heart skip",
+                  "words": [
+                    {
+                      "end": 47080,
+                      "start": 47040,
+                      "text": "Blue "
+                    },
+                    {
+                      "end": 47920,
+                      "start": 47560,
+                      "text": "skies "
+                    },
+                    {
+                      "end": 48080,
+                      "start": 48040,
+                      "text": "and "
+                    },
+                    {
+                      "end": 48320,
+                      "start": 48280,
+                      "text": "a "
+                    },
+                    {
+                      "end": 48520,
+                      "start": 48480,
+                      "text": "heavy "
+                    },
+                    {
+                      "end": 49000,
+                      "start": 48960,
+                      "text": "heart "
+                    },
+                    {
+                      "end": 49760,
+                      "start": 49440,
+                      "text": "skip"
+                    }
+                  ]
+                },
+                {
+                  "end": 53520,
+                  "start": 50880,
+                  "text": "Lemonade right on your lip",
+                  "words": [
+                    {
+                      "end": 51440,
+                      "start": 50880,
+                      "text": "Lemonade "
+                    },
+                    {
+                      "end": 52120,
+                      "start": 52080,
+                      "text": "right "
+                    },
+                    {
+                      "end": 52600,
+                      "start": 52560,
+                      "text": "on "
+                    },
+                    {
+                      "end": 52880,
+                      "start": 52840,
+                      "text": "your "
+                    },
+                    {
+                      "end": 53520,
+                      "start": 53280,
+                      "text": "lip"
+                    }
+                  ]
+                },
+                {
+                  "end": 55720,
+                  "start": 53760,
+                  "text": "You’re my summer high",
+                  "words": [
+                    {
+                      "end": 53880,
+                      "start": 53760,
+                      "text": "You’re "
+                    },
+                    {
+                      "end": 54080,
+                      "start": 54040,
+                      "text": "my "
+                    },
+                    {
+                      "end": 54280,
+                      "start": 54240,
+                      "text": "summer "
+                    },
+                    {
+                      "end": 55720,
+                      "start": 54960,
+                      "text": "high"
+                    }
+                  ]
+                },
+                {
+                  "end": 60160,
+                  "start": 57560,
+                  "text": "You’re my summer high",
+                  "words": [
+                    {
+                      "end": 57720,
+                      "start": 57560,
+                      "text": "You’re "
+                    },
+                    {
+                      "end": 57920,
+                      "start": 57880,
+                      "text": "my "
+                    },
+                    {
+                      "end": 58120,
+                      "start": 58080,
+                      "text": "summer "
+                    },
+                    {
+                      "end": 60160,
+                      "start": 58800,
+                      "text": "high"
+                    }
+                  ]
+                },
+                {
+                  "end": 65200,
+                  "start": 62360,
+                  "text": "Salt air and a radio song",
+                  "words": [
+                    {
+                      "end": 62440,
+                      "start": 62360,
+                      "text": "Salt "
+                    },
+                    {
+                      "end": 62920,
+                      "start": 62880,
+                      "text": "air "
+                    },
+                    {
+                      "end": 63400,
+                      "start": 63360,
+                      "text": "and "
+                    },
+                    {
+                      "end": 63640,
+                      "start": 63600,
+                      "text": "a "
+                    },
+                    {
+                      "end": 63880,
+                      "start": 63840,
+                      "text": "radio "
+                    },
+                    {
+                      "end": 65200,
+                      "start": 64800,
+                      "text": "song"
+                    }
+                  ]
+                },
+                {
+                  "end": 69080,
+                  "start": 66240,
+                  "text": "Now I know where I belong",
+                  "words": [
+                    {
+                      "end": 66320,
+                      "start": 66240,
+                      "text": "Now "
+                    },
+                    {
+                      "end": 66520,
+                      "start": 66480,
+                      "text": "I "
+                    },
+                    {
+                      "end": 66800,
+                      "start": 66760,
+                      "text": "know "
+                    },
+                    {
+                      "end": 67480,
+                      "start": 67440,
+                      "text": "where "
+                    },
+                    {
+                      "end": 67960,
+                      "start": 67920,
+                      "text": "I "
+                    },
+                    {
+                      "end": 69080,
+                      "start": 68160,
+                      "text": "belong"
+                    }
+                  ]
+                },
+                {
+                  "end": 71080,
+                  "start": 69120,
+                  "text": "You’re my summer high",
+                  "words": [
+                    {
+                      "end": 69240,
+                      "start": 69120,
+                      "text": "You’re "
+                    },
+                    {
+                      "end": 69440,
+                      "start": 69400,
+                      "text": "my "
+                    },
+                    {
+                      "end": 69640,
+                      "start": 69600,
+                      "text": "summer "
+                    },
+                    {
+                      "end": 71080,
+                      "start": 70320,
+                      "text": "high"
+                    }
+                  ]
+                },
+                {
+                  "end": 75480,
+                  "start": 72920,
+                  "text": "You’re my summer high",
+                  "words": [
+                    {
+                      "end": 73080,
+                      "start": 72920,
+                      "text": "You’re "
+                    },
+                    {
+                      "end": 73280,
+                      "start": 73240,
+                      "text": "my "
+                    },
+                    {
+                      "end": 73480,
+                      "start": 73440,
+                      "text": "summer "
+                    },
+                    {
+                      "end": 75480,
+                      "start": 74160,
+                      "text": "high"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 47040
+            },
+            {
+              "end": 90920,
+              "lines": [
+                {
+                  "end": 80320,
+                  "start": 77240,
+                  "text": "Sand on the floor of your old sedan",
+                  "words": [
+                    {
+                      "end": 77320,
+                      "start": 77240,
+                      "text": "Sand "
+                    },
+                    {
+                      "end": 78040,
+                      "start": 78000,
+                      "text": "on "
+                    },
+                    {
+                      "end": 78120,
+                      "start": 78080,
+                      "text": "the "
+                    },
+                    {
+                      "end": 78320,
+                      "start": 78280,
+                      "text": "floor "
+                    },
+                    {
+                      "end": 79000,
+                      "start": 78960,
+                      "text": "of "
+                    },
+                    {
+                      "end": 79120,
+                      "start": 79080,
+                      "text": "your "
+                    },
+                    {
+                      "end": 79240,
+                      "start": 79200,
+                      "text": "old "
+                    },
+                    {
+                      "end": 80320,
+                      "start": 79600,
+                      "text": "sedan"
+                    }
+                  ]
+                },
+                {
+                  "end": 84200,
+                  "start": 80360,
+                  "text": "Trying to keep up with a suntan plan",
+                  "words": [
+                    {
+                      "end": 80720,
+                      "start": 80360,
+                      "text": "Trying "
+                    },
+                    {
+                      "end": 80920,
+                      "start": 80880,
+                      "text": "to "
+                    },
+                    {
+                      "end": 81200,
+                      "start": 81160,
+                      "text": "keep "
+                    },
+                    {
+                      "end": 81640,
+                      "start": 81600,
+                      "text": "up "
+                    },
+                    {
+                      "end": 82360,
+                      "start": 82320,
+                      "text": "with "
+                    },
+                    {
+                      "end": 82600,
+                      "start": 82560,
+                      "text": "a "
+                    },
+                    {
+                      "end": 83320,
+                      "start": 82800,
+                      "text": "suntan "
+                    },
+                    {
+                      "end": 84200,
+                      "start": 83800,
+                      "text": "plan"
+                    }
+                  ]
+                },
+                {
+                  "end": 87200,
+                  "start": 84240,
+                  "text": "We found a spot where the tall grass grows",
+                  "words": [
+                    {
+                      "end": 84280,
+                      "start": 84240,
+                      "text": "We "
+                    },
+                    {
+                      "end": 84520,
+                      "start": 84480,
+                      "text": "found "
+                    },
+                    {
+                      "end": 84760,
+                      "start": 84720,
+                      "text": "a "
+                    },
+                    {
+                      "end": 85000,
+                      "start": 84960,
+                      "text": "spot "
+                    },
+                    {
+                      "end": 85720,
+                      "start": 85680,
+                      "text": "where "
+                    },
+                    {
+                      "end": 85840,
+                      "start": 85800,
+                      "text": "the "
+                    },
+                    {
+                      "end": 86000,
+                      "start": 85960,
+                      "text": "tall "
+                    },
+                    {
+                      "end": 86560,
+                      "start": 86320,
+                      "text": "grass "
+                    },
+                    {
+                      "end": 87200,
+                      "start": 86680,
+                      "text": "grows"
+                    }
+                  ]
+                },
+                {
+                  "end": 90920,
+                  "start": 87600,
+                  "text": "Walking on our heels and our tippy toes",
+                  "words": [
+                    {
+                      "end": 87640,
+                      "start": 87600,
+                      "text": "Walking "
+                    },
+                    {
+                      "end": 88400,
+                      "start": 88360,
+                      "text": "on "
+                    },
+                    {
+                      "end": 88640,
+                      "start": 88600,
+                      "text": "our "
+                    },
+                    {
+                      "end": 89240,
+                      "start": 88800,
+                      "text": "heels "
+                    },
+                    {
+                      "end": 89320,
+                      "start": 89280,
+                      "text": "and "
+                    },
+                    {
+                      "end": 89560,
+                      "start": 89520,
+                      "text": "our "
+                    },
+                    {
+                      "end": 90160,
+                      "start": 89760,
+                      "text": "tippy "
+                    },
+                    {
+                      "end": 90920,
+                      "start": 90480,
+                      "text": "toes"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "verse",
+              "start": 77240
+            },
+            {
+              "end": 107080,
+              "lines": [
+                {
+                  "end": 94840,
+                  "start": 92360,
+                  "text": "Sunglasses on the dashboard ledge",
+                  "words": [
+                    {
+                      "end": 92960,
+                      "start": 92360,
+                      "text": "Sunglasses "
+                    },
+                    {
+                      "end": 93200,
+                      "start": 93160,
+                      "text": "on "
+                    },
+                    {
+                      "end": 93400,
+                      "start": 93360,
+                      "text": "the "
+                    },
+                    {
+                      "end": 94000,
+                      "start": 93960,
+                      "text": "dashboard "
+                    },
+                    {
+                      "end": 94840,
+                      "start": 94320,
+                      "text": "ledge"
+                    }
+                  ]
+                },
+                {
+                  "end": 98680,
+                  "start": 95800,
+                  "text": "Everything feels like a cutting edge",
+                  "words": [
+                    {
+                      "end": 96280,
+                      "start": 95800,
+                      "text": "Everything "
+                    },
+                    {
+                      "end": 96920,
+                      "start": 96720,
+                      "text": "feels "
+                    },
+                    {
+                      "end": 97040,
+                      "start": 97000,
+                      "text": "like "
+                    },
+                    {
+                      "end": 97240,
+                      "start": 97200,
+                      "text": "a "
+                    },
+                    {
+                      "end": 97880,
+                      "start": 97480,
+                      "text": "cutting "
+                    },
+                    {
+                      "end": 98680,
+                      "start": 98160,
+                      "text": "edge"
+                    }
+                  ]
+                },
+                {
+                  "end": 102440,
+                  "start": 99160,
+                  "text": "Of a brand new day just starting to bloom",
+                  "words": [
+                    {
+                      "end": 99160,
+                      "start": 99160,
+                      "text": "Of "
+                    },
+                    {
+                      "end": 99280,
+                      "start": 99240,
+                      "text": "a "
+                    },
+                    {
+                      "end": 99400,
+                      "start": 99360,
+                      "text": "brand "
+                    },
+                    {
+                      "end": 99640,
+                      "start": 99600,
+                      "text": "new "
+                    },
+                    {
+                      "end": 100120,
+                      "start": 100080,
+                      "text": "day "
+                    },
+                    {
+                      "end": 100640,
+                      "start": 100600,
+                      "text": "just "
+                    },
+                    {
+                      "end": 101120,
+                      "start": 101080,
+                      "text": "starting "
+                    },
+                    {
+                      "end": 101840,
+                      "start": 101800,
+                      "text": "to "
+                    },
+                    {
+                      "end": 102440,
+                      "start": 102040,
+                      "text": "bloom"
+                    }
+                  ]
+                },
+                {
+                  "end": 107080,
+                  "start": 103200,
+                  "text": "Making some space and making some room",
+                  "words": [
+                    {
+                      "end": 103480,
+                      "start": 103200,
+                      "text": "Making "
+                    },
+                    {
+                      "end": 103720,
+                      "start": 103680,
+                      "text": "some "
+                    },
+                    {
+                      "end": 104200,
+                      "start": 104160,
+                      "text": "space "
+                    },
+                    {
+                      "end": 104680,
+                      "start": 104640,
+                      "text": "and "
+                    },
+                    {
+                      "end": 104920,
+                      "start": 104880,
+                      "text": "making "
+                    },
+                    {
+                      "end": 105640,
+                      "start": 105600,
+                      "text": "some "
+                    },
+                    {
+                      "end": 107080,
+                      "start": 105840,
+                      "text": "room"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "pre-chorus",
+              "start": 92360
+            },
+            {
+              "end": 137000,
+              "lines": [
+                {
+                  "end": 111160,
+                  "start": 108440,
+                  "text": "Blue skies and a heavy heart skip",
+                  "words": [
+                    {
+                      "end": 108560,
+                      "start": 108440,
+                      "text": "Blue "
+                    },
+                    {
+                      "end": 109360,
+                      "start": 109000,
+                      "text": "skies "
+                    },
+                    {
+                      "end": 109480,
+                      "start": 109440,
+                      "text": "and "
+                    },
+                    {
+                      "end": 109720,
+                      "start": 109680,
+                      "text": "a "
+                    },
+                    {
+                      "end": 109960,
+                      "start": 109920,
+                      "text": "heavy "
+                    },
+                    {
+                      "end": 110440,
+                      "start": 110400,
+                      "text": "heart "
+                    },
+                    {
+                      "end": 111160,
+                      "start": 110920,
+                      "text": "skip"
+                    }
+                  ]
+                },
+                {
+                  "end": 114960,
+                  "start": 112280,
+                  "text": "Lemonade right on your lip",
+                  "words": [
+                    {
+                      "end": 112840,
+                      "start": 112280,
+                      "text": "Lemonade "
+                    },
+                    {
+                      "end": 113600,
+                      "start": 113560,
+                      "text": "right "
+                    },
+                    {
+                      "end": 114040,
+                      "start": 114000,
+                      "text": "on "
+                    },
+                    {
+                      "end": 114320,
+                      "start": 114280,
+                      "text": "your "
+                    },
+                    {
+                      "end": 114960,
+                      "start": 114720,
+                      "text": "lip"
+                    }
+                  ]
+                },
+                {
+                  "end": 117160,
+                  "start": 115240,
+                  "text": "You’re my summer high",
+                  "words": [
+                    {
+                      "end": 115320,
+                      "start": 115240,
+                      "text": "You’re "
+                    },
+                    {
+                      "end": 115520,
+                      "start": 115480,
+                      "text": "my "
+                    },
+                    {
+                      "end": 115720,
+                      "start": 115680,
+                      "text": "summer "
+                    },
+                    {
+                      "end": 117160,
+                      "start": 116400,
+                      "text": "high"
+                    }
+                  ]
+                },
+                {
+                  "end": 121720,
+                  "start": 119000,
+                  "text": "You’re my summer high",
+                  "words": [
+                    {
+                      "end": 119160,
+                      "start": 119000,
+                      "text": "You’re "
+                    },
+                    {
+                      "end": 119320,
+                      "start": 119280,
+                      "text": "my "
+                    },
+                    {
+                      "end": 119560,
+                      "start": 119520,
+                      "text": "summer "
+                    },
+                    {
+                      "end": 121720,
+                      "start": 120240,
+                      "text": "high"
+                    }
+                  ]
+                },
+                {
+                  "end": 126680,
+                  "start": 123800,
+                  "text": "Salt air and a radio song",
+                  "words": [
+                    {
+                      "end": 123880,
+                      "start": 123800,
+                      "text": "Salt "
+                    },
+                    {
+                      "end": 124360,
+                      "start": 124320,
+                      "text": "air "
+                    },
+                    {
+                      "end": 124840,
+                      "start": 124800,
+                      "text": "and "
+                    },
+                    {
+                      "end": 125120,
+                      "start": 125080,
+                      "text": "a "
+                    },
+                    {
+                      "end": 125320,
+                      "start": 125280,
+                      "text": "radio "
+                    },
+                    {
+                      "end": 126680,
+                      "start": 126240,
+                      "text": "song"
+                    }
+                  ]
+                },
+                {
+                  "end": 130560,
+                  "start": 127640,
+                  "text": "Now I know where I belong",
+                  "words": [
+                    {
+                      "end": 127760,
+                      "start": 127640,
+                      "text": "Now "
+                    },
+                    {
+                      "end": 127960,
+                      "start": 127920,
+                      "text": "I "
+                    },
+                    {
+                      "end": 128199,
+                      "start": 128160,
+                      "text": "know "
+                    },
+                    {
+                      "end": 128920,
+                      "start": 128880,
+                      "text": "where "
+                    },
+                    {
+                      "end": 129400,
+                      "start": 129360,
+                      "text": "I "
+                    },
+                    {
+                      "end": 130560,
+                      "start": 129600,
+                      "text": "belong"
+                    }
+                  ]
+                },
+                {
+                  "end": 132520,
+                  "start": 130600,
+                  "text": "You’re my summer high",
+                  "words": [
+                    {
+                      "end": 130680,
+                      "start": 130600,
+                      "text": "You’re "
+                    },
+                    {
+                      "end": 130840,
+                      "start": 130800,
+                      "text": "my "
+                    },
+                    {
+                      "end": 131080,
+                      "start": 131039,
+                      "text": "summer "
+                    },
+                    {
+                      "end": 132520,
+                      "start": 131760,
+                      "text": "high"
+                    }
+                  ]
+                },
+                {
+                  "end": 137000,
+                  "start": 134360,
+                  "text": "You’re my summer high",
+                  "words": [
+                    {
+                      "end": 134520,
+                      "start": 134360,
+                      "text": "You’re "
+                    },
+                    {
+                      "end": 134680,
+                      "start": 134640,
+                      "text": "my "
+                    },
+                    {
+                      "end": 134960,
+                      "start": 134920,
+                      "text": "summer "
+                    },
+                    {
+                      "end": 137000,
+                      "start": 135600,
+                      "text": "high"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 108440
+            },
+            {
+              "end": 152120,
+              "lines": [
+                {
+                  "end": 141680,
+                  "start": 138960,
+                  "text": "The clock is ticking but the sun stays up",
+                  "words": [
+                    {
+                      "end": 139000,
+                      "start": 138960,
+                      "text": "The "
+                    },
+                    {
+                      "end": 139320,
+                      "start": 139200,
+                      "text": "clock "
+                    },
+                    {
+                      "end": 139480,
+                      "start": 139440,
+                      "text": "is "
+                    },
+                    {
+                      "end": 140000,
+                      "start": 139680,
+                      "text": "ticking "
+                    },
+                    {
+                      "end": 140200,
+                      "start": 140160,
+                      "text": "but "
+                    },
+                    {
+                      "end": 140440,
+                      "start": 140400,
+                      "text": "the "
+                    },
+                    {
+                      "end": 140680,
+                      "start": 140640,
+                      "text": "sun "
+                    },
+                    {
+                      "end": 141320,
+                      "start": 141000,
+                      "text": "stays "
+                    },
+                    {
+                      "end": 141680,
+                      "start": 141360,
+                      "text": "up"
+                    }
+                  ]
+                },
+                {
+                  "end": 145440,
+                  "start": 142520,
+                  "text": "Counting every second in a paper cup",
+                  "words": [
+                    {
+                      "end": 142920,
+                      "start": 142520,
+                      "text": "Counting "
+                    },
+                    {
+                      "end": 143080,
+                      "start": 143040,
+                      "text": "every "
+                    },
+                    {
+                      "end": 143560,
+                      "start": 143520,
+                      "text": "second "
+                    },
+                    {
+                      "end": 144040,
+                      "start": 144000,
+                      "text": "in "
+                    },
+                    {
+                      "end": 144280,
+                      "start": 144240,
+                      "text": "a "
+                    },
+                    {
+                      "end": 144520,
+                      "start": 144480,
+                      "text": "paper "
+                    },
+                    {
+                      "end": 145440,
+                      "start": 145240,
+                      "text": "cup"
+                    }
+                  ]
+                },
+                {
+                  "end": 148720,
+                  "start": 145680,
+                  "text": "Don’t let the evening turn to gray",
+                  "words": [
+                    {
+                      "end": 145800,
+                      "start": 145680,
+                      "text": "Don’t "
+                    },
+                    {
+                      "end": 145960,
+                      "start": 145920,
+                      "text": "let "
+                    },
+                    {
+                      "end": 146200,
+                      "start": 146160,
+                      "text": "the "
+                    },
+                    {
+                      "end": 146440,
+                      "start": 146400,
+                      "text": "evening "
+                    },
+                    {
+                      "end": 147400,
+                      "start": 147360,
+                      "text": "turn "
+                    },
+                    {
+                      "end": 147880,
+                      "start": 147840,
+                      "text": "to "
+                    },
+                    {
+                      "end": 148720,
+                      "start": 148080,
+                      "text": "gray"
+                    }
+                  ]
+                },
+                {
+                  "end": 152120,
+                  "start": 149480,
+                  "text": "Let’s keep the heat from slipping away",
+                  "words": [
+                    {
+                      "end": 149680,
+                      "start": 149480,
+                      "text": "Let’s "
+                    },
+                    {
+                      "end": 149800,
+                      "start": 149760,
+                      "text": "keep "
+                    },
+                    {
+                      "end": 150040,
+                      "start": 150000,
+                      "text": "the "
+                    },
+                    {
+                      "end": 150280,
+                      "start": 150240,
+                      "text": "heat "
+                    },
+                    {
+                      "end": 150760,
+                      "start": 150720,
+                      "text": "from "
+                    },
+                    {
+                      "end": 151480,
+                      "start": 151200,
+                      "text": "slipping "
+                    },
+                    {
+                      "end": 152120,
+                      "start": 151920,
+                      "text": "away"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "bridge",
+              "start": 138960
+            },
+            {
+              "end": 183080,
+              "lines": [
+                {
+                  "end": 157240,
+                  "start": 154520,
+                  "text": "Blue skies and a heavy heart skip",
+                  "words": [
+                    {
+                      "end": 154600,
+                      "start": 154520,
+                      "text": "Blue "
+                    },
+                    {
+                      "end": 155440,
+                      "start": 155040,
+                      "text": "skies "
+                    },
+                    {
+                      "end": 155560,
+                      "start": 155520,
+                      "text": "and "
+                    },
+                    {
+                      "end": 155800,
+                      "start": 155760,
+                      "text": "a "
+                    },
+                    {
+                      "end": 156040,
+                      "start": 156000,
+                      "text": "heavy "
+                    },
+                    {
+                      "end": 156520,
+                      "start": 156480,
+                      "text": "heart "
+                    },
+                    {
+                      "end": 157240,
+                      "start": 157000,
+                      "text": "skip"
+                    }
+                  ]
+                },
+                {
+                  "end": 161040,
+                  "start": 158360,
+                  "text": "Lemonade right on your lip",
+                  "words": [
+                    {
+                      "end": 158920,
+                      "start": 158360,
+                      "text": "Lemonade "
+                    },
+                    {
+                      "end": 159640,
+                      "start": 159600,
+                      "text": "right "
+                    },
+                    {
+                      "end": 160120,
+                      "start": 160080,
+                      "text": "on "
+                    },
+                    {
+                      "end": 160360,
+                      "start": 160320,
+                      "text": "your "
+                    },
+                    {
+                      "end": 161040,
+                      "start": 160560,
+                      "text": "lip"
+                    }
+                  ]
+                },
+                {
+                  "end": 163240,
+                  "start": 161280,
+                  "text": "You’re my summer high",
+                  "words": [
+                    {
+                      "end": 161400,
+                      "start": 161280,
+                      "text": "You’re "
+                    },
+                    {
+                      "end": 161560,
+                      "start": 161520,
+                      "text": "my "
+                    },
+                    {
+                      "end": 161800,
+                      "start": 161760,
+                      "text": "summer "
+                    },
+                    {
+                      "end": 163240,
+                      "start": 162480,
+                      "text": "high"
+                    }
+                  ]
+                },
+                {
+                  "end": 167840,
+                  "start": 165120,
+                  "text": "You’re my summer high",
+                  "words": [
+                    {
+                      "end": 165240,
+                      "start": 165120,
+                      "text": "You’re "
+                    },
+                    {
+                      "end": 165400,
+                      "start": 165360,
+                      "text": "my "
+                    },
+                    {
+                      "end": 165640,
+                      "start": 165600,
+                      "text": "summer "
+                    },
+                    {
+                      "end": 167840,
+                      "start": 166320,
+                      "text": "high"
+                    }
+                  ]
+                },
+                {
+                  "end": 172800,
+                  "start": 169880,
+                  "text": "Salt air and a radio song",
+                  "words": [
+                    {
+                      "end": 169960,
+                      "start": 169880,
+                      "text": "Salt "
+                    },
+                    {
+                      "end": 170440,
+                      "start": 170400,
+                      "text": "air "
+                    },
+                    {
+                      "end": 170920,
+                      "start": 170880,
+                      "text": "and "
+                    },
+                    {
+                      "end": 171160,
+                      "start": 171120,
+                      "text": "a "
+                    },
+                    {
+                      "end": 171400,
+                      "start": 171360,
+                      "text": "radio "
+                    },
+                    {
+                      "end": 172800,
+                      "start": 172320,
+                      "text": "song"
+                    }
+                  ]
+                },
+                {
+                  "end": 176640,
+                  "start": 173720,
+                  "text": "Now I know where I belong",
+                  "words": [
+                    {
+                      "end": 173800,
+                      "start": 173720,
+                      "text": "Now "
+                    },
+                    {
+                      "end": 174040,
+                      "start": 174000,
+                      "text": "I "
+                    },
+                    {
+                      "end": 174280,
+                      "start": 174240,
+                      "text": "know "
+                    },
+                    {
+                      "end": 175000,
+                      "start": 174960,
+                      "text": "where "
+                    },
+                    {
+                      "end": 175480,
+                      "start": 175440,
+                      "text": "I "
+                    },
+                    {
+                      "end": 176640,
+                      "start": 175720,
+                      "text": "belong"
+                    }
+                  ]
+                },
+                {
+                  "end": 178600,
+                  "start": 176640,
+                  "text": "You’re my summer high",
+                  "words": [
+                    {
+                      "end": 176800,
+                      "start": 176640,
+                      "text": "You’re "
+                    },
+                    {
+                      "end": 176920,
+                      "start": 176880,
+                      "text": "my "
+                    },
+                    {
+                      "end": 177160,
+                      "start": 177120,
+                      "text": "summer "
+                    },
+                    {
+                      "end": 178600,
+                      "start": 177840,
+                      "text": "high"
+                    }
+                  ]
+                },
+                {
+                  "end": 183080,
+                  "start": 180480,
+                  "text": "You’re my summer high",
+                  "words": [
+                    {
+                      "end": 180600,
+                      "start": 180480,
+                      "text": "You’re "
+                    },
+                    {
+                      "end": 180760,
+                      "start": 180720,
+                      "text": "my "
+                    },
+                    {
+                      "end": 181040,
+                      "start": 181000,
+                      "text": "summer "
+                    },
+                    {
+                      "end": 183080,
+                      "start": 181680,
+                      "text": "high"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 154520
+            }
+          ],
+          "song_id": "174588950544387",
+          "url": "https://static.sandbase.ai/examples/bb50ab1f-23a4-4df3-a69e-b7cd7324d166/output/e0a91909-b8a9-4652-9a05-a0eff44d08b2.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "lyrics": "[Verse]\nCoffee in the morning, rain against the glass\n[Chorus]\nSlow down, slow down, let the hours pass",
+        "reference_id": "174588386344962"
+      },
+      "output": [
+        {
+          "lyrics_sections": [
+            {
+              "end": 12480,
+              "lines": [
+                {
+                  "end": 12480,
+                  "start": 9640,
+                  "text": "Coffee in the morning, rain against the glass",
+                  "words": [
+                    {
+                      "end": 9720,
+                      "start": 9640,
+                      "text": "Coffee "
+                    },
+                    {
+                      "end": 10560,
+                      "start": 10520,
+                      "text": "in "
+                    },
+                    {
+                      "end": 10960,
+                      "start": 10920,
+                      "text": "the "
+                    },
+                    {
+                      "end": 11440,
+                      "start": 11360,
+                      "text": "morning, "
+                    },
+                    {
+                      "end": 14080,
+                      "start": 14040,
+                      "text": "rain "
+                    },
+                    {
+                      "end": 14920,
+                      "start": 14880,
+                      "text": "against "
+                    },
+                    {
+                      "end": 15360,
+                      "start": 15320,
+                      "text": "the "
+                    },
+                    {
+                      "end": 12480,
+                      "start": 15720,
+                      "text": "glass"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "verse",
+              "start": 9640
+            },
+            {
+              "end": 23080,
+              "lines": [
+                {
+                  "end": 23080,
+                  "start": 18320,
+                  "text": "Slow down, slow down, let the hours pass",
+                  "words": [
+                    {
+                      "end": 18480,
+                      "start": 18320,
+                      "text": "Slow "
+                    },
+                    {
+                      "end": 18800,
+                      "start": 18720,
+                      "text": "down, "
+                    },
+                    {
+                      "end": 19280,
+                      "start": 19240,
+                      "text": "slow "
+                    },
+                    {
+                      "end": 19640,
+                      "start": 19560,
+                      "text": "down, "
+                    },
+                    {
+                      "end": 20120,
+                      "start": 20080,
+                      "text": "let "
+                    },
+                    {
+                      "end": 20680,
+                      "start": 20640,
+                      "text": "the "
+                    },
+                    {
+                      "end": 21200,
+                      "start": 21160,
+                      "text": "hours "
+                    },
+                    {
+                      "end": 23080,
+                      "start": 22000,
+                      "text": "pass"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 18320
+            }
+          ],
+          "song_id": "174619942256642",
+          "url": "https://static.sandbase.ai/examples/7f98bc26-69fd-4c89-9f9b-25685d10807d/output/13d2334d-b96d-44aa-b10b-ef2d0466c6e7.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# Mureka 9.5 Song\n\nMureka 9.5 Song writes and sings a full song (target length 120–300 seconds via `duration`) from `lyrics` or from a `prompt` alone, and returns a reusable `song_id`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `lyrics` | string, up to 5,000 chars | — | Lyrics to sing. Provide `lyrics` or `prompt`; with lyrics the song is cheaper. |\n| `prompt` | string, up to 2,000 chars | — | Required without `lyrics`. Style control (≤1,024 chars) with lyrics. Not with `melody_id`. |\n| `styles` | array of `pop` / `rock` / `jazz` / `r&b` / `edm` / `ambient` / `folk` / `latin` / `k-pop` / `j-pop` / `house` / `gospel` / `lo-fi` | — | Prompt-to-song only; not with `lyrics`. |\n| `duration` | integer 120–300 | — | Target length in seconds; omit to let the model decide. |\n| `gender` | `female` / `male` | — | Vocal gender; a cloned voice takes precedence. |\n| `reference_id` | string | — | From `mureka/files/upload` (purpose `reference`). Not with `melody_id`. |\n| `vocal_id` | string | — | From `mureka/voice/clone`. Not with `melody_id`. |\n| `melody_id` | string | — | From `mureka/files/upload` (purpose `melody`). Not with `prompt`, `reference_id` or `vocal_id`. |\n\n## Output\n\n- `url`: generated audio file.\n- `song_id`: reusable ID for other Mureka models that accept `song_id`.\n- `lyrics_sections`: timed lyric sections (times in milliseconds), when available.\n\n## Billing\n\n$0.225 per song when `lyrics` is provided; $0.75 per song when only a prompt (or other inputs without lyrics) is given.\n\n| Request | Price |\n|---|---|\n| Song from your lyrics | $0.225 |\n| Song from a prompt only | $0.75 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Provide `lyrics` for direct control over the words (and a lower price); use `prompt` + `styles` to let the model write them.\n- `melody_id` works with `lyrics` only; leave `prompt`, `reference_id` and `vocal_id` empty.\n\n## Also on SandBase\n\nRelated: `mureka/9/song`, `mureka/8/song`, `mureka/lyrics`, `mureka/voice/clone`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/mureka/9.5/song/cover-69588d718474.webp",
   "page_url": "https://www.sandbase.ai/model/mureka/9.5/song",
   "published_at": "2026-10-30T21:18:28.896Z",
   "created_at": "2026-11-29T00:44:14.08Z"

@@ -2,7 +2,7 @@
 
 `resemble-ai/chatterbox/text-to-speech` · audio model · Resemble AI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0 per run, depending on parameters · **Modes:** async
+**Price:** from $0.00183 per run, depending on parameters · **Modes:** async
 
 Chatterbox by Resemble AI turns English text into expressive speech, with emotive tags such as <laugh> and <sigh>, an exaggeration control, and zero-shot voice cloning from a reference clip.
 
@@ -12,7 +12,7 @@ Chatterbox by Resemble AI turns English text into expressive speech, with emotiv
 
 | parameters | USD |
 |---|---|
-| defaults | 0 |
+| defaults | 0.00183 |
 
 Formula: `len(params.text ?? "") / 1000 * 0.03`
 
@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "resemble-ai/chatterbox/text-to-speech", "text": "I just found a hidden treasure in the backyard! Check it out!"}'
+  -d '{"model": "resemble-ai/chatterbox/text-to-speech", "reference_audio": "https://static.sandbase.ai/examples/6994eb4f-a67f-41d2-8fac-f5e1133b0eea/input/86d240a5-1a61-4e2c-a3e9-950b902219ff.mp3", "text": "I just found a hidden treasure in the backyard! Check it out!"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('resemble-ai/chatterbox/text-to-speech', {'text': 'I just found a hidden treasure in the backyard! Check it out!'})
+result = SandBase().run('resemble-ai/chatterbox/text-to-speech', {'reference_audio': 'https://static.sandbase.ai/examples/6994eb4f-a67f-41d2-8fac-f5e1133b0eea/input/86d240a5-1a61-4e2c-a3e9-950b902219ff.mp3', 'text': 'I just found a hidden treasure in the backyard! Check it out!'})
 print(result["outputs"])
 ```
 
@@ -43,6 +43,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("resemble-ai/chatterbox/text-to-speech", {
+  "reference_audio": "https://static.sandbase.ai/examples/6994eb4f-a67f-41d2-8fac-f5e1133b0eea/input/86d240a5-1a61-4e2c-a3e9-950b902219ff.mp3",
   "text": "I just found a hidden treasure in the backyard! Check it out!"
 });
 console.log(result.outputs);
@@ -53,6 +54,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "resemble-ai/chatterbox/text-to-speech", sandbase.Params{
+	"reference_audio": "https://static.sandbase.ai/examples/6994eb4f-a67f-41d2-8fac-f5e1133b0eea/input/86d240a5-1a61-4e2c-a3e9-950b902219ff.mp3",
 	"text": "I just found a hidden treasure in the backyard! Check it out!",
 })
 ```

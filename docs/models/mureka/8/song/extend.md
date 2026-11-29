@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "mureka/8/song/extend", "lyrics": "<lyrics>", "extend_at": 1}'
+  -d '{"model": "mureka/8/song/extend", "extend_at": 120000, "extend_type": "tail", "lyrics": "[Bridge]\nWhen the evening comes and the colors fade\n[Chorus]\nSing along with me, we will learn to fly", "song_id": "174557994680323"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('mureka/8/song/extend', {'lyrics': '<lyrics>', 'extend_at': 1})
+result = SandBase().run('mureka/8/song/extend', {'extend_at': 120000, 'extend_type': 'tail', 'lyrics': '[Bridge]\nWhen the evening comes and the colors fade\n[Chorus]\nSing along with me, we will learn to fly', 'song_id': '174557994680323'})
 print(result["outputs"])
 ```
 
@@ -43,8 +43,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("mureka/8/song/extend", {
-  "lyrics": "<lyrics>",
-  "extend_at": 1
+  "extend_at": 120000,
+  "extend_type": "tail",
+  "lyrics": "[Bridge]\nWhen the evening comes and the colors fade\n[Chorus]\nSing along with me, we will learn to fly",
+  "song_id": "174557994680323"
 });
 console.log(result.outputs);
 ```
@@ -54,8 +56,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "mureka/8/song/extend", sandbase.Params{
-	"lyrics": "<lyrics>",
-	"extend_at": 1,
+	"extend_at": 120000,
+	"extend_type": "tail",
+	"lyrics": "[Bridge]\nWhen the evening comes and the colors fade\n[Chorus]\nSing along with me, we will learn to fly",
+	"song_id": "174557994680323",
 })
 ```
 

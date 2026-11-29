@@ -2,7 +2,7 @@
 
 `heygen/voice` · audio model · HeyGen · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0 per run, depending on parameters · **Modes:** async
+**Price:** from $0.00308 per run, depending on parameters · **Modes:** async
 
 HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice clone from a reference recording.
 
@@ -12,7 +12,7 @@ HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 
 
 | parameters | USD |
 |---|---|
-| defaults | 0 |
+| defaults | 0.00308 |
 
 Formula: `len(params.text ?? "") / 1000 * 0.035`
 
@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "heygen/voice", "text": "Hello! This is HeyGen Voice, speaking on SandBase."}'
+  -d '{"model": "heygen/voice", "reference_audio": "https://static.sandbase.ai/examples/b950b5df-088a-4e41-9453-32df14602fed/input/05fe8fb7-55b9-4726-aa86-9e0d11c6a159.mp3", "text": "Thanks for watching! If this helped, hit subscribe and I will see you in the next video."}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('heygen/voice', {'text': 'Hello! This is HeyGen Voice, speaking on SandBase.'})
+result = SandBase().run('heygen/voice', {'reference_audio': 'https://static.sandbase.ai/examples/b950b5df-088a-4e41-9453-32df14602fed/input/05fe8fb7-55b9-4726-aa86-9e0d11c6a159.mp3', 'text': 'Thanks for watching! If this helped, hit subscribe and I will see you in the next video.'})
 print(result["outputs"])
 ```
 
@@ -43,7 +43,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("heygen/voice", {
-  "text": "Hello! This is HeyGen Voice, speaking on SandBase."
+  "reference_audio": "https://static.sandbase.ai/examples/b950b5df-088a-4e41-9453-32df14602fed/input/05fe8fb7-55b9-4726-aa86-9e0d11c6a159.mp3",
+  "text": "Thanks for watching! If this helped, hit subscribe and I will see you in the next video."
 });
 console.log(result.outputs);
 ```
@@ -53,7 +54,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "heygen/voice", sandbase.Params{
-	"text": "Hello! This is HeyGen Voice, speaking on SandBase.",
+	"reference_audio": "https://static.sandbase.ai/examples/b950b5df-088a-4e41-9453-32df14602fed/input/05fe8fb7-55b9-4726-aa86-9e0d11c6a159.mp3",
+	"text": "Thanks for watching! If this helped, hit subscribe and I will see you in the next video.",
 })
 ```
 

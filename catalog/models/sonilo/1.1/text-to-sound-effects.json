@@ -138,7 +138,32 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "prompt": "Heavy rain on a tin roof with distant rolling thunder"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/a614b76a-66f0-4289-9446-03d0cf3b89bc/output/d6cfab5e-ddef-44e2-8285-32463bc69767.m4a"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "duration": 5,
+        "prompt": "Sci-fi spaceship door sliding open with a hydraulic hiss"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e7349e46-7ba5-4a37-b1f8-1407366c8c46/output/ce95a458-6e26-4557-a70d-70cc75252525.m4a"
+        }
+      ]
+    }
+  ],
   "readme": "# Sonilo 1.1 Text to Sound Effects\n\nSonilo 1.1 Text to Sound Effects generates a sound effect or ambience from 0.5 to 180 seconds from a text prompt.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | The sound, its source, and the space it is in. |\n| `duration` | number 0.5–180 | 8 | Length in seconds. |\n| `output_format` | `wav` / `mp3` / `aac` / `flac` | `aac` | Output file format. |\n\n## Billing\n\n$0.0018 per started second of requested duration.\n\n| Length | Price |\n|---|---|\n| 8 s | $0.0144 |\n| 30 s | $0.054 |\n| 180 s | $0.324 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name the source and the space, e.g. \"rain on a tin roof, distant thunder\".\n\n## Also on SandBase\n\nRelated: `sonilo/1.1/text-to-music`, `sonilo/1.1/video-to-music`, `sonilo/1.1/video-to-sound-effects`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/sonilo/1.1/text-to-sound-effects/cover-13e7cf389dff.webp",
   "page_url": "https://www.sandbase.ai/model/sonilo/1.1/text-to-sound-effects",
   "published_at": "2026-07-21T09:44:15.658Z",
   "created_at": "2026-08-17T09:11:14.827Z"

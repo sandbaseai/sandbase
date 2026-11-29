@@ -255,11 +255,38 @@
     "price_examples": [
       {
         "params": {},
-        "usd": 0.0026
+        "usd": 0.0057
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "text": "Hello world! This is a test of the text-to-speech system.",
+        "voice_id": "Wise_Woman"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/32a8b55b-6199-4b10-8bdd-72589700d113/output/0ff5ff7a-2f65-4ab5-a9e9-5043dd34b72a.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "language_boost": "Spanish",
+        "text": "Hola, gracias por llamar. Su pedido ha sido enviado y llegará el jueves.",
+        "voice_id": "Deep_Voice_Man"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e4bab3f6-e234-4051-8c37-eadd95e054e6/output/db561b87-2702-4b15-8cb6-c8db06279c40.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# MiniMax Speech 2.5 HD Preview\n\nMiniMax Speech 2.5 HD Preview: high-fidelity speech in 40 languages with system or cloned voices, emotion control, and pitch, speed, and volume adjustment. Accepts up to 5,000 characters per request.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | `Hello, welcome to Sandbase` | Text to speak, up to 5,000 characters. |\n| `voice_id` | string, required | `Wise_Woman` | System voice or a cloned voice ID from `minimax/voice-clone`. |\n| `speed` | number 0.5–2 | 1 | 0.5–2× speaking rate. |\n| `volume` | number 0.1–10 | 1 | Loudness multiplier. |\n| `pitch` | integer -12–12 | 0 | Semitones, −12 to 12. |\n| `emotion` | `happy` / `sad` / `angry` / `fearful` / `disgusted` / `surprised` / `neutral` | — | Delivery emotion; omit to let the model choose. |\n| `english_normalization` | boolean | false | Improves performance in number-reading scenarios. |\n| `sample_rate` | 8000 / 16000 / 22050 / 24000 / 32000 / 44100 | 32000 | Sample rate of generated sound. |\n| `bitrate` | 32000 / 64000 / 128000 / 256000 | 128000 | Bitrate of generated sound. |\n| `channel` | 1 / 2 | 1 | 1 = mono, 2 = stereo. |\n| `format` | `mp3` / `pcm` / `flac` | `mp3` | Format of generated sound. |\n| `language_boost` | string | — | Improve pronunciation for a specific language. See the schema for supported values. |\n\n## Billing\n\n$0.10 per 1,000 characters, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.02 |\n| 1,000 characters | $0.10 |\n| 5,000 characters | $0.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation for pauses; MiniMax also reads pause tags such as `<#0.5#>`.\n\n## Also on SandBase\n\nRelated: `minimax/speech/02-hd`, `minimax/speech/02-turbo`, `minimax/preview/speech-2.5-turbo`, `minimax/speech/2.8/hd`, `minimax/speech/2.6/hd`, `minimax/speech/2.6/turbo`, `minimax/voice-clone`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/minimax/preview/speech-2.5-hd/cover-5d6b7319e586.webp",
   "page_url": "https://www.sandbase.ai/model/minimax/preview/speech-2.5-hd",
   "published_at": "2025-08-11T09:41:03.032Z",
   "created_at": "2026-06-01T14:16:13.089Z"

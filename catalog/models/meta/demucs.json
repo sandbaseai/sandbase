@@ -141,7 +141,40 @@
     ],
     "reference_price": 0.042
   },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/0a0d0297-def8-4c83-b0ea-7c85683384e5/input/495c75cc-ee64-4e72-920b-adf2cee5a542.mp3"
+      },
+      "output": [
+        {
+          "bass_url": "https://static.sandbase.ai/examples/0a0d0297-def8-4c83-b0ea-7c85683384e5/output/ea9295ae-172f-48d9-b0eb-fedca97350cd.mp3",
+          "drums_url": "https://static.sandbase.ai/examples/0a0d0297-def8-4c83-b0ea-7c85683384e5/output/7060298f-c2d7-41b2-a6c4-01fe2f0f6337.mp3",
+          "guitar_url": "https://static.sandbase.ai/examples/0a0d0297-def8-4c83-b0ea-7c85683384e5/output/858f1499-2c8c-48b3-ad60-4d68fc7b67a9.mp3",
+          "other_url": "https://static.sandbase.ai/examples/0a0d0297-def8-4c83-b0ea-7c85683384e5/output/2ad49ed2-7666-46b7-a220-9bc9b6256b12.mp3",
+          "piano_url": "https://static.sandbase.ai/examples/0a0d0297-def8-4c83-b0ea-7c85683384e5/output/158896e5-fa6a-4113-b587-1062a388bbf7.mp3",
+          "url": "https://static.sandbase.ai/examples/0a0d0297-def8-4c83-b0ea-7c85683384e5/output/847911b8-760a-4bb2-aac1-9b32da6e432d.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/2af3f33a-33f4-4a64-a4ff-f33a517e9d43/input/62cee02c-d27d-4ce1-b3a2-46293836583f.mp3",
+        "separation_model": "htdemucs_ft"
+      },
+      "output": [
+        {
+          "bass_url": "https://static.sandbase.ai/examples/2af3f33a-33f4-4a64-a4ff-f33a517e9d43/output/a7274d02-61eb-462f-bf98-68df6970c93a.mp3",
+          "drums_url": "https://static.sandbase.ai/examples/2af3f33a-33f4-4a64-a4ff-f33a517e9d43/output/fde76bb9-1485-4abc-a07d-118073bcf239.mp3",
+          "other_url": "https://static.sandbase.ai/examples/2af3f33a-33f4-4a64-a4ff-f33a517e9d43/output/f175a2fb-f8c1-4a89-af0c-44a7c37ab23c.mp3",
+          "url": "https://static.sandbase.ai/examples/2af3f33a-33f4-4a64-a4ff-f33a517e9d43/output/ceeda2fc-0d3d-4b0c-91e3-565337c22ccd.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# Demucs\n\nDemucs by Meta splits a song into separate stems: vocals, drums, bass, and other, plus guitar and piano with `htdemucs_6s`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Song to separate. |\n| `separation_model` | `htdemucs` / `htdemucs_ft` / `htdemucs_6s` / `hdemucs_mmi` / `mdx` / `mdx_extra` / `mdx_q` / `mdx_extra_q` | `htdemucs_6s` | Demucs variant; `htdemucs_6s` adds guitar and piano. |\n| `output_format` | `wav` / `mp3` | `mp3` | Format of each stem. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | Vocals stem. |\n| `drums_url` | Drums stem. |\n| `bass_url` | Bass stem. |\n| `other_url` | Everything else. |\n| `guitar_url` | Guitar stem (`htdemucs_6s` only). |\n| `piano_url` | Piano stem (`htdemucs_6s` only). |\n\n## Billing\n\n$0.0007 per started second of input audio. The quote uses the measured audio length.\n\n| Audio | Price |\n|---|---|\n| 1 min | $0.042 |\n| 3 min | $0.126 |\n| 10 min | $0.42 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `meta/sam-audio/separate`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/meta/demucs/cover-d08033733e25.webp",
   "page_url": "https://www.sandbase.ai/model/meta/demucs",
   "published_at": "2025-10-27T21:40:53.677Z",
   "created_at": "2026-05-15T23:13:08.344Z"

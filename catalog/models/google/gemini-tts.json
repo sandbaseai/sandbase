@@ -237,6 +237,7 @@
             }
           ]
         ],
+        "maxItems": 10,
         "description": "Multi-speaker configuration. Each entry maps a speaker alias used in the prompt to a voice preset."
       },
       "tts_model": {
@@ -352,7 +353,46 @@
       }
     ]
   },
-  "readme": "# Gemini 2.5 TTS\n\nGemini 2.5 TTS speaks text with 30 preset voices, supports two-speaker dialogue and natural-language style direction, and covers 80+ languages. Choose Flash for speed or Pro for the highest quality.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text to speak, up to 50,000 characters; inline cues such as `[whispering]` work. |\n| `tts_model` | `gemini-2.5-flash-tts` / `gemini-2.5-pro-tts` | `gemini-2.5-flash-tts` | Flash is faster and cheaper; Pro has the best quality. |\n| `voice` | string | `Kore` | Single-speaker voice preset; ignored when `speakers` is set. See the schema for supported values. |\n| `style_instructions` | string | — | Tone, accent, pace, or emotion, up to 4,000 characters. |\n| `speakers` | array of `{speaker_id, voice}` | — | Multi-speaker setup; prefix prompt lines with each `speaker_id`. |\n| `language` | string | — | Language to speak; omit to auto-detect. See the schema for supported values. |\n| `output_format` | `wav` / `mp3` / `ogg_opus` | `mp3` | Audio file format. |\n\n## Billing\n\n$0.02 per 1,000 characters of `prompt` with Flash, $0.04 with Pro, billed per character with a $0.01 minimum per request.\n\n| Text | Flash | Pro |\n|---|---|---|\n| 200 characters | $0.01 | $0.01 |\n| 1,000 characters | $0.02 | $0.04 |\n| 10,000 characters | $0.20 | $0.40 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Put stable style direction in `style_instructions` and keep `prompt` for the words to speak.\n- For dialogue, define each speaker in `speakers` and start every line with `Alias:`.\n",
+  "examples": [
+    {
+      "input": {
+        "language": "English (US)",
+        "prompt": "Host: Welcome back to AI Frontiers. Today we have a very special guest. Doctor Chen, thank you for joining us!\nDrChen: Thanks for having me! I'm excited to be here.",
+        "speakers": [
+          {
+            "speaker_id": "Host",
+            "voice": "Charon"
+          },
+          {
+            "speaker_id": "DrChen",
+            "voice": "Kore"
+          }
+        ],
+        "style_instructions": "Say the following in a warm, conversational tone"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/203b5c44-069b-4386-8852-99d51ac94e0b/output/692d7742-5b6c-4112-9bcc-4c5c7bc43126.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "language": "French (France)",
+        "prompt": "Ce soir, la ville de Lyon accueille la plus grande fête des lumières de son histoire.",
+        "style_instructions": "Read this as a dramatic newscast with gravitas",
+        "voice": "Charon"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/1ca69a09-d6bf-4ad1-a606-5c6f23de35a3/output/ff68197e-4ce5-42bb-8d43-2715adb5f3aa.mp3"
+        }
+      ]
+    }
+  ],
+  "readme": "# Gemini 2.5 TTS\n\nGemini 2.5 TTS speaks text with 30 preset voices, supports two-speaker dialogue and natural-language style direction, and covers 80+ languages. Choose Flash for speed or Pro for the highest quality.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text to speak, up to 50,000 characters; inline cues such as `[whispering]` work. |\n| `tts_model` | `gemini-2.5-flash-tts` / `gemini-2.5-pro-tts` | `gemini-2.5-flash-tts` | Flash is faster and cheaper; Pro has the best quality. |\n| `voice` | string | `Kore` | Single-speaker voice preset; ignored when `speakers` is set. See the schema for supported values. |\n| `style_instructions` | string | — | Tone, accent, pace, or emotion, up to 4,000 characters. |\n| `speakers` | array of `{speaker_id, voice}` | — | Multi-speaker setup, up to 10 speakers; prefix prompt lines with each `speaker_id`. |\n| `language` | string | — | Language to speak; omit to auto-detect. See the schema for supported values. |\n| `output_format` | `wav` / `mp3` / `ogg_opus` | `mp3` | Audio file format. |\n\n## Billing\n\n$0.02 per 1,000 characters of `prompt` with Flash, $0.04 with Pro, billed per character with a $0.01 minimum per request.\n\n| Text | Flash | Pro |\n|---|---|---|\n| 200 characters | $0.01 | $0.01 |\n| 1,000 characters | $0.02 | $0.04 |\n| 10,000 characters | $0.20 | $0.40 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Put stable style direction in `style_instructions` and keep `prompt` for the words to speak.\n- For dialogue, define each speaker in `speakers` and start every line with `Alias:`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/google/gemini-tts/cover-6e21d0de4805.webp",
   "page_url": "https://www.sandbase.ai/model/google/gemini-tts",
   "published_at": "2026-03-20T18:39:43.785Z",
   "created_at": "2026-05-14T23:57:40.992Z"

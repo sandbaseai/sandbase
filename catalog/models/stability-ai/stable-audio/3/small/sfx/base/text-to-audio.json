@@ -128,7 +128,33 @@
     "model": "per_call",
     "per_call": 0.0283
   },
+  "examples": [
+    {
+      "input": {
+        "duration": 5,
+        "prompt": "Heavy wooden door creaking open in a stone castle hallway"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/5567e23d-40d9-4899-9b9e-0f9a38a24034/output/6f820655-1978-4892-9e41-e16a628f33a9.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "duration": 8,
+        "prompt": "Sci-fi laser blasts and energy shield impacts"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/95bfe560-d405-440a-8bf9-ab55e6a32c02/output/c65110c1-545f-4859-b178-0741198a2e94.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# Stable Audio 3 Small SFX Base Text to Audio\n\nGenerates sound effects and short sound design up to 2 minutes (120 s) from a text prompt. It uses the non-distilled base checkpoint (50 sampling steps).\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text description of the audio to generate. |\n| `duration` | integer 1–120 | 30 | Length of the generated audio in seconds (1–120). |\n| `output_format` | `mp3` / `wav` / `flac` / `ogg` / `opus` / `m4a` / `aac` | `mp3` | Output file format. |\n| `negative_prompt` | string | — | What to avoid. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.0283 per generation, regardless of duration or settings.\n\n| Request | Price |\n|---|---|\n| One track | $0.0283 |\n| 10 tracks | $0.283 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the source, action, and space (e.g. \"heavy wooden door creaks open in a stone hall\").\n\n## Also on SandBase\n\nRelated: `stability-ai/stable-audio/3/small/sfx/base/audio-to-audio`, `stability-ai/stable-audio/3/small/sfx/base/audio-inpainting`, `stability-ai/stable-audio/3/small/sfx/base/audio-outpainting`, `stability-ai/stable-audio/3/small/sfx/text-to-audio`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/stability-ai/stable-audio/3/small/sfx/base/text-to-audio/cover-ae0ad0092f1d.webp",
   "page_url": "https://www.sandbase.ai/model/stability-ai/stable-audio/3/small/sfx/base/text-to-audio",
   "published_at": "2026-06-03T23:40:08.207Z",
   "created_at": "2026-11-29T01:42:42.767Z"

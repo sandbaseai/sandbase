@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "stability-ai/stable-audio/3/medium/audio-outpainting", "prompt": "soft strings continue the melody", "audio": "https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav"}'
+  -d '{"model": "stability-ai/stable-audio/3/medium/audio-outpainting", "audio": "https://static.sandbase.ai/examples/ea8f0f8e-a98c-41c0-8a87-c0431bd7e0b3/input/a3f2ebf8-5654-4f56-8218-56fd573931bc.wav", "extend_seconds_after": 30, "prompt": "soft strings continue the melody"}'
 ```
 
 **Python** ([sdk/python](../../../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('stability-ai/stable-audio/3/medium/audio-outpainting', {'prompt': 'soft strings continue the melody', 'audio': 'https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav'})
+result = SandBase().run('stability-ai/stable-audio/3/medium/audio-outpainting', {'audio': 'https://static.sandbase.ai/examples/ea8f0f8e-a98c-41c0-8a87-c0431bd7e0b3/input/a3f2ebf8-5654-4f56-8218-56fd573931bc.wav', 'extend_seconds_after': 30, 'prompt': 'soft strings continue the melody'})
 print(result["outputs"])
 ```
 
@@ -37,8 +37,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("stability-ai/stable-audio/3/medium/audio-outpainting", {
-  "prompt": "soft strings continue the melody",
-  "audio": "https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav"
+  "audio": "https://static.sandbase.ai/examples/ea8f0f8e-a98c-41c0-8a87-c0431bd7e0b3/input/a3f2ebf8-5654-4f56-8218-56fd573931bc.wav",
+  "extend_seconds_after": 30,
+  "prompt": "soft strings continue the melody"
 });
 console.log(result.outputs);
 ```
@@ -48,8 +49,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "stability-ai/stable-audio/3/medium/audio-outpainting", sandbase.Params{
+	"audio": "https://static.sandbase.ai/examples/ea8f0f8e-a98c-41c0-8a87-c0431bd7e0b3/input/a3f2ebf8-5654-4f56-8218-56fd573931bc.wav",
+	"extend_seconds_after": 30,
 	"prompt": "soft strings continue the melody",
-	"audio": "https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav",
 })
 ```
 

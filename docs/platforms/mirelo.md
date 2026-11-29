@@ -12,7 +12,7 @@ Call 2 Mirelo models through SandBase with one API key: no separate account, one
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "mirelo/sfx2.0/text-to-audio", "prompt": "Heavy rain on a metal roof with distant thunder"}'
+  -d '{"model": "mirelo/sfx2.0/text-to-audio", "duration": 10, "negative_prompt": "music, voices", "prompt": "Heavy rain on a metal roof with distant thunder"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

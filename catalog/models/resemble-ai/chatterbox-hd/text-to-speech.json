@@ -149,11 +149,38 @@
     "price_examples": [
       {
         "params": {},
-        "usd": 0
+        "usd": 0.00296
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "reference_audio": "https://static.sandbase.ai/examples/5744a1e2-6300-4709-bcc0-233dc8659c56/input/e77346ec-7e70-4595-810a-512a2f34125c.mp3",
+        "text": "My name is Maximus Decimus Meridius, commander of the Armies of the North."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/5744a1e2-6300-4709-bcc0-233dc8659c56/output/7977c2de-0991-4e4b-9c4e-9c5e1cb6f067.wav"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "exaggeration": 1.2,
+        "text": "Breaking news! Scientists have discovered a new species of glowing frog in the Amazon rainforest.",
+        "voice": "Vicky"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/57d8f673-295a-4444-8377-68b13304d26a/output/d76abbd6-a373-4afc-8cf0-8f1568e7e9d7.wav"
+        }
+      ]
+    }
+  ],
   "readme": "# Chatterbox HD Text to Speech\n\nResemble AI Chatterbox HD speaks text with nine preset voices or a voice cloned from a reference clip, with emotion exaggeration and optional 48 kHz output.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | `Aurora` / `Blade` / `Britney` / `Carl` / `Cliff` / `Richard` / `Rico` / `Siobhan` / `Vicky` | — | Preset voice; random when neither `voice` nor `reference_audio` is set. |\n| `reference_audio` | audio file or URL | — | Voice to clone; overrides `voice`. |\n| `exaggeration` | number 0.25–2 | 0.5 | 0.5 is neutral; higher is more dramatic. |\n| `high_quality` | boolean | false | 48 kHz output instead of 24 kHz; slower. |\n| `seed` | integer ≥ 0 | — | Fix it to reproduce a result. |\n\n## Billing\n\n$0.04 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.008 |\n| 1,000 characters | $0.04 |\n| 5,000 characters | $0.20 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- For dramatic delivery raise `exaggeration` to about 0.7–1.0.\n\n## Also on SandBase\n\nRelated: `resemble-ai/chatterbox-hd/speech-to-speech`, `resemble-ai/chatterbox/text-to-speech`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/resemble-ai/chatterbox-hd/text-to-speech/cover-5673da12d555.webp",
   "page_url": "https://www.sandbase.ai/model/resemble-ai/chatterbox-hd/text-to-speech",
   "published_at": "2025-06-02T19:16:12.548Z",
   "created_at": "2026-11-29T01:01:36.196Z"

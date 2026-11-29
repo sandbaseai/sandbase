@@ -177,11 +177,26 @@
     "price_examples": [
       {
         "params": {},
-        "usd": 0
+        "usd": 0.00565
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "language": "Spanish",
+        "text": "Hola, bienvenidos a nuestra tienda. Hoy tenemos un veinte por ciento de descuento en toda la colección de verano.",
+        "voice": "Ethan"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/77fafdfb-ae04-4650-ac36-dea65eaf7fec/output/e47abfe2-faff-4a59-9401-ff46bc266922.wav"
+        }
+      ]
+    }
+  ],
   "readme": "# Qwen Audio 3.0 TTS Flash\n\nAlibaba Qwen Audio 3.0 TTS Flash reads up to 2,000 characters of text in 10 languages with 45 preset voices.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | string | `Cherry` | Preset voice. See the schema for supported values. |\n| `language` | `Auto` / `Chinese` / `English` / `Spanish` / `Russian` / `Italian` / `French` / `Korean` / `Japanese` / `German` / `Portuguese` | `Auto` | `Auto` detects the language; set it to improve pronunciation. |\n\n## Billing\n\n$0.05 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.01 |\n| 1,000 characters | $0.05 |\n| 5,000 characters | $0.25 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Set `language` explicitly for short or mixed-language text.\n\n## Also on SandBase\n\nRelated: `alibaba/qwen-3-tts/1.7b`, `alibaba/qwen-3-tts/0.6b`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/qwen-audio-3-tts/cover-fd86748ab66f.webp",
   "page_url": "https://www.sandbase.ai/model/alibaba/qwen-audio-3-tts",
   "published_at": "2026-07-29T21:03:08.635Z",
   "created_at": "2026-11-29T00:06:18.207Z"

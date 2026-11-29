@@ -134,7 +134,366 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "edit_end": 48440,
+        "edit_start": 35800,
+        "lyrics": "Dance along with me, under golden skies\nDance along with me, we will touch the sky",
+        "song_id": "174557994680323"
+      },
+      "output": [
+        {
+          "lyrics_sections": [
+            {
+              "end": 43040,
+              "lines": [
+                {
+                  "end": 24120,
+                  "start": 17840,
+                  "text": "Sunlight on the river, morning in my eyes",
+                  "words": [
+                    {
+                      "end": 18400,
+                      "start": 17840,
+                      "text": "Sunlight "
+                    },
+                    {
+                      "end": 18960,
+                      "start": 18920,
+                      "text": "on "
+                    },
+                    {
+                      "end": 19400,
+                      "start": 19360,
+                      "text": "the "
+                    },
+                    {
+                      "end": 20320,
+                      "start": 19760,
+                      "text": "river, "
+                    },
+                    {
+                      "end": 22240,
+                      "start": 22200,
+                      "text": "morning "
+                    },
+                    {
+                      "end": 23040,
+                      "start": 23000,
+                      "text": "in "
+                    },
+                    {
+                      "end": 23600,
+                      "start": 23560,
+                      "text": "my "
+                    },
+                    {
+                      "end": 24120,
+                      "start": 24080,
+                      "text": "eyes"
+                    }
+                  ]
+                },
+                {
+                  "end": 39120,
+                  "start": 35840,
+                  "text": "Dance along with me, under golden skies",
+                  "words": [
+                    {
+                      "end": 35880,
+                      "start": 35840,
+                      "text": "Dance "
+                    },
+                    {
+                      "end": 36440,
+                      "start": 36400,
+                      "text": "along "
+                    },
+                    {
+                      "end": 36720,
+                      "start": 36680,
+                      "text": "with "
+                    },
+                    {
+                      "end": 37080,
+                      "start": 37000,
+                      "text": "me, "
+                    },
+                    {
+                      "end": 37520,
+                      "start": 37480,
+                      "text": "under "
+                    },
+                    {
+                      "end": 38080,
+                      "start": 38040,
+                      "text": "golden "
+                    },
+                    {
+                      "end": 39120,
+                      "start": 38640,
+                      "text": "skies"
+                    }
+                  ]
+                },
+                {
+                  "end": 43040,
+                  "start": 40200,
+                  "text": "Dance along with me, we will touch the sky",
+                  "words": [
+                    {
+                      "end": 40240,
+                      "start": 40200,
+                      "text": "Dance "
+                    },
+                    {
+                      "end": 40800,
+                      "start": 40760,
+                      "text": "along "
+                    },
+                    {
+                      "end": 41080,
+                      "start": 41040,
+                      "text": "with "
+                    },
+                    {
+                      "end": 41400,
+                      "start": 41320,
+                      "text": "me, "
+                    },
+                    {
+                      "end": 41640,
+                      "start": 41600,
+                      "text": "we "
+                    },
+                    {
+                      "end": 42160,
+                      "start": 42120,
+                      "text": "will "
+                    },
+                    {
+                      "end": 42440,
+                      "start": 42400,
+                      "text": "touch "
+                    },
+                    {
+                      "end": 42720,
+                      "start": 42680,
+                      "text": "the "
+                    },
+                    {
+                      "end": 43040,
+                      "start": 43000,
+                      "text": "sky"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "verse",
+              "start": 17840
+            }
+          ],
+          "song_id": "174588881272833",
+          "url": "https://static.sandbase.ai/examples/50d7c10b-b7e0-4ec1-8628-abc3f775e8c8/output/886c9adf-f7b3-42a9-be1e-8d6da6d54700.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "edit_end": 21000,
+        "edit_start": 17000,
+        "lyrics": "Moonlight on the water, starlight in my eyes",
+        "upload_audio_id": "174588403187713"
+      },
+      "output": [
+        {
+          "lyrics_sections": [
+            {
+              "end": 48160,
+              "lines": [
+                {
+                  "end": 20480,
+                  "start": 17840,
+                  "text": "Moonlight on the water, starlight in my eyes",
+                  "words": [
+                    {
+                      "end": 18280,
+                      "start": 17840,
+                      "text": "Moonlight "
+                    },
+                    {
+                      "end": 18680,
+                      "start": 18640,
+                      "text": "on "
+                    },
+                    {
+                      "end": 19240,
+                      "start": 19200,
+                      "text": "the "
+                    },
+                    {
+                      "end": 19840,
+                      "start": 19760,
+                      "text": "water, "
+                    },
+                    {
+                      "end": 20320,
+                      "start": 19840,
+                      "text": "starlight "
+                    },
+                    {
+                      "end": 20400,
+                      "start": 20360,
+                      "text": "in "
+                    },
+                    {
+                      "end": 20440,
+                      "start": 20400,
+                      "text": "my "
+                    },
+                    {
+                      "end": 20480,
+                      "start": 20440,
+                      "text": "eyes"
+                    }
+                  ]
+                },
+                {
+                  "end": 24120,
+                  "start": 22200,
+                  "text": "morning in my eyes",
+                  "words": [
+                    {
+                      "end": 22240,
+                      "start": 22200,
+                      "text": "morning "
+                    },
+                    {
+                      "end": 23040,
+                      "start": 23000,
+                      "text": "in "
+                    },
+                    {
+                      "end": 23600,
+                      "start": 23560,
+                      "text": "my "
+                    },
+                    {
+                      "end": 24120,
+                      "start": 24080,
+                      "text": "eyes"
+                    }
+                  ]
+                },
+                {
+                  "end": 39880,
+                  "start": 35840,
+                  "text": "Sing along with me under open skies",
+                  "words": [
+                    {
+                      "end": 35880,
+                      "start": 35840,
+                      "text": "Sing "
+                    },
+                    {
+                      "end": 36280,
+                      "start": 36240,
+                      "text": "along "
+                    },
+                    {
+                      "end": 36680,
+                      "start": 36640,
+                      "text": "with "
+                    },
+                    {
+                      "end": 37000,
+                      "start": 36960,
+                      "text": "me "
+                    },
+                    {
+                      "end": 37760,
+                      "start": 37720,
+                      "text": "under "
+                    },
+                    {
+                      "end": 38480,
+                      "start": 38440,
+                      "text": "open "
+                    },
+                    {
+                      "end": 39880,
+                      "start": 39120,
+                      "text": "skies"
+                    }
+                  ]
+                },
+                {
+                  "end": 48160,
+                  "start": 44560,
+                  "text": "Sing along with me, we will learn to fly",
+                  "words": [
+                    {
+                      "end": 44600,
+                      "start": 44560,
+                      "text": "Sing "
+                    },
+                    {
+                      "end": 45000,
+                      "start": 44960,
+                      "text": "along "
+                    },
+                    {
+                      "end": 45400,
+                      "start": 45360,
+                      "text": "with "
+                    },
+                    {
+                      "end": 46080,
+                      "start": 45680,
+                      "text": "me, "
+                    },
+                    {
+                      "end": 46240,
+                      "start": 46200,
+                      "text": "we "
+                    },
+                    {
+                      "end": 46800,
+                      "start": 46760,
+                      "text": "will "
+                    },
+                    {
+                      "end": 47320,
+                      "start": 47280,
+                      "text": "learn "
+                    },
+                    {
+                      "end": 47760,
+                      "start": 47720,
+                      "text": "to "
+                    },
+                    {
+                      "end": 48160,
+                      "start": 48120,
+                      "text": "fly"
+                    }
+                  ]
+                }
+              ],
+              "section_type": null,
+              "start": 17840
+            }
+          ],
+          "song_id": "174588881272834",
+          "url": "https://static.sandbase.ai/examples/10837bf6-ef25-4081-81b8-68ca63303b2e/output/602b5de9-32c1-422e-b7ae-b11a44d50ae3.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# Mureka Song Edit\n\nMureka Song Edit replaces the vocals in one region (at least 3 seconds) of a Mureka song or uploaded audio with new lyrics.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `song_id` | string | — | From `mureka/9.5/song`, `mureka/9/song` or `mureka/8/song`. One of `song_id` / `upload_audio_id`. |\n| `upload_audio_id` | string | — | From `mureka/files/upload` (purpose `audio`). One of `song_id` / `upload_audio_id`. |\n| `lyrics` | string, required, up to 3,000 chars | — | New lyrics for the region. |\n| `edit_start` | integer (ms), required | — | Region start in milliseconds. |\n| `edit_end` | integer (ms), required | — | Region end in milliseconds; region ≥ 3 s. |\n\n## Output\n\n- `url`: generated audio file.\n- `song_id`: reusable ID for other Mureka models that accept `song_id`.\n- `lyrics_sections`: timed lyric sections (times in milliseconds), when available.\n\n## Billing\n\n$0.10 per edited region. Each request returns one song.\n\n| Request | Price |\n|---|---|\n| One edit | $0.10 |\n| 10 edits | $1.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Match the replacement lyrics to the length of the region you rewrite.\n\n## Also on SandBase\n\nRelated: `mureka/9.5/song`, `mureka/8/song/extend`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/mureka/song/edit/cover-f5979c419a71.webp",
   "page_url": "https://www.sandbase.ai/model/mureka/song/edit",
   "published_at": "2026-10-30T21:13:58.965Z",
   "created_at": "2026-11-29T00:54:33.861Z"

@@ -126,7 +126,35 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "duration": 30,
+        "prompt": "Smooth chill hip-hop beat with mellow piano melodies, deep bass, and soft drums, perfect for a night drive. Key: D Minor, Tempo: 90 BPM."
+      },
+      "output": [
+        {
+          "content_type": "application/octet-stream",
+          "url": "https://static.sandbase.ai/examples/c9f38289-1c6c-4fc6-8c7c-73d5317b57d0/output/d0aac66f-da96-4cba-ad2f-eb3990275518.wav"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "duration": 20,
+        "prompt": "Epic cinematic trailer music with thundering taiko drums, brass stabs and a choir. Key: C Minor, Tempo: 120 BPM."
+      },
+      "output": [
+        {
+          "content_type": "application/octet-stream",
+          "url": "https://static.sandbase.ai/examples/71f5e6b5-0553-43e2-a4e8-a75d897fd6bd/output/92e96688-a141-4b20-89f9-59a5950dddca.wav"
+        }
+      ]
+    }
+  ],
   "readme": "# CassetteAI Music Generator\n\nCassetteAI Music Generator creates 44.1 kHz stereo music from a prompt, 10 seconds to 3 minutes long, in seconds.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Music description. |\n| `duration` | integer 10–180 | 30 | Length in seconds; sets the price. |\n\n## Billing\n\n$0.02 per minute of generated music, prorated by `duration`.\n\n| Length | Price |\n|---|---|\n| 30 s (default) | $0.01 |\n| 1 min | $0.02 |\n| 3 min | $0.06 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name genre, instruments, mood, key and tempo (BPM).\n\n## Also on SandBase\n\nRelated: `cassetteai/sound-effects-generator`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/cassetteai/music-generator/cover-f5ab8aa4d5e9.webp",
   "page_url": "https://www.sandbase.ai/model/cassetteai/music-generator",
   "published_at": "2025-03-27T15:08:50.013Z",
   "created_at": "2026-11-29T00:08:52.822Z"

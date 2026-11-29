@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "ace/ace-step/audio-outpaint", "audio": "https://storage.googleapis.com/falserverless/example_inputs/ace-step-audio-to-audio.wav", "tags": "lofi, hiphop, drum and bass, trap, chill"}'
+  -d '{"model": "ace/ace-step/audio-outpaint", "audio": "https://static.sandbase.ai/examples/40aff454-0e6a-4fe3-99ea-dc995cfea53a/input/ec03219a-54d2-4a3e-b728-b69b19f2cf78.wav", "extend_after_duration": 30, "tags": "lofi, hiphop, drum and bass, trap, chill"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('ace/ace-step/audio-outpaint', {'audio': 'https://storage.googleapis.com/falserverless/example_inputs/ace-step-audio-to-audio.wav', 'tags': 'lofi, hiphop, drum and bass, trap, chill'})
+result = SandBase().run('ace/ace-step/audio-outpaint', {'audio': 'https://static.sandbase.ai/examples/40aff454-0e6a-4fe3-99ea-dc995cfea53a/input/ec03219a-54d2-4a3e-b728-b69b19f2cf78.wav', 'extend_after_duration': 30, 'tags': 'lofi, hiphop, drum and bass, trap, chill'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("ace/ace-step/audio-outpaint", {
-  "audio": "https://storage.googleapis.com/falserverless/example_inputs/ace-step-audio-to-audio.wav",
+  "audio": "https://static.sandbase.ai/examples/40aff454-0e6a-4fe3-99ea-dc995cfea53a/input/ec03219a-54d2-4a3e-b728-b69b19f2cf78.wav",
+  "extend_after_duration": 30,
   "tags": "lofi, hiphop, drum and bass, trap, chill"
 });
 console.log(result.outputs);
@@ -50,7 +51,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "ace/ace-step/audio-outpaint", sandbase.Params{
-	"audio": "https://storage.googleapis.com/falserverless/example_inputs/ace-step-audio-to-audio.wav",
+	"audio": "https://static.sandbase.ai/examples/40aff454-0e6a-4fe3-99ea-dc995cfea53a/input/ec03219a-54d2-4a3e-b728-b69b19f2cf78.wav",
+	"extend_after_duration": 30,
 	"tags": "lofi, hiphop, drum and bass, trap, chill",
 })
 ```

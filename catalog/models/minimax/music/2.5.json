@@ -161,7 +161,33 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "lyrics": "[verse]\nStreetlights flicker, the night breeze sighs\nShadows stretch as I walk alone\n[chorus]\nWandering, longing, where should I go",
+        "prompt": "Indie folk, melancholic, introspective, longing, solitary walk, coffee shop"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/3dbd0568-0f00-454b-9dc8-1c23d7d539d5/output/38a169b2-2015-4c40-baad-1a847f98317c.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "is_instrumental": true,
+        "prompt": "Lo-fi hip hop study beat, mellow Rhodes piano, vinyl crackle, soft boom-bap drums, 80 BPM"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e51ae320-5ba0-4f6a-8ca2-9f956980b349/output/0afa3416-e490-4d7a-bce1-3801e33f86d3.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# MiniMax Music 2.5\n\nMiniMax Music 2.5 writes a song with vocals from a style prompt and lyrics, or an instrumental track.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, up to 2000 chars, required | — | Style: genre, mood, instruments, scenario. |\n| `lyrics` | string, up to 3500 chars | `\"\"` | Lyrics with `[Verse]` / `[Chorus]` style tags. Needed unless one of the two switches below is on. |\n| `is_instrumental` | boolean | false | Generate without vocals. |\n| `lyrics_optimizer` | boolean | false | Write lyrics from the prompt when `lyrics` is empty. |\n| `sample_rate` | 16000 / 24000 / 32000 / 44100 | 44100 | Sample rate in Hz. |\n| `bitrate` | 32000 / 64000 / 128000 / 256000 | 256000 | Bitrate in bits per second. |\n| `format` | `mp3` / `wav` / `pcm` | `mp3` | Output file format. |\n\n## Billing\n\n$0.15 per song.\n\n| Request | Price |\n|---|---|\n| One song | $0.15 |\n| 10 songs | $1.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Put style in `prompt` and words in `lyrics`.\n\n## Also on SandBase\n\nRelated: `minimax/music/2.6`, `minimax/music/3`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/minimax/music/2.5/cover-347b6af0ec78.webp",
   "page_url": "https://www.sandbase.ai/model/minimax/music/2.5",
   "published_at": "2026-04-11T06:22:56.644Z",
   "created_at": "2026-06-01T14:15:48.99Z"

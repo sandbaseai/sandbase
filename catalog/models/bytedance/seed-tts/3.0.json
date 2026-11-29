@@ -819,11 +819,41 @@
     "price_examples": [
       {
         "params": {},
-        "usd": 0
+        "usd": 0.0011
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "text": "Hello, this is a test of Seed TTS 3.0 speech synthesis.",
+        "voice": "stokie_en",
+        "voice_instruction": "Warm and natural"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/2b694310-206a-49b5-a733-11c3504558a4/output/f505c85d-18b4-4e86-9002-51e488048e9a.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "language": "zh",
+        "speed": 0.9,
+        "text": "各位旅客请注意，开往上海的列车即将进站，请带好随身物品，有序上车。",
+        "voice": "tina_zh",
+        "voice_instruction": "温柔亲切，语速稍慢"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/cf3dbeb7-6904-4073-87a2-095bf4ccf202/output/f3cb74c5-be41-497c-8575-2b9a70f49e2e.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# Seed TTS 3.0\n\nByteDance Seed TTS 3.0 reads up to 10,000 characters of text in about 100 languages and Chinese dialects, with 500+ preset voices, a free-text `voice_instruction`, and speed, pitch, and volume control.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | string | `stokie_en` | Preset voice; the suffix is its primary language code. See the schema for supported values. |\n| `language` | string | — | Language or dialect code; leave unset to detect it automatically. See the schema for supported values. |\n| `voice_instruction` | string | — | How to say it, e.g. “warm and natural”. Not spoken. |\n| `speed` | number 0.5–2 | 1 | 0.5–2× speaking rate. |\n| `pitch` | integer -12–12 | 0 | Semitones, −12 to 12. |\n| `volume` | number 0.5–2 | 1 | 0.5–2× loudness. |\n| `output_format` | `mp3` / `opus` | `mp3` | Output file format; `opus` is Ogg Opus. |\n| `sample_rate` | 8000 / 16000 / 22050 / 24000 / 32000 / 44100 / 48000 | — | Output sample rate in Hz; Opus is always 48000. |\n\n## Billing\n\n$0.02 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.004 |\n| 1,000 characters | $0.02 |\n| 5,000 characters | $0.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Pick a voice whose language suffix matches the text, or set `language`.\n- Use `voice_instruction` for delivery, e.g. “calm, slow bedtime story”.\n\n## Also on SandBase\n\nRelated: `bytedance/seed-speech/tts/2.0`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/bytedance/seed-tts/3.0/cover-61acf68c3ced.webp",
   "page_url": "https://www.sandbase.ai/model/bytedance/seed-tts/3.0",
   "published_at": "2026-11-24T18:21:43.698Z",
   "created_at": "2026-11-29T00:08:23.347Z"

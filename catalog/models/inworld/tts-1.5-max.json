@@ -236,11 +236,36 @@
     "price_examples": [
       {
         "params": {},
-        "usd": 0
+        "usd": 0.00273
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "text": "Hello! This is a demo of Inworld's TTS."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/d8067d8a-ab53-41e5-863f-e2cf0f9cc422/output/ece192fd-f210-49e3-92a9-59a769320684.wav"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "text": "Bonjour ! Je m'appelle Hélène et je serai votre guide aujourd'hui au musée du Louvre.",
+        "voice": "Hélène (fr)"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/81123f8d-1945-4604-b306-35e1c3e9d670/output/cbc2df34-8d9b-4843-baab-ef108e3d7628.wav"
+        }
+      ]
+    }
+  ],
   "readme": "# Inworld TTS 1.5 Max\n\nInworld TTS 1.5 Max reads up to 2,000 characters of text with 113 preset voices in 15 languages.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | string | `Craig (en)` | Preset voice; the suffix is its language. See the schema for supported values. |\n| `sample_rate` | 8000 / 16000 / 24000 / 32000 / 40000 / 48000 | 48000 | Output sample rate in Hz. |\n\n## Billing\n\n$0.07 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.014 |\n| 1,000 characters | $0.07 |\n| 5,000 characters | $0.35 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Pick a voice whose language suffix matches the text.\n",
+  "cover_url": "https://static.sandbase.ai/covers/inworld/tts-1.5-max/cover-2a9061e492ea.webp",
   "page_url": "https://www.sandbase.ai/model/inworld/tts-1.5-max",
   "published_at": "2026-03-13T17:44:26.042Z",
   "created_at": "2026-11-29T00:14:37.904Z"

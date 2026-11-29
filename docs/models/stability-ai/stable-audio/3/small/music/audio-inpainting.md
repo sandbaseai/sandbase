@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "stability-ai/stable-audio/3/small/music/audio-inpainting", "prompt": "punchy kick drum fill", "audio": "https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav", "mask_start_seconds": 4, "mask_end_seconds": 8}'
+  -d '{"model": "stability-ai/stable-audio/3/small/music/audio-inpainting", "audio": "https://static.sandbase.ai/examples/405c3d0b-2271-40b4-a01d-3cae9e3fb05a/input/7443e05b-3f19-4867-8672-199393c8c8e9.wav", "mask_end_seconds": 8, "mask_start_seconds": 4, "prompt": "punchy kick drum fill"}'
 ```
 
 **Python** ([sdk/python](../../../../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('stability-ai/stable-audio/3/small/music/audio-inpainting', {'prompt': 'punchy kick drum fill', 'audio': 'https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav', 'mask_start_seconds': 4, 'mask_end_seconds': 8})
+result = SandBase().run('stability-ai/stable-audio/3/small/music/audio-inpainting', {'audio': 'https://static.sandbase.ai/examples/405c3d0b-2271-40b4-a01d-3cae9e3fb05a/input/7443e05b-3f19-4867-8672-199393c8c8e9.wav', 'mask_end_seconds': 8, 'mask_start_seconds': 4, 'prompt': 'punchy kick drum fill'})
 print(result["outputs"])
 ```
 
@@ -37,10 +37,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("stability-ai/stable-audio/3/small/music/audio-inpainting", {
-  "prompt": "punchy kick drum fill",
-  "audio": "https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav",
+  "audio": "https://static.sandbase.ai/examples/405c3d0b-2271-40b4-a01d-3cae9e3fb05a/input/7443e05b-3f19-4867-8672-199393c8c8e9.wav",
+  "mask_end_seconds": 8,
   "mask_start_seconds": 4,
-  "mask_end_seconds": 8
+  "prompt": "punchy kick drum fill"
 });
 console.log(result.outputs);
 ```
@@ -50,10 +50,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "stability-ai/stable-audio/3/small/music/audio-inpainting", sandbase.Params{
-	"prompt": "punchy kick drum fill",
-	"audio": "https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav",
-	"mask_start_seconds": 4,
+	"audio": "https://static.sandbase.ai/examples/405c3d0b-2271-40b4-a01d-3cae9e3fb05a/input/7443e05b-3f19-4867-8672-199393c8c8e9.wav",
 	"mask_end_seconds": 8,
+	"mask_start_seconds": 4,
+	"prompt": "punchy kick drum fill",
 })
 ```
 

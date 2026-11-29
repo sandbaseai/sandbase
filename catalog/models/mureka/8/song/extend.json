@@ -137,7 +137,556 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "extend_at": 120000,
+        "extend_type": "tail",
+        "lyrics": "[Bridge]\nWhen the evening comes and the colors fade\n[Chorus]\nSing along with me, we will learn to fly",
+        "song_id": "174557994680323"
+      },
+      "output": [
+        {
+          "lyrics_sections": [
+            {
+              "end": 20600,
+              "lines": [
+                {
+                  "end": 20600,
+                  "start": 17760,
+                  "text": "Sunlight on the river, morning in my eyes",
+                  "words": [
+                    {
+                      "end": 18400,
+                      "start": 17760,
+                      "text": "Sunlight "
+                    },
+                    {
+                      "end": 18960,
+                      "start": 18920,
+                      "text": "on "
+                    },
+                    {
+                      "end": 19400,
+                      "start": 19360,
+                      "text": "the "
+                    },
+                    {
+                      "end": 20320,
+                      "start": 19760,
+                      "text": "river, "
+                    },
+                    {
+                      "end": 22240,
+                      "start": 22200,
+                      "text": "morning "
+                    },
+                    {
+                      "end": 23040,
+                      "start": 23000,
+                      "text": "in "
+                    },
+                    {
+                      "end": 23600,
+                      "start": 23560,
+                      "text": "my "
+                    },
+                    {
+                      "end": 20600,
+                      "start": 24080,
+                      "text": "eyes"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "verse",
+              "start": 17760
+            },
+            {
+              "end": 48440,
+              "lines": [
+                {
+                  "end": 39880,
+                  "start": 35800,
+                  "text": "Sing along with me, under open skies",
+                  "words": [
+                    {
+                      "end": 35880,
+                      "start": 35800,
+                      "text": "Sing "
+                    },
+                    {
+                      "end": 36280,
+                      "start": 36240,
+                      "text": "along "
+                    },
+                    {
+                      "end": 36680,
+                      "start": 36640,
+                      "text": "with "
+                    },
+                    {
+                      "end": 37000,
+                      "start": 36920,
+                      "text": "me, "
+                    },
+                    {
+                      "end": 37800,
+                      "start": 37760,
+                      "text": "under "
+                    },
+                    {
+                      "end": 38480,
+                      "start": 38440,
+                      "text": "open "
+                    },
+                    {
+                      "end": 39880,
+                      "start": 39120,
+                      "text": "skies"
+                    }
+                  ]
+                },
+                {
+                  "end": 48440,
+                  "start": 44520,
+                  "text": "Sing along with me, we will learn to fly",
+                  "words": [
+                    {
+                      "end": 44600,
+                      "start": 44520,
+                      "text": "Sing "
+                    },
+                    {
+                      "end": 45000,
+                      "start": 44960,
+                      "text": "along "
+                    },
+                    {
+                      "end": 45400,
+                      "start": 45360,
+                      "text": "with "
+                    },
+                    {
+                      "end": 46080,
+                      "start": 45680,
+                      "text": "me, "
+                    },
+                    {
+                      "end": 46240,
+                      "start": 46200,
+                      "text": "we "
+                    },
+                    {
+                      "end": 46800,
+                      "start": 46760,
+                      "text": "will "
+                    },
+                    {
+                      "end": 47320,
+                      "start": 47280,
+                      "text": "learn "
+                    },
+                    {
+                      "end": 47760,
+                      "start": 47720,
+                      "text": "to "
+                    },
+                    {
+                      "end": 48440,
+                      "start": 48120,
+                      "text": "fly"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 35800
+            },
+            {
+              "end": 137480,
+              "lines": [
+                {
+                  "end": 137480,
+                  "start": 132600,
+                  "text": "When the evening comes and the colors fade",
+                  "words": [
+                    {
+                      "end": 132640,
+                      "start": 132600,
+                      "text": "When "
+                    },
+                    {
+                      "end": 133240,
+                      "start": 133200,
+                      "text": "the "
+                    },
+                    {
+                      "end": 133680,
+                      "start": 133640,
+                      "text": "evening "
+                    },
+                    {
+                      "end": 134680,
+                      "start": 134640,
+                      "text": "comes "
+                    },
+                    {
+                      "end": 135840,
+                      "start": 135800,
+                      "text": "and "
+                    },
+                    {
+                      "end": 136120,
+                      "start": 136080,
+                      "text": "the "
+                    },
+                    {
+                      "end": 136320,
+                      "start": 136280,
+                      "text": "colors "
+                    },
+                    {
+                      "end": 137480,
+                      "start": 136920,
+                      "text": "fade"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "bridge",
+              "start": 132600
+            },
+            {
+              "end": 200720,
+              "lines": [
+                {
+                  "end": 200720,
+                  "start": 195280,
+                  "text": "Sing along with me, we will learn to fly",
+                  "words": [
+                    {
+                      "end": 195400,
+                      "start": 195280,
+                      "text": "Sing "
+                    },
+                    {
+                      "end": 195920,
+                      "start": 195880,
+                      "text": "along "
+                    },
+                    {
+                      "end": 196480,
+                      "start": 196440,
+                      "text": "with "
+                    },
+                    {
+                      "end": 196880,
+                      "start": 196800,
+                      "text": "me, "
+                    },
+                    {
+                      "end": 197600,
+                      "start": 197560,
+                      "text": "we "
+                    },
+                    {
+                      "end": 198280,
+                      "start": 198240,
+                      "text": "will "
+                    },
+                    {
+                      "end": 199000,
+                      "start": 198960,
+                      "text": "learn "
+                    },
+                    {
+                      "end": 199720,
+                      "start": 199680,
+                      "text": "to "
+                    },
+                    {
+                      "end": 200720,
+                      "start": 200040,
+                      "text": "fly"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 195280
+            }
+          ],
+          "song_id": "174588894052353",
+          "url": "https://static.sandbase.ai/examples/0020f17c-e6b8-4d98-badc-d9bfee32fdc5/output/ae1f30dc-58d3-4740-a14f-7ff38a68db00.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "extend_at": 60000,
+        "lyrics": "[Verse]\nRiver keeps on running, carry me away\n[Chorus]\nSing along with me, under open skies",
+        "upload_audio_id": "174588403187713"
+      },
+      "output": [
+        {
+          "lyrics_sections": [
+            {
+              "end": 48440,
+              "lines": [
+                {
+                  "end": 24680,
+                  "start": 17760,
+                  "text": "Sunlight on the river, morning in my eyes",
+                  "words": [
+                    {
+                      "end": 18400,
+                      "start": 17760,
+                      "text": "Sunlight "
+                    },
+                    {
+                      "end": 18960,
+                      "start": 18920,
+                      "text": "on "
+                    },
+                    {
+                      "end": 19400,
+                      "start": 19360,
+                      "text": "the "
+                    },
+                    {
+                      "end": 20320,
+                      "start": 19760,
+                      "text": "river, "
+                    },
+                    {
+                      "end": 22240,
+                      "start": 22200,
+                      "text": "morning "
+                    },
+                    {
+                      "end": 23040,
+                      "start": 23000,
+                      "text": "in "
+                    },
+                    {
+                      "end": 23600,
+                      "start": 23560,
+                      "text": "my "
+                    },
+                    {
+                      "end": 24680,
+                      "start": 24080,
+                      "text": "eyes"
+                    }
+                  ]
+                },
+                {
+                  "end": 39960,
+                  "start": 35760,
+                  "text": "Sing along with me under open skies",
+                  "words": [
+                    {
+                      "end": 35880,
+                      "start": 35760,
+                      "text": "Sing "
+                    },
+                    {
+                      "end": 36280,
+                      "start": 36240,
+                      "text": "along "
+                    },
+                    {
+                      "end": 36680,
+                      "start": 36640,
+                      "text": "with "
+                    },
+                    {
+                      "end": 37000,
+                      "start": 36960,
+                      "text": "me "
+                    },
+                    {
+                      "end": 37760,
+                      "start": 37720,
+                      "text": "under "
+                    },
+                    {
+                      "end": 38480,
+                      "start": 38440,
+                      "text": "open "
+                    },
+                    {
+                      "end": 39960,
+                      "start": 39120,
+                      "text": "skies"
+                    }
+                  ]
+                },
+                {
+                  "end": 48440,
+                  "start": 44520,
+                  "text": "Sing along with me, we will learn to fly",
+                  "words": [
+                    {
+                      "end": 44600,
+                      "start": 44520,
+                      "text": "Sing "
+                    },
+                    {
+                      "end": 45000,
+                      "start": 44960,
+                      "text": "along "
+                    },
+                    {
+                      "end": 45400,
+                      "start": 45360,
+                      "text": "with "
+                    },
+                    {
+                      "end": 46080,
+                      "start": 45680,
+                      "text": "me, "
+                    },
+                    {
+                      "end": 46240,
+                      "start": 46200,
+                      "text": "we "
+                    },
+                    {
+                      "end": 46800,
+                      "start": 46760,
+                      "text": "will "
+                    },
+                    {
+                      "end": 47320,
+                      "start": 47280,
+                      "text": "learn "
+                    },
+                    {
+                      "end": 47760,
+                      "start": 47720,
+                      "text": "to "
+                    },
+                    {
+                      "end": 48440,
+                      "start": 48120,
+                      "text": "fly"
+                    }
+                  ]
+                }
+              ],
+              "section_type": null,
+              "start": 17760
+            },
+            {
+              "end": 72520,
+              "lines": [
+                {
+                  "end": 72520,
+                  "start": 65800,
+                  "text": "River keeps on running, carry me away",
+                  "words": [
+                    {
+                      "end": 65880,
+                      "start": 65800,
+                      "text": "River "
+                    },
+                    {
+                      "end": 67240,
+                      "start": 66920,
+                      "text": "keeps "
+                    },
+                    {
+                      "end": 67360,
+                      "start": 67320,
+                      "text": "on "
+                    },
+                    {
+                      "end": 70200,
+                      "start": 67760,
+                      "text": "running, "
+                    },
+                    {
+                      "end": 70640,
+                      "start": 70600,
+                      "text": "carry "
+                    },
+                    {
+                      "end": 71040,
+                      "start": 71000,
+                      "text": "me "
+                    },
+                    {
+                      "end": 72520,
+                      "start": 72080,
+                      "text": "away"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "verse",
+              "start": 65800
+            },
+            {
+              "end": 89720,
+              "lines": [
+                {
+                  "end": 89720,
+                  "start": 88120,
+                  "text": "Sing along with me, under open skies",
+                  "words": [
+                    {
+                      "end": 88240,
+                      "start": 88120,
+                      "text": "Sing "
+                    },
+                    {
+                      "end": 88640,
+                      "start": 88600,
+                      "text": "along "
+                    },
+                    {
+                      "end": 89040,
+                      "start": 89000,
+                      "text": "with "
+                    },
+                    {
+                      "end": 89360,
+                      "start": 89280,
+                      "text": "me, "
+                    },
+                    {
+                      "end": 89400,
+                      "start": 89360,
+                      "text": "under "
+                    },
+                    {
+                      "end": 89440,
+                      "start": 89400,
+                      "text": "open "
+                    },
+                    {
+                      "end": 89720,
+                      "start": 89440,
+                      "text": "skies"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 88120
+            }
+          ],
+          "song_id": "174588828975107",
+          "url": "https://static.sandbase.ai/examples/8d68cd5b-5ef7-4632-b23a-4788775f816e/output/41645071-9521-4fa3-986f-9961c60407b2.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# Mureka 8 Song Extend\n\nMureka 8 Song Extend continues a song from `extend_at` with new lyrics, either after it (`tail`) or before it (`head`).\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `song_id` | string | — | From `mureka/9.5/song`, `mureka/9/song` or `mureka/8/song`. One of `song_id` / `upload_audio_id`. |\n| `upload_audio_id` | string | — | From `mureka/files/upload` (purpose `audio`). One of `song_id` / `upload_audio_id`. |\n| `lyrics` | string, required, up to 3,000 chars | — | Lyrics for the new section. |\n| `extend_at` | integer (ms), required | — | Extension point in milliseconds. |\n| `extend_type` | `tail` / `head` | `tail` | Append (`tail`) or prepend (`head`). |\n\n## Output\n\n- `url`: generated audio file.\n- `song_id`: reusable ID for other Mureka models that accept `song_id`.\n- `lyrics_sections`: timed lyric sections (times in milliseconds), when available.\n\n## Billing\n\n$0.15 per extension. Each request returns one result.\n\n| Request | Price |\n|---|---|\n| One extension | $0.15 |\n| 10 extensions | $1.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write lyrics that continue naturally from the point you extend.\n\n## Also on SandBase\n\nRelated: `mureka/song/edit`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/mureka/8/song/extend/cover-65e1d3f12022.webp",
   "page_url": "https://www.sandbase.ai/model/mureka/8/song/extend",
   "published_at": "2026-10-30T21:15:07.026Z",
   "created_at": "2026-11-29T00:39:51.771Z"

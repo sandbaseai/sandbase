@@ -194,11 +194,25 @@
     "price_examples": [
       {
         "params": {},
-        "usd": 0
+        "usd": 0.00308
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "reference_audio": "https://static.sandbase.ai/examples/b950b5df-088a-4e41-9453-32df14602fed/input/05fe8fb7-55b9-4726-aa86-9e0d11c6a159.mp3",
+        "text": "Thanks for watching! If this helped, hit subscribe and I will see you in the next video."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/b950b5df-088a-4e41-9453-32df14602fed/output/e36bf613-31e9-4b63-ae23-d4aca8c0f37d.wav"
+        }
+      ]
+    }
+  ],
   "readme": "# HeyGen Voice\n\nHeyGen Voice speaks up to 5,000 characters of text in 39 languages with 24 public voices or an instant clone of a single-speaker reference recording, and returns a 44.1 kHz WAV file.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | string | `Jonah` | Public voice; ignored when `reference_audio` is set. See the schema for supported values. |\n| `reference_audio` | audio file or URL | — | Single-speaker clip (MP3/WAV/OGG) to clone; first 3 minutes used. |\n| `language` | string | — | Language code; detected from the text when omitted. See the schema for supported values. |\n| `expressiveness_boost` | number 0–1 | 1 | 0 = flat, 1 = most expressive. |\n\n## Billing\n\n$0.035 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.007 |\n| 1,000 characters | $0.035 |\n| 5,000 characters | $0.175 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation to guide phrasing; give a clean, single-speaker clip for cloning.\n\n## Also on SandBase\n\nRelated: `heygen/voice/turbo`, `heygen/avatar6/image-to-video`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/heygen/voice/cover-8b44cea14363.webp",
   "page_url": "https://www.sandbase.ai/model/heygen/voice",
   "published_at": "2026-10-21T21:01:06.377Z",
   "created_at": "2026-11-29T00:14:24.375Z"

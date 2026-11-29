@@ -152,7 +152,39 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "tags": "lofi, hiphop, drum and bass, trap, chill"
+      },
+      "output": [
+        {
+          "lyrics": "[inst]",
+          "seed": 1322737683,
+          "tags": "lofi, hiphop, drum and bass, trap, chill",
+          "url": "https://static.sandbase.ai/examples/64566486-7feb-4538-acdf-a77a7efc0bdb/output/ee93902d-bb34-4cc2-ac0d-a88f7f188d80.wav"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "duration": 30,
+        "lyrics": "[verse]\nPacked my bags at the edge of town\nLeft the porch light burning low\n[chorus]\nOh, the road is calling me home",
+        "tags": "acoustic folk, female vocals, warm fingerpicked guitar, storytelling"
+      },
+      "output": [
+        {
+          "lyrics": "[verse]\nPacked my bags at the edge of town\nLeft the porch light burning low\n[chorus]\nOh, the road is calling me home",
+          "seed": 739842948,
+          "tags": "acoustic folk, female vocals, warm fingerpicked guitar, storytelling",
+          "url": "https://static.sandbase.ai/examples/a46816ee-d6ee-4307-a199-6dfe9c7e053a/output/206f523b-c14d-412d-bd98-ad192e2ee6f8.wav"
+        }
+      ]
+    }
+  ],
   "readme": "# ACE-Step\n\nACE-Step writes a full song up to 4 minutes from genre tags and optional lyrics.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `tags` | string, required | — | Comma-separated genres, moods, instruments. |\n| `lyrics` | string | `\"\"` | Lyrics with `[verse]` / `[chorus]` tags; empty or `[inst]` for instrumental. |\n| `duration` | number 5–240 | 60 | Length in seconds. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | WAV file. |\n| `tags` | Genre tags used. |\n| `lyrics` | Lyrics used. |\n| `seed` | Seed used; pass it back to reproduce. |\n\n## Billing\n\n$0.0002 per second of generated audio.\n\n| Length | Price |\n|---|---|\n| 30 s | $0.006 |\n| 60 s | $0.012 |\n| 240 s | $0.048 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Keep tags short and comma-separated, e.g. `lofi, hiphop, chill`.\n\n## Also on SandBase\n\nRelated: `ace/ace-step/prompt-to-audio`, `ace/ace-step/audio-to-audio`, `ace/ace-step/audio-inpaint`, `ace/ace-step/audio-outpaint`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/ace/ace-step/cover-2694b597b1cf.webp",
   "page_url": "https://www.sandbase.ai/model/ace/ace-step",
   "published_at": "2025-05-08T21:47:06.754Z",
   "created_at": "2026-05-15T23:13:04.037Z"

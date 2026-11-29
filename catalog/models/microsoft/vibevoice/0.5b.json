@@ -121,7 +121,21 @@
     ],
     "reference_price": 0.02
   },
+  "examples": [
+    {
+      "input": {
+        "text": "Once upon a time, in a small village by the sea, there lived a girl who could talk to the wind.",
+        "voice": "Emma"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/b7c35713-13a1-4ecb-8775-745fd1c85d85/output/34d44f79-8c54-41f7-84d1-bd0f4063361b.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# VibeVoice 0.5B\n\nMicrosoft VibeVoice 0.5B reads up to 90,000 characters of text quickly with one of six preset voices.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | `Frank` / `Wayne` / `Carter` / `Emma` / `Grace` / `Mike` | `Frank` | Preset voice. |\n| `seed` | integer | — | Fix it to reproduce a result. |\n\n## Billing\n\n$0.02 per minute of generated speech, rounded to the nearest 15 seconds (minimum 15 seconds). The charge uses the measured output length; the estimate before the run assumes 1 minute.\n\n| Output length | Price |\n|---|---|\n| 30 s | $0.01 |\n| 1 min | $0.02 |\n| 5 min | $0.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Break long passages into paragraphs for natural pauses.\n\n## Also on SandBase\n\nRelated: `microsoft/vibevoice`, `microsoft/vibevoice/7b`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/microsoft/vibevoice/0.5b/cover-e934c8fcfe6b.webp",
   "page_url": "https://www.sandbase.ai/model/microsoft/vibevoice/0.5b",
   "published_at": "2025-12-17T17:49:53.269Z",
   "created_at": "2026-11-29T00:23:53.17Z"

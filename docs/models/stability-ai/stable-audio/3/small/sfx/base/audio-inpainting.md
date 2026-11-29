@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "stability-ai/stable-audio/3/small/sfx/base/audio-inpainting", "prompt": "punchy kick drum fill", "audio": "https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav", "mask_start_seconds": 4, "mask_end_seconds": 8}'
+  -d '{"model": "stability-ai/stable-audio/3/small/sfx/base/audio-inpainting", "audio": "https://static.sandbase.ai/examples/e5b1aa10-bad7-419b-817d-0901e5f7f6da/input/3aa79cbd-7a30-4451-a4ac-63a1eb26598e.wav", "mask_end_seconds": 8, "mask_start_seconds": 4, "prompt": "Glass shattering and debris falling"}'
 ```
 
 **Python** ([sdk/python](../../../../../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('stability-ai/stable-audio/3/small/sfx/base/audio-inpainting', {'prompt': 'punchy kick drum fill', 'audio': 'https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav', 'mask_start_seconds': 4, 'mask_end_seconds': 8})
+result = SandBase().run('stability-ai/stable-audio/3/small/sfx/base/audio-inpainting', {'audio': 'https://static.sandbase.ai/examples/e5b1aa10-bad7-419b-817d-0901e5f7f6da/input/3aa79cbd-7a30-4451-a4ac-63a1eb26598e.wav', 'mask_end_seconds': 8, 'mask_start_seconds': 4, 'prompt': 'Glass shattering and debris falling'})
 print(result["outputs"])
 ```
 
@@ -37,10 +37,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("stability-ai/stable-audio/3/small/sfx/base/audio-inpainting", {
-  "prompt": "punchy kick drum fill",
-  "audio": "https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav",
+  "audio": "https://static.sandbase.ai/examples/e5b1aa10-bad7-419b-817d-0901e5f7f6da/input/3aa79cbd-7a30-4451-a4ac-63a1eb26598e.wav",
+  "mask_end_seconds": 8,
   "mask_start_seconds": 4,
-  "mask_end_seconds": 8
+  "prompt": "Glass shattering and debris falling"
 });
 console.log(result.outputs);
 ```
@@ -50,10 +50,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "stability-ai/stable-audio/3/small/sfx/base/audio-inpainting", sandbase.Params{
-	"prompt": "punchy kick drum fill",
-	"audio": "https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav",
-	"mask_start_seconds": 4,
+	"audio": "https://static.sandbase.ai/examples/e5b1aa10-bad7-419b-817d-0901e5f7f6da/input/3aa79cbd-7a30-4451-a4ac-63a1eb26598e.wav",
 	"mask_end_seconds": 8,
+	"mask_start_seconds": 4,
+	"prompt": "Glass shattering and debris falling",
 })
 ```
 

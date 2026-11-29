@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "mureka/song/edit", "lyrics": "<lyrics>", "edit_start": 1, "edit_end": 1}'
+  -d '{"model": "mureka/song/edit", "edit_end": 48440, "edit_start": 35800, "lyrics": "Dance along with me, under golden skies\nDance along with me, we will touch the sky", "song_id": "174557994680323"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('mureka/song/edit', {'lyrics': '<lyrics>', 'edit_start': 1, 'edit_end': 1})
+result = SandBase().run('mureka/song/edit', {'edit_end': 48440, 'edit_start': 35800, 'lyrics': 'Dance along with me, under golden skies\nDance along with me, we will touch the sky', 'song_id': '174557994680323'})
 print(result["outputs"])
 ```
 
@@ -43,9 +43,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("mureka/song/edit", {
-  "lyrics": "<lyrics>",
-  "edit_start": 1,
-  "edit_end": 1
+  "edit_end": 48440,
+  "edit_start": 35800,
+  "lyrics": "Dance along with me, under golden skies\nDance along with me, we will touch the sky",
+  "song_id": "174557994680323"
 });
 console.log(result.outputs);
 ```
@@ -55,9 +56,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "mureka/song/edit", sandbase.Params{
-	"lyrics": "<lyrics>",
-	"edit_start": 1,
-	"edit_end": 1,
+	"edit_end": 48440,
+	"edit_start": 35800,
+	"lyrics": "Dance along with me, under golden skies\nDance along with me, we will touch the sky",
+	"song_id": "174557994680323",
 })
 ```
 

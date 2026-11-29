@@ -111,6 +111,7 @@
     ]
   },
   "readme": "# Mureka Music Transcription\n\nMureka Music Transcription turns a song into sheet music: a ZIP with MusicXML, PDF score and timed lyrics when available.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `song_id` | string | — | From `mureka/9.5/song`, `mureka/9/song` or `mureka/8/song`. One source only. |\n| `upload_audio_id` | string | — | From `mureka/files/upload` (purpose `audio`). One source only. |\n| `audio` | audio file or URL | — | MP3/WAV/M4A, 10 s–10 min, ≤ 100 MB. One source only. |\n| `title` | string, up to 50 chars | — | Title for the output files. |\n\n## Output\n\n- `url`: ZIP archive with MusicXML, PDF sheet music and timestamped lyrics when available.\n\n## Billing\n\n$0.20 per transcribed song.\n\n| Request | Price |\n|---|---|\n| One song | $0.20 |\n| 5 songs | $1.00 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `mureka/song/describe`, `mureka/song/recognize`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/mureka/song/transcribe/cover-d98a181954df.webp",
   "page_url": "https://www.sandbase.ai/model/mureka/song/transcribe",
   "published_at": "2026-10-30T21:13:44.324Z",
   "created_at": "2026-11-29T00:58:11.41Z"

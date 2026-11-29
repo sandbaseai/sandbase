@@ -133,7 +133,37 @@
     ],
     "reference_price": 0.05
   },
+  "examples": [
+    {
+      "input": {
+        "prompt": "man on the left",
+        "video": "https://static.sandbase.ai/examples/292dd70f-322b-41fd-9461-29162f6bcb60/input/9ed2656d-7461-43a2-85ee-4ea42b2fc92c.mp4"
+      },
+      "output": [
+        {
+          "duration": 15,
+          "residual_url": "https://static.sandbase.ai/examples/292dd70f-322b-41fd-9461-29162f6bcb60/output/e4e1ff75-15a8-4fe8-9a72-ce2ea6f23300.wav",
+          "url": "https://static.sandbase.ai/examples/292dd70f-322b-41fd-9461-29162f6bcb60/output/cb378f32-69c0-49fe-ae87-2126c0e72d1f.wav"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "prompt": "the person speaking",
+        "video": "https://static.sandbase.ai/examples/6f089da0-6b47-47f2-9d14-ebf479da117a/input/33f6f33e-47b0-46e5-b287-7914670984ef.mp4"
+      },
+      "output": [
+        {
+          "duration": 10.24,
+          "residual_url": "https://static.sandbase.ai/examples/6f089da0-6b47-47f2-9d14-ebf479da117a/output/2f5f827e-be02-4bad-b659-869b0cd5ae6b.wav",
+          "url": "https://static.sandbase.ai/examples/6f089da0-6b47-47f2-9d14-ebf479da117a/output/38594572-9620-4727-b756-c1c045f478e2.wav"
+        }
+      ]
+    }
+  ],
   "readme": "# SAM Audio Visual Separate\n\nSAM Audio isolates the sound made by an object or person in a video, guided by an optional mask video and prompt.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video file or URL, required | — | Source video (MP4, MOV). |\n| `prompt` | string | empty | Hint about the target, for example `man on the left`. |\n| `mask_video` | video file or URL | — | Binary mask video: black is the target, white the background. |\n| `reranking_candidates` | integer 1–4 | 1 | Extra candidates improve quality; each adds $0.025 per 30 s. |\n| `output_format` | `wav` / `mp3` | `wav` | Output file format. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | Isolated target sound. |\n| `residual_url` | Everything else (the input minus the target). |\n| `duration` | Output length in seconds. |\n\n## Billing\n\n$0.05 per started 30 seconds of output audio, plus $0.025 per 30 seconds for each extra reranking candidate. The final charge uses the measured output length; the quote uses the video length (10 minutes if it cannot be read).\n\n| Video | Price |\n|---|---|\n| 30 s, 1 candidate | $0.05 |\n| 2 min, 1 candidate | $0.20 |\n| 2 min, 4 candidates | $0.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the target by position or appearance, for example `woman in the red jacket`.\n\n## Also on SandBase\n\nRelated: `meta/sam-audio/separate`, `meta/sam-audio/span-separate`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/meta/sam-audio/visual-separate/cover-1863ce17082f.webp",
   "page_url": "https://www.sandbase.ai/model/meta/sam-audio/visual-separate",
   "published_at": "2025-12-30T16:16:20.141Z",
   "created_at": "2026-11-29T00:22:02.08Z"

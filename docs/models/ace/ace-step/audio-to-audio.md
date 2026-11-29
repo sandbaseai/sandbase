@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "ace/ace-step/audio-to-audio", "audio": "https://static.sandbase.ai/examples/ace/ace-step/audio-to-audio/input_audio_0.wav", "tags": "lofi, hiphop, drum and bass, trap, chill", "original_tags": "lofi, hiphop, drum and bass, trap, chill"}'
+  -d '{"model": "ace/ace-step/audio-to-audio", "audio": "https://static.sandbase.ai/examples/449888af-02bf-4de5-95e1-e761c760c295/input/7eff7862-3c66-44cc-9c78-9db14e0664f0.wav", "edit_mode": "remix", "original_tags": "lofi, hiphop, drum and bass, trap, chill", "tags": "jazz, smooth saxophone, upright bass, brushed drums, chill"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('ace/ace-step/audio-to-audio', {'audio': 'https://static.sandbase.ai/examples/ace/ace-step/audio-to-audio/input_audio_0.wav', 'tags': 'lofi, hiphop, drum and bass, trap, chill', 'original_tags': 'lofi, hiphop, drum and bass, trap, chill'})
+result = SandBase().run('ace/ace-step/audio-to-audio', {'audio': 'https://static.sandbase.ai/examples/449888af-02bf-4de5-95e1-e761c760c295/input/7eff7862-3c66-44cc-9c78-9db14e0664f0.wav', 'edit_mode': 'remix', 'original_tags': 'lofi, hiphop, drum and bass, trap, chill', 'tags': 'jazz, smooth saxophone, upright bass, brushed drums, chill'})
 print(result["outputs"])
 ```
 
@@ -39,9 +39,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("ace/ace-step/audio-to-audio", {
-  "audio": "https://static.sandbase.ai/examples/ace/ace-step/audio-to-audio/input_audio_0.wav",
-  "tags": "lofi, hiphop, drum and bass, trap, chill",
-  "original_tags": "lofi, hiphop, drum and bass, trap, chill"
+  "audio": "https://static.sandbase.ai/examples/449888af-02bf-4de5-95e1-e761c760c295/input/7eff7862-3c66-44cc-9c78-9db14e0664f0.wav",
+  "edit_mode": "remix",
+  "original_tags": "lofi, hiphop, drum and bass, trap, chill",
+  "tags": "jazz, smooth saxophone, upright bass, brushed drums, chill"
 });
 console.log(result.outputs);
 ```
@@ -51,9 +52,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "ace/ace-step/audio-to-audio", sandbase.Params{
-	"audio": "https://static.sandbase.ai/examples/ace/ace-step/audio-to-audio/input_audio_0.wav",
-	"tags": "lofi, hiphop, drum and bass, trap, chill",
+	"audio": "https://static.sandbase.ai/examples/449888af-02bf-4de5-95e1-e761c760c295/input/7eff7862-3c66-44cc-9c78-9db14e0664f0.wav",
+	"edit_mode": "remix",
 	"original_tags": "lofi, hiphop, drum and bass, trap, chill",
+	"tags": "jazz, smooth saxophone, upright bass, brushed drums, chill",
 })
 ```
 

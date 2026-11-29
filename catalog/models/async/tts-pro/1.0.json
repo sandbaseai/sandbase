@@ -222,11 +222,37 @@
     "price_examples": [
       {
         "params": {},
-        "usd": 0
+        "usd": 0.00055
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "text": "Hello, welcome to Async! This is a text to speech demo."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/09fb620a-75f2-4e38-8d2c-bb74810b06f2/output/de5f66fd-5bbb-4da0-a118-32a15f7c3c1b.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "language": "fr",
+        "text": "Bonjour et bienvenue. Votre rendez-vous est confirmé pour demain à dix heures.",
+        "voice": "Elara"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/b867265a-389e-4ee0-9cc4-cbb531d5c49c/output/fd4f6ac3-7d0e-4d14-b5e1-14ff5fcd3ea7.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# Async TTS Pro 1.0\n\nAsync TTS Pro 1.0 turns text into professional voiceovers with 100 preset voices in English, French, Spanish, German, Italian, and Portuguese, returned as MP3.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | string | `Jennie` | Preset voice. See the schema for supported values. |\n| `language` | `en` / `fr` / `es` / `de` / `it` / `pt` | — | Force a language; detected when omitted. |\n\n## Billing\n\n$0.01 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.002 |\n| 1,000 characters | $0.01 |\n| 5,000 characters | $0.05 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation and line breaks to shape pauses and emphasis.\n",
+  "cover_url": "https://static.sandbase.ai/covers/async/tts-pro/1.0/cover-656e33a6e7f7.webp",
   "page_url": "https://www.sandbase.ai/model/async/tts-pro/1.0",
   "published_at": "2026-06-18T12:47:57.503Z",
   "created_at": "2026-11-29T00:07:08.767Z"

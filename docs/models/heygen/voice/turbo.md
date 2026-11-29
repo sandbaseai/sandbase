@@ -2,7 +2,7 @@
 
 `heygen/voice/turbo` · audio model · HeyGen · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0 per run, depending on parameters · **Modes:** async
+**Price:** from $0.000375 per run, depending on parameters · **Modes:** async
 
 HeyGen Voice Turbo turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice clone from a reference recording. Turbo is the faster, lower-cost tier.
 
@@ -12,7 +12,7 @@ HeyGen Voice Turbo turns text into natural, expressive speech in 39 languages wi
 
 | parameters | USD |
 |---|---|
-| defaults | 0 |
+| defaults | 0.000375 |
 
 Formula: `len(params.text ?? "") / 1000 * 0.005`
 
@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "heygen/voice/turbo", "text": "Hello! This is HeyGen Voice, speaking on SandBase."}'
+  -d '{"model": "heygen/voice/turbo", "expressiveness_boost": 0.6, "language": "es", "text": "¡Hola a todos! Hoy les enseño tres trucos para cocinar una paella perfecta.", "voice": "Marielle"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('heygen/voice/turbo', {'text': 'Hello! This is HeyGen Voice, speaking on SandBase.'})
+result = SandBase().run('heygen/voice/turbo', {'expressiveness_boost': 0.6, 'language': 'es', 'text': '¡Hola a todos! Hoy les enseño tres trucos para cocinar una paella perfecta.', 'voice': 'Marielle'})
 print(result["outputs"])
 ```
 
@@ -43,7 +43,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("heygen/voice/turbo", {
-  "text": "Hello! This is HeyGen Voice, speaking on SandBase."
+  "expressiveness_boost": 0.6,
+  "language": "es",
+  "text": "¡Hola a todos! Hoy les enseño tres trucos para cocinar una paella perfecta.",
+  "voice": "Marielle"
 });
 console.log(result.outputs);
 ```
@@ -53,7 +56,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "heygen/voice/turbo", sandbase.Params{
-	"text": "Hello! This is HeyGen Voice, speaking on SandBase.",
+	"expressiveness_boost": 0.6,
+	"language": "es",
+	"text": "¡Hola a todos! Hoy les enseño tres trucos para cocinar una paella perfecta.",
+	"voice": "Marielle",
 })
 ```
 

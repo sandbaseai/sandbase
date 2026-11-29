@@ -2,7 +2,7 @@
 
 `sandbase-ai/orpheus-tts` · audio model · sandbase-ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0 per run, depending on parameters · **Modes:** async
+**Price:** from $0.0034 per run, depending on parameters · **Modes:** async
 
 Orpheus TTS is a Llama-based English speech model that reads text with human-like intonation in eight voices and renders inline emotive tags such as <laugh>, <sigh>, and <gasp>.
 
@@ -12,7 +12,7 @@ Orpheus TTS is a Llama-based English speech model that reads text with human-lik
 
 | parameters | USD |
 |---|---|
-| defaults | 0 |
+| defaults | 0.0034 |
 
 Formula: `len(params.text ?? "") / 1000 * 0.05`
 
@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "sandbase-ai/orpheus-tts", "text": "I just found a hidden treasure in the backyard! <gasp> Check it out!"}'
+  -d '{"model": "sandbase-ai/orpheus-tts", "text": "I just found a hidden treasure in the backyard! <gasp> Check it out!", "voice": "tara"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('sandbase-ai/orpheus-tts', {'text': 'I just found a hidden treasure in the backyard! <gasp> Check it out!'})
+result = SandBase().run('sandbase-ai/orpheus-tts', {'text': 'I just found a hidden treasure in the backyard! <gasp> Check it out!', 'voice': 'tara'})
 print(result["outputs"])
 ```
 
@@ -43,7 +43,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("sandbase-ai/orpheus-tts", {
-  "text": "I just found a hidden treasure in the backyard! <gasp> Check it out!"
+  "text": "I just found a hidden treasure in the backyard! <gasp> Check it out!",
+  "voice": "tara"
 });
 console.log(result.outputs);
 ```
@@ -54,6 +55,7 @@ console.log(result.outputs);
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "sandbase-ai/orpheus-tts", sandbase.Params{
 	"text": "I just found a hidden treasure in the backyard! <gasp> Check it out!",
+	"voice": "tara",
 })
 ```
 

@@ -125,7 +125,34 @@
     ],
     "reference_price": 0.27
   },
+  "examples": [
+    {
+      "input": {
+        "video": "https://static.sandbase.ai/examples/98bc2c06-2dae-4494-95b8-039246ea81d2/input/7d61af4d-6340-4659-b6da-2b28a1b4cc0b.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/98bc2c06-2dae-4494-95b8-039246ea81d2/output/a415e1eb-453e-4002-a431-699e32bfc815.m4a"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "duration": 10,
+        "prompt": "Warm, hopeful acoustic guitar",
+        "prompt_influence": 0.7,
+        "video": "https://static.sandbase.ai/examples/bd25558b-f486-4344-b2ab-7f3ff4c4f379/input/90ebc7c1-0421-45ca-803c-61ee00b2e95e.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/bd25558b-f486-4344-b2ab-7f3ff4c4f379/output/7636c69f-4a24-4a89-8849-33554af7c065.m4a"
+        }
+      ]
+    }
+  ],
   "readme": "# Sonilo 1.1 Video to Music\n\nSonilo 1.1 Video to Music writes a soundtrack that follows a video's pacing and scene changes.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video file or URL, required | — | Video to score. |\n| `prompt` | string | — | Optional style; generated from the video when empty. |\n| `duration` | number 1–600 | — | Length of the segment to score; defaults to the rest of the video. |\n| `start_offset` | number 0–600 | — | Where scoring starts, in seconds. |\n| `prompt_influence` | number 0–1 | 0.5 | Higher follows the prompt more. |\n\n## Billing\n\n$0.009 per started second of generated music, with a 10-second minimum. The quote uses `duration`, or the video length minus `start_offset`; the final charge uses the output length.\n\n| Music length | Price |\n|---|---|\n| 5 s | $0.09 |\n| 30 s | $0.27 |\n| 120 s | $1.08 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name genre and mood; leave `prompt` empty to let Sonilo read the video.\n\n## Also on SandBase\n\nRelated: `sonilo/1.1/text-to-music`, `sonilo/1.1/text-to-sound-effects`, `sonilo/1.1/video-to-sound-effects`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/sonilo/1.1/video-to-music/cover-a8763c4f9b6c.webp",
   "page_url": "https://www.sandbase.ai/model/sonilo/1.1/video-to-music",
   "published_at": "2026-06-03T18:40:46.335Z",
   "created_at": "2026-08-17T09:11:16.726Z"

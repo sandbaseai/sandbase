@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "elevenlabs/sound-effects-v3", "text": "Spacious braam suitable for high-impact movie trailer moments"}'
+  -d '{"model": "elevenlabs/sound-effects-v3", "duration_seconds": 5, "text": "Spacious braam suitable for high-impact movie trailer moments"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('elevenlabs/sound-effects-v3', {'text': 'Spacious braam suitable for high-impact movie trailer moments'})
+result = SandBase().run('elevenlabs/sound-effects-v3', {'duration_seconds': 5, 'text': 'Spacious braam suitable for high-impact movie trailer moments'})
 print(result["outputs"])
 ```
 
@@ -39,6 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("elevenlabs/sound-effects-v3", {
+  "duration_seconds": 5,
   "text": "Spacious braam suitable for high-impact movie trailer moments"
 });
 console.log(result.outputs);
@@ -49,6 +50,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "elevenlabs/sound-effects-v3", sandbase.Params{
+	"duration_seconds": 5,
 	"text": "Spacious braam suitable for high-impact movie trailer moments",
 })
 ```
@@ -76,7 +78,7 @@ ElevenLabs Sound Effects v3 creates sound effects and ambiences from a descripti
 
 | Field | Type | Default | Notes |
 |---|---|---|---|
-| `text` | string, required | — | Describe the sound. |
+| `text` | string, required | — | Describe the sound, up to 450 characters. |
 | `prompt_influence` | number 0–1 | 0.3 | How strictly to follow the description. |
 | `duration_seconds` | number 0.5–30 | auto | Length in seconds; omit to let the model choose. |
 | `loop` | boolean | false | Make the clip loop seamlessly. |

@@ -116,7 +116,33 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "lyrics": "## Fast and Limitless   \n In the heart of the code, where dreams collide,   \n\nFAL's the name, taking tech for a ride.    \nGenerative media, blazing the trail,   \n\nFast inference power, we'll never fail.\n##",
+        "reference_audio": "https://static.sandbase.ai/examples/be5cfbe6-c169-42e4-b4fb-473842dadb71/input/48b89f9e-5852-4d45-8329-4981bb64b673.mp3"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/be5cfbe6-c169-42e4-b4fb-473842dadb71/output/4d55f1cd-11e3-43da-bb86-2215b2a96fa4.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "lyrics": "## Midnight drive with the windows down\nCity lights are spinning round\nHold on tight, we own the night\n##",
+        "reference_audio": "https://static.sandbase.ai/examples/27ee6ee7-0901-4840-afe2-1017c3b85545/input/912b7791-f99f-4431-a6b1-b8a534145e46.mp3"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/27ee6ee7-0901-4840-afe2-1017c3b85545/output/43898969-979f-44d7-81f0-953eaac806f3.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# MiniMax Music 01\n\nMiniMax Music 01 writes a full song with vocals from your lyrics, matching the style and voice of a reference song.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `lyrics` | string, up to 600 chars, required | — | Up to 600 characters. Newline between lines, blank line for a pause, wrap in `##` to add accompaniment. |\n| `reference_audio` | audio file or URL, required | — | Song with music and vocals, .wav or .mp3, longer than 15 s. |\n\n## Billing\n\n$0.35 per song.\n\n| Request | Price |\n|---|---|\n| One song | $0.35 |\n| 10 songs | $3.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Pick a reference song whose genre and voice you want; the lyrics set the words and structure.\n\n## Also on SandBase\n\nRelated: `minimax/music/2.6`, `minimax/music/3`, `minimax/music/2.5`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/minimax/minimax-music/cover-d8fda07060c4.webp",
   "page_url": "https://www.sandbase.ai/model/minimax/minimax-music",
   "published_at": "2024-12-17T00:00:00Z",
   "created_at": "2026-05-16T09:41:37.145Z"

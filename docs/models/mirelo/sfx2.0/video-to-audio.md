@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "mirelo/sfx2.0/video-to-audio", "video": "https://di3otfzjg1gxa.cloudfront.net/chase.mp4"}'
+  -d '{"model": "mirelo/sfx2.0/video-to-audio", "negative_prompt": "music, crowd noise", "prompt": "Distant police sirens, tires screeching on asphalt", "video": "https://static.sandbase.ai/examples/ec3d4054-b9a3-436c-bdde-dd7ff60f1a42/input/ad39b219-0352-4fce-a729-c9dcf12f5330.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('mirelo/sfx2.0/video-to-audio', {'video': 'https://di3otfzjg1gxa.cloudfront.net/chase.mp4'})
+result = SandBase().run('mirelo/sfx2.0/video-to-audio', {'negative_prompt': 'music, crowd noise', 'prompt': 'Distant police sirens, tires screeching on asphalt', 'video': 'https://static.sandbase.ai/examples/ec3d4054-b9a3-436c-bdde-dd7ff60f1a42/input/ad39b219-0352-4fce-a729-c9dcf12f5330.mp4'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("mirelo/sfx2.0/video-to-audio", {
-  "video": "https://di3otfzjg1gxa.cloudfront.net/chase.mp4"
+  "negative_prompt": "music, crowd noise",
+  "prompt": "Distant police sirens, tires screeching on asphalt",
+  "video": "https://static.sandbase.ai/examples/ec3d4054-b9a3-436c-bdde-dd7ff60f1a42/input/ad39b219-0352-4fce-a729-c9dcf12f5330.mp4"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +51,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "mirelo/sfx2.0/video-to-audio", sandbase.Params{
-	"video": "https://di3otfzjg1gxa.cloudfront.net/chase.mp4",
+	"negative_prompt": "music, crowd noise",
+	"prompt": "Distant police sirens, tires screeching on asphalt",
+	"video": "https://static.sandbase.ai/examples/ec3d4054-b9a3-436c-bdde-dd7ff60f1a42/input/ad39b219-0352-4fce-a729-c9dcf12f5330.mp4",
 })
 ```
 

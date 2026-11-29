@@ -174,7 +174,1475 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "prompt": "A bright summer love song with a catchy chorus",
+        "styles": [
+          "pop",
+          "rock"
+        ]
+      },
+      "output": [
+        {
+          "lyrics_sections": [
+            {
+              "end": 30080,
+              "lines": [
+                {
+                  "end": 17960,
+                  "start": 15880,
+                  "text": "Ice melts in a plastic cup",
+                  "words": [
+                    {
+                      "end": 15640,
+                      "start": 15880,
+                      "text": "Ice "
+                    },
+                    {
+                      "end": 16520,
+                      "start": 16120,
+                      "text": "melts "
+                    },
+                    {
+                      "end": 16640,
+                      "start": 16600,
+                      "text": "in "
+                    },
+                    {
+                      "end": 16880,
+                      "start": 16840,
+                      "text": "a "
+                    },
+                    {
+                      "end": 17080,
+                      "start": 17040,
+                      "text": "plastic "
+                    },
+                    {
+                      "end": 17960,
+                      "start": 17560,
+                      "text": "cup"
+                    }
+                  ]
+                },
+                {
+                  "end": 21480,
+                  "start": 19440,
+                  "text": "Windows down, we're heating up",
+                  "words": [
+                    {
+                      "end": 19520,
+                      "start": 19440,
+                      "text": "Windows "
+                    },
+                    {
+                      "end": 20040,
+                      "start": 19960,
+                      "text": "down, "
+                    },
+                    {
+                      "end": 20320,
+                      "start": 20200,
+                      "text": "we're "
+                    },
+                    {
+                      "end": 20840,
+                      "start": 20440,
+                      "text": "heating "
+                    },
+                    {
+                      "end": 21480,
+                      "start": 21160,
+                      "text": "up"
+                    }
+                  ]
+                },
+                {
+                  "end": 26120,
+                  "start": 23040,
+                  "text": "The radio plays a brand new song",
+                  "words": [
+                    {
+                      "end": 23120,
+                      "start": 23040,
+                      "text": "The "
+                    },
+                    {
+                      "end": 23360,
+                      "start": 23320,
+                      "text": "radio "
+                    },
+                    {
+                      "end": 24520,
+                      "start": 24320,
+                      "text": "plays "
+                    },
+                    {
+                      "end": 24600,
+                      "start": 24560,
+                      "text": "a "
+                    },
+                    {
+                      "end": 24800,
+                      "start": 24760,
+                      "text": "brand "
+                    },
+                    {
+                      "end": 25080,
+                      "start": 25040,
+                      "text": "new "
+                    },
+                    {
+                      "end": 26120,
+                      "start": 25280,
+                      "text": "song"
+                    }
+                  ]
+                },
+                {
+                  "end": 30080,
+                  "start": 26480,
+                  "text": "We’ve been driving all day long",
+                  "words": [
+                    {
+                      "end": 26640,
+                      "start": 26480,
+                      "text": "We’ve "
+                    },
+                    {
+                      "end": 26800,
+                      "start": 26760,
+                      "text": "been "
+                    },
+                    {
+                      "end": 27040,
+                      "start": 27000,
+                      "text": "driving "
+                    },
+                    {
+                      "end": 27960,
+                      "start": 27920,
+                      "text": "all "
+                    },
+                    {
+                      "end": 28480,
+                      "start": 28440,
+                      "text": "day "
+                    },
+                    {
+                      "end": 30080,
+                      "start": 28920,
+                      "text": "long"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "verse",
+              "start": 15880
+            },
+            {
+              "end": 44520,
+              "lines": [
+                {
+                  "end": 33520,
+                  "start": 31040,
+                  "text": "Sand is sticking to your skin",
+                  "words": [
+                    {
+                      "end": 31120,
+                      "start": 31040,
+                      "text": "Sand "
+                    },
+                    {
+                      "end": 31640,
+                      "start": 31600,
+                      "text": "is "
+                    },
+                    {
+                      "end": 32320,
+                      "start": 32080,
+                      "text": "sticking "
+                    },
+                    {
+                      "end": 32600,
+                      "start": 32560,
+                      "text": "to "
+                    },
+                    {
+                      "end": 32800,
+                      "start": 32759,
+                      "text": "your "
+                    },
+                    {
+                      "end": 33520,
+                      "start": 33040,
+                      "text": "skin"
+                    }
+                  ]
+                },
+                {
+                  "end": 37600,
+                  "start": 34200,
+                  "text": "Where the ocean ends, we begin",
+                  "words": [
+                    {
+                      "end": 34240,
+                      "start": 34200,
+                      "text": "Where "
+                    },
+                    {
+                      "end": 34520,
+                      "start": 34480,
+                      "text": "the "
+                    },
+                    {
+                      "end": 35280,
+                      "start": 35240,
+                      "text": "ocean "
+                    },
+                    {
+                      "end": 36160,
+                      "start": 35680,
+                      "text": "ends, "
+                    },
+                    {
+                      "end": 36200,
+                      "start": 36160,
+                      "text": "we "
+                    },
+                    {
+                      "end": 37600,
+                      "start": 36640,
+                      "text": "begin"
+                    }
+                  ]
+                },
+                {
+                  "end": 41320,
+                  "start": 38800,
+                  "text": "Barefoot running on the pier",
+                  "words": [
+                    {
+                      "end": 39360,
+                      "start": 38800,
+                      "text": "Barefoot "
+                    },
+                    {
+                      "end": 39840,
+                      "start": 39800,
+                      "text": "running "
+                    },
+                    {
+                      "end": 40320,
+                      "start": 40280,
+                      "text": "on "
+                    },
+                    {
+                      "end": 40560,
+                      "start": 40520,
+                      "text": "the "
+                    },
+                    {
+                      "end": 41320,
+                      "start": 40760,
+                      "text": "pier"
+                    }
+                  ]
+                },
+                {
+                  "end": 44520,
+                  "start": 41960,
+                  "text": "Wish the coast could stay right here",
+                  "words": [
+                    {
+                      "end": 42000,
+                      "start": 41960,
+                      "text": "Wish "
+                    },
+                    {
+                      "end": 42240,
+                      "start": 42200,
+                      "text": "the "
+                    },
+                    {
+                      "end": 42480,
+                      "start": 42440,
+                      "text": "coast "
+                    },
+                    {
+                      "end": 43000,
+                      "start": 42960,
+                      "text": "could "
+                    },
+                    {
+                      "end": 43480,
+                      "start": 43440,
+                      "text": "stay "
+                    },
+                    {
+                      "end": 43960,
+                      "start": 43920,
+                      "text": "right "
+                    },
+                    {
+                      "end": 44520,
+                      "start": 44400,
+                      "text": "here"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "verse",
+              "start": 31040
+            },
+            {
+              "end": 64560,
+              "lines": [
+                {
+                  "end": 48280,
+                  "start": 46520,
+                  "text": "Blue skies and messy hair",
+                  "words": [
+                    {
+                      "end": 46640,
+                      "start": 46520,
+                      "text": "Blue "
+                    },
+                    {
+                      "end": 47280,
+                      "start": 47080,
+                      "text": "skies "
+                    },
+                    {
+                      "end": 47360,
+                      "start": 47320,
+                      "text": "and "
+                    },
+                    {
+                      "end": 47800,
+                      "start": 47520,
+                      "text": "messy "
+                    },
+                    {
+                      "end": 48280,
+                      "start": 47880,
+                      "text": "hair"
+                    }
+                  ]
+                },
+                {
+                  "end": 50240,
+                  "start": 48440,
+                  "text": "Summer love is in the air",
+                  "words": [
+                    {
+                      "end": 48520,
+                      "start": 48440,
+                      "text": "Summer "
+                    },
+                    {
+                      "end": 49040,
+                      "start": 49000,
+                      "text": "love "
+                    },
+                    {
+                      "end": 49280,
+                      "start": 49240,
+                      "text": "is "
+                    },
+                    {
+                      "end": 49520,
+                      "start": 49480,
+                      "text": "in "
+                    },
+                    {
+                      "end": 49760,
+                      "start": 49720,
+                      "text": "the "
+                    },
+                    {
+                      "end": 50240,
+                      "start": 49840,
+                      "text": "air"
+                    }
+                  ]
+                },
+                {
+                  "end": 51880,
+                  "start": 50240,
+                  "text": "I’m falling for you, baby",
+                  "words": [
+                    {
+                      "end": 50200,
+                      "start": 50240,
+                      "text": "I’m "
+                    },
+                    {
+                      "end": 50720,
+                      "start": 50440,
+                      "text": "falling "
+                    },
+                    {
+                      "end": 50960,
+                      "start": 50920,
+                      "text": "for "
+                    },
+                    {
+                      "end": 51240,
+                      "start": 51160,
+                      "text": "you, "
+                    },
+                    {
+                      "end": 51880,
+                      "start": 51280,
+                      "text": "baby"
+                    }
+                  ]
+                },
+                {
+                  "end": 55000,
+                  "start": 52080,
+                  "text": "Summer love is driving me crazy",
+                  "words": [
+                    {
+                      "end": 52160,
+                      "start": 52080,
+                      "text": "Summer "
+                    },
+                    {
+                      "end": 52880,
+                      "start": 52840,
+                      "text": "love "
+                    },
+                    {
+                      "end": 53160,
+                      "start": 53120,
+                      "text": "is "
+                    },
+                    {
+                      "end": 53360,
+                      "start": 53320,
+                      "text": "driving "
+                    },
+                    {
+                      "end": 53880,
+                      "start": 53840,
+                      "text": "me "
+                    },
+                    {
+                      "end": 55000,
+                      "start": 54120,
+                      "text": "crazy"
+                    }
+                  ]
+                },
+                {
+                  "end": 56920,
+                  "start": 55000,
+                  "text": "The heat is rising off the ground",
+                  "words": [
+                    {
+                      "end": 55080,
+                      "start": 55000,
+                      "text": "The "
+                    },
+                    {
+                      "end": 55320,
+                      "start": 55280,
+                      "text": "heat "
+                    },
+                    {
+                      "end": 55560,
+                      "start": 55520,
+                      "text": "is "
+                    },
+                    {
+                      "end": 56040,
+                      "start": 55760,
+                      "text": "rising "
+                    },
+                    {
+                      "end": 56280,
+                      "start": 56240,
+                      "text": "off "
+                    },
+                    {
+                      "end": 56520,
+                      "start": 56480,
+                      "text": "the "
+                    },
+                    {
+                      "end": 56920,
+                      "start": 56600,
+                      "text": "ground"
+                    }
+                  ]
+                },
+                {
+                  "end": 59440,
+                  "start": 56960,
+                  "text": "Best feeling that I’ve ever found",
+                  "words": [
+                    {
+                      "end": 57000,
+                      "start": 56960,
+                      "text": "Best "
+                    },
+                    {
+                      "end": 57280,
+                      "start": 57240,
+                      "text": "feeling "
+                    },
+                    {
+                      "end": 57760,
+                      "start": 57720,
+                      "text": "that "
+                    },
+                    {
+                      "end": 58080,
+                      "start": 57960,
+                      "text": "I’ve "
+                    },
+                    {
+                      "end": 58240,
+                      "start": 58200,
+                      "text": "ever "
+                    },
+                    {
+                      "end": 59440,
+                      "start": 58560,
+                      "text": "found"
+                    }
+                  ]
+                },
+                {
+                  "end": 61560,
+                  "start": 59480,
+                  "text": "I’m falling for you, baby",
+                  "words": [
+                    {
+                      "end": 59520,
+                      "start": 59480,
+                      "text": "I’m "
+                    },
+                    {
+                      "end": 60400,
+                      "start": 59880,
+                      "text": "falling "
+                    },
+                    {
+                      "end": 60640,
+                      "start": 60600,
+                      "text": "for "
+                    },
+                    {
+                      "end": 60920,
+                      "start": 60840,
+                      "text": "you, "
+                    },
+                    {
+                      "end": 61560,
+                      "start": 60960,
+                      "text": "baby"
+                    }
+                  ]
+                },
+                {
+                  "end": 64560,
+                  "start": 61760,
+                  "text": "Summer love is driving me crazy",
+                  "words": [
+                    {
+                      "end": 61840,
+                      "start": 61760,
+                      "text": "Summer "
+                    },
+                    {
+                      "end": 62560,
+                      "start": 62520,
+                      "text": "love "
+                    },
+                    {
+                      "end": 62800,
+                      "start": 62760,
+                      "text": "is "
+                    },
+                    {
+                      "end": 63040,
+                      "start": 63000,
+                      "text": "driving "
+                    },
+                    {
+                      "end": 63520,
+                      "start": 63480,
+                      "text": "me "
+                    },
+                    {
+                      "end": 64560,
+                      "start": 63720,
+                      "text": "crazy"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 46520
+            },
+            {
+              "end": 85880,
+              "lines": [
+                {
+                  "end": 73880,
+                  "start": 71680,
+                  "text": "Cotton candy, pink and blue",
+                  "words": [
+                    {
+                      "end": 71760,
+                      "start": 71680,
+                      "text": "Cotton "
+                    },
+                    {
+                      "end": 72560,
+                      "start": 72240,
+                      "text": "candy, "
+                    },
+                    {
+                      "end": 72760,
+                      "start": 72720,
+                      "text": "pink "
+                    },
+                    {
+                      "end": 73120,
+                      "start": 73080,
+                      "text": "and "
+                    },
+                    {
+                      "end": 73880,
+                      "start": 73440,
+                      "text": "blue"
+                    }
+                  ]
+                },
+                {
+                  "end": 78080,
+                  "start": 75400,
+                  "text": "Everything feels bright with you",
+                  "words": [
+                    {
+                      "end": 76120,
+                      "start": 75400,
+                      "text": "Everything "
+                    },
+                    {
+                      "end": 76520,
+                      "start": 76320,
+                      "text": "feels "
+                    },
+                    {
+                      "end": 76600,
+                      "start": 76560,
+                      "text": "bright "
+                    },
+                    {
+                      "end": 77000,
+                      "start": 76960,
+                      "text": "with "
+                    },
+                    {
+                      "end": 78080,
+                      "start": 77280,
+                      "text": "you"
+                    }
+                  ]
+                },
+                {
+                  "end": 83040,
+                  "start": 79440,
+                  "text": "Sunlight dancing on the waves",
+                  "words": [
+                    {
+                      "end": 80040,
+                      "start": 79440,
+                      "text": "Sunlight "
+                    },
+                    {
+                      "end": 80760,
+                      "start": 80440,
+                      "text": "dancing "
+                    },
+                    {
+                      "end": 80960,
+                      "start": 80920,
+                      "text": "on "
+                    },
+                    {
+                      "end": 81200,
+                      "start": 81160,
+                      "text": "the "
+                    },
+                    {
+                      "end": 83040,
+                      "start": 81400,
+                      "text": "waves"
+                    }
+                  ]
+                },
+                {
+                  "end": 85880,
+                  "start": 83080,
+                  "text": "Counting all these perfect days",
+                  "words": [
+                    {
+                      "end": 83640,
+                      "start": 83080,
+                      "text": "Counting "
+                    },
+                    {
+                      "end": 83880,
+                      "start": 83840,
+                      "text": "all "
+                    },
+                    {
+                      "end": 84120,
+                      "start": 84080,
+                      "text": "these "
+                    },
+                    {
+                      "end": 84360,
+                      "start": 84320,
+                      "text": "perfect "
+                    },
+                    {
+                      "end": 85880,
+                      "start": 85040,
+                      "text": "days"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "verse",
+              "start": 71680
+            },
+            {
+              "end": 104640,
+              "lines": [
+                {
+                  "end": 88920,
+                  "start": 87160,
+                  "text": "Blue skies and messy hair",
+                  "words": [
+                    {
+                      "end": 87280,
+                      "start": 87160,
+                      "text": "Blue "
+                    },
+                    {
+                      "end": 87920,
+                      "start": 87720,
+                      "text": "skies "
+                    },
+                    {
+                      "end": 88000,
+                      "start": 87960,
+                      "text": "and "
+                    },
+                    {
+                      "end": 88440,
+                      "start": 88200,
+                      "text": "messy "
+                    },
+                    {
+                      "end": 88920,
+                      "start": 88560,
+                      "text": "hair"
+                    }
+                  ]
+                },
+                {
+                  "end": 90880,
+                  "start": 89080,
+                  "text": "Summer love is in the air",
+                  "words": [
+                    {
+                      "end": 89160,
+                      "start": 89080,
+                      "text": "Summer "
+                    },
+                    {
+                      "end": 89680,
+                      "start": 89640,
+                      "text": "love "
+                    },
+                    {
+                      "end": 89920,
+                      "start": 89880,
+                      "text": "is "
+                    },
+                    {
+                      "end": 90160,
+                      "start": 90120,
+                      "text": "in "
+                    },
+                    {
+                      "end": 90400,
+                      "start": 90360,
+                      "text": "the "
+                    },
+                    {
+                      "end": 90880,
+                      "start": 90480,
+                      "text": "air"
+                    }
+                  ]
+                },
+                {
+                  "end": 92720,
+                  "start": 90880,
+                  "text": "I’m falling for you, baby",
+                  "words": [
+                    {
+                      "end": 90840,
+                      "start": 90880,
+                      "text": "I’m "
+                    },
+                    {
+                      "end": 91360,
+                      "start": 91080,
+                      "text": "falling "
+                    },
+                    {
+                      "end": 91600,
+                      "start": 91560,
+                      "text": "for "
+                    },
+                    {
+                      "end": 91880,
+                      "start": 91800,
+                      "text": "you, "
+                    },
+                    {
+                      "end": 92720,
+                      "start": 91960,
+                      "text": "baby"
+                    }
+                  ]
+                },
+                {
+                  "end": 95480,
+                  "start": 92760,
+                  "text": "Summer love is driving me crazy",
+                  "words": [
+                    {
+                      "end": 92840,
+                      "start": 92760,
+                      "text": "Summer "
+                    },
+                    {
+                      "end": 93560,
+                      "start": 93520,
+                      "text": "love "
+                    },
+                    {
+                      "end": 93760,
+                      "start": 93720,
+                      "text": "is "
+                    },
+                    {
+                      "end": 94000,
+                      "start": 93960,
+                      "text": "driving "
+                    },
+                    {
+                      "end": 94520,
+                      "start": 94480,
+                      "text": "me "
+                    },
+                    {
+                      "end": 95480,
+                      "start": 94720,
+                      "text": "crazy"
+                    }
+                  ]
+                },
+                {
+                  "end": 97600,
+                  "start": 95680,
+                  "text": "The heat is rising off the ground",
+                  "words": [
+                    {
+                      "end": 95720,
+                      "start": 95680,
+                      "text": "The "
+                    },
+                    {
+                      "end": 95960,
+                      "start": 95920,
+                      "text": "heat "
+                    },
+                    {
+                      "end": 96200,
+                      "start": 96160,
+                      "text": "is "
+                    },
+                    {
+                      "end": 96720,
+                      "start": 96400,
+                      "text": "rising "
+                    },
+                    {
+                      "end": 96920,
+                      "start": 96880,
+                      "text": "off "
+                    },
+                    {
+                      "end": 97160,
+                      "start": 97120,
+                      "text": "the "
+                    },
+                    {
+                      "end": 97600,
+                      "start": 97240,
+                      "text": "ground"
+                    }
+                  ]
+                },
+                {
+                  "end": 100080,
+                  "start": 97600,
+                  "text": "Best feeling that I’ve ever found",
+                  "words": [
+                    {
+                      "end": 97640,
+                      "start": 97600,
+                      "text": "Best "
+                    },
+                    {
+                      "end": 97920,
+                      "start": 97880,
+                      "text": "feeling "
+                    },
+                    {
+                      "end": 98400,
+                      "start": 98360,
+                      "text": "that "
+                    },
+                    {
+                      "end": 98720,
+                      "start": 98600,
+                      "text": "I’ve "
+                    },
+                    {
+                      "end": 98880,
+                      "start": 98840,
+                      "text": "ever "
+                    },
+                    {
+                      "end": 100080,
+                      "start": 99200,
+                      "text": "found"
+                    }
+                  ]
+                },
+                {
+                  "end": 102400,
+                  "start": 100080,
+                  "text": "I’m falling for you, baby",
+                  "words": [
+                    {
+                      "end": 100160,
+                      "start": 100080,
+                      "text": "I’m "
+                    },
+                    {
+                      "end": 101040,
+                      "start": 100520,
+                      "text": "falling "
+                    },
+                    {
+                      "end": 101280,
+                      "start": 101240,
+                      "text": "for "
+                    },
+                    {
+                      "end": 101560,
+                      "start": 101480,
+                      "text": "you, "
+                    },
+                    {
+                      "end": 102400,
+                      "start": 101600,
+                      "text": "baby"
+                    }
+                  ]
+                },
+                {
+                  "end": 104640,
+                  "start": 102440,
+                  "text": "Summer love is driving me crazy",
+                  "words": [
+                    {
+                      "end": 102520,
+                      "start": 102440,
+                      "text": "Summer "
+                    },
+                    {
+                      "end": 103200,
+                      "start": 103160,
+                      "text": "love "
+                    },
+                    {
+                      "end": 103480,
+                      "start": 103440,
+                      "text": "is "
+                    },
+                    {
+                      "end": 103680,
+                      "start": 103640,
+                      "text": "driving "
+                    },
+                    {
+                      "end": 104200,
+                      "start": 104160,
+                      "text": "me "
+                    },
+                    {
+                      "end": 104640,
+                      "start": 104400,
+                      "text": "crazy"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 87160
+            },
+            {
+              "end": 138080,
+              "lines": [
+                {
+                  "end": 121800,
+                  "start": 120080,
+                  "text": "Blue skies and messy hair",
+                  "words": [
+                    {
+                      "end": 120200,
+                      "start": 120080,
+                      "text": "Blue "
+                    },
+                    {
+                      "end": 120840,
+                      "start": 120600,
+                      "text": "skies "
+                    },
+                    {
+                      "end": 120880,
+                      "start": 120840,
+                      "text": "and "
+                    },
+                    {
+                      "end": 121360,
+                      "start": 121080,
+                      "text": "messy "
+                    },
+                    {
+                      "end": 121800,
+                      "start": 121440,
+                      "text": "hair"
+                    }
+                  ]
+                },
+                {
+                  "end": 123680,
+                  "start": 122000,
+                  "text": "Summer love is in the air",
+                  "words": [
+                    {
+                      "end": 122080,
+                      "start": 122000,
+                      "text": "Summer "
+                    },
+                    {
+                      "end": 122560,
+                      "start": 122520,
+                      "text": "love "
+                    },
+                    {
+                      "end": 122840,
+                      "start": 122800,
+                      "text": "is "
+                    },
+                    {
+                      "end": 123080,
+                      "start": 123040,
+                      "text": "in "
+                    },
+                    {
+                      "end": 123280,
+                      "start": 123240,
+                      "text": "the "
+                    },
+                    {
+                      "end": 123680,
+                      "start": 123400,
+                      "text": "air"
+                    }
+                  ]
+                },
+                {
+                  "end": 125440,
+                  "start": 123680,
+                  "text": "I’m falling for you, baby",
+                  "words": [
+                    {
+                      "end": 123760,
+                      "start": 123680,
+                      "text": "I’m "
+                    },
+                    {
+                      "end": 124280,
+                      "start": 124000,
+                      "text": "falling "
+                    },
+                    {
+                      "end": 124520,
+                      "start": 124480,
+                      "text": "for "
+                    },
+                    {
+                      "end": 124800,
+                      "start": 124720,
+                      "text": "you, "
+                    },
+                    {
+                      "end": 125440,
+                      "start": 124840,
+                      "text": "baby"
+                    }
+                  ]
+                },
+                {
+                  "end": 128360,
+                  "start": 125640,
+                  "text": "Summer love is driving me crazy",
+                  "words": [
+                    {
+                      "end": 125720,
+                      "start": 125640,
+                      "text": "Summer "
+                    },
+                    {
+                      "end": 126440,
+                      "start": 126400,
+                      "text": "love "
+                    },
+                    {
+                      "end": 126680,
+                      "start": 126640,
+                      "text": "is "
+                    },
+                    {
+                      "end": 126920,
+                      "start": 126880,
+                      "text": "driving "
+                    },
+                    {
+                      "end": 127400,
+                      "start": 127360,
+                      "text": "me "
+                    },
+                    {
+                      "end": 128360,
+                      "start": 127600,
+                      "text": "crazy"
+                    }
+                  ]
+                },
+                {
+                  "end": 130479,
+                  "start": 128560,
+                  "text": "The heat is rising off the ground",
+                  "words": [
+                    {
+                      "end": 128640,
+                      "start": 128560,
+                      "text": "The "
+                    },
+                    {
+                      "end": 128840,
+                      "start": 128800,
+                      "text": "heat "
+                    },
+                    {
+                      "end": 129120,
+                      "start": 129080,
+                      "text": "is "
+                    },
+                    {
+                      "end": 129600,
+                      "start": 129320,
+                      "text": "rising "
+                    },
+                    {
+                      "end": 129840,
+                      "start": 129800,
+                      "text": "off "
+                    },
+                    {
+                      "end": 130080,
+                      "start": 130039,
+                      "text": "the "
+                    },
+                    {
+                      "end": 130479,
+                      "start": 130160,
+                      "text": "ground"
+                    }
+                  ]
+                },
+                {
+                  "end": 133000,
+                  "start": 130479,
+                  "text": "Best feeling that I’ve ever found",
+                  "words": [
+                    {
+                      "end": 130560,
+                      "start": 130479,
+                      "text": "Best "
+                    },
+                    {
+                      "end": 130800,
+                      "start": 130759,
+                      "text": "feeling "
+                    },
+                    {
+                      "end": 131320,
+                      "start": 131280,
+                      "text": "that "
+                    },
+                    {
+                      "end": 131600,
+                      "start": 131480,
+                      "text": "I’ve "
+                    },
+                    {
+                      "end": 131760,
+                      "start": 131720,
+                      "text": "ever "
+                    },
+                    {
+                      "end": 133000,
+                      "start": 132120,
+                      "text": "found"
+                    }
+                  ]
+                },
+                {
+                  "end": 135120,
+                  "start": 133000,
+                  "text": "I’m falling for you, baby",
+                  "words": [
+                    {
+                      "end": 133040,
+                      "start": 133000,
+                      "text": "I’m "
+                    },
+                    {
+                      "end": 133960,
+                      "start": 133440,
+                      "text": "falling "
+                    },
+                    {
+                      "end": 134200,
+                      "start": 134160,
+                      "text": "for "
+                    },
+                    {
+                      "end": 134440,
+                      "start": 134360,
+                      "text": "you, "
+                    },
+                    {
+                      "end": 135120,
+                      "start": 134520,
+                      "text": "baby"
+                    }
+                  ]
+                },
+                {
+                  "end": 138080,
+                  "start": 135320,
+                  "text": "Summer love is driving me crazy",
+                  "words": [
+                    {
+                      "end": 135400,
+                      "start": 135320,
+                      "text": "Summer "
+                    },
+                    {
+                      "end": 136120,
+                      "start": 136080,
+                      "text": "love "
+                    },
+                    {
+                      "end": 136360,
+                      "start": 136320,
+                      "text": "is "
+                    },
+                    {
+                      "end": 136600,
+                      "start": 136560,
+                      "text": "driving "
+                    },
+                    {
+                      "end": 137080,
+                      "start": 137040,
+                      "text": "me "
+                    },
+                    {
+                      "end": 138080,
+                      "start": 137280,
+                      "text": "crazy"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 120080
+            }
+          ],
+          "song_id": "174588874981377",
+          "url": "https://static.sandbase.ai/examples/0d22a5b7-1381-427e-a39c-f835ae1d5e49/output/690ddbdf-2236-4627-bb92-762d90aec860.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "gender": "female",
+        "lyrics": "[Verse]\nCoffee in the morning, rain against the glass\n[Chorus]\nSlow down, slow down, let the hours pass",
+        "prompt": "mellow indie pop, soft piano, rainy morning"
+      },
+      "output": [
+        {
+          "lyrics_sections": [
+            {
+              "end": 46160,
+              "lines": [
+                {
+                  "end": 46160,
+                  "start": 41200,
+                  "text": "Coffee in the morning, rain against the glass",
+                  "words": [
+                    {
+                      "end": 41360,
+                      "start": 41200,
+                      "text": "Coffee "
+                    },
+                    {
+                      "end": 41880,
+                      "start": 41840,
+                      "text": "in "
+                    },
+                    {
+                      "end": 42840,
+                      "start": 42800,
+                      "text": "the "
+                    },
+                    {
+                      "end": 45680,
+                      "start": 43000,
+                      "text": "morning, "
+                    },
+                    {
+                      "end": 85480,
+                      "start": 85440,
+                      "text": "rain "
+                    },
+                    {
+                      "end": 88000,
+                      "start": 87960,
+                      "text": "against "
+                    },
+                    {
+                      "end": 88240,
+                      "start": 88200,
+                      "text": "the "
+                    },
+                    {
+                      "end": 46160,
+                      "start": 88520,
+                      "text": "glass"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "verse",
+              "start": 41200
+            },
+            {
+              "end": 112840,
+              "lines": [
+                {
+                  "end": 112840,
+                  "start": 95320,
+                  "text": "Slow down, slow down, let the hours pass",
+                  "words": [
+                    {
+                      "end": 97200,
+                      "start": 95320,
+                      "text": "Slow "
+                    },
+                    {
+                      "end": 101960,
+                      "start": 97800,
+                      "text": "down, "
+                    },
+                    {
+                      "end": 102240,
+                      "start": 102200,
+                      "text": "slow "
+                    },
+                    {
+                      "end": 103280,
+                      "start": 102720,
+                      "text": "down, "
+                    },
+                    {
+                      "end": 103800,
+                      "start": 103760,
+                      "text": "let "
+                    },
+                    {
+                      "end": 108280,
+                      "start": 108240,
+                      "text": "the "
+                    },
+                    {
+                      "end": 109320,
+                      "start": 109280,
+                      "text": "hours "
+                    },
+                    {
+                      "end": 112840,
+                      "start": 109800,
+                      "text": "pass"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 95320
+            }
+          ],
+          "song_id": "174588862529537",
+          "url": "https://static.sandbase.ai/examples/e5c72a1d-bd66-419e-a74a-b0740fa591c0/output/d7214cea-378b-4e03-b101-3a6756c811b2.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# Mureka 8 Song\n\nMureka 8 Song writes and sings a full song from `lyrics` or from a `prompt` alone, and returns a reusable `song_id`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `lyrics` | string, up to 5,000 chars | — | Lyrics to sing. Provide `lyrics` or `prompt`; with lyrics the song is cheaper. |\n| `prompt` | string, up to 2,000 chars | — | Required without `lyrics`. Style control (≤1,024 chars) with lyrics. Not with `melody_id`. |\n| `styles` | array of `pop` / `rock` / `jazz` / `r&b` / `edm` / `ambient` / `folk` / `latin` / `k-pop` / `j-pop` / `house` / `gospel` / `lo-fi` | — | Prompt-to-song only; not with `lyrics`. |\n| `gender` | `female` / `male` | — | Vocal gender; a cloned voice takes precedence. |\n| `reference_id` | string | — | From `mureka/files/upload` (purpose `reference`). Not with `melody_id`. |\n| `vocal_id` | string | — | From `mureka/voice/clone`. Not with `melody_id`. |\n| `melody_id` | string | — | From `mureka/files/upload` (purpose `melody`). Not with `prompt`, `reference_id` or `vocal_id`. |\n\n## Output\n\n- `url`: generated audio file.\n- `song_id`: reusable ID for other Mureka models that accept `song_id`.\n- `lyrics_sections`: timed lyric sections (times in milliseconds), when available.\n\n## Billing\n\n$0.07 per song when `lyrics` is provided; $0.3 per song when only a prompt (or other inputs without lyrics) is given.\n\n| Request | Price |\n|---|---|\n| Song from your lyrics | $0.07 |\n| Song from a prompt only | $0.30 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Provide `lyrics` for direct control over the words (and a lower price); use `prompt` + `styles` to let the model write them.\n- `melody_id` works with `lyrics` only; leave `prompt`, `reference_id` and `vocal_id` empty.\n\n## Also on SandBase\n\nRelated: `mureka/9.5/song`, `mureka/9/song`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/mureka/8/song/cover-b7818fefb936.webp",
   "page_url": "https://www.sandbase.ai/model/mureka/8/song",
   "published_at": "2026-10-30T21:14:41.867Z",
   "created_at": "2026-11-29T00:39:39.162Z"

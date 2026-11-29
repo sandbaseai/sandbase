@@ -151,7 +151,28 @@
     ],
     "reference_price": 0.04
   },
+  "examples": [
+    {
+      "input": {
+        "speakers": [
+          {
+            "audio_url": "https://static.sandbase.ai/examples/elevenlabs/scribe-v2/input_audio_0.mp3"
+          },
+          {
+            "preset": "Maya [EN]"
+          }
+        ],
+        "text": "Speaker 0: Welcome back to the show. Today we are talking about home coffee brewing.\nSpeaker 1: I am excited, I just bought my first pour-over kit!"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/3392feb3-7f2a-4157-9227-1cc972f936db/output/b1fb5648-b30b-42d5-8f40-7694f53f4b98.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# VibeVoice 1.5B\n\nMicrosoft VibeVoice 1.5B turns a script of up to 90,000 characters into long-form speech with up to four speakers, each a preset voice or a cloned voice sample.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Script; prefix lines with `Speaker 0:`…`Speaker 3:` for dialogue. |\n| `speakers` | array of objects (1–4), required | — | 1–4 items `{preset}` or `{audio_url}` in speaker order; presets: `Alice [EN]`, `Carter [EN]`, `Frank [EN]`, `Mary [EN] (Background Music)`, `Maya [EN]`, `Anchen [ZH] (Background Music)`, `Bowen [ZH]`, `Xinran [ZH]`. |\n| `seed` | integer | — | Fix it to reproduce a result. |\n\n## Billing\n\n$0.04 per minute of generated speech, rounded to the nearest 15 seconds (minimum 15 seconds). The charge uses the measured output length; the estimate before the run assumes 1 minute.\n\n| Output length | Price |\n|---|---|\n| 30 s | $0.02 |\n| 1 min | $0.04 |\n| 5 min | $0.20 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Keep one speaker per line and match `Speaker N` to the order of `speakers`.\n- Presets marked (Background Music) add music under the voice.\n\n## Also on SandBase\n\nRelated: `microsoft/vibevoice/7b`, `microsoft/vibevoice/0.5b`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/microsoft/vibevoice/cover-a86529e4c6fb.webp",
   "page_url": "https://www.sandbase.ai/model/microsoft/vibevoice",
   "published_at": "2025-08-27T14:33:10.717Z",
   "created_at": "2026-11-29T00:22:03.318Z"

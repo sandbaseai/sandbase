@@ -2,7 +2,7 @@
 
 `sandbase-ai/f5-tts` · audio model · SandBase AI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0 per run, depending on parameters · **Modes:** async
+**Price:** from $0.0081 per run, depending on parameters · **Modes:** async
 
 F5 TTS clones a voice from a reference clip and speaks new text in it, using the F5-TTS or E2-TTS flow-matching model, with optional silence removal.
 
@@ -12,7 +12,7 @@ F5 TTS clones a voice from a reference clip and speaks new text in it, using the
 
 | parameters | USD |
 |---|---|
-| defaults | 0 |
+| defaults | 0.0081 |
 
 Formula: `len(params.text ?? "") / 1000 * 0.05`
 
@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "sandbase-ai/f5-tts", "text": "I don'\''t really care what you call me. I'\''ve been a silent spectator, watching species evolve.", "reference_audio": "https://storage.googleapis.com/falserverless/example_inputs/reference_audio.wav"}'
+  -d '{"model": "sandbase-ai/f5-tts", "reference_audio": "https://static.sandbase.ai/examples/77d7adfd-d725-4fa8-81ee-54cc99d62db9/input/c576ccbe-4642-4e13-81fc-090e562f1610.wav", "reference_text": "Some call me nature, others call me mother nature.", "text": "I don'\''t really care what you call me. I'\''ve been a silent spectator, watching species evolve, empires rise and fall. But always remember, I am mighty and enduring."}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('sandbase-ai/f5-tts', {'text': "I don't really care what you call me. I've been a silent spectator, watching species evolve.", 'reference_audio': 'https://storage.googleapis.com/falserverless/example_inputs/reference_audio.wav'})
+result = SandBase().run('sandbase-ai/f5-tts', {'reference_audio': 'https://static.sandbase.ai/examples/77d7adfd-d725-4fa8-81ee-54cc99d62db9/input/c576ccbe-4642-4e13-81fc-090e562f1610.wav', 'reference_text': 'Some call me nature, others call me mother nature.', 'text': "I don't really care what you call me. I've been a silent spectator, watching species evolve, empires rise and fall. But always remember, I am mighty and enduring."})
 print(result["outputs"])
 ```
 
@@ -43,8 +43,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("sandbase-ai/f5-tts", {
-  "text": "I don't really care what you call me. I've been a silent spectator, watching species evolve.",
-  "reference_audio": "https://storage.googleapis.com/falserverless/example_inputs/reference_audio.wav"
+  "reference_audio": "https://static.sandbase.ai/examples/77d7adfd-d725-4fa8-81ee-54cc99d62db9/input/c576ccbe-4642-4e13-81fc-090e562f1610.wav",
+  "reference_text": "Some call me nature, others call me mother nature.",
+  "text": "I don't really care what you call me. I've been a silent spectator, watching species evolve, empires rise and fall. But always remember, I am mighty and enduring."
 });
 console.log(result.outputs);
 ```
@@ -54,8 +55,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "sandbase-ai/f5-tts", sandbase.Params{
-	"text": "I don't really care what you call me. I've been a silent spectator, watching species evolve.",
-	"reference_audio": "https://storage.googleapis.com/falserverless/example_inputs/reference_audio.wav",
+	"reference_audio": "https://static.sandbase.ai/examples/77d7adfd-d725-4fa8-81ee-54cc99d62db9/input/c576ccbe-4642-4e13-81fc-090e562f1610.wav",
+	"reference_text": "Some call me nature, others call me mother nature.",
+	"text": "I don't really care what you call me. I've been a silent spectator, watching species evolve, empires rise and fall. But always remember, I am mighty and enduring.",
 })
 ```
 

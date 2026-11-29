@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "mureka/9.5/soundtrack"}'
+  -d '{"model": "mureka/9.5/soundtrack", "prompt": "Uplifting cinematic strings that build to a hopeful finale", "video_id": "174588346761217"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('mureka/9.5/soundtrack', {})
+result = SandBase().run('mureka/9.5/soundtrack', {'prompt': 'Uplifting cinematic strings that build to a hopeful finale', 'video_id': '174588346761217'})
 print(result["outputs"])
 ```
 
@@ -42,7 +42,10 @@ print(result["outputs"])
 ```ts
 import { SandBase } from "@sandbaseai/sdk";
 
-const result = await new SandBase().run("mureka/9.5/soundtrack", {});
+const result = await new SandBase().run("mureka/9.5/soundtrack", {
+  "prompt": "Uplifting cinematic strings that build to a hopeful finale",
+  "video_id": "174588346761217"
+});
 console.log(result.outputs);
 ```
 
@@ -50,7 +53,10 @@ console.log(result.outputs);
 
 ```go
 c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "mureka/9.5/soundtrack", sandbase.Params{})
+run, err := c.Run(ctx, "mureka/9.5/soundtrack", sandbase.Params{
+	"prompt": "Uplifting cinematic strings that build to a hopeful finale",
+	"video_id": "174588346761217",
+})
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

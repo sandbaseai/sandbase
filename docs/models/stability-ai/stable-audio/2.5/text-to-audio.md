@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "stability-ai/stable-audio/2.5/text-to-audio", "prompt": "A beautiful piano arpeggio grows into a grand orchestral climax"}'
+  -d '{"model": "stability-ai/stable-audio/2.5/text-to-audio", "duration": 30, "prompt": "A beautiful piano arpeggio grows into a grand orchestral climax"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('stability-ai/stable-audio/2.5/text-to-audio', {'prompt': 'A beautiful piano arpeggio grows into a grand orchestral climax'})
+result = SandBase().run('stability-ai/stable-audio/2.5/text-to-audio', {'duration': 30, 'prompt': 'A beautiful piano arpeggio grows into a grand orchestral climax'})
 print(result["outputs"])
 ```
 
@@ -37,6 +37,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("stability-ai/stable-audio/2.5/text-to-audio", {
+  "duration": 30,
   "prompt": "A beautiful piano arpeggio grows into a grand orchestral climax"
 });
 console.log(result.outputs);
@@ -47,6 +48,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "stability-ai/stable-audio/2.5/text-to-audio", sandbase.Params{
+	"duration": 30,
 	"prompt": "A beautiful piano arpeggio grows into a grand orchestral climax",
 })
 ```

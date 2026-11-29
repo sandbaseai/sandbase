@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "stability-ai/stable-audio/2.5/inpaint", "prompt": "Lofi hip hop beat, chillhop", "audio": "https://static.sandbase.ai/examples/stability-ai/stable-audio/2.5/inpaint/input_audio_0.mp3"}'
+  -d '{"model": "stability-ai/stable-audio/2.5/inpaint", "audio": "https://static.sandbase.ai/examples/c238d72a-140f-4815-a2f0-a9bcf0a6fa0f/input/ceb2f3f1-cfa6-4783-bf48-cff4566366a0.mp3", "duration": 45, "mask_end": 40, "mask_start": 15, "prompt": "Lofi hip hop beat, chillhop"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('stability-ai/stable-audio/2.5/inpaint', {'prompt': 'Lofi hip hop beat, chillhop', 'audio': 'https://static.sandbase.ai/examples/stability-ai/stable-audio/2.5/inpaint/input_audio_0.mp3'})
+result = SandBase().run('stability-ai/stable-audio/2.5/inpaint', {'audio': 'https://static.sandbase.ai/examples/c238d72a-140f-4815-a2f0-a9bcf0a6fa0f/input/ceb2f3f1-cfa6-4783-bf48-cff4566366a0.mp3', 'duration': 45, 'mask_end': 40, 'mask_start': 15, 'prompt': 'Lofi hip hop beat, chillhop'})
 print(result["outputs"])
 ```
 
@@ -37,8 +37,11 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("stability-ai/stable-audio/2.5/inpaint", {
-  "prompt": "Lofi hip hop beat, chillhop",
-  "audio": "https://static.sandbase.ai/examples/stability-ai/stable-audio/2.5/inpaint/input_audio_0.mp3"
+  "audio": "https://static.sandbase.ai/examples/c238d72a-140f-4815-a2f0-a9bcf0a6fa0f/input/ceb2f3f1-cfa6-4783-bf48-cff4566366a0.mp3",
+  "duration": 45,
+  "mask_end": 40,
+  "mask_start": 15,
+  "prompt": "Lofi hip hop beat, chillhop"
 });
 console.log(result.outputs);
 ```
@@ -48,8 +51,11 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "stability-ai/stable-audio/2.5/inpaint", sandbase.Params{
+	"audio": "https://static.sandbase.ai/examples/c238d72a-140f-4815-a2f0-a9bcf0a6fa0f/input/ceb2f3f1-cfa6-4783-bf48-cff4566366a0.mp3",
+	"duration": 45,
+	"mask_end": 40,
+	"mask_start": 15,
 	"prompt": "Lofi hip hop beat, chillhop",
-	"audio": "https://static.sandbase.ai/examples/stability-ai/stable-audio/2.5/inpaint/input_audio_0.mp3",
 })
 ```
 

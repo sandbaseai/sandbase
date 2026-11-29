@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "mureka/8/song/remix", "lyrics": "<lyrics>", "prompt": "Turn it into an upbeat funk track with slap bass and brass"}'
+  -d '{"model": "mureka/8/song/remix", "lyrics": "[Verse]\nSunlight on the river, morning in my eyes\n[Chorus]\nSing along with me, under open skies\nSing along with me, we will learn to fly", "prompt": "Turn it into an upbeat funk track with slap bass and brass", "song_id": "174557994680323"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('mureka/8/song/remix', {'lyrics': '<lyrics>', 'prompt': 'Turn it into an upbeat funk track with slap bass and brass'})
+result = SandBase().run('mureka/8/song/remix', {'lyrics': '[Verse]\nSunlight on the river, morning in my eyes\n[Chorus]\nSing along with me, under open skies\nSing along with me, we will learn to fly', 'prompt': 'Turn it into an upbeat funk track with slap bass and brass', 'song_id': '174557994680323'})
 print(result["outputs"])
 ```
 
@@ -43,8 +43,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("mureka/8/song/remix", {
-  "lyrics": "<lyrics>",
-  "prompt": "Turn it into an upbeat funk track with slap bass and brass"
+  "lyrics": "[Verse]\nSunlight on the river, morning in my eyes\n[Chorus]\nSing along with me, under open skies\nSing along with me, we will learn to fly",
+  "prompt": "Turn it into an upbeat funk track with slap bass and brass",
+  "song_id": "174557994680323"
 });
 console.log(result.outputs);
 ```
@@ -54,8 +55,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "mureka/8/song/remix", sandbase.Params{
-	"lyrics": "<lyrics>",
+	"lyrics": "[Verse]\nSunlight on the river, morning in my eyes\n[Chorus]\nSing along with me, under open skies\nSing along with me, we will learn to fly",
 	"prompt": "Turn it into an upbeat funk track with slap bass and brass",
+	"song_id": "174557994680323",
 })
 ```
 

@@ -144,11 +144,37 @@
     "price_examples": [
       {
         "params": {},
-        "usd": 0
+        "usd": 0.00232
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "text": "The future belongs to those who believe in the beauty of their dreams. So, dream big, work hard, and make it happen!",
+        "voice": "af_heart"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/780e466c-edb2-4b9b-9b2d-e84f51bc8bf1/output/8c3f5c44-68d1-4679-96c1-b92050f7a510.wav"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "text": "Welcome to today's lesson. We'll start with the basics and build up step by step.",
+        "voice": "am_michael"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/3b806df3-0ede-4b46-877f-a70ad4273f92/output/0e4578b1-00eb-4366-be83-f976f72f1152.wav"
+        }
+      ]
+    }
+  ],
   "readme": "# Kokoro TTS American English\n\nKokoro TTS American English is a lightweight 82M-parameter model that reads American English text quickly with 20 preset voices and adjustable speed.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | string | `af_heart` | Preset voice (f = female, m = male). See the schema for supported values. |\n| `speed` | number 0.1–5 | 1 | 0.1–5× speaking rate. |\n\n## Billing\n\n$0.02 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.004 |\n| 1,000 characters | $0.02 |\n| 5,000 characters | $0.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation to control pauses; spell out numbers for exact pronunciation.\n\n## Also on SandBase\n\nRelated: `sandbase-ai/kokoro-tts/british-english`, `sandbase-ai/kokoro-tts/brazilian-portuguese`, `sandbase-ai/kokoro-tts/french`, `sandbase-ai/kokoro-tts/hindi`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/kokoro-tts/cover-a4996b3864e2.webp",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/kokoro-tts",
   "published_at": "2025-02-14T00:00:00Z",
   "created_at": "2026-06-01T14:28:58.978Z"

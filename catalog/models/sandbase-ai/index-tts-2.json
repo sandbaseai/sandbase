@@ -198,7 +198,39 @@
     ],
     "reference_price": 0.02
   },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/d8c43903-8f1e-4654-8867-ea8c78ae7ea2/input/4edbff79-d274-4364-a491-e9e46b9f2737.mp3",
+        "emotion_prompt": "You scared me to death! What are you, a ghost?",
+        "should_use_prompt_for_emotion": true,
+        "text": "Hide! He's coming! He's coming to get us!"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/d8c43903-8f1e-4654-8867-ea8c78ae7ea2/output/8367525b-3cef-4bc7-a4e1-2207ce6bffee.wav"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/a15f315f-a76b-4246-9f7b-224cfc96f391/input/6b826d7e-ef60-4dbe-bc6d-4fa4291c8980.mp3",
+        "emotional_strengths": {
+          "happy": 0.8,
+          "surprised": 0.5
+        },
+        "text": "I can't believe it, we actually won the championship!"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/a15f315f-a76b-4246-9f7b-224cfc96f391/output/1a9272d4-b906-46f7-a36b-d7a58e3fec9f.wav"
+        }
+      ]
+    }
+  ],
   "readme": "# Index TTS 2.0\n\nIndex TTS 2.0 clones the voice in a reference clip and speaks new text with it. Emotion is controlled separately: from a second reference clip, eight per-emotion strengths, or the emotion inferred from text.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `audio` | audio file or URL, required | — | Voice to clone. |\n| `emotional_audio` | audio file or URL | — | Clip whose emotional style is transferred. |\n| `strength` | number 0–1 | 1 | Strength of the emotional style transfer. |\n| `emotional_strengths` | object of numbers 0–1 | — | `happy`, `angry`, `sad`, `afraid`, `disgusted`, `melancholic`, `surprised`, `calm`. |\n| `should_use_prompt_for_emotion` | boolean | false | Infer emotion from the text or `emotion_prompt`; overrides `emotional_strengths`. |\n| `emotion_prompt` | string | — | Text describing the emotion; used when `should_use_prompt_for_emotion` is true. |\n\n## Billing\n\n$0.002 per second of generated audio. The quote before submission assumes 10 seconds; the final charge uses the measured output length.\n\n| Output | Price |\n|---|---|\n| 10 seconds | $0.02 |\n| 30 seconds | $0.06 |\n| 1 minute | $0.12 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use a clean 5–15 second reference clip of a single speaker.\n- Pick one emotion control: a reference clip, `emotional_strengths`, or `should_use_prompt_for_emotion`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/index-tts-2/cover-3226a0a82c15.webp",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/index-tts-2",
   "published_at": "2025-10-07T17:21:56.69Z",
   "created_at": "2026-06-01T14:27:56.008Z"

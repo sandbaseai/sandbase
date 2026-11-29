@@ -104,6 +104,7 @@
     ]
   },
   "readme": "# Mureka Lyrics Generation\n\nMureka Lyrics Generation writes a title and full song lyrics with section labels from a short prompt; the output can go straight into the `lyrics` field of Mureka song models.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Topic, theme or title. |\n\n## Output\n\n- `lyrics`: generated lyrics with section labels.\n- `title`: generated song title.\n\n## Billing\n\n$0.015 per set of lyrics.\n\n| Request | Price |\n|---|---|\n| One request | $0.015 |\n| 100 requests | $1.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- A short theme or title works; add mood or story details to steer the words.\n\n## Also on SandBase\n\nRelated: `mureka/lyrics/extend`, `mureka/9.5/song`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/mureka/lyrics/cover-b3abe0153ae0.webp",
   "page_url": "https://www.sandbase.ai/model/mureka/lyrics",
   "published_at": "2026-10-07T09:39:48.513Z",
   "created_at": "2026-11-29T00:50:38.95Z"

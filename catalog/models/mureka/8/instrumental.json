@@ -114,7 +114,35 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "prompt": "Calm lo-fi beat with warm piano and soft vinyl crackle"
+      },
+      "output": [
+        {
+          "lyrics_sections": null,
+          "song_id": "174588875243523",
+          "url": "https://static.sandbase.ai/examples/b62d83a6-f291-4927-a47d-57eacbeedf3a/output/9939ecf1-3fef-4213-a809-1ff4a0e3a20c.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "prompt": "Driving synthwave with pulsing bass and neon arpeggios, 110 BPM"
+      },
+      "output": [
+        {
+          "lyrics_sections": null,
+          "song_id": "174588885663745",
+          "url": "https://static.sandbase.ai/examples/342075ea-c1da-47e8-b8f4-1c875dac2f77/output/c2d45d76-2705-436c-872a-b459acd741df.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# Mureka 8 Instrumental\n\nMureka 8 Instrumental composes a vocal-free track from a `prompt` or an uploaded instrumental reference (`instrumental_id`).\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, up to 1,024 chars | — | Describe the instrumental. One of `prompt` / `instrumental_id`. |\n| `instrumental_id` | string | — | From `mureka/files/upload` (purpose `instrumental`). One of `prompt` / `instrumental_id`. |\n\n## Output\n\n- `url`: generated audio file.\n- `song_id`: reusable ID for other Mureka models that accept `song_id`.\n- `lyrics_sections`: timed lyric sections (times in milliseconds), when available.\n\n## Billing\n\n$0.07 per track. Each request returns one result.\n\n| Request | Price |\n|---|---|\n| One track | $0.07 |\n| 10 tracks | $0.70 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name genre, instruments, tempo and mood in `prompt`.\n\n## Also on SandBase\n\nRelated: `mureka/9.5/instrumental`, `mureka/9/instrumental`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/mureka/8/instrumental/cover-27464eb51d11.webp",
   "page_url": "https://www.sandbase.ai/model/mureka/8/instrumental",
   "published_at": "2026-10-30T21:14:48.261Z",
   "created_at": "2026-11-29T00:39:38.956Z"

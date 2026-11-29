@@ -119,11 +119,37 @@
     "price_examples": [
       {
         "params": {},
-        "usd": 0
+        "usd": 0.0034
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "text": "I just found a hidden treasure in the backyard! <gasp> Check it out!",
+        "voice": "tara"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/d7fa15d6-c5ee-4e01-8b00-6efca2c99283/output/4e559363-4487-41a6-a874-51e3b174f60e.wav"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "text": "Okay, okay, I'll admit it <laugh> that was the best pizza I've ever had.",
+        "voice": "leo"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e3304ac5-9f76-4e43-92ec-9a3f37d51edf/output/6c49e7af-64b7-45a9-8485-bcce6881d61f.wav"
+        }
+      ]
+    }
+  ],
   "readme": "# Orpheus TTS\n\nOrpheus TTS is a Llama-based English speech model with eight voices and natural, expressive delivery, including inline emotive tags such as `<laugh>` and `<sigh>`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak; supports `<laugh>`, `<chuckle>`, `<sigh>`, `<cough>`, `<sniffle>`, `<groan>`, `<yawn>`, `<gasp>`. |\n| `voice` | `tara` / `leah` / `jess` / `leo` / `dan` / `mia` / `zac` / `zoe` | `tara` | Voice preset. |\n\n## Billing\n\n$0.05 per 1,000 characters, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.01 |\n| 1,000 characters | $0.05 |\n| 5,000 characters | $0.25 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Place emotive tags where the sound should occur, e.g. `That's hilarious <laugh> anyway...`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/orpheus-tts/cover-4b7b3878f1ca.webp",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/orpheus-tts",
   "published_at": "2025-03-31T00:00:00Z",
   "created_at": "2026-06-01T14:30:20.874Z"

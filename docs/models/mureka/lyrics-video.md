@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "mureka/lyrics-video"}'
+  -d '{"model": "mureka/lyrics-video", "lyrics_end_row": 3, "lyrics_start_row": 1, "song_id": "174557994680323", "title": "Sing Along"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('mureka/lyrics-video', {})
+result = SandBase().run('mureka/lyrics-video', {'lyrics_end_row': 3, 'lyrics_start_row': 1, 'song_id': '174557994680323', 'title': 'Sing Along'})
 print(result["outputs"])
 ```
 
@@ -42,7 +42,12 @@ print(result["outputs"])
 ```ts
 import { SandBase } from "@sandbaseai/sdk";
 
-const result = await new SandBase().run("mureka/lyrics-video", {});
+const result = await new SandBase().run("mureka/lyrics-video", {
+  "lyrics_end_row": 3,
+  "lyrics_start_row": 1,
+  "song_id": "174557994680323",
+  "title": "Sing Along"
+});
 console.log(result.outputs);
 ```
 
@@ -50,7 +55,12 @@ console.log(result.outputs);
 
 ```go
 c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "mureka/lyrics-video", sandbase.Params{})
+run, err := c.Run(ctx, "mureka/lyrics-video", sandbase.Params{
+	"lyrics_end_row": 3,
+	"lyrics_start_row": 1,
+	"song_id": "174557994680323",
+	"title": "Sing Along",
+})
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

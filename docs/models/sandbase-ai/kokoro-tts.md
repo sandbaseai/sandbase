@@ -2,7 +2,7 @@
 
 `sandbase-ai/kokoro-tts` · audio model · SandBase AI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0 per run, depending on parameters · **Modes:** async
+**Price:** from $0.00232 per run, depending on parameters · **Modes:** async
 
 Kokoro TTS American English is a lightweight, fast text-to-speech model that reads American English text with natural intonation using 20 preset voices and adjustable speed.
 
@@ -12,7 +12,7 @@ Kokoro TTS American English is a lightweight, fast text-to-speech model that rea
 
 | parameters | USD |
 |---|---|
-| defaults | 0 |
+| defaults | 0.00232 |
 
 Formula: `len(params.text ?? "") / 1000 * 0.02`
 
@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "sandbase-ai/kokoro-tts", "text": "The future belongs to those who believe in the beauty of their dreams. So, dream big, work hard, and make it happen!"}'
+  -d '{"model": "sandbase-ai/kokoro-tts", "text": "The future belongs to those who believe in the beauty of their dreams. So, dream big, work hard, and make it happen!", "voice": "af_heart"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('sandbase-ai/kokoro-tts', {'text': 'The future belongs to those who believe in the beauty of their dreams. So, dream big, work hard, and make it happen!'})
+result = SandBase().run('sandbase-ai/kokoro-tts', {'text': 'The future belongs to those who believe in the beauty of their dreams. So, dream big, work hard, and make it happen!', 'voice': 'af_heart'})
 print(result["outputs"])
 ```
 
@@ -43,7 +43,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("sandbase-ai/kokoro-tts", {
-  "text": "The future belongs to those who believe in the beauty of their dreams. So, dream big, work hard, and make it happen!"
+  "text": "The future belongs to those who believe in the beauty of their dreams. So, dream big, work hard, and make it happen!",
+  "voice": "af_heart"
 });
 console.log(result.outputs);
 ```
@@ -54,6 +55,7 @@ console.log(result.outputs);
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "sandbase-ai/kokoro-tts", sandbase.Params{
 	"text": "The future belongs to those who believe in the beauty of their dreams. So, dream big, work hard, and make it happen!",
+	"voice": "af_heart",
 })
 ```
 

@@ -1,6 +1,6 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-11-29T04:24:19Z",
+ "generated_at": "2026-11-29T12:25:54Z",
  "base_url": "https://api.sandbase.ai",
  "count": 2977,
  "counts_by_type": {
@@ -46995,8 +46995,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0,
-    "usd_to": 0
+    "usd_from": 0.00855,
+    "usd_to": 0.00855
    },
    "record": "catalog/models/alibaba/qwen-3-tts/voice-design/1.7b.json"
   },
@@ -47015,8 +47015,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0,
-    "usd_to": 0
+    "usd_from": 0.00565,
+    "usd_to": 0.00565
    },
    "record": "catalog/models/alibaba/qwen-audio-3-tts.json"
   },
@@ -47035,8 +47035,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0,
-    "usd_to": 0
+    "usd_from": 0.00055,
+    "usd_to": 0.00055
    },
    "record": "catalog/models/async/tts-pro/1.0.json"
   },
@@ -47095,8 +47095,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0,
-    "usd_to": 0
+    "usd_from": 0.0011,
+    "usd_to": 0.0011
    },
    "record": "catalog/models/bytedance/seed-tts/3.0.json"
   },
@@ -47698,8 +47698,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0,
-    "usd_to": 0
+    "usd_from": 0.00308,
+    "usd_to": 0.00308
    },
    "record": "catalog/models/heygen/voice.json"
   },
@@ -47718,8 +47718,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0,
-    "usd_to": 0
+    "usd_from": 0.000375,
+    "usd_to": 0.000375
    },
    "record": "catalog/models/heygen/voice/turbo.json"
   },
@@ -47738,8 +47738,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0,
-    "usd_to": 0
+    "usd_from": 0.00273,
+    "usd_to": 0.00273
    },
    "record": "catalog/models/inworld/tts-1.5-max.json"
   },
@@ -48069,8 +48069,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.0026,
-    "usd_to": 0.0026
+    "usd_from": 0.0057,
+    "usd_to": 0.0057
    },
    "record": "catalog/models/minimax/preview/speech-2.5-hd.json"
   },
@@ -48089,8 +48089,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.00156,
-    "usd_to": 0.00156
+    "usd_from": 0.00342,
+    "usd_to": 0.00342
    },
    "record": "catalog/models/minimax/preview/speech-2.5-turbo.json"
   },
@@ -48109,8 +48109,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.0026,
-    "usd_to": 0.0026
+    "usd_from": 0.0057,
+    "usd_to": 0.0057
    },
    "record": "catalog/models/minimax/speech/02-hd.json"
   },
@@ -48129,8 +48129,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.00156,
-    "usd_to": 0.00156
+    "usd_from": 0.00342,
+    "usd_to": 0.00342
    },
    "record": "catalog/models/minimax/speech/02-turbo.json"
   },
@@ -48843,8 +48843,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0,
-    "usd_to": 0
+    "usd_from": 0.00296,
+    "usd_to": 0.00296
    },
    "record": "catalog/models/resemble-ai/chatterbox-hd/text-to-speech.json"
   },
@@ -48882,8 +48882,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0,
-    "usd_to": 0
+    "usd_from": 0.00183,
+    "usd_to": 0.00183
    },
    "record": "catalog/models/resemble-ai/chatterbox/text-to-speech.json"
   },
@@ -48902,8 +48902,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0,
-    "usd_to": 0
+    "usd_from": 0.002125,
+    "usd_to": 0.002125
    },
    "record": "catalog/models/resemble-ai/chatterbox/text-to-speech/multilingual.json"
   },
@@ -48960,8 +48960,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0,
-    "usd_to": 0
+    "usd_from": 0.0081,
+    "usd_to": 0.0081
    },
    "record": "catalog/models/sandbase-ai/f5-tts.json"
   },
@@ -48999,8 +48999,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0,
-    "usd_to": 0
+    "usd_from": 0.00232,
+    "usd_to": 0.00232
    },
    "record": "catalog/models/sandbase-ai/kokoro-tts.json"
   },
@@ -49019,8 +49019,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0,
-    "usd_to": 0
+    "usd_from": 0.00138,
+    "usd_to": 0.00138
    },
    "record": "catalog/models/sandbase-ai/kokoro-tts/brazilian-portuguese.json"
   },
@@ -49039,8 +49039,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0,
-    "usd_to": 0
+    "usd_from": 0.00268,
+    "usd_to": 0.00268
    },
    "record": "catalog/models/sandbase-ai/kokoro-tts/british-english.json"
   },
@@ -49059,8 +49059,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0,
-    "usd_to": 0
+    "usd_from": 0.00158,
+    "usd_to": 0.00158
    },
    "record": "catalog/models/sandbase-ai/kokoro-tts/french.json"
   },
@@ -49079,8 +49079,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0,
-    "usd_to": 0
+    "usd_from": 0.00148,
+    "usd_to": 0.00148
    },
    "record": "catalog/models/sandbase-ai/kokoro-tts/hindi.json"
   },
@@ -49099,8 +49099,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0,
-    "usd_to": 0
+    "usd_from": 0.00172,
+    "usd_to": 0.00172
    },
    "record": "catalog/models/sandbase-ai/kokoro-tts/italian.json"
   },
@@ -49119,8 +49119,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0,
-    "usd_to": 0
+    "usd_from": 0.0007,
+    "usd_to": 0.0007
    },
    "record": "catalog/models/sandbase-ai/kokoro-tts/japanese.json"
   },
@@ -49139,8 +49139,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0,
-    "usd_to": 0
+    "usd_from": 0.0006,
+    "usd_to": 0.0006
    },
    "record": "catalog/models/sandbase-ai/kokoro-tts/mandarin-chinese.json"
   },
@@ -49159,8 +49159,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0,
-    "usd_to": 0
+    "usd_from": 0.00172,
+    "usd_to": 0.00172
    },
    "record": "catalog/models/sandbase-ai/kokoro-tts/spanish.json"
   },
@@ -49199,8 +49199,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0,
-    "usd_to": 0
+    "usd_from": 0.0034,
+    "usd_to": 0.0034
    },
    "record": "catalog/models/sandbase-ai/orpheus-tts.json"
   },

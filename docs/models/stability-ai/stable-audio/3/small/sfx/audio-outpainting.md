@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "stability-ai/stable-audio/3/small/sfx/audio-outpainting", "prompt": "soft strings continue the melody", "audio": "https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav"}'
+  -d '{"model": "stability-ai/stable-audio/3/small/sfx/audio-outpainting", "audio": "https://static.sandbase.ai/examples/7fb58f47-6640-4243-9cb8-aeca7b99f080/input/9f01c41b-28f4-45a7-b7f1-8d4a28e60537.wav", "extend_seconds_after": 10, "prompt": "The music fades into heavy rain and distant thunder"}'
 ```
 
 **Python** ([sdk/python](../../../../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('stability-ai/stable-audio/3/small/sfx/audio-outpainting', {'prompt': 'soft strings continue the melody', 'audio': 'https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav'})
+result = SandBase().run('stability-ai/stable-audio/3/small/sfx/audio-outpainting', {'audio': 'https://static.sandbase.ai/examples/7fb58f47-6640-4243-9cb8-aeca7b99f080/input/9f01c41b-28f4-45a7-b7f1-8d4a28e60537.wav', 'extend_seconds_after': 10, 'prompt': 'The music fades into heavy rain and distant thunder'})
 print(result["outputs"])
 ```
 
@@ -37,8 +37,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("stability-ai/stable-audio/3/small/sfx/audio-outpainting", {
-  "prompt": "soft strings continue the melody",
-  "audio": "https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav"
+  "audio": "https://static.sandbase.ai/examples/7fb58f47-6640-4243-9cb8-aeca7b99f080/input/9f01c41b-28f4-45a7-b7f1-8d4a28e60537.wav",
+  "extend_seconds_after": 10,
+  "prompt": "The music fades into heavy rain and distant thunder"
 });
 console.log(result.outputs);
 ```
@@ -48,8 +49,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "stability-ai/stable-audio/3/small/sfx/audio-outpainting", sandbase.Params{
-	"prompt": "soft strings continue the melody",
-	"audio": "https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav",
+	"audio": "https://static.sandbase.ai/examples/7fb58f47-6640-4243-9cb8-aeca7b99f080/input/9f01c41b-28f4-45a7-b7f1-8d4a28e60537.wav",
+	"extend_seconds_after": 10,
+	"prompt": "The music fades into heavy rain and distant thunder",
 })
 ```
 

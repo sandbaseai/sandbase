@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "meta/sam-audio/span-separate", "audio": "<audio>", "spans": [{"end": 10, "start": 6, "include": true}]}'
+  -d '{"model": "meta/sam-audio/span-separate", "audio": "https://static.sandbase.ai/examples/38d931dc-f5ca-4f9c-b493-32f6a8a13967/input/e6363ea0-0e26-44b9-80c7-e07770bed5de.mp3", "prompt": "man singing", "spans": [{"end": 10, "include": true, "start": 6}]}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('meta/sam-audio/span-separate', {'audio': '<audio>', 'spans': [{'end': 10, 'start': 6, 'include': True}]})
+result = SandBase().run('meta/sam-audio/span-separate', {'audio': 'https://static.sandbase.ai/examples/38d931dc-f5ca-4f9c-b493-32f6a8a13967/input/e6363ea0-0e26-44b9-80c7-e07770bed5de.mp3', 'prompt': 'man singing', 'spans': [{'end': 10, 'include': True, 'start': 6}]})
 print(result["outputs"])
 ```
 
@@ -39,12 +39,13 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("meta/sam-audio/span-separate", {
-  "audio": "<audio>",
+  "audio": "https://static.sandbase.ai/examples/38d931dc-f5ca-4f9c-b493-32f6a8a13967/input/e6363ea0-0e26-44b9-80c7-e07770bed5de.mp3",
+  "prompt": "man singing",
   "spans": [
     {
       "end": 10,
-      "start": 6,
-      "include": true
+      "include": true,
+      "start": 6
     }
   ]
 });
@@ -56,11 +57,12 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "meta/sam-audio/span-separate", sandbase.Params{
-	"audio": "<audio>",
+	"audio": "https://static.sandbase.ai/examples/38d931dc-f5ca-4f9c-b493-32f6a8a13967/input/e6363ea0-0e26-44b9-80c7-e07770bed5de.mp3",
+	"prompt": "man singing",
 	"spans": []any{map[string]any{
 		"end": 10,
-		"start": 6,
 		"include": true,
+		"start": 6,
 	}},
 })
 ```

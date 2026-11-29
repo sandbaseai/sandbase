@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "sonilo/1.1/video-to-sound-effects", "video": "https://storage.googleapis.com/falserverless/model_tests/video_models/mmaudio_input.mp4"}'
+  -d '{"model": "sonilo/1.1/video-to-sound-effects", "video": "https://static.sandbase.ai/examples/56915d66-d574-4c20-9341-77f78bf7605d/input/3ff9f8aa-dcf9-4284-b155-8e9a025e080a.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('sonilo/1.1/video-to-sound-effects', {'video': 'https://storage.googleapis.com/falserverless/model_tests/video_models/mmaudio_input.mp4'})
+result = SandBase().run('sonilo/1.1/video-to-sound-effects', {'video': 'https://static.sandbase.ai/examples/56915d66-d574-4c20-9341-77f78bf7605d/input/3ff9f8aa-dcf9-4284-b155-8e9a025e080a.mp4'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("sonilo/1.1/video-to-sound-effects", {
-  "video": "https://storage.googleapis.com/falserverless/model_tests/video_models/mmaudio_input.mp4"
+  "video": "https://static.sandbase.ai/examples/56915d66-d574-4c20-9341-77f78bf7605d/input/3ff9f8aa-dcf9-4284-b155-8e9a025e080a.mp4"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "sonilo/1.1/video-to-sound-effects", sandbase.Params{
-	"video": "https://storage.googleapis.com/falserverless/model_tests/video_models/mmaudio_input.mp4",
+	"video": "https://static.sandbase.ai/examples/56915d66-d574-4c20-9341-77f78bf7605d/input/3ff9f8aa-dcf9-4284-b155-8e9a025e080a.mp4",
 })
 ```
 

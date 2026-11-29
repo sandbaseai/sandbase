@@ -117,6 +117,7 @@
     ]
   },
   "readme": "# Mureka Song Description\n\nMureka Song Description listens to an MP3 or M4A song (up to 10 MB) and returns a description, instruments, genres and tags.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | MP3 or M4A, up to 10 MB. |\n\n## Output\n\n- `description`: written description.\n- `instruments`, `genres`, `tags`: lists of strings.\n\n## Billing\n\n$0.15 per analyzed song.\n\n| Request | Price |\n|---|---|\n| One song | $0.15 |\n| 10 songs | $1.50 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `mureka/song/recognize`, `mureka/song/transcribe`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/mureka/song/describe/cover-ddd1cecf614c.webp",
   "page_url": "https://www.sandbase.ai/model/mureka/song/describe",
   "published_at": "2026-10-30T21:04:55.25Z",
   "created_at": "2026-11-29T00:53:25.754Z"

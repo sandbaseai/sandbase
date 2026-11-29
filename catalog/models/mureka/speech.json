@@ -122,7 +122,37 @@
     ],
     "reference_price": 0.04085
   },
+  "examples": [
+    {
+      "input": {
+        "text": "Welcome to the studio. Today we will turn a simple idea into a finished song.",
+        "voice": "Ethan"
+      },
+      "output": [
+        {
+          "lyrics_sections": null,
+          "song_id": null,
+          "url": "https://static.sandbase.ai/examples/e8e6a947-0c0d-43be-a5c9-56e4b3676000/output/9200ae81-295c-4e68-8347-d7eb041a9331.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "text": "Close your eyes, take a slow breath, and let the day drift away.",
+        "voice": "Luna"
+      },
+      "output": [
+        {
+          "lyrics_sections": null,
+          "song_id": null,
+          "url": "https://static.sandbase.ai/examples/cd9d9c88-d6d3-4e61-9df4-b5c514625a31/output/bd05d10d-93b8-4f0b-b392-4b1086642abb.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# Mureka Speech\n\nMureka Speech reads up to 500 characters of text aloud with one of five built-in voices or a custom voice uploaded through `mureka/files/upload`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required, up to 500 chars | — | Text to speak. |\n| `voice` | `Ethan` / `Victoria` / `Jake` / `Luna` / `Emma` | — | Built-in voice. Send `voice` or `voice_id` (one is required). |\n| `voice_id` | string | — | From `mureka/files/upload` (purpose `voice`). Not with `voice`. |\n\n## Output\n\n- `url`: generated audio file.\n- `song_id`: reusable ID for other Mureka models that accept `song_id`.\n- `lyrics_sections`: timed lyric sections (times in milliseconds), when available.\n\n## Billing\n\n$0.0817 per minute of generated audio, prorated by the second. The quote before submission assumes 30 seconds; the final charge uses the measured output length.\n\n| Audio length | Price |\n|---|---|\n| 30 s | $0.04085 |\n| 1 min | $0.0817 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Pick `voice` for a preset or `voice_id` for your own voice; set only one.\n\n## Also on SandBase\n\nRelated: `mureka/podcast`, `mureka/files/upload`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/mureka/speech/cover-353cfc9fe96f.webp",
   "page_url": "https://www.sandbase.ai/model/mureka/speech",
   "published_at": "2026-10-30T21:14:04.49Z",
   "created_at": "2026-11-29T00:58:23.862Z"

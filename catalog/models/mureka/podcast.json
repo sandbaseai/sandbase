@@ -142,7 +142,57 @@
     ],
     "reference_price": 0.115
   },
+  "examples": [
+    {
+      "input": {
+        "conversations": [
+          {
+            "text": "Welcome back to the show. Today we talk about AI music.",
+            "voice": "Ethan"
+          },
+          {
+            "text": "Thanks, it is a great time to be making songs.",
+            "voice": "Victoria"
+          }
+        ]
+      },
+      "output": [
+        {
+          "lyrics_sections": null,
+          "song_id": null,
+          "url": "https://static.sandbase.ai/examples/6c5e240a-cf01-44d3-b2dc-907c108892be/output/ea685b86-8830-4dac-89db-dc07cd988f87.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "conversations": [
+          {
+            "text": "Today we are sharing three easy tips for better sleep.",
+            "voice": "Luna"
+          },
+          {
+            "text": "Number one: put your phone away an hour before bed.",
+            "voice": "Jake"
+          },
+          {
+            "text": "Simple, but it really works.",
+            "voice": "Luna"
+          }
+        ]
+      },
+      "output": [
+        {
+          "lyrics_sections": null,
+          "song_id": null,
+          "url": "https://static.sandbase.ai/examples/e66ccf6f-d839-453b-b96a-7563a5fdfa6c/output/18ad9fa7-7525-4735-ba54-cd1463eae012.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# Mureka Podcast\n\nMureka Podcast turns an ordered script of up to 10 turns (400 characters each) into one multi-speaker audio file, with a built-in voice per turn.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `conversations` | array of `{text, voice}`, required, 1–10 turns | — | `text` up to 400 chars; `voice` is `Ethan` / `Victoria` / `Jake` / `Luna` / `Emma`. |\n\n## Output\n\n- `url`: generated audio file.\n- `song_id`: reusable ID for other Mureka models that accept `song_id`.\n- `lyrics_sections`: timed lyric sections (times in milliseconds), when available.\n\n## Billing\n\n$0.115 per minute of generated audio, prorated by the second. The quote before submission assumes 1 minute; the final charge uses the measured output length.\n\n| Audio length | Price |\n|---|---|\n| 1 min | $0.115 |\n| 5 min | $0.575 |\n| 10 min | $1.15 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Alternate voices between turns to make the speakers easy to tell apart.\n\n## Also on SandBase\n\nRelated: `mureka/speech`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/mureka/podcast/cover-1044334fb0a6.webp",
   "page_url": "https://www.sandbase.ai/model/mureka/podcast",
   "published_at": "2026-10-07T09:40:28.878Z",
   "created_at": "2026-11-29T00:53:23.861Z"

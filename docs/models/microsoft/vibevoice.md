@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "microsoft/vibevoice", "text": "Speaker 0: VibeVoice is now available on SandBase. Isn'\''t that right, Carter?\nSpeaker 1: That'\''s right Frank, and it supports up to four speakers at once. Try it now!", "speakers": [{"preset": "Frank [EN]"}, {"preset": "Carter [EN]"}]}'
+  -d '{"model": "microsoft/vibevoice", "speakers": [{"audio_url": "https://static.sandbase.ai/examples/elevenlabs/scribe-v2/input_audio_0.mp3"}, {"preset": "Maya [EN]"}], "text": "Speaker 0: Welcome back to the show. Today we are talking about home coffee brewing.\nSpeaker 1: I am excited, I just bought my first pour-over kit!"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('microsoft/vibevoice', {'text': "Speaker 0: VibeVoice is now available on SandBase. Isn't that right, Carter?\nSpeaker 1: That's right Frank, and it supports up to four speakers at once. Try it now!", 'speakers': [{'preset': 'Frank [EN]'}, {'preset': 'Carter [EN]'}]})
+result = SandBase().run('microsoft/vibevoice', {'speakers': [{'audio_url': 'https://static.sandbase.ai/examples/elevenlabs/scribe-v2/input_audio_0.mp3'}, {'preset': 'Maya [EN]'}], 'text': 'Speaker 0: Welcome back to the show. Today we are talking about home coffee brewing.\nSpeaker 1: I am excited, I just bought my first pour-over kit!'})
 print(result["outputs"])
 ```
 
@@ -39,15 +39,15 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("microsoft/vibevoice", {
-  "text": "Speaker 0: VibeVoice is now available on SandBase. Isn't that right, Carter?\nSpeaker 1: That's right Frank, and it supports up to four speakers at once. Try it now!",
   "speakers": [
     {
-      "preset": "Frank [EN]"
+      "audio_url": "https://static.sandbase.ai/examples/elevenlabs/scribe-v2/input_audio_0.mp3"
     },
     {
-      "preset": "Carter [EN]"
+      "preset": "Maya [EN]"
     }
-  ]
+  ],
+  "text": "Speaker 0: Welcome back to the show. Today we are talking about home coffee brewing.\nSpeaker 1: I am excited, I just bought my first pour-over kit!"
 });
 console.log(result.outputs);
 ```
@@ -57,12 +57,12 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "microsoft/vibevoice", sandbase.Params{
-	"text": "Speaker 0: VibeVoice is now available on SandBase. Isn't that right, Carter?\nSpeaker 1: That's right Frank, and it supports up to four speakers at once. Try it now!",
 	"speakers": []any{map[string]any{
-		"preset": "Frank [EN]",
+		"audio_url": "https://static.sandbase.ai/examples/elevenlabs/scribe-v2/input_audio_0.mp3",
 	}, map[string]any{
-		"preset": "Carter [EN]",
+		"preset": "Maya [EN]",
 	}},
+	"text": "Speaker 0: Welcome back to the show. Today we are talking about home coffee brewing.\nSpeaker 1: I am excited, I just bought my first pour-over kit!",
 })
 ```
 

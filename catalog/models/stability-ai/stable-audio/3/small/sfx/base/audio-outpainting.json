@@ -151,7 +151,35 @@
     "model": "per_call",
     "per_call": 0.0337
   },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/a725888e-3162-492b-89a2-4296a2a2a66b/input/62e3c56b-4484-466f-b375-063a38dd2475.wav",
+        "extend_seconds_after": 10,
+        "prompt": "The music fades into heavy rain and distant thunder"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/a725888e-3162-492b-89a2-4296a2a2a66b/output/bc42ce63-975c-4c69-bef5-69fe73ac204f.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/9f690fd7-a66a-4273-90f0-02e35993f255/input/c0544566-6c1b-469d-af18-d4f31772d788.mp3",
+        "extend_seconds_before": 5,
+        "prompt": "Busy cafe ambience with chatter and clinking cups"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/9f690fd7-a66a-4273-90f0-02e35993f255/output/42058097-4902-427d-8de1-481e61e90167.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# Stable Audio 3 Small SFX Base Audio Outpainting\n\nExtends a source clip before and/or after it with new audio from a prompt (up to 120 s each side). It uses the non-distilled base checkpoint (50 sampling steps).\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text description of the extension content. |\n| `audio` | audio file or URL, required | — | Source audio file or URL to extend. |\n| `extend_seconds_after` | number 0–120 | 0 | New audio appended after the source, in seconds. |\n| `extend_seconds_before` | number 0–120 | 0 | New audio prepended before the source, in seconds. |\n| `output_format` | `mp3` / `wav` / `flac` / `ogg` / `opus` / `m4a` / `aac` | `mp3` | Output file format. |\n| `negative_prompt` | string | — | What to avoid. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.0337 per generation, regardless of duration or settings.\n\n| Request | Price |\n|---|---|\n| One track | $0.0337 |\n| 10 tracks | $0.337 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe how the music or sound should continue; set at least one of `extend_seconds_after` / `extend_seconds_before` above 0.\n\n## Also on SandBase\n\nRelated: `stability-ai/stable-audio/3/small/sfx/base/text-to-audio`, `stability-ai/stable-audio/3/small/sfx/base/audio-to-audio`, `stability-ai/stable-audio/3/small/sfx/base/audio-inpainting`, `stability-ai/stable-audio/3/small/sfx/audio-outpainting`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/stability-ai/stable-audio/3/small/sfx/base/audio-outpainting/cover-28988dc6e6bd.webp",
   "page_url": "https://www.sandbase.ai/model/stability-ai/stable-audio/3/small/sfx/base/audio-outpainting",
   "published_at": "2026-06-03T23:40:58.008Z",
   "created_at": "2026-11-29T01:38:56.836Z"

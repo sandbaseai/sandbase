@@ -129,11 +129,37 @@
     "price_examples": [
       {
         "params": {},
-        "usd": 0
+        "usd": 0.00268
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "text": "Ladies and gentlemen, welcome aboard. Please ensure your seatbelt is fastened and your tray table is stowed as we prepare for takeoff.",
+        "voice": "bf_alice"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/5897549f-ccaf-4892-b89f-a5b1cc2e05f6/output/55e4317d-b851-4a4e-89b5-f5215368d462.wav"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "text": "Good evening. Here is the weather forecast: expect light rain across London tonight.",
+        "voice": "bm_george"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/70eb6542-e92e-4683-b06b-fcafdc56d8ab/output/67506d78-49ff-4f9d-93b9-881c5555ed15.wav"
+        }
+      ]
+    }
+  ],
   "readme": "# Kokoro TTS British English\n\nKokoro TTS British English is a lightweight 82M-parameter model that reads British English text quickly with 8 preset voices and adjustable speed.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | `bf_alice` / `bf_emma` / `bf_isabella` / `bf_lily` / `bm_daniel` / `bm_fable` / `bm_george` / `bm_lewis` | `bf_alice` | Preset voice (f = female, m = male). |\n| `speed` | number 0.1–5 | 1 | 0.1–5× speaking rate. |\n\n## Billing\n\n$0.02 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.004 |\n| 1,000 characters | $0.02 |\n| 5,000 characters | $0.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation to control pauses; spell out numbers for exact pronunciation.\n\n## Also on SandBase\n\nRelated: `sandbase-ai/kokoro-tts`, `sandbase-ai/kokoro-tts/brazilian-portuguese`, `sandbase-ai/kokoro-tts/french`, `sandbase-ai/kokoro-tts/hindi`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/kokoro-tts/british-english/cover-5300eb60337a.webp",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/kokoro-tts/british-english",
   "published_at": "2025-02-14T00:00:00Z",
   "created_at": "2026-11-29T01:08:40.904Z"

@@ -124,11 +124,37 @@
     "price_examples": [
       {
         "params": {},
-        "usd": 0
+        "usd": 0.00172
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "text": "La vida es un viaje, no un destino. Disfruta cada momento y sigue adelante con pasión.",
+        "voice": "ef_dora"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/ec2c778a-979b-4a59-b95c-500b29e1335f/output/cb15fe48-00fb-4ad2-94b6-cf6e2ac756b7.wav"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "text": "¡Hola! Bienvenidos a nuestro canal. Hoy preparamos unas tapas muy fáciles.",
+        "voice": "em_alex"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/78f8aea8-d548-4ab1-b289-4e328cb0e695/output/d954eeee-ea95-49b1-b506-be8f3d6806e8.wav"
+        }
+      ]
+    }
+  ],
   "readme": "# Kokoro TTS Spanish\n\nKokoro TTS Spanish is a lightweight 82M-parameter model that reads Spanish text quickly with 3 preset voices and adjustable speed.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | `ef_dora` / `em_alex` / `em_santa` | `ef_dora` | Preset voice (f = female, m = male). |\n| `speed` | number 0.1–5 | 1 | 0.1–5× speaking rate. |\n\n## Billing\n\n$0.02 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.004 |\n| 1,000 characters | $0.02 |\n| 5,000 characters | $0.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation to control pauses; spell out numbers for exact pronunciation.\n\n## Also on SandBase\n\nRelated: `sandbase-ai/kokoro-tts`, `sandbase-ai/kokoro-tts/british-english`, `sandbase-ai/kokoro-tts/brazilian-portuguese`, `sandbase-ai/kokoro-tts/french`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/kokoro-tts/spanish/cover-3e3802bbcf0d.webp",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/kokoro-tts/spanish",
   "published_at": "2025-02-14T00:00:00Z",
   "created_at": "2026-11-29T01:13:18.977Z"

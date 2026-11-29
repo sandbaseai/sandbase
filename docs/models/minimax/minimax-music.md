@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "minimax/minimax-music", "lyrics": "## Fast and Limitless   \n In the heart of the code, where dreams collide,   \n\nFAL'\''s the name, taking tech for a ride.    \nGenerative media, blazing the trail,   \n\nFast inference power, we'\''ll never fail.\n##", "reference_audio": "https://static.sandbase.ai/examples/minimax/minimax-music/input_reference_audio_url_0.mpga"}'
+  -d '{"model": "minimax/minimax-music", "lyrics": "## Fast and Limitless   \n In the heart of the code, where dreams collide,   \n\nFAL'\''s the name, taking tech for a ride.    \nGenerative media, blazing the trail,   \n\nFast inference power, we'\''ll never fail.\n##", "reference_audio": "https://static.sandbase.ai/examples/be5cfbe6-c169-42e4-b4fb-473842dadb71/input/48b89f9e-5852-4d45-8329-4981bb64b673.mp3"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('minimax/minimax-music', {'lyrics': "## Fast and Limitless   \n In the heart of the code, where dreams collide,   \n\nFAL's the name, taking tech for a ride.    \nGenerative media, blazing the trail,   \n\nFast inference power, we'll never fail.\n##", 'reference_audio': 'https://static.sandbase.ai/examples/minimax/minimax-music/input_reference_audio_url_0.mpga'})
+result = SandBase().run('minimax/minimax-music', {'lyrics': "## Fast and Limitless   \n In the heart of the code, where dreams collide,   \n\nFAL's the name, taking tech for a ride.    \nGenerative media, blazing the trail,   \n\nFast inference power, we'll never fail.\n##", 'reference_audio': 'https://static.sandbase.ai/examples/be5cfbe6-c169-42e4-b4fb-473842dadb71/input/48b89f9e-5852-4d45-8329-4981bb64b673.mp3'})
 print(result["outputs"])
 ```
 
@@ -44,7 +44,7 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("minimax/minimax-music", {
   "lyrics": "## Fast and Limitless   \n In the heart of the code, where dreams collide,   \n\nFAL's the name, taking tech for a ride.    \nGenerative media, blazing the trail,   \n\nFast inference power, we'll never fail.\n##",
-  "reference_audio": "https://static.sandbase.ai/examples/minimax/minimax-music/input_reference_audio_url_0.mpga"
+  "reference_audio": "https://static.sandbase.ai/examples/be5cfbe6-c169-42e4-b4fb-473842dadb71/input/48b89f9e-5852-4d45-8329-4981bb64b673.mp3"
 });
 console.log(result.outputs);
 ```
@@ -55,7 +55,7 @@ console.log(result.outputs);
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "minimax/minimax-music", sandbase.Params{
 	"lyrics": "## Fast and Limitless   \n In the heart of the code, where dreams collide,   \n\nFAL's the name, taking tech for a ride.    \nGenerative media, blazing the trail,   \n\nFast inference power, we'll never fail.\n##",
-	"reference_audio": "https://static.sandbase.ai/examples/minimax/minimax-music/input_reference_audio_url_0.mpga",
+	"reference_audio": "https://static.sandbase.ai/examples/be5cfbe6-c169-42e4-b4fb-473842dadb71/input/48b89f9e-5852-4d45-8329-4981bb64b673.mp3",
 })
 ```
 

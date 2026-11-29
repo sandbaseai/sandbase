@@ -1,6 +1,6 @@
 # SandBase capability index
 
-2977 capabilities · generated 2026-11-29T04:24:19Z
+2977 capabilities · generated 2026-11-29T12:25:54Z
 
 - [api](#api) (2247)
 - [audio](#audio) (159)
@@ -2274,12 +2274,12 @@
 | [`alibaba/qwen-3-tts/1.7b`](models/alibaba/qwen-3-tts/1.7b.md) | 0.00099 | async | Qwen 3 Tts 1.7b is Alibaba's text-to-speech AI model. Generate human-like voiceovers with expressive intonation,… |
 | [`alibaba/qwen-3-tts/clone-voice/0.6b`](models/alibaba/qwen-3-tts/clone-voice/0.6b.md) | ~0.0007 | async | Qwen 3 TTS - Clone Voice [0.6B] builds a reusable speaker embedding (safetensors file) from up to 5 minutes of… |
 | [`alibaba/qwen-3-tts/clone-voice/1.7b`](models/alibaba/qwen-3-tts/clone-voice/1.7b.md) | ~0.0008 | async | Qwen 3 TTS - Clone Voice [1.7B] builds a reusable speaker embedding (safetensors file) from up to 5 minutes of… |
-| [`alibaba/qwen-3-tts/voice-design/1.7b`](models/alibaba/qwen-3-tts/voice-design/1.7b.md) | 0 | async | Qwen 3 TTS Voice Design [1.7B] creates a new voice from a natural-language description and speaks your text with it,… |
-| [`alibaba/qwen-audio-3-tts`](models/alibaba/qwen-audio-3-tts.md) | 0 | async | Qwen Audio 3.0 TTS Flash by Alibaba converts text into natural speech in 10 languages with 45 preset voices. It is… |
-| [`async/tts-pro/1.0`](models/async/tts-pro/1.0.md) | 0 | async | Async TTS Pro 1.0 generates professional voiceovers from text with 100 preset voices and text-based control over… |
+| [`alibaba/qwen-3-tts/voice-design/1.7b`](models/alibaba/qwen-3-tts/voice-design/1.7b.md) | 0.00855 | async | Qwen 3 TTS Voice Design [1.7B] creates a new voice from a natural-language description and speaks your text with it,… |
+| [`alibaba/qwen-audio-3-tts`](models/alibaba/qwen-audio-3-tts.md) | 0.00565 | async | Qwen Audio 3.0 TTS Flash by Alibaba converts text into natural speech in 10 languages with 45 preset voices. It is… |
+| [`async/tts-pro/1.0`](models/async/tts-pro/1.0.md) | 0.00055 | async | Async TTS Pro 1.0 generates professional voiceovers from text with 100 preset voices and text-based control over… |
 | [`bytedance/seed-audio/1.0`](models/bytedance/seed-audio/1.0.md) | ~0.1875 | async | Seed Audio 1.0 by ByteDance generates natural speech and audio from text, guided by a preset or cloned voice, up to… |
 | [`bytedance/seed-speech/tts/2.0`](models/bytedance/seed-speech/tts/2.0.md) | 0.06 | async | Seed Speech Tts 2.0 is Bytedance's text-to-speech AI model. Generate human-like voiceovers with expressive intonation,… |
-| [`bytedance/seed-tts/3.0`](models/bytedance/seed-tts/3.0.md) | 0 | async | Seed TTS 3.0 by ByteDance turns text into natural multilingual speech with 500+ preset voices, Chinese dialect… |
+| [`bytedance/seed-tts/3.0`](models/bytedance/seed-tts/3.0.md) | 0.0011 | async | Seed TTS 3.0 by ByteDance turns text into natural multilingual speech with 500+ preset voices, Chinese dialect… |
 | [`cassetteai/music-generator`](models/cassetteai/music-generator.md) | 0.003333–0.06 | async | CassetteAI Music Generator creates instrumental music from a text prompt as 44.1 kHz stereo audio, from 10 seconds to… |
 | [`cassetteai/sound-effects-generator`](models/cassetteai/sound-effects-generator.md) | 0.01 / call | async | CassetteAI Sound Effects Generator creates realistic sound effects from a text prompt, up to 30 seconds long, in about… |
 | [`cohere/transcribe`](models/cohere/transcribe.md) | ~0.004167 | async | Cohere Transcribe converts recorded speech in 14 languages into accurate text with optional punctuation and… |
@@ -2309,9 +2309,9 @@
 | [`google/lyria-3.5`](models/google/lyria-3.5.md) | 0 / 0 per 1M tok | async | Lyria 3.5 is Google's flagship music generation model for full-length songs up to a few minutes, with verses,… |
 | [`heygen/heygen-voice`](models/heygen/heygen-voice.md) | 0.03 | async | HeyGen Voice turns text into natural speech in 39 languages, with 24 public voices or a cloned voice from a reference… |
 | [`heygen/heygen-voice/turbo`](models/heygen/heygen-voice/turbo.md) | 0.004 | async | HeyGen Voice Turbo is the faster, lower-cost HeyGen text-to-speech model, with the same voices, languages and voice… |
-| [`heygen/voice`](models/heygen/voice.md) | 0 | async | HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice… |
-| [`heygen/voice/turbo`](models/heygen/voice/turbo.md) | 0 | async | HeyGen Voice Turbo turns text into natural, expressive speech in 39 languages with 24 public voices or an instant… |
-| [`inworld/tts-1.5-max`](models/inworld/tts-1.5-max.md) | 0 | async | Inworld TTS 1.5 Max converts text into natural, expressive speech with 113 preset voices across 15 languages,… |
+| [`heygen/voice`](models/heygen/voice.md) | 0.00308 | async | HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice… |
+| [`heygen/voice/turbo`](models/heygen/voice/turbo.md) | 0.000375 | async | HeyGen Voice Turbo turns text into natural, expressive speech in 39 languages with 24 public voices or an instant… |
+| [`inworld/tts-1.5-max`](models/inworld/tts-1.5-max.md) | 0.00273 | async | Inworld TTS 1.5 Max converts text into natural, expressive speech with 113 preset voices across 15 languages,… |
 | [`kwaivgi/kling-tts`](models/kwaivgi/kling-tts.md) | 0.007 / call | async | Kling TTS by Kuaishou converts up to 500 characters of text into speech with 46 preset Chinese and English voices and… |
 | [`kwaivgi/kling-video/create-voice`](models/kwaivgi/kling-video/create-voice.md) | 0.035 / call | async | Kling Create Voice turns a 5-30 second voice sample into a reusable custom voice ID. Pass the returned voice_id in… |
 | [`kwaivgi/kling-video/video-to-audio`](models/kwaivgi/kling-video/video-to-audio.md) | 0.035 | async | Kling Video to Audio generates sound effects and background music for a 3–20 second video and returns both the MP3… |
@@ -2328,10 +2328,10 @@
 | [`minimax/music/3`](models/minimax/music/3.md) | 0.002–0.6 | async | MiniMax Music 3 by MiniMax composes a complete song up to five minutes long with expressive vocals and evolving… |
 | [`minimax/music/v1.5`](models/minimax/music/v1.5.md) | 0.03 | async | MiniMax Music 1.5 composes a full song with vocals and accompaniment from a style prompt and structured lyrics, with… |
 | [`minimax/music/v2`](models/minimax/music/v2.md) | 0.03 | async | MiniMax Music 2.0 composes a full song with vocals and accompaniment from a style prompt and structured lyrics, with… |
-| [`minimax/preview/speech-2.5-hd`](models/minimax/preview/speech-2.5-hd.md) | 0.0026 | async | MiniMax Speech 2.5 HD Preview converts text into high-fidelity speech in 40 languages with system or cloned voices,… |
-| [`minimax/preview/speech-2.5-turbo`](models/minimax/preview/speech-2.5-turbo.md) | 0.00156 | async | MiniMax Speech 2.5 Turbo Preview converts text into natural, low-latency speech in 40 languages with system or cloned… |
-| [`minimax/speech/02-hd`](models/minimax/speech/02-hd.md) | 0.0026 | async | MiniMax Speech 02 HD converts text into high-fidelity speech in 37 languages with system or cloned voices, emotion… |
-| [`minimax/speech/02-turbo`](models/minimax/speech/02-turbo.md) | 0.00156 | async | MiniMax Speech 02 Turbo converts text into natural, low-latency speech in 37 languages with system or cloned voices,… |
+| [`minimax/preview/speech-2.5-hd`](models/minimax/preview/speech-2.5-hd.md) | 0.0057 | async | MiniMax Speech 2.5 HD Preview converts text into high-fidelity speech in 40 languages with system or cloned voices,… |
+| [`minimax/preview/speech-2.5-turbo`](models/minimax/preview/speech-2.5-turbo.md) | 0.00342 | async | MiniMax Speech 2.5 Turbo Preview converts text into natural, low-latency speech in 40 languages with system or cloned… |
+| [`minimax/speech/02-hd`](models/minimax/speech/02-hd.md) | 0.0057 | async | MiniMax Speech 02 HD converts text into high-fidelity speech in 37 languages with system or cloned voices, emotion… |
+| [`minimax/speech/02-turbo`](models/minimax/speech/02-turbo.md) | 0.00342 | async | MiniMax Speech 02 Turbo converts text into natural, low-latency speech in 37 languages with system or cloned voices,… |
 | [`minimax/speech/2.6/hd`](models/minimax/speech/2.6/hd.md) | 0.0026 | async | MiniMax Speech 2.6 HD by MiniMax converts text into natural, high-fidelity speech in 40+ languages with system or… |
 | [`minimax/speech/2.6/turbo`](models/minimax/speech/2.6/turbo.md) | 0.00156 | async | MiniMax Speech 2.6 Turbo by MiniMax converts text into natural speech in 40+ languages with low latency, system or… |
 | [`minimax/speech/2.8/hd`](models/minimax/speech/2.8/hd.md) | 0.0026 | async | MiniMax Speech 2.8 HD by MiniMax converts text into expressive, high-fidelity speech in 40+ languages with system or… |
@@ -2367,25 +2367,25 @@
 | [`nvidia/nemotron-3-nano-omni/audio`](models/nvidia/nemotron-3-nano-omni/audio.md) | ~0.02 | async | Nemotron 3 Nano Omni Audio by NVIDIA listens to up to 50 minutes of audio and answers an English prompt about it in… |
 | [`openai/wizper`](models/openai/wizper.md) | 0.006 / call | async | Wizper is a fast Whisper v3 speech-to-text model. It transcribes audio or video in about 100 languages, or translates… |
 | [`resemble-ai/chatterbox-hd/speech-to-speech`](models/resemble-ai/chatterbox-hd/speech-to-speech.md) | ~0.02 | async | Chatterbox HD Speech to Speech by Resemble AI converts a speech recording into one of nine preset voices or a voice… |
-| [`resemble-ai/chatterbox-hd/text-to-speech`](models/resemble-ai/chatterbox-hd/text-to-speech.md) | 0 | async | Chatterbox HD by Resemble AI generates expressive speech from text with nine preset voices or zero-shot voice cloning,… |
+| [`resemble-ai/chatterbox-hd/text-to-speech`](models/resemble-ai/chatterbox-hd/text-to-speech.md) | 0.00296 | async | Chatterbox HD by Resemble AI generates expressive speech from text with nine preset voices or zero-shot voice cloning,… |
 | [`resemble-ai/chatterbox/speech-to-speech`](models/resemble-ai/chatterbox/speech-to-speech.md) | ~0.02 | async | Chatterbox Speech to Speech by Resemble AI converts a speech recording into another voice while keeping the words and… |
-| [`resemble-ai/chatterbox/text-to-speech`](models/resemble-ai/chatterbox/text-to-speech.md) | 0 | async | Chatterbox by Resemble AI turns English text into expressive speech, with emotive tags such as <laugh> and <sigh>, an… |
-| [`resemble-ai/chatterbox/text-to-speech/multilingual`](models/resemble-ai/chatterbox/text-to-speech/multilingual.md) | 0 | async | Chatterbox Multilingual by Resemble AI speaks short text in 23 languages with a default voice per language or a cloned… |
+| [`resemble-ai/chatterbox/text-to-speech`](models/resemble-ai/chatterbox/text-to-speech.md) | 0.00183 | async | Chatterbox by Resemble AI turns English text into expressive speech, with emotive tags such as <laugh> and <sigh>, an… |
+| [`resemble-ai/chatterbox/text-to-speech/multilingual`](models/resemble-ai/chatterbox/text-to-speech/multilingual.md) | 0.002125 | async | Chatterbox Multilingual by Resemble AI speaks short text in 23 languages with a default voice per language or a cloned… |
 | [`sandbase-ai/audio-understanding`](models/sandbase-ai/audio-understanding.md) | ~0.01 | async | Analyzes an audio recording and answers a question about it in text, such as what is being discussed, who is speaking… |
 | [`sandbase-ai/deepfilternet-3`](models/sandbase-ai/deepfilternet-3.md) | ~0.06 | async | DeepFilterNet 3 enhances speech recordings by removing background noise and upsampling the result to 48 kHz. It suits… |
-| [`sandbase-ai/f5-tts`](models/sandbase-ai/f5-tts.md) | 0 | async | F5 TTS clones a voice from a reference clip and speaks new text in it, using the F5-TTS or E2-TTS flow-matching model,… |
+| [`sandbase-ai/f5-tts`](models/sandbase-ai/f5-tts.md) | 0.0081 | async | F5 TTS clones a voice from a reference clip and speaks new text in it, using the F5-TTS or E2-TTS flow-matching model,… |
 | [`sandbase-ai/index-tts-2`](models/sandbase-ai/index-tts-2.md) | ~0.02 | async | Index TTS 2.0 from bilibili's IndexTeam speaks text in the voice of a reference recording (zero-shot cloning) and… |
-| [`sandbase-ai/kokoro-tts`](models/sandbase-ai/kokoro-tts.md) | 0 | async | Kokoro TTS American English is a lightweight, fast text-to-speech model that reads American English text with natural… |
-| [`sandbase-ai/kokoro-tts/brazilian-portuguese`](models/sandbase-ai/kokoro-tts/brazilian-portuguese.md) | 0 | async | Kokoro TTS Brazilian Portuguese is a lightweight, fast text-to-speech model that reads Brazilian Portuguese text with… |
-| [`sandbase-ai/kokoro-tts/british-english`](models/sandbase-ai/kokoro-tts/british-english.md) | 0 | async | Kokoro TTS British English is a lightweight, fast text-to-speech model that reads British English text with natural… |
-| [`sandbase-ai/kokoro-tts/french`](models/sandbase-ai/kokoro-tts/french.md) | 0 | async | Kokoro TTS French is a lightweight, fast text-to-speech model that reads French text with natural intonation using 1… |
-| [`sandbase-ai/kokoro-tts/hindi`](models/sandbase-ai/kokoro-tts/hindi.md) | 0 | async | Kokoro TTS Hindi is a lightweight, fast text-to-speech model that reads Hindi text with natural intonation using 4… |
-| [`sandbase-ai/kokoro-tts/italian`](models/sandbase-ai/kokoro-tts/italian.md) | 0 | async | Kokoro TTS Italian is a lightweight, fast text-to-speech model that reads Italian text with natural intonation using 2… |
-| [`sandbase-ai/kokoro-tts/japanese`](models/sandbase-ai/kokoro-tts/japanese.md) | 0 | async | Kokoro TTS Japanese is a lightweight, fast text-to-speech model that reads Japanese text with natural intonation using… |
-| [`sandbase-ai/kokoro-tts/mandarin-chinese`](models/sandbase-ai/kokoro-tts/mandarin-chinese.md) | 0 | async | Kokoro TTS Mandarin Chinese is a lightweight, fast text-to-speech model that reads Mandarin Chinese text with natural… |
-| [`sandbase-ai/kokoro-tts/spanish`](models/sandbase-ai/kokoro-tts/spanish.md) | 0 | async | Kokoro TTS Spanish is a lightweight, fast text-to-speech model that reads Spanish text with natural intonation using 3… |
+| [`sandbase-ai/kokoro-tts`](models/sandbase-ai/kokoro-tts.md) | 0.00232 | async | Kokoro TTS American English is a lightweight, fast text-to-speech model that reads American English text with natural… |
+| [`sandbase-ai/kokoro-tts/brazilian-portuguese`](models/sandbase-ai/kokoro-tts/brazilian-portuguese.md) | 0.00138 | async | Kokoro TTS Brazilian Portuguese is a lightweight, fast text-to-speech model that reads Brazilian Portuguese text with… |
+| [`sandbase-ai/kokoro-tts/british-english`](models/sandbase-ai/kokoro-tts/british-english.md) | 0.00268 | async | Kokoro TTS British English is a lightweight, fast text-to-speech model that reads British English text with natural… |
+| [`sandbase-ai/kokoro-tts/french`](models/sandbase-ai/kokoro-tts/french.md) | 0.00158 | async | Kokoro TTS French is a lightweight, fast text-to-speech model that reads French text with natural intonation using 1… |
+| [`sandbase-ai/kokoro-tts/hindi`](models/sandbase-ai/kokoro-tts/hindi.md) | 0.00148 | async | Kokoro TTS Hindi is a lightweight, fast text-to-speech model that reads Hindi text with natural intonation using 4… |
+| [`sandbase-ai/kokoro-tts/italian`](models/sandbase-ai/kokoro-tts/italian.md) | 0.00172 | async | Kokoro TTS Italian is a lightweight, fast text-to-speech model that reads Italian text with natural intonation using 2… |
+| [`sandbase-ai/kokoro-tts/japanese`](models/sandbase-ai/kokoro-tts/japanese.md) | 0.0007 | async | Kokoro TTS Japanese is a lightweight, fast text-to-speech model that reads Japanese text with natural intonation using… |
+| [`sandbase-ai/kokoro-tts/mandarin-chinese`](models/sandbase-ai/kokoro-tts/mandarin-chinese.md) | 0.0006 | async | Kokoro TTS Mandarin Chinese is a lightweight, fast text-to-speech model that reads Mandarin Chinese text with natural… |
+| [`sandbase-ai/kokoro-tts/spanish`](models/sandbase-ai/kokoro-tts/spanish.md) | 0.00172 | async | Kokoro TTS Spanish is a lightweight, fast text-to-speech model that reads Spanish text with natural intonation using 3… |
 | [`sandbase-ai/mmaudio-v2/text-to-audio`](models/sandbase-ai/mmaudio-v2/text-to-audio.md) | 0.001–0.03 | async | MMAudio V2 generates sound effects and ambient audio from a text prompt, up to 30 seconds long. A negative prompt… |
-| [`sandbase-ai/orpheus-tts`](models/sandbase-ai/orpheus-tts.md) | 0 | async | Orpheus TTS is a Llama-based English speech model that reads text with human-like intonation in eight voices and… |
+| [`sandbase-ai/orpheus-tts`](models/sandbase-ai/orpheus-tts.md) | 0.0034 | async | Orpheus TTS is a Llama-based English speech model that reads text with human-like intonation in eight voices and… |
 | [`sandbase-ai/speech-to-text`](models/sandbase-ai/speech-to-text.md) | ~0.048 | async | Transcribes long audio recordings with the NVIDIA Canary speech recognition model. It returns the transcript with… |
 | [`sandbase-ai/speech-to-text/turbo`](models/sandbase-ai/speech-to-text/turbo.md) | ~0.048 | async | A faster variant of the NVIDIA Canary speech-to-text model for long recordings. It returns the transcript with… |
 | [`sandbase-ai/zonos-2`](models/sandbase-ai/zonos-2.md) | ~0.01 | async | Zonos 2 by Zyphra clones a voice from a short reference clip and speaks new text in that voice across many languages,… |

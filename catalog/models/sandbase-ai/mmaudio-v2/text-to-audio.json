@@ -139,7 +139,35 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "prompt": "Indian holy music"
+      },
+      "output": [
+        {
+          "content_type": "audio/mpeg",
+          "url": "https://static.sandbase.ai/examples/0b18905e-b803-49b7-b6aa-5cb81427ce45/output/98f8683c-5b6f-4517-b662-3eb74027af0a.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "duration": 5,
+        "negative_prompt": "music, speech",
+        "prompt": "Crackling campfire with crickets chirping at night"
+      },
+      "output": [
+        {
+          "content_type": "audio/mpeg",
+          "url": "https://static.sandbase.ai/examples/b8751a59-e99c-4108-94aa-8cc33ac43c88/output/48a58752-81be-4f1c-a0e5-2e5dc1c18be7.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# MMAudio V2 Text to Audio\n\nMMAudio V2 generates sound effects and ambience from a text prompt, 1 to 30 seconds long.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Sound to generate. |\n| `duration` | number 1–30 | 8 | Length in seconds; sets the price. |\n| `negative_prompt` | string | empty | What to avoid. |\n| `seed` | integer 0–65535 | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.001 per second of generated audio.\n\n| Length | Price |\n|---|---|\n| 8 s (default) | $0.008 |\n| 30 s | $0.03 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the sound source and setting in a short phrase.\n",
+  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/mmaudio-v2/text-to-audio/cover-43c64af17663.webp",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/mmaudio-v2/text-to-audio",
   "published_at": "2024-12-20T00:00:00Z",
   "created_at": "2026-11-29T01:14:40.856Z"

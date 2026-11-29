@@ -94,8 +94,8 @@ alibaba/qwen-3-tts/0.6b,audio,Alibaba,formula,,,,0.00077,0.00077,,async,POST /v1
 alibaba/qwen-3-tts/1.7b,audio,Alibaba,formula,,,,0.00099,0.00099,,async,POST /v1/run
 alibaba/qwen-3-tts/clone-voice/0.6b,audio,Alibaba,formula,,,,0.0007,0.0007,,async,POST /v1/run
 alibaba/qwen-3-tts/clone-voice/1.7b,audio,Alibaba,formula,,,,0.0008,0.0008,,async,POST /v1/run
-alibaba/qwen-3-tts/voice-design/1.7b,audio,Alibaba,formula,,,,0,0,,async,POST /v1/run
-alibaba/qwen-audio-3-tts,audio,Alibaba,formula,,,,0,0,,async,POST /v1/run
+alibaba/qwen-3-tts/voice-design/1.7b,audio,Alibaba,formula,,,,0.00855,0.00855,,async,POST /v1/run
+alibaba/qwen-audio-3-tts,audio,Alibaba,formula,,,,0.00565,0.00565,,async,POST /v1/run
 alibaba/qwen-image-2,image,Alibaba,formula,,,,0.035,0.035,,async,POST /v1/run
 alibaba/qwen-image-3/edit,image,Alibaba,formula,,,,0.043,0.043,,async,POST /v1/run
 alibaba/qwen-image-3/text-to-image,image,Alibaba,formula,,,,0.04,0.45,,async,POST /v1/run
@@ -227,7 +227,7 @@ arxiv/paper,api,arXiv,per_call,0.03,,,,,,sync,POST /v1/run
 arxiv/search-papers,api,arXiv,per_call,0.03,,,,,,sync,POST /v1/run
 asos/product,api,ASOS,usage_based,,,,0.0009,0.0009,,sync,POST /v1/run
 asos/search,api,ASOS,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
-async/tts-pro/1.0,audio,Async,formula,,,,0,0,,async,POST /v1/run
+async/tts-pro/1.0,audio,Async,formula,,,,0.00055,0.00055,,async,POST /v1/run
 autozone/product,api,AutoZone,per_call,0.01,,,,,,sync,POST /v1/run
 autozone/scrape/category,api,AutoZone,per_call,0.012,,,,,,async,POST /v1/run
 autozone/search,api,AutoZone,per_call,0.01,,,,,,sync,POST /v1/run
@@ -344,7 +344,7 @@ bytedance/omnihuman/2.0,video,Bytedance,formula,,,,0.525,0.525,,async,POST /v1/r
 bytedance/seed-2.1-pro,llm,Bytedance,per_token,,0.890208,4.451039,,,,sync,POST /v1/chat/completions
 bytedance/seed-audio/1.0,audio,Bytedance,formula,,,,0.1875,0.1875,,async,POST /v1/run
 bytedance/seed-speech/tts/2.0,audio,Bytedance,formula,,,,0.06,0.06,,async,POST /v1/run
-bytedance/seed-tts/3.0,audio,Bytedance,formula,,,,0,0,,async,POST /v1/run
+bytedance/seed-tts/3.0,audio,Bytedance,formula,,,,0.0011,0.0011,,async,POST /v1/run
 bytedance/seedance/2.0/fast/image-to-video,video,Bytedance,formula,,,,0.4,1.6,,async,POST /v1/run
 bytedance/seedance/2.0/fast/reference-to-video,video,Bytedance,formula,,,,1,1,,async,POST /v1/run
 bytedance/seedance/2.0/fast/text-to-video,video,Bytedance,formula,,,,0.4,1.6,,async,POST /v1/run
@@ -1258,8 +1258,8 @@ heygen/heygen-voice/turbo,audio,HeyGen,formula,,,,0.004,0.004,,async,POST /v1/ru
 heygen/lipsync/precision,video,HeyGen,formula,,,,0.5,0.5,,async,POST /v1/run
 heygen/lipsync/speed,video,HeyGen,formula,,,,0.25,0.25,,async,POST /v1/run
 heygen/video-agent/v3,video,HeyGen,formula,,,,1.02,1.02,,async,POST /v1/run
-heygen/voice,audio,HeyGen,formula,,,,0,0,,async,POST /v1/run
-heygen/voice/turbo,audio,HeyGen,formula,,,,0,0,,async,POST /v1/run
+heygen/voice,audio,HeyGen,formula,,,,0.00308,0.00308,,async,POST /v1/run
+heygen/voice/turbo,audio,HeyGen,formula,,,,0.000375,0.000375,,async,POST /v1/run
 hidream-ai/hidream-o1/dev,image,HiDream,per_call,0.02,,,,,,async,POST /v1/run
 hitem3d/hi3d/image-to-3d,image,Hitem3D,formula,,,,0.4,0.9,,async,POST /v1/run
 hitem3d/hi3d/multi-view-to-3d,image,Hitem3D,formula,,,,0.4,0.9,,async,POST /v1/run
@@ -1426,7 +1426,7 @@ instagram/v3/user-profile,api,Instagram,per_call,0.008,,,,,,sync,POST /v1/run
 instagram/v3/user-reels,api,Instagram,per_call,0.008,,,,,,sync,POST /v1/run
 instagram/v3/user-stories,api,Instagram,per_call,0.008,,,,,,sync,POST /v1/run
 instagram/v3/user-tagged-posts,api,Instagram,per_call,0.008,,,,,,sync,POST /v1/run
-inworld/tts-1.5-max,audio,Inworld,formula,,,,0,0,,async,POST /v1/run
+inworld/tts-1.5-max,audio,Inworld,formula,,,,0.00273,0.00273,,async,POST /v1/run
 iqair/city-air-quality,api,IQAir,per_call,0.01,,,,,,async,POST /v1/run
 iqair/live-city-ranking,api,IQAir,per_call,0.01,,,,,,async,POST /v1/run
 iqair/map-data,api,IQAir,per_call,0.01,,,,,,async,POST /v1/run
@@ -1724,10 +1724,10 @@ minimax/music/2.6,audio,MiniMax,formula,,,,0.15,0.15,,async,POST /v1/run
 minimax/music/3,audio,MiniMax,formula,,,,0.002,0.6,,async,POST /v1/run
 minimax/music/v1.5,audio,MiniMax,formula,,,,0.03,0.03,,async,POST /v1/run
 minimax/music/v2,audio,MiniMax,formula,,,,0.03,0.03,,async,POST /v1/run
-minimax/preview/speech-2.5-hd,audio,MiniMax,formula,,,,0.0026,0.0026,,async,POST /v1/run
-minimax/preview/speech-2.5-turbo,audio,MiniMax,formula,,,,0.00156,0.00156,,async,POST /v1/run
-minimax/speech/02-hd,audio,MiniMax,formula,,,,0.0026,0.0026,,async,POST /v1/run
-minimax/speech/02-turbo,audio,MiniMax,formula,,,,0.00156,0.00156,,async,POST /v1/run
+minimax/preview/speech-2.5-hd,audio,MiniMax,formula,,,,0.0057,0.0057,,async,POST /v1/run
+minimax/preview/speech-2.5-turbo,audio,MiniMax,formula,,,,0.00342,0.00342,,async,POST /v1/run
+minimax/speech/02-hd,audio,MiniMax,formula,,,,0.0057,0.0057,,async,POST /v1/run
+minimax/speech/02-turbo,audio,MiniMax,formula,,,,0.00342,0.00342,,async,POST /v1/run
 minimax/speech/2.6/hd,audio,MiniMax,formula,,,,0.0026,0.0026,,async,POST /v1/run
 minimax/speech/2.6/turbo,audio,MiniMax,formula,,,,0.00156,0.00156,,async,POST /v1/run
 minimax/speech/2.8/hd,audio,MiniMax,formula,,,,0.0026,0.0026,,async,POST /v1/run
@@ -1993,10 +1993,10 @@ reddit/user-posts,api,Reddit,usage_based,,,,0.00038,0.00038,,sync,POST /v1/run
 redfin/property,api,Redfin,usage_based,,,,0.0008,0.0008,,sync,POST /v1/run
 redfin/search,api,Redfin,per_call,0.00015,,,,,,async,POST /v1/run
 resemble-ai/chatterbox-hd/speech-to-speech,audio,Resemble AI,formula,,,,0.02,0.02,,async,POST /v1/run
-resemble-ai/chatterbox-hd/text-to-speech,audio,Resemble AI,formula,,,,0,0,,async,POST /v1/run
+resemble-ai/chatterbox-hd/text-to-speech,audio,Resemble AI,formula,,,,0.00296,0.00296,,async,POST /v1/run
 resemble-ai/chatterbox/speech-to-speech,audio,Resemble AI,formula,,,,0.02,0.02,,async,POST /v1/run
-resemble-ai/chatterbox/text-to-speech,audio,Resemble AI,formula,,,,0,0,,async,POST /v1/run
-resemble-ai/chatterbox/text-to-speech/multilingual,audio,Resemble AI,formula,,,,0,0,,async,POST /v1/run
+resemble-ai/chatterbox/text-to-speech,audio,Resemble AI,formula,,,,0.00183,0.00183,,async,POST /v1/run
+resemble-ai/chatterbox/text-to-speech/multilingual,audio,Resemble AI,formula,,,,0.002125,0.002125,,async,POST /v1/run
 sams-club/product,api,Sam's Club,usage_based,,,,0.00319,0.00319,,sync,POST /v1/run
 sams-club/search,api,Sam's Club,usage_based,,,,0.00319,0.00319,,sync,POST /v1/run
 sandai/magi-2,video,Sand AI,formula,,,,0.32,2.4,,async,POST /v1/run
@@ -2006,19 +2006,19 @@ sandai/magi-2/text-to-video,video,Sand AI,formula,,,,0.32,2.4,,async,POST /v1/ru
 sandbase-ai/audio-understanding,audio,SandBase AI,formula,,,,0.01,0.01,,async,POST /v1/run
 sandbase-ai/cat-vton,image,sandbase-ai,per_call,0.00125,,,,,,async,POST /v1/run
 sandbase-ai/deepfilternet-3,audio,SandBase AI,formula,,,,0.06,0.06,,async,POST /v1/run
-sandbase-ai/f5-tts,audio,SandBase AI,formula,,,,0,0,,async,POST /v1/run
+sandbase-ai/f5-tts,audio,SandBase AI,formula,,,,0.0081,0.0081,,async,POST /v1/run
 sandbase-ai/index-tts-2,audio,sandbase-ai,formula,,,,0.02,0.02,,async,POST /v1/run
-sandbase-ai/kokoro-tts,audio,SandBase AI,formula,,,,0,0,,async,POST /v1/run
-sandbase-ai/kokoro-tts/brazilian-portuguese,audio,SandBase AI,formula,,,,0,0,,async,POST /v1/run
-sandbase-ai/kokoro-tts/british-english,audio,SandBase AI,formula,,,,0,0,,async,POST /v1/run
-sandbase-ai/kokoro-tts/french,audio,SandBase AI,formula,,,,0,0,,async,POST /v1/run
-sandbase-ai/kokoro-tts/hindi,audio,SandBase AI,formula,,,,0,0,,async,POST /v1/run
-sandbase-ai/kokoro-tts/italian,audio,SandBase AI,formula,,,,0,0,,async,POST /v1/run
-sandbase-ai/kokoro-tts/japanese,audio,SandBase AI,formula,,,,0,0,,async,POST /v1/run
-sandbase-ai/kokoro-tts/mandarin-chinese,audio,SandBase AI,formula,,,,0,0,,async,POST /v1/run
-sandbase-ai/kokoro-tts/spanish,audio,SandBase AI,formula,,,,0,0,,async,POST /v1/run
+sandbase-ai/kokoro-tts,audio,SandBase AI,formula,,,,0.00232,0.00232,,async,POST /v1/run
+sandbase-ai/kokoro-tts/brazilian-portuguese,audio,SandBase AI,formula,,,,0.00138,0.00138,,async,POST /v1/run
+sandbase-ai/kokoro-tts/british-english,audio,SandBase AI,formula,,,,0.00268,0.00268,,async,POST /v1/run
+sandbase-ai/kokoro-tts/french,audio,SandBase AI,formula,,,,0.00158,0.00158,,async,POST /v1/run
+sandbase-ai/kokoro-tts/hindi,audio,SandBase AI,formula,,,,0.00148,0.00148,,async,POST /v1/run
+sandbase-ai/kokoro-tts/italian,audio,SandBase AI,formula,,,,0.00172,0.00172,,async,POST /v1/run
+sandbase-ai/kokoro-tts/japanese,audio,SandBase AI,formula,,,,0.0007,0.0007,,async,POST /v1/run
+sandbase-ai/kokoro-tts/mandarin-chinese,audio,SandBase AI,formula,,,,0.0006,0.0006,,async,POST /v1/run
+sandbase-ai/kokoro-tts/spanish,audio,SandBase AI,formula,,,,0.00172,0.00172,,async,POST /v1/run
 sandbase-ai/mmaudio-v2/text-to-audio,audio,SandBase AI,formula,,,,0.001,0.03,,async,POST /v1/run
-sandbase-ai/orpheus-tts,audio,sandbase-ai,formula,,,,0,0,,async,POST /v1/run
+sandbase-ai/orpheus-tts,audio,sandbase-ai,formula,,,,0.0034,0.0034,,async,POST /v1/run
 sandbase-ai/speech-to-text,audio,SandBase AI,formula,,,,0.048,0.048,,async,POST /v1/run
 sandbase-ai/speech-to-text/turbo,audio,SandBase AI,formula,,,,0.048,0.048,,async,POST /v1/run
 sandbase-ai/video-upscaler,video,SandBase AI,formula,,,,0.249,0.249,,async,POST /v1/run

@@ -120,7 +120,34 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/57247f07-9474-4e9f-82f9-70e88dcb64e7/input/03c81592-53f5-461f-899f-102651d7c235.png",
+        "prompt": "An energetic electronic dance track with soaring synth leads, punchy four-on-the-floor kick drums, and a catchy vocal hook singing 'Feel the rhythm, feel the night'. 128 BPM."
+      },
+      "output": [
+        {
+          "lyrics": "Caption: This is an energetic Progressive House track, a subgenre of EDM defined by its large-scale, melodic, and euphoric soundscapes tailored for big room festival environments. The entire piece is driven by a powerful four-on-the-floor rhythm section. The kick drum is a punchy, heavily compressed 909-style sample with a prominent transient and a deep low-end tail (peaking around 50-60Hz), providing a physical impact. This kick anchors the track's signature 'pumping' effect by aggressively side-chaining the other melodic elements. Layered on top, crisp electronic claps hit on beats 2 and 4, while shimmering 16th-note open hi-hats provide continuous high-frequency energy. The harmonic foundation consists of lush, wide synth pads playing bright, uplifting major chords. The main melodic focus is a massive, anthemic lead synth composed of multiple stacked and heavily detuned sawtooth waves, playing a soaring, memorable melody that defines the track's hook. Underpinning this is a driving bassline, either a powerful sawtooth or filtered square wave, playing a propulsive rhythm that locks in with the kick drum. The vocal hook is delivered by a powerful female singer with a clear, soaring tone, drenched in a generous amount of stereo delay and a massive hall reverb to give it an epic, ethereal quality that floats above the dense instrumental mix.\nMosic: 4.5\nBPM: 128.0",
+          "url": "https://static.sandbase.ai/examples/57247f07-9474-4e9f-82f9-70e88dcb64e7/output/8d7f7eeb-9bae-455e-a92b-456d3a54132f.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "prompt": "A tender acoustic ballad with fingerpicked guitar and a soft female voice singing about coming home for the holidays."
+      },
+      "output": [
+        {
+          "lyrics": "Caption: This is a tender Acoustic Folk Ballad designed to evoke a warm, nostalgic holiday feeling. The entire piece is built upon the foundation of a single acoustic guitar, specifically a warm, full-bodied Martin D-28, playing an intricate and consistent Travis picking fingerstyle pattern. This pattern provides both the gentle rhythmic pulse and the rich harmonic bed of major and suspended chords. Layered very subtly in the background is a delicate, sparse piano line played on a real upright piano with the soft pedal engaged, adding a soft, felted texture that outlines the main chords. As the section progresses, a lush string quartet (two violins, viola, cello) enters, playing long, sustained, sweeping notes (legato) with a slow attack. These strings should swell gently in volume, enveloping the acoustic instruments and creating a powerful wave of emotion without overpowering the intimacy. The central focus is a soft, breathy female vocal, recorded with a large-diaphragm condenser microphone placed close to capture intimate sonic details. Her delivery is heartfelt and emotionally resonant, floating gently over the instrumentation. The entire mix is washed in a generous amount of lush plate reverb, giving it a spacious, ethereal quality while ensuring the vocal remains clearly in the forefront.\nMosic: 4.5\nBPM: 90.0",
+          "url": "https://static.sandbase.ai/examples/70ac1b1e-1822-4f71-a738-20fbb0e9134a/output/6b26a440-7a3f-4e6a-9d7d-2aa8c079ddd5.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# Lyria 3 Clip Preview\n\nLyria 3 Clip is Google's music model for 30-second clips and loops, with vocals and lyrics. An optional image sets the mood.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, up to 5000 chars, required | — | Genre, mood, instruments, tempo, vocal style, and lyrics. Up to 5,000 characters. |\n| `image` | image file or URL | — | Optional image whose mood the music should match. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | MP3 file. |\n| `lyrics` | Lyrics and caption the model used, when available. |\n\n## Billing\n\n$0.04 per clip.\n\n| Request | Price |\n|---|---|\n| One clip | $0.04 |\n| 10 clips | $0.40 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name the genre, tempo, and instrumentation first, then the vocal style.\n- Mark lyric sections, e.g. `[Verse]`, `[Chorus]`.\n\n## Also on SandBase\n\nRelated: `google/lyria-3.5`, `google/lyria-3-pro-preview`, `google/lyria-2`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/google/lyria-3-clip-preview/cover-c7374744b813.webp",
   "page_url": "https://www.sandbase.ai/model/google/lyria-3-clip-preview",
   "published_at": "2026-03-30T21:47:35.284Z",
   "created_at": "2026-05-08T23:49:49.192Z"

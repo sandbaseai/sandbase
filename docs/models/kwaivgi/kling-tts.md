@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "kwaivgi/kling-tts", "text": "Hello world! Kling TTS is available on SandBase!"}'
+  -d '{"model": "kwaivgi/kling-tts", "text": "Introducing the all-new SmartBrew. Fresh coffee, ready the moment you wake up.", "voice_id": "genshin_vindi2", "voice_speed": 1.2}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('kwaivgi/kling-tts', {'text': 'Hello world! Kling TTS is available on SandBase!'})
+result = SandBase().run('kwaivgi/kling-tts', {'text': 'Introducing the all-new SmartBrew. Fresh coffee, ready the moment you wake up.', 'voice_id': 'genshin_vindi2', 'voice_speed': 1.2})
 print(result["outputs"])
 ```
 
@@ -37,7 +37,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("kwaivgi/kling-tts", {
-  "text": "Hello world! Kling TTS is available on SandBase!"
+  "text": "Introducing the all-new SmartBrew. Fresh coffee, ready the moment you wake up.",
+  "voice_id": "genshin_vindi2",
+  "voice_speed": 1.2
 });
 console.log(result.outputs);
 ```
@@ -47,7 +49,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "kwaivgi/kling-tts", sandbase.Params{
-	"text": "Hello world! Kling TTS is available on SandBase!",
+	"text": "Introducing the all-new SmartBrew. Fresh coffee, ready the moment you wake up.",
+	"voice_id": "genshin_vindi2",
+	"voice_speed": 1.2,
 })
 ```
 

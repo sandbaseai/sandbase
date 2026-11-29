@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "sandbase-ai/zonos-2", "reference_audio": "https://storage.googleapis.com/falserverless/model_tests/zonos/demo_voice_zonos.wav", "text": "SandBase is the fastest way to generate audio."}'
+  -d '{"model": "sandbase-ai/zonos-2", "clean_speaker_background": true, "language": "fr_fr", "reference_audio": "https://static.sandbase.ai/examples/8d42f524-895d-4bf1-828b-65dbe5e9cee9/input/1fece1c7-113c-4c57-a298-b44ae228507f.mp3", "text": "Bonjour à tous, merci de votre patience. La réunion va commencer dans un instant."}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('sandbase-ai/zonos-2', {'reference_audio': 'https://storage.googleapis.com/falserverless/model_tests/zonos/demo_voice_zonos.wav', 'text': 'SandBase is the fastest way to generate audio.'})
+result = SandBase().run('sandbase-ai/zonos-2', {'clean_speaker_background': True, 'language': 'fr_fr', 'reference_audio': 'https://static.sandbase.ai/examples/8d42f524-895d-4bf1-828b-65dbe5e9cee9/input/1fece1c7-113c-4c57-a298-b44ae228507f.mp3', 'text': 'Bonjour à tous, merci de votre patience. La réunion va commencer dans un instant.'})
 print(result["outputs"])
 ```
 
@@ -39,8 +39,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("sandbase-ai/zonos-2", {
-  "reference_audio": "https://storage.googleapis.com/falserverless/model_tests/zonos/demo_voice_zonos.wav",
-  "text": "SandBase is the fastest way to generate audio."
+  "clean_speaker_background": true,
+  "language": "fr_fr",
+  "reference_audio": "https://static.sandbase.ai/examples/8d42f524-895d-4bf1-828b-65dbe5e9cee9/input/1fece1c7-113c-4c57-a298-b44ae228507f.mp3",
+  "text": "Bonjour à tous, merci de votre patience. La réunion va commencer dans un instant."
 });
 console.log(result.outputs);
 ```
@@ -50,8 +52,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "sandbase-ai/zonos-2", sandbase.Params{
-	"reference_audio": "https://storage.googleapis.com/falserverless/model_tests/zonos/demo_voice_zonos.wav",
-	"text": "SandBase is the fastest way to generate audio.",
+	"clean_speaker_background": true,
+	"language": "fr_fr",
+	"reference_audio": "https://static.sandbase.ai/examples/8d42f524-895d-4bf1-828b-65dbe5e9cee9/input/1fece1c7-113c-4c57-a298-b44ae228507f.mp3",
+	"text": "Bonjour à tous, merci de votre patience. La réunion va commencer dans un instant.",
 })
 ```
 

@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "stability-ai/stable-audio/3/small/music/audio-to-audio", "prompt": "bossa nova bassline", "audio": "https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav"}'
+  -d '{"model": "stability-ai/stable-audio/3/small/music/audio-to-audio", "audio": "https://static.sandbase.ai/examples/357642b8-c701-4927-a96f-e558bb091ab5/input/5f093d66-d9eb-45c2-8e67-06d55828b03d.wav", "prompt": "bossa nova bassline"}'
 ```
 
 **Python** ([sdk/python](../../../../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('stability-ai/stable-audio/3/small/music/audio-to-audio', {'prompt': 'bossa nova bassline', 'audio': 'https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav'})
+result = SandBase().run('stability-ai/stable-audio/3/small/music/audio-to-audio', {'audio': 'https://static.sandbase.ai/examples/357642b8-c701-4927-a96f-e558bb091ab5/input/5f093d66-d9eb-45c2-8e67-06d55828b03d.wav', 'prompt': 'bossa nova bassline'})
 print(result["outputs"])
 ```
 
@@ -37,8 +37,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("stability-ai/stable-audio/3/small/music/audio-to-audio", {
-  "prompt": "bossa nova bassline",
-  "audio": "https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav"
+  "audio": "https://static.sandbase.ai/examples/357642b8-c701-4927-a96f-e558bb091ab5/input/5f093d66-d9eb-45c2-8e67-06d55828b03d.wav",
+  "prompt": "bossa nova bassline"
 });
 console.log(result.outputs);
 ```
@@ -48,8 +48,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "stability-ai/stable-audio/3/small/music/audio-to-audio", sandbase.Params{
+	"audio": "https://static.sandbase.ai/examples/357642b8-c701-4927-a96f-e558bb091ab5/input/5f093d66-d9eb-45c2-8e67-06d55828b03d.wav",
 	"prompt": "bossa nova bassline",
-	"audio": "https://storage.googleapis.com/falserverless/model_tests/diffrythm/rock_en.wav",
 })
 ```
 

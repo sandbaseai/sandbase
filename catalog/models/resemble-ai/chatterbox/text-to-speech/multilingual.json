@@ -182,11 +182,39 @@
     "price_examples": [
       {
         "params": {},
-        "usd": 0
+        "usd": 0.002125
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "language": "english",
+        "text": "Last month, we reached a new milestone with two billion views on our YouTube channel."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/f4cff6f8-dd2d-46f6-8f4f-01bacf17aa99/output/50ae196c-239c-441f-8d7f-62d7bd84ee01.wav"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "language": "french",
+        "reference_audio": "https://static.sandbase.ai/examples/e84ed6d9-fa8a-4b8f-bcd2-cba581df6ded/input/afbd9659-b150-4671-a90f-f4e2ee6d3ffd.mp3",
+        "reference_audio_language": "english",
+        "text": "Le mois dernier, nous avons atteint un nouveau jalon avec deux milliards de vues sur notre chaîne YouTube."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e84ed6d9-fa8a-4b8f-bcd2-cba581df6ded/output/4771512b-75d1-48b9-807c-d0dd0301434b.wav"
+        }
+      ]
+    }
+  ],
   "readme": "# Chatterbox Multilingual Text to Speech\n\nResemble AI Chatterbox Multilingual speaks up to 300 characters of text in 23 languages, with a default voice per language or a voice cloned from a reference clip.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `language` | string | `english` | Text language and default voice; ignored when `reference_audio` is set. See the schema for supported values. |\n| `reference_audio` | audio file or URL | — | Voice to clone; replaces the default language voice. |\n| `reference_audio_language` | string | — | Language to speak when `reference_audio` is set. See the schema for supported values. |\n| `exaggeration` | number 0.25–2 | 0.5 | 0.5 is neutral; higher is more expressive. |\n| `seed` | integer | — | Fix it to reproduce a result. |\n\n## Billing\n\n$0.025 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 100 characters | $0.0025 |\n| 300 characters | $0.0075 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write the text in the target language; the language setting does not translate.\n\n## Also on SandBase\n\nRelated: `resemble-ai/chatterbox/text-to-speech`, `resemble-ai/chatterbox-hd/text-to-speech`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/resemble-ai/chatterbox/text-to-speech/multilingual/cover-de3c6869c501.webp",
   "page_url": "https://www.sandbase.ai/model/resemble-ai/chatterbox/text-to-speech/multilingual",
   "published_at": "2025-09-04T18:18:45.389Z",
   "created_at": "2026-11-29T01:03:23.768Z"

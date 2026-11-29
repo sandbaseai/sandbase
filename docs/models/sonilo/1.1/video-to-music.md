@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "sonilo/1.1/video-to-music", "video": "<video>"}'
+  -d '{"model": "sonilo/1.1/video-to-music", "video": "https://static.sandbase.ai/examples/98bc2c06-2dae-4494-95b8-039246ea81d2/input/7d61af4d-6340-4659-b6da-2b28a1b4cc0b.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('sonilo/1.1/video-to-music', {'video': '<video>'})
+result = SandBase().run('sonilo/1.1/video-to-music', {'video': 'https://static.sandbase.ai/examples/98bc2c06-2dae-4494-95b8-039246ea81d2/input/7d61af4d-6340-4659-b6da-2b28a1b4cc0b.mp4'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("sonilo/1.1/video-to-music", {
-  "video": "<video>"
+  "video": "https://static.sandbase.ai/examples/98bc2c06-2dae-4494-95b8-039246ea81d2/input/7d61af4d-6340-4659-b6da-2b28a1b4cc0b.mp4"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "sonilo/1.1/video-to-music", sandbase.Params{
-	"video": "<video>",
+	"video": "https://static.sandbase.ai/examples/98bc2c06-2dae-4494-95b8-039246ea81d2/input/7d61af4d-6340-4659-b6da-2b28a1b4cc0b.mp4",
 })
 ```
 

@@ -2,7 +2,7 @@
 
 `sandbase-ai/kokoro-tts/spanish` · audio model · SandBase AI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0 per run, depending on parameters · **Modes:** async
+**Price:** from $0.00172 per run, depending on parameters · **Modes:** async
 
 Kokoro TTS Spanish is a lightweight, fast text-to-speech model that reads Spanish text with natural intonation using 3 preset voices and adjustable speed.
 
@@ -12,7 +12,7 @@ Kokoro TTS Spanish is a lightweight, fast text-to-speech model that reads Spanis
 
 | parameters | USD |
 |---|---|
-| defaults | 0 |
+| defaults | 0.00172 |
 
 Formula: `len(params.text ?? "") / 1000 * 0.02`
 
@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "sandbase-ai/kokoro-tts/spanish", "text": "La vida es un viaje, no un destino. Disfruta cada momento y sigue adelante con pasión."}'
+  -d '{"model": "sandbase-ai/kokoro-tts/spanish", "text": "La vida es un viaje, no un destino. Disfruta cada momento y sigue adelante con pasión.", "voice": "ef_dora"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('sandbase-ai/kokoro-tts/spanish', {'text': 'La vida es un viaje, no un destino. Disfruta cada momento y sigue adelante con pasión.'})
+result = SandBase().run('sandbase-ai/kokoro-tts/spanish', {'text': 'La vida es un viaje, no un destino. Disfruta cada momento y sigue adelante con pasión.', 'voice': 'ef_dora'})
 print(result["outputs"])
 ```
 
@@ -43,7 +43,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("sandbase-ai/kokoro-tts/spanish", {
-  "text": "La vida es un viaje, no un destino. Disfruta cada momento y sigue adelante con pasión."
+  "text": "La vida es un viaje, no un destino. Disfruta cada momento y sigue adelante con pasión.",
+  "voice": "ef_dora"
 });
 console.log(result.outputs);
 ```
@@ -54,6 +55,7 @@ console.log(result.outputs);
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "sandbase-ai/kokoro-tts/spanish", sandbase.Params{
 	"text": "La vida es un viaje, no un destino. Disfruta cada momento y sigue adelante con pasión.",
+	"voice": "ef_dora",
 })
 ```
 

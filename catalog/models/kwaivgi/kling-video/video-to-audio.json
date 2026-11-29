@@ -130,7 +130,37 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "background_music_prompt": "intense car race",
+        "sound_effect_prompt": "Car tires screech as they accelerate in a drag race",
+        "video": "https://static.sandbase.ai/examples/3b3a73f6-f24f-4b0e-ba17-e9b4f96bedf7/input/94835b30-bac0-4910-b049-3063a454780f.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/3b3a73f6-f24f-4b0e-ba17-e9b4f96bedf7/output/ad1c6527-de4b-403a-b10f-be35f555001a.mp3",
+          "video_url": "https://static.sandbase.ai/examples/3b3a73f6-f24f-4b0e-ba17-e9b4f96bedf7/output/60cb1e0c-d55e-4c7b-b577-db74acd70a35.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "background_music_prompt": "Tense, pulsing electronic chase score",
+        "sound_effect_prompt": "Police sirens wailing and engines roaring through city streets",
+        "video": "https://static.sandbase.ai/examples/8f64c7b4-d9dc-4d7e-b40f-9ea0a1f29062/input/670b2d14-9ce1-40b1-9566-89619d804ae8.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/8f64c7b4-d9dc-4d7e-b40f-9ea0a1f29062/output/654ae525-4bb0-4688-bebf-1b8bce22d79d.mp3",
+          "video_url": "https://static.sandbase.ai/examples/8f64c7b4-d9dc-4d7e-b40f-9ea0a1f29062/output/c0971a53-4d49-4ef8-b699-f59aa375b4df.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Kling Video to Audio\n\nKling Video to Audio adds sound effects and background music to a 3–20 second video.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video file or URL, required | — | .mp4 or .mov, up to 100 MB, 3–20 s. |\n| `sound_effect_prompt` | string, up to 200 chars | — | Optional, up to 200 characters. |\n| `background_music_prompt` | string, up to 200 chars | — | Optional, up to 200 characters. |\n| `asmr_mode` | boolean | false | Stronger detail for close-up sounds. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | MP3 soundtrack. |\n| `video_url` | The input video with the new audio. |\n\n## Billing\n\n$0.035 per video.\n\n| Request | Price |\n|---|---|\n| One video | $0.035 |\n| 10 videos | $0.35 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe sound effects and music separately; leave both empty to let Kling infer them from the video.\n\n## Also on SandBase\n\nRelated: `sonilo/1.1/video-to-sound-effects`, `sonilo/1.1/video-to-music`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-video/video-to-audio/cover-11efa57c0cf5.webp",
   "page_url": "https://www.sandbase.ai/model/kwaivgi/kling-video/video-to-audio",
   "published_at": "2025-10-09T17:25:52.059Z",
   "created_at": "2026-06-01T14:00:39.467Z"

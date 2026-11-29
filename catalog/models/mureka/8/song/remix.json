@@ -131,7 +131,358 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "lyrics": "[Verse]\nSunlight on the river, morning in my eyes\n[Chorus]\nSing along with me, under open skies\nSing along with me, we will learn to fly",
+        "prompt": "Turn it into an upbeat funk track with slap bass and brass",
+        "song_id": "174557994680323"
+      },
+      "output": [
+        {
+          "lyrics_sections": [
+            {
+              "end": 23440,
+              "lines": [
+                {
+                  "end": 23440,
+                  "start": 17400,
+                  "text": "Sunlight on the river, morning in my eyes",
+                  "words": [
+                    {
+                      "end": 17880,
+                      "start": 17400,
+                      "text": "Sunlight "
+                    },
+                    {
+                      "end": 18440,
+                      "start": 18400,
+                      "text": "on "
+                    },
+                    {
+                      "end": 18960,
+                      "start": 18920,
+                      "text": "the "
+                    },
+                    {
+                      "end": 21440,
+                      "start": 19160,
+                      "text": "river, "
+                    },
+                    {
+                      "end": 21600,
+                      "start": 21560,
+                      "text": "morning "
+                    },
+                    {
+                      "end": 22640,
+                      "start": 22600,
+                      "text": "in "
+                    },
+                    {
+                      "end": 23040,
+                      "start": 23000,
+                      "text": "my "
+                    },
+                    {
+                      "end": 23440,
+                      "start": 23400,
+                      "text": "eyes"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "verse",
+              "start": 17400
+            },
+            {
+              "end": 46680,
+              "lines": [
+                {
+                  "end": 37680,
+                  "start": 34880,
+                  "text": "Sing along with me, under open skies",
+                  "words": [
+                    {
+                      "end": 34960,
+                      "start": 34880,
+                      "text": "Sing "
+                    },
+                    {
+                      "end": 35200,
+                      "start": 35160,
+                      "text": "along "
+                    },
+                    {
+                      "end": 35600,
+                      "start": 35560,
+                      "text": "with "
+                    },
+                    {
+                      "end": 35920,
+                      "start": 35840,
+                      "text": "me, "
+                    },
+                    {
+                      "end": 36680,
+                      "start": 36640,
+                      "text": "under "
+                    },
+                    {
+                      "end": 36920,
+                      "start": 36880,
+                      "text": "open "
+                    },
+                    {
+                      "end": 37680,
+                      "start": 37320,
+                      "text": "skies"
+                    }
+                  ]
+                },
+                {
+                  "end": 46680,
+                  "start": 43240,
+                  "text": "Sing along with me, we will learn to fly",
+                  "words": [
+                    {
+                      "end": 43280,
+                      "start": 43240,
+                      "text": "Sing "
+                    },
+                    {
+                      "end": 43680,
+                      "start": 43640,
+                      "text": "along "
+                    },
+                    {
+                      "end": 44080,
+                      "start": 44040,
+                      "text": "with "
+                    },
+                    {
+                      "end": 44400,
+                      "start": 44320,
+                      "text": "me, "
+                    },
+                    {
+                      "end": 44840,
+                      "start": 44800,
+                      "text": "we "
+                    },
+                    {
+                      "end": 45400,
+                      "start": 45360,
+                      "text": "will "
+                    },
+                    {
+                      "end": 45920,
+                      "start": 45880,
+                      "text": "learn "
+                    },
+                    {
+                      "end": 46320,
+                      "start": 46280,
+                      "text": "to "
+                    },
+                    {
+                      "end": 46680,
+                      "start": 46640,
+                      "text": "fly"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 34880
+            }
+          ],
+          "song_id": "174588866658305",
+          "url": "https://static.sandbase.ai/examples/87026956-c15f-4578-b8d6-dc9e5c9953ad/output/0ae1600d-7be9-4da1-8d83-b3cc54fac09f.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "lyrics": "[Verse]\nSunlight on the river, morning in my eyes\n[Chorus]\nSing along with me, under open skies\nSing along with me, we will learn to fly",
+        "prompt": "Stripped-down acoustic version with fingerpicked guitar, soft piano and intimate vocals",
+        "upload_audio_id": "174588438839297"
+      },
+      "output": [
+        {
+          "lyrics_sections": [
+            {
+              "end": 34320,
+              "lines": [
+                {
+                  "end": 28080,
+                  "start": 25280,
+                  "text": "Sunlight on the river,",
+                  "words": [
+                    {
+                      "end": 26120,
+                      "start": 25280,
+                      "text": "Sunlight "
+                    },
+                    {
+                      "end": 26920,
+                      "start": 26880,
+                      "text": "on "
+                    },
+                    {
+                      "end": 27720,
+                      "start": 27680,
+                      "text": "the "
+                    },
+                    {
+                      "end": 28080,
+                      "start": 28040,
+                      "text": "river"
+                    }
+                  ]
+                },
+                {
+                  "end": 34320,
+                  "start": 31560,
+                  "text": "morning in my eyes",
+                  "words": [
+                    {
+                      "end": 31600,
+                      "start": 31560,
+                      "text": "morning "
+                    },
+                    {
+                      "end": 32960,
+                      "start": 32920,
+                      "text": "in "
+                    },
+                    {
+                      "end": 33720,
+                      "start": 33680,
+                      "text": "my "
+                    },
+                    {
+                      "end": 34320,
+                      "start": 34280,
+                      "text": "eyes"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "verse",
+              "start": 25280
+            },
+            {
+              "end": 68600,
+              "lines": [
+                {
+                  "end": 56160,
+                  "start": 51040,
+                  "text": "Sing along with me, under open skies",
+                  "words": [
+                    {
+                      "end": 51160,
+                      "start": 51040,
+                      "text": "Sing "
+                    },
+                    {
+                      "end": 51640,
+                      "start": 51600,
+                      "text": "along "
+                    },
+                    {
+                      "end": 52240,
+                      "start": 52200,
+                      "text": "with "
+                    },
+                    {
+                      "end": 53760,
+                      "start": 52600,
+                      "text": "me, "
+                    },
+                    {
+                      "end": 53800,
+                      "start": 53760,
+                      "text": "under "
+                    },
+                    {
+                      "end": 54800,
+                      "start": 54760,
+                      "text": "open "
+                    },
+                    {
+                      "end": 56160,
+                      "start": 55600,
+                      "text": "skies"
+                    }
+                  ]
+                },
+                {
+                  "end": 68600,
+                  "start": 63520,
+                  "text": "Sing along with me, we will learn to fly",
+                  "words": [
+                    {
+                      "end": 63560,
+                      "start": 63520,
+                      "text": "Sing "
+                    },
+                    {
+                      "end": 64120,
+                      "start": 64080,
+                      "text": "along "
+                    },
+                    {
+                      "end": 64680,
+                      "start": 64640,
+                      "text": "with "
+                    },
+                    {
+                      "end": 65160,
+                      "start": 65080,
+                      "text": "me, "
+                    },
+                    {
+                      "end": 65880,
+                      "start": 65840,
+                      "text": "we "
+                    },
+                    {
+                      "end": 66680,
+                      "start": 66640,
+                      "text": "will "
+                    },
+                    {
+                      "end": 67440,
+                      "start": 67400,
+                      "text": "learn "
+                    },
+                    {
+                      "end": 68040,
+                      "start": 68000,
+                      "text": "to "
+                    },
+                    {
+                      "end": 68600,
+                      "start": 68560,
+                      "text": "fly"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 51040
+            }
+          ],
+          "song_id": "174588912926723",
+          "url": "https://static.sandbase.ai/examples/a7dc87c4-af5e-47c5-8f2b-8d55879669b5/output/18540e60-71d7-491a-8e35-7df4e473e97a.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# Mureka 8 Song Remix\n\nMureka 8 Song Remix re-arranges a full song (10–350 seconds; vocal-only, accompaniment-only and instrumental tracks are not supported) into the style described in `prompt`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `song_id` | string | — | From `mureka/9.5/song`, `mureka/9/song` or `mureka/8/song`. One of `song_id` / `upload_audio_id`. |\n| `upload_audio_id` | string | — | From `mureka/files/upload` (purpose `remix`). One of `song_id` / `upload_audio_id`. |\n| `lyrics` | string, required, up to 5,000 chars | — | Complete lyrics for the remix. |\n| `prompt` | string, required, up to 1,024 chars | — | Target genre, mood and arrangement. |\n\n## Output\n\n- `url`: generated audio file.\n- `song_id`: reusable ID for other Mureka models that accept `song_id`.\n- `lyrics_sections`: timed lyric sections (times in milliseconds), when available.\n\n## Billing\n\n$0.2 per song. Each request returns one result.\n\n| Request | Price |\n|---|---|\n| One song | $0.20 |\n| 10 songs | $2.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Supply the full lyrics of the song, not only the changed part.\n\n## Also on SandBase\n\nRelated: `mureka/9.5/song/remix`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/mureka/8/song/remix/cover-340393ef927c.webp",
   "page_url": "https://www.sandbase.ai/model/mureka/8/song/remix",
   "published_at": "2026-10-30T21:15:13.002Z",
   "created_at": "2026-11-29T00:40:00.865Z"

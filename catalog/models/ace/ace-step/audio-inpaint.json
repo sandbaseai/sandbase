@@ -178,7 +178,44 @@
     ],
     "reference_price": 0.012
   },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/96ed8d27-2bd2-455a-bc8c-239fcfc18ee3/input/7dad0043-d985-43ff-8de0-b57594cc008c.wav",
+        "end_time": 30,
+        "start_time": 0,
+        "tags": "lofi, hiphop, drum and bass, trap, chill"
+      },
+      "output": [
+        {
+          "lyrics": "[inst]",
+          "seed": 617926948,
+          "tags": "lofi, hiphop, drum and bass, trap, chill",
+          "url": "https://static.sandbase.ai/examples/96ed8d27-2bd2-455a-bc8c-239fcfc18ee3/output/6e584f51-2d68-4f55-bcc0-5b0a60b940a2.wav"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/3e590639-5f97-4b99-bf78-f0b64e523805/input/7915806e-83f9-4e67-8eeb-a721ec7ee67a.mp3",
+        "end_time": 20,
+        "start_time": 10,
+        "tags": "jazz piano solo, brushed drums, upright bass",
+        "variance": 0.7
+      },
+      "output": [
+        {
+          "lyrics": "[inst]",
+          "seed": 1528835046,
+          "tags": "jazz piano solo, brushed drums, upright bass",
+          "url": "https://static.sandbase.ai/examples/3e590639-5f97-4b99-bf78-f0b64e523805/output/c390c644-92a9-4ad8-bfe3-2b36369c0aca.wav"
+        }
+      ]
+    }
+  ],
   "readme": "# ACE-Step Audio Inpaint\n\nACE-Step Audio Inpaint rewrites one time range of a song from tags and lyrics and keeps the rest.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Source song. |\n| `tags` | string, required | — | Style for the new region. |\n| `lyrics` | string | `\"\"` | Lyrics for the new region. |\n| `start_time` | number 0–240 | 0 | Region start in seconds. |\n| `end_time` | number 0–240 | 30 | Region end in seconds. |\n| `start_time_relative_to` | `start` / `end` | `start` | Count `start_time` from the start or the end. |\n| `end_time_relative_to` | `start` / `end` | `start` | Count `end_time` from the start or the end. |\n| `variance` | number 0–1 | 0.5 | Higher gives more change. |\n| `seed` | integer | random | Fix it to compare changes. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | WAV file. |\n| `tags` | Genre tags used. |\n| `lyrics` | Lyrics used. |\n| `seed` | Seed used; pass it back to reproduce. |\n\n## Billing\n\n$0.0002 per second of generated audio. The quote uses the source audio length; the final charge uses the output length.\n\n| Length | Price |\n|---|---|\n| 30 s | $0.006 |\n| 60 s | $0.012 |\n| 240 s | $0.048 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Keep the region short and the tags close to the source so the edges blend.\n\n## Also on SandBase\n\nRelated: `ace/ace-step`, `ace/ace-step/prompt-to-audio`, `ace/ace-step/audio-to-audio`, `ace/ace-step/audio-outpaint`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/ace/ace-step/audio-inpaint/cover-2456d453b2aa.webp",
   "page_url": "https://www.sandbase.ai/model/ace/ace-step/audio-inpaint",
   "published_at": "2025-05-11T17:55:55.827Z",
   "created_at": "2026-06-01T12:51:06.449Z"
