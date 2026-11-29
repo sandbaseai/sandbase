@@ -1,0 +1,162 @@
+{
+  "name": "mirelo/sfx2.0/text-to-audio",
+  "display_name": "Mirelo SFX 2.0 Text to Audio",
+  "type": "audio",
+  "vendor": "Mirelo",
+  "vendor_slug": "mirelo",
+  "description": "Mirelo SFX 2.0 generates sound effects and ambience from a text description, up to 600 seconds long. A negative prompt keeps unwanted sounds such as music or voices out of the result.",
+  "tags": [
+    "text-to-audio"
+  ],
+  "capabilities": [
+    "text-to-audio"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "seed": {
+        "type": "integer",
+        "title": "Seed",
+        "minimum": -1,
+        "description": "Seed for reproducible outputs. -1 or omitted is random."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "Heavy rain on a metal roof with distant thunder"
+        ],
+        "maxLength": 2000,
+        "minLength": 1,
+        "description": "What the sound effect should sound like (1–2,000 characters)."
+      },
+      "duration": {
+        "type": "number",
+        "title": "Duration",
+        "default": 30,
+        "maximum": 600,
+        "minimum": 0.1,
+        "description": "Seconds of sound to generate (0.1–600)."
+      },
+      "output_format": {
+        "enum": [
+          "wav",
+          "mp3",
+          "aac",
+          "flac"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "wav",
+        "description": "Audio format of the returned file."
+      },
+      "negative_prompt": {
+        "type": "string",
+        "title": "Negative Prompt",
+        "examples": [
+          "music, voices"
+        ],
+        "maxLength": 1000,
+        "description": "Sounds to keep out of the result (up to 1,000 characters)."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(params.duration ?? 30.0) * 0.02",
+    "formula_variables": [
+      "params.duration"
+    ],
+    "reference_price": 0.6,
+    "price_examples": [
+      {
+        "params": {
+          "duration": 0.1
+        },
+        "usd": 0.002
+      },
+      {
+        "params": {
+          "duration": 30
+        },
+        "usd": 0.6
+      },
+      {
+        "params": {
+          "duration": 600
+        },
+        "usd": 12
+      }
+    ]
+  },
+  "readme": "# Mirelo SFX 2.0 Text to Audio\n\nMirelo SFX 2.0 generates sound effects and ambience from text, from 0.1 to 600 seconds long.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Sound to generate, up to 2,000 characters. |\n| `duration` | number 0.1–600 | 30 | Length in seconds; sets the price. |\n| `negative_prompt` | string | — | Sounds to keep out. |\n| `output_format` | `wav` / `mp3` / `aac` / `flac` | `wav` | Output file format. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.02 per second of requested audio, one file per request.\n\n| Length | Price |\n|---|---|\n| 5 s | $0.10 |\n| 30 s (default) | $0.60 |\n| 120 s | $2.40 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name the sound source, material, space and how it changes over time.\n- Use `negative_prompt` to keep out music or voices.\n\n## Also on SandBase\n\nRelated: `mirelo/sfx2.0/video-to-audio`.\n",
+  "page_url": "https://www.sandbase.ai/model/mirelo/sfx2.0/text-to-audio",
+  "published_at": "2026-10-14T13:00:23.644Z",
+  "created_at": "2026-11-29T00:33:51.179Z"
+}

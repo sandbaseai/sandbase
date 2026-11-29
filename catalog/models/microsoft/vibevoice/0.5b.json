@@ -1,0 +1,128 @@
+{
+  "name": "microsoft/vibevoice/0.5b",
+  "display_name": "VibeVoice 0.5B",
+  "type": "audio",
+  "vendor": "Microsoft",
+  "vendor_slug": "microsoft",
+  "description": "VibeVoice 0.5B by Microsoft is a fast single-speaker text-to-speech model that reads long passages with one of six preset voices.",
+  "tags": [
+    "text-to-speech"
+  ],
+  "capabilities": [
+    "text-to-speech"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "text"
+    ],
+    "properties": {
+      "seed": {
+        "type": "integer",
+        "title": "Seed",
+        "description": "Random seed for reproducible results. Omit for a random seed."
+      },
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "examples": [
+          "VibeVoice is now available on SandBase!"
+        ],
+        "maxLength": 90000,
+        "description": "The text to speak."
+      },
+      "voice": {
+        "enum": [
+          "Frank",
+          "Wayne",
+          "Carter",
+          "Emma",
+          "Grace",
+          "Mike"
+        ],
+        "type": "string",
+        "title": "Voice",
+        "default": "Frank",
+        "description": "Preset voice."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://storage.googleapis.com/falserverless/example_outputs/vibevoice/0_5b.mp3"
+              ],
+              "description": "The URL where the generated audio can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.max(1.0, Math.round((usage.duration ?? 60.0) / 15.0)) * 0.005",
+    "formula_variables": [
+      "usage.duration"
+    ],
+    "reference_price": 0.02
+  },
+  "readme": "# VibeVoice 0.5B\n\nMicrosoft VibeVoice 0.5B reads up to 90,000 characters of text quickly with one of six preset voices.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | `Frank` / `Wayne` / `Carter` / `Emma` / `Grace` / `Mike` | `Frank` | Preset voice. |\n| `seed` | integer | — | Fix it to reproduce a result. |\n\n## Billing\n\n$0.02 per minute of generated speech, rounded to the nearest 15 seconds (minimum 15 seconds). The charge uses the measured output length; the estimate before the run assumes 1 minute.\n\n| Output length | Price |\n|---|---|\n| 30 s | $0.01 |\n| 1 min | $0.02 |\n| 5 min | $0.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Break long passages into paragraphs for natural pauses.\n\n## Also on SandBase\n\nRelated: `microsoft/vibevoice`, `microsoft/vibevoice/7b`.\n",
+  "page_url": "https://www.sandbase.ai/model/microsoft/vibevoice/0.5b",
+  "published_at": "2025-12-17T17:49:53.269Z",
+  "created_at": "2026-11-29T00:23:53.17Z"
+}

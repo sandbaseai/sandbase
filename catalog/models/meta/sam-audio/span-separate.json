@@ -1,0 +1,186 @@
+{
+  "name": "meta/sam-audio/span-separate",
+  "display_name": "SAM Audio Span Separate",
+  "type": "audio",
+  "vendor": "Meta",
+  "vendor_slug": "meta",
+  "description": "SAM Audio by Meta isolates a sound using time spans that mark where it occurs, optionally guided by a text description. It returns the isolated target and the residual audio, either full length or trimmed to the spans.",
+  "tags": [
+    "audio-to-audio"
+  ],
+  "capabilities": [
+    "audio-to-audio"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "audio",
+      "spans"
+    ],
+    "properties": {
+      "audio": {
+        "type": "string",
+        "title": "Audio",
+        "description": "Audio file or URL to process."
+      },
+      "spans": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "start",
+            "end"
+          ],
+          "properties": {
+            "end": {
+              "type": "number",
+              "minimum": 0,
+              "description": "End time of the span in seconds."
+            },
+            "start": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Start time of the span in seconds."
+            },
+            "include": {
+              "type": "boolean",
+              "default": true,
+              "description": "Whether to include (true) or exclude (false) sounds in this span."
+            }
+          }
+        },
+        "title": "Spans",
+        "examples": [
+          [
+            {
+              "end": 10,
+              "start": 6,
+              "include": true
+            }
+          ]
+        ],
+        "minItems": 1,
+        "description": "Time spans where the target sound occurs. Each item has `start` and `end` in seconds and `include` (true to isolate sounds in this span, false to exclude them)."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "man singing"
+        ],
+        "description": "Optional but recommended text describing the sound to isolate."
+      },
+      "trim_to_span": {
+        "type": "boolean",
+        "title": "Trim To Span",
+        "default": false,
+        "description": "Trim the output to the span time range. If false, returns the full audio length with the target isolated throughout."
+      },
+      "output_format": {
+        "enum": [
+          "wav",
+          "mp3"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "wav",
+        "description": "Output audio format."
+      },
+      "reranking_candidates": {
+        "type": "integer",
+        "title": "Reranking Candidates",
+        "default": 1,
+        "maximum": 7,
+        "minimum": 1,
+        "description": "Number of candidates to generate and rank (1–7). Higher improves quality but adds $0.025 per 30 s per extra candidate."
+      },
+      "use_sound_activity_ranking": {
+        "type": "boolean",
+        "title": "Use Sound Activity Ranking",
+        "default": false,
+        "description": "Rank reranking candidates by how well their non-silent regions match the spans. Works without a prompt; requires `reranking_candidates` > 1."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "URL of the isolated target sound."
+            },
+            "duration": {
+              "type": "number",
+              "description": "Length of the output audio in seconds."
+            },
+            "residual_url": {
+              "type": "string",
+              "description": "URL of everything else in the audio."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.ceil((usage.duration ?? media_duration(params.audio) ?? 600.0) / 30.0) * (0.05 + 0.025 * ((params.reranking_candidates ?? 1) - 1))",
+    "formula_variables": [
+      "params.audio",
+      "params.reranking_candidates",
+      "usage.duration"
+    ],
+    "reference_price": 0.05
+  },
+  "readme": "# SAM Audio Span Separate\n\nSAM Audio isolates a sound from the time spans where it occurs, with an optional text hint, and returns it with the residual track.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Recording to separate. |\n| `spans` | array of `{start, end, include}`, required | — | Time ranges in seconds; `include: false` marks ranges to exclude. |\n| `prompt` | string | — | Optional hint about the sound. |\n| `trim_to_span` | boolean | false | Return only the span range instead of the full length. |\n| `use_sound_activity_ranking` | boolean | false | Rank candidates by match to the spans; needs more than one candidate. |\n| `reranking_candidates` | integer 1–7 | 1 | Extra candidates improve quality; each adds $0.025 per 30 s. |\n| `output_format` | `wav` / `mp3` | `wav` | Output file format. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | Isolated target sound. |\n| `residual_url` | Everything else (the input minus the target). |\n| `duration` | Output length in seconds. |\n\n## Billing\n\n$0.05 per started 30 seconds of output audio (shorter with `trim_to_span`), plus $0.025 per 30 seconds for each extra reranking candidate. The final charge uses the measured output length; the quote uses the input length (10 minutes if it cannot be read).\n\n| Audio | Price |\n|---|---|\n| 30 s, 1 candidate | $0.05 |\n| 2 min, 1 candidate | $0.20 |\n| 2 min, 3 candidates | $0.40 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Mark a span where the target is clearly audible; add a short prompt such as `dog barking` for better results.\n\n## Also on SandBase\n\nRelated: `meta/sam-audio/separate`, `meta/sam-audio/visual-separate`.\n",
+  "page_url": "https://www.sandbase.ai/model/meta/sam-audio/span-separate",
+  "published_at": "2025-12-30T16:24:56.311Z",
+  "created_at": "2026-11-29T00:21:52.038Z"
+}

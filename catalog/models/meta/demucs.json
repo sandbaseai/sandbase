@@ -1,0 +1,148 @@
+{
+  "name": "meta/demucs",
+  "display_name": "Demucs",
+  "type": "audio",
+  "vendor": "Meta",
+  "vendor_slug": "meta",
+  "description": "Demucs by Meta separates a song into vocals, drums, bass, and other stems, plus guitar and piano with the 6-stem htdemucs_6s model, and returns each stem as its own audio file.",
+  "tags": [
+    "audio-to-audio"
+  ],
+  "capabilities": [
+    "audio-to-audio"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "audio"
+    ],
+    "properties": {
+      "audio": {
+        "type": "string",
+        "title": "Audio",
+        "examples": [
+          "https://static.sandbase.ai/examples/meta/demucs/input_audio_0.mp3"
+        ],
+        "description": "Song file or URL to separate into stems."
+      },
+      "output_format": {
+        "enum": [
+          "wav",
+          "mp3"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "mp3",
+        "description": "Audio format of the separated stems."
+      },
+      "separation_model": {
+        "enum": [
+          "htdemucs",
+          "htdemucs_ft",
+          "htdemucs_6s",
+          "hdemucs_mmi",
+          "mdx",
+          "mdx_extra",
+          "mdx_q",
+          "mdx_extra_q"
+        ],
+        "type": "string",
+        "title": "Separation Model",
+        "default": "htdemucs_6s",
+        "description": "Demucs model used for separation. Only htdemucs_6s returns guitar and piano stems."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "URL of the separated vocals stem."
+            },
+            "bass_url": {
+              "type": "string",
+              "description": "URL of the separated bass stem."
+            },
+            "drums_url": {
+              "type": "string",
+              "description": "URL of the separated drums stem."
+            },
+            "other_url": {
+              "type": "string",
+              "description": "URL of the separated other-instruments stem."
+            },
+            "piano_url": {
+              "type": "string",
+              "description": "URL of the separated piano stem (htdemucs_6s only)."
+            },
+            "guitar_url": {
+              "type": "string",
+              "description": "URL of the separated guitar stem (htdemucs_6s only)."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.ceil(usage.duration ?? media_duration(params.audio) ?? 600.0) * 0.0007",
+    "formula_variables": [
+      "params.audio",
+      "usage.duration"
+    ],
+    "reference_price": 0.042
+  },
+  "readme": "# Demucs\n\nDemucs by Meta splits a song into separate stems: vocals, drums, bass, and other, plus guitar and piano with `htdemucs_6s`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Song to separate. |\n| `separation_model` | `htdemucs` / `htdemucs_ft` / `htdemucs_6s` / `hdemucs_mmi` / `mdx` / `mdx_extra` / `mdx_q` / `mdx_extra_q` | `htdemucs_6s` | Demucs variant; `htdemucs_6s` adds guitar and piano. |\n| `output_format` | `wav` / `mp3` | `mp3` | Format of each stem. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | Vocals stem. |\n| `drums_url` | Drums stem. |\n| `bass_url` | Bass stem. |\n| `other_url` | Everything else. |\n| `guitar_url` | Guitar stem (`htdemucs_6s` only). |\n| `piano_url` | Piano stem (`htdemucs_6s` only). |\n\n## Billing\n\n$0.0007 per started second of input audio. The quote uses the measured audio length.\n\n| Audio | Price |\n|---|---|\n| 1 min | $0.042 |\n| 3 min | $0.126 |\n| 10 min | $0.42 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `meta/sam-audio/separate`.\n",
+  "page_url": "https://www.sandbase.ai/model/meta/demucs",
+  "published_at": "2025-10-27T21:40:53.677Z",
+  "created_at": "2026-05-15T23:13:08.344Z"
+}

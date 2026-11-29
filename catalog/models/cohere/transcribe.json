@@ -1,0 +1,129 @@
+{
+  "name": "cohere/transcribe",
+  "display_name": "Cohere Transcribe",
+  "type": "audio",
+  "vendor": "Cohere",
+  "vendor_slug": "cohere",
+  "description": "Cohere Transcribe converts recorded speech in 14 languages into accurate text with optional punctuation and capitalization. It is built for search, analytics and automation over business audio such as calls and meetings.",
+  "tags": [
+    "speech-to-text"
+  ],
+  "capabilities": [
+    "speech-to-text"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "audio"
+    ],
+    "properties": {
+      "audio": {
+        "type": "string",
+        "title": "Audio",
+        "examples": [
+          "https://static.sandbase.ai/examples/elevenlabs/scribe-v2/input_audio_0.mp3"
+        ],
+        "description": "Audio file or URL to transcribe. Supported formats: mp3, mp4, mpeg, mpga, m4a, wav, webm, ogg, flac."
+      },
+      "language": {
+        "enum": [
+          "en",
+          "fr",
+          "de",
+          "it",
+          "es",
+          "pt",
+          "el",
+          "nl",
+          "pl",
+          "zh",
+          "ja",
+          "ko",
+          "vi",
+          "ar"
+        ],
+        "type": "string",
+        "title": "Language",
+        "default": "en",
+        "description": "Language of the audio (ISO 639-1 code)."
+      },
+      "punctuation": {
+        "type": "boolean",
+        "title": "Punctuation",
+        "default": true,
+        "description": "Whether to include punctuation and capitalization in the output."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "Transcribed text of the audio."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.ceil(media_duration(params.audio) ?? 600.0) * 0.25 / 3600.0",
+    "formula_variables": [
+      "params.audio"
+    ],
+    "reference_price": 0.004167
+  },
+  "readme": "# Cohere Transcribe\n\nCohere Transcribe turns recorded speech in 14 languages into clean text, ready for search, analytics and automation.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Recording to transcribe (mp3, mp4, m4a, wav, webm, ogg, flac). |\n| `language` | string | `en` | Spoken language of the recording. |\n| `punctuation` | boolean | true | Add punctuation and capitalization. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `text` | Full transcript. |\n\n## Billing\n\n$0.25 per hour of input audio ($0.004167 per minute), billed per started second of the measured audio length. If the length cannot be read, the quote assumes 10 minutes.\n\n| Audio | Price |\n|---|---|\n| 1 min | $0.004167 |\n| 10 min | $0.041667 |\n| 60 min | $0.25 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `openai/wizper`, `elevenlabs/scribe-v2`.\n",
+  "page_url": "https://www.sandbase.ai/model/cohere/transcribe",
+  "published_at": "2026-04-22T17:31:46.632Z",
+  "created_at": "2026-11-29T00:09:52.395Z"
+}

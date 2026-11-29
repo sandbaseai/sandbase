@@ -1,6 +1,6 @@
-# Microsoft models API: 8 endpoints with pricing and code examples
+# Microsoft models API: 11 endpoints with pricing and code examples
 
-Call 8 Microsoft models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 11 Microsoft models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -12,6 +12,9 @@ Call 8 Microsoft models through SandBase with one API key: no separate account, 
 | [`microsoft/mai-image-2.7/edit`](../models/microsoft/mai-image-2.7/edit.md) | MAI Image 2.7 Edit by Microsoft edits images from a text instruction, combining up to five reference images. | from $0.07 per run, depending on parameters |
 | [`microsoft/moge-2`](../models/microsoft/moge-2.md) | MoGe-2 by Microsoft estimates metric 3D geometry from a single image and returns a textured GLB mesh, a PLY point cloud, and depth, normal… | $0.05 per call |
 | [`microsoft/moge-3`](../models/microsoft/moge-3.md) | MoGe-3 by Microsoft estimates metric 3D geometry from a single image, refining depth with a sparse 3D refiner, and returns a textured GLB… | $0.075 per call |
+| [`microsoft/vibevoice`](../models/microsoft/vibevoice.md) | VibeVoice 1.5B by Microsoft generates long-form, expressive speech with up to four speakers in one conversation, using preset voices or… | about $0.04 per call |
+| [`microsoft/vibevoice/0.5b`](../models/microsoft/vibevoice/0.5b.md) | VibeVoice 0.5B by Microsoft is a fast single-speaker text-to-speech model that reads long passages with one of six preset voices. | about $0.02 per call |
+| [`microsoft/vibevoice/7b`](../models/microsoft/vibevoice/7b.md) | VibeVoice 7B by Microsoft generates long-form, expressive speech with up to four speakers in one conversation, using preset voices or… | about $0.04 per call |
 
 ## Quick start
 

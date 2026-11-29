@@ -1,0 +1,159 @@
+{
+  "name": "ace/ace-step/audio-outpaint",
+  "display_name": "ACE-Step Audio Outpaint",
+  "type": "audio",
+  "vendor": "ACE Studio",
+  "vendor_slug": "ace",
+  "description": "ACE-Step Audio Outpaint extends an existing song before its start, after its end, or both, generating up to 107 seconds on each side from genre tags and lyrics.",
+  "tags": [
+    "audio-to-audio"
+  ],
+  "capabilities": [
+    "audio-to-audio"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "audio",
+      "tags"
+    ],
+    "properties": {
+      "seed": {
+        "type": "integer",
+        "title": "Seed",
+        "description": "Random seed for reproducible results. Leave empty for a random seed."
+      },
+      "tags": {
+        "type": "string",
+        "title": "Tags",
+        "examples": [
+          "lofi, hiphop, drum and bass, trap, chill"
+        ],
+        "description": "Comma-separated genre and style tags that control the generated audio."
+      },
+      "audio": {
+        "type": "string",
+        "title": "Audio",
+        "examples": [
+          "https://storage.googleapis.com/falserverless/example_inputs/ace-step-audio-to-audio.wav"
+        ],
+        "description": "Source song file or URL to extend."
+      },
+      "lyrics": {
+        "type": "string",
+        "title": "Lyrics",
+        "default": "",
+        "description": "Lyrics to sing. Leave empty or use [inst] / [instrumental] for no vocals. Use structure tags such as [verse], [chorus], and [bridge]."
+      },
+      "extend_after_duration": {
+        "type": "number",
+        "title": "Extend After Duration",
+        "default": 30,
+        "maximum": 107,
+        "minimum": 0,
+        "description": "Seconds of new audio to add after the end (0–107)."
+      },
+      "extend_before_duration": {
+        "type": "number",
+        "title": "Extend Before Duration",
+        "default": 0,
+        "maximum": 107,
+        "minimum": 0,
+        "description": "Seconds of new audio to add before the start (0–107)."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://storage.googleapis.com/falserverless/example_outputs/ace-step-text-to-audio.wav"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "seed": {
+              "type": "integer",
+              "description": "Seed used for the generation."
+            },
+            "tags": {
+              "type": "string",
+              "description": "Genre tags used for the generation."
+            },
+            "lyrics": {
+              "type": "string",
+              "description": "Lyrics used for the generation."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(usage.duration ?? ((media_duration(params.audio) ?? 240.0) + (params.extend_before_duration ?? 0.0) + (params.extend_after_duration ?? 30.0))) * 0.0002",
+    "formula_variables": [
+      "params.audio",
+      "params.extend_after_duration",
+      "params.extend_before_duration",
+      "usage.duration"
+    ],
+    "reference_price": 0.018
+  },
+  "readme": "# ACE-Step Audio Outpaint\n\nACE-Step Audio Outpaint adds new music before and/or after a song, up to 107 seconds on each side.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Source song. |\n| `tags` | string, required | — | Style for the new parts. |\n| `lyrics` | string | `\"\"` | Lyrics for the new parts. |\n| `extend_before_duration` | number 0–107 | 0 | Seconds to add at the start. |\n| `extend_after_duration` | number 0–107 | 30 | Seconds to add at the end. |\n| `seed` | integer | random | Fix it to compare changes. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | WAV file. |\n| `tags` | Genre tags used. |\n| `lyrics` | Lyrics used. |\n| `seed` | Seed used; pass it back to reproduce. |\n\n## Billing\n\n$0.0002 per second of generated audio. The quote assumes the output is the source plus the added seconds; the final charge uses the output length.\n\n| Source + added | Price |\n|---|---|\n| 60 s + 30 s | $0.018 |\n| 120 s + 60 s | $0.036 |\n| 30 s + 214 s | $0.0488 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use tags close to the source so the new parts match.\n\n## Also on SandBase\n\nRelated: `ace/ace-step`, `ace/ace-step/prompt-to-audio`, `ace/ace-step/audio-to-audio`, `ace/ace-step/audio-inpaint`.\n",
+  "page_url": "https://www.sandbase.ai/model/ace/ace-step/audio-outpaint",
+  "published_at": "2025-05-11T17:57:21.159Z",
+  "created_at": "2026-06-01T12:51:13.302Z"
+}

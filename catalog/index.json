@@ -1,14 +1,14 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-11-28T20:21:00Z",
+ "generated_at": "2026-11-29T00:44:11Z",
  "base_url": "https://api.sandbase.ai",
- "count": 2854,
+ "count": 2901,
  "counts_by_type": {
   "api": 2247,
   "image": 222,
   "video": 213,
   "llm": 133,
-  "audio": 37,
+  "audio": 84,
   "embedding": 2
  },
  "models": [
@@ -46806,6 +46806,103 @@
    "record": "catalog/models/zoopla/search-sold-house-prices.json"
   },
   {
+   "name": "ace/ace-step",
+   "display_name": "ACE-Step",
+   "type": "audio",
+   "vendor": "ACE Studio",
+   "description": "ACE-Step generates a complete song up to 4 minutes from genre tags and optional lyrics, with vocals or as an instrumental.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.001,
+    "usd_to": 0.048
+   },
+   "record": "catalog/models/ace/ace-step.json"
+  },
+  {
+   "name": "ace/ace-step/audio-inpaint",
+   "display_name": "ACE-Step Audio Inpaint",
+   "type": "audio",
+   "vendor": "ACE Studio",
+   "description": "ACE-Step Audio Inpaint regenerates a chosen time range inside an existing song from genre tags and lyrics, keeping the surrounding audio as context.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.012
+   },
+   "record": "catalog/models/ace/ace-step/audio-inpaint.json"
+  },
+  {
+   "name": "ace/ace-step/audio-outpaint",
+   "display_name": "ACE-Step Audio Outpaint",
+   "type": "audio",
+   "vendor": "ACE Studio",
+   "description": "ACE-Step Audio Outpaint extends an existing song before its start, after its end, or both, generating up to 107 seconds on each side from genre tags and lyrics.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.018
+   },
+   "record": "catalog/models/ace/ace-step/audio-outpaint.json"
+  },
+  {
+   "name": "ace/ace-step/audio-to-audio",
+   "display_name": "ACE-Step Audio to Audio",
+   "type": "audio",
+   "vendor": "ACE Studio",
+   "description": "ACE-Step Audio to Audio remixes an existing song with new genre tags, or rewrites only its lyrics while keeping the music, guided by the original tags and lyrics.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.012
+   },
+   "record": "catalog/models/ace/ace-step/audio-to-audio.json"
+  },
+  {
+   "name": "ace/ace-step/prompt-to-audio",
+   "display_name": "ACE-Step Prompt to Audio",
+   "type": "audio",
+   "vendor": "ACE Studio",
+   "description": "ACE-Step Prompt to Audio turns a plain-language music brief into a complete song up to 4 minutes, writing the genre tags and lyrics for you, or an instrumental track.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.001,
+    "usd_to": 0.048
+   },
+   "record": "catalog/models/ace/ace-step/prompt-to-audio.json"
+  },
+  {
    "name": "alibaba/qwen-3-tts/0.6b",
    "display_name": "Qwen 3 TTS - Text to Speech [0.6B]",
    "type": "audio",
@@ -46846,6 +46943,124 @@
    "record": "catalog/models/alibaba/qwen-3-tts/1.7b.json"
   },
   {
+   "name": "alibaba/qwen-3-tts/clone-voice/0.6b",
+   "display_name": "Qwen 3 TTS - Clone Voice [0.6B]",
+   "type": "audio",
+   "vendor": "Alibaba",
+   "description": "Qwen 3 TTS - Clone Voice [0.6B] builds a reusable speaker embedding (safetensors file) from up to 5 minutes of reference speech. Pass the returned file URL as speaker_voice_embedding_file_url in alibaba/qwen-3-tts/0.6b to speak new text in the cloned voice.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.0007
+   },
+   "record": "catalog/models/alibaba/qwen-3-tts/clone-voice/0.6b.json"
+  },
+  {
+   "name": "alibaba/qwen-3-tts/clone-voice/1.7b",
+   "display_name": "Qwen 3 TTS - Clone Voice [1.7B]",
+   "type": "audio",
+   "vendor": "Alibaba",
+   "description": "Qwen 3 TTS - Clone Voice [1.7B] builds a reusable speaker embedding (safetensors file) from up to 5 minutes of reference speech. Pass the returned file URL as speaker_voice_embedding_file_url in alibaba/qwen-3-tts/1.7b to speak new text in the cloned voice.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.0008
+   },
+   "record": "catalog/models/alibaba/qwen-3-tts/clone-voice/1.7b.json"
+  },
+  {
+   "name": "alibaba/qwen-3-tts/voice-design/1.7b",
+   "display_name": "Qwen 3 TTS - Voice Design [1.7B]",
+   "type": "audio",
+   "vendor": "Alibaba",
+   "description": "Qwen 3 TTS Voice Design [1.7B] creates a new voice from a natural-language description and speaks your text with it, in 10 languages including English, Chinese, Japanese, and Korean.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "record": "catalog/models/alibaba/qwen-3-tts/voice-design/1.7b.json"
+  },
+  {
+   "name": "alibaba/qwen-audio-3-tts",
+   "display_name": "Qwen Audio 3.0 TTS Flash",
+   "type": "audio",
+   "vendor": "Alibaba",
+   "description": "Qwen Audio 3.0 TTS Flash by Alibaba converts text into natural speech in 10 languages with 45 preset voices. It is tuned for fast generation with explicit language control.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "record": "catalog/models/alibaba/qwen-audio-3-tts.json"
+  },
+  {
+   "name": "async/tts-pro/1.0",
+   "display_name": "Async TTS Pro 1.0",
+   "type": "audio",
+   "vendor": "Async",
+   "description": "Async TTS Pro 1.0 generates professional voiceovers from text with 100 preset voices and text-based control over pauses, emphasis, and timing in six languages.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "record": "catalog/models/async/tts-pro/1.0.json"
+  },
+  {
+   "name": "bytedance/seed-audio/1.0",
+   "display_name": "Seed Audio 1.0",
+   "type": "audio",
+   "vendor": "Bytedance",
+   "description": "Seed Audio 1.0 by ByteDance generates natural speech and audio from text, guided by a preset or cloned voice, up to three reference audio clips, or a reference image. Speed, pitch, volume, and output format are adjustable.",
+   "tags": [
+    "text-to-speech",
+    "text-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.1875
+   },
+   "record": "catalog/models/bytedance/seed-audio/1.0.json"
+  },
+  {
    "name": "bytedance/seed-speech/tts/2.0",
    "display_name": "Bytedance Seed Speech Text to Speech",
    "type": "audio",
@@ -46864,6 +47079,84 @@
     "usd_to": 0.06
    },
    "record": "catalog/models/bytedance/seed-speech/tts/2.0.json"
+  },
+  {
+   "name": "bytedance/seed-tts/3.0",
+   "display_name": "Seed TTS 3.0",
+   "type": "audio",
+   "vendor": "Bytedance",
+   "description": "Seed TTS 3.0 by ByteDance turns text into natural multilingual speech with 500+ preset voices, Chinese dialect accents, and a free-text instruction that steers tone and emotion. Speed, pitch, and volume are adjustable.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "record": "catalog/models/bytedance/seed-tts/3.0.json"
+  },
+  {
+   "name": "cassetteai/music-generator",
+   "display_name": "CassetteAI Music Generator",
+   "type": "audio",
+   "vendor": "CassetteAI",
+   "description": "CassetteAI Music Generator creates instrumental music from a text prompt as 44.1 kHz stereo audio, from 10 seconds to 3 minutes long. A 30-second sample is ready in about 2 seconds.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.003333,
+    "usd_to": 0.06
+   },
+   "record": "catalog/models/cassetteai/music-generator.json"
+  },
+  {
+   "name": "cassetteai/sound-effects-generator",
+   "display_name": "CassetteAI Sound Effects Generator",
+   "type": "audio",
+   "vendor": "CassetteAI",
+   "description": "CassetteAI Sound Effects Generator creates realistic sound effects from a text prompt, up to 30 seconds long, in about a second.",
+   "tags": [
+    "text-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cassetteai/sound-effects-generator.json"
+  },
+  {
+   "name": "cohere/transcribe",
+   "display_name": "Cohere Transcribe",
+   "type": "audio",
+   "vendor": "Cohere",
+   "description": "Cohere Transcribe converts recorded speech in 14 languages into accurate text with optional punctuation and capitalization. It is built for search, analytics and automation over business audio such as calls and meetings.",
+   "tags": [
+    "speech-to-text"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.004167
+   },
+   "record": "catalog/models/cohere/transcribe.json"
   },
   {
    "name": "elevenlabs/audio-isolation",
@@ -47239,6 +47532,94 @@
    "record": "catalog/models/google/gemini-3.8-flash-tts.json"
   },
   {
+   "name": "google/gemini-tts",
+   "display_name": "Gemini 2.5 TTS",
+   "type": "audio",
+   "vendor": "Google",
+   "description": "Gemini 2.5 TTS by Google turns text into expressive speech with 30 voices, single- or multi-speaker dialogue, and natural-language style control in 80+ languages, using the Flash or Pro TTS model.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.01,
+    "usd_to": 0.01
+   },
+   "record": "catalog/models/google/gemini-tts.json"
+  },
+  {
+   "name": "google/lyria-2",
+   "display_name": "Lyria 2",
+   "type": "audio",
+   "vendor": "Google",
+   "description": "Lyria 2 is Google's text-to-music model that generates a 30-second instrumental track as 48 kHz WAV audio from a description of genre, mood, instruments, and tempo.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.1,
+    "usd_to": 0.1
+   },
+   "record": "catalog/models/google/lyria-2.json"
+  },
+  {
+   "name": "google/lyria-3-clip-preview",
+   "display_name": "Lyria 3 Clip Preview",
+   "type": "audio",
+   "vendor": "Google",
+   "description": "Lyria 3 Clip is Google's music generation model for 30-second clips, loops, and previews, including vocals and lyrics. It generates 48 kHz stereo MP3 audio from a text prompt, optionally guided by an image.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 0,
+     "output": 0
+    },
+    "usd_from": 0.04,
+    "usd_to": 0.04
+   },
+   "record": "catalog/models/google/lyria-3-clip-preview.json"
+  },
+  {
+   "name": "google/lyria-3-pro-preview",
+   "display_name": "Lyria 3 Pro Preview",
+   "type": "audio",
+   "vendor": "Google",
+   "description": "Lyria 3 Pro is Google's music generation model for full-length songs up to about three minutes, with verses, choruses, bridges, vocals, and timed lyrics. It generates 48 kHz stereo MP3 audio from a text prompt, optionally guided by an image.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 0,
+     "output": 0
+    },
+    "usd_from": 0.08,
+    "usd_to": 0.08
+   },
+   "record": "catalog/models/google/lyria-3-pro-preview.json"
+  },
+  {
    "name": "google/lyria-3.5",
    "display_name": "Lyria 3.5",
    "type": "audio",
@@ -47303,6 +47684,316 @@
    "record": "catalog/models/heygen/heygen-voice/turbo.json"
   },
   {
+   "name": "heygen/voice",
+   "display_name": "HeyGen Voice",
+   "type": "audio",
+   "vendor": "HeyGen",
+   "description": "HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice clone from a reference recording.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "record": "catalog/models/heygen/voice.json"
+  },
+  {
+   "name": "heygen/voice/turbo",
+   "display_name": "HeyGen Voice Turbo",
+   "type": "audio",
+   "vendor": "HeyGen",
+   "description": "HeyGen Voice Turbo turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice clone from a reference recording. Turbo is the faster, lower-cost tier.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "record": "catalog/models/heygen/voice/turbo.json"
+  },
+  {
+   "name": "inworld/tts-1.5-max",
+   "display_name": "Inworld TTS 1.5 Max",
+   "type": "audio",
+   "vendor": "Inworld",
+   "description": "Inworld TTS 1.5 Max converts text into natural, expressive speech with 113 preset voices across 15 languages, including English, Chinese, Japanese, Korean, and major European languages.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "record": "catalog/models/inworld/tts-1.5-max.json"
+  },
+  {
+   "name": "kotoba/stt/1.0",
+   "display_name": "Kotoba STT 1.0",
+   "type": "audio",
+   "vendor": "Kotoba Technologies",
+   "description": "Kotoba STT 1.0 transcribes short recordings of up to 2 minutes, tuned for Japanese and other East Asian languages. It can return word timestamps, speaker labels, katakana names and preferred spellings for custom keywords.",
+   "tags": [
+    "speech-to-text"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.004167
+   },
+   "record": "catalog/models/kotoba/stt/1.0.json"
+  },
+  {
+   "name": "kwaivgi/kling-tts",
+   "display_name": "Kling TTS",
+   "type": "audio",
+   "vendor": "KwaiVGI",
+   "description": "Kling TTS by Kuaishou converts up to 500 characters of text into speech with 46 preset Chinese and English voices and adjustable speaking speed; the same voice IDs are used by Kling lip-sync.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.007
+   },
+   "record": "catalog/models/kwaivgi/kling-tts.json"
+  },
+  {
+   "name": "kwaivgi/kling-video/create-voice",
+   "display_name": "Kling Create Voice",
+   "type": "audio",
+   "vendor": "KwaiVGI",
+   "description": "Kling Create Voice turns a 5-30 second voice sample into a reusable custom voice ID. Pass the returned voice_id in voice_ids of kwaivgi/kling-video/v2.6/pro/image-to-video to make generated characters speak in that voice.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.035
+   },
+   "record": "catalog/models/kwaivgi/kling-video/create-voice.json"
+  },
+  {
+   "name": "kwaivgi/kling-video/video-to-audio",
+   "display_name": "Kling Video to Audio",
+   "type": "audio",
+   "vendor": "KwaiVGI",
+   "description": "Kling Video to Audio generates sound effects and background music for a 3–20 second video and returns both the MP3 soundtrack and the video with the new audio.",
+   "tags": [
+    "video-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.035,
+    "usd_to": 0.035
+   },
+   "record": "catalog/models/kwaivgi/kling-video/video-to-audio.json"
+  },
+  {
+   "name": "meta/demucs",
+   "display_name": "Demucs",
+   "type": "audio",
+   "vendor": "Meta",
+   "description": "Demucs by Meta separates a song into vocals, drums, bass, and other stems, plus guitar and piano with the 6-stem htdemucs_6s model, and returns each stem as its own audio file.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.042
+   },
+   "record": "catalog/models/meta/demucs.json"
+  },
+  {
+   "name": "meta/sam-audio/separate",
+   "display_name": "SAM Audio Separate",
+   "type": "audio",
+   "vendor": "Meta",
+   "description": "SAM Audio by Meta isolates any sound in a recording from a text description, such as a voice, an instrument or a dog barking. It returns the isolated target and the residual audio as separate files.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.05
+   },
+   "record": "catalog/models/meta/sam-audio/separate.json"
+  },
+  {
+   "name": "meta/sam-audio/span-separate",
+   "display_name": "SAM Audio Span Separate",
+   "type": "audio",
+   "vendor": "Meta",
+   "description": "SAM Audio by Meta isolates a sound using time spans that mark where it occurs, optionally guided by a text description. It returns the isolated target and the residual audio, either full length or trimmed to the spans.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.05
+   },
+   "record": "catalog/models/meta/sam-audio/span-separate.json"
+  },
+  {
+   "name": "meta/sam-audio/visual-separate",
+   "display_name": "SAM Audio Visual Separate",
+   "type": "audio",
+   "vendor": "Meta",
+   "description": "SAM Audio by Meta isolates the sound of an object or person in a video, guided by an optional mask video and text description. It returns the isolated target and the residual audio as separate files.",
+   "tags": [
+    "video-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.05
+   },
+   "record": "catalog/models/meta/sam-audio/visual-separate.json"
+  },
+  {
+   "name": "microsoft/vibevoice",
+   "display_name": "VibeVoice 1.5B",
+   "type": "audio",
+   "vendor": "Microsoft",
+   "description": "VibeVoice 1.5B by Microsoft generates long-form, expressive speech with up to four speakers in one conversation, using preset voices or voice samples. It suits podcasts and multi-character dialogue.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.04
+   },
+   "record": "catalog/models/microsoft/vibevoice.json"
+  },
+  {
+   "name": "microsoft/vibevoice/0.5b",
+   "display_name": "VibeVoice 0.5B",
+   "type": "audio",
+   "vendor": "Microsoft",
+   "description": "VibeVoice 0.5B by Microsoft is a fast single-speaker text-to-speech model that reads long passages with one of six preset voices.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.02
+   },
+   "record": "catalog/models/microsoft/vibevoice/0.5b.json"
+  },
+  {
+   "name": "microsoft/vibevoice/7b",
+   "display_name": "VibeVoice 7B",
+   "type": "audio",
+   "vendor": "Microsoft",
+   "description": "VibeVoice 7B by Microsoft generates long-form, expressive speech with up to four speakers in one conversation, using preset voices or voice samples. It suits podcasts and multi-character dialogue.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.04
+   },
+   "record": "catalog/models/microsoft/vibevoice/7b.json"
+  },
+  {
+   "name": "minimax/minimax-music",
+   "display_name": "MiniMax Music 01",
+   "type": "audio",
+   "vendor": "MiniMax",
+   "description": "MiniMax Music 01 generates a full song with vocals and accompaniment from your lyrics, following the style and voice of a reference song longer than 15 seconds.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.35,
+    "usd_to": 0.35
+   },
+   "record": "catalog/models/minimax/minimax-music.json"
+  },
+  {
+   "name": "minimax/music/2.5",
+   "display_name": "MiniMax Music 2.5",
+   "type": "audio",
+   "vendor": "MiniMax",
+   "description": "MiniMax Music 2.5 composes a full song with vocals and accompaniment from a style prompt and lyrics, or an instrumental track without lyrics.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.15,
+    "usd_to": 0.15
+   },
+   "record": "catalog/models/minimax/music/2.5.json"
+  },
+  {
    "name": "minimax/music/2.6",
    "display_name": "MiniMax Music 2.6",
    "type": "audio",
@@ -47341,6 +48032,126 @@
     "usd_to": 0.6
    },
    "record": "catalog/models/minimax/music/3.json"
+  },
+  {
+   "name": "minimax/music/v1.5",
+   "display_name": "MiniMax Music 1.5",
+   "type": "audio",
+   "vendor": "MiniMax",
+   "description": "MiniMax Music 1.5 composes a full song with vocals and accompaniment from a style prompt and structured lyrics, with selectable sample rate, bitrate, and file format.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.03,
+    "usd_to": 0.03
+   },
+   "record": "catalog/models/minimax/music/v1.5.json"
+  },
+  {
+   "name": "minimax/music/v2",
+   "display_name": "MiniMax Music 2.0",
+   "type": "audio",
+   "vendor": "MiniMax",
+   "description": "MiniMax Music 2.0 composes a full song with vocals and accompaniment from a style prompt and structured lyrics, with selectable sample rate, bitrate, and file format.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.03,
+    "usd_to": 0.03
+   },
+   "record": "catalog/models/minimax/music/v2.json"
+  },
+  {
+   "name": "minimax/preview/speech-2.5-hd",
+   "display_name": "MiniMax Speech 2.5 HD Preview",
+   "type": "audio",
+   "vendor": "MiniMax",
+   "description": "MiniMax Speech 2.5 HD Preview converts text into high-fidelity speech in 40 languages with system or cloned voices, emotion control, and pitch, speed, and volume adjustment.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.0026,
+    "usd_to": 0.0026
+   },
+   "record": "catalog/models/minimax/preview/speech-2.5-hd.json"
+  },
+  {
+   "name": "minimax/preview/speech-2.5-turbo",
+   "display_name": "MiniMax Speech 2.5 Turbo Preview",
+   "type": "audio",
+   "vendor": "MiniMax",
+   "description": "MiniMax Speech 2.5 Turbo Preview converts text into natural, low-latency speech in 40 languages with system or cloned voices, emotion control, and pitch, speed, and volume adjustment.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.00156,
+    "usd_to": 0.00156
+   },
+   "record": "catalog/models/minimax/preview/speech-2.5-turbo.json"
+  },
+  {
+   "name": "minimax/speech/02-hd",
+   "display_name": "MiniMax Speech 02 HD",
+   "type": "audio",
+   "vendor": "MiniMax",
+   "description": "MiniMax Speech 02 HD converts text into high-fidelity speech in 37 languages with system or cloned voices, emotion control, and pitch, speed, and volume adjustment.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.0026,
+    "usd_to": 0.0026
+   },
+   "record": "catalog/models/minimax/speech/02-hd.json"
+  },
+  {
+   "name": "minimax/speech/02-turbo",
+   "display_name": "MiniMax Speech 02 Turbo",
+   "type": "audio",
+   "vendor": "MiniMax",
+   "description": "MiniMax Speech 02 Turbo converts text into natural, low-latency speech in 37 languages with system or cloned voices, emotion control, and pitch, speed, and volume adjustment.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.00156,
+    "usd_to": 0.00156
+   },
+   "record": "catalog/models/minimax/speech/02-turbo.json"
   },
   {
    "name": "minimax/speech/2.6/hd",
@@ -47461,6 +48272,125 @@
     "usd_to": 3.03
    },
    "record": "catalog/models/minimax/voice-design.json"
+  },
+  {
+   "name": "mirelo/sfx2.0/text-to-audio",
+   "display_name": "Mirelo SFX 2.0 Text to Audio",
+   "type": "audio",
+   "vendor": "Mirelo",
+   "description": "Mirelo SFX 2.0 generates sound effects and ambience from a text description, up to 600 seconds long. A negative prompt keeps unwanted sounds such as music or voices out of the result.",
+   "tags": [
+    "text-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.002,
+    "usd_to": 12
+   },
+   "record": "catalog/models/mirelo/sfx2.0/text-to-audio.json"
+  },
+  {
+   "name": "mirelo/sfx2.0/video-to-audio",
+   "display_name": "Mirelo SFX 2.0 Video to Audio",
+   "type": "audio",
+   "vendor": "Mirelo",
+   "description": "Mirelo SFX 2.0 generates a soundtrack of synchronized sound effects for a video and returns it as an audio file. It can keep or remove the original speech, return the separated speech, and take a text prompt for off-screen sounds and ambience.",
+   "tags": [
+    "video-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.2
+   },
+   "record": "catalog/models/mirelo/sfx2.0/video-to-audio.json"
+  },
+  {
+   "name": "mureka/8/instrumental",
+   "display_name": "Mureka 8 Instrumental",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka 8 Instrumental generates instrumental music without vocals from a text description or from an uploaded instrumental reference.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.07,
+    "usd_to": 0.07
+   },
+   "record": "catalog/models/mureka/8/instrumental.json"
+  },
+  {
+   "name": "mureka/8/song",
+   "display_name": "Mureka 8 Song",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka 8 Song generates a complete song with vocals from your lyrics or from a text description, with genre, vocal gender, reference music, cloned voice and melody controls.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.3,
+    "usd_to": 0.3
+   },
+   "record": "catalog/models/mureka/8/song.json"
+  },
+  {
+   "name": "mureka/8/song/extend",
+   "display_name": "Mureka 8 Song Extend",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka 8 Song Extend lengthens a Mureka song or uploaded audio from a chosen timestamp with new lyrics, adding to the end or the beginning.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.15,
+    "usd_to": 0.15
+   },
+   "record": "catalog/models/mureka/8/song/extend.json"
+  },
+  {
+   "name": "mureka/8/song/remix",
+   "display_name": "Mureka 8 Song Remix",
+   "type": "audio",
+   "vendor": "Mureka",
+   "description": "Mureka 8 Song Remix re-arranges a Mureka song or uploaded full song into a new style using complete lyrics and a prompt for genre, mood, instrumentation and arrangement.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.2,
+    "usd_to": 0.2
+   },
+   "record": "catalog/models/mureka/8/song/remix.json"
   },
   {
    "name": "openai/wizper",

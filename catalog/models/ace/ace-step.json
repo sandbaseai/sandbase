@@ -1,0 +1,159 @@
+{
+  "name": "ace/ace-step",
+  "display_name": "ACE-Step",
+  "type": "audio",
+  "vendor": "ACE Studio",
+  "vendor_slug": "ace",
+  "description": "ACE-Step generates a complete song up to 4 minutes from genre tags and optional lyrics, with vocals or as an instrumental.",
+  "tags": [
+    "text-to-music"
+  ],
+  "capabilities": [
+    "text-to-music"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "tags"
+    ],
+    "properties": {
+      "seed": {
+        "type": "integer",
+        "title": "Seed",
+        "description": "Random seed for reproducible results. Leave empty for a random seed."
+      },
+      "tags": {
+        "type": "string",
+        "title": "Tags",
+        "examples": [
+          "lofi, hiphop, drum and bass, trap, chill"
+        ],
+        "description": "Comma-separated genre and style tags that control the generated audio."
+      },
+      "lyrics": {
+        "type": "string",
+        "title": "Lyrics",
+        "default": "",
+        "description": "Lyrics to sing. Leave empty or use [inst] / [instrumental] for no vocals. Use structure tags such as [verse], [chorus], and [bridge]."
+      },
+      "duration": {
+        "type": "number",
+        "title": "Duration",
+        "default": 60,
+        "maximum": 240,
+        "minimum": 5,
+        "description": "Length of the generated audio in seconds (5–240)."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://static.sandbase.ai/examples/ace/ace-step/output_url_0.wav"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "seed": {
+              "type": "integer",
+              "description": "Seed used for the generation."
+            },
+            "tags": {
+              "type": "string",
+              "description": "Genre tags used for the generation."
+            },
+            "lyrics": {
+              "type": "string",
+              "description": "Lyrics used for the generation."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(params.duration ?? 60.0) * 0.0002",
+    "formula_variables": [
+      "params.duration"
+    ],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {
+          "duration": 5
+        },
+        "usd": 0.001
+      },
+      {
+        "params": {
+          "duration": 60
+        },
+        "usd": 0.012
+      },
+      {
+        "params": {
+          "duration": 240
+        },
+        "usd": 0.048
+      }
+    ]
+  },
+  "readme": "# ACE-Step\n\nACE-Step writes a full song up to 4 minutes from genre tags and optional lyrics.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `tags` | string, required | — | Comma-separated genres, moods, instruments. |\n| `lyrics` | string | `\"\"` | Lyrics with `[verse]` / `[chorus]` tags; empty or `[inst]` for instrumental. |\n| `duration` | number 5–240 | 60 | Length in seconds. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | WAV file. |\n| `tags` | Genre tags used. |\n| `lyrics` | Lyrics used. |\n| `seed` | Seed used; pass it back to reproduce. |\n\n## Billing\n\n$0.0002 per second of generated audio.\n\n| Length | Price |\n|---|---|\n| 30 s | $0.006 |\n| 60 s | $0.012 |\n| 240 s | $0.048 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Keep tags short and comma-separated, e.g. `lofi, hiphop, chill`.\n\n## Also on SandBase\n\nRelated: `ace/ace-step/prompt-to-audio`, `ace/ace-step/audio-to-audio`, `ace/ace-step/audio-inpaint`, `ace/ace-step/audio-outpaint`.\n",
+  "page_url": "https://www.sandbase.ai/model/ace/ace-step",
+  "published_at": "2025-05-08T21:47:06.754Z",
+  "created_at": "2026-05-15T23:13:04.037Z"
+}

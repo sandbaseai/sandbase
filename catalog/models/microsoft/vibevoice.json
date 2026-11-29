@@ -1,0 +1,158 @@
+{
+  "name": "microsoft/vibevoice",
+  "display_name": "VibeVoice 1.5B",
+  "type": "audio",
+  "vendor": "Microsoft",
+  "vendor_slug": "microsoft",
+  "description": "VibeVoice 1.5B by Microsoft generates long-form, expressive speech with up to four speakers in one conversation, using preset voices or voice samples. It suits podcasts and multi-character dialogue.",
+  "tags": [
+    "text-to-speech"
+  ],
+  "capabilities": [
+    "text-to-speech"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "text",
+      "speakers"
+    ],
+    "properties": {
+      "seed": {
+        "type": "integer",
+        "title": "Seed",
+        "description": "Random seed for reproducible results. Omit for a random seed."
+      },
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "examples": [
+          "Speaker 0: VibeVoice is now available on SandBase. Isn't that right, Carter?\nSpeaker 1: That's right Frank, and it supports up to four speakers at once. Try it now!"
+        ],
+        "maxLength": 90000,
+        "description": "The script to speak. For dialogue, start each line with `Speaker 0:`, `Speaker 1:` and so on; the number is the index into `speakers`."
+      },
+      "speakers": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "preset": {
+              "enum": [
+                "Alice [EN]",
+                "Carter [EN]",
+                "Frank [EN]",
+                "Mary [EN] (Background Music)",
+                "Maya [EN]",
+                "Anchen [ZH] (Background Music)",
+                "Bowen [ZH]",
+                "Xinran [ZH]"
+              ],
+              "type": "string",
+              "title": "Preset",
+              "default": "Alice [EN]",
+              "description": "Preset voice. Ignored when `audio_url` is set."
+            },
+            "audio_url": {
+              "type": "string",
+              "title": "Voice Sample",
+              "description": "Voice sample audio file or URL to clone. Overrides `preset`."
+            }
+          }
+        },
+        "title": "Speakers",
+        "examples": [
+          [
+            {
+              "preset": "Frank [EN]"
+            },
+            {
+              "preset": "Carter [EN]"
+            }
+          ]
+        ],
+        "maxItems": 4,
+        "minItems": 1,
+        "description": "Voices for the speakers in order: item 0 is `Speaker 0`, item 1 is `Speaker 1`, up to 4. Each item uses a `preset` voice, or an `audio_url` voice sample (audio file or URL) that overrides the preset."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://storage.googleapis.com/falserverless/example_outputs/vibevoice.mp3"
+              ],
+              "description": "The URL where the generated audio can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.max(1.0, Math.round((usage.duration ?? 60.0) / 15.0)) * 0.01",
+    "formula_variables": [
+      "usage.duration"
+    ],
+    "reference_price": 0.04
+  },
+  "readme": "# VibeVoice 1.5B\n\nMicrosoft VibeVoice 1.5B turns a script of up to 90,000 characters into long-form speech with up to four speakers, each a preset voice or a cloned voice sample.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Script; prefix lines with `Speaker 0:`…`Speaker 3:` for dialogue. |\n| `speakers` | array of objects (1–4), required | — | 1–4 items `{preset}` or `{audio_url}` in speaker order; presets: `Alice [EN]`, `Carter [EN]`, `Frank [EN]`, `Mary [EN] (Background Music)`, `Maya [EN]`, `Anchen [ZH] (Background Music)`, `Bowen [ZH]`, `Xinran [ZH]`. |\n| `seed` | integer | — | Fix it to reproduce a result. |\n\n## Billing\n\n$0.04 per minute of generated speech, rounded to the nearest 15 seconds (minimum 15 seconds). The charge uses the measured output length; the estimate before the run assumes 1 minute.\n\n| Output length | Price |\n|---|---|\n| 30 s | $0.02 |\n| 1 min | $0.04 |\n| 5 min | $0.20 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Keep one speaker per line and match `Speaker N` to the order of `speakers`.\n- Presets marked (Background Music) add music under the voice.\n\n## Also on SandBase\n\nRelated: `microsoft/vibevoice/7b`, `microsoft/vibevoice/0.5b`.\n",
+  "page_url": "https://www.sandbase.ai/model/microsoft/vibevoice",
+  "published_at": "2025-08-27T14:33:10.717Z",
+  "created_at": "2026-11-29T00:22:03.318Z"
+}

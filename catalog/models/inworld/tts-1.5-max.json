@@ -1,0 +1,247 @@
+{
+  "name": "inworld/tts-1.5-max",
+  "display_name": "Inworld TTS 1.5 Max",
+  "type": "audio",
+  "vendor": "Inworld",
+  "vendor_slug": "inworld",
+  "description": "Inworld TTS 1.5 Max converts text into natural, expressive speech with 113 preset voices across 15 languages, including English, Chinese, Japanese, Korean, and major European languages.",
+  "tags": [
+    "text-to-speech"
+  ],
+  "capabilities": [
+    "text-to-speech"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "text"
+    ],
+    "properties": {
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "examples": [
+          "Hello! This is a demo of Inworld's TTS."
+        ],
+        "maxLength": 2000,
+        "description": "The text to synthesize into speech (up to 2,000 characters)."
+      },
+      "voice": {
+        "enum": [
+          "Loretta (en)",
+          "Darlene (en)",
+          "Marlene (en)",
+          "Hank (en)",
+          "Evelyn (en)",
+          "Celeste (en)",
+          "Pippa (en)",
+          "Tessa (en)",
+          "Liam (en)",
+          "Callum (en)",
+          "Hamish (en)",
+          "Abby (en)",
+          "Graham (en)",
+          "Rupert (en)",
+          "Mortimer (en)",
+          "Snik (en)",
+          "Anjali (en)",
+          "Saanvi (en)",
+          "Arjun (en)",
+          "Claire (en)",
+          "Oliver (en)",
+          "Simon (en)",
+          "Elliot (en)",
+          "James (en)",
+          "Serena (en)",
+          "Gareth (en)",
+          "Vinny (en)",
+          "Lauren (en)",
+          "Jessica (en)",
+          "Ethan (en)",
+          "Tyler (en)",
+          "Jason (en)",
+          "Chloe (en)",
+          "Veronica (en)",
+          "Victoria (en)",
+          "Miranda (en)",
+          "Sebastian (en)",
+          "Victor (en)",
+          "Malcolm (en)",
+          "Kayla (en)",
+          "Nate (en)",
+          "Jake (en)",
+          "Brian (en)",
+          "Amina (en)",
+          "Kelsey (en)",
+          "Derek (en)",
+          "Grant (en)",
+          "Evan (en)",
+          "Alex (en)",
+          "Ashley (en)",
+          "Craig (en)",
+          "Deborah (en)",
+          "Dennis (en)",
+          "Edward (en)",
+          "Elizabeth (en)",
+          "Hades (en)",
+          "Julia (en)",
+          "Pixie (en)",
+          "Mark (en)",
+          "Olivia (en)",
+          "Priya (en)",
+          "Ronald (en)",
+          "Sarah (en)",
+          "Shaun (en)",
+          "Theodore (en)",
+          "Timothy (en)",
+          "Wendy (en)",
+          "Dominus (en)",
+          "Hana (en)",
+          "Clive (en)",
+          "Carter (en)",
+          "Blake (en)",
+          "Luna (en)",
+          "Yichen (zh)",
+          "Xiaoyin (zh)",
+          "Xinyi (zh)",
+          "Jing (zh)",
+          "Erik (nl)",
+          "Katrien (nl)",
+          "Lennart (nl)",
+          "Lore (nl)",
+          "Alain (fr)",
+          "Hélène (fr)",
+          "Mathieu (fr)",
+          "Étienne (fr)",
+          "Johanna (de)",
+          "Josef (de)",
+          "Gianni (it)",
+          "Orietta (it)",
+          "Asuka (ja)",
+          "Satoshi (ja)",
+          "Hyunwoo (ko)",
+          "Minji (ko)",
+          "Seojun (ko)",
+          "Yoona (ko)",
+          "Szymon (pl)",
+          "Wojciech (pl)",
+          "Heitor (pt)",
+          "Maitê (pt)",
+          "Diego (es)",
+          "Lupita (es)",
+          "Miguel (es)",
+          "Rafael (es)",
+          "Svetlana (ru)",
+          "Elena (ru)",
+          "Dmitry (ru)",
+          "Nikolai (ru)",
+          "Riya (hi)",
+          "Manoj (hi)",
+          "Yael (he)",
+          "Oren (he)",
+          "Nour (ar)",
+          "Omar (ar)"
+        ],
+        "type": "string",
+        "title": "Voice",
+        "default": "Craig (en)",
+        "description": "Preset voice. The suffix is the voice's language."
+      },
+      "sample_rate": {
+        "enum": [
+          8000,
+          16000,
+          24000,
+          32000,
+          40000,
+          48000
+        ],
+        "type": "integer",
+        "title": "Sample Rate",
+        "default": 48000,
+        "description": "Sample rate of the output audio in Hz."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated audio can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "len(params.text ?? \"\") / 1000 * 0.07",
+    "formula_variables": [
+      "params.text"
+    ],
+    "reference_price": 0.07,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0
+      }
+    ]
+  },
+  "readme": "# Inworld TTS 1.5 Max\n\nInworld TTS 1.5 Max reads up to 2,000 characters of text with 113 preset voices in 15 languages.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | string | `Craig (en)` | Preset voice; the suffix is its language. See the schema for supported values. |\n| `sample_rate` | 8000 / 16000 / 24000 / 32000 / 40000 / 48000 | 48000 | Output sample rate in Hz. |\n\n## Billing\n\n$0.07 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.014 |\n| 1,000 characters | $0.07 |\n| 5,000 characters | $0.35 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Pick a voice whose language suffix matches the text.\n",
+  "page_url": "https://www.sandbase.ai/model/inworld/tts-1.5-max",
+  "published_at": "2026-03-13T17:44:26.042Z",
+  "created_at": "2026-11-29T00:14:37.904Z"
+}

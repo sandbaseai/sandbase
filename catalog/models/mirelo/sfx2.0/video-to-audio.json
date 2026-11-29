@@ -1,0 +1,166 @@
+{
+  "name": "mirelo/sfx2.0/video-to-audio",
+  "display_name": "Mirelo SFX 2.0 Video to Audio",
+  "type": "audio",
+  "vendor": "Mirelo",
+  "vendor_slug": "mirelo",
+  "description": "Mirelo SFX 2.0 generates a soundtrack of synchronized sound effects for a video and returns it as an audio file. It can keep or remove the original speech, return the separated speech, and take a text prompt for off-screen sounds and ambience.",
+  "tags": [
+    "video-to-audio"
+  ],
+  "capabilities": [
+    "video-to-audio"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "video"
+    ],
+    "properties": {
+      "seed": {
+        "type": "integer",
+        "title": "Seed",
+        "minimum": -1,
+        "description": "Seed for reproducible outputs. -1 or omitted is random."
+      },
+      "video": {
+        "type": "string",
+        "title": "Video",
+        "examples": [
+          "https://di3otfzjg1gxa.cloudfront.net/chase.mp4"
+        ],
+        "description": "Video file or URL to add sound to (base64 data URIs up to 8 MB). Must be at least 1 second long."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "Distant police sirens, tires screeching on asphalt"
+        ],
+        "maxLength": 2000,
+        "description": "Optional text guiding the soundtrack (up to 2,000 characters). Name sounds the picture does not show, such as off-screen sounds or an ambience bed."
+      },
+      "duration": {
+        "type": "number",
+        "title": "Duration",
+        "default": 10,
+        "maximum": 600,
+        "minimum": 1,
+        "description": "Seconds of sound to generate (1–600), clamped to the video's length."
+      },
+      "output_format": {
+        "enum": [
+          "wav",
+          "mp3",
+          "aac",
+          "flac"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "wav",
+        "description": "Audio format of the returned files."
+      },
+      "return_speech": {
+        "type": "boolean",
+        "title": "Return Speech",
+        "default": false,
+        "description": "Also return the input's separated speech as its own audio file (`speech_url`)."
+      },
+      "negative_prompt": {
+        "type": "string",
+        "title": "Negative Prompt",
+        "examples": [
+          "music, crowd noise"
+        ],
+        "maxLength": 1000,
+        "description": "Sounds to keep out of the result, as a short comma-separated list (up to 1,000 characters)."
+      },
+      "preserve_speech": {
+        "type": "boolean",
+        "title": "Preserve Speech",
+        "default": true,
+        "description": "Keep the speech in the input's audio and generate the rest of the soundtrack around it. False generates sound effects only and suppresses speech."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "speech_url": {
+              "type": "string",
+              "description": "Separated speech from the input video (only with `return_speech`)."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.min((params.duration ?? 10.0), (media_duration(params.video) ?? 600.0)) * 0.02",
+    "formula_variables": [
+      "params.duration",
+      "params.video"
+    ],
+    "reference_price": 0.2
+  },
+  "readme": "# Mirelo SFX 2.0 Video to Audio\n\nMirelo SFX 2.0 generates synchronized sound effects for a video (up to 600 s) as an audio file, keeping or removing the original speech.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video file or URL, required | — | Source video, at least 1 s long. |\n| `prompt` | string | — | Off-screen sounds or ambience to add. |\n| `duration` | number 1–600 | 10 | Length in seconds, capped at the video length; sets the price. |\n| `negative_prompt` | string | — | Sounds to keep out. |\n| `preserve_speech` | boolean | true | Keep the original speech in the soundtrack. |\n| `return_speech` | boolean | false | Also return the separated speech as `speech_url`. |\n| `output_format` | `wav` / `mp3` / `aac` / `flac` | `wav` | Output file format. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | Generated soundtrack (audio only, no video). |\n| `content_type` | MIME type of the soundtrack. |\n| `speech_url` | Separated input speech, only when `return_speech` is true and speech was found. |\n\n## Billing\n\n$0.02 per second of generated audio: the requested `duration`, capped at the measured video length. One soundtrack per request.\n\n| Length | Price |\n|---|---|\n| 10 s (default) | $0.20 |\n| 30 s | $0.60 |\n| 120 s | $2.40 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe only what the picture does not show, such as off-screen sirens or a room tone.\n\n## Also on SandBase\n\nRelated: `mirelo/sfx2.0/text-to-audio`.\n",
+  "page_url": "https://www.sandbase.ai/model/mirelo/sfx2.0/video-to-audio",
+  "published_at": "2026-10-14T13:00:30.158Z",
+  "created_at": "2026-11-29T00:34:23.951Z"
+}

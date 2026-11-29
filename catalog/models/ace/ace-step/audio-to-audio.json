@@ -1,0 +1,171 @@
+{
+  "name": "ace/ace-step/audio-to-audio",
+  "display_name": "ACE-Step Audio to Audio",
+  "type": "audio",
+  "vendor": "ACE Studio",
+  "vendor_slug": "ace",
+  "description": "ACE-Step Audio to Audio remixes an existing song with new genre tags, or rewrites only its lyrics while keeping the music, guided by the original tags and lyrics.",
+  "tags": [
+    "audio-to-audio"
+  ],
+  "capabilities": [
+    "audio-to-audio"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "audio",
+      "tags",
+      "original_tags"
+    ],
+    "properties": {
+      "seed": {
+        "type": "integer",
+        "title": "Seed",
+        "description": "Random seed for reproducible results. Leave empty for a random seed."
+      },
+      "tags": {
+        "type": "string",
+        "title": "Tags",
+        "examples": [
+          "lofi, hiphop, drum and bass, trap, chill"
+        ],
+        "description": "Comma-separated genre and style tags for the new version."
+      },
+      "audio": {
+        "type": "string",
+        "title": "Audio",
+        "examples": [
+          "https://static.sandbase.ai/examples/ace/ace-step/audio-to-audio/input_audio_0.wav"
+        ],
+        "description": "Source song file or URL to edit."
+      },
+      "lyrics": {
+        "type": "string",
+        "title": "Lyrics",
+        "default": "",
+        "description": "Lyrics to sing. Leave empty or use [inst] / [instrumental] for no vocals. Use structure tags such as [verse], [chorus], and [bridge]."
+      },
+      "edit_mode": {
+        "enum": [
+          "lyrics",
+          "remix"
+        ],
+        "type": "string",
+        "title": "Edit Mode",
+        "default": "remix",
+        "description": "remix changes the style; lyrics rewrites only the lyrics."
+      },
+      "original_seed": {
+        "type": "integer",
+        "title": "Original Seed",
+        "description": "Seed used to generate the source audio, if known."
+      },
+      "original_tags": {
+        "type": "string",
+        "title": "Original Tags",
+        "examples": [
+          "lofi, hiphop, drum and bass, trap, chill"
+        ],
+        "description": "Comma-separated tags that describe the source audio."
+      },
+      "original_lyrics": {
+        "type": "string",
+        "title": "Original Lyrics",
+        "default": "",
+        "description": "Lyrics of the source audio."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://static.sandbase.ai/examples/ace/ace-step/audio-to-audio/output_url_1.wav"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "seed": {
+              "type": "integer",
+              "description": "Seed used for the generation."
+            },
+            "tags": {
+              "type": "string",
+              "description": "Genre tags used for the generation."
+            },
+            "lyrics": {
+              "type": "string",
+              "description": "Lyrics used for the generation."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(usage.duration ?? media_duration(params.audio) ?? 240.0) * 0.0002",
+    "formula_variables": [
+      "params.audio",
+      "usage.duration"
+    ],
+    "reference_price": 0.012
+  },
+  "readme": "# ACE-Step Audio to Audio\n\nACE-Step Audio to Audio remixes a song with new tags, or swaps its lyrics while keeping the music.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Source song. |\n| `tags` | string, required | — | Tags for the new version. |\n| `original_tags` | string, required | — | Tags that describe the source. |\n| `edit_mode` | `lyrics` / `remix` | `remix` | `remix` changes style; `lyrics` changes only the words. |\n| `lyrics` | string | `\"\"` | New lyrics. |\n| `original_lyrics` | string | `\"\"` | Lyrics of the source. |\n| `seed` | integer | random | Fix it to compare changes. |\n| `original_seed` | integer | — | Seed of the source, if it came from ACE-Step. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | WAV file. |\n| `tags` | Genre tags used. |\n| `lyrics` | Lyrics used. |\n| `seed` | Seed used; pass it back to reproduce. |\n\n## Billing\n\n$0.0002 per second of generated audio. The quote uses the source audio length; the final charge uses the output length.\n\n| Length | Price |\n|---|---|\n| 30 s | $0.006 |\n| 60 s | $0.012 |\n| 240 s | $0.048 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- For `lyrics` mode, keep `tags` equal to `original_tags` and change only `lyrics`.\n\n## Also on SandBase\n\nRelated: `ace/ace-step`, `ace/ace-step/prompt-to-audio`, `ace/ace-step/audio-inpaint`, `ace/ace-step/audio-outpaint`.\n",
+  "page_url": "https://www.sandbase.ai/model/ace/ace-step/audio-to-audio",
+  "published_at": "2025-05-11T17:53:31.579Z",
+  "created_at": "2026-06-01T12:51:20.07Z"
+}

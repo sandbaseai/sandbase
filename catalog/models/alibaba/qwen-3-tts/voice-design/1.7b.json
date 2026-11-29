@@ -1,0 +1,153 @@
+{
+  "name": "alibaba/qwen-3-tts/voice-design/1.7b",
+  "display_name": "Qwen 3 TTS - Voice Design [1.7B]",
+  "type": "audio",
+  "vendor": "Alibaba",
+  "vendor_slug": "alibaba",
+  "description": "Qwen 3 TTS Voice Design [1.7B] creates a new voice from a natural-language description and speaks your text with it, in 10 languages including English, Chinese, Japanese, and Korean.",
+  "tags": [
+    "text-to-speech"
+  ],
+  "capabilities": [
+    "text-to-speech"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "text",
+      "prompt"
+    ],
+    "properties": {
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "examples": [
+          "It's in the top drawer... wait, it's empty? No way, that's impossible! I'm sure I put it there!"
+        ],
+        "description": "The text to be converted to speech."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Voice Description",
+        "examples": [
+          "Speak in an incredulous tone, but with a hint of panic beginning to creep into your voice."
+        ],
+        "description": "Natural-language description of the voice and delivery: age, gender, timbre, accent, pace, and emotion."
+      },
+      "language": {
+        "enum": [
+          "Auto",
+          "English",
+          "Chinese",
+          "Spanish",
+          "French",
+          "German",
+          "Italian",
+          "Japanese",
+          "Korean",
+          "Portuguese",
+          "Russian"
+        ],
+        "type": "string",
+        "title": "Language",
+        "default": "Auto",
+        "examples": [
+          "English"
+        ],
+        "description": "The language of the voice to be designed. Auto detects it from the text."
+      },
+      "max_new_tokens": {
+        "type": "integer",
+        "title": "Max New Tokens",
+        "default": 200,
+        "maximum": 8192,
+        "minimum": 1,
+        "description": "Maximum number of new codec tokens to generate. The default (200) yields roughly 16 seconds of speech; raise it for longer text."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://static.sandbase.ai/examples/alibaba/qwen-3-tts/voice-design/1.7b/output_url_0.mp3"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "len(params.text ?? \"\") / 1000 * 0.09",
+    "formula_variables": [
+      "params.text"
+    ],
+    "reference_price": 0.09,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0
+      }
+    ]
+  },
+  "readme": "# Qwen 3 TTS - Voice Design [1.7B]\n\nQwen 3 TTS - Voice Design [1.7B] designs a voice from a written description (age, timbre, accent, pace, emotion) and reads your text in that voice, with no reference audio. It supports 10 languages.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `prompt` | string, required | — | Description of the voice and delivery. |\n| `language` | `Auto` / `English` / `Chinese` / `Spanish` / `French` / `German` / `Italian` / `Japanese` / `Korean` / `Portuguese` / `Russian` | `Auto` | Spoken language; `Auto` detects it. |\n| `max_new_tokens` | integer 1–8192 | 200 | About 16 s of speech at the default; raise it for longer text. |\n\n## Billing\n\n$0.09 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 100 characters | $0.009 |\n| 1,000 characters | $0.09 |\n| 5,000 characters | $0.45 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe stable voice traits (age, gender, timbre, accent) first, then the emotion and pace for this line.\n- Keep each request to a few sentences; long passages may be cut short.\n\n## Also on SandBase\n\nRelated: `alibaba/qwen-3-tts/1.7b`, `alibaba/qwen-3-tts/clone-voice/1.7b`, `alibaba/qwen-3-tts/0.6b`.\n",
+  "page_url": "https://www.sandbase.ai/model/alibaba/qwen-3-tts/voice-design/1.7b",
+  "published_at": "2026-01-26T16:28:35.599Z",
+  "created_at": "2026-06-01T12:51:57.492Z"
+}

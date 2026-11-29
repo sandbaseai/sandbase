@@ -1,0 +1,137 @@
+{
+  "name": "kwaivgi/kling-video/video-to-audio",
+  "display_name": "Kling Video to Audio",
+  "type": "audio",
+  "vendor": "KwaiVGI",
+  "vendor_slug": "kwaivgi",
+  "description": "Kling Video to Audio generates sound effects and background music for a 3–20 second video and returns both the MP3 soundtrack and the video with the new audio.",
+  "tags": [
+    "video-to-audio"
+  ],
+  "capabilities": [
+    "video-to-audio"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "video"
+    ],
+    "properties": {
+      "video": {
+        "type": "string",
+        "title": "Video",
+        "examples": [
+          "https://static.sandbase.ai/examples/kwaivgi/kling-video/video-to-audio/output_url_0.mp4"
+        ],
+        "description": "Video file or URL to add sound to. Only .mp4 and .mov, up to 100 MB, 3–20 seconds long."
+      },
+      "asmr_mode": {
+        "type": "boolean",
+        "title": "ASMR Mode",
+        "default": false,
+        "description": "Enhances detailed sound effects for immersive ASMR-style content."
+      },
+      "sound_effect_prompt": {
+        "type": "string",
+        "title": "Sound Effect Prompt",
+        "examples": [
+          "Car tires screech as they accelerate in a drag race"
+        ],
+        "maxLength": 200,
+        "description": "Optional sound effect description, up to 200 characters."
+      },
+      "background_music_prompt": {
+        "type": "string",
+        "title": "Background Music Prompt",
+        "examples": [
+          "intense car race"
+        ],
+        "maxLength": 200,
+        "description": "Optional background music description, up to 200 characters."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "URL of the generated MP3 soundtrack."
+            },
+            "video_url": {
+              "type": "string",
+              "description": "URL of the original video with the generated audio applied."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.035",
+    "formula_variables": [],
+    "reference_price": 0.035,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.035
+      }
+    ]
+  },
+  "readme": "# Kling Video to Audio\n\nKling Video to Audio adds sound effects and background music to a 3–20 second video.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video file or URL, required | — | .mp4 or .mov, up to 100 MB, 3–20 s. |\n| `sound_effect_prompt` | string, up to 200 chars | — | Optional, up to 200 characters. |\n| `background_music_prompt` | string, up to 200 chars | — | Optional, up to 200 characters. |\n| `asmr_mode` | boolean | false | Stronger detail for close-up sounds. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | MP3 soundtrack. |\n| `video_url` | The input video with the new audio. |\n\n## Billing\n\n$0.035 per video.\n\n| Request | Price |\n|---|---|\n| One video | $0.035 |\n| 10 videos | $0.35 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe sound effects and music separately; leave both empty to let Kling infer them from the video.\n\n## Also on SandBase\n\nRelated: `sonilo/1.1/video-to-sound-effects`, `sonilo/1.1/video-to-music`.\n",
+  "page_url": "https://www.sandbase.ai/model/kwaivgi/kling-video/video-to-audio",
+  "published_at": "2025-10-09T17:25:52.059Z",
+  "created_at": "2026-06-01T14:00:39.467Z"
+}

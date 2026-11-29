@@ -1,6 +1,6 @@
-# Bytedance models API: 33 endpoints with pricing and code examples
+# Bytedance models API: 35 endpoints with pricing and code examples
 
-Call 33 Bytedance models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 35 Bytedance models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -8,7 +8,9 @@ Call 33 Bytedance models through SandBase with one API key: no separate account,
 | [`bytedance/omnihuman/1.5`](../models/bytedance/omnihuman/1.5.md) | Omnihuman 1.5 is Bytedance's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and… | about $0.8 per call |
 | [`bytedance/omnihuman/2.0`](../models/bytedance/omnihuman/2.0.md) | OmniHuman 2.0 by ByteDance turns a single image and an audio track into a talking or performing video that follows the audio. | about $0.525 per call |
 | [`bytedance/seed-2.1-pro`](../models/bytedance/seed-2.1-pro.md) | Seed 2.1 Pro is the larger of the two models in ByteDance Seed's Seed2.1 family, offered as Doubao-Seed-2.1-Pro through Doubao and Volcano… | $0.890208 input / $4.451039 output per 1M tokens |
+| [`bytedance/seed-audio/1.0`](../models/bytedance/seed-audio/1.0.md) | Seed Audio 1.0 by ByteDance generates natural speech and audio from text, guided by a preset or cloned voice, up to three reference audio… | about $0.1875 per call |
 | [`bytedance/seed-speech/tts/2.0`](../models/bytedance/seed-speech/tts/2.0.md) | Seed Speech Tts 2.0 is Bytedance's text-to-speech AI model. Generate human-like voiceovers with expressive intonation, multilingual… | from $0.06 per run, depending on parameters |
+| [`bytedance/seed-tts/3.0`](../models/bytedance/seed-tts/3.0.md) | Seed TTS 3.0 by ByteDance turns text into natural multilingual speech with 500+ preset voices, Chinese dialect accents, and a free-text… | from $0 per run, depending on parameters |
 | [`bytedance/seedance/2.0/fast/image-to-video`](../models/bytedance/seedance/2.0/fast/image-to-video.md) | ByteDance's most advanced image-to-video model in its fast tier delivering lower latency and cost without compromising on cinematic… | from $0.4 to $1.6 per run, depending on parameters |
 | [`bytedance/seedance/2.0/fast/reference-to-video`](../models/bytedance/seedance/2.0/fast/reference-to-video.md) | ByteDance's most advanced reference-to-video model in its fast tier delivering lower latency and cost without compromising on cinematic… | about $1 per call |
 | [`bytedance/seedance/2.0/fast/text-to-video`](../models/bytedance/seedance/2.0/fast/text-to-video.md) | ByteDance's most advanced text-to-video model in its fast tier delivering lower latency and cost without compromising on cinematic output,… | from $0.4 to $1.6 per run, depending on parameters |

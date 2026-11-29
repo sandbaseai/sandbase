@@ -1,6 +1,6 @@
-# KwaiVGI models API: 51 endpoints with pricing and code examples
+# KwaiVGI models API: 54 endpoints with pricing and code examples
 
-Call 51 KwaiVGI models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 54 KwaiVGI models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -9,11 +9,13 @@ Call 51 KwaiVGI models through SandBase with one API key: no separate account, o
 | [`kwaivgi/kling-image/v4`](../models/kwaivgi/kling-image/v4.md) | Kling Image V4 by Kuaishou generates photorealistic images with accurate text rendering from a text prompt at native 2K, 4K or 8K… | from $0.063 to $1.413 per run, depending on parameters |
 | [`kwaivgi/kling-image/v4/edit`](../models/kwaivgi/kling-image/v4/edit.md) | Kling Image V4 Edit by Kuaishou edits or recomposes 1 to 10 reference images from a text instruction at native 2K, 4K or 8K resolution. | from $0.066 to $1.416 per run, depending on parameters |
 | [`kwaivgi/kling-image/v4/long-image`](../models/kwaivgi/kling-image/v4/long-image.md) | Kling Image V4 Long Image by Kuaishou designs one complete ultra-tall image, such as an ecommerce product detail page from 1 to 3 product… | from $0.235 to $0.862 per run, depending on parameters |
+| [`kwaivgi/kling-tts`](../models/kwaivgi/kling-tts.md) | Kling TTS by Kuaishou converts up to 500 characters of text into speech with 46 preset Chinese and English voices and adjustable speaking… | $0.007 per call |
 | [`kwaivgi/kling-video/3.0/omni/pro/image-to-video`](../models/kwaivgi/kling-video/3.0/omni/pro/image-to-video.md) | Kling 3.0 Omni Pro Image to Video by Kuaishou animates a start image, optionally toward an end image, into a 3-10 second 1080p video. | from $0.336 to $0.896 per run, depending on parameters |
 | [`kwaivgi/kling-video/3.0/omni/pro/reference-to-video`](../models/kwaivgi/kling-video/3.0/omni/pro/reference-to-video.md) | Kling 3.0 Omni Pro Reference to Video by Kuaishou generates a 3-10 second 1080p video that keeps characters and objects from reference… | from $0.336 to $0.896 per run, depending on parameters |
 | [`kwaivgi/kling-video/3.0/omni/pro/video-to-video/edit`](../models/kwaivgi/kling-video/3.0/omni/pro/video-to-video/edit.md) | Kling 3.0 Omni Pro Video Edit by Kuaishou edits an input video from a text instruction, optionally guided by reference images, at 1080p. | about $0.84 per call |
 | [`kwaivgi/kling-video/ai-avatar/2.0/pro`](../models/kwaivgi/kling-video/ai-avatar/2.0/pro.md) | Kling AI Avatar 2.0 Pro by Kuaishou animates a portrait image into a talking-head video lip-synced to an input audio track, at Pro quality. | about $0.575 per call |
 | [`kwaivgi/kling-video/ai-avatar/2.0/standard`](../models/kwaivgi/kling-video/ai-avatar/2.0/standard.md) | Kling AI Avatar 2.0 Standard by Kuaishou animates a portrait image into a talking-head video lip-synced to an input audio track, at… | about $0.281 per call |
+| [`kwaivgi/kling-video/create-voice`](../models/kwaivgi/kling-video/create-voice.md) | Kling Create Voice turns a 5-30 second voice sample into a reusable custom voice ID. Pass the returned voice_id in voice_ids of… | $0.035 per call |
 | [`kwaivgi/kling-video/o3`](../models/kwaivgi/kling-video/o3.md) | Kling O3 by Kuaishou is a single entry point for Kling 3.0 Omni video: text, image, reference, and video-guided generation in Standard,… | from $0.252 to $3.36 per run, depending on parameters |
 | [`kwaivgi/kling-video/o3/4k/edit`](../models/kwaivgi/kling-video/o3/4k/edit.md) | Kling O3 4K Video Edit by Kuaishou edits an input video from a text instruction, optionally guided by reference images, at native 4K. | about $2.1 per call |
 | [`kwaivgi/kling-video/o3/4k/image-to-video`](../models/kwaivgi/kling-video/o3/4k/image-to-video.md) | Kling O3 4K Image to Video by Kuaishou animates a start image, optionally toward an end image, into a 3-15 second native 4K video with… | from $1.26 to $3.36 per run, depending on parameters |
@@ -55,6 +57,7 @@ Call 51 KwaiVGI models through SandBase with one API key: no separate account, o
 | [`kwaivgi/kling-video/v4/reference-to-video`](../models/kwaivgi/kling-video/v4/reference-to-video.md) | Kling V4 Reference to Video by Kuaishou generates a 3-30 second video that keeps characters, objects and motion from reference images and… | about $1.175 per call |
 | [`kwaivgi/kling-video/v4/text-to-video`](../models/kwaivgi/kling-video/v4/text-to-video.md) | Kling V4 Text to Video by Kuaishou turns a text prompt into a 3-30 second video at 720p, 1080p or 4K. | from $0.471 to $18.81 per run, depending on parameters |
 | [`kwaivgi/kling-video/v4/video-edit`](../models/kwaivgi/kling-video/v4/video-edit.md) | Kling V4 Video Edit by Kuaishou edits a 3-30 second source video from a text instruction and optional reference images. | about $8.46 per call |
+| [`kwaivgi/kling-video/video-to-audio`](../models/kwaivgi/kling-video/video-to-audio.md) | Kling Video to Audio generates sound effects and background music for a 3–20 second video and returns both the MP3 soundtrack and the… | from $0.035 per run, depending on parameters |
 
 ## Quick start
 

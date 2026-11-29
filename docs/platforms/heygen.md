@@ -1,6 +1,6 @@
-# HeyGen models API: 16 endpoints with pricing and code examples
+# HeyGen models API: 18 endpoints with pricing and code examples
 
-Call 16 HeyGen models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 18 HeyGen models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -20,6 +20,8 @@ Call 16 HeyGen models through SandBase with one API key: no separate account, on
 | [`heygen/lipsync/precision`](../models/heygen/lipsync/precision.md) | HeyGen v3 Lipsync (precision) replaces the speech in a video and re-syncs the speaker's lips to the new audio. | about $0.5 per call |
 | [`heygen/lipsync/speed`](../models/heygen/lipsync/speed.md) | HeyGen v3 Lipsync (speed) replaces the speech in a video and re-syncs the speaker's lips to the new audio. | about $0.25 per call |
 | [`heygen/video-agent/v3`](../models/heygen/video-agent/v3.md) | Heygen Video Agent V3 is HeyGen's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with… | about $1.02 per call |
+| [`heygen/voice`](../models/heygen/voice.md) | HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice clone from a reference… | from $0 per run, depending on parameters |
+| [`heygen/voice/turbo`](../models/heygen/voice/turbo.md) | HeyGen Voice Turbo turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice clone from a… | from $0 per run, depending on parameters |
 
 ## Quick start
 

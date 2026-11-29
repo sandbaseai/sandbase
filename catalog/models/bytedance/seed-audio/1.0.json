@@ -1,0 +1,192 @@
+{
+  "name": "bytedance/seed-audio/1.0",
+  "display_name": "Seed Audio 1.0",
+  "type": "audio",
+  "vendor": "Bytedance",
+  "vendor_slug": "bytedance",
+  "description": "Seed Audio 1.0 by ByteDance generates natural speech and audio from text, guided by a preset or cloned voice, up to three reference audio clips, or a reference image. Speed, pitch, volume, and output format are adjustable.",
+  "tags": [
+    "text-to-speech",
+    "text-to-audio"
+  ],
+  "capabilities": [
+    "text-to-speech",
+    "text-to-audio"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "text"
+    ],
+    "properties": {
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "examples": [
+          "Here's a quick look at your day: you've got three meetings, one lunch, and just enough time in between to grab a coffee and relax."
+        ],
+        "maxLength": 2048,
+        "description": "Text or prompt to synthesize. Reference audio clips by order with @Audio1, @Audio2, @Audio3."
+      },
+      "image": {
+        "type": "string",
+        "title": "Image",
+        "description": "One reference image file or URL (jpeg/png/webp, up to 10 MB). Cannot be combined with reference audio."
+      },
+      "pitch": {
+        "step": 1,
+        "type": "integer",
+        "title": "Pitch",
+        "default": 0,
+        "maximum": 12,
+        "minimum": -12,
+        "description": "Pitch shift in semitones. 0 is normal pitch."
+      },
+      "speed": {
+        "step": 0.01,
+        "type": "number",
+        "title": "Speed",
+        "default": 1,
+        "maximum": 2,
+        "minimum": 0.5,
+        "description": "Speech speed. 1.0 is normal speed."
+      },
+      "voice": {
+        "type": "string",
+        "title": "Voice",
+        "examples": [
+          "stokie_en",
+          "vivi_mixed_en_zh_ja_es_id",
+          "kian_en_zh",
+          "felix_zh"
+        ],
+        "description": "Preset voice name or a cloned voice ID."
+      },
+      "volume": {
+        "step": 0.01,
+        "type": "number",
+        "title": "Volume",
+        "default": 1,
+        "maximum": 2,
+        "minimum": 0.5,
+        "description": "Volume multiplier. 1.0 is normal volume."
+      },
+      "sample_rate": {
+        "enum": [
+          8000,
+          16000,
+          24000,
+          32000,
+          44100,
+          48000
+        ],
+        "type": "integer",
+        "title": "Sample Rate",
+        "default": 24000,
+        "description": "Sample rate of the output audio in Hz."
+      },
+      "multilingual": {
+        "type": "boolean",
+        "title": "Multilingual",
+        "default": false,
+        "description": "Use the multilingual variant, which handles non-English and mixed-language text better."
+      },
+      "output_format": {
+        "enum": [
+          "wav",
+          "mp3",
+          "pcm",
+          "ogg_opus"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "mp3",
+        "description": "Output audio format."
+      },
+      "reference_audios": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Reference Audios",
+        "maxItems": 3,
+        "description": "Up to 3 reference audio files or URLs, referenced in the text as @Audio1, @Audio2, @Audio3. Each clip: up to 30 s and 10 MB, wav/mp3/pcm/ogg_opus. Cannot be combined with `image`."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated audio can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(usage.duration ?? 60.0) / 60.0 * 0.1875",
+    "formula_variables": [
+      "usage.duration"
+    ],
+    "reference_price": 0.1875
+  },
+  "readme": "# Seed Audio 1.0\n\nByteDance Seed Audio 1.0 generates speech and audio from up to 2,048 characters of text, with a preset voice, up to three reference audio clips (referenced as @Audio1–@Audio3), or one reference image.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text or prompt; refer to reference clips as @Audio1–@Audio3. |\n| `voice` | string | — | Preset voice name (e.g. `stokie_en`) or a cloned voice ID. |\n| `reference_audios` | array of audio files or URLs (up to 3) | — | Up to 3 clips (≤30 s, ≤10 MB each); cannot be combined with `image`. |\n| `image` | image file or URL | — | One reference image (jpeg/png/webp, ≤10 MB); cannot be combined with reference audio. |\n| `multilingual` | boolean | false | Better handling of non-English and mixed-language text. |\n| `speed` | number 0.5–2 | 1 | 0.5–2× speaking rate. |\n| `pitch` | integer -12–12 | 0 | Semitones, −12 to 12. |\n| `volume` | number 0.5–2 | 1 | 0.5–2× loudness. |\n| `output_format` | `wav` / `mp3` / `pcm` / `ogg_opus` | `mp3` | Output file format. |\n| `sample_rate` | 8000 / 16000 / 24000 / 32000 / 44100 / 48000 | 24000 | Output sample rate in Hz. |\n\n## Billing\n\n$0.1875 per minute of generated audio, prorated by the second. The charge uses the measured output length; the estimate before the run assumes 1 minute.\n\n| Output length | Price |\n|---|---|\n| 30 s | $0.09375 |\n| 1 min | $0.1875 |\n| 5 min | $0.9375 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write the exact words to speak; mention @Audio1 when a reference clip should set the voice.\n\n## Also on SandBase\n\nRelated: `bytedance/seed-tts/3.0`, `bytedance/seed-speech/tts/2.0`.\n",
+  "page_url": "https://www.sandbase.ai/model/bytedance/seed-audio/1.0",
+  "published_at": "2026-06-25T12:18:58.344Z",
+  "created_at": "2026-11-29T00:07:21.723Z"
+}

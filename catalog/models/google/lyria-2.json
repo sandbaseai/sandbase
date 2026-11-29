@@ -1,0 +1,128 @@
+{
+  "name": "google/lyria-2",
+  "display_name": "Lyria 2",
+  "type": "audio",
+  "vendor": "Google",
+  "vendor_slug": "google",
+  "description": "Lyria 2 is Google's text-to-music model that generates a 30-second instrumental track as 48 kHz WAV audio from a description of genre, mood, instruments, and tempo.",
+  "tags": [
+    "text-to-music"
+  ],
+  "capabilities": [
+    "text-to-music"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "seed": {
+        "type": "integer",
+        "title": "Seed",
+        "description": "Random seed for reproducible results. Leave empty for a random seed."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "A lush, ambient soundscape featuring the serene sounds of a flowing river, complemented by the distant chirping of birds, and a gentle, melancholic piano melody that slowly unfolds."
+        ],
+        "maxLength": 2000,
+        "minLength": 1,
+        "description": "Description of the music to generate: genre, mood, instruments, tempo. Up to 2000 characters."
+      },
+      "negative_prompt": {
+        "type": "string",
+        "title": "Negative Prompt",
+        "default": "low quality",
+        "examples": [
+          "vocals, slow tempo"
+        ],
+        "description": "What to exclude from the generated audio."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://static.sandbase.ai/examples/google/lyria-2/output_url_0.wav"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.10",
+    "formula_variables": [],
+    "reference_price": 0.1,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.1
+      }
+    ]
+  },
+  "readme": "# Lyria 2\n\nLyria 2 is Google's instrumental music model: one 30-second 48 kHz WAV clip per request.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, up to 2000 chars, required | — | Genre, mood, instruments, tempo. |\n| `negative_prompt` | string | `low quality` | What to leave out, e.g. `vocals`. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.10 per 30-second clip.\n\n| Request | Price |\n|---|---|\n| One clip | $0.10 |\n| 10 clips | $1.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Lyria 2 makes instrumentals only; describe instruments and mood rather than lyrics.\n\n## Also on SandBase\n\nRelated: `google/lyria-3.5`, `google/lyria-3-clip-preview`, `google/lyria-3-pro-preview`.\n",
+  "page_url": "https://www.sandbase.ai/model/google/lyria-2",
+  "published_at": "2025-05-20T20:05:49.336Z",
+  "created_at": "2026-05-15T23:12:55.324Z"
+}

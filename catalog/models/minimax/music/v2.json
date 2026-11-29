@@ -1,0 +1,162 @@
+{
+  "name": "minimax/music/v2",
+  "display_name": "MiniMax Music 2.0",
+  "type": "audio",
+  "vendor": "MiniMax",
+  "vendor_slug": "minimax",
+  "description": "MiniMax Music 2.0 composes a full song with vocals and accompaniment from a style prompt and structured lyrics, with selectable sample rate, bitrate, and file format.",
+  "tags": [
+    "text-to-music"
+  ],
+  "capabilities": [
+    "text-to-music"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt",
+      "lyrics"
+    ],
+    "properties": {
+      "format": {
+        "enum": [
+          "mp3",
+          "pcm",
+          "flac"
+        ],
+        "type": "string",
+        "title": "Format",
+        "default": "mp3",
+        "description": "File format of the generated audio."
+      },
+      "lyrics": {
+        "type": "string",
+        "title": "Lyrics",
+        "examples": [
+          "[verse]\nStreetlights flicker, the night breeze sighs\nShadows stretch as I walk alone\n[chorus]\nPushing the wooden door, the aroma spreads\nIn a familiar corner, a stranger gazes"
+        ],
+        "maxLength": 3000,
+        "minLength": 10,
+        "description": "Lyrics of the song, 10–3000 characters. Use \\n to separate lines and structure tags such as [Intro], [Verse], [Chorus], [Bridge], [Outro]."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "Indie folk, melancholic, introspective, longing, solitary walk, coffee shop"
+        ],
+        "maxLength": 2000,
+        "minLength": 10,
+        "description": "Style of the music: genre, mood, and scenario. 10–2000 characters."
+      },
+      "bitrate": {
+        "enum": [
+          32000,
+          64000,
+          128000,
+          256000
+        ],
+        "type": "integer",
+        "title": "Bitrate",
+        "default": 256000,
+        "description": "Bitrate of the generated audio, in bits per second."
+      },
+      "sample_rate": {
+        "enum": [
+          8000,
+          16000,
+          22050,
+          24000,
+          32000,
+          44100
+        ],
+        "type": "integer",
+        "title": "Sample Rate",
+        "default": 44100,
+        "description": "Sample rate of the generated audio, in Hz."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://static.sandbase.ai/examples/minimax/music/v2/output_url_0.mp3"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.03",
+    "formula_variables": [],
+    "reference_price": 0.03,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.03
+      }
+    ]
+  },
+  "readme": "# MiniMax Music 2.0\n\nMiniMax Music 2.0 writes a full song with vocals and accompaniment from a style prompt and your lyrics.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, 10–2000 chars, required | — | Style: genre, mood, scenario. |\n| `lyrics` | string, 10–3000 chars, required | — | Lyrics with `[Verse]` / `[Chorus]` style tags. |\n| `sample_rate` | 8000 / 16000 / 22050 / 24000 / 32000 / 44100 | 44100 | Sample rate in Hz. |\n| `bitrate` | 32000 / 64000 / 128000 / 256000 | 256000 | Bitrate in bits per second. |\n| `format` | `mp3` / `pcm` / `flac` | `mp3` | Output file format. |\n\n## Billing\n\n$0.03 per song.\n\n| Request | Price |\n|---|---|\n| One song | $0.03 |\n| 10 songs | $0.30 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Put style in `prompt` and words in `lyrics`.\n\n## Also on SandBase\n\nRelated: `minimax/music/2.6`, `minimax/music/3`, `minimax/music/2.5`.\n",
+  "page_url": "https://www.sandbase.ai/model/minimax/music/v2",
+  "published_at": "2025-10-30T22:33:42.886Z",
+  "created_at": "2026-05-15T23:09:56.213Z"
+}

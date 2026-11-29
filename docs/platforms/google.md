@@ -1,6 +1,6 @@
-# Google models API: 86 endpoints with pricing and code examples
+# Google models API: 90 endpoints with pricing and code examples
 
-Call 86 Google models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 90 Google models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -51,10 +51,14 @@ Call 86 Google models through SandBase with one API key: no separate account, on
 | [`google/gemini-omni-flash/image-to-video`](../models/google/gemini-omni-flash/image-to-video.md) | Gemini Omni Flash by Google - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion,… | from $0.39 to $1.3 per run, depending on parameters |
 | [`google/gemini-omni-flash/reference-to-video`](../models/google/gemini-omni-flash/reference-to-video.md) | Gemini Omni Flash Reference to Video by Google generates a short video with synchronized audio that keeps subjects, products, or style… | from $0.39 to $1.3 per run, depending on parameters |
 | [`google/gemini-omni-flash/text-to-video`](../models/google/gemini-omni-flash/text-to-video.md) | Gemini Omni Flash is Google's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with… | from $0.39 to $1.3 per run, depending on parameters |
+| [`google/gemini-tts`](../models/google/gemini-tts.md) | Gemini 2.5 TTS by Google turns text into expressive speech with 30 voices, single- or multi-speaker dialogue, and natural-language style… | from $0.01 per run, depending on parameters |
 | [`google/images`](../models/google/images.md) | Run a Google Images search and get structured results: image URLs, dimensions, titles, and source pages. | about $0.00085 per call |
 | [`google/jobs`](../models/google/jobs.md) | Search job listings aggregated by Google Jobs with title, company, location, posting date, salary and apply links, filtered by location… | $0.01 per call |
 | [`google/lens`](../models/google/lens.md) | Reverse image search: find web pages and visual matches for an image URL. | about $0.00085 per call |
 | [`google/local`](../models/google/local.md) | Search local businesses on Google by keyword and location, with name, rating, reviews, address, hours, phone and place ID. | $0.01 per call |
+| [`google/lyria-2`](../models/google/lyria-2.md) | Lyria 2 is Google's text-to-music model that generates a 30-second instrumental track as 48 kHz WAV audio from a description of genre,… | from $0.1 per run, depending on parameters |
+| [`google/lyria-3-clip-preview`](../models/google/lyria-3-clip-preview.md) | Lyria 3 Clip is Google's music generation model for 30-second clips, loops, and previews, including vocals and lyrics. It generates 48 kHz… | $0 input / $0 output per 1M tokens |
+| [`google/lyria-3-pro-preview`](../models/google/lyria-3-pro-preview.md) | Lyria 3 Pro is Google's music generation model for full-length songs up to about three minutes, with verses, choruses, bridges, vocals,… | $0 input / $0 output per 1M tokens |
 | [`google/lyria-3.5`](../models/google/lyria-3.5.md) | Lyria 3.5 is Google's flagship music generation model for full-length songs up to a few minutes, with verses, choruses, bridges,… | $0 input / $0 output per 1M tokens |
 | [`google/nano-banana-2`](../models/google/nano-banana-2.md) | Nano Banana 2 is Google's new state-of-the-art fast image generation and editing model | from $0.045 to $0.165 per run, depending on parameters |
 | [`google/nano-banana-2-lite`](../models/google/nano-banana-2-lite.md) | Nano Banana 2 Lite by Google - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios,… | $0.0336 per call |

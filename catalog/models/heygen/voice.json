@@ -1,0 +1,205 @@
+{
+  "name": "heygen/voice",
+  "display_name": "HeyGen Voice",
+  "type": "audio",
+  "vendor": "HeyGen",
+  "vendor_slug": "heygen",
+  "description": "HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice clone from a reference recording.",
+  "tags": [
+    "text-to-speech"
+  ],
+  "capabilities": [
+    "text-to-speech"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "text"
+    ],
+    "properties": {
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "examples": [
+          "Hello! This is HeyGen Voice, speaking on SandBase."
+        ],
+        "maxLength": 5000,
+        "minLength": 1,
+        "description": "The text to speak."
+      },
+      "voice": {
+        "enum": [
+          "Jonah",
+          "Nadine",
+          "Tabitha",
+          "Soren",
+          "Elowen",
+          "Vincent",
+          "Jocelyn",
+          "Marielle",
+          "Corinne",
+          "Lucian",
+          "Kieran",
+          "Hugh",
+          "Noelle",
+          "Bram",
+          "Ewan",
+          "Iona",
+          "Cecily",
+          "Simon",
+          "Weston",
+          "Felicity",
+          "Gareth",
+          "Rory",
+          "Meredith",
+          "Sabrina"
+        ],
+        "type": "string",
+        "title": "Voice",
+        "default": "Jonah",
+        "description": "HeyGen public voice. Ignored when `reference_audio` is set."
+      },
+      "language": {
+        "enum": [
+          "ar",
+          "be",
+          "bg",
+          "ca",
+          "cs",
+          "da",
+          "de",
+          "el",
+          "en",
+          "es",
+          "fa",
+          "fi",
+          "fr",
+          "he",
+          "hi",
+          "hr",
+          "hu",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "mk",
+          "ms",
+          "nl",
+          "pl",
+          "pt",
+          "ro",
+          "ru",
+          "sk",
+          "sl",
+          "sr",
+          "sv",
+          "ta",
+          "th",
+          "tl",
+          "tr",
+          "uk",
+          "vi",
+          "zh"
+        ],
+        "type": "string",
+        "title": "Language",
+        "description": "Language of the text. Detected from the text when omitted. It does not translate the text."
+      },
+      "reference_audio": {
+        "type": "string",
+        "title": "Reference Audio",
+        "description": "Recording of a single speaker to clone instead of using a public voice, as an audio file or URL (MP3, WAV, or OGG). Only the first 3 minutes are used."
+      },
+      "expressiveness_boost": {
+        "step": 0.01,
+        "type": "number",
+        "title": "Expressiveness Boost",
+        "default": 1,
+        "maximum": 1,
+        "minimum": 0,
+        "description": "How expressive the delivery is."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated audio can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "len(params.text ?? \"\") / 1000 * 0.035",
+    "formula_variables": [
+      "params.text"
+    ],
+    "reference_price": 0.035,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0
+      }
+    ]
+  },
+  "readme": "# HeyGen Voice\n\nHeyGen Voice speaks up to 5,000 characters of text in 39 languages with 24 public voices or an instant clone of a single-speaker reference recording, and returns a 44.1 kHz WAV file.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | string | `Jonah` | Public voice; ignored when `reference_audio` is set. See the schema for supported values. |\n| `reference_audio` | audio file or URL | — | Single-speaker clip (MP3/WAV/OGG) to clone; first 3 minutes used. |\n| `language` | string | — | Language code; detected from the text when omitted. See the schema for supported values. |\n| `expressiveness_boost` | number 0–1 | 1 | 0 = flat, 1 = most expressive. |\n\n## Billing\n\n$0.035 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.007 |\n| 1,000 characters | $0.035 |\n| 5,000 characters | $0.175 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation to guide phrasing; give a clean, single-speaker clip for cloning.\n\n## Also on SandBase\n\nRelated: `heygen/voice/turbo`, `heygen/avatar6/image-to-video`.\n",
+  "page_url": "https://www.sandbase.ai/model/heygen/voice",
+  "published_at": "2026-10-21T21:01:06.377Z",
+  "created_at": "2026-11-29T00:14:24.375Z"
+}

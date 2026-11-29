@@ -1,0 +1,127 @@
+{
+  "name": "google/lyria-3-pro-preview",
+  "display_name": "Lyria 3 Pro Preview",
+  "type": "audio",
+  "vendor": "Google",
+  "vendor_slug": "google",
+  "description": "Lyria 3 Pro is Google's music generation model for full-length songs up to about three minutes, with verses, choruses, bridges, vocals, and timed lyrics. It generates 48 kHz stereo MP3 audio from a text prompt, optionally guided by an image.",
+  "tags": [
+    "text-to-music"
+  ],
+  "capabilities": [
+    "text-to-music"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "image": {
+        "type": "string",
+        "title": "Image",
+        "description": "Optional image file or URL used as inspiration; the music will match the mood and theme of the image."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "An uplifting indie pop song with bright acoustic guitar, warm female vocals, and a catchy chorus about a summer road trip, 110 BPM."
+        ],
+        "maxLength": 5000,
+        "minLength": 1,
+        "description": "The text prompt describing the music you want to generate. Include genre, mood, instrumentation, tempo, and vocal style for best results. Supports vocals, lyrics, and multiple languages."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://static.sandbase.ai/examples/google/lyria-3-pro-preview/output_url_0.mp3"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "lyrics": {
+              "type": "string",
+              "description": "Lyrics and caption the model generated or used for the track, when available."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_token",
+    "per_million_tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "formula": "0.08",
+    "formula_variables": [],
+    "reference_price": 0.08,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.08
+      }
+    ]
+  },
+  "readme": "# Lyria 3 Pro Preview\n\nLyria 3 Pro is Google's music model for full songs up to about three minutes: verses, choruses, and bridges with vocals and lyrics. An optional image sets the mood.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, up to 5000 chars, required | — | Genre, mood, instruments, tempo, vocal style, and lyrics. Up to 5,000 characters. |\n| `image` | image file or URL | — | Optional image whose mood the music should match. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | MP3 file. |\n| `lyrics` | Lyrics and caption the model used, when available. |\n\n## Billing\n\n$0.08 per song.\n\n| Request | Price |\n|---|---|\n| One song | $0.08 |\n| 10 songs | $0.80 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name the genre, tempo, and instrumentation first, then the vocal style.\n- Mark lyric sections, e.g. `[Verse]`, `[Chorus]`.\n\n## Also on SandBase\n\nRelated: `google/lyria-3.5`, `google/lyria-3-clip-preview`, `google/lyria-2`.\n",
+  "page_url": "https://www.sandbase.ai/model/google/lyria-3-pro-preview",
+  "published_at": "2026-03-30T21:48:06.546Z",
+  "created_at": "2026-05-08T23:49:52.044Z"
+}

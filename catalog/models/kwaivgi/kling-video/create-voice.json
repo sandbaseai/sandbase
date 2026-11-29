@@ -1,0 +1,104 @@
+{
+  "name": "kwaivgi/kling-video/create-voice",
+  "display_name": "Kling Create Voice",
+  "type": "audio",
+  "vendor": "KwaiVGI",
+  "vendor_slug": "kwaivgi",
+  "description": "Kling Create Voice turns a 5-30 second voice sample into a reusable custom voice ID. Pass the returned voice_id in voice_ids of kwaivgi/kling-video/v2.6/pro/image-to-video to make generated characters speak in that voice.",
+  "tags": [
+    "audio-to-audio"
+  ],
+  "capabilities": [
+    "audio-to-audio"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "voice_url"
+    ],
+    "properties": {
+      "voice_url": {
+        "type": "string",
+        "title": "Voice Sample",
+        "examples": [
+          "https://static.sandbase.ai/examples/kwaivgi/kling-video/create-voice/input_voice_url_0.wav"
+        ],
+        "description": "Voice sample file or URL: .mp3/.wav audio or .mp4/.mov video, 5-30 seconds of clean speech from a single speaker."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "voice_id"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "Preview clip of the created voice, when the route returns one."
+            },
+            "voice_id": {
+              "type": "string",
+              "examples": [
+                "829877809978941442"
+              ],
+              "description": "ID of the created custom voice. Pass it in voice_ids of kwaivgi/kling-video/v2.6/pro/image-to-video."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.035
+  },
+  "readme": "# Kling Create Voice\n\nKling Create Voice registers a custom voice from a 5–30 second sample of one clean speaker and returns a `voice_id`. Use it in `voice_ids` of `kwaivgi/kling-video/v2.6/pro/image-to-video` and reference it in the prompt as `<<<voice_1>>>`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `voice_url` | audio file or URL, required | — | .mp3/.wav audio or .mp4/.mov video, 5–30 seconds, one speaker, no background noise. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `voice_id` | Custom voice ID for Kling video generation. |\n| `url` | Preview clip of the voice, when the route returns one. |\n\n## Billing\n\n$0.035 per voice created.\n\n| Request | Price |\n|---|---|\n| One voice | $0.035 |\n| 10 voices | $0.35 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `kwaivgi/kling-video/v2.6/pro/image-to-video`, `kwaivgi/kling-tts`.\n",
+  "page_url": "https://www.sandbase.ai/model/kwaivgi/kling-video/create-voice",
+  "published_at": "2025-12-16T15:32:04.208Z",
+  "created_at": "2026-05-16T09:40:18.019Z"
+}

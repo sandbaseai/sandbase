@@ -1,0 +1,359 @@
+{
+  "name": "google/gemini-tts",
+  "display_name": "Gemini 2.5 TTS",
+  "type": "audio",
+  "vendor": "Google",
+  "vendor_slug": "google",
+  "description": "Gemini 2.5 TTS by Google turns text into expressive speech with 30 voices, single- or multi-speaker dialogue, and natural-language style control in 80+ languages, using the Flash or Pro TTS model.",
+  "tags": [
+    "text-to-speech"
+  ],
+  "capabilities": [
+    "text-to-speech"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "voice": {
+        "enum": [
+          "Achernar",
+          "Achird",
+          "Algenib",
+          "Algieba",
+          "Alnilam",
+          "Aoede",
+          "Autonoe",
+          "Callirrhoe",
+          "Charon",
+          "Despina",
+          "Enceladus",
+          "Erinome",
+          "Fenrir",
+          "Gacrux",
+          "Iapetus",
+          "Kore",
+          "Laomedeia",
+          "Leda",
+          "Orus",
+          "Pulcherrima",
+          "Puck",
+          "Rasalgethi",
+          "Sadachbia",
+          "Sadaltager",
+          "Schedar",
+          "Sulafat",
+          "Umbriel",
+          "Vindemiatrix",
+          "Zephyr",
+          "Zubenelgenubi"
+        ],
+        "type": "string",
+        "title": "Voice",
+        "default": "Kore",
+        "description": "Voice preset for single-speaker synthesis; ignored when speakers is set. Popular: Kore (firm female), Puck (upbeat male), Charon (calm male), Zephyr (bright female), Aoede (warm female)."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "Host: Welcome back to AI Frontiers, the podcast where we explore the latest breakthroughs in artificial intelligence. Today we have a very special guest. Doctor Chen, thank you for joining us!\nDrChen: Thanks for having me! I'm excited to be here.\nHost: So, let's dive right in. Your recent paper on neural architecture search has been making waves. Can you tell our listeners what inspired this research?\nDrChen: Absolutely. It all started when we noticed that most existing approaches were optimizing for the wrong metrics. We asked ourselves, what if we could let the model design itself?"
+        ],
+        "maxLength": 50000,
+        "minLength": 1,
+        "description": "Text to speak, up to 50,000 characters. Inline delivery cues work (e.g. 'Say cheerfully: Have a wonderful day!', [whispering], [slowly]). For multi-speaker synthesis, prefix lines with the speaker aliases defined in speakers (e.g. 'Alice: Hello!\\nBob: Hi!')."
+      },
+      "language": {
+        "enum": [
+          "Arabic (Egypt)",
+          "Bangla (Bangladesh)",
+          "Dutch (Netherlands)",
+          "English (India)",
+          "English (US)",
+          "French (France)",
+          "German (Germany)",
+          "Hindi (India)",
+          "Indonesian (Indonesia)",
+          "Italian (Italy)",
+          "Japanese (Japan)",
+          "Korean (South Korea)",
+          "Marathi (India)",
+          "Polish (Poland)",
+          "Portuguese (Brazil)",
+          "Romanian (Romania)",
+          "Russian (Russia)",
+          "Spanish (Spain)",
+          "Tamil (India)",
+          "Telugu (India)",
+          "Thai (Thailand)",
+          "Turkish (Turkey)",
+          "Ukrainian (Ukraine)",
+          "Vietnamese (Vietnam)",
+          "Afrikaans (South Africa)",
+          "Albanian (Albania)",
+          "Amharic (Ethiopia)",
+          "Arabic (World)",
+          "Armenian (Armenia)",
+          "Azerbaijani (Azerbaijan)",
+          "Basque (Spain)",
+          "Belarusian (Belarus)",
+          "Bulgarian (Bulgaria)",
+          "Burmese (Myanmar)",
+          "Catalan (Spain)",
+          "Cebuano (Philippines)",
+          "Chinese Mandarin (China)",
+          "Chinese Mandarin (Taiwan)",
+          "Croatian (Croatia)",
+          "Czech (Czech Republic)",
+          "Danish (Denmark)",
+          "English (Australia)",
+          "English (UK)",
+          "Estonian (Estonia)",
+          "Filipino (Philippines)",
+          "Finnish (Finland)",
+          "French (Canada)",
+          "Galician (Spain)",
+          "Georgian (Georgia)",
+          "Greek (Greece)",
+          "Gujarati (India)",
+          "Haitian Creole (Haiti)",
+          "Hebrew (Israel)",
+          "Hungarian (Hungary)",
+          "Icelandic (Iceland)",
+          "Javanese (Java)",
+          "Kannada (India)",
+          "Konkani (India)",
+          "Lao (Laos)",
+          "Latin (Vatican City)",
+          "Latvian (Latvia)",
+          "Lithuanian (Lithuania)",
+          "Luxembourgish (Luxembourg)",
+          "Macedonian (North Macedonia)",
+          "Maithili (India)",
+          "Malagasy (Madagascar)",
+          "Malay (Malaysia)",
+          "Malayalam (India)",
+          "Mongolian (Mongolia)",
+          "Nepali (Nepal)",
+          "Norwegian Bokmal (Norway)",
+          "Norwegian Nynorsk (Norway)",
+          "Odia (India)",
+          "Pashto (Afghanistan)",
+          "Persian (Iran)",
+          "Portuguese (Portugal)",
+          "Punjabi (India)",
+          "Serbian (Serbia)",
+          "Sindhi (India)",
+          "Sinhala (Sri Lanka)",
+          "Slovak (Slovakia)",
+          "Slovenian (Slovenia)",
+          "Spanish (Latin America)",
+          "Spanish (Mexico)",
+          "Swahili (Kenya)",
+          "Swedish (Sweden)",
+          "Urdu (Pakistan)"
+        ],
+        "type": "string",
+        "title": "Language",
+        "examples": [
+          "English (US)"
+        ],
+        "description": "Language to speak. Omit it to detect the language from the text."
+      },
+      "speakers": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "speaker_id",
+            "voice"
+          ],
+          "properties": {
+            "voice": {
+              "enum": [
+                "Achernar",
+                "Achird",
+                "Algenib",
+                "Algieba",
+                "Alnilam",
+                "Aoede",
+                "Autonoe",
+                "Callirrhoe",
+                "Charon",
+                "Despina",
+                "Enceladus",
+                "Erinome",
+                "Fenrir",
+                "Gacrux",
+                "Iapetus",
+                "Kore",
+                "Laomedeia",
+                "Leda",
+                "Orus",
+                "Pulcherrima",
+                "Puck",
+                "Rasalgethi",
+                "Sadachbia",
+                "Sadaltager",
+                "Schedar",
+                "Sulafat",
+                "Umbriel",
+                "Vindemiatrix",
+                "Zephyr",
+                "Zubenelgenubi"
+              ],
+              "type": "string",
+              "title": "Voice",
+              "description": "Voice preset for this speaker."
+            },
+            "speaker_id": {
+              "type": "string",
+              "title": "Speaker ID",
+              "pattern": "^\\w+$",
+              "description": "Alias used as a line prefix in the prompt, e.g. Alice. Letters, digits, and underscores only."
+            }
+          }
+        },
+        "title": "Speakers",
+        "examples": [
+          [
+            {
+              "voice": "Charon",
+              "speaker_id": "Host"
+            },
+            {
+              "voice": "Kore",
+              "speaker_id": "DrChen"
+            }
+          ]
+        ],
+        "description": "Multi-speaker configuration. Each entry maps a speaker alias used in the prompt to a voice preset."
+      },
+      "tts_model": {
+        "enum": [
+          "gemini-2.5-flash-tts",
+          "gemini-2.5-pro-tts"
+        ],
+        "type": "string",
+        "title": "TTS Model",
+        "default": "gemini-2.5-flash-tts",
+        "description": "gemini-2.5-flash-tts: low latency and lower cost. gemini-2.5-pro-tts: highest quality, for podcasts, audiobooks, and other structured long-form speech."
+      },
+      "output_format": {
+        "enum": [
+          "wav",
+          "mp3",
+          "ogg_opus"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "mp3",
+        "description": "mp3: compressed (recommended). wav: 24 kHz 16-bit mono PCM. ogg_opus: Opus in an Ogg container."
+      },
+      "style_instructions": {
+        "type": "string",
+        "title": "Style Instructions",
+        "examples": [
+          "Say the following in a warm, conversational tone"
+        ],
+        "maxLength": 4000,
+        "description": "Optional style and delivery instructions prepended to the prompt: tone, accent, pace, emotion."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://static.sandbase.ai/examples/google/gemini-tts/output_url_0.mp3"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.max(0.01, len(params.prompt ?? \"\") / 1000 * ((params.tts_model ?? \"gemini-2.5-flash-tts\") == \"gemini-2.5-pro-tts\" ? 0.04 : 0.02))",
+    "formula_variables": [
+      "params.prompt",
+      "params.tts_model"
+    ],
+    "reference_price": 0.02,
+    "price_examples": [
+      {
+        "params": {
+          "tts_model": "gemini-2.5-flash-tts"
+        },
+        "usd": 0.01
+      },
+      {
+        "params": {
+          "tts_model": "gemini-2.5-pro-tts"
+        },
+        "usd": 0.01
+      }
+    ]
+  },
+  "readme": "# Gemini 2.5 TTS\n\nGemini 2.5 TTS speaks text with 30 preset voices, supports two-speaker dialogue and natural-language style direction, and covers 80+ languages. Choose Flash for speed or Pro for the highest quality.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text to speak, up to 50,000 characters; inline cues such as `[whispering]` work. |\n| `tts_model` | `gemini-2.5-flash-tts` / `gemini-2.5-pro-tts` | `gemini-2.5-flash-tts` | Flash is faster and cheaper; Pro has the best quality. |\n| `voice` | string | `Kore` | Single-speaker voice preset; ignored when `speakers` is set. See the schema for supported values. |\n| `style_instructions` | string | — | Tone, accent, pace, or emotion, up to 4,000 characters. |\n| `speakers` | array of `{speaker_id, voice}` | — | Multi-speaker setup; prefix prompt lines with each `speaker_id`. |\n| `language` | string | — | Language to speak; omit to auto-detect. See the schema for supported values. |\n| `output_format` | `wav` / `mp3` / `ogg_opus` | `mp3` | Audio file format. |\n\n## Billing\n\n$0.02 per 1,000 characters of `prompt` with Flash, $0.04 with Pro, billed per character with a $0.01 minimum per request.\n\n| Text | Flash | Pro |\n|---|---|---|\n| 200 characters | $0.01 | $0.01 |\n| 1,000 characters | $0.02 | $0.04 |\n| 10,000 characters | $0.20 | $0.40 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Put stable style direction in `style_instructions` and keep `prompt` for the words to speak.\n- For dialogue, define each speaker in `speakers` and start every line with `Alias:`.\n",
+  "page_url": "https://www.sandbase.ai/model/google/gemini-tts",
+  "published_at": "2026-03-20T18:39:43.785Z",
+  "created_at": "2026-05-14T23:57:40.992Z"
+}

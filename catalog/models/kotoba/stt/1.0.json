@@ -1,0 +1,181 @@
+{
+  "name": "kotoba/stt/1.0",
+  "display_name": "Kotoba STT 1.0",
+  "type": "audio",
+  "vendor": "Kotoba Technologies",
+  "vendor_slug": "kotoba",
+  "description": "Kotoba STT 1.0 transcribes short recordings of up to 2 minutes, tuned for Japanese and other East Asian languages. It can return word timestamps, speaker labels, katakana names and preferred spellings for custom keywords.",
+  "tags": [
+    "speech-to-text"
+  ],
+  "capabilities": [
+    "speech-to-text"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "audio",
+      "language"
+    ],
+    "properties": {
+      "kana": {
+        "type": "boolean",
+        "title": "Kana",
+        "default": false,
+        "description": "Write personal and place names in katakana (Japanese)."
+      },
+      "audio": {
+        "type": "string",
+        "title": "Audio",
+        "examples": [
+          "https://static.sandbase.ai/examples/elevenlabs/scribe-v2/input_audio_0.mp3"
+        ],
+        "description": "Speech audio file or URL to transcribe. Up to 2 minutes."
+      },
+      "keywords": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "title": "Keywords",
+        "maxItems": 1000,
+        "description": "Up to 1000 terms of at most 64 characters, such as names or product words, whose spelling the transcript should prefer."
+      },
+      "language": {
+        "enum": [
+          "ja",
+          "en",
+          "ko",
+          "zh",
+          "es",
+          "zh-hk",
+          "zh-tw",
+          "auto"
+        ],
+        "type": "string",
+        "title": "Language",
+        "description": "Language spoken in the audio. Use `auto` to detect it."
+      },
+      "diarization": {
+        "type": "boolean",
+        "title": "Diarization",
+        "default": false,
+        "description": "Attribute words to speakers (`speaker_id` on each word). Word times are null unless `with_timestamps` is also set."
+      },
+      "with_timestamps": {
+        "type": "boolean",
+        "title": "With Timestamps",
+        "default": false,
+        "description": "Return `words` with start and end times for each word."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "Full transcript."
+            },
+            "words": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "end": {
+                    "type": "number"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "start": {
+                    "type": "number"
+                  },
+                  "speaker_id": {
+                    "type": "string"
+                  }
+                }
+              },
+              "description": "Words with `text`, `type` (`word` / `spacing` / `audio_event`), `start` and `end` in seconds (when `with_timestamps`), and `speaker_id` (when `diarization`)."
+            },
+            "language_code": {
+              "type": "string",
+              "description": "Language code of the transcript."
+            },
+            "audio_duration_secs": {
+              "type": "number",
+              "description": "Length of the input audio in seconds."
+            },
+            "language_probability": {
+              "type": "number",
+              "description": "Confidence of the detected language (0–1)."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.ceil(media_duration(params.audio) ?? 120.0) * 0.25 / 3600.0",
+    "formula_variables": [
+      "params.audio"
+    ],
+    "reference_price": 0.004167
+  },
+  "readme": "# Kotoba STT 1.0\n\nKotoba STT 1.0 transcribes clips of up to 2 minutes, tuned for Japanese and East Asian languages, with optional word timestamps and speaker labels.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Recording to transcribe, up to 2 minutes. |\n| `language` | `ja` / `en` / `ko` / `zh` / `es` / `zh-hk` / `zh-tw` / `auto`, required | — | Spoken language; `auto` detects it. |\n| `with_timestamps` | boolean | false | Add start and end times to each word. |\n| `diarization` | boolean | false | Label the speaker of each word; combine with `with_timestamps` for word times. |\n| `kana` | boolean | false | Write Japanese personal and place names in katakana. |\n| `keywords` | array of strings (≤1000, ≤64 chars each) | — | Names or product terms whose spelling the transcript should prefer. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `text` | Full transcript. |\n| `language_code` | Language of the transcript. |\n| `language_probability` | Language confidence (0–1). |\n| `words` | Word list with `text`, `type`, `start` / `end` (seconds, with `with_timestamps`) and `speaker_id` (with `diarization`). |\n| `audio_duration_secs` | Input length in seconds. |\n\n## Billing\n\n$0.25 per hour of input audio ($0.004167 per minute), billed per started second of the measured audio length. If the length cannot be read, the quote assumes the 2-minute maximum.\n\n| Audio | Price |\n|---|---|\n| 30 s | $0.002083 |\n| 1 min | $0.004167 |\n| 2 min | $0.008333 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `openai/wizper`, `elevenlabs/scribe-v2`.\n",
+  "page_url": "https://www.sandbase.ai/model/kotoba/stt/1.0",
+  "published_at": "2026-10-15T06:42:28.988Z",
+  "created_at": "2026-11-29T00:15:31.56Z"
+}

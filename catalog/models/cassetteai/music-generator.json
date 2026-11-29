@@ -1,0 +1,133 @@
+{
+  "name": "cassetteai/music-generator",
+  "display_name": "CassetteAI Music Generator",
+  "type": "audio",
+  "vendor": "CassetteAI",
+  "vendor_slug": "cassetteai",
+  "description": "CassetteAI Music Generator creates instrumental music from a text prompt as 44.1 kHz stereo audio, from 10 seconds to 3 minutes long. A 30-second sample is ready in about 2 seconds.",
+  "tags": [
+    "text-to-music"
+  ],
+  "capabilities": [
+    "text-to-music"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "Smooth chill hip-hop beat with mellow piano melodies, deep bass, and soft drums, perfect for a night drive. Key: D Minor, Tempo: 90 BPM."
+        ],
+        "description": "The prompt to generate music from. Genre, instruments, key and tempo work well."
+      },
+      "duration": {
+        "type": "integer",
+        "title": "Duration",
+        "default": 30,
+        "maximum": 180,
+        "minimum": 10,
+        "description": "Length of the generated music in seconds (10–180)."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(params.duration ?? 30.0) / 60.0 * 0.02",
+    "formula_variables": [
+      "params.duration"
+    ],
+    "reference_price": 0.01,
+    "price_examples": [
+      {
+        "params": {
+          "duration": 10
+        },
+        "usd": 0.003333
+      },
+      {
+        "params": {
+          "duration": 30
+        },
+        "usd": 0.01
+      },
+      {
+        "params": {
+          "duration": 180
+        },
+        "usd": 0.06
+      }
+    ]
+  },
+  "readme": "# CassetteAI Music Generator\n\nCassetteAI Music Generator creates 44.1 kHz stereo music from a prompt, 10 seconds to 3 minutes long, in seconds.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Music description. |\n| `duration` | integer 10–180 | 30 | Length in seconds; sets the price. |\n\n## Billing\n\n$0.02 per minute of generated music, prorated by `duration`.\n\n| Length | Price |\n|---|---|\n| 30 s (default) | $0.01 |\n| 1 min | $0.02 |\n| 3 min | $0.06 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name genre, instruments, mood, key and tempo (BPM).\n\n## Also on SandBase\n\nRelated: `cassetteai/sound-effects-generator`.\n",
+  "page_url": "https://www.sandbase.ai/model/cassetteai/music-generator",
+  "published_at": "2025-03-27T15:08:50.013Z",
+  "created_at": "2026-11-29T00:08:52.822Z"
+}

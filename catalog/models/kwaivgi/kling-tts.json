@@ -1,0 +1,169 @@
+{
+  "name": "kwaivgi/kling-tts",
+  "display_name": "Kling TTS",
+  "type": "audio",
+  "vendor": "KwaiVGI",
+  "vendor_slug": "kwaivgi",
+  "description": "Kling TTS by Kuaishou converts up to 500 characters of text into speech with 46 preset Chinese and English voices and adjustable speaking speed; the same voice IDs are used by Kling lip-sync.",
+  "tags": [
+    "text-to-speech"
+  ],
+  "capabilities": [
+    "text-to-speech"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "text"
+    ],
+    "properties": {
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "examples": [
+          "Hello world! Kling TTS is available on SandBase!"
+        ],
+        "maxLength": 500,
+        "minLength": 1,
+        "description": "The text to be converted to speech, up to 500 characters."
+      },
+      "voice_id": {
+        "enum": [
+          "genshin_vindi2",
+          "zhinen_xuesheng",
+          "AOT",
+          "ai_shatang",
+          "genshin_klee2",
+          "genshin_kirara",
+          "ai_kaiya",
+          "oversea_male1",
+          "ai_chenjiahao_712",
+          "girlfriend_4_speech02",
+          "chat1_female_new-3",
+          "chat_0407_5-1",
+          "cartoon-boy-07",
+          "uk_boy1",
+          "cartoon-girl-01",
+          "PeppaPig_platform",
+          "ai_huangzhong_712",
+          "ai_huangyaoshi_712",
+          "ai_laoguowang_712",
+          "chengshu_jiejie",
+          "you_pingjing",
+          "calm_story1",
+          "uk_man2",
+          "laopopo_speech02",
+          "heainainai_speech02",
+          "reader_en_m-v1",
+          "commercial_lady_en_f-v1",
+          "tiyuxi_xuedi",
+          "tiexin_nanyou",
+          "girlfriend_1_speech02",
+          "girlfriend_2_speech02",
+          "zhuxi_speech02",
+          "uk_oldman3",
+          "dongbeilaotie_speech02",
+          "chongqingxiaohuo_speech02",
+          "chuanmeizi_speech02",
+          "chaoshandashu_speech02",
+          "ai_taiwan_man2_speech02",
+          "xianzhanggui_speech02",
+          "tianjinjiejie_speech02",
+          "diyinnansang_DB_CN_M_04-v2",
+          "yizhipiannan-v1",
+          "guanxiaofang-v2",
+          "tianmeixuemei-v1",
+          "daopianyansang-v1",
+          "mengwa-v1"
+        ],
+        "type": "string",
+        "title": "Voice ID",
+        "default": "genshin_vindi2",
+        "description": "Preset Kling voice used for synthesis (Chinese and English voices)."
+      },
+      "voice_speed": {
+        "step": 0.1,
+        "type": "number",
+        "title": "Voice Speed",
+        "default": 1,
+        "maximum": 2,
+        "minimum": 0.8,
+        "description": "Rate of speech, 0.8-2.0."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://static.sandbase.ai/examples/kwaivgi/kling-tts/output_url_0.mp3"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.007
+  },
+  "readme": "# Kling TTS\n\nKling TTS reads up to 500 characters of text with one of 46 preset Chinese and English voices, at 0.8–2× speed. The voice IDs match the ones used by Kling lip-sync.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak, up to 500 characters. |\n| `voice_id` | string | `genshin_vindi2` | Preset voice. See the schema for supported values. |\n| `voice_speed` | number 0.8–2 | 1 | Speaking rate. |\n\n## Billing\n\n$0.007 per request.\n\n| Request | Price |\n|---|---|\n| One clip (up to 500 characters) | $0.007 |\n| 10 clips | $0.07 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `kwaivgi/kling-video/create-voice`.\n",
+  "page_url": "https://www.sandbase.ai/model/kwaivgi/kling-tts",
+  "published_at": "2025-09-13T07:45:11.363Z",
+  "created_at": "2026-06-01T13:58:45.188Z"
+}

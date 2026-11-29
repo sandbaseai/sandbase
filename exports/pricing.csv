@@ -30,6 +30,11 @@ aaa/state-price-details,api,AAA,per_call,0.01,,,,,,async,POST /v1/run
 accuweather/list-cities,api,AccuWeather,per_call,0.01,,,,,,async,POST /v1/run
 accuweather/search-locations,api,AccuWeather,per_call,0.01,,,,,,async,POST /v1/run
 accuweather/weather,api,AccuWeather,per_call,0.05,,,,,,async,POST /v1/run
+ace/ace-step,audio,ACE Studio,formula,,,,0.001,0.048,,async,POST /v1/run
+ace/ace-step/audio-inpaint,audio,ACE Studio,formula,,,,0.012,0.012,,async,POST /v1/run
+ace/ace-step/audio-outpaint,audio,ACE Studio,formula,,,,0.018,0.018,,async,POST /v1/run
+ace/ace-step/audio-to-audio,audio,ACE Studio,formula,,,,0.012,0.012,,async,POST /v1/run
+ace/ace-step/prompt-to-audio,audio,ACE Studio,formula,,,,0.001,0.048,,async,POST /v1/run
 ahrefs/batch-analysis-batch-analysis,api,Ahrefs,usage_based,,,,0.013545,0.013545,,async,POST /v1/run
 ahrefs/domain-rating,api,Ahrefs,per_call,0.08,,,,,,sync,POST /v1/run
 ahrefs/keywords-explorer-matching-terms,api,Ahrefs,usage_based,,,,0.01419,0.01419,,async,POST /v1/run
@@ -87,6 +92,10 @@ alibaba/happy-horse/text-to-video,video,Alibaba,formula,,,,0.42,1.92,,async,POST
 alibaba/happy-horse/video-edit,video,Alibaba,formula,,,,1.4,1.4,,async,POST /v1/run
 alibaba/qwen-3-tts/0.6b,audio,Alibaba,formula,,,,0.00077,0.00077,,async,POST /v1/run
 alibaba/qwen-3-tts/1.7b,audio,Alibaba,formula,,,,0.00099,0.00099,,async,POST /v1/run
+alibaba/qwen-3-tts/clone-voice/0.6b,audio,Alibaba,formula,,,,0.0007,0.0007,,async,POST /v1/run
+alibaba/qwen-3-tts/clone-voice/1.7b,audio,Alibaba,formula,,,,0.0008,0.0008,,async,POST /v1/run
+alibaba/qwen-3-tts/voice-design/1.7b,audio,Alibaba,formula,,,,0,0,,async,POST /v1/run
+alibaba/qwen-audio-3-tts,audio,Alibaba,formula,,,,0,0,,async,POST /v1/run
 alibaba/qwen-image-2,image,Alibaba,formula,,,,0.035,0.035,,async,POST /v1/run
 alibaba/qwen-image-3/edit,image,Alibaba,formula,,,,0.043,0.043,,async,POST /v1/run
 alibaba/qwen-image-3/text-to-image,image,Alibaba,formula,,,,0.04,0.45,,async,POST /v1/run
@@ -218,6 +227,7 @@ arxiv/paper,api,arXiv,per_call,0.03,,,,,,sync,POST /v1/run
 arxiv/search-papers,api,arXiv,per_call,0.03,,,,,,sync,POST /v1/run
 asos/product,api,ASOS,usage_based,,,,0.0009,0.0009,,sync,POST /v1/run
 asos/search,api,ASOS,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
+async/tts-pro/1.0,audio,Async,formula,,,,0,0,,async,POST /v1/run
 autozone/product,api,AutoZone,per_call,0.01,,,,,,sync,POST /v1/run
 autozone/scrape/category,api,AutoZone,per_call,0.012,,,,,,async,POST /v1/run
 autozone/search,api,AutoZone,per_call,0.01,,,,,,sync,POST /v1/run
@@ -332,7 +342,9 @@ bytedance/dreamactor/2.0,video,Bytedance,formula,,,,0.25,0.25,,async,POST /v1/ru
 bytedance/omnihuman/1.5,video,Bytedance,formula,,,,0.8,0.8,,async,POST /v1/run
 bytedance/omnihuman/2.0,video,Bytedance,formula,,,,0.525,0.525,,async,POST /v1/run
 bytedance/seed-2.1-pro,llm,Bytedance,per_token,,0.890208,4.451039,,,,sync,POST /v1/chat/completions
+bytedance/seed-audio/1.0,audio,Bytedance,formula,,,,0.1875,0.1875,,async,POST /v1/run
 bytedance/seed-speech/tts/2.0,audio,Bytedance,formula,,,,0.06,0.06,,async,POST /v1/run
+bytedance/seed-tts/3.0,audio,Bytedance,formula,,,,0,0,,async,POST /v1/run
 bytedance/seedance/2.0/fast/image-to-video,video,Bytedance,formula,,,,0.4,1.6,,async,POST /v1/run
 bytedance/seedance/2.0/fast/reference-to-video,video,Bytedance,formula,,,,1,1,,async,POST /v1/run
 bytedance/seedance/2.0/fast/text-to-video,video,Bytedance,formula,,,,0.4,1.6,,async,POST /v1/run
@@ -365,6 +377,8 @@ capterra/category-products,api,Capterra,per_call,0.01,,,,,,async,POST /v1/run
 capterra/product-details,api,Capterra,per_call,0.01,,,,,,async,POST /v1/run
 capterra/product-reviews,api,Capterra,usage_based,,,,0.0077,0.0077,,sync,POST /v1/run
 capterra/search-software,api,Capterra,per_call,0.01,,,,,,async,POST /v1/run
+cassetteai/music-generator,audio,CassetteAI,formula,,,,0.003333,0.06,,async,POST /v1/run
+cassetteai/sound-effects-generator,audio,CassetteAI,per_call,0.01,,,,,,async,POST /v1/run
 censusdata-xyz/explore-variables,api,US Census,formula,,,,0,0,,async,POST /v1/run
 censusdata-xyz/query,api,US Census,per_call,0.01,,,,,,async,POST /v1/run
 channel3/brands,api,Channel3,formula,,,,0,0,,async,POST /v1/run
@@ -389,6 +403,7 @@ clutch/company-reviews,api,Clutch,per_call,0.01,,,,,,async,POST /v1/run
 clutch/list-categories,api,Clutch,per_call,0.01,,,,,,async,POST /v1/run
 clutch/search-companies,api,Clutch,per_call,0.01,,,,,,async,POST /v1/run
 cn-social/search,api,China Social Media,per_call,0.028571,,,,,,sync,POST /v1/run
+cohere/transcribe,audio,Cohere,formula,,,,0.004167,0.004167,,async,POST /v1/run
 coingecko/api-volume-chart,api,CoinGecko,per_call,0.008,,,,,,sync,POST /v1/run
 coingecko/coins,api,CoinGecko,per_call,0.008,,,,,,sync,POST /v1/run
 coingecko/coins-categories,api,CoinGecko,per_call,0.008,,,,,,sync,POST /v1/run
@@ -1180,10 +1195,14 @@ google/gemini-omni-flash/edit,video,Google,formula,,,,1.2,1.2,,async,POST /v1/ru
 google/gemini-omni-flash/image-to-video,video,Google,formula,,,,0.39,1.3,,async,POST /v1/run
 google/gemini-omni-flash/reference-to-video,video,Google,formula,,,,0.39,1.3,,async,POST /v1/run
 google/gemini-omni-flash/text-to-video,video,Google,formula,,,,0.39,1.3,,async,POST /v1/run
+google/gemini-tts,audio,Google,formula,,,,0.01,0.01,,async,POST /v1/run
 google/images,api,Google,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
 google/jobs,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
 google/lens,api,Google,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
 google/local,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
+google/lyria-2,audio,Google,formula,,,,0.1,0.1,,async,POST /v1/run
+google/lyria-3-clip-preview,audio,Google,per_token,,0,0,0.04,0.04,,async,POST /v1/run
+google/lyria-3-pro-preview,audio,Google,per_token,,0,0,0.08,0.08,,async,POST /v1/run
 google/lyria-3.5,audio,Google,per_token,,0,0,0.1,0.1,,async,POST /v1/run
 google/nano-banana-2,image,Google,formula,,,,0.045,0.165,,async,POST /v1/run
 google/nano-banana-2-lite,image,Google,per_call,0.0336,,,,,,async,POST /v1/run
@@ -1239,6 +1258,8 @@ heygen/heygen-voice/turbo,audio,HeyGen,formula,,,,0.004,0.004,,async,POST /v1/ru
 heygen/lipsync/precision,video,HeyGen,formula,,,,0.5,0.5,,async,POST /v1/run
 heygen/lipsync/speed,video,HeyGen,formula,,,,0.25,0.25,,async,POST /v1/run
 heygen/video-agent/v3,video,HeyGen,formula,,,,1.02,1.02,,async,POST /v1/run
+heygen/voice,audio,HeyGen,formula,,,,0,0,,async,POST /v1/run
+heygen/voice/turbo,audio,HeyGen,formula,,,,0,0,,async,POST /v1/run
 hidream-ai/hidream-o1/dev,image,HiDream,per_call,0.02,,,,,,async,POST /v1/run
 hitem3d/hi3d/image-to-3d,image,Hitem3D,formula,,,,0.4,0.9,,async,POST /v1/run
 hitem3d/hi3d/multi-view-to-3d,image,Hitem3D,formula,,,,0.4,0.9,,async,POST /v1/run
@@ -1405,6 +1426,7 @@ instagram/v3/user-profile,api,Instagram,per_call,0.008,,,,,,sync,POST /v1/run
 instagram/v3/user-reels,api,Instagram,per_call,0.008,,,,,,sync,POST /v1/run
 instagram/v3/user-stories,api,Instagram,per_call,0.008,,,,,,sync,POST /v1/run
 instagram/v3/user-tagged-posts,api,Instagram,per_call,0.008,,,,,,sync,POST /v1/run
+inworld/tts-1.5-max,audio,Inworld,formula,,,,0,0,,async,POST /v1/run
 iqair/city-air-quality,api,IQAir,per_call,0.01,,,,,,async,POST /v1/run
 iqair/live-city-ranking,api,IQAir,per_call,0.01,,,,,,async,POST /v1/run
 iqair/map-data,api,IQAir,per_call,0.01,,,,,,async,POST /v1/run
@@ -1422,6 +1444,7 @@ kalshi/trades,api,Kalshi,per_call,0.02,,,,,,sync,POST /v1/run
 kbb/lease-deals,api,Kelley Blue Book,per_call,0.01,,,,,,async,POST /v1/run
 kbb/obd-codes,api,Kelley Blue Book,per_call,0.01,,,,,,async,POST /v1/run
 kbb/years,api,Kelley Blue Book,per_call,0.01,,,,,,async,POST /v1/run
+kotoba/stt/1.0,audio,Kotoba Technologies,formula,,,,0.004167,0.004167,,async,POST /v1/run
 kroger/product,api,Kroger,per_call,0.00015,,,,,,async,POST /v1/run
 kroger/search,api,Kroger,per_call,0.00015,,,,,,async,POST /v1/run
 kuaishou/app/brand-top-list,api,Kuaishou,per_call,0.001,,,,,,sync,POST /v1/run
@@ -1469,11 +1492,13 @@ kwaivgi/kling-image/o3/edit,image,KwaiVGI,formula,,,,0.028,0.056,,async,POST /v1
 kwaivgi/kling-image/v4,image,KwaiVGI,formula,,,,0.063,1.413,,async,POST /v1/run
 kwaivgi/kling-image/v4/edit,image,KwaiVGI,formula,,,,0.066,1.416,,async,POST /v1/run
 kwaivgi/kling-image/v4/long-image,image,KwaiVGI,formula,,,,0.235,0.862,,async,POST /v1/run
+kwaivgi/kling-tts,audio,KwaiVGI,per_call,0.007,,,,,,async,POST /v1/run
 kwaivgi/kling-video/3.0/omni/pro/image-to-video,video,KwaiVGI,formula,,,,0.336,0.896,,async,POST /v1/run
 kwaivgi/kling-video/3.0/omni/pro/reference-to-video,video,KwaiVGI,formula,,,,0.336,0.896,,async,POST /v1/run
 kwaivgi/kling-video/3.0/omni/pro/video-to-video/edit,video,KwaiVGI,formula,,,,0.84,0.84,,async,POST /v1/run
 kwaivgi/kling-video/ai-avatar/2.0/pro,video,KwaiVGI,formula,,,,0.575,0.575,,async,POST /v1/run
 kwaivgi/kling-video/ai-avatar/2.0/standard,video,KwaiVGI,formula,,,,0.281,0.281,,async,POST /v1/run
+kwaivgi/kling-video/create-voice,audio,KwaiVGI,per_call,0.035,,,,,,async,POST /v1/run
 kwaivgi/kling-video/o3,video,KwaiVGI,formula,,,,0.252,3.36,,async,POST /v1/run
 kwaivgi/kling-video/o3/4k/edit,video,KwaiVGI,formula,,,,2.1,2.1,,async,POST /v1/run
 kwaivgi/kling-video/o3/4k/image-to-video,video,KwaiVGI,formula,,,,1.26,3.36,,async,POST /v1/run
@@ -1515,6 +1540,7 @@ kwaivgi/kling-video/v4/image-to-video,video,KwaiVGI,formula,,,,0.471,18.81,,asyn
 kwaivgi/kling-video/v4/reference-to-video,video,KwaiVGI,formula,,,,1.175,1.175,,async,POST /v1/run
 kwaivgi/kling-video/v4/text-to-video,video,KwaiVGI,formula,,,,0.471,18.81,,async,POST /v1/run
 kwaivgi/kling-video/v4/video-edit,video,KwaiVGI,formula,,,,8.46,8.46,,async,POST /v1/run
+kwaivgi/kling-video/video-to-audio,audio,KwaiVGI,formula,,,,0.035,0.035,,async,POST /v1/run
 lemon8/app/discover-banners,api,Lemon8,per_call,0.001,,,,,,sync,POST /v1/run
 lemon8/app/discover-tab,api,Lemon8,per_call,0.001,,,,,,sync,POST /v1/run
 lemon8/app/discover-tab-information-tabs,api,Lemon8,per_call,0.001,,,,,,sync,POST /v1/run
@@ -1649,11 +1675,15 @@ meshy/t2/image-to-3d,image,Meshy,formula,,,,0.2,1.12,,async,POST /v1/run
 meshy/t2/text-to-3d,image,Meshy,formula,,,,0.2,1.12,,async,POST /v1/run
 meshy/text-to-motion,image,Meshy,formula,,,,0.12,0.4,,async,POST /v1/run
 meshy/uv-unwrap,image,Meshy,per_call,0.2,,,,,,async,POST /v1/run
+meta/demucs,audio,Meta,formula,,,,0.042,0.042,,async,POST /v1/run
 meta/llama-3.3-70b-instruct,llm,Meta,per_token,,0.1,0.32,,,,sync,POST /v1/chat/completions
 meta/sam-3/3d-align,image,Meta,per_call,0.024,,,,,,async,POST /v1/run
 meta/sam-3/3d-body,image,Meta,per_call,0.024,,,,,,async,POST /v1/run
 meta/sam-3/3d-objects,image,Meta,formula,,,,0.024,0.024,,async,POST /v1/run
 meta/sam-3/image,image,Meta,per_call,0.005,,,,,,async,POST /v1/run
+meta/sam-audio/separate,audio,Meta,formula,,,,0.05,0.05,,async,POST /v1/run
+meta/sam-audio/span-separate,audio,Meta,formula,,,,0.05,0.05,,async,POST /v1/run
+meta/sam-audio/visual-separate,audio,Meta,formula,,,,0.05,0.05,,async,POST /v1/run
 microsoft/mai-image-2.5-pro/edit,image,Microsoft,formula,,,,0.29,0.29,,async,POST /v1/run
 microsoft/mai-image-2.5/edit,image,Microsoft,per_call,0.05,,,,,,async,POST /v1/run
 microsoft/mai-image-2.7,image,Microsoft,formula,,,,0.07,0.07,,async,POST /v1/run
@@ -1662,6 +1692,9 @@ microsoft/mai-image-2.7-flash/edit,image,Microsoft,formula,,,,0.025,0.025,,async
 microsoft/mai-image-2.7/edit,image,Microsoft,formula,,,,0.07,0.07,,async,POST /v1/run
 microsoft/moge-2,image,Microsoft,per_call,0.05,,,,,,async,POST /v1/run
 microsoft/moge-3,image,Microsoft,per_call,0.075,,,,,,async,POST /v1/run
+microsoft/vibevoice,audio,Microsoft,formula,,,,0.04,0.04,,async,POST /v1/run
+microsoft/vibevoice/0.5b,audio,Microsoft,formula,,,,0.02,0.02,,async,POST /v1/run
+microsoft/vibevoice/7b,audio,Microsoft,formula,,,,0.04,0.04,,async,POST /v1/run
 midjourney/midjourney-v8.1,image,Midjourney,formula,,,,0.08,0.12,,async,POST /v1/run
 minimax/h3-image,image,MiniMax,formula,,,,0.03,0.09,,async,POST /v1/run
 minimax/h3-image-highspeed,image,MiniMax,formula,,,,0.05,0.18,,async,POST /v1/run
@@ -1686,18 +1719,32 @@ minimax/minimax-m2.5,llm,Minimax,per_token,,0.3,1.2,,,,sync,POST /v1/chat/comple
 minimax/minimax-m2.7,llm,Minimax,per_token,,0.3,1.2,,,,sync,POST /v1/chat/completions
 minimax/minimax-m3,llm,Minimax,per_token,,0.3,1.2,,,,sync,POST /v1/chat/completions
 minimax/minimax-m3.1-flash,llm,Minimax,per_token,,0.15,0.6,,,,sync,POST /v1/chat/completions
+minimax/minimax-music,audio,MiniMax,formula,,,,0.35,0.35,,async,POST /v1/run
+minimax/music/2.5,audio,MiniMax,formula,,,,0.15,0.15,,async,POST /v1/run
 minimax/music/2.6,audio,MiniMax,formula,,,,0.15,0.15,,async,POST /v1/run
 minimax/music/3,audio,MiniMax,formula,,,,0.002,0.6,,async,POST /v1/run
+minimax/music/v1.5,audio,MiniMax,formula,,,,0.03,0.03,,async,POST /v1/run
+minimax/music/v2,audio,MiniMax,formula,,,,0.03,0.03,,async,POST /v1/run
+minimax/preview/speech-2.5-hd,audio,MiniMax,formula,,,,0.0026,0.0026,,async,POST /v1/run
+minimax/preview/speech-2.5-turbo,audio,MiniMax,formula,,,,0.00156,0.00156,,async,POST /v1/run
+minimax/speech/02-hd,audio,MiniMax,formula,,,,0.0026,0.0026,,async,POST /v1/run
+minimax/speech/02-turbo,audio,MiniMax,formula,,,,0.00156,0.00156,,async,POST /v1/run
 minimax/speech/2.6/hd,audio,MiniMax,formula,,,,0.0026,0.0026,,async,POST /v1/run
 minimax/speech/2.6/turbo,audio,MiniMax,formula,,,,0.00156,0.00156,,async,POST /v1/run
 minimax/speech/2.8/hd,audio,MiniMax,formula,,,,0.0026,0.0026,,async,POST /v1/run
 minimax/speech/2.8/turbo,audio,MiniMax,formula,,,,0.00156,0.00156,,async,POST /v1/run
 minimax/voice-clone,audio,MiniMax,formula,,,,1.8,1.8,,async,POST /v1/run
 minimax/voice-design,audio,MiniMax,formula,,,,3.03,3.03,,async,POST /v1/run
+mirelo/sfx2.0/text-to-audio,audio,Mirelo,formula,,,,0.002,12,,async,POST /v1/run
+mirelo/sfx2.0/video-to-audio,audio,Mirelo,formula,,,,0.2,0.2,,async,POST /v1/run
 moonshotai/kimi-k2.5,llm,Moonshotai,per_token,,0.6,3,,,,sync,POST /v1/chat/completions
 moonshotai/kimi-k2.6,llm,Moonshotai,per_token,,0.95,4,,,,sync,POST /v1/chat/completions
 moonshotai/kimi-k3,llm,Moonshotai,per_token,,3,15,,,,sync,POST /v1/chat/completions
 moonshotai/kimi-k3.1-pro,llm,Moonshotai,per_token,,2,10,,,,sync,POST /v1/chat/completions
+mureka/8/instrumental,audio,Mureka,formula,,,,0.07,0.07,,async,POST /v1/run
+mureka/8/song,audio,Mureka,formula,,,,0.3,0.3,,async,POST /v1/run
+mureka/8/song/extend,audio,Mureka,formula,,,,0.15,0.15,,async,POST /v1/run
+mureka/8/song/remix,audio,Mureka,formula,,,,0.2,0.2,,async,POST /v1/run
 napa/search,api,NAPA,per_call,0.01,,,,,,sync,POST /v1/run
 nasdaq/cryptocurrency-quote,api,Nasdaq,per_call,0.01,,,,,,async,POST /v1/run
 nasdaq/earnings-calendar,api,Nasdaq,per_call,0.01,,,,,,async,POST /v1/run

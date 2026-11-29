@@ -1,0 +1,140 @@
+{
+  "name": "meta/sam-audio/visual-separate",
+  "display_name": "SAM Audio Visual Separate",
+  "type": "audio",
+  "vendor": "Meta",
+  "vendor_slug": "meta",
+  "description": "SAM Audio by Meta isolates the sound of an object or person in a video, guided by an optional mask video and text description. It returns the isolated target and the residual audio as separate files.",
+  "tags": [
+    "video-to-audio"
+  ],
+  "capabilities": [
+    "video-to-audio"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "video"
+    ],
+    "properties": {
+      "video": {
+        "type": "string",
+        "title": "Video",
+        "description": "Video file or URL to process (MP4, MOV, etc.)."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "default": "",
+        "examples": [
+          "man on the left"
+        ],
+        "description": "Optional text describing the target sound or object."
+      },
+      "mask_video": {
+        "type": "string",
+        "title": "Mask Video",
+        "description": "Optional mask video file or URL marking the target object (black = target, white = background)."
+      },
+      "output_format": {
+        "enum": [
+          "wav",
+          "mp3"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "wav",
+        "description": "Output audio format."
+      },
+      "reranking_candidates": {
+        "type": "integer",
+        "title": "Reranking Candidates",
+        "default": 1,
+        "maximum": 4,
+        "minimum": 1,
+        "description": "Number of candidates to generate and rank (1–4). Higher improves quality but adds $0.025 per 30 s per extra candidate."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "URL of the isolated target sound."
+            },
+            "duration": {
+              "type": "number",
+              "description": "Length of the output audio in seconds."
+            },
+            "residual_url": {
+              "type": "string",
+              "description": "URL of everything else in the audio."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.ceil((usage.duration ?? media_duration(params.video) ?? 600.0) / 30.0) * (0.05 + 0.025 * ((params.reranking_candidates ?? 1) - 1))",
+    "formula_variables": [
+      "params.reranking_candidates",
+      "params.video",
+      "usage.duration"
+    ],
+    "reference_price": 0.05
+  },
+  "readme": "# SAM Audio Visual Separate\n\nSAM Audio isolates the sound made by an object or person in a video, guided by an optional mask video and prompt.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video file or URL, required | — | Source video (MP4, MOV). |\n| `prompt` | string | empty | Hint about the target, for example `man on the left`. |\n| `mask_video` | video file or URL | — | Binary mask video: black is the target, white the background. |\n| `reranking_candidates` | integer 1–4 | 1 | Extra candidates improve quality; each adds $0.025 per 30 s. |\n| `output_format` | `wav` / `mp3` | `wav` | Output file format. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | Isolated target sound. |\n| `residual_url` | Everything else (the input minus the target). |\n| `duration` | Output length in seconds. |\n\n## Billing\n\n$0.05 per started 30 seconds of output audio, plus $0.025 per 30 seconds for each extra reranking candidate. The final charge uses the measured output length; the quote uses the video length (10 minutes if it cannot be read).\n\n| Video | Price |\n|---|---|\n| 30 s, 1 candidate | $0.05 |\n| 2 min, 1 candidate | $0.20 |\n| 2 min, 4 candidates | $0.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the target by position or appearance, for example `woman in the red jacket`.\n\n## Also on SandBase\n\nRelated: `meta/sam-audio/separate`, `meta/sam-audio/span-separate`.\n",
+  "page_url": "https://www.sandbase.ai/model/meta/sam-audio/visual-separate",
+  "published_at": "2025-12-30T16:16:20.141Z",
+  "created_at": "2026-11-29T00:22:02.08Z"
+}

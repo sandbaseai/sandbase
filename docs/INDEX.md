@@ -1,9 +1,9 @@
 # SandBase capability index
 
-2854 capabilities · generated 2026-11-28T20:21:00Z
+2901 capabilities · generated 2026-11-29T00:44:11Z
 
 - [api](#api) (2247)
-- [audio](#audio) (37)
+- [audio](#audio) (84)
 - [embedding](#embedding) (2)
 - [image](#image) (222)
 - [llm](#llm) (133)
@@ -2265,9 +2265,24 @@
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
+| [`ace/ace-step`](models/ace/ace-step.md) | 0.001–0.048 | async | ACE-Step generates a complete song up to 4 minutes from genre tags and optional lyrics, with vocals or as an… |
+| [`ace/ace-step/audio-inpaint`](models/ace/ace-step/audio-inpaint.md) | ~0.012 | async | ACE-Step Audio Inpaint regenerates a chosen time range inside an existing song from genre tags and lyrics, keeping the… |
+| [`ace/ace-step/audio-outpaint`](models/ace/ace-step/audio-outpaint.md) | ~0.018 | async | ACE-Step Audio Outpaint extends an existing song before its start, after its end, or both, generating up to 107… |
+| [`ace/ace-step/audio-to-audio`](models/ace/ace-step/audio-to-audio.md) | ~0.012 | async | ACE-Step Audio to Audio remixes an existing song with new genre tags, or rewrites only its lyrics while keeping the… |
+| [`ace/ace-step/prompt-to-audio`](models/ace/ace-step/prompt-to-audio.md) | 0.001–0.048 | async | ACE-Step Prompt to Audio turns a plain-language music brief into a complete song up to 4 minutes, writing the genre… |
 | [`alibaba/qwen-3-tts/0.6b`](models/alibaba/qwen-3-tts/0.6b.md) | 0.00077 | async | Qwen 3 Tts 0.6b is Alibaba's text-to-speech AI model. Generate human-like voiceovers with expressive intonation,… |
 | [`alibaba/qwen-3-tts/1.7b`](models/alibaba/qwen-3-tts/1.7b.md) | 0.00099 | async | Qwen 3 Tts 1.7b is Alibaba's text-to-speech AI model. Generate human-like voiceovers with expressive intonation,… |
+| [`alibaba/qwen-3-tts/clone-voice/0.6b`](models/alibaba/qwen-3-tts/clone-voice/0.6b.md) | ~0.0007 | async | Qwen 3 TTS - Clone Voice [0.6B] builds a reusable speaker embedding (safetensors file) from up to 5 minutes of… |
+| [`alibaba/qwen-3-tts/clone-voice/1.7b`](models/alibaba/qwen-3-tts/clone-voice/1.7b.md) | ~0.0008 | async | Qwen 3 TTS - Clone Voice [1.7B] builds a reusable speaker embedding (safetensors file) from up to 5 minutes of… |
+| [`alibaba/qwen-3-tts/voice-design/1.7b`](models/alibaba/qwen-3-tts/voice-design/1.7b.md) | 0 | async | Qwen 3 TTS Voice Design [1.7B] creates a new voice from a natural-language description and speaks your text with it,… |
+| [`alibaba/qwen-audio-3-tts`](models/alibaba/qwen-audio-3-tts.md) | 0 | async | Qwen Audio 3.0 TTS Flash by Alibaba converts text into natural speech in 10 languages with 45 preset voices. It is… |
+| [`async/tts-pro/1.0`](models/async/tts-pro/1.0.md) | 0 | async | Async TTS Pro 1.0 generates professional voiceovers from text with 100 preset voices and text-based control over… |
+| [`bytedance/seed-audio/1.0`](models/bytedance/seed-audio/1.0.md) | ~0.1875 | async | Seed Audio 1.0 by ByteDance generates natural speech and audio from text, guided by a preset or cloned voice, up to… |
 | [`bytedance/seed-speech/tts/2.0`](models/bytedance/seed-speech/tts/2.0.md) | 0.06 | async | Seed Speech Tts 2.0 is Bytedance's text-to-speech AI model. Generate human-like voiceovers with expressive intonation,… |
+| [`bytedance/seed-tts/3.0`](models/bytedance/seed-tts/3.0.md) | 0 | async | Seed TTS 3.0 by ByteDance turns text into natural multilingual speech with 500+ preset voices, Chinese dialect… |
+| [`cassetteai/music-generator`](models/cassetteai/music-generator.md) | 0.003333–0.06 | async | CassetteAI Music Generator creates instrumental music from a text prompt as 44.1 kHz stereo audio, from 10 seconds to… |
+| [`cassetteai/sound-effects-generator`](models/cassetteai/sound-effects-generator.md) | 0.01 / call | async | CassetteAI Sound Effects Generator creates realistic sound effects from a text prompt, up to 30 seconds long, in about… |
+| [`cohere/transcribe`](models/cohere/transcribe.md) | ~0.004167 | async | Cohere Transcribe converts recorded speech in 14 languages into accurate text with optional punctuation and… |
 | [`elevenlabs/audio-isolation`](models/elevenlabs/audio-isolation.md) | ~0.11 | async | ElevenLabs Audio Isolation removes background noise and music from an audio or video file and returns the clean speech… |
 | [`elevenlabs/forced-alignment`](models/elevenlabs/forced-alignment.md) | ~0.3 | async | ElevenLabs Forced Alignment matches a known transcript to an audio file and returns start and end timestamps for every… |
 | [`elevenlabs/multilingual-v2`](models/elevenlabs/multilingual-v2.md) | 0.2 | async | Eleven Multilingual v2 is ElevenLabs' stable, lifelike text-to-speech model for 29 languages. Choose a voice, set… |
@@ -2287,17 +2302,49 @@
 | [`google/gemini-3.1-flash-tts`](models/google/gemini-3.1-flash-tts.md) | 0.05 | async | Gemini 3.1 Flash Tts by Google - convert text to natural-sounding speech with AI. Supports multiple voices, languages,… |
 | [`google/gemini-3.8-flash-lite-tts`](models/google/gemini-3.8-flash-lite-tts.md) | 0.03 | async | Gemini 3.8 Flash Lite TTS by Google turns text into expressive speech with 30 prebuilt voices and natural-language… |
 | [`google/gemini-3.8-flash-tts`](models/google/gemini-3.8-flash-tts.md) | 0.045 | async | Gemini 3.8 Flash TTS by Google turns text into expressive speech with 30 prebuilt voices and natural-language style… |
+| [`google/gemini-tts`](models/google/gemini-tts.md) | 0.01 | async | Gemini 2.5 TTS by Google turns text into expressive speech with 30 voices, single- or multi-speaker dialogue, and… |
+| [`google/lyria-2`](models/google/lyria-2.md) | 0.1 | async | Lyria 2 is Google's text-to-music model that generates a 30-second instrumental track as 48 kHz WAV audio from a… |
+| [`google/lyria-3-clip-preview`](models/google/lyria-3-clip-preview.md) | 0 / 0 per 1M tok | async | Lyria 3 Clip is Google's music generation model for 30-second clips, loops, and previews, including vocals and lyrics.… |
+| [`google/lyria-3-pro-preview`](models/google/lyria-3-pro-preview.md) | 0 / 0 per 1M tok | async | Lyria 3 Pro is Google's music generation model for full-length songs up to about three minutes, with verses, choruses,… |
 | [`google/lyria-3.5`](models/google/lyria-3.5.md) | 0 / 0 per 1M tok | async | Lyria 3.5 is Google's flagship music generation model for full-length songs up to a few minutes, with verses,… |
 | [`heygen/heygen-voice`](models/heygen/heygen-voice.md) | 0.03 | async | HeyGen Voice turns text into natural speech in 39 languages, with 24 public voices or a cloned voice from a reference… |
 | [`heygen/heygen-voice/turbo`](models/heygen/heygen-voice/turbo.md) | 0.004 | async | HeyGen Voice Turbo is the faster, lower-cost HeyGen text-to-speech model, with the same voices, languages and voice… |
+| [`heygen/voice`](models/heygen/voice.md) | 0 | async | HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice… |
+| [`heygen/voice/turbo`](models/heygen/voice/turbo.md) | 0 | async | HeyGen Voice Turbo turns text into natural, expressive speech in 39 languages with 24 public voices or an instant… |
+| [`inworld/tts-1.5-max`](models/inworld/tts-1.5-max.md) | 0 | async | Inworld TTS 1.5 Max converts text into natural, expressive speech with 113 preset voices across 15 languages,… |
+| [`kotoba/stt/1.0`](models/kotoba/stt/1.0.md) | ~0.004167 | async | Kotoba STT 1.0 transcribes short recordings of up to 2 minutes, tuned for Japanese and other East Asian languages. It… |
+| [`kwaivgi/kling-tts`](models/kwaivgi/kling-tts.md) | 0.007 / call | async | Kling TTS by Kuaishou converts up to 500 characters of text into speech with 46 preset Chinese and English voices and… |
+| [`kwaivgi/kling-video/create-voice`](models/kwaivgi/kling-video/create-voice.md) | 0.035 / call | async | Kling Create Voice turns a 5-30 second voice sample into a reusable custom voice ID. Pass the returned voice_id in… |
+| [`kwaivgi/kling-video/video-to-audio`](models/kwaivgi/kling-video/video-to-audio.md) | 0.035 | async | Kling Video to Audio generates sound effects and background music for a 3–20 second video and returns both the MP3… |
+| [`meta/demucs`](models/meta/demucs.md) | ~0.042 | async | Demucs by Meta separates a song into vocals, drums, bass, and other stems, plus guitar and piano with the 6-stem… |
+| [`meta/sam-audio/separate`](models/meta/sam-audio/separate.md) | ~0.05 | async | SAM Audio by Meta isolates any sound in a recording from a text description, such as a voice, an instrument or a dog… |
+| [`meta/sam-audio/span-separate`](models/meta/sam-audio/span-separate.md) | ~0.05 | async | SAM Audio by Meta isolates a sound using time spans that mark where it occurs, optionally guided by a text… |
+| [`meta/sam-audio/visual-separate`](models/meta/sam-audio/visual-separate.md) | ~0.05 | async | SAM Audio by Meta isolates the sound of an object or person in a video, guided by an optional mask video and text… |
+| [`microsoft/vibevoice`](models/microsoft/vibevoice.md) | ~0.04 | async | VibeVoice 1.5B by Microsoft generates long-form, expressive speech with up to four speakers in one conversation, using… |
+| [`microsoft/vibevoice/0.5b`](models/microsoft/vibevoice/0.5b.md) | ~0.02 | async | VibeVoice 0.5B by Microsoft is a fast single-speaker text-to-speech model that reads long passages with one of six… |
+| [`microsoft/vibevoice/7b`](models/microsoft/vibevoice/7b.md) | ~0.04 | async | VibeVoice 7B by Microsoft generates long-form, expressive speech with up to four speakers in one conversation, using… |
+| [`minimax/minimax-music`](models/minimax/minimax-music.md) | 0.35 | async | MiniMax Music 01 generates a full song with vocals and accompaniment from your lyrics, following the style and voice… |
+| [`minimax/music/2.5`](models/minimax/music/2.5.md) | 0.15 | async | MiniMax Music 2.5 composes a full song with vocals and accompaniment from a style prompt and lyrics, or an… |
 | [`minimax/music/2.6`](models/minimax/music/2.6.md) | 0.15 | async | MiniMax Music 2.6 by MiniMax composes a full song with vocals and accompaniment from a style prompt and lyrics, or an… |
 | [`minimax/music/3`](models/minimax/music/3.md) | 0.002–0.6 | async | MiniMax Music 3 by MiniMax composes a complete song up to five minutes long with expressive vocals and evolving… |
+| [`minimax/music/v1.5`](models/minimax/music/v1.5.md) | 0.03 | async | MiniMax Music 1.5 composes a full song with vocals and accompaniment from a style prompt and structured lyrics, with… |
+| [`minimax/music/v2`](models/minimax/music/v2.md) | 0.03 | async | MiniMax Music 2.0 composes a full song with vocals and accompaniment from a style prompt and structured lyrics, with… |
+| [`minimax/preview/speech-2.5-hd`](models/minimax/preview/speech-2.5-hd.md) | 0.0026 | async | MiniMax Speech 2.5 HD Preview converts text into high-fidelity speech in 40 languages with system or cloned voices,… |
+| [`minimax/preview/speech-2.5-turbo`](models/minimax/preview/speech-2.5-turbo.md) | 0.00156 | async | MiniMax Speech 2.5 Turbo Preview converts text into natural, low-latency speech in 40 languages with system or cloned… |
+| [`minimax/speech/02-hd`](models/minimax/speech/02-hd.md) | 0.0026 | async | MiniMax Speech 02 HD converts text into high-fidelity speech in 37 languages with system or cloned voices, emotion… |
+| [`minimax/speech/02-turbo`](models/minimax/speech/02-turbo.md) | 0.00156 | async | MiniMax Speech 02 Turbo converts text into natural, low-latency speech in 37 languages with system or cloned voices,… |
 | [`minimax/speech/2.6/hd`](models/minimax/speech/2.6/hd.md) | 0.0026 | async | MiniMax Speech 2.6 HD by MiniMax converts text into natural, high-fidelity speech in 40+ languages with system or… |
 | [`minimax/speech/2.6/turbo`](models/minimax/speech/2.6/turbo.md) | 0.00156 | async | MiniMax Speech 2.6 Turbo by MiniMax converts text into natural speech in 40+ languages with low latency, system or… |
 | [`minimax/speech/2.8/hd`](models/minimax/speech/2.8/hd.md) | 0.0026 | async | MiniMax Speech 2.8 HD by MiniMax converts text into expressive, high-fidelity speech in 40+ languages with system or… |
 | [`minimax/speech/2.8/turbo`](models/minimax/speech/2.8/turbo.md) | 0.00156 | async | MiniMax Speech 2.8 Turbo by MiniMax converts text into expressive speech in 40+ languages with low latency, system or… |
 | [`minimax/voice-clone`](models/minimax/voice-clone.md) | 1.8 | async | MiniMax Voice Clone by MiniMax creates a reusable custom voice from a reference recording of at least 10 seconds and… |
 | [`minimax/voice-design`](models/minimax/voice-design.md) | 3.03 | async | MiniMax Voice Design by MiniMax creates a new reusable voice from a text description of its timbre, age, and style,… |
+| [`mirelo/sfx2.0/text-to-audio`](models/mirelo/sfx2.0/text-to-audio.md) | 0.002–12 | async | Mirelo SFX 2.0 generates sound effects and ambience from a text description, up to 600 seconds long. A negative prompt… |
+| [`mirelo/sfx2.0/video-to-audio`](models/mirelo/sfx2.0/video-to-audio.md) | ~0.2 | async | Mirelo SFX 2.0 generates a soundtrack of synchronized sound effects for a video and returns it as an audio file. It… |
+| [`mureka/8/instrumental`](models/mureka/8/instrumental.md) | 0.07 | async | Mureka 8 Instrumental generates instrumental music without vocals from a text description or from an uploaded… |
+| [`mureka/8/song`](models/mureka/8/song.md) | 0.3 | async | Mureka 8 Song generates a complete song with vocals from your lyrics or from a text description, with genre, vocal… |
+| [`mureka/8/song/extend`](models/mureka/8/song/extend.md) | 0.15 | async | Mureka 8 Song Extend lengthens a Mureka song or uploaded audio from a chosen timestamp with new lyrics, adding to the… |
+| [`mureka/8/song/remix`](models/mureka/8/song/remix.md) | 0.2 | async | Mureka 8 Song Remix re-arranges a Mureka song or uploaded full song into a new style using complete lyrics and a… |
 | [`openai/wizper`](models/openai/wizper.md) | 0.006 / call | async | Wizper is a fast Whisper v3 speech-to-text model. It transcribes audio or video in about 100 languages, or translates… |
 | [`stability-ai/stable-audio/3/medium/text-to-audio`](models/stability-ai/stable-audio/3/medium/text-to-audio.md) | 0.0376 / call | async | Stable Audio 3 Medium by Stability AI generates music, ambience and sound design up to about 6 minutes from a text… |
 | [`stability-ai/stable-audio/3/small/music/text-to-audio`](models/stability-ai/stable-audio/3/small/music/text-to-audio.md) | 0.0217 / call | async | Stable Audio 3 Small Music by Stability AI is a fast, low-cost music generator producing tracks up to 2 minutes from a… |

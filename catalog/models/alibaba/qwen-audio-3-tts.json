@@ -1,0 +1,188 @@
+{
+  "name": "alibaba/qwen-audio-3-tts",
+  "display_name": "Qwen Audio 3.0 TTS Flash",
+  "type": "audio",
+  "vendor": "Alibaba",
+  "vendor_slug": "alibaba",
+  "description": "Qwen Audio 3.0 TTS Flash by Alibaba converts text into natural speech in 10 languages with 45 preset voices. It is tuned for fast generation with explicit language control.",
+  "tags": [
+    "text-to-speech"
+  ],
+  "capabilities": [
+    "text-to-speech"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "text"
+    ],
+    "properties": {
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "examples": [
+          "Hello! This is Qwen Audio 3.0 speaking on SandBase."
+        ],
+        "maxLength": 2000,
+        "minLength": 1,
+        "description": "The text to convert to speech."
+      },
+      "voice": {
+        "enum": [
+          "Cherry",
+          "Serena",
+          "Ethan",
+          "Chelsie",
+          "Momo",
+          "Vivian",
+          "Moon",
+          "Maia",
+          "Kai",
+          "Nofish",
+          "Bella",
+          "Jennifer",
+          "Ryan",
+          "Katerina",
+          "Aiden",
+          "Mia",
+          "Mochi",
+          "Bellona",
+          "Vincent",
+          "Bunny",
+          "Neil",
+          "Elias",
+          "Arthur",
+          "Nini",
+          "Seren",
+          "Pip",
+          "Stella",
+          "Bodega",
+          "Sonrisa",
+          "Alek",
+          "Dolce",
+          "Sohee",
+          "Lenn",
+          "Emilien",
+          "Andre",
+          "Jada",
+          "Dylan",
+          "Li",
+          "Marcus",
+          "Roy",
+          "Peter",
+          "Sunny",
+          "Eric",
+          "Rocky",
+          "Kiki"
+        ],
+        "type": "string",
+        "title": "Voice",
+        "default": "Cherry",
+        "examples": [
+          "Cherry"
+        ],
+        "description": "Preset voice. See the Qwen-TTS voice list for each voice's languages and dialects."
+      },
+      "language": {
+        "enum": [
+          "Auto",
+          "Chinese",
+          "English",
+          "Spanish",
+          "Russian",
+          "Italian",
+          "French",
+          "Korean",
+          "Japanese",
+          "German",
+          "Portuguese"
+        ],
+        "type": "string",
+        "title": "Language",
+        "default": "Auto",
+        "description": "Language of the text. `Auto` detects it; setting it explicitly improves pronunciation."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated audio can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "len(params.text ?? \"\") / 1000 * 0.05",
+    "formula_variables": [
+      "params.text"
+    ],
+    "reference_price": 0.05,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0
+      }
+    ]
+  },
+  "readme": "# Qwen Audio 3.0 TTS Flash\n\nAlibaba Qwen Audio 3.0 TTS Flash reads up to 2,000 characters of text in 10 languages with 45 preset voices.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | string | `Cherry` | Preset voice. See the schema for supported values. |\n| `language` | `Auto` / `Chinese` / `English` / `Spanish` / `Russian` / `Italian` / `French` / `Korean` / `Japanese` / `German` / `Portuguese` | `Auto` | `Auto` detects the language; set it to improve pronunciation. |\n\n## Billing\n\n$0.05 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.01 |\n| 1,000 characters | $0.05 |\n| 5,000 characters | $0.25 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Set `language` explicitly for short or mixed-language text.\n\n## Also on SandBase\n\nRelated: `alibaba/qwen-3-tts/1.7b`, `alibaba/qwen-3-tts/0.6b`.\n",
+  "page_url": "https://www.sandbase.ai/model/alibaba/qwen-audio-3-tts",
+  "published_at": "2026-07-29T21:03:08.635Z",
+  "created_at": "2026-11-29T00:06:18.207Z"
+}
