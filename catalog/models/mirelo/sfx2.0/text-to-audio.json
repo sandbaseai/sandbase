@@ -129,29 +129,29 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "(params.duration ?? 30.0) * 0.02",
+    "formula": "(params.duration ?? 30.0) * 0.015",
     "formula_variables": [
       "params.duration"
     ],
-    "reference_price": 0.6,
+    "reference_price": 0.45,
     "price_examples": [
       {
         "params": {
           "duration": 0.1
         },
-        "usd": 0.002
+        "usd": 0.0015
       },
       {
         "params": {
           "duration": 30
         },
-        "usd": 0.6
+        "usd": 0.45
       },
       {
         "params": {
           "duration": 600
         },
-        "usd": 12
+        "usd": 9
       }
     ]
   },
@@ -183,7 +183,7 @@
       ]
     }
   ],
-  "readme": "# Mirelo SFX 2.0 Text to Audio\n\nMirelo SFX 2.0 generates sound effects and ambience from text, from 0.1 to 600 seconds long.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Sound to generate, up to 2,000 characters. |\n| `duration` | number 0.1–600 | 30 | Length in seconds; sets the price. |\n| `negative_prompt` | string | — | Sounds to keep out. |\n| `output_format` | `wav` / `mp3` / `aac` / `flac` | `wav` | Output file format. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.02 per second of requested audio, one file per request.\n\n| Length | Price |\n|---|---|\n| 5 s | $0.10 |\n| 30 s (default) | $0.60 |\n| 120 s | $2.40 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name the sound source, material, space and how it changes over time.\n- Use `negative_prompt` to keep out music or voices.\n\n## Also on SandBase\n\nRelated: `mirelo/sfx2.0/video-to-audio`.\n",
+  "readme": "# Mirelo SFX 2.0 Text to Audio\n\nMirelo SFX 2.0 generates sound effects and ambience from text, from 0.1 to 600 seconds long.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Sound to generate, up to 2,000 characters. |\n| `duration` | number 0.1–600 | 30 | Length in seconds; sets the price. |\n| `negative_prompt` | string | — | Sounds to keep out. |\n| `output_format` | `wav` / `mp3` / `aac` / `flac` | `wav` | Output file format. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.015 per second of requested audio, one file per request.\n\n| Length | Price |\n|---|---|\n| 5 s | $0.075 |\n| 30 s (default) | $0.45 |\n| 120 s | $1.80 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name the sound source, material, space and how it changes over time.\n- Use `negative_prompt` to keep out music or voices.\n\n## Also on SandBase\n\nRelated: `mirelo/sfx2.0/video-to-audio`.\n",
   "cover_url": "https://static.sandbase.ai/covers/mirelo/sfx2.0/text-to-audio/cover-8ddebadc867a.webp",
   "page_url": "https://www.sandbase.ai/model/mirelo/sfx2.0/text-to-audio",
   "published_at": "2026-10-14T13:00:23.644Z",

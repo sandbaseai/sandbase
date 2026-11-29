@@ -4,9 +4,9 @@ Call 17 ElevenLabs models through SandBase with one API key: no separate account
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`elevenlabs/audio-isolation`](../models/elevenlabs/audio-isolation.md) | ElevenLabs Audio Isolation removes background noise and music from an audio or video file and returns the clean speech track. | about $0.11 per call |
+| [`elevenlabs/audio-isolation`](../models/elevenlabs/audio-isolation.md) | ElevenLabs Audio Isolation removes background noise and music from an audio or video file and returns the clean speech track. | about $0.1 per call |
 | [`elevenlabs/dubbing`](../models/elevenlabs/dubbing.md) | ElevenLabs Dubbing translates the speech in a video into another language while preserving each speaker's voice, timing, and background… | about $0.6 per call |
-| [`elevenlabs/forced-alignment`](../models/elevenlabs/forced-alignment.md) | ElevenLabs Forced Alignment matches a known transcript to an audio file and returns start and end timestamps for every word and character. | about $0.3 per call |
+| [`elevenlabs/forced-alignment`](../models/elevenlabs/forced-alignment.md) | ElevenLabs Forced Alignment matches a known transcript to an audio file and returns start and end timestamps for every word and character. | about $0.22 per call |
 | [`elevenlabs/multilingual-v2`](../models/elevenlabs/multilingual-v2.md) | Eleven Multilingual v2 is ElevenLabs' stable, lifelike text-to-speech model for 29 languages. Choose a voice, set stability and speaking… | from $0.2 per run, depending on parameters |
 | [`elevenlabs/music`](../models/elevenlabs/music.md) | Music is ElevenLabs's AI audio generation model. Produce high-quality music tracks, sound effects, and audio landscapes from natural… | from $0.6 to $6 per run, depending on parameters |
 | [`elevenlabs/music/2`](../models/elevenlabs/music/2.md) | ElevenLabs Music v2 generates studio-quality songs and instrumentals with vocals from a text prompt, up to 10 minutes long. | from $0.75 to $7.5 per run, depending on parameters |

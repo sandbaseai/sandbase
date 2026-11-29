@@ -129,7 +129,7 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "Math.max(1.0, Math.ceil((usage.duration ?? 60.0) / 60.0)) * 0.01",
+    "formula": "(usage.duration ?? 60.0) / 60.0 * 0.01",
     "formula_variables": [
       "usage.duration"
     ],
@@ -150,7 +150,7 @@
       ]
     }
   ],
-  "readme": "# Zonos 2\n\nZyphra Zonos 2 clones a voice from a short reference clip and speaks your text in it, returning 44.1 kHz mono WAV.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `reference_audio` | audio file or URL, required | — | Voice to clone; a short, clean sample works best. |\n| `text` | string, required | — | Text to speak. |\n| `language` | string | `en_us` | Normalization code: `en_us`, `en_gb`, `fr_fr`, `de`, `es`, `it`, `pt_br`, `ja`, `cmn`, `ko`. |\n| `accurate_mode` | boolean | true | true = closer voice match, false = more expressive. |\n| `clean_speaker_background` | boolean | false | Set true when the reference clip has no background noise. |\n| `seed` | integer ≥ 0 | — | Fix it to reproduce a result. |\n\n## Billing\n\n$0.01 per started minute of generated audio. The charge uses the measured output length; the estimate before the run assumes 1 minute.\n\n| Output length | Price |\n|---|---|\n| 30 s | $0.01 |\n| 1 min | $0.01 |\n| 5 min | $0.05 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use 10–30 s of clean single-speaker audio as the reference.\n",
+  "readme": "# Zonos 2\n\nZyphra Zonos 2 clones a voice from a short reference clip and speaks your text in it, returning 44.1 kHz mono WAV.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `reference_audio` | audio file or URL, required | — | Voice to clone; a short, clean sample works best. |\n| `text` | string, required | — | Text to speak. |\n| `language` | string | `en_us` | Normalization code: `en_us`, `en_gb`, `fr_fr`, `de`, `es`, `it`, `pt_br`, `ja`, `cmn`, `ko`. |\n| `accurate_mode` | boolean | true | true = closer voice match, false = more expressive. |\n| `clean_speaker_background` | boolean | false | Set true when the reference clip has no background noise. |\n| `seed` | integer ≥ 0 | — | Fix it to reproduce a result. |\n\n## Billing\n\n$0.01 per minute of generated audio, prorated by the second. The charge uses the measured output length; the estimate before the run assumes 1 minute.\n\n| Output length | Price |\n|---|---|\n| 30 s | $0.005 |\n| 1 min | $0.01 |\n| 5 min | $0.05 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use 10–30 s of clean single-speaker audio as the reference.\n",
   "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/zonos-2/cover-5b772e48c742.webp",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/zonos-2",
   "published_at": "2026-06-16T19:33:10.497Z",

@@ -2,7 +2,7 @@
 
 `mureka/song/stem` · audio model · Mureka · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.09 to $1.05 per run, depending on parameters · **Modes:** async
+**Price:** from $0.06 to $0.7 per run, depending on parameters · **Modes:** async
 
 Mureka Stem Separation splits a song into separate vocal and instrument stems and returns them as a ZIP archive, with MIDI stems on supported separation models.
 
@@ -12,11 +12,11 @@ Mureka Stem Separation splits a song into separate vocal and instrument stems an
 
 | parameters | USD |
 |---|---|
-| stem_model="audio-separation-1" | 0.09 |
-| stem_model="audio-separation-2" | 1.05 |
+| stem_model="audio-separation-1" | 0.06 |
+| stem_model="audio-separation-2" | 0.7 |
 | stem_model="audio-separation-3" | 0.2 |
 
-Formula: `((params.stem_model ?? "audio-separation-3") == "audio-separation-1" ? 0.09 : ((params.stem_model ?? "audio-separation-3") == "audio-separation-2" ? 1.05 : 0.2))`
+Formula: `((params.stem_model ?? "audio-separation-3") == "audio-separation-1" ? 0.06 : ((params.stem_model ?? "audio-separation-3") == "audio-separation-2" ? 0.7 : 0.2))`
 
 ## Call it
 
@@ -94,9 +94,9 @@ Charged per separated song; the price depends on `stem_model`.
 
 | Stem model | Price |
 |---|---|
-| `audio-separation-1` | $0.09 |
+| `audio-separation-1` | $0.06 |
 | `audio-separation-3` (default) | $0.20 |
-| `audio-separation-2` | $1.05 |
+| `audio-separation-2` | $0.70 |
 
 Failed runs are not charged.
 

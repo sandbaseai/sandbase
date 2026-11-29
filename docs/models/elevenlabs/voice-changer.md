@@ -10,7 +10,7 @@ ElevenLabs Voice Changer re-voices a recording with a different voice while keep
 
 - Depends on parameters (`params.audio`).
 
-Formula: `Math.max(1.0, Math.ceil((media_duration(params.audio) ?? 300.0) / 60.0)) * 0.3`
+Formula: `Math.ceil(media_duration(params.audio) ?? 300.0) / 60.0 * 0.3`
 
 ## Call it
 
@@ -83,11 +83,11 @@ ElevenLabs Voice Changer (speech-to-speech) turns a spoken recording into a diff
 
 ### Billing
 
-$0.30 per started minute of input audio. The charge uses the measured audio length.
+$0.30 per minute of input audio, billed per started second of the measured length.
 
 | Audio | Price |
 |---|---|
-| Up to 1 min | $0.30 |
+| 30 s | $0.15 |
 | 3 min | $0.90 |
 | 5 min | $1.50 |
 

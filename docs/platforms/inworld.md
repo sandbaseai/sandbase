@@ -4,7 +4,7 @@ Call 1 Inworld models through SandBase with one API key: no separate account, on
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`inworld/tts-1.5-max`](../models/inworld/tts-1.5-max.md) | Inworld TTS 1.5 Max converts text into natural, expressive speech with 113 preset voices across 15 languages, including English, Chinese,… | from $0.00273 per run, depending on parameters |
+| [`inworld/tts-1.5-max`](../models/inworld/tts-1.5-max.md) | Inworld TTS 1.5 Max converts text into natural, expressive speech with 113 preset voices across 15 languages, including English, Chinese,… | from $0.00039 per run, depending on parameters |
 
 ## Quick start
 

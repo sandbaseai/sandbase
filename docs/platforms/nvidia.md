@@ -4,7 +4,7 @@ Call 1 NVIDIA models through SandBase with one API key: no separate account, one
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`nvidia/nemotron-3-nano-omni/audio`](../models/nvidia/nemotron-3-nano-omni/audio.md) | Nemotron 3 Nano Omni Audio by NVIDIA listens to up to 50 minutes of audio and answers an English prompt about it in text, for… | about $0.02 per call |
+| [`nvidia/nemotron-3-nano-omni/audio`](../models/nvidia/nemotron-3-nano-omni/audio.md) | Nemotron 3 Nano Omni Audio by NVIDIA listens to up to 50 minutes of audio and answers an English prompt about it in text, for… | about $0.01 per call |
 
 ## Quick start
 

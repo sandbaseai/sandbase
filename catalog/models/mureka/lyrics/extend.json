@@ -89,17 +89,17 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "0.003",
+    "formula": "0.002",
     "formula_variables": [],
-    "reference_price": 0.003,
+    "reference_price": 0.002,
     "price_examples": [
       {
         "params": {},
-        "usd": 0.003
+        "usd": 0.002
       }
     ]
   },
-  "readme": "# Mureka Lyrics Extension\n\nMureka Lyrics Extension continues lyrics you already have, keeping their theme and section structure.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `lyrics` | string, required | — | Lyrics to continue, with section labels. |\n\n## Output\n\n- `lyrics`: the extended lyrics.\n\n## Billing\n\n$0.003 per extension.\n\n| Request | Price |\n|---|---|\n| One request | $0.003 |\n| 100 requests | $0.30 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Keep section labels in the input so the continuation follows the same structure.\n\n## Also on SandBase\n\nRelated: `mureka/lyrics`, `mureka/9.5/song`.\n",
+  "readme": "# Mureka Lyrics Extension\n\nMureka Lyrics Extension continues lyrics you already have, keeping their theme and section structure.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `lyrics` | string, required | — | Lyrics to continue, with section labels. |\n\n## Output\n\n- `lyrics`: the extended lyrics.\n\n## Billing\n\n$0.002 per extension.\n\n| Request | Price |\n|---|---|\n| One request | $0.002 |\n| 100 requests | $0.20 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Keep section labels in the input so the continuation follows the same structure.\n\n## Also on SandBase\n\nRelated: `mureka/lyrics`, `mureka/9.5/song`.\n",
   "cover_url": "https://static.sandbase.ai/covers/mureka/lyrics/extend/cover-024912c23038.webp",
   "page_url": "https://www.sandbase.ai/model/mureka/lyrics/extend",
   "published_at": "2026-10-30T21:03:38.764Z",

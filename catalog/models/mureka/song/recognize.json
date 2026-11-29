@@ -93,17 +93,17 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "0.015",
+    "formula": "0.01",
     "formula_variables": [],
-    "reference_price": 0.015,
+    "reference_price": 0.01,
     "price_examples": [
       {
         "params": {},
-        "usd": 0.015
+        "usd": 0.01
       }
     ]
   },
-  "readme": "# Mureka Lyrics Recognition\n\nMureka Lyrics Recognition returns the duration and timed lyrics of a song uploaded through `mureka/files/upload`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `upload_audio_id` | string, required | — | From `mureka/files/upload` (purpose `audio`). |\n\n## Output\n\n- `duration`: song length in milliseconds.\n- `lyrics_sections`: recognized lyric sections with line and word timing (milliseconds), when available.\n\n## Billing\n\n$0.015 per recognized song.\n\n| Request | Price |\n|---|---|\n| One song | $0.015 |\n| 100 songs | $1.50 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `mureka/song/describe`, `mureka/song/transcribe`.\n",
+  "readme": "# Mureka Lyrics Recognition\n\nMureka Lyrics Recognition returns the duration and timed lyrics of a song uploaded through `mureka/files/upload`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `upload_audio_id` | string, required | — | From `mureka/files/upload` (purpose `audio`). |\n\n## Output\n\n- `duration`: song length in milliseconds.\n- `lyrics_sections`: recognized lyric sections with line and word timing (milliseconds), when available.\n\n## Billing\n\n$0.01 per recognized song.\n\n| Request | Price |\n|---|---|\n| One song | $0.01 |\n| 100 songs | $1.00 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `mureka/song/describe`, `mureka/song/transcribe`.\n",
   "cover_url": "https://static.sandbase.ai/covers/mureka/song/recognize/cover-8355888d1c77.webp",
   "page_url": "https://www.sandbase.ai/model/mureka/song/recognize",
   "published_at": "2026-10-30T21:04:45.949Z",

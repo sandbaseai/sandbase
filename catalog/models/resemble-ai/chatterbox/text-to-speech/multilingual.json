@@ -178,7 +178,7 @@
     "formula_variables": [
       "params.text"
     ],
-    "reference_price": 0.0075,
+    "reference_price": 0.025,
     "price_examples": [
       {
         "params": {},

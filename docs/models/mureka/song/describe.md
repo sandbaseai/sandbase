@@ -2,7 +2,7 @@
 
 `mureka/song/describe` · audio model · Mureka · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.15 per run, depending on parameters · **Modes:** async
+**Price:** from $0.1 per run, depending on parameters · **Modes:** async
 
 Mureka Song Description analyzes a song and returns a written description with its instruments, genres and descriptive tags.
 
@@ -12,9 +12,9 @@ Mureka Song Description analyzes a song and returns a written description with i
 
 | parameters | USD |
 |---|---|
-| defaults | 0.15 |
+| defaults | 0.1 |
 
-Formula: `0.15`
+Formula: `0.1`
 
 ## Call it
 
@@ -86,12 +86,12 @@ Mureka Song Description listens to an MP3 or M4A song (up to 10 MB) and returns 
 
 ### Billing
 
-$0.15 per analyzed song.
+$0.10 per analyzed song.
 
 | Request | Price |
 |---|---|
-| One song | $0.15 |
-| 10 songs | $1.50 |
+| One song | $0.10 |
+| 10 songs | $1.00 |
 
 Failed runs are not charged.
 

@@ -129,7 +129,7 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "Math.max(1.0, Math.ceil((media_duration(params.audio) ?? 300.0) / 60.0)) * 0.3",
+    "formula": "Math.ceil(media_duration(params.audio) ?? 300.0) / 60.0 * 0.3",
     "formula_variables": [
       "params.audio"
     ],
@@ -161,7 +161,7 @@
       ]
     }
   ],
-  "readme": "# ElevenLabs Voice Changer\n\nElevenLabs Voice Changer (speech-to-speech) turns a spoken recording into a different voice. The timing, emotion, and inflection of the original performance carry over.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Speech to convert. |\n| `voice` | string | `Rachel` | Target voice name or ID. |\n| `remove_background_noise` | boolean | false | Clean the input before converting. |\n\n## Billing\n\n$0.30 per started minute of input audio. The charge uses the measured audio length.\n\n| Audio | Price |\n|---|---|\n| Up to 1 min | $0.30 |\n| 3 min | $0.90 |\n| 5 min | $1.50 |\n\nFailed runs are not charged.\n",
+  "readme": "# ElevenLabs Voice Changer\n\nElevenLabs Voice Changer (speech-to-speech) turns a spoken recording into a different voice. The timing, emotion, and inflection of the original performance carry over.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Speech to convert. |\n| `voice` | string | `Rachel` | Target voice name or ID. |\n| `remove_background_noise` | boolean | false | Clean the input before converting. |\n\n## Billing\n\n$0.30 per minute of input audio, billed per started second of the measured length.\n\n| Audio | Price |\n|---|---|\n| 30 s | $0.15 |\n| 3 min | $0.90 |\n| 5 min | $1.50 |\n\nFailed runs are not charged.\n",
   "cover_url": "https://static.sandbase.ai/covers/elevenlabs/voice-changer/cover-e463a84f6979.webp",
   "page_url": "https://www.sandbase.ai/model/elevenlabs/voice-changer",
   "published_at": "2026-01-14T14:50:03.869Z",

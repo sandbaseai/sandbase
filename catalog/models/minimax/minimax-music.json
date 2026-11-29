@@ -106,13 +106,13 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "0.35",
+    "formula": "0.035",
     "formula_variables": [],
-    "reference_price": 0.35,
+    "reference_price": 0.035,
     "price_examples": [
       {
         "params": {},
-        "usd": 0.35
+        "usd": 0.035
       }
     ]
   },
@@ -141,7 +141,7 @@
       ]
     }
   ],
-  "readme": "# MiniMax Music 01\n\nMiniMax Music 01 writes a full song with vocals from your lyrics, matching the style and voice of a reference song.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `lyrics` | string, up to 600 chars, required | — | Up to 600 characters. Newline between lines, blank line for a pause, wrap in `##` to add accompaniment. |\n| `reference_audio` | audio file or URL, required | — | Song with music and vocals, .wav or .mp3, longer than 15 s. |\n\n## Billing\n\n$0.35 per song.\n\n| Request | Price |\n|---|---|\n| One song | $0.35 |\n| 10 songs | $3.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Pick a reference song whose genre and voice you want; the lyrics set the words and structure.\n\n## Also on SandBase\n\nRelated: `minimax/music/2.6`, `minimax/music/3`, `minimax/music/2.5`.\n",
+  "readme": "# MiniMax Music 01\n\nMiniMax Music 01 writes a full song with vocals from your lyrics, matching the style and voice of a reference song.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `lyrics` | string, up to 600 chars, required | — | Up to 600 characters. Newline between lines, blank line for a pause, wrap in `##` to add accompaniment. |\n| `reference_audio` | audio file or URL, required | — | Song with music and vocals, .wav or .mp3, longer than 15 s. |\n\n## Billing\n\n$0.035 per song.\n\n| Request | Price |\n|---|---|\n| One song | $0.035 |\n| 10 songs | $0.35 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Pick a reference song whose genre and voice you want; the lyrics set the words and structure.\n\n## Also on SandBase\n\nRelated: `minimax/music/2.6`, `minimax/music/3`, `minimax/music/2.5`.\n",
   "cover_url": "https://static.sandbase.ai/covers/minimax/minimax-music/cover-d8fda07060c4.webp",
   "page_url": "https://www.sandbase.ai/model/minimax/minimax-music",
   "published_at": "2024-12-17T00:00:00Z",

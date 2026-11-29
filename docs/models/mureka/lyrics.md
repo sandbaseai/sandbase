@@ -2,7 +2,7 @@
 
 `mureka/lyrics` · audio model · Mureka · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.015 per run, depending on parameters · **Modes:** async
+**Price:** from $0.009 per run, depending on parameters · **Modes:** async
 
 Mureka Lyrics Generation writes a song title and complete structured lyrics from a topic, theme or title.
 
@@ -12,9 +12,9 @@ Mureka Lyrics Generation writes a song title and complete structured lyrics from
 
 | parameters | USD |
 |---|---|
-| defaults | 0.015 |
+| defaults | 0.009 |
 
-Formula: `0.015`
+Formula: `0.009`
 
 ## Call it
 
@@ -86,12 +86,12 @@ Mureka Lyrics Generation writes a title and full song lyrics with section labels
 
 ### Billing
 
-$0.015 per set of lyrics.
+$0.009 per set of lyrics.
 
 | Request | Price |
 |---|---|
-| One request | $0.015 |
-| 100 requests | $1.50 |
+| One request | $0.009 |
+| 100 requests | $0.90 |
 
 Failed runs are not charged.
 

@@ -2,7 +2,7 @@
 
 `inworld/tts-1.5-max` · audio model · Inworld · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.00273 per run, depending on parameters · **Modes:** async
+**Price:** from $0.00039 per run, depending on parameters · **Modes:** async
 
 Inworld TTS 1.5 Max converts text into natural, expressive speech with 113 preset voices across 15 languages, including English, Chinese, Japanese, Korean, and major European languages.
 
@@ -12,9 +12,9 @@ Inworld TTS 1.5 Max converts text into natural, expressive speech with 113 prese
 
 | parameters | USD |
 |---|---|
-| defaults | 0.00273 |
+| defaults | 0.00039 |
 
-Formula: `len(params.text ?? "") / 1000 * 0.07`
+Formula: `len(params.text ?? "") / 1000 * 0.01`
 
 ## Call it
 
@@ -85,13 +85,13 @@ Inworld TTS 1.5 Max reads up to 2,000 characters of text with 113 preset voices 
 
 ### Billing
 
-$0.07 per 1,000 characters of input text, billed per character.
+$0.01 per 1,000 characters of input text, billed per character.
 
 | Text | Price |
 |---|---|
-| 200 characters | $0.014 |
-| 1,000 characters | $0.07 |
-| 5,000 characters | $0.35 |
+| 200 characters | $0.002 |
+| 1,000 characters | $0.01 |
+| 5,000 characters | $0.05 |
 
 Failed runs are not charged.
 

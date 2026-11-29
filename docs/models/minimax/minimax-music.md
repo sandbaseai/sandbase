@@ -2,7 +2,7 @@
 
 `minimax/minimax-music` · audio model · MiniMax · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.35 per run, depending on parameters · **Modes:** async
+**Price:** from $0.035 per run, depending on parameters · **Modes:** async
 
 MiniMax Music 01 generates a full song with vocals and accompaniment from your lyrics, following the style and voice of a reference song longer than 15 seconds.
 
@@ -12,9 +12,9 @@ MiniMax Music 01 generates a full song with vocals and accompaniment from your l
 
 | parameters | USD |
 |---|---|
-| defaults | 0.35 |
+| defaults | 0.035 |
 
-Formula: `0.35`
+Formula: `0.035`
 
 ## Call it
 
@@ -85,12 +85,12 @@ MiniMax Music 01 writes a full song with vocals from your lyrics, matching the s
 
 ### Billing
 
-$0.35 per song.
+$0.035 per song.
 
 | Request | Price |
 |---|---|
-| One song | $0.35 |
-| 10 songs | $3.50 |
+| One song | $0.035 |
+| 10 songs | $0.35 |
 
 Failed runs are not charged.
 

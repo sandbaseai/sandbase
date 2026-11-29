@@ -60,7 +60,7 @@ Same call via the path form: `POST /v1/api/semrush/keyword-overview` with the bo
 
 | name | type | required | description |
 |---|---|---|---|
-| `phrase` | string | yes | Keyword to analyze, e.g. "running shoes".  |
+| `phrase` | string | yes | Keyword to analyze, 1-255 characters, e.g. "running shoes".  |
 | `database` | string | yes | Regional Semrush database, e.g. "us", "uk", "de". default `"us"` |
 
 ## Details
@@ -83,7 +83,7 @@ curl -X POST "https://api.sandbase.ai/v1/api/semrush/keyword-overview" \
 | Name | Type | Required | Description |
 |---|---|---|---|
 | `database` | string | No | Regional Semrush database, e.g. "us", "uk", "de". |
-| `phrase` | string | Yes | Keyword to analyze, e.g. "running shoes". |
+| `phrase` | string | Yes | Keyword to analyze, 1-255 characters, e.g. "running shoes". |
 
 ### Pricing
 

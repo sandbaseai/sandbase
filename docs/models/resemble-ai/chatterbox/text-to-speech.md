@@ -2,7 +2,7 @@
 
 `resemble-ai/chatterbox/text-to-speech` · audio model · Resemble AI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.00183 per run, depending on parameters · **Modes:** async
+**Price:** from $0.001525 per run, depending on parameters · **Modes:** async
 
 Chatterbox by Resemble AI turns English text into expressive speech, with emotive tags such as <laugh> and <sigh>, an exaggeration control, and zero-shot voice cloning from a reference clip.
 
@@ -12,9 +12,9 @@ Chatterbox by Resemble AI turns English text into expressive speech, with emotiv
 
 | parameters | USD |
 |---|---|
-| defaults | 0.00183 |
+| defaults | 0.001525 |
 
-Formula: `len(params.text ?? "") / 1000 * 0.03`
+Formula: `len(params.text ?? "") / 1000 * 0.025`
 
 ## Call it
 
@@ -89,13 +89,13 @@ Resemble AI Chatterbox speaks up to 5,000 characters of English text with emotiv
 
 ### Billing
 
-$0.03 per 1,000 characters of input text, billed per character.
+$0.025 per 1,000 characters of input text, billed per character.
 
 | Text | Price |
 |---|---|
-| 200 characters | $0.006 |
-| 1,000 characters | $0.03 |
-| 5,000 characters | $0.15 |
+| 200 characters | $0.005 |
+| 1,000 characters | $0.025 |
+| 5,000 characters | $0.125 |
 
 Failed runs are not charged.
 

@@ -10,7 +10,7 @@ Zonos 2 by Zyphra clones a voice from a short reference clip and speaks new text
 
 - Depends on parameters (`usage.duration`).
 
-Formula: `Math.max(1.0, Math.ceil((usage.duration ?? 60.0) / 60.0)) * 0.01`
+Formula: `(usage.duration ?? 60.0) / 60.0 * 0.01`
 
 ## Call it
 
@@ -93,11 +93,11 @@ Zyphra Zonos 2 clones a voice from a short reference clip and speaks your text i
 
 ### Billing
 
-$0.01 per started minute of generated audio. The charge uses the measured output length; the estimate before the run assumes 1 minute.
+$0.01 per minute of generated audio, prorated by the second. The charge uses the measured output length; the estimate before the run assumes 1 minute.
 
 | Output length | Price |
 |---|---|
-| 30 s | $0.01 |
+| 30 s | $0.005 |
 | 1 min | $0.01 |
 | 5 min | $0.05 |
 

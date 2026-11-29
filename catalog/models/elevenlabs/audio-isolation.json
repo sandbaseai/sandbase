@@ -94,12 +94,12 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "Math.max(1.0, Math.ceil((media_duration(params.audio) ?? media_duration(params.video) ?? 3600.0) / 60.0)) * 0.11",
+    "formula": "Math.ceil(media_duration(params.audio) ?? media_duration(params.video) ?? 3600.0) / 60.0 * 0.1",
     "formula_variables": [
       "params.audio",
       "params.video"
     ],
-    "reference_price": 0.11
+    "reference_price": 0.1
   },
   "examples": [
     {
@@ -124,7 +124,7 @@
       ]
     }
   ],
-  "readme": "# ElevenLabs Audio Isolation\n\nElevenLabs Audio Isolation strips background noise, music, and room sound from a recording and keeps the voice. It accepts an audio file or a video file.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL | — | Recording to clean. |\n| `video` | video file or URL | — | Use instead of `audio` to clean the speech in a video. |\n\nProvide one of `audio` or `video`. The output is an audio file.\n\n## Billing\n\n$0.11 per started minute of input. The charge uses the measured media length.\n\n| Input | Price |\n|---|---|\n| Up to 1 min | $0.11 |\n| 5 min | $0.55 |\n| 30 min | $3.30 |\n\nFailed runs are not charged.\n",
+  "readme": "# ElevenLabs Audio Isolation\n\nElevenLabs Audio Isolation strips background noise, music, and room sound from a recording and keeps the voice. It accepts an audio file or a video file.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL | — | Recording to clean. |\n| `video` | video file or URL | — | Use instead of `audio` to clean the speech in a video. |\n\nProvide one of `audio` or `video`. The output is an audio file.\n\n## Billing\n\n$0.10 per minute of input, billed per started second of the measured length.\n\n| Audio | Price |\n|---|---|\n| 30 s | $0.05 |\n| 5 min | $0.50 |\n| 30 min | $3.00 |\n\nFailed runs are not charged.\n",
   "cover_url": "https://static.sandbase.ai/covers/elevenlabs/audio-isolation/cover-d7d9f666882d.webp",
   "page_url": "https://www.sandbase.ai/model/elevenlabs/audio-isolation",
   "published_at": "2025-02-27T00:00:00Z",

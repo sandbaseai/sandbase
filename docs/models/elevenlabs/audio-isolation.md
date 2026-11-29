@@ -2,7 +2,7 @@
 
 `elevenlabs/audio-isolation` · audio model · ElevenLabs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** about $0.11 per call · **Modes:** async
+**Price:** about $0.1 per call · **Modes:** async
 
 ElevenLabs Audio Isolation removes background noise and music from an audio or video file and returns the clean speech track.
 
@@ -10,7 +10,7 @@ ElevenLabs Audio Isolation removes background noise and music from an audio or v
 
 - Depends on parameters (`params.audio`, `params.video`).
 
-Formula: `Math.max(1.0, Math.ceil((media_duration(params.audio) ?? media_duration(params.video) ?? 3600.0) / 60.0)) * 0.11`
+Formula: `Math.ceil(media_duration(params.audio) ?? media_duration(params.video) ?? 3600.0) / 60.0 * 0.1`
 
 ## Call it
 
@@ -81,13 +81,13 @@ Provide one of `audio` or `video`. The output is an audio file.
 
 ### Billing
 
-$0.11 per started minute of input. The charge uses the measured media length.
+$0.10 per minute of input, billed per started second of the measured length.
 
-| Input | Price |
+| Audio | Price |
 |---|---|
-| Up to 1 min | $0.11 |
-| 5 min | $0.55 |
-| 30 min | $3.30 |
+| 30 s | $0.05 |
+| 5 min | $0.50 |
+| 30 min | $3.00 |
 
 Failed runs are not charged.
 

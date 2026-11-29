@@ -2,7 +2,7 @@
 
 `mureka/song/recognize` · audio model · Mureka · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.015 per run, depending on parameters · **Modes:** async
+**Price:** from $0.01 per run, depending on parameters · **Modes:** async
 
 Mureka Lyrics Recognition analyzes an uploaded song and returns its duration and the recognized lyrics with timing.
 
@@ -12,9 +12,9 @@ Mureka Lyrics Recognition analyzes an uploaded song and returns its duration and
 
 | parameters | USD |
 |---|---|
-| defaults | 0.015 |
+| defaults | 0.01 |
 
-Formula: `0.015`
+Formula: `0.01`
 
 ## Call it
 
@@ -86,12 +86,12 @@ Mureka Lyrics Recognition returns the duration and timed lyrics of a song upload
 
 ### Billing
 
-$0.015 per recognized song.
+$0.01 per recognized song.
 
 | Request | Price |
 |---|---|
-| One song | $0.015 |
-| 100 songs | $1.50 |
+| One song | $0.01 |
+| 100 songs | $1.00 |
 
 Failed runs are not charged.
 

@@ -116,7 +116,7 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "Math.max(10.0, Math.ceil(usage.duration ?? params.duration ?? ((media_duration(params.video) ?? 600.0) - (params.start_offset ?? 0.0)))) * 0.009",
+    "formula": "Math.ceil(usage.duration ?? params.duration ?? ((media_duration(params.video) ?? 600.0) - (params.start_offset ?? 0.0))) * 0.009",
     "formula_variables": [
       "params.duration",
       "params.start_offset",
@@ -151,7 +151,7 @@
       ]
     }
   ],
-  "readme": "# Sonilo 1.1 Video to Music\n\nSonilo 1.1 Video to Music writes a soundtrack that follows a video's pacing and scene changes.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video file or URL, required | — | Video to score. |\n| `prompt` | string | — | Optional style; generated from the video when empty. |\n| `duration` | number 1–600 | — | Length of the segment to score; defaults to the rest of the video. |\n| `start_offset` | number 0–600 | — | Where scoring starts, in seconds. |\n| `prompt_influence` | number 0–1 | 0.5 | Higher follows the prompt more. |\n\n## Billing\n\n$0.009 per started second of generated music, with a 10-second minimum. The quote uses `duration`, or the video length minus `start_offset`; the final charge uses the output length.\n\n| Music length | Price |\n|---|---|\n| 5 s | $0.09 |\n| 30 s | $0.27 |\n| 120 s | $1.08 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name genre and mood; leave `prompt` empty to let Sonilo read the video.\n\n## Also on SandBase\n\nRelated: `sonilo/1.1/text-to-music`, `sonilo/1.1/text-to-sound-effects`, `sonilo/1.1/video-to-sound-effects`.\n",
+  "readme": "# Sonilo 1.1 Video to Music\n\nSonilo 1.1 Video to Music writes a soundtrack that follows a video's pacing and scene changes.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video file or URL, required | — | Video to score. |\n| `prompt` | string | — | Optional style; generated from the video when empty. |\n| `duration` | number 1–600 | — | Length of the segment to score; defaults to the rest of the video. |\n| `start_offset` | number 0–600 | — | Where scoring starts, in seconds. |\n| `prompt_influence` | number 0–1 | 0.5 | Higher follows the prompt more. |\n\n## Billing\n\n$0.009 per started second of generated music. The quote uses `duration`, or the video length minus `start_offset`; the final charge uses the output length.\n\n| Music length | Price |\n|---|---|\n| 5 s | $0.045 |\n| 30 s | $0.27 |\n| 120 s | $1.08 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name genre and mood; leave `prompt` empty to let Sonilo read the video.\n\n## Also on SandBase\n\nRelated: `sonilo/1.1/text-to-music`, `sonilo/1.1/text-to-sound-effects`, `sonilo/1.1/video-to-sound-effects`.\n",
   "cover_url": "https://static.sandbase.ai/covers/sonilo/1.1/video-to-music/cover-a8763c4f9b6c.webp",
   "page_url": "https://www.sandbase.ai/model/sonilo/1.1/video-to-music",
   "published_at": "2026-06-03T18:40:46.335Z",

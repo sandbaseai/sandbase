@@ -2,7 +2,7 @@
 
 `mureka/8/song/extend` · audio model · Mureka · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.15 per run, depending on parameters · **Modes:** async
+**Price:** from $0.004 per run, depending on parameters · **Modes:** async
 
 Mureka 8 Song Extend lengthens a Mureka song or uploaded audio from a chosen timestamp with new lyrics, adding to the end or the beginning.
 
@@ -12,9 +12,9 @@ Mureka 8 Song Extend lengthens a Mureka song or uploaded audio from a chosen tim
 
 | parameters | USD |
 |---|---|
-| defaults | 0.15 |
+| defaults | 0.004 |
 
-Formula: `0.15`
+Formula: `0.004`
 
 ## Call it
 
@@ -101,12 +101,12 @@ Mureka 8 Song Extend continues a song from `extend_at` with new lyrics, either a
 
 ### Billing
 
-$0.15 per extension. Each request returns one result.
+$0.004 per extension. Each request returns one result.
 
 | Request | Price |
 |---|---|
-| One extension | $0.15 |
-| 10 extensions | $1.50 |
+| One extension | $0.004 |
+| 10 extensions | $0.04 |
 
 Failed runs are not charged.
 

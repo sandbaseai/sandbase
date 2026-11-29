@@ -2,7 +2,7 @@
 
 `elevenlabs/forced-alignment` · audio model · ElevenLabs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** about $0.3 per call · **Modes:** async
+**Price:** about $0.22 per call · **Modes:** async
 
 ElevenLabs Forced Alignment matches a known transcript to an audio file and returns start and end timestamps for every word and character.
 
@@ -10,7 +10,7 @@ ElevenLabs Forced Alignment matches a known transcript to an audio file and retu
 
 - Depends on parameters (`params.audio`).
 
-Formula: `Math.max(1.0, Math.ceil((media_duration(params.audio) ?? 36000.0) / 3600.0)) * 0.3`
+Formula: `Math.max(1.0, Math.ceil((media_duration(params.audio) ?? 36000.0) / 3600.0)) * 0.22`
 
 ## Call it
 
@@ -85,13 +85,13 @@ ElevenLabs Forced Alignment takes an audio file and its transcript and returns w
 
 ### Billing
 
-$0.30 per started hour of input audio, minimum 1 hour. The charge uses the measured audio length.
+$0.22 per started hour of input audio, minimum 1 hour. The charge uses the measured audio length.
 
 | Audio | Price |
 |---|---|
-| Up to 1 h | $0.30 |
-| 2 h | $0.60 |
-| 10 h | $3.00 |
+| Up to 1 h | $0.22 |
+| 2 h | $0.44 |
+| 10 h | $2.20 |
 
 Failed runs are not charged.
 

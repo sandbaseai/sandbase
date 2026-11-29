@@ -2,7 +2,7 @@
 
 `mureka/8/instrumental` · audio model · Mureka · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.07 per run, depending on parameters · **Modes:** async
+**Price:** from $0.045 per run, depending on parameters · **Modes:** async
 
 Mureka 8 Instrumental generates instrumental music without vocals from a text description or from an uploaded instrumental reference.
 
@@ -12,9 +12,9 @@ Mureka 8 Instrumental generates instrumental music without vocals from a text de
 
 | parameters | USD |
 |---|---|
-| defaults | 0.07 |
+| defaults | 0.045 |
 
-Formula: `0.07`
+Formula: `0.045`
 
 ## Call it
 
@@ -89,12 +89,12 @@ Mureka 8 Instrumental composes a vocal-free track from a `prompt` or an uploaded
 
 ### Billing
 
-$0.07 per track. Each request returns one result.
+$0.045 per track. Each request returns one result.
 
 | Request | Price |
 |---|---|
-| One track | $0.07 |
-| 10 tracks | $0.70 |
+| One track | $0.045 |
+| 10 tracks | $0.45 |
 
 Failed runs are not charged.
 

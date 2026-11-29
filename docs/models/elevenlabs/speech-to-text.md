@@ -10,7 +10,7 @@ ElevenLabs Speech to Text (Scribe v1) transcribes audio with word timestamps, sp
 
 - Depends on parameters (`params.audio`).
 
-Formula: `Math.max(1.0, Math.ceil((media_duration(params.audio) ?? 36000.0) / 60.0)) * 0.03`
+Formula: `Math.ceil(media_duration(params.audio) ?? 36000.0) / 60.0 * 0.03`
 
 ## Call it
 
@@ -87,11 +87,11 @@ ElevenLabs Speech to Text (Scribe v1) transcribes speech with word-level timesta
 
 ### Billing
 
-$0.03 per started minute of audio. The charge uses the measured audio length.
+$0.03 per minute of input audio, billed per started second of the measured length.
 
 | Audio | Price |
 |---|---|
-| Up to 1 min | $0.03 |
+| 30 s | $0.015 |
 | 10 min | $0.30 |
 | 60 min | $1.80 |
 

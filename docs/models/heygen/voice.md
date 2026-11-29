@@ -2,7 +2,7 @@
 
 `heygen/voice` · audio model · HeyGen · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.00308 per run, depending on parameters · **Modes:** async
+**Price:** from $0.00264 per run, depending on parameters · **Modes:** async
 
 HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice clone from a reference recording.
 
@@ -12,9 +12,9 @@ HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 
 
 | parameters | USD |
 |---|---|
-| defaults | 0.00308 |
+| defaults | 0.00264 |
 
-Formula: `len(params.text ?? "") / 1000 * 0.035`
+Formula: `len(params.text ?? "") / 1000 * 0.03`
 
 ## Call it
 
@@ -91,13 +91,13 @@ HeyGen Voice speaks up to 5,000 characters of text in 39 languages with 24 publi
 
 ### Billing
 
-$0.035 per 1,000 characters of input text, billed per character.
+$0.03 per 1,000 characters of input text, billed per character.
 
 | Text | Price |
 |---|---|
-| 200 characters | $0.007 |
-| 1,000 characters | $0.035 |
-| 5,000 characters | $0.175 |
+| 200 characters | $0.006 |
+| 1,000 characters | $0.03 |
+| 5,000 characters | $0.15 |
 
 Failed runs are not charged.
 

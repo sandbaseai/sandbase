@@ -116,15 +116,15 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "len(params.text ?? \"\") / 1000 * 0.03",
+    "formula": "len(params.text ?? \"\") / 1000 * 0.025",
     "formula_variables": [
       "params.text"
     ],
-    "reference_price": 0.03,
+    "reference_price": 0.025,
     "price_examples": [
       {
         "params": {},
-        "usd": 0.00183
+        "usd": 0.001525
       }
     ]
   },
@@ -154,7 +154,7 @@
       ]
     }
   ],
-  "readme": "# Chatterbox Text to Speech\n\nResemble AI Chatterbox speaks up to 5,000 characters of English text with emotive tags, an exaggeration control, and zero-shot voice matching from a reference clip.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak; supports tags such as `<laugh>` and `<sigh>`. |\n| `reference_audio` | audio file or URL | — | Voice to match; a default voice is used when omitted. |\n| `exaggeration` | number 0–1 | 0.25 | 0 = neutral, 1 = most exaggerated. |\n| `seed` | integer | — | Fix it to reproduce a result. |\n\n## Billing\n\n$0.03 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.006 |\n| 1,000 characters | $0.03 |\n| 5,000 characters | $0.15 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Add emotive tags inline, e.g. `That's hilarious <laugh>`.\n\n## Also on SandBase\n\nRelated: `resemble-ai/chatterbox/text-to-speech/multilingual`, `resemble-ai/chatterbox-hd/text-to-speech`, `resemble-ai/chatterbox/speech-to-speech`.\n",
+  "readme": "# Chatterbox Text to Speech\n\nResemble AI Chatterbox speaks up to 5,000 characters of English text with emotive tags, an exaggeration control, and zero-shot voice matching from a reference clip.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak; supports tags such as `<laugh>` and `<sigh>`. |\n| `reference_audio` | audio file or URL | — | Voice to match; a default voice is used when omitted. |\n| `exaggeration` | number 0–1 | 0.25 | 0 = neutral, 1 = most exaggerated. |\n| `seed` | integer | — | Fix it to reproduce a result. |\n\n## Billing\n\n$0.025 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.005 |\n| 1,000 characters | $0.025 |\n| 5,000 characters | $0.125 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Add emotive tags inline, e.g. `That's hilarious <laugh>`.\n\n## Also on SandBase\n\nRelated: `resemble-ai/chatterbox/text-to-speech/multilingual`, `resemble-ai/chatterbox-hd/text-to-speech`, `resemble-ai/chatterbox/speech-to-speech`.\n",
   "cover_url": "https://static.sandbase.ai/covers/resemble-ai/chatterbox/text-to-speech/cover-d667db4fa2fd.webp",
   "page_url": "https://www.sandbase.ai/model/resemble-ai/chatterbox/text-to-speech",
   "published_at": "2025-06-01T19:53:08.674Z",

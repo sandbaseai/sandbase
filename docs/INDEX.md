@@ -1,6 +1,6 @@
 # SandBase capability index
 
-2977 capabilities · generated 2026-11-29T12:25:54Z
+2977 capabilities · generated 2026-11-29T16:21:42Z
 
 - [api](#api) (2247)
 - [audio](#audio) (159)
@@ -2283,8 +2283,8 @@
 | [`cassetteai/music-generator`](models/cassetteai/music-generator.md) | 0.003333–0.06 | async | CassetteAI Music Generator creates instrumental music from a text prompt as 44.1 kHz stereo audio, from 10 seconds to… |
 | [`cassetteai/sound-effects-generator`](models/cassetteai/sound-effects-generator.md) | 0.01 / call | async | CassetteAI Sound Effects Generator creates realistic sound effects from a text prompt, up to 30 seconds long, in about… |
 | [`cohere/transcribe`](models/cohere/transcribe.md) | ~0.004167 | async | Cohere Transcribe converts recorded speech in 14 languages into accurate text with optional punctuation and… |
-| [`elevenlabs/audio-isolation`](models/elevenlabs/audio-isolation.md) | ~0.11 | async | ElevenLabs Audio Isolation removes background noise and music from an audio or video file and returns the clean speech… |
-| [`elevenlabs/forced-alignment`](models/elevenlabs/forced-alignment.md) | ~0.3 | async | ElevenLabs Forced Alignment matches a known transcript to an audio file and returns start and end timestamps for every… |
+| [`elevenlabs/audio-isolation`](models/elevenlabs/audio-isolation.md) | ~0.1 | async | ElevenLabs Audio Isolation removes background noise and music from an audio or video file and returns the clean speech… |
+| [`elevenlabs/forced-alignment`](models/elevenlabs/forced-alignment.md) | ~0.22 | async | ElevenLabs Forced Alignment matches a known transcript to an audio file and returns start and end timestamps for every… |
 | [`elevenlabs/multilingual-v2`](models/elevenlabs/multilingual-v2.md) | 0.2 | async | Eleven Multilingual v2 is ElevenLabs' stable, lifelike text-to-speech model for 29 languages. Choose a voice, set… |
 | [`elevenlabs/music`](models/elevenlabs/music.md) | 0.6–6 | async | Music is ElevenLabs's AI audio generation model. Produce high-quality music tracks, sound effects, and audio… |
 | [`elevenlabs/music/2`](models/elevenlabs/music/2.md) | 0.75–7.5 | async | ElevenLabs Music v2 generates studio-quality songs and instrumentals with vocals from a text prompt, up to 10 minutes… |
@@ -2309,11 +2309,11 @@
 | [`google/lyria-3.5`](models/google/lyria-3.5.md) | 0 / 0 per 1M tok | async | Lyria 3.5 is Google's flagship music generation model for full-length songs up to a few minutes, with verses,… |
 | [`heygen/heygen-voice`](models/heygen/heygen-voice.md) | 0.03 | async | HeyGen Voice turns text into natural speech in 39 languages, with 24 public voices or a cloned voice from a reference… |
 | [`heygen/heygen-voice/turbo`](models/heygen/heygen-voice/turbo.md) | 0.004 | async | HeyGen Voice Turbo is the faster, lower-cost HeyGen text-to-speech model, with the same voices, languages and voice… |
-| [`heygen/voice`](models/heygen/voice.md) | 0.00308 | async | HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice… |
-| [`heygen/voice/turbo`](models/heygen/voice/turbo.md) | 0.000375 | async | HeyGen Voice Turbo turns text into natural, expressive speech in 39 languages with 24 public voices or an instant… |
-| [`inworld/tts-1.5-max`](models/inworld/tts-1.5-max.md) | 0.00273 | async | Inworld TTS 1.5 Max converts text into natural, expressive speech with 113 preset voices across 15 languages,… |
+| [`heygen/voice`](models/heygen/voice.md) | 0.00264 | async | HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice… |
+| [`heygen/voice/turbo`](models/heygen/voice/turbo.md) | 0.0003 | async | HeyGen Voice Turbo turns text into natural, expressive speech in 39 languages with 24 public voices or an instant… |
+| [`inworld/tts-1.5-max`](models/inworld/tts-1.5-max.md) | 0.00039 | async | Inworld TTS 1.5 Max converts text into natural, expressive speech with 113 preset voices across 15 languages,… |
 | [`kwaivgi/kling-tts`](models/kwaivgi/kling-tts.md) | 0.007 / call | async | Kling TTS by Kuaishou converts up to 500 characters of text into speech with 46 preset Chinese and English voices and… |
-| [`kwaivgi/kling-video/create-voice`](models/kwaivgi/kling-video/create-voice.md) | 0.035 / call | async | Kling Create Voice turns a 5-30 second voice sample into a reusable custom voice ID. Pass the returned voice_id in… |
+| [`kwaivgi/kling-video/create-voice`](models/kwaivgi/kling-video/create-voice.md) | 0.007 / call | async | Kling Create Voice turns a 5-30 second voice sample into a reusable custom voice ID. Pass the returned voice_id in… |
 | [`kwaivgi/kling-video/video-to-audio`](models/kwaivgi/kling-video/video-to-audio.md) | 0.035 | async | Kling Video to Audio generates sound effects and background music for a 3–20 second video and returns both the MP3… |
 | [`meta/demucs`](models/meta/demucs.md) | ~0.042 | async | Demucs by Meta separates a song into vocals, drums, bass, and other stems, plus guitar and piano with the 6-stem… |
 | [`meta/sam-audio/separate`](models/meta/sam-audio/separate.md) | ~0.05 | async | SAM Audio by Meta isolates any sound in a recording from a text description, such as a voice, an instrument or a dog… |
@@ -2322,7 +2322,7 @@
 | [`microsoft/vibevoice`](models/microsoft/vibevoice.md) | ~0.04 | async | VibeVoice 1.5B by Microsoft generates long-form, expressive speech with up to four speakers in one conversation, using… |
 | [`microsoft/vibevoice/0.5b`](models/microsoft/vibevoice/0.5b.md) | ~0.02 | async | VibeVoice 0.5B by Microsoft is a fast single-speaker text-to-speech model that reads long passages with one of six… |
 | [`microsoft/vibevoice/7b`](models/microsoft/vibevoice/7b.md) | ~0.04 | async | VibeVoice 7B by Microsoft generates long-form, expressive speech with up to four speakers in one conversation, using… |
-| [`minimax/minimax-music`](models/minimax/minimax-music.md) | 0.35 | async | MiniMax Music 01 generates a full song with vocals and accompaniment from your lyrics, following the style and voice… |
+| [`minimax/minimax-music`](models/minimax/minimax-music.md) | 0.035 | async | MiniMax Music 01 generates a full song with vocals and accompaniment from your lyrics, following the style and voice… |
 | [`minimax/music/2.5`](models/minimax/music/2.5.md) | 0.15 | async | MiniMax Music 2.5 composes a full song with vocals and accompaniment from a style prompt and lyrics, or an… |
 | [`minimax/music/2.6`](models/minimax/music/2.6.md) | 0.15 | async | MiniMax Music 2.6 by MiniMax composes a full song with vocals and accompaniment from a style prompt and lyrics, or an… |
 | [`minimax/music/3`](models/minimax/music/3.md) | 0.002–0.6 | async | MiniMax Music 3 by MiniMax composes a complete song up to five minutes long with expressive vocals and evolving… |
@@ -2338,38 +2338,38 @@
 | [`minimax/speech/2.8/turbo`](models/minimax/speech/2.8/turbo.md) | 0.00156 | async | MiniMax Speech 2.8 Turbo by MiniMax converts text into expressive speech in 40+ languages with low latency, system or… |
 | [`minimax/voice-clone`](models/minimax/voice-clone.md) | 1.8 | async | MiniMax Voice Clone by MiniMax creates a reusable custom voice from a reference recording of at least 10 seconds and… |
 | [`minimax/voice-design`](models/minimax/voice-design.md) | 3.03 | async | MiniMax Voice Design by MiniMax creates a new reusable voice from a text description of its timbre, age, and style,… |
-| [`mirelo/sfx2.0/text-to-audio`](models/mirelo/sfx2.0/text-to-audio.md) | 0.002–12 | async | Mirelo SFX 2.0 generates sound effects and ambience from a text description, up to 600 seconds long. A negative prompt… |
-| [`mirelo/sfx2.0/video-to-audio`](models/mirelo/sfx2.0/video-to-audio.md) | ~0.2 | async | Mirelo SFX 2.0 generates a soundtrack of synchronized sound effects for a video and returns it as an audio file. It… |
-| [`mureka/8/instrumental`](models/mureka/8/instrumental.md) | 0.07 | async | Mureka 8 Instrumental generates instrumental music without vocals from a text description or from an uploaded… |
+| [`mirelo/sfx2.0/text-to-audio`](models/mirelo/sfx2.0/text-to-audio.md) | 0.0015–9 | async | Mirelo SFX 2.0 generates sound effects and ambience from a text description, up to 600 seconds long. A negative prompt… |
+| [`mirelo/sfx2.0/video-to-audio`](models/mirelo/sfx2.0/video-to-audio.md) | ~0.15 | async | Mirelo SFX 2.0 generates a soundtrack of synchronized sound effects for a video and returns it as an audio file. It… |
+| [`mureka/8/instrumental`](models/mureka/8/instrumental.md) | 0.045 | async | Mureka 8 Instrumental generates instrumental music without vocals from a text description or from an uploaded… |
 | [`mureka/8/song`](models/mureka/8/song.md) | 0.3 | async | Mureka 8 Song generates a complete song with vocals from your lyrics or from a text description, with genre, vocal… |
-| [`mureka/8/song/extend`](models/mureka/8/song/extend.md) | 0.15 | async | Mureka 8 Song Extend lengthens a Mureka song or uploaded audio from a chosen timestamp with new lyrics, adding to the… |
+| [`mureka/8/song/extend`](models/mureka/8/song/extend.md) | 0.004 | async | Mureka 8 Song Extend lengthens a Mureka song or uploaded audio from a chosen timestamp with new lyrics, adding to the… |
 | [`mureka/8/song/remix`](models/mureka/8/song/remix.md) | 0.2 | async | Mureka 8 Song Remix re-arranges a Mureka song or uploaded full song into a new style using complete lyrics and a… |
 | [`mureka/8/soundtrack`](models/mureka/8/soundtrack.md) | 0.1 | async | Mureka 8 Soundtrack composes a soundtrack that fits an uploaded video or image, with optional style guidance and audio… |
 | [`mureka/8/track`](models/mureka/8/track.md) | 0.09 | async | Mureka 8 Track generates a new vocal or instrument track, such as drums, bass or strings, for an existing Mureka song… |
-| [`mureka/9.5/instrumental`](models/mureka/9.5/instrumental.md) | 0.225 | async | Mureka 9.5 Instrumental generates instrumental music without vocals from a text description or from an uploaded… |
-| [`mureka/9.5/song`](models/mureka/9.5/song.md) | 0.75 | async | Mureka 9.5 Song generates a complete song with vocals from your lyrics or from a text description, with genre, vocal… |
+| [`mureka/9.5/instrumental`](models/mureka/9.5/instrumental.md) | 0.15 | async | Mureka 9.5 Instrumental generates instrumental music without vocals from a text description or from an uploaded… |
+| [`mureka/9.5/song`](models/mureka/9.5/song.md) | 0.5 | async | Mureka 9.5 Song generates a complete song with vocals from your lyrics or from a text description, with genre, vocal… |
 | [`mureka/9.5/song/remix`](models/mureka/9.5/song/remix.md) | 0.5 | async | Mureka 9.5 Song Remix re-arranges a Mureka song or uploaded audio into a new style using complete lyrics and a prompt… |
 | [`mureka/9.5/soundtrack`](models/mureka/9.5/soundtrack.md) | 0.1 | async | Mureka 9.5 Soundtrack composes a soundtrack that fits an uploaded video or image, with optional style guidance and… |
-| [`mureka/9/instrumental`](models/mureka/9/instrumental.md) | 0.07 | async | Mureka 9 Instrumental generates instrumental music without vocals from a text description or from an uploaded… |
+| [`mureka/9/instrumental`](models/mureka/9/instrumental.md) | 0.045 | async | Mureka 9 Instrumental generates instrumental music without vocals from a text description or from an uploaded… |
 | [`mureka/9/song`](models/mureka/9/song.md) | 0.3 | async | Mureka 9 Song generates a complete song with vocals from your lyrics or from a text description, with genre, vocal… |
 | [`mureka/9/soundtrack`](models/mureka/9/soundtrack.md) | 0.1 | async | Mureka 9 Soundtrack composes a soundtrack that fits an uploaded video or image, with optional style guidance and audio… |
 | [`mureka/files/upload`](models/mureka/files/upload.md) | 0.01 | async | Mureka File Upload stores an audio, image or video file with Mureka and returns a reusable ID for other Mureka models,… |
-| [`mureka/lyrics`](models/mureka/lyrics.md) | 0.015 | async | Mureka Lyrics Generation writes a song title and complete structured lyrics from a topic, theme or title. |
-| [`mureka/lyrics/extend`](models/mureka/lyrics/extend.md) | 0.003 | async | Mureka Lyrics Extension continues existing song lyrics while keeping their theme, structure and section labels. |
+| [`mureka/lyrics`](models/mureka/lyrics.md) | 0.009 | async | Mureka Lyrics Generation writes a song title and complete structured lyrics from a topic, theme or title. |
+| [`mureka/lyrics/extend`](models/mureka/lyrics/extend.md) | 0.002 | async | Mureka Lyrics Extension continues existing song lyrics while keeping their theme, structure and section labels. |
 | [`mureka/podcast`](models/mureka/podcast.md) | ~0.115 | async | Mureka Podcast generates multi-speaker podcast audio from up to 10 ordered conversation turns, each with its own text… |
-| [`mureka/song/describe`](models/mureka/song/describe.md) | 0.15 | async | Mureka Song Description analyzes a song and returns a written description with its instruments, genres and descriptive… |
+| [`mureka/song/describe`](models/mureka/song/describe.md) | 0.1 | async | Mureka Song Description analyzes a song and returns a written description with its instruments, genres and descriptive… |
 | [`mureka/song/edit`](models/mureka/song/edit.md) | 0.1 | async | Mureka Song Edit rewrites a selected time region of a Mureka song or uploaded audio with replacement lyrics. |
-| [`mureka/song/recognize`](models/mureka/song/recognize.md) | 0.015 | async | Mureka Lyrics Recognition analyzes an uploaded song and returns its duration and the recognized lyrics with timing. |
-| [`mureka/song/stem`](models/mureka/song/stem.md) | 0.09–1.05 | async | Mureka Stem Separation splits a song into separate vocal and instrument stems and returns them as a ZIP archive, with… |
+| [`mureka/song/recognize`](models/mureka/song/recognize.md) | 0.01 | async | Mureka Lyrics Recognition analyzes an uploaded song and returns its duration and the recognized lyrics with timing. |
+| [`mureka/song/stem`](models/mureka/song/stem.md) | 0.06–0.7 | async | Mureka Stem Separation splits a song into separate vocal and instrument stems and returns them as a ZIP archive, with… |
 | [`mureka/song/transcribe`](models/mureka/song/transcribe.md) | 0.2 | async | Mureka Music Transcription converts a Mureka song or uploaded music into a ZIP archive that can include MusicXML, PDF… |
 | [`mureka/speech`](models/mureka/speech.md) | ~0.04085 | async | Mureka Speech converts up to 500 characters of text into spoken audio with a built-in voice preset or a custom… |
-| [`mureka/voice/clone`](models/mureka/voice/clone.md) | 7.5 | async | Mureka Voice Clone creates a reusable singing voice from a 15–30 second vocal recording and returns a vocal ID for… |
-| [`nvidia/nemotron-3-nano-omni/audio`](models/nvidia/nemotron-3-nano-omni/audio.md) | ~0.02 | async | Nemotron 3 Nano Omni Audio by NVIDIA listens to up to 50 minutes of audio and answers an English prompt about it in… |
+| [`mureka/voice/clone`](models/mureka/voice/clone.md) | 5 | async | Mureka Voice Clone creates a reusable singing voice from a 15–30 second vocal recording and returns a vocal ID for… |
+| [`nvidia/nemotron-3-nano-omni/audio`](models/nvidia/nemotron-3-nano-omni/audio.md) | ~0.01 | async | Nemotron 3 Nano Omni Audio by NVIDIA listens to up to 50 minutes of audio and answers an English prompt about it in… |
 | [`openai/wizper`](models/openai/wizper.md) | 0.006 / call | async | Wizper is a fast Whisper v3 speech-to-text model. It transcribes audio or video in about 100 languages, or translates… |
 | [`resemble-ai/chatterbox-hd/speech-to-speech`](models/resemble-ai/chatterbox-hd/speech-to-speech.md) | ~0.02 | async | Chatterbox HD Speech to Speech by Resemble AI converts a speech recording into one of nine preset voices or a voice… |
 | [`resemble-ai/chatterbox-hd/text-to-speech`](models/resemble-ai/chatterbox-hd/text-to-speech.md) | 0.00296 | async | Chatterbox HD by Resemble AI generates expressive speech from text with nine preset voices or zero-shot voice cloning,… |
-| [`resemble-ai/chatterbox/speech-to-speech`](models/resemble-ai/chatterbox/speech-to-speech.md) | ~0.02 | async | Chatterbox Speech to Speech by Resemble AI converts a speech recording into another voice while keeping the words and… |
-| [`resemble-ai/chatterbox/text-to-speech`](models/resemble-ai/chatterbox/text-to-speech.md) | 0.00183 | async | Chatterbox by Resemble AI turns English text into expressive speech, with emotive tags such as <laugh> and <sigh>, an… |
+| [`resemble-ai/chatterbox/speech-to-speech`](models/resemble-ai/chatterbox/speech-to-speech.md) | ~0.015 | async | Chatterbox Speech to Speech by Resemble AI converts a speech recording into another voice while keeping the words and… |
+| [`resemble-ai/chatterbox/text-to-speech`](models/resemble-ai/chatterbox/text-to-speech.md) | 0.001525 | async | Chatterbox by Resemble AI turns English text into expressive speech, with emotive tags such as <laugh> and <sigh>, an… |
 | [`resemble-ai/chatterbox/text-to-speech/multilingual`](models/resemble-ai/chatterbox/text-to-speech/multilingual.md) | 0.002125 | async | Chatterbox Multilingual by Resemble AI speaks short text in 23 languages with a default voice per language or a cloned… |
 | [`sandbase-ai/audio-understanding`](models/sandbase-ai/audio-understanding.md) | ~0.01 | async | Analyzes an audio recording and answers a question about it in text, such as what is being discussed, who is speaking… |
 | [`sandbase-ai/deepfilternet-3`](models/sandbase-ai/deepfilternet-3.md) | ~0.06 | async | DeepFilterNet 3 enhances speech recordings by removing background noise and upsampling the result to 48 kHz. It suits… |
@@ -2389,7 +2389,7 @@
 | [`sandbase-ai/speech-to-text`](models/sandbase-ai/speech-to-text.md) | ~0.048 | async | Transcribes long audio recordings with the NVIDIA Canary speech recognition model. It returns the transcript with… |
 | [`sandbase-ai/speech-to-text/turbo`](models/sandbase-ai/speech-to-text/turbo.md) | ~0.048 | async | A faster variant of the NVIDIA Canary speech-to-text model for long recordings. It returns the transcript with… |
 | [`sandbase-ai/zonos-2`](models/sandbase-ai/zonos-2.md) | ~0.01 | async | Zonos 2 by Zyphra clones a voice from a short reference clip and speaks new text in that voice across many languages,… |
-| [`sonilo/1.1/text-to-music`](models/sonilo/1.1/text-to-music.md) | 0.025–1.5 | async | Sonilo 1.1 Text to Music generates an instrumental music track up to 10 minutes long from a text description of style,… |
+| [`sonilo/1.1/text-to-music`](models/sonilo/1.1/text-to-music.md) | 0.0025–1.5 | async | Sonilo 1.1 Text to Music generates an instrumental music track up to 10 minutes long from a text description of style,… |
 | [`sonilo/1.1/text-to-sound-effects`](models/sonilo/1.1/text-to-sound-effects.md) | 0.0018–0.324 | async | Sonilo 1.1 Text to Sound Effects generates a sound effect or ambience from 0.5 to 180 seconds long from a text… |
 | [`sonilo/1.1/video-to-music`](models/sonilo/1.1/video-to-music.md) | ~0.27 | async | Sonilo 1.1 Video to Music scores a video with a matching music track that follows its pacing and scene changes,… |
 | [`sonilo/1.1/video-to-sound-effects`](models/sonilo/1.1/video-to-sound-effects.md) | ~0.27 | async | Sonilo 1.1 Video to Sound Effects generates synchronized sound effects and foley that match the length of a video,… |

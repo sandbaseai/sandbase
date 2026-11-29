@@ -6,8 +6,8 @@ Call 5 Resemble AI models through SandBase with one API key: no separate account
 |---|---|---|
 | [`resemble-ai/chatterbox-hd/speech-to-speech`](../models/resemble-ai/chatterbox-hd/speech-to-speech.md) | Chatterbox HD Speech to Speech by Resemble AI converts a speech recording into one of nine preset voices or a voice from a sample, with… | about $0.02 per call |
 | [`resemble-ai/chatterbox-hd/text-to-speech`](../models/resemble-ai/chatterbox-hd/text-to-speech.md) | Chatterbox HD by Resemble AI generates expressive speech from text with nine preset voices or zero-shot voice cloning, an emotion… | from $0.00296 per run, depending on parameters |
-| [`resemble-ai/chatterbox/speech-to-speech`](../models/resemble-ai/chatterbox/speech-to-speech.md) | Chatterbox Speech to Speech by Resemble AI converts a speech recording into another voice while keeping the words and timing, using a… | about $0.02 per call |
-| [`resemble-ai/chatterbox/text-to-speech`](../models/resemble-ai/chatterbox/text-to-speech.md) | Chatterbox by Resemble AI turns English text into expressive speech, with emotive tags such as <laugh> and <sigh>, an exaggeration… | from $0.00183 per run, depending on parameters |
+| [`resemble-ai/chatterbox/speech-to-speech`](../models/resemble-ai/chatterbox/speech-to-speech.md) | Chatterbox Speech to Speech by Resemble AI converts a speech recording into another voice while keeping the words and timing, using a… | about $0.015 per call |
+| [`resemble-ai/chatterbox/text-to-speech`](../models/resemble-ai/chatterbox/text-to-speech.md) | Chatterbox by Resemble AI turns English text into expressive speech, with emotive tags such as <laugh> and <sigh>, an exaggeration… | from $0.001525 per run, depending on parameters |
 | [`resemble-ai/chatterbox/text-to-speech/multilingual`](../models/resemble-ai/chatterbox/text-to-speech/multilingual.md) | Chatterbox Multilingual by Resemble AI speaks short text in 23 languages with a default voice per language or a cloned voice from a… | from $0.002125 per run, depending on parameters |
 
 ## Quick start

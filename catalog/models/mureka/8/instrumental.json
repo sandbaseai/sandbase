@@ -104,13 +104,13 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "0.07",
+    "formula": "0.045",
     "formula_variables": [],
-    "reference_price": 0.07,
+    "reference_price": 0.045,
     "price_examples": [
       {
         "params": {},
-        "usd": 0.07
+        "usd": 0.045
       }
     ]
   },
@@ -141,7 +141,7 @@
       ]
     }
   ],
-  "readme": "# Mureka 8 Instrumental\n\nMureka 8 Instrumental composes a vocal-free track from a `prompt` or an uploaded instrumental reference (`instrumental_id`).\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, up to 1,024 chars | — | Describe the instrumental. One of `prompt` / `instrumental_id`. |\n| `instrumental_id` | string | — | From `mureka/files/upload` (purpose `instrumental`). One of `prompt` / `instrumental_id`. |\n\n## Output\n\n- `url`: generated audio file.\n- `song_id`: reusable ID for other Mureka models that accept `song_id`.\n- `lyrics_sections`: timed lyric sections (times in milliseconds), when available.\n\n## Billing\n\n$0.07 per track. Each request returns one result.\n\n| Request | Price |\n|---|---|\n| One track | $0.07 |\n| 10 tracks | $0.70 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name genre, instruments, tempo and mood in `prompt`.\n\n## Also on SandBase\n\nRelated: `mureka/9.5/instrumental`, `mureka/9/instrumental`.\n",
+  "readme": "# Mureka 8 Instrumental\n\nMureka 8 Instrumental composes a vocal-free track from a `prompt` or an uploaded instrumental reference (`instrumental_id`).\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, up to 1,024 chars | — | Describe the instrumental. One of `prompt` / `instrumental_id`. |\n| `instrumental_id` | string | — | From `mureka/files/upload` (purpose `instrumental`). One of `prompt` / `instrumental_id`. |\n\n## Output\n\n- `url`: generated audio file.\n- `song_id`: reusable ID for other Mureka models that accept `song_id`.\n- `lyrics_sections`: timed lyric sections (times in milliseconds), when available.\n\n## Billing\n\n$0.045 per track. Each request returns one result.\n\n| Request | Price |\n|---|---|\n| One track | $0.045 |\n| 10 tracks | $0.45 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name genre, instruments, tempo and mood in `prompt`.\n\n## Also on SandBase\n\nRelated: `mureka/9.5/instrumental`, `mureka/9/instrumental`.\n",
   "cover_url": "https://static.sandbase.ai/covers/mureka/8/instrumental/cover-27464eb51d11.webp",
   "page_url": "https://www.sandbase.ai/model/mureka/8/instrumental",
   "published_at": "2026-10-30T21:14:48.261Z",

@@ -2,7 +2,7 @@
 
 `mureka/lyrics/extend` · audio model · Mureka · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.003 per run, depending on parameters · **Modes:** async
+**Price:** from $0.002 per run, depending on parameters · **Modes:** async
 
 Mureka Lyrics Extension continues existing song lyrics while keeping their theme, structure and section labels.
 
@@ -12,9 +12,9 @@ Mureka Lyrics Extension continues existing song lyrics while keeping their theme
 
 | parameters | USD |
 |---|---|
-| defaults | 0.003 |
+| defaults | 0.002 |
 
-Formula: `0.003`
+Formula: `0.002`
 
 ## Call it
 
@@ -85,12 +85,12 @@ Mureka Lyrics Extension continues lyrics you already have, keeping their theme a
 
 ### Billing
 
-$0.003 per extension.
+$0.002 per extension.
 
 | Request | Price |
 |---|---|
-| One request | $0.003 |
-| 100 requests | $0.30 |
+| One request | $0.002 |
+| 100 requests | $0.20 |
 
 Failed runs are not charged.
 

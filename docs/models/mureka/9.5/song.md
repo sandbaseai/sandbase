@@ -2,7 +2,7 @@
 
 `mureka/9.5/song` · audio model · Mureka · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.75 per run, depending on parameters · **Modes:** async
+**Price:** from $0.5 per run, depending on parameters · **Modes:** async
 
 Mureka 9.5 Song generates a complete song with vocals from your lyrics or from a text description, with genre, vocal gender, reference music, cloned voice and melody controls.
 
@@ -12,9 +12,9 @@ Mureka 9.5 Song generates a complete song with vocals from your lyrics or from a
 
 | parameters | USD |
 |---|---|
-| defaults | 0.75 |
+| defaults | 0.5 |
 
-Formula: `((params.lyrics ?? "") != "" ? 0.225 : 0.75)`
+Formula: `((params.lyrics ?? "") != "" ? 0.15 : 0.5)`
 
 ## Call it
 
@@ -106,12 +106,12 @@ Mureka 9.5 Song writes and sings a full song (target length 120–300 seconds vi
 
 ### Billing
 
-$0.225 per song when `lyrics` is provided; $0.75 per song when only a prompt (or other inputs without lyrics) is given.
+$0.15 per song when `lyrics` is provided; $0.50 per song when only a prompt (or other inputs without lyrics) is given.
 
 | Request | Price |
 |---|---|
-| Song from your lyrics | $0.225 |
-| Song from a prompt only | $0.75 |
+| Song from your lyrics | $0.15 |
+| Song from a prompt only | $0.50 |
 
 Failed runs are not charged.
 

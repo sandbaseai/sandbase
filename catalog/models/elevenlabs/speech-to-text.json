@@ -123,13 +123,13 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "Math.max(1.0, Math.ceil((media_duration(params.audio) ?? 36000.0) / 60.0)) * 0.03",
+    "formula": "Math.ceil(media_duration(params.audio) ?? 36000.0) / 60.0 * 0.03",
     "formula_variables": [
       "params.audio"
     ],
     "reference_price": 0.03
   },
-  "readme": "# ElevenLabs Speech to Text\n\nElevenLabs Speech to Text (Scribe v1) transcribes speech with word-level timestamps, speaker labels, and tags for non-speech events. For the newer model see Scribe V2.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Audio or video to transcribe. |\n| `tag_audio_events` | boolean | true | Mark laughter, music, and other events. |\n| `diarize` | boolean | true | Label who is speaking. |\n| `language_code` | string | — | Force a language; omit to detect. |\n\n## Output\n\n`text`, the detected `language_code`, and `words` with start/end times and speaker IDs.\n\n## Billing\n\n$0.03 per started minute of audio. The charge uses the measured audio length.\n\n| Audio | Price |\n|---|---|\n| Up to 1 min | $0.03 |\n| 10 min | $0.30 |\n| 60 min | $1.80 |\n\nFailed runs are not charged.\n",
+  "readme": "# ElevenLabs Speech to Text\n\nElevenLabs Speech to Text (Scribe v1) transcribes speech with word-level timestamps, speaker labels, and tags for non-speech events. For the newer model see Scribe V2.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Audio or video to transcribe. |\n| `tag_audio_events` | boolean | true | Mark laughter, music, and other events. |\n| `diarize` | boolean | true | Label who is speaking. |\n| `language_code` | string | — | Force a language; omit to detect. |\n\n## Output\n\n`text`, the detected `language_code`, and `words` with start/end times and speaker IDs.\n\n## Billing\n\n$0.03 per minute of input audio, billed per started second of the measured length.\n\n| Audio | Price |\n|---|---|\n| 30 s | $0.015 |\n| 10 min | $0.30 |\n| 60 min | $1.80 |\n\nFailed runs are not charged.\n",
   "cover_url": "https://static.sandbase.ai/covers/elevenlabs/speech-to-text/cover-d20a3256f0b7.webp",
   "page_url": "https://www.sandbase.ai/model/elevenlabs/speech-to-text",
   "published_at": "2025-02-27T00:00:00Z",

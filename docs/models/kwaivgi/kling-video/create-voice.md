@@ -2,13 +2,13 @@
 
 `kwaivgi/kling-video/create-voice` · audio model · KwaiVGI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.035 per call · **Modes:** async
+**Price:** $0.007 per call · **Modes:** async
 
 Kling Create Voice turns a 5-30 second voice sample into a reusable custom voice ID. Pass the returned voice_id in voice_ids of kwaivgi/kling-video/v2.6/pro/image-to-video to make generated characters speak in that voice.
 
 ## Pricing
 
-- **$0.035 per call** (USD)
+- **$0.007 per call** (USD)
 
 ## Call it
 
@@ -82,12 +82,12 @@ Kling Create Voice registers a custom voice from a 5–30 second sample of one c
 
 ### Billing
 
-$0.035 per voice created.
+$0.007 per voice created.
 
 | Request | Price |
 |---|---|
-| One voice | $0.035 |
-| 10 voices | $0.35 |
+| One voice | $0.007 |
+| 10 voices | $0.07 |
 
 Failed runs are not charged.
 

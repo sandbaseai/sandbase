@@ -33,7 +33,9 @@
       "phrase": {
         "type": "string",
         "example": "running shoes",
-        "description": "Keyword to analyze, e.g. \"running shoes\"."
+        "maxLength": 255,
+        "minLength": 1,
+        "description": "Keyword to analyze, 1-255 characters, e.g. \"running shoes\"."
       },
       "database": {
         "type": "string",
@@ -57,7 +59,7 @@
       "note": "Shared across all free-quota APIs, resets 00:00 UTC."
     }
   },
-  "readme": "# Semrush Keyword Overview API\n\nSearch volume, CPC, competition and number of results for a keyword in a regional database.\n\nThe result is returned in `outputs[0].data` as the official Semrush API response, unchanged.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/semrush/keyword-overview\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"phrase\": \"running shoes\", \"database\": \"us\"}'\n```\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `database` | string | No | Regional Semrush database, e.g. \"us\", \"uk\", \"de\". |\n| `phrase` | string | Yes | Keyword to analyze, e.g. \"running shoes\". |\n\n## Pricing\n\nFlat price per call. Failed calls are not charged.\n",
+  "readme": "# Semrush Keyword Overview API\n\nSearch volume, CPC, competition and number of results for a keyword in a regional database.\n\nThe result is returned in `outputs[0].data` as the official Semrush API response, unchanged.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/semrush/keyword-overview\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"phrase\": \"running shoes\", \"database\": \"us\"}'\n```\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `database` | string | No | Regional Semrush database, e.g. \"us\", \"uk\", \"de\". |\n| `phrase` | string | Yes | Keyword to analyze, 1-255 characters, e.g. \"running shoes\". |\n\n## Pricing\n\nFlat price per call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/semrush/keyword-overview",
   "created_at": "2026-11-02T05:26:01.496Z"
 }

@@ -98,11 +98,11 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "Math.max(1.0, Math.ceil((media_duration(params.audio) ?? 600.0) / 60.0)) * 0.02",
+    "formula": "Math.ceil(media_duration(params.audio) ?? 600.0) / 60.0 * 0.015",
     "formula_variables": [
       "params.audio"
     ],
-    "reference_price": 0.02
+    "reference_price": 0.015
   },
   "examples": [
     {
@@ -129,7 +129,7 @@
       ]
     }
   ],
-  "readme": "# Chatterbox Speech to Speech\n\nResemble AI Chatterbox Speech to Speech re-voices a speech recording with the voice of a target sample, keeping the words and timing.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Speech to re-voice. |\n| `reference_audio` | audio file or URL, required | — | Target voice sample; the output takes this voice. |\n\n## Billing\n\n$0.02 per started minute of source audio, with a one-minute minimum. The charge uses the measured length of `audio`.\n\n| Source audio | Price |\n|---|---|\n| 30 s | $0.02 |\n| 1 min | $0.02 |\n| 2 min 10 s | $0.06 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `resemble-ai/chatterbox-hd/speech-to-speech`, `resemble-ai/chatterbox/text-to-speech`.\n",
+  "readme": "# Chatterbox Speech to Speech\n\nResemble AI Chatterbox Speech to Speech re-voices a speech recording with the voice of a target sample, keeping the words and timing.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Speech to re-voice. |\n| `reference_audio` | audio file or URL, required | — | Target voice sample; the output takes this voice. |\n\n## Billing\n\n$0.015 per minute of source audio, billed per started second of the measured length.\n\n| Audio | Price |\n|---|---|\n| 30 s | $0.0075 |\n| 1 min | $0.015 |\n| 2 min 10 s | $0.0325 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `resemble-ai/chatterbox-hd/speech-to-speech`, `resemble-ai/chatterbox/text-to-speech`.\n",
   "cover_url": "https://static.sandbase.ai/covers/resemble-ai/chatterbox/speech-to-speech/cover-58dab9768b1a.webp",
   "page_url": "https://www.sandbase.ai/model/resemble-ai/chatterbox/speech-to-speech",
   "published_at": "2025-06-01T19:56:11.76Z",

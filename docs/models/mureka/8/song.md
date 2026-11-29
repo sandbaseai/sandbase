@@ -14,7 +14,7 @@ Mureka 8 Song generates a complete song with vocals from your lyrics or from a t
 |---|---|
 | defaults | 0.3 |
 
-Formula: `((params.lyrics ?? "") != "" ? 0.07 : 0.3)`
+Formula: `((params.lyrics ?? "") != "" ? 0.045 : 0.3)`
 
 ## Call it
 
@@ -104,11 +104,11 @@ Mureka 8 Song writes and sings a full song from `lyrics` or from a `prompt` alon
 
 ### Billing
 
-$0.07 per song when `lyrics` is provided; $0.3 per song when only a prompt (or other inputs without lyrics) is given.
+$0.045 per song when `lyrics` is provided; $0.30 per song when only a prompt (or other inputs without lyrics) is given.
 
 | Request | Price |
 |---|---|
-| Song from your lyrics | $0.07 |
+| Song from your lyrics | $0.045 |
 | Song from a prompt only | $0.30 |
 
 Failed runs are not charged.

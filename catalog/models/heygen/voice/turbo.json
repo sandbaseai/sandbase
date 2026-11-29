@@ -186,15 +186,15 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "len(params.text ?? \"\") / 1000 * 0.005",
+    "formula": "len(params.text ?? \"\") / 1000 * 0.004",
     "formula_variables": [
       "params.text"
     ],
-    "reference_price": 0.005,
+    "reference_price": 0.004,
     "price_examples": [
       {
         "params": {},
-        "usd": 0.000375
+        "usd": 0.0003
       }
     ]
   },
@@ -213,7 +213,7 @@
       ]
     }
   ],
-  "readme": "# HeyGen Voice Turbo\n\nHeyGen Voice Turbo speaks up to 5,000 characters of text in 39 languages with 24 public voices or an instant clone of a single-speaker reference recording, and returns a 44.1 kHz WAV file. Turbo is the fast, low-cost tier.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | string | `Jonah` | Public voice; ignored when `reference_audio` is set. See the schema for supported values. |\n| `reference_audio` | audio file or URL | — | Single-speaker clip (MP3/WAV/OGG) to clone; first 3 minutes used. |\n| `language` | string | — | Language code; detected from the text when omitted. See the schema for supported values. |\n| `expressiveness_boost` | number 0–1 | 1 | 0 = flat, 1 = most expressive. |\n\n## Billing\n\n$0.005 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.001 |\n| 1,000 characters | $0.005 |\n| 5,000 characters | $0.025 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation to guide phrasing; give a clean, single-speaker clip for cloning.\n\n## Also on SandBase\n\nRelated: `heygen/voice`, `heygen/avatar6/image-to-video`.\n",
+  "readme": "# HeyGen Voice Turbo\n\nHeyGen Voice Turbo speaks up to 5,000 characters of text in 39 languages with 24 public voices or an instant clone of a single-speaker reference recording, and returns a 44.1 kHz WAV file. Turbo is the fast, low-cost tier.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | string | `Jonah` | Public voice; ignored when `reference_audio` is set. See the schema for supported values. |\n| `reference_audio` | audio file or URL | — | Single-speaker clip (MP3/WAV/OGG) to clone; first 3 minutes used. |\n| `language` | string | — | Language code; detected from the text when omitted. See the schema for supported values. |\n| `expressiveness_boost` | number 0–1 | 1 | 0 = flat, 1 = most expressive. |\n\n## Billing\n\n$0.004 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.0008 |\n| 1,000 characters | $0.004 |\n| 5,000 characters | $0.02 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation to guide phrasing; give a clean, single-speaker clip for cloning.\n\n## Also on SandBase\n\nRelated: `heygen/voice`, `heygen/avatar6/image-to-video`.\n",
   "cover_url": "https://static.sandbase.ai/covers/heygen/voice/turbo/cover-ba0119af3166.webp",
   "page_url": "https://www.sandbase.ai/model/heygen/voice/turbo",
   "published_at": "2026-10-21T21:00:59.636Z",

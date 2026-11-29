@@ -228,15 +228,15 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "len(params.text ?? \"\") / 1000 * 0.07",
+    "formula": "len(params.text ?? \"\") / 1000 * 0.01",
     "formula_variables": [
       "params.text"
     ],
-    "reference_price": 0.07,
+    "reference_price": 0.01,
     "price_examples": [
       {
         "params": {},
-        "usd": 0.00273
+        "usd": 0.00039
       }
     ]
   },
@@ -264,7 +264,7 @@
       ]
     }
   ],
-  "readme": "# Inworld TTS 1.5 Max\n\nInworld TTS 1.5 Max reads up to 2,000 characters of text with 113 preset voices in 15 languages.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | string | `Craig (en)` | Preset voice; the suffix is its language. See the schema for supported values. |\n| `sample_rate` | 8000 / 16000 / 24000 / 32000 / 40000 / 48000 | 48000 | Output sample rate in Hz. |\n\n## Billing\n\n$0.07 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.014 |\n| 1,000 characters | $0.07 |\n| 5,000 characters | $0.35 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Pick a voice whose language suffix matches the text.\n",
+  "readme": "# Inworld TTS 1.5 Max\n\nInworld TTS 1.5 Max reads up to 2,000 characters of text with 113 preset voices in 15 languages.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | string | `Craig (en)` | Preset voice; the suffix is its language. See the schema for supported values. |\n| `sample_rate` | 8000 / 16000 / 24000 / 32000 / 40000 / 48000 | 48000 | Output sample rate in Hz. |\n\n## Billing\n\n$0.01 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.002 |\n| 1,000 characters | $0.01 |\n| 5,000 characters | $0.05 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Pick a voice whose language suffix matches the text.\n",
   "cover_url": "https://static.sandbase.ai/covers/inworld/tts-1.5-max/cover-2a9061e492ea.webp",
   "page_url": "https://www.sandbase.ai/model/inworld/tts-1.5-max",
   "published_at": "2026-03-13T17:44:26.042Z",

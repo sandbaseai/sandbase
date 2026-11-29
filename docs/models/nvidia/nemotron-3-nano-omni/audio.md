@@ -2,15 +2,13 @@
 
 `nvidia/nemotron-3-nano-omni/audio` · audio model · NVIDIA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** about $0.02 per call · **Modes:** async
+**Price:** about $0.01 per call · **Modes:** async
 
 Nemotron 3 Nano Omni Audio by NVIDIA listens to up to 50 minutes of audio and answers an English prompt about it in text, for transcription, summarization, and question answering, with an optional reasoning mode.
 
 ## Pricing
 
-- Depends on parameters (`params.audio`).
-
-Formula: `Math.max(1.0, Math.ceil((media_duration(params.audio) ?? 3000.0) / 60.0)) * 0.02`
+- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.01**
 
 ## Call it
 
@@ -90,13 +88,13 @@ Nemotron 3 Nano Omni Audio is NVIDIA's 30B-A3B open multimodal model applied to 
 
 ### Billing
 
-$0.02 per started minute of input audio. The charge uses the measured audio length.
+$0.01 per 1,000 tokens, input plus output, using the token counts the model reports. Audio takes about 800 input tokens per minute; output is capped at 1,024 tokens. The quote before the run assumes 800 tokens per minute of audio plus 1,024 output tokens.
 
-| Audio | Price |
+| Request | Price |
 |---|---|
-| 1 minute | $0.02 |
-| 10 minutes | $0.20 |
-| 50 minutes | $1.00 |
+| 30 s audio, short answer (≈400 + 100 tokens) | ≈ $0.005 |
+| 2 min audio, detailed answer (≈1,550 + 570 tokens) | ≈ $0.021 |
+| 10 min audio, 1,024-token answer | ≈ $0.09 |
 
 Failed runs are not charged.
 

@@ -2,7 +2,7 @@
 
 `mirelo/sfx2.0/video-to-audio` · audio model · Mirelo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** about $0.2 per call · **Modes:** async
+**Price:** about $0.15 per call · **Modes:** async
 
 Mirelo SFX 2.0 generates a soundtrack of synchronized sound effects for a video and returns it as an audio file. It can keep or remove the original speech, return the separated speech, and take a text prompt for off-screen sounds and ambience.
 
@@ -10,7 +10,7 @@ Mirelo SFX 2.0 generates a soundtrack of synchronized sound effects for a video 
 
 - Depends on parameters (`params.duration`, `params.video`).
 
-Formula: `Math.min((params.duration ?? 10.0), (media_duration(params.video) ?? 600.0)) * 0.02`
+Formula: `Math.min((params.duration ?? 10.0), (media_duration(params.video) ?? 600.0)) * 0.015`
 
 ## Call it
 
@@ -103,13 +103,13 @@ Mirelo SFX 2.0 generates synchronized sound effects for a video (up to 600 s) as
 
 ### Billing
 
-$0.02 per second of generated audio: the requested `duration`, capped at the measured video length. One soundtrack per request.
+$0.015 per second of generated audio: the requested `duration`, capped at the measured video length. One soundtrack per request.
 
 | Length | Price |
 |---|---|
-| 10 s (default) | $0.20 |
-| 30 s | $0.60 |
-| 120 s | $2.40 |
+| 10 s (default) | $0.15 |
+| 30 s | $0.45 |
+| 120 s | $1.80 |
 
 Failed runs are not charged.
 

@@ -10,7 +10,7 @@ Chatterbox HD Speech to Speech by Resemble AI converts a speech recording into o
 
 - Depends on parameters (`params.audio`).
 
-Formula: `Math.max(1.0, Math.ceil((media_duration(params.audio) ?? 600.0) / 60.0)) * 0.02`
+Formula: `Math.ceil(media_duration(params.audio) ?? 600.0) / 60.0 * 0.02`
 
 ## Call it
 
@@ -85,13 +85,13 @@ Resemble AI Chatterbox HD Speech to Speech re-voices a speech recording with a p
 
 ### Billing
 
-$0.02 per started minute of source audio, with a one-minute minimum. The charge uses the measured length of `audio`.
+$0.02 per minute of source audio, billed per started second of the measured length.
 
-| Source audio | Price |
+| Audio | Price |
 |---|---|
-| 30 s | $0.02 |
+| 30 s | $0.01 |
 | 1 min | $0.02 |
-| 2 min 10 s | $0.06 |
+| 2 min 10 s | $0.0433 |
 
 Failed runs are not charged.
 

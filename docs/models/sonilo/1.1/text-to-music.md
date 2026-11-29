@@ -2,7 +2,7 @@
 
 `sonilo/1.1/text-to-music` · audio model · Sonilo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.025 to $1.5 per run, depending on parameters · **Modes:** async
+**Price:** from $0.0025 to $1.5 per run, depending on parameters · **Modes:** async
 
 Sonilo 1.1 Text to Music generates an instrumental music track up to 10 minutes long from a text description of style, mood, and instruments.
 
@@ -12,11 +12,11 @@ Sonilo 1.1 Text to Music generates an instrumental music track up to 10 minutes 
 
 | parameters | USD |
 |---|---|
-| duration=1 | 0.025 |
+| duration=1 | 0.0025 |
 | duration=90 | 0.225 |
 | duration=600 | 1.5 |
 
-Formula: `Math.max(10.0, (params.duration ?? 90.0)) * 0.0025`
+Formula: `(params.duration ?? 90.0) * 0.0025`
 
 ## Call it
 
@@ -87,11 +87,11 @@ Sonilo 1.1 Text to Music generates a music track up to 10 minutes from a text pr
 
 ### Billing
 
-$0.0025 per second of requested duration, with a 10-second minimum.
+$0.0025 per second of requested duration.
 
 | Length | Price |
 |---|---|
-| 5 s | $0.025 |
+| 5 s | $0.0125 |
 | 90 s | $0.225 |
 | 600 s | $1.50 |
 

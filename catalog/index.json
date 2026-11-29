@@ -1,6 +1,6 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-11-29T12:25:54Z",
+ "generated_at": "2026-11-29T16:21:42Z",
  "base_url": "https://api.sandbase.ai",
  "count": 2977,
  "counts_by_type": {
@@ -47173,7 +47173,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_reference": 0.11
+    "usd_reference": 0.1
    },
    "record": "catalog/models/elevenlabs/audio-isolation.json"
   },
@@ -47192,7 +47192,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_reference": 0.3
+    "usd_reference": 0.22
    },
    "record": "catalog/models/elevenlabs/forced-alignment.json"
   },
@@ -47698,8 +47698,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.00308,
-    "usd_to": 0.00308
+    "usd_from": 0.00264,
+    "usd_to": 0.00264
    },
    "record": "catalog/models/heygen/voice.json"
   },
@@ -47718,8 +47718,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.000375,
-    "usd_to": 0.000375
+    "usd_from": 0.0003,
+    "usd_to": 0.0003
    },
    "record": "catalog/models/heygen/voice/turbo.json"
   },
@@ -47738,8 +47738,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.00273,
-    "usd_to": 0.00273
+    "usd_from": 0.00039,
+    "usd_to": 0.00039
    },
    "record": "catalog/models/inworld/tts-1.5-max.json"
   },
@@ -47777,7 +47777,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "per_call",
-    "usd_per_call": 0.035
+    "usd_per_call": 0.007
    },
    "record": "catalog/models/kwaivgi/kling-video/create-voice.json"
   },
@@ -47949,8 +47949,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.35,
-    "usd_to": 0.35
+    "usd_from": 0.035,
+    "usd_to": 0.035
    },
    "record": "catalog/models/minimax/minimax-music.json"
   },
@@ -48269,8 +48269,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.002,
-    "usd_to": 12
+    "usd_from": 0.0015,
+    "usd_to": 9
    },
    "record": "catalog/models/mirelo/sfx2.0/text-to-audio.json"
   },
@@ -48289,7 +48289,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_reference": 0.2
+    "usd_reference": 0.15
    },
    "record": "catalog/models/mirelo/sfx2.0/video-to-audio.json"
   },
@@ -48308,8 +48308,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.07,
-    "usd_to": 0.07
+    "usd_from": 0.045,
+    "usd_to": 0.045
    },
    "record": "catalog/models/mureka/8/instrumental.json"
   },
@@ -48348,8 +48348,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.15,
-    "usd_to": 0.15
+    "usd_from": 0.004,
+    "usd_to": 0.004
    },
    "record": "catalog/models/mureka/8/song/extend.json"
   },
@@ -48428,8 +48428,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.225,
-    "usd_to": 0.225
+    "usd_from": 0.15,
+    "usd_to": 0.15
    },
    "record": "catalog/models/mureka/9.5/instrumental.json"
   },
@@ -48448,8 +48448,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.75,
-    "usd_to": 0.75
+    "usd_from": 0.5,
+    "usd_to": 0.5
    },
    "record": "catalog/models/mureka/9.5/song.json"
   },
@@ -48508,8 +48508,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.07,
-    "usd_to": 0.07
+    "usd_from": 0.045,
+    "usd_to": 0.045
    },
    "record": "catalog/models/mureka/9/instrumental.json"
   },
@@ -48588,8 +48588,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.015,
-    "usd_to": 0.015
+    "usd_from": 0.009,
+    "usd_to": 0.009
    },
    "record": "catalog/models/mureka/lyrics.json"
   },
@@ -48608,8 +48608,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.003,
-    "usd_to": 0.003
+    "usd_from": 0.002,
+    "usd_to": 0.002
    },
    "record": "catalog/models/mureka/lyrics/extend.json"
   },
@@ -48647,8 +48647,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.15,
-    "usd_to": 0.15
+    "usd_from": 0.1,
+    "usd_to": 0.1
    },
    "record": "catalog/models/mureka/song/describe.json"
   },
@@ -48687,8 +48687,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.015,
-    "usd_to": 0.015
+    "usd_from": 0.01,
+    "usd_to": 0.01
    },
    "record": "catalog/models/mureka/song/recognize.json"
   },
@@ -48707,8 +48707,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.09,
-    "usd_to": 1.05
+    "usd_from": 0.06,
+    "usd_to": 0.7
    },
    "record": "catalog/models/mureka/song/stem.json"
   },
@@ -48766,8 +48766,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 7.5,
-    "usd_to": 7.5
+    "usd_from": 5,
+    "usd_to": 5
    },
    "record": "catalog/models/mureka/voice/clone.json"
   },
@@ -48785,8 +48785,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "formula",
-    "usd_reference": 0.02
+    "model": "usage_based",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/nvidia/nemotron-3-nano-omni/audio.json"
   },
@@ -48863,7 +48863,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_reference": 0.02
+    "usd_reference": 0.015
    },
    "record": "catalog/models/resemble-ai/chatterbox/speech-to-speech.json"
   },
@@ -48882,8 +48882,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.00183,
-    "usd_to": 0.00183
+    "usd_from": 0.001525,
+    "usd_to": 0.001525
    },
    "record": "catalog/models/resemble-ai/chatterbox/text-to-speech.json"
   },
@@ -49276,7 +49276,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.025,
+    "usd_from": 0.0025,
     "usd_to": 1.5
    },
    "record": "catalog/models/sonilo/1.1/text-to-music.json"

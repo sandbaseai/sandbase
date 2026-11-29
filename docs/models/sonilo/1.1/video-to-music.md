@@ -10,7 +10,7 @@ Sonilo 1.1 Video to Music scores a video with a matching music track that follow
 
 - Depends on parameters (`params.duration`, `params.start_offset`, `params.video`, `usage.duration`).
 
-Formula: `Math.max(10.0, Math.ceil(usage.duration ?? params.duration ?? ((media_duration(params.video) ?? 600.0) - (params.start_offset ?? 0.0)))) * 0.009`
+Formula: `Math.ceil(usage.duration ?? params.duration ?? ((media_duration(params.video) ?? 600.0) - (params.start_offset ?? 0.0))) * 0.009`
 
 ## Call it
 
@@ -85,11 +85,11 @@ Sonilo 1.1 Video to Music writes a soundtrack that follows a video's pacing and 
 
 ### Billing
 
-$0.009 per started second of generated music, with a 10-second minimum. The quote uses `duration`, or the video length minus `start_offset`; the final charge uses the output length.
+$0.009 per started second of generated music. The quote uses `duration`, or the video length minus `start_offset`; the final charge uses the output length.
 
 | Music length | Price |
 |---|---|
-| 5 s | $0.09 |
+| 5 s | $0.045 |
 | 30 s | $0.27 |
 | 120 s | $1.08 |
 
