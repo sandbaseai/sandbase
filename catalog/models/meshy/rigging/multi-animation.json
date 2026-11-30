@@ -6,10 +6,12 @@
   "vendor_slug": "meshy",
   "description": "Meshy Rigging Multi-Animation rigs an existing humanoid character model and generates up to 10 animation clips on the same rig.",
   "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "character-animation"
   ],
   "capabilities": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "character-animation"
   ],
   "modes": [
     "async"

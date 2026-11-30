@@ -7,11 +7,13 @@
   "description": "GPT Image 2.6 Sunburst Edit prioritizes precision and consistency across successive edits for complex image editing workflows.",
   "tags": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
   ],
   "capabilities": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
   ],
   "modes": [
     "sync",

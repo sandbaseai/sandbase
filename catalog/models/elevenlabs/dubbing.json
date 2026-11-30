@@ -6,10 +6,12 @@
   "vendor_slug": "elevenlabs",
   "description": "ElevenLabs Dubbing translates the speech in a video into another language while preserving each speaker's voice, timing, and background audio.",
   "tags": [
-    "audio-to-video"
+    "audio-to-video",
+    "dubbing"
   ],
   "capabilities": [
-    "audio-to-video"
+    "audio-to-video",
+    "dubbing"
   ],
   "modes": [
     "async"

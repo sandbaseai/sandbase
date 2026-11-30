@@ -6,10 +6,12 @@
   "vendor_slug": "kwaivgi",
   "description": "Kling O3 Standard Video Edit by Kuaishou edits an input video from a text instruction, optionally guided by reference images, at 720p.",
   "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
   ],
   "capabilities": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
   ],
   "modes": [
     "async"

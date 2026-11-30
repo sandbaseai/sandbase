@@ -6,10 +6,12 @@
   "vendor_slug": "bytedance",
   "description": "Seedream 5.5 Edit by ByteDance edits images with text instructions and up to 10 reference images. It keeps unedited regions stable across many rounds of editing and can return transparent-background (RGBA) PNGs.",
   "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
   ],
   "capabilities": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
   ],
   "modes": [
     "async"

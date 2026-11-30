@@ -6,10 +6,12 @@
   "vendor_slug": "alibaba",
   "description": "Wan 2.2 Animate Replace replaces the person in the reference video with the character from the image.",
   "tags": [
-    "video-to-video"
+    "video-to-video",
+    "character-replacement"
   ],
   "capabilities": [
-    "video-to-video"
+    "video-to-video",
+    "character-replacement"
   ],
   "modes": [
     "async"

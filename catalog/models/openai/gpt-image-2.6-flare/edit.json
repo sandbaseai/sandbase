@@ -7,11 +7,13 @@
   "description": "GPT Image 2.6 Flare Edit is optimized for fast, high-quality image editing and multi-image composition.",
   "tags": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
   ],
   "capabilities": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
   ],
   "modes": [
     "sync",

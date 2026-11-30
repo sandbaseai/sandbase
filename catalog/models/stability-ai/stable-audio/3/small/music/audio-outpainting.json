@@ -6,10 +6,12 @@
   "vendor_slug": "stability-ai",
   "description": "Stable Audio 3 Small Music by Stability AI extends an existing clip with new audio before or after it, guided by a text prompt.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "extend-audio"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "extend-audio"
   ],
   "modes": [
     "async"

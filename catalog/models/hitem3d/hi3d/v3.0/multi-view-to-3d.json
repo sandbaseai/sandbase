@@ -6,10 +6,12 @@
   "vendor_slug": "hitem3d",
   "description": "Hi3D 3.0 by Hitem3D reconstructs a detailed 3D model at 2048³ resolution from a front view plus optional back, left and right views.",
   "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
   ],
   "capabilities": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
   ],
   "modes": [
     "async"

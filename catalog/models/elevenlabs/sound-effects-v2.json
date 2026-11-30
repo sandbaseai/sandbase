@@ -6,10 +6,12 @@
   "vendor_slug": "elevenlabs",
   "description": "Sound Effects V2 by ElevenLabs - generate music, sound effects, and audio from text descriptions with AI. Create original compositions, ambient sounds, and audio content for any creative project.",
   "tags": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects"
   ],
   "capabilities": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects"
   ],
   "modes": [
     "async"

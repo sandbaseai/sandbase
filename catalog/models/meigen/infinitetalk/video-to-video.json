@@ -6,10 +6,12 @@
   "vendor_slug": "meigen",
   "description": "InfiniteTalk dubs an existing video: it re-animates lips, face and body to match new speech audio.",
   "tags": [
-    "video-to-video"
+    "video-to-video",
+    "avatar-video"
   ],
   "capabilities": [
-    "video-to-video"
+    "video-to-video",
+    "avatar-video"
   ],
   "modes": [
     "async"

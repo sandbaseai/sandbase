@@ -6,10 +6,12 @@
   "vendor_slug": "resemble-ai",
   "description": "Chatterbox HD Speech to Speech by Resemble AI converts a speech recording into one of nine preset voices or a voice from a sample, with optional 48 kHz output.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "voice-conversion"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "voice-conversion"
   ],
   "modes": [
     "async"

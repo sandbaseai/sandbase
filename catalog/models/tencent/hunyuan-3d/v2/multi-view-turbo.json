@@ -6,10 +6,12 @@
   "vendor_slug": "tencent",
   "description": "Hunyuan3D 2.0 Multi-View Turbo by Tencent, the fast multi-view variant, generates a 3D mesh from front, back, and left view images, as a white mesh or with textures.",
   "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
   ],
   "capabilities": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
   ],
   "modes": [
     "async"

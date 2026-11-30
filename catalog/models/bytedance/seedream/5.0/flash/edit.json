@@ -7,11 +7,13 @@
   "description": "Seedream 5.0 Flash Editing edits and fuses up to 10 reference images from a text instruction at one flat price per image, with fast 15–20 second turnaround.",
   "tags": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
   ],
   "capabilities": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
   ],
   "modes": [
     "async"

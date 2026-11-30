@@ -6,10 +6,12 @@
   "vendor_slug": "heygen",
   "description": "HeyGen v3 Lipsync (speed) replaces the speech in a video and re-syncs the speaker's lips to the new audio.",
   "tags": [
-    "video-to-video"
+    "video-to-video",
+    "lip-sync"
   ],
   "capabilities": [
-    "video-to-video"
+    "video-to-video",
+    "lip-sync"
   ],
   "modes": [
     "async"

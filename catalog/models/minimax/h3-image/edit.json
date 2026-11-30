@@ -7,11 +7,13 @@
   "description": "MiniMax H3 Image Edit edits and composes images from 1 to 16 reference images with MiniMax's H3 image model, following the instruction while keeping subjects consistent, with 1K, 2K or 4K output.",
   "tags": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
   ],
   "capabilities": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
   ],
   "modes": [
     "async"

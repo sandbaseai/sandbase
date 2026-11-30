@@ -6,10 +6,12 @@
   "vendor_slug": "mureka",
   "description": "Mureka 8 Song Remix re-arranges a Mureka song or uploaded full song into a new style using complete lyrics and a prompt for genre, mood, instrumentation and arrangement.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "music-remix"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "music-remix"
   ],
   "modes": [
     "async"

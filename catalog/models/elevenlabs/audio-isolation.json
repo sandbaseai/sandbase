@@ -6,10 +6,12 @@
   "vendor_slug": "elevenlabs",
   "description": "ElevenLabs Audio Isolation removes background noise and music from an audio or video file and returns the clean speech track.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "voice-isolation"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "voice-isolation"
   ],
   "modes": [
     "async"

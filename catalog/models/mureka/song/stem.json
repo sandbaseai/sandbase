@@ -6,10 +6,12 @@
   "vendor_slug": "mureka",
   "description": "Mureka Stem Separation splits a song into separate vocal and instrument stems and returns them as a ZIP archive, with MIDI stems on supported separation models.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "stem-separation"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "stem-separation"
   ],
   "modes": [
     "async"

@@ -6,10 +6,12 @@
   "vendor_slug": "alibaba",
   "description": "Alibaba Wan 2.5 image-to-image model that edits one or more input images from a natural-language instruction, with selectable output aspect ratio.",
   "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
   ],
   "capabilities": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
   ],
   "modes": [
     "async"

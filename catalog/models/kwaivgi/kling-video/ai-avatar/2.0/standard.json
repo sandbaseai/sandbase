@@ -6,10 +6,12 @@
   "vendor_slug": "kwaivgi",
   "description": "Kling AI Avatar 2.0 Standard by Kuaishou animates a portrait image into a talking-head video lip-synced to an input audio track, at Standard quality.",
   "tags": [
-    "image-to-video"
+    "image-to-video",
+    "avatar-video"
   ],
   "capabilities": [
-    "image-to-video"
+    "image-to-video",
+    "avatar-video"
   ],
   "modes": [
     "async"

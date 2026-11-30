@@ -6,10 +6,12 @@
   "vendor_slug": "tripo3d",
   "description": "Tripo Rig adds a skeleton to a 3D character or creature, for humanoids, quadrupeds, birds, snakes, sea creatures and more.",
   "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "rigging"
   ],
   "capabilities": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "rigging"
   ],
   "modes": [
     "async"

@@ -6,10 +6,12 @@
   "vendor_slug": "veed",
   "description": "VEED Lipsync 2.0 makes the person in a video articulate a new audio track.",
   "tags": [
-    "video-to-video"
+    "video-to-video",
+    "lip-sync"
   ],
   "capabilities": [
-    "video-to-video"
+    "video-to-video",
+    "lip-sync"
   ],
   "modes": [
     "async"

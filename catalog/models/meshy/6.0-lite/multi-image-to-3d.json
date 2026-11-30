@@ -6,10 +6,12 @@
   "vendor_slug": "meshy",
   "description": "Meshy 6 Lite turns 1–4 views of the same object into a 3D model at a lower price, with optional textures, PBR maps, humanoid rigging and animation.",
   "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
   ],
   "capabilities": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
   ],
   "modes": [
     "async"

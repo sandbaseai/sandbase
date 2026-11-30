@@ -6,10 +6,12 @@
   "vendor_slug": "bytedance",
   "description": "DreamActor 2.0 by ByteDance transfers motion, facial expressions and lip movement from a driving video to the character in a reference image.",
   "tags": [
-    "video-to-video"
+    "video-to-video",
+    "motion-transfer"
   ],
   "capabilities": [
-    "video-to-video"
+    "video-to-video",
+    "motion-transfer"
   ],
   "modes": [
     "async"

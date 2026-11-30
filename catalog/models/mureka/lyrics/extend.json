@@ -6,10 +6,10 @@
   "vendor_slug": "mureka",
   "description": "Mureka Lyrics Extension continues existing song lyrics while keeping their theme, structure and section labels.",
   "tags": [
-    "text-to-music"
+    "lyrics-extension"
   ],
   "capabilities": [
-    "text-to-music"
+    "lyrics-extension"
   ],
   "modes": [
     "async"

@@ -6,10 +6,12 @@
   "vendor_slug": "tencent",
   "description": "Hunyuan Image 3.0 Edit by Tencent - AI-powered image editing, style transfer, and transformation. Edit photos with natural language instructions, remove backgrounds, change styles, and enhance images effortlessly.",
   "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
   ],
   "capabilities": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
   ],
   "modes": [
     "async"

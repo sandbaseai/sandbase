@@ -6,10 +6,12 @@
   "vendor_slug": "meshy",
   "description": "Meshy 7.1 reconstructs a textured, optionally rigged 3D model from 1–4 views of the same object.",
   "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
   ],
   "capabilities": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
   ],
   "modes": [
     "async"

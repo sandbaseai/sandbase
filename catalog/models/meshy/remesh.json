@@ -6,10 +6,12 @@
   "vendor_slug": "meshy",
   "description": "Meshy Remesh rebuilds an existing 3D model at a target face count, as triangles or quads.",
   "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "remeshing"
   ],
   "capabilities": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "remeshing"
   ],
   "modes": [
     "async"

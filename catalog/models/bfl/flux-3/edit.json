@@ -6,10 +6,12 @@
   "vendor_slug": "bfl",
   "description": "FLUX 3 by Black Forest Labs edits up to 10 reference images from a text instruction, with strong prompt adherence and typography at 512px to 4K resolution tiers.",
   "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
   ],
   "capabilities": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
   ],
   "modes": [
     "async"

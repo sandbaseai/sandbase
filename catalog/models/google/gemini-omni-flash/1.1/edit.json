@@ -6,10 +6,12 @@
   "vendor_slug": "google",
   "description": "Gemini Omni Flash 1.1 Edit by Google applies natural-language edits to an existing video of up to ten seconds, such as changing style, lighting, or objects, at 360p to 4K output.",
   "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
   ],
   "capabilities": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
   ],
   "modes": [
     "async"

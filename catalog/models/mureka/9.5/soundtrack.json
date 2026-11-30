@@ -6,10 +6,12 @@
   "vendor_slug": "mureka",
   "description": "Mureka 9.5 Soundtrack composes a soundtrack that fits an uploaded video or image, with optional style guidance and audio range control.",
   "tags": [
-    "video-to-audio"
+    "video-to-audio",
+    "video-to-music"
   ],
   "capabilities": [
-    "video-to-audio"
+    "video-to-audio",
+    "video-to-music"
   ],
   "modes": [
     "async"

@@ -6,10 +6,12 @@
   "vendor_slug": "google",
   "description": "Veo3.1 Extend Video is Google's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.",
   "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-extend"
   ],
   "capabilities": [
-    "video-to-video"
+    "video-to-video",
+    "video-extend"
   ],
   "modes": [
     "async"

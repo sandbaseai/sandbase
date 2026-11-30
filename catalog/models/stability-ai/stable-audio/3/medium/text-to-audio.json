@@ -6,10 +6,14 @@
   "vendor_slug": "stability-ai",
   "description": "Stable Audio 3 Medium by Stability AI generates music, ambience and sound design up to about 6 minutes from a text prompt.",
   "tags": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects",
+    "text-to-music"
   ],
   "capabilities": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects",
+    "text-to-music"
   ],
   "modes": [
     "async"

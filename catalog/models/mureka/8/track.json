@@ -6,10 +6,12 @@
   "vendor_slug": "mureka",
   "description": "Mureka 8 Track generates a new vocal or instrument track, such as drums, bass or strings, for an existing Mureka song or uploaded audio.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "track-generation"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "track-generation"
   ],
   "modes": [
     "async"

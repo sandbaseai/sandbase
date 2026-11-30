@@ -6,10 +6,12 @@
   "vendor_slug": "meshy",
   "description": "Meshy Analyze Printability checks a 3D model for watertightness, holes, non-manifold edges, degenerate faces and thin walls before printing.",
   "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "printability-analysis"
   ],
   "capabilities": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "printability-analysis"
   ],
   "modes": [
     "async"

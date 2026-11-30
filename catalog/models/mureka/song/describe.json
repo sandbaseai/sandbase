@@ -6,10 +6,12 @@
   "vendor_slug": "mureka",
   "description": "Mureka Song Description analyzes a song and returns a written description with its instruments, genres and descriptive tags.",
   "tags": [
-    "audio-to-text"
+    "audio-to-text",
+    "music-captioning"
   ],
   "capabilities": [
-    "audio-to-text"
+    "audio-to-text",
+    "music-captioning"
   ],
   "modes": [
     "async"

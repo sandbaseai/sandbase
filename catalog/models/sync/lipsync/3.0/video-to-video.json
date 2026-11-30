@@ -6,10 +6,12 @@
   "vendor_slug": "sync",
   "description": "Sync 3 by sync. re-animates the speaker's lips in an existing video to match new audio, with studio-grade identity preservation.",
   "tags": [
-    "video-to-video"
+    "video-to-video",
+    "lip-sync"
   ],
   "capabilities": [
-    "video-to-video"
+    "video-to-video",
+    "lip-sync"
   ],
   "modes": [
     "async"

@@ -6,10 +6,12 @@
   "vendor_slug": "meta",
   "description": "Demucs by Meta separates a song into vocals, drums, bass, and other stems, plus guitar and piano with the 6-stem htdemucs_6s model, and returns each stem as its own audio file.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "stem-separation"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "stem-separation"
   ],
   "modes": [
     "async"

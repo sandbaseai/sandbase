@@ -6,10 +6,12 @@
   "vendor_slug": "alibaba",
   "description": "Alibaba Wan 2.7 Pro image-to-image model that edits images from a natural-language instruction, with multi-reference support and selectable aspect ratio.",
   "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
   ],
   "capabilities": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
   ],
   "modes": [
     "async"

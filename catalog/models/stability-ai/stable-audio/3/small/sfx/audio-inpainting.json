@@ -6,10 +6,12 @@
   "vendor_slug": "stability-ai",
   "description": "Stable Audio 3 Small SFX by Stability AI regenerates a chosen time range inside an existing clip from a text prompt and leaves the rest untouched.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-inpainting"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-inpainting"
   ],
   "modes": [
     "async"

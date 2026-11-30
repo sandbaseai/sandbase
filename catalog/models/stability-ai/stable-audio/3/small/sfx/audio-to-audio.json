@@ -6,10 +6,12 @@
   "vendor_slug": "stability-ai",
   "description": "Stable Audio 3 Small SFX by Stability AI transforms an existing clip into new sound effects and short sound design guided by a text prompt, with an adjustable noise level that sets how far it moves from the source.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "sound-transformation"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "sound-transformation"
   ],
   "modes": [
     "async"

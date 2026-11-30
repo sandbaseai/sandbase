@@ -6,10 +6,12 @@
   "vendor_slug": "bytedance",
   "description": "Bytedance Video Upscaler upscales videos to 4K resolution with AI-powered enhancement. Supports multiple quality tiers (fast, standard, pro), frame rate interpolation to 60fps, and presets optimized for UGC, short series, AIGC, and old film restoration.",
   "tags": [
-    "video-to-video"
+    "video-to-video",
+    "upscaling"
   ],
   "capabilities": [
-    "video-to-video"
+    "video-to-video",
+    "upscaling"
   ],
   "modes": [
     "async"

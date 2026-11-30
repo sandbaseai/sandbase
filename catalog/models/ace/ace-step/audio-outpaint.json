@@ -6,10 +6,12 @@
   "vendor_slug": "ace",
   "description": "ACE-Step Audio Outpaint extends an existing song before its start, after its end, or both, generating up to 107 seconds on each side from genre tags and lyrics.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "extend-audio"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "extend-audio"
   ],
   "modes": [
     "async"

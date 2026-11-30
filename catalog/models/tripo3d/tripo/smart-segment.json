@@ -7,11 +7,13 @@
   "description": "Tripo Smart Segment splits an image or a 3D model into named semantic parts, returning a segmented 3D model and a part mask.",
   "tags": [
     "image-to-3d",
-    "3d-to-3d"
+    "3d-to-3d",
+    "part-segmentation"
   ],
   "capabilities": [
     "image-to-3d",
-    "3d-to-3d"
+    "3d-to-3d",
+    "part-segmentation"
   ],
   "modes": [
     "async"

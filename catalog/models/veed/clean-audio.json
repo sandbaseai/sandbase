@@ -6,10 +6,12 @@
   "vendor_slug": "veed",
   "description": "VEED Clean Audio turns noisy speech recordings of up to 30 minutes into studio-quality 48 kHz voice with loudness normalization. It accepts audio or video files and returns the cleaned audio track.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-denoising"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-denoising"
   ],
   "modes": [
     "async"

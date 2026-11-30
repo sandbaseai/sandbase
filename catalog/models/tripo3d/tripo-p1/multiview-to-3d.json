@@ -6,10 +6,12 @@
   "vendor_slug": "tripo3d",
   "description": "Tripo P1 Multiview to 3D by Tripo3D: build a textured 3D model from 2 to 4 views of the same object.",
   "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
   ],
   "capabilities": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
   ],
   "modes": [
     "async"

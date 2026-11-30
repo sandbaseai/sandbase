@@ -6,10 +6,14 @@
   "vendor_slug": "stability-ai",
   "description": "Stable Audio 2.5 by Stability AI generates music, ambience and sound effects up to 190 seconds from a text prompt.",
   "tags": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects",
+    "text-to-music"
   ],
   "capabilities": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects",
+    "text-to-music"
   ],
   "modes": [
     "async"

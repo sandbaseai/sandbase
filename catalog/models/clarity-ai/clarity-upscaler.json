@@ -6,10 +6,12 @@
   "vendor_slug": "clarity-ai",
   "description": "Clarity Upscaler by ClarityAI - AI-powered image editing, style transfer, and transformation. Edit photos with natural language instructions, remove backgrounds, change styles, and enhance images effortlessly.",
   "tags": [
-    "image-to-image"
+    "image-to-image",
+    "upscaling"
   ],
   "capabilities": [
-    "image-to-image"
+    "image-to-image",
+    "upscaling"
   ],
   "modes": [
     "async"

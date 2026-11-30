@@ -6,10 +6,12 @@
   "vendor_slug": "elevenlabs",
   "description": "ElevenLabs Sound Effects v3 generates sound effects and ambiences from a text description, 0.5 to 30 seconds long, with optional seamless looping.",
   "tags": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects"
   ],
   "capabilities": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects"
   ],
   "modes": [
     "async"

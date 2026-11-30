@@ -6,10 +6,14 @@
   "vendor_slug": "ace",
   "description": "ACE-Step Audio to Audio remixes an existing song with new genre tags, or rewrites only its lyrics while keeping the music, guided by the original tags and lyrics.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "music-remix",
+    "lyrics-rewriting"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "music-remix",
+    "lyrics-rewriting"
   ],
   "modes": [
     "async"

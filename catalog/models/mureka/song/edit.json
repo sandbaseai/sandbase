@@ -6,10 +6,12 @@
   "vendor_slug": "mureka",
   "description": "Mureka Song Edit rewrites a selected time region of a Mureka song or uploaded audio with replacement lyrics.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "music-editing"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "music-editing"
   ],
   "modes": [
     "async"

@@ -6,10 +6,12 @@
   "vendor_slug": "mureka",
   "description": "Mureka 8 Song Extend lengthens a Mureka song or uploaded audio from a chosen timestamp with new lyrics, adding to the end or the beginning.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "extend-audio"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "extend-audio"
   ],
   "modes": [
     "async"

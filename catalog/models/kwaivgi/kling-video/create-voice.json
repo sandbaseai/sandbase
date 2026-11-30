@@ -6,10 +6,12 @@
   "vendor_slug": "kwaivgi",
   "description": "Kling Create Voice turns a 5-30 second voice sample into a reusable custom voice ID. Pass the returned voice_id in voice_ids of kwaivgi/kling-video/v2.6/pro/image-to-video to make generated characters speak in that voice.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "voice-cloning"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "voice-cloning"
   ],
   "modes": [
     "async"

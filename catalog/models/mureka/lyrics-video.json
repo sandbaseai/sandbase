@@ -6,10 +6,12 @@
   "vendor_slug": "mureka",
   "description": "Mureka Lyrics Video turns a Mureka song or uploaded audio into a lyrics video with selectable layout, aspect ratio, title, background and cover.",
   "tags": [
-    "audio-to-video"
+    "audio-to-video",
+    "lyric-video"
   ],
   "capabilities": [
-    "audio-to-video"
+    "audio-to-video",
+    "lyric-video"
   ],
   "modes": [
     "async"

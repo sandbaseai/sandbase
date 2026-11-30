@@ -6,10 +6,12 @@
   "vendor_slug": "topaz",
   "description": "Upscale Image is Topaz Labs's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.",
   "tags": [
-    "image-to-image"
+    "image-to-image",
+    "upscaling"
   ],
   "capabilities": [
-    "image-to-image"
+    "image-to-image",
+    "upscaling"
   ],
   "modes": [
     "async"

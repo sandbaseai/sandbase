@@ -6,10 +6,12 @@
   "vendor_slug": "stability-ai",
   "description": "Stable Audio 2.5 Inpaint by Stability AI regenerates a chosen time range of an existing clip from a text prompt and keeps the rest, producing up to 190 seconds of audio.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-inpainting"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-inpainting"
   ],
   "modes": [
     "async"

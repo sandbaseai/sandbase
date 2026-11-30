@@ -6,10 +6,12 @@
   "vendor_slug": "stability-ai",
   "description": "Stable Audio 3 Small SFX Base by Stability AI regenerates a chosen time range inside an existing clip from a text prompt and leaves the rest untouched. It runs the non-distilled base checkpoint (50 sampling steps), which is slower and costs more than the post-trained version.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-inpainting"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-inpainting"
   ],
   "modes": [
     "async"

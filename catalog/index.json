@@ -1,6 +1,6 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-11-29T16:21:42Z",
+ "generated_at": "2026-11-30T12:28:40Z",
  "base_url": "https://api.sandbase.ai",
  "count": 2977,
  "counts_by_type": {
@@ -46832,7 +46832,8 @@
    "vendor": "ACE Studio",
    "description": "ACE-Step Audio Inpaint regenerates a chosen time range inside an existing song from genre tags and lyrics, keeping the surrounding audio as context.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-inpainting"
    ],
    "modes": [
     "async"
@@ -46851,7 +46852,8 @@
    "vendor": "ACE Studio",
    "description": "ACE-Step Audio Outpaint extends an existing song before its start, after its end, or both, generating up to 107 seconds on each side from genre tags and lyrics.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "extend-audio"
    ],
    "modes": [
     "async"
@@ -46870,7 +46872,9 @@
    "vendor": "ACE Studio",
    "description": "ACE-Step Audio to Audio remixes an existing song with new genre tags, or rewrites only its lyrics while keeping the music, guided by the original tags and lyrics.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "music-remix",
+    "lyrics-rewriting"
    ],
    "modes": [
     "async"
@@ -46949,7 +46953,8 @@
    "vendor": "Alibaba",
    "description": "Qwen 3 TTS - Clone Voice [0.6B] builds a reusable speaker embedding (safetensors file) from up to 5 minutes of reference speech. Pass the returned file URL as speaker_voice_embedding_file_url in alibaba/qwen-3-tts/0.6b to speak new text in the cloned voice.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "voice-cloning"
    ],
    "modes": [
     "async"
@@ -46968,7 +46973,8 @@
    "vendor": "Alibaba",
    "description": "Qwen 3 TTS - Clone Voice [1.7B] builds a reusable speaker embedding (safetensors file) from up to 5 minutes of reference speech. Pass the returned file URL as speaker_voice_embedding_file_url in alibaba/qwen-3-tts/1.7b to speak new text in the cloned voice.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "voice-cloning"
    ],
    "modes": [
     "async"
@@ -46987,7 +46993,8 @@
    "vendor": "Alibaba",
    "description": "Qwen 3 TTS Voice Design [1.7B] creates a new voice from a natural-language description and speaks your text with it, in 10 languages including English, Chinese, Japanese, and Korean.",
    "tags": [
-    "text-to-speech"
+    "text-to-speech",
+    "voice-design"
    ],
    "modes": [
     "async"
@@ -47127,7 +47134,8 @@
    "vendor": "CassetteAI",
    "description": "CassetteAI Sound Effects Generator creates realistic sound effects from a text prompt, up to 30 seconds long, in about a second.",
    "tags": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects"
    ],
    "modes": [
     "async"
@@ -47165,7 +47173,8 @@
    "vendor": "ElevenLabs",
    "description": "ElevenLabs Audio Isolation removes background noise and music from an audio or video file and returns the clean speech track.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "voice-isolation"
    ],
    "modes": [
     "async"
@@ -47184,7 +47193,7 @@
    "vendor": "ElevenLabs",
    "description": "ElevenLabs Forced Alignment matches a known transcript to an audio file and returns start and end timestamps for every word and character.",
    "tags": [
-    "speech-to-text"
+    "forced-alignment"
    ],
    "modes": [
     "async"
@@ -47302,7 +47311,8 @@
    "vendor": "ElevenLabs",
    "description": "Sound Effects V2 by ElevenLabs - generate music, sound effects, and audio from text descriptions with AI. Create original compositions, ambient sounds, and audio content for any creative project.",
    "tags": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects"
    ],
    "modes": [
     "async"
@@ -47322,7 +47332,8 @@
    "vendor": "ElevenLabs",
    "description": "ElevenLabs Sound Effects v3 generates sound effects and ambiences from a text description, 0.5 to 30 seconds long, with optional seamless looping.",
    "tags": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects"
    ],
    "modes": [
     "async"
@@ -47360,7 +47371,8 @@
    "vendor": "ElevenLabs",
    "description": "ElevenLabs Text to Dialogue uses Eleven v3 to turn a list of lines into a multi-speaker conversation, with a separate voice for each line and inline audio tags for delivery.",
    "tags": [
-    "text-to-speech"
+    "text-to-speech",
+    "text-to-dialogue"
    ],
    "modes": [
     "async"
@@ -47459,7 +47471,8 @@
    "vendor": "ElevenLabs",
    "description": "ElevenLabs Voice Changer re-voices a recording with a different voice while keeping the original timing, emotion, and delivery.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "voice-conversion"
    ],
    "modes": [
     "async"
@@ -47769,7 +47782,8 @@
    "vendor": "KwaiVGI",
    "description": "Kling Create Voice turns a 5-30 second voice sample into a reusable custom voice ID. Pass the returned voice_id in voice_ids of kwaivgi/kling-video/v2.6/pro/image-to-video to make generated characters speak in that voice.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "voice-cloning"
    ],
    "modes": [
     "async"
@@ -47808,7 +47822,8 @@
    "vendor": "Meta",
    "description": "Demucs by Meta separates a song into vocals, drums, bass, and other stems, plus guitar and piano with the 6-stem htdemucs_6s model, and returns each stem as its own audio file.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "stem-separation"
    ],
    "modes": [
     "async"
@@ -47827,7 +47842,8 @@
    "vendor": "Meta",
    "description": "SAM Audio by Meta isolates any sound in a recording from a text description, such as a voice, an instrument or a dog barking. It returns the isolated target and the residual audio as separate files.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-separation"
    ],
    "modes": [
     "async"
@@ -47846,7 +47862,8 @@
    "vendor": "Meta",
    "description": "SAM Audio by Meta isolates a sound using time spans that mark where it occurs, optionally guided by a text description. It returns the isolated target and the residual audio, either full length or trimmed to the spans.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-separation"
    ],
    "modes": [
     "async"
@@ -47865,7 +47882,8 @@
    "vendor": "Meta",
    "description": "SAM Audio by Meta isolates the sound of an object or person in a video, guided by an optional mask video and text description. It returns the isolated target and the residual audio as separate files.",
    "tags": [
-    "video-to-audio"
+    "video-to-audio",
+    "audio-separation"
    ],
    "modes": [
     "async"
@@ -48221,7 +48239,8 @@
    "vendor": "MiniMax",
    "description": "MiniMax Voice Clone by MiniMax creates a reusable custom voice from a reference recording of at least 10 seconds and returns a short preview spoken in that voice.",
    "tags": [
-    "text-to-speech"
+    "text-to-speech",
+    "voice-cloning"
    ],
    "modes": [
     "async"
@@ -48241,7 +48260,8 @@
    "vendor": "MiniMax",
    "description": "MiniMax Voice Design by MiniMax creates a new reusable voice from a text description of its timbre, age, and style, and returns a spoken preview.",
    "tags": [
-    "text-to-speech"
+    "text-to-speech",
+    "voice-design"
    ],
    "modes": [
     "async"
@@ -48261,7 +48281,8 @@
    "vendor": "Mirelo",
    "description": "Mirelo SFX 2.0 generates sound effects and ambience from a text description, up to 600 seconds long. A negative prompt keeps unwanted sounds such as music or voices out of the result.",
    "tags": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects"
    ],
    "modes": [
     "async"
@@ -48281,7 +48302,8 @@
    "vendor": "Mirelo",
    "description": "Mirelo SFX 2.0 generates a soundtrack of synchronized sound effects for a video and returns it as an audio file. It can keep or remove the original speech, return the separated speech, and take a text prompt for off-screen sounds and ambience.",
    "tags": [
-    "video-to-audio"
+    "video-to-audio",
+    "video-to-sound-effects"
    ],
    "modes": [
     "async"
@@ -48340,7 +48362,8 @@
    "vendor": "Mureka",
    "description": "Mureka 8 Song Extend lengthens a Mureka song or uploaded audio from a chosen timestamp with new lyrics, adding to the end or the beginning.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "extend-audio"
    ],
    "modes": [
     "async"
@@ -48360,7 +48383,8 @@
    "vendor": "Mureka",
    "description": "Mureka 8 Song Remix re-arranges a Mureka song or uploaded full song into a new style using complete lyrics and a prompt for genre, mood, instrumentation and arrangement.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "music-remix"
    ],
    "modes": [
     "async"
@@ -48380,7 +48404,8 @@
    "vendor": "Mureka",
    "description": "Mureka 8 Soundtrack composes a soundtrack that fits an uploaded video or image, with optional style guidance and audio range control.",
    "tags": [
-    "video-to-audio"
+    "video-to-audio",
+    "video-to-music"
    ],
    "modes": [
     "async"
@@ -48400,7 +48425,8 @@
    "vendor": "Mureka",
    "description": "Mureka 8 Track generates a new vocal or instrument track, such as drums, bass or strings, for an existing Mureka song or uploaded audio.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "track-generation"
    ],
    "modes": [
     "async"
@@ -48460,7 +48486,8 @@
    "vendor": "Mureka",
    "description": "Mureka 9.5 Song Remix re-arranges a Mureka song or uploaded audio into a new style using complete lyrics and a prompt for genre, mood, instrumentation and vocal gender.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "music-remix"
    ],
    "modes": [
     "async"
@@ -48480,7 +48507,8 @@
    "vendor": "Mureka",
    "description": "Mureka 9.5 Soundtrack composes a soundtrack that fits an uploaded video or image, with optional style guidance and audio range control.",
    "tags": [
-    "video-to-audio"
+    "video-to-audio",
+    "video-to-music"
    ],
    "modes": [
     "async"
@@ -48540,7 +48568,8 @@
    "vendor": "Mureka",
    "description": "Mureka 9 Soundtrack composes a soundtrack that fits an uploaded video or image, with optional style guidance and audio range control.",
    "tags": [
-    "video-to-audio"
+    "video-to-audio",
+    "video-to-music"
    ],
    "modes": [
     "async"
@@ -48560,7 +48589,7 @@
    "vendor": "Mureka",
    "description": "Mureka File Upload stores an audio, image or video file with Mureka and returns a reusable ID for other Mureka models, such as reference, melody, remix, voice or soundtrack inputs.",
    "tags": [
-    "audio-to-text"
+    "file-upload"
    ],
    "modes": [
     "async"
@@ -48580,7 +48609,7 @@
    "vendor": "Mureka",
    "description": "Mureka Lyrics Generation writes a song title and complete structured lyrics from a topic, theme or title.",
    "tags": [
-    "text-to-music"
+    "lyrics-generation"
    ],
    "modes": [
     "async"
@@ -48600,7 +48629,7 @@
    "vendor": "Mureka",
    "description": "Mureka Lyrics Extension continues existing song lyrics while keeping their theme, structure and section labels.",
    "tags": [
-    "text-to-music"
+    "lyrics-extension"
    ],
    "modes": [
     "async"
@@ -48620,7 +48649,8 @@
    "vendor": "Mureka",
    "description": "Mureka Podcast generates multi-speaker podcast audio from up to 10 ordered conversation turns, each with its own text and built-in voice.",
    "tags": [
-    "text-to-speech"
+    "text-to-speech",
+    "podcast-generation"
    ],
    "modes": [
     "async"
@@ -48639,7 +48669,8 @@
    "vendor": "Mureka",
    "description": "Mureka Song Description analyzes a song and returns a written description with its instruments, genres and descriptive tags.",
    "tags": [
-    "audio-to-text"
+    "audio-to-text",
+    "music-captioning"
    ],
    "modes": [
     "async"
@@ -48659,7 +48690,8 @@
    "vendor": "Mureka",
    "description": "Mureka Song Edit rewrites a selected time region of a Mureka song or uploaded audio with replacement lyrics.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "music-editing"
    ],
    "modes": [
     "async"
@@ -48679,7 +48711,8 @@
    "vendor": "Mureka",
    "description": "Mureka Lyrics Recognition analyzes an uploaded song and returns its duration and the recognized lyrics with timing.",
    "tags": [
-    "audio-to-text"
+    "audio-to-text",
+    "lyrics-recognition"
    ],
    "modes": [
     "async"
@@ -48699,7 +48732,8 @@
    "vendor": "Mureka",
    "description": "Mureka Stem Separation splits a song into separate vocal and instrument stems and returns them as a ZIP archive, with MIDI stems on supported separation models.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "stem-separation"
    ],
    "modes": [
     "async"
@@ -48719,7 +48753,8 @@
    "vendor": "Mureka",
    "description": "Mureka Music Transcription converts a Mureka song or uploaded music into a ZIP archive that can include MusicXML, PDF sheet music and timestamped lyrics.",
    "tags": [
-    "audio-to-text"
+    "audio-to-text",
+    "music-transcription"
    ],
    "modes": [
     "async"
@@ -48758,7 +48793,8 @@
    "vendor": "Mureka",
    "description": "Mureka Voice Clone creates a reusable singing voice from a 15–30 second vocal recording and returns a vocal ID for Mureka song generation.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "voice-cloning"
    ],
    "modes": [
     "async"
@@ -48816,7 +48852,8 @@
    "vendor": "Resemble AI",
    "description": "Chatterbox HD Speech to Speech by Resemble AI converts a speech recording into one of nine preset voices or a voice from a sample, with optional 48 kHz output.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "voice-conversion"
    ],
    "modes": [
     "async"
@@ -48855,7 +48892,8 @@
    "vendor": "Resemble AI",
    "description": "Chatterbox Speech to Speech by Resemble AI converts a speech recording into another voice while keeping the words and timing, using a target voice sample.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "voice-conversion"
    ],
    "modes": [
     "async"
@@ -48933,7 +48971,8 @@
    "vendor": "SandBase AI",
    "description": "DeepFilterNet 3 enhances speech recordings by removing background noise and upsampling the result to 48 kHz. It suits voice-overs, interviews and calls recorded in noisy places.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-denoising"
    ],
    "modes": [
     "async"
@@ -49171,7 +49210,8 @@
    "vendor": "SandBase AI",
    "description": "MMAudio V2 generates sound effects and ambient audio from a text prompt, up to 30 seconds long. A negative prompt steers the result away from unwanted sounds.",
    "tags": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects"
    ],
    "modes": [
     "async"
@@ -49288,7 +49328,8 @@
    "vendor": "Sonilo",
    "description": "Sonilo 1.1 Text to Sound Effects generates a sound effect or ambience from 0.5 to 180 seconds long from a text description, in AAC, MP3, WAV, or FLAC.",
    "tags": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects"
    ],
    "modes": [
     "async"
@@ -49308,7 +49349,8 @@
    "vendor": "Sonilo",
    "description": "Sonilo 1.1 Video to Music scores a video with a matching music track that follows its pacing and scene changes, optionally steered by a style prompt.",
    "tags": [
-    "video-to-audio"
+    "video-to-audio",
+    "video-to-music"
    ],
    "modes": [
     "async"
@@ -49327,7 +49369,8 @@
    "vendor": "Sonilo",
    "description": "Sonilo 1.1 Video to Sound Effects generates synchronized sound effects and foley that match the length of a video, scene by scene or from your own timed prompts.",
    "tags": [
-    "video-to-audio"
+    "video-to-audio",
+    "sound-effects"
    ],
    "modes": [
     "async"
@@ -49346,7 +49389,8 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 2.5 Audio to Audio by Stability AI transforms an existing clip into new music or sound guided by a text prompt, with a strength control that sets how far it moves from the source.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-style-transfer"
    ],
    "modes": [
     "async"
@@ -49365,7 +49409,8 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 2.5 Inpaint by Stability AI regenerates a chosen time range of an existing clip from a text prompt and keeps the rest, producing up to 190 seconds of audio.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-inpainting"
    ],
    "modes": [
     "async"
@@ -49384,7 +49429,9 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 2.5 by Stability AI generates music, ambience and sound effects up to 190 seconds from a text prompt.",
    "tags": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects",
+    "text-to-music"
    ],
    "modes": [
     "async"
@@ -49403,7 +49450,8 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 3 Medium by Stability AI regenerates a chosen time range inside an existing clip from a text prompt and leaves the rest untouched.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-inpainting"
    ],
    "modes": [
     "async"
@@ -49422,7 +49470,8 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 3 Medium by Stability AI extends an existing clip with new audio before or after it, guided by a text prompt.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "extend-audio"
    ],
    "modes": [
     "async"
@@ -49441,7 +49490,8 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 3 Medium by Stability AI transforms an existing clip into new music, ambience and sound design guided by a text prompt, with an adjustable noise level that sets how far it moves from the source.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-style-transfer"
    ],
    "modes": [
     "async"
@@ -49460,7 +49510,8 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 3 Medium Base by Stability AI regenerates a chosen time range inside an existing clip from a text prompt and leaves the rest untouched. It runs the non-distilled base checkpoint (50 sampling steps), which is slower and costs more than the post-trained version.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-inpainting"
    ],
    "modes": [
     "async"
@@ -49479,7 +49530,8 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 3 Medium Base by Stability AI extends an existing clip with new audio before or after it, guided by a text prompt. It runs the non-distilled base checkpoint (50 sampling steps), which is slower and costs more than the post-trained version.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "extend-audio"
    ],
    "modes": [
     "async"
@@ -49498,7 +49550,8 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 3 Medium Base by Stability AI transforms an existing clip into new music, ambience and sound design guided by a text prompt, with an adjustable noise level that sets how far it moves from the source. It runs the non-distilled base checkpoint (50 sampling steps),…",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-style-transfer"
    ],
    "modes": [
     "async"
@@ -49517,7 +49570,9 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 3 Medium Base by Stability AI generates music, ambience and sound design up to about 6 minutes from a text prompt. It runs the non-distilled base checkpoint (50 sampling steps), which is slower and costs more than the post-trained version.",
    "tags": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects",
+    "text-to-music"
    ],
    "modes": [
     "async"
@@ -49536,7 +49591,9 @@
    "vendor": "stability-ai",
    "description": "Stable Audio 3 Medium by Stability AI generates music, ambience and sound design up to about 6 minutes from a text prompt.",
    "tags": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects",
+    "text-to-music"
    ],
    "modes": [
     "async"
@@ -49555,7 +49612,8 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 3 Small Music by Stability AI regenerates a chosen time range inside an existing clip from a text prompt and leaves the rest untouched.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-inpainting"
    ],
    "modes": [
     "async"
@@ -49574,7 +49632,8 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 3 Small Music by Stability AI extends an existing clip with new audio before or after it, guided by a text prompt.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "extend-audio"
    ],
    "modes": [
     "async"
@@ -49593,7 +49652,8 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 3 Small Music by Stability AI transforms an existing clip into new music guided by a text prompt, with an adjustable noise level that sets how far it moves from the source.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "music-transformation"
    ],
    "modes": [
     "async"
@@ -49612,7 +49672,8 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 3 Small Music Base by Stability AI regenerates a chosen time range inside an existing clip from a text prompt and leaves the rest untouched. It runs the non-distilled base checkpoint (50 sampling steps), which is slower and costs more than the post-trained version.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-inpainting"
    ],
    "modes": [
     "async"
@@ -49631,7 +49692,8 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 3 Small Music Base by Stability AI extends an existing clip with new audio before or after it, guided by a text prompt. It runs the non-distilled base checkpoint (50 sampling steps), which is slower and costs more than the post-trained version.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "extend-audio"
    ],
    "modes": [
     "async"
@@ -49650,7 +49712,8 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 3 Small Music Base by Stability AI transforms an existing clip into new music guided by a text prompt, with an adjustable noise level that sets how far it moves from the source. It runs the non-distilled base checkpoint (50 sampling steps), which is slower and…",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "music-transformation"
    ],
    "modes": [
     "async"
@@ -49707,7 +49770,8 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 3 Small SFX by Stability AI regenerates a chosen time range inside an existing clip from a text prompt and leaves the rest untouched.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-inpainting"
    ],
    "modes": [
     "async"
@@ -49726,7 +49790,8 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 3 Small SFX by Stability AI extends an existing clip with new audio before or after it, guided by a text prompt.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "extend-audio"
    ],
    "modes": [
     "async"
@@ -49745,7 +49810,8 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 3 Small SFX by Stability AI transforms an existing clip into new sound effects and short sound design guided by a text prompt, with an adjustable noise level that sets how far it moves from the source.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "sound-transformation"
    ],
    "modes": [
     "async"
@@ -49764,7 +49830,8 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 3 Small SFX Base by Stability AI regenerates a chosen time range inside an existing clip from a text prompt and leaves the rest untouched. It runs the non-distilled base checkpoint (50 sampling steps), which is slower and costs more than the post-trained version.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-inpainting"
    ],
    "modes": [
     "async"
@@ -49783,7 +49850,8 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 3 Small SFX Base by Stability AI extends an existing clip with new audio before or after it, guided by a text prompt. It runs the non-distilled base checkpoint (50 sampling steps), which is slower and costs more than the post-trained version.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "extend-audio"
    ],
    "modes": [
     "async"
@@ -49802,7 +49870,8 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 3 Small SFX Base by Stability AI transforms an existing clip into new sound effects and short sound design guided by a text prompt, with an adjustable noise level that sets how far it moves from the source. It runs the non-distilled base checkpoint (50 sampling…",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "sound-transformation"
    ],
    "modes": [
     "async"
@@ -49821,7 +49890,8 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 3 Small SFX Base by Stability AI generates sound effects and short sound design up to 2 minutes from a text prompt. It runs the non-distilled base checkpoint (50 sampling steps), which is slower and costs more than the post-trained version.",
    "tags": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects"
    ],
    "modes": [
     "async"
@@ -49840,7 +49910,8 @@
    "vendor": "Stability AI",
    "description": "Stable Audio 3 Small SFX by Stability AI generates sound effects and short sound design up to 2 minutes from a text prompt.",
    "tags": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects"
    ],
    "modes": [
     "async"
@@ -49859,7 +49930,9 @@
    "vendor": "Stability AI",
    "description": "Stable Audio Open by Stability AI is an open-weight model that generates short music loops, drum beats and sound effects up to 47 seconds from a text prompt.",
    "tags": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects",
+    "text-to-music"
    ],
    "modes": [
     "async"
@@ -49878,7 +49951,8 @@
    "vendor": "VEED",
    "description": "VEED Clean Audio turns noisy speech recordings of up to 30 minutes into studio-quality 48 kHz voice with loudness normalization. It accepts audio or video files and returns the cleaned audio track.",
    "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-denoising"
    ],
    "modes": [
     "async"
@@ -49918,7 +49992,8 @@
    "description": "Grok Voice listens to a recording of a user's speech and replies as a Grok voice agent with spoken audio and its transcript. Optional instructions set the agent's persona, and 28 built-in xAI voices are available.",
    "tags": [
     "audio-to-audio",
-    "audio-to-text"
+    "audio-to-text",
+    "voice-conversation"
    ],
    "modes": [
     "async"
@@ -50004,7 +50079,8 @@
    "vendor": "Alibaba",
    "description": "Alibaba Qwen Image 3 image editing model with support for up to three reference images.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -50044,7 +50120,8 @@
    "vendor": "Alibaba",
    "description": "Qwen Image Edit is Alibaba's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -50063,7 +50140,8 @@
    "vendor": "Alibaba",
    "description": "Qwen Image Edit 2511 by Alibaba - AI-powered image editing, style transfer, and transformation. Edit photos with natural language instructions, remove backgrounds, change styles, and enhance images effortlessly.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -50082,7 +50160,8 @@
    "vendor": "Alibaba",
    "description": "Qwen Image Edit 2511 Multiple Angles by Alibaba - AI-powered image editing, style transfer, and transformation. Edit photos with natural language instructions, remove backgrounds, change styles, and enhance images effortlessly.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "viewpoint-change"
    ],
    "modes": [
     "async"
@@ -50101,7 +50180,8 @@
    "vendor": "Alibaba",
    "description": "Alibaba Wan 2.5 image-to-image model that edits one or more input images from a natural-language instruction, with selectable output aspect ratio.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -50141,7 +50221,8 @@
    "vendor": "Alibaba",
    "description": "Alibaba Wan 2.6 image-to-image model that edits images from a natural-language instruction, with multi-reference support and selectable aspect ratio.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -50181,7 +50262,8 @@
    "vendor": "Alibaba",
    "description": "Alibaba Wan 2.7 image-to-image model that edits images from a natural-language instruction, with multi-reference support and selectable aspect ratio.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -50201,7 +50283,8 @@
    "vendor": "Alibaba",
    "description": "Alibaba Wan 2.7 Pro image-to-image model that edits images from a natural-language instruction, with multi-reference support and selectable aspect ratio.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -50280,7 +50363,8 @@
    "vendor": "Alibaba",
    "description": "Z Image Turbo Edit by Alibaba - AI-powered image editing, style transfer, and transformation. Edit photos with natural language instructions, remove backgrounds, change styles, and enhance images effortlessly.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -50337,7 +50421,8 @@
    "vendor": "BFL",
    "description": "Flux 2 Dev Edit is BFL's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -50376,7 +50461,8 @@
    "vendor": "BFL",
    "description": "Flux 2 Flash Edit is BFL's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -50416,7 +50502,8 @@
    "vendor": "BFL",
    "description": "Flux 2 Flex Edit by BFL - AI-powered image editing, style transfer, and transformation. Edit photos with natural language instructions, remove backgrounds, change styles, and enhance images effortlessly.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -50454,7 +50541,8 @@
    "vendor": "BFL",
    "description": "Flux 2 Klein 4b by BFL - AI-powered image editing, style transfer, and transformation. Edit photos with natural language instructions, remove backgrounds, change styles, and enhance images effortlessly.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -50492,7 +50580,8 @@
    "vendor": "BFL",
    "description": "Flux 2 Klein 9b by BFL - AI-powered image editing, style transfer, and transformation. Edit photos with natural language instructions, remove backgrounds, change styles, and enhance images effortlessly.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -50511,7 +50600,8 @@
    "vendor": "BFL",
    "description": "Flux 2 Kontext Dev by BFL - AI-powered image editing, style transfer, and transformation. Edit photos with natural language instructions, remove backgrounds, change styles, and enhance images effortlessly.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -50549,7 +50639,8 @@
    "vendor": "BFL",
    "description": "Flux 2 Max Edit is BFL's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -50587,7 +50678,8 @@
    "vendor": "BFL",
    "description": "Flux 2 Pro Edit is BFL's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -50625,7 +50717,8 @@
    "vendor": "BFL",
    "description": "Flux 2 Turbo Edit is BFL's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -50645,7 +50738,8 @@
    "vendor": "BFL",
    "description": "FLUX 3 by Black Forest Labs edits up to 10 reference images from a text instruction, with strong prompt adherence and typography at 512px to 4K resolution tiers.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -50706,7 +50800,8 @@
    "description": "A new-generation image creation model from ByteDance, Seedream 4.5 integrates text-to-image generation and image editing into a single unified architecture, delivering high-fidelity visuals, precise prompt control, and seamless creative workflows for professional AIGC…",
    "tags": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -50746,7 +50841,8 @@
    "description": "Seedream 5.0 Flash Editing edits and fuses up to 10 reference images from a text instruction at one flat price per image, with fast 15–20 second turnaround.",
    "tags": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -50786,7 +50882,8 @@
    "description": "Seedream 5.0 Lite — Fast Text-to-Image API The lightweight version of Seedream 5.0, delivering high-quality, low-latency AI image generation from text prompts. Ideal for real-time creative tools, e-commerce visuals, and high-volume AIGC pipelines.",
    "tags": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -50825,7 +50922,8 @@
    "vendor": "Bytedance",
    "description": "Seedream 5.0 Pro is Bytedance's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -50865,7 +50963,8 @@
    "vendor": "Bytedance",
    "description": "Seedream 5.5 Edit by ByteDance edits images with text instructions and up to 10 reference images. It keeps unedited regions stable across many rounds of editing and can return transparent-background (RGBA) PNGs.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -50885,7 +50984,8 @@
    "vendor": "Bytedance",
    "description": "Seedvr Upscale Image by Bytedance - AI-powered image editing, style transfer, and transformation. Edit photos with natural language instructions, remove backgrounds, change styles, and enhance images effortlessly.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "upscaling"
    ],
    "modes": [
     "async"
@@ -50904,7 +51004,8 @@
    "vendor": "ClarityAI",
    "description": "Clarity Upscaler by ClarityAI - AI-powered image editing, style transfer, and transformation. Edit photos with natural language instructions, remove backgrounds, change styles, and enhance images effortlessly.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "upscaling"
    ],
    "modes": [
     "async"
@@ -50963,7 +51064,8 @@
    "vendor": "Google",
    "description": "Nano Banana 2 Lite Edit is Google's low-latency, cost-efficient image editing model (Gemini 3.1 Flash Lite Image). Edit and combine supplied images with a text prompt; output is a 1K image.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -51004,7 +51106,8 @@
    "description": "Nano Banana 2.1 Edit is Google's latest fast image editing model, fusing up to 14 reference images with stronger subject consistency and 1K to 4K output.",
    "tags": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -51025,7 +51128,8 @@
    "description": "Nano Banana 2 is Google's new state-of-the-art image generation and editing model",
    "tags": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -51067,7 +51171,8 @@
    "description": "Nano Banana Pro is Google's new state-of-the-art image generation and editing model",
    "tags": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -51126,7 +51231,8 @@
    "vendor": "Hitem3D",
    "description": "Hi3D by Hitem3D generates a 3D model from a front view plus optional back, left and right views, with a selectable model version and resolution tier.",
    "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
    ],
    "modes": [
     "async"
@@ -51146,7 +51252,8 @@
    "vendor": "Hitem3D",
    "description": "Hi3D Multicolor by Hitem3D converts a textured GLB model into a model with a limited set of flat colors, for multi-color 3D printing.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "multicolor-print-preparation"
    ],
    "modes": [
     "async"
@@ -51165,7 +51272,8 @@
    "vendor": "Hitem3D",
    "description": "Hi3D Split by Hitem3D splits a 3D model into parts, either by a humanoid character template with optional joints or by granularity for general objects.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "part-segmentation"
    ],
    "modes": [
     "async"
@@ -51184,7 +51292,8 @@
    "vendor": "Hitem3D",
    "description": "Hi3D Texture by Hitem3D adds textures to an untextured GLB model using a reference image. It uses the v1.5 texture models.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "texturing"
    ],
    "modes": [
     "async"
@@ -51223,7 +51332,8 @@
    "vendor": "Hitem3D",
    "description": "Hi3D 3.0 by Hitem3D reconstructs a detailed 3D model at 2048³ resolution from a front view plus optional back, left and right views.",
    "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
    ],
    "modes": [
     "async"
@@ -51361,7 +51471,8 @@
    "vendor": "Ideogram",
    "description": "Ideogram V3 Edit by ideogram-ai - AI-powered image editing, style transfer, and transformation. Edit photos with natural language instructions, remove backgrounds, change styles, and enhance images effortlessly.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -51401,7 +51512,8 @@
    "vendor": "Ideogram",
    "description": "Ideogram 4.5 edits an image from a text instruction, with an optional mask and style references, with reliable text rendering and polished graphic design output.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -51441,7 +51553,8 @@
    "vendor": "Ideogram",
    "description": "Ideogram 4.6 Edit changes an image from a text instruction, with optional mask and reference images, keeping text rendering sharp.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -51481,7 +51594,8 @@
    "vendor": "KwaiVGI",
    "description": "Kling Image O3 Edit by Kuaishou edits or recomposes images from a text instruction using up to 10 reference images, with 1K, 2K, or 4K output.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -51521,7 +51635,8 @@
    "vendor": "KwaiVGI",
    "description": "Kling Image V4 Edit by Kuaishou edits or recomposes 1 to 10 reference images from a text instruction at native 2K, 4K or 8K resolution.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -51581,7 +51696,8 @@
    "vendor": "Meshy",
    "description": "Meshy 6 Lite turns 1–4 views of the same object into a 3D model at a lower price, with optional textures, PBR maps, humanoid rigging and animation.",
    "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
    ],
    "modes": [
     "async"
@@ -51601,7 +51717,8 @@
    "vendor": "Meshy",
    "description": "Meshy 6 Lite Retexture is the lower-cost Meshy retexturing model: repaint an existing 3D model from a text or image style.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "texturing"
    ],
    "modes": [
     "async"
@@ -51640,7 +51757,8 @@
    "vendor": "Meshy",
    "description": "Meshy 6 Retexture repaints an existing 3D model from a text or image style, with optional PBR maps and up to 8K textures.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "texturing"
    ],
    "modes": [
     "async"
@@ -51680,7 +51798,8 @@
    "vendor": "Meshy",
    "description": "Meshy 7 reconstructs a 3D model from 1–4 views of the same object, with optional textures, PBR maps, 2K geometry, auto-rigging and animation.",
    "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
    ],
    "modes": [
     "async"
@@ -51700,7 +51819,8 @@
    "vendor": "Meshy",
    "description": "Meshy 7 Retexture repaints an existing 3D model from a text or image style, with optional PBR maps and up to 8K textures.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "texturing"
    ],
    "modes": [
     "async"
@@ -51760,7 +51880,8 @@
    "vendor": "Meshy",
    "description": "Meshy 7.1 reconstructs a textured, optionally rigged 3D model from 1–4 views of the same object.",
    "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
    ],
    "modes": [
     "async"
@@ -51800,7 +51921,8 @@
    "vendor": "Meshy",
    "description": "Meshy Convert exports an existing 3D model to GLB, OBJ, FBX, STL, USDZ, BLEND or 3MF.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "3d-format-conversion"
    ],
    "modes": [
     "async"
@@ -52010,7 +52132,8 @@
    "vendor": "Meshy",
    "description": "Meshy 6 reconstructs a 3D model from 1–4 views of the same object, with optional textures, PBR maps, auto-rigging and animation.",
    "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
    ],
    "modes": [
     "async"
@@ -52050,7 +52173,8 @@
    "vendor": "Meshy",
    "description": "Meshy N1 Retexture repaints an existing 3D model from one reference image or up to four reference views, producing a 2K base color texture.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "texturing"
    ],
    "modes": [
     "async"
@@ -52069,7 +52193,8 @@
    "vendor": "Meshy",
    "description": "Meshy Analyze Printability checks a 3D model for watertightness, holes, non-manifold edges, degenerate faces and thin walls before printing.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "printability-analysis"
    ],
    "modes": [
     "async"
@@ -52088,7 +52213,8 @@
    "vendor": "Meshy",
    "description": "Meshy Multi-Color Print turns a textured 3D model into color regions and returns a 3MF ready for a multi-color slicer.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "multicolor-print-preparation"
    ],
    "modes": [
     "async"
@@ -52107,7 +52233,8 @@
    "vendor": "Meshy",
    "description": "Meshy Print Repair fixes holes, non-manifold geometry and thin walls so a 3D model can be printed.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "mesh-repair"
    ],
    "modes": [
     "async"
@@ -52145,7 +52272,8 @@
    "vendor": "Meshy",
    "description": "Meshy Remesh rebuilds an existing 3D model at a target face count, as triangles or quads.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "remeshing"
    ],
    "modes": [
     "async"
@@ -52164,7 +52292,8 @@
    "vendor": "Meshy",
    "description": "Meshy Resize scales an existing 3D model to a real-world height or longest side, or estimates the size automatically.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "mesh-resizing"
    ],
    "modes": [
     "async"
@@ -52183,7 +52312,8 @@
    "vendor": "Meshy",
    "description": "Meshy Rigging adds a humanoid skeleton to an existing character model and can also apply one animation preset.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "rigging"
    ],
    "modes": [
     "async"
@@ -52203,7 +52333,8 @@
    "vendor": "Meshy",
    "description": "Meshy Rigging Multi-Animation rigs an existing humanoid character model and generates up to 10 animation clips on the same rig.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "character-animation"
    ],
    "modes": [
     "async"
@@ -52323,7 +52454,8 @@
    "vendor": "Meshy",
    "description": "Meshy UV Unwrap creates a clean UV layout for an existing 3D model before texturing.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "uv-unwrapping"
    ],
    "modes": [
     "async"
@@ -52342,7 +52474,8 @@
    "vendor": "Meta",
    "description": "SAM 3D Align by Meta places a SAM 3D Body mesh into the scene of its source image, optionally combining it with a SAM 3D Objects mesh into one GLB scene.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "scene-alignment"
    ],
    "modes": [
     "async"
@@ -52400,7 +52533,8 @@
    "vendor": "Meta",
    "description": "SAM 3 Image is Meta's segmentation model. It finds objects in an image from a text, point, or box prompt and returns masks and the masked image, with optional confidence scores.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "segmentation"
    ],
    "modes": [
     "async"
@@ -52419,7 +52553,8 @@
    "vendor": "Microsoft",
    "description": "Mai Image 2.5 Pro Edit by Microsoft - AI-powered image editing, style transfer, and transformation. Edit photos with natural language instructions, remove backgrounds, change styles, and enhance images effortlessly.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -52439,7 +52574,8 @@
    "vendor": "Microsoft",
    "description": "Mai Image 2.5 Edit by Microsoft - AI-powered image editing, style transfer, and transformation. Edit photos with natural language instructions, remove backgrounds, change styles, and enhance images effortlessly.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -52498,7 +52634,8 @@
    "vendor": "Microsoft",
    "description": "MAI Image 2.7 Flash Edit by Microsoft edits images from a text instruction, combining up to five reference images.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -52518,7 +52655,8 @@
    "vendor": "Microsoft",
    "description": "MAI Image 2.7 Edit by Microsoft edits images from a text instruction, combining up to five reference images.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -52640,7 +52778,8 @@
    "description": "MiniMax H3 Image Highspeed Edit is the faster version of MiniMax H3 Image Edit, editing and composing images from 1 to 16 reference images with the same parameters and 1K, 2K or 4K output.",
    "tags": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -52661,7 +52800,8 @@
    "description": "MiniMax H3 Image Edit edits and composes images from 1 to 16 reference images with MiniMax's H3 image model, following the instruction while keeping subjects consistent, with 1K, 2K or 4K output.",
    "tags": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -52681,7 +52821,8 @@
    "vendor": "OpenAI",
    "description": "Gpt Image 1 Mini Edit is OpenAI's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -52721,7 +52862,8 @@
    "vendor": "OpenAI",
    "description": "Gpt Image 1.5 Edit by OpenAI - AI-powered image editing, style transfer, and transformation. Edit photos with natural language instructions, remove backgrounds, change styles, and enhance images effortlessly.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -52785,7 +52927,8 @@
    "description": "GPT Image 2.5 Flare Edit is optimized for fast, high-quality image editing and multi-image composition.",
    "tags": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
    ],
    "modes": [
     "sync",
@@ -52829,7 +52972,8 @@
    "description": "GPT Image 2.5 Sunburst Edit prioritizes precision and visual fidelity for complex image editing workflows.",
    "tags": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
    ],
    "modes": [
     "sync",
@@ -52873,7 +53017,8 @@
    "description": "GPT Image 2.6 Flare Edit is optimized for fast, high-quality image editing and multi-image composition.",
    "tags": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
    ],
    "modes": [
     "sync",
@@ -52917,7 +53062,8 @@
    "description": "GPT Image 2.6 Sunburst Edit prioritizes precision and consistency across successive edits for complex image editing workflows.",
    "tags": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
    ],
    "modes": [
     "sync",
@@ -52939,7 +53085,8 @@
    "description": "GPT Image 2 Editing supports image editing and multi-image synthesis with high-quality results.",
    "tags": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -53038,7 +53185,8 @@
    "vendor": "sandbase-ai",
    "description": "CatVTON is a virtual try-on model. It dresses the person in a photo with a garment from a second image, with controls for the covered body area, guidance, steps, and aspect ratio.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "virtual-try-on"
    ],
    "modes": [
     "async"
@@ -53096,7 +53244,8 @@
    "vendor": "Tencent",
    "description": "Hunyuan 3D 3.1 Part by Tencent splits an FBX 3D model into its separate parts and returns one FBX file per part.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "part-segmentation"
    ],
    "modes": [
     "async"
@@ -53195,7 +53344,8 @@
    "vendor": "Tencent",
    "description": "Hunyuan 3D 3.1 Smart Topology by Tencent retopologizes a GLB or OBJ model into a clean triangle or quad mesh at a chosen polygon density.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "remeshing"
    ],
    "modes": [
     "async"
@@ -53314,7 +53464,8 @@
    "vendor": "Tencent",
    "description": "Hunyuan3D 2.0 Multi-View by Tencent generates a 3D mesh from front, back, and left view images, as a white mesh or with textures.",
    "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
    ],
    "modes": [
     "async"
@@ -53334,7 +53485,8 @@
    "vendor": "Tencent",
    "description": "Hunyuan3D 2.0 Multi-View Turbo by Tencent, the fast multi-view variant, generates a 3D mesh from front, back, and left view images, as a white mesh or with textures.",
    "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
    ],
    "modes": [
     "async"
@@ -53393,7 +53545,8 @@
    "vendor": "Tencent",
    "description": "Hunyuan Image 3.0 Edit by Tencent - AI-powered image editing, style transfer, and transformation. Edit photos with natural language instructions, remove backgrounds, change styles, and enhance images effortlessly.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -53472,7 +53625,8 @@
    "vendor": "Tencent",
    "description": "Miora 3D by Tencent Design reconstructs a textured or untextured 3D asset from a front image plus optional back, side, top, bottom and 45-degree views.",
    "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
    ],
    "modes": [
     "async"
@@ -53532,7 +53686,8 @@
    "vendor": "Topaz Labs",
    "description": "Upscale Image is Topaz Labs's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "upscaling"
    ],
    "modes": [
     "async"
@@ -53590,7 +53745,8 @@
    "vendor": "trellis",
    "description": "TRELLIS.2 Retexture by Microsoft paints new textures onto an existing 3D mesh (GLB, OBJ, PLY or STL) from a reference image.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "texturing"
    ],
    "modes": [
     "async"
@@ -53610,7 +53766,8 @@
    "vendor": "trellis",
    "description": "TRELLIS by Microsoft generates a textured 3D mesh (GLB) from several views of the same object.",
    "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
    ],
    "modes": [
     "async"
@@ -53649,7 +53806,8 @@
    "vendor": "Tripo3D",
    "description": "Tripo H3.0 Multiview to 3D by Tripo3D: build a textured 3D model from 2 to 4 views of the same object.",
    "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
    ],
    "modes": [
     "async"
@@ -53709,7 +53867,8 @@
    "vendor": "Tripo3D",
    "description": "Tripo H3.1 Multiview To 3d by Tripo3D - convert 2D images into 3D models with AI. Generate textured 3D assets from single photos for games, AR/VR, e-commerce, and digital content creation.",
    "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
    ],
    "modes": [
     "async"
@@ -53769,7 +53928,8 @@
    "vendor": "Tripo3D",
    "description": "Tripo H3.5 Preview is Tripo3D's newest high-fidelity multiview-to-3D model. Turn 2 to 4 views of the same object into a detailed, textured 3D model for 3D printing and game assets.",
    "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
    ],
    "modes": [
     "async"
@@ -53829,7 +53989,8 @@
    "vendor": "Tripo3D",
    "description": "Tripo P1 Multiview to 3D by Tripo3D: build a textured 3D model from 2 to 4 views of the same object.",
    "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
    ],
    "modes": [
     "async"
@@ -53889,7 +54050,8 @@
    "vendor": "Tripo3D",
    "description": "Tripo P2 Multiview to 3D by Tripo3D: build a textured 3D model from 2 to 4 views of the same object.",
    "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
    ],
    "modes": [
     "async"
@@ -53949,7 +54111,8 @@
    "vendor": "Tripo3D",
    "description": "Tripo v2.5 by Tripo3D reconstructs a textured 3D mesh from a front view plus optional left, back and right views of the same object.",
    "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
    ],
    "modes": [
     "async"
@@ -53989,7 +54152,8 @@
    "vendor": "Tripo3D",
    "description": "Tripo Animate rigs a 3D character or creature and applies preset animations to it in one call (Tripo Rig + Animation Retarget).",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "character-animation"
    ],
    "modes": [
     "async"
@@ -54009,7 +54173,8 @@
    "vendor": "Tripo3D",
    "description": "Tripo Convert exports a 3D model to GLTF, FBX, USDZ, OBJ, STL or 3MF, with optional quad remesh, scaling and texture settings.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "3d-format-conversion"
    ],
    "modes": [
     "async"
@@ -54029,7 +54194,8 @@
    "vendor": "Tripo3D",
    "description": "Tripo Edit Multiview generates front, left, back and right views from one image and applies text edits to chosen views, keeping the views consistent.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "multiview-image-editing"
    ],
    "modes": [
     "async"
@@ -54049,7 +54215,8 @@
    "vendor": "Tripo3D",
    "description": "Tripo Image to Multiview generates front, left, back and right views of an object from one image, ready for multiview-to-3D.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "multiview-image-generation"
    ],
    "modes": [
     "async"
@@ -54068,7 +54235,8 @@
    "vendor": "Tripo3D",
    "description": "Tripo Image to Splat turns one image into a 3D Gaussian splat scene (.splat).",
    "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "gaussian-splatting"
    ],
    "modes": [
     "async"
@@ -54087,7 +54255,8 @@
    "vendor": "Tripo3D",
    "description": "Tripo Part Completion splits a 3D model into parts and rebuilds the hidden or missing surfaces of each part in one call (Tripo Segment + Complete).",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "part-completion"
    ],
    "modes": [
     "async"
@@ -54107,7 +54276,8 @@
    "vendor": "Tripo3D",
    "description": "Tripo Remesh rebuilds an existing 3D model with clean triangle or quad topology at a target face count. Accepts GLB, OBJ, FBX or STL input.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "remeshing"
    ],
    "modes": [
     "async"
@@ -54127,7 +54297,8 @@
    "vendor": "Tripo3D",
    "description": "Tripo Rig adds a skeleton to a 3D character or creature, for humanoids, quadrupeds, birds, snakes, sea creatures and more.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "rigging"
    ],
    "modes": [
     "async"
@@ -54146,7 +54317,8 @@
    "vendor": "Tripo3D",
    "description": "Tripo Rig Check tells whether a 3D model can be auto-rigged and which skeleton type fits it. Free.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "rig-validation"
    ],
    "modes": [
     "async"
@@ -54165,7 +54337,8 @@
    "vendor": "Tripo3D",
    "description": "Tripo Segment splits an existing 3D model into named parts. Accepts GLB, OBJ, FBX or STL input.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "part-segmentation"
    ],
    "modes": [
     "async"
@@ -54185,7 +54358,8 @@
    "description": "Tripo Smart Segment splits an image or a 3D model into named semantic parts, returning a segmented 3D model and a part mask.",
    "tags": [
     "image-to-3d",
-    "3d-to-3d"
+    "3d-to-3d",
+    "part-segmentation"
    ],
    "modes": [
     "async"
@@ -54205,7 +54379,8 @@
    "vendor": "Tripo3D",
    "description": "Tripo Smart UV unwraps an existing 3D model into a clean UV layout, optionally baking the textures onto it.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "uv-unwrapping"
    ],
    "modes": [
     "async"
@@ -54224,7 +54399,8 @@
    "vendor": "Tripo3D",
    "description": "Tripo Texture paints new textures on an existing 3D model from a text prompt, one image or multiple views.",
    "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "texturing"
    ],
    "modes": [
     "async"
@@ -54244,7 +54420,8 @@
    "vendor": "Tripo3D",
    "description": "TripoSplat by Tripo3D turns a single image into a 3D Gaussian splat for real-time rendering. Output is a .ply or .splat file.",
    "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "gaussian-splatting"
    ],
    "modes": [
     "async"
@@ -54263,7 +54440,8 @@
    "vendor": "xAI",
    "description": "Grok Imagine Image 2.0 Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -54303,7 +54481,8 @@
    "vendor": "xAI",
    "description": "Grok Imagine Image Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.",
    "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -54344,7 +54523,8 @@
    "description": "Grok Imagine Image Quality Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.",
    "tags": [
     "image-to-image",
-    "mcp_exposable"
+    "mcp_exposable",
+    "image-editing"
    ],
    "modes": [
     "async"
@@ -57811,7 +57991,8 @@
    "vendor": "Alibaba",
    "description": "FlashVSR is a video super-resolution model that upscales videos to higher resolutions (720p / 1080p / 2K / 4K) with fast inference.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "upscaling"
    ],
    "modes": [
     "async"
@@ -57950,7 +58131,8 @@
    "vendor": "Alibaba",
    "description": "Happy Horse Video Edit by Alibaba - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and visual effects to existing videos with natural language instructions.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
    ],
    "modes": [
     "async"
@@ -57969,7 +58151,8 @@
    "vendor": "Alibaba",
    "description": "Wan 2.2 Animate Move animates the character in the image with the motion of the reference video.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "motion-transfer"
    ],
    "modes": [
     "async"
@@ -57988,7 +58171,8 @@
    "vendor": "Alibaba",
    "description": "Wan 2.2 Animate Replace replaces the person in the reference video with the character from the image.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "character-replacement"
    ],
    "modes": [
     "async"
@@ -58226,7 +58410,8 @@
    "vendor": "Alibaba",
    "description": "Alibaba Wan 2.7 video editing model.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
    ],
    "modes": [
     "async"
@@ -58245,7 +58430,8 @@
    "vendor": "Alibaba",
    "description": "Alibaba Wan 2.7 Video Extend continues an input clip from a text instruction, optionally ending on a chosen last frame, for a total length of up to 15 seconds.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-extend"
    ],
    "modes": [
     "async"
@@ -58367,7 +58553,8 @@
    "vendor": "Alibaba",
    "description": "Wan 3.0 Prime Video Edit by Alibaba restyles or modifies an input video from a text instruction, optionally guided by reference images and audio, keeping the original length.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
    ],
    "modes": [
     "async"
@@ -58386,7 +58573,8 @@
    "vendor": "Alibaba",
    "description": "Wan 3.0 Prime Video Extend by Alibaba continues an input video forward from a text instruction, optionally guided by reference images and audio, with native audio.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-extend"
    ],
    "modes": [
     "async"
@@ -58507,7 +58695,8 @@
    "vendor": "Alibaba",
    "description": "Wan 3.0 Pro Prime Video Edit by Alibaba restyles or modifies an input video from a text instruction, optionally guided by reference images and audio, keeping the original length, upscaled to 1080p, 2K, or 4K.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
    ],
    "modes": [
     "async"
@@ -58526,7 +58715,8 @@
    "vendor": "Alibaba",
    "description": "Wan 3.0 Pro Prime Video Extend by Alibaba continues an input video forward from a text instruction, optionally guided by reference images and audio, with native audio, upscaled to 1080p, 2K, or 4K.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-extend"
    ],
    "modes": [
     "async"
@@ -58607,7 +58797,8 @@
    "vendor": "Alibaba",
    "description": "Wan 3.0 Pro Video Edit by Alibaba restyles or modifies an input video from a text instruction, optionally guided by reference images and audio, keeping the original length, upscaled to 1080p, 2K, or 4K.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
    ],
    "modes": [
     "async"
@@ -58626,7 +58817,8 @@
    "vendor": "Alibaba",
    "description": "Wan 3.0 Pro Video Extend by Alibaba continues an input video forward from a text instruction, optionally guided by reference images and audio, with native audio, upscaled to 1080p, 2K, or 4K.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-extend"
    ],
    "modes": [
     "async"
@@ -58707,7 +58899,8 @@
    "vendor": "Alibaba",
    "description": "Wan 3.0 Video Edit by Alibaba restyles or modifies an input video from a text instruction, optionally guided by reference images and audio, keeping the original length.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
    ],
    "modes": [
     "async"
@@ -58726,7 +58919,8 @@
    "vendor": "Alibaba",
    "description": "Wan 3.0 Video Extend by Alibaba continues an input video forward from a text instruction, optionally guided by reference images and audio, with native audio.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-extend"
    ],
    "modes": [
     "async"
@@ -58785,7 +58979,8 @@
    "vendor": "Bytedance",
    "description": "DreamActor 2.0 by ByteDance transfers motion, facial expressions and lip movement from a driving video to the character in a reference image.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "motion-transfer"
    ],
    "modes": [
     "async"
@@ -58804,7 +58999,8 @@
    "vendor": "Bytedance",
    "description": "Omnihuman 1.5 is Bytedance's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
    "tags": [
-    "image-to-video"
+    "image-to-video",
+    "avatar-video"
    ],
    "modes": [
     "async"
@@ -58823,7 +59019,8 @@
    "vendor": "Bytedance",
    "description": "OmniHuman 2.0 by ByteDance turns a single image and an audio track into a talking or performing video that follows the audio.",
    "tags": [
-    "image-to-video"
+    "image-to-video",
+    "avatar-video"
    ],
    "modes": [
     "async"
@@ -59137,7 +59334,8 @@
    "vendor": "Bytedance",
    "description": "Seedvr Upscale Video by Bytedance - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and visual effects to existing videos with natural language instructions.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "upscaling"
    ],
    "modes": [
     "async"
@@ -59156,7 +59354,8 @@
    "vendor": "Bytedance",
    "description": "Bytedance Video Upscaler upscales videos to 4K resolution with AI-powered enhancement. Supports multiple quality tiers (fast, standard, pro), frame rate interpolation to 60fps, and presets optimized for UGC, short series, AIGC, and old film restoration.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "upscaling"
    ],
    "modes": [
     "async"
@@ -59175,7 +59374,8 @@
    "vendor": "ClarityAI",
    "description": "Crystal Video Upscaler by ClarityAI - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and visual effects to existing videos with natural language instructions.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "upscaling"
    ],
    "modes": [
     "async"
@@ -59194,7 +59394,8 @@
    "vendor": "ElevenLabs",
    "description": "ElevenLabs Dubbing translates the speech in a video into another language while preserving each speaker's voice, timing, and background audio.",
    "tags": [
-    "audio-to-video"
+    "audio-to-video",
+    "dubbing"
    ],
    "modes": [
     "async"
@@ -59213,7 +59414,8 @@
    "vendor": "Google",
    "description": "Gemini Omni Flash 1.1 Edit by Google applies natural-language edits to an existing video of up to ten seconds, such as changing style, lighting, or objects, at 360p to 4K output.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
    ],
    "modes": [
     "async"
@@ -59292,7 +59494,8 @@
    "vendor": "Google",
    "description": "Gemini Omni Flash 1.2 Edit by Google applies natural-language edits to an existing video of up to 15 seconds, such as swapping objects, backgrounds, lighting, or style, at 360p to 4K output.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
    ],
    "modes": [
     "async"
@@ -59371,7 +59574,8 @@
    "vendor": "Google",
    "description": "Gemini Omni Flash Edit by Google applies natural-language edits to an existing short video, such as changing style, lighting, or objects, while keeping the rest of the scene consistent.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
    ],
    "modes": [
     "async"
@@ -59450,7 +59654,8 @@
    "vendor": "Google",
    "description": "Veo3.1 Fast First Last Frame To Video is Google's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
    "tags": [
-    "image-to-video"
+    "image-to-video",
+    "first-last-frame-to-video"
    ],
    "modes": [
     "async"
@@ -59530,7 +59735,8 @@
    "vendor": "Google",
    "description": "Veo3.1 Fast Extend Video by Google - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and visual effects to existing videos with natural language instructions.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-extend"
    ],
    "modes": [
     "async"
@@ -59550,7 +59756,8 @@
    "vendor": "Google",
    "description": "Veo3.1 First Last Frame To Video by Google - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement, and optional audio generation.",
    "tags": [
-    "image-to-video"
+    "image-to-video",
+    "first-last-frame-to-video"
    ],
    "modes": [
     "async"
@@ -59590,7 +59797,8 @@
    "vendor": "Google",
    "description": "Veo3.1 Lite First Last Frame To Video is Google's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
    "tags": [
-    "image-to-video"
+    "image-to-video",
+    "first-last-frame-to-video"
    ],
    "modes": [
     "async"
@@ -59690,7 +59898,8 @@
    "vendor": "Google",
    "description": "Veo3.1 Extend Video is Google's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-extend"
    ],
    "modes": [
     "async"
@@ -59710,7 +59919,8 @@
    "vendor": "HeyGen",
    "description": "Avatar5 Digital Twin by HeyGen - generate cinematic videos from text descriptions with AI. Create high-quality video content with natural motion, camera control, and optional audio generation.",
    "tags": [
-    "text-to-video"
+    "text-to-video",
+    "avatar-video"
    ],
    "modes": [
     "async"
@@ -59729,7 +59939,8 @@
    "vendor": "HeyGen",
    "description": "HeyGen Avatar 6 Turbo by HeyGen creates a talking video with a public HeyGen avatar from a script or speech audio. Turbo is the faster, lower-cost tier.",
    "tags": [
-    "text-to-video"
+    "text-to-video",
+    "avatar-video"
    ],
    "modes": [
     "async"
@@ -59748,7 +59959,8 @@
    "vendor": "HeyGen",
    "description": "HeyGen Avatar 6 Turbo by HeyGen turns a photo of a person and a speech track into a lifelike talking video. Turbo is the faster, lower-cost tier.",
    "tags": [
-    "image-to-video"
+    "image-to-video",
+    "avatar-video"
    ],
    "modes": [
     "async"
@@ -59767,7 +59979,8 @@
    "vendor": "HeyGen",
    "description": "HeyGen Avatar 6 Turbo by HeyGen animates an illustrated or animated character from a reference video, lip-synced to speech audio. Turbo is the faster, lower-cost tier.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "avatar-video"
    ],
    "modes": [
     "async"
@@ -59786,7 +59999,8 @@
    "vendor": "HeyGen",
    "description": "HeyGen Avatar 6 by HeyGen creates a talking video with a public HeyGen avatar from a script or speech audio.",
    "tags": [
-    "text-to-video"
+    "text-to-video",
+    "avatar-video"
    ],
    "modes": [
     "async"
@@ -59805,7 +60019,8 @@
    "vendor": "HeyGen",
    "description": "HeyGen Avatar 6 by HeyGen turns a photo of a person and a speech track into a lifelike talking video.",
    "tags": [
-    "image-to-video"
+    "image-to-video",
+    "avatar-video"
    ],
    "modes": [
     "async"
@@ -59824,7 +60039,8 @@
    "vendor": "HeyGen",
    "description": "HeyGen Avatar 6 by HeyGen animates an illustrated or animated character from a reference video, lip-synced to speech audio.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "avatar-video"
    ],
    "modes": [
     "async"
@@ -59843,7 +60059,8 @@
    "vendor": "HeyGen",
    "description": "Heygen Avatar4 is HeyGen's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
    "tags": [
-    "image-to-video"
+    "image-to-video",
+    "avatar-video"
    ],
    "modes": [
     "async"
@@ -59922,7 +60139,8 @@
    "vendor": "HeyGen",
    "description": "HeyGen v3 Lipsync (precision) replaces the speech in a video and re-syncs the speaker's lips to the new audio.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "lip-sync"
    ],
    "modes": [
     "async"
@@ -59941,7 +60159,8 @@
    "vendor": "HeyGen",
    "description": "HeyGen v3 Lipsync (speed) replaces the speech in a video and re-syncs the speaker's lips to the new audio.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "lip-sync"
    ],
    "modes": [
     "async"
@@ -60019,7 +60238,8 @@
    "vendor": "KwaiVGI",
    "description": "Kling 3.0 Omni Pro Video Edit by Kuaishou edits an input video from a text instruction, optionally guided by reference images, at 1080p.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
    ],
    "modes": [
     "async"
@@ -60038,7 +60258,8 @@
    "vendor": "KwaiVGI",
    "description": "Kling AI Avatar 2.0 Pro by Kuaishou animates a portrait image into a talking-head video lip-synced to an input audio track, at Pro quality.",
    "tags": [
-    "image-to-video"
+    "image-to-video",
+    "avatar-video"
    ],
    "modes": [
     "async"
@@ -60057,7 +60278,8 @@
    "vendor": "KwaiVGI",
    "description": "Kling AI Avatar 2.0 Standard by Kuaishou animates a portrait image into a talking-head video lip-synced to an input audio track, at Standard quality.",
    "tags": [
-    "image-to-video"
+    "image-to-video",
+    "avatar-video"
    ],
    "modes": [
     "async"
@@ -60098,7 +60320,8 @@
    "vendor": "KwaiVGI",
    "description": "Kling O3 4K Video Edit by Kuaishou edits an input video from a text instruction, optionally guided by reference images, at native 4K.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
    ],
    "modes": [
     "async"
@@ -60197,7 +60420,8 @@
    "vendor": "KwaiVGI",
    "description": "Kling O3 Pro Video Edit by Kuaishou edits an input video from a text instruction, optionally guided by reference images, at 1080p.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
    ],
    "modes": [
     "async"
@@ -60296,7 +60520,8 @@
    "vendor": "KwaiVGI",
    "description": "Kling O3 Standard Video Edit by Kuaishou edits an input video from a text instruction, optionally guided by reference images, at 720p.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
    ],
    "modes": [
     "async"
@@ -60475,7 +60700,8 @@
    "vendor": "KwaiVGI",
    "description": "Kling V2.6 Pro Motion Control by Kuaishou transfers the motion, expressions, and camera movement of a reference video onto the character in an image, producing a 1080p video up to 30 seconds.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "motion-control"
    ],
    "modes": [
     "async"
@@ -60514,7 +60740,8 @@
    "vendor": "KwaiVGI",
    "description": "Kling V2.6 Standard Motion Control by Kuaishou transfers the motion, expressions, and camera movement of a reference video onto the character in an image, producing a 720p video up to 30 seconds.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "motion-control"
    ],
    "modes": [
     "async"
@@ -60615,7 +60842,8 @@
    "vendor": "KwaiVGI",
    "description": "Kling V3 Pro Motion Control by Kuaishou transfers the motion, expressions, and camera movement of a reference video onto the character in an image, producing a 1080p video up to 30 seconds.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "motion-control"
    ],
    "modes": [
     "async"
@@ -60674,7 +60902,8 @@
    "vendor": "KwaiVGI",
    "description": "Kling V3 Standard Motion Control by Kuaishou transfers the motion, expressions, and camera movement of a reference video onto the character in an image, producing a 720p video up to 30 seconds.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "motion-control"
    ],
    "modes": [
     "async"
@@ -60793,7 +61022,8 @@
    "vendor": "KwaiVGI",
    "description": "Kling V4 Flash Video Edit by Kuaishou edits a 3-20 second source video into a 720p result from a text instruction and optional reference images.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
    ],
    "modes": [
     "async"
@@ -60871,7 +61101,8 @@
    "vendor": "KwaiVGI",
    "description": "Kling V4 Video Edit by Kuaishou edits a 3-30 second source video from a text instruction and optional reference images.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
    ],
    "modes": [
     "async"
@@ -60969,7 +61200,8 @@
    "vendor": "Lightricks",
    "description": "Ltx 2.3 Pro Retake by Lightricks - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and visual effects to existing videos with natural language instructions.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-retake"
    ],
    "modes": [
     "async"
@@ -61009,7 +61241,8 @@
    "vendor": "Lightricks",
    "description": "Ltx 2.3 Pro Extend by Lightricks - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and visual effects to existing videos with natural language instructions.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-extend"
    ],
    "modes": [
     "async"
@@ -61069,7 +61302,8 @@
    "vendor": "MeiGen-AI",
    "description": "InfiniteTalk turns a portrait image and speech audio into a long-form talking video with natural lip sync, head and body motion.",
    "tags": [
-    "image-to-video"
+    "image-to-video",
+    "avatar-video"
    ],
    "modes": [
     "async"
@@ -61088,7 +61322,8 @@
    "vendor": "MeiGen-AI",
    "description": "InfiniteTalk speaks the given text with a chosen voice and animates the portrait into a talking video.",
    "tags": [
-    "text-to-video"
+    "text-to-video",
+    "avatar-video"
    ],
    "modes": [
     "async"
@@ -61107,7 +61342,8 @@
    "vendor": "MeiGen-AI",
    "description": "InfiniteTalk dubs an existing video: it re-animates lips, face and body to match new speech audio.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "avatar-video"
    ],
    "modes": [
     "async"
@@ -61422,7 +61658,8 @@
    "vendor": "Mureka",
    "description": "Mureka Lyrics Video turns a Mureka song or uploaded audio into a lyrics video with selectable layout, aspect ratio, title, background and cover.",
    "tags": [
-    "audio-to-video"
+    "audio-to-video",
+    "lyric-video"
    ],
    "modes": [
     "async"
@@ -61442,7 +61679,8 @@
    "vendor": "openimaginglab",
    "description": "Flashvsr Plus is openimaginglab's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "upscaling"
    ],
    "modes": [
     "async"
@@ -61583,7 +61821,8 @@
    "vendor": "SandBase AI",
    "description": "Video Upscaler by SandBase AI - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and visual effects to existing videos with natural language instructions.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "upscaling"
    ],
    "modes": [
     "async"
@@ -61602,7 +61841,8 @@
    "vendor": "Sync Labs",
    "description": "Sync 3 animates the face in a still image so it speaks the provided audio; the output matches the audio length.",
    "tags": [
-    "image-to-video"
+    "image-to-video",
+    "lip-sync"
    ],
    "modes": [
     "async"
@@ -61621,7 +61861,8 @@
    "vendor": "Sync Labs",
    "description": "Sync 3 by sync. re-animates the speaker's lips in an existing video to match new audio, with studio-grade identity preservation.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "lip-sync"
    ],
    "modes": [
     "async"
@@ -61659,7 +61900,8 @@
    "vendor": "Topaz Labs",
    "description": "Upscale Video is Topaz Labs's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "upscaling"
    ],
    "modes": [
     "async"
@@ -61678,7 +61920,8 @@
    "vendor": "VEED",
    "description": "VEED Lipsync 2.0 makes the person in a video articulate a new audio track.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "lip-sync"
    ],
    "modes": [
     "async"
@@ -61997,7 +62240,8 @@
    "vendor": "xAI",
    "description": "Grok Imagine Video Edit is xAI's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
    ],
    "modes": [
     "async"
@@ -62016,7 +62260,8 @@
    "vendor": "xAI",
    "description": "Grok Imagine Video Extend is xAI's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-extend"
    ],
    "modes": [
     "async"

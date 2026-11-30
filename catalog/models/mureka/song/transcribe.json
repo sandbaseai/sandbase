@@ -6,10 +6,12 @@
   "vendor_slug": "mureka",
   "description": "Mureka Music Transcription converts a Mureka song or uploaded music into a ZIP archive that can include MusicXML, PDF sheet music and timestamped lyrics.",
   "tags": [
-    "audio-to-text"
+    "audio-to-text",
+    "music-transcription"
   ],
   "capabilities": [
-    "audio-to-text"
+    "audio-to-text",
+    "music-transcription"
   ],
   "modes": [
     "async"

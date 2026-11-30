@@ -6,10 +6,12 @@
   "vendor_slug": "tripo3d",
   "description": "TripoSplat by Tripo3D turns a single image into a 3D Gaussian splat for real-time rendering. Output is a .ply or .splat file.",
   "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "gaussian-splatting"
   ],
   "capabilities": [
-    "image-to-3d"
+    "image-to-3d",
+    "gaussian-splatting"
   ],
   "modes": [
     "async"

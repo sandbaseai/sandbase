@@ -6,10 +6,12 @@
   "vendor_slug": "ace",
   "description": "ACE-Step Audio Inpaint regenerates a chosen time range inside an existing song from genre tags and lyrics, keeping the surrounding audio as context.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-inpainting"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-inpainting"
   ],
   "modes": [
     "async"

@@ -6,10 +6,12 @@
   "vendor_slug": "sonilo",
   "description": "Sonilo 1.1 Video to Sound Effects generates synchronized sound effects and foley that match the length of a video, scene by scene or from your own timed prompts.",
   "tags": [
-    "video-to-audio"
+    "video-to-audio",
+    "sound-effects"
   ],
   "capabilities": [
-    "video-to-audio"
+    "video-to-audio",
+    "sound-effects"
   ],
   "modes": [
     "async"

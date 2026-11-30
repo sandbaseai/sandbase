@@ -6,10 +6,12 @@
   "vendor_slug": "heygen",
   "description": "HeyGen Avatar 6 Turbo by HeyGen animates an illustrated or animated character from a reference video, lip-synced to speech audio. Turbo is the faster, lower-cost tier.",
   "tags": [
-    "video-to-video"
+    "video-to-video",
+    "avatar-video"
   ],
   "capabilities": [
-    "video-to-video"
+    "video-to-video",
+    "avatar-video"
   ],
   "modes": [
     "async"

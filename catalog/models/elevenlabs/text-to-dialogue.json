@@ -6,10 +6,12 @@
   "vendor_slug": "elevenlabs",
   "description": "ElevenLabs Text to Dialogue uses Eleven v3 to turn a list of lines into a multi-speaker conversation, with a separate voice for each line and inline audio tags for delivery.",
   "tags": [
-    "text-to-speech"
+    "text-to-speech",
+    "text-to-dialogue"
   ],
   "capabilities": [
-    "text-to-speech"
+    "text-to-speech",
+    "text-to-dialogue"
   ],
   "modes": [
     "async"

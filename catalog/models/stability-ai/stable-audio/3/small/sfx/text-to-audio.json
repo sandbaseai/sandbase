@@ -6,10 +6,12 @@
   "vendor_slug": "stability-ai",
   "description": "Stable Audio 3 Small SFX by Stability AI generates sound effects and short sound design up to 2 minutes from a text prompt.",
   "tags": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects"
   ],
   "capabilities": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects"
   ],
   "modes": [
     "async"

@@ -6,10 +6,14 @@
   "vendor_slug": "stability-ai",
   "description": "Stable Audio Open by Stability AI is an open-weight model that generates short music loops, drum beats and sound effects up to 47 seconds from a text prompt.",
   "tags": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects",
+    "text-to-music"
   ],
   "capabilities": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects",
+    "text-to-music"
   ],
   "modes": [
     "async"

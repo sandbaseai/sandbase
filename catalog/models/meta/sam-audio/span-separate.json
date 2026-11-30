@@ -6,10 +6,12 @@
   "vendor_slug": "meta",
   "description": "SAM Audio by Meta isolates a sound using time spans that mark where it occurs, optionally guided by a text description. It returns the isolated target and the residual audio, either full length or trimmed to the spans.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-separation"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-separation"
   ],
   "modes": [
     "async"

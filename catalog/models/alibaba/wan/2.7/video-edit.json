@@ -6,10 +6,12 @@
   "vendor_slug": "alibaba",
   "description": "Alibaba Wan 2.7 video editing model.",
   "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
   ],
   "capabilities": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
   ],
   "modes": [
     "async"

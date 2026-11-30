@@ -7,11 +7,13 @@
   "description": "Grok Imagine Image Quality Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.",
   "tags": [
     "image-to-image",
-    "mcp_exposable"
+    "mcp_exposable",
+    "image-editing"
   ],
   "capabilities": [
     "image-to-image",
-    "mcp_exposable"
+    "mcp_exposable",
+    "image-editing"
   ],
   "modes": [
     "async"

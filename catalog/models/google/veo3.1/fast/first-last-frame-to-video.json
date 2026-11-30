@@ -6,10 +6,12 @@
   "vendor_slug": "google",
   "description": "Veo3.1 Fast First Last Frame To Video is Google's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
   "tags": [
-    "image-to-video"
+    "image-to-video",
+    "first-last-frame-to-video"
   ],
   "capabilities": [
-    "image-to-video"
+    "image-to-video",
+    "first-last-frame-to-video"
   ],
   "modes": [
     "async"

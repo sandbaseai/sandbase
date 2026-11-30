@@ -6,10 +6,12 @@
   "vendor_slug": "trellis",
   "description": "TRELLIS by Microsoft generates a textured 3D mesh (GLB) from several views of the same object.",
   "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
   ],
   "capabilities": [
-    "image-to-3d"
+    "image-to-3d",
+    "multiview-to-3d"
   ],
   "modes": [
     "async"

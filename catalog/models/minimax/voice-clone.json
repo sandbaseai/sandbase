@@ -6,10 +6,12 @@
   "vendor_slug": "minimax",
   "description": "MiniMax Voice Clone by MiniMax creates a reusable custom voice from a reference recording of at least 10 seconds and returns a short preview spoken in that voice.",
   "tags": [
-    "text-to-speech"
+    "text-to-speech",
+    "voice-cloning"
   ],
   "capabilities": [
-    "text-to-speech"
+    "text-to-speech",
+    "voice-cloning"
   ],
   "modes": [
     "async"

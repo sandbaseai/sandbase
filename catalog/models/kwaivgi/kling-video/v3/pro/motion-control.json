@@ -6,10 +6,12 @@
   "vendor_slug": "kwaivgi",
   "description": "Kling V3 Pro Motion Control by Kuaishou transfers the motion, expressions, and camera movement of a reference video onto the character in an image, producing a 1080p video up to 30 seconds.",
   "tags": [
-    "video-to-video"
+    "video-to-video",
+    "motion-control"
   ],
   "capabilities": [
-    "video-to-video"
+    "video-to-video",
+    "motion-control"
   ],
   "modes": [
     "async"

@@ -6,10 +6,10 @@
   "vendor_slug": "elevenlabs",
   "description": "ElevenLabs Forced Alignment matches a known transcript to an audio file and returns start and end timestamps for every word and character.",
   "tags": [
-    "speech-to-text"
+    "forced-alignment"
   ],
   "capabilities": [
-    "speech-to-text"
+    "forced-alignment"
   ],
   "modes": [
     "async"

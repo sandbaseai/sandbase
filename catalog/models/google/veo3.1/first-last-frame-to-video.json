@@ -6,10 +6,12 @@
   "vendor_slug": "google",
   "description": "Veo3.1 First Last Frame To Video by Google - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement, and optional audio generation.",
   "tags": [
-    "image-to-video"
+    "image-to-video",
+    "first-last-frame-to-video"
   ],
   "capabilities": [
-    "image-to-video"
+    "image-to-video",
+    "first-last-frame-to-video"
   ],
   "modes": [
     "async"

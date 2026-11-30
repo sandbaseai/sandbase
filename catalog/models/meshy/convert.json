@@ -6,10 +6,12 @@
   "vendor_slug": "meshy",
   "description": "Meshy Convert exports an existing 3D model to GLB, OBJ, FBX, STL, USDZ, BLEND or 3MF.",
   "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "3d-format-conversion"
   ],
   "capabilities": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "3d-format-conversion"
   ],
   "modes": [
     "async"

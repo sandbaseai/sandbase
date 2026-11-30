@@ -6,10 +6,12 @@
   "vendor_slug": "tripo3d",
   "description": "Tripo Remesh rebuilds an existing 3D model with clean triangle or quad topology at a target face count. Accepts GLB, OBJ, FBX or STL input.",
   "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "remeshing"
   ],
   "capabilities": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "remeshing"
   ],
   "modes": [
     "async"

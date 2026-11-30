@@ -7,11 +7,13 @@
   "description": "Grok Voice listens to a recording of a user's speech and replies as a Grok voice agent with spoken audio and its transcript. Optional instructions set the agent's persona, and 28 built-in xAI voices are available.",
   "tags": [
     "audio-to-audio",
-    "audio-to-text"
+    "audio-to-text",
+    "voice-conversation"
   ],
   "capabilities": [
     "audio-to-audio",
-    "audio-to-text"
+    "audio-to-text",
+    "voice-conversation"
   ],
   "modes": [
     "async"

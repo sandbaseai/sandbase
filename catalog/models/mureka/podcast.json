@@ -6,10 +6,12 @@
   "vendor_slug": "mureka",
   "description": "Mureka Podcast generates multi-speaker podcast audio from up to 10 ordered conversation turns, each with its own text and built-in voice.",
   "tags": [
-    "text-to-speech"
+    "text-to-speech",
+    "podcast-generation"
   ],
   "capabilities": [
-    "text-to-speech"
+    "text-to-speech",
+    "podcast-generation"
   ],
   "modes": [
     "async"

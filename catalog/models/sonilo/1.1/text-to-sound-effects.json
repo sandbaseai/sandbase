@@ -6,10 +6,12 @@
   "vendor_slug": "sonilo",
   "description": "Sonilo 1.1 Text to Sound Effects generates a sound effect or ambience from 0.5 to 180 seconds long from a text description, in AAC, MP3, WAV, or FLAC.",
   "tags": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects"
   ],
   "capabilities": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects"
   ],
   "modes": [
     "async"

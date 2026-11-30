@@ -6,10 +6,12 @@
   "vendor_slug": "mureka",
   "description": "Mureka Lyrics Recognition analyzes an uploaded song and returns its duration and the recognized lyrics with timing.",
   "tags": [
-    "audio-to-text"
+    "audio-to-text",
+    "lyrics-recognition"
   ],
   "capabilities": [
-    "audio-to-text"
+    "audio-to-text",
+    "lyrics-recognition"
   ],
   "modes": [
     "async"

@@ -6,10 +6,12 @@
   "vendor_slug": "meigen",
   "description": "InfiniteTalk speaks the given text with a chosen voice and animates the portrait into a talking video.",
   "tags": [
-    "text-to-video"
+    "text-to-video",
+    "avatar-video"
   ],
   "capabilities": [
-    "text-to-video"
+    "text-to-video",
+    "avatar-video"
   ],
   "modes": [
     "async"

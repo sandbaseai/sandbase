@@ -6,10 +6,10 @@
   "vendor_slug": "mureka",
   "description": "Mureka Lyrics Generation writes a song title and complete structured lyrics from a topic, theme or title.",
   "tags": [
-    "text-to-music"
+    "lyrics-generation"
   ],
   "capabilities": [
-    "text-to-music"
+    "lyrics-generation"
   ],
   "modes": [
     "async"

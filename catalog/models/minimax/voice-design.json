@@ -6,10 +6,12 @@
   "vendor_slug": "minimax",
   "description": "MiniMax Voice Design by MiniMax creates a new reusable voice from a text description of its timbre, age, and style, and returns a spoken preview.",
   "tags": [
-    "text-to-speech"
+    "text-to-speech",
+    "voice-design"
   ],
   "capabilities": [
-    "text-to-speech"
+    "text-to-speech",
+    "voice-design"
   ],
   "modes": [
     "async"

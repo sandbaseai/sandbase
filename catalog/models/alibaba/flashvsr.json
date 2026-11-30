@@ -6,10 +6,12 @@
   "vendor_slug": "alibaba",
   "description": "FlashVSR is a video super-resolution model that upscales videos to higher resolutions (720p / 1080p / 2K / 4K) with fast inference.",
   "tags": [
-    "video-to-video"
+    "video-to-video",
+    "upscaling"
   ],
   "capabilities": [
-    "video-to-video"
+    "video-to-video",
+    "upscaling"
   ],
   "modes": [
     "async"

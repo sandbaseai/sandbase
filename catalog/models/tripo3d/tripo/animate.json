@@ -6,10 +6,12 @@
   "vendor_slug": "tripo3d",
   "description": "Tripo Animate rigs a 3D character or creature and applies preset animations to it in one call (Tripo Rig + Animation Retarget).",
   "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "character-animation"
   ],
   "capabilities": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "character-animation"
   ],
   "modes": [
     "async"

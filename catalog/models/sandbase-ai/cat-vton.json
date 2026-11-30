@@ -6,10 +6,12 @@
   "vendor_slug": "sandbase-ai",
   "description": "CatVTON is a virtual try-on model. It dresses the person in a photo with a garment from a second image, with controls for the covered body area, guidance, steps, and aspect ratio.",
   "tags": [
-    "image-to-image"
+    "image-to-image",
+    "virtual-try-on"
   ],
   "capabilities": [
-    "image-to-image"
+    "image-to-image",
+    "virtual-try-on"
   ],
   "modes": [
     "async"

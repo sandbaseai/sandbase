@@ -7,11 +7,13 @@
   "description": "Nano Banana Pro is Google's new state-of-the-art image generation and editing model",
   "tags": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
   ],
   "capabilities": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
   ],
   "modes": [
     "async"

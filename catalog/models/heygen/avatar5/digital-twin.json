@@ -6,10 +6,12 @@
   "vendor_slug": "heygen",
   "description": "Avatar5 Digital Twin by HeyGen - generate cinematic videos from text descriptions with AI. Create high-quality video content with natural motion, camera control, and optional audio generation.",
   "tags": [
-    "text-to-video"
+    "text-to-video",
+    "avatar-video"
   ],
   "capabilities": [
-    "text-to-video"
+    "text-to-video",
+    "avatar-video"
   ],
   "modes": [
     "async"

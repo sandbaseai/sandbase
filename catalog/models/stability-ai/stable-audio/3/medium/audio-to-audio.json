@@ -6,10 +6,12 @@
   "vendor_slug": "stability-ai",
   "description": "Stable Audio 3 Medium by Stability AI transforms an existing clip into new music, ambience and sound design guided by a text prompt, with an adjustable noise level that sets how far it moves from the source.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-style-transfer"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "audio-style-transfer"
   ],
   "modes": [
     "async"

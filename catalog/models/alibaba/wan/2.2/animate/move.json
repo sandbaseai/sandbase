@@ -6,10 +6,12 @@
   "vendor_slug": "alibaba",
   "description": "Wan 2.2 Animate Move animates the character in the image with the motion of the reference video.",
   "tags": [
-    "video-to-video"
+    "video-to-video",
+    "motion-transfer"
   ],
   "capabilities": [
-    "video-to-video"
+    "video-to-video",
+    "motion-transfer"
   ],
   "modes": [
     "async"

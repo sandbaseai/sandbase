@@ -6,10 +6,12 @@
   "vendor_slug": "meta",
   "description": "SAM 3 Image is Meta's segmentation model. It finds objects in an image from a text, point, or box prompt and returns masks and the masked image, with optional confidence scores.",
   "tags": [
-    "image-to-image"
+    "image-to-image",
+    "segmentation"
   ],
   "capabilities": [
-    "image-to-image"
+    "image-to-image",
+    "segmentation"
   ],
   "modes": [
     "async"

@@ -6,10 +6,12 @@
   "vendor_slug": "tripo3d",
   "description": "Tripo Edit Multiview generates front, left, back and right views from one image and applies text edits to chosen views, keeping the views consistent.",
   "tags": [
-    "image-to-image"
+    "image-to-image",
+    "multiview-image-editing"
   ],
   "capabilities": [
-    "image-to-image"
+    "image-to-image",
+    "multiview-image-editing"
   ],
   "modes": [
     "async"

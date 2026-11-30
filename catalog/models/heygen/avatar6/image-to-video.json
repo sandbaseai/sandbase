@@ -6,10 +6,12 @@
   "vendor_slug": "heygen",
   "description": "HeyGen Avatar 6 by HeyGen turns a photo of a person and a speech track into a lifelike talking video.",
   "tags": [
-    "image-to-video"
+    "image-to-video",
+    "avatar-video"
   ],
   "capabilities": [
-    "image-to-video"
+    "image-to-video",
+    "avatar-video"
   ],
   "modes": [
     "async"

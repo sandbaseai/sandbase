@@ -6,10 +6,12 @@
   "vendor_slug": "sonilo",
   "description": "Sonilo 1.1 Video to Music scores a video with a matching music track that follows its pacing and scene changes, optionally steered by a style prompt.",
   "tags": [
-    "video-to-audio"
+    "video-to-audio",
+    "video-to-music"
   ],
   "capabilities": [
-    "video-to-audio"
+    "video-to-audio",
+    "video-to-music"
   ],
   "modes": [
     "async"

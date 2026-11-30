@@ -6,10 +6,12 @@
   "vendor_slug": "google",
   "description": "Gemini Omni Flash Edit by Google applies natural-language edits to an existing short video, such as changing style, lighting, or objects, while keeping the rest of the scene consistent.",
   "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
   ],
   "capabilities": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
   ],
   "modes": [
     "async"

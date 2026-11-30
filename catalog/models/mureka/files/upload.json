@@ -6,10 +6,10 @@
   "vendor_slug": "mureka",
   "description": "Mureka File Upload stores an audio, image or video file with Mureka and returns a reusable ID for other Mureka models, such as reference, melody, remix, voice or soundtrack inputs.",
   "tags": [
-    "audio-to-text"
+    "file-upload"
   ],
   "capabilities": [
-    "audio-to-text"
+    "file-upload"
   ],
   "modes": [
     "async"

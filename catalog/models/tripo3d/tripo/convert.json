@@ -6,10 +6,12 @@
   "vendor_slug": "tripo3d",
   "description": "Tripo Convert exports a 3D model to GLTF, FBX, USDZ, OBJ, STL or 3MF, with optional quad remesh, scaling and texture settings.",
   "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "3d-format-conversion"
   ],
   "capabilities": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "3d-format-conversion"
   ],
   "modes": [
     "async"

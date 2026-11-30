@@ -6,10 +6,12 @@
   "vendor_slug": "meigen",
   "description": "InfiniteTalk turns a portrait image and speech audio into a long-form talking video with natural lip sync, head and body motion.",
   "tags": [
-    "image-to-video"
+    "image-to-video",
+    "avatar-video"
   ],
   "capabilities": [
-    "image-to-video"
+    "image-to-video",
+    "avatar-video"
   ],
   "modes": [
     "async"

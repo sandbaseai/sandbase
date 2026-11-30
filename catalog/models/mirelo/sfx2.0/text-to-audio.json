@@ -6,10 +6,12 @@
   "vendor_slug": "mirelo",
   "description": "Mirelo SFX 2.0 generates sound effects and ambience from a text description, up to 600 seconds long. A negative prompt keeps unwanted sounds such as music or voices out of the result.",
   "tags": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects"
   ],
   "capabilities": [
-    "text-to-audio"
+    "text-to-audio",
+    "sound-effects"
   ],
   "modes": [
     "async"

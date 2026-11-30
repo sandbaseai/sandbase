@@ -6,10 +6,12 @@
   "vendor_slug": "alibaba",
   "description": "Alibaba Wan 2.7 Video Extend continues an input clip from a text instruction, optionally ending on a chosen last frame, for a total length of up to 15 seconds.",
   "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-extend"
   ],
   "capabilities": [
-    "video-to-video"
+    "video-to-video",
+    "video-extend"
   ],
   "modes": [
     "async"

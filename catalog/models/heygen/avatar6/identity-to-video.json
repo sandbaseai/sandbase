@@ -6,10 +6,12 @@
   "vendor_slug": "heygen",
   "description": "HeyGen Avatar 6 by HeyGen creates a talking video with a public HeyGen avatar from a script or speech audio.",
   "tags": [
-    "text-to-video"
+    "text-to-video",
+    "avatar-video"
   ],
   "capabilities": [
-    "text-to-video"
+    "text-to-video",
+    "avatar-video"
   ],
   "modes": [
     "async"

@@ -6,10 +6,12 @@
   "vendor_slug": "bytedance",
   "description": "Omnihuman 1.5 is Bytedance's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
   "tags": [
-    "image-to-video"
+    "image-to-video",
+    "avatar-video"
   ],
   "capabilities": [
-    "image-to-video"
+    "image-to-video",
+    "avatar-video"
   ],
   "modes": [
     "async"

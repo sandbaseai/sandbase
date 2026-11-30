@@ -6,10 +6,12 @@
   "vendor_slug": "alibaba",
   "description": "Alibaba Qwen Image 3 image editing model with support for up to three reference images.",
   "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
   ],
   "capabilities": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
   ],
   "modes": [
     "async"

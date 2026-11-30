@@ -6,10 +6,12 @@
   "vendor_slug": "sync",
   "description": "Sync 3 animates the face in a still image so it speaks the provided audio; the output matches the audio length.",
   "tags": [
-    "image-to-video"
+    "image-to-video",
+    "lip-sync"
   ],
   "capabilities": [
-    "image-to-video"
+    "image-to-video",
+    "lip-sync"
   ],
   "modes": [
     "async"

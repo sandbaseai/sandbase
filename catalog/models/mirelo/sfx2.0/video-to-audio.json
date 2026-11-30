@@ -6,10 +6,12 @@
   "vendor_slug": "mirelo",
   "description": "Mirelo SFX 2.0 generates a soundtrack of synchronized sound effects for a video and returns it as an audio file. It can keep or remove the original speech, return the separated speech, and take a text prompt for off-screen sounds and ambience.",
   "tags": [
-    "video-to-audio"
+    "video-to-audio",
+    "video-to-sound-effects"
   ],
   "capabilities": [
-    "video-to-audio"
+    "video-to-audio",
+    "video-to-sound-effects"
   ],
   "modes": [
     "async"

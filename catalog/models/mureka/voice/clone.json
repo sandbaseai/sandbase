@@ -6,10 +6,12 @@
   "vendor_slug": "mureka",
   "description": "Mureka Voice Clone creates a reusable singing voice from a 15–30 second vocal recording and returns a vocal ID for Mureka song generation.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "voice-cloning"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "voice-cloning"
   ],
   "modes": [
     "async"

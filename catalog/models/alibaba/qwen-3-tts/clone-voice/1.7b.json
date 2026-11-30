@@ -6,10 +6,12 @@
   "vendor_slug": "alibaba",
   "description": "Qwen 3 TTS - Clone Voice [1.7B] builds a reusable speaker embedding (safetensors file) from up to 5 minutes of reference speech. Pass the returned file URL as speaker_voice_embedding_file_url in alibaba/qwen-3-tts/1.7b to speak new text in the cloned voice.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "voice-cloning"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "voice-cloning"
   ],
   "modes": [
     "async"

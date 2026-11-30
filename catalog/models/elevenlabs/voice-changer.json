@@ -6,10 +6,12 @@
   "vendor_slug": "elevenlabs",
   "description": "ElevenLabs Voice Changer re-voices a recording with a different voice while keeping the original timing, emotion, and delivery.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "voice-conversion"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "voice-conversion"
   ],
   "modes": [
     "async"

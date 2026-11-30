@@ -6,10 +6,12 @@
   "vendor_slug": "mureka",
   "description": "Mureka 9.5 Song Remix re-arranges a Mureka song or uploaded audio into a new style using complete lyrics and a prompt for genre, mood, instrumentation and vocal gender.",
   "tags": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "music-remix"
   ],
   "capabilities": [
-    "audio-to-audio"
+    "audio-to-audio",
+    "music-remix"
   ],
   "modes": [
     "async"

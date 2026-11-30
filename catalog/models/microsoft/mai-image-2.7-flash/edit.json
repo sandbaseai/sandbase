@@ -6,10 +6,12 @@
   "vendor_slug": "microsoft",
   "description": "MAI Image 2.7 Flash Edit by Microsoft edits images from a text instruction, combining up to five reference images.",
   "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
   ],
   "capabilities": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
   ],
   "modes": [
     "async"

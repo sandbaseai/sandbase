@@ -7,11 +7,13 @@
   "description": "GPT Image 2 Editing supports image editing and multi-image synthesis with high-quality results.",
   "tags": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
   ],
   "capabilities": [
     "image-to-image",
-    "commercial"
+    "commercial",
+    "image-editing"
   ],
   "modes": [
     "async"

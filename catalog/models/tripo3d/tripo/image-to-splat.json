@@ -6,10 +6,12 @@
   "vendor_slug": "tripo3d",
   "description": "Tripo Image to Splat turns one image into a 3D Gaussian splat scene (.splat).",
   "tags": [
-    "image-to-3d"
+    "image-to-3d",
+    "gaussian-splatting"
   ],
   "capabilities": [
-    "image-to-3d"
+    "image-to-3d",
+    "gaussian-splatting"
   ],
   "modes": [
     "async"

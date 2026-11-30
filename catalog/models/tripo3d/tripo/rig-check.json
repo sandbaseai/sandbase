@@ -6,10 +6,12 @@
   "vendor_slug": "tripo3d",
   "description": "Tripo Rig Check tells whether a 3D model can be auto-rigged and which skeleton type fits it. Free.",
   "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "rig-validation"
   ],
   "capabilities": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "rig-validation"
   ],
   "modes": [
     "async"

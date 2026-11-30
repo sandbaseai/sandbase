@@ -6,10 +6,12 @@
   "vendor_slug": "ideogram",
   "description": "Ideogram 4.6 Edit changes an image from a text instruction, with optional mask and reference images, keeping text rendering sharp.",
   "tags": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
   ],
   "capabilities": [
-    "image-to-image"
+    "image-to-image",
+    "image-editing"
   ],
   "modes": [
     "async"

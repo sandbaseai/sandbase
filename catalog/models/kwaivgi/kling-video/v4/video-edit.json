@@ -6,10 +6,12 @@
   "vendor_slug": "kwaivgi",
   "description": "Kling V4 Video Edit by Kuaishou edits a 3-30 second source video from a text instruction and optional reference images.",
   "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
   ],
   "capabilities": [
-    "video-to-video"
+    "video-to-video",
+    "video-edit"
   ],
   "modes": [
     "async"

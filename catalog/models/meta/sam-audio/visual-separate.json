@@ -6,10 +6,12 @@
   "vendor_slug": "meta",
   "description": "SAM Audio by Meta isolates the sound of an object or person in a video, guided by an optional mask video and text description. It returns the isolated target and the residual audio as separate files.",
   "tags": [
-    "video-to-audio"
+    "video-to-audio",
+    "audio-separation"
   ],
   "capabilities": [
-    "video-to-audio"
+    "video-to-audio",
+    "audio-separation"
   ],
   "modes": [
     "async"

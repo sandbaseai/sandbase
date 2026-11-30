@@ -6,10 +6,12 @@
   "vendor_slug": "tripo3d",
   "description": "Tripo Image to Multiview generates front, left, back and right views of an object from one image, ready for multiview-to-3D.",
   "tags": [
-    "image-to-image"
+    "image-to-image",
+    "multiview-image-generation"
   ],
   "capabilities": [
-    "image-to-image"
+    "image-to-image",
+    "multiview-image-generation"
   ],
   "modes": [
     "async"

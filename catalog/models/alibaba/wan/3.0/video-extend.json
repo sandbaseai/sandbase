@@ -6,10 +6,12 @@
   "vendor_slug": "alibaba",
   "description": "Wan 3.0 Video Extend by Alibaba continues an input video forward from a text instruction, optionally guided by reference images and audio, with native audio.",
   "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-extend"
   ],
   "capabilities": [
-    "video-to-video"
+    "video-to-video",
+    "video-extend"
   ],
   "modes": [
     "async"

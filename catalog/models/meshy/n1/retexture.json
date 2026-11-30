@@ -6,10 +6,12 @@
   "vendor_slug": "meshy",
   "description": "Meshy N1 Retexture repaints an existing 3D model from one reference image or up to four reference views, producing a 2K base color texture.",
   "tags": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "texturing"
   ],
   "capabilities": [
-    "3d-to-3d"
+    "3d-to-3d",
+    "texturing"
   ],
   "modes": [
     "async"
