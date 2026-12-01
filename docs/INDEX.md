@@ -1,11 +1,11 @@
 # SandBase capability index
 
-2977 capabilities · generated 2026-11-30T12:28:40Z
+2974 capabilities · generated 2026-12-01T20:29:16Z
 
 - [api](#api) (2247)
 - [audio](#audio) (159)
 - [embedding](#embedding) (2)
-- [image](#image) (222)
+- [image](#image) (219)
 - [llm](#llm) (133)
 - [video](#video) (214)
 
@@ -2635,9 +2635,6 @@
 | [`tripo3d/tripo-p2/image-to-3d`](models/tripo3d/tripo-p2/image-to-3d.md) | 1–1.3 | async | Tripo P2 is Tripo3D's latest flagship 3D generation model. It reconstructs a production-ready mesh with optional PBR… |
 | [`tripo3d/tripo-p2/multiview-to-3d`](models/tripo3d/tripo-p2/multiview-to-3d.md) | 1–1.3 | async | Tripo P2 Multiview to 3D by Tripo3D: build a textured 3D model from 2 to 4 views of the same object. |
 | [`tripo3d/tripo-p2/text-to-3d`](models/tripo3d/tripo-p2/text-to-3d.md) | 1–1.3 | async | Tripo P2 is Tripo3D's latest flagship 3D generation model. It turns a text description into a production-ready mesh… |
-| [`tripo3d/tripo-v2.5/image-to-3d`](models/tripo3d/tripo-v2.5/image-to-3d.md) | 0.2–0.45 | async | Tripo v2.5 by Tripo3D generates a textured 3D mesh from a single image, with optional HD textures, PBR materials and… |
-| [`tripo3d/tripo-v2.5/multiview-to-3d`](models/tripo3d/tripo-v2.5/multiview-to-3d.md) | 0.2–0.45 | async | Tripo v2.5 by Tripo3D reconstructs a textured 3D mesh from a front view plus optional left, back and right views of… |
-| [`tripo3d/tripo-v2.5/text-to-3d`](models/tripo3d/tripo-v2.5/text-to-3d.md) | 0.1–0.35 | async | Tripo v2.5 Text to 3D by Tripo3D: turn a text prompt into a textured 3D model. |
 | [`tripo3d/tripo/animate`](models/tripo3d/tripo/animate.md) | 0.35 | async | Tripo Animate rigs a 3D character or creature and applies preset animations to it in one call (Tripo Rig + Animation… |
 | [`tripo3d/tripo/convert`](models/tripo3d/tripo/convert.md) | 0.1 | async | Tripo Convert exports a 3D model to GLTF, FBX, USDZ, OBJ, STL or 3MF, with optional quad remesh, scaling and texture… |
 | [`tripo3d/tripo/edit-multiview`](models/tripo3d/tripo/edit-multiview.md) | 0.1 | async | Tripo Edit Multiview generates front, left, back and right views from one image and applies text edits to chosen… |

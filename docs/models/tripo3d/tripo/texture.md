@@ -81,7 +81,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `part_names` | array |  | Only process these parts (node names from a segmentation, e.g. tripo_part_0). All parts when unset.  |
 | `style_image` | string |  | Style reference used together with prompt (texture_prompt.style_image).  |
 | `texture_seed` | integer |  | Seed for texture generation. Keep seed and change texture_seed for new textures on the same geometry.  |
-| `model_version` | string |  | v3.5-20260815 is current; v3.0-20250812 runs as v3.5; v2.5-20250123 for models made with Tripo v2.5. one of: `v3.5-20260815`, `v3.0-20250812`, `v2.5-20250123`; default `"v3.5-20260815"` |
+| `model_version` | string |  | v3.5-20260815 is current; v3.0-20250812 runs as v3.5. one of: `v3.5-20260815`, `v3.0-20250812`; default `"v3.5-20260815"` |
 | `texture_quality` | string |  | fast and standard cost the same; detailed (HD) and extreme (8K) are add-ons. one of: `fast`, `standard`, `detailed`, `extreme`; default `"standard"` |
 | `texture_alignment` | string |  | original_image keeps textures close to the input image; geometry favors the mesh. one of: `original_image`, `geometry`; default `"original_image"` |
 
@@ -96,7 +96,7 @@ Tripo Texture paints new textures on an existing 3D model from a text prompt, on
 | `image` | string | — | Reference image for the texture (texture_prompt.image). Use prompt, image or images, not several. |
 | `images` | array | — | 2 to 4 reference views in the order front, left, back, right (texture_prompt.images). |
 | `style_image` | string | — | Style reference used together with prompt (texture_prompt.style_image). |
-| `model_version` | `v3.5-20260815` / `v3.0-20250812` / `v2.5-20250123` | `v3.5-20260815` | v3.5-20260815 is current; v3.0-20250812 runs as v3.5; v2.5-20250123 for models made with Tripo v2.5. |
+| `model_version` | `v3.5-20260815` / `v3.0-20250812` | `v3.5-20260815` | v3.5-20260815 is current; v3.0-20250812 runs as v3.5. |
 | `texture_quality` | `fast` / `standard` / `detailed` / `extreme` | `standard` | fast and standard cost the same; detailed (HD) and extreme (8K) are add-ons. |
 | `pbr` | boolean | `true` | PBR material maps (base color, metallic, roughness, normal). true also turns texture on. |
 | `texture_alignment` | `original_image` / `geometry` | `original_image` | original_image keeps textures close to the input image; geometry favors the mesh. |

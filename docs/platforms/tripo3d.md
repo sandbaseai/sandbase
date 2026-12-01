@@ -1,6 +1,6 @@
-# Tripo3D models API: 32 endpoints with pricing and code examples
+# Tripo3D models API: 29 endpoints with pricing and code examples
 
-Call 32 Tripo3D models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 29 Tripo3D models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -19,9 +19,6 @@ Call 32 Tripo3D models through SandBase with one API key: no separate account, o
 | [`tripo3d/tripo-p2/image-to-3d`](../models/tripo3d/tripo-p2/image-to-3d.md) | Tripo P2 is Tripo3D's latest flagship 3D generation model. It reconstructs a production-ready mesh with optional PBR textures from a… | from $1 to $1.3 per run, depending on parameters |
 | [`tripo3d/tripo-p2/multiview-to-3d`](../models/tripo3d/tripo-p2/multiview-to-3d.md) | Tripo P2 Multiview to 3D by Tripo3D: build a textured 3D model from 2 to 4 views of the same object. | from $1 to $1.3 per run, depending on parameters |
 | [`tripo3d/tripo-p2/text-to-3d`](../models/tripo3d/tripo-p2/text-to-3d.md) | Tripo P2 is Tripo3D's latest flagship 3D generation model. It turns a text description into a production-ready mesh with optional PBR… | from $1 to $1.3 per run, depending on parameters |
-| [`tripo3d/tripo-v2.5/image-to-3d`](../models/tripo3d/tripo-v2.5/image-to-3d.md) | Tripo v2.5 by Tripo3D generates a textured 3D mesh from a single image, with optional HD textures, PBR materials and quad topology. | from $0.2 to $0.45 per run, depending on parameters |
-| [`tripo3d/tripo-v2.5/multiview-to-3d`](../models/tripo3d/tripo-v2.5/multiview-to-3d.md) | Tripo v2.5 by Tripo3D reconstructs a textured 3D mesh from a front view plus optional left, back and right views of the same object. | from $0.2 to $0.45 per run, depending on parameters |
-| [`tripo3d/tripo-v2.5/text-to-3d`](../models/tripo3d/tripo-v2.5/text-to-3d.md) | Tripo v2.5 Text to 3D by Tripo3D: turn a text prompt into a textured 3D model. | from $0.1 to $0.35 per run, depending on parameters |
 | [`tripo3d/tripo/animate`](../models/tripo3d/tripo/animate.md) | Tripo Animate rigs a 3D character or creature and applies preset animations to it in one call (Tripo Rig + Animation Retarget). | from $0.35 per run, depending on parameters |
 | [`tripo3d/tripo/convert`](../models/tripo3d/tripo/convert.md) | Tripo Convert exports a 3D model to GLTF, FBX, USDZ, OBJ, STL or 3MF, with optional quad remesh, scaling and texture settings. | from $0.1 per run, depending on parameters |
 | [`tripo3d/tripo/edit-multiview`](../models/tripo3d/tripo/edit-multiview.md) | Tripo Edit Multiview generates front, left, back and right views from one image and applies text edits to chosen views, keeping the views… | from $0.1 per run, depending on parameters |

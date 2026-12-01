@@ -71,10 +71,10 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `model_url` | string | yes | URL of the input 3D model (GLB, GLTF, FBX, OBJ or STL, up to 150 MB).  |
 | `ref_image` | string |  | v2.0 only. Reference image guiding the parts.  |
 | `part_names` | array |  | Only complete these parts (tripo_part_0, tripo_part_1, ...). All parts when unset.  |
-| `model_version` | string |  | v1.0-20250506 splits by geometry; v2.0-20260430 (beta) splits by meaning. one of: `v1.0-20250506`, `v2.0-20260430`; default `"v1.0-20250506"` |
+| `model_version` | string |  | v2.0-20260430 splits by meaning (semantic labels plus geometry). Tripo retired v1.0-20250506 on 2026-12-01. one of: `v2.0-20260430`; default `"v2.0-20260430"` |
 | `completion_mode` | string |  | ai_completion rebuilds missing geometry; quick_cap closes holes quickly and costs less. one of: `ai_completion`, `quick_cap`; default `"ai_completion"` |
 | `split_by_connectivity` | boolean |  | v2.0 only. Also split disconnected pieces. default `true` |
-| `segmentation_granularity` | string |  | v2.0 only. one of: `simple`, `balanced`, `detailed`; default `"balanced"` |
+| `segmentation_granularity` | string |  | Part granularity. Ignored when ref_image is set. one of: `simple`, `balanced`, `detailed`; default `"balanced"` |
 
 ## Details
 
@@ -84,8 +84,8 @@ Tripo Part Completion splits a 3D model into parts and rebuilds the hidden or mi
 |---|---|---|---|
 | `model_url` | string, required | — | URL of the input 3D model (GLB, GLTF, FBX, OBJ or STL, up to 150 MB). |
 | `completion_mode` | `ai_completion` / `quick_cap` | `ai_completion` | ai_completion rebuilds missing geometry; quick_cap closes holes quickly and costs less. |
-| `model_version` | `v1.0-20250506` / `v2.0-20260430` | `v1.0-20250506` | v1.0-20250506 splits by geometry; v2.0-20260430 (beta) splits by meaning. |
-| `segmentation_granularity` | `simple` / `balanced` / `detailed` | `balanced` | v2.0 only. |
+| `model_version` | `v2.0-20260430` | `v2.0-20260430` | v2.0-20260430 splits by meaning (semantic labels plus geometry). Tripo retired v1.0-20250506 on 2026-12-01. |
+| `segmentation_granularity` | `simple` / `balanced` / `detailed` | `balanced` | Part granularity. Ignored when ref_image is set. |
 | `split_by_connectivity` | boolean | `true` | v2.0 only. Also split disconnected pieces. |
 | `ref_image` | string | — | v2.0 only. Reference image guiding the parts. |
 | `part_names` | array | — | Only complete these parts (tripo_part_0, tripo_part_1, ...). All parts when unset. |
