@@ -29,7 +29,7 @@ Tripo P1 Multiview to 3D by Tripo3D: build a textured 3D model from 2 to 4 views
 | pbr=true, texture=true, texture_quality="detailed" | 0.6 |
 | pbr=true, texture=true, texture_quality="extreme" | 0.7 |
 
-Formula: `(((params.texture ?? true) || (params.pbr ?? false)) ? (0.50 + ((params.texture_quality ?? "standard") == "detailed" ? 0.10 : (params.texture_quality ?? "standard") == "extreme" ? 0.20 : 0.0)) : 0.40)`
+Formula: `(((params.texture ?? true) || (params.pbr ?? true)) ? (0.50 + ((params.texture_quality ?? "standard") == "detailed" ? 0.10 : (params.texture_quality ?? "standard") == "extreme" ? 0.20 : 0.0)) : 0.40)`
 
 ## Call it
 
@@ -87,7 +87,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 
 | name | type | required | description |
 |---|---|---|---|
-| `pbr` | boolean |  | PBR material maps (base color, metallic, roughness, normal). true also turns texture on. default `false` |
+| `pbr` | boolean |  | PBR material maps (base color, metallic, roughness, normal). true also turns texture on. default `true` |
 | `seed` | integer |  | Seed for geometry generation (Tripo model_seed). Same seed and input give the same mesh.  |
 | `images` | array | yes | 2 to 4 images of the same object, in the order front, left, back, right. Front is required.  |
 | `delight` | boolean |  | Remove baked-in lighting from the reference image before texturing (texture v3.5). default `false` |
@@ -110,7 +110,7 @@ Tripo P1 (P1-20260311) produces clean low-poly meshes (50–20,000 faces).
 |---|---|---|---|
 | `images` | array, required | — | 2 to 4 images of the same object, in the order front, left, back, right. Front is required. |
 | `texture` | boolean | `true` | Generate textures. Set texture and pbr to false for bare geometry (cheaper). |
-| `pbr` | boolean | `false` | PBR material maps (base color, metallic, roughness, normal). true also turns texture on. |
+| `pbr` | boolean | `true` | PBR material maps (base color, metallic, roughness, normal). true also turns texture on. |
 | `texture_quality` | `fast` / `standard` / `detailed` / `extreme` | `standard` | fast and standard cost the same; detailed (HD) and extreme (8K) are add-ons. |
 | `face_limit` | integer 50–20000 | — | Maximum face count (50-20,000). Adaptive when unset. |
 | `texture_alignment` | `original_image` / `geometry` | `original_image` | original_image keeps textures close to the input image; geometry favors the mesh. |

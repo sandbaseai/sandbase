@@ -1,0 +1,146 @@
+{
+  "name": "bytedance/seed-audio/1.5/stem-separation",
+  "display_name": "Seed Audio 1.5 Stem Separation",
+  "type": "audio",
+  "vendor": "Bytedance",
+  "vendor_slug": "bytedance",
+  "description": "Seed Audio 1.5 Stem Separation by ByteDance splits an audio recording into separate tracks such as vocals, sound effects, and background music, guided by a text prompt, and describes each returned track.",
+  "tags": [
+    "audio-to-audio"
+  ],
+  "capabilities": [
+    "audio-to-audio"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "audio"
+    ],
+    "properties": {
+      "audio": {
+        "type": "string",
+        "title": "Audio",
+        "examples": [
+          "https://storage.googleapis.com/falserverless/example_inputs/qwen3-tts/clone_in.mp3"
+        ],
+        "description": "Audio to split into stems (wav or mp3, 2-360 s, up to 90 MB)."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "default": "Split this audio into separate tracks for vocals, sound effects, and background music, and provide the name and content description for each track.",
+        "maxLength": 2048,
+        "description": "Which tracks to separate and how to describe them."
+      },
+      "sample_rate": {
+        "enum": [
+          8000,
+          16000,
+          24000,
+          32000,
+          44100,
+          48000
+        ],
+        "type": "integer",
+        "title": "Sample Rate",
+        "description": "Sample rate of the output audio in Hz. Leave unset for 44100 (48000 for ogg_opus, the only rate ogg_opus supports)."
+      },
+      "output_format": {
+        "enum": [
+          "mp3",
+          "wav",
+          "pcm",
+          "ogg_opus"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "mp3",
+        "description": "Output audio format."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL of one separated track. One output item is returned per track."
+            },
+            "track_type": {
+              "type": "string",
+              "description": "Track type, e.g. speaker, sfx, or bgm."
+            },
+            "description": {
+              "type": "string",
+              "description": "Description of the track's content."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(media_duration(params.audio) ?? usage.duration ?? 60.0) / 60.0 * 0.05",
+    "formula_variables": [
+      "params.audio",
+      "usage.duration"
+    ],
+    "reference_price": 0.05
+  },
+  "readme": "# Seed Audio 1.5 Stem Separation\n\nSeed Audio 1.5 Stem Separation by ByteDance splits an audio recording into separate tracks such as vocals, sound effects, and background music, guided by a text prompt, and describes each returned track.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | file or URL, required | — | Input audio file or URL (wav/mp3, 2-360 s). |\n| `prompt` | string | — | Text prompt. |\n| `output_format` | `mp3` / `wav` / `pcm` / `ogg_opus` | `mp3` | Output audio format. |\n| `sample_rate` | `8000` / `16000` / `24000` / `32000` / `44100` / `48000` | — | Output sample rate in Hz; unset means 44100 (48000 for ogg_opus). |\n\n## Billing\n\n$0.05 per minute of input audio, prorated by the second, regardless of how many tracks are returned. The estimate before the run assumes 1 minute if the audio length cannot be read.\n\n| Input audio | Price |\n| --- | --- |\n| 30 s | $0.025 |\n| 1 min | $0.05 |\n| 6 min | $0.30 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name the tracks you want in the prompt, e.g. separate each speaker, or keep only vocals and background music.\n\n## Also on SandBase\n\nRelated: `bytedance/seed-audio/1.5/text-to-audio`, `bytedance/seed-audio/1.5/video-dubbing`, `bytedance/seed-audio/1.5/video-translation`, `bytedance/seed-audio/1.0`, `bytedance/seed-tts/3.0`.\n",
+  "page_url": "https://www.sandbase.ai/model/bytedance/seed-audio/1.5/stem-separation",
+  "published_at": "2026-11-30T00:00:00Z",
+  "created_at": "2026-12-02T03:10:26.332Z"
+}

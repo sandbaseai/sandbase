@@ -1,0 +1,227 @@
+{
+  "name": "bytedance/seed-audio/1.5/video-translation",
+  "display_name": "Seed Audio 1.5 Video Translation",
+  "type": "video",
+  "vendor": "Bytedance",
+  "vendor_slug": "bytedance",
+  "description": "Seed Audio 1.5 Video Translation by ByteDance translates Chinese or English speech in a video into one of 30 languages and returns the dubbed video, the dubbed audio track, and target and source subtitles, keeping the original timing and voice.",
+  "tags": [
+    "video-to-video"
+  ],
+  "capabilities": [
+    "video-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "video",
+      "target_language"
+    ],
+    "properties": {
+      "video": {
+        "type": "string",
+        "title": "Video",
+        "examples": [
+          "https://storage.googleapis.com/falserverless/example_outputs/omnihuman_output.mp4"
+        ],
+        "description": "Source video with Chinese or English speech (mp4 or mov, 4-360 s, 12-60 fps, up to 200 MB)."
+      },
+      "subtitle": {
+        "type": "string",
+        "title": "Subtitle",
+        "description": "Optional UTF-8 SRT subtitle file URL in the target language. When provided, machine translation is skipped and the video is dubbed from these subtitles (each segment at most 15 s). Cannot be combined with glossaries."
+      },
+      "glossaries": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "source",
+            "target"
+          ],
+          "properties": {
+            "source": {
+              "type": "string",
+              "maxLength": 256,
+              "minLength": 1,
+              "description": "Term in the source language."
+            },
+            "target": {
+              "type": "string",
+              "maxLength": 256,
+              "minLength": 1,
+              "description": "Translation to use for the term."
+            }
+          }
+        },
+        "title": "Glossaries",
+        "description": "Fixed translations for specific terms, as {source, target} pairs. Cannot be combined with subtitle."
+      },
+      "sample_rate": {
+        "enum": [
+          8000,
+          16000,
+          24000,
+          32000,
+          44100,
+          48000
+        ],
+        "type": "integer",
+        "title": "Sample Rate",
+        "description": "Sample rate of the output audio in Hz. Leave unset for 44100 (48000 for ogg_opus, the only rate ogg_opus supports)."
+      },
+      "output_format": {
+        "enum": [
+          "mp3",
+          "wav",
+          "pcm",
+          "ogg_opus"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "mp3",
+        "description": "Output audio format."
+      },
+      "target_language": {
+        "enum": [
+          "zh",
+          "en",
+          "ja",
+          "ko",
+          "de",
+          "fr",
+          "pt-BR",
+          "th",
+          "id",
+          "vi",
+          "ms",
+          "fil",
+          "it",
+          "ru",
+          "nl",
+          "pl",
+          "tr",
+          "sv",
+          "es-ES",
+          "es-MX",
+          "ar",
+          "pt-PT",
+          "fi",
+          "da",
+          "no",
+          "cs",
+          "hu",
+          "el",
+          "ro",
+          "hi"
+        ],
+        "type": "string",
+        "title": "Target Language",
+        "examples": [
+          "es-ES"
+        ],
+        "description": "Language to dub the video into."
+      },
+      "dialogue_enhancement": {
+        "enum": [
+          "off",
+          "low",
+          "medium",
+          "high"
+        ],
+        "type": "string",
+        "title": "Dialogue Enhancement",
+        "default": "off",
+        "description": "Dialogue enhancement level applied to the dubbed audio."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the dubbed video can be downloaded from."
+            },
+            "audio_url": {
+              "type": "string",
+              "description": "The URL of the dubbed audio track."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            },
+            "subtitles_url": {
+              "type": "string",
+              "description": "The URL of the target-language subtitles (SRT)."
+            },
+            "source_subtitles_url": {
+              "type": "string",
+              "description": "The URL of the source-language subtitles (SRT)."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(media_duration(params.video) ?? usage.duration ?? 60.0) / 60.0 * 0.9",
+    "formula_variables": [
+      "params.video",
+      "usage.duration"
+    ],
+    "reference_price": 0.9
+  },
+  "readme": "# Seed Audio 1.5 Video Translation\n\nSeed Audio 1.5 Video Translation by ByteDance translates Chinese or English speech in a video into one of 30 languages and returns the dubbed video, the dubbed audio track, and target and source subtitles, keeping the original timing and voice.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | file or URL, required | — | Input video file or URL. |\n| `target_language` | `zh` / `en` / `ja` / `ko` / `de` / `fr` / `pt-BR` / `th` / `id` / `vi` / `ms` / `fil` / `it` / `ru` / `nl` / `pl` / `tr` / `sv` / `es-ES` / `es-MX` / `ar` / `pt-PT` / `fi` / `da` / `no` / `cs` / `hu` / `el` / `ro` / `hi`, required | — | Language to dub into. |\n| `subtitle` | string | — | Target-language SRT URL; skips machine translation. |\n| `glossaries` | array | — | `{source, target}` term pairs. |\n| `dialogue_enhancement` | `off` / `low` / `medium` / `high` | `off` | Dialogue enhancement level. |\n| `output_format` | `mp3` / `wav` / `pcm` / `ogg_opus` | `mp3` | Output audio format. |\n| `sample_rate` | `8000` / `16000` / `24000` / `32000` / `44100` / `48000` | — | Output sample rate in Hz; unset means 44100 (48000 for ogg_opus). |\n\n## Billing\n\n$0.90 per minute of input video, prorated by the second. Target language, glossaries, subtitles, and audio format do not change the price. The estimate before the run assumes 1 minute if the video length cannot be read.\n\n| Input video | Price |\n| --- | --- |\n| 10 s | $0.15 |\n| 1 min | $0.90 |\n| 6 min | $5.40 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- The source speech must be Chinese or English.\n- Use glossaries for names and product terms that must not be translated freely; use subtitle instead when you already have a target-language SRT.\n\n## Also on SandBase\n\nRelated: `bytedance/seed-audio/1.5/text-to-audio`, `bytedance/seed-audio/1.5/video-dubbing`, `bytedance/seed-audio/1.5/stem-separation`, `bytedance/seed-audio/1.0`, `bytedance/seed-tts/3.0`.\n",
+  "page_url": "https://www.sandbase.ai/model/bytedance/seed-audio/1.5/video-translation",
+  "published_at": "2026-11-30T00:00:00Z",
+  "created_at": "2026-12-02T03:01:34.509Z"
+}

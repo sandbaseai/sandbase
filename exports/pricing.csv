@@ -343,6 +343,10 @@ bytedance/omnihuman/1.5,video,Bytedance,formula,,,,0.8,0.8,,async,POST /v1/run
 bytedance/omnihuman/2.0,video,Bytedance,formula,,,,0.525,0.525,,async,POST /v1/run
 bytedance/seed-2.1-pro,llm,Bytedance,per_token,,0.890208,4.451039,,,,sync,POST /v1/chat/completions
 bytedance/seed-audio/1.0,audio,Bytedance,formula,,,,0.1875,0.1875,,async,POST /v1/run
+bytedance/seed-audio/1.5/stem-separation,audio,Bytedance,formula,,,,0.05,0.05,,async,POST /v1/run
+bytedance/seed-audio/1.5/text-to-audio,audio,Bytedance,formula,,,,0.15,0.15,,async,POST /v1/run
+bytedance/seed-audio/1.5/video-dubbing,audio,Bytedance,formula,,,,0.6,0.6,,async,POST /v1/run
+bytedance/seed-audio/1.5/video-translation,video,Bytedance,formula,,,,0.9,0.9,,async,POST /v1/run
 bytedance/seed-speech/tts/2.0,audio,Bytedance,formula,,,,0.06,0.06,,async,POST /v1/run
 bytedance/seed-tts/3.0,audio,Bytedance,formula,,,,0.0011,0.0011,,async,POST /v1/run
 bytedance/seedance/2.0/fast/image-to-video,video,Bytedance,formula,,,,0.4,1.6,,async,POST /v1/run

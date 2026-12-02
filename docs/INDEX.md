@@ -1,13 +1,13 @@
 # SandBase capability index
 
-2974 capabilities · generated 2026-12-01T20:29:16Z
+2978 capabilities · generated 2026-12-02T04:31:17Z
 
 - [api](#api) (2247)
-- [audio](#audio) (159)
+- [audio](#audio) (162)
 - [embedding](#embedding) (2)
 - [image](#image) (219)
 - [llm](#llm) (133)
-- [video](#video) (214)
+- [video](#video) (215)
 
 ## api
 
@@ -2278,6 +2278,9 @@
 | [`alibaba/qwen-audio-3-tts`](models/alibaba/qwen-audio-3-tts.md) | 0.00565 | async | Qwen Audio 3.0 TTS Flash by Alibaba converts text into natural speech in 10 languages with 45 preset voices. It is… |
 | [`async/tts-pro/1.0`](models/async/tts-pro/1.0.md) | 0.00055 | async | Async TTS Pro 1.0 generates professional voiceovers from text with 100 preset voices and text-based control over… |
 | [`bytedance/seed-audio/1.0`](models/bytedance/seed-audio/1.0.md) | ~0.1875 | async | Seed Audio 1.0 by ByteDance generates natural speech and audio from text, guided by a preset or cloned voice, up to… |
+| [`bytedance/seed-audio/1.5/stem-separation`](models/bytedance/seed-audio/1.5/stem-separation.md) | ~0.05 | async | Seed Audio 1.5 Stem Separation by ByteDance splits an audio recording into separate tracks such as vocals, sound… |
+| [`bytedance/seed-audio/1.5/text-to-audio`](models/bytedance/seed-audio/1.5/text-to-audio.md) | ~0.15 | async | Seed Audio 1.5 Text to Audio by ByteDance generates speech, music, and sound effects together from a text prompt, with… |
+| [`bytedance/seed-audio/1.5/video-dubbing`](models/bytedance/seed-audio/1.5/video-dubbing.md) | ~0.6 | async | Seed Audio 1.5 Video Dubbing by ByteDance re-voices a video: given the full spoken text, it generates a new audio… |
 | [`bytedance/seed-speech/tts/2.0`](models/bytedance/seed-speech/tts/2.0.md) | 0.06 | async | Seed Speech Tts 2.0 is Bytedance's text-to-speech AI model. Generate human-like voiceovers with expressive intonation,… |
 | [`bytedance/seed-tts/3.0`](models/bytedance/seed-tts/3.0.md) | 0.0011 | async | Seed TTS 3.0 by ByteDance turns text into natural multilingual speech with 500+ preset voices, Chinese dialect… |
 | [`cassetteai/music-generator`](models/cassetteai/music-generator.md) | 0.003333–0.06 | async | CassetteAI Music Generator creates instrumental music from a text prompt as 44.1 kHz stereo audio, from 10 seconds to… |
@@ -2850,6 +2853,7 @@
 | [`bytedance/dreamactor/2.0`](models/bytedance/dreamactor/2.0.md) | ~0.25 | async | DreamActor 2.0 by ByteDance transfers motion, facial expressions and lip movement from a driving video to the… |
 | [`bytedance/omnihuman/1.5`](models/bytedance/omnihuman/1.5.md) | ~0.8 | async | Omnihuman 1.5 is Bytedance's image-to-video AI model. Bring static images to life with fluid animation, consistent… |
 | [`bytedance/omnihuman/2.0`](models/bytedance/omnihuman/2.0.md) | ~0.525 | async | OmniHuman 2.0 by ByteDance turns a single image and an audio track into a talking or performing video that follows the… |
+| [`bytedance/seed-audio/1.5/video-translation`](models/bytedance/seed-audio/1.5/video-translation.md) | ~0.9 | async | Seed Audio 1.5 Video Translation by ByteDance translates Chinese or English speech in a video into one of 30 languages… |
 | [`bytedance/seedance/2.0/fast/image-to-video`](models/bytedance/seedance/2.0/fast/image-to-video.md) | 0.4–1.6 | async | ByteDance's most advanced image-to-video model in its fast tier delivering lower latency and cost without compromising… |
 | [`bytedance/seedance/2.0/fast/reference-to-video`](models/bytedance/seedance/2.0/fast/reference-to-video.md) | ~1 | async | ByteDance's most advanced reference-to-video model in its fast tier delivering lower latency and cost without… |
 | [`bytedance/seedance/2.0/fast/text-to-video`](models/bytedance/seedance/2.0/fast/text-to-video.md) | 0.4–1.6 | async | ByteDance's most advanced text-to-video model in its fast tier delivering lower latency and cost without compromising… |

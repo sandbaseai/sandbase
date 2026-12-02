@@ -1,13 +1,13 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-01T20:29:16Z",
+ "generated_at": "2026-12-02T04:31:17Z",
  "base_url": "https://api.sandbase.ai",
- "count": 2974,
+ "count": 2978,
  "counts_by_type": {
   "api": 2247,
   "image": 219,
-  "video": 214,
-  "audio": 159,
+  "video": 215,
+  "audio": 162,
   "llm": 133,
   "embedding": 2
  },
@@ -47068,6 +47068,64 @@
    "record": "catalog/models/bytedance/seed-audio/1.0.json"
   },
   {
+   "name": "bytedance/seed-audio/1.5/stem-separation",
+   "display_name": "Seed Audio 1.5 Stem Separation",
+   "type": "audio",
+   "vendor": "Bytedance",
+   "description": "Seed Audio 1.5 Stem Separation by ByteDance splits an audio recording into separate tracks such as vocals, sound effects, and background music, guided by a text prompt, and describes each returned track.",
+   "tags": [
+    "audio-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.05
+   },
+   "record": "catalog/models/bytedance/seed-audio/1.5/stem-separation.json"
+  },
+  {
+   "name": "bytedance/seed-audio/1.5/text-to-audio",
+   "display_name": "Seed Audio 1.5 Text to Audio",
+   "type": "audio",
+   "vendor": "Bytedance",
+   "description": "Seed Audio 1.5 Text to Audio by ByteDance generates speech, music, and sound effects together from a text prompt, with up to six reference audio clips or one reference image. Speed, pitch, volume, and output format are adjustable.",
+   "tags": [
+    "text-to-audio",
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.15
+   },
+   "record": "catalog/models/bytedance/seed-audio/1.5/text-to-audio.json"
+  },
+  {
+   "name": "bytedance/seed-audio/1.5/video-dubbing",
+   "display_name": "Seed Audio 1.5 Video Dubbing",
+   "type": "audio",
+   "vendor": "Bytedance",
+   "description": "Seed Audio 1.5 Video Dubbing by ByteDance re-voices a video: given the full spoken text, it generates a new audio performance aligned to the video's lines, cadence, and timing, with optional reference voices.",
+   "tags": [
+    "video-to-audio"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.6
+   },
+   "record": "catalog/models/bytedance/seed-audio/1.5/video-dubbing.json"
+  },
+  {
    "name": "bytedance/seed-speech/tts/2.0",
    "display_name": "Bytedance Seed Speech Text to Speech",
    "type": "audio",
@@ -58970,6 +59028,25 @@
     "usd_reference": 0.525
    },
    "record": "catalog/models/bytedance/omnihuman/2.0.json"
+  },
+  {
+   "name": "bytedance/seed-audio/1.5/video-translation",
+   "display_name": "Seed Audio 1.5 Video Translation",
+   "type": "video",
+   "vendor": "Bytedance",
+   "description": "Seed Audio 1.5 Video Translation by ByteDance translates Chinese or English speech in a video into one of 30 languages and returns the dubbed video, the dubbed audio track, and target and source subtitles, keeping the original timing and voice.",
+   "tags": [
+    "video-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.9
+   },
+   "record": "catalog/models/bytedance/seed-audio/1.5/video-translation.json"
   },
   {
    "name": "bytedance/seedance/2.0/fast/image-to-video",

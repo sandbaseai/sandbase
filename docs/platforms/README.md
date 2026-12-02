@@ -20,9 +20,9 @@
 | [Bilibili](bilibili.md) | 46 | data API |
 | [Kuaishou](kuaishou.md) | 40 | data API |
 | [Meshy](meshy.md) | 40 | image generation model |
+| [Bytedance](bytedance.md) | 39 | LLM, audio model, image generation model, video generation model |
 | [Ahrefs](ahrefs.md) | 38 | data API |
 | [LinkedIn](linkedin.md) | 38 | data API |
-| [Bytedance](bytedance.md) | 35 | LLM, audio model, image generation model, video generation model |
 | [FRED](fred.md) | 35 | data API |
 | [MiniMax](minimax.md) | 35 | audio model, image generation model, video generation model |
 | [Reddit](reddit.md) | 35 | data API |

@@ -31,7 +31,7 @@
         "type": "string",
         "title": "Model URL",
         "examples": [
-          "https://static.sandbase.ai/examples/tripo3d/tripo/shared/character.glb"
+          "https://static.sandbase.ai/examples/d9a9a5f7-4984-4f25-82aa-e2b924cad17b/input/39186980-1bbc-4882-b636-98b22d92b6b9.glb"
         ],
         "description": "URL of the 3D model (GLB, FBX, OBJ or STL, up to 150 MB)."
       }
