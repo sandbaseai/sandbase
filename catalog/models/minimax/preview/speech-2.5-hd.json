@@ -274,6 +274,19 @@
     },
     {
       "input": {
+        "emotion": "happy",
+        "language_boost": "Filipino",
+        "text": "Mga pinsan, tito at tita! Ang ating family reunion ay sa Sabado, alas sais ng gabi, sa bahay ni Lola. Magdala ng paborito ninyong ulam!",
+        "voice_id": "Friendly_Person"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/5c7a1be2-05df-493b-9c89-00ae899650bf/output/bab91716-81f5-438d-af34-ed1cd268dc04.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "language_boost": "Spanish",
         "text": "Hola, gracias por llamar. Su pedido ha sido enviado y llegará el jueves.",
         "voice_id": "Deep_Voice_Man"

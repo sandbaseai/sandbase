@@ -1,6 +1,6 @@
-# Tencent models API: 28 endpoints with pricing and code examples
+# Tencent models API: 31 endpoints with pricing and code examples
 
-Call 28 Tencent models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 31 Tencent models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -13,6 +13,9 @@ Call 28 Tencent models through SandBase with one API key: no separate account, o
 | [`tencent/hunyuan-3d/3.1/smart-topology`](../models/tencent/hunyuan-3d/3.1/smart-topology.md) | Hunyuan 3D 3.1 Smart Topology by Tencent retopologizes a GLB or OBJ model into a clean triangle or quad mesh at a chosen polygon density. | $0.75 per call |
 | [`tencent/hunyuan-3d/3.6/image-to-3d`](../models/tencent/hunyuan-3d/3.6/image-to-3d.md) | Hunyuan 3D 3.6 (Hy3D 3.6) is Tencent's newest native 3D generation model. Turn a reference image, with optional extra views, into a… | from $0.6 to $1.4 per run, depending on parameters |
 | [`tencent/hunyuan-3d/3.6/text-to-3d`](../models/tencent/hunyuan-3d/3.6/text-to-3d.md) | Hunyuan 3D 3.6 (Hy3D 3.6) is Tencent's newest native 3D generation model. Turn a text prompt into a detailed high-poly 3D model with PBR… | from $0.8 to $2 per run, depending on parameters |
+| [`tencent/hunyuan-3d/format`](../models/tencent/hunyuan-3d/format.md) | Hunyuan 3D Format by Tencent converts an FBX or GLB model, or a zipped OBJ, to STL, USDZ, FBX, OBJ or GLB, or renders it as an MP4 or GIF… | $0.1 per call |
+| [`tencent/hunyuan-3d/rigging`](../models/tencent/hunyuan-3d/rigging.md) | Hunyuan 3D Rigging by Tencent adds a skeleton and skin weights to a human or animal model and returns a rigged FBX, optionally with a… | $0.2 per call |
+| [`tencent/hunyuan-3d/texture`](../models/tencent/hunyuan-3d/texture.md) | Hunyuan 3D Texture by Tencent paints new texture maps onto an existing OBJ or GLB model, guided by one reference image, with optional PBR… | $0.6 per call |
 | [`tencent/hunyuan-3d/v2`](../models/tencent/hunyuan-3d/v2.md) | Hunyuan3D 2.0 by Tencent generates a 3D mesh from a single image, as a white mesh or with textures. | from $0.16 to $0.48 per run, depending on parameters |
 | [`tencent/hunyuan-3d/v2/mini`](../models/tencent/hunyuan-3d/v2/mini.md) | Hunyuan3D 2.0 Mini by Tencent, a smaller and cheaper version of Hunyuan3D 2.0, generates a 3D mesh from a single image, as a white mesh or… | from $0.1 to $0.3 per run, depending on parameters |
 | [`tencent/hunyuan-3d/v2/mini-turbo`](../models/tencent/hunyuan-3d/v2/mini-turbo.md) | Hunyuan3D 2.0 Mini Turbo by Tencent, the fast variant of Hunyuan3D 2.0 Mini, generates a 3D mesh from a single image, as a white mesh or… | from $0.08 to $0.24 per run, depending on parameters |

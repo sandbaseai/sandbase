@@ -145,6 +145,18 @@
     },
     {
       "input": {
+        "duration": 5,
+        "output_format": "mp3",
+        "prompt": "A recurve bow drawn and released, the arrow whooshing through a forest clearing and thudding into a straw target"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/ca62a5d2-fc1a-4441-b5de-58a22d2057c1/output/d633fe7f-b5c2-470a-b260-54b0350f95d0.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "duration": 8,
         "prompt": "Sci-fi laser blasts and energy shield impacts"
       },

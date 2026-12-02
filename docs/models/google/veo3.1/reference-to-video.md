@@ -30,7 +30,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "google/veo3.1/reference-to-video", "prompt": "A chimpanzee wearing overalls frolics in the grassy field, gently playing with the butterflies. In the background, a circus tent and carousel beckon.", "images": ["<images>"]}'
+  -d '{"model": "google/veo3.1/reference-to-video", "aspect_ratio": "9:16", "duration": 8, "generate_audio": true, "images": ["https://static.sandbase.ai/examples/4dbcbbb0-729b-4547-9d24-4deeb79f5241/input/092e3a32-8d93-4c83-a906-f3ea1b3cfc23.jpg", "https://static.sandbase.ai/examples/4dbcbbb0-729b-4547-9d24-4deeb79f5241/input/9ab4b0a2-4eb4-43c0-a43d-a0371ab90ca7.jpg"], "prompt": "Image 1 is the climber, Image 2 is the wall. He jams his hands into the final crack, pulls over the top edge and lets out a shout of joy as the camera tilts down to the valley far below. Rope rustling, carabiners clinking, wind.", "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -38,7 +38,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('google/veo3.1/reference-to-video', {'prompt': 'A chimpanzee wearing overalls frolics in the grassy field, gently playing with the butterflies. In the background, a circus tent and carousel beckon.', 'images': ['<images>']})
+result = SandBase().run('google/veo3.1/reference-to-video', {'aspect_ratio': '9:16', 'duration': 8, 'generate_audio': True, 'images': ['https://static.sandbase.ai/examples/4dbcbbb0-729b-4547-9d24-4deeb79f5241/input/092e3a32-8d93-4c83-a906-f3ea1b3cfc23.jpg', 'https://static.sandbase.ai/examples/4dbcbbb0-729b-4547-9d24-4deeb79f5241/input/9ab4b0a2-4eb4-43c0-a43d-a0371ab90ca7.jpg'], 'prompt': 'Image 1 is the climber, Image 2 is the wall. He jams his hands into the final crack, pulls over the top edge and lets out a shout of joy as the camera tilts down to the valley far below. Rope rustling, carabiners clinking, wind.', 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -48,10 +48,15 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("google/veo3.1/reference-to-video", {
-  "prompt": "A chimpanzee wearing overalls frolics in the grassy field, gently playing with the butterflies. In the background, a circus tent and carousel beckon.",
+  "aspect_ratio": "9:16",
+  "duration": 8,
+  "generate_audio": true,
   "images": [
-    "<images>"
-  ]
+    "https://static.sandbase.ai/examples/4dbcbbb0-729b-4547-9d24-4deeb79f5241/input/092e3a32-8d93-4c83-a906-f3ea1b3cfc23.jpg",
+    "https://static.sandbase.ai/examples/4dbcbbb0-729b-4547-9d24-4deeb79f5241/input/9ab4b0a2-4eb4-43c0-a43d-a0371ab90ca7.jpg"
+  ],
+  "prompt": "Image 1 is the climber, Image 2 is the wall. He jams his hands into the final crack, pulls over the top edge and lets out a shout of joy as the camera tilts down to the valley far below. Rope rustling, carabiners clinking, wind.",
+  "resolution": "720p"
 });
 console.log(result.outputs);
 ```
@@ -61,8 +66,12 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "google/veo3.1/reference-to-video", sandbase.Params{
-	"prompt": "A chimpanzee wearing overalls frolics in the grassy field, gently playing with the butterflies. In the background, a circus tent and carousel beckon.",
-	"images": []any{"<images>"},
+	"aspect_ratio": "9:16",
+	"duration": 8,
+	"generate_audio": true,
+	"images": []any{"https://static.sandbase.ai/examples/4dbcbbb0-729b-4547-9d24-4deeb79f5241/input/092e3a32-8d93-4c83-a906-f3ea1b3cfc23.jpg", "https://static.sandbase.ai/examples/4dbcbbb0-729b-4547-9d24-4deeb79f5241/input/9ab4b0a2-4eb4-43c0-a43d-a0371ab90ca7.jpg"},
+	"prompt": "Image 1 is the climber, Image 2 is the wall. He jams his hands into the final crack, pulls over the top edge and lets out a shout of joy as the camera tilts down to the valley far below. Rope rustling, carabiners clinking, wind.",
+	"resolution": "720p",
 })
 ```
 

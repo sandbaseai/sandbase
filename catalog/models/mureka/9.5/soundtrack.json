@@ -149,6 +149,19 @@
     },
     {
       "input": {
+        "prompt": "Playful brass-band swing with walking bass and snare fills that land on each spin and step",
+        "video_id": "175108561829889"
+      },
+      "output": [
+        {
+          "lyrics_sections": null,
+          "song_id": "175108865916930",
+          "url": "https://static.sandbase.ai/examples/765245c8-7f16-4522-b2d8-a2c1975aa6c0/output/99eba912-79b9-43cd-bb41-1baeb164d26c.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "image_id": "174588363472897",
         "prompt": "Warm, nostalgic piano and soft strings for a family photo slideshow"
       },

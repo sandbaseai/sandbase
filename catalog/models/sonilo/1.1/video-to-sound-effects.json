@@ -191,6 +191,36 @@
     },
     {
       "input": {
+        "keep_speech_vocal": false,
+        "output_format": "wav",
+        "prompt": "Paws padding on a wooden floor, jingling collar tag, then a soft thump on sofa cushions",
+        "video": "https://static.sandbase.ai/examples/21d2052e-daf9-4e45-8cee-01bafbb1f4de/input/1fe6d77a-f412-428b-ab4b-be78e58e1a6c.mp4"
+      },
+      "output": [
+        {
+          "segments": [
+            {
+              "end": 5.0416780045351475,
+              "index": 0,
+              "meta": {
+                "skip_reason": null,
+                "skipped": false,
+                "tags": [
+                  "dog pawsteps",
+                  "metal tag jingle",
+                  "muffled thud",
+                  "fabric rustle"
+                ]
+              },
+              "start": 0
+            }
+          ],
+          "url": "https://static.sandbase.ai/examples/21d2052e-daf9-4e45-8cee-01bafbb1f4de/output/cc5248d6-f1bc-471d-abf4-f3ecf40115d6.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "segments": [
           {
             "end": 6,

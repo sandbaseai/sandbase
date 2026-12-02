@@ -163,6 +163,20 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/3fae7a95-6711-46d6-a5cd-c08d72ddda9b/input/5fc9ed4b-d4b6-4393-b55c-22ed50307215.mp3",
+        "duration": 10,
+        "init_noise_level": 0.6,
+        "output_format": "mp3",
+        "prompt": "A howling blizzard on an exposed mountain ridge, snow hissing against rock"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/3fae7a95-6711-46d6-a5cd-c08d72ddda9b/output/f623cde3-0ddb-4a77-a001-f7b6f82bac16.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/a19db6dc-ae24-488e-9193-40d7ec992508/input/d9f6222e-d94d-4ca5-b124-9eacd33e5c98.mp3",
         "duration": 6,
         "init_noise_level": 0.5,

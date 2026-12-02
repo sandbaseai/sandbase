@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "clarityai/crystal-video-upscaler"}'
+  -d '{"model": "clarityai/crystal-video-upscaler", "scale_factor": 2, "video": "https://static.sandbase.ai/examples/db11180a-65a6-46b6-b12d-135cfcb5428f/input/dd70b287-08ea-4688-9ba7-b392ec9184bf.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('clarityai/crystal-video-upscaler', {})
+result = SandBase().run('clarityai/crystal-video-upscaler', {'scale_factor': 2, 'video': 'https://static.sandbase.ai/examples/db11180a-65a6-46b6-b12d-135cfcb5428f/input/dd70b287-08ea-4688-9ba7-b392ec9184bf.mp4'})
 print(result["outputs"])
 ```
 
@@ -38,7 +38,10 @@ print(result["outputs"])
 ```ts
 import { SandBase } from "@sandbaseai/sdk";
 
-const result = await new SandBase().run("clarityai/crystal-video-upscaler", {});
+const result = await new SandBase().run("clarityai/crystal-video-upscaler", {
+  "scale_factor": 2,
+  "video": "https://static.sandbase.ai/examples/db11180a-65a6-46b6-b12d-135cfcb5428f/input/dd70b287-08ea-4688-9ba7-b392ec9184bf.mp4"
+});
 console.log(result.outputs);
 ```
 
@@ -46,7 +49,10 @@ console.log(result.outputs);
 
 ```go
 c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "clarityai/crystal-video-upscaler", sandbase.Params{})
+run, err := c.Run(ctx, "clarityai/crystal-video-upscaler", sandbase.Params{
+	"scale_factor": 2,
+	"video": "https://static.sandbase.ai/examples/db11180a-65a6-46b6-b12d-135cfcb5428f/input/dd70b287-08ea-4688-9ba7-b392ec9184bf.mp4",
+})
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

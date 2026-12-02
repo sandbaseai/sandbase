@@ -1,0 +1,110 @@
+{
+  "name": "tencent/hunyuan-3d/rigging",
+  "display_name": "Hunyuan 3D Rigging",
+  "type": "image",
+  "vendor": "Tencent",
+  "vendor_slug": "tencent",
+  "description": "Hunyuan 3D Rigging by Tencent adds a skeleton and skin weights to a human or animal model and returns a rigged FBX, optionally with a preset humanoid animation.",
+  "tags": [
+    "3d-to-3d",
+    "rigging"
+  ],
+  "capabilities": [
+    "3d-to-3d",
+    "rigging"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "model_url"
+    ],
+    "properties": {
+      "model_url": {
+        "type": "string",
+        "title": "Model URL",
+        "examples": [
+          "https://static.sandbase.ai/examples/d9a9a5f7-4984-4f25-82aa-e2b924cad17b/input/39186980-1bbc-4882-b636-98b22d92b6b9.glb"
+        ],
+        "description": "File or URL of the model to rig (FBX or GLB, up to 60 MB). Humanoids should stand in an A-pose or T-pose without mounts, wings or loose clothing; animals should be a single biped, quadruped or bird in a simple pose."
+      },
+      "motion_type": {
+        "type": "integer",
+        "title": "Preset Motion",
+        "maximum": 48,
+        "minimum": 1,
+        "description": "Optional preset animation for humanoids, 1 to 48 (for example 23-25 walk, 26-27 idle, 32-33 jog, 34 run, 21 backflip, 28 hip-hop dance). Not supported for animals."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.2
+  },
+  "readme": "# Hunyuan 3D Rigging\nHunyuan 3D Rigging by Tencent adds a skeleton and skin weights to a human or animal model and returns a rigged FBX, optionally with a preset humanoid animation.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | File or URL of the model to rig (FBX or GLB, up to 60 MB). Humanoids should stand in an A-pose or T-pose without mounts, wings or loose clothing; animals should be a single biped, quadruped or bird in a simple pose. |\n| `motion_type` | integer 1-48 | — | Optional preset animation for humanoids, 1 to 48 (for example 23-25 walk, 26-27 idle, 32-33 jog, 34 run, 21 backflip, 28 hip-hop dance). Not supported for animals. |\n## Output\n- `url`: Rigged model (FBX).\n## Billing\n$0.20 per run (10 Tencent Hy3D credits). Failed runs are not charged.\n",
+  "cover_url": "https://static.sandbase.ai/covers/tencent/hunyuan-3d/rigging/cover-d41f8ccd1d1e.webp",
+  "page_url": "https://www.sandbase.ai/model/tencent/hunyuan-3d/rigging",
+  "created_at": "2026-12-02T10:08:45.678Z"
+}

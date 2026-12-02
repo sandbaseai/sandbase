@@ -128,6 +128,17 @@
     },
     {
       "input": {
+        "duration": 12,
+        "prompt": "Dawn chorus in an English oak woodland: blackbird, robin and wren singing, light breeze in the leaves, natural field recording"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/8b662c49-c9e1-4413-8a9b-5ceafdb745eb/output/b9d52f18-bc4c-46b2-9df4-e9199d61500a.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "duration": 10,
         "prompt": "Ocean waves crashing on a rocky shore with seagulls"
       },

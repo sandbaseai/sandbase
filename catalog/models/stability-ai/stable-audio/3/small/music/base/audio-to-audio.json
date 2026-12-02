@@ -162,6 +162,20 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/f637cfc5-4495-4d6e-bbb5-b10107eb9881/input/bfa5afa0-bd11-473b-a28f-56b0413bd268.wav",
+        "duration": 20,
+        "init_noise_level": 0.7,
+        "output_format": "mp3",
+        "prompt": "A Swedish folk tune on nyckelharpa and fiddle with rhythmic foot stomping"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/f637cfc5-4495-4d6e-bbb5-b10107eb9881/output/fe854bd6-cd41-46d2-8ac6-a9e690366eae.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/0b4c6db4-0f64-4734-af1b-78d73bf404bc/input/498ef154-bb87-4811-bae6-6fd7a2a0928e.mp3",
         "init_noise_level": 0.6,
         "prompt": "Reimagine as a lush string quartet arrangement"

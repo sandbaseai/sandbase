@@ -272,6 +272,23 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "images": [
+          "https://static.sandbase.ai/examples/d1a7fcd9-140e-4554-8274-cf1af77247ea/input/476a0d40-b332-4cc5-95bb-6b785f98ca7c.jpg",
+          "https://static.sandbase.ai/examples/d1a7fcd9-140e-4554-8274-cf1af77247ea/input/d8e7c561-2863-47d4-b7af-0d5bbac40871.jpg"
+        ],
+        "prompt": "The courier from Image 1 rides her bicycle along the canal alley from Image 2, ducks under drying laundry and waves to a shopkeeper. Side tracking shot, morning sun on the water.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/d1a7fcd9-140e-4554-8274-cf1af77247ea/output/43b5b974-3aff-452e-82e5-9d456aa59ca3.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Wan 2.7 Reference to Video\n\nCast people, products, or characters from reference images (and optional reference videos) into a new scene. The prompt directs what they do; Wan 2.7 keeps their appearance consistent and supports several referenced characters interacting in one shot.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `images` | image URL[], required | — | Reference images, referred to in the prompt as Image 1, Image 2, … |\n| `videos` | video URL[] | — | Optional reference clips, referred to as Video 1, Video 2, … |\n| `duration` | 2–15 | 5 | Output length in seconds. |\n| `aspect_ratio` | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` | — | Output frame shape. |\n| `resolution` | `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay for output seconds: $0.10 at 720p and $0.15 at 1080p, the same as Alibaba's list price. When you send reference `videos`, 5 seconds of input are added to the billed length.\n\n| Output | 720p | 1080p |\n|---|---|---|\n| 5s, images only | $0.50 | $0.75 |\n| 5s, with reference video | $1.00 | $1.50 |\n| 10s, images only | $1.00 | $1.50 |\n| 15s, images only | $1.50 | $2.25 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Give every reference a role: “Image 1 is the chef, Image 2 is the kitchen, Video 1 sets the camera move”.\n- Numbering follows array order, so reordering `images` changes what “Image 2” means.\n- Keep each reference image to one clear subject.\n\n## Limits\n\n- The output is a new clip; to change an existing video use `alibaba/wan/2.7/video-edit`.\n\n## Also on SandBase\n\nOther Wan 2.7 endpoints: `alibaba/wan/2.7/text-to-video`, `alibaba/wan/2.7/image-to-video`, `alibaba/wan/2.7/video-edit`, `alibaba/wan/2.7/video-extend`, `alibaba/wan/3.0/video` (newer, up to 30s).\n",

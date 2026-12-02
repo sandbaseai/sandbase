@@ -42,7 +42,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "google/veo3.1/image-to-video", "prompt": "A monkey and polar bear host a casual podcast about AI inference, bringing their unique perspectives from different environments (tropical vs. arctic) to discuss how AI systems make decisions and process information.\nSample Dialogue:\nMonkey (Banana): \"Welcome back to Bananas & Ice! I am Banana\"\nPolar Bear (Ice): \"And I'\''m Ice!\"", "image": "<image>"}'
+  -d '{"model": "google/veo3.1/image-to-video", "duration": 8, "generate_audio": true, "image": "https://static.sandbase.ai/examples/57f4857a-7b89-4119-a19b-3bc814240757/input/3b84edc3-8dee-4e0e-9335-98435fee53a8.jpg", "negative_prompt": "music", "prompt": "The hiker walks across the swaying bridge as fog rolls through the ravine; the camera slowly dollies back along the planks. Creaking ropes, dripping water and a stream far below.", "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -50,7 +50,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('google/veo3.1/image-to-video', {'prompt': 'A monkey and polar bear host a casual podcast about AI inference, bringing their unique perspectives from different environments (tropical vs. arctic) to discuss how AI systems make decisions and process information.\nSample Dialogue:\nMonkey (Banana): "Welcome back to Bananas & Ice! I am Banana"\nPolar Bear (Ice): "And I\'m Ice!"', 'image': '<image>'})
+result = SandBase().run('google/veo3.1/image-to-video', {'duration': 8, 'generate_audio': True, 'image': 'https://static.sandbase.ai/examples/57f4857a-7b89-4119-a19b-3bc814240757/input/3b84edc3-8dee-4e0e-9335-98435fee53a8.jpg', 'negative_prompt': 'music', 'prompt': 'The hiker walks across the swaying bridge as fog rolls through the ravine; the camera slowly dollies back along the planks. Creaking ropes, dripping water and a stream far below.', 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -60,8 +60,12 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("google/veo3.1/image-to-video", {
-  "prompt": "A monkey and polar bear host a casual podcast about AI inference, bringing their unique perspectives from different environments (tropical vs. arctic) to discuss how AI systems make decisions and process information.\nSample Dialogue:\nMonkey (Banana): \"Welcome back to Bananas & Ice! I am Banana\"\nPolar Bear (Ice): \"And I'm Ice!\"",
-  "image": "<image>"
+  "duration": 8,
+  "generate_audio": true,
+  "image": "https://static.sandbase.ai/examples/57f4857a-7b89-4119-a19b-3bc814240757/input/3b84edc3-8dee-4e0e-9335-98435fee53a8.jpg",
+  "negative_prompt": "music",
+  "prompt": "The hiker walks across the swaying bridge as fog rolls through the ravine; the camera slowly dollies back along the planks. Creaking ropes, dripping water and a stream far below.",
+  "resolution": "720p"
 });
 console.log(result.outputs);
 ```
@@ -71,8 +75,12 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "google/veo3.1/image-to-video", sandbase.Params{
-	"prompt": "A monkey and polar bear host a casual podcast about AI inference, bringing their unique perspectives from different environments (tropical vs. arctic) to discuss how AI systems make decisions and process information.\nSample Dialogue:\nMonkey (Banana): \"Welcome back to Bananas & Ice! I am Banana\"\nPolar Bear (Ice): \"And I'm Ice!\"",
-	"image": "<image>",
+	"duration": 8,
+	"generate_audio": true,
+	"image": "https://static.sandbase.ai/examples/57f4857a-7b89-4119-a19b-3bc814240757/input/3b84edc3-8dee-4e0e-9335-98435fee53a8.jpg",
+	"negative_prompt": "music",
+	"prompt": "The hiker walks across the swaying bridge as fog rolls through the ravine; the camera slowly dollies back along the planks. Creaking ropes, dripping water and a stream far below.",
+	"resolution": "720p",
 })
 ```
 

@@ -204,6 +204,19 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "H264_output": true,
+        "target_fps": 60,
+        "upscale_factor": 2,
+        "video": "https://static.sandbase.ai/examples/1ae3755c-17bf-4c2b-b54c-befaae2afed4/input/fdd67634-a552-4869-94bc-eb696ad3e312.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/1ae3755c-17bf-4c2b-b54c-befaae2afed4/output/a55eb84d-2a7e-4c63-9e99-1642dbc44a38.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Topaz Video Upscale\n\nTopaz upscales and enhances video, with optional frame interpolation to 60fps.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video URL, required | — | Video to upscale. |\n| `noise` | number 0–1 | — | Noise reduction level (0.0-1.0). |\n| `upscale_factor` | number 1–4 | 2 | 1–4×. |\n| `halo` | number 0–1 | — | Halo reduction level (0.0-1.0). |\n| `compression` | number 0–1 | — | Compression artifact removal level (0.0-1.0). |\n| `grain` | number 0–0.1 | — | Film grain amount (0.0-0.1). |\n| `recover_detail` | number 0–1 | — | Recover original detail level (0.0-1.0). |\n| `target_fps` | integer 16–60 | — | Interpolate to this frame rate (16–60). |\n| `H264_output` | boolean | false | Whether to use H264 codec for output video. |\n\n## Billing\n\nPer output second (minimum 5): $0.01 up to 720p, $0.02 up to 1080p, $0.08 above; 60fps doubles the rate.\n\n| Output | 720p | 1080p | 4K |\n|---|---|---|---|\n| 10s | $0.10 | $0.20 | $0.80 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `bytedance/upscaler/video`.\n",

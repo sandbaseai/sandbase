@@ -193,12 +193,12 @@
       "input": {
         "aspect_ratio": "16:9",
         "duration": 5,
-        "prompt": "A drone shot rises over a winding mountain road through an autumn forest as a red car drives along it",
+        "prompt": "A young dancer spins across an empty sunlit studio, her skirt flowing, the camera slowly tracking around her",
         "resolution": "768P"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/98171e7d-8fc0-48f3-918e-a791d930ce98/output/055f5111-230c-48bb-8255-f12e40dcc809.mp4"
+          "url": "https://static.sandbase.ai/examples/8cfca9a7-3513-4508-9ae3-655e7f0af2ff/output/f50ce728-f686-42bf-9e99-bb558ae62a1e.mp4"
         }
       ]
     },
@@ -206,12 +206,12 @@
       "input": {
         "aspect_ratio": "16:9",
         "duration": 5,
-        "prompt": "A perfume bottle slowly rotates on a glossy black surface while a band of golden light sweeps across it, macro commercial shot",
+        "prompt": "A drone shot rises over a winding mountain road through an autumn forest as a red car drives along it",
         "resolution": "768P"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/479963d1-183c-4474-be20-b7096d7c7847/output/c9a53b4e-6dfc-4520-a2cb-895573dec805.mp4"
+          "url": "https://static.sandbase.ai/examples/98171e7d-8fc0-48f3-918e-a791d930ce98/output/055f5111-230c-48bb-8255-f12e40dcc809.mp4"
         }
       ]
     }

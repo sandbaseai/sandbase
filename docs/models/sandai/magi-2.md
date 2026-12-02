@@ -27,7 +27,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "sandai/magi-2"}'
+  -d '{"model": "sandai/magi-2", "aspect_ratio": "16:9", "audios": ["https://static.sandbase.ai/examples/73bbfb3e-ad14-4a3c-b36c-1de58a2b3f68/input/9f8680a0-c8af-48b5-92c7-60eeee8c161e.wav"], "duration": 5, "prompt": "The character from @Video1 performs the same moves on a glowing stage in a futuristic arena, laser beams sweeping in time with @Audio1, crowd silhouettes below", "videos": ["https://static.sandbase.ai/examples/73bbfb3e-ad14-4a3c-b36c-1de58a2b3f68/input/981d96e9-3d01-483f-b708-98844aac05df.mp4"]}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -35,7 +35,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('sandai/magi-2', {})
+result = SandBase().run('sandai/magi-2', {'aspect_ratio': '16:9', 'audios': ['https://static.sandbase.ai/examples/73bbfb3e-ad14-4a3c-b36c-1de58a2b3f68/input/9f8680a0-c8af-48b5-92c7-60eeee8c161e.wav'], 'duration': 5, 'prompt': 'The character from @Video1 performs the same moves on a glowing stage in a futuristic arena, laser beams sweeping in time with @Audio1, crowd silhouettes below', 'videos': ['https://static.sandbase.ai/examples/73bbfb3e-ad14-4a3c-b36c-1de58a2b3f68/input/981d96e9-3d01-483f-b708-98844aac05df.mp4']})
 print(result["outputs"])
 ```
 
@@ -44,7 +44,17 @@ print(result["outputs"])
 ```ts
 import { SandBase } from "@sandbaseai/sdk";
 
-const result = await new SandBase().run("sandai/magi-2", {});
+const result = await new SandBase().run("sandai/magi-2", {
+  "aspect_ratio": "16:9",
+  "audios": [
+    "https://static.sandbase.ai/examples/73bbfb3e-ad14-4a3c-b36c-1de58a2b3f68/input/9f8680a0-c8af-48b5-92c7-60eeee8c161e.wav"
+  ],
+  "duration": 5,
+  "prompt": "The character from @Video1 performs the same moves on a glowing stage in a futuristic arena, laser beams sweeping in time with @Audio1, crowd silhouettes below",
+  "videos": [
+    "https://static.sandbase.ai/examples/73bbfb3e-ad14-4a3c-b36c-1de58a2b3f68/input/981d96e9-3d01-483f-b708-98844aac05df.mp4"
+  ]
+});
 console.log(result.outputs);
 ```
 
@@ -52,7 +62,13 @@ console.log(result.outputs);
 
 ```go
 c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "sandai/magi-2", sandbase.Params{})
+run, err := c.Run(ctx, "sandai/magi-2", sandbase.Params{
+	"aspect_ratio": "16:9",
+	"audios": []any{"https://static.sandbase.ai/examples/73bbfb3e-ad14-4a3c-b36c-1de58a2b3f68/input/9f8680a0-c8af-48b5-92c7-60eeee8c161e.wav"},
+	"duration": 5,
+	"prompt": "The character from @Video1 performs the same moves on a glowing stage in a futuristic arena, laser beams sweeping in time with @Audio1, crowd silhouettes below",
+	"videos": []any{"https://static.sandbase.ai/examples/73bbfb3e-ad14-4a3c-b36c-1de58a2b3f68/input/981d96e9-3d01-483f-b708-98844aac05df.mp4"},
+})
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

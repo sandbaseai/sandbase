@@ -124,6 +124,28 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "text": "Deep in the hollow oak lived Mabel, the smallest postmaster in the forest. Every night she sorted acorn-cap parcels and feather letters. [sigh] It was tiring work, but someone had to deliver the owls' love notes. And so, with a yawn, she stamped the very last one, and curled up to sleep.",
+        "voice": "ara"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/90a83dd2-ad58-4b6d-a012-24d86a626245/output/749a0b18-a505-4771-b7c0-2177f39671c4.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "In a world where every memory can be sold... [pause] one woman remembers something nobody paid for. [pause] This winter, the past is not for sale.",
+        "voice": "rex"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/b265f27f-9829-4733-9bac-c862331a1585/output/fb0b26fe-8333-4c3e-80df-76f7504de440.mp3"
+        }
+      ]
     }
   ],
   "readme": "# xAI Text to Speech\n\nxAI text-to-speech with five voices (Eve, Ara, Rex, Sal, Leo).\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string | — | Text to speak. |\n| `voice` | `eve` / `ara` / `rex` / `sal` / `leo` | — | Voice. |\n\n## Billing\n\n$0.015 per started 1,000 characters, with a one-unit minimum.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.015 |\n| 1,000 characters | $0.015 |\n| 2,500 characters | $0.045 |\n\nFailed runs are not charged.\n",

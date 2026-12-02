@@ -272,6 +272,19 @@
     {
       "input": {
         "emotion": "happy",
+        "language_boost": "Italian",
+        "text": "Ciao, hai chiamato la Gelateria Da Nonna Pia! Siamo aperti tutti i giorni dalle undici a mezzanotte. Oggi il gusto del giorno è pistacchio e fragola!",
+        "voice_id": "Casual_Guy"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/8495c3e3-0315-4d56-b584-b856f83eab67/output/c1d5d5cd-3724-4557-b112-4d9872fa1a19.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "emotion": "happy",
         "speed": 1.1,
         "text": "Surprise! Happy birthday! We've been planning this party for weeks!",
         "voice_id": "Lively_Girl"

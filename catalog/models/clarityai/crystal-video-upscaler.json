@@ -115,6 +115,30 @@
     ],
     "reference_price": 1.037
   },
+  "examples": [
+    {
+      "input": {
+        "scale_factor": 2,
+        "video": "https://static.sandbase.ai/examples/db11180a-65a6-46b6-b12d-135cfcb5428f/input/dd70b287-08ea-4688-9ba7-b392ec9184bf.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/db11180a-65a6-46b6-b12d-135cfcb5428f/output/f9e00bec-506d-4a90-b2fb-377ab75a3f17.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "scale_factor": 2,
+        "video": "https://static.sandbase.ai/examples/e2ad096b-d452-472c-ba75-e8a83ff48d46/input/a9b756b5-e9dc-452b-b48c-08c951b82761.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e2ad096b-d452-472c-ba75-e8a83ff48d46/output/47111f8e-be3f-4d07-9b99-59e30133aca9.mp4"
+        }
+      ]
+    }
+  ],
   "cover_url": "https://static.sandbase.ai/covers/clarityai/crystal-video-upscaler/cover-v9-a68368b551.jpg",
   "page_url": "https://www.sandbase.ai/model/clarityai/crystal-video-upscaler",
   "created_at": "2026-11-23T23:04:50.497Z"

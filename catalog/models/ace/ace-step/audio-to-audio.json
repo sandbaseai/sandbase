@@ -188,6 +188,23 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/fb92a803-9a6d-4d39-b782-35452ce083aa/input/a4198c81-f314-4a16-8514-c27b0b0bfd1b.wav",
+        "edit_mode": "remix",
+        "lyrics": "[inst]",
+        "original_tags": "polka, accordion, tuba, cheerful, instrumental",
+        "tags": "reggae, laid back, offbeat guitar, organ, instrumental"
+      },
+      "output": [
+        {
+          "lyrics": "[inst]",
+          "seed": 1648000681,
+          "tags": "reggae, laid back, offbeat guitar, organ, instrumental",
+          "url": "https://static.sandbase.ai/examples/fb92a803-9a6d-4d39-b782-35452ce083aa/output/cd3374e2-4aa0-4126-a63f-091e199b44f6.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/9f325e4c-c949-4581-848b-bc648836187c/input/74549357-6788-448e-8706-231769f24f59.mp3",
         "edit_mode": "lyrics",
         "lyrics": "[Verse]\nMoonlight on the water, starlight in my eyes\n[Chorus]\nSing along with me, under open skies\nSing along with me, we will learn to fly",

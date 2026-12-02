@@ -162,6 +162,20 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/4f5b99ad-5445-4078-91d6-f4789a68c0f9/input/2b37a882-b2bd-4608-8608-3995867f3a4f.wav",
+        "duration": 20,
+        "init_noise_level": 0.65,
+        "output_format": "mp3",
+        "prompt": "Saharan desert blues band: hypnotic electric guitar riffs, calabash percussion, hand claps and deep bass"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/4f5b99ad-5445-4078-91d6-f4789a68c0f9/output/8ef560eb-863c-436c-84fa-10678ef33824.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/dbed31d5-24c3-44a9-8e5c-11c5c66b91a2/input/2a0b4611-5249-412d-a6cb-72563c887aa4.mp3",
         "init_noise_level": 0.6,
         "prompt": "Reimagine as a lush string quartet arrangement"

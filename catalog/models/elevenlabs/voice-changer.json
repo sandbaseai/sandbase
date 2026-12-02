@@ -152,6 +152,18 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/8ce00654-a040-45b9-ac22-49d9be26c724/input/7af73a15-3f12-4702-ba5c-7b01270a9ab3.wav",
+        "remove_background_noise": true,
+        "voice": "Callum"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/8ce00654-a040-45b9-ac22-49d9be26c724/output/6dccdc11-1b90-4900-bf2e-b704c7fc6c5c.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/3124afa6-67a0-4fee-9592-88eec7e6f82d/input/9260a0be-b26b-45bf-ae20-0f4920ade303.mp3",
         "remove_background_noise": true,
         "voice": "Roger"

@@ -117,6 +117,16 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/132da18d-5572-45d3-b13c-2b9a25569efb/input/fa138e27-b3d1-497c-ad7e-9a06f383004a.mp3"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/132da18d-5572-45d3-b13c-2b9a25569efb/output/c31c9fc6-3462-4bf3-87bc-50536a616c4d.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "video": "https://static.sandbase.ai/examples/39a30155-62b5-4d07-968b-e2b4c03a1046/input/780779a8-7e61-4db5-803f-62eeca2e5e19.mp4"
       },
       "output": [

@@ -2,7 +2,7 @@
 
 `minimax/speech/2.6/hd` · audio model · MiniMax · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.0026 per run, depending on parameters · **Modes:** async
+**Price:** from $0.0107 per run, depending on parameters · **Modes:** async
 
 MiniMax Speech 2.6 HD by MiniMax converts text into natural, high-fidelity speech in 40+ languages with system or cloned voices and emotion control.
 
@@ -12,7 +12,7 @@ MiniMax Speech 2.6 HD by MiniMax converts text into natural, high-fidelity speec
 
 | parameters | USD |
 |---|---|
-| defaults | 0.0026 |
+| defaults | 0.0107 |
 
 Formula: `len((params.text ?? "Hello, welcome to Sandbase")) / 1000 * 0.1`
 
@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "minimax/speech/2.6/hd", "text": "Hello, welcome to Sandbase", "voice_id": "Wise_Woman"}'
+  -d '{"model": "minimax/speech/2.6/hd", "emotion": "happy", "language_boost": "Hindi", "text": "शादी के मौसम के लिए खास! हमारी बुटीक में नई बनारसी साड़ियाँ आ गई हैं। इस हफ्ते हर साड़ी पर बीस प्रतिशत छूट।", "voice_id": "Lovely_Girl"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('minimax/speech/2.6/hd', {'text': 'Hello, welcome to Sandbase', 'voice_id': 'Wise_Woman'})
+result = SandBase().run('minimax/speech/2.6/hd', {'emotion': 'happy', 'language_boost': 'Hindi', 'text': 'शादी के मौसम के लिए खास! हमारी बुटीक में नई बनारसी साड़ियाँ आ गई हैं। इस हफ्ते हर साड़ी पर बीस प्रतिशत छूट।', 'voice_id': 'Lovely_Girl'})
 print(result["outputs"])
 ```
 
@@ -43,8 +43,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("minimax/speech/2.6/hd", {
-  "text": "Hello, welcome to Sandbase",
-  "voice_id": "Wise_Woman"
+  "emotion": "happy",
+  "language_boost": "Hindi",
+  "text": "शादी के मौसम के लिए खास! हमारी बुटीक में नई बनारसी साड़ियाँ आ गई हैं। इस हफ्ते हर साड़ी पर बीस प्रतिशत छूट।",
+  "voice_id": "Lovely_Girl"
 });
 console.log(result.outputs);
 ```
@@ -54,8 +56,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "minimax/speech/2.6/hd", sandbase.Params{
-	"text": "Hello, welcome to Sandbase",
-	"voice_id": "Wise_Woman",
+	"emotion": "happy",
+	"language_boost": "Hindi",
+	"text": "शादी के मौसम के लिए खास! हमारी बुटीक में नई बनारसी साड़ियाँ आ गई हैं। इस हफ्ते हर साड़ी पर बीस प्रतिशत छूट।",
+	"voice_id": "Lovely_Girl",
 })
 ```
 

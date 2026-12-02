@@ -305,6 +305,38 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "9:16",
+        "duration": 4,
+        "generate_audio": false,
+        "image": "https://static.sandbase.ai/examples/cac28467-db0e-44b7-aca1-ea03b48f1a89/input/50767ae5-b17e-4133-8676-e16515ed224e.jpg",
+        "negative_prompt": "blurry, distorted skis",
+        "prompt": "The skier glides toward the camera with smooth double-pole strokes, puffs of breath in the cold air, snow falling from a branch.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/cac28467-db0e-44b7-aca1-ea03b48f1a89/output/e6a6154e-21e4-4141-9e03-137e6a31be05.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "duration": 6,
+        "generate_audio": true,
+        "image": "https://static.sandbase.ai/examples/df5f13b0-623a-4396-adfb-dec38aaf8ec9/input/ccd320a0-582e-49c4-a509-feb1d4a122f9.jpg",
+        "prompt": "One puffin flaps and launches off the cliff into the wind, the others shuffle and call. Camera stays low in the grass. Gusting wind, puffin growls, distant surf below.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/df5f13b0-623a-4396-adfb-dec38aaf8ec9/output/9904c588-7570-4893-bd4a-396281d910dd.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Veo 3.1 Fast Image to Video\n\nVeo 3.1 Fast image-to-video, the faster, lower-cost Veo 3.1 tier. `image` becomes the first frame and the prompt directs motion, camera, and sound for a 4–8 second clip.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 20,000 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `duration` | 4 / 6 / 8 | 8 | Output length in seconds. |\n| `resolution` | `720p` / `1080p` / `4k` | `720p` | Sets the per-second rate. |\n| `aspect_ratio` | `16:9` / `9:16` | — | Output frame shape. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects; turning it off lowers the rate. |\n| `negative_prompt` | string | — | What to avoid. |\n| `seed` | integer 0–4294967295 | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay for output seconds, Google's list price. With audio: $0.10 at 720p, $0.12 at 1080p, $0.30 at 4k. Without audio: $0.08 / $0.10 / $0.25 respectively.\n\n| Output | 720p | 1080p | 4k |\n|---|---|---|---|\n| 4s with audio | $0.40 | $0.48 | $1.20 |\n| 6s with audio | $0.60 | $0.72 | $1.80 |\n| 8s with audio (default) | $0.80 | $0.96 | $2.40 |\n| 8s without audio | $0.64 | $0.80 | $2.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe what moves and what the audio should be, not what is already visible.\n- Match `aspect_ratio` to the input image.\n\n## Limits\n\n- One input image; use first-last-frame-to-video to control the ending.\n- Use Veo 3.1 for the highest quality.\n\n## Also on SandBase\n\nOther Veo 3.1 Fast endpoints: `google/veo3.1/fast/text-to-video`, `google/veo3.1/fast/first-last-frame-to-video`, `google/veo3.1/fast/reference-to-video`, `google/veo3.1/fast/video-extend`, `google/veo3.1/text-to-video`, `google/veo3.1/lite/text-to-video`.\n",
   "cover_url": "https://static.sandbase.ai/covers/google/veo3.1/fast/image-to-video/cover-v9-437be8bc09.jpg",
   "page_url": "https://www.sandbase.ai/model/google/veo3.1/fast/image-to-video",

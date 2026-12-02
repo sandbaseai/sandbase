@@ -152,6 +152,19 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "duration": 5,
+        "end_image": "https://static.sandbase.ai/examples/7fe34589-7706-4efa-aa4a-f81fb45db944/input/c4245db9-4adc-468f-bc20-adcc6a3db0d2.jpg",
+        "image": "https://static.sandbase.ai/examples/7fe34589-7706-4efa-aa4a-f81fb45db944/input/df4bd286-9578-4f02-8014-1d37bd3d4fc2.jpg",
+        "prompt": "The ribbon unties itself, the lid lifts away and tissue paper unfolds to reveal the scarf"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/7fe34589-7706-4efa-aa4a-f81fb45db944/output/dd9cd3dd-cfda-4f88-b01b-60a03eecebfb.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Kling V2.5 Turbo Pro Image to Video\n\nKling V2.5 Turbo Pro image-to-video: fast, low-cost 5 or 10 second clips without audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,500 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `end_image` | image URL | — | Optional last frame. |\n| `duration` | 5 / 10 | 5 | Output length in seconds. |\n\n## Billing\n\n$0.07 per output second.\n\n| Output | Price |\n|---|---|\n| 5s (default) | $0.35 |\n| 10s | $0.70 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera move, and light in order.\n\n## Limits\n\n- Clips are 5 or 10 seconds; no audio.\n\n## Also on SandBase\n\nOther V2.5 Turbo endpoints: `kwaivgi/kling-video/v2.5-turbo/pro/text-to-video`, `kwaivgi/kling-video/v2.5-turbo/standard/image-to-video`.\n",

@@ -274,6 +274,18 @@
     },
     {
       "input": {
+        "language_boost": "Persian",
+        "text": "فرش‌های دستباف تازه از کاشان رسیده‌اند. هر فرش داستانی دارد. این هفته برای دیدن مجموعهٔ جدید به فروشگاه ما بیایید.",
+        "voice_id": "Wise_Woman"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/42fce85e-9716-47f0-b345-afdec1f0fff8/output/afc203ff-ab72-42d1-9274-395381f4e5c5.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "emotion": "sad",
         "speed": 0.9,
         "text": "I'm so sorry for your loss. Please take all the time you need.",

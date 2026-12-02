@@ -1,11 +1,11 @@
 # SandBase capability index
 
-2980 capabilities · generated 2026-12-02T08:33:32Z
+2983 capabilities · generated 2026-12-02T12:36:58Z
 
 - [api](#api) (2247)
 - [audio](#audio) (162)
 - [embedding](#embedding) (2)
-- [image](#image) (220)
+- [image](#image) (223)
 - [llm](#llm) (134)
 - [video](#video) (215)
 
@@ -2312,7 +2312,7 @@
 | [`google/lyria-3.5`](models/google/lyria-3.5.md) | 0 / 0 per 1M tok | async | Lyria 3.5 is Google's flagship music generation model for full-length songs up to a few minutes, with verses,… |
 | [`heygen/heygen-voice`](models/heygen/heygen-voice.md) | 0.03 | async | HeyGen Voice turns text into natural speech in 39 languages, with 24 public voices or a cloned voice from a reference… |
 | [`heygen/heygen-voice/turbo`](models/heygen/heygen-voice/turbo.md) | 0.004 | async | HeyGen Voice Turbo is the faster, lower-cost HeyGen text-to-speech model, with the same voices, languages and voice… |
-| [`heygen/voice`](models/heygen/voice.md) | 0.00264 | async | HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice… |
+| [`heygen/voice`](models/heygen/voice.md) | 0.00423 | async | HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice… |
 | [`heygen/voice/turbo`](models/heygen/voice/turbo.md) | 0.000544 | async | HeyGen Voice Turbo turns text into natural, expressive speech in 39 languages with 24 public voices or an instant… |
 | [`inworld/tts-1.5-max`](models/inworld/tts-1.5-max.md) | 0.00039 | async | Inworld TTS 1.5 Max converts text into natural, expressive speech with 113 preset voices across 15 languages,… |
 | [`kwaivgi/kling-tts`](models/kwaivgi/kling-tts.md) | 0.007 / call | async | Kling TTS by Kuaishou converts up to 500 characters of text into speech with 46 preset Chinese and English voices and… |
@@ -2335,10 +2335,10 @@
 | [`minimax/preview/speech-2.5-turbo`](models/minimax/preview/speech-2.5-turbo.md) | 0.00342 | async | MiniMax Speech 2.5 Turbo Preview converts text into natural, low-latency speech in 40 languages with system or cloned… |
 | [`minimax/speech/02-hd`](models/minimax/speech/02-hd.md) | 0.0057 | async | MiniMax Speech 02 HD converts text into high-fidelity speech in 37 languages with system or cloned voices, emotion… |
 | [`minimax/speech/02-turbo`](models/minimax/speech/02-turbo.md) | 0.00342 | async | MiniMax Speech 02 Turbo converts text into natural, low-latency speech in 37 languages with system or cloned voices,… |
-| [`minimax/speech/2.6/hd`](models/minimax/speech/2.6/hd.md) | 0.0026 | async | MiniMax Speech 2.6 HD by MiniMax converts text into natural, high-fidelity speech in 40+ languages with system or… |
-| [`minimax/speech/2.6/turbo`](models/minimax/speech/2.6/turbo.md) | 0.00156 | async | MiniMax Speech 2.6 Turbo by MiniMax converts text into natural speech in 40+ languages with low latency, system or… |
-| [`minimax/speech/2.8/hd`](models/minimax/speech/2.8/hd.md) | 0.0026 | async | MiniMax Speech 2.8 HD by MiniMax converts text into expressive, high-fidelity speech in 40+ languages with system or… |
-| [`minimax/speech/2.8/turbo`](models/minimax/speech/2.8/turbo.md) | 0.00156 | async | MiniMax Speech 2.8 Turbo by MiniMax converts text into expressive speech in 40+ languages with low latency, system or… |
+| [`minimax/speech/2.6/hd`](models/minimax/speech/2.6/hd.md) | 0.0107 | async | MiniMax Speech 2.6 HD by MiniMax converts text into natural, high-fidelity speech in 40+ languages with system or… |
+| [`minimax/speech/2.6/turbo`](models/minimax/speech/2.6/turbo.md) | 0.00864 | async | MiniMax Speech 2.6 Turbo by MiniMax converts text into natural speech in 40+ languages with low latency, system or… |
+| [`minimax/speech/2.8/hd`](models/minimax/speech/2.8/hd.md) | 0.0053 | async | MiniMax Speech 2.8 HD by MiniMax converts text into expressive, high-fidelity speech in 40+ languages with system or… |
+| [`minimax/speech/2.8/turbo`](models/minimax/speech/2.8/turbo.md) | 0.01056 | async | MiniMax Speech 2.8 Turbo by MiniMax converts text into expressive speech in 40+ languages with low latency, system or… |
 | [`minimax/voice-clone`](models/minimax/voice-clone.md) | 1.8 | async | MiniMax Voice Clone by MiniMax creates a reusable custom voice from a reference recording of at least 10 seconds and… |
 | [`minimax/voice-design`](models/minimax/voice-design.md) | 3.03 | async | MiniMax Voice Design by MiniMax creates a new reusable voice from a text description of its timbre, age, and style,… |
 | [`mirelo/sfx2.0/text-to-audio`](models/mirelo/sfx2.0/text-to-audio.md) | 0.0015–9 | async | Mirelo SFX 2.0 generates sound effects and ambience from a text description, up to 600 seconds long. A negative prompt… |
@@ -2604,6 +2604,9 @@
 | [`tencent/hunyuan-3d/3.1/smart-topology`](models/tencent/hunyuan-3d/3.1/smart-topology.md) | 0.75 / call | async | Hunyuan 3D 3.1 Smart Topology by Tencent retopologizes a GLB or OBJ model into a clean triangle or quad mesh at a… |
 | [`tencent/hunyuan-3d/3.6/image-to-3d`](models/tencent/hunyuan-3d/3.6/image-to-3d.md) | 0.6–1.4 | async | Hunyuan 3D 3.6 (Hy3D 3.6) is Tencent's newest native 3D generation model. Turn a reference image, with optional extra… |
 | [`tencent/hunyuan-3d/3.6/text-to-3d`](models/tencent/hunyuan-3d/3.6/text-to-3d.md) | 0.8–2 | async | Hunyuan 3D 3.6 (Hy3D 3.6) is Tencent's newest native 3D generation model. Turn a text prompt into a detailed high-poly… |
+| [`tencent/hunyuan-3d/format`](models/tencent/hunyuan-3d/format.md) | 0.1 / call | async | Hunyuan 3D Format by Tencent converts an FBX or GLB model, or a zipped OBJ, to STL, USDZ, FBX, OBJ or GLB, or renders… |
+| [`tencent/hunyuan-3d/rigging`](models/tencent/hunyuan-3d/rigging.md) | 0.2 / call | async | Hunyuan 3D Rigging by Tencent adds a skeleton and skin weights to a human or animal model and returns a rigged FBX,… |
+| [`tencent/hunyuan-3d/texture`](models/tencent/hunyuan-3d/texture.md) | 0.6 / call | async | Hunyuan 3D Texture by Tencent paints new texture maps onto an existing OBJ or GLB model, guided by one reference… |
 | [`tencent/hunyuan-3d/v2`](models/tencent/hunyuan-3d/v2.md) | 0.16–0.48 | async | Hunyuan3D 2.0 by Tencent generates a 3D mesh from a single image, as a white mesh or with textures. |
 | [`tencent/hunyuan-3d/v2/mini`](models/tencent/hunyuan-3d/v2/mini.md) | 0.1–0.3 | async | Hunyuan3D 2.0 Mini by Tencent, a smaller and cheaper version of Hunyuan3D 2.0, generates a 3D mesh from a single… |
 | [`tencent/hunyuan-3d/v2/mini-turbo`](models/tencent/hunyuan-3d/v2/mini-turbo.md) | 0.08–0.24 | async | Hunyuan3D 2.0 Mini Turbo by Tencent, the fast variant of Hunyuan3D 2.0 Mini, generates a 3D mesh from a single image,… |

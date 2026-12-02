@@ -271,6 +271,20 @@
     },
     {
       "input": {
+        "emotion": "neutral",
+        "language_boost": "English",
+        "speed": 0.9,
+        "text": "Solid oak. <#0.6#> Hand-oiled. <#0.6#> Built to gather the whole family for the next fifty years. The Harlow dining table, now in our showroom.",
+        "voice_id": "Deep_Voice_Man"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/adfdd1a6-77bf-4372-86b4-94bdac5f781d/output/1784d4f9-3034-4d76-b634-61d9e26d7275.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "language_boost": "Chinese",
         "text": "欢迎来到我们的品牌发布会，接下来请欣赏全新系列的首次亮相。",
         "voice_id": "Calm_Woman"

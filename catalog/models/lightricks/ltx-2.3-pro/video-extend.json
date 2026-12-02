@@ -154,6 +154,18 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "duration": 5,
+        "prompt": "The person finishes the move, turns to the camera and smiles while the shot slowly pulls back and warm evening light fills the room",
+        "video": "https://static.sandbase.ai/examples/d3b9ef6e-76f3-4a8a-822a-9d34d6b3fe5e/input/3cc2d15d-7f0c-476f-8088-0d92cedb0d9a.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/d3b9ef6e-76f3-4a8a-822a-9d34d6b3fe5e/output/2b8778dd-73ea-44fd-8220-ac798ac43653.mp4"
+        }
+      ]
     }
   ],
   "readme": "# LTX 2.3 Pro Video Extend\n\nLTX 2.3 Pro extend: continue a clip with 2–20 seconds of new footage.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 5,000 characters. |\n| `video` | video URL, required | — | Clip to continue. |\n| `duration` | integer 2–20 | 5 | Seconds of new footage. |\n\n## Billing\n\n$0.10 per new second.\n\n| Output | Price |\n|---|---|\n| 2s | $0.20 |\n| 5s (default) | $0.50 |\n| 10s | $1.00 |\n| 20s | $2.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe what happens next.\n\n## Also on SandBase\n\nOther LTX 2.3 endpoints: `lightricks/ltx-2.3-pro/text-to-video`, `lightricks/ltx-2.3-pro/image-to-video`, `lightricks/ltx-2.3-pro/audio-to-video`, `lightricks/ltx-2.3-pro/retake`.\n",

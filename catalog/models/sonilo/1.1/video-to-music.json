@@ -141,6 +141,18 @@
     },
     {
       "input": {
+        "prompt": "Gentle morning folk with nylon-string guitar and a soft wooden flute",
+        "prompt_influence": 0.7,
+        "video": "https://static.sandbase.ai/examples/211bbf56-648e-4759-90d0-8e09f905f743/input/663acbc4-6445-406d-aa7c-71b6dd9160f7.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/211bbf56-648e-4759-90d0-8e09f905f743/output/503d3da4-3a94-4c41-af34-88a8451a5fca.m4a"
+        }
+      ]
+    },
+    {
+      "input": {
         "duration": 10,
         "prompt": "Warm, hopeful acoustic guitar",
         "prompt_influence": 0.7,

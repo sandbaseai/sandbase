@@ -163,6 +163,18 @@
     },
     {
       "input": {
+        "speed": 1,
+        "text": "Ever notice how every light turns green just as you reach it? That's a green wave. Engineers time each signal so a car moving at the speed limit meets green after green, all the way down the avenue.",
+        "voice": "am_michael"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/963287b3-245c-4989-a8b6-5c2283577951/output/98a1495b-84fe-4c26-ab17-84b3d7a5aabc.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "text": "Welcome to today's lesson. We'll start with the basics and build up step by step.",
         "voice": "am_michael"
       },

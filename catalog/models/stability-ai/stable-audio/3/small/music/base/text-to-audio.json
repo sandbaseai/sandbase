@@ -143,6 +143,18 @@
     {
       "input": {
         "duration": 20,
+        "output_format": "mp3",
+        "prompt": "Upbeat tropical house for a kitesurfing highlight reel, plucked marimba hook, airy vocal chops, punchy kick, 118 BPM"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/0d495336-0341-4562-bc3e-fbc91cc1cfd7/output/a0baea0a-05ab-4764-8c1b-1871d319f63c.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "duration": 20,
         "prompt": "Deep house groove with a rolling bassline and airy pads, 122 BPM"
       },
       "output": [

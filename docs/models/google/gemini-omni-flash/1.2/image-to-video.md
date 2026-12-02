@@ -36,7 +36,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "google/gemini-omni-flash/1.2/image-to-video", "prompt": "The dog turns its head and wags its tail in warm sunlight.", "image": "https://static.sandbase.ai/examples/google/gemini-omni-flash/image-to-video/input_image_0.png"}'
+  -d '{"model": "google/gemini-omni-flash/1.2/image-to-video", "aspect_ratio": "9:16", "duration": 6, "image": "https://static.sandbase.ai/examples/6b09b55a-02a8-48f3-895b-e028ad12446f/input/3a5914cf-a4e5-4253-81af-ca152d9f479b.jpg", "prompt": "Mist billows up from the falls and the rainbow shimmers; the toucan hops along its branch and flies off across the gorge. Deep roar of falling water and bird calls.", "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -44,7 +44,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('google/gemini-omni-flash/1.2/image-to-video', {'prompt': 'The dog turns its head and wags its tail in warm sunlight.', 'image': 'https://static.sandbase.ai/examples/google/gemini-omni-flash/image-to-video/input_image_0.png'})
+result = SandBase().run('google/gemini-omni-flash/1.2/image-to-video', {'aspect_ratio': '9:16', 'duration': 6, 'image': 'https://static.sandbase.ai/examples/6b09b55a-02a8-48f3-895b-e028ad12446f/input/3a5914cf-a4e5-4253-81af-ca152d9f479b.jpg', 'prompt': 'Mist billows up from the falls and the rainbow shimmers; the toucan hops along its branch and flies off across the gorge. Deep roar of falling water and bird calls.', 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -54,8 +54,11 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("google/gemini-omni-flash/1.2/image-to-video", {
-  "prompt": "The dog turns its head and wags its tail in warm sunlight.",
-  "image": "https://static.sandbase.ai/examples/google/gemini-omni-flash/image-to-video/input_image_0.png"
+  "aspect_ratio": "9:16",
+  "duration": 6,
+  "image": "https://static.sandbase.ai/examples/6b09b55a-02a8-48f3-895b-e028ad12446f/input/3a5914cf-a4e5-4253-81af-ca152d9f479b.jpg",
+  "prompt": "Mist billows up from the falls and the rainbow shimmers; the toucan hops along its branch and flies off across the gorge. Deep roar of falling water and bird calls.",
+  "resolution": "720p"
 });
 console.log(result.outputs);
 ```
@@ -65,8 +68,11 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "google/gemini-omni-flash/1.2/image-to-video", sandbase.Params{
-	"prompt": "The dog turns its head and wags its tail in warm sunlight.",
-	"image": "https://static.sandbase.ai/examples/google/gemini-omni-flash/image-to-video/input_image_0.png",
+	"aspect_ratio": "9:16",
+	"duration": 6,
+	"image": "https://static.sandbase.ai/examples/6b09b55a-02a8-48f3-895b-e028ad12446f/input/3a5914cf-a4e5-4253-81af-ca152d9f479b.jpg",
+	"prompt": "Mist billows up from the falls and the rainbow shimmers; the toucan hops along its branch and flies off across the gorge. Deep roar of falling water and bird calls.",
+	"resolution": "720p",
 })
 ```
 

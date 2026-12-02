@@ -141,6 +141,17 @@
     },
     {
       "input": {
+        "duration": 30,
+        "prompt": "Americana road-trip instrumental: slide guitar, brushed drums, warm organ and upright bass, open desert highway feel, relaxed and hopeful"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/fe545cb3-bdef-4ae1-9eb0-77a721969a37/output/c559193f-046c-45f3-93be-d3f7b2c72906.m4a"
+        }
+      ]
+    },
+    {
+      "input": {
         "duration": 20,
         "prompt": "Minimal ambient piano with soft rain textures for a meditation app"
       },

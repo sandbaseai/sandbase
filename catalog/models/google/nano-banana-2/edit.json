@@ -319,6 +319,20 @@
     },
     {
       "input": {
+        "aspect_ratio": "4:3",
+        "images": [
+          "https://static.sandbase.ai/examples/76e7c6c3-7b79-4612-b9e2-fffed0edf914/input/ab64cd65-baa2-4bb3-99f3-95c9ba139d1f.jpg"
+        ],
+        "prompt": "Tidy the desk: keep only the laptop, one mug and the plant, everything else removed"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/76e7c6c3-7b79-4612-b9e2-fffed0edf914/output/81f2eae8-49fe-486a-8cfc-fa4086a157e8.jpg"
+        }
+      ]
+    },
+    {
+      "input": {
         "aspect_ratio": "4:5",
         "images": [
           "https://static.sandbase.ai/examples/2b658380-0526-4ec0-80b7-f9388d6fd8af/input/7cc15d7b-b35a-470d-b9d4-33689fd9cd07.jpg"
@@ -328,20 +342,6 @@
       "output": [
         {
           "url": "https://static.sandbase.ai/examples/2b658380-0526-4ec0-80b7-f9388d6fd8af/output/b8de9e28-1c0e-47d8-8630-3a8c47d374e9.jpg"
-        }
-      ]
-    },
-    {
-      "input": {
-        "images": [
-          "https://static.sandbase.ai/examples/4ebaee54-b437-4153-a1a8-b9627f36bc12/input/b3d358ee-1fbf-4c0f-9484-4af31135f05f.jpg"
-        ],
-        "prompt": "Turn this photo into a hand-drawn ink and watercolour illustration. Keep the pose and the composition.",
-        "resolution": "1K"
-      },
-      "output": [
-        {
-          "url": "https://static.sandbase.ai/examples/4ebaee54-b437-4153-a1a8-b9627f36bc12/output/1c8c3f6e-fe79-4e57-9b6e-6435af0f4704.jpg"
         }
       ]
     }

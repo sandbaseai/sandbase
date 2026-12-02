@@ -191,6 +191,206 @@
     },
     {
       "input": {
+        "generate_type": "Vocals",
+        "lyrics": "[Verse]\nPaint the garage door midnight blue\nTurn the radio up like we used to do\n[Chorus]\nWe were loud, we were young\nEvery song was a loaded gun",
+        "prompt": "Raspy, belting female rock vocal, restrained in the verse and opening up in the chorus",
+        "upload_audio_id": "175115308564481",
+        "vocal_gender": "female"
+      },
+      "output": [
+        {
+          "lyrics_sections": [
+            {
+              "end": null,
+              "lines": null,
+              "section_type": "intro",
+              "start": null
+            },
+            {
+              "end": 52760,
+              "lines": [
+                {
+                  "end": 48880,
+                  "start": 27560,
+                  "text": "Paint the garage door midnight blue",
+                  "words": [
+                    {
+                      "end": 46000,
+                      "start": 27560,
+                      "text": "Paint "
+                    },
+                    {
+                      "end": 46240,
+                      "start": 46200,
+                      "text": "the "
+                    },
+                    {
+                      "end": 46920,
+                      "start": 46880,
+                      "text": "garage "
+                    },
+                    {
+                      "end": 47440,
+                      "start": 47400,
+                      "text": "door "
+                    },
+                    {
+                      "end": 48360,
+                      "start": 47880,
+                      "text": "midnight "
+                    },
+                    {
+                      "end": 48880,
+                      "start": 48840,
+                      "text": "blue"
+                    }
+                  ]
+                },
+                {
+                  "end": 52760,
+                  "start": 49800,
+                  "text": "Turn the radio up like we used to do",
+                  "words": [
+                    {
+                      "end": 49840,
+                      "start": 49800,
+                      "text": "Turn "
+                    },
+                    {
+                      "end": 50080,
+                      "start": 50040,
+                      "text": "the "
+                    },
+                    {
+                      "end": 50280,
+                      "start": 50240,
+                      "text": "radio "
+                    },
+                    {
+                      "end": 51280,
+                      "start": 51240,
+                      "text": "up "
+                    },
+                    {
+                      "end": 51720,
+                      "start": 51680,
+                      "text": "like "
+                    },
+                    {
+                      "end": 52000,
+                      "start": 51960,
+                      "text": "we "
+                    },
+                    {
+                      "end": 52240,
+                      "start": 52200,
+                      "text": "used "
+                    },
+                    {
+                      "end": 52720,
+                      "start": 52680,
+                      "text": "to "
+                    },
+                    {
+                      "end": 52760,
+                      "start": 52720,
+                      "text": "do"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "verse",
+              "start": 27560
+            },
+            {
+              "end": 53760,
+              "lines": [
+                {
+                  "end": 53280,
+                  "start": 52960,
+                  "text": "We were loud, we were young",
+                  "words": [
+                    {
+                      "end": 53000,
+                      "start": 52960,
+                      "text": "We "
+                    },
+                    {
+                      "end": 53040,
+                      "start": 53000,
+                      "text": "were "
+                    },
+                    {
+                      "end": 53160,
+                      "start": 53040,
+                      "text": "loud, "
+                    },
+                    {
+                      "end": 53200,
+                      "start": 53160,
+                      "text": "we "
+                    },
+                    {
+                      "end": 53240,
+                      "start": 53200,
+                      "text": "were "
+                    },
+                    {
+                      "end": 53280,
+                      "start": 53240,
+                      "text": "young"
+                    }
+                  ]
+                },
+                {
+                  "end": 53760,
+                  "start": 53320,
+                  "text": "Every song was a loaded gun",
+                  "words": [
+                    {
+                      "end": 53360,
+                      "start": 53320,
+                      "text": "Every "
+                    },
+                    {
+                      "end": 53400,
+                      "start": 53360,
+                      "text": "song "
+                    },
+                    {
+                      "end": 53440,
+                      "start": 53400,
+                      "text": "was "
+                    },
+                    {
+                      "end": 53640,
+                      "start": 53600,
+                      "text": "a "
+                    },
+                    {
+                      "end": 53720,
+                      "start": 53640,
+                      "text": "loaded "
+                    },
+                    {
+                      "end": 53760,
+                      "start": 53720,
+                      "text": "gun"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 52960
+            }
+          ],
+          "song_id": "175115394482180",
+          "url": "https://static.sandbase.ai/examples/c7d2bb46-24b9-4410-8e50-01cf81cbd284/output/051dc799-81e9-4674-85c0-d39fdbcdab7a.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "generate_end": 48440,
         "generate_start": 35800,
         "generate_type": "Strings",

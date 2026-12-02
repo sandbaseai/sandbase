@@ -176,6 +176,19 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "motion_prompt": "Friendly and upbeat, small hand gestures, a smile at the end.",
+        "prompt": "Good news for students: during exam season the city library stays open until midnight, and the third-floor study rooms can now be booked online. Good luck with your exams!",
+        "resolution": "1080p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/910798da-8c5f-440e-9d12-067d8da87585/output/079e290a-0977-4b55-96a6-32eca1567b3e.mp4"
+        }
+      ]
     }
   ],
   "readme": "# HeyGen Avatar 6 Turbo Identity to Video\nHeyGen Avatar 6 Turbo makes a talking video with one of HeyGen's public avatars, from a written script or a speech track. Turbo is the faster, lower-cost tier.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string | — | Script; required unless `audio` is set. |\n| `avatar` | string | `Abigail Sofa Front` | Public Avatar 6 avatar name. |\n| `voice` | string | `Warm Pro Narrator` | Voice for the script. |\n| `audio` | audio file or URL | — | Overrides script and voice. |\n| `aspect_ratio` | `16:9` / `9:16` / `1:1` / `4:5` / `5:4` | `16:9` | Frame shape. |\n| `motion_prompt` | string | — | Direction for motion and expression. |\n| `motion_expressiveness` | `default` / `less` | `default` | `less` for calmer motion. |\n| `resolution` | `1080p` / `2k` | `1080p` | Sets the per-second rate. |\n## Billing\n$0.06 per output second at 1080p, $0.0875 at 2k. Length follows the audio or the spoken script; the quote before submission assumes 5 seconds.\n| Output | 1080p | 2k |\n|---|---|---|\n| 10s | $0.60 | $0.875 |\n| 60s | $3.60 | $5.25 |\nFailed runs are not charged.\n## Also on SandBase\nRelated: `heygen/avatar6-turbo/image-to-video`, `heygen/avatar6-turbo/ref-video-to-video`, `heygen/avatar5/digital-twin`.\n",

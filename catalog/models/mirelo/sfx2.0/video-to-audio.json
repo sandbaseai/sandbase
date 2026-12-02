@@ -178,6 +178,22 @@
     },
     {
       "input": {
+        "duration": 5,
+        "negative_prompt": "music, voices",
+        "output_format": "mp3",
+        "preserve_speech": false,
+        "prompt": "Car engine and tyres on asphalt following the picture, wind through the trees, and an off-screen temple bell ringing once in the distant valley.",
+        "video": "https://static.sandbase.ai/examples/ee6d235d-e6ca-4b01-9ad8-7cac174a7a42/input/c0b01379-fe2c-4a46-818d-d72b26fa2a70.mp4"
+      },
+      "output": [
+        {
+          "content_type": "audio/mpeg",
+          "url": "https://static.sandbase.ai/examples/ee6d235d-e6ca-4b01-9ad8-7cac174a7a42/output/f5ca1196-68c9-46e7-8342-b7ec059fbdb8.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "preserve_speech": true,
         "prompt": "Subtle indoor room tone and soft background music",
         "video": "https://static.sandbase.ai/examples/844c7d0e-c3ba-4ee9-b6ab-a6bf6a57cdc6/input/02a22a5d-45c3-47ed-889a-41c7aa18bc4a.mp4"

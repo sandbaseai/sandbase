@@ -154,6 +154,18 @@
     },
     {
       "input": {
+        "duration": 8,
+        "output_format": "wav",
+        "prompt": "A herd of zebras galloping across dry hard ground, thundering hooves, dust, snorts and barking calls passing from left to right"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/eb49ed67-d46e-4883-891d-824ded529faf/output/ac178c8c-a153-40ce-97a1-8f83e067c34d.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "duration": 5,
         "prompt": "Sci-fi spaceship door sliding open with a hydraulic hiss"
       },

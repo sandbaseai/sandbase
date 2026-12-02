@@ -170,6 +170,20 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/5f2f5f45-1ebf-4bbe-8d18-eb5140a79fc3/input/57673549-fd1b-475a-9f7e-a7f5797564af.mp3",
+        "mask_end_seconds": 5.5,
+        "mask_start_seconds": 3.5,
+        "output_format": "mp3",
+        "prompt": "A lion's deep roar in the distance, followed by grunts"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/5f2f5f45-1ebf-4bbe-8d18-eb5140a79fc3/output/54e1543a-ce40-4b8f-bec6-4919b837e20a.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/89eedb58-a5b9-42ef-8acd-5bcf666a89e2/input/954060df-9762-4194-b80f-88c1fc629828.mp3",
         "mask_end_seconds": 4,
         "mask_start_seconds": 2,

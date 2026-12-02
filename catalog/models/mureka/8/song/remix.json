@@ -307,6 +307,401 @@
     },
     {
       "input": {
+        "lyrics": "[Verse]\nDust on the window of the old saloon\nNobody dances to the piano tune\n[Chorus]\nRide on, ride on, the town is gone\nOnly the wind remembers the song\n[Verse]\nTumbleweed chapel and a broken bell\nStories the silver miners used to tell\n[Chorus]\nRide on, ride on, the town is gone\nOnly the wind remembers the song",
+        "prompt": "Epic cinematic trailer remix: booming taiko-style hits, low brass, staccato strings and a choir, the vocal kept intimate and close in the verses, building to a huge final chorus",
+        "upload_audio_id": "175115033903105"
+      },
+      "output": [
+        {
+          "lyrics_sections": [
+            {
+              "end": 38880,
+              "lines": [
+                {
+                  "end": 32840,
+                  "start": 31840,
+                  "text": "Dust on the window",
+                  "words": [
+                    {
+                      "end": 32119,
+                      "start": 31840,
+                      "text": "Dust "
+                    },
+                    {
+                      "end": 32240,
+                      "start": 32200,
+                      "text": "on "
+                    },
+                    {
+                      "end": 32680,
+                      "start": 32640,
+                      "text": "the "
+                    },
+                    {
+                      "end": 32840,
+                      "start": 32800,
+                      "text": "window"
+                    }
+                  ]
+                },
+                {
+                  "end": 35560,
+                  "start": 34400,
+                  "text": "of the old saloon",
+                  "words": [
+                    {
+                      "end": 34440,
+                      "start": 34400,
+                      "text": "of "
+                    },
+                    {
+                      "end": 34640,
+                      "start": 34600,
+                      "text": "the "
+                    },
+                    {
+                      "end": 34760,
+                      "start": 34720,
+                      "text": "old "
+                    },
+                    {
+                      "end": 35560,
+                      "start": 35400,
+                      "text": "saloon"
+                    }
+                  ]
+                },
+                {
+                  "end": 38880,
+                  "start": 37200,
+                  "text": "Nobody dances to the piano tune",
+                  "words": [
+                    {
+                      "end": 37440,
+                      "start": 37200,
+                      "text": "Nobody "
+                    },
+                    {
+                      "end": 37920,
+                      "start": 37680,
+                      "text": "dances "
+                    },
+                    {
+                      "end": 38080,
+                      "start": 38040,
+                      "text": "to "
+                    },
+                    {
+                      "end": 38240,
+                      "start": 38200,
+                      "text": "the "
+                    },
+                    {
+                      "end": 38520,
+                      "start": 38480,
+                      "text": "piano "
+                    },
+                    {
+                      "end": 38880,
+                      "start": 38840,
+                      "text": "tune"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "verse",
+              "start": 31840
+            },
+            {
+              "end": 48840,
+              "lines": [
+                {
+                  "end": 43880,
+                  "start": 41360,
+                  "text": "Ride on, ride on,",
+                  "words": [
+                    {
+                      "end": 41480,
+                      "start": 41360,
+                      "text": "Ride "
+                    },
+                    {
+                      "end": 42960,
+                      "start": 41800,
+                      "text": "on, "
+                    },
+                    {
+                      "end": 43560,
+                      "start": 43520,
+                      "text": "ride "
+                    },
+                    {
+                      "end": 43880,
+                      "start": 43840,
+                      "text": "on"
+                    }
+                  ]
+                },
+                {
+                  "end": 46280,
+                  "start": 45320,
+                  "text": "the town is gone",
+                  "words": [
+                    {
+                      "end": 45360,
+                      "start": 45320,
+                      "text": "the "
+                    },
+                    {
+                      "end": 45560,
+                      "start": 45520,
+                      "text": "town "
+                    },
+                    {
+                      "end": 46080,
+                      "start": 46040,
+                      "text": "is "
+                    },
+                    {
+                      "end": 46280,
+                      "start": 46240,
+                      "text": "gone"
+                    }
+                  ]
+                },
+                {
+                  "end": 48840,
+                  "start": 46720,
+                  "text": "Only the wind remembers the song",
+                  "words": [
+                    {
+                      "end": 46760,
+                      "start": 46720,
+                      "text": "Only "
+                    },
+                    {
+                      "end": 47360,
+                      "start": 47320,
+                      "text": "the "
+                    },
+                    {
+                      "end": 47560,
+                      "start": 47520,
+                      "text": "wind "
+                    },
+                    {
+                      "end": 48600,
+                      "start": 48000,
+                      "text": "remembers "
+                    },
+                    {
+                      "end": 48680,
+                      "start": 48640,
+                      "text": "the "
+                    },
+                    {
+                      "end": 48840,
+                      "start": 48800,
+                      "text": "song"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 41360
+            },
+            {
+              "end": 88560,
+              "lines": [
+                {
+                  "end": 62520,
+                  "start": 57240,
+                  "text": "Tumbleweed chapel and a broken bell",
+                  "words": [
+                    {
+                      "end": 61000,
+                      "start": 57240,
+                      "text": "Tumbleweed "
+                    },
+                    {
+                      "end": 61720,
+                      "start": 61360,
+                      "text": "chapel "
+                    },
+                    {
+                      "end": 61880,
+                      "start": 61840,
+                      "text": "and "
+                    },
+                    {
+                      "end": 62040,
+                      "start": 62000,
+                      "text": "a "
+                    },
+                    {
+                      "end": 62200,
+                      "start": 62160,
+                      "text": "broken "
+                    },
+                    {
+                      "end": 62520,
+                      "start": 62480,
+                      "text": "bell"
+                    }
+                  ]
+                },
+                {
+                  "end": 88560,
+                  "start": 66640,
+                  "text": "Stories the silver miners used to tell",
+                  "words": [
+                    {
+                      "end": 66680,
+                      "start": 66640,
+                      "text": "Stories "
+                    },
+                    {
+                      "end": 67320,
+                      "start": 67280,
+                      "text": "the "
+                    },
+                    {
+                      "end": 67800,
+                      "start": 67760,
+                      "text": "silver "
+                    },
+                    {
+                      "end": 76400,
+                      "start": 71080,
+                      "text": "miners "
+                    },
+                    {
+                      "end": 76880,
+                      "start": 76840,
+                      "text": "used "
+                    },
+                    {
+                      "end": 86240,
+                      "start": 86200,
+                      "text": "to "
+                    },
+                    {
+                      "end": 88560,
+                      "start": 88520,
+                      "text": "tell"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "verse",
+              "start": 57240
+            },
+            {
+              "end": 148560,
+              "lines": [
+                {
+                  "end": 110720,
+                  "start": 105440,
+                  "text": "Ride on, ride on,",
+                  "words": [
+                    {
+                      "end": 106440,
+                      "start": 105440,
+                      "text": "Ride "
+                    },
+                    {
+                      "end": 110080,
+                      "start": 109880,
+                      "text": "on, "
+                    },
+                    {
+                      "end": 110240,
+                      "start": 110200,
+                      "text": "ride "
+                    },
+                    {
+                      "end": 110720,
+                      "start": 110680,
+                      "text": "on"
+                    }
+                  ]
+                },
+                {
+                  "end": 126640,
+                  "start": 111360,
+                  "text": "the town is gone",
+                  "words": [
+                    {
+                      "end": 111400,
+                      "start": 111360,
+                      "text": "the "
+                    },
+                    {
+                      "end": 122680,
+                      "start": 122640,
+                      "text": "town "
+                    },
+                    {
+                      "end": 126320,
+                      "start": 126280,
+                      "text": "is "
+                    },
+                    {
+                      "end": 126640,
+                      "start": 126600,
+                      "text": "gone"
+                    }
+                  ]
+                },
+                {
+                  "end": 148560,
+                  "start": 145240,
+                  "text": "Only the wind remembers the song",
+                  "words": [
+                    {
+                      "end": 145280,
+                      "start": 145240,
+                      "text": "Only "
+                    },
+                    {
+                      "end": 145960,
+                      "start": 145920,
+                      "text": "the "
+                    },
+                    {
+                      "end": 146160,
+                      "start": 146120,
+                      "text": "wind "
+                    },
+                    {
+                      "end": 148240,
+                      "start": 147400,
+                      "text": "remembers "
+                    },
+                    {
+                      "end": 148360,
+                      "start": 148320,
+                      "text": "the "
+                    },
+                    {
+                      "end": 148560,
+                      "start": 148520,
+                      "text": "song"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 105440
+            }
+          ],
+          "song_id": "175115188961281",
+          "url": "https://static.sandbase.ai/examples/2818bcb0-d68a-46ce-aa05-4ae2c8eae034/output/5078dd09-bfaa-41e1-889f-55452c7be633.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "lyrics": "[Verse]\nSunlight on the river, morning in my eyes\n[Chorus]\nSing along with me, under open skies\nSing along with me, we will learn to fly",
         "prompt": "Stripped-down acoustic version with fingerpicked guitar, soft piano and intimate vocals",
         "upload_audio_id": "174588438839297"

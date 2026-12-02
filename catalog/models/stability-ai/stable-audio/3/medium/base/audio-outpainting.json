@@ -169,6 +169,19 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/fce683e4-bded-4f0c-89d0-79266df52b7d/input/240738f0-41f7-41e8-b85a-99059bec5baf.wav",
+        "extend_seconds_after": 20,
+        "output_format": "mp3",
+        "prompt": "The waltz grows with upright bass and brushed snare, then slows into a gentle final chord"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/fce683e4-bded-4f0c-89d0-79266df52b7d/output/704fb3d8-7451-43de-8441-eea64032ad5e.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/36a92957-8b02-4d66-ab75-2643fb9c927b/input/399cf4c1-b2f1-4ecf-87d7-682952616230.mp3",
         "extend_seconds_before": 10,
         "prompt": "Gentle ambient intro with soft pads that builds into the track"

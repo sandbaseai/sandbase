@@ -1,11 +1,11 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-02T08:33:32Z",
+ "generated_at": "2026-12-02T12:36:58Z",
  "base_url": "https://api.sandbase.ai",
- "count": 2980,
+ "count": 2983,
  "counts_by_type": {
   "api": 2247,
-  "image": 220,
+  "image": 223,
   "video": 215,
   "audio": 162,
   "llm": 134,
@@ -47769,8 +47769,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.00264,
-    "usd_to": 0.00264
+    "usd_from": 0.00423,
+    "usd_to": 0.00423
    },
    "record": "catalog/models/heygen/voice.json"
   },
@@ -48225,8 +48225,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.0026,
-    "usd_to": 0.0026
+    "usd_from": 0.0107,
+    "usd_to": 0.0107
    },
    "record": "catalog/models/minimax/speech/2.6/hd.json"
   },
@@ -48245,8 +48245,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.00156,
-    "usd_to": 0.00156
+    "usd_from": 0.00864,
+    "usd_to": 0.00864
    },
    "record": "catalog/models/minimax/speech/2.6/turbo.json"
   },
@@ -48265,8 +48265,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.0026,
-    "usd_to": 0.0026
+    "usd_from": 0.0053,
+    "usd_to": 0.0053
    },
    "record": "catalog/models/minimax/speech/2.8/hd.json"
   },
@@ -48285,8 +48285,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.00156,
-    "usd_to": 0.00156
+    "usd_from": 0.01056,
+    "usd_to": 0.01056
    },
    "record": "catalog/models/minimax/speech/2.8/turbo.json"
   },
@@ -53454,6 +53454,66 @@
     "usd_to": 2
    },
    "record": "catalog/models/tencent/hunyuan-3d/3.6/text-to-3d.json"
+  },
+  {
+   "name": "tencent/hunyuan-3d/format",
+   "display_name": "Hunyuan 3D Format",
+   "type": "image",
+   "vendor": "Tencent",
+   "description": "Hunyuan 3D Format by Tencent converts an FBX or GLB model, or a zipped OBJ, to STL, USDZ, FBX, OBJ or GLB, or renders it as an MP4 or GIF turntable.",
+   "tags": [
+    "3d-to-3d",
+    "3d-format-conversion"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.1
+   },
+   "record": "catalog/models/tencent/hunyuan-3d/format.json"
+  },
+  {
+   "name": "tencent/hunyuan-3d/rigging",
+   "display_name": "Hunyuan 3D Rigging",
+   "type": "image",
+   "vendor": "Tencent",
+   "description": "Hunyuan 3D Rigging by Tencent adds a skeleton and skin weights to a human or animal model and returns a rigged FBX, optionally with a preset humanoid animation.",
+   "tags": [
+    "3d-to-3d",
+    "rigging"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.2
+   },
+   "record": "catalog/models/tencent/hunyuan-3d/rigging.json"
+  },
+  {
+   "name": "tencent/hunyuan-3d/texture",
+   "display_name": "Hunyuan 3D Texture",
+   "type": "image",
+   "vendor": "Tencent",
+   "description": "Hunyuan 3D Texture by Tencent paints new texture maps onto an existing OBJ or GLB model, guided by one reference image, with optional PBR materials.",
+   "tags": [
+    "3d-to-3d",
+    "texturing"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.6
+   },
+   "record": "catalog/models/tencent/hunyuan-3d/texture.json"
   },
   {
    "name": "tencent/hunyuan-3d/v2",

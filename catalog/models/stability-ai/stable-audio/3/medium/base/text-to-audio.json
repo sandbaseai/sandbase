@@ -146,6 +146,18 @@
     },
     {
       "input": {
+        "duration": 30,
+        "output_format": "mp3",
+        "prompt": "Slow ambient piece evoking a foggy Pacific Northwest rainforest: soft evolving pads, distant wooden flute, dripping water textures, 70 BPM"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/4df133ff-acb3-49de-967d-35a18b9c3962/output/cefbcd36-9155-4ccc-8cdf-592a6e6a478c.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "duration": 20,
         "prompt": "Deep house groove with a rolling bassline and airy pads, 122 BPM"
       },

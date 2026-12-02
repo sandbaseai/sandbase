@@ -247,10 +247,53 @@
     "price_examples": [
       {
         "params": {},
-        "usd": 0.00156
+        "usd": 0.01056
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "emotion": "neutral",
+        "language_boost": "German",
+        "speed": 0.9,
+        "text": "Schritt drei: Legen Sie die Seitenwand flach auf den Boden. <#0.8#> Stecken Sie die Holzdübel in die vorgebohrten Löcher. <#0.8#> Ziehen Sie die Schrauben noch nicht ganz fest.",
+        "voice_id": "Patient_Man"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/1385fd05-3801-4cfe-a730-79a3d96c7c07/output/50f197cb-defc-4566-a702-0e1ccbb40dc2.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "emotion": "sad",
+        "language_boost": "English",
+        "speed": 0.9,
+        "text": "After forty years, our little shoe shop will close its doors this Saturday. Thank you for every first pair of school shoes, every wedding heel, every story you shared with us.",
+        "voice_id": "Wise_Woman"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/b02daccf-97ba-482d-9aa2-16f9b2b66447/output/6a527a9d-781c-4e5e-9c55-4243f896bc7e.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "emotion": "happy",
+        "language_boost": "Spanish",
+        "text": "¡Buenas tardes! Hoy tenemos paella de mariscos, gazpacho bien frío y, de postre, flan de la casa. ¡Que aproveche!",
+        "voice_id": "Friendly_Person"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/9fe4a5c5-8494-43e4-8670-22a12c91543d/output/44af3b51-77c6-4306-be3b-fdd02508c4e7.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# MiniMax Speech 2.8 Turbo\n\nMiniMax Speech 2.8 Turbo: low-latency speech in 40+ languages with system or cloned voices, emotion control, and pitch, speed, and volume adjustment.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | `Hello, welcome to Sandbase` | Text to speak. |\n| `voice_id` | string, required | `Wise_Woman` | System voice or a cloned voice ID from `minimax/voice-clone`. |\n| `speed` | number 0.5–2 | 1 | 0.5–2× speaking rate. |\n| `volume` | number 0.1–10 | 1 | Loudness multiplier. |\n| `pitch` | integer -12–12 | 0 | Semitones, −12 to 12. |\n| `emotion` | `happy` / `sad` / `angry` / `fearful` / `disgusted` / `surprised` / `neutral` | `happy` | Delivery emotion. |\n| `english_normalization` | boolean | false | Improves performance in number-reading scenarios. |\n| `sample_rate` | 8000 / 16000 / 22050 / 24000 / 32000 / 44100 | — | Sample rate of generated sound. |\n| `bitrate` | 32000 / 64000 / 128000 / 256000 | — | Bitrate of generated sound. |\n| `channel` | 1 / 2 | — | The number of channels. |\n| `format` | `mp3` / `pcm` / `flac` | — | Format of generated sound. |\n| `language_boost` | `Chinese` / `Chinese,Yue` / `English` / `Arabic` / `Russian` / `Spanish` / `French` / `Portuguese` / `German` / `Turkish` / `Dutch` / `Ukrainian` / `Vietnamese` / `Indonesian` / `Japanese` / `Italian` / `Korean` / `Thai` / `Polish` / `Romanian` / `Greek` / `Czech` / `Finnish` / `Hindi` / `Bulgarian` / `Danish` / `Hebrew` / `Malay` / `Slovak` / `Swedish` / `Croatian` / `Hungarian` / `Norwegian` / `Slovenian` / `Catalan` / `Nynorsk` / `Afrikaans` / `auto` | — | Improve pronunciation for a specific language. |\n\n## Billing\n\n$0.06 per 1,000 characters, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.012 |\n| 1,000 characters | $0.06 |\n| 5,000 characters | $0.30 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation for pauses; MiniMax also reads pause tags such as `<#0.5#>`.\n\n## Also on SandBase\n\nRelated: `minimax/speech/2.8/hd`, `minimax/speech/2.6/hd`, `minimax/speech/2.6/turbo`, `minimax/voice-clone`, `minimax/voice-design`.\n",
   "cover_url": "https://static.sandbase.ai/covers/minimax/speech/2.8/turbo/cover-v9-ae31373e09.jpg",
   "page_url": "https://www.sandbase.ai/model/minimax/speech/2.8/turbo",

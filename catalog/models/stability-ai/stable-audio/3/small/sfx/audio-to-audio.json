@@ -163,6 +163,20 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/f852b614-3148-4056-b04b-230845f75ac7/input/c613fac9-62da-478f-b5a7-cacaa06c9e09.mp3",
+        "duration": 8,
+        "init_noise_level": 0.6,
+        "output_format": "mp3",
+        "prompt": "Crampons biting into hard glacier ice with each step, ice chips skittering"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/f852b614-3148-4056-b04b-230845f75ac7/output/56e58fe6-6969-4863-a201-f030588bb047.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/869ba2e9-f9b6-4dcf-8a4a-0bbad5abe1eb/input/465b1164-492f-4c5c-b52d-414b4857ace6.mp3",
         "duration": 6,
         "init_noise_level": 0.5,

@@ -169,6 +169,20 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/de108aca-ad32-4789-bbfc-f7a7fb8f399c/input/3027b7cb-34a1-4540-81d5-9beac411cfba.wav",
+        "extend_seconds_after": 8,
+        "extend_seconds_before": 8,
+        "output_format": "mp3",
+        "prompt": "A short fiddle pickup intro before the banjo, and a ringing final chord with fiddle and guitar after it"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/de108aca-ad32-4789-bbfc-f7a7fb8f399c/output/62850bd7-2362-49ff-bfcd-5f9f4f24ec94.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/3e361a30-6ee2-4ed8-8a13-5ae170d9c1d8/input/cb6c4bd0-8247-4b38-90b2-93750cebf51f.mp3",
         "extend_seconds_before": 10,
         "prompt": "Gentle ambient intro with soft pads that builds into the track"

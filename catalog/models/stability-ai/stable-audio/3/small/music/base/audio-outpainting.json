@@ -169,6 +169,19 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/93601274-cec3-4ec2-a1c7-c5f8f514ba81/input/4c1cff68-d7f9-434e-851f-2b4cc67bd599.wav",
+        "extend_seconds_after": 15,
+        "output_format": "mp3",
+        "prompt": "The kora melody continues while a soft shaker and warm bass guitar join in"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/93601274-cec3-4ec2-a1c7-c5f8f514ba81/output/183d54b7-400b-4397-ad97-9b138d722a7c.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/ee3137b1-b63e-4c74-8322-f27ddec86939/input/5c71603e-292a-4b3c-865a-e7b459ffe48f.mp3",
         "extend_seconds_before": 10,
         "prompt": "Gentle ambient intro with soft pads that builds into the track"

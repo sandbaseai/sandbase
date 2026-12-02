@@ -152,6 +152,20 @@
     },
     {
       "input": {
+        "output_format": "wav",
+        "prompt": "the door opening and closing",
+        "video": "https://static.sandbase.ai/examples/80cadfda-2165-433f-8885-bde1c0907575/input/c6bba12f-e4c0-4dd8-9e99-e0d37b8b5b7a.mp4"
+      },
+      "output": [
+        {
+          "duration": 5.08,
+          "residual_url": "https://static.sandbase.ai/examples/80cadfda-2165-433f-8885-bde1c0907575/output/3ee50981-2053-4a35-884c-ac1327c572cb.wav",
+          "url": "https://static.sandbase.ai/examples/80cadfda-2165-433f-8885-bde1c0907575/output/f85d2a25-8d82-47e7-b732-7764b6798467.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "prompt": "the person speaking",
         "video": "https://static.sandbase.ai/examples/6f089da0-6b47-47f2-9d14-ebf479da117a/input/33f6f33e-47b0-46e5-b287-7914670984ef.mp4"
       },

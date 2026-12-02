@@ -903,6 +903,20 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "caption": true,
+        "prompt": "Reading a subway map is easier than it looks. Each colour is one line. Find where you are, find where you want to go, and look for the white circles. Those are the transfer stations.",
+        "resolution": "720p",
+        "voice": "Professor Dean"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/36eb03d4-af3b-4c08-9773-cc2cda337742/output/d4a8f809-a78f-4d0a-958f-d858a4a20d4b.mp4"
+        }
+      ]
     }
   ],
   "readme": "# HeyGen Avatar 5 Digital Twin\n\nHeyGen Avatar 5 Digital Twin: a presenter video from a script or audio track, using a stock or custom avatar, up to 4K, with optional captions and background removal.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Script to speak, or direction when `audio` is supplied. |\n| `aspect_ratio` | `16:9` / `9:16` / `5:4` / `4:5` / `1:1` | — | Output frame shape. |\n| `audio` | audio URL | — | Optional voice track; otherwise the script is voiced with `voice`. |\n| `resolution` | `720p` / `1080p` / `4k` | `720p` | Output resolution. |\n| `output_format` | `mp4` / `webm` | `mp4` | Output file format. |\n| `remove_background` | boolean | false | Transparent background (WebM). |\n| `avatar` | string | `Abigail Sofa Front` | Avatar to use. |\n| `voice` | `Warm Pro Narrator` / `Chill Brian` / `Ivy` / `John Doe` / `Monika Sogam` / `Hope ` / `Archer ` / `Brittney` / `Patrick` / `David Castlemore` / `Michael C` / `Adam Stone ` / `Juniper` / `Cassidy ` / `Jessica Anne Bogart` / `Arabella` / `Andrew` / `Spuds Oxley ` / `Grace Elder` / `Helen` / `Canyon Rivers` / `Derya - Lifelike - Excited 🤩` / `Mellow Marcus` / `Jack Sterling - Broadcaster 🎙️` / `Brenda - UGC - 1.mp4` / `Reid` / `Reagan` / `Terry` / `Jenny` / `Radio Rick` / `Denise` / `Tim in car - Excited 🤩` / `Iskander` / `Thompson` / `Delicate Daisy - Excited 🤩` / `Kingston` / `George UGC 1` / `Bold Blake` / `Jane` / `Expressive Evan` / `Marianne - IA` / `Aaron` / `Modern Recipe Host - Voice 1` / `Willow` / `Cute Chloe - Friendly 😊` / `Rafael` / `June - Lifelike` / `Crisp Chloe` / `Slick Simon` / `Nassim - Informative` / `Baritone Ben` / `Maxwell` / `Ellie Faye - Excited 🤩` / `Milani` / `Feisty Fiona - Excited 🤩` / `Professor Dean` / `Rose - UGC - 1.mp4` / `Shona` / `Hudson Wilder` / `Ann - IA` / `Alastair Kensington` / `Oxley` / `Christina` / `Andrew Rizz ` / `Peyton` / `Gerardo - Outdoor` / `Chloe - Lifelike` / `Stephanie` / `Anthony - IA` / `Signal - Voice 1` / `Luca` / `Lisa - Voice 1` / `T.W.Tucker` / `Jack Sullivan - Serious 😐` / `Winter` / `Mireia - Lifelike` / `Georgia` / `Stella` / `Masha - Lifelike` / `Charming Charles - Friendly 😊` / `Serenity` / `Annie - Excited` / `Ralph` / `Bethany` / `Dominic` / `Mason Finn` / `Leena` / `Veteran Victor` / `Tamara` / `Nik Public` / `Calm Chloe` / `Sevik` / `Reilly` / `Raul` / `Imposing Ian` / `Relaxed Ray` / `Dexter - Professional` / `Relaxed Rick` / `Edwin` / `Rupert Blackwood` / `Ginny` / `Hope` | `Warm Pro Narrator` | Voice for the script. |\n| `caption` | boolean | false | Burn in captions. |\n| `watermark` | string | — | Optional watermark image URL to overlay on the output video. |\n| `fit` | `contain` / `cover` | `cover` | How the avatar fills the frame. |\n\n## Billing\n\n$0.12 per output second; length follows the audio or the spoken script. The quote before submission assumes 5 seconds.\n\n| Output | Price |\n|---|---|\n| 5s | $0.60 |\n| 30s | $3.60 |\n| 60s | $7.20 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `heygen/heygen-avatar4/image-to-video` (from your own photo).\n",

@@ -123,6 +123,17 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/d28f5b86-dd61-460a-8d89-9966c37dd4a2/input/6dc6b029-78d7-439b-88c8-64b005863d3b.wav",
+        "image": "https://static.sandbase.ai/examples/d28f5b86-dd61-460a-8d89-9966c37dd4a2/input/1d3a1882-cea9-43a2-9e01-37c06f3d434a.jpg"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/d28f5b86-dd61-460a-8d89-9966c37dd4a2/output/1bb7276e-e53a-431d-b4a2-b44ab2b1b46e.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Sync 3 Avatar Image to Video\n\nSync 3 Avatar animates the face in a still image so it speaks the provided audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Face to animate. JPEG, PNG, or WebP URL. |\n| `audio` | audio URL, required | — | Speech to sync. |\n\n## Billing\n\n$0.135 per output second. The quote before submission assumes 5 seconds; the final charge uses the measured length.\n\n| Output | Price |\n|---|---|\n| 5s | $0.675 |\n| 30s | $4.05 |\n| 60s | $8.10 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `sync/lipsync/3.0/video-to-video`.\n",

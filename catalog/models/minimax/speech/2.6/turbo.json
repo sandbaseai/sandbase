@@ -247,10 +247,51 @@
     "price_examples": [
       {
         "params": {},
-        "usd": 0.00156
+        "usd": 0.00864
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "emotion": "neutral",
+        "language_boost": "Russian",
+        "text": "Раскатайте тесто тонко, вырежьте кружочки стаканом и положите в центр ложку фарша. Защипните края и бросьте пельмени в кипящую подсоленную воду.",
+        "voice_id": "Patient_Man"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/7b2e2df2-e1f1-4959-b21d-3050edc892cf/output/fc8e6154-262a-48f0-a9f0-fe860c0509f8.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "emotion": "neutral",
+        "language_boost": "Arabic",
+        "text": "أهلاً وسهلاً بكم في فندقنا. غرفتكم جاهزة في الطابق الخامس، والإفطار يُقدَّم من السابعة حتى العاشرة صباحاً. نتمنى لكم إقامة سعيدة.",
+        "voice_id": "Elegant_Man"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/b694abc1-40e0-450b-8ce3-a6946bf32d8f/output/334c32a3-857c-4052-9924-067d8693f6a8.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "emotion": "surprised",
+        "language_boost": "English",
+        "text": "Wait, it maps the whole flat in one go? It just went under the sofa and came back out. Okay, I am officially impressed.",
+        "voice_id": "Casual_Guy"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/bd020818-b99a-4914-8e32-490579b4933e/output/737dbdd5-9192-49d1-88c9-06b1a5232607.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# MiniMax Speech 2.6 Turbo\n\nMiniMax Speech 2.6 Turbo: low-latency speech in 40+ languages with system or cloned voices, emotion control, and pitch, speed, and volume adjustment.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | `Hello, welcome to Sandbase` | Text to speak. |\n| `voice_id` | string, required | `Wise_Woman` | System voice or a cloned voice ID from `minimax/voice-clone`. |\n| `speed` | number 0.5–2 | 1 | 0.5–2× speaking rate. |\n| `volume` | number 0.1–10 | 1 | Loudness multiplier. |\n| `pitch` | integer -12–12 | 0 | Semitones, −12 to 12. |\n| `emotion` | `happy` / `sad` / `angry` / `fearful` / `disgusted` / `surprised` / `neutral` | `happy` | Delivery emotion. |\n| `english_normalization` | boolean | false | Improves performance in number-reading scenarios. |\n| `sample_rate` | 8000 / 16000 / 22050 / 24000 / 32000 / 44100 | — | Sample rate of generated sound. |\n| `bitrate` | 32000 / 64000 / 128000 / 256000 | — | Bitrate of generated sound. |\n| `channel` | 1 / 2 | — | The number of channels. |\n| `format` | `mp3` / `pcm` / `flac` | — | Format of generated sound. |\n| `language_boost` | `Chinese` / `Chinese,Yue` / `English` / `Arabic` / `Russian` / `Spanish` / `French` / `Portuguese` / `German` / `Turkish` / `Dutch` / `Ukrainian` / `Vietnamese` / `Indonesian` / `Japanese` / `Italian` / `Korean` / `Thai` / `Polish` / `Romanian` / `Greek` / `Czech` / `Finnish` / `Hindi` / `Bulgarian` / `Danish` / `Hebrew` / `Malay` / `Slovak` / `Swedish` / `Croatian` / `Hungarian` / `Norwegian` / `Slovenian` / `Catalan` / `Nynorsk` / `Afrikaans` / `auto` | — | Improve pronunciation for a specific language. |\n\n## Billing\n\n$0.06 per 1,000 characters, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.012 |\n| 1,000 characters | $0.06 |\n| 5,000 characters | $0.30 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation for pauses; MiniMax also reads pause tags such as `<#0.5#>`.\n\n## Also on SandBase\n\nRelated: `minimax/speech/2.8/hd`, `minimax/speech/2.8/turbo`, `minimax/speech/2.6/hd`, `minimax/voice-clone`, `minimax/voice-design`.\n",
   "cover_url": "https://static.sandbase.ai/covers/minimax/speech/2.6/turbo/cover-v9-1ff2987ce1.jpg",
   "page_url": "https://www.sandbase.ai/model/minimax/speech/2.6/turbo",

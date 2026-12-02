@@ -138,6 +138,17 @@
     },
     {
       "input": {
+        "text": "So, funny story. <laugh> I was making toast for everyone, got distracted by the dog, and now the smoke alarm is singing. <sigh> Who wants cereal?",
+        "voice": "leo"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/9db61adc-daad-4ad8-8dc3-e9ed7ae5f236/output/d4e8a0a1-5313-46bf-8273-6309de90ddca.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "text": "Okay, okay, I'll admit it <laugh> that was the best pizza I've ever had.",
         "voice": "leo"
       },

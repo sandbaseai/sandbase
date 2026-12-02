@@ -170,6 +170,20 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/c3015f9a-b1b4-4208-a34f-3629a2da3a0c/input/d2961d7f-98cf-421d-a1cb-3baed035eda2.wav",
+        "mask_end_seconds": 12,
+        "mask_start_seconds": 7,
+        "output_format": "mp3",
+        "prompt": "A long, echoing alphorn call over soft accordion chords"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/c3015f9a-b1b4-4208-a34f-3629a2da3a0c/output/07566c9c-b3a3-43bc-891b-5b97438fd234.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/0e0b5aa5-59dd-4e64-b039-d43d7c4716b9/input/177b31f6-84ee-454d-866e-014bd96cc7a0.mp3",
         "mask_end_seconds": 20,
         "mask_start_seconds": 12,

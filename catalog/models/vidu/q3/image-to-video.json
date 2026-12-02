@@ -248,6 +248,20 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "audio": true,
+        "duration": 5,
+        "image": "https://static.sandbase.ai/examples/e92be6eb-eca3-4f03-8ba6-0bdd05e76119/input/0407d43e-44a0-47a3-8a65-065649694f1d.jpg",
+        "prompt": "The owl tilts its head and says, \"You forgot the spell again.\" The wizard sighs, flips through a huge book, and a puff of purple smoke bursts from the page; the owl coughs",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e92be6eb-eca3-4f03-8ba6-0bdd05e76119/output/86e995fa-eb62-491b-8c23-b5cea7829a61.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Vidu Q3 Image to Video\n\nVidu Q3 image-to-video: animate a first frame, optionally toward a last frame, into a 1–16 second clip with native audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,000 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `end_image` | image URL | — | Optional last frame. |\n| `audio` | boolean | true | Generate native audio. Same price on or off. |\n| `resolution` | `360p` / `540p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `duration` | integer 1–16 | 5 | Output length in seconds. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay for output seconds: $0.07 at 360p or 540p, $0.154 at 720p, $0.16 at 1080p.\n\n| Output | 540p | 720p | 1080p |\n|---|---|---|---|\n| 4s | $0.28 | $0.616 | $0.64 |\n| 5s (default) | $0.35 | $0.77 | $0.80 |\n| 8s | $0.56 | $1.232 | $1.28 |\n| 16s | $1.12 | $2.464 | $2.56 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound.\n\n## Also on SandBase\n\nOther Vidu Q3 endpoints: `vidu/q3/text-to-video`, `vidu/q3/reference-to-video/mix`, `vidu/q3/text-to-video/turbo`, `vidu/q3/image-to-video/turbo`.\n",

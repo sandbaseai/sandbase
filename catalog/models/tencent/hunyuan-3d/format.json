@@ -1,0 +1,118 @@
+{
+  "name": "tencent/hunyuan-3d/format",
+  "display_name": "Hunyuan 3D Format",
+  "type": "image",
+  "vendor": "Tencent",
+  "vendor_slug": "tencent",
+  "description": "Hunyuan 3D Format by Tencent converts an FBX or GLB model, or a zipped OBJ, to STL, USDZ, FBX, OBJ or GLB, or renders it as an MP4 or GIF turntable.",
+  "tags": [
+    "3d-to-3d",
+    "3d-format-conversion"
+  ],
+  "capabilities": [
+    "3d-to-3d",
+    "3d-format-conversion"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "model_url",
+      "format"
+    ],
+    "properties": {
+      "format": {
+        "enum": [
+          "STL",
+          "USDZ",
+          "FBX",
+          "OBJ",
+          "GLB",
+          "MP4",
+          "GIF"
+        ],
+        "type": "string",
+        "title": "Target Format",
+        "description": "Target format. MP4 and GIF render a preview animation."
+      },
+      "model_url": {
+        "type": "string",
+        "title": "Model URL",
+        "examples": [
+          "https://static.sandbase.ai/examples/tripo3d/tripo/shared/object.glb"
+        ],
+        "description": "File or URL of the 3D model (FBX, GLB, or a ZIP containing an OBJ with its MTL and textures; up to 60 MB)."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.1
+  },
+  "readme": "# Hunyuan 3D Format\nHunyuan 3D Format by Tencent converts an FBX or GLB model, or a zipped OBJ, to STL, USDZ, FBX, OBJ or GLB, or renders it as an MP4 or GIF turntable.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | File or URL of the 3D model (FBX, GLB, or a ZIP containing an OBJ with its MTL and textures; up to 60 MB). |\n| `format` | `STL` / `USDZ` / `FBX` / `OBJ` / `GLB` / `MP4` / `GIF`, required | — | Target format. MP4 and GIF render a preview animation. |\n## Output\n- `url`: Converted file.\n## Billing\n$0.10 per run (5 Tencent Hy3D credits). Failed runs are not charged.\n",
+  "cover_url": "https://static.sandbase.ai/covers/tencent/hunyuan-3d/format/cover-7c9a13092b55.webp",
+  "page_url": "https://www.sandbase.ai/model/tencent/hunyuan-3d/format",
+  "created_at": "2026-12-02T10:07:16.501Z"
+}

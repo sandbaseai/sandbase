@@ -155,6 +155,18 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "duration": 6,
+        "image": "https://static.sandbase.ai/examples/4a72f52f-8198-4f60-8bd0-15e620d5fbe7/input/612f64da-271e-4538-8cb8-77a4deeeb33a.jpg",
+        "prompt": "In slow motion each ingredient drops and stacks onto the bun, cheese melting slightly, crumbs bouncing"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/4a72f52f-8198-4f60-8bd0-15e620d5fbe7/output/b82971a1-6d06-4202-8e2c-a2eda7614387.mp4"
+        }
+      ]
     }
   ],
   "readme": "# MiniMax Hailuo 2.3 Fast Standard Image to Video\n\nHailuo 2.3 Fast Standard animates an image into a 6 or 10 second 768P video at lower cost than Hailuo 2.3 Standard.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,000 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `duration` | 6 / 10 | 6 | Output length in seconds. |\n| `prompt_optimizer` | boolean | true | Let MiniMax rewrite the prompt for better results. |\n\n## Billing\n\n$0.19 for 6 seconds, $0.32 for 10 seconds.\n\n| Output | Price |\n|---|---|\n| 6s (default) | $0.19 |\n| 10s | $0.32 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the motion and camera in one or two sentences.\n\n## Limits\n\n- No audio track.\n\n## Also on SandBase\n\nOther Hailuo 2.3 endpoints: `minimax/hailuo/2.3/pro/text-to-video`, `minimax/hailuo/2.3/pro/image-to-video`, `minimax/hailuo/2.3/standard/text-to-video`, `minimax/hailuo/2.3/standard/image-to-video`, `minimax/hailuo/2.3-fast/pro/image-to-video`, `minimax/h3/text-to-video` (newer, with audio).\n",

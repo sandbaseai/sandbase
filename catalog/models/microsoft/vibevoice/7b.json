@@ -156,6 +156,24 @@
       "input": {
         "speakers": [
           {
+            "preset": "Mary [EN] (Background Music)"
+          },
+          {
+            "preset": "Frank [EN]"
+          }
+        ],
+        "text": "Speaker 0: Welcome back to Open Water. This week, the Bay of Biscay, and why every sailor talks about it.\nSpeaker 1: Because the seabed drops from two hundred metres to four thousand, and the swell stacks up fast.\nSpeaker 0: So you wait for a weather window.\nSpeaker 1: Exactly. We waited six days in port, then crossed in three with dolphins riding the bow most of the way."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/8ec09840-90d3-4320-96c5-fbca90c21242/output/841df555-e2f0-4f70-bcac-7db8e76021e9.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "speakers": [
+          {
             "preset": "Bowen [ZH]"
           },
           {

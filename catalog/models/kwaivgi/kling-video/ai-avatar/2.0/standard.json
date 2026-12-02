@@ -134,6 +134,18 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/533bc932-8318-4d10-991a-ec3522eda3af/input/46046c32-81b5-4770-9799-eb43786f9f46.wav",
+        "image": "https://static.sandbase.ai/examples/533bc932-8318-4d10-991a-ec3522eda3af/input/2cc8b925-8346-4b68-a663-d51fc574dcb1.jpg",
+        "prompt": "The agent speaks warmly and gestures toward the house"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/533bc932-8318-4d10-991a-ec3522eda3af/output/b1bc20ea-11d5-4d09-9308-e8933438db48.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Kling AI Avatar 2.0 Standard\n\nKling AI Avatar 2.0 Standard: a talking-head video from one portrait and an audio track, with lip sync and natural head motion.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | `.` | Gesture, expression, and scene direction. |\n| `image` | image URL, required | — | Portrait. JPEG, PNG, or WebP URL. |\n| `audio` | audio URL, required | — | Speech that drives the lips. |\n\n## Billing\n\n$0.0562 per output second; the output is as long as the audio. The quote before submission assumes 5 seconds.\n\n| Audio | Price |\n|---|---|\n| 5s audio | $0.281 |\n| 30s audio | $1.686 |\n| 60s audio | $3.372 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use a front-facing portrait with the mouth visible.\n\n## Limits\n\n- Output length follows the audio.\n\n## Also on SandBase\n\nRelated: `kwaivgi/kling-video/ai-avatar/2.0/pro`.\n",

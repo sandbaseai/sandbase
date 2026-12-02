@@ -145,6 +145,18 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/40a971f9-fb5b-4ab0-bb94-4f49e72d1a39/input/33e2a7ce-0f42-4f13-8ef4-87215072cf09.wav",
+        "image": "https://static.sandbase.ai/examples/40a971f9-fb5b-4ab0-bb94-4f49e72d1a39/input/e1601705-9f51-4527-9b8a-9cf0eb81c2e9.jpg",
+        "prompt": "The owner calls out to passers-by while pressing an orange, lips synced to the voice"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/40a971f9-fb5b-4ab0-bb94-4f49e72d1a39/output/c1c9bd39-c28e-4ca3-8871-c0554ceee2c9.mp4"
+        }
+      ]
     }
   ],
   "readme": "# LTX 2.3 Pro Audio to Video\n\nLTX 2.3 Pro audio-to-video: animate an image into a video that follows an audio track, such as a voice or song.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 5,000 characters. |\n| `image` | image URL, required | — | Image to animate. JPEG, PNG, or WebP URL. |\n| `audio` | audio URL, required | — | Audio that drives the video. |\n| `aspect_ratio` | `16:9` / `9:16` | — | Output frame shape. |\n\n## Billing\n\n$0.10 per output second; the output is as long as the audio. The quote before submission assumes 5 seconds.\n\n| Audio | Price |\n|---|---|\n| 5s audio | $0.50 |\n| 10s audio | $1.00 |\n| 20s audio | $2.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the scene and motion; timing follows the audio.\n\n## Also on SandBase\n\nOther LTX 2.3 endpoints: `lightricks/ltx-2.3-pro/text-to-video`, `lightricks/ltx-2.3-pro/image-to-video`, `lightricks/ltx-2.3-pro/retake`, `lightricks/ltx-2.3-pro/video-extend`.\n",

@@ -143,6 +143,17 @@
     },
     {
       "input": {
+        "exaggeration": 0.5,
+        "text": "Okay, um, hi everyone. <sigh> I'm a little nervous. My project is on how bamboo scaffolding is tied, and, well, I tried to build a tiny one at home <laugh> and it fell over twice."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/05f20c43-dc27-4db8-bbb6-da020c595915/output/b2f5763d-07dc-4057-80f0-a44bac063b0f.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "exaggeration": 0.7,
         "reference_audio": "https://static.sandbase.ai/examples/ea5820d6-da26-48fd-8156-e330552fbca2/input/b5322faa-0d10-4a1b-bbcf-543dcc67b216.flac",
         "text": "Ladies and gentlemen, the show is about to begin. Please take your seats."

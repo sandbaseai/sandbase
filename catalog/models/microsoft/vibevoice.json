@@ -156,6 +156,27 @@
       "input": {
         "speakers": [
           {
+            "preset": "Alice [EN]"
+          },
+          {
+            "preset": "Carter [EN]"
+          },
+          {
+            "preset": "Maya [EN]"
+          }
+        ],
+        "text": "Speaker 0: Okay, the plan is four nights in Algonquin, starting at Canoe Lake.\nSpeaker 1: Four nights means at least three portages. Who's carrying the canoe?\nSpeaker 2: Not me, I'm carrying the food barrel. That's heavier anyway.\nSpeaker 0: Fair. And we hang it high every night, the bears up there are smart.\nSpeaker 1: Then I want the campsite with the rock ledge. Sunset swims every evening."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/eafc8a3a-dbc9-4c82-8543-7df112fb4dd1/output/78137497-88f8-4845-a5e4-5ba50a365a4e.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "speakers": [
+          {
             "audio_url": "https://static.sandbase.ai/examples/elevenlabs/scribe-v2/input_audio_0.mp3"
           },
           {

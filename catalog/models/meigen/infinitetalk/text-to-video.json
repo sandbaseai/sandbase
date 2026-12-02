@@ -190,6 +190,20 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/ccd10b15-c335-4969-8345-3682679d4eb4/input/89eb567c-0db6-493d-9b95-afc91b334d2b.jpg",
+        "prompt": "He speaks warmly and waves the whisk for emphasis",
+        "resolution": "480p",
+        "text": "My secret for a perfect omelette? Low heat, a little patience, and never, ever stop moving the pan.",
+        "voice": "George"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/ccd10b15-c335-4969-8345-3682679d4eb4/output/fe35ec1d-a33b-401f-ae61-0c4c3333c138.mp4"
+        }
+      ]
     }
   ],
   "readme": "# InfiniteTalk Text to Video\n\nInfiniteTalk text-to-video speaks your text with a chosen voice and animates the portrait to match.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Scene and gesture direction. |\n| `text` | string, required | — | Text to speak. |\n| `image` | image URL, required | — | Portrait. JPEG, PNG, or WebP URL. |\n| `voice` | `Aria` / `Roger` / `Sarah` / `Laura` / `Charlie` / `George` / `Callum` / `River` / `Liam` / `Charlotte` / `Alice` / `Matilda` / `Will` / `Jessica` / `Eric` / `Chris` / `Brian` / `Daniel` / `Lily` / `Bill`, required | — | Voice for the text. |\n| `num_frames` | integer 41–721 | 145 | Frames at 25fps when the length is not set by audio. |\n| `resolution` | `480p` / `720p` | `720p` | Sets the per-second rate. |\n| `seed` | integer 0–2147483647 | random | Fix it to compare prompt changes. |\n\n## Billing\n\nPer output second: $0.20 at 480p and $0.40 at 720p. Length follows the audio; without it, `num_frames` at 25fps (default 145 frames, 5.8 seconds).\n\n| Output | 480p | 720p |\n|---|---|---|\n| 6s | $1.20 | $2.40 |\n| 30s | $6.00 | $12.00 |\n| 60s | $12.00 | $24.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use a front-facing portrait with the mouth visible.\n\n## Also on SandBase\n\nOther InfiniteTalk endpoints: `meigen/infinitetalk/image-to-video`, `meigen/infinitetalk/video-to-video`.\n",

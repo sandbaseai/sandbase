@@ -169,6 +169,19 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/822055cc-b606-456b-b11c-f67c7ac369a2/input/403e9964-d333-4bcf-961f-327eb3631fbf.mp3",
+        "extend_seconds_after": 8,
+        "output_format": "mp3",
+        "prompt": "The horse slows to a walk and stops, snorts and shakes its head, saddle leather creaking"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/822055cc-b606-456b-b11c-f67c7ac369a2/output/3555feec-c708-402f-b357-35b8734a40ee.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/879f5b19-8a17-443b-a281-8427e35b1ec8/input/d70a2b6f-5c7a-459d-8aa9-55e88958f5ac.mp3",
         "extend_seconds_before": 5,
         "prompt": "Busy cafe ambience with chatter and clinking cups"

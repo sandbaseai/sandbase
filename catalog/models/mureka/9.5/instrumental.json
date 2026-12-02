@@ -130,6 +130,18 @@
     },
     {
       "input": {
+        "prompt": "Dark ambient sci-fi soundscape for a derelict space station: slow analog synth pads, distant metallic resonances, a faint heartbeat pulse at 60 BPM, no vocals"
+      },
+      "output": [
+        {
+          "lyrics_sections": null,
+          "song_id": "175108710793218",
+          "url": "https://static.sandbase.ai/examples/52300601-cba8-4ebf-9294-d95f69e97983/output/93f4b134-5f36-4aa8-b261-f8719a62ef5e.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "prompt": "Bright acoustic ukulele and whistling for a cheerful travel vlog"
       },
       "output": [

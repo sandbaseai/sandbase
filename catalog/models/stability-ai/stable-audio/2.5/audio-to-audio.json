@@ -144,6 +144,19 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/136bedb1-cc02-4bb1-86b7-60513fa7e430/input/1d32b461-36d6-4a59-8298-21d43fdb5ecf.wav",
+        "duration": 20,
+        "prompt": "Full West African percussion ensemble with djembe, dunun bass drums, balafon melody and a talking drum, energetic village celebration",
+        "strength": 0.6
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/136bedb1-cc02-4bb1-86b7-60513fa7e430/output/3957362e-d774-442c-89dd-a1f0ef070544.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/6a0748ad-4986-4978-aec7-20bf8f256970/input/267d0722-4973-4afb-96dc-7452889a3cfa.mp3",
         "duration": 30,
         "prompt": "Dreamy lo-fi hip hop beat with dusty drums and warm keys",

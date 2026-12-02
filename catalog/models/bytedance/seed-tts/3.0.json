@@ -839,6 +839,20 @@
     },
     {
       "input": {
+        "language": "zh-CN-x-sichuan",
+        "output_format": "mp3",
+        "text": "各位朋友，峨眉山上的天气说变就变，刚才还出太阳，等一下可能就下雨了。雨衣带好，台阶滑，慢慢走。运气好的话，到了金顶还能看到云海哦！",
+        "voice": "chen_wen_zh",
+        "voice_instruction": "热情爽朗的山里向导，语速适中，带点幽默"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/c1be5620-75d3-4294-bc6b-32eccd7afde3/output/3a40253c-727f-4b60-9fe8-9c97104e9954.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "language": "zh",
         "speed": 0.9,
         "text": "各位旅客请注意，开往上海的列车即将进站，请带好随身物品，有序上车。",

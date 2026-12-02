@@ -156,6 +156,19 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/4699adb6-d986-4982-87f4-ca7fa9f973ff/input/cf06e58a-7d0f-4e6b-b321-000601816cc5.wav",
+        "noise_reduction": true,
+        "text": "Need a hinge, a hammer, or just some advice? Come on in, the coffee is on."
+      },
+      "output": [
+        {
+          "custom_voice_id": "Voicec45df01befcde3849eab0",
+          "url": "https://static.sandbase.ai/examples/4699adb6-d986-4982-87f4-ca7fa9f973ff/output/d9ed5adf-70af-4b81-a887-e57a13a80a17.mp3"
+        }
+      ]
     }
   ],
   "readme": "# MiniMax Voice Clone\n\nCreate a reusable custom voice from a reference recording of at least 10 seconds. The response includes the voice ID and a short spoken preview.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio URL, required | — | Reference recording, 10 seconds or longer. |\n| `text` | string | `Hello, this is a preview of your cloned voice! I hope you like it!` | Preview sentence spoken in the new voice. |\n| `need_volume_normalization` | boolean | false | Normalize the recording level. |\n| `noise_reduction` | boolean | false | Clean background noise first. |\n| `accuracy` | number 0–1 | — | Text-validation threshold for the recording. |\n\n## Billing\n\n$1.50 per cloned voice plus $0.30 per started 1,000 preview characters.\n\n| Request | Price |\n|---|---|\n| One voice | $1.80 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Record in a quiet room with one speaker.\n\n## Limits\n\n- Use the returned voice ID as `voice_id` in MiniMax Speech.\n\n## Also on SandBase\n\nRelated: `minimax/speech/2.8/hd`, `minimax/speech/2.8/turbo`, `minimax/voice-design`.\n",

@@ -300,6 +300,20 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "duration": 5,
+        "end_image": "https://static.sandbase.ai/examples/0445510f-51a5-4fc5-9f82-55087cb0fbc5/input/b43a9e01-a19a-4b88-93ce-a60570205072.jpg",
+        "generate_audio": false,
+        "image": "https://static.sandbase.ai/examples/0445510f-51a5-4fc5-9f82-55087cb0fbc5/input/ffeb7fa2-1675-4942-a9f4-986d6d5c875a.jpg",
+        "prompt": "Cream is piped and berries are placed one by one until the cake is fully decorated, camera holds still"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/0445510f-51a5-4fc5-9f82-55087cb0fbc5/output/98154482-e421-4454-9609-d839310b69ac.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Kling O3 Standard Image to Video\n\nKling O3 Standard image-to-video, the cost-efficient O3 tier. `image` anchors the first frame and an optional `end_image` sets the last; the prompt directs action and camera over 3–15 seconds.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,500 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `end_image` | image URL | — | Optional last frame. |\n| `duration` | 3–15 | 5 | Output length in seconds. |\n| `generate_audio` | boolean | false | Generate native audio with the clip. |\n| `multi_prompt` | object[] | — | Optional list of shots, each with its own prompt and duration. |\n| `shot_type` | `customize` / `intelligent` | `customize` | `customize` follows your `multi_prompt` shot list; `intelligent` lets the model plan the cuts. |\n\n## Billing\n\nYou pay for output seconds: $0.084 without audio and $0.112 with `generate_audio`.\n\n| Output | Without audio | With audio |\n|---|---|---|\n| 3s | $0.252 | $0.336 |\n| 5s (default) | $0.42 | $0.56 |\n| 10s | $0.84 | $1.12 |\n| 15s | $1.26 | $1.68 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe what moves, not what is already visible.\n- With two frames, describe the transition between them.\n\n## Limits\n\n- Clips are 3–15 seconds.\n\n## Also on SandBase\n\nOther Kling O3 Standard endpoints and tiers: `kwaivgi/kling-video/o3/standard/text-to-video`, `kwaivgi/kling-video/o3/standard/reference-to-video`, `kwaivgi/kling-video/o3/standard/edit`, `kwaivgi/kling-video/o3/standard/video-to-video`, `kwaivgi/kling-video/o3/pro/image-to-video`, `kwaivgi/kling-video/o3/4k/image-to-video`.\n",

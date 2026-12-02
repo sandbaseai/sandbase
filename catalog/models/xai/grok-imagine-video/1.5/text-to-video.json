@@ -213,6 +213,19 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "21:9",
+        "duration": 5,
+        "prompt": "A brass steampunk airship glides into a dock in a city built on clouds, propellers slowing, mooring ropes thrown, crew shouting, steam hissing; slow cinematic dolly alongside the hull, golden afternoon light",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/3b9c3b8e-e39a-4e5a-b36a-d7684c739eb7/output/64840ae3-d6bb-4ee7-ae57-d40425089121.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Grok Imagine Video 1.5 Text to Video\n\nGrok Imagine Video 1.5 turns a prompt into a 1–15 second clip with native audio, up to 1080p.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 4,096 characters. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output frame shape. |\n| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `duration` | integer 1–15 | 6 | Output length in seconds. |\n\n## Billing\n\nPer output second: $0.08 at 480p, $0.14 at 720p, $0.25 at 1080p.\n\n| Output | 480p | 720p | 1080p |\n|---|---|---|---|\n| 6s (default) | $0.48 | $0.84 | $1.50 |\n| 10s | $0.80 | $1.40 | $2.50 |\n| 15s | $1.20 | $2.10 | $3.75 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound.\n\n## Also on SandBase\n\nOther Grok Imagine Video 1.5 endpoints: `xai/grok-imagine-video/1.5/image-to-video`, `xai/grok-imagine-video/1.5/reference-to-video`, `xai/grok-imagine-video/1.5/lite/text-to-video`, `xai/grok-imagine-video/1.5/lite/image-to-video`, `xai/grok-imagine-video/text-to-video` (previous version).\n",

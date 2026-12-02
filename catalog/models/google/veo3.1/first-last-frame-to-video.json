@@ -310,6 +310,39 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "duration": 8,
+        "end_image": "https://static.sandbase.ai/examples/59af3541-5dcc-43b7-b2f7-3dae08fda13e/input/dbe1c14e-f2e9-4de5-a1f7-d639c5fde932.jpg",
+        "generate_audio": true,
+        "image": "https://static.sandbase.ai/examples/59af3541-5dcc-43b7-b2f7-3dae08fda13e/input/84a21f7e-4a5d-452f-a37a-e1a32fa9474e.jpg",
+        "negative_prompt": "people, text",
+        "prompt": "The seasons turn in one continuous shot: grass yellows, leaves blow past, first snow falls and buries the meadow until evening lights glow in the windows. Wind, cowbells fading, then hushed snowfall.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/59af3541-5dcc-43b7-b2f7-3dae08fda13e/output/1e0a5296-7ab4-48a3-b473-23f88cb3a3ff.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "duration": 6,
+        "end_image": "https://static.sandbase.ai/examples/2bf41f7b-56a4-4979-9f5e-58e17fd17f58/input/74dcd31d-5bf4-4eba-9d3b-5116daa054bd.jpg",
+        "generate_audio": true,
+        "image": "https://static.sandbase.ai/examples/2bf41f7b-56a4-4979-9f5e-58e17fd17f58/input/e80f925b-5dff-47a8-8d93-1604576f3435.jpg",
+        "prompt": "Timelapse: the mist burns off, the sun rises and the tulips open row by row as clouds race overhead. Gentle wind and birdsong.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/2bf41f7b-56a4-4979-9f5e-58e17fd17f58/output/6d896db2-4963-41ef-b6db-516cbc094692.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Veo 3.1 First-Last Frame to Video\n\nVeo 3.1 with first and last frame control: send a start image and an end image and Veo generates the motion between them, with native audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 20,000 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `end_image` | image URL, required | — | Last frame. JPEG, PNG, or WebP URL. |\n| `duration` | 4 / 6 / 8 | 8 | Output length in seconds. |\n| `resolution` | `720p` / `1080p` / `4k` | `720p` | Sets the per-second rate. |\n| `aspect_ratio` | `16:9` / `9:16` | — | Output frame shape. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects; turning it off lowers the rate. |\n| `negative_prompt` | string | — | What to avoid. |\n| `seed` | integer 0–4294967295 | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay for output seconds, Google's list price. With audio: $0.40 at 720p, $0.40 at 1080p, $0.60 at 4k. Without audio: $0.20 / $0.20 / $0.40 respectively.\n\n| Output | 720p | 1080p | 4k |\n|---|---|---|---|\n| 4s with audio | $1.60 | $1.60 | $2.40 |\n| 6s with audio | $2.40 | $2.40 | $3.60 |\n| 8s with audio (default) | $3.20 | $3.20 | $4.80 |\n| 8s without audio | $1.60 | $1.60 | $3.20 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Keep both frames compatible in framing and lighting, or describe the transition explicitly.\n- Describe how the subject travels from the first frame to the last.\n\n## Limits\n\n- Both frames are required.\n- Use Veo 3.1 Fast for cheaper drafts.\n\n## Also on SandBase\n\nOther Veo 3.1 endpoints: `google/veo3.1/text-to-video`, `google/veo3.1/image-to-video`, `google/veo3.1/reference-to-video`, `google/veo3.1/video-extend`, `google/veo3.1/fast/text-to-video`, `google/veo3.1/lite/text-to-video`.\n",
   "cover_url": "https://static.sandbase.ai/covers/google/veo3.1/first-last-frame-to-video/cover-v9-263e306cc4.jpg",
   "page_url": "https://www.sandbase.ai/model/google/veo3.1/first-last-frame-to-video",

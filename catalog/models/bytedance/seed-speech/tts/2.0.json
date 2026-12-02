@@ -237,6 +237,35 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "language": "es-mx",
+        "output_format": "mp3",
+        "speed": 1.1,
+        "text": "¡Ahí viene, ahí viene! Después de cien kilómetros por las barrancas, el corredor de sandalias entra al pueblo. ¡La gente no lo puede creer! ¡Está a punto de cruzar la meta!",
+        "voice": "felipe_es",
+        "voice_instruction": "excited sports commentator, fast and rising, shouting at the finish"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/75177b42-9b09-425c-9ee1-b8dfb4851306/output/9a5eff60-4bf0-4be3-a083-7c6b40459ba3.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "output_format": "mp3",
+        "speed": 1.05,
+        "text": "Okay, we made it to Lake Bled and honestly, wow. Mira el castillo encima del acantilado, es increíble. We're renting a little wooden boat to row out to the island church. ¡Vamos!",
+        "voice": "mindy_en_es_id_pt_zh",
+        "voice_instruction": "cheerful travel vlogger talking to camera, casual and bright"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/c934abbd-43eb-4571-a25c-3c9887aef9be/output/63edb499-4e60-4d64-8ee6-c4b46bbf214b.mp3"
+        }
+      ]
     }
   ],
   "readme": "# Bytedance Seed Speech Text to Speech\n\nSeed Speech TTS 2.0 generates expressive, multilingual voiceovers in 10 languages, with pitch, speed, and volume control and a free-text `voice_instruction` for delivery.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string | — | Text to speak. |\n| `output_format` | `mp3` / `opus` | `mp3` | Output file format. |\n| `sample_rate` | 8000 / 16000 / 22050 / 24000 / 32000 / 44100 / 48000 | 24000 | Output sample rate in Hz. |\n| `volume` | number 0.5–2 | 1 | 0.5–2× loudness. |\n| `voice` | `vivi_mixed_en_zh_ja_es_id` / `mindy_en_es_id_pt_zh` / `stokie_en` / `dacey_en` / `tim_en` / `kian_en_zh` / `cedric_en_zh` / `sophie_en_zh` / `jean_en_zh` / `magnus_en_zh` / `mabel_en_zh` / `nadia_en_zh` / `opal_en_zh` / `pearl_en_zh` / `quentin_en_zh` / `vienna_mixed_en_zh` / `alina_mixed_en_zh` / `corinne_mixed_en_zh` / `esther_mixed_en_zh` / `freya_mixed_en_zh` / `gigi_mixed_en_zh` / `holly_mixed_en_zh` / `lyla_mixed_en_zh` / `daisy_mixed_en_zh` / `tracy_es_zh` / `jess_ja_es_id_pt_en_zh` / `pinky_es_ko_mixed_en_zh` / `sweety_ja_es` / `sandy_es_mixed_en_zh` / `sven_de` / `minimi_ja` / `usseau_fr` / `felipe_es` / `han_id` / `martins_pt` / `enzo_it` / `shane_ko` / `bonnie_zh` / `felix_zh` / `celeste_zh` / `monkey_king_zh` | `stokie_en` | Preset voice; names list the languages each voice supports. |\n| `pitch` | integer -12–12 | 0 | Semitones, −12 to 12. |\n| `language` | `zh` / `en` / `ja` / `es-mx` / `id` / `pt-br` / `ko` / `it` / `de` / `fr` | — | Force the text to be read as a single language, disabling automatic language detection. |\n| `voice_instruction` | string | — | How to say it, e.g. “excited sports commentator”. |\n| `speed` | number 0.5–2 | 1 | 0.5–2× speaking rate. |\n\n## Billing\n\n$0.06 per started 1,000 characters of text, with a one-unit minimum.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.06 |\n| 1,000 characters | $0.06 |\n| 2,500 characters | $0.18 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Pick a voice whose language list includes the text's language.\n",

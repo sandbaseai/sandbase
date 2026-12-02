@@ -170,6 +170,21 @@
     {
       "input": {
         "duration": 30,
+        "lyrics": "[verse]\nSaturday morning, the basket's overflowing\nSocks on the stairs and the dryer is going\n[chorus]\nIt's laundry day, fold it all away\nSpin it, rinse it, wear it fresh today",
+        "tags": "funk, brass section, slap bass, upbeat, male vocals"
+      },
+      "output": [
+        {
+          "lyrics": "[verse]\nSaturday morning, the basket's overflowing\nSocks on the stairs and the dryer is going\n[chorus]\nIt's laundry day, fold it all away\nSpin it, rinse it, wear it fresh today",
+          "seed": 1786550520,
+          "tags": "funk, brass section, slap bass, upbeat, male vocals",
+          "url": "https://static.sandbase.ai/examples/c949bfaa-f640-429c-ab55-d026ce68c073/output/d9c07a76-4da9-475b-86ee-71cadf6f7652.wav"
+        }
+      ]
+    },
+    {
+      "input": {
+        "duration": 30,
         "lyrics": "[verse]\nPacked my bags at the edge of town\nLeft the porch light burning low\n[chorus]\nOh, the road is calling me home",
         "tags": "acoustic folk, female vocals, warm fingerpicked guitar, storytelling"
       },

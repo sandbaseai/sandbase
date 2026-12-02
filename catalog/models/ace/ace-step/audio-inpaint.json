@@ -200,6 +200,24 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/55f33ec0-23d8-4953-9af9-badfaeb37ee2/input/029b9c52-53a8-4e09-8c7b-d2072cc5e9a5.wav",
+        "end_time": 14,
+        "lyrics": "[inst]",
+        "start_time": 8,
+        "tags": "surf rock, saxophone solo, reverb guitar, upbeat",
+        "variance": 0.6
+      },
+      "output": [
+        {
+          "lyrics": "[inst]",
+          "seed": 815039579,
+          "tags": "surf rock, saxophone solo, reverb guitar, upbeat",
+          "url": "https://static.sandbase.ai/examples/55f33ec0-23d8-4953-9af9-badfaeb37ee2/output/fd66d602-cdd5-4107-b3dc-d4c25d9926e4.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/3e590639-5f97-4b99-bf78-f0b64e523805/input/7915806e-83f9-4e67-8eeb-a721ec7ee67a.mp3",
         "end_time": 20,
         "start_time": 10,

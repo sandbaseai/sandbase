@@ -2,7 +2,7 @@
 
 `minimax/speech/2.8/hd` · audio model · MiniMax · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.0026 per run, depending on parameters · **Modes:** async
+**Price:** from $0.0053 per run, depending on parameters · **Modes:** async
 
 MiniMax Speech 2.8 HD by MiniMax converts text into expressive, high-fidelity speech in 40+ languages with system or cloned voices and emotion control.
 
@@ -12,7 +12,7 @@ MiniMax Speech 2.8 HD by MiniMax converts text into expressive, high-fidelity sp
 
 | parameters | USD |
 |---|---|
-| defaults | 0.0026 |
+| defaults | 0.0053 |
 
 Formula: `len((params.text ?? "Hello, welcome to Sandbase")) / 1000 * 0.1`
 
@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "minimax/speech/2.8/hd", "text": "Hello, welcome to Sandbase", "voice_id": "Wise_Woman"}'
+  -d '{"model": "minimax/speech/2.8/hd", "emotion": "surprised", "language_boost": "Japanese", "text": "皆さま、お待たせいたしました。まもなく秋冬コレクションのショーが始まります。本日は特別ゲストもご登場です！", "voice_id": "Calm_Woman"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('minimax/speech/2.8/hd', {'text': 'Hello, welcome to Sandbase', 'voice_id': 'Wise_Woman'})
+result = SandBase().run('minimax/speech/2.8/hd', {'emotion': 'surprised', 'language_boost': 'Japanese', 'text': '皆さま、お待たせいたしました。まもなく秋冬コレクションのショーが始まります。本日は特別ゲストもご登場です！', 'voice_id': 'Calm_Woman'})
 print(result["outputs"])
 ```
 
@@ -43,8 +43,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("minimax/speech/2.8/hd", {
-  "text": "Hello, welcome to Sandbase",
-  "voice_id": "Wise_Woman"
+  "emotion": "surprised",
+  "language_boost": "Japanese",
+  "text": "皆さま、お待たせいたしました。まもなく秋冬コレクションのショーが始まります。本日は特別ゲストもご登場です！",
+  "voice_id": "Calm_Woman"
 });
 console.log(result.outputs);
 ```
@@ -54,8 +56,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "minimax/speech/2.8/hd", sandbase.Params{
-	"text": "Hello, welcome to Sandbase",
-	"voice_id": "Wise_Woman",
+	"emotion": "surprised",
+	"language_boost": "Japanese",
+	"text": "皆さま、お待たせいたしました。まもなく秋冬コレクションのショーが始まります。本日は特別ゲストもご登場です！",
+	"voice_id": "Calm_Woman",
 })
 ```
 

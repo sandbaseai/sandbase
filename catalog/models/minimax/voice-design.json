@@ -134,6 +134,30 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "preview_text": "Nothing sticks to this pan, not eggs, not cheese, not even caramel! Order in the next ten minutes and get the lid free!",
+        "prompt": "Energetic female TV shopping host in her thirties, bright clear voice, fast persuasive delivery, American accent"
+      },
+      "output": [
+        {
+          "custom_voice_id": "ttv-voice-2026120210135426-yH1mV8Tf",
+          "url": "https://static.sandbase.ai/examples/141d8f0e-a79c-4962-9cb7-299e97b80be9/output/cb8ab2f7-3291-46ef-af71-6354e6ee29f2.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "preview_text": "Now honey, the secret to a good peach pie is patience and real butter. Don't you rush that crust.",
+        "prompt": "Warm elderly woman in her seventies from the American South, slow gentle pace, slightly raspy, kind and smiling"
+      },
+      "output": [
+        {
+          "custom_voice_id": "ttv-voice-2026120210134426-CIYGazOz",
+          "url": "https://static.sandbase.ai/examples/16851f02-a9e2-4d07-ad55-ffd36aaac4fd/output/3b3202d2-6ee8-48f9-852d-f0b19ac0fb8f.mp3"
+        }
+      ]
     }
   ],
   "readme": "# MiniMax Voice Design\n\nDesign a new reusable voice from a text description of its timbre, age, and style. The response includes the voice ID and a spoken preview.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Describe the voice: gender, age, timbre, accent, and mood. |\n| `preview_text` | string | — | Sentence spoken in the new voice. |\n\n## Billing\n\n$3.00 per designed voice plus $0.03 per started 1,000 description characters.\n\n| Request | Price |\n|---|---|\n| One voice | $3.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Be concrete: “warm, low female voice in her 40s, slight British accent, calm”.\n\n## Limits\n\n- Use the returned voice ID as `voice_id` in MiniMax Speech.\n\n## Also on SandBase\n\nRelated: `minimax/speech/2.8/hd`, `minimax/speech/2.8/turbo`, `minimax/voice-clone`.\n",

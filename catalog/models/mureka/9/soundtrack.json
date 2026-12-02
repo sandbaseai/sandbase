@@ -149,6 +149,19 @@
     },
     {
       "input": {
+        "image_id": "175115105140737",
+        "prompt": "Hypnotic oud and frame drums over an airy synth drone, slow and wandering"
+      },
+      "output": [
+        {
+          "lyrics_sections": null,
+          "song_id": "175115451170818",
+          "url": "https://static.sandbase.ai/examples/95fc8e44-594f-4270-b0ec-66171e28b87f/output/982eda54-4ba3-4b43-9b7b-ea73038ad6fc.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "image_id": "174588363472897",
         "prompt": "Warm, nostalgic piano and soft strings for a family photo slideshow"
       },

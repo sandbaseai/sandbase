@@ -149,6 +149,19 @@
     },
     {
       "input": {
+        "image_id": "175108880728066",
+        "prompt": "Mysterious, gentle waltz with harp, celesta and pizzicato strings"
+      },
+      "output": [
+        {
+          "lyrics_sections": null,
+          "song_id": "175109228986369",
+          "url": "https://static.sandbase.ai/examples/e975c64d-f636-4086-9f07-89f6e12c4764/output/342a14d1-ae28-40d0-969c-07a2dd6c6d42.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "image_id": "174588363472897",
         "prompt": "Warm, nostalgic piano and soft strings for a family photo slideshow"
       },

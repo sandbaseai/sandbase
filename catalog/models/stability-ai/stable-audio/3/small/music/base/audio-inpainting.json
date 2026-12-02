@@ -170,6 +170,20 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/0c8b3efd-67c2-4bc1-a988-a3989699de06/input/dcfa60d8-f8a5-4a36-8a1c-43205d46bfc8.wav",
+        "mask_end_seconds": 10,
+        "mask_start_seconds": 6,
+        "output_format": "mp3",
+        "prompt": "A playful cuíca and samba whistle break over lighter drums"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/0c8b3efd-67c2-4bc1-a988-a3989699de06/output/6cf25e88-d387-451b-a0eb-442846029309.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/fd5a49d4-b9e0-4a8e-ba3e-aa82b98818bd/input/1af81313-7b92-4cf4-b0b1-7620bdb70285.mp3",
         "mask_end_seconds": 20,
         "mask_start_seconds": 12,

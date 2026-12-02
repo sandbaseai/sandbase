@@ -36,7 +36,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "google/gemini-omni-flash/1.2/text-to-video", "prompt": "A cinematic wide shot of a lighthouse on a rocky cliff at dusk, waves crashing below, the beam sweeping across the dark sea."}'
+  -d '{"model": "google/gemini-omni-flash/1.2/text-to-video", "aspect_ratio": "9:16", "duration": 6, "prompt": "Vertical handheld shot of two trekkers in windbreakers at a glacial lake below three granite towers in Patagonia. The woman points at the peaks and says in Spanish: \"Mira, las nubes se están abriendo.\" The man laughs and answers: \"Valió la pena cada paso.\" Strong gusty wind, flapping jackets, distant ice cracking.", "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -44,7 +44,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('google/gemini-omni-flash/1.2/text-to-video', {'prompt': 'A cinematic wide shot of a lighthouse on a rocky cliff at dusk, waves crashing below, the beam sweeping across the dark sea.'})
+result = SandBase().run('google/gemini-omni-flash/1.2/text-to-video', {'aspect_ratio': '9:16', 'duration': 6, 'prompt': 'Vertical handheld shot of two trekkers in windbreakers at a glacial lake below three granite towers in Patagonia. The woman points at the peaks and says in Spanish: "Mira, las nubes se están abriendo." The man laughs and answers: "Valió la pena cada paso." Strong gusty wind, flapping jackets, distant ice cracking.', 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -54,7 +54,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("google/gemini-omni-flash/1.2/text-to-video", {
-  "prompt": "A cinematic wide shot of a lighthouse on a rocky cliff at dusk, waves crashing below, the beam sweeping across the dark sea."
+  "aspect_ratio": "9:16",
+  "duration": 6,
+  "prompt": "Vertical handheld shot of two trekkers in windbreakers at a glacial lake below three granite towers in Patagonia. The woman points at the peaks and says in Spanish: \"Mira, las nubes se están abriendo.\" The man laughs and answers: \"Valió la pena cada paso.\" Strong gusty wind, flapping jackets, distant ice cracking.",
+  "resolution": "720p"
 });
 console.log(result.outputs);
 ```
@@ -64,7 +67,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "google/gemini-omni-flash/1.2/text-to-video", sandbase.Params{
-	"prompt": "A cinematic wide shot of a lighthouse on a rocky cliff at dusk, waves crashing below, the beam sweeping across the dark sea.",
+	"aspect_ratio": "9:16",
+	"duration": 6,
+	"prompt": "Vertical handheld shot of two trekkers in windbreakers at a glacial lake below three granite towers in Patagonia. The woman points at the peaks and says in Spanish: \"Mira, las nubes se están abriendo.\" The man laughs and answers: \"Valió la pena cada paso.\" Strong gusty wind, flapping jackets, distant ice cracking.",
+	"resolution": "720p",
 })
 ```
 

@@ -139,6 +139,29 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "music_length_ms": 30000,
+        "prompt": "Warm indie-folk duet with male and female vocals harmonising, acoustic guitar, banjo and stomps, singing about two friends building a treehouse one summer"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/33677ea6-ab40-4cc6-b2e3-a7c6c3a45ba7/output/93b08db4-b423-4026-927e-f943395610ea.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "force_instrumental": true,
+        "music_length_ms": 20000,
+        "prompt": "Big-band swing instrumental, muted trumpets, saxophone section, walking bass and a crisp ride cymbal, 1940s ballroom energy, 140 BPM"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/1795eaba-7e16-4172-98cf-d4ac679b39dd/output/352907e1-b663-4b38-b28d-53e285e63b98.mp3"
+        }
+      ]
     }
   ],
   "readme": "# ElevenLabs Music\n\nElevenLabs Music generates songs or instrumentals from a prompt, 3 seconds to 10 minutes long.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Genre, mood, instruments, vocals, and lyrics. |\n| `force_instrumental` | boolean | false | Generate without vocals. |\n| `music_length_ms` | integer 3000–600000 | — | Length in milliseconds (3,000–600,000). |\n\n## Billing\n\n$0.60 per started minute, with a one-minute minimum. Without `music_length_ms` the quote assumes 1 minute.\n\n| Length | Price |\n|---|---|\n| 30s | $0.60 |\n| 60s | $0.60 |\n| 150s | $1.80 |\n| 600s | $6.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe structure and vocals; put lyrics in the prompt if you need exact words.\n\n## Limits\n\n- Up to 10 minutes.\n\n## Also on SandBase\n\nOther ElevenLabs Music versions: `elevenlabs/music/2`, `elevenlabs/music/2.5`.\n",

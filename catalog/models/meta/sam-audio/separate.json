@@ -153,6 +153,22 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/a0306d69-3764-45b0-aab8-7328daa6c9db/input/ad8e7f33-b823-4f8f-912b-c8d75fdf9d4d.mp3",
+        "output_format": "wav",
+        "predict_spans": true,
+        "prompt": "toucan calls",
+        "reranking_candidates": 3
+      },
+      "output": [
+        {
+          "duration": 6,
+          "residual_url": "https://static.sandbase.ai/examples/a0306d69-3764-45b0-aab8-7328daa6c9db/output/42e42f95-32e0-47b3-88eb-7a05250bff4d.wav",
+          "url": "https://static.sandbase.ai/examples/a0306d69-3764-45b0-aab8-7328daa6c9db/output/711b1563-1135-4497-a0fc-89a408a242c4.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/fea0c27b-e894-4d26-85e7-bdda458a9a9a/input/650c3fdd-11c3-4882-a556-848766bfc6ea.m4a",
         "predict_spans": true,
         "prompt": "person talking"

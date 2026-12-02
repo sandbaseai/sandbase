@@ -297,6 +297,23 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 6,
+        "generate_audio": true,
+        "negative_prompt": "music, text, subtitles",
+        "prompt": "A six-person raft plunges into a big rapid on the Colorado River between towering red canyon walls. The guide at the back shouts: \"Forward two! Dig in!\" The crew yells as cold water crashes over the bow. Roaring rapids, paddles slapping water.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/17ec9480-693e-4440-91ba-897220b24c2f/output/f3badb16-400e-4067-a11c-8c509c6c1e4e.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Veo 3.1 Fast Text to Video\n\nVeo 3.1 Fast text-to-video, the faster, lower-cost Veo 3.1 tier. Write a scene and get back a 4, 6, or 8 second clip with native audio: dialogue, music, and sound effects generated alongside the picture.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 20,000 characters. |\n| `duration` | 4 / 6 / 8 | 8 | Output length in seconds. |\n| `resolution` | `720p` / `1080p` / `4k` | `720p` | Sets the per-second rate. |\n| `aspect_ratio` | `16:9` / `9:16` | `16:9` | Output frame shape. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects; turning it off lowers the rate. |\n| `negative_prompt` | string | — | What to avoid. |\n| `seed` | integer 0–4294967295 | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay for output seconds, Google's list price. With audio: $0.10 at 720p, $0.12 at 1080p, $0.30 at 4k. Without audio: $0.08 / $0.10 / $0.25 respectively.\n\n| Output | 720p | 1080p | 4k |\n|---|---|---|---|\n| 4s with audio | $0.40 | $0.48 | $1.20 |\n| 6s with audio | $0.60 | $0.72 | $1.80 |\n| 8s with audio (default) | $0.80 | $0.96 | $2.40 |\n| 8s without audio | $0.64 | $0.80 | $2.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, setting, camera, and light, then the sound.\n- Put dialogue in quotes and name the speaker.\n- Use `negative_prompt` for things to keep out of frame.\n\n## Limits\n\n- Clips are 4, 6, or 8 seconds; chain `video-extend` calls for longer shots.\n- Use Veo 3.1 for the highest quality.\n\n## Also on SandBase\n\nOther Veo 3.1 Fast endpoints: `google/veo3.1/fast/image-to-video`, `google/veo3.1/fast/first-last-frame-to-video`, `google/veo3.1/fast/reference-to-video`, `google/veo3.1/fast/video-extend`, `google/veo3.1/text-to-video`, `google/veo3.1/lite/text-to-video`.\n",
   "cover_url": "https://static.sandbase.ai/covers/google/veo3.1/fast/text-to-video/cover-v9-776ee57f5e.jpg",
   "page_url": "https://www.sandbase.ai/model/google/veo3.1/fast/text-to-video",

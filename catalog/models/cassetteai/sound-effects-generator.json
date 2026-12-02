@@ -120,6 +120,18 @@
     },
     {
       "input": {
+        "duration": 8,
+        "prompt": "Hailstones bouncing and clattering on a wooden porch deck with gusting wind and a rumble of thunder"
+      },
+      "output": [
+        {
+          "content_type": "application/octet-stream",
+          "url": "https://static.sandbase.ai/examples/28b9a5d0-eb54-4026-9b73-dd51cbb5caf9/output/7b71418b-c200-4c5b-ab3c-58b81c18ea41.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "duration": 6,
         "prompt": "footsteps crunching on fresh snow in a quiet forest"
       },

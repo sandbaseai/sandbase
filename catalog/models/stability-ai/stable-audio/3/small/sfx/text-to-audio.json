@@ -145,6 +145,18 @@
     },
     {
       "input": {
+        "duration": 10,
+        "output_format": "mp3",
+        "prompt": "Kayak paddle strokes dipping into a calm northern lake, drips from the blade, two common loons calling across the water"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/4a20acd8-798e-49cc-9d4b-7a5229aab1e9/output/6dcdb00c-7cb2-40b8-92c3-57fe18174019.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "duration": 8,
         "prompt": "Sci-fi laser blasts and energy shield impacts"
       },

@@ -170,6 +170,20 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/1badb89c-7cf9-44ee-8e49-905c7c80ae87/input/42cceb0f-dcd2-4035-a7b1-de8f85b96d2e.wav",
+        "mask_end_seconds": 11,
+        "mask_start_seconds": 6,
+        "output_format": "mp3",
+        "prompt": "A passionate solo violin countermelody over the bandoneon"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/1badb89c-7cf9-44ee-8e49-905c7c80ae87/output/b57e3b58-b10f-4b07-9ddc-297ae211bad6.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/63fd5bb6-178b-457b-bf74-c3592a294d1f/input/2dd6d8ed-32c9-4918-a3f7-9c4af1b1dab0.mp3",
         "mask_end_seconds": 20,
         "mask_start_seconds": 12,

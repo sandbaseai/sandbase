@@ -139,6 +139,18 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "prompt": "Restyle the whole clip as hand-drawn 2D anime with bold cel shading and ink outlines, and replace the background with a starry night sky full of shooting stars",
+        "resolution": "480p",
+        "video": "https://static.sandbase.ai/examples/cbadc098-d4fb-40fc-980a-12241ec18655/input/40e775ca-bdb7-40c2-8d45-5ee598bf021a.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/cbadc098-d4fb-40fc-980a-12241ec18655/output/f6710227-6f2a-455a-aec7-86dd6f3cd72a.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Grok Imagine Video Edit\n\nGrok Imagine Video edit: change an existing clip with an instruction while keeping its motion.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 4,096 characters. |\n| `video` | video URL, required | — | Source clip. |\n| `resolution` | `auto` / `480p` / `720p` | `auto` | Sets the per-second rate. |\n\n## Billing\n\n$0.08 per output second at 720p and $0.06 otherwise; the output matches the source length. The quote before submission assumes 5 seconds.\n\n| Output | auto | 480p | 720p |\n|---|---|---|---|\n| 3s source | $0.18 | $0.18 | $0.24 |\n| 5s source | $0.30 | $0.30 | $0.40 |\n| 8s source | $0.48 | $0.48 | $0.64 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound.\n\n## Also on SandBase\n\nOther Grok Imagine Video endpoints: `xai/grok-imagine-video/text-to-video`, `xai/grok-imagine-video/image-to-video`, `xai/grok-imagine-video/reference-to-video`, `xai/grok-imagine-video/video-extend`, `xai/grok-imagine-video/1.5/text-to-video` (1.5, newer).\n",

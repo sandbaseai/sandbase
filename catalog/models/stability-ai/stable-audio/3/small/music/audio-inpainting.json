@@ -170,6 +170,20 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/36f0e35a-c6be-4fd8-bbf4-3407bae465f0/input/5930e997-8131-4e3c-ae8f-cef94206276c.wav",
+        "mask_end_seconds": 9,
+        "mask_start_seconds": 5,
+        "output_format": "mp3",
+        "prompt": "A bright trumpet fanfare over the steel pans"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/36f0e35a-c6be-4fd8-bbf4-3407bae465f0/output/4ad03a3b-0261-4d24-a3ce-8e03db1c5e20.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/8499ed03-fd6a-4c90-afc2-35b2a89194db/input/0f0743dd-c57a-4c43-a2fb-ac5455aab0f3.mp3",
         "mask_end_seconds": 20,
         "mask_start_seconds": 12,

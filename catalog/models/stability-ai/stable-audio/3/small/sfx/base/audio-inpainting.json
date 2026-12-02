@@ -170,6 +170,20 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/0f0a7e80-d950-4e3e-95f9-5f8dddf72f78/input/06abbdff-411c-4cd0-acbf-f82483635f3c.mp3",
+        "mask_end_seconds": 5.5,
+        "mask_start_seconds": 3.5,
+        "output_format": "mp3",
+        "prompt": "A sharp beaver tail slap on the water followed by ripples"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/0f0a7e80-d950-4e3e-95f9-5f8dddf72f78/output/781031bf-87ef-42e7-84ce-b1b76d5f8a10.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/70de7908-93e9-45cb-a5e9-678a4b7ee9c0/input/5d456df8-4818-4c6c-852f-7b81efd17bfb.mp3",
         "mask_end_seconds": 4,
         "mask_start_seconds": 2,

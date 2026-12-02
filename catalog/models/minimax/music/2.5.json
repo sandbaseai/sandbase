@@ -176,6 +176,18 @@
     },
     {
       "input": {
+        "lyrics": "",
+        "lyrics_optimizer": true,
+        "prompt": "Playful children's song with ukulele, xylophone and handclaps, a cheerful sing-along about brushing teeth before bedtime"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/24af5e13-a190-4603-8eb1-a81cb058a709/output/06a73780-b4ea-4258-be51-071627ae421b.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "is_instrumental": true,
         "prompt": "Lo-fi hip hop study beat, mellow Rhodes piano, vinyl crackle, soft boom-bap drums, 80 BPM"
       },

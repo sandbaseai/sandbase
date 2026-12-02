@@ -144,6 +144,32 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "duration": 20,
+        "negative_prompt": "drums, vocals",
+        "output_format": "mp3",
+        "prompt": "Elegant string quartet, light and romantic, waltz feel, for a garden wedding reception, 90 BPM"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/54b2a2a3-8be9-4957-8cc8-6784ae154205/output/fd46f82a-e192-43f6-8c73-c7fbe820a05b.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "duration": 20,
+        "negative_prompt": "music",
+        "output_format": "mp3",
+        "prompt": "Busy restaurant kitchen during dinner service: sizzling pans, plates clattering, a ticket printer, chefs calling orders, extractor fan hum"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/5484eb38-e78c-4c41-9223-88584f542a0c/output/c69b8738-a5bc-42cf-acfd-4c7d52647767.mp3"
+        }
+      ]
     }
   ],
   "readme": "# Stable Audio 3 Medium Text to Audio\n\nStable Audio 3 Medium generates music, ambience, and sound design up to about 6 minutes from a prompt.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `duration` | integer 1–380 | 30 | Length in seconds (1–380). |\n| `output_format` | `mp3` / `wav` / `flac` / `ogg` / `opus` / `m4a` / `aac` | `mp3` | Output file format. |\n| `negative_prompt` | string | — | What to avoid. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.0376 per generation.\n\n| Request | Price |\n|---|---|\n| One track | $0.0376 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name genre, instruments, tempo, and mood.\n\n## Also on SandBase\n\nRelated: `stability-ai/stable-audio/3/small/music/text-to-audio`.\n",

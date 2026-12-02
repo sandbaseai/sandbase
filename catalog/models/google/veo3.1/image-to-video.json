@@ -305,6 +305,37 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "duration": 8,
+        "generate_audio": true,
+        "image": "https://static.sandbase.ai/examples/57f4857a-7b89-4119-a19b-3bc814240757/input/3b84edc3-8dee-4e0e-9335-98435fee53a8.jpg",
+        "negative_prompt": "music",
+        "prompt": "The hiker walks across the swaying bridge as fog rolls through the ravine; the camera slowly dollies back along the planks. Creaking ropes, dripping water and a stream far below.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/57f4857a-7b89-4119-a19b-3bc814240757/output/2b6d399b-254d-49e5-ba62-9b2333600739.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "duration": 6,
+        "generate_audio": true,
+        "image": "https://static.sandbase.ai/examples/49977d74-9147-49e2-8626-329201a4fe60/input/c9fdd7af-2abe-46cc-8783-475ac20a73f0.jpg",
+        "prompt": "The silverback looks at the camera, rises slightly and beats its chest twice, then settles and pulls a bamboo stalk to chew. Hollow chest drumming, rustling leaves, distant bird calls.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/49977d74-9147-49e2-8626-329201a4fe60/output/6c3b825b-a8af-4b00-aed8-a65ed216de8d.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Veo 3.1 Image to Video\n\nVeo 3.1 image-to-video, Google's highest-quality video model. `image` becomes the first frame and the prompt directs motion, camera, and sound for a 4–8 second clip.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 20,000 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `duration` | 4 / 6 / 8 | 8 | Output length in seconds. |\n| `resolution` | `720p` / `1080p` / `4k` | `720p` | Sets the per-second rate. |\n| `aspect_ratio` | `16:9` / `9:16` | — | Output frame shape. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects; turning it off lowers the rate. |\n| `negative_prompt` | string | — | What to avoid. |\n| `seed` | integer 0–4294967295 | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay for output seconds, Google's list price. With audio: $0.40 at 720p, $0.40 at 1080p, $0.60 at 4k. Without audio: $0.20 / $0.20 / $0.40 respectively.\n\n| Output | 720p | 1080p | 4k |\n|---|---|---|---|\n| 4s with audio | $1.60 | $1.60 | $2.40 |\n| 6s with audio | $2.40 | $2.40 | $3.60 |\n| 8s with audio (default) | $3.20 | $3.20 | $4.80 |\n| 8s without audio | $1.60 | $1.60 | $3.20 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe what moves and what the audio should be, not what is already visible.\n- Match `aspect_ratio` to the input image.\n\n## Limits\n\n- One input image; use first-last-frame-to-video to control the ending.\n- Use Veo 3.1 Fast for cheaper drafts.\n\n## Also on SandBase\n\nOther Veo 3.1 endpoints: `google/veo3.1/text-to-video`, `google/veo3.1/first-last-frame-to-video`, `google/veo3.1/reference-to-video`, `google/veo3.1/video-extend`, `google/veo3.1/fast/text-to-video`, `google/veo3.1/lite/text-to-video`.\n",
   "cover_url": "https://static.sandbase.ai/covers/google/veo3.1/image-to-video/cover-v9-ec5b4eb35f.jpg",
   "page_url": "https://www.sandbase.ai/model/google/veo3.1/image-to-video",

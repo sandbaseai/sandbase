@@ -207,6 +207,23 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "images": [
+          "https://static.sandbase.ai/examples/47fce2e5-100e-4ead-a48d-ad8f24b6eb21/input/737e4b0b-be25-47e7-9393-bcbf03a7b895.jpg",
+          "https://static.sandbase.ai/examples/47fce2e5-100e-4ead-a48d-ad8f24b6eb21/input/1edb32f4-1116-4494-a53b-192522f0ad19.jpg"
+        ],
+        "prompt": "<IMAGE_0> bounces across <IMAGE_1>, slides down a jelly slide and lands with a squeaky boing, then waves at the camera; bright cartoon sound effects",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/47fce2e5-100e-4ead-a48d-ad8f24b6eb21/output/ca4d0c62-0619-482c-b96e-b8d0f75f3e05.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Grok Imagine Video 1.5 Reference to Video\n\nGrok Imagine Video 1.5 reference-to-video: reference images keep characters and objects consistent in a 1–15 second clip.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 4,096 characters. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output frame shape. |\n| `resolution` | `480p` / `720p` | `720p` | Sets the per-second rate. |\n| `duration` | integer 1–15 | 8 | Output length in seconds. |\n| `images` | image URL[], required | — | Reference images, Image 1, Image 2, … |\n\n## Billing\n\nPer output second: $0.08 at 480p and $0.14 at 720p, plus $0.01 per reference image.\n\n| Output | 480p | 720p |\n|---|---|---|\n| 8s (default) | $0.65 | $1.13 |\n| 15s | $1.21 | $2.11 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound.\n\n## Also on SandBase\n\nOther Grok Imagine Video 1.5 endpoints: `xai/grok-imagine-video/1.5/text-to-video`, `xai/grok-imagine-video/1.5/image-to-video`, `xai/grok-imagine-video/1.5/lite/text-to-video`, `xai/grok-imagine-video/1.5/lite/image-to-video`, `xai/grok-imagine-video/text-to-video` (previous version).\n",

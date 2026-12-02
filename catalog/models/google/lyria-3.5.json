@@ -127,6 +127,26 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "prompt": "Andalusian rumba flamenca, 110 BPM, two flamenco guitars, palmas hand claps, cajón and electric bass, passionate female vocal in Spanish.\n[Verso]\nVentanas abiertas, la sierra nevada\nel sol en la cara, la tarde dorada\n[Estribillo]\nVámonos, vámonos, carretera y viento\nque se quede atrás todo lo que siento\n[Puente]\nOlivos y piedra, el cielo de plata\nla luna me espera donde el camino acaba\n[Estribillo]"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/3b90bfc4-b5d5-4a4d-97be-1ca8a2435a14/output/413bf89c-7389-4ca5-91c1-1a0e3485274b.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "prompt": "Bluegrass song, 120 BPM, banjo rolls, fiddle, mandolin chop and upright bass, warm male lead with two-part harmony on the chorus.\n[Verse]\nLaced my boots in Georgia with the morning in my eyes\nTwo thousand miles of ridges underneath the open skies\n[Chorus]\nKeep on walking, white blaze on the tree\nEvery mountain I climb is calling me\n[Verse]\nRain in the Smokies and the shelters full of song\nStrangers turned to family when the nights were cold and long\n[Bridge]\nMaine is a whisper, still so far away\nBut I'm a little closer every single day\n[Chorus]"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/78f5a199-1243-4a85-8fd8-505727626a35/output/27df6275-e305-47e3-b6de-f6817ae19c6e.mp3"
+        }
+      ]
     }
   ],
   "readme": "# Lyria 3.5\n\nLyria 3.5 is Google's music model for full songs: verses, choruses, and bridges with expressive vocals, timed lyrics, and full arrangements. An optional image sets the mood.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Genre, mood, instruments, tempo, vocal style, and lyrics. Up to 5,000 characters. |\n| `image` | image URL | — | Optional image whose mood the music should match. |\n\n## Billing\n\n$0.10 per song.\n\n| Request | Price |\n|---|---|\n| One song | $0.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name the genre, tempo, and instrumentation first, then the vocal style.\n- Mark lyric sections, e.g. `[Verse]`, `[Chorus]`.\n\n## Limits\n\n- One song per request.\n",

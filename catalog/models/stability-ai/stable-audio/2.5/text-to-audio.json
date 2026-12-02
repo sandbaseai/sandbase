@@ -129,6 +129,17 @@
     },
     {
       "input": {
+        "duration": 40,
+        "prompt": "Amazon rainforest at dawn: distant howler monkeys roaring, cicadas rising, macaws calling overhead, then thunder and a heavy tropical downpour on broad leaves, immersive stereo field recording"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/3ccb94c1-1f8f-4147-9c36-64a031a92671/output/ec8c2b01-3a8a-44b0-88a0-80c42fee4d0a.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "duration": 20,
         "prompt": "Warm acoustic folk instrumental with fingerpicked guitar and harmonica"
       },

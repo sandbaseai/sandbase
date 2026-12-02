@@ -162,6 +162,23 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/1907354f-c7dc-4441-9abc-c46eb9cdb4e0/input/4b75bc6c-eeb6-4620-a92d-c12ca90c1bbb.wav",
+        "output_format": "wav",
+        "separation_model": "htdemucs_6s"
+      },
+      "output": [
+        {
+          "bass_url": "https://static.sandbase.ai/examples/1907354f-c7dc-4441-9abc-c46eb9cdb4e0/output/aa7b0b94-f0e9-4ac7-85dc-5d3050bf0d36.wav",
+          "drums_url": "https://static.sandbase.ai/examples/1907354f-c7dc-4441-9abc-c46eb9cdb4e0/output/100d050a-0371-4d19-9e3a-aa3db2f1d434.wav",
+          "guitar_url": "https://static.sandbase.ai/examples/1907354f-c7dc-4441-9abc-c46eb9cdb4e0/output/3e6adb58-ca4e-442b-acc6-62fe438320bc.wav",
+          "other_url": "https://static.sandbase.ai/examples/1907354f-c7dc-4441-9abc-c46eb9cdb4e0/output/feeb127d-5f1d-4733-8abc-a0846c3262ef.wav",
+          "piano_url": "https://static.sandbase.ai/examples/1907354f-c7dc-4441-9abc-c46eb9cdb4e0/output/05409f9b-4f9c-4a12-9289-c9d1dc007568.wav",
+          "url": "https://static.sandbase.ai/examples/1907354f-c7dc-4441-9abc-c46eb9cdb4e0/output/82f03a4f-cd63-46e1-ae39-848ebf28c638.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/2af3f33a-33f4-4a64-a4ff-f33a517e9d43/input/62cee02c-d27d-4ce1-b3a2-46293836583f.mp3",
         "separation_model": "htdemucs_ft"
       },

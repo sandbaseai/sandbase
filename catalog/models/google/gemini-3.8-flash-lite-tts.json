@@ -162,6 +162,30 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "prompt": "Atención, senderistas. Se espera niebla densa en los Picos de Europa a partir de las cinco de la tarde. Manténganse en los caminos señalizados, lleven ropa de abrigo y no se acerquen a los bordes de los barrancos.",
+        "style_instructions": "Clear, firm park ranger announcement in Castilian Spanish, steady pace",
+        "voice": "Schedar"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/dcc19417-006d-4e94-9f62-569a90ac21d9/output/e4067402-385b-4da3-b248-033d250ec277.wav"
+        }
+      ]
+    },
+    {
+      "input": {
+        "prompt": "Stop here for a moment. Let your pack settle on your shoulders. Breathe in through your nose and smell the pine and the damp earth. Breathe out slowly. Listen for the creek below the trail. When you're ready, take the next step.",
+        "style_instructions": "Soft, slow and calm, like a meditation teacher speaking outdoors, gentle smile",
+        "voice": "Aoede"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/43c9a89f-f127-4ecb-81dc-4ab1a50b1dce/output/d9d23153-2398-42f3-aaff-7e65821fe86f.wav"
+        }
+      ]
     }
   ],
   "readme": "# Gemini 3.8 Flash Lite TTS\n\nGemini 3.8 Flash Lite TTS: the lower-cost Gemini voice model, with the same 30 prebuilt voices and natural-language style direction.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text to speak. |\n| `style_instructions` | string | — | How to say it, e.g. “calm newsreader”. |\n| `voice` | `Achernar` / `Achird` / `Algenib` / `Algieba` / `Alnilam` / `Aoede` / `Autonoe` / `Callirrhoe` / `Charon` / `Despina` / `Enceladus` / `Erinome` / `Fenrir` / `Gacrux` / `Iapetus` / `Kore` / `Laomedeia` / `Leda` / `Orus` / `Pulcherrima` / `Puck` / `Rasalgethi` / `Sadachbia` / `Sadaltager` / `Schedar` / `Sulafat` / `Umbriel` / `Vindemiatrix` / `Zephyr` / `Zubenelgenubi` | `Kore` | Prebuilt voice. |\n\n## Billing\n\n$0.03 per started 1,000 characters of text, with a one-unit minimum.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.03 |\n| 1,000 characters | $0.03 |\n| 2,500 characters | $0.09 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Keep style direction short and concrete.\n\n## Limits\n\n- Single speaker per request.\n\n## Also on SandBase\n\nRelated: `google/gemini-3.8-flash-tts` (higher quality), `google/gemini-3.1-flash-tts` (multi-speaker).\n",

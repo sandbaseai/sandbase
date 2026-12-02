@@ -148,6 +148,19 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/bfa947e0-e6d0-4f93-ad29-aaa9aa520b03/input/e1f68a35-ecc2-42e0-a268-bf9855d25a14.wav",
+        "image": "https://static.sandbase.ai/examples/bfa947e0-e6d0-4f93-ad29-aaa9aa520b03/input/82db9eeb-fbb5-4431-945a-eb0a05952f33.jpg",
+        "motion_prompt": "Relaxed, glances to the side as if looking for the rider, then nods.",
+        "resolution": "1080p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/bfa947e0-e6d0-4f93-ad29-aaa9aa520b03/output/e3d28b31-3708-4dbd-ad54-38a250197537.mp4"
+        }
+      ]
     }
   ],
   "readme": "# HeyGen Avatar 6 Turbo Image to Video\nHeyGen Avatar 6 Turbo turns one photo of a person and a speech track into a talking video with natural motion and lip-sync. Turbo is the faster, lower-cost tier.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image file or URL, required | — | Front-facing photo. |\n| `audio` | audio file or URL, required | — | Sets the video length. |\n| `motion_prompt` | string | — | Direction for motion and expression. |\n| `motion_expressiveness` | `default` / `less` | `default` | `less` for calmer motion. |\n| `resolution` | `1080p` / `2k` | `1080p` | Sets the per-second rate. |\n## Billing\n$0.06 per output second at 1080p, $0.0875 at 2k. Length follows the speech audio; the quote before submission assumes 5 seconds.\n| Output | 1080p | 2k |\n|---|---|---|\n| 10s | $0.60 | $0.875 |\n| 60s | $3.60 | $5.25 |\nFailed runs are not charged.\n## Also on SandBase\nRelated: `heygen/avatar6-turbo/ref-video-to-video`, `heygen/avatar6-turbo/identity-to-video`, `heygen/avatar5/digital-twin`.\n",

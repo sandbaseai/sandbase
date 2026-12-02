@@ -170,6 +170,20 @@
     },
     {
       "input": {
+        "bitrate": 128000,
+        "format": "mp3",
+        "lyrics": "[Intro]\nOoh-wah, ooh-wah\n[Verse]\nDown on Elm Street, the bell rings at three\nGrandpa's scooping vanilla for you and me\n[Chorus]\nTwo scoops, a cherry, sit a while and stay\nSweet little parlour at the end of the day",
+        "prompt": "1950s doo-wop, cheerful male lead with harmony backing vocals, upright bass, finger snaps, for a family-run ice cream parlour",
+        "sample_rate": 44100
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/75ff917b-626a-4305-942f-e078c0deccdd/output/1da8a9ba-dd61-450f-867d-ee190b16fd4f.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "lyrics": "[verse]\nDusty boots and a pickup truck\nRadio playing, feeling lucky\n[chorus]\nRolling down that open road, singing all the way home",
         "prompt": "Upbeat country pop, banjo, handclaps, male vocals, summer road trip"
       },

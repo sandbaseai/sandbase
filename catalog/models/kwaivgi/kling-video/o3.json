@@ -511,6 +511,41 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "9:16",
+        "duration": 5,
+        "generate_audio": false,
+        "images": [
+          "https://static.sandbase.ai/examples/89185dca-ff76-49ef-8e7b-ae8ffc873a75/input/456463fb-9595-4e46-9d0d-c8c62fac4b24.jpg",
+          "https://static.sandbase.ai/examples/89185dca-ff76-49ef-8e7b-ae8ffc873a75/input/5cde9bd9-42ad-41b1-b3b0-a0d274ca22a7.jpg"
+        ],
+        "prompt": "The woman from @Image2 walks through a gleaming art-deco hotel lobby carrying the straw handbag from @Image1, she pauses at the brass reception desk and smiles over her shoulder, tracking shot",
+        "resolution": "standard"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/89185dca-ff76-49ef-8e7b-ae8ffc873a75/output/5f954064-1c2a-459b-b3c0-a3dcab490fa2.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "duration": 5,
+        "end_image": "https://static.sandbase.ai/examples/9ed72486-22fc-4034-819c-d4b40aef68a1/input/0204f870-dd52-45b6-986c-8093b5c23a9a.jpg",
+        "generate_audio": false,
+        "image": "https://static.sandbase.ai/examples/9ed72486-22fc-4034-819c-d4b40aef68a1/input/2196cc6e-95e1-48e0-9bd3-2035aaa74eac.jpg",
+        "prompt": "Time-lapse style transition: furniture, rugs, plants and shelves appear piece by piece until the bare room becomes a cosy reading nook, camera locked off",
+        "resolution": "standard"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/9ed72486-22fc-4034-819c-d4b40aef68a1/output/203cd95c-d71a-4f99-bc0a-ebd21ae09008.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Kling O3\n\nA single endpoint for Kling O3: text-to-video, image-to-video (with optional end frame), reference images, and video reference in one schema. Pick the tier with `resolution`.\n\n## Pick an input mode\n\n| Mode | Send |\n|---|---|\n| Text | `prompt` only |\n| Frames | `image`, optional `end_image` |\n| References | `images` (refer to them as @Image1, …) |\n| Video reference | `video`, optional `images` |\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,500 characters. |\n| `resolution` | `standard` / `pro` / `4k` | `standard` | Tier: `standard`, `pro`, or `4k`; sets the per-second rate. |\n| `image` | image URL | — | Optional first frame. |\n| `video` | video URL | — | Optional reference video. |\n| `keep_original_sound` | boolean | true | Keep the reference video's audio track. |\n| `character_orientation` | `image` / `video` | — | `video` follows the reference video's orientation (better for complex moves, up to 30s); `image` follows the image (better for camera moves, up to 10s). |\n| `end_image` | image URL | — | Optional last frame. |\n| `images` | image URL[] | — | Reference images, referred to as @Image1, @Image2, … in the prompt. |\n| `duration` | 3–15 | 5 | Output length in seconds. |\n| `aspect_ratio` | `16:9` / `9:16` / `1:1` | `16:9` | Output frame shape. |\n| `generate_audio` | boolean | true | Generate native audio with the clip. |\n| `shot_type` | `customize` / `intelligent` | `customize` | `customize` follows your `multi_prompt` shot list; `intelligent` lets the model plan the cuts. |\n| `multi_prompt` | object[] | — | Optional list of shots, each with its own prompt and duration. |\n\n## Billing\n\nYou pay per output second. Standard: $0.112 with audio, $0.084 without. Pro: $0.14 with audio, $0.112 without. 4K: $0.42. With a reference `video`: $0.126 (standard) or $0.168 (pro).\n\n| Output | standard | pro | 4k |\n|---|---|---|---|\n| 5s with audio | $0.56 | $0.70 | $2.10 |\n| 5s without audio | $0.42 | $0.56 | $2.10 |\n| 5s with reference video | $0.63 | $0.84 | $2.10 |\n| 10s with audio | $1.12 | $1.40 | $4.20 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera move, and light in order.\n- For several shots, use `multi_prompt` with one entry per shot.\n- Refer to references as @Image1, @Video1.\n\n## Limits\n\n- Clips are 3–15 seconds.\n\n## Also on SandBase\n\nRelated: `kwaivgi/kling-video/o3/pro/text-to-video` (single-mode endpoint), `kwaivgi/kling-video/o3/pro/image-to-video` (single-mode endpoint).\n",
   "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-video/o3/cover-v9-ab6dab2f58.jpg",
   "page_url": "https://www.sandbase.ai/model/kwaivgi/kling-video/o3",

@@ -169,6 +169,21 @@
     },
     {
       "input": {
+        "duration": 20,
+        "instrumental": true,
+        "prompt": "A warm, gentle acoustic guitar and piano instrumental for a family furniture store commercial, cosy and trustworthy"
+      },
+      "output": [
+        {
+          "lyrics": "[inst]",
+          "seed": 164265955,
+          "tags": "Acoustic, Folk, Gentle, Warm, Instrumental, Family, Trustworthy, Cosy, Soft, Mellow, Homely",
+          "url": "https://static.sandbase.ai/examples/0b12e004-e608-459e-b2ee-e5aba2b32e8c/output/faf76fb3-2ea9-4a76-9cf7-1aaa670286bb.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "duration": 30,
         "instrumental": true,
         "prompt": "An upbeat synthwave instrumental for a retro racing game, with driving arpeggios and gated drums"

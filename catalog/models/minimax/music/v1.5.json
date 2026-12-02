@@ -170,6 +170,18 @@
     },
     {
       "input": {
+        "format": "mp3",
+        "lyrics": "[verse]\nDans la petite boutique de la rue du Bac\nMadame coud des chapeaux de feutre et de paille\n[chorus]\nUn ruban bleu, une plume légère\nEt tout Paris se croit en vacances",
+        "prompt": "French chanson, accordion and upright bass, nostalgic Parisian waltz, female vocals"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/8b48fe92-fb70-4c0a-ba7f-e044eec0bd9e/output/bf1d188f-3210-4a1e-b187-4c4036f90a44.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "lyrics": "[verse]\nNeon signs are glowing on the bay\nYou and me are dancing all the way\n[chorus]\nStay with me tonight, under city lights",
         "prompt": "80s Japanese city pop, groovy bass, bright synths, female vocals"
       },

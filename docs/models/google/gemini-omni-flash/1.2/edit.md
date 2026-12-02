@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "google/gemini-omni-flash/1.2/edit", "prompt": "Make this video anime. Keep everything else the same.", "video": "https://static.sandbase.ai/examples/google/gemini-omni-flash/edit/input_video_0.mp4"}'
+  -d '{"model": "google/gemini-omni-flash/1.2/edit", "prompt": "Turn the weather into a sudden snow flurry; flakes settle on the kayak and the paddler pulls up her hood", "resolution": "720p", "video": "https://static.sandbase.ai/examples/18223390-1882-4f4d-a55c-67b3188aa57f/input/dfe099ba-b4b3-4da8-9f27-f3b2b96d5e36.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('google/gemini-omni-flash/1.2/edit', {'prompt': 'Make this video anime. Keep everything else the same.', 'video': 'https://static.sandbase.ai/examples/google/gemini-omni-flash/edit/input_video_0.mp4'})
+result = SandBase().run('google/gemini-omni-flash/1.2/edit', {'prompt': 'Turn the weather into a sudden snow flurry; flakes settle on the kayak and the paddler pulls up her hood', 'resolution': '720p', 'video': 'https://static.sandbase.ai/examples/18223390-1882-4f4d-a55c-67b3188aa57f/input/dfe099ba-b4b3-4da8-9f27-f3b2b96d5e36.mp4'})
 print(result["outputs"])
 ```
 
@@ -39,8 +39,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("google/gemini-omni-flash/1.2/edit", {
-  "prompt": "Make this video anime. Keep everything else the same.",
-  "video": "https://static.sandbase.ai/examples/google/gemini-omni-flash/edit/input_video_0.mp4"
+  "prompt": "Turn the weather into a sudden snow flurry; flakes settle on the kayak and the paddler pulls up her hood",
+  "resolution": "720p",
+  "video": "https://static.sandbase.ai/examples/18223390-1882-4f4d-a55c-67b3188aa57f/input/dfe099ba-b4b3-4da8-9f27-f3b2b96d5e36.mp4"
 });
 console.log(result.outputs);
 ```
@@ -50,8 +51,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "google/gemini-omni-flash/1.2/edit", sandbase.Params{
-	"prompt": "Make this video anime. Keep everything else the same.",
-	"video": "https://static.sandbase.ai/examples/google/gemini-omni-flash/edit/input_video_0.mp4",
+	"prompt": "Turn the weather into a sudden snow flurry; flakes settle on the kayak and the paddler pulls up her hood",
+	"resolution": "720p",
+	"video": "https://static.sandbase.ai/examples/18223390-1882-4f4d-a55c-67b3188aa57f/input/dfe099ba-b4b3-4da8-9f27-f3b2b96d5e36.mp4",
 })
 ```
 

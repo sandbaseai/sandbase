@@ -42,7 +42,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "google/veo3.1/fast/image-to-video", "prompt": "A monkey and polar bear host a casual podcast about AI inference, bringing their unique perspectives from different environments (tropical vs. arctic) to discuss how AI systems make decisions and process information.\nSample Dialogue:\nMonkey (Banana): \"Welcome back to Bananas & Ice! I am Banana\"\nPolar Bear (Ice): \"And I'\''m Ice!\"", "image": "<image>"}'
+  -d '{"model": "google/veo3.1/fast/image-to-video", "aspect_ratio": "9:16", "duration": 4, "generate_audio": false, "image": "https://static.sandbase.ai/examples/cac28467-db0e-44b7-aca1-ea03b48f1a89/input/50767ae5-b17e-4133-8676-e16515ed224e.jpg", "negative_prompt": "blurry, distorted skis", "prompt": "The skier glides toward the camera with smooth double-pole strokes, puffs of breath in the cold air, snow falling from a branch.", "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -50,7 +50,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('google/veo3.1/fast/image-to-video', {'prompt': 'A monkey and polar bear host a casual podcast about AI inference, bringing their unique perspectives from different environments (tropical vs. arctic) to discuss how AI systems make decisions and process information.\nSample Dialogue:\nMonkey (Banana): "Welcome back to Bananas & Ice! I am Banana"\nPolar Bear (Ice): "And I\'m Ice!"', 'image': '<image>'})
+result = SandBase().run('google/veo3.1/fast/image-to-video', {'aspect_ratio': '9:16', 'duration': 4, 'generate_audio': False, 'image': 'https://static.sandbase.ai/examples/cac28467-db0e-44b7-aca1-ea03b48f1a89/input/50767ae5-b17e-4133-8676-e16515ed224e.jpg', 'negative_prompt': 'blurry, distorted skis', 'prompt': 'The skier glides toward the camera with smooth double-pole strokes, puffs of breath in the cold air, snow falling from a branch.', 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -60,8 +60,13 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("google/veo3.1/fast/image-to-video", {
-  "prompt": "A monkey and polar bear host a casual podcast about AI inference, bringing their unique perspectives from different environments (tropical vs. arctic) to discuss how AI systems make decisions and process information.\nSample Dialogue:\nMonkey (Banana): \"Welcome back to Bananas & Ice! I am Banana\"\nPolar Bear (Ice): \"And I'm Ice!\"",
-  "image": "<image>"
+  "aspect_ratio": "9:16",
+  "duration": 4,
+  "generate_audio": false,
+  "image": "https://static.sandbase.ai/examples/cac28467-db0e-44b7-aca1-ea03b48f1a89/input/50767ae5-b17e-4133-8676-e16515ed224e.jpg",
+  "negative_prompt": "blurry, distorted skis",
+  "prompt": "The skier glides toward the camera with smooth double-pole strokes, puffs of breath in the cold air, snow falling from a branch.",
+  "resolution": "720p"
 });
 console.log(result.outputs);
 ```
@@ -71,8 +76,13 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "google/veo3.1/fast/image-to-video", sandbase.Params{
-	"prompt": "A monkey and polar bear host a casual podcast about AI inference, bringing their unique perspectives from different environments (tropical vs. arctic) to discuss how AI systems make decisions and process information.\nSample Dialogue:\nMonkey (Banana): \"Welcome back to Bananas & Ice! I am Banana\"\nPolar Bear (Ice): \"And I'm Ice!\"",
-	"image": "<image>",
+	"aspect_ratio": "9:16",
+	"duration": 4,
+	"generate_audio": false,
+	"image": "https://static.sandbase.ai/examples/cac28467-db0e-44b7-aca1-ea03b48f1a89/input/50767ae5-b17e-4133-8676-e16515ed224e.jpg",
+	"negative_prompt": "blurry, distorted skis",
+	"prompt": "The skier glides toward the camera with smooth double-pole strokes, puffs of breath in the cold air, snow falling from a branch.",
+	"resolution": "720p",
 })
 ```
 

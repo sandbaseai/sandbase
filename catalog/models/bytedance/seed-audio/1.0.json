@@ -201,6 +201,21 @@
     {
       "input": {
         "multilingual": true,
+        "output_format": "mp3",
+        "reference_audios": [
+          "https://static.sandbase.ai/examples/d04478cb-a90e-437c-8441-d09b0d16c77e/input/c87a3d18-8a7e-47e4-b476-351514c7a68e.wav"
+        ],
+        "text": "Using the voice of @Audio1: Bienvenue au refuge ! Posez vos sacs, enlevez vos chaussures, et venez vous réchauffer. Le dîner est à sept heures, et demain on part avant le lever du soleil."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/d04478cb-a90e-437c-8441-d09b0d16c77e/output/07497644-e7dc-4395-8b5c-b21b72203eca.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "multilingual": true,
         "text": "Good morning everyone! 早上好，今天的会议改到下午三点。See you there!",
         "voice": "vivi_mixed_en_zh_ja_es_id"
       },

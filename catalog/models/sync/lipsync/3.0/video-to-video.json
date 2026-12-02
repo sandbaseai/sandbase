@@ -139,6 +139,18 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/da733725-2efc-4a2b-985c-cc043e26b3d0/input/0a6fa259-7e19-472e-8996-156fbfcd6870.wav",
+        "sync_mode": "cut_off",
+        "video": "https://static.sandbase.ai/examples/da733725-2efc-4a2b-985c-cc043e26b3d0/input/faa5c988-f8d0-486a-b1bf-066b0e08c3ef.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/da733725-2efc-4a2b-985c-cc043e26b3d0/output/5c2795f2-2ce2-440c-8d58-459274f1b0c6.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Sync 3 Lipsync\n\nSync 3 re-animates the speaker's lips in an existing video to match new audio, with strong identity preservation.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video URL, required | — | Video with the speaker. |\n| `audio` | audio URL, required | — | Speech to sync. |\n| `sync_mode` | `cut_off` / `loop` / `bounce` / `silence` / `remap` | `cut_off` | What to do when audio and video lengths differ. |\n\n## Billing\n\n$0.135 per output second. The quote before submission assumes 5 seconds; the final charge uses the measured length.\n\n| Output | Price |\n|---|---|\n| 5s | $0.675 |\n| 30s | $4.05 |\n| 60s | $8.10 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `sync/lipsync/3.0/image-to-video`.\n",

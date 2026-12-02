@@ -132,6 +132,18 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/063f9984-7101-4d1f-ab61-f7c8e6ab6bc7/input/afe777b0-efed-42d2-9bd2-5701e2dfc8cc.jpg",
+        "trim_first_second": true,
+        "video": "https://static.sandbase.ai/examples/063f9984-7101-4d1f-ab61-f7c8e6ab6bc7/input/4f4879f4-062c-4c96-87f5-9256e8e8b085.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/063f9984-7101-4d1f-ab61-f7c8e6ab6bc7/output/ef0d006d-a13e-4cbf-907f-ca19a2fa9c93.mp4"
+        }
+      ]
     }
   ],
   "readme": "# ByteDance DreamActor 2.0\n\nDreamActor 2.0 transfers body motion, facial expression, and lip movement from a driving `video` to the character in `image`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Character to animate. JPEG, PNG, or WebP URL. |\n| `video` | video URL, required | — | Driving video that supplies motion and expression. |\n| `trim_first_second` | boolean | true | Drop the first second, which is often used for alignment. |\n\n## Billing\n\n$0.05 per output second. The quote before submission assumes 5 seconds; the final charge uses the measured length.\n\n| Output | Price |\n|---|---|\n| 5s | $0.25 |\n| 10s | $0.50 |\n| 30s | $1.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use a driving video with one clearly visible face and body.\n- Match the character image's framing to the driving video.\n\n## Limits\n\n- Output length follows the driving video.\n\n## Also on SandBase\n\nRelated: `bytedance/omnihuman/1.5` (audio-driven).\n",

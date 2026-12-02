@@ -169,6 +169,19 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/15caba29-ccf5-4bb5-9be4-2aacafe105fb/input/b52fbd90-7dfe-4fbd-9f23-dc541d1194aa.mp3",
+        "extend_seconds_after": 10,
+        "output_format": "mp3",
+        "prompt": "The fire slowly burns down to soft embers while crickets and a distant owl take over the night"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/15caba29-ccf5-4bb5-9be4-2aacafe105fb/output/bbdb37d6-43e1-4396-bbd1-17fbc506aea8.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/9f690fd7-a66a-4273-90f0-02e35993f255/input/c0544566-6c1b-469d-af18-d4f31772d788.mp3",
         "extend_seconds_before": 5,
         "prompt": "Busy cafe ambience with chatter and clinking cups"

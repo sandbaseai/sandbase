@@ -405,6 +405,38 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "1:1",
+        "duration": 5,
+        "image": "https://static.sandbase.ai/examples/e00fa4a9-e7da-4eb0-aa13-edbc8559060c/input/09e76607-3ee1-4bc9-89de-d9aa535d6043.jpg",
+        "loop": true,
+        "prompt": "Gentle looping motion: the windmill turns, chimney smoke curls, the river sparkles and a glow pulses at the top of the tower",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e00fa4a9-e7da-4eb0-aa13-edbc8559060c/output/014517f8-4b12-4209-9491-deeaae113785.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "end_image": "https://static.sandbase.ai/examples/a516d21f-a731-410d-a04b-5e98da305a0f/input/a105675c-c217-4bc0-b218-bb2888449fc1.jpg",
+        "image": "https://static.sandbase.ai/examples/a516d21f-a731-410d-a04b-5e98da305a0f/input/29d137b9-7c8e-4f3c-810e-7128fa8fe76d.jpg",
+        "prompt": "The golem slowly wakes, unfolds and rises to its full height, moss and pebbles falling away, birds scattering; the camera tilts up with it",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/a516d21f-a731-410d-a04b-5e98da305a0f/output/c3ef0386-6342-41f4-8675-8cb1beeea29d.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Luma Ray 3.2 Image to Video\n\nLuma Ray 3.2 image-to-video: animate a first frame (optionally toward an end frame or keyframes) into a 5 or 10 second clip, with optional HDR.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 6,000 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `end_image` | image URL | — | Optional last frame. |\n| `resolution` | `540p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `duration` | 5 / 10 | 5 | Output length in seconds. |\n| `loop` | boolean | false | Make the clip loop. |\n| `keyframes` | string[] | — | Optional keyframe images. |\n| `keyframe_indexes` | integer[] | — | Frame positions for `keyframes`. |\n| `exr_export` | boolean | false | Also export EXR frames with HDR; triples the price. |\n| `hdr` | boolean | false | 16-bit HDR output (720p and 1080p); doubles the price. |\n| `aspect_ratio` | `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | `16:9` | Output frame shape. |\n\n## Billing\n\n$0.50 per 5-second clip at 540p, $1.00 at 720p, $2.00 at 1080p; 10 seconds costs double. HDR doubles and HDR with EXR export triples the 720p/1080p price.\n\n| Output | 540p | 720p | 1080p |\n|---|---|---|---|\n| 5s (default) | $0.50 | $1.00 | $2.00 |\n| 10s | $1.00 | $2.00 | $4.00 |\n| 5s HDR | $0.50 | $2.00 | $4.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe what moves and how the camera behaves.\n\n## Limits\n\n- Clips are 5 or 10 seconds.\n\n## Also on SandBase\n\nRelated: `luma/ray/3.2/text-to-video`.\n",
   "cover_url": "https://static.sandbase.ai/covers/luma/ray/3.2/image-to-video/cover-v9-c56c5ff20c.jpg",
   "page_url": "https://www.sandbase.ai/model/luma/ray/3.2/image-to-video",

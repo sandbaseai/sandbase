@@ -168,6 +168,19 @@
     },
     {
       "input": {
+        "exaggeration": 0.8,
+        "high_quality": false,
+        "text": "They're neck and neck! Twenty strokes to go, the drummer is pounding, the red boat surges ahead... and it's over the line by half a length! Unbelievable!",
+        "voice": "Siobhan"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/cd61ff38-3c3e-44df-b714-3bc3f32978d2/output/b820a824-2ad6-4230-bc2e-9e81c4cfd52f.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "exaggeration": 1.2,
         "text": "Breaking news! Scientists have discovered a new species of glowing frog in the Amazon rainforest.",
         "voice": "Vicky"

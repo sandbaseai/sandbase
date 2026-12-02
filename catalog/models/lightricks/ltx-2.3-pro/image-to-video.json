@@ -233,6 +233,20 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "duration": 6,
+        "generate_audio": true,
+        "image": "https://static.sandbase.ai/examples/400912e6-8902-489f-99cb-8ed8ffb23620/input/5382c686-18b8-4127-902f-2aa6f3edc392.jpg",
+        "prompt": "Slow forward dolly down the corridor, sconces flicker softly, a door at the end opens with warm light spilling out, quiet hum",
+        "resolution": "1080p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/400912e6-8902-489f-99cb-8ed8ffb23620/output/20a172ec-60e1-4f32-8215-1e8fd597fbc6.mp4"
+        }
+      ]
     }
   ],
   "readme": "# LTX 2.3 Pro Image to Video\n\nLTX 2.3 Pro image to video: 6–10 second clips with native audio at 1080p, 1440p, or 4K (2160p). `image` is the first frame; `end_image` optionally the last.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 5,000 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `end_image` | image URL | — | Optional last frame. |\n| `resolution` | `1080p` / `1440p` / `2160p` | `1080p` | Sets the per-second rate. |\n| `duration` | 6 / 8 / 10 | 6 | Output length in seconds. |\n| `generate_audio` | boolean | true | Native audio. |\n| `aspect_ratio` | `16:9` / `9:16` | — | Output frame shape. |\n\n## Billing\n\nYou pay for output seconds: $0.08 at 1080p, $0.16 at 1440p, $0.32 at 2160p.\n\n| Output | 1080p | 1440p | 2160p |\n|---|---|---|---|\n| 6s (default) | $0.48 | $0.96 | $1.92 |\n| 8s | $0.64 | $1.28 | $2.56 |\n| 10s | $0.80 | $1.60 | $3.20 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound.\n\n## Also on SandBase\n\nOther LTX 2.3 endpoints: `lightricks/ltx-2.3-pro/text-to-video`, `lightricks/ltx-2.3-pro/audio-to-video`, `lightricks/ltx-2.3-pro/retake`, `lightricks/ltx-2.3-pro/video-extend`.\n",

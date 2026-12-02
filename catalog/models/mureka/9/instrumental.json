@@ -130,6 +130,18 @@
     },
     {
       "input": {
+        "prompt": "Fast gypsy-jazz instrumental for a cartoon heist caper: driving acoustic rhythm guitar, sly violin melody, upright bass, sneaky staccato stops"
+      },
+      "output": [
+        {
+          "lyrics_sections": null,
+          "song_id": "175109184749569",
+          "url": "https://static.sandbase.ai/examples/55f5c4be-aa32-41b8-a019-be80a3175aea/output/f1471999-641f-4ccb-9a7b-3d6ca3ea688c.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "prompt": "Epic orchestral battle theme with pounding war drums and heroic brass"
       },
       "output": [

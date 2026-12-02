@@ -1,0 +1,147 @@
+{
+  "name": "tencent/hunyuan-3d/texture",
+  "display_name": "Hunyuan 3D Texture",
+  "type": "image",
+  "vendor": "Tencent",
+  "vendor_slug": "tencent",
+  "description": "Hunyuan 3D Texture by Tencent paints new texture maps onto an existing OBJ or GLB model, guided by one reference image, with optional PBR materials.",
+  "tags": [
+    "3d-to-3d",
+    "texturing"
+  ],
+  "capabilities": [
+    "3d-to-3d",
+    "texturing"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "model_url",
+      "image"
+    ],
+    "properties": {
+      "image": {
+        "type": "string",
+        "title": "Reference Image",
+        "examples": [
+          "https://static.sandbase.ai/examples/tripo3d/tripo-h3.1/image-to-3d/input_image_0.png"
+        ],
+        "description": "Reference image file or URL for the texture. JPG or PNG, each side 128-4096px."
+      },
+      "keep_uv": {
+        "type": "boolean",
+        "title": "Keep UV",
+        "default": false,
+        "description": "Keep the model's existing topology and UV layout."
+      },
+      "model_url": {
+        "type": "string",
+        "title": "Model URL",
+        "examples": [
+          "https://static.sandbase.ai/examples/tripo3d/tripo/shared/object.glb"
+        ],
+        "description": "File or URL of the 3D model to texture (OBJ or GLB)."
+      },
+      "enable_pbr": {
+        "type": "boolean",
+        "title": "Enable PBR",
+        "default": false,
+        "description": "Also generate PBR material maps."
+      },
+      "texture_size": {
+        "type": "integer",
+        "title": "Texture Size",
+        "default": 4096,
+        "maximum": 4096,
+        "minimum": 720,
+        "description": "Square texture resolution in pixels, 720 to 4096."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.6
+  },
+  "examples": [
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/91184ebd-8914-420c-b2ed-7b071a2a573d/input/a515b949-1a2d-4a6b-8b31-28049a53b25e.png",
+        "model_url": "https://static.sandbase.ai/examples/91184ebd-8914-420c-b2ed-7b071a2a573d/input/b16eeb0e-50d8-4643-9a32-67c5308d744a.glb"
+      },
+      "output": [
+        {
+          "format": "glb",
+          "url": "https://static.sandbase.ai/examples/91184ebd-8914-420c-b2ed-7b071a2a573d/output/6088bd4e-b1de-4234-9442-bf03d491c489.glb"
+        }
+      ],
+      "default": true
+    }
+  ],
+  "readme": "# Hunyuan 3D Texture\nHunyuan 3D Texture by Tencent paints new texture maps onto an existing OBJ or GLB model, guided by one reference image, with optional PBR materials.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | File or URL of the 3D model to texture (OBJ or GLB). |\n| `image` | string, required | — | Reference image file or URL for the texture. JPG or PNG, each side 128-4096px. |\n| `enable_pbr` | boolean | `false` | Also generate PBR material maps. |\n| `keep_uv` | boolean | `false` | Keep the model's existing topology and UV layout. |\n| `texture_size` | integer 720-4096 | `4096` | Square texture resolution in pixels, 720 to 4096. |\n## Output\n- `url`: Textured model files (GLB, OBJ with MTL) and the texture image.\n## Billing\n$0.60 per run (30 Tencent Hy3D credits). Failed runs are not charged.\n",
+  "cover_url": "https://static.sandbase.ai/covers/tencent/hunyuan-3d/texture/cover-e5833b6bca8d.webp",
+  "page_url": "https://www.sandbase.ai/model/tencent/hunyuan-3d/texture",
+  "created_at": "2026-12-02T10:04:00.38Z"
+}

@@ -244,6 +244,22 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "images": [
+          "https://static.sandbase.ai/examples/02b60bc0-3f91-45ab-8c68-a0832acd63a1/input/0e5e3cec-a573-4ae9-96cd-819fc4a5aecb.jpg",
+          "https://static.sandbase.ai/examples/02b60bc0-3f91-45ab-8c68-a0832acd63a1/input/adf19e1b-b4ca-48c6-8556-60fc22f0c977.jpg"
+        ],
+        "prompt": "The chef from @Image1 leans out of the hatch of the food truck from @Image2 and hands a plate of tacos to a customer at dusk, string lights glowing"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/02b60bc0-3f91-45ab-8c68-a0832acd63a1/output/23a797d6-8db1-4041-8e5f-e1320de6b9de.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Kling 3.0 Omni Pro Reference to Video\n\nKling 3.0 Omni Pro reference-to-video: cast characters and objects from reference images (and optional elements) into a new 3–10 second scene.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,500 characters. |\n| `images` | image URL[], required | — | Reference images, referred to as @Image1, @Image2, … in the prompt. |\n| `duration` | 3–10 | 5 | Output length in seconds. |\n| `elements` | object[] | — | Optional character or object elements to keep consistent. |\n| `aspect_ratio` | `16:9` / `9:16` / `1:1` | `16:9` | Output frame shape. |\n\n## Billing\n\n$0.112 per output second.\n\n| Output | Price |\n|---|---|\n| 3s | $0.336 |\n| 5s (default) | $0.56 |\n| 10s | $1.12 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Refer to each reference as @Image1, @Image2 and give it a role.\n\n## Limits\n\n- Clips are 3–10 seconds.\n\n## Also on SandBase\n\nOther Kling 3.0 Omni endpoints: `kwaivgi/kling-video/3.0/omni/pro/image-to-video`, `kwaivgi/kling-video/3.0/omni/pro/video-to-video/edit`.\n",

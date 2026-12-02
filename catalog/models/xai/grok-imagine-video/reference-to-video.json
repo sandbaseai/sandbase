@@ -209,6 +209,22 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "prompt": "@Image1 steps onto a tiny theater stage, raises the trumpet and plays a jazzy solo, cheeks puffing, the spotlight following; a small audience of puppets claps",
+        "reference_image_urls": [
+          "https://static.sandbase.ai/examples/02d63e15-d9b0-474c-9395-2c54079719e8/input/d1a479b2-acee-4831-bc77-b166a5b4822b.jpg"
+        ],
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/02d63e15-d9b0-474c-9395-2c54079719e8/output/c48eb99d-7399-40fb-8836-1e4074855d15.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Grok Imagine Video Reference to Video\n\nGrok Imagine Video reference-to-video: up to 7 reference images keep characters and objects consistent in a 1–10 second clip.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 4,096 characters. |\n| `aspect_ratio` | `16:9` / `4:3` / `3:2` / `1:1` / `2:3` / `3:4` / `9:16` | `16:9` | Output frame shape. |\n| `resolution` | `480p` / `720p` | `720p` | Sets the per-second rate. |\n| `duration` | integer 1–10 | 8 | Output length in seconds. |\n| `reference_image_urls` | image URL[] (≤7), required | — | Reference images, up to 7. |\n\n## Billing\n\n$0.07 per output second at 720p and $0.05 at 480p, plus $0.002 per request.\n\n| Output | 480p | 720p |\n|---|---|---|\n| 6s | $0.302 | $0.422 |\n| 8s (default) | $0.402 | $0.562 |\n| 10s | $0.502 | $0.702 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound.\n\n## Also on SandBase\n\nOther Grok Imagine Video endpoints: `xai/grok-imagine-video/text-to-video`, `xai/grok-imagine-video/image-to-video`, `xai/grok-imagine-video/video-edit`, `xai/grok-imagine-video/video-extend`, `xai/grok-imagine-video/1.5/text-to-video` (1.5, newer).\n",

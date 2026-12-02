@@ -148,6 +148,18 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "9:16",
+        "duration": 5,
+        "prompt": "A waitress on roller skates glides between red vinyl booths of a retro diner balancing a tray of tall strawberry milkshakes, spins once and sets them down, tracking shot, bright neon"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/fe261209-0703-444e-bd0f-875477d115c7/output/67691b6b-1019-4a49-abba-93bad885d77e.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Kling V2.5 Turbo Pro Text to Video\n\nKling V2.5 Turbo Pro text-to-video: fast, low-cost 5 or 10 second clips without audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,500 characters. |\n| `aspect_ratio` | `16:9` / `9:16` / `1:1` | `16:9` | Output frame shape. |\n| `duration` | 5 / 10 | 5 | Output length in seconds. |\n\n## Billing\n\n$0.07 per output second.\n\n| Output | Price |\n|---|---|\n| 5s (default) | $0.35 |\n| 10s | $0.70 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera move, and light in order.\n\n## Limits\n\n- Clips are 5 or 10 seconds; no audio.\n\n## Also on SandBase\n\nOther V2.5 Turbo endpoints: `kwaivgi/kling-video/v2.5-turbo/pro/image-to-video`, `kwaivgi/kling-video/v2.5-turbo/standard/image-to-video`.\n",

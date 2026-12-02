@@ -264,6 +264,20 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "duration": 5,
+        "generate_audio": true,
+        "image": "https://static.sandbase.ai/examples/1a918bec-d6ec-4844-bf74-d3fdecb85bec/input/a7309faa-fa6a-4479-9f6d-17fb41a37c4e.jpg",
+        "prompt": "The painter adds the last black dot to the lion's eye; the craftsman beside him lifts the head and makes it blink and shake its mane. Camera pushes in slowly. Drums start faintly outside.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/1a918bec-d6ec-4844-bf74-d3fdecb85bec/output/06ac73d0-9507-4666-bbf7-a3c2223c5b82.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Flux 3 Image to Video\n\nFLUX 3 image-to-video: 5–20 second clips with optional native audio at 720p or 1080p.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `resolution` | `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `duration` | 5–20 | 5 | Output length in seconds. |\n| `generate_audio` | boolean | true | Native audio. Same price on or off. |\n| `aspect_ratio` | `21:9` / `2:1` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | — | Output frame shape. |\n\n## Billing\n\nYou pay for output seconds: $0.17 at 720p and $0.29 at 1080p.\n\n| Output | 720p | 1080p |\n|---|---|---|\n| 5s (default) | $0.85 | $1.45 |\n| 10s | $1.70 | $2.90 |\n| 20s | $3.40 | $5.80 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound.\n\n## Limits\n\n- Clips are 5–20 seconds.\n\n## Also on SandBase\n\nOther FLUX 3 endpoints: `bfl/flux-3/text-to-image`, `bfl/flux-3/edit`, `bfl/flux-3/text-to-video`.\n",

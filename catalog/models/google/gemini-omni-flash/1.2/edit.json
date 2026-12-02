@@ -124,6 +124,32 @@
     ],
     "reference_price": 0.832
   },
+  "examples": [
+    {
+      "input": {
+        "prompt": "Turn the weather into a sudden snow flurry; flakes settle on the kayak and the paddler pulls up her hood",
+        "resolution": "720p",
+        "video": "https://static.sandbase.ai/examples/18223390-1882-4f4d-a55c-67b3188aa57f/input/dfe099ba-b4b3-4da8-9f27-f3b2b96d5e36.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/18223390-1882-4f4d-a55c-67b3188aa57f/output/3e2a3b34-b91e-4d4b-a247-d56da21cfb2f.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "prompt": "Make it a stormy autumn afternoon: wet glistening pavement, gusts blowing orange leaves along the street and people holding their coats closed. Keep the people and the door motion the same.",
+        "resolution": "720p",
+        "video": "https://static.sandbase.ai/examples/cbeaedea-cf50-4d78-bb32-a8dc93f3da3f/input/464375d9-9ad1-4f39-a23c-24a72cbadc45.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/cbeaedea-cf50-4d78-bb32-a8dc93f3da3f/output/d6acb2ed-e796-4cc8-8f7a-a23d7f5953e3.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Gemini Omni Flash 1.2 Edit\n\nGemini Omni Flash 1.2 edit: change an existing clip of up to 15 seconds with an instruction, such as swapping a product or background, or changing lighting, weather, or style, while the rest of the scene stays consistent.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 20,000 characters. |\n| `video` | video URL, required | — | Source clip, up to 15 seconds. |\n| `resolution` | `360p` / `720p` / `1080p` / `4k` | `720p` | Sets the per-second rate. |\n\n## Billing\n\nBilling counts the source and the output: $0.02 per source second plus the output rate ($0.028 at 360p, $0.084 at 720p, $0.126 at 1080p, and $0.252 at 4K) for the same length, with a 3-second minimum on the output. Source length is rounded up to the next whole second. The quote before submission assumes an 8-second source.\n\n| Source clip | 360p | 720p | 1080p | 4k |\n|---|---|---|---|---|\n| 3s source | $0.14 | $0.31 | $0.44 | $0.82 |\n| 8s source | $0.38 | $0.83 | $1.17 | $2.18 |\n| 10s source | $0.48 | $1.04 | $1.46 | $2.72 |\n| 15s source | $0.72 | $1.56 | $2.19 | $4.08 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Lead with the change and say what must stay the same.\n\n## Limits\n\n- Source clips longer than 15 seconds are rejected.\n\n## Also on SandBase\n\nOther Gemini Omni Flash 1.2 endpoints: `google/gemini-omni-flash/1.2/text-to-video`, `google/gemini-omni-flash/1.2/image-to-video`, `google/gemini-omni-flash/1.2/reference-to-video`, `google/gemini-omni-flash/1.1/edit` (previous version).\n",
   "cover_url": "https://static.sandbase.ai/covers/google/gemini-omni-flash/1.2/edit/cover-v9-b3fb61021a.jpg",
   "page_url": "https://www.sandbase.ai/model/google/gemini-omni-flash/1.2/edit",

@@ -36,7 +36,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "google/gemini-omni-flash/1.2/reference-to-video", "prompt": "A cat inspired by <IMAGE_REF_0> walks through the setting in <VIDEO_REF_0>."}'
+  -d '{"model": "google/gemini-omni-flash/1.2/reference-to-video", "aspect_ratio": "9:16", "duration": 5, "images": ["https://static.sandbase.ai/examples/54e3ff46-b907-4a19-bc00-d42ac38804a4/input/1a4643a3-27e9-4bf0-b4eb-44f4e0b77ea8.jpg"], "prompt": "In the exact style of Image 1, a herd of bison wades across a wide river valley under snowy mountains while steam rises from their backs. Slow sideways camera move. Sound of splashing water and low grunts.", "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -44,7 +44,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('google/gemini-omni-flash/1.2/reference-to-video', {'prompt': 'A cat inspired by <IMAGE_REF_0> walks through the setting in <VIDEO_REF_0>.'})
+result = SandBase().run('google/gemini-omni-flash/1.2/reference-to-video', {'aspect_ratio': '9:16', 'duration': 5, 'images': ['https://static.sandbase.ai/examples/54e3ff46-b907-4a19-bc00-d42ac38804a4/input/1a4643a3-27e9-4bf0-b4eb-44f4e0b77ea8.jpg'], 'prompt': 'In the exact style of Image 1, a herd of bison wades across a wide river valley under snowy mountains while steam rises from their backs. Slow sideways camera move. Sound of splashing water and low grunts.', 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -54,7 +54,13 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("google/gemini-omni-flash/1.2/reference-to-video", {
-  "prompt": "A cat inspired by <IMAGE_REF_0> walks through the setting in <VIDEO_REF_0>."
+  "aspect_ratio": "9:16",
+  "duration": 5,
+  "images": [
+    "https://static.sandbase.ai/examples/54e3ff46-b907-4a19-bc00-d42ac38804a4/input/1a4643a3-27e9-4bf0-b4eb-44f4e0b77ea8.jpg"
+  ],
+  "prompt": "In the exact style of Image 1, a herd of bison wades across a wide river valley under snowy mountains while steam rises from their backs. Slow sideways camera move. Sound of splashing water and low grunts.",
+  "resolution": "720p"
 });
 console.log(result.outputs);
 ```
@@ -64,7 +70,11 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "google/gemini-omni-flash/1.2/reference-to-video", sandbase.Params{
-	"prompt": "A cat inspired by <IMAGE_REF_0> walks through the setting in <VIDEO_REF_0>.",
+	"aspect_ratio": "9:16",
+	"duration": 5,
+	"images": []any{"https://static.sandbase.ai/examples/54e3ff46-b907-4a19-bc00-d42ac38804a4/input/1a4643a3-27e9-4bf0-b4eb-44f4e0b77ea8.jpg"},
+	"prompt": "In the exact style of Image 1, a herd of bison wades across a wide river valley under snowy mountains while steam rises from their backs. Slow sideways camera move. Sound of splashing water and low grunts.",
+	"resolution": "720p",
 })
 ```
 

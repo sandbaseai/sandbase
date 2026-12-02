@@ -171,6 +171,19 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "generate_audio": true,
+        "prompt": "A family of five around a dinner table. A seven-year-old boy stands on his chair holding up a salad bowl and announces: \"I made the salad all by myself!\" Everyone claps and cheers, cutlery clinks."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/958ba87f-d3ea-43bd-a78d-2ff6ca06e644/output/3380d7f0-ab30-4607-8509-c73c298b2d9c.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Kling V2.6 Pro Text to Video\n\nKling V2.6 Pro text-to-video with native audio, 5 or 10 seconds.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,500 characters. |\n| `aspect_ratio` | `16:9` / `9:16` / `1:1` | `16:9` | Output frame shape. |\n| `duration` | 5 / 10 | 5 | Output length in seconds. |\n| `generate_audio` | boolean | true | Native audio; on by default. |\n\n## Billing\n\nPer output second: $0.14 with audio, $0.07 silent.\n\n| Output | With audio | Silent |\n|---|---|---|\n| 5s (default) | $0.70 | $0.35 |\n| 10s | $1.40 | $0.70 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera move, and light in order.\n\n## Limits\n\n- Clips are 5 or 10 seconds.\n\n## Also on SandBase\n\nRelated: `kwaivgi/kling-video/v2.6/pro/image-to-video`, `kwaivgi/kling-video/v3/pro/text-to-video` (newer).\n",

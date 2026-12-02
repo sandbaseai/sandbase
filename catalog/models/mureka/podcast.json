@@ -171,6 +171,35 @@
       "input": {
         "conversations": [
           {
+            "text": "Welcome to Critical Path, the show about building tabletop adventures. This week we design a dungeon from scratch.",
+            "voice": "Jake"
+          },
+          {
+            "text": "And I have a rule: every room needs a choice, not just a monster. Otherwise players stop thinking.",
+            "voice": "Emma"
+          },
+          {
+            "text": "So the first room is a flooded chapel. Do they swim for the key, or drain the water and wake what sleeps below?",
+            "voice": "Jake"
+          },
+          {
+            "text": "Love it. And the noise of draining it tells the next room they are coming. Choices with consequences.",
+            "voice": "Emma"
+          }
+        ]
+      },
+      "output": [
+        {
+          "lyrics_sections": null,
+          "song_id": null,
+          "url": "https://static.sandbase.ai/examples/21a3fe26-79b4-4cf6-ad2a-ac87200e4c82/output/02b9db57-f0d9-4eb1-a898-030f9f84158a.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "conversations": [
+          {
             "text": "Today we are sharing three easy tips for better sleep.",
             "voice": "Luna"
           },

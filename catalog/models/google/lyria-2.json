@@ -136,6 +136,17 @@
     },
     {
       "input": {
+        "negative_prompt": "vocals, electronic drums, low quality",
+        "prompt": "Andean folk instrumental, pan flute melody over bright charango strumming, bombo drum and shakers, mid-tempo 100 BPM, joyful mountain festival mood"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/171640cb-db56-4e44-8e61-7098886891d5/output/478bc14a-2927-44c0-8f46-2fad92da31b2.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "negative_prompt": "vocals, low quality",
         "prompt": "An upbeat 1970s funk groove with slap bass, wah-wah guitar, tight drums and a punchy horn section"
       },

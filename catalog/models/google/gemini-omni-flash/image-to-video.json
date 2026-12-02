@@ -161,6 +161,19 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "image": "https://static.sandbase.ai/examples/0e9f4bf6-c2ec-44d4-a6a3-88a0b70c9514/input/4dc31794-c98f-4388-bfe3-2eda6b6a751b.jpg",
+        "prompt": "The elephants lower their trunks to drink; the calf splashes into the shallows and an adult trumpets. Sound of water sloshing, low rumbles and a trumpet call."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/0e9f4bf6-c2ec-44d4-a6a3-88a0b70c9514/output/1c1eb77d-ec44-4adb-b8e8-2406ecb32d22.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Gemini Omni Flash Image to Video\n\nGemini Omni Flash image-to-video: animate a picture into a 3–10 second clip with synchronized audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 20,000 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `duration` | integer 3–10 | 8 | Output length in seconds (3–10). |\n| `aspect_ratio` | `16:9` / `9:16` | `16:9` | Output frame shape. |\n\n## Billing\n\nYou pay $0.13 per output second.\n\n| Output | Price |\n|---|---|\n| 3s | $0.39 |\n| 8s (default) | $1.04 |\n| 10s | $1.30 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe what moves and what it sounds like, not what is already visible.\n\n## Limits\n\n- 16:9 or 9:16 only.\n\n## Also on SandBase\n\nOther Gemini Omni Flash endpoints: `google/gemini-omni-flash/text-to-video`, `google/gemini-omni-flash/reference-to-video`, `google/gemini-omni-flash/edit`, `google/gemini-omni-flash/1.1/image-to-video` (newer).\n",

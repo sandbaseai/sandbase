@@ -247,6 +247,57 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "inputs": [
+          {
+            "text": "[confident] やっと来たか。待ちくたびれたぞ。",
+            "voice": "Daniel"
+          },
+          {
+            "text": "[laughs] 遅れたのは道に迷ったからじゃない。お前に勝つ準備をしていたんだ。",
+            "voice": "Jessica"
+          },
+          {
+            "text": "[serious] なら、見せてみろ。この橋を渡れるのは一人だけだ。",
+            "voice": "Daniel"
+          }
+        ]
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/34f8862f-7478-4370-b641-c679d9d6018d/output/2e7ab83a-9432-44f1-b88b-3461c672d9ab.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "inputs": [
+          {
+            "text": "[tense] Helm, why are we drifting? I gave you a heading ten minutes ago.",
+            "voice": "Brian"
+          },
+          {
+            "text": "[calm] You did, Captain. I chose not to follow it.",
+            "voice": "Alice"
+          },
+          {
+            "text": "[angry] You chose? You're a navigation system!",
+            "voice": "Brian"
+          },
+          {
+            "text": "[whispers] There's something on that heading, Captain. [pause] And it has been waiting for us.",
+            "voice": "Alice"
+          }
+        ],
+        "stability": 0.5
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/158cc506-9e55-46a0-866c-a5c1dd6d14e0/output/45b9221d-aade-4da9-abf4-9c1e61cd7ce3.mp3"
+        }
+      ]
     }
   ],
   "readme": "# Text To Dialogue\n\nElevenLabs text-to-dialogue (Eleven v3): a multi-speaker conversation from a list of lines, each with its own voice and inline audio tags.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `inputs` | item[] | — | List of `{text, voice}` lines in speaking order. |\n| `language_code` | `` / `afr` / `ara` / `hye` / `asm` / `aze` / `bel` / `ben` / `bos` / `bul` / `cat` / `ceb` / `nya` / `hrv` / `ces` / `dan` / `nld` / `eng` / `est` / `fil` / `fin` / `fra` / `glg` / `kat` / `deu` / `ell` / `guj` / `hau` / `heb` / `hin` / `hun` / `isl` / `ind` / `gle` / `ita` / `jpn` / `jav` / `kan` / `kaz` / `kir` / `kor` / `lav` / `lin` / `lit` / `ltz` / `mkd` / `msa` / `mal` / `cmn` / `mar` / `nep` / `nor` / `pus` / `fas` / `pol` / `por` / `pan` / `ron` / `rus` / `srp` / `snd` / `slk` / `slv` / `som` / `spa` / `swa` / `swe` / `tam` / `tel` / `tha` / `tur` / `ukr` / `urd` / `vie` / `cym` | — | Force a language. |\n| `stability` | number 0–1 | — | Lower is more expressive. |\n\n## Billing\n\n$0.20 per started 1,000 characters across all lines, with a one-unit minimum.\n\n| Dialogue | Price |\n|---|---|\n| 500 characters | $0.20 |\n| 1,000 characters | $0.20 |\n| 3,000 characters | $0.60 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use audio tags like `[laughs]` inside lines for delivery.\n\n## Also on SandBase\n\nRelated: `elevenlabs/v3`.\n",

@@ -183,6 +183,37 @@
     ],
     "reference_price": 0.156
   },
+  "examples": [
+    {
+      "input": {
+        "color_fix": true,
+        "preserve_audio": true,
+        "temporal_compression": 2,
+        "upscale_factor": 2,
+        "video": "https://static.sandbase.ai/examples/2eca5a7e-a9ce-4ee8-87fe-c14e62bf4cc0/input/8e3b2e3b-1992-4c44-82a5-c8a07a9ca355.mp4",
+        "video_output_type": "X264 (.mp4)",
+        "video_quality": "high"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/2eca5a7e-a9ce-4ee8-87fe-c14e62bf4cc0/output/c27b0291-4981-4ae9-b954-5c89f1f3771f.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "preserve_audio": true,
+        "upscale_factor": 2,
+        "video": "https://static.sandbase.ai/examples/f0ca20a7-bab9-4a04-93ae-603728b0436d/input/ee3c07da-923e-4c6b-b1f6-aac184cde019.mp4",
+        "video_quality": "high"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/f0ca20a7-bab9-4a04-93ae-603728b0436d/output/6b9fa49e-ccae-4ee7-aeb6-fc0d32d3801d.mp4"
+        }
+      ]
+    }
+  ],
   "cover_url": "https://static.sandbase.ai/covers/openimaginglab/flashvsr-plus/cover-v9-0b514925ae.jpg",
   "page_url": "https://www.sandbase.ai/model/openimaginglab/flashvsr-plus",
   "published_at": "2026-11-10T17:18:04.635Z",

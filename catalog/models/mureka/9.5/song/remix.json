@@ -307,6 +307,341 @@
     },
     {
       "input": {
+        "lyrics": "[Verse]\nThree chords and a borrowed amp\nPosters taped on the laundromat\nTwelve people and a dog came out\nWe played like they were a stadium crowd\n[Chorus]\nTurn it up, it's our first night\nCheap guitars and borrowed lights\nIf nobody remembers our name\nWe'll still remember the noise we made",
+        "prompt": "Slow bossa nova with nylon-string guitar, brushed drums, soft upright bass and a breathy female vocal",
+        "upload_audio_id": "175115111366657"
+      },
+      "output": [
+        {
+          "lyrics_sections": [
+            {
+              "end": 25160,
+              "lines": [
+                {
+                  "end": 16680,
+                  "start": 14240,
+                  "text": "Three chords and a borrowed amp",
+                  "words": [
+                    {
+                      "end": 14400,
+                      "start": 14240,
+                      "text": "Three "
+                    },
+                    {
+                      "end": 15200,
+                      "start": 14720,
+                      "text": "chords "
+                    },
+                    {
+                      "end": 15280,
+                      "start": 15240,
+                      "text": "and "
+                    },
+                    {
+                      "end": 15440,
+                      "start": 15400,
+                      "text": "a "
+                    },
+                    {
+                      "end": 16040,
+                      "start": 15600,
+                      "text": "borrowed "
+                    },
+                    {
+                      "end": 16680,
+                      "start": 16280,
+                      "text": "amp"
+                    }
+                  ]
+                },
+                {
+                  "end": 19480,
+                  "start": 16920,
+                  "text": "Posters taped on the laundromat",
+                  "words": [
+                    {
+                      "end": 17400,
+                      "start": 16920,
+                      "text": "Posters "
+                    },
+                    {
+                      "end": 17840,
+                      "start": 17720,
+                      "text": "taped "
+                    },
+                    {
+                      "end": 18080,
+                      "start": 18040,
+                      "text": "on "
+                    },
+                    {
+                      "end": 18400,
+                      "start": 18360,
+                      "text": "the "
+                    },
+                    {
+                      "end": 19480,
+                      "start": 18560,
+                      "text": "laundromat"
+                    }
+                  ]
+                },
+                {
+                  "end": 22200,
+                  "start": 19520,
+                  "text": "Twelve people and a dog came out",
+                  "words": [
+                    {
+                      "end": 19720,
+                      "start": 19520,
+                      "text": "Twelve "
+                    },
+                    {
+                      "end": 20000,
+                      "start": 19960,
+                      "text": "people "
+                    },
+                    {
+                      "end": 20880,
+                      "start": 20840,
+                      "text": "and "
+                    },
+                    {
+                      "end": 21040,
+                      "start": 21000,
+                      "text": "a "
+                    },
+                    {
+                      "end": 21240,
+                      "start": 21200,
+                      "text": "dog "
+                    },
+                    {
+                      "end": 21640,
+                      "start": 21600,
+                      "text": "came "
+                    },
+                    {
+                      "end": 22200,
+                      "start": 21880,
+                      "text": "out"
+                    }
+                  ]
+                },
+                {
+                  "end": 25160,
+                  "start": 22560,
+                  "text": "We played like they were a stadium crowd",
+                  "words": [
+                    {
+                      "end": 22600,
+                      "start": 22560,
+                      "text": "We "
+                    },
+                    {
+                      "end": 22800,
+                      "start": 22760,
+                      "text": "played "
+                    },
+                    {
+                      "end": 23000,
+                      "start": 22960,
+                      "text": "like "
+                    },
+                    {
+                      "end": 23200,
+                      "start": 23160,
+                      "text": "they "
+                    },
+                    {
+                      "end": 23520,
+                      "start": 23480,
+                      "text": "were "
+                    },
+                    {
+                      "end": 23840,
+                      "start": 23800,
+                      "text": "a "
+                    },
+                    {
+                      "end": 24080,
+                      "start": 24040,
+                      "text": "stadium "
+                    },
+                    {
+                      "end": 25160,
+                      "start": 24880,
+                      "text": "crowd"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "verse",
+              "start": 14240
+            },
+            {
+              "end": 35760,
+              "lines": [
+                {
+                  "end": 27200,
+                  "start": 25200,
+                  "text": "Turn it up, it's our first night",
+                  "words": [
+                    {
+                      "end": 25280,
+                      "start": 25200,
+                      "text": "Turn "
+                    },
+                    {
+                      "end": 25480,
+                      "start": 25440,
+                      "text": "it "
+                    },
+                    {
+                      "end": 25680,
+                      "start": 25600,
+                      "text": "up, "
+                    },
+                    {
+                      "end": 26080,
+                      "start": 25920,
+                      "text": "it's "
+                    },
+                    {
+                      "end": 26160,
+                      "start": 26120,
+                      "text": "our "
+                    },
+                    {
+                      "end": 26520,
+                      "start": 26480,
+                      "text": "first "
+                    },
+                    {
+                      "end": 27200,
+                      "start": 26840,
+                      "text": "night"
+                    }
+                  ]
+                },
+                {
+                  "end": 30080,
+                  "start": 27640,
+                  "text": "Cheap guitars and borrowed lights",
+                  "words": [
+                    {
+                      "end": 27840,
+                      "start": 27640,
+                      "text": "Cheap "
+                    },
+                    {
+                      "end": 28720,
+                      "start": 28240,
+                      "text": "guitars "
+                    },
+                    {
+                      "end": 28800,
+                      "start": 28760,
+                      "text": "and "
+                    },
+                    {
+                      "end": 29400,
+                      "start": 28960,
+                      "text": "borrowed "
+                    },
+                    {
+                      "end": 30080,
+                      "start": 29640,
+                      "text": "lights"
+                    }
+                  ]
+                },
+                {
+                  "end": 33240,
+                  "start": 31000,
+                  "text": "If nobody remembers our name",
+                  "words": [
+                    {
+                      "end": 31040,
+                      "start": 31000,
+                      "text": "If "
+                    },
+                    {
+                      "end": 31440,
+                      "start": 31200,
+                      "text": "nobody "
+                    },
+                    {
+                      "end": 32240,
+                      "start": 31920,
+                      "text": "remembers "
+                    },
+                    {
+                      "end": 32320,
+                      "start": 32280,
+                      "text": "our "
+                    },
+                    {
+                      "end": 33240,
+                      "start": 32640,
+                      "text": "name"
+                    }
+                  ]
+                },
+                {
+                  "end": 35760,
+                  "start": 33240,
+                  "text": "We'll still remember the noise we made",
+                  "words": [
+                    {
+                      "end": 33400,
+                      "start": 33240,
+                      "text": "We'll "
+                    },
+                    {
+                      "end": 33560,
+                      "start": 33520,
+                      "text": "still "
+                    },
+                    {
+                      "end": 34040,
+                      "start": 34000,
+                      "text": "remember "
+                    },
+                    {
+                      "end": 34520,
+                      "start": 34480,
+                      "text": "the "
+                    },
+                    {
+                      "end": 34920,
+                      "start": 34720,
+                      "text": "noise "
+                    },
+                    {
+                      "end": 35120,
+                      "start": 35080,
+                      "text": "we "
+                    },
+                    {
+                      "end": 35760,
+                      "start": 35280,
+                      "text": "made"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 25200
+            }
+          ],
+          "song_id": "175115201413121",
+          "url": "https://static.sandbase.ai/examples/7bd1d5e7-c72f-4eff-9689-0ebc5e6ac918/output/e906179b-8ab6-42e3-9567-f6db55211b52.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "lyrics": "[Verse]\nSunlight on the river, morning in my eyes\n[Chorus]\nSing along with me, under open skies\nSing along with me, we will learn to fly",
         "prompt": "Stripped-down acoustic version with fingerpicked guitar, soft piano and intimate vocals",
         "upload_audio_id": "174588438839297"

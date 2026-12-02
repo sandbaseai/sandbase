@@ -201,6 +201,18 @@
     },
     {
       "input": {
+        "language": "th",
+        "text": "บนรถไฟฟ้า กรุณายืนชิดขวาบนบันไดเลื่อน และให้ผู้โดยสารลงก่อนแล้วค่อยขึ้น ขอบคุณที่ช่วยกันนะครับ",
+        "voice": "Soren"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/b70694fe-81ab-4bdb-80b5-663b8094d623/output/be5619df-8b23-41f9-b961-8def48e8e6dc.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "text": "Thanks for calling. Your order has shipped and should arrive on Thursday.",
         "voice": "Felicity"
       },

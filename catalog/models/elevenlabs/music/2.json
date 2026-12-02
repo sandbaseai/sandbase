@@ -139,6 +139,29 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "music_length_ms": 30000,
+        "prompt": "Smooth R&B slow jam with a male falsetto lead, lush backing harmonies, finger snaps and warm electric piano, about falling asleep on a long-distance video call"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/92997e97-cb95-4fe7-b130-06c2d7aaac1f/output/965e692d-ab67-4490-be7d-494ec35bb688.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "force_instrumental": true,
+        "music_length_ms": 20000,
+        "prompt": "Heavy metal instrumental for a video game boss fight: double-kick drums, twin harmonised lead guitars, choir pads, 170 BPM"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/763a5416-3fb6-4acc-bd37-df7e8a1f0331/output/d4d14037-2c4e-4993-b3b3-05e6b14bfcfb.mp3"
+        }
+      ]
     }
   ],
   "readme": "# ElevenLabs Music v2\n\nElevenLabs Music v2: studio-quality songs and instrumentals with vocals, up to 10 minutes.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Genre, mood, instruments, vocals, and lyrics. |\n| `force_instrumental` | boolean | false | Generate without vocals. |\n| `music_length_ms` | integer 3000–600000 | — | Length in milliseconds (3,000–600,000). |\n\n## Billing\n\n$0.75 per started minute, with a one-minute minimum. Without `music_length_ms` the quote assumes 1 minute.\n\n| Length | Price |\n|---|---|\n| 30s | $0.75 |\n| 60s | $0.75 |\n| 150s | $2.25 |\n| 600s | $7.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe structure and vocals; put lyrics in the prompt if you need exact words.\n\n## Limits\n\n- Up to 10 minutes.\n\n## Also on SandBase\n\nOther ElevenLabs Music versions: `elevenlabs/music`, `elevenlabs/music/2.5`.\n",

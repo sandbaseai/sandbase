@@ -124,6 +124,17 @@
   "examples": [
     {
       "input": {
+        "text": "Most years the Atacama is the driest place on Earth, a brown plain where nothing seems to move. But every so often a little rain arrives, and the seeds that have waited in the dust for years wake all at once. Within weeks the desert turns purple, yellow and white. People drive for hours just to stand among the flowers, knowing that in a month the colour will be gone and the waiting will begin again.",
+        "voice": "Grace"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/1957f371-540e-44c6-9e83-94b4dde54a48/output/834c129f-d39d-48ab-a948-f4137b53bb13.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "text": "Once upon a time, in a small village by the sea, there lived a girl who could talk to the wind.",
         "voice": "Emma"
       },

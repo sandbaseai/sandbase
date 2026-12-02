@@ -169,6 +169,30 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "format": "mp3",
+        "is_instrumental": true,
+        "prompt": "Bossa nova instrumental, nylon guitar, soft brushes and flute, relaxed and sunny, background music for a weekend brunch restaurant"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/3084fc1f-cc23-46aa-a900-3c70310389af/output/90fa21f2-27ac-4750-847f-627064e0beac.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "format": "mp3",
+        "lyrics": "[Verse]\nBoxes in the hallway, one fork and a spoon\nPaint still on my fingers, no curtains on the moon\n[Chorus]\nThis is my door, these are my keys\nA tiny kitchen and a world of possibilities",
+        "prompt": "Bright indie pop, female vocals, jangly guitars, hopeful, about moving into a first apartment"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/54369679-c7f3-44dc-abc7-1368c924b4b6/output/a74a06a2-65f2-4cec-ab05-d13087ca05a8.mp3"
+        }
+      ]
     }
   ],
   "readme": "# MiniMax Music 2.6\n\nMiniMax Music 2.6 generates a song with vocals from a style prompt and lyrics, or an instrumental track.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Style: genre, mood, instruments. |\n| `lyrics` | string | `[verse]\nStreetlights flicker, the night breeze sighs\nShadows stretch as I walk alone\nAn old coat wraps my silent sorrow\nWandering, longing, where should I go\n[chorus]\nPushing the wooden door, the aroma spreads\nIn a familiar corner, a stranger gazes` | Lyrics with `[verse]` / `[chorus]` markers. |\n| `is_instrumental` | boolean | false | Generate without vocals. |\n| `lyrics_optimizer` | boolean | false | Let MiniMax polish the lyrics. |\n| `sample_rate` | 16000 / 24000 / 32000 / 44100 | — | Sample rate of generated audio. |\n| `bitrate` | 32000 / 64000 / 128000 / 256000 | — | Bitrate of generated audio. |\n| `format` | `mp3` / `wav` / `pcm` | — | Format of generated audio. |\n\n## Billing\n\n$0.15 per song.\n\n| Request | Price |\n|---|---|\n| One song | $0.15 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Put style in `prompt` and words in `lyrics`.\n\n## Also on SandBase\n\nRelated: `minimax/music/3` (newer, up to 5 minutes).\n",

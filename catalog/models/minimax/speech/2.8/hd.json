@@ -247,10 +247,52 @@
     "price_examples": [
       {
         "params": {},
-        "usd": 0.0026
+        "usd": 0.0053
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "emotion": "surprised",
+        "language_boost": "Japanese",
+        "text": "皆さま、お待たせいたしました。まもなく秋冬コレクションのショーが始まります。本日は特別ゲストもご登場です！",
+        "voice_id": "Calm_Woman"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/ada67c96-4d23-4b6f-b21d-a929a4a3a16a/output/69962f8a-02ab-49a0-a24f-0454bdf7acc0.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "emotion": "neutral",
+        "language_boost": "French",
+        "speed": 0.95,
+        "text": "Une robe rubis profonde, un nez de cerise noire et de poivre. En bouche, des tanins soyeux et une finale longue. Parfait avec un magret de canard.",
+        "voice_id": "Elegant_Man"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e7d07afc-bdd1-42bf-988d-72ee17c211a7/output/c5dc2b14-4031-4a72-a6a6-b8eb1df724df.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "emotion": "happy",
+        "language_boost": "English",
+        "text": "Sticky floors? Muddy paws? One mop with Fresh Lemon floor cleaner and your kitchen shines like Sunday morning.",
+        "voice_id": "Lively_Girl"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/46659a92-3b10-4ff4-a231-b6eb2d11e527/output/37facc1c-4367-43f3-8be7-48851942c50b.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# MiniMax Speech 2.8 HD\n\nMiniMax Speech 2.8 HD: high-fidelity speech in 40+ languages with system or cloned voices, emotion control, and pitch, speed, and volume adjustment.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | `Hello, welcome to Sandbase` | Text to speak. |\n| `voice_id` | string, required | `Wise_Woman` | System voice or a cloned voice ID from `minimax/voice-clone`. |\n| `speed` | number 0.5–2 | 1 | 0.5–2× speaking rate. |\n| `volume` | number 0.1–10 | 1 | Loudness multiplier. |\n| `pitch` | integer -12–12 | 0 | Semitones, −12 to 12. |\n| `emotion` | `happy` / `sad` / `angry` / `fearful` / `disgusted` / `surprised` / `neutral` | `happy` | Delivery emotion. |\n| `english_normalization` | boolean | false | Improves performance in number-reading scenarios. |\n| `sample_rate` | 8000 / 16000 / 22050 / 24000 / 32000 / 44100 | — | Sample rate of generated sound. |\n| `bitrate` | 32000 / 64000 / 128000 / 256000 | — | Bitrate of generated sound. |\n| `channel` | 1 / 2 | — | The number of channels. |\n| `format` | `mp3` / `pcm` / `flac` | — | Format of generated sound. |\n| `language_boost` | `Chinese` / `Chinese,Yue` / `English` / `Arabic` / `Russian` / `Spanish` / `French` / `Portuguese` / `German` / `Turkish` / `Dutch` / `Ukrainian` / `Vietnamese` / `Indonesian` / `Japanese` / `Italian` / `Korean` / `Thai` / `Polish` / `Romanian` / `Greek` / `Czech` / `Finnish` / `Hindi` / `Bulgarian` / `Danish` / `Hebrew` / `Malay` / `Slovak` / `Swedish` / `Croatian` / `Hungarian` / `Norwegian` / `Slovenian` / `Catalan` / `Nynorsk` / `Afrikaans` / `auto` | — | Improve pronunciation for a specific language. |\n\n## Billing\n\n$0.10 per 1,000 characters, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.02 |\n| 1,000 characters | $0.10 |\n| 5,000 characters | $0.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation for pauses; MiniMax also reads pause tags such as `<#0.5#>`.\n\n## Also on SandBase\n\nRelated: `minimax/speech/2.8/turbo`, `minimax/speech/2.6/hd`, `minimax/speech/2.6/turbo`, `minimax/voice-clone`, `minimax/voice-design`.\n",
   "cover_url": "https://static.sandbase.ai/covers/minimax/speech/2.8/hd/cover-v9-1395f42953.jpg",
   "page_url": "https://www.sandbase.ai/model/minimax/speech/2.8/hd",

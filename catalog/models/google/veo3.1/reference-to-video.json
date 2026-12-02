@@ -208,6 +208,44 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "9:16",
+        "duration": 8,
+        "generate_audio": true,
+        "images": [
+          "https://static.sandbase.ai/examples/4dbcbbb0-729b-4547-9d24-4deeb79f5241/input/092e3a32-8d93-4c83-a906-f3ea1b3cfc23.jpg",
+          "https://static.sandbase.ai/examples/4dbcbbb0-729b-4547-9d24-4deeb79f5241/input/9ab4b0a2-4eb4-43c0-a43d-a0371ab90ca7.jpg"
+        ],
+        "prompt": "Image 1 is the climber, Image 2 is the wall. He jams his hands into the final crack, pulls over the top edge and lets out a shout of joy as the camera tilts down to the valley far below. Rope rustling, carabiners clinking, wind.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/4dbcbbb0-729b-4547-9d24-4deeb79f5241/output/f8598cf1-bbc2-447a-9451-fe3510c72037.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 8,
+        "generate_audio": true,
+        "images": [
+          "https://static.sandbase.ai/examples/82cb59e0-bf13-4c0c-baa0-8123bff063bf/input/a71f369f-fa4e-489d-b1b9-9f0235d49620.jpg",
+          "https://static.sandbase.ai/examples/82cb59e0-bf13-4c0c-baa0-8123bff063bf/input/8ff4d994-7632-4662-a275-79595477f74e.jpg"
+        ],
+        "prompt": "Image 1 is the ranger, Image 2 is her truck. She stands up in the truck in the Serengeti as three giraffes walk past behind her and says to camera: \"They move so quietly, you only notice them when they're right beside you.\" Wind in the grass, the engine ticking, distant birds.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/82cb59e0-bf13-4c0c-baa0-8123bff063bf/output/abb0bebc-d3d9-45bf-9b26-24be1751f766.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Veo 3.1 Reference to Video\n\nVeo 3.1 reference-to-video: up to 3 reference images keep a character, product, or style consistent in a new 8 second clip with native audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 20,000 characters. |\n| `images` | image URL[] (≤3), required | — | Up to 3 reference images, Image 1 to Image 3. |\n| `duration` | 8 | 8 | Output length in seconds. |\n| `resolution` | `720p` / `1080p` / `4k` | `720p` | Sets the per-second rate. |\n| `aspect_ratio` | `16:9` / `9:16` | `16:9` | Output frame shape. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects; turning it off lowers the rate. |\n| `seed` | integer 0–4294967295 | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay for output seconds, Google's list price. With audio: $0.40 at 720p, $0.40 at 1080p, $0.60 at 4k. Without audio: $0.20 / $0.20 / $0.40 respectively.\n\n| Output | 720p | 1080p | 4k |\n|---|---|---|---|\n| 8s with audio (default) | $3.20 | $3.20 | $4.80 |\n| 8s without audio | $1.60 | $1.60 | $3.20 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Say what each reference is: “Image 1 is the host, Image 2 is the studio”.\n- Describe the action and the sound; the references set appearance.\n\n## Limits\n\n- Up to 3 reference images; clips are 8 seconds.\n- Use Veo 3.1 Fast for cheaper drafts.\n\n## Also on SandBase\n\nOther Veo 3.1 endpoints: `google/veo3.1/text-to-video`, `google/veo3.1/image-to-video`, `google/veo3.1/first-last-frame-to-video`, `google/veo3.1/video-extend`, `google/veo3.1/fast/text-to-video`, `google/veo3.1/lite/text-to-video`.\n",
   "cover_url": "https://static.sandbase.ai/covers/google/veo3.1/reference-to-video/cover-v9-286fd7ada1.jpg",
   "page_url": "https://www.sandbase.ai/model/google/veo3.1/reference-to-video",

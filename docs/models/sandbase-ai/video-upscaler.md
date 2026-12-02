@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "sandbase-ai/video-upscaler"}'
+  -d '{"model": "sandbase-ai/video-upscaler", "scale": 2, "video": "https://static.sandbase.ai/examples/3f111260-a596-4988-bd64-d0ce6ab26c18/input/d99ce6c8-ade9-460e-a08d-31a0d1f586a4.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('sandbase-ai/video-upscaler', {})
+result = SandBase().run('sandbase-ai/video-upscaler', {'scale': 2, 'video': 'https://static.sandbase.ai/examples/3f111260-a596-4988-bd64-d0ce6ab26c18/input/d99ce6c8-ade9-460e-a08d-31a0d1f586a4.mp4'})
 print(result["outputs"])
 ```
 
@@ -38,7 +38,10 @@ print(result["outputs"])
 ```ts
 import { SandBase } from "@sandbaseai/sdk";
 
-const result = await new SandBase().run("sandbase-ai/video-upscaler", {});
+const result = await new SandBase().run("sandbase-ai/video-upscaler", {
+  "scale": 2,
+  "video": "https://static.sandbase.ai/examples/3f111260-a596-4988-bd64-d0ce6ab26c18/input/d99ce6c8-ade9-460e-a08d-31a0d1f586a4.mp4"
+});
 console.log(result.outputs);
 ```
 
@@ -46,7 +49,10 @@ console.log(result.outputs);
 
 ```go
 c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "sandbase-ai/video-upscaler", sandbase.Params{})
+run, err := c.Run(ctx, "sandbase-ai/video-upscaler", sandbase.Params{
+	"scale": 2,
+	"video": "https://static.sandbase.ai/examples/3f111260-a596-4988-bd64-d0ce6ab26c18/input/d99ce6c8-ade9-460e-a08d-31a0d1f586a4.mp4",
+})
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

@@ -240,6 +240,18 @@
     },
     {
       "input": {
+        "language": "en",
+        "text": "Let's fold a paper crane.\n\nStep one... fold the square in half, corner to corner.\n\nStep two... open it, and fold it the other way.\n\nNow — slowly — bring all four corners together. That's your base. Nice work!",
+        "voice": "Elara"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/eb316937-2dd8-467d-b29f-6d4b0509f8e8/output/3cda9091-9ecd-455b-b27b-8006a6d5ff51.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "language": "fr",
         "text": "Bonjour et bienvenue. Votre rendez-vous est confirmé pour demain à dix heures.",
         "voice": "Elara"

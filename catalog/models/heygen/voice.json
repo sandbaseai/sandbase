@@ -194,11 +194,24 @@
     "price_examples": [
       {
         "params": {},
-        "usd": 0.00264
+        "usd": 0.00423
       }
     ]
   },
   "examples": [
+    {
+      "input": {
+        "expressiveness_boost": 0.6,
+        "language": "id",
+        "text": "Layang-layang ini butuh dua minggu untuk dibuat. Rangkanya dari bambu, kainnya dijahit tangan, dan butuh sepuluh orang untuk menerbangkannya.",
+        "voice": "Bram"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/7bde2f25-1e99-4ece-a4de-c4e5d52b0d61/output/6067c814-7417-4107-9fe1-4422394ed264.wav"
+        }
+      ]
+    },
     {
       "input": {
         "reference_audio": "https://static.sandbase.ai/examples/b950b5df-088a-4e41-9453-32df14602fed/input/05fe8fb7-55b9-4726-aa86-9e0d11c6a159.mp3",

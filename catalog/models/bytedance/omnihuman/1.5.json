@@ -140,6 +140,34 @@
     ],
     "reference_price": 0.8
   },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/e7effbfc-416c-4895-ac5c-a3ce67de247f/input/4c96a077-3b80-4fbf-8d14-889d6f08c1dd.wav",
+        "image": "https://static.sandbase.ai/examples/e7effbfc-416c-4895-ac5c-a3ce67de247f/input/b2f79a0a-fd09-4ec4-ad22-572757edaa31.jpg",
+        "prompt": "She speaks warmly to camera, opens her arms toward the mountains and nods; the alpaca turns its head behind her.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e7effbfc-416c-4895-ac5c-a3ce67de247f/output/89ded075-8dc9-4310-9bc3-c8f0428a5ae0.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/be730176-85f2-426f-8f04-412603fe8b4d/input/b1468df2-33d6-41da-a957-bcd9bec05126.wav",
+        "image": "https://static.sandbase.ai/examples/be730176-85f2-426f-8f04-412603fe8b4d/input/2a5ba5a0-2452-4b34-98a0-c03241f69611.jpg",
+        "prompt": "She sings while strumming the guitar, sways with the boat and smiles toward the horizon; slow push-in.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/be730176-85f2-426f-8f04-412603fe8b4d/output/6ffa3d84-abfc-4a88-a043-0a72680b1a43.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# ByteDance OmniHuman 1.5\n\nOmniHuman 1.5 turns a single image and an audio track into a talking or performing video, with lip sync, gestures, and expressions that follow the audio and the prompt.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Optional direction for gestures and camera. |\n| `image` | image URL, required | — | Person or character to animate. JPEG, PNG, or WebP URL. |\n| `mask` | image URL | — | Optional mask to choose which person speaks. |\n| `audio` | audio URL, required | — | Speech or song that drives the performance. |\n| `resolution` | `720p` / `1080p` | `720p` | Output resolution. |\n| `turbo_mode` | boolean | false | Faster generation at some quality cost. |\n\n## Billing\n\n$0.16 per output second; the output is as long as the audio. The quote before submission assumes 5 seconds.\n\n| Audio | Price |\n|---|---|\n| 5s audio | $0.80 |\n| 15s audio | $2.40 |\n| 30s audio | $4.80 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe gestures and camera; the lips follow the audio automatically.\n\n## Limits\n\n- Output length follows the audio.\n\n## Also on SandBase\n\nRelated: `bytedance/dreamactor/2.0` (video-driven).\n",
   "cover_url": "https://static.sandbase.ai/covers/bytedance/omnihuman/1.5/cover-v9-18205ca942.jpg",
   "page_url": "https://www.sandbase.ai/model/bytedance/omnihuman/1.5",

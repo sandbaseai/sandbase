@@ -143,6 +143,20 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/3247cbe1-0c1f-4257-aedb-ced371612269/input/664389d3-6404-4b50-ad8f-522c1e54df71.wav",
+        "output_format": "wav",
+        "target_lufs": -16
+      },
+      "output": [
+        {
+          "audio_duration": 11.54,
+          "content_type": "audio/wav",
+          "url": "https://static.sandbase.ai/examples/3247cbe1-0c1f-4257-aedb-ced371612269/output/1095dd8d-704e-4dd5-baaa-7642f6fdac60.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/9fc2bd9b-d29a-4693-a8fc-94624f9a93f6/input/92dfdedc-1929-46ef-a02a-f0c36df2f299.mp3",
         "strength": 0.6,
         "target_lufs": -16

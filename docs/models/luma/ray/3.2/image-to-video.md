@@ -48,7 +48,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "luma/ray/3.2/image-to-video", "prompt": "Low-angle shot of a majestic tiger prowling through a snowy landscape, leaving paw prints on the white blanket.", "image": "https://storage.googleapis.com/falserverless/gallery/example_inputs_liuyifei.png"}'
+  -d '{"model": "luma/ray/3.2/image-to-video", "aspect_ratio": "1:1", "duration": 5, "image": "https://static.sandbase.ai/examples/e00fa4a9-e7da-4eb0-aa13-edbc8559060c/input/09e76607-3ee1-4bc9-89de-d9aa535d6043.jpg", "loop": true, "prompt": "Gentle looping motion: the windmill turns, chimney smoke curls, the river sparkles and a glow pulses at the top of the tower", "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -56,7 +56,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('luma/ray/3.2/image-to-video', {'prompt': 'Low-angle shot of a majestic tiger prowling through a snowy landscape, leaving paw prints on the white blanket.', 'image': 'https://storage.googleapis.com/falserverless/gallery/example_inputs_liuyifei.png'})
+result = SandBase().run('luma/ray/3.2/image-to-video', {'aspect_ratio': '1:1', 'duration': 5, 'image': 'https://static.sandbase.ai/examples/e00fa4a9-e7da-4eb0-aa13-edbc8559060c/input/09e76607-3ee1-4bc9-89de-d9aa535d6043.jpg', 'loop': True, 'prompt': 'Gentle looping motion: the windmill turns, chimney smoke curls, the river sparkles and a glow pulses at the top of the tower', 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -66,8 +66,12 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("luma/ray/3.2/image-to-video", {
-  "prompt": "Low-angle shot of a majestic tiger prowling through a snowy landscape, leaving paw prints on the white blanket.",
-  "image": "https://storage.googleapis.com/falserverless/gallery/example_inputs_liuyifei.png"
+  "aspect_ratio": "1:1",
+  "duration": 5,
+  "image": "https://static.sandbase.ai/examples/e00fa4a9-e7da-4eb0-aa13-edbc8559060c/input/09e76607-3ee1-4bc9-89de-d9aa535d6043.jpg",
+  "loop": true,
+  "prompt": "Gentle looping motion: the windmill turns, chimney smoke curls, the river sparkles and a glow pulses at the top of the tower",
+  "resolution": "720p"
 });
 console.log(result.outputs);
 ```
@@ -77,8 +81,12 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "luma/ray/3.2/image-to-video", sandbase.Params{
-	"prompt": "Low-angle shot of a majestic tiger prowling through a snowy landscape, leaving paw prints on the white blanket.",
-	"image": "https://storage.googleapis.com/falserverless/gallery/example_inputs_liuyifei.png",
+	"aspect_ratio": "1:1",
+	"duration": 5,
+	"image": "https://static.sandbase.ai/examples/e00fa4a9-e7da-4eb0-aa13-edbc8559060c/input/09e76607-3ee1-4bc9-89de-d9aa535d6043.jpg",
+	"loop": true,
+	"prompt": "Gentle looping motion: the windmill turns, chimney smoke curls, the river sparkles and a glow pulses at the top of the tower",
+	"resolution": "720p",
 })
 ```
 

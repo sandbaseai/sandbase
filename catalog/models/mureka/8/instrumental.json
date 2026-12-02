@@ -130,6 +130,18 @@
     },
     {
       "input": {
+        "prompt": "Cozy farming-sim video game background music: marimba, wooden flute, plucked strings and soft shaker, sunny and relaxed, 90 BPM, seamless-loop feel"
+      },
+      "output": [
+        {
+          "lyrics_sections": null,
+          "song_id": "175108857724930",
+          "url": "https://static.sandbase.ai/examples/12c9936b-83e2-497b-bd0c-3bd8c5b564a0/output/a35b544a-233c-426b-9009-025dc1891717.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "prompt": "Driving synthwave with pulsing bass and neon arpeggios, 110 BPM"
       },
       "output": [

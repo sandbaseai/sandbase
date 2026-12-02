@@ -140,6 +140,31 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "duration": 15,
+        "output_format": "mp3",
+        "prompt": "Bouncy ukulele and whistling jingle, bright and tidy, for a home-cleaning service advert, 120 BPM"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/03779d64-ef60-420a-9d14-a32f979414f3/output/8c87d9af-dcf2-4aa1-a30c-3d0cd066375c.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "duration": 20,
+        "negative_prompt": "vocals",
+        "output_format": "mp3",
+        "prompt": "Minimal deep house groove with a punchy kick, filtered chords and a sleek bassline for a fashion runway walk, 122 BPM"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/7be31ff2-a45c-4213-8998-bffe83def088/output/ce03f887-8375-4945-b50a-d3532b005b22.mp3"
+        }
+      ]
     }
   ],
   "readme": "# Stable Audio 3 Small Music\n\nStable Audio 3 Small Music: fast, low-cost music tracks up to 2 minutes.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `duration` | integer 1–120 | 30 | Length in seconds (1–120). |\n| `output_format` | `mp3` / `wav` / `flac` / `ogg` / `opus` / `m4a` / `aac` | `mp3` | Output file format. |\n| `negative_prompt` | string | — | What to avoid. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.0217 per generation.\n\n| Request | Price |\n|---|---|\n| One track | $0.0217 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name genre, instruments, tempo, and mood.\n\n## Also on SandBase\n\nRelated: `stability-ai/stable-audio/3/medium/text-to-audio`.\n",

@@ -185,6 +185,21 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "images": [
+          "https://static.sandbase.ai/examples/e1579df4-4508-460c-807c-d845f0ebc16a/input/d52ff319-51d7-4d94-ac6a-6396b626da70.jpg"
+        ],
+        "keep_audio": false,
+        "prompt": "Dress the person in @Video1 in the cream cable sweater from @Image1 with brown corduroy trousers. Keep the face, motion and background.",
+        "video": "https://static.sandbase.ai/examples/e1579df4-4508-460c-807c-d845f0ebc16a/input/68a17db2-262b-4ca0-bc3f-767162c763cb.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e1579df4-4508-460c-807c-d845f0ebc16a/output/0eb6eea6-d6f1-4ba3-8ff6-ee0b9badf66b.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Kling 3.0 Omni Pro Video Edit\n\nKling 3.0 Omni Pro video edit: change an existing clip with an instruction and optional reference images, keeping its motion and timing.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,500 characters. |\n| `images` | image URL[] | — | Optional reference images, @Image1, … |\n| `video` | video URL, required | — | Source clip, @Video1 in the prompt. |\n| `elements` | object[] | — | Optional character or object elements to keep consistent. |\n| `keep_audio` | boolean | false | Keep the source video's audio track. |\n\n## Billing\n\n$0.168 per second of the source video. The quote before submission assumes 15 seconds; the final charge uses the measured length.\n\n| Source clip | Price |\n|---|---|\n| 3s source | $0.504 |\n| 5s source | $0.84 |\n| 10s source | $1.68 |\n| 15s source | $2.52 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Lead with the change and say what must stay.\n\n## Limits\n\n- Output length follows the source.\n\n## Also on SandBase\n\nOther Kling 3.0 Omni endpoints: `kwaivgi/kling-video/3.0/omni/pro/image-to-video`, `kwaivgi/kling-video/3.0/omni/pro/reference-to-video`.\n",

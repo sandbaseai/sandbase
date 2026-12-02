@@ -248,6 +248,21 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "audio": true,
+        "duration": 5,
+        "end_image": "https://static.sandbase.ai/examples/cc0fad04-5c12-4911-b03b-b2dbd5345832/input/67c3c561-1815-4666-8eec-6625cfbc07c4.jpg",
+        "image": "https://static.sandbase.ai/examples/cc0fad04-5c12-4911-b03b-b2dbd5345832/input/ec2c0bc6-8ae5-4a45-bb4e-4e8fb853f773.jpg",
+        "prompt": "The paper curtains draw open and a paper dragon puppet rises onto the stage, flapping its folded wings; rustling paper and a little fanfare",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/cc0fad04-5c12-4911-b03b-b2dbd5345832/output/61dc3d74-d790-4bb2-87db-2030113dd038.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Vidu Q3 Image to Video Turbo\n\nVidu Q3 Turbo image-to-video: animate a first frame, optionally toward a last frame, into a 1–16 second clip with native audio. Turbo is faster and cheaper.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,000 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `end_image` | image URL | — | Optional last frame. |\n| `audio` | boolean | true | Generate native audio. Same price on or off. |\n| `resolution` | `360p` / `540p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `duration` | integer 1–16 | 5 | Output length in seconds. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay for output seconds: $0.04 at 360p or 540p, $0.077 at 720p, $0.08 at 1080p.\n\n| Output | 540p | 720p | 1080p |\n|---|---|---|---|\n| 4s | $0.16 | $0.308 | $0.32 |\n| 5s (default) | $0.20 | $0.385 | $0.40 |\n| 8s | $0.32 | $0.616 | $0.64 |\n| 16s | $0.64 | $1.232 | $1.28 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound.\n\n## Also on SandBase\n\nOther Vidu Q3 endpoints: `vidu/q3/text-to-video`, `vidu/q3/image-to-video`, `vidu/q3/reference-to-video/mix`, `vidu/q3/text-to-video/turbo`.\n",

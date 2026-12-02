@@ -271,6 +271,23 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "1:1",
+        "duration": 5,
+        "generate_audio": false,
+        "image": "https://static.sandbase.ai/examples/74f61a10-3fd9-4079-9dd1-0b8b46183000/input/0fa474d2-4ce5-4c46-b91e-48d632c82122.jpg",
+        "images": [
+          "https://static.sandbase.ai/examples/74f61a10-3fd9-4079-9dd1-0b8b46183000/input/2f704359-6e87-47bc-acef-8344c71f2eb2.jpg"
+        ],
+        "prompt": "The headphones from @Image1 rotate slowly on the plinth while a soft light sweep crosses them, revealing the stitching from @Image2, clean product-ad style"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/74f61a10-3fd9-4079-9dd1-0b8b46183000/output/2420b177-b17a-4b67-bf90-7cfdf36325b4.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Kling O3 4K Reference to Video\n\nKling O3 4K reference-to-video, native 4K output in one pass, without a separate upscale. A start frame plus up to 6 reference images keep characters, objects, and style consistent; refer to them as @Image1, @Image2 in the prompt.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,500 characters. |\n| `image` | image URL, required | — | Start frame. JPEG, PNG, or WebP URL. |\n| `images` | image URL[] (≤6) | — | Reference images, referred to as @Image1, @Image2, … in the prompt. |\n| `end_image` | image URL | — | Optional last frame. |\n| `duration` | 3–15 | 5 | Output length in seconds. |\n| `generate_audio` | boolean | false | Generate native audio with the clip. |\n| `multi_prompt` | object[] | — | Optional list of shots, each with its own prompt and duration. |\n| `shot_type` | `customize` / `intelligent` | `customize` | `customize` follows your `multi_prompt` shot list; `intelligent` lets the model plan the cuts. |\n| `aspect_ratio` | `16:9` / `9:16` / `1:1` | `16:9` | Output frame shape. |\n\n## Billing\n\nYou pay $0.42 per output second, with or without audio.\n\n| Output | Price |\n|---|---|\n| 3s | $1.26 |\n| 5s (default) | $2.10 |\n| 10s | $4.20 |\n| 15s | $6.30 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name each reference in the prompt: “@Image1 walks into the room from @Image2”.\n- Keep one clear subject per reference image.\n\n## Limits\n\n- Clips are 3–15 seconds.\n\n## Also on SandBase\n\nOther Kling O3 4K endpoints and tiers: `kwaivgi/kling-video/o3/4k/text-to-video`, `kwaivgi/kling-video/o3/4k/image-to-video`, `kwaivgi/kling-video/o3/4k/edit`, `kwaivgi/kling-video/o3/4k/video-to-video`, `kwaivgi/kling-video/o3/standard/reference-to-video`, `kwaivgi/kling-video/o3/pro/reference-to-video`.\n",

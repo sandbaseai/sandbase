@@ -136,6 +136,18 @@
     },
     {
       "input": {
+        "image": "https://static.sandbase.ai/examples/ccd39ce9-8453-46d3-8a76-e625bb2fbced/input/629556b1-4c1e-458f-a446-6cd488a61d3e.jpg",
+        "prompt": "Upbeat Ghanaian highlife with bright interlocking electric guitars, bass, congas and a joyful male lead with call-and-response backing vocals, 30-second clip. Lyrics: \"The first rain is falling, the red road is shining, open the windows, the river is calling.\""
+      },
+      "output": [
+        {
+          "lyrics": "Caption: An upbeat, celebratory Ghanaian Highlife track characterized by its vibrant, interwoven instrumentation and clean, bright production aesthetic. The song's rhythmic foundation is a dense tapestry of percussion: a live drum kit plays a joyful, driving groove with a syncopated kick and snare, while a pair of congas provides complex, rolling polyrhythms that fill the spaces. A round, melodic bassline, played on a clean Fender Precision Bass, acts as a harmonic anchor, weaving a groovy counter-melody that connects the chord changes. The signature sound of Highlife comes from two distinct electric guitars: the first is a clean-toned Gibson ES-335 playing a complex, arpeggiated lead line in the upper register, full of sparkling grace notes. Interlocking with it is a second Fender Stratocaster playing tight, chunky chord stabs on the off-beats, creating a rich rhythmic and harmonic dialog. A joyful male lead vocal, delivered with warmth and clarity, sits at the front of the mix. As he finishes his lines, a lush trio of backing vocalists responds with harmonized, euphoric 'Ahhh' and 'Ohhh' phrases, drenched in light reverb to create a sense of expansive celebration. The entire track is soaked in the bright, joyful atmosphere of a landscape coming alive.\nMosic: 4.5\nBPM: 120.0",
+          "url": "https://static.sandbase.ai/examples/ccd39ce9-8453-46d3-8a76-e625bb2fbced/output/62eeb048-fc6c-4407-a590-ad91bcdca656.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "prompt": "A tender acoustic ballad with fingerpicked guitar and a soft female voice singing about coming home for the holidays."
       },
       "output": [

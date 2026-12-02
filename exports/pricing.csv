@@ -1262,7 +1262,7 @@ heygen/heygen-voice/turbo,audio,HeyGen,formula,,,,0.004,0.004,,async,POST /v1/ru
 heygen/lipsync/precision,video,HeyGen,formula,,,,0.5,0.5,,async,POST /v1/run
 heygen/lipsync/speed,video,HeyGen,formula,,,,0.25,0.25,,async,POST /v1/run
 heygen/video-agent/v3,video,HeyGen,formula,,,,1.02,1.02,,async,POST /v1/run
-heygen/voice,audio,HeyGen,formula,,,,0.00264,0.00264,,async,POST /v1/run
+heygen/voice,audio,HeyGen,formula,,,,0.00423,0.00423,,async,POST /v1/run
 heygen/voice/turbo,audio,HeyGen,formula,,,,0.000544,0.000544,,async,POST /v1/run
 hidream-ai/hidream-o1/dev,image,HiDream,per_call,0.02,,,,,,async,POST /v1/run
 hitem3d/hi3d/image-to-3d,image,Hitem3D,formula,,,,0.4,0.9,,async,POST /v1/run
@@ -1732,10 +1732,10 @@ minimax/preview/speech-2.5-hd,audio,MiniMax,formula,,,,0.0057,0.0057,,async,POST
 minimax/preview/speech-2.5-turbo,audio,MiniMax,formula,,,,0.00342,0.00342,,async,POST /v1/run
 minimax/speech/02-hd,audio,MiniMax,formula,,,,0.0057,0.0057,,async,POST /v1/run
 minimax/speech/02-turbo,audio,MiniMax,formula,,,,0.00342,0.00342,,async,POST /v1/run
-minimax/speech/2.6/hd,audio,MiniMax,formula,,,,0.0026,0.0026,,async,POST /v1/run
-minimax/speech/2.6/turbo,audio,MiniMax,formula,,,,0.00156,0.00156,,async,POST /v1/run
-minimax/speech/2.8/hd,audio,MiniMax,formula,,,,0.0026,0.0026,,async,POST /v1/run
-minimax/speech/2.8/turbo,audio,MiniMax,formula,,,,0.00156,0.00156,,async,POST /v1/run
+minimax/speech/2.6/hd,audio,MiniMax,formula,,,,0.0107,0.0107,,async,POST /v1/run
+minimax/speech/2.6/turbo,audio,MiniMax,formula,,,,0.00864,0.00864,,async,POST /v1/run
+minimax/speech/2.8/hd,audio,MiniMax,formula,,,,0.0053,0.0053,,async,POST /v1/run
+minimax/speech/2.8/turbo,audio,MiniMax,formula,,,,0.01056,0.01056,,async,POST /v1/run
 minimax/voice-clone,audio,MiniMax,formula,,,,1.8,1.8,,async,POST /v1/run
 minimax/voice-design,audio,MiniMax,formula,,,,3.03,3.03,,async,POST /v1/run
 mirelo/sfx2.0/text-to-audio,audio,Mirelo,formula,,,,0.0015,9,,async,POST /v1/run
@@ -2201,6 +2201,9 @@ tencent/hunyuan-3d/3.1/rapid/text-to-3d,image,Tencent,formula,,,,0.27,0.375,,asy
 tencent/hunyuan-3d/3.1/smart-topology,image,Tencent,per_call,0.75,,,,,,async,POST /v1/run
 tencent/hunyuan-3d/3.6/image-to-3d,image,Tencent,formula,,,,0.6,1.4,,async,POST /v1/run
 tencent/hunyuan-3d/3.6/text-to-3d,image,Tencent,formula,,,,0.8,2,,async,POST /v1/run
+tencent/hunyuan-3d/format,image,Tencent,per_call,0.1,,,,,,async,POST /v1/run
+tencent/hunyuan-3d/rigging,image,Tencent,per_call,0.2,,,,,,async,POST /v1/run
+tencent/hunyuan-3d/texture,image,Tencent,per_call,0.6,,,,,,async,POST /v1/run
 tencent/hunyuan-3d/v2,image,Tencent,formula,,,,0.16,0.48,,async,POST /v1/run
 tencent/hunyuan-3d/v2/mini,image,Tencent,formula,,,,0.1,0.3,,async,POST /v1/run
 tencent/hunyuan-3d/v2/mini-turbo,image,Tencent,formula,,,,0.08,0.24,,async,POST /v1/run

@@ -494,6 +494,22 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "duration": 5,
+        "generate_audio": true,
+        "image": "https://static.sandbase.ai/examples/955ac11f-6691-4774-bf06-d869006dbb65/input/33e46cc8-d23f-46e6-bf1e-8f47272f112a.jpg",
+        "prompt": "A smooth 180-degree orbiting camera move around the runner as she catches her breath and then sets off along the ridge. Wind and footsteps on gravel.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "draft": false,
+          "draft_id": "cgt-20261202093945-o0ski",
+          "url": "https://static.sandbase.ai/examples/955ac11f-6691-4774-bf06-d869006dbb65/output/97e79508-cd59-4288-9378-5a682443865e.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Seedance 2.5 Image to Video\n\nSeedance 2.5 image-to-video: `image` becomes the first frame and the prompt directs motion, camera, and sound. Add `end_image` to set the final frame.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `end_image` | image URL | — | Optional last frame. |\n| `duration` | `auto` / 4 / 5 / 6 / 7 / 8 / 9 / 10 / 11 / 12 / 13 / 14 / 15 / 16 / 17 / 18 / 19 / 20 / 21 / 22 / 23 / 24 / 25 / 26 / 27 / 28 / 29 / 30 | 5 | Output length in seconds (4–30), or `auto` to let the model choose. |\n| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |\n| `seed` | integer -1–4294967295 | random | Fix it to compare prompt changes; `-1` is random. |\n\n## Billing\n\nYou pay for output seconds: $0.18 at 480p, $0.36 at 720p, $0.90 at 1080p. Audio is included. With `duration: \"auto\"` the quote assumes 30 seconds and the final charge uses the generated length.\n\n| Output | 480p | 720p | 1080p |\n|---|---|---|---|\n| 4s | $0.72 | $1.44 | $3.60 |\n| 5s (default) | $0.90 | $1.80 | $4.50 |\n| 10s | $1.80 | $3.60 | $9.00 |\n| 15s | $2.70 | $5.40 | $13.50 |\n| 30s | $5.40 | $10.80 | $27.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe what moves and how the camera behaves, not what is already visible.\n- With two frames, describe the transition between them.\n\n## Limits\n\n- Clips are 4–30 seconds.\n\n## Draft mode\n\nDraft mode is two calls to this same model:\n\n1. **Draft**: add `\"draft\": true`. The output is a 480p preview billed at the 480p rate, and `outputs[0].draft_id` identifies it.\n2. **Final**: send `{\"draft_id\": \"<outputs[0].draft_id>\"}` (optionally `watermark`). The same shot is rendered at 1080p and billed at the 1080p output rate for the actual output length.\n\nThe final reuses the draft's prompt, media, duration, aspect ratio, seed and audio setting; those fields are ignored when `draft_id` is set. A draft can be finalized within 7 days, only with the model that created it.\n\n```json\n{\"prompt\": \"Slow 360-degree orbit around the subject.\", \"image\": \"https://example.com/first-frame.png\", \"duration\": 5, \"draft\": true}\n```\n\n```json\n{\"draft_id\": \"<outputs[0].draft_id from the draft>\"}\n```\n\n## Also on SandBase\n\nOther Seedance 2.5 endpoints and tiers: `bytedance/seedance/2.5/text-to-video`, `bytedance/seedance/2.5/reference-to-video`, `bytedance/seedance/2.0/image-to-video`, `bytedance/seedance/2.0/fast/image-to-video`, `bytedance/seedance/2.0/mini/image-to-video`.\n",

@@ -131,6 +131,17 @@
     },
     {
       "input": {
+        "lyrics": "##Out on Route Nine where the cornfields grow\nMama's got peaches in a crate by the road\n\nHonesty box and a hand-painted sign\nSweetest little farm stand on the county line##",
+        "reference_audio": "https://static.sandbase.ai/examples/1cc7246a-375d-4df9-8f22-958ff3ccd821/input/c8c39bd7-d757-45d1-923b-9ed0f09bf295.mp3"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/1cc7246a-375d-4df9-8f22-958ff3ccd821/output/4a680dc5-1955-4106-bd8f-629815400b70.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "lyrics": "## Midnight drive with the windows down\nCity lights are spinning round\nHold on tight, we own the night\n##",
         "reference_audio": "https://static.sandbase.ai/examples/27ee6ee7-0901-4840-afe2-1017c3b85545/input/912b7791-f99f-4431-a6b1-b8a534145e46.mp3"
       },

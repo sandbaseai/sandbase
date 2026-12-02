@@ -162,6 +162,20 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/e92873ca-de70-4e9d-8950-461095fc41fc/input/71162c83-63a8-45ca-a363-14290d7adf37.wav",
+        "duration": 20,
+        "init_noise_level": 0.7,
+        "output_format": "mp3",
+        "prompt": "Reimagine as a Hawaiian slack-key guitar piece with soft ukulele strums, relaxed island feel"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e92873ca-de70-4e9d-8950-461095fc41fc/output/6abf5ad3-c4ed-4686-996d-9e32b7638039.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/9db3f34a-c594-4a98-ad1d-7ad694ecc816/input/741acddb-f7c3-4ebb-85e3-d27c359a3c4d.mp3",
         "init_noise_level": 0.6,
         "prompt": "Reimagine as a lush string quartet arrangement"

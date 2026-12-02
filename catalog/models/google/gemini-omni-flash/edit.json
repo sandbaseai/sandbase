@@ -124,6 +124,17 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "prompt": "Change the season to deep winter: snow on the railings and plant pots, frost on the leaves and light snowfall in the air. Keep everything else the same.",
+        "video": "https://static.sandbase.ai/examples/d157bf2c-04c8-41b8-a72d-e50dc4e0f187/input/6fd8fd04-292c-43e8-b9e6-2ddd782bd2fa.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/d157bf2c-04c8-41b8-a72d-e50dc4e0f187/output/3570ad9a-e07c-4b46-a78e-d28fd356f29d.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Gemini Omni Flash Edit\n\nGemini Omni Flash edit: change an existing clip of up to 10 seconds with an instruction, such as style, lighting, or objects, while the rest of the scene stays consistent.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 20,000 characters. |\n| `video` | video URL, required | — | Source clip, up to 10 seconds. |\n\n## Billing\n\nBilling counts the source and the output: $0.02 per source second plus $0.13 per output second for the same length, with a 3-second minimum on the output. The quote before submission assumes an 8-second source.\n\n| Source clip | Price |\n|---|---|\n| 3s source | $0.45 |\n| 5s source | $0.75 |\n| 8s source | $1.20 |\n| 10s source | $1.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Lead with the change and say what must stay the same.\n\n## Limits\n\n- Source clips longer than 10 seconds are billed and processed as 10 seconds.\n\n## Also on SandBase\n\nOther Gemini Omni Flash endpoints: `google/gemini-omni-flash/text-to-video`, `google/gemini-omni-flash/image-to-video`, `google/gemini-omni-flash/reference-to-video`, `google/gemini-omni-flash/1.1/edit` (newer).\n",

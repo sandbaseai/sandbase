@@ -162,6 +162,30 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "prompt": "He's attacking! With eight hundred metres to go he's out of the saddle and the gap is opening! The fog is rolling over the summit, the crowd is pressing in from both sides... <laugh> I can't believe it, he's going to take the stage on the mountain!",
+        "style_instructions": "Excited live sports commentator, fast, rising pitch, breathless at the climax",
+        "voice": "Fenrir"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/54550728-0652-44dc-8616-b8bd17b13bc5/output/0fc3a8f0-bf28-4b0c-80d0-e6433c75888d.wav"
+        }
+      ]
+    },
+    {
+      "input": {
+        "prompt": "High on the Bale plateau, where the grass is silver with frost, the rarest wolf in Africa begins its morning patrol. <sigh> Fewer than five hundred remain. Each one knows every burrow and every ridge of this cold, bright world.",
+        "style_instructions": "Hushed, reverent wildlife documentary narrator, slow and deliberate, long pauses between sentences",
+        "voice": "Gacrux"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/06461a06-4f57-42f9-bb6d-95b7527e3fce/output/3ac05099-9f9a-4a09-85cc-c98d95d10e8d.wav"
+        }
+      ]
     }
   ],
   "readme": "# Gemini 3.8 Flash TTS\n\nGemini 3.8 Flash TTS turns text into expressive speech with 30 prebuilt voices. Direct the delivery in plain language with `style_instructions`, such as tone, pace, or accent.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text to speak. |\n| `style_instructions` | string | — | How to say it, e.g. “warm and unhurried, slight smile”. |\n| `voice` | `Achernar` / `Achird` / `Algenib` / `Algieba` / `Alnilam` / `Aoede` / `Autonoe` / `Callirrhoe` / `Charon` / `Despina` / `Enceladus` / `Erinome` / `Fenrir` / `Gacrux` / `Iapetus` / `Kore` / `Laomedeia` / `Leda` / `Orus` / `Pulcherrima` / `Puck` / `Rasalgethi` / `Sadachbia` / `Sadaltager` / `Schedar` / `Sulafat` / `Umbriel` / `Vindemiatrix` / `Zephyr` / `Zubenelgenubi` | `Kore` | Prebuilt voice. |\n\n## Billing\n\n$0.045 per started 1,000 characters of text, with a one-unit minimum.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.045 |\n| 1,000 characters | $0.045 |\n| 2,500 characters | $0.135 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Put delivery direction in `style_instructions`, not in the text itself.\n\n## Limits\n\n- Single speaker per request.\n\n## Also on SandBase\n\nRelated: `google/gemini-3.8-flash-lite-tts` (cheaper), `google/gemini-3.1-flash-tts` (multi-speaker).\n",

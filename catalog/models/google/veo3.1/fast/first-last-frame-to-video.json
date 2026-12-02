@@ -310,6 +310,38 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "duration": 6,
+        "end_image": "https://static.sandbase.ai/examples/77ea32a6-520d-46e2-a3b5-1c6147c2b700/input/f77862d9-eeb7-471b-a52f-0ed2eb0ff984.jpg",
+        "generate_audio": true,
+        "image": "https://static.sandbase.ai/examples/77ea32a6-520d-46e2-a3b5-1c6147c2b700/input/650244c3-1c88-4c21-b699-6b4d6768db41.jpg",
+        "prompt": "The skier drops in, makes fast tight turns down the couloir with snow sluffing behind and exits onto the open slope in a powder spray. Wind, skis scraping, a whoop at the end.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/77ea32a6-520d-46e2-a3b5-1c6147c2b700/output/b115ec4c-7d8b-432d-99d5-7c1d2b75962c.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "duration": 6,
+        "end_image": "https://static.sandbase.ai/examples/895f4a37-53c7-4f62-975d-36620a3b8914/input/c6a37ff9-7fd4-4af6-85d2-df34f7306d33.jpg",
+        "generate_audio": true,
+        "image": "https://static.sandbase.ai/examples/895f4a37-53c7-4f62-975d-36620a3b8914/input/a93332ea-7b9a-4d48-adea-43245c428c20.jpg",
+        "prompt": "Macro timelapse: the caterpillar hangs, forms a green chrysalis, the chrysalis darkens and the butterfly emerges and opens its wings. Soft meadow ambience.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/895f4a37-53c7-4f62-975d-36620a3b8914/output/c062c64d-ab25-451b-86e2-ecd122bc729a.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Veo 3.1 Fast First-Last Frame to Video\n\nVeo 3.1 Fast with first and last frame control: send a start image and an end image and Veo generates the motion between them, with native audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 20,000 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `end_image` | image URL, required | — | Last frame. JPEG, PNG, or WebP URL. |\n| `duration` | 4 / 6 / 8 | 8 | Output length in seconds. |\n| `resolution` | `720p` / `1080p` / `4k` | `720p` | Sets the per-second rate. |\n| `aspect_ratio` | `16:9` / `9:16` | — | Output frame shape. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects; turning it off lowers the rate. |\n| `negative_prompt` | string | — | What to avoid. |\n| `seed` | integer 0–4294967295 | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay for output seconds, Google's list price. With audio: $0.10 at 720p, $0.12 at 1080p, $0.30 at 4k. Without audio: $0.08 / $0.10 / $0.25 respectively.\n\n| Output | 720p | 1080p | 4k |\n|---|---|---|---|\n| 4s with audio | $0.40 | $0.48 | $1.20 |\n| 6s with audio | $0.60 | $0.72 | $1.80 |\n| 8s with audio (default) | $0.80 | $0.96 | $2.40 |\n| 8s without audio | $0.64 | $0.80 | $2.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Keep both frames compatible in framing and lighting, or describe the transition explicitly.\n- Describe how the subject travels from the first frame to the last.\n\n## Limits\n\n- Both frames are required.\n- Use Veo 3.1 for the highest quality.\n\n## Also on SandBase\n\nOther Veo 3.1 Fast endpoints: `google/veo3.1/fast/text-to-video`, `google/veo3.1/fast/image-to-video`, `google/veo3.1/fast/reference-to-video`, `google/veo3.1/fast/video-extend`, `google/veo3.1/text-to-video`, `google/veo3.1/lite/text-to-video`.\n",
   "cover_url": "https://static.sandbase.ai/covers/google/veo3.1/fast/first-last-frame-to-video/cover-v9-e66f7ba174.jpg",
   "page_url": "https://www.sandbase.ai/model/google/veo3.1/fast/first-last-frame-to-video",

@@ -268,6 +268,20 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "duration": 4,
+        "generate_audio": true,
+        "image": "https://static.sandbase.ai/examples/af4a6e15-02bd-4a2b-8e61-0e2e52f2391b/input/2809d4d8-eb1f-4fe9-98be-c3d6a05b7fbf.jpg",
+        "prompt": "The swimmer drifts slowly in a circle as the light beams shift and tiny fish dart below. Echoing water drips and soft splashes.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/af4a6e15-02bd-4a2b-8e61-0e2e52f2391b/output/07767729-5259-42e0-bb19-0af001c645b0.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Veo 3.1 Lite Image to Video\n\nVeo 3.1 Lite image-to-video, the lowest-cost Veo 3.1 tier for high-volume drafts. `image` becomes the first frame and the prompt directs motion, camera, and sound for a 4–8 second clip.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 20,000 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `duration` | 4 / 6 / 8 | 8 | Output length in seconds. |\n| `resolution` | `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `aspect_ratio` | `16:9` / `9:16` | — | Output frame shape. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects; turning it off lowers the rate. |\n| `negative_prompt` | string | — | What to avoid. |\n| `seed` | integer 0–4294967295 | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay for output seconds, Google's list price. With audio: $0.05 at 720p, $0.08 at 1080p. Without audio: $0.03 / $0.05 respectively.\n\n| Output | 720p | 1080p |\n|---|---|---|\n| 4s with audio | $0.20 | $0.32 |\n| 6s with audio | $0.30 | $0.48 |\n| 8s with audio (default) | $0.40 | $0.64 |\n| 8s without audio | $0.24 | $0.40 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe what moves and what the audio should be, not what is already visible.\n- Match `aspect_ratio` to the input image.\n\n## Limits\n\n- One input image; use first-last-frame-to-video to control the ending.\n- No 4K on this tier.\n\n## Also on SandBase\n\nOther Veo 3.1 Lite endpoints: `google/veo3.1/lite/text-to-video`, `google/veo3.1/lite/first-last-frame-to-video`, `google/veo3.1/text-to-video`, `google/veo3.1/fast/text-to-video`.\n",

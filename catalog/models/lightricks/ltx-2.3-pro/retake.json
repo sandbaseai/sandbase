@@ -155,6 +155,18 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "duration": 5,
+        "prompt": "The person performs the same moves inside a bright hair salon with pink chairs, round mirrors and hair dryers on the wall",
+        "video": "https://static.sandbase.ai/examples/4d923276-3430-4898-80d4-1416448ba705/input/3ccadf54-c10b-4820-821d-77c01efee453.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/4d923276-3430-4898-80d4-1416448ba705/output/56d37862-6393-4041-9868-c367f63e1ccc.mp4"
+        }
+      ]
     }
   ],
   "readme": "# LTX 2.3 Pro Retake\n\nLTX 2.3 Pro retake: regenerate part of an existing clip from a prompt while keeping the rest.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 5,000 characters. |\n| `video` | video URL, required | — | Source clip. |\n| `duration` | integer 2–20 | 5 | Length of the section to regenerate. |\n\n## Billing\n\n$0.10 per regenerated second.\n\n| Output | Price |\n|---|---|\n| 2s | $0.20 |\n| 5s (default) | $0.50 |\n| 10s | $1.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe what should happen in the retaken section.\n\n## Also on SandBase\n\nOther LTX 2.3 endpoints: `lightricks/ltx-2.3-pro/text-to-video`, `lightricks/ltx-2.3-pro/image-to-video`, `lightricks/ltx-2.3-pro/audio-to-video`, `lightricks/ltx-2.3-pro/video-extend`.\n",

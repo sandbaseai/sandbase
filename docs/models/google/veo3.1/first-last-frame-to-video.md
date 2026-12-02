@@ -42,7 +42,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "google/veo3.1/first-last-frame-to-video", "prompt": "A red fox runs through a snowy forest at sunrise, cinematic tracking shot", "image": "<image>", "end_image": "<end_image>"}'
+  -d '{"model": "google/veo3.1/first-last-frame-to-video", "duration": 8, "end_image": "https://static.sandbase.ai/examples/59af3541-5dcc-43b7-b2f7-3dae08fda13e/input/dbe1c14e-f2e9-4de5-a1f7-d639c5fde932.jpg", "generate_audio": true, "image": "https://static.sandbase.ai/examples/59af3541-5dcc-43b7-b2f7-3dae08fda13e/input/84a21f7e-4a5d-452f-a37a-e1a32fa9474e.jpg", "negative_prompt": "people, text", "prompt": "The seasons turn in one continuous shot: grass yellows, leaves blow past, first snow falls and buries the meadow until evening lights glow in the windows. Wind, cowbells fading, then hushed snowfall.", "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -50,7 +50,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('google/veo3.1/first-last-frame-to-video', {'prompt': 'A red fox runs through a snowy forest at sunrise, cinematic tracking shot', 'image': '<image>', 'end_image': '<end_image>'})
+result = SandBase().run('google/veo3.1/first-last-frame-to-video', {'duration': 8, 'end_image': 'https://static.sandbase.ai/examples/59af3541-5dcc-43b7-b2f7-3dae08fda13e/input/dbe1c14e-f2e9-4de5-a1f7-d639c5fde932.jpg', 'generate_audio': True, 'image': 'https://static.sandbase.ai/examples/59af3541-5dcc-43b7-b2f7-3dae08fda13e/input/84a21f7e-4a5d-452f-a37a-e1a32fa9474e.jpg', 'negative_prompt': 'people, text', 'prompt': 'The seasons turn in one continuous shot: grass yellows, leaves blow past, first snow falls and buries the meadow until evening lights glow in the windows. Wind, cowbells fading, then hushed snowfall.', 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -60,9 +60,13 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("google/veo3.1/first-last-frame-to-video", {
-  "prompt": "A red fox runs through a snowy forest at sunrise, cinematic tracking shot",
-  "image": "<image>",
-  "end_image": "<end_image>"
+  "duration": 8,
+  "end_image": "https://static.sandbase.ai/examples/59af3541-5dcc-43b7-b2f7-3dae08fda13e/input/dbe1c14e-f2e9-4de5-a1f7-d639c5fde932.jpg",
+  "generate_audio": true,
+  "image": "https://static.sandbase.ai/examples/59af3541-5dcc-43b7-b2f7-3dae08fda13e/input/84a21f7e-4a5d-452f-a37a-e1a32fa9474e.jpg",
+  "negative_prompt": "people, text",
+  "prompt": "The seasons turn in one continuous shot: grass yellows, leaves blow past, first snow falls and buries the meadow until evening lights glow in the windows. Wind, cowbells fading, then hushed snowfall.",
+  "resolution": "720p"
 });
 console.log(result.outputs);
 ```
@@ -72,9 +76,13 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "google/veo3.1/first-last-frame-to-video", sandbase.Params{
-	"prompt": "A red fox runs through a snowy forest at sunrise, cinematic tracking shot",
-	"image": "<image>",
-	"end_image": "<end_image>",
+	"duration": 8,
+	"end_image": "https://static.sandbase.ai/examples/59af3541-5dcc-43b7-b2f7-3dae08fda13e/input/dbe1c14e-f2e9-4de5-a1f7-d639c5fde932.jpg",
+	"generate_audio": true,
+	"image": "https://static.sandbase.ai/examples/59af3541-5dcc-43b7-b2f7-3dae08fda13e/input/84a21f7e-4a5d-452f-a37a-e1a32fa9474e.jpg",
+	"negative_prompt": "people, text",
+	"prompt": "The seasons turn in one continuous shot: grass yellows, leaves blow past, first snow falls and buries the meadow until evening lights glow in the windows. Wind, cowbells fading, then hushed snowfall.",
+	"resolution": "720p",
 })
 ```
 

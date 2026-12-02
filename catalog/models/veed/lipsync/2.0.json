@@ -117,6 +117,17 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/d33acd08-c320-4b81-b591-6e737f862af9/input/f51b4b7d-de4d-4f70-aa27-79a5cd499aa6.wav",
+        "video": "https://static.sandbase.ai/examples/d33acd08-c320-4b81-b591-6e737f862af9/input/4e974de9-6b96-412a-bbb7-b3c450f70334.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/d33acd08-c320-4b81-b591-6e737f862af9/output/dc160401-41db-4088-857b-6af51c53121c.mp4"
+        }
+      ]
     }
   ],
   "readme": "# VEED Lipsync 2.0\n\nVEED Lipsync 2.0 makes the person in a video articulate a new audio track.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video URL, required | — | Video with the speaker. |\n| `audio` | audio URL, required | — | Replacement speech. |\n\n## Billing\n\n$0.075 per output second. The quote before submission assumes 5 seconds.\n\n| Output | Price |\n|---|---|\n| 5s | $0.375 |\n| 30s | $2.25 |\n| 60s | $4.50 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `sync/lipsync/3.0/video-to-video`.\n",

@@ -166,6 +166,22 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "images": [
+          "https://static.sandbase.ai/examples/454e6313-f6a6-45f8-b0f5-5440bb8a6765/input/8c77f8be-a261-428f-9609-863ff7efc547.jpg",
+          "https://static.sandbase.ai/examples/454e6313-f6a6-45f8-b0f5-5440bb8a6765/input/423e8c5d-f0ba-47a8-9731-e235be9af8f4.jpg"
+        ],
+        "prompt": "The balloon from <IMAGE_REF_0> drifts low over the vineyards of <IMAGE_REF_1> at sunrise, its shadow sliding across the vine rows. The burner roars in short bursts; birds call below."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/454e6313-f6a6-45f8-b0f5-5440bb8a6765/output/0bffc2e3-3149-4b11-8fef-3dc41048a60f.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Gemini Omni Flash Reference to Video\n\nGemini Omni Flash reference-to-video: up to 10 reference images keep subjects, products, or style consistent in a new clip with synchronized audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 20,000 characters. |\n| `images` | image URL[] (≤10) | — | Up to 10 reference images, Image 1, Image 2, … |\n| `duration` | integer 3–10 | 8 | Output length in seconds (3–10). |\n| `aspect_ratio` | `16:9` / `9:16` | `16:9` | Output frame shape. |\n\n## Billing\n\nYou pay $0.13 per output second.\n\n| Output | Price |\n|---|---|\n| 3s | $0.39 |\n| 8s (default) | $1.04 |\n| 10s | $1.30 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Give each reference a role and refer to it by number.\n\n## Limits\n\n- Send at least one reference.\n\n## Also on SandBase\n\nOther Gemini Omni Flash endpoints: `google/gemini-omni-flash/text-to-video`, `google/gemini-omni-flash/image-to-video`, `google/gemini-omni-flash/edit`, `google/gemini-omni-flash/1.1/reference-to-video` (newer).\n",

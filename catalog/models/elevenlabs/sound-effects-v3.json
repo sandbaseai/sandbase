@@ -139,6 +139,19 @@
     },
     {
       "input": {
+        "duration_seconds": 10,
+        "loop": true,
+        "prompt_influence": 0.5,
+        "text": "Low thrumming hum of a starship engine room with soft rhythmic pulses, distant console beeps and steam vents"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/648256f0-471e-4353-a0cc-5740a0c22e35/output/935f51ce-2ed6-45a2-8e0d-60a032245992.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "duration_seconds": 5,
         "text": "Heavy wooden door creaks open slowly in a stone hall, then slams shut"
       },

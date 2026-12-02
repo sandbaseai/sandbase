@@ -333,6 +333,35 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "duration": 5,
+        "image": "https://static.sandbase.ai/examples/a09384d3-ab9c-4857-848c-6714aae97c59/input/8979e456-7a5e-4fe1-9129-2c16875f78ba.jpg",
+        "prompt": "The hoverbike lifts off, kicking up sand, and weaves between the giant hulls; the camera follows low behind",
+        "resolution": "540p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/a09384d3-ab9c-4857-848c-6714aae97c59/output/76423d27-658a-4cc8-b5b8-36e3a7dbb70a.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "duration": 5,
+        "generate_audio_switch": true,
+        "image": "https://static.sandbase.ai/examples/9aa6346a-e6e2-4b8b-8b1f-5089a2a4d3c5/input/92474581-17d8-4876-8c2e-6b89f8a4e398.jpg",
+        "prompt": "The skeleton plays a lively ragtime tune, fingers rattling on the keys, his jaw bobbing to the beat, candles flickering in time",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/9aa6346a-e6e2-4b8b-8b1f-5089a2a4d3c5/output/f030f7b9-63f6-4911-bfa2-65755a5e433a.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# PixVerse C1 Image to Video\n\nPixVerse C1 image-to-video: animate a picture into a 1–15 second clip, with optional generated audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `resolution` | `360p` / `540p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `duration` | integer 1–15 | 5 | Output length in seconds. |\n| `generate_audio_switch` | boolean | false | Generate audio; raises the rate. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay per output second; the rate depends on resolution and whether audio is on:\n\n| Output | 360p | 540p | 720p | 1080p |\n|---|---|---|---|---|\n| 5s (default) | $0.15 | $0.20 | $0.25 | $0.475 |\n| 10s | $0.30 | $0.40 | $0.50 | $0.95 |\n| 5s with audio | $0.20 | $0.25 | $0.325 | $0.60 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the motion and camera in one or two sentences.\n\n## Also on SandBase\n\nRelated: `pixverse/v6/image-to-video`.\n",
   "cover_url": "https://static.sandbase.ai/covers/pixverse/c1/image-to-video/cover-v9-562de3a3b4.jpg",
   "page_url": "https://www.sandbase.ai/model/pixverse/c1/image-to-video",

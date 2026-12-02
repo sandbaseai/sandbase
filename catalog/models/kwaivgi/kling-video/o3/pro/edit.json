@@ -149,6 +149,18 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "keep_audio": false,
+        "prompt": "Replace the garden in @Video1 with a sunlit industrial loft apartment: polished concrete floor, black steel windows, a leather sofa and potted fig trees. Keep the person's movement and the static camera.",
+        "video": "https://static.sandbase.ai/examples/565c06dd-7c37-4752-8bf1-187a0438efb1/input/82b2117a-3c00-406b-808e-34723594f5a4.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/565c06dd-7c37-4752-8bf1-187a0438efb1/output/67451b9f-0d7f-469b-90e4-a4c4861e8de1.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Kling O3 Pro Video Edit\n\nKling O3 Pro video edit: change an existing clip with an instruction, such as restyling it or swapping objects or people, while motion and camera are kept. Reference images can supply the new look.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,500 characters. |\n| `images` | image URL[] | — | Optional reference images, @Image1, @Image2, … |\n| `video` | video URL, required | — | Source clip, @Video1 in the prompt. |\n| `shot_type` | string | `customize` | `customize` follows your `multi_prompt` shot list; `intelligent` lets the model plan the cuts. |\n| `keep_audio` | boolean | true | Keep the source video's audio track. |\n\n## Billing\n\nYou pay $0.168 per second of the source video. The quote before submission assumes 15 seconds; the final charge uses the measured length.\n\n| Source clip | Price |\n|---|---|\n| 3s source | $0.504 |\n| 5s source | $0.84 |\n| 10s source | $1.68 |\n| 15s source | $2.52 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Lead with the change and say what must stay: “replace the jacket with @Image1; keep the walk and the camera”.\n\n## Limits\n\n- Output length follows the source video.\n\n## Also on SandBase\n\nOther Kling O3 Pro endpoints and tiers: `kwaivgi/kling-video/o3/pro/text-to-video`, `kwaivgi/kling-video/o3/pro/image-to-video`, `kwaivgi/kling-video/o3/pro/reference-to-video`, `kwaivgi/kling-video/o3/pro/video-to-video`, `kwaivgi/kling-video/o3/standard/edit`, `kwaivgi/kling-video/o3/4k/edit`.\n",

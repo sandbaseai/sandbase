@@ -379,6 +379,21 @@
     },
     {
       "input": {
+        "language": "German (Germany)",
+        "output_format": "mp3",
+        "prompt": "Der Bergwetterbericht für die Bayerischen Alpen: Am Vormittag noch sonnig, ab Mittag bilden sich über den Gipfeln Quellwolken. Am Nachmittag sind Gewitter mit Hagel möglich. Wer eine Tour plant, sollte früh aufbrechen und bis vierzehn Uhr wieder im Tal sein.",
+        "style_instructions": "Calm, clear radio weather presenter, measured pace, serious about the storm warning",
+        "tts_model": "gemini-2.5-pro-tts",
+        "voice": "Algenib"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/5d8e4caf-58db-41fd-84f9-ae5227c5411a/output/fbf63c06-5959-4ce4-8eef-de93218e3d9e.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "language": "French (France)",
         "prompt": "Ce soir, la ville de Lyon accueille la plus grande fête des lumières de son histoire.",
         "style_instructions": "Read this as a dramatic newscast with gravitas",

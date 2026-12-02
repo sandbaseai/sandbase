@@ -201,6 +201,24 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "generate_audio": true,
+        "images": [
+          "https://static.sandbase.ai/examples/69a435fc-8892-4eac-888c-205c1e0a82d0/input/d3ca6560-0e1d-4959-b9cf-0fc95d29df65.jpg",
+          "https://static.sandbase.ai/examples/69a435fc-8892-4eac-888c-205c1e0a82d0/input/2be81f9c-942f-487b-96ff-90346245b9d2.jpg"
+        ],
+        "prompt": "@Image1 is the heron and @Image2 is the place. The heron stalks slowly through the shallows of the marsh, freezes and strikes to catch a small fish while flamingos wade behind. Water dripping, reeds rustling, flamingo honks.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/69a435fc-8892-4eac-888c-205c1e0a82d0/output/ffdf76f8-db93-4dc2-abd2-23958796d3f4.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Seedance 2.0 Mini Reference to Video\n\nSeedance 2.0 Mini reference-to-video: combine reference images, up to 3 reference videos, and reference audio to lock a character, set, motion, or voice in a new clip.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `images` | image URL[] | — | Reference images, Image 1, Image 2, … |\n| `videos` | video URL[] | — | Reference clips (up to 3), Video 1, Video 2, … |\n| `resolution` | `480p` / `720p` | `720p` | Sets the per-second rate. |\n| `duration` | `auto` / 4 / 5 / 6 / 7 / 8 / 9 / 10 / 11 / 12 / 13 / 14 / 15 | 5 | Output length in seconds (4–15), or `auto` to let the model choose. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output frame shape. |\n| `audios` | audio URL[] | — | Reference audio, Audio 1, Audio 2, … |\n| `seed` | integer -1–4294967295 | random | Fix it to compare prompt changes; `-1` is random. |\n\n## Billing\n\nWithout reference videos you pay for output seconds: $0.06 at 480p, $0.12 at 720p. With reference videos, the input video seconds (at least 2) are added to the output length and billed at a lower rate: $0.0375 at 480p, $0.075 at 720p. With `duration: \"auto\"` the quote assumes 15 seconds and the final charge uses the generated length.\n\n| Output | 480p | 720p |\n|---|---|---|\n| 5s, images only | $0.30 | $0.60 |\n| 10s, images only | $0.60 | $1.20 |\n| 5s + 5s reference video | $0.375 | $0.75 |\n| 10s + 10s reference video | $0.75 | $1.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Give each reference a role: “Image 1 is the dancer, Video 1 sets the choreography, Audio 1 is the music”.\n- Numbering follows array order within each type.\n\n## Limits\n\n- Reference video seconds count toward billing (minimum 2, up to 15).\n\n## Also on SandBase\n\nOther Seedance 2.0 Mini endpoints and tiers: `bytedance/seedance/2.0/mini/text-to-video`, `bytedance/seedance/2.0/mini/image-to-video`, `bytedance/seedance/2.5/reference-to-video`, `bytedance/seedance/2.0/reference-to-video`, `bytedance/seedance/2.0/fast/reference-to-video`.\n",

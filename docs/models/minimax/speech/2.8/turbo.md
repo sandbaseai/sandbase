@@ -2,7 +2,7 @@
 
 `minimax/speech/2.8/turbo` · audio model · MiniMax · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.00156 per run, depending on parameters · **Modes:** async
+**Price:** from $0.01056 per run, depending on parameters · **Modes:** async
 
 MiniMax Speech 2.8 Turbo by MiniMax converts text into expressive speech in 40+ languages with low latency, system or cloned voices, and emotion control.
 
@@ -12,7 +12,7 @@ MiniMax Speech 2.8 Turbo by MiniMax converts text into expressive speech in 40+ 
 
 | parameters | USD |
 |---|---|
-| defaults | 0.00156 |
+| defaults | 0.01056 |
 
 Formula: `len((params.text ?? "Hello, welcome to Sandbase")) / 1000 * 0.06`
 
@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "minimax/speech/2.8/turbo", "text": "Hello, welcome to Sandbase", "voice_id": "Wise_Woman"}'
+  -d '{"model": "minimax/speech/2.8/turbo", "emotion": "neutral", "language_boost": "German", "speed": 0.9, "text": "Schritt drei: Legen Sie die Seitenwand flach auf den Boden. <#0.8#> Stecken Sie die Holzdübel in die vorgebohrten Löcher. <#0.8#> Ziehen Sie die Schrauben noch nicht ganz fest.", "voice_id": "Patient_Man"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('minimax/speech/2.8/turbo', {'text': 'Hello, welcome to Sandbase', 'voice_id': 'Wise_Woman'})
+result = SandBase().run('minimax/speech/2.8/turbo', {'emotion': 'neutral', 'language_boost': 'German', 'speed': 0.9, 'text': 'Schritt drei: Legen Sie die Seitenwand flach auf den Boden. <#0.8#> Stecken Sie die Holzdübel in die vorgebohrten Löcher. <#0.8#> Ziehen Sie die Schrauben noch nicht ganz fest.', 'voice_id': 'Patient_Man'})
 print(result["outputs"])
 ```
 
@@ -43,8 +43,11 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("minimax/speech/2.8/turbo", {
-  "text": "Hello, welcome to Sandbase",
-  "voice_id": "Wise_Woman"
+  "emotion": "neutral",
+  "language_boost": "German",
+  "speed": 0.9,
+  "text": "Schritt drei: Legen Sie die Seitenwand flach auf den Boden. <#0.8#> Stecken Sie die Holzdübel in die vorgebohrten Löcher. <#0.8#> Ziehen Sie die Schrauben noch nicht ganz fest.",
+  "voice_id": "Patient_Man"
 });
 console.log(result.outputs);
 ```
@@ -54,8 +57,11 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "minimax/speech/2.8/turbo", sandbase.Params{
-	"text": "Hello, welcome to Sandbase",
-	"voice_id": "Wise_Woman",
+	"emotion": "neutral",
+	"language_boost": "German",
+	"speed": 0.9,
+	"text": "Schritt drei: Legen Sie die Seitenwand flach auf den Boden. <#0.8#> Stecken Sie die Holzdübel in die vorgebohrten Löcher. <#0.8#> Ziehen Sie die Schrauben noch nicht ganz fest.",
+	"voice_id": "Patient_Man",
 })
 ```
 

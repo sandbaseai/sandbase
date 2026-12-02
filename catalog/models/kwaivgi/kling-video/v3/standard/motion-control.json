@@ -152,6 +152,20 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "character_orientation": "video",
+        "image": "https://static.sandbase.ai/examples/95a9f1d8-7eee-40df-8ed4-e57cc1467a52/input/82a3198e-c170-4ebd-8015-01d7f5bf8b8f.jpg",
+        "keep_original_sound": false,
+        "prompt": "The tailor performs the dance moves between the fabric shelves of his shop, measuring tape swinging",
+        "video": "https://static.sandbase.ai/examples/95a9f1d8-7eee-40df-8ed4-e57cc1467a52/input/29703535-17b5-40c1-adc9-c72be25f34ce.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/95a9f1d8-7eee-40df-8ed4-e57cc1467a52/output/4753d85c-0fec-49d3-b667-ba8fb1804c6b.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Kling V3 Standard Motion Control\n\nKling V3 Standard motion control: make the character in `image` perform the moves of a reference `video`, with body, hands, and expression following the source.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string | — | Optional scene and style direction. |\n| `image` | image URL, required | — | Character to animate. JPEG, PNG, or WebP URL. |\n| `video` | video URL, required | — | Reference video that supplies the motion. |\n| `keep_original_sound` | boolean | true | Keep the reference video's audio track. |\n| `character_orientation` | `image` / `video` | — | `video` follows the reference video's orientation (better for complex moves, up to 30s); `image` follows the image (better for camera moves, up to 10s). |\n\n## Billing\n\nYou pay $0.126 per second of the reference video. The quote before submission assumes 30 seconds; the final charge uses the measured length.\n\n| Reference video | Price |\n|---|---|\n| 5s reference | $0.63 |\n| 10s reference | $1.26 |\n| 30s reference | $3.78 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use a character image whose framing matches the person in the video.\n- Pick `character_orientation` by what matters more: complex moves (`video`) or camera moves (`image`).\n\n## Limits\n\n- Up to 30 seconds with `character_orientation: video`, 10 seconds with `image`.\n\n## Also on SandBase\n\nOther Kling V3 Standard endpoints and tiers: `kwaivgi/kling-video/v3/standard/text-to-video`, `kwaivgi/kling-video/v3/standard/image-to-video`, `kwaivgi/kling-video/v3/pro/motion-control`.\n",

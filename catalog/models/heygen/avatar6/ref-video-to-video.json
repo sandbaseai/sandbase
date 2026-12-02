@@ -150,6 +150,18 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/43d7d9e9-237e-4668-b9d4-df4aa82ed5da/input/328d688a-8703-4453-bb1f-5356d9cb2a74.wav",
+        "resolution": "1080p",
+        "video": "https://static.sandbase.ai/examples/43d7d9e9-237e-4668-b9d4-df4aa82ed5da/input/a4271eb2-0ba8-4c0a-b6eb-0919a231c9b2.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/43d7d9e9-237e-4668-b9d4-df4aa82ed5da/output/7ad14a1b-a932-44d3-b956-97023050793f.mp4"
+        }
+      ]
     }
   ],
   "readme": "# HeyGen Avatar 6 Reference Video to Video\nHeyGen Avatar 6 animates an illustrated or animated character from a reference video, lip-synced to a speech track.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video file or URL, required | — | Animated or illustrated character only. |\n| `audio` | audio file or URL, required | — | Sets the video length. |\n| `image` | image file or URL | — | Optional extra reference. |\n| `motion_prompt` | string | — | Direction for motion and expression. |\n| `motion_expressiveness` | `default` / `less` | `default` | `less` for calmer motion. |\n| `resolution` | `1080p` / `2k` | `1080p` | Sets the per-second rate. |\n## Billing\n$0.12 per output second at 1080p, $0.145 at 2k. Length follows the speech audio; the quote before submission assumes 5 seconds.\n| Output | 1080p | 2k |\n|---|---|---|\n| 10s | $1.20 | $1.450 |\n| 60s | $7.20 | $8.70 |\nFailed runs are not charged.\n## Also on SandBase\nRelated: `heygen/avatar6/image-to-video`, `heygen/avatar6/identity-to-video`, `heygen/avatar5/digital-twin`.\n",

@@ -287,6 +287,20 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "9:16",
+        "duration": 6,
+        "generate_audio": true,
+        "prompt": "Vertical top-down shot: hands open a kraft shoebox, peel back tissue paper and lift out a pair of handmade brown leather Chelsea boots, then set them on a wooden floor, paper rustling",
+        "resolution": "1080p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/7df356ef-cef5-45cb-a6a4-7e5779c68b7f/output/db6e0690-b6a6-4fbc-82b9-1e78b3dd77aa.mp4"
+        }
+      ]
     }
   ],
   "readme": "# LTX 2.3 Fast Text to Video\n\nLTX 2.3 Fast text to video: up to 20 second clips with native audio at 1080p, 1440p, or 4K (2160p).\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 5,000 characters. |\n| `aspect_ratio` | `16:9` / `9:16` | `16:9` | Output frame shape. |\n| `resolution` | `1080p` / `1440p` / `2160p` | `1080p` | Sets the per-second rate. |\n| `duration` | 6 / 8 / 10 / 12 / 14 / 16 / 18 / 20 | 6 | Output length in seconds. |\n| `generate_audio` | boolean | true | Native audio. |\n\n## Billing\n\nYou pay for output seconds: $0.06 at 1080p, $0.12 at 1440p, $0.24 at 2160p.\n\n| Output | 1080p | 1440p | 2160p |\n|---|---|---|---|\n| 6s (default) | $0.36 | $0.72 | $1.44 |\n| 10s | $0.60 | $1.20 | $2.40 |\n| 20s | $1.20 | $2.40 | $4.80 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound.\n\n## Also on SandBase\n\nOther LTX 2.3 endpoints: `lightricks/ltx-2.3-pro/text-to-video`, `lightricks/ltx-2.3-pro/image-to-video`, `lightricks/ltx-2.3-pro/audio-to-video`, `lightricks/ltx-2.3-pro/retake`.\n",

@@ -139,6 +139,29 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "music_length_ms": 30000,
+        "prompt": "Emo pop-punk song with a female lead vocal and gang-vocal chorus, fast drums and crunchy guitars, about missing the last train home after a concert"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e80f4a08-4bf8-4aa3-9573-fb5bb3ca4e27/output/5d990f28-66be-4413-b34b-59f1067a416f.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "force_instrumental": true,
+        "music_length_ms": 20000,
+        "prompt": "Afro-Cuban salsa instrumental: piano montuno, congas, timbales, a punchy brass section and a bass tumbao, 180 BPM, dance-hall energy"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/f5518c74-21be-4b05-a722-7ec47e5d39d3/output/39f2e28f-ebed-4c43-b80d-a44e00fdfc02.mp3"
+        }
+      ]
     }
   ],
   "readme": "# ElevenLabs Music v2.5\n\nElevenLabs Music v2.5: the newest ElevenLabs music model, with vocals and full arrangements up to 10 minutes.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Genre, mood, instruments, vocals, and lyrics. |\n| `force_instrumental` | boolean | false | Generate without vocals. |\n| `music_length_ms` | integer 3000–600000 | — | Length in milliseconds (3,000–600,000). |\n\n## Billing\n\n$0.75 per started minute, with a one-minute minimum. Without `music_length_ms` the quote assumes 1 minute.\n\n| Length | Price |\n|---|---|\n| 30s | $0.75 |\n| 60s | $0.75 |\n| 150s | $2.25 |\n| 600s | $7.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe structure and vocals; put lyrics in the prompt if you need exact words.\n\n## Limits\n\n- Up to 10 minutes.\n\n## Also on SandBase\n\nOther ElevenLabs Music versions: `elevenlabs/music`, `elevenlabs/music/2`.\n",

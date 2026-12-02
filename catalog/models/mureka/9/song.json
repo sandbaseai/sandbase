@@ -1709,6 +1709,2314 @@
     },
     {
       "input": {
+        "prompt": "A smoky late-night jazz-soul song sung by a radio DJ on a lunar colony, dedicating songs to lonely miners, brushed drums, upright bass, Rhodes piano, male crooner vocal",
+        "styles": [
+          "jazz",
+          "r&b"
+        ]
+      },
+      "output": [
+        {
+          "lyrics_sections": [
+            {
+              "end": 42600,
+              "lines": [
+                {
+                  "end": 16280,
+                  "start": 12520,
+                  "text": "Spinning three hundred miles above the dust",
+                  "words": [
+                    {
+                      "end": 13040,
+                      "start": 12520,
+                      "text": "Spinning "
+                    },
+                    {
+                      "end": 13240,
+                      "start": 13200,
+                      "text": "three "
+                    },
+                    {
+                      "end": 13760,
+                      "start": 13720,
+                      "text": "hundred "
+                    },
+                    {
+                      "end": 14280,
+                      "start": 14240,
+                      "text": "miles "
+                    },
+                    {
+                      "end": 14840,
+                      "start": 14800,
+                      "text": "above "
+                    },
+                    {
+                      "end": 15640,
+                      "start": 15600,
+                      "text": "the "
+                    },
+                    {
+                      "end": 16280,
+                      "start": 15760,
+                      "text": "dust"
+                    }
+                  ]
+                },
+                {
+                  "end": 22400,
+                  "start": 18560,
+                  "text": "The signal travels through the red and rust",
+                  "words": [
+                    {
+                      "end": 18640,
+                      "start": 18560,
+                      "text": "The "
+                    },
+                    {
+                      "end": 18880,
+                      "start": 18840,
+                      "text": "signal "
+                    },
+                    {
+                      "end": 20200,
+                      "start": 19400,
+                      "text": "travels "
+                    },
+                    {
+                      "end": 20400,
+                      "start": 20360,
+                      "text": "through "
+                    },
+                    {
+                      "end": 20720,
+                      "start": 20680,
+                      "text": "the "
+                    },
+                    {
+                      "end": 20880,
+                      "start": 20840,
+                      "text": "red "
+                    },
+                    {
+                      "end": 21440,
+                      "start": 21400,
+                      "text": "and "
+                    },
+                    {
+                      "end": 22400,
+                      "start": 21920,
+                      "text": "rust"
+                    }
+                  ]
+                },
+                {
+                  "end": 27240,
+                  "start": 23880,
+                  "text": "Just a voice across the Mare Tranquillitatis",
+                  "words": [
+                    {
+                      "end": 23960,
+                      "start": 23880,
+                      "text": "Just "
+                    },
+                    {
+                      "end": 24280,
+                      "start": 24240,
+                      "text": "a "
+                    },
+                    {
+                      "end": 24480,
+                      "start": 24440,
+                      "text": "voice "
+                    },
+                    {
+                      "end": 25000,
+                      "start": 24960,
+                      "text": "across "
+                    },
+                    {
+                      "end": 25400,
+                      "start": 25360,
+                      "text": "the "
+                    },
+                    {
+                      "end": 25560,
+                      "start": 25520,
+                      "text": "Mare "
+                    },
+                    {
+                      "end": 27240,
+                      "start": 26120,
+                      "text": "Tranquillitatis"
+                    }
+                  ]
+                },
+                {
+                  "end": 30360,
+                  "start": 27480,
+                  "text": "Checking in to see where everyone’s at is",
+                  "words": [
+                    {
+                      "end": 27880,
+                      "start": 27480,
+                      "text": "Checking "
+                    },
+                    {
+                      "end": 28080,
+                      "start": 28040,
+                      "text": "in "
+                    },
+                    {
+                      "end": 28400,
+                      "start": 28360,
+                      "text": "to "
+                    },
+                    {
+                      "end": 28600,
+                      "start": 28560,
+                      "text": "see "
+                    },
+                    {
+                      "end": 28880,
+                      "start": 28840,
+                      "text": "where "
+                    },
+                    {
+                      "end": 29560,
+                      "start": 29360,
+                      "text": "everyone’s "
+                    },
+                    {
+                      "end": 29640,
+                      "start": 29600,
+                      "text": "at "
+                    },
+                    {
+                      "end": 30360,
+                      "start": 29920,
+                      "text": "is"
+                    }
+                  ]
+                },
+                {
+                  "end": 33600,
+                  "start": 30960,
+                  "text": "I know you’re down there in the dark and deep",
+                  "words": [
+                    {
+                      "end": 30960,
+                      "start": 30960,
+                      "text": "I "
+                    },
+                    {
+                      "end": 31120,
+                      "start": 31080,
+                      "text": "know "
+                    },
+                    {
+                      "end": 31520,
+                      "start": 31400,
+                      "text": "you’re "
+                    },
+                    {
+                      "end": 31640,
+                      "start": 31600,
+                      "text": "down "
+                    },
+                    {
+                      "end": 32000,
+                      "start": 31960,
+                      "text": "there "
+                    },
+                    {
+                      "end": 32200,
+                      "start": 32160,
+                      "text": "in "
+                    },
+                    {
+                      "end": 32439,
+                      "start": 32400,
+                      "text": "the "
+                    },
+                    {
+                      "end": 32640,
+                      "start": 32600,
+                      "text": "dark "
+                    },
+                    {
+                      "end": 33000,
+                      "start": 32960,
+                      "text": "and "
+                    },
+                    {
+                      "end": 33600,
+                      "start": 33160,
+                      "text": "deep"
+                    }
+                  ]
+                },
+                {
+                  "end": 36640,
+                  "start": 33600,
+                  "text": "While the rest of the sector is fast asleep",
+                  "words": [
+                    {
+                      "end": 33680,
+                      "start": 33600,
+                      "text": "While "
+                    },
+                    {
+                      "end": 34000,
+                      "start": 33960,
+                      "text": "the "
+                    },
+                    {
+                      "end": 34160,
+                      "start": 34120,
+                      "text": "rest "
+                    },
+                    {
+                      "end": 34400,
+                      "start": 34360,
+                      "text": "of "
+                    },
+                    {
+                      "end": 34520,
+                      "start": 34480,
+                      "text": "the "
+                    },
+                    {
+                      "end": 34760,
+                      "start": 34720,
+                      "text": "sector "
+                    },
+                    {
+                      "end": 35520,
+                      "start": 35480,
+                      "text": "is "
+                    },
+                    {
+                      "end": 35720,
+                      "start": 35680,
+                      "text": "fast "
+                    },
+                    {
+                      "end": 36640,
+                      "start": 36040,
+                      "text": "asleep"
+                    }
+                  ]
+                },
+                {
+                  "end": 39760,
+                  "start": 36680,
+                  "text": "So I’m playing one for the graveyard shift",
+                  "words": [
+                    {
+                      "end": 36760,
+                      "start": 36680,
+                      "text": "So "
+                    },
+                    {
+                      "end": 37120,
+                      "start": 37000,
+                      "text": "I’m "
+                    },
+                    {
+                      "end": 37320,
+                      "start": 37280,
+                      "text": "playing "
+                    },
+                    {
+                      "end": 37800,
+                      "start": 37760,
+                      "text": "one "
+                    },
+                    {
+                      "end": 38280,
+                      "start": 38240,
+                      "text": "for "
+                    },
+                    {
+                      "end": 38600,
+                      "start": 38560,
+                      "text": "the "
+                    },
+                    {
+                      "end": 39120,
+                      "start": 38760,
+                      "text": "graveyard "
+                    },
+                    {
+                      "end": 39760,
+                      "start": 39480,
+                      "text": "shift"
+                    }
+                  ]
+                },
+                {
+                  "end": 42600,
+                  "start": 40040,
+                  "text": "To give your heavy heart a little lift",
+                  "words": [
+                    {
+                      "end": 40080,
+                      "start": 40040,
+                      "text": "To "
+                    },
+                    {
+                      "end": 40280,
+                      "start": 40240,
+                      "text": "give "
+                    },
+                    {
+                      "end": 40600,
+                      "start": 40560,
+                      "text": "your "
+                    },
+                    {
+                      "end": 40840,
+                      "start": 40800,
+                      "text": "heavy "
+                    },
+                    {
+                      "end": 41240,
+                      "start": 41200,
+                      "text": "heart "
+                    },
+                    {
+                      "end": 41640,
+                      "start": 41600,
+                      "text": "a "
+                    },
+                    {
+                      "end": 41800,
+                      "start": 41760,
+                      "text": "little "
+                    },
+                    {
+                      "end": 42600,
+                      "start": 42120,
+                      "text": "lift"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "verse",
+              "start": 12520
+            },
+            {
+              "end": 79480,
+              "lines": [
+                {
+                  "end": 47120,
+                  "start": 43800,
+                  "text": "This is for the midnight miners",
+                  "words": [
+                    {
+                      "end": 43880,
+                      "start": 43800,
+                      "text": "This "
+                    },
+                    {
+                      "end": 44160,
+                      "start": 44120,
+                      "text": "is "
+                    },
+                    {
+                      "end": 44400,
+                      "start": 44360,
+                      "text": "for "
+                    },
+                    {
+                      "end": 44720,
+                      "start": 44680,
+                      "text": "the "
+                    },
+                    {
+                      "end": 45400,
+                      "start": 44880,
+                      "text": "midnight "
+                    },
+                    {
+                      "end": 47120,
+                      "start": 46200,
+                      "text": "miners"
+                    }
+                  ]
+                },
+                {
+                  "end": 52680,
+                  "start": 48800,
+                  "text": "The ones who dig for stars in the dirt",
+                  "words": [
+                    {
+                      "end": 48840,
+                      "start": 48800,
+                      "text": "The "
+                    },
+                    {
+                      "end": 49040,
+                      "start": 49000,
+                      "text": "ones "
+                    },
+                    {
+                      "end": 49360,
+                      "start": 49320,
+                      "text": "who "
+                    },
+                    {
+                      "end": 49560,
+                      "start": 49520,
+                      "text": "dig "
+                    },
+                    {
+                      "end": 50080,
+                      "start": 50040,
+                      "text": "for "
+                    },
+                    {
+                      "end": 51040,
+                      "start": 50520,
+                      "text": "stars "
+                    },
+                    {
+                      "end": 51120,
+                      "start": 51080,
+                      "text": "in "
+                    },
+                    {
+                      "end": 52120,
+                      "start": 52080,
+                      "text": "the "
+                    },
+                    {
+                      "end": 52680,
+                      "start": 52360,
+                      "text": "dirt"
+                    }
+                  ]
+                },
+                {
+                  "end": 59280,
+                  "start": 56120,
+                  "text": "This is for the midnight miners",
+                  "words": [
+                    {
+                      "end": 56200,
+                      "start": 56120,
+                      "text": "This "
+                    },
+                    {
+                      "end": 56520,
+                      "start": 56480,
+                      "text": "is "
+                    },
+                    {
+                      "end": 56720,
+                      "start": 56680,
+                      "text": "for "
+                    },
+                    {
+                      "end": 57040,
+                      "start": 57000,
+                      "text": "the "
+                    },
+                    {
+                      "end": 57760,
+                      "start": 57200,
+                      "text": "midnight "
+                    },
+                    {
+                      "end": 59280,
+                      "start": 58520,
+                      "text": "miners"
+                    }
+                  ]
+                },
+                {
+                  "end": 64879,
+                  "start": 61120,
+                  "text": "I hope these songs can heal the hurt",
+                  "words": [
+                    {
+                      "end": 61120,
+                      "start": 61120,
+                      "text": "I "
+                    },
+                    {
+                      "end": 61320,
+                      "start": 61280,
+                      "text": "hope "
+                    },
+                    {
+                      "end": 61640,
+                      "start": 61600,
+                      "text": "these "
+                    },
+                    {
+                      "end": 61920,
+                      "start": 61880,
+                      "text": "songs "
+                    },
+                    {
+                      "end": 63120,
+                      "start": 63080,
+                      "text": "can "
+                    },
+                    {
+                      "end": 63440,
+                      "start": 63320,
+                      "text": "heal "
+                    },
+                    {
+                      "end": 64320,
+                      "start": 64280,
+                      "text": "the "
+                    },
+                    {
+                      "end": 64879,
+                      "start": 64599,
+                      "text": "hurt"
+                    }
+                  ]
+                },
+                {
+                  "end": 69840,
+                  "start": 66800,
+                  "text": "You’re a long way from the rain",
+                  "words": [
+                    {
+                      "end": 66960,
+                      "start": 66800,
+                      "text": "You’re "
+                    },
+                    {
+                      "end": 67160,
+                      "start": 67120,
+                      "text": "a "
+                    },
+                    {
+                      "end": 67400,
+                      "start": 67360,
+                      "text": "long "
+                    },
+                    {
+                      "end": 67880,
+                      "start": 67840,
+                      "text": "way "
+                    },
+                    {
+                      "end": 68440,
+                      "start": 68400,
+                      "text": "from "
+                    },
+                    {
+                      "end": 68960,
+                      "start": 68920,
+                      "text": "the "
+                    },
+                    {
+                      "end": 69840,
+                      "start": 69160,
+                      "text": "rain"
+                    }
+                  ]
+                },
+                {
+                  "end": 72480,
+                  "start": 69840,
+                  "text": "You’re a long way from the blue",
+                  "words": [
+                    {
+                      "end": 70000,
+                      "start": 69840,
+                      "text": "You’re "
+                    },
+                    {
+                      "end": 70200,
+                      "start": 70160,
+                      "text": "a "
+                    },
+                    {
+                      "end": 70400,
+                      "start": 70360,
+                      "text": "long "
+                    },
+                    {
+                      "end": 70960,
+                      "start": 70920,
+                      "text": "way "
+                    },
+                    {
+                      "end": 71480,
+                      "start": 71440,
+                      "text": "from "
+                    },
+                    {
+                      "end": 71960,
+                      "start": 71920,
+                      "text": "the "
+                    },
+                    {
+                      "end": 72480,
+                      "start": 72240,
+                      "text": "blue"
+                    }
+                  ]
+                },
+                {
+                  "end": 76280,
+                  "start": 72880,
+                  "text": "This is for the midnight miners",
+                  "words": [
+                    {
+                      "end": 72960,
+                      "start": 72880,
+                      "text": "This "
+                    },
+                    {
+                      "end": 73240,
+                      "start": 73200,
+                      "text": "is "
+                    },
+                    {
+                      "end": 73480,
+                      "start": 73440,
+                      "text": "for "
+                    },
+                    {
+                      "end": 73760,
+                      "start": 73720,
+                      "text": "the "
+                    },
+                    {
+                      "end": 74480,
+                      "start": 73960,
+                      "text": "midnight "
+                    },
+                    {
+                      "end": 76280,
+                      "start": 75280,
+                      "text": "miners"
+                    }
+                  ]
+                },
+                {
+                  "end": 79480,
+                  "start": 76760,
+                  "text": "I’m staying up to talk to you",
+                  "words": [
+                    {
+                      "end": 76840,
+                      "start": 76760,
+                      "text": "I’m "
+                    },
+                    {
+                      "end": 77320,
+                      "start": 76960,
+                      "text": "staying "
+                    },
+                    {
+                      "end": 77520,
+                      "start": 77480,
+                      "text": "up "
+                    },
+                    {
+                      "end": 77840,
+                      "start": 77800,
+                      "text": "to "
+                    },
+                    {
+                      "end": 78080,
+                      "start": 78040,
+                      "text": "talk "
+                    },
+                    {
+                      "end": 79600,
+                      "start": 79560,
+                      "text": "to "
+                    },
+                    {
+                      "end": 79480,
+                      "start": 79800,
+                      "text": "you"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 43800
+            },
+            {
+              "end": 116200,
+              "lines": [
+                {
+                  "end": 89280,
+                  "start": 85560,
+                  "text": "I see your headlights from my little glass dome",
+                  "words": [
+                    {
+                      "end": 85560,
+                      "start": 85560,
+                      "text": "I "
+                    },
+                    {
+                      "end": 85760,
+                      "start": 85720,
+                      "text": "see "
+                    },
+                    {
+                      "end": 86040,
+                      "start": 86000,
+                      "text": "your "
+                    },
+                    {
+                      "end": 87120,
+                      "start": 86200,
+                      "text": "headlights "
+                    },
+                    {
+                      "end": 87280,
+                      "start": 87240,
+                      "text": "from "
+                    },
+                    {
+                      "end": 87560,
+                      "start": 87520,
+                      "text": "my "
+                    },
+                    {
+                      "end": 87760,
+                      "start": 87720,
+                      "text": "little "
+                    },
+                    {
+                      "end": 88120,
+                      "start": 88080,
+                      "text": "glass "
+                    },
+                    {
+                      "end": 89280,
+                      "start": 88440,
+                      "text": "dome"
+                    }
+                  ]
+                },
+                {
+                  "end": 95360,
+                  "start": 91760,
+                  "text": "Little sparks of life so far from home",
+                  "words": [
+                    {
+                      "end": 91800,
+                      "start": 91760,
+                      "text": "Little "
+                    },
+                    {
+                      "end": 92640,
+                      "start": 92280,
+                      "text": "sparks "
+                    },
+                    {
+                      "end": 92720,
+                      "start": 92680,
+                      "text": "of "
+                    },
+                    {
+                      "end": 92960,
+                      "start": 92920,
+                      "text": "life "
+                    },
+                    {
+                      "end": 93640,
+                      "start": 93600,
+                      "text": "so "
+                    },
+                    {
+                      "end": 93920,
+                      "start": 93880,
+                      "text": "far "
+                    },
+                    {
+                      "end": 94320,
+                      "start": 94280,
+                      "text": "from "
+                    },
+                    {
+                      "end": 95360,
+                      "start": 94520,
+                      "text": "home"
+                    }
+                  ]
+                },
+                {
+                  "end": 100760,
+                  "start": 97600,
+                  "text": "Maybe you’re thinking of a porch back west",
+                  "words": [
+                    {
+                      "end": 97640,
+                      "start": 97600,
+                      "text": "Maybe "
+                    },
+                    {
+                      "end": 98240,
+                      "start": 98120,
+                      "text": "you’re "
+                    },
+                    {
+                      "end": 98400,
+                      "start": 98360,
+                      "text": "thinking "
+                    },
+                    {
+                      "end": 98920,
+                      "start": 98880,
+                      "text": "of "
+                    },
+                    {
+                      "end": 99240,
+                      "start": 99200,
+                      "text": "a "
+                    },
+                    {
+                      "end": 99680,
+                      "start": 99400,
+                      "text": "porch "
+                    },
+                    {
+                      "end": 99800,
+                      "start": 99760,
+                      "text": "back "
+                    },
+                    {
+                      "end": 100760,
+                      "start": 100080,
+                      "text": "west"
+                    }
+                  ]
+                },
+                {
+                  "end": 103800,
+                  "start": 100760,
+                  "text": "Or a kitchen table where you used to rest",
+                  "words": [
+                    {
+                      "end": 100720,
+                      "start": 100760,
+                      "text": "Or "
+                    },
+                    {
+                      "end": 101240,
+                      "start": 101200,
+                      "text": "a "
+                    },
+                    {
+                      "end": 101480,
+                      "start": 101440,
+                      "text": "kitchen "
+                    },
+                    {
+                      "end": 101960,
+                      "start": 101920,
+                      "text": "table "
+                    },
+                    {
+                      "end": 102440,
+                      "start": 102400,
+                      "text": "where "
+                    },
+                    {
+                      "end": 102760,
+                      "start": 102720,
+                      "text": "you "
+                    },
+                    {
+                      "end": 102960,
+                      "start": 102920,
+                      "text": "used "
+                    },
+                    {
+                      "end": 103320,
+                      "start": 103280,
+                      "text": "to "
+                    },
+                    {
+                      "end": 103800,
+                      "start": 103440,
+                      "text": "rest"
+                    }
+                  ]
+                },
+                {
+                  "end": 107280,
+                  "start": 104240,
+                  "text": "The coffee’s cold and the oxygen is thin",
+                  "words": [
+                    {
+                      "end": 104280,
+                      "start": 104240,
+                      "text": "The "
+                    },
+                    {
+                      "end": 104920,
+                      "start": 104440,
+                      "text": "coffee’s "
+                    },
+                    {
+                      "end": 105000,
+                      "start": 104960,
+                      "text": "cold "
+                    },
+                    {
+                      "end": 105520,
+                      "start": 105480,
+                      "text": "and "
+                    },
+                    {
+                      "end": 105840,
+                      "start": 105800,
+                      "text": "the "
+                    },
+                    {
+                      "end": 106560,
+                      "start": 106520,
+                      "text": "oxygen "
+                    },
+                    {
+                      "end": 106840,
+                      "start": 106800,
+                      "text": "is "
+                    },
+                    {
+                      "end": 107280,
+                      "start": 107000,
+                      "text": "thin"
+                    }
+                  ]
+                },
+                {
+                  "end": 110160,
+                  "start": 107280,
+                  "text": "But let the music help the warmth back in",
+                  "words": [
+                    {
+                      "end": 107360,
+                      "start": 107280,
+                      "text": "But "
+                    },
+                    {
+                      "end": 107560,
+                      "start": 107520,
+                      "text": "let "
+                    },
+                    {
+                      "end": 107840,
+                      "start": 107800,
+                      "text": "the "
+                    },
+                    {
+                      "end": 108400,
+                      "start": 108360,
+                      "text": "music "
+                    },
+                    {
+                      "end": 108560,
+                      "start": 108520,
+                      "text": "help "
+                    },
+                    {
+                      "end": 108880,
+                      "start": 108840,
+                      "text": "the "
+                    },
+                    {
+                      "end": 109160,
+                      "start": 109040,
+                      "text": "warmth "
+                    },
+                    {
+                      "end": 109480,
+                      "start": 109440,
+                      "text": "back "
+                    },
+                    {
+                      "end": 110160,
+                      "start": 109680,
+                      "text": "in"
+                    }
+                  ]
+                },
+                {
+                  "end": 113120,
+                  "start": 110160,
+                  "text": "I’ve got a stack of vinyl and a lot of time",
+                  "words": [
+                    {
+                      "end": 110160,
+                      "start": 110160,
+                      "text": "I’ve "
+                    },
+                    {
+                      "end": 110280,
+                      "start": 110240,
+                      "text": "got "
+                    },
+                    {
+                      "end": 110440,
+                      "start": 110400,
+                      "text": "a "
+                    },
+                    {
+                      "end": 110680,
+                      "start": 110640,
+                      "text": "stack "
+                    },
+                    {
+                      "end": 110960,
+                      "start": 110920,
+                      "text": "of "
+                    },
+                    {
+                      "end": 111160,
+                      "start": 111120,
+                      "text": "vinyl "
+                    },
+                    {
+                      "end": 111680,
+                      "start": 111640,
+                      "text": "and "
+                    },
+                    {
+                      "end": 112000,
+                      "start": 111960,
+                      "text": "a "
+                    },
+                    {
+                      "end": 112160,
+                      "start": 112120,
+                      "text": "lot "
+                    },
+                    {
+                      "end": 112480,
+                      "start": 112440,
+                      "text": "of "
+                    },
+                    {
+                      "end": 113120,
+                      "start": 112640,
+                      "text": "time"
+                    }
+                  ]
+                },
+                {
+                  "end": 116200,
+                  "start": 113160,
+                  "text": "Just to keep the cadence in a steady rhyme",
+                  "words": [
+                    {
+                      "end": 113200,
+                      "start": 113160,
+                      "text": "Just "
+                    },
+                    {
+                      "end": 113520,
+                      "start": 113480,
+                      "text": "to "
+                    },
+                    {
+                      "end": 113720,
+                      "start": 113680,
+                      "text": "keep "
+                    },
+                    {
+                      "end": 114040,
+                      "start": 114000,
+                      "text": "the "
+                    },
+                    {
+                      "end": 114560,
+                      "start": 114200,
+                      "text": "cadence "
+                    },
+                    {
+                      "end": 114760,
+                      "start": 114720,
+                      "text": "in "
+                    },
+                    {
+                      "end": 115040,
+                      "start": 115000,
+                      "text": "a "
+                    },
+                    {
+                      "end": 115440,
+                      "start": 115200,
+                      "text": "steady "
+                    },
+                    {
+                      "end": 116200,
+                      "start": 115560,
+                      "text": "rhyme"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "verse",
+              "start": 85560
+            },
+            {
+              "end": 153080,
+              "lines": [
+                {
+                  "end": 120480,
+                  "start": 117200,
+                  "text": "This is for the midnight miners",
+                  "words": [
+                    {
+                      "end": 117240,
+                      "start": 117200,
+                      "text": "This "
+                    },
+                    {
+                      "end": 117560,
+                      "start": 117520,
+                      "text": "is "
+                    },
+                    {
+                      "end": 117760,
+                      "start": 117720,
+                      "text": "for "
+                    },
+                    {
+                      "end": 118120,
+                      "start": 118080,
+                      "text": "the "
+                    },
+                    {
+                      "end": 118800,
+                      "start": 118280,
+                      "text": "midnight "
+                    },
+                    {
+                      "end": 120480,
+                      "start": 119600,
+                      "text": "miners"
+                    }
+                  ]
+                },
+                {
+                  "end": 126080,
+                  "start": 122120,
+                  "text": "The ones who dig for stars in the dirt",
+                  "words": [
+                    {
+                      "end": 122200,
+                      "start": 122120,
+                      "text": "The "
+                    },
+                    {
+                      "end": 122400,
+                      "start": 122360,
+                      "text": "ones "
+                    },
+                    {
+                      "end": 122720,
+                      "start": 122680,
+                      "text": "who "
+                    },
+                    {
+                      "end": 122920,
+                      "start": 122880,
+                      "text": "dig "
+                    },
+                    {
+                      "end": 123400,
+                      "start": 123360,
+                      "text": "for "
+                    },
+                    {
+                      "end": 124360,
+                      "start": 123880,
+                      "text": "stars "
+                    },
+                    {
+                      "end": 124440,
+                      "start": 124400,
+                      "text": "in "
+                    },
+                    {
+                      "end": 125440,
+                      "start": 125400,
+                      "text": "the "
+                    },
+                    {
+                      "end": 126080,
+                      "start": 125680,
+                      "text": "dirt"
+                    }
+                  ]
+                },
+                {
+                  "end": 132760,
+                  "start": 129400,
+                  "text": "This is for the midnight miners",
+                  "words": [
+                    {
+                      "end": 129440,
+                      "start": 129400,
+                      "text": "This "
+                    },
+                    {
+                      "end": 129759,
+                      "start": 129720,
+                      "text": "is "
+                    },
+                    {
+                      "end": 129960,
+                      "start": 129920,
+                      "text": "for "
+                    },
+                    {
+                      "end": 130280,
+                      "start": 130240,
+                      "text": "the "
+                    },
+                    {
+                      "end": 131000,
+                      "start": 130479,
+                      "text": "midnight "
+                    },
+                    {
+                      "end": 132760,
+                      "start": 131760,
+                      "text": "miners"
+                    }
+                  ]
+                },
+                {
+                  "end": 138320,
+                  "start": 134400,
+                  "text": "I hope these songs can heal the hurt",
+                  "words": [
+                    {
+                      "end": 134400,
+                      "start": 134400,
+                      "text": "I "
+                    },
+                    {
+                      "end": 134560,
+                      "start": 134520,
+                      "text": "hope "
+                    },
+                    {
+                      "end": 134840,
+                      "start": 134800,
+                      "text": "these "
+                    },
+                    {
+                      "end": 135080,
+                      "start": 135040,
+                      "text": "songs "
+                    },
+                    {
+                      "end": 136320,
+                      "start": 136280,
+                      "text": "can "
+                    },
+                    {
+                      "end": 136640,
+                      "start": 136520,
+                      "text": "heal "
+                    },
+                    {
+                      "end": 137520,
+                      "start": 137480,
+                      "text": "the "
+                    },
+                    {
+                      "end": 138320,
+                      "start": 137800,
+                      "text": "hurt"
+                    }
+                  ]
+                },
+                {
+                  "end": 142960,
+                  "start": 139960,
+                  "text": "You’re a long way from the rain",
+                  "words": [
+                    {
+                      "end": 140080,
+                      "start": 139960,
+                      "text": "You’re "
+                    },
+                    {
+                      "end": 140320,
+                      "start": 140280,
+                      "text": "a "
+                    },
+                    {
+                      "end": 140520,
+                      "start": 140480,
+                      "text": "long "
+                    },
+                    {
+                      "end": 141040,
+                      "start": 141000,
+                      "text": "way "
+                    },
+                    {
+                      "end": 141560,
+                      "start": 141520,
+                      "text": "from "
+                    },
+                    {
+                      "end": 142080,
+                      "start": 142040,
+                      "text": "the "
+                    },
+                    {
+                      "end": 142960,
+                      "start": 142320,
+                      "text": "rain"
+                    }
+                  ]
+                },
+                {
+                  "end": 145560,
+                  "start": 142960,
+                  "text": "You’re a long way from the blue",
+                  "words": [
+                    {
+                      "end": 143120,
+                      "start": 142960,
+                      "text": "You’re "
+                    },
+                    {
+                      "end": 143320,
+                      "start": 143280,
+                      "text": "a "
+                    },
+                    {
+                      "end": 143560,
+                      "start": 143520,
+                      "text": "long "
+                    },
+                    {
+                      "end": 144080,
+                      "start": 144040,
+                      "text": "way "
+                    },
+                    {
+                      "end": 144560,
+                      "start": 144520,
+                      "text": "from "
+                    },
+                    {
+                      "end": 145040,
+                      "start": 145000,
+                      "text": "the "
+                    },
+                    {
+                      "end": 145560,
+                      "start": 145360,
+                      "text": "blue"
+                    }
+                  ]
+                },
+                {
+                  "end": 149360,
+                  "start": 146000,
+                  "text": "This is for the midnight miners",
+                  "words": [
+                    {
+                      "end": 146080,
+                      "start": 146000,
+                      "text": "This "
+                    },
+                    {
+                      "end": 146360,
+                      "start": 146320,
+                      "text": "is "
+                    },
+                    {
+                      "end": 146560,
+                      "start": 146520,
+                      "text": "for "
+                    },
+                    {
+                      "end": 146880,
+                      "start": 146840,
+                      "text": "the "
+                    },
+                    {
+                      "end": 147600,
+                      "start": 147040,
+                      "text": "midnight "
+                    },
+                    {
+                      "end": 149360,
+                      "start": 148360,
+                      "text": "miners"
+                    }
+                  ]
+                },
+                {
+                  "end": 153080,
+                  "start": 149800,
+                  "text": "I’m staying up to talk to you",
+                  "words": [
+                    {
+                      "end": 149920,
+                      "start": 149800,
+                      "text": "I’m "
+                    },
+                    {
+                      "end": 150400,
+                      "start": 150040,
+                      "text": "staying "
+                    },
+                    {
+                      "end": 150560,
+                      "start": 150520,
+                      "text": "up "
+                    },
+                    {
+                      "end": 150920,
+                      "start": 150880,
+                      "text": "to "
+                    },
+                    {
+                      "end": 151120,
+                      "start": 151080,
+                      "text": "talk "
+                    },
+                    {
+                      "end": 152640,
+                      "start": 152600,
+                      "text": "to "
+                    },
+                    {
+                      "end": 153080,
+                      "start": 152880,
+                      "text": "you"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 117200
+            },
+            {
+              "end": 176080,
+              "lines": [
+                {
+                  "end": 161840,
+                  "start": 158880,
+                  "text": "The airlock hisses as the pressure drops",
+                  "words": [
+                    {
+                      "end": 158960,
+                      "start": 158880,
+                      "text": "The "
+                    },
+                    {
+                      "end": 159440,
+                      "start": 159080,
+                      "text": "airlock "
+                    },
+                    {
+                      "end": 160200,
+                      "start": 160000,
+                      "text": "hisses "
+                    },
+                    {
+                      "end": 160360,
+                      "start": 160320,
+                      "text": "as "
+                    },
+                    {
+                      "end": 160560,
+                      "start": 160520,
+                      "text": "the "
+                    },
+                    {
+                      "end": 160800,
+                      "start": 160760,
+                      "text": "pressure "
+                    },
+                    {
+                      "end": 161840,
+                      "start": 161160,
+                      "text": "drops"
+                    }
+                  ]
+                },
+                {
+                  "end": 164800,
+                  "start": 161880,
+                  "text": "The world outside is where the living stops",
+                  "words": [
+                    {
+                      "end": 161920,
+                      "start": 161880,
+                      "text": "The "
+                    },
+                    {
+                      "end": 162120,
+                      "start": 162080,
+                      "text": "world "
+                    },
+                    {
+                      "end": 162840,
+                      "start": 162800,
+                      "text": "outside "
+                    },
+                    {
+                      "end": 163160,
+                      "start": 163120,
+                      "text": "is "
+                    },
+                    {
+                      "end": 163320,
+                      "start": 163280,
+                      "text": "where "
+                    },
+                    {
+                      "end": 163520,
+                      "start": 163480,
+                      "text": "the "
+                    },
+                    {
+                      "end": 163680,
+                      "start": 163640,
+                      "text": "living "
+                    },
+                    {
+                      "end": 164800,
+                      "start": 164080,
+                      "text": "stops"
+                    }
+                  ]
+                },
+                {
+                  "end": 167560,
+                  "start": 164840,
+                  "text": "But in these wires there’s a human soul",
+                  "words": [
+                    {
+                      "end": 164880,
+                      "start": 164840,
+                      "text": "But "
+                    },
+                    {
+                      "end": 165120,
+                      "start": 165080,
+                      "text": "in "
+                    },
+                    {
+                      "end": 165440,
+                      "start": 165400,
+                      "text": "these "
+                    },
+                    {
+                      "end": 166000,
+                      "start": 165680,
+                      "text": "wires "
+                    },
+                    {
+                      "end": 166360,
+                      "start": 166120,
+                      "text": "there’s "
+                    },
+                    {
+                      "end": 166440,
+                      "start": 166400,
+                      "text": "a "
+                    },
+                    {
+                      "end": 166640,
+                      "start": 166600,
+                      "text": "human "
+                    },
+                    {
+                      "end": 167560,
+                      "start": 167080,
+                      "text": "soul"
+                    }
+                  ]
+                },
+                {
+                  "end": 170640,
+                  "start": 167840,
+                  "text": "To keep you steady and to make you whole",
+                  "words": [
+                    {
+                      "end": 167880,
+                      "start": 167840,
+                      "text": "To "
+                    },
+                    {
+                      "end": 168120,
+                      "start": 168080,
+                      "text": "keep "
+                    },
+                    {
+                      "end": 168400,
+                      "start": 168360,
+                      "text": "you "
+                    },
+                    {
+                      "end": 169000,
+                      "start": 168600,
+                      "text": "steady "
+                    },
+                    {
+                      "end": 169160,
+                      "start": 169120,
+                      "text": "and "
+                    },
+                    {
+                      "end": 169480,
+                      "start": 169440,
+                      "text": "to "
+                    },
+                    {
+                      "end": 169680,
+                      "start": 169640,
+                      "text": "make "
+                    },
+                    {
+                      "end": 170040,
+                      "start": 170000,
+                      "text": "you "
+                    },
+                    {
+                      "end": 170640,
+                      "start": 170160,
+                      "text": "whole"
+                    }
+                  ]
+                },
+                {
+                  "end": 173120,
+                  "start": 170640,
+                  "text": "Can you hear me through the crater wall",
+                  "words": [
+                    {
+                      "end": 170720,
+                      "start": 170640,
+                      "text": "Can "
+                    },
+                    {
+                      "end": 171040,
+                      "start": 171000,
+                      "text": "you "
+                    },
+                    {
+                      "end": 171240,
+                      "start": 171200,
+                      "text": "hear "
+                    },
+                    {
+                      "end": 171520,
+                      "start": 171480,
+                      "text": "me "
+                    },
+                    {
+                      "end": 171720,
+                      "start": 171680,
+                      "text": "through "
+                    },
+                    {
+                      "end": 172040,
+                      "start": 172000,
+                      "text": "the "
+                    },
+                    {
+                      "end": 172440,
+                      "start": 172200,
+                      "text": "crater "
+                    },
+                    {
+                      "end": 173120,
+                      "start": 172560,
+                      "text": "wall"
+                    }
+                  ]
+                },
+                {
+                  "end": 176080,
+                  "start": 173520,
+                  "text": "I’m here to catch you if you start to fall",
+                  "words": [
+                    {
+                      "end": 173600,
+                      "start": 173520,
+                      "text": "I’m "
+                    },
+                    {
+                      "end": 173800,
+                      "start": 173760,
+                      "text": "here "
+                    },
+                    {
+                      "end": 174040,
+                      "start": 174000,
+                      "text": "to "
+                    },
+                    {
+                      "end": 174280,
+                      "start": 174240,
+                      "text": "catch "
+                    },
+                    {
+                      "end": 174600,
+                      "start": 174560,
+                      "text": "you "
+                    },
+                    {
+                      "end": 174800,
+                      "start": 174760,
+                      "text": "if "
+                    },
+                    {
+                      "end": 175080,
+                      "start": 175040,
+                      "text": "you "
+                    },
+                    {
+                      "end": 175320,
+                      "start": 175280,
+                      "text": "start "
+                    },
+                    {
+                      "end": 175640,
+                      "start": 175600,
+                      "text": "to "
+                    },
+                    {
+                      "end": 176080,
+                      "start": 175840,
+                      "text": "fall"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "bridge",
+              "start": 158880
+            },
+            {
+              "end": 213400,
+              "lines": [
+                {
+                  "end": 181040,
+                  "start": 177800,
+                  "text": "This is for the midnight miners",
+                  "words": [
+                    {
+                      "end": 177840,
+                      "start": 177800,
+                      "text": "This "
+                    },
+                    {
+                      "end": 178160,
+                      "start": 178120,
+                      "text": "is "
+                    },
+                    {
+                      "end": 178360,
+                      "start": 178320,
+                      "text": "for "
+                    },
+                    {
+                      "end": 178680,
+                      "start": 178640,
+                      "text": "the "
+                    },
+                    {
+                      "end": 179400,
+                      "start": 178880,
+                      "text": "midnight "
+                    },
+                    {
+                      "end": 181040,
+                      "start": 180160,
+                      "text": "miners"
+                    }
+                  ]
+                },
+                {
+                  "end": 186560,
+                  "start": 182680,
+                  "text": "The ones who dig for stars in the dirt",
+                  "words": [
+                    {
+                      "end": 182720,
+                      "start": 182680,
+                      "text": "The "
+                    },
+                    {
+                      "end": 182960,
+                      "start": 182920,
+                      "text": "ones "
+                    },
+                    {
+                      "end": 183280,
+                      "start": 183240,
+                      "text": "who "
+                    },
+                    {
+                      "end": 183440,
+                      "start": 183400,
+                      "text": "dig "
+                    },
+                    {
+                      "end": 183960,
+                      "start": 183920,
+                      "text": "for "
+                    },
+                    {
+                      "end": 184920,
+                      "start": 184440,
+                      "text": "stars "
+                    },
+                    {
+                      "end": 185000,
+                      "start": 184960,
+                      "text": "in "
+                    },
+                    {
+                      "end": 186000,
+                      "start": 185960,
+                      "text": "the "
+                    },
+                    {
+                      "end": 186560,
+                      "start": 186200,
+                      "text": "dirt"
+                    }
+                  ]
+                },
+                {
+                  "end": 193120,
+                  "start": 189920,
+                  "text": "This is for the midnight miners",
+                  "words": [
+                    {
+                      "end": 189960,
+                      "start": 189920,
+                      "text": "This "
+                    },
+                    {
+                      "end": 190280,
+                      "start": 190240,
+                      "text": "is "
+                    },
+                    {
+                      "end": 190480,
+                      "start": 190440,
+                      "text": "for "
+                    },
+                    {
+                      "end": 190800,
+                      "start": 190760,
+                      "text": "the "
+                    },
+                    {
+                      "end": 191480,
+                      "start": 190960,
+                      "text": "midnight "
+                    },
+                    {
+                      "end": 193120,
+                      "start": 192280,
+                      "text": "miners"
+                    }
+                  ]
+                },
+                {
+                  "end": 198760,
+                  "start": 194880,
+                  "text": "I hope these songs can heal the hurt",
+                  "words": [
+                    {
+                      "end": 194880,
+                      "start": 194880,
+                      "text": "I "
+                    },
+                    {
+                      "end": 195000,
+                      "start": 194960,
+                      "text": "hope "
+                    },
+                    {
+                      "end": 195280,
+                      "start": 195240,
+                      "text": "these "
+                    },
+                    {
+                      "end": 195560,
+                      "start": 195520,
+                      "text": "songs "
+                    },
+                    {
+                      "end": 196760,
+                      "start": 196720,
+                      "text": "can "
+                    },
+                    {
+                      "end": 197120,
+                      "start": 197000,
+                      "text": "heal "
+                    },
+                    {
+                      "end": 197920,
+                      "start": 197880,
+                      "text": "the "
+                    },
+                    {
+                      "end": 198760,
+                      "start": 198200,
+                      "text": "hurt"
+                    }
+                  ]
+                },
+                {
+                  "end": 203080,
+                  "start": 200360,
+                  "text": "You’re a long way from the rain",
+                  "words": [
+                    {
+                      "end": 200520,
+                      "start": 200360,
+                      "text": "You’re "
+                    },
+                    {
+                      "end": 200720,
+                      "start": 200680,
+                      "text": "a "
+                    },
+                    {
+                      "end": 200920,
+                      "start": 200880,
+                      "text": "long "
+                    },
+                    {
+                      "end": 201480,
+                      "start": 201440,
+                      "text": "way "
+                    },
+                    {
+                      "end": 201920,
+                      "start": 201880,
+                      "text": "from "
+                    },
+                    {
+                      "end": 202440,
+                      "start": 202400,
+                      "text": "the "
+                    },
+                    {
+                      "end": 203080,
+                      "start": 202640,
+                      "text": "rain"
+                    }
+                  ]
+                },
+                {
+                  "end": 205960,
+                  "start": 203400,
+                  "text": "You’re a long way from the blue",
+                  "words": [
+                    {
+                      "end": 203520,
+                      "start": 203400,
+                      "text": "You’re "
+                    },
+                    {
+                      "end": 203720,
+                      "start": 203680,
+                      "text": "a "
+                    },
+                    {
+                      "end": 203920,
+                      "start": 203880,
+                      "text": "long "
+                    },
+                    {
+                      "end": 204440,
+                      "start": 204400,
+                      "text": "way "
+                    },
+                    {
+                      "end": 204960,
+                      "start": 204920,
+                      "text": "from "
+                    },
+                    {
+                      "end": 205400,
+                      "start": 205360,
+                      "text": "the "
+                    },
+                    {
+                      "end": 205960,
+                      "start": 205720,
+                      "text": "blue"
+                    }
+                  ]
+                },
+                {
+                  "end": 209720,
+                  "start": 206360,
+                  "text": "This is for the midnight miners",
+                  "words": [
+                    {
+                      "end": 206440,
+                      "start": 206360,
+                      "text": "This "
+                    },
+                    {
+                      "end": 206720,
+                      "start": 206680,
+                      "text": "is "
+                    },
+                    {
+                      "end": 206920,
+                      "start": 206880,
+                      "text": "for "
+                    },
+                    {
+                      "end": 207240,
+                      "start": 207200,
+                      "text": "the "
+                    },
+                    {
+                      "end": 207960,
+                      "start": 207400,
+                      "text": "midnight "
+                    },
+                    {
+                      "end": 209720,
+                      "start": 208680,
+                      "text": "miners"
+                    }
+                  ]
+                },
+                {
+                  "end": 213400,
+                  "start": 210120,
+                  "text": "I’m staying up to talk to you",
+                  "words": [
+                    {
+                      "end": 210240,
+                      "start": 210120,
+                      "text": "I’m "
+                    },
+                    {
+                      "end": 210720,
+                      "start": 210360,
+                      "text": "staying "
+                    },
+                    {
+                      "end": 210880,
+                      "start": 210840,
+                      "text": "up "
+                    },
+                    {
+                      "end": 211240,
+                      "start": 211200,
+                      "text": "to "
+                    },
+                    {
+                      "end": 211440,
+                      "start": 211400,
+                      "text": "talk "
+                    },
+                    {
+                      "end": 212920,
+                      "start": 212880,
+                      "text": "to "
+                    },
+                    {
+                      "end": 213400,
+                      "start": 213160,
+                      "text": "you"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 177800
+            },
+            {
+              "end": 234320,
+              "lines": [
+                {
+                  "end": 220840,
+                  "start": 217160,
+                  "text": "I’m staying up for you",
+                  "words": [
+                    {
+                      "end": 217280,
+                      "start": 217160,
+                      "text": "I’m "
+                    },
+                    {
+                      "end": 217720,
+                      "start": 217400,
+                      "text": "staying "
+                    },
+                    {
+                      "end": 217920,
+                      "start": 217880,
+                      "text": "up "
+                    },
+                    {
+                      "end": 218240,
+                      "start": 218200,
+                      "text": "for "
+                    },
+                    {
+                      "end": 220840,
+                      "start": 218400,
+                      "text": "you"
+                    }
+                  ]
+                },
+                {
+                  "end": 226760,
+                  "start": 224200,
+                  "text": "Checking the levels on the board",
+                  "words": [
+                    {
+                      "end": 224640,
+                      "start": 224200,
+                      "text": "Checking "
+                    },
+                    {
+                      "end": 225080,
+                      "start": 225040,
+                      "text": "the "
+                    },
+                    {
+                      "end": 225320,
+                      "start": 225280,
+                      "text": "levels "
+                    },
+                    {
+                      "end": 225840,
+                      "start": 225800,
+                      "text": "on "
+                    },
+                    {
+                      "end": 226160,
+                      "start": 226120,
+                      "text": "the "
+                    },
+                    {
+                      "end": 226760,
+                      "start": 226280,
+                      "text": "board"
+                    }
+                  ]
+                },
+                {
+                  "end": 229640,
+                  "start": 228520,
+                  "text": "Keep digging deep",
+                  "words": [
+                    {
+                      "end": 228600,
+                      "start": 228520,
+                      "text": "Keep "
+                    },
+                    {
+                      "end": 229120,
+                      "start": 228800,
+                      "text": "digging "
+                    },
+                    {
+                      "end": 229640,
+                      "start": 229320,
+                      "text": "deep"
+                    }
+                  ]
+                },
+                {
+                  "end": 233320,
+                  "start": 231200,
+                  "text": "See you on the next rotation",
+                  "words": [
+                    {
+                      "end": 231280,
+                      "start": 231200,
+                      "text": "See "
+                    },
+                    {
+                      "end": 231600,
+                      "start": 231560,
+                      "text": "you "
+                    },
+                    {
+                      "end": 231800,
+                      "start": 231760,
+                      "text": "on "
+                    },
+                    {
+                      "end": 232080,
+                      "start": 232040,
+                      "text": "the "
+                    },
+                    {
+                      "end": 232320,
+                      "start": 232280,
+                      "text": "next "
+                    },
+                    {
+                      "end": 233320,
+                      "start": 232600,
+                      "text": "rotation"
+                    }
+                  ]
+                },
+                {
+                  "end": 234320,
+                  "start": 233320,
+                  "text": "Over and out",
+                  "words": [
+                    {
+                      "end": 233280,
+                      "start": 233320,
+                      "text": "Over "
+                    },
+                    {
+                      "end": 234080,
+                      "start": 234040,
+                      "text": "and "
+                    },
+                    {
+                      "end": 234320,
+                      "start": 234280,
+                      "text": "out"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "outro",
+              "start": 217160
+            }
+          ],
+          "song_id": "175108954062850",
+          "url": "https://static.sandbase.ai/examples/b47ea288-7021-4cf8-9fd3-e14d86d7d9b0/output/724699da-19e2-4dcf-b378-7a0addbe608f.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "gender": "male",
         "lyrics": "[Verse]\nNeon on the pavement, midnight in the city\n[Chorus]\nWe are the night, we are alive",
         "prompt": "energetic EDM pop, big synth drops"

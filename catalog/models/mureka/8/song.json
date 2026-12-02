@@ -1519,6 +1519,2060 @@
     },
     {
       "input": {
+        "prompt": "A festive mariachi song with trumpets, violins, vihuela and a proud male vocal about a traveling puppet theater arriving in a village",
+        "styles": [
+          "latin",
+          "folk"
+        ]
+      },
+      "output": [
+        {
+          "lyrics_sections": [
+            {
+              "end": 19120,
+              "lines": [
+                {
+                  "end": 19120,
+                  "start": 19080,
+                  "text": "[Upbeat fiddle melody begins, tambourine shakes on every beat]",
+                  "words": [
+                    {
+                      "end": 360,
+                      "start": 19080,
+                      "text": "[Upbeat "
+                    },
+                    {
+                      "end": 440,
+                      "start": 360,
+                      "text": "fiddle "
+                    },
+                    {
+                      "end": 520,
+                      "start": 440,
+                      "text": "melody "
+                    },
+                    {
+                      "end": 3320,
+                      "start": 520,
+                      "text": "begins, "
+                    },
+                    {
+                      "end": 3440,
+                      "start": 3320,
+                      "text": "tambourine "
+                    },
+                    {
+                      "end": 5920,
+                      "start": 3440,
+                      "text": "shakes "
+                    },
+                    {
+                      "end": 5960,
+                      "start": 5920,
+                      "text": "on "
+                    },
+                    {
+                      "end": 6000,
+                      "start": 5960,
+                      "text": "every "
+                    },
+                    {
+                      "end": 19120,
+                      "start": 6000,
+                      "text": "beat]"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "intro",
+              "start": 19080
+            },
+            {
+              "end": 51080,
+              "lines": [
+                {
+                  "end": 22480,
+                  "start": 19160,
+                  "text": "The dust kicks up behind the wooden wheels",
+                  "words": [
+                    {
+                      "end": 19200,
+                      "start": 19160,
+                      "text": "The "
+                    },
+                    {
+                      "end": 19560,
+                      "start": 19320,
+                      "text": "dust "
+                    },
+                    {
+                      "end": 19840,
+                      "start": 19720,
+                      "text": "kicks "
+                    },
+                    {
+                      "end": 19960,
+                      "start": 19920,
+                      "text": "up "
+                    },
+                    {
+                      "end": 20440,
+                      "start": 20400,
+                      "text": "behind "
+                    },
+                    {
+                      "end": 20800,
+                      "start": 20760,
+                      "text": "the "
+                    },
+                    {
+                      "end": 21120,
+                      "start": 20920,
+                      "text": "wooden "
+                    },
+                    {
+                      "end": 22480,
+                      "start": 21400,
+                      "text": "wheels"
+                    }
+                  ]
+                },
+                {
+                  "end": 26560,
+                  "start": 23360,
+                  "text": "A painted wagon brings a brand new world",
+                  "words": [
+                    {
+                      "end": 23360,
+                      "start": 23360,
+                      "text": "A "
+                    },
+                    {
+                      "end": 23920,
+                      "start": 23520,
+                      "text": "painted "
+                    },
+                    {
+                      "end": 24480,
+                      "start": 24080,
+                      "text": "wagon "
+                    },
+                    {
+                      "end": 24920,
+                      "start": 24640,
+                      "text": "brings "
+                    },
+                    {
+                      "end": 25000,
+                      "start": 24960,
+                      "text": "a "
+                    },
+                    {
+                      "end": 25200,
+                      "start": 25160,
+                      "text": "brand "
+                    },
+                    {
+                      "end": 25560,
+                      "start": 25520,
+                      "text": "new "
+                    },
+                    {
+                      "end": 26560,
+                      "start": 25720,
+                      "text": "world"
+                    }
+                  ]
+                },
+                {
+                  "end": 30760,
+                  "start": 27560,
+                  "text": "The horses neigh with bells upon their heels",
+                  "words": [
+                    {
+                      "end": 27640,
+                      "start": 27560,
+                      "text": "The "
+                    },
+                    {
+                      "end": 28160,
+                      "start": 27760,
+                      "text": "horses "
+                    },
+                    {
+                      "end": 28440,
+                      "start": 28320,
+                      "text": "neigh "
+                    },
+                    {
+                      "end": 28680,
+                      "start": 28640,
+                      "text": "with "
+                    },
+                    {
+                      "end": 29160,
+                      "start": 28840,
+                      "text": "bells "
+                    },
+                    {
+                      "end": 29440,
+                      "start": 29400,
+                      "text": "upon "
+                    },
+                    {
+                      "end": 29680,
+                      "start": 29640,
+                      "text": "their "
+                    },
+                    {
+                      "end": 30760,
+                      "start": 29920,
+                      "text": "heels"
+                    }
+                  ]
+                },
+                {
+                  "end": 35360,
+                  "start": 31440,
+                  "text": "To see the flags and colored cloth unfurled",
+                  "words": [
+                    {
+                      "end": 31520,
+                      "start": 31440,
+                      "text": "To "
+                    },
+                    {
+                      "end": 31720,
+                      "start": 31680,
+                      "text": "see "
+                    },
+                    {
+                      "end": 31840,
+                      "start": 31800,
+                      "text": "the "
+                    },
+                    {
+                      "end": 32680,
+                      "start": 32040,
+                      "text": "flags "
+                    },
+                    {
+                      "end": 32759,
+                      "start": 32720,
+                      "text": "and "
+                    },
+                    {
+                      "end": 33320,
+                      "start": 33080,
+                      "text": "colored "
+                    },
+                    {
+                      "end": 33720,
+                      "start": 33600,
+                      "text": "cloth "
+                    },
+                    {
+                      "end": 35360,
+                      "start": 33960,
+                      "text": "unfurled"
+                    }
+                  ]
+                },
+                {
+                  "end": 39520,
+                  "start": 36040,
+                  "text": "We gathered near the well to watch them come",
+                  "words": [
+                    {
+                      "end": 36120,
+                      "start": 36040,
+                      "text": "We "
+                    },
+                    {
+                      "end": 36600,
+                      "start": 36280,
+                      "text": "gathered "
+                    },
+                    {
+                      "end": 36800,
+                      "start": 36760,
+                      "text": "near "
+                    },
+                    {
+                      "end": 37160,
+                      "start": 37120,
+                      "text": "the "
+                    },
+                    {
+                      "end": 37360,
+                      "start": 37320,
+                      "text": "well "
+                    },
+                    {
+                      "end": 37680,
+                      "start": 37640,
+                      "text": "to "
+                    },
+                    {
+                      "end": 37880,
+                      "start": 37840,
+                      "text": "watch "
+                    },
+                    {
+                      "end": 38200,
+                      "start": 38160,
+                      "text": "them "
+                    },
+                    {
+                      "end": 39520,
+                      "start": 38560,
+                      "text": "come"
+                    }
+                  ]
+                },
+                {
+                  "end": 43320,
+                  "start": 40280,
+                  "text": "The miller and the baker stayed to stare",
+                  "words": [
+                    {
+                      "end": 40320,
+                      "start": 40280,
+                      "text": "The "
+                    },
+                    {
+                      "end": 40720,
+                      "start": 40480,
+                      "text": "miller "
+                    },
+                    {
+                      "end": 41000,
+                      "start": 40960,
+                      "text": "and "
+                    },
+                    {
+                      "end": 41400,
+                      "start": 41360,
+                      "text": "the "
+                    },
+                    {
+                      "end": 41840,
+                      "start": 41520,
+                      "text": "baker "
+                    },
+                    {
+                      "end": 42200,
+                      "start": 42080,
+                      "text": "stayed "
+                    },
+                    {
+                      "end": 42440,
+                      "start": 42400,
+                      "text": "to "
+                    },
+                    {
+                      "end": 43320,
+                      "start": 42640,
+                      "text": "stare"
+                    }
+                  ]
+                },
+                {
+                  "end": 47560,
+                  "start": 44480,
+                  "text": "They marched along to beat of pipe and drum",
+                  "words": [
+                    {
+                      "end": 44560,
+                      "start": 44480,
+                      "text": "They "
+                    },
+                    {
+                      "end": 45000,
+                      "start": 44720,
+                      "text": "marched "
+                    },
+                    {
+                      "end": 45280,
+                      "start": 45240,
+                      "text": "along "
+                    },
+                    {
+                      "end": 45640,
+                      "start": 45600,
+                      "text": "to "
+                    },
+                    {
+                      "end": 45840,
+                      "start": 45800,
+                      "text": "beat "
+                    },
+                    {
+                      "end": 46000,
+                      "start": 45960,
+                      "text": "of "
+                    },
+                    {
+                      "end": 46320,
+                      "start": 46280,
+                      "text": "pipe "
+                    },
+                    {
+                      "end": 46680,
+                      "start": 46640,
+                      "text": "and "
+                    },
+                    {
+                      "end": 47560,
+                      "start": 46840,
+                      "text": "drum"
+                    }
+                  ]
+                },
+                {
+                  "end": 51080,
+                  "start": 48400,
+                  "text": "A sudden magic hanging in the air",
+                  "words": [
+                    {
+                      "end": 48400,
+                      "start": 48400,
+                      "text": "A "
+                    },
+                    {
+                      "end": 48800,
+                      "start": 48560,
+                      "text": "sudden "
+                    },
+                    {
+                      "end": 49000,
+                      "start": 48960,
+                      "text": "magic "
+                    },
+                    {
+                      "end": 50320,
+                      "start": 49960,
+                      "text": "hanging "
+                    },
+                    {
+                      "end": 50560,
+                      "start": 50520,
+                      "text": "in "
+                    },
+                    {
+                      "end": 50840,
+                      "start": 50800,
+                      "text": "the "
+                    },
+                    {
+                      "end": 51080,
+                      "start": 51000,
+                      "text": "air"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "verse",
+              "start": 19160
+            },
+            {
+              "end": 88160,
+              "lines": [
+                {
+                  "end": 58000,
+                  "start": 54960,
+                  "text": "The puppets are in town",
+                  "words": [
+                    {
+                      "end": 55000,
+                      "start": 54960,
+                      "text": "The "
+                    },
+                    {
+                      "end": 56000,
+                      "start": 55280,
+                      "text": "puppets "
+                    },
+                    {
+                      "end": 56360,
+                      "start": 56320,
+                      "text": "are "
+                    },
+                    {
+                      "end": 57080,
+                      "start": 57040,
+                      "text": "in "
+                    },
+                    {
+                      "end": 58000,
+                      "start": 57400,
+                      "text": "town"
+                    }
+                  ]
+                },
+                {
+                  "end": 62240,
+                  "start": 59160,
+                  "text": "The puppets are in town",
+                  "words": [
+                    {
+                      "end": 59200,
+                      "start": 59160,
+                      "text": "The "
+                    },
+                    {
+                      "end": 60200,
+                      "start": 59520,
+                      "text": "puppets "
+                    },
+                    {
+                      "end": 60600,
+                      "start": 60560,
+                      "text": "are "
+                    },
+                    {
+                      "end": 61320,
+                      "start": 61280,
+                      "text": "in "
+                    },
+                    {
+                      "end": 62240,
+                      "start": 61640,
+                      "text": "town"
+                    }
+                  ]
+                },
+                {
+                  "end": 66840,
+                  "start": 63000,
+                  "text": "Forget your troubles, lay your burdens down",
+                  "words": [
+                    {
+                      "end": 63320,
+                      "start": 63000,
+                      "text": "Forget "
+                    },
+                    {
+                      "end": 63600,
+                      "start": 63560,
+                      "text": "your "
+                    },
+                    {
+                      "end": 64320,
+                      "start": 63760,
+                      "text": "troubles, "
+                    },
+                    {
+                      "end": 64440,
+                      "start": 64320,
+                      "text": "lay "
+                    },
+                    {
+                      "end": 64680,
+                      "start": 64640,
+                      "text": "your "
+                    },
+                    {
+                      "end": 65400,
+                      "start": 64840,
+                      "text": "burdens "
+                    },
+                    {
+                      "end": 66840,
+                      "start": 65880,
+                      "text": "down"
+                    }
+                  ]
+                },
+                {
+                  "end": 70720,
+                  "start": 67600,
+                  "text": "The puppets are in town",
+                  "words": [
+                    {
+                      "end": 67680,
+                      "start": 67600,
+                      "text": "The "
+                    },
+                    {
+                      "end": 68680,
+                      "start": 68000,
+                      "text": "puppets "
+                    },
+                    {
+                      "end": 69080,
+                      "start": 69040,
+                      "text": "are "
+                    },
+                    {
+                      "end": 69800,
+                      "start": 69760,
+                      "text": "in "
+                    },
+                    {
+                      "end": 70720,
+                      "start": 70120,
+                      "text": "town"
+                    }
+                  ]
+                },
+                {
+                  "end": 74920,
+                  "start": 71480,
+                  "text": "Pull the strings and let the story play",
+                  "words": [
+                    {
+                      "end": 71560,
+                      "start": 71480,
+                      "text": "Pull "
+                    },
+                    {
+                      "end": 71920,
+                      "start": 71880,
+                      "text": "the "
+                    },
+                    {
+                      "end": 72760,
+                      "start": 72080,
+                      "text": "strings "
+                    },
+                    {
+                      "end": 72840,
+                      "start": 72800,
+                      "text": "and "
+                    },
+                    {
+                      "end": 73000,
+                      "start": 72960,
+                      "text": "let "
+                    },
+                    {
+                      "end": 73120,
+                      "start": 73080,
+                      "text": "the "
+                    },
+                    {
+                      "end": 73360,
+                      "start": 73320,
+                      "text": "story "
+                    },
+                    {
+                      "end": 74920,
+                      "start": 74360,
+                      "text": "play"
+                    }
+                  ]
+                },
+                {
+                  "end": 79160,
+                  "start": 76080,
+                  "text": "The puppets are in town",
+                  "words": [
+                    {
+                      "end": 76160,
+                      "start": 76080,
+                      "text": "The "
+                    },
+                    {
+                      "end": 77160,
+                      "start": 76440,
+                      "text": "puppets "
+                    },
+                    {
+                      "end": 77520,
+                      "start": 77480,
+                      "text": "are "
+                    },
+                    {
+                      "end": 78240,
+                      "start": 78200,
+                      "text": "in "
+                    },
+                    {
+                      "end": 79160,
+                      "start": 78560,
+                      "text": "town"
+                    }
+                  ]
+                },
+                {
+                  "end": 83560,
+                  "start": 80040,
+                  "text": "A little wonder on a summer day",
+                  "words": [
+                    {
+                      "end": 80040,
+                      "start": 80040,
+                      "text": "A "
+                    },
+                    {
+                      "end": 80240,
+                      "start": 80200,
+                      "text": "little "
+                    },
+                    {
+                      "end": 80600,
+                      "start": 80560,
+                      "text": "wonder "
+                    },
+                    {
+                      "end": 81440,
+                      "start": 81400,
+                      "text": "on "
+                    },
+                    {
+                      "end": 81600,
+                      "start": 81560,
+                      "text": "a "
+                    },
+                    {
+                      "end": 81800,
+                      "start": 81760,
+                      "text": "summer "
+                    },
+                    {
+                      "end": 83560,
+                      "start": 82800,
+                      "text": "day"
+                    }
+                  ]
+                },
+                {
+                  "end": 88160,
+                  "start": 84520,
+                  "text": "The puppets are in town",
+                  "words": [
+                    {
+                      "end": 84600,
+                      "start": 84520,
+                      "text": "The "
+                    },
+                    {
+                      "end": 85600,
+                      "start": 84920,
+                      "text": "puppets "
+                    },
+                    {
+                      "end": 86000,
+                      "start": 85960,
+                      "text": "are "
+                    },
+                    {
+                      "end": 86720,
+                      "start": 86680,
+                      "text": "in "
+                    },
+                    {
+                      "end": 88160,
+                      "start": 87040,
+                      "text": "town"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 54960
+            },
+            {
+              "end": 120960,
+              "lines": [
+                {
+                  "end": 92200,
+                  "start": 88880,
+                  "text": "Old Barnaby, the master of the show",
+                  "words": [
+                    {
+                      "end": 88840,
+                      "start": 88880,
+                      "text": "Old "
+                    },
+                    {
+                      "end": 89720,
+                      "start": 89160,
+                      "text": "Barnaby, "
+                    },
+                    {
+                      "end": 90080,
+                      "start": 90040,
+                      "text": "the "
+                    },
+                    {
+                      "end": 90280,
+                      "start": 90240,
+                      "text": "master "
+                    },
+                    {
+                      "end": 90800,
+                      "start": 90760,
+                      "text": "of "
+                    },
+                    {
+                      "end": 91040,
+                      "start": 91000,
+                      "text": "the "
+                    },
+                    {
+                      "end": 92200,
+                      "start": 91280,
+                      "text": "show"
+                    }
+                  ]
+                },
+                {
+                  "end": 95920,
+                  "start": 93040,
+                  "text": "With velvet coat and hat of tattered lace",
+                  "words": [
+                    {
+                      "end": 93080,
+                      "start": 93040,
+                      "text": "With "
+                    },
+                    {
+                      "end": 93760,
+                      "start": 93400,
+                      "text": "velvet "
+                    },
+                    {
+                      "end": 94040,
+                      "start": 93920,
+                      "text": "coat "
+                    },
+                    {
+                      "end": 94320,
+                      "start": 94280,
+                      "text": "and "
+                    },
+                    {
+                      "end": 94520,
+                      "start": 94480,
+                      "text": "hat "
+                    },
+                    {
+                      "end": 94720,
+                      "start": 94680,
+                      "text": "of "
+                    },
+                    {
+                      "end": 95320,
+                      "start": 95000,
+                      "text": "tattered "
+                    },
+                    {
+                      "end": 95920,
+                      "start": 95520,
+                      "text": "lace"
+                    }
+                  ]
+                },
+                {
+                  "end": 100480,
+                  "start": 97400,
+                  "text": "He takes a bow and lets the village know",
+                  "words": [
+                    {
+                      "end": 97440,
+                      "start": 97400,
+                      "text": "He "
+                    },
+                    {
+                      "end": 97680,
+                      "start": 97640,
+                      "text": "takes "
+                    },
+                    {
+                      "end": 98000,
+                      "start": 97960,
+                      "text": "a "
+                    },
+                    {
+                      "end": 98200,
+                      "start": 98160,
+                      "text": "bow "
+                    },
+                    {
+                      "end": 98560,
+                      "start": 98520,
+                      "text": "and "
+                    },
+                    {
+                      "end": 98960,
+                      "start": 98680,
+                      "text": "lets "
+                    },
+                    {
+                      "end": 99080,
+                      "start": 99040,
+                      "text": "the "
+                    },
+                    {
+                      "end": 99280,
+                      "start": 99240,
+                      "text": "village "
+                    },
+                    {
+                      "end": 100480,
+                      "start": 99720,
+                      "text": "know"
+                    }
+                  ]
+                },
+                {
+                  "end": 104720,
+                  "start": 101440,
+                  "text": "There’s a smile for every weary face",
+                  "words": [
+                    {
+                      "end": 101640,
+                      "start": 101440,
+                      "text": "There’s "
+                    },
+                    {
+                      "end": 101720,
+                      "start": 101680,
+                      "text": "a "
+                    },
+                    {
+                      "end": 101960,
+                      "start": 101920,
+                      "text": "smile "
+                    },
+                    {
+                      "end": 102600,
+                      "start": 102560,
+                      "text": "for "
+                    },
+                    {
+                      "end": 102960,
+                      "start": 102920,
+                      "text": "every "
+                    },
+                    {
+                      "end": 103800,
+                      "start": 103440,
+                      "text": "weary "
+                    },
+                    {
+                      "end": 104720,
+                      "start": 104000,
+                      "text": "face"
+                    }
+                  ]
+                },
+                {
+                  "end": 109280,
+                  "start": 105800,
+                  "text": "Out comes the knight with wooden shield and sword",
+                  "words": [
+                    {
+                      "end": 105760,
+                      "start": 105800,
+                      "text": "Out "
+                    },
+                    {
+                      "end": 106120,
+                      "start": 106080,
+                      "text": "comes "
+                    },
+                    {
+                      "end": 106520,
+                      "start": 106480,
+                      "text": "the "
+                    },
+                    {
+                      "end": 106680,
+                      "start": 106600,
+                      "text": "knight "
+                    },
+                    {
+                      "end": 107040,
+                      "start": 107000,
+                      "text": "with "
+                    },
+                    {
+                      "end": 107400,
+                      "start": 107200,
+                      "text": "wooden "
+                    },
+                    {
+                      "end": 107720,
+                      "start": 107680,
+                      "text": "shield "
+                    },
+                    {
+                      "end": 108120,
+                      "start": 108080,
+                      "text": "and "
+                    },
+                    {
+                      "end": 109280,
+                      "start": 108400,
+                      "text": "sword"
+                    }
+                  ]
+                },
+                {
+                  "end": 112800,
+                  "start": 110000,
+                  "text": "Out comes the lady in her satin dress",
+                  "words": [
+                    {
+                      "end": 110000,
+                      "start": 110000,
+                      "text": "Out "
+                    },
+                    {
+                      "end": 110360,
+                      "start": 110320,
+                      "text": "comes "
+                    },
+                    {
+                      "end": 110720,
+                      "start": 110680,
+                      "text": "the "
+                    },
+                    {
+                      "end": 110880,
+                      "start": 110840,
+                      "text": "lady "
+                    },
+                    {
+                      "end": 111440,
+                      "start": 111400,
+                      "text": "in "
+                    },
+                    {
+                      "end": 111640,
+                      "start": 111600,
+                      "text": "her "
+                    },
+                    {
+                      "end": 112160,
+                      "start": 111920,
+                      "text": "satin "
+                    },
+                    {
+                      "end": 112800,
+                      "start": 112440,
+                      "text": "dress"
+                    }
+                  ]
+                },
+                {
+                  "end": 117400,
+                  "start": 114320,
+                  "text": "The children cheer for every tiny lord",
+                  "words": [
+                    {
+                      "end": 114400,
+                      "start": 114320,
+                      "text": "The "
+                    },
+                    {
+                      "end": 114600,
+                      "start": 114560,
+                      "text": "children "
+                    },
+                    {
+                      "end": 115240,
+                      "start": 115120,
+                      "text": "cheer "
+                    },
+                    {
+                      "end": 115520,
+                      "start": 115480,
+                      "text": "for "
+                    },
+                    {
+                      "end": 115680,
+                      "start": 115640,
+                      "text": "every "
+                    },
+                    {
+                      "end": 116160,
+                      "start": 116120,
+                      "text": "tiny "
+                    },
+                    {
+                      "end": 117400,
+                      "start": 116680,
+                      "text": "lord"
+                    }
+                  ]
+                },
+                {
+                  "end": 120960,
+                  "start": 118280,
+                  "text": "And laugh away their winter bitterness",
+                  "words": [
+                    {
+                      "end": 118280,
+                      "start": 118280,
+                      "text": "And "
+                    },
+                    {
+                      "end": 118480,
+                      "start": 118440,
+                      "text": "laugh "
+                    },
+                    {
+                      "end": 118840,
+                      "start": 118800,
+                      "text": "away "
+                    },
+                    {
+                      "end": 119560,
+                      "start": 119520,
+                      "text": "their "
+                    },
+                    {
+                      "end": 119920,
+                      "start": 119880,
+                      "text": "winter "
+                    },
+                    {
+                      "end": 120960,
+                      "start": 120400,
+                      "text": "bitterness"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "verse",
+              "start": 88880
+            },
+            {
+              "end": 157600,
+              "lines": [
+                {
+                  "end": 127840,
+                  "start": 124760,
+                  "text": "The puppets are in town",
+                  "words": [
+                    {
+                      "end": 124840,
+                      "start": 124760,
+                      "text": "The "
+                    },
+                    {
+                      "end": 125800,
+                      "start": 125160,
+                      "text": "puppets "
+                    },
+                    {
+                      "end": 126240,
+                      "start": 126200,
+                      "text": "are "
+                    },
+                    {
+                      "end": 126920,
+                      "start": 126880,
+                      "text": "in "
+                    },
+                    {
+                      "end": 127840,
+                      "start": 127240,
+                      "text": "town"
+                    }
+                  ]
+                },
+                {
+                  "end": 132080,
+                  "start": 129000,
+                  "text": "The puppets are in town",
+                  "words": [
+                    {
+                      "end": 129039,
+                      "start": 129000,
+                      "text": "The "
+                    },
+                    {
+                      "end": 130039,
+                      "start": 129360,
+                      "text": "puppets "
+                    },
+                    {
+                      "end": 130440,
+                      "start": 130400,
+                      "text": "are "
+                    },
+                    {
+                      "end": 131160,
+                      "start": 131120,
+                      "text": "in "
+                    },
+                    {
+                      "end": 132080,
+                      "start": 131480,
+                      "text": "town"
+                    }
+                  ]
+                },
+                {
+                  "end": 136520,
+                  "start": 132840,
+                  "text": "Forget your troubles, lay your burdens down",
+                  "words": [
+                    {
+                      "end": 133160,
+                      "start": 132840,
+                      "text": "Forget "
+                    },
+                    {
+                      "end": 133440,
+                      "start": 133400,
+                      "text": "your "
+                    },
+                    {
+                      "end": 134160,
+                      "start": 133600,
+                      "text": "troubles, "
+                    },
+                    {
+                      "end": 134280,
+                      "start": 134160,
+                      "text": "lay "
+                    },
+                    {
+                      "end": 134520,
+                      "start": 134480,
+                      "text": "your "
+                    },
+                    {
+                      "end": 135240,
+                      "start": 134680,
+                      "text": "burdens "
+                    },
+                    {
+                      "end": 136520,
+                      "start": 135720,
+                      "text": "down"
+                    }
+                  ]
+                },
+                {
+                  "end": 140680,
+                  "start": 137440,
+                  "text": "The puppets are in town",
+                  "words": [
+                    {
+                      "end": 137520,
+                      "start": 137440,
+                      "text": "The "
+                    },
+                    {
+                      "end": 138440,
+                      "start": 137800,
+                      "text": "puppets "
+                    },
+                    {
+                      "end": 138880,
+                      "start": 138840,
+                      "text": "are "
+                    },
+                    {
+                      "end": 139640,
+                      "start": 139600,
+                      "text": "in "
+                    },
+                    {
+                      "end": 140680,
+                      "start": 139960,
+                      "text": "town"
+                    }
+                  ]
+                },
+                {
+                  "end": 144760,
+                  "start": 141320,
+                  "text": "Pull the strings and let the story play",
+                  "words": [
+                    {
+                      "end": 141400,
+                      "start": 141320,
+                      "text": "Pull "
+                    },
+                    {
+                      "end": 141720,
+                      "start": 141680,
+                      "text": "the "
+                    },
+                    {
+                      "end": 142560,
+                      "start": 141880,
+                      "text": "strings "
+                    },
+                    {
+                      "end": 142640,
+                      "start": 142600,
+                      "text": "and "
+                    },
+                    {
+                      "end": 142800,
+                      "start": 142760,
+                      "text": "let "
+                    },
+                    {
+                      "end": 142960,
+                      "start": 142920,
+                      "text": "the "
+                    },
+                    {
+                      "end": 143200,
+                      "start": 143160,
+                      "text": "story "
+                    },
+                    {
+                      "end": 144760,
+                      "start": 144160,
+                      "text": "play"
+                    }
+                  ]
+                },
+                {
+                  "end": 148960,
+                  "start": 145920,
+                  "text": "The puppets are in town",
+                  "words": [
+                    {
+                      "end": 145960,
+                      "start": 145920,
+                      "text": "The "
+                    },
+                    {
+                      "end": 146920,
+                      "start": 146280,
+                      "text": "puppets "
+                    },
+                    {
+                      "end": 147360,
+                      "start": 147320,
+                      "text": "are "
+                    },
+                    {
+                      "end": 148080,
+                      "start": 148040,
+                      "text": "in "
+                    },
+                    {
+                      "end": 148960,
+                      "start": 148400,
+                      "text": "town"
+                    }
+                  ]
+                },
+                {
+                  "end": 153400,
+                  "start": 149840,
+                  "text": "A little wonder on a summer day",
+                  "words": [
+                    {
+                      "end": 149840,
+                      "start": 149840,
+                      "text": "A "
+                    },
+                    {
+                      "end": 150040,
+                      "start": 150000,
+                      "text": "little "
+                    },
+                    {
+                      "end": 150400,
+                      "start": 150360,
+                      "text": "wonder "
+                    },
+                    {
+                      "end": 151280,
+                      "start": 151240,
+                      "text": "on "
+                    },
+                    {
+                      "end": 151440,
+                      "start": 151400,
+                      "text": "a "
+                    },
+                    {
+                      "end": 151640,
+                      "start": 151600,
+                      "text": "summer "
+                    },
+                    {
+                      "end": 153400,
+                      "start": 152640,
+                      "text": "day"
+                    }
+                  ]
+                },
+                {
+                  "end": 157600,
+                  "start": 154360,
+                  "text": "The puppets are in town",
+                  "words": [
+                    {
+                      "end": 154440,
+                      "start": 154360,
+                      "text": "The "
+                    },
+                    {
+                      "end": 155440,
+                      "start": 154760,
+                      "text": "puppets "
+                    },
+                    {
+                      "end": 155840,
+                      "start": 155800,
+                      "text": "are "
+                    },
+                    {
+                      "end": 156520,
+                      "start": 156480,
+                      "text": "in "
+                    },
+                    {
+                      "end": 157600,
+                      "start": 156880,
+                      "text": "town"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 124760
+            },
+            {
+              "end": 179760,
+              "lines": [
+                {
+                  "end": 162240,
+                  "start": 158960,
+                  "text": "Though they are made of oak and willow bark",
+                  "words": [
+                    {
+                      "end": 159040,
+                      "start": 158960,
+                      "text": "Though "
+                    },
+                    {
+                      "end": 159240,
+                      "start": 159200,
+                      "text": "they "
+                    },
+                    {
+                      "end": 159400,
+                      "start": 159360,
+                      "text": "are "
+                    },
+                    {
+                      "end": 159600,
+                      "start": 159560,
+                      "text": "made "
+                    },
+                    {
+                      "end": 159920,
+                      "start": 159880,
+                      "text": "of "
+                    },
+                    {
+                      "end": 160200,
+                      "start": 160080,
+                      "text": "oak "
+                    },
+                    {
+                      "end": 160440,
+                      "start": 160400,
+                      "text": "and "
+                    },
+                    {
+                      "end": 160800,
+                      "start": 160600,
+                      "text": "willow "
+                    },
+                    {
+                      "end": 162240,
+                      "start": 161080,
+                      "text": "bark"
+                    }
+                  ]
+                },
+                {
+                  "end": 165760,
+                  "start": 162840,
+                  "text": "They seem to breathe beneath the lantern light",
+                  "words": [
+                    {
+                      "end": 162880,
+                      "start": 162840,
+                      "text": "They "
+                    },
+                    {
+                      "end": 163280,
+                      "start": 163240,
+                      "text": "seem "
+                    },
+                    {
+                      "end": 163600,
+                      "start": 163560,
+                      "text": "to "
+                    },
+                    {
+                      "end": 163880,
+                      "start": 163760,
+                      "text": "breathe "
+                    },
+                    {
+                      "end": 164320,
+                      "start": 164120,
+                      "text": "beneath "
+                    },
+                    {
+                      "end": 164640,
+                      "start": 164600,
+                      "text": "the "
+                    },
+                    {
+                      "end": 165200,
+                      "start": 164840,
+                      "text": "lantern "
+                    },
+                    {
+                      "end": 165760,
+                      "start": 165360,
+                      "text": "light"
+                    }
+                  ]
+                },
+                {
+                  "end": 171000,
+                  "start": 167240,
+                  "text": "A spark of joy to chase away the dark",
+                  "words": [
+                    {
+                      "end": 167240,
+                      "start": 167240,
+                      "text": "A "
+                    },
+                    {
+                      "end": 167520,
+                      "start": 167480,
+                      "text": "spark "
+                    },
+                    {
+                      "end": 167800,
+                      "start": 167760,
+                      "text": "of "
+                    },
+                    {
+                      "end": 168080,
+                      "start": 168040,
+                      "text": "joy "
+                    },
+                    {
+                      "end": 168440,
+                      "start": 168400,
+                      "text": "to "
+                    },
+                    {
+                      "end": 168920,
+                      "start": 168640,
+                      "text": "chase "
+                    },
+                    {
+                      "end": 169240,
+                      "start": 169200,
+                      "text": "away "
+                    },
+                    {
+                      "end": 169600,
+                      "start": 169560,
+                      "text": "the "
+                    },
+                    {
+                      "end": 171000,
+                      "start": 169800,
+                      "text": "dark"
+                    }
+                  ]
+                },
+                {
+                  "end": 179760,
+                  "start": 171720,
+                  "text": "Before they pack and vanish in the night",
+                  "words": [
+                    {
+                      "end": 172040,
+                      "start": 171720,
+                      "text": "Before "
+                    },
+                    {
+                      "end": 172360,
+                      "start": 172320,
+                      "text": "they "
+                    },
+                    {
+                      "end": 172720,
+                      "start": 172680,
+                      "text": "pack "
+                    },
+                    {
+                      "end": 173960,
+                      "start": 173920,
+                      "text": "and "
+                    },
+                    {
+                      "end": 174640,
+                      "start": 174320,
+                      "text": "vanish "
+                    },
+                    {
+                      "end": 174920,
+                      "start": 174880,
+                      "text": "in "
+                    },
+                    {
+                      "end": 175680,
+                      "start": 175640,
+                      "text": "the "
+                    },
+                    {
+                      "end": 179760,
+                      "start": 176160,
+                      "text": "night"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "bridge",
+              "start": 158960
+            },
+            {
+              "end": 211800,
+              "lines": [
+                {
+                  "end": 183280,
+                  "start": 180080,
+                  "text": "The puppets are in town",
+                  "words": [
+                    {
+                      "end": 180120,
+                      "start": 180080,
+                      "text": "The "
+                    },
+                    {
+                      "end": 181080,
+                      "start": 180400,
+                      "text": "puppets "
+                    },
+                    {
+                      "end": 181520,
+                      "start": 181480,
+                      "text": "are "
+                    },
+                    {
+                      "end": 182200,
+                      "start": 182160,
+                      "text": "in "
+                    },
+                    {
+                      "end": 183280,
+                      "start": 182520,
+                      "text": "town"
+                    }
+                  ]
+                },
+                {
+                  "end": 187520,
+                  "start": 184280,
+                  "text": "The puppets are in town",
+                  "words": [
+                    {
+                      "end": 184320,
+                      "start": 184280,
+                      "text": "The "
+                    },
+                    {
+                      "end": 185320,
+                      "start": 184640,
+                      "text": "puppets "
+                    },
+                    {
+                      "end": 185760,
+                      "start": 185720,
+                      "text": "are "
+                    },
+                    {
+                      "end": 186440,
+                      "start": 186400,
+                      "text": "in "
+                    },
+                    {
+                      "end": 187520,
+                      "start": 186760,
+                      "text": "town"
+                    }
+                  ]
+                },
+                {
+                  "end": 191920,
+                  "start": 188120,
+                  "text": "Forget your troubles, lay your burdens down",
+                  "words": [
+                    {
+                      "end": 188440,
+                      "start": 188120,
+                      "text": "Forget "
+                    },
+                    {
+                      "end": 188720,
+                      "start": 188680,
+                      "text": "your "
+                    },
+                    {
+                      "end": 189400,
+                      "start": 188920,
+                      "text": "troubles, "
+                    },
+                    {
+                      "end": 189520,
+                      "start": 189400,
+                      "text": "lay "
+                    },
+                    {
+                      "end": 189760,
+                      "start": 189720,
+                      "text": "your "
+                    },
+                    {
+                      "end": 190520,
+                      "start": 189960,
+                      "text": "burdens "
+                    },
+                    {
+                      "end": 191920,
+                      "start": 191000,
+                      "text": "down"
+                    }
+                  ]
+                },
+                {
+                  "end": 195960,
+                  "start": 192720,
+                  "text": "The puppets are in town",
+                  "words": [
+                    {
+                      "end": 192800,
+                      "start": 192720,
+                      "text": "The "
+                    },
+                    {
+                      "end": 193760,
+                      "start": 193120,
+                      "text": "puppets "
+                    },
+                    {
+                      "end": 194200,
+                      "start": 194160,
+                      "text": "are "
+                    },
+                    {
+                      "end": 194920,
+                      "start": 194880,
+                      "text": "in "
+                    },
+                    {
+                      "end": 195960,
+                      "start": 195200,
+                      "text": "town"
+                    }
+                  ]
+                },
+                {
+                  "end": 200040,
+                  "start": 196600,
+                  "text": "Pull the strings and let the story play",
+                  "words": [
+                    {
+                      "end": 196680,
+                      "start": 196600,
+                      "text": "Pull "
+                    },
+                    {
+                      "end": 197000,
+                      "start": 196960,
+                      "text": "the "
+                    },
+                    {
+                      "end": 197840,
+                      "start": 197200,
+                      "text": "strings "
+                    },
+                    {
+                      "end": 197920,
+                      "start": 197880,
+                      "text": "and "
+                    },
+                    {
+                      "end": 198080,
+                      "start": 198040,
+                      "text": "let "
+                    },
+                    {
+                      "end": 198240,
+                      "start": 198200,
+                      "text": "the "
+                    },
+                    {
+                      "end": 198440,
+                      "start": 198400,
+                      "text": "story "
+                    },
+                    {
+                      "end": 200040,
+                      "start": 199440,
+                      "text": "play"
+                    }
+                  ]
+                },
+                {
+                  "end": 204440,
+                  "start": 201200,
+                  "text": "The puppets are in town",
+                  "words": [
+                    {
+                      "end": 201240,
+                      "start": 201200,
+                      "text": "The "
+                    },
+                    {
+                      "end": 202200,
+                      "start": 201520,
+                      "text": "puppets "
+                    },
+                    {
+                      "end": 202680,
+                      "start": 202640,
+                      "text": "are "
+                    },
+                    {
+                      "end": 203360,
+                      "start": 203320,
+                      "text": "in "
+                    },
+                    {
+                      "end": 204440,
+                      "start": 203680,
+                      "text": "town"
+                    }
+                  ]
+                },
+                {
+                  "end": 208640,
+                  "start": 205120,
+                  "text": "A little wonder on a summer day",
+                  "words": [
+                    {
+                      "end": 205120,
+                      "start": 205120,
+                      "text": "A "
+                    },
+                    {
+                      "end": 205320,
+                      "start": 205280,
+                      "text": "little "
+                    },
+                    {
+                      "end": 205680,
+                      "start": 205640,
+                      "text": "wonder "
+                    },
+                    {
+                      "end": 206520,
+                      "start": 206480,
+                      "text": "on "
+                    },
+                    {
+                      "end": 206720,
+                      "start": 206680,
+                      "text": "a "
+                    },
+                    {
+                      "end": 206920,
+                      "start": 206880,
+                      "text": "summer "
+                    },
+                    {
+                      "end": 208640,
+                      "start": 207920,
+                      "text": "day"
+                    }
+                  ]
+                },
+                {
+                  "end": 211800,
+                  "start": 209640,
+                  "text": "The puppets are in town",
+                  "words": [
+                    {
+                      "end": 209680,
+                      "start": 209640,
+                      "text": "The "
+                    },
+                    {
+                      "end": 210640,
+                      "start": 210000,
+                      "text": "puppets "
+                    },
+                    {
+                      "end": 211120,
+                      "start": 211080,
+                      "text": "are "
+                    },
+                    {
+                      "end": 211840,
+                      "start": 211800,
+                      "text": "in "
+                    },
+                    {
+                      "end": 211800,
+                      "start": 212120,
+                      "text": "town"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 180080
+            },
+            {
+              "end": 224840,
+              "lines": [
+                {
+                  "end": 217280,
+                  "start": 213840,
+                  "text": "The puppets are in town",
+                  "words": [
+                    {
+                      "end": 213920,
+                      "start": 213840,
+                      "text": "The "
+                    },
+                    {
+                      "end": 214880,
+                      "start": 214240,
+                      "text": "puppets "
+                    },
+                    {
+                      "end": 215320,
+                      "start": 215280,
+                      "text": "are "
+                    },
+                    {
+                      "end": 216000,
+                      "start": 215960,
+                      "text": "in "
+                    },
+                    {
+                      "end": 217280,
+                      "start": 216360,
+                      "text": "town"
+                    }
+                  ]
+                },
+                {
+                  "end": 219600,
+                  "start": 218080,
+                  "text": "The puppets are in town",
+                  "words": [
+                    {
+                      "end": 218160,
+                      "start": 218080,
+                      "text": "The "
+                    },
+                    {
+                      "end": 219120,
+                      "start": 218440,
+                      "text": "puppets "
+                    },
+                    {
+                      "end": 219560,
+                      "start": 219520,
+                      "text": "are "
+                    },
+                    {
+                      "end": 220320,
+                      "start": 220280,
+                      "text": "in "
+                    },
+                    {
+                      "end": 219600,
+                      "start": 220640,
+                      "text": "town"
+                    }
+                  ]
+                },
+                {
+                  "end": 224840,
+                  "start": 219600,
+                  "text": "[Fiddle fades out slowly, sounds of a cheering crowd]",
+                  "words": [
+                    {
+                      "end": 221680,
+                      "start": 219600,
+                      "text": "[Fiddle "
+                    },
+                    {
+                      "end": 222360,
+                      "start": 222000,
+                      "text": "fades "
+                    },
+                    {
+                      "end": 222720,
+                      "start": 222680,
+                      "text": "out "
+                    },
+                    {
+                      "end": 223600,
+                      "start": 223400,
+                      "text": "slowly, "
+                    },
+                    {
+                      "end": 223760,
+                      "start": 223720,
+                      "text": "sounds "
+                    },
+                    {
+                      "end": 224840,
+                      "start": 224800,
+                      "text": "of "
+                    },
+                    {
+                      "end": 224880,
+                      "start": 224840,
+                      "text": "a "
+                    },
+                    {
+                      "end": 224960,
+                      "start": 224880,
+                      "text": "cheering "
+                    },
+                    {
+                      "end": 224840,
+                      "start": 224960,
+                      "text": "crowd]"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "outro",
+              "start": 213840
+            }
+          ],
+          "song_id": "175109216141314",
+          "url": "https://static.sandbase.ai/examples/a0283640-fff8-4541-9f07-59e943bd00ed/output/98d16d85-7fc9-4a1e-8a4e-62f6c47ef97c.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "gender": "female",
         "lyrics": "[Verse]\nCoffee in the morning, rain against the glass\n[Chorus]\nSlow down, slow down, let the hours pass",
         "prompt": "mellow indie pop, soft piano, rainy morning"

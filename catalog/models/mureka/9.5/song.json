@@ -1891,6 +1891,767 @@
     },
     {
       "input": {
+        "duration": 120,
+        "gender": "female",
+        "lyrics": "[Verse]\nSaddle the wind at the edge of the morning\nMother is calling my name from the hill\nScales like the embers, the mountain is warning\nI have to go, though the valley is still\n[Chorus]\nFly, fly, over the heather\nCarry my heart where the wild rivers run\nFly, fly, now and forever\nI'll find my way home by the light of the sun\n[Verse]\nLanterns below like the stars turned over\nMy little brother is waving goodbye\nI'll bring him a feather from over the border\nAnd stories as tall as the sky\n[Chorus]\nFly, fly, over the heather\nCarry my heart where the wild rivers run\nFly, fly, now and forever\nI'll find my way home by the light of the sun",
+        "prompt": "Celtic folk-pop with fiddle, bodhran, tin whistle and soaring female vocals"
+      },
+      "output": [
+        {
+          "lyrics_sections": [
+            {
+              "end": 34920,
+              "lines": [
+                {
+                  "end": 21480,
+                  "start": 18000,
+                  "text": "Saddle the wind at the edge of the morning",
+                  "words": [
+                    {
+                      "end": 18280,
+                      "start": 18000,
+                      "text": "Saddle "
+                    },
+                    {
+                      "end": 18400,
+                      "start": 18360,
+                      "text": "the "
+                    },
+                    {
+                      "end": 18560,
+                      "start": 18520,
+                      "text": "wind "
+                    },
+                    {
+                      "end": 19360,
+                      "start": 19320,
+                      "text": "at "
+                    },
+                    {
+                      "end": 19560,
+                      "start": 19520,
+                      "text": "the "
+                    },
+                    {
+                      "end": 19720,
+                      "start": 19680,
+                      "text": "edge "
+                    },
+                    {
+                      "end": 20360,
+                      "start": 20320,
+                      "text": "of "
+                    },
+                    {
+                      "end": 20680,
+                      "start": 20640,
+                      "text": "the "
+                    },
+                    {
+                      "end": 21480,
+                      "start": 20800,
+                      "text": "morning"
+                    }
+                  ]
+                },
+                {
+                  "end": 25800,
+                  "start": 22600,
+                  "text": "Mother is calling my name from the hill",
+                  "words": [
+                    {
+                      "end": 22680,
+                      "start": 22600,
+                      "text": "Mother "
+                    },
+                    {
+                      "end": 22960,
+                      "start": 22920,
+                      "text": "is "
+                    },
+                    {
+                      "end": 23280,
+                      "start": 23240,
+                      "text": "calling "
+                    },
+                    {
+                      "end": 23960,
+                      "start": 23920,
+                      "text": "my "
+                    },
+                    {
+                      "end": 24400,
+                      "start": 24360,
+                      "text": "name "
+                    },
+                    {
+                      "end": 24920,
+                      "start": 24880,
+                      "text": "from "
+                    },
+                    {
+                      "end": 25240,
+                      "start": 25200,
+                      "text": "the "
+                    },
+                    {
+                      "end": 25800,
+                      "start": 25360,
+                      "text": "hill"
+                    }
+                  ]
+                },
+                {
+                  "end": 30840,
+                  "start": 27040,
+                  "text": "Scales like the embers, the mountain is warning",
+                  "words": [
+                    {
+                      "end": 27440,
+                      "start": 27040,
+                      "text": "Scales "
+                    },
+                    {
+                      "end": 27520,
+                      "start": 27480,
+                      "text": "like "
+                    },
+                    {
+                      "end": 27680,
+                      "start": 27640,
+                      "text": "the "
+                    },
+                    {
+                      "end": 28520,
+                      "start": 27760,
+                      "text": "embers, "
+                    },
+                    {
+                      "end": 28640,
+                      "start": 28600,
+                      "text": "the "
+                    },
+                    {
+                      "end": 28800,
+                      "start": 28760,
+                      "text": "mountain "
+                    },
+                    {
+                      "end": 29680,
+                      "start": 29640,
+                      "text": "is "
+                    },
+                    {
+                      "end": 30840,
+                      "start": 30040,
+                      "text": "warning"
+                    }
+                  ]
+                },
+                {
+                  "end": 34920,
+                  "start": 31640,
+                  "text": "I have to go, though the valley is still",
+                  "words": [
+                    {
+                      "end": 31640,
+                      "start": 31640,
+                      "text": "I "
+                    },
+                    {
+                      "end": 31800,
+                      "start": 31760,
+                      "text": "have "
+                    },
+                    {
+                      "end": 32080,
+                      "start": 32040,
+                      "text": "to "
+                    },
+                    {
+                      "end": 33080,
+                      "start": 32200,
+                      "text": "go, "
+                    },
+                    {
+                      "end": 33200,
+                      "start": 33160,
+                      "text": "though "
+                    },
+                    {
+                      "end": 33360,
+                      "start": 33320,
+                      "text": "the "
+                    },
+                    {
+                      "end": 33920,
+                      "start": 33440,
+                      "text": "valley "
+                    },
+                    {
+                      "end": 34200,
+                      "start": 34160,
+                      "text": "is "
+                    },
+                    {
+                      "end": 34920,
+                      "start": 34600,
+                      "text": "still"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "verse",
+              "start": 18000
+            },
+            {
+              "end": 55080,
+              "lines": [
+                {
+                  "end": 40880,
+                  "start": 36840,
+                  "text": "Fly, fly, over the heather",
+                  "words": [
+                    {
+                      "end": 37000,
+                      "start": 36840,
+                      "text": "Fly, "
+                    },
+                    {
+                      "end": 38160,
+                      "start": 38040,
+                      "text": "fly, "
+                    },
+                    {
+                      "end": 39200,
+                      "start": 39160,
+                      "text": "over "
+                    },
+                    {
+                      "end": 40040,
+                      "start": 40000,
+                      "text": "the "
+                    },
+                    {
+                      "end": 40880,
+                      "start": 40280,
+                      "text": "heather"
+                    }
+                  ]
+                },
+                {
+                  "end": 45360,
+                  "start": 41360,
+                  "text": "Carry my heart where the wild rivers run",
+                  "words": [
+                    {
+                      "end": 41880,
+                      "start": 41360,
+                      "text": "Carry "
+                    },
+                    {
+                      "end": 42200,
+                      "start": 42160,
+                      "text": "my "
+                    },
+                    {
+                      "end": 42640,
+                      "start": 42600,
+                      "text": "heart "
+                    },
+                    {
+                      "end": 43160,
+                      "start": 43120,
+                      "text": "where "
+                    },
+                    {
+                      "end": 43440,
+                      "start": 43400,
+                      "text": "the "
+                    },
+                    {
+                      "end": 43600,
+                      "start": 43560,
+                      "text": "wild "
+                    },
+                    {
+                      "end": 44600,
+                      "start": 44120,
+                      "text": "rivers "
+                    },
+                    {
+                      "end": 45360,
+                      "start": 44880,
+                      "text": "run"
+                    }
+                  ]
+                },
+                {
+                  "end": 49960,
+                  "start": 45920,
+                  "text": "Fly, fly, now and forever",
+                  "words": [
+                    {
+                      "end": 46120,
+                      "start": 45920,
+                      "text": "Fly, "
+                    },
+                    {
+                      "end": 47280,
+                      "start": 47160,
+                      "text": "fly, "
+                    },
+                    {
+                      "end": 48320,
+                      "start": 48280,
+                      "text": "now "
+                    },
+                    {
+                      "end": 48720,
+                      "start": 48680,
+                      "text": "and "
+                    },
+                    {
+                      "end": 49960,
+                      "start": 49120,
+                      "text": "forever"
+                    }
+                  ]
+                },
+                {
+                  "end": 55080,
+                  "start": 50280,
+                  "text": "I'll find my way home by the light of the sun",
+                  "words": [
+                    {
+                      "end": 50400,
+                      "start": 50280,
+                      "text": "I'll "
+                    },
+                    {
+                      "end": 50600,
+                      "start": 50560,
+                      "text": "find "
+                    },
+                    {
+                      "end": 51040,
+                      "start": 51000,
+                      "text": "my "
+                    },
+                    {
+                      "end": 51320,
+                      "start": 51280,
+                      "text": "way "
+                    },
+                    {
+                      "end": 51720,
+                      "start": 51680,
+                      "text": "home "
+                    },
+                    {
+                      "end": 52280,
+                      "start": 52240,
+                      "text": "by "
+                    },
+                    {
+                      "end": 52600,
+                      "start": 52560,
+                      "text": "the "
+                    },
+                    {
+                      "end": 52720,
+                      "start": 52680,
+                      "text": "light "
+                    },
+                    {
+                      "end": 54000,
+                      "start": 53960,
+                      "text": "of "
+                    },
+                    {
+                      "end": 54600,
+                      "start": 54560,
+                      "text": "the "
+                    },
+                    {
+                      "end": 55080,
+                      "start": 54640,
+                      "text": "sun"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 36840
+            },
+            {
+              "end": 89800,
+              "lines": [
+                {
+                  "end": 76240,
+                  "start": 72720,
+                  "text": "Lanterns below like the stars turned over",
+                  "words": [
+                    {
+                      "end": 73160,
+                      "start": 72720,
+                      "text": "Lanterns "
+                    },
+                    {
+                      "end": 73400,
+                      "start": 73360,
+                      "text": "below "
+                    },
+                    {
+                      "end": 74080,
+                      "start": 74040,
+                      "text": "like "
+                    },
+                    {
+                      "end": 74280,
+                      "start": 74240,
+                      "text": "the "
+                    },
+                    {
+                      "end": 74960,
+                      "start": 74520,
+                      "text": "stars "
+                    },
+                    {
+                      "end": 75120,
+                      "start": 75080,
+                      "text": "turned "
+                    },
+                    {
+                      "end": 76240,
+                      "start": 75520,
+                      "text": "over"
+                    }
+                  ]
+                },
+                {
+                  "end": 80680,
+                  "start": 77320,
+                  "text": "My little brother is waving goodbye",
+                  "words": [
+                    {
+                      "end": 77400,
+                      "start": 77320,
+                      "text": "My "
+                    },
+                    {
+                      "end": 77680,
+                      "start": 77640,
+                      "text": "little "
+                    },
+                    {
+                      "end": 78000,
+                      "start": 77960,
+                      "text": "brother "
+                    },
+                    {
+                      "end": 78640,
+                      "start": 78600,
+                      "text": "is "
+                    },
+                    {
+                      "end": 79520,
+                      "start": 79080,
+                      "text": "waving "
+                    },
+                    {
+                      "end": 80680,
+                      "start": 79800,
+                      "text": "goodbye"
+                    }
+                  ]
+                },
+                {
+                  "end": 85840,
+                  "start": 81680,
+                  "text": "I'll bring him a feather from over the border",
+                  "words": [
+                    {
+                      "end": 81760,
+                      "start": 81680,
+                      "text": "I'll "
+                    },
+                    {
+                      "end": 81920,
+                      "start": 81880,
+                      "text": "bring "
+                    },
+                    {
+                      "end": 82120,
+                      "start": 82080,
+                      "text": "him "
+                    },
+                    {
+                      "end": 82240,
+                      "start": 82200,
+                      "text": "a "
+                    },
+                    {
+                      "end": 82960,
+                      "start": 82480,
+                      "text": "feather "
+                    },
+                    {
+                      "end": 83240,
+                      "start": 83200,
+                      "text": "from "
+                    },
+                    {
+                      "end": 83680,
+                      "start": 83640,
+                      "text": "over "
+                    },
+                    {
+                      "end": 84520,
+                      "start": 84480,
+                      "text": "the "
+                    },
+                    {
+                      "end": 85840,
+                      "start": 84760,
+                      "text": "border"
+                    }
+                  ]
+                },
+                {
+                  "end": 89800,
+                  "start": 86760,
+                  "text": "And stories as tall as the sky",
+                  "words": [
+                    {
+                      "end": 86800,
+                      "start": 86760,
+                      "text": "And "
+                    },
+                    {
+                      "end": 87080,
+                      "start": 87040,
+                      "text": "stories "
+                    },
+                    {
+                      "end": 87800,
+                      "start": 87760,
+                      "text": "as "
+                    },
+                    {
+                      "end": 88200,
+                      "start": 88160,
+                      "text": "tall "
+                    },
+                    {
+                      "end": 88800,
+                      "start": 88760,
+                      "text": "as "
+                    },
+                    {
+                      "end": 89080,
+                      "start": 89040,
+                      "text": "the "
+                    },
+                    {
+                      "end": 89800,
+                      "start": 89320,
+                      "text": "sky"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "verse",
+              "start": 72720
+            },
+            {
+              "end": 110760,
+              "lines": [
+                {
+                  "end": 95640,
+                  "start": 91560,
+                  "text": "Fly, fly, over the heather",
+                  "words": [
+                    {
+                      "end": 91720,
+                      "start": 91560,
+                      "text": "Fly, "
+                    },
+                    {
+                      "end": 93360,
+                      "start": 92760,
+                      "text": "fly, "
+                    },
+                    {
+                      "end": 93920,
+                      "start": 93880,
+                      "text": "over "
+                    },
+                    {
+                      "end": 94800,
+                      "start": 94760,
+                      "text": "the "
+                    },
+                    {
+                      "end": 95640,
+                      "start": 95000,
+                      "text": "heather"
+                    }
+                  ]
+                },
+                {
+                  "end": 100040,
+                  "start": 96120,
+                  "text": "Carry my heart where the wild rivers run",
+                  "words": [
+                    {
+                      "end": 96640,
+                      "start": 96120,
+                      "text": "Carry "
+                    },
+                    {
+                      "end": 96920,
+                      "start": 96880,
+                      "text": "my "
+                    },
+                    {
+                      "end": 97360,
+                      "start": 97320,
+                      "text": "heart "
+                    },
+                    {
+                      "end": 97920,
+                      "start": 97880,
+                      "text": "where "
+                    },
+                    {
+                      "end": 98200,
+                      "start": 98160,
+                      "text": "the "
+                    },
+                    {
+                      "end": 98360,
+                      "start": 98320,
+                      "text": "wild "
+                    },
+                    {
+                      "end": 99520,
+                      "start": 98880,
+                      "text": "rivers "
+                    },
+                    {
+                      "end": 100040,
+                      "start": 99600,
+                      "text": "run"
+                    }
+                  ]
+                },
+                {
+                  "end": 104680,
+                  "start": 100640,
+                  "text": "Fly, fly, now and forever",
+                  "words": [
+                    {
+                      "end": 100880,
+                      "start": 100640,
+                      "text": "Fly, "
+                    },
+                    {
+                      "end": 102000,
+                      "start": 101880,
+                      "text": "fly, "
+                    },
+                    {
+                      "end": 103040,
+                      "start": 103000,
+                      "text": "now "
+                    },
+                    {
+                      "end": 103480,
+                      "start": 103440,
+                      "text": "and "
+                    },
+                    {
+                      "end": 104680,
+                      "start": 103840,
+                      "text": "forever"
+                    }
+                  ]
+                },
+                {
+                  "end": 110760,
+                  "start": 105040,
+                  "text": "I'll find my way home by the light of the sun",
+                  "words": [
+                    {
+                      "end": 105120,
+                      "start": 105040,
+                      "text": "I'll "
+                    },
+                    {
+                      "end": 105320,
+                      "start": 105280,
+                      "text": "find "
+                    },
+                    {
+                      "end": 105760,
+                      "start": 105720,
+                      "text": "my "
+                    },
+                    {
+                      "end": 106040,
+                      "start": 106000,
+                      "text": "way "
+                    },
+                    {
+                      "end": 106480,
+                      "start": 106440,
+                      "text": "home "
+                    },
+                    {
+                      "end": 107040,
+                      "start": 107000,
+                      "text": "by "
+                    },
+                    {
+                      "end": 107320,
+                      "start": 107280,
+                      "text": "the "
+                    },
+                    {
+                      "end": 107480,
+                      "start": 107440,
+                      "text": "light "
+                    },
+                    {
+                      "end": 108760,
+                      "start": 108720,
+                      "text": "of "
+                    },
+                    {
+                      "end": 109320,
+                      "start": 109280,
+                      "text": "the "
+                    },
+                    {
+                      "end": 110760,
+                      "start": 109560,
+                      "text": "sun"
+                    }
+                  ]
+                }
+              ],
+              "section_type": "chorus",
+              "start": 91560
+            }
+          ],
+          "song_id": "175108822007809",
+          "url": "https://static.sandbase.ai/examples/e2685a2b-d3f5-43a8-9a4f-7247b48b80fd/output/32504dd6-a707-493f-984c-157c60398aa7.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "lyrics": "[Verse]\nCoffee in the morning, rain against the glass\n[Chorus]\nSlow down, slow down, let the hours pass",
         "reference_id": "174588386344962"
       },

@@ -251,6 +251,19 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "duration": 5,
+        "generate_audio": false,
+        "image": "https://static.sandbase.ai/examples/a86e5099-9643-4716-8f6d-acc91e1d9f85/input/7fe83f54-0cf1-48f5-b2f6-c89765ba0bc1.jpg",
+        "prompt": "Slow lateral dolly as sunbeams creep across the terrazzo floor and steam rises gently from the filled tub, fine 4K texture"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/a86e5099-9643-4716-8f6d-acc91e1d9f85/output/92392fbb-0913-41df-9384-901bf0454bc0.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Kling O3 4K Image to Video\n\nKling O3 4K image-to-video, native 4K output in one pass, without a separate upscale. `image` anchors the first frame and an optional `end_image` sets the last; the prompt directs action and camera over 3–15 seconds.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,500 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `end_image` | image URL | — | Optional last frame. |\n| `duration` | 3–15 | 5 | Output length in seconds. |\n| `generate_audio` | boolean | false | Generate native audio with the clip. |\n| `shot_type` | `customize` / `intelligent` | `customize` | `customize` follows your `multi_prompt` shot list; `intelligent` lets the model plan the cuts. |\n| `multi_prompt` | object[] | — | Optional list of shots, each with its own prompt and duration. |\n\n## Billing\n\nYou pay $0.42 per output second, with or without audio.\n\n| Output | Price |\n|---|---|\n| 3s | $1.26 |\n| 5s (default) | $2.10 |\n| 10s | $4.20 |\n| 15s | $6.30 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe what moves, not what is already visible.\n- With two frames, describe the transition between them.\n\n## Limits\n\n- Clips are 3–15 seconds.\n\n## Also on SandBase\n\nOther Kling O3 4K endpoints and tiers: `kwaivgi/kling-video/o3/4k/text-to-video`, `kwaivgi/kling-video/o3/4k/reference-to-video`, `kwaivgi/kling-video/o3/4k/edit`, `kwaivgi/kling-video/o3/4k/video-to-video`, `kwaivgi/kling-video/o3/standard/image-to-video`, `kwaivgi/kling-video/o3/pro/image-to-video`.\n",

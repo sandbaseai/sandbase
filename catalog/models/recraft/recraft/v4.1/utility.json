@@ -176,23 +176,23 @@
     },
     {
       "input": {
+        "aspect_ratio": "1:1",
+        "prompt": "Seamless botanical pattern of eucalyptus leaves and small berries, muted greens on off-white"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e52f0c9d-1488-49ba-8dfe-92399e56b4fd/output/c1a436c0-1c3f-4056-9099-a26148d89b66.webp"
+        }
+      ]
+    },
+    {
+      "input": {
         "aspect_ratio": "2:3",
         "prompt": "Minimalist single-line art poster of a vintage road bicycle, black line on cream, generous margins"
       },
       "output": [
         {
           "url": "https://static.sandbase.ai/examples/025eabcb-e807-47b9-9336-63b88b3a5196/output/a9ddacd4-3228-409e-bec3-81890a9876d3.webp"
-        }
-      ]
-    },
-    {
-      "input": {
-        "aspect_ratio": "1:1",
-        "prompt": "A set of nine isometric weather icons (sun, rain, snow, storm, wind, fog, cloud, rainbow, moon), soft pastel colours, white background"
-      },
-      "output": [
-        {
-          "url": "https://static.sandbase.ai/examples/adf6589f-680f-44ca-9021-6167b7848e43/output/35f38cea-43ca-4483-ac0f-ba2af4305b7e.webp"
         }
       ]
     }

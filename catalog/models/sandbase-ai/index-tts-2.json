@@ -215,6 +215,22 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/72c1193a-cda9-4906-910d-8c58b52a392a/input/cd4d1669-64df-4ed8-80bf-df9206148d93.wav",
+        "emotional_strengths": {
+          "angry": 0.3,
+          "happy": 0.1,
+          "surprised": 0.6
+        },
+        "text": "Who ate the last slice of birthday cake? It was in the fridge five minutes ago, and now there is only a plate and some crumbs!"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/72c1193a-cda9-4906-910d-8c58b52a392a/output/6dd69bea-303c-4627-a9be-723b24f86968.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/a15f315f-a76b-4246-9f7b-224cfc96f391/input/6b826d7e-ef60-4dbe-bc6d-4fa4291c8980.mp3",
         "emotional_strengths": {
           "happy": 0.8,

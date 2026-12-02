@@ -258,6 +258,20 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "21:9",
+        "duration": 5,
+        "generate_audio": true,
+        "prompt": "Ultra-wide cinematic shot of an ice climber in a red jacket swinging ice axes into a blue frozen waterfall in a Colorado canyon, chunks of ice falling, snow drifting in the wind. Sound of axes biting into ice and crampons scraping.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/b5e67f4d-9c0c-4bf6-9fcf-d0f3b38c4993/output/c9266e58-4e1c-4c47-a86e-f42a8b9be97a.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Seedance 2.0 Mini Text to Video\n\nSeedance 2.0 Mini text-to-video, the lowest-cost Seedance 2.0 tier for drafts and volume. Write the scene, including dialogue and sound, and get back a 4–15 second clip.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `16:9` | Output frame shape. |\n| `resolution` | `480p` / `720p` | `720p` | Sets the per-second rate. |\n| `duration` | `auto` / 4 / 5 / 6 / 7 / 8 / 9 / 10 / 11 / 12 / 13 / 14 / 15 | 5 | Output length in seconds (4–15), or `auto` to let the model choose. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |\n| `seed` | integer -1–4294967295 | random | Fix it to compare prompt changes; `-1` is random. |\n\n## Billing\n\nYou pay for output seconds: $0.06 at 480p, $0.12 at 720p. Audio is included. With `duration: \"auto\"` the quote assumes 15 seconds and the final charge uses the generated length.\n\n| Output | 480p | 720p |\n|---|---|---|\n| 4s | $0.24 | $0.48 |\n| 5s (default) | $0.30 | $0.60 |\n| 10s | $0.60 | $1.20 |\n| 15s | $0.90 | $1.80 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera move, and light in order; add the sound last.\n- Quote dialogue and name the speaker.\n- For several shots, number them and give each a camera direction.\n\n## Limits\n\n- Clips are 4–15 seconds.\n\n## Also on SandBase\n\nOther Seedance 2.0 Mini endpoints and tiers: `bytedance/seedance/2.0/mini/image-to-video`, `bytedance/seedance/2.0/mini/reference-to-video`, `bytedance/seedance/2.5/text-to-video`, `bytedance/seedance/2.0/text-to-video`, `bytedance/seedance/2.0/fast/text-to-video`.\n",

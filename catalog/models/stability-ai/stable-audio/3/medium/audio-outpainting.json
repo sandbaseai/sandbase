@@ -169,6 +169,19 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/e7dcad55-9ba9-4347-8ef1-3ad403279f10/input/95f8b778-2e81-45ce-9288-10341a0dfcac.wav",
+        "extend_seconds_before": 10,
+        "output_format": "mp3",
+        "prompt": "An atmospheric intro of distant mountain wind and a low string drone that leads into the cello"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e7dcad55-9ba9-4347-8ef1-3ad403279f10/output/d9d4b1fb-a31a-4aa7-917c-d616a1c54724.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/5957ba57-4cec-4cde-aeca-efd72723db28/input/00702adf-c3bd-4cb1-9697-6b15129a5f87.mp3",
         "extend_seconds_before": 10,
         "prompt": "Gentle ambient intro with soft pads that builds into the track"

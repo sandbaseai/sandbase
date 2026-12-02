@@ -152,6 +152,18 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/72a96733-f7f2-487b-8e34-b51bef28e141/input/d4d18607-5c3b-47f1-8a68-b4734649e155.jpg",
+        "resolution": "720p",
+        "video": "https://static.sandbase.ai/examples/72a96733-f7f2-487b-8e34-b51bef28e141/input/6a013c03-57ca-4e95-b30f-b9937ff77177.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/72a96733-f7f2-487b-8e34-b51bef28e141/output/4c288e8c-b35e-430c-9d9b-d96ccd673da7.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Wan 2.2 Animate Move\n\nMake the character in `image` perform the motion of a reference `video`. The picture supplies identity and outfit; the video supplies body movement, expression, and timing.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Character image. JPEG, PNG, or WebP URL. |\n| `video` | video URL, required | — | Reference video that supplies the motion. |\n| `resolution` | `480p` / `580p` / `720p` | `720p` | Sets the rate. |\n| `use_turbo` | boolean | false | Faster generation at some quality cost. |\n| `seed` | integer 0–2147483647 | random | Fix it to compare prompt changes. |\n\n## Billing\n\nBilling follows the upstream unit: output seconds counted at 16 frames per second, so a 30fps output bills about 1.9× its wall-clock length. Rates per counted second: $0.04 at 480p, $0.06 at 580p, $0.08 at 720p. The quote before submission assumes a 5-second, 30fps result; the final charge uses the measured output.\n\n| Output | 480p | 580p | 720p |\n|---|---|---|---|\n| 5s at 30fps | $0.375 | $0.5625 | $0.75 |\n| 10s at 30fps | $0.75 | $1.125 | $1.50 |\n| 10s at 16fps | $0.40 | $0.60 | $0.80 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use a full-body or half-body character image with the limbs visible.\n- Pick a reference video with one person, a steady camera, and clear movement.\n\n## Limits\n\n- Output length follows the reference video.\n\n## Also on SandBase\n\nOther Wan 2.2 endpoints: `alibaba/wan/2.2/animate/replace`, `alibaba/wan/2.2/speech-to-video`.\n",

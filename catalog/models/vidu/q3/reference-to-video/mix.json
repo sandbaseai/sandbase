@@ -265,6 +265,25 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "audio": true,
+        "duration": 5,
+        "prompt": "The girl from the first image rides the griffin from the second image, swooping through clouds toward the castle from the third image; her scarf whips in the wind, the griffin screeches, wind rushes past",
+        "reference_image_urls": [
+          "https://static.sandbase.ai/examples/ffc05bf9-4c00-48e2-a7d0-ecd968bb588b/input/35914cfd-df31-4dd9-ab49-7380898e41c0.jpg",
+          "https://static.sandbase.ai/examples/ffc05bf9-4c00-48e2-a7d0-ecd968bb588b/input/f90406ba-1d9b-4197-9fce-331ba2d3a682.jpg",
+          "https://static.sandbase.ai/examples/ffc05bf9-4c00-48e2-a7d0-ecd968bb588b/input/8502a78d-4743-4515-b6fe-a2e4fc72776f.jpg"
+        ],
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/ffc05bf9-4c00-48e2-a7d0-ecd968bb588b/output/e76eb430-128f-490f-8ab7-9d984cd102b8.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Vidu Q3 Reference to Video Mix\n\nVidu Q3 Mix reference-to-video: reference images keep characters and objects consistent in a 1–16 second clip with native audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,000 characters. |\n| `aspect_ratio` | `16:9` / `9:16` / `4:3` / `3:4` / `1:1` | `16:9` | Output frame shape. |\n| `audio` | boolean | true | Generate native audio. Same price on or off. |\n| `resolution` | `360p` / `540p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `duration` | integer 1–16 | 5 | Output length in seconds. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `reference_image_urls` | image URL[], required | — | Reference images, Image 1, Image 2, … |\n\n## Billing\n\nYou pay for output seconds: $0.07 at 360p or 540p and $0.154 at 720p or 1080p.\n\n| Output | 540p | 720p | 1080p |\n|---|---|---|---|\n| 4s | $0.28 | $0.616 | $0.616 |\n| 5s (default) | $0.35 | $0.77 | $0.77 |\n| 8s | $0.56 | $1.232 | $1.232 |\n| 16s | $1.12 | $2.464 | $2.464 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound.\n\n## Also on SandBase\n\nOther Vidu Q3 endpoints: `vidu/q3/text-to-video`, `vidu/q3/image-to-video`, `vidu/q3/text-to-video/turbo`, `vidu/q3/image-to-video/turbo`.\n",

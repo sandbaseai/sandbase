@@ -281,23 +281,24 @@
     },
     {
       "input": {
-        "aspect_ratio": "16:9",
-        "prompt": "Create a detailed Infographic of the functioning and flow of an automatic coffee machine like a Jura.\nFrom bean basket, to grinding, to scale, water tank, boiler, etc.\nI'd like to understand technically and visually the flow."
+        "aspect_ratio": "2:3",
+        "prompt": "A nature magazine cover titled \"TERRA\" with a blue glacier cave, bold sans-serif masthead, issue line \"The Melting Issue\""
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/4190f86d-b473-4253-a5a6-7ae835151a50/output/9f94c046-0aa9-4b6c-a361-239a9f6aadc4.png"
+          "content_type": "image/png",
+          "url": "https://static.sandbase.ai/examples/2fc755d7-0c89-4fac-a11d-6f5e44fd60ab/output/68b03558-c314-4cee-b5cf-c999386eb37b.png"
         }
       ]
     },
     {
       "input": {
         "aspect_ratio": "16:9",
-        "prompt": "Give me a cool in culture ad / fashion shot for a brand called Thread.\nIt's a hip young street brand. The ad shows a group of friends hanging out together with the tagline \"Yours to Create.\"\nMake it feel like a polished campaign image for a youth streetwear audience: stylish, contemporary, energetic, and tasteful.\nUse clean composition, strong color direction, natural poses, and premium fashion photography cues.\nRender the tagline exactly once, clearly and legibly, integrated into the ad layout.\nNo extra text, no watermarks, no unrelated logos."
+        "prompt": "Create a detailed Infographic of the functioning and flow of an automatic coffee machine like a Jura.\nFrom bean basket, to grinding, to scale, water tank, boiler, etc.\nI'd like to understand technically and visually the flow."
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/f1d38700-23a7-4496-8d0a-9503d138e758/output/073a5098-5f05-4a81-9f40-4e2d32df454d.png"
+          "url": "https://static.sandbase.ai/examples/4190f86d-b473-4253-a5a6-7ae835151a50/output/9f94c046-0aa9-4b6c-a361-239a9f6aadc4.png"
         }
       ]
     }

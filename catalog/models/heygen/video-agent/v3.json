@@ -114,6 +114,16 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "prompt": "Make a 30-second explainer video for first-time visitors about how a city bike-share works: find a dock on the app, scan the QR code, ride, and return the bike to any dock to end the trip. Friendly, upbeat tone, simple on-screen steps, vertical-friendly framing."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/8a38250f-3efd-49ce-b93d-4b31e898e69a/output/a67ab11b-ab33-473f-ac9a-9f7d5f11f837.mp4"
+        }
+      ]
     }
   ],
   "readme": "# HeyGen Video Agent V3\n\nHeyGen Video Agent: describe the video you want and the agent writes, voices, and edits a complete presenter video.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | What the video should cover, its audience, length, and tone. |\n\n## Billing\n\n$0.034 per output second (rounded up). The quote before submission assumes 30 seconds.\n\n| Output | Price |\n|---|---|\n| 30s | $1.02 |\n| 60s | $2.04 |\n| 120s | $4.08 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- State the target length in the prompt.\n",

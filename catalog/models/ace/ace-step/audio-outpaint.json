@@ -173,6 +173,23 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/52b0b078-9654-473a-9feb-22f83569ee01/input/6f834a6c-0e7f-4d8d-a09b-ffc9940b861f.wav",
+        "extend_after_duration": 20,
+        "extend_before_duration": 5,
+        "lyrics": "[inst]",
+        "tags": "lullaby, solo piano, soft, slow, instrumental"
+      },
+      "output": [
+        {
+          "lyrics": "[inst]",
+          "seed": 160213336,
+          "tags": "lullaby, solo piano, soft, slow, instrumental",
+          "url": "https://static.sandbase.ai/examples/52b0b078-9654-473a-9feb-22f83569ee01/output/a63f26bf-fe9a-4b80-a8d2-52de97d9684b.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/2c306475-f47b-4246-852a-3e24948702a0/input/7c122572-6864-4c79-8de2-cdd53f76b163.mp3",
         "extend_after_duration": 0,
         "extend_before_duration": 10,

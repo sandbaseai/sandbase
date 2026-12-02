@@ -127,6 +127,17 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/523d4293-4ea6-4ea3-a733-ab9b4dd79b6a/input/bfcd5326-babb-4118-9033-39265e305819.jpg",
+        "prompt": "The camera slowly descends and rotates down the spiral, light shifting across the curved concrete"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/523d4293-4ea6-4ea3-a733-ab9b4dd79b6a/output/f23748f9-da12-49f1-820e-cbf73e6d8ae5.mp4"
+        }
+      ]
     }
   ],
   "readme": "# MiniMax Hailuo 2.3 Fast Pro Image to Video\n\nHailuo 2.3 Fast Pro animates an image into a 6-second 1080P video at lower cost and latency than Hailuo 2.3 Pro.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,000 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `prompt_optimizer` | boolean | true | Let MiniMax rewrite the prompt for better results. |\n\n## Billing\n\n$0.33 per 6-second video.\n\n| Request | Price |\n|---|---|\n| One video | $0.33 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the motion and camera in one or two sentences.\n\n## Limits\n\n- No audio track.\n\n## Also on SandBase\n\nOther Hailuo 2.3 endpoints: `minimax/hailuo/2.3/pro/text-to-video`, `minimax/hailuo/2.3/pro/image-to-video`, `minimax/hailuo/2.3/standard/text-to-video`, `minimax/hailuo/2.3/standard/image-to-video`, `minimax/hailuo/2.3-fast/standard/image-to-video`, `minimax/h3/text-to-video` (newer, with audio).\n",

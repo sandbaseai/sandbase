@@ -300,6 +300,19 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "duration": 5,
+        "generate_audio": true,
+        "image": "https://static.sandbase.ai/examples/e8399d81-c174-4cc9-b378-4ef69c0c176f/input/d909f2d2-2c79-4ffd-99ac-3c086cf86b19.jpg",
+        "prompt": "The bartender stirs the drink, lifts the smoke cloche and a curl of smoke rolls out over the glass, ice clinks, low jazz murmur in the room"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e8399d81-c174-4cc9-b378-4ef69c0c176f/output/3864aed1-2698-4714-ac68-0f390ac66fb2.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Kling O3 Pro Image to Video\n\nKling O3 Pro image-to-video, the quality-first O3 tier. `image` anchors the first frame and an optional `end_image` sets the last; the prompt directs action and camera over 3–15 seconds.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,500 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `end_image` | image URL | — | Optional last frame. |\n| `duration` | 3–15 | 5 | Output length in seconds. |\n| `generate_audio` | boolean | false | Generate native audio with the clip. |\n| `multi_prompt` | object[] | — | Optional list of shots, each with its own prompt and duration. |\n| `shot_type` | `customize` / `intelligent` | `customize` | `customize` follows your `multi_prompt` shot list; `intelligent` lets the model plan the cuts. |\n\n## Billing\n\nYou pay for output seconds: $0.112 without audio and $0.14 with `generate_audio`.\n\n| Output | Without audio | With audio |\n|---|---|---|\n| 3s | $0.336 | $0.42 |\n| 5s (default) | $0.56 | $0.70 |\n| 10s | $1.12 | $1.40 |\n| 15s | $1.68 | $2.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe what moves, not what is already visible.\n- With two frames, describe the transition between them.\n\n## Limits\n\n- Clips are 3–15 seconds.\n\n## Also on SandBase\n\nOther Kling O3 Pro endpoints and tiers: `kwaivgi/kling-video/o3/pro/text-to-video`, `kwaivgi/kling-video/o3/pro/reference-to-video`, `kwaivgi/kling-video/o3/pro/edit`, `kwaivgi/kling-video/o3/pro/video-to-video`, `kwaivgi/kling-video/o3/standard/image-to-video`, `kwaivgi/kling-video/o3/4k/image-to-video`.\n",

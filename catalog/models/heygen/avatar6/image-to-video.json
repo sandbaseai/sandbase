@@ -148,6 +148,20 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/73e642ba-c020-4211-9bce-889c71ab02e4/input/4e06f916-b86a-45d2-983f-ca3a0bf1a92d.wav",
+        "image": "https://static.sandbase.ai/examples/73e642ba-c020-4211-9bce-889c71ab02e4/input/036e7c1e-954f-4651-b2ac-d9ed1429a3a3.jpg",
+        "motion_expressiveness": "less",
+        "motion_prompt": "Gentle, proud expression, slight nods.",
+        "resolution": "1080p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/73e642ba-c020-4211-9bce-889c71ab02e4/output/f6bf9f17-3bf4-4cd0-832c-fc85e7c95925.mp4"
+        }
+      ]
     }
   ],
   "readme": "# HeyGen Avatar 6 Image to Video\nHeyGen Avatar 6 turns one photo of a person and a speech track into a talking video with natural motion and lip-sync.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image file or URL, required | — | Front-facing photo. |\n| `audio` | audio file or URL, required | — | Sets the video length. |\n| `motion_prompt` | string | — | Direction for motion and expression. |\n| `motion_expressiveness` | `default` / `less` | `default` | `less` for calmer motion. |\n| `resolution` | `1080p` / `2k` | `1080p` | Sets the per-second rate. |\n## Billing\n$0.12 per output second at 1080p, $0.145 at 2k. Length follows the speech audio; the quote before submission assumes 5 seconds.\n| Output | 1080p | 2k |\n|---|---|---|\n| 10s | $1.20 | $1.450 |\n| 60s | $7.20 | $8.70 |\nFailed runs are not charged.\n## Also on SandBase\nRelated: `heygen/avatar6/ref-video-to-video`, `heygen/avatar6/identity-to-video`, `heygen/avatar5/digital-twin`.\n",

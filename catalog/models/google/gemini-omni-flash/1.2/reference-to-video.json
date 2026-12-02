@@ -240,6 +240,41 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "9:16",
+        "duration": 5,
+        "images": [
+          "https://static.sandbase.ai/examples/54e3ff46-b907-4a19-bc00-d42ac38804a4/input/1a4643a3-27e9-4bf0-b4eb-44f4e0b77ea8.jpg"
+        ],
+        "prompt": "In the exact style of Image 1, a herd of bison wades across a wide river valley under snowy mountains while steam rises from their backs. Slow sideways camera move. Sound of splashing water and low grunts.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/54e3ff46-b907-4a19-bc00-d42ac38804a4/output/aa920330-9bd9-497f-b3ff-cf18c640e621.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 6,
+        "images": [
+          "https://static.sandbase.ai/examples/04419b69-24fc-4b36-9931-ad62b1b555ac/input/291dd734-88e7-4b96-ad8e-6014604af336.jpg",
+          "https://static.sandbase.ai/examples/04419b69-24fc-4b36-9931-ad62b1b555ac/input/fda9a8e2-98af-49c7-95b9-d45136868f42.jpg"
+        ],
+        "prompt": "Image 1 is the surfer and Image 2 is her board. She paddles into a tall green wave off a Portuguese cliff point, pops up and trims along the face as spray blows off the lip. Sound of the wave breaking, wind and spectators cheering from the cliff.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/04419b69-24fc-4b36-9931-ad62b1b555ac/output/8a6d6c42-9121-4e7f-a61f-d596a15aa57b.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Gemini Omni Flash 1.2 Reference to Video\n\nGemini Omni Flash 1.2 reference-to-video: up to 10 reference images and 3 reference videos keep characters, products, typography, and style consistent in a new clip with synchronized audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 20,000 characters. |\n| `images` | image URL[] (≤10) | — | Reference images, Image 1, Image 2, … |\n| `videos` | video URL[] (≤3) | — | Reference clips, Video 1, Video 2, … Google recommends short motion clips of up to 3 seconds. |\n| `resolution` | `360p` / `720p` / `1080p` / `4k` | `720p` | Sets the per-second rate. |\n| `duration` | integer 3–15 | 8 | Output length in seconds. |\n| `aspect_ratio` | `16:9` / `9:16` | `16:9` | Output frame shape. |\n\n## Billing\n\nYou pay for output seconds: $0.023 at 360p, $0.07 at 720p, $0.105 at 1080p, and $0.21 at 4K.\n\n| Output | 360p | 720p | 1080p | 4k |\n|---|---|---|---|---|\n| 3s | $0.07 | $0.21 | $0.32 | $0.63 |\n| 8s (default) | $0.18 | $0.56 | $0.84 | $1.68 |\n| 10s | $0.23 | $0.70 | $1.05 | $2.10 |\n| 15s | $0.34 | $1.05 | $1.57 | $3.15 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Give each reference a role and refer to it by number.\n\n## Limits\n\n- Send at least one reference image or video.\n\n## Also on SandBase\n\nOther Gemini Omni Flash 1.2 endpoints: `google/gemini-omni-flash/1.2/text-to-video`, `google/gemini-omni-flash/1.2/image-to-video`, `google/gemini-omni-flash/1.2/edit`, `google/gemini-omni-flash/1.1/reference-to-video` (previous version).\n",
   "cover_url": "https://static.sandbase.ai/covers/google/gemini-omni-flash/1.2/reference-to-video/cover-v9-315c85db3f.jpg",
   "page_url": "https://www.sandbase.ai/model/google/gemini-omni-flash/1.2/reference-to-video",

@@ -201,6 +201,18 @@
     },
     {
       "input": {
+        "language": "vi",
+        "text": "Chào các em, chào mừng các em đến với năm học mới. Hôm nay cô sẽ làm quen với từng bạn, rồi chúng ta cùng nhau trang trí lớp học nhé.",
+        "voice": "Noelle"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/4f4f20f7-a28c-4c2a-8cb2-8387e0e55f97/output/eeaa05fa-c265-4d84-83c7-e32fc51df2fe.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "language": "fr",
         "text": "Bonjour et bienvenue. Aujourd'hui, nous allons découvrir comment créer une vidéo en quelques minutes.",
         "voice": "Nadine"

@@ -154,6 +154,18 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "source_lang": "ja",
+        "target_lang": "es",
+        "video": "https://static.sandbase.ai/examples/e277ee1b-368b-4e5e-9829-682277cf45d8/input/80b3da33-739a-4e26-a215-be3977e03fa7.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e277ee1b-368b-4e5e-9829-682277cf45d8/output/2433363d-063b-46be-a92c-2b013cb3ca00.mp4"
+        }
+      ]
     }
   ],
   "readme": "# ElevenLabs Dubbing\n\nElevenLabs Dubbing translates the speech in a video into another language while keeping each speaker's voice, timing, and the background audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video URL, required | — | Video to dub. |\n| `source_lang` | string | — | Source language; omit to detect. |\n| `num_speakers` | integer 1–50 | — | Speaker count; omit to detect. |\n| `target_lang` | string, required | — | Language to dub into. |\n| `highest_resolution` | boolean | true | Keep the source resolution. |\n\n## Billing\n\n$0.60 per started minute of video. The quote before submission assumes 1 minute; the final charge uses the measured length.\n\n| Video | Price |\n|---|---|\n| 1 min | $0.60 |\n| 5 min | $3.00 |\n| 15 min | $9.00 |\n\nFailed runs are not charged.\n",

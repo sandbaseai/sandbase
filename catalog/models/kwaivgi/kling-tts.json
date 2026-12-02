@@ -163,6 +163,18 @@
   "examples": [
     {
       "input": {
+        "text": "Once upon a time, a little striped sock woke up in the laundry basket and found its partner was gone. It searched under the bed, behind the dryer, and inside a boot, until at last it heard a tiny voice from the pillowcase.",
+        "voice_id": "calm_story1",
+        "voice_speed": 0.9
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e516a8c3-4b2e-44df-a2d7-d384550277dc/output/420754f4-ddaf-4dff-a4b8-7a6610b676cc.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "text": "Introducing the all-new SmartBrew. Fresh coffee, ready the moment you wake up.",
         "voice_id": "genshin_vindi2",
         "voice_speed": 1.2

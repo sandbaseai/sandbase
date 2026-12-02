@@ -26,7 +26,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "google/veo3.1/video-extend", "prompt": "Continue the scene naturally, maintaining the same style and motion.", "video": "<video>"}'
+  -d '{"model": "google/veo3.1/video-extend", "aspect_ratio": "16:9", "duration": 7, "generate_audio": true, "prompt": "The raft spins out of the rapid into calm green water; the crew cheer, high-five with paddles and one of them flicks water at the camera", "resolution": "720p", "video": "https://static.sandbase.ai/examples/6f8f17ef-c448-4445-867e-80838306487a/input/bcd92412-a780-41d2-920a-5bac2b09b417.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -34,7 +34,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('google/veo3.1/video-extend', {'prompt': 'Continue the scene naturally, maintaining the same style and motion.', 'video': '<video>'})
+result = SandBase().run('google/veo3.1/video-extend', {'aspect_ratio': '16:9', 'duration': 7, 'generate_audio': True, 'prompt': 'The raft spins out of the rapid into calm green water; the crew cheer, high-five with paddles and one of them flicks water at the camera', 'resolution': '720p', 'video': 'https://static.sandbase.ai/examples/6f8f17ef-c448-4445-867e-80838306487a/input/bcd92412-a780-41d2-920a-5bac2b09b417.mp4'})
 print(result["outputs"])
 ```
 
@@ -44,8 +44,12 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("google/veo3.1/video-extend", {
-  "prompt": "Continue the scene naturally, maintaining the same style and motion.",
-  "video": "<video>"
+  "aspect_ratio": "16:9",
+  "duration": 7,
+  "generate_audio": true,
+  "prompt": "The raft spins out of the rapid into calm green water; the crew cheer, high-five with paddles and one of them flicks water at the camera",
+  "resolution": "720p",
+  "video": "https://static.sandbase.ai/examples/6f8f17ef-c448-4445-867e-80838306487a/input/bcd92412-a780-41d2-920a-5bac2b09b417.mp4"
 });
 console.log(result.outputs);
 ```
@@ -55,8 +59,12 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "google/veo3.1/video-extend", sandbase.Params{
-	"prompt": "Continue the scene naturally, maintaining the same style and motion.",
-	"video": "<video>",
+	"aspect_ratio": "16:9",
+	"duration": 7,
+	"generate_audio": true,
+	"prompt": "The raft spins out of the rapid into calm green water; the crew cheer, high-five with paddles and one of them flicks water at the camera",
+	"resolution": "720p",
+	"video": "https://static.sandbase.ai/examples/6f8f17ef-c448-4445-867e-80838306487a/input/bcd92412-a780-41d2-920a-5bac2b09b417.mp4",
 })
 ```
 

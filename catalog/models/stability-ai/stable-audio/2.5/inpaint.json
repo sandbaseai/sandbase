@@ -161,6 +161,20 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/d917f955-a4a9-45f8-96c0-b321293ea171/input/d7a9082d-0e90-4732-b2c0-0ffea429437a.mp3",
+        "duration": 20,
+        "mask_end": 13,
+        "mask_start": 8,
+        "prompt": "A bull elk bugling in the distance over the flowing stream"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/d917f955-a4a9-45f8-96c0-b321293ea171/output/65fa32d4-5c6a-4e68-97c0-fb1da40d2c33.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/d358396b-1e08-4d91-8b87-fd9d4a28baba/input/40ba7b1f-5051-482d-a994-093d20bd3d1f.mp3",
         "duration": 30,
         "mask_end": 20,

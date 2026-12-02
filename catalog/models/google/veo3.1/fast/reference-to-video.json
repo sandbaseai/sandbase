@@ -224,6 +224,25 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 8,
+        "generate_audio": true,
+        "images": [
+          "https://static.sandbase.ai/examples/5695ebfd-ae22-4da7-bd12-1feed3900618/input/85d1465d-d544-469b-8275-5f223ccabb54.jpg",
+          "https://static.sandbase.ai/examples/5695ebfd-ae22-4da7-bd12-1feed3900618/input/5bb47032-faa6-4e86-92a8-f201d93005ff.jpg",
+          "https://static.sandbase.ai/examples/5695ebfd-ae22-4da7-bd12-1feed3900618/input/e5f8e838-8b33-4228-a295-8c7077a14c45.jpg"
+        ],
+        "prompt": "Image 1 is the musher, Image 2 is the sled and Image 3 is the landscape. A team of eight sled dogs pulls the musher across the tundra at speed while he calls \"Hike! Hike!\". Runners hissing on snow, dogs panting, harness bells.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/5695ebfd-ae22-4da7-bd12-1feed3900618/output/8b124aee-f805-4018-abdc-4c22d1e804b5.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Veo 3.1 Fast Reference to Video\n\nVeo 3.1 Fast reference-to-video: up to 3 reference images keep a character, product, or style consistent in a new 8 second clip with native audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 20,000 characters. |\n| `images` | image URL[] (≤3), required | — | Up to 3 reference images, Image 1 to Image 3. |\n| `duration` | 8 | 8 | Output length in seconds. |\n| `resolution` | `720p` / `1080p` / `4k` | `720p` | Sets the per-second rate. |\n| `aspect_ratio` | `16:9` / `9:16` | `16:9` | Output frame shape. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects; turning it off lowers the rate. |\n| `seed` | integer 0–4294967295 | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay for output seconds, Google's list price. With audio: $0.10 at 720p, $0.12 at 1080p, $0.30 at 4k. Without audio: $0.08 / $0.10 / $0.25 respectively.\n\n| Output | 720p | 1080p | 4k |\n|---|---|---|---|\n| 8s with audio (default) | $0.80 | $0.96 | $2.40 |\n| 8s without audio | $0.64 | $0.80 | $2.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Say what each reference is: “Image 1 is the host, Image 2 is the studio”.\n- Describe the action and the sound; the references set appearance.\n\n## Limits\n\n- Up to 3 reference images; clips are 8 seconds.\n- Use Veo 3.1 for the highest quality.\n\n## Also on SandBase\n\nOther Veo 3.1 Fast endpoints: `google/veo3.1/fast/text-to-video`, `google/veo3.1/fast/image-to-video`, `google/veo3.1/fast/first-last-frame-to-video`, `google/veo3.1/fast/video-extend`, `google/veo3.1/text-to-video`, `google/veo3.1/lite/text-to-video`.\n",

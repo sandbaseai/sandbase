@@ -247,10 +247,51 @@
     "price_examples": [
       {
         "params": {},
-        "usd": 0.0026
+        "usd": 0.0107
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "emotion": "happy",
+        "language_boost": "Hindi",
+        "text": "शादी के मौसम के लिए खास! हमारी बुटीक में नई बनारसी साड़ियाँ आ गई हैं। इस हफ्ते हर साड़ी पर बीस प्रतिशत छूट।",
+        "voice_id": "Lovely_Girl"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/180b1e59-2c53-44f3-aa60-8592a74959b7/output/9eee50aa-f9a5-42b4-8df9-4d8b093b0b77.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "emotion": "happy",
+        "language_boost": "Chinese,Yue",
+        "text": "仔仔、妹妹，食飯喇！今晚有蒸水蛋同埋豉汁排骨，快啲洗手出嚟！",
+        "voice_id": "Wise_Woman"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/ed8b84d7-e78c-49a5-ab3b-c4ab30432ae4/output/320caf7c-d971-4f2f-bc8a-2b1c71ed90c7.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "emotion": "neutral",
+        "language_boost": "English",
+        "text": "Look up. <#1.0#> These concrete coffers were poured by hand in 1968. <#0.7#> Light falls through each one at a different angle, so the reading room changes every hour of the day.",
+        "voice_id": "Deep_Voice_Man"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/af5f1462-5834-4b54-b058-d9493e1cb79c/output/c5b1925f-994b-4a2c-a388-7586fc16128b.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# MiniMax Speech 2.6 HD\n\nMiniMax Speech 2.6 HD: high-fidelity speech in 40+ languages with system or cloned voices, emotion control, and pitch, speed, and volume adjustment.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | `Hello, welcome to Sandbase` | Text to speak. |\n| `voice_id` | string, required | `Wise_Woman` | System voice or a cloned voice ID from `minimax/voice-clone`. |\n| `speed` | number 0.5–2 | 1 | 0.5–2× speaking rate. |\n| `volume` | number 0.1–10 | 1 | Loudness multiplier. |\n| `pitch` | integer -12–12 | 0 | Semitones, −12 to 12. |\n| `emotion` | `happy` / `sad` / `angry` / `fearful` / `disgusted` / `surprised` / `neutral` | `happy` | Delivery emotion. |\n| `english_normalization` | boolean | false | Improves performance in number-reading scenarios. |\n| `sample_rate` | 8000 / 16000 / 22050 / 24000 / 32000 / 44100 | — | Sample rate of generated sound. |\n| `bitrate` | 32000 / 64000 / 128000 / 256000 | — | Bitrate of generated sound. |\n| `channel` | 1 / 2 | — | The number of channels. |\n| `format` | `mp3` / `pcm` / `flac` | — | Format of generated sound. |\n| `language_boost` | `Chinese` / `Chinese,Yue` / `English` / `Arabic` / `Russian` / `Spanish` / `French` / `Portuguese` / `German` / `Turkish` / `Dutch` / `Ukrainian` / `Vietnamese` / `Indonesian` / `Japanese` / `Italian` / `Korean` / `Thai` / `Polish` / `Romanian` / `Greek` / `Czech` / `Finnish` / `Hindi` / `Bulgarian` / `Danish` / `Hebrew` / `Malay` / `Slovak` / `Swedish` / `Croatian` / `Hungarian` / `Norwegian` / `Slovenian` / `Catalan` / `Nynorsk` / `Afrikaans` / `auto` | — | Improve pronunciation for a specific language. |\n\n## Billing\n\n$0.10 per 1,000 characters, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.02 |\n| 1,000 characters | $0.10 |\n| 5,000 characters | $0.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation for pauses; MiniMax also reads pause tags such as `<#0.5#>`.\n\n## Also on SandBase\n\nRelated: `minimax/speech/2.8/hd`, `minimax/speech/2.8/turbo`, `minimax/speech/2.6/turbo`, `minimax/voice-clone`, `minimax/voice-design`.\n",
   "cover_url": "https://static.sandbase.ai/covers/minimax/speech/2.6/hd/cover-v9-4dfe177052.jpg",
   "page_url": "https://www.sandbase.ai/model/minimax/speech/2.6/hd",

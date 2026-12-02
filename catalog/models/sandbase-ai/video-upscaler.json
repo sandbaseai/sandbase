@@ -111,6 +111,30 @@
     ],
     "reference_price": 0.249
   },
+  "examples": [
+    {
+      "input": {
+        "scale": 2,
+        "video": "https://static.sandbase.ai/examples/3f111260-a596-4988-bd64-d0ce6ab26c18/input/d99ce6c8-ade9-460e-a08d-31a0d1f586a4.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/3f111260-a596-4988-bd64-d0ce6ab26c18/output/306de070-25e0-416f-99a7-214a00763b31.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "scale": 2,
+        "video": "https://static.sandbase.ai/examples/76dcfe91-3a82-4cd6-bfe1-5d1ad6ea3ad7/input/8a9a430b-cfa3-4c11-a31b-f46766f139c3.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/76dcfe91-3a82-4cd6-bfe1-5d1ad6ea3ad7/output/5bbf7ef7-0d34-4558-a284-2954fea5003d.mp4"
+        }
+      ]
+    }
+  ],
   "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/video-upscaler/cover-v9-1510576c44.jpg",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/video-upscaler",
   "created_at": "2026-11-23T23:03:40.968Z"

@@ -143,6 +143,18 @@
     {
       "input": {
         "duration": 20,
+        "prompt": "Upbeat Afrobeat instrumental for a beach football highlight video, bright palm-wine guitar riff, talking drum, shekere and punchy horns. Key: A minor, Tempo: 112 BPM."
+      },
+      "output": [
+        {
+          "content_type": "application/octet-stream",
+          "url": "https://static.sandbase.ai/examples/a6939576-5dbe-4deb-8ba2-54eb692d9cdf/output/4d35abc4-8ef0-4653-b669-9e938404b846.wav"
+        }
+      ]
+    },
+    {
+      "input": {
+        "duration": 20,
         "prompt": "Epic cinematic trailer music with thundering taiko drums, brass stabs and a choir. Key: C Minor, Tempo: 120 BPM."
       },
       "output": [

@@ -297,6 +297,20 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "duration": 5,
+        "end_image": "https://static.sandbase.ai/examples/ea03211d-fa21-4cb8-945e-c89e56aaf213/input/ecf6205d-84c6-45ee-b99e-75f5624dcd5f.jpg",
+        "generate_audio": false,
+        "image": "https://static.sandbase.ai/examples/ea03211d-fa21-4cb8-945e-c89e56aaf213/input/cc048c2e-a698-4a08-9e0f-2d721decf1c5.jpg",
+        "prompt": "Items fly into place one by one until the entryway is tidy, camera holds still, playful pace"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/ea03211d-fa21-4cb8-945e-c89e56aaf213/output/71bc1880-8080-4b37-9033-93a833230c04.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Kling V3 Standard Image to Video\n\nKling V3 Standard image-to-video: `image` anchors the first frame, `end_image` optionally the last, with native audio and multi-shot control.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,500 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `end_image` | image URL | — | Optional last frame. |\n| `duration` | 3–15 | 5 | Output length in seconds. |\n| `generate_audio` | boolean | true | Generate native audio with the clip. |\n| `shot_type` | `customize` / `intelligent` | `customize` | `customize` follows your `multi_prompt` shot list; `intelligent` lets the model plan the cuts. |\n| `multi_prompt` | object[] | — | Optional list of shots, each with its own prompt and duration. |\n\n## Billing\n\nYou pay for output seconds: $0.126 with audio (the default) and $0.084 without.\n\n| Output | With audio | Without audio |\n|---|---|---|\n| 3s | $0.378 | $0.252 |\n| 5s (default) | $0.63 | $0.42 |\n| 10s | $1.26 | $0.84 |\n| 15s | $1.89 | $1.26 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera move, and light in order.\n- For several shots, use `multi_prompt` with one entry per shot.\n\n## Limits\n\n- Clips are 3–15 seconds.\n\n## Also on SandBase\n\nOther Kling V3 Standard endpoints and tiers: `kwaivgi/kling-video/v3/standard/text-to-video`, `kwaivgi/kling-video/v3/standard/motion-control`, `kwaivgi/kling-video/v3/pro/image-to-video`, `kwaivgi/kling-video/v3/4k/image-to-video`.\n",

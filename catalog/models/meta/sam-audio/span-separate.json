@@ -205,6 +205,28 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/ee1c15dc-6432-4a5f-8bbf-c7850e2b182c/input/19aa2ad1-f6e6-4a1d-9464-5755bac571e1.mp3",
+        "output_format": "wav",
+        "prompt": "raven croaking",
+        "spans": [
+          {
+            "end": 8,
+            "include": true,
+            "start": 4
+          }
+        ],
+        "trim_to_span": true
+      },
+      "output": [
+        {
+          "duration": 2,
+          "residual_url": "https://static.sandbase.ai/examples/ee1c15dc-6432-4a5f-8bbf-c7850e2b182c/output/7ae3400c-5318-42a8-994b-7f7e0b0f216d.wav",
+          "url": "https://static.sandbase.ai/examples/ee1c15dc-6432-4a5f-8bbf-c7850e2b182c/output/0dc47f55-29c0-4e0d-b774-35d3e97d60f7.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/70db628d-1578-4f8c-bacf-f6283b24335c/input/c6a8935a-c1f4-474f-ad3c-eeef33440e9a.mp3",
         "prompt": "singing voice",
         "spans": [

@@ -254,6 +254,18 @@
     },
     {
       "input": {
+        "sample_rate": 24000,
+        "text": "Bem-vindo à nossa casa de açaí! Hoje temos a tigela tropical com banana, granola e mel, e a especial com morango e leite em pó. Peça já a sua!",
+        "voice": "Maitê (pt)"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/5426e196-055c-46ee-91e0-e79aff88a404/output/662082ca-46d5-47fb-84a7-795948f36bc7.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "text": "Bonjour ! Je m'appelle Hélène et je serai votre guide aujourd'hui au musée du Louvre.",
         "voice": "Hélène (fr)"
       },

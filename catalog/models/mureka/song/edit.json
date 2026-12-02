@@ -304,6 +304,1590 @@
     },
     {
       "input": {
+        "edit_end": 14000,
+        "edit_start": 8000,
+        "lyrics": "Spin me round beneath the mirror ball\nWe own the floor, we never fall",
+        "upload_audio_id": "175115316887553"
+      },
+      "output": [
+        {
+          "lyrics_sections": [
+            {
+              "end": 173400,
+              "lines": [
+                {
+                  "end": 11880,
+                  "start": 8880,
+                  "text": "Spin me round beneath the mirror ball",
+                  "words": [
+                    {
+                      "end": 8920,
+                      "start": 8880,
+                      "text": "Spin "
+                    },
+                    {
+                      "end": 9440,
+                      "start": 9400,
+                      "text": "me "
+                    },
+                    {
+                      "end": 9640,
+                      "start": 9600,
+                      "text": "round "
+                    },
+                    {
+                      "end": 10200,
+                      "start": 9880,
+                      "text": "beneath "
+                    },
+                    {
+                      "end": 10640,
+                      "start": 10600,
+                      "text": "the "
+                    },
+                    {
+                      "end": 10920,
+                      "start": 10880,
+                      "text": "mirror "
+                    },
+                    {
+                      "end": 11880,
+                      "start": 11840,
+                      "text": "ball"
+                    }
+                  ]
+                },
+                {
+                  "end": 15560,
+                  "start": 12840,
+                  "text": "We own the floor, we never fall",
+                  "words": [
+                    {
+                      "end": 12880,
+                      "start": 12840,
+                      "text": "We "
+                    },
+                    {
+                      "end": 13120,
+                      "start": 13080,
+                      "text": "own "
+                    },
+                    {
+                      "end": 13320,
+                      "start": 13280,
+                      "text": "the "
+                    },
+                    {
+                      "end": 13680,
+                      "start": 13560,
+                      "text": "floor, "
+                    },
+                    {
+                      "end": 13840,
+                      "start": 13800,
+                      "text": "we "
+                    },
+                    {
+                      "end": 14080,
+                      "start": 14040,
+                      "text": "never "
+                    },
+                    {
+                      "end": 15560,
+                      "start": 15520,
+                      "text": "fall"
+                    }
+                  ]
+                },
+                {
+                  "end": 21680,
+                  "start": 20160,
+                  "text": "Lace my skates up tight",
+                  "words": [
+                    {
+                      "end": 20360,
+                      "start": 20160,
+                      "text": "Lace "
+                    },
+                    {
+                      "end": 20480,
+                      "start": 20440,
+                      "text": "my "
+                    },
+                    {
+                      "end": 21080,
+                      "start": 20720,
+                      "text": "skates "
+                    },
+                    {
+                      "end": 21200,
+                      "start": 21160,
+                      "text": "up "
+                    },
+                    {
+                      "end": 21680,
+                      "start": 21640,
+                      "text": "tight"
+                    }
+                  ]
+                },
+                {
+                  "end": 23680,
+                  "start": 22520,
+                  "text": "Under glowing neon light",
+                  "words": [
+                    {
+                      "end": 22560,
+                      "start": 22520,
+                      "text": "Under "
+                    },
+                    {
+                      "end": 22920,
+                      "start": 22680,
+                      "text": "glowing "
+                    },
+                    {
+                      "end": 23440,
+                      "start": 23120,
+                      "text": "neon "
+                    },
+                    {
+                      "end": 23680,
+                      "start": 23640,
+                      "text": "light"
+                    }
+                  ]
+                },
+                {
+                  "end": 25720,
+                  "start": 24120,
+                  "text": "Wheels begin to glide",
+                  "words": [
+                    {
+                      "end": 24320,
+                      "start": 24120,
+                      "text": "Wheels "
+                    },
+                    {
+                      "end": 24680,
+                      "start": 24640,
+                      "text": "begin "
+                    },
+                    {
+                      "end": 25160,
+                      "start": 25120,
+                      "text": "to "
+                    },
+                    {
+                      "end": 25720,
+                      "start": 25600,
+                      "text": "glide"
+                    }
+                  ]
+                },
+                {
+                  "end": 27840,
+                  "start": 26120,
+                  "text": "Hear the bassline amplified",
+                  "words": [
+                    {
+                      "end": 26240,
+                      "start": 26120,
+                      "text": "Hear "
+                    },
+                    {
+                      "end": 26400,
+                      "start": 26360,
+                      "text": "the "
+                    },
+                    {
+                      "end": 27120,
+                      "start": 26600,
+                      "text": "bassline "
+                    },
+                    {
+                      "end": 27840,
+                      "start": 27320,
+                      "text": "amplified"
+                    }
+                  ]
+                },
+                {
+                  "end": 30880,
+                  "start": 28840,
+                  "text": "Turn the corner with a spin",
+                  "words": [
+                    {
+                      "end": 28880,
+                      "start": 28840,
+                      "text": "Turn "
+                    },
+                    {
+                      "end": 29320,
+                      "start": 29280,
+                      "text": "the "
+                    },
+                    {
+                      "end": 29560,
+                      "start": 29520,
+                      "text": "corner "
+                    },
+                    {
+                      "end": 30320,
+                      "start": 30280,
+                      "text": "with "
+                    },
+                    {
+                      "end": 30560,
+                      "start": 30520,
+                      "text": "a "
+                    },
+                    {
+                      "end": 30880,
+                      "start": 30840,
+                      "text": "spin"
+                    }
+                  ]
+                },
+                {
+                  "end": 34520,
+                  "start": 32000,
+                  "text": "Let the Friday fun begin",
+                  "words": [
+                    {
+                      "end": 32040,
+                      "start": 32000,
+                      "text": "Let "
+                    },
+                    {
+                      "end": 32280,
+                      "start": 32240,
+                      "text": "the "
+                    },
+                    {
+                      "end": 32560,
+                      "start": 32520,
+                      "text": "Friday "
+                    },
+                    {
+                      "end": 33520,
+                      "start": 33480,
+                      "text": "fun "
+                    },
+                    {
+                      "end": 34520,
+                      "start": 34480,
+                      "text": "begin"
+                    }
+                  ]
+                },
+                {
+                  "end": 36720,
+                  "start": 35680,
+                  "text": "Bass begins to drop",
+                  "words": [
+                    {
+                      "end": 35720,
+                      "start": 35680,
+                      "text": "Bass "
+                    },
+                    {
+                      "end": 36280,
+                      "start": 36080,
+                      "text": "begins "
+                    },
+                    {
+                      "end": 36360,
+                      "start": 36320,
+                      "text": "to "
+                    },
+                    {
+                      "end": 36720,
+                      "start": 36680,
+                      "text": "drop"
+                    }
+                  ]
+                },
+                {
+                  "end": 38720,
+                  "start": 37680,
+                  "text": "Beat will never stop",
+                  "words": [
+                    {
+                      "end": 37720,
+                      "start": 37680,
+                      "text": "Beat "
+                    },
+                    {
+                      "end": 37960,
+                      "start": 37920,
+                      "text": "will "
+                    },
+                    {
+                      "end": 38080,
+                      "start": 38040,
+                      "text": "never "
+                    },
+                    {
+                      "end": 38720,
+                      "start": 38680,
+                      "text": "stop"
+                    }
+                  ]
+                },
+                {
+                  "end": 41400,
+                  "start": 39640,
+                  "text": "Friday night is in the air",
+                  "words": [
+                    {
+                      "end": 39680,
+                      "start": 39640,
+                      "text": "Friday "
+                    },
+                    {
+                      "end": 40160,
+                      "start": 40120,
+                      "text": "night "
+                    },
+                    {
+                      "end": 40440,
+                      "start": 40400,
+                      "text": "is "
+                    },
+                    {
+                      "end": 40680,
+                      "start": 40640,
+                      "text": "in "
+                    },
+                    {
+                      "end": 41160,
+                      "start": 41120,
+                      "text": "the "
+                    },
+                    {
+                      "end": 41400,
+                      "start": 41360,
+                      "text": "air"
+                    }
+                  ]
+                },
+                {
+                  "end": 45360,
+                  "start": 43560,
+                  "text": "Leave behind your every care",
+                  "words": [
+                    {
+                      "end": 43600,
+                      "start": 43560,
+                      "text": "Leave "
+                    },
+                    {
+                      "end": 44000,
+                      "start": 43960,
+                      "text": "behind "
+                    },
+                    {
+                      "end": 44360,
+                      "start": 44320,
+                      "text": "your "
+                    },
+                    {
+                      "end": 44600,
+                      "start": 44560,
+                      "text": "every "
+                    },
+                    {
+                      "end": 45360,
+                      "start": 45320,
+                      "text": "care"
+                    }
+                  ]
+                },
+                {
+                  "end": 50280,
+                  "start": 48480,
+                  "text": "Roll across the wooden floor",
+                  "words": [
+                    {
+                      "end": 48520,
+                      "start": 48480,
+                      "text": "Roll "
+                    },
+                    {
+                      "end": 49000,
+                      "start": 48960,
+                      "text": "across "
+                    },
+                    {
+                      "end": 49280,
+                      "start": 49240,
+                      "text": "the "
+                    },
+                    {
+                      "end": 49800,
+                      "start": 49520,
+                      "text": "wooden "
+                    },
+                    {
+                      "end": 50280,
+                      "start": 50240,
+                      "text": "floor"
+                    }
+                  ]
+                },
+                {
+                  "end": 54200,
+                  "start": 52440,
+                  "text": "Begging for a little more",
+                  "words": [
+                    {
+                      "end": 52720,
+                      "start": 52440,
+                      "text": "Begging "
+                    },
+                    {
+                      "end": 52960,
+                      "start": 52920,
+                      "text": "for "
+                    },
+                    {
+                      "end": 53200,
+                      "start": 53160,
+                      "text": "a "
+                    },
+                    {
+                      "end": 53480,
+                      "start": 53440,
+                      "text": "little "
+                    },
+                    {
+                      "end": 54200,
+                      "start": 54160,
+                      "text": "more"
+                    }
+                  ]
+                },
+                {
+                  "end": 57400,
+                  "start": 55400,
+                  "text": "Spin beneath the disco ball",
+                  "words": [
+                    {
+                      "end": 55440,
+                      "start": 55400,
+                      "text": "Spin "
+                    },
+                    {
+                      "end": 55800,
+                      "start": 55640,
+                      "text": "beneath "
+                    },
+                    {
+                      "end": 56040,
+                      "start": 56000,
+                      "text": "the "
+                    },
+                    {
+                      "end": 56440,
+                      "start": 56400,
+                      "text": "disco "
+                    },
+                    {
+                      "end": 57400,
+                      "start": 57360,
+                      "text": "ball"
+                    }
+                  ]
+                },
+                {
+                  "end": 60360,
+                  "start": 58080,
+                  "text": "Catch me if I start to fall",
+                  "words": [
+                    {
+                      "end": 58520,
+                      "start": 58080,
+                      "text": "Catch "
+                    },
+                    {
+                      "end": 58640,
+                      "start": 58600,
+                      "text": "me "
+                    },
+                    {
+                      "end": 59120,
+                      "start": 59080,
+                      "text": "if "
+                    },
+                    {
+                      "end": 59600,
+                      "start": 59560,
+                      "text": "I "
+                    },
+                    {
+                      "end": 59880,
+                      "start": 59840,
+                      "text": "start "
+                    },
+                    {
+                      "end": 60120,
+                      "start": 60080,
+                      "text": "to "
+                    },
+                    {
+                      "end": 60360,
+                      "start": 60320,
+                      "text": "fall"
+                    }
+                  ]
+                },
+                {
+                  "end": 64280,
+                  "start": 62280,
+                  "text": "Spinning round the town",
+                  "words": [
+                    {
+                      "end": 62800,
+                      "start": 62280,
+                      "text": "Spinning "
+                    },
+                    {
+                      "end": 63280,
+                      "start": 63240,
+                      "text": "round "
+                    },
+                    {
+                      "end": 63800,
+                      "start": 63760,
+                      "text": "the "
+                    },
+                    {
+                      "end": 64280,
+                      "start": 64239,
+                      "text": "town"
+                    }
+                  ]
+                },
+                {
+                  "end": 68200,
+                  "start": 66200,
+                  "text": "Feel that funky sound",
+                  "words": [
+                    {
+                      "end": 66240,
+                      "start": 66200,
+                      "text": "Feel "
+                    },
+                    {
+                      "end": 66760,
+                      "start": 66720,
+                      "text": "that "
+                    },
+                    {
+                      "end": 67720,
+                      "start": 67200,
+                      "text": "funky "
+                    },
+                    {
+                      "end": 68200,
+                      "start": 68160,
+                      "text": "sound"
+                    }
+                  ]
+                },
+                {
+                  "end": 72160,
+                  "start": 70120,
+                  "text": "Feet above the ground",
+                  "words": [
+                    {
+                      "end": 70240,
+                      "start": 70120,
+                      "text": "Feet "
+                    },
+                    {
+                      "end": 71160,
+                      "start": 71120,
+                      "text": "above "
+                    },
+                    {
+                      "end": 71680,
+                      "start": 71640,
+                      "text": "the "
+                    },
+                    {
+                      "end": 72160,
+                      "start": 72120,
+                      "text": "ground"
+                    }
+                  ]
+                },
+                {
+                  "end": 75840,
+                  "start": 73320,
+                  "text": "Love is easily found",
+                  "words": [
+                    {
+                      "end": 73360,
+                      "start": 73320,
+                      "text": "Love "
+                    },
+                    {
+                      "end": 73640,
+                      "start": 73600,
+                      "text": "is "
+                    },
+                    {
+                      "end": 75080,
+                      "start": 75040,
+                      "text": "easily "
+                    },
+                    {
+                      "end": 75840,
+                      "start": 75800,
+                      "text": "found"
+                    }
+                  ]
+                },
+                {
+                  "end": 80760,
+                  "start": 79280,
+                  "text": "Glitter sparkles on my vest",
+                  "words": [
+                    {
+                      "end": 79520,
+                      "start": 79280,
+                      "text": "Glitter "
+                    },
+                    {
+                      "end": 80040,
+                      "start": 79720,
+                      "text": "sparkles "
+                    },
+                    {
+                      "end": 80240,
+                      "start": 80200,
+                      "text": "on "
+                    },
+                    {
+                      "end": 80480,
+                      "start": 80440,
+                      "text": "my "
+                    },
+                    {
+                      "end": 80760,
+                      "start": 80720,
+                      "text": "vest"
+                    }
+                  ]
+                },
+                {
+                  "end": 83000,
+                  "start": 81200,
+                  "text": "Pounding heavy in my chest",
+                  "words": [
+                    {
+                      "end": 81520,
+                      "start": 81200,
+                      "text": "Pounding "
+                    },
+                    {
+                      "end": 81720,
+                      "start": 81680,
+                      "text": "heavy "
+                    },
+                    {
+                      "end": 82240,
+                      "start": 82200,
+                      "text": "in "
+                    },
+                    {
+                      "end": 82480,
+                      "start": 82440,
+                      "text": "my "
+                    },
+                    {
+                      "end": 83000,
+                      "start": 82680,
+                      "text": "chest"
+                    }
+                  ]
+                },
+                {
+                  "end": 84760,
+                  "start": 83160,
+                  "text": "Strings are cutting like a knife",
+                  "words": [
+                    {
+                      "end": 83360,
+                      "start": 83160,
+                      "text": "Strings "
+                    },
+                    {
+                      "end": 83440,
+                      "start": 83400,
+                      "text": "are "
+                    },
+                    {
+                      "end": 83960,
+                      "start": 83640,
+                      "text": "cutting "
+                    },
+                    {
+                      "end": 84160,
+                      "start": 84120,
+                      "text": "like "
+                    },
+                    {
+                      "end": 84440,
+                      "start": 84400,
+                      "text": "a "
+                    },
+                    {
+                      "end": 84760,
+                      "start": 84640,
+                      "text": "knife"
+                    }
+                  ]
+                },
+                {
+                  "end": 86880,
+                  "start": 85120,
+                  "text": "Bringing every beat to life",
+                  "words": [
+                    {
+                      "end": 85400,
+                      "start": 85120,
+                      "text": "Bringing "
+                    },
+                    {
+                      "end": 85640,
+                      "start": 85600,
+                      "text": "every "
+                    },
+                    {
+                      "end": 86360,
+                      "start": 86320,
+                      "text": "beat "
+                    },
+                    {
+                      "end": 86640,
+                      "start": 86600,
+                      "text": "to "
+                    },
+                    {
+                      "end": 86880,
+                      "start": 86840,
+                      "text": "life"
+                    }
+                  ]
+                },
+                {
+                  "end": 89800,
+                  "start": 87840,
+                  "text": "Watch us skate in double time",
+                  "words": [
+                    {
+                      "end": 87880,
+                      "start": 87840,
+                      "text": "Watch "
+                    },
+                    {
+                      "end": 88200,
+                      "start": 88160,
+                      "text": "us "
+                    },
+                    {
+                      "end": 88680,
+                      "start": 88560,
+                      "text": "skate "
+                    },
+                    {
+                      "end": 89080,
+                      "start": 89040,
+                      "text": "in "
+                    },
+                    {
+                      "end": 89320,
+                      "start": 89280,
+                      "text": "double "
+                    },
+                    {
+                      "end": 89800,
+                      "start": 89760,
+                      "text": "time"
+                    }
+                  ]
+                },
+                {
+                  "end": 93600,
+                  "start": 91000,
+                  "text": "Every move is so sublime",
+                  "words": [
+                    {
+                      "end": 91040,
+                      "start": 91000,
+                      "text": "Every "
+                    },
+                    {
+                      "end": 91560,
+                      "start": 91520,
+                      "text": "move "
+                    },
+                    {
+                      "end": 92040,
+                      "start": 92000,
+                      "text": "is "
+                    },
+                    {
+                      "end": 92520,
+                      "start": 92480,
+                      "text": "so "
+                    },
+                    {
+                      "end": 93600,
+                      "start": 93480,
+                      "text": "sublime"
+                    }
+                  ]
+                },
+                {
+                  "end": 95680,
+                  "start": 94640,
+                  "text": "Tempo starts to climb",
+                  "words": [
+                    {
+                      "end": 94680,
+                      "start": 94640,
+                      "text": "Tempo "
+                    },
+                    {
+                      "end": 95240,
+                      "start": 95040,
+                      "text": "starts "
+                    },
+                    {
+                      "end": 95360,
+                      "start": 95320,
+                      "text": "to "
+                    },
+                    {
+                      "end": 95680,
+                      "start": 95640,
+                      "text": "climb"
+                    }
+                  ]
+                },
+                {
+                  "end": 98160,
+                  "start": 96600,
+                  "text": "Dancing in the nick of time",
+                  "words": [
+                    {
+                      "end": 96960,
+                      "start": 96600,
+                      "text": "Dancing "
+                    },
+                    {
+                      "end": 97080,
+                      "start": 97040,
+                      "text": "in "
+                    },
+                    {
+                      "end": 97320,
+                      "start": 97280,
+                      "text": "the "
+                    },
+                    {
+                      "end": 97640,
+                      "start": 97600,
+                      "text": "nick "
+                    },
+                    {
+                      "end": 97880,
+                      "start": 97840,
+                      "text": "of "
+                    },
+                    {
+                      "end": 98160,
+                      "start": 98120,
+                      "text": "time"
+                    }
+                  ]
+                },
+                {
+                  "end": 100360,
+                  "start": 98600,
+                  "text": "Catch my hand and take the lead",
+                  "words": [
+                    {
+                      "end": 98800,
+                      "start": 98600,
+                      "text": "Catch "
+                    },
+                    {
+                      "end": 98880,
+                      "start": 98840,
+                      "text": "my "
+                    },
+                    {
+                      "end": 99000,
+                      "start": 98960,
+                      "text": "hand "
+                    },
+                    {
+                      "end": 99400,
+                      "start": 99360,
+                      "text": "and "
+                    },
+                    {
+                      "end": 99600,
+                      "start": 99560,
+                      "text": "take "
+                    },
+                    {
+                      "end": 100120,
+                      "start": 100080,
+                      "text": "the "
+                    },
+                    {
+                      "end": 100360,
+                      "start": 100320,
+                      "text": "lead"
+                    }
+                  ]
+                },
+                {
+                  "end": 104280,
+                  "start": 102760,
+                  "text": "Music is the only need",
+                  "words": [
+                    {
+                      "end": 102800,
+                      "start": 102760,
+                      "text": "Music "
+                    },
+                    {
+                      "end": 102920,
+                      "start": 102880,
+                      "text": "is "
+                    },
+                    {
+                      "end": 103280,
+                      "start": 103240,
+                      "text": "the "
+                    },
+                    {
+                      "end": 103520,
+                      "start": 103480,
+                      "text": "only "
+                    },
+                    {
+                      "end": 104280,
+                      "start": 104240,
+                      "text": "need"
+                    }
+                  ]
+                },
+                {
+                  "end": 109160,
+                  "start": 107360,
+                  "text": "Roll across the wooden floor",
+                  "words": [
+                    {
+                      "end": 107400,
+                      "start": 107360,
+                      "text": "Roll "
+                    },
+                    {
+                      "end": 107880,
+                      "start": 107840,
+                      "text": "across "
+                    },
+                    {
+                      "end": 108200,
+                      "start": 108160,
+                      "text": "the "
+                    },
+                    {
+                      "end": 108680,
+                      "start": 108400,
+                      "text": "wooden "
+                    },
+                    {
+                      "end": 109160,
+                      "start": 109120,
+                      "text": "floor"
+                    }
+                  ]
+                },
+                {
+                  "end": 113040,
+                  "start": 111320,
+                  "text": "Begging for a little more",
+                  "words": [
+                    {
+                      "end": 111600,
+                      "start": 111320,
+                      "text": "Begging "
+                    },
+                    {
+                      "end": 111840,
+                      "start": 111800,
+                      "text": "for "
+                    },
+                    {
+                      "end": 112080,
+                      "start": 112040,
+                      "text": "a "
+                    },
+                    {
+                      "end": 112320,
+                      "start": 112280,
+                      "text": "little "
+                    },
+                    {
+                      "end": 113040,
+                      "start": 113000,
+                      "text": "more"
+                    }
+                  ]
+                },
+                {
+                  "end": 116240,
+                  "start": 114320,
+                  "text": "Stand beneath the disco ball",
+                  "words": [
+                    {
+                      "end": 114360,
+                      "start": 114320,
+                      "text": "Stand "
+                    },
+                    {
+                      "end": 114640,
+                      "start": 114480,
+                      "text": "beneath "
+                    },
+                    {
+                      "end": 114920,
+                      "start": 114880,
+                      "text": "the "
+                    },
+                    {
+                      "end": 115280,
+                      "start": 115240,
+                      "text": "disco "
+                    },
+                    {
+                      "end": 116240,
+                      "start": 116200,
+                      "text": "ball"
+                    }
+                  ]
+                },
+                {
+                  "end": 119160,
+                  "start": 116920,
+                  "text": "Catch me if I start to fall",
+                  "words": [
+                    {
+                      "end": 117360,
+                      "start": 116920,
+                      "text": "Catch "
+                    },
+                    {
+                      "end": 117480,
+                      "start": 117440,
+                      "text": "me "
+                    },
+                    {
+                      "end": 117960,
+                      "start": 117920,
+                      "text": "if "
+                    },
+                    {
+                      "end": 118440,
+                      "start": 118400,
+                      "text": "I "
+                    },
+                    {
+                      "end": 118720,
+                      "start": 118680,
+                      "text": "start "
+                    },
+                    {
+                      "end": 118960,
+                      "start": 118920,
+                      "text": "to "
+                    },
+                    {
+                      "end": 119160,
+                      "start": 119120,
+                      "text": "fall"
+                    }
+                  ]
+                },
+                {
+                  "end": 123920,
+                  "start": 122080,
+                  "text": "Slide into the midnight groove",
+                  "words": [
+                    {
+                      "end": 122120,
+                      "start": 122080,
+                      "text": "Slide "
+                    },
+                    {
+                      "end": 122600,
+                      "start": 122560,
+                      "text": "into "
+                    },
+                    {
+                      "end": 122840,
+                      "start": 122800,
+                      "text": "the "
+                    },
+                    {
+                      "end": 123600,
+                      "start": 123080,
+                      "text": "midnight "
+                    },
+                    {
+                      "end": 123920,
+                      "start": 123800,
+                      "text": "groove"
+                    }
+                  ]
+                },
+                {
+                  "end": 128560,
+                  "start": 126000,
+                  "text": "Show me how your body moves",
+                  "words": [
+                    {
+                      "end": 126040,
+                      "start": 126000,
+                      "text": "Show "
+                    },
+                    {
+                      "end": 126280,
+                      "start": 126240,
+                      "text": "me "
+                    },
+                    {
+                      "end": 126520,
+                      "start": 126480,
+                      "text": "how "
+                    },
+                    {
+                      "end": 126760,
+                      "start": 126720,
+                      "text": "your "
+                    },
+                    {
+                      "end": 127000,
+                      "start": 126960,
+                      "text": "body "
+                    },
+                    {
+                      "end": 128560,
+                      "start": 127680,
+                      "text": "moves"
+                    }
+                  ]
+                },
+                {
+                  "end": 131560,
+                  "start": 129840,
+                  "text": "Four on four will keep the pace",
+                  "words": [
+                    {
+                      "end": 129880,
+                      "start": 129840,
+                      "text": "Four "
+                    },
+                    {
+                      "end": 130160,
+                      "start": 130120,
+                      "text": "on "
+                    },
+                    {
+                      "end": 130440,
+                      "start": 130400,
+                      "text": "four "
+                    },
+                    {
+                      "end": 130640,
+                      "start": 130600,
+                      "text": "will "
+                    },
+                    {
+                      "end": 130880,
+                      "start": 130840,
+                      "text": "keep "
+                    },
+                    {
+                      "end": 131400,
+                      "start": 131360,
+                      "text": "the "
+                    },
+                    {
+                      "end": 131560,
+                      "start": 131520,
+                      "text": "pace"
+                    }
+                  ]
+                },
+                {
+                  "end": 135520,
+                  "start": 133760,
+                  "text": "Sweat upon my smiling face",
+                  "words": [
+                    {
+                      "end": 133880,
+                      "start": 133760,
+                      "text": "Sweat "
+                    },
+                    {
+                      "end": 134280,
+                      "start": 134240,
+                      "text": "upon "
+                    },
+                    {
+                      "end": 134520,
+                      "start": 134480,
+                      "text": "my "
+                    },
+                    {
+                      "end": 135280,
+                      "start": 134760,
+                      "text": "smiling "
+                    },
+                    {
+                      "end": 135520,
+                      "start": 135480,
+                      "text": "face"
+                    }
+                  ]
+                },
+                {
+                  "end": 140160,
+                  "start": 137680,
+                  "text": "Sparks ignite against the ceiling",
+                  "words": [
+                    {
+                      "end": 138120,
+                      "start": 137680,
+                      "text": "Sparks "
+                    },
+                    {
+                      "end": 138560,
+                      "start": 138200,
+                      "text": "ignite "
+                    },
+                    {
+                      "end": 139160,
+                      "start": 139120,
+                      "text": "against "
+                    },
+                    {
+                      "end": 139440,
+                      "start": 139400,
+                      "text": "the "
+                    },
+                    {
+                      "end": 140160,
+                      "start": 139640,
+                      "text": "ceiling"
+                    }
+                  ]
+                },
+                {
+                  "end": 143360,
+                  "start": 141560,
+                  "text": "Catching that electric feeling",
+                  "words": [
+                    {
+                      "end": 141880,
+                      "start": 141560,
+                      "text": "Catching "
+                    },
+                    {
+                      "end": 142080,
+                      "start": 142040,
+                      "text": "that "
+                    },
+                    {
+                      "end": 142560,
+                      "start": 142520,
+                      "text": "electric "
+                    },
+                    {
+                      "end": 143360,
+                      "start": 143320,
+                      "text": "feeling"
+                    }
+                  ]
+                },
+                {
+                  "end": 148200,
+                  "start": 146440,
+                  "text": "Roll across the wooden floor",
+                  "words": [
+                    {
+                      "end": 146480,
+                      "start": 146440,
+                      "text": "Roll "
+                    },
+                    {
+                      "end": 146960,
+                      "start": 146920,
+                      "text": "across "
+                    },
+                    {
+                      "end": 147240,
+                      "start": 147200,
+                      "text": "the "
+                    },
+                    {
+                      "end": 147720,
+                      "start": 147440,
+                      "text": "wooden "
+                    },
+                    {
+                      "end": 148200,
+                      "start": 148160,
+                      "text": "floor"
+                    }
+                  ]
+                },
+                {
+                  "end": 152080,
+                  "start": 150360,
+                  "text": "Begging for a little more",
+                  "words": [
+                    {
+                      "end": 150640,
+                      "start": 150360,
+                      "text": "Begging "
+                    },
+                    {
+                      "end": 150840,
+                      "start": 150800,
+                      "text": "for "
+                    },
+                    {
+                      "end": 151120,
+                      "start": 151080,
+                      "text": "a "
+                    },
+                    {
+                      "end": 151360,
+                      "start": 151320,
+                      "text": "little "
+                    },
+                    {
+                      "end": 152080,
+                      "start": 152040,
+                      "text": "more"
+                    }
+                  ]
+                },
+                {
+                  "end": 155240,
+                  "start": 153280,
+                  "text": "Spin beneath the disco ball",
+                  "words": [
+                    {
+                      "end": 153320,
+                      "start": 153280,
+                      "text": "Spin "
+                    },
+                    {
+                      "end": 153680,
+                      "start": 153520,
+                      "text": "beneath "
+                    },
+                    {
+                      "end": 153920,
+                      "start": 153880,
+                      "text": "the "
+                    },
+                    {
+                      "end": 154280,
+                      "start": 154240,
+                      "text": "disco "
+                    },
+                    {
+                      "end": 155240,
+                      "start": 155200,
+                      "text": "ball"
+                    }
+                  ]
+                },
+                {
+                  "end": 158160,
+                  "start": 155920,
+                  "text": "Catch me if I start to fall",
+                  "words": [
+                    {
+                      "end": 156360,
+                      "start": 155920,
+                      "text": "Catch "
+                    },
+                    {
+                      "end": 156440,
+                      "start": 156400,
+                      "text": "me "
+                    },
+                    {
+                      "end": 156960,
+                      "start": 156920,
+                      "text": "if "
+                    },
+                    {
+                      "end": 157400,
+                      "start": 157360,
+                      "text": "I "
+                    },
+                    {
+                      "end": 157680,
+                      "start": 157640,
+                      "text": "start "
+                    },
+                    {
+                      "end": 157920,
+                      "start": 157880,
+                      "text": "to "
+                    },
+                    {
+                      "end": 158160,
+                      "start": 158120,
+                      "text": "fall"
+                    }
+                  ]
+                },
+                {
+                  "end": 162040,
+                  "start": 160080,
+                  "text": "Spinning around the town",
+                  "words": [
+                    {
+                      "end": 160600,
+                      "start": 160080,
+                      "text": "Spinning "
+                    },
+                    {
+                      "end": 161040,
+                      "start": 161000,
+                      "text": "around "
+                    },
+                    {
+                      "end": 161560,
+                      "start": 161520,
+                      "text": "the "
+                    },
+                    {
+                      "end": 162040,
+                      "start": 162000,
+                      "text": "town"
+                    }
+                  ]
+                },
+                {
+                  "end": 165920,
+                  "start": 163960,
+                  "text": "Feel that funky sound",
+                  "words": [
+                    {
+                      "end": 164000,
+                      "start": 163960,
+                      "text": "Feel "
+                    },
+                    {
+                      "end": 164480,
+                      "start": 164440,
+                      "text": "that "
+                    },
+                    {
+                      "end": 165440,
+                      "start": 164880,
+                      "text": "funky "
+                    },
+                    {
+                      "end": 165920,
+                      "start": 165880,
+                      "text": "sound"
+                    }
+                  ]
+                },
+                {
+                  "end": 169800,
+                  "start": 167800,
+                  "text": "Feet above the ground",
+                  "words": [
+                    {
+                      "end": 167920,
+                      "start": 167800,
+                      "text": "Feet "
+                    },
+                    {
+                      "end": 168800,
+                      "start": 168760,
+                      "text": "above "
+                    },
+                    {
+                      "end": 169320,
+                      "start": 169280,
+                      "text": "the "
+                    },
+                    {
+                      "end": 169800,
+                      "start": 169760,
+                      "text": "ground"
+                    }
+                  ]
+                },
+                {
+                  "end": 173400,
+                  "start": 170960,
+                  "text": "Love is easily found",
+                  "words": [
+                    {
+                      "end": 171000,
+                      "start": 170960,
+                      "text": "Love "
+                    },
+                    {
+                      "end": 171240,
+                      "start": 171200,
+                      "text": "is "
+                    },
+                    {
+                      "end": 172680,
+                      "start": 172640,
+                      "text": "easily "
+                    },
+                    {
+                      "end": 173400,
+                      "start": 173360,
+                      "text": "found"
+                    }
+                  ]
+                }
+              ],
+              "section_type": null,
+              "start": 8880
+            }
+          ],
+          "song_id": "175115367219202",
+          "url": "https://static.sandbase.ai/examples/f43d55ab-fdd3-428d-9655-f407603006cd/output/daae80ac-50bb-409e-a2bc-befdb4e6f0ea.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
         "edit_end": 21000,
         "edit_start": 17000,
         "lyrics": "Moonlight on the water, starlight in my eyes",

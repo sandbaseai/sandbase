@@ -230,6 +230,37 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "9:16",
+        "duration": 6,
+        "image": "https://static.sandbase.ai/examples/6b09b55a-02a8-48f3-895b-e028ad12446f/input/3a5914cf-a4e5-4253-81af-ca152d9f479b.jpg",
+        "prompt": "Mist billows up from the falls and the rainbow shimmers; the toucan hops along its branch and flies off across the gorge. Deep roar of falling water and bird calls.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/6b09b55a-02a8-48f3-895b-e028ad12446f/output/661c571e-664c-4195-b4c8-6c5b3ed15a6b.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 8,
+        "end_image": "https://static.sandbase.ai/examples/e3aa622f-6486-43fc-b05b-cebd71d96866/input/b0ed52c0-9359-41e9-9331-1dcaf947560b.jpg",
+        "image": "https://static.sandbase.ai/examples/e3aa622f-6486-43fc-b05b-cebd71d96866/input/005c1419-cb84-4201-aade-2c18f6396f27.jpg",
+        "prompt": "The pilot lifts off, soars over the valley in wide turns and glides down to land softly on the lakeside meadow. Sound of wind through the lines and the wing rustling.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e3aa622f-6486-43fc-b05b-cebd71d96866/output/a3b33ff9-ec2e-4860-bb38-1ebd3d2340b6.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Gemini Omni Flash 1.2 Image to Video\n\nGemini Omni Flash 1.2 image-to-video: animate a picture into a 3–15 second clip with synchronized audio. Add `end_image` to interpolate between two frames (up to 10 seconds).\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 20,000 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `end_image` | image URL | — | Optional last frame. Caps `duration` at 10 seconds. |\n| `resolution` | `360p` / `720p` / `1080p` / `4k` | `720p` | Sets the per-second rate. |\n| `duration` | integer 3–15 | 8 | Output length in seconds. |\n| `aspect_ratio` | `16:9` / `9:16` | `16:9` | Output frame shape. |\n\n## Billing\n\nYou pay for output seconds: $0.023 at 360p, $0.07 at 720p, $0.105 at 1080p, and $0.21 at 4K.\n\n| Output | 360p | 720p | 1080p | 4k |\n|---|---|---|---|---|\n| 3s | $0.07 | $0.21 | $0.32 | $0.63 |\n| 8s (default) | $0.18 | $0.56 | $0.84 | $1.68 |\n| 10s | $0.23 | $0.70 | $1.05 | $2.10 |\n| 15s | $0.34 | $1.05 | $1.57 | $3.15 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe what moves and what it sounds like, not what is already visible.\n\n## Limits\n\n- 16:9 or 9:16 only.\n- With `end_image`, duration is capped at 10 seconds.\n\n## Also on SandBase\n\nOther Gemini Omni Flash 1.2 endpoints: `google/gemini-omni-flash/1.2/text-to-video`, `google/gemini-omni-flash/1.2/reference-to-video`, `google/gemini-omni-flash/1.2/edit`, `google/gemini-omni-flash/1.1/image-to-video` (previous version).\n",
   "cover_url": "https://static.sandbase.ai/covers/google/gemini-omni-flash/1.2/image-to-video/cover-v9-f180f27562.jpg",
   "page_url": "https://www.sandbase.ai/model/google/gemini-omni-flash/1.2/image-to-video",

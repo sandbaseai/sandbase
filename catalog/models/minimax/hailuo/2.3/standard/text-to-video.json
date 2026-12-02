@@ -144,6 +144,18 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "duration": 6,
+        "prompt": "In a sunny living room, a toddler lets go of the sofa and takes her first wobbly steps toward her mother, who kneels with open arms, low camera at child height",
+        "prompt_optimizer": true
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/4dd8b86a-a1c3-42d6-915d-e1167b598c07/output/5449cb35-e083-4f98-b322-e175258c18e8.mp4"
+        }
+      ]
     }
   ],
   "readme": "# MiniMax Hailuo 2.3 Standard Text to Video\n\nHailuo 2.3 Standard: 6 or 10 second 768P video from a prompt.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,000 characters. |\n| `duration` | 6 / 10 | 6 | Output length in seconds. |\n| `prompt_optimizer` | boolean | true | Let MiniMax rewrite the prompt for better results. |\n\n## Billing\n\n$0.28 for 6 seconds, $0.56 for 10 seconds.\n\n| Output | Price |\n|---|---|\n| 6s (default) | $0.28 |\n| 10s | $0.56 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the motion and camera in one or two sentences.\n\n## Limits\n\n- No audio track.\n\n## Also on SandBase\n\nOther Hailuo 2.3 endpoints: `minimax/hailuo/2.3/pro/text-to-video`, `minimax/hailuo/2.3/pro/image-to-video`, `minimax/hailuo/2.3/standard/image-to-video`, `minimax/hailuo/2.3-fast/pro/image-to-video`, `minimax/hailuo/2.3-fast/standard/image-to-video`, `minimax/h3/text-to-video` (newer, with audio).\n",

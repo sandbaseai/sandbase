@@ -352,12 +352,12 @@
       "input": {
         "aspect_ratio": "16:9",
         "duration": 5,
-        "prompt": "A young dancer spins across an empty sunlit studio, her skirt flowing, the camera slowly tracking around her",
+        "prompt": "A perfume bottle slowly rotates on a glossy black surface while a band of golden light sweeps across it, macro commercial shot",
         "resolution": "720p"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/93b85b22-9864-4583-8492-ddeaac3918e0/output/55404517-4327-4c72-87d8-d61987052d2c.mp4"
+          "url": "https://static.sandbase.ai/examples/80462b6c-0a05-44cc-a976-c3e81a6ecf71/output/939c8f92-b773-43b8-94dd-e6dcdec103db.mp4"
         }
       ]
     }

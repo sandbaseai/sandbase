@@ -200,6 +200,19 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "duration": 5,
+        "image": "https://static.sandbase.ai/examples/3e103a60-40ec-4bc4-b9f3-b98496a65dc7/input/591b030b-e844-4a10-af5c-09b2fe6f84f9.jpg",
+        "prompt": "The carver taps the chisel with a wooden mallet, curls of wood fall away from the mask's eyebrows, he blows the dust off and turns the mask toward the light.",
+        "resolution": "480p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/3e103a60-40ec-4bc4-b9f3-b98496a65dc7/output/d084656e-8693-49d8-b960-2f4a94c3b4f6.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Wan 2.5 Image to Video\n\nWan 2.5 image-to-video: animate a picture into a 5 or 10 second clip, optionally driven by an audio track.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `audio` | audio URL | — | Optional WAV/MP3 URL that drives speech or rhythm. |\n| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `duration` | 5 / 10 | 5 | Output length in seconds. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay for output seconds: $0.05 at 480p, $0.10 at 720p, and $0.15 at 1080p. Input images and audio are not metered.\n\n| Output | 480p | 720p | 1080p |\n|---|---|---|---|\n| 5s (default) | $0.25 | $0.50 | $0.75 |\n| 10s | $0.50 | $1.00 | $1.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the motion and camera, not what is already in the picture.\n\n## Limits\n\n- Durations are 5 or 10 seconds only.\n\n## Also on SandBase\n\nOther Wan 2.5 endpoints: `alibaba/wan/2.5/text-to-video`, `alibaba/wan/2.5/text-to-image`, `alibaba/wan/2.5/image-to-image`, `alibaba/wan/2.7/image-to-video` (newer).\n",

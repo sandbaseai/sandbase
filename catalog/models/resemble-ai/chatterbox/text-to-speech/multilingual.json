@@ -201,6 +201,18 @@
     },
     {
       "input": {
+        "exaggeration": 0.5,
+        "language": "malay",
+        "text": "Selamat datang ke bengkel songket kami. Setiap helai kain ditenun dengan benang emas, dan satu sampin boleh mengambil masa sebulan untuk siap."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/fd188394-2ae9-4d75-9fb5-dbd3ed99906f/output/1b0b4fab-a3e5-4b5e-987a-36884b0b9751.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "language": "french",
         "reference_audio": "https://static.sandbase.ai/examples/e84ed6d9-fa8a-4b8f-bcd2-cba581df6ded/input/afbd9659-b150-4671-a90f-f4e2ee6d3ffd.mp3",
         "reference_audio_language": "english",
