@@ -106,7 +106,7 @@
     ]
   },
   "readme": "# Mureka Lyrics Recognition\n\nMureka Lyrics Recognition returns the duration and timed lyrics of a song uploaded through `mureka/files/upload`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `upload_audio_id` | string, required | — | From `mureka/files/upload` (purpose `audio`). |\n\n## Output\n\n- `duration`: song length in milliseconds.\n- `lyrics_sections`: recognized lyric sections with line and word timing (milliseconds), when available.\n\n## Billing\n\n$0.01 per recognized song.\n\n| Request | Price |\n|---|---|\n| One song | $0.01 |\n| 100 songs | $1.00 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `mureka/song/describe`, `mureka/song/transcribe`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/mureka/song/recognize/cover-8355888d1c77.webp",
+  "cover_url": "https://static.sandbase.ai/covers/mureka/song/recognize/cover-v9-1b6a767fb0.jpg",
   "page_url": "https://www.sandbase.ai/model/mureka/song/recognize",
   "published_at": "2026-10-30T21:04:45.949Z",
   "created_at": "2026-11-29T00:55:52.942Z"

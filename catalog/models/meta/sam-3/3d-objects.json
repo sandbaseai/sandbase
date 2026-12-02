@@ -227,7 +227,7 @@
     }
   ],
   "readme": "# SAM 3 3D Objects\n\nSAM 3D Objects reconstructs a segmented object from a single image as a 3D model.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | `car` | What to reconstruct. |\n| `image` | image URL, required | — | Image containing the object. JPEG, PNG, or WebP URL. |\n| `point_prompts` | object[] | `[]` | Point prompts for auto-segmentation when no masks provided |\n| `detection_threshold` | number 0.1–1 | — | Detection confidence threshold (0.1-1.0). |\n| `box_prompts` | object[] | `[]` | Box prompts for auto-segmentation when no masks provided. |\n| `pointmap_url` | string | — | Optional URL to external pointmap/depth data (NPY or NPZ format) for improved 3D reconstruction depth estimation |\n| `export_textured_glb` | boolean | false | Export a textured GLB. |\n| `mask_urls` | image URL[] | — | Optional list of mask URLs (one per object). |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.024 per object.\n\n| Request | Price |\n|---|---|\n| One object | $0.024 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `meta/sam-3/image`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/meta/sam-3/3d-objects/cover-flare-20261005035516.webp",
+  "cover_url": "https://static.sandbase.ai/covers/meta/sam-3/3d-objects/cover-v9-140ce7f52d.jpg",
   "page_url": "https://www.sandbase.ai/model/meta/sam-3/3d-objects",
   "published_at": "2025-12-02T20:49:49.159Z",
   "created_at": "2026-05-16T09:41:00.976Z"

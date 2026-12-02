@@ -213,7 +213,7 @@
     }
   ],
   "readme": "# HeyGen Voice\nHeyGen Voice turns text into natural speech in 39 languages, using one of 24 public voices or a voice cloned from a reference recording.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Up to 5,000 characters. |\n| `voice` | 24 public voices | `Jonah` | Ignored when `reference_audio` is set. |\n| `language` | ISO 639-1 code (39 languages) | auto | Language of the text. |\n| `reference_audio` | audio URL | — | Single-speaker recording to clone; the first 3 minutes are used. |\n## Billing\n$0.03 per started 1,000 characters of input text.\n| Text | Price |\n|---|---|\n| Up to 1,000 characters | $0.03 |\n| 2,500 characters | $0.09 |\n| 5,000 characters | $0.15 |\nFailed runs are not charged.\n## Limits\n- Up to 5,000 characters per request.\n## Also on SandBase\nFaster, lower-cost tier: `heygen/heygen-voice/turbo`.",
-  "cover_url": "https://static.sandbase.ai/covers/heygen/heygen-voice/cover-flare-20261022111244.webp",
+  "cover_url": "https://static.sandbase.ai/covers/heygen/heygen-voice/cover-v9-6665289f37.jpg",
   "page_url": "https://www.sandbase.ai/model/heygen/heygen-voice",
   "published_at": "2026-10-21T21:01:06.377Z",
   "created_at": "2026-10-22T02:43:24.112Z"

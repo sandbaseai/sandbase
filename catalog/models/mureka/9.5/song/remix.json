@@ -477,7 +477,7 @@
     }
   ],
   "readme": "# Mureka 9.5 Song Remix\n\nMureka 9.5 Song Remix re-arranges a song (10–480 seconds, including vocal-only, accompaniment-only and instrumental tracks) into the style described in `prompt`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `song_id` | string | — | From `mureka/9.5/song`, `mureka/9/song` or `mureka/8/song`. One of `song_id` / `upload_audio_id`. |\n| `upload_audio_id` | string | — | From `mureka/files/upload` (purpose `remix`). One of `song_id` / `upload_audio_id`. |\n| `lyrics` | string, required, up to 5,000 chars | — | Complete lyrics for the remix. |\n| `prompt` | string, required, up to 1,024 chars | — | Target genre, mood and arrangement. |\n\n## Output\n\n- `url`: generated audio file.\n- `song_id`: reusable ID for other Mureka models that accept `song_id`.\n- `lyrics_sections`: timed lyric sections (times in milliseconds), when available.\n\n## Billing\n\n$0.5 per song. Each request returns one result.\n\n| Request | Price |\n|---|---|\n| One song | $0.50 |\n| 10 songs | $5.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Supply the full lyrics of the song, not only the changed part.\n\n## Also on SandBase\n\nRelated: `mureka/8/song/remix`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/mureka/9.5/song/remix/cover-79e9a3952241.webp",
+  "cover_url": "https://static.sandbase.ai/covers/mureka/9.5/song/remix/cover-v9-21badd02ed.jpg",
   "page_url": "https://www.sandbase.ai/model/mureka/9.5/song/remix",
   "published_at": "2026-10-30T21:16:43.494Z",
   "created_at": "2026-11-29T00:46:30.47Z"

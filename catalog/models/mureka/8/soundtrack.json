@@ -162,7 +162,7 @@
     }
   ],
   "readme": "# Mureka 8 Soundtrack\n\nMureka 8 Soundtrack scores a video or image uploaded through `mureka/files/upload` (purpose `soundtrack`), with an optional style prompt.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video_id` | string | — | From `mureka/files/upload` (purpose `soundtrack`). One of `video_id` / `image_id`. |\n| `image_id` | string | — | From `mureka/files/upload` (purpose `soundtrack`). One of `video_id` / `image_id`. |\n| `prompt` | string, up to 1,024 chars | — | Optional style and mood. |\n| `audio_start` | integer (ms) | — | Start of the audio segment in milliseconds. |\n| `audio_end` | integer (ms) | — | End of the audio segment in milliseconds (with `audio_start`). |\n\n## Output\n\n- `url`: generated audio file.\n- `song_id`: reusable ID for other Mureka models that accept `song_id`.\n- `lyrics_sections`: timed lyric sections (times in milliseconds), when available.\n\n## Billing\n\n$0.1 per soundtrack. Each request returns one result.\n\n| Request | Price |\n|---|---|\n| One soundtrack | $0.10 |\n| 10 soundtracks | $1.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Upload the video or image first with `mureka/files/upload` (purpose `soundtrack`), then pass `video_id` or `image_id`.\n\n## Also on SandBase\n\nRelated: `mureka/9.5/soundtrack`, `mureka/9/soundtrack`, `mureka/files/upload`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/mureka/8/soundtrack/cover-f3b1b1225006.webp",
+  "cover_url": "https://static.sandbase.ai/covers/mureka/8/soundtrack/cover-v9-4116fc33db.jpg",
   "page_url": "https://www.sandbase.ai/model/mureka/8/soundtrack",
   "published_at": "2026-10-30T21:14:54.743Z",
   "created_at": "2026-11-29T00:43:22.052Z"

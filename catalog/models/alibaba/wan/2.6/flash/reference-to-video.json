@@ -256,10 +256,29 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "generate_audio": true,
+        "images": [
+          "https://static.sandbase.ai/examples/faf53d26-49bc-451b-8dec-38fde3dade8f/input/d5501e2c-e32c-41af-b673-deb6ce7e7c1c.jpg",
+          "https://static.sandbase.ai/examples/faf53d26-49bc-451b-8dec-38fde3dade8f/input/c43c5252-fb73-4284-945b-d6502342f919.jpg"
+        ],
+        "multi_shots": true,
+        "prompt": "[0-2s] Shot 1: Character1 and Character2 wait at a tram stop and the double-decker tram arrives with its bell ringing. [2-4s] Shot 2: on the upper deck, Character2 points out of the window and Character1 laughs. [4-5s] Shot 3: they step off together at dusk.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/faf53d26-49bc-451b-8dec-38fde3dade8f/output/0e0ea2d5-cf82-4798-a060-063e6e5ad9b9.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Wan 2.6 Flash Reference to Video\n\nThe fast, lower-cost Wan 2.6 reference tier. Cast characters from reference images or videos into a new scene for quick iterations; audio generation and multi-shot cuts are on by default.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `images` | image URL[] | — | Reference images, Image 1, Image 2, … |\n| `videos` | video URL[] | — | Reference clips, Video 1, Video 2, … |\n| `resolution` | `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `duration` | 5 / 10 | 5 | Output length in seconds. |\n| `multi_shots` | boolean | true | Let the model cut between several shots. |\n| `aspect_ratio` | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` | `16:9` | Output frame shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `generate_audio` | boolean | true | Generate a synchronized audio track; turning it off halves the rate. |\n\n## Billing\n\nWith audio you pay $0.10 per output second at 720p and $0.15 at 1080p; silent output costs half. When you send reference `videos`, 5 seconds of input are added to the billed length.\n\n| Output | 720p | 1080p |\n|---|---|---|\n| 5s with audio | $0.50 | $0.75 |\n| 5s silent | $0.25 | $0.375 |\n| 5s with audio + reference video | $1.00 | $1.50 |\n| 10s with audio | $1.00 | $1.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Refer to references by number and give each a role.\n- Keep the action simple for fast drafts, then rerun the winner on the non-Flash tier.\n\n## Limits\n\n- Durations are 5 or 10 seconds.\n\n## Also on SandBase\n\nOther Wan 2.6 endpoints: `alibaba/wan/2.6/text-to-video`, `alibaba/wan/2.6/image-to-video`, `alibaba/wan/2.6/reference-to-video`, `alibaba/wan/2.6/flash/image-to-video`, `alibaba/wan/2.6/text-to-image`, `alibaba/wan/2.6/image-to-image`, `alibaba/wan/2.7/text-to-video` (newer).\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.6/flash/reference-to-video/cover-flare-20261005151713.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.6/flash/reference-to-video/cover-v9-1d2e6777e1.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/wan/2.6/flash/reference-to-video",
   "published_at": "2026-02-06T18:01:37.773Z",
   "created_at": "2026-10-05T02:20:16.332Z"

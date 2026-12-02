@@ -159,7 +159,7 @@
     "per_call": 0.00125
   },
   "readme": "# try-on\n\nCatVTON virtual try-on: dress the person in `human_image_url` with the garment in `garment_image_url`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output frame shape. |\n| `guidance_scale` | number 0–20 | 2.5 | How strictly to follow the garment. |\n| `num_inference_steps` | integer 1–50 | 30 | More steps add detail and time. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `cloth_type` | `upper` / `lower` / `overall` / `inner` / `outer` | — | Which body area the garment covers. |\n| `garment_image_url` | image URL | — | Photo of the garment. |\n| `human_image_url` | image URL | — | Photo of the person. |\n\n## Billing\n\n$0.00125 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.0013 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use a front-facing person photo and a flat garment photo.\n",
-  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/cat-vton/cover-flare-20261005043704.webp",
+  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/cat-vton/cover-v9-ff90262199.jpg",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/cat-vton",
   "published_at": "2024-12-17T00:00:00Z",
   "created_at": "2026-05-16T09:30:11.218Z"

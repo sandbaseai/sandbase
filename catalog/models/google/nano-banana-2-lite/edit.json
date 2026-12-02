@@ -179,7 +179,7 @@
     }
   ],
   "readme": "# Nano Banana 2 Lite Edit\n\nNano Banana 2 Lite Edit: fast, low-cost edits and multi-image composition at 1K with Gemini 3.1 Flash Lite Image.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `images` | image URL[], required | — | Images to edit or combine, Image 1, Image 2, … |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `system_prompt` | string | — | Optional standing instructions applied to every request. |\n| `thinking_level` | `minimal` / `high` | — | `high` reasons more about the prompt before drawing; `minimal` is faster. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Omit to follow the first input image. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.0336 per 1K image, Google's list price.\n\n| Request | Price |\n|---|---|\n| One image | $0.0336 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Keep prompts direct; use `thinking_level: high` for complex layouts.\n\n## Limits\n\n- Output is 1K only.\n\n## Also on SandBase\n\nOther Nano Banana endpoints: `google/nano-banana-pro`, `google/nano-banana-pro/edit`, `google/nano-banana-2`, `google/nano-banana-2/edit`, `google/nano-banana-2-lite`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/google/nano-banana-2-lite/edit/cover-ad72b844bd64.webp",
+  "cover_url": "https://static.sandbase.ai/covers/google/nano-banana-2-lite/edit/cover-v9-2c60cda13f.jpg",
   "page_url": "https://www.sandbase.ai/model/google/nano-banana-2-lite/edit",
   "published_at": "2026-06-30T17:49:04.027Z",
   "created_at": "2026-10-05T22:07:52.284Z"

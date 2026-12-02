@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "bytedance/seed-audio/1.5/text-to-audio", "prompt": "Read with a gentle, restrained female English voice: '\''The sea surface is calm today.'\'' Use a slightly slow speaking rate, no background music."}'
+  -d '{"model": "bytedance/seed-audio/1.5/text-to-audio", "prompt": "A rainy night in a quiet jazz bar. Soft rain on the windows, a slow upright bass and brushed drums in the background, glasses clinking. A tired male bartender says in English, low and warm: '\''Last call, folks. The rain isn'\''t stopping tonight.'\'' A woman laughs softly and replies: '\''Then pour me one more.'\''"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('bytedance/seed-audio/1.5/text-to-audio', {'prompt': "Read with a gentle, restrained female English voice: 'The sea surface is calm today.' Use a slightly slow speaking rate, no background music."})
+result = SandBase().run('bytedance/seed-audio/1.5/text-to-audio', {'prompt': "A rainy night in a quiet jazz bar. Soft rain on the windows, a slow upright bass and brushed drums in the background, glasses clinking. A tired male bartender says in English, low and warm: 'Last call, folks. The rain isn't stopping tonight.' A woman laughs softly and replies: 'Then pour me one more.'"})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("bytedance/seed-audio/1.5/text-to-audio", {
-  "prompt": "Read with a gentle, restrained female English voice: 'The sea surface is calm today.' Use a slightly slow speaking rate, no background music."
+  "prompt": "A rainy night in a quiet jazz bar. Soft rain on the windows, a slow upright bass and brushed drums in the background, glasses clinking. A tired male bartender says in English, low and warm: 'Last call, folks. The rain isn't stopping tonight.' A woman laughs softly and replies: 'Then pour me one more.'"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "bytedance/seed-audio/1.5/text-to-audio", sandbase.Params{
-	"prompt": "Read with a gentle, restrained female English voice: 'The sea surface is calm today.' Use a slightly slow speaking rate, no background music.",
+	"prompt": "A rainy night in a quiet jazz bar. Soft rain on the windows, a slow upright bass and brushed drums in the background, glasses clinking. A tired male bartender says in English, low and warm: 'Last call, folks. The rain isn't stopping tonight.' A woman laughs softly and replies: 'Then pour me one more.'",
 })
 ```
 
@@ -104,6 +104,7 @@ Failed runs are not charged.
 ### Prompting
 
 - Write the exact lines in quotes and describe the voice, emotion, pace, music, and sound effects around them.
+- The prompt must include spoken lines; a request for music or sound effects alone is rejected by the model.
 - With several reference audios, say which reference each speaker uses, in input order.
 - Output can be up to 6 minutes long.
 

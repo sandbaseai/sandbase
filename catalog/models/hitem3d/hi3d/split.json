@@ -171,7 +171,7 @@
     }
   ],
   "readme": "# Hitem3D Hi3D Split\nHi3D Split by Hitem3D splits a 3D model into parts, either by a humanoid character template with optional joints or by granularity for general objects.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | URL of the input model. GLB, STL or OBJ, up to 200MB. |\n| `split_mode` | `character` / `general` | `character` | character splits humanoid models using a template; general splits any model by granularity. |\n| `part` | `a` / `b` / `c` / `d` / `e` / `f` | `a` | Character split template: a 6 parts, b 5, c 4 without head, d 4 with head, e 3, f 2. |\n| `joint` | `none` / `ball` / `dovetail` | `ball` | Joint type added between character parts. |\n| `level` | `low` / `medium` / `high` | `medium` | Split granularity for general mode. |\n| `export_format` | `glb` / `obj` / `stl` / `fbx` / `usdz` | `glb` | File format of the generated model. Character split supports only glb. |\n## Output\n- `url`: Main 3D file (GLB unless another export format is selected).\n- `thumbnail`: Preview image rendered by the provider.\n## Billing\n$0.40 per request.\nFailed runs are not charged.\n## Also on SandBase\nOther Hitem3D 3D endpoints: `hitem3d/hi3d/image-to-3d`, `hitem3d/hi3d/multi-view-to-3d`, `hitem3d/hi3d/multicolor`, `hitem3d/hi3d/texture`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/hitem3d/hi3d/split/cover-flare-20261111180717.webp",
+  "cover_url": "https://static.sandbase.ai/covers/hitem3d/hi3d/split/cover-v9-7a3e77cd1e.jpg",
   "page_url": "https://www.sandbase.ai/model/hitem3d/hi3d/split",
   "published_at": "2026-08-06T21:11:41.926Z",
   "created_at": "2026-11-11T12:57:47.066Z"

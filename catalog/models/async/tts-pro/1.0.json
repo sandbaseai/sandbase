@@ -252,7 +252,7 @@
     }
   ],
   "readme": "# Async TTS Pro 1.0\n\nAsync TTS Pro 1.0 turns text into professional voiceovers with 100 preset voices in English, French, Spanish, German, Italian, and Portuguese, returned as MP3.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | string | `Jennie` | Preset voice. See the schema for supported values. |\n| `language` | `en` / `fr` / `es` / `de` / `it` / `pt` | — | Force a language; detected when omitted. |\n\n## Billing\n\n$0.01 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.002 |\n| 1,000 characters | $0.01 |\n| 5,000 characters | $0.05 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation and line breaks to shape pauses and emphasis.\n",
-  "cover_url": "https://static.sandbase.ai/covers/async/tts-pro/1.0/cover-656e33a6e7f7.webp",
+  "cover_url": "https://static.sandbase.ai/covers/async/tts-pro/1.0/cover-v9-1bf7f04d1c.jpg",
   "page_url": "https://www.sandbase.ai/model/async/tts-pro/1.0",
   "published_at": "2026-06-18T12:47:57.503Z",
   "created_at": "2026-11-29T00:07:08.767Z"

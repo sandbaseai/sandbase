@@ -157,10 +157,32 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "1:1",
+        "prompt": "Macro photo of a dew drop on a spider web, a tiny rainbow refracted inside, dark green bokeh"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/6617c6dc-fb53-4d04-9af9-7c3419674bf3/output/6bf6a48f-4009-4071-812d-5c5bf58bdf4f.png"
+        }
+      ]
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "prompt": "An astronaut riding a horse across red Martian dunes at sunset, dust trailing, cinematic wide shot"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/396556a6-bbaa-4e63-ac85-50c2be0b71bc/output/40437242-754b-4999-afd8-6c4d69c072f4.png"
+        }
+      ]
     }
   ],
   "readme": "# Flux 2 Dev Text to Image\n\nFLUX.2 [dev], the open-weights 32B FLUX.2 model. Text to image.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `guidance_scale` | number 0–20 | 2.5 | How strictly to follow the prompt. |\n| `num_inference_steps` | integer 4–50 | 28 | More steps add detail and time. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `16:9` | Output shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.012 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.012 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write subject, setting, composition, style, then light.\n- Quote any text that must appear.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther FLUX.2 endpoints: `bfl/flux-2/max`, `bfl/flux-2/pro`, `bfl/flux-2/flex`, `bfl/flux-2/turbo`, `bfl/flux-2/dev/edit`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/bfl/flux-2/dev/cover-flare-20261005020128.webp",
+  "cover_url": "https://static.sandbase.ai/covers/bfl/flux-2/dev/cover-v9-ff6efca494.jpg",
   "page_url": "https://www.sandbase.ai/model/bfl/flux-2/dev",
   "published_at": "2025-11-23T00:15:07.672Z",
   "created_at": "2026-05-13T11:39:02.431Z"

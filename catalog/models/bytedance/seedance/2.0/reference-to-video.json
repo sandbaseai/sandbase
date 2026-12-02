@@ -210,10 +210,43 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "images": [
+          "https://static.sandbase.ai/examples/88cf898f-4be1-4539-b6da-2ffc3ccd7e8a/input/6b338731-5e06-4370-a54f-c7067329c1f9.jpg"
+        ],
+        "prompt": "The robot from the reference waters plants on a sunny balcony",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/88cf898f-4be1-4539-b6da-2ffc3ccd7e8a/output/9295848d-3359-41e4-8ad5-9b4fbbd14746.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "images": [
+          "https://static.sandbase.ai/examples/0d283e2b-f492-42f5-9ac4-de18a25754ce/input/af2284c8-b576-4e3f-a2ff-fc873b1986f2.jpg",
+          "https://static.sandbase.ai/examples/0d283e2b-f492-42f5-9ac4-de18a25754ce/input/22de2bf5-9efa-4abe-ae02-a497f032f7f2.jpg"
+        ],
+        "prompt": "The golden retriever from the first reference trots into the living room from the second and jumps onto the sofa",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/0d283e2b-f492-42f5-9ac4-de18a25754ce/output/ab3b7694-938e-4dfa-b34e-a4bc6d92e7f1.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Seedance 2.0 Reference to Video\n\nSeedance 2.0 reference-to-video: combine reference images, up to 3 reference videos, and reference audio to lock a character, set, motion, or voice in a new clip.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `images` | image URL[] | — | Reference images, Image 1, Image 2, … |\n| `videos` | video URL[] (≤3) | — | Reference clips (up to 3), Video 1, Video 2, … |\n| `audios` | audio URL[] | — | Reference audio, Audio 1, Audio 2, … |\n| `duration` | `auto` / 4 / 5 / 6 / 7 / 8 / 9 / 10 / 11 / 12 / 13 / 14 / 15 | 5 | Output length in seconds (4–15), or `auto` to let the model choose. |\n| `aspect_ratio` | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `21:9` | — | Output frame shape. |\n| `resolution` | `480p` / `720p` / `1080p` / `4k` | `720p` | Sets the per-second rate. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |\n| `seed` | integer -1–4294967295 | random | Fix it to compare prompt changes; `-1` is random. |\n\n## Billing\n\nWithout reference videos you pay for output seconds: $0.12 at 480p, $0.24 at 720p, $0.60 at 1080p, $1.20 at 4k. With reference videos, the input video seconds (at least 2) are added to the output length and billed at a lower rate: $0.075 at 480p, $0.15 at 720p, $0.375 at 1080p, $0.75 at 4k. With `duration: \"auto\"` the quote assumes 15 seconds and the final charge uses the generated length.\n\n| Output | 480p | 720p | 1080p | 4k |\n|---|---|---|---|---|\n| 5s, images only | $0.60 | $1.20 | $3.00 | $6.00 |\n| 10s, images only | $1.20 | $2.40 | $6.00 | $12.00 |\n| 5s + 5s reference video | $0.75 | $1.50 | $3.75 | $7.50 |\n| 10s + 10s reference video | $1.50 | $3.00 | $7.50 | $15.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Give each reference a role: “Image 1 is the dancer, Video 1 sets the choreography, Audio 1 is the music”.\n- Numbering follows array order within each type.\n\n## Limits\n\n- Reference video seconds count toward billing (minimum 2, up to 15).\n\n## Also on SandBase\n\nOther Seedance 2.0 endpoints and tiers: `bytedance/seedance/2.0/text-to-video`, `bytedance/seedance/2.0/image-to-video`, `bytedance/seedance/2.5/reference-to-video`, `bytedance/seedance/2.0/fast/reference-to-video`, `bytedance/seedance/2.0/mini/reference-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/bytedance/seedance/2.0/reference-to-video/cover-flare-20261004170049.webp",
+  "cover_url": "https://static.sandbase.ai/covers/bytedance/seedance/2.0/reference-to-video/cover-v9-86827bf085.jpg",
   "page_url": "https://www.sandbase.ai/model/bytedance/seedance/2.0/reference-to-video",
   "published_at": "2026-04-01T18:48:22.239Z",
   "created_at": "2026-04-29T06:52:08.427Z"

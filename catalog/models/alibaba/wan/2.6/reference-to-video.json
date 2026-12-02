@@ -202,10 +202,28 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "images": [
+          "https://static.sandbase.ai/examples/8505ec7f-11c2-489c-b2eb-b56324b14ed3/input/107dce3c-39fb-4ca3-aa3d-17a6f355adeb.jpg",
+          "https://static.sandbase.ai/examples/8505ec7f-11c2-489c-b2eb-b56324b14ed3/input/e7ddf61a-ad33-4aee-ad24-07239f0b7c3a.jpg",
+          "https://static.sandbase.ai/examples/8505ec7f-11c2-489c-b2eb-b56324b14ed3/input/526f1cb9-0b70-4736-be1c-cd233a8fe67a.jpg"
+        ],
+        "prompt": "Image1 fixes the bicycle from Image2 at the sidewalk stall from Image3: he spins the wheel, tightens a spoke and pumps the tyre, then pats the seat and says to the camera, '好了，再骑二十年没问题。' Medium shot, dappled shade from the plane trees.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/8505ec7f-11c2-489c-b2eb-b56324b14ed3/output/ef89b769-d5a8-4409-b3b4-1c5df3354772.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Wan 2.6 Reference to Video\n\nPlace characters from reference images or short reference videos into a new scene. Name each reference in the prompt and Wan 2.6 keeps their look while they act out the scene, including multi-character interactions and dialogue.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `videos` | video URL[] | — | Reference clips, Video 1, Video 2, … |\n| `duration` | 5 / 10 | 5 | Output length in seconds. |\n| `aspect_ratio` | `1:1` / `4:3` / `3:4` / `16:9` / `9:16` | `16:9` | Output frame shape. |\n| `resolution` | `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `images` | image URL[] | — | Reference images, Image 1, Image 2, … |\n\n## Billing\n\nYou pay for output seconds: $0.10 at 720p and $0.15 at 1080p, Alibaba's list price. When you send reference `videos`, 5 seconds of input are added to the billed length.\n\n| Output | 720p | 1080p |\n|---|---|---|\n| 5s, images only | $0.50 | $0.75 |\n| 5s, with reference video | $1.00 | $1.50 |\n| 10s, images only | $1.00 | $1.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Give every reference a role and refer to it by number: “Video 1 plays guitar on the chair from Image 3”.\n- Quote dialogue and name the speaker.\n\n## Limits\n\n- Send at least one image or video reference.\n\n## Also on SandBase\n\nOther Wan 2.6 endpoints: `alibaba/wan/2.6/text-to-video`, `alibaba/wan/2.6/image-to-video`, `alibaba/wan/2.6/flash/image-to-video`, `alibaba/wan/2.6/flash/reference-to-video`, `alibaba/wan/2.6/text-to-image`, `alibaba/wan/2.6/image-to-image`, `alibaba/wan/2.7/text-to-video` (newer).\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.6/reference-to-video/cover-flare-20261004231248.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.6/reference-to-video/cover-v9-aa993e40a1.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/wan/2.6/reference-to-video",
   "published_at": "2025-12-16T05:08:01.945Z",
   "created_at": "2026-06-01T13:05:09.718Z"

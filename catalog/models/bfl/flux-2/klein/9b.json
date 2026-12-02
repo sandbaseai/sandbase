@@ -152,7 +152,7 @@
     }
   ],
   "readme": "# Flux 2 Klein 9B Text to Image\n\nFLUX.2 [klein] 9B, a compact open model for fast, low-cost images. Text to image.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `num_inference_steps` | integer 4–8 | 4 | More steps add detail and time. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `16:9` | Output shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.01 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.01 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write subject, setting, composition, style, then light.\n- Quote any text that must appear.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther FLUX.2 endpoints: `bfl/flux-2/max`, `bfl/flux-2/pro`, `bfl/flux-2/flex`, `bfl/flux-2/dev`, `bfl/flux-2/klein/9b/edit`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/bfl/flux-2/klein/9b/cover-flare-20261005014936.webp",
+  "cover_url": "https://static.sandbase.ai/covers/bfl/flux-2/klein/9b/cover-v9-abd01ef337.jpg",
   "page_url": "https://www.sandbase.ai/model/bfl/flux-2/klein/9b",
   "published_at": "2026-01-15T12:24:18.909Z",
   "created_at": "2026-05-13T11:54:14.037Z"

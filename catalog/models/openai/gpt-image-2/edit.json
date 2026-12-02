@@ -256,6 +256,20 @@
     },
     {
       "input": {
+        "images": [
+          "https://static.sandbase.ai/examples/3eba5311-e785-407b-bb31-bdd7dd912205/input/cbe5e7e8-8523-41e4-aa49-0c8a5f21f012.jpg"
+        ],
+        "prompt": "Place the sneaker on wet black rocks by the sea at sunset. Keep the shoe exactly the same.",
+        "resolution": "1k"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/3eba5311-e785-407b-bb31-bdd7dd912205/output/38bc2337-3fdd-4708-8bd6-579d4274d0ed.png"
+        }
+      ]
+    },
+    {
+      "input": {
         "aspect_ratio": "16:9",
         "images": [
           "https://static.sandbase.ai/examples/4c2d16cb-54bf-4bf3-9c61-3b5d4fbe8d0d/input/4b819c0a-61ba-426a-953c-6d2f05f122e2.png"
@@ -267,24 +281,10 @@
           "url": "https://static.sandbase.ai/examples/4c2d16cb-54bf-4bf3-9c61-3b5d4fbe8d0d/output/c78e2bba-6947-47ca-905f-87ee7095fb06.png"
         }
       ]
-    },
-    {
-      "input": {
-        "aspect_ratio": "16:9",
-        "images": [
-          "https://static.sandbase.ai/examples/e29ae6ba-e594-4f4a-a45a-11ba1b56f555/input/efb2db77-9821-44ff-a0ad-9125c1117e08.jpeg"
-        ],
-        "prompt": "In this room photo, replace ONLY white with chairs made of wood.\nPreserve camera angle, room lighting, floor shadows, and surrounding objects.\nKeep all other aspects of the image unchanged.\nPhotorealistic contact shadows and fabric texture."
-      },
-      "output": [
-        {
-          "url": "https://static.sandbase.ai/examples/e29ae6ba-e594-4f4a-a45a-11ba1b56f555/output/e0a42f17-aaf8-438f-90eb-e0c4b897bbe9.png"
-        }
-      ]
     }
   ],
   "readme": "# GPT Image 2 Edit\n\nGPT Image 2 edit: fine-grained edits and multi-image synthesis. Send images with an instruction to retouch, restyle, or combine them.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `images` | image URL[], required | — | Images to edit or combine, Image 1, Image 2, … |\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `quality` | `low` / `medium` / `high` | `high` | Higher quality costs more; `high` is the default. |\n| `resolution` | `1k` / `2k` / `4k` | — | Output size tier; omit for 1K. |\n| `aspect_ratio` | `1:1` / `1:2` / `2:1` / `1:3` / `3:1` / `2:3` / `3:2` / `3:4` / `4:3` / `4:5` / `5:4` / `9:16` / `16:9` / `9:21` / `21:9` | — | Omit to follow the first input image. |\n| `output_format` | `jpeg` / `png` / `webp` | `png` | Output file format. |\n\n## Billing\n\nPrice depends on quality and resolution, per output image, plus $0.012 for each input image after the first:\n\n| Quality, 1 input | 1k | 2k | 4k |\n|---|---|---|---|\n| low | $0.02 | $0.03 | $0.04 |\n| medium | $0.07 | $0.11 | $0.19 |\n| high (default) | $0.23 | $0.41 | $0.73 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Say which image is the base and what each other image adds.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther GPT Image endpoints: `openai/gpt-image-2.5-sunburst`, `openai/gpt-image-2.5-sunburst/edit`, `openai/gpt-image-2.5-flare`, `openai/gpt-image-2.5-flare/edit`, `openai/gpt-image-2`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/openai/gpt-image-2/edit/cover-flare-20261004174944.webp",
+  "cover_url": "https://static.sandbase.ai/covers/openai/gpt-image-2/edit/cover-v9-d746c994a0.jpg",
   "page_url": "https://www.sandbase.ai/model/openai/gpt-image-2/edit",
   "published_at": "2026-04-21T19:15:07.07Z",
   "created_at": "2026-04-28T06:46:51.155Z"

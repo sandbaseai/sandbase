@@ -152,10 +152,34 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "character_orientation": "image",
+        "image": "https://static.sandbase.ai/examples/4375b9f8-b97b-47c2-856a-70ef8c203c86/input/2b04697f-f7c1-41d3-859f-3c9552ea3761.jpg",
+        "video": "https://static.sandbase.ai/examples/4375b9f8-b97b-47c2-856a-70ef8c203c86/input/1d6f105f-b62b-43aa-8e2f-3b915bd799e7.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/4375b9f8-b97b-47c2-856a-70ef8c203c86/output/01d09f93-4365-49b3-9c4a-d7892d8a318c.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "character_orientation": "image",
+        "image": "https://static.sandbase.ai/examples/69738ecb-95af-4926-8457-dcf13846c013/input/17dc2a00-8f34-4dda-9818-2dc9c9062b70.jpg",
+        "video": "https://static.sandbase.ai/examples/69738ecb-95af-4926-8457-dcf13846c013/input/8c1cbdad-9f68-4c43-a891-5c1eec61dce1.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/69738ecb-95af-4926-8457-dcf13846c013/output/9b6468aa-b289-4a46-9ac4-4720b32b9cb9.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Kling V2.6 Standard Motion Control\n\nKling V2.6 Standard motion control: the character in `image` performs the moves of a reference `video`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string | — | Optional scene and style direction. |\n| `image` | image URL, required | — | Character to animate. JPEG, PNG, or WebP URL. |\n| `video` | video URL, required | — | Reference video that supplies the motion. |\n| `character_orientation` | `image` / `video` | — | `video` follows the reference video's orientation (better for complex moves, up to 30s); `image` follows the image (better for camera moves, up to 10s). |\n| `keep_original_sound` | boolean | true | Keep the reference video's audio track. |\n\n## Billing\n\nYou pay $0.07 per second of the reference video. The quote before submission assumes 30 seconds; the final charge uses the measured length.\n\n| Reference video | Price |\n|---|---|\n| 5s reference | $0.35 |\n| 10s reference | $0.70 |\n| 30s reference | $2.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Match the character image's framing to the person in the video.\n\n## Limits\n\n- Up to 30 seconds with `character_orientation: video`, 10 seconds with `image`.\n\n## Also on SandBase\n\nRelated: `kwaivgi/kling-video/v2.6/pro/motion-control`, `kwaivgi/kling-video/v3/standard/motion-control` (newer).\n",
-  "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-video/v2.6/standard/motion-control/cover-flare-20261005021224.webp",
+  "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-video/v2.6/standard/motion-control/cover-v9-8c943cfad7.jpg",
   "page_url": "https://www.sandbase.ai/model/kwaivgi/kling-video/v2.6/standard/motion-control",
   "published_at": "2025-12-21T20:50:57.333Z",
   "created_at": "2026-05-14T10:26:30.973Z"

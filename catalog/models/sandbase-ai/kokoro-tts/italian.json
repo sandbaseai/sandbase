@@ -142,6 +142,18 @@
     },
     {
       "input": {
+        "speed": 1,
+        "text": "Ogni gondola è fatta a mano con otto tipi di legno diversi. È leggermente asimmetrica, così il gondoliere può remare da un solo lato e andare comunque dritto.",
+        "voice": "im_nicola"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/b569c0d7-efcb-4527-9317-434522d053b7/output/3f0cda42-c003-407e-a2d7-2779976978c1.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "text": "Buongiorno! Oggi vi porto a scoprire i segreti della vera pizza napoletana.",
         "voice": "im_nicola"
       },
@@ -153,7 +165,7 @@
     }
   ],
   "readme": "# Kokoro TTS Italian\n\nKokoro TTS Italian is a lightweight 82M-parameter model that reads Italian text quickly with 2 preset voices and adjustable speed.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | `if_sara` / `im_nicola` | `if_sara` | Preset voice (f = female, m = male). |\n| `speed` | number 0.1–5 | 1 | 0.1–5× speaking rate. |\n\n## Billing\n\n$0.02 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.004 |\n| 1,000 characters | $0.02 |\n| 5,000 characters | $0.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation to control pauses; spell out numbers for exact pronunciation.\n\n## Also on SandBase\n\nRelated: `sandbase-ai/kokoro-tts`, `sandbase-ai/kokoro-tts/british-english`, `sandbase-ai/kokoro-tts/brazilian-portuguese`, `sandbase-ai/kokoro-tts/french`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/kokoro-tts/italian/cover-b76a9450a85d.webp",
+  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/kokoro-tts/italian/cover-v9-dc9c08fd96.jpg",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/kokoro-tts/italian",
   "published_at": "2025-02-14T00:00:00Z",
   "created_at": "2026-11-29T01:11:06.563Z"

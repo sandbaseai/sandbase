@@ -184,7 +184,7 @@
     }
   ],
   "readme": "# ACE-Step Prompt to Audio\n\nACE-Step Prompt to Audio writes a full song up to 4 minutes from a plain-language brief; it generates the tags and lyrics itself.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Genre, mood, and what the song is about. |\n| `instrumental` | boolean | false | Generate without vocals. |\n| `duration` | number 5–240 | 60 | Length in seconds. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | WAV file. |\n| `tags` | Genre tags ACE-Step wrote. |\n| `lyrics` | Lyrics ACE-Step wrote. |\n| `seed` | Seed used; pass it back to reproduce. |\n\n## Billing\n\n$0.0002 per second of generated audio.\n\n| Length | Price |\n|---|---|\n| 30 s | $0.006 |\n| 60 s | $0.012 |\n| 240 s | $0.048 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Say what the song is about; the returned `tags` and `lyrics` can be edited and sent to `ace/ace-step`.\n\n## Also on SandBase\n\nRelated: `ace/ace-step`, `ace/ace-step/audio-to-audio`, `ace/ace-step/audio-inpaint`, `ace/ace-step/audio-outpaint`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/ace/ace-step/prompt-to-audio/cover-25942b2203a9.webp",
+  "cover_url": "https://static.sandbase.ai/covers/ace/ace-step/prompt-to-audio/cover-v9-fea5e3f893.jpg",
   "page_url": "https://www.sandbase.ai/model/ace/ace-step/prompt-to-audio",
   "published_at": "2025-05-11T17:51:47.356Z",
   "created_at": "2026-05-16T09:23:27.751Z"

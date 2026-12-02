@@ -147,7 +147,7 @@
     }
   ],
   "readme": "# Lyria 3 Pro Preview\n\nLyria 3 Pro is Google's music model for full songs up to about three minutes: verses, choruses, and bridges with vocals and lyrics. An optional image sets the mood.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, up to 5000 chars, required | — | Genre, mood, instruments, tempo, vocal style, and lyrics. Up to 5,000 characters. |\n| `image` | image file or URL | — | Optional image whose mood the music should match. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | MP3 file. |\n| `lyrics` | Lyrics and caption the model used, when available. |\n\n## Billing\n\n$0.08 per song.\n\n| Request | Price |\n|---|---|\n| One song | $0.08 |\n| 10 songs | $0.80 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name the genre, tempo, and instrumentation first, then the vocal style.\n- Mark lyric sections, e.g. `[Verse]`, `[Chorus]`.\n\n## Also on SandBase\n\nRelated: `google/lyria-3.5`, `google/lyria-3-clip-preview`, `google/lyria-2`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/google/lyria-3-pro-preview/cover-d04b5cc591f6.webp",
+  "cover_url": "https://static.sandbase.ai/covers/google/lyria-3-pro-preview/cover-v9-ba09fbe6c8.jpg",
   "page_url": "https://www.sandbase.ai/model/google/lyria-3-pro-preview",
   "published_at": "2026-03-30T21:48:06.546Z",
   "created_at": "2026-05-08T23:49:52.044Z"

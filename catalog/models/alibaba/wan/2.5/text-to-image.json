@@ -142,7 +142,7 @@
     }
   ],
   "readme": "# Wan 2.5 Text to Image\n\nWan 2.5 text-to-image: one image from a written brief in Chinese or English.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.05 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.05 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write subject, setting, composition, style, then light and color.\n\n## Limits\n\n- One image per request. Wan 2.7 is newer and cheaper.\n\n## Also on SandBase\n\nOther Wan 2.5 endpoints: `alibaba/wan/2.5/text-to-video`, `alibaba/wan/2.5/image-to-video`, `alibaba/wan/2.5/image-to-image`, `alibaba/wan/2.7/text-to-image` (newer).\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.5/text-to-image/cover-flare-20261005153237.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.5/text-to-image/cover-v9-f9a3fbded2.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/wan/2.5/text-to-image",
   "published_at": "2025-09-25T20:57:10.526Z",
   "created_at": "2026-05-15T03:29:55.235Z"

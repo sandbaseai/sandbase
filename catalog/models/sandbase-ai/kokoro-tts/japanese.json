@@ -145,6 +145,18 @@
     },
     {
       "input": {
+        "speed": 1,
+        "text": "ペットボトルはキャップとラベルをはずして、中を軽くすすいでから出してください。燃えるごみは月曜日と木曜日です。",
+        "voice": "jf_gongitsune"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/33810d2a-2c67-4d8d-8b1c-d4bc1ca34ca8/output/8dde46d2-d770-4c8e-acc9-940523c67cef.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "text": "いらっしゃいませ。本日のおすすめは、季節の野菜を使った天ぷらです。",
         "voice": "jm_kumo"
       },
@@ -156,7 +168,7 @@
     }
   ],
   "readme": "# Kokoro TTS Japanese\n\nKokoro TTS Japanese is a lightweight 82M-parameter model that reads Japanese text quickly with 5 preset voices and adjustable speed.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | `jf_alpha` / `jf_gongitsune` / `jf_nezumi` / `jf_tebukuro` / `jm_kumo` | `jf_alpha` | Preset voice (f = female, m = male). |\n| `speed` | number 0.1–5 | 1 | 0.1–5× speaking rate. |\n\n## Billing\n\n$0.02 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.004 |\n| 1,000 characters | $0.02 |\n| 5,000 characters | $0.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation to control pauses; spell out numbers for exact pronunciation.\n\n## Also on SandBase\n\nRelated: `sandbase-ai/kokoro-tts`, `sandbase-ai/kokoro-tts/british-english`, `sandbase-ai/kokoro-tts/brazilian-portuguese`, `sandbase-ai/kokoro-tts/french`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/kokoro-tts/japanese/cover-afaadbce6f7b.webp",
+  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/kokoro-tts/japanese/cover-v9-9f96f24202.jpg",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/kokoro-tts/japanese",
   "published_at": "2025-02-14T00:00:00Z",
   "created_at": "2026-11-29T01:11:10.97Z"

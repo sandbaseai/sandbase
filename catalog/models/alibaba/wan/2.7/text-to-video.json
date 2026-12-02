@@ -255,10 +255,23 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "prompt": "In a Taipei after-school class, a calligraphy teacher guides a boy's brush through a large character on rice paper, then says in Mandarin, \"慢一点，让墨自己走。\" The boy laughs. Close shot on the brush, then over-the-shoulder on the teacher. Rain-free afternoon light, quiet classroom murmur.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/ef41fc29-08a4-4ad7-bc53-c9ae21c6c69f/output/63ce2da6-70b8-4e89-be39-29815115e41b.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Wan 2.7 Text to Video\n\nWrite a scene and get back a 2–15 second clip with optional driving audio. Wan 2.7 improves motion smoothness and scene fidelity over 2.6 and keeps camera instructions more faithfully.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `duration` | 2–15 | 5 | Output length in seconds. |\n| `audio` | audio URL | — | Optional WAV/MP3 URL that drives speech or rhythm in the clip. |\n| `aspect_ratio` | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` | `16:9` | Output frame shape. |\n| `resolution` | `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay for output seconds: $0.10 at 720p and $0.15 at 1080p, the same as Alibaba's list price.\n\n| Output | 720p | 1080p |\n|---|---|---|\n| 2s | $0.20 | $0.30 |\n| 5s (default) | $0.50 | $0.75 |\n| 10s | $1.00 | $1.50 |\n| 15s | $1.50 | $2.25 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the shot in order: subject, action, setting, camera move, light, and sound.\n- Give camera timing explicitly, e.g. “holds for two seconds, then pushes in slowly”.\n- Put spoken lines in quotes and say who speaks them.\n\n> A young woman sits by a rain-streaked café window, slowly turns toward the camera and smiles; slow push-in, warm interior light, soft rain on the glass.\n\n## Limits\n\n- Text only; to start from your own picture use `alibaba/wan/2.7/image-to-video`.\n\n## Also on SandBase\n\nOther Wan 2.7 endpoints: `alibaba/wan/2.7/image-to-video`, `alibaba/wan/2.7/reference-to-video`, `alibaba/wan/2.7/video-edit`, `alibaba/wan/2.7/video-extend`, `alibaba/wan/3.0/video` (newer, up to 30s).\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.7/text-to-video/cover-flare-20261004205146.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.7/text-to-video/cover-v9-66f958b5e3.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/wan/2.7/text-to-video",
   "published_at": "2026-03-28T20:45:33.782Z",
   "created_at": "2026-05-01T10:48:01.149Z"

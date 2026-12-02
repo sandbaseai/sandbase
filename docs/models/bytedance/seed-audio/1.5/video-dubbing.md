@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "bytedance/seed-audio/1.5/video-dubbing", "video": "https://storage.googleapis.com/falserverless/example_outputs/omnihuman_output.mp4", "prompt": "Re-perform the video'\''s lines in a warm, calm female voice, aligned with the timing of the visuals: '\''OmniHuman generates video using an image paired with an audio file. It supports images of any aspect ratio that include a human figure. When combined with audio, it produces vivid, high-quality videos where the character'\''s emotions and movements maintain a strong correlation with the audio.'\''"}'
+  -d '{"model": "bytedance/seed-audio/1.5/video-dubbing", "prompt": "Re-perform the video'\''s lines in a warm, calm female voice, aligned with the timing of the visuals: '\''OmniHuman generates video using an image paired with an audio file. It supports images of any aspect ratio that include a human figure. When combined with audio, it produces vivid, high-quality videos where the character'\''s emotions and movements maintain a strong correlation with the audio.'\''", "video": "https://static.sandbase.ai/examples/77fb6674-2464-4be1-83a2-1d5e693a7f68/input/d5e61a7e-67da-424f-8b0f-05861dee9378.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('bytedance/seed-audio/1.5/video-dubbing', {'video': 'https://storage.googleapis.com/falserverless/example_outputs/omnihuman_output.mp4', 'prompt': "Re-perform the video's lines in a warm, calm female voice, aligned with the timing of the visuals: 'OmniHuman generates video using an image paired with an audio file. It supports images of any aspect ratio that include a human figure. When combined with audio, it produces vivid, high-quality videos where the character's emotions and movements maintain a strong correlation with the audio.'"})
+result = SandBase().run('bytedance/seed-audio/1.5/video-dubbing', {'prompt': "Re-perform the video's lines in a warm, calm female voice, aligned with the timing of the visuals: 'OmniHuman generates video using an image paired with an audio file. It supports images of any aspect ratio that include a human figure. When combined with audio, it produces vivid, high-quality videos where the character's emotions and movements maintain a strong correlation with the audio.'", 'video': 'https://static.sandbase.ai/examples/77fb6674-2464-4be1-83a2-1d5e693a7f68/input/d5e61a7e-67da-424f-8b0f-05861dee9378.mp4'})
 print(result["outputs"])
 ```
 
@@ -39,8 +39,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("bytedance/seed-audio/1.5/video-dubbing", {
-  "video": "https://storage.googleapis.com/falserverless/example_outputs/omnihuman_output.mp4",
-  "prompt": "Re-perform the video's lines in a warm, calm female voice, aligned with the timing of the visuals: 'OmniHuman generates video using an image paired with an audio file. It supports images of any aspect ratio that include a human figure. When combined with audio, it produces vivid, high-quality videos where the character's emotions and movements maintain a strong correlation with the audio.'"
+  "prompt": "Re-perform the video's lines in a warm, calm female voice, aligned with the timing of the visuals: 'OmniHuman generates video using an image paired with an audio file. It supports images of any aspect ratio that include a human figure. When combined with audio, it produces vivid, high-quality videos where the character's emotions and movements maintain a strong correlation with the audio.'",
+  "video": "https://static.sandbase.ai/examples/77fb6674-2464-4be1-83a2-1d5e693a7f68/input/d5e61a7e-67da-424f-8b0f-05861dee9378.mp4"
 });
 console.log(result.outputs);
 ```
@@ -50,8 +50,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "bytedance/seed-audio/1.5/video-dubbing", sandbase.Params{
-	"video": "https://storage.googleapis.com/falserverless/example_outputs/omnihuman_output.mp4",
 	"prompt": "Re-perform the video's lines in a warm, calm female voice, aligned with the timing of the visuals: 'OmniHuman generates video using an image paired with an audio file. It supports images of any aspect ratio that include a human figure. When combined with audio, it produces vivid, high-quality videos where the character's emotions and movements maintain a strong correlation with the audio.'",
+	"video": "https://static.sandbase.ai/examples/77fb6674-2464-4be1-83a2-1d5e693a7f68/input/d5e61a7e-67da-424f-8b0f-05861dee9378.mp4",
 })
 ```
 

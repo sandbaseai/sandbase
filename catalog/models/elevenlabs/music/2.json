@@ -142,7 +142,7 @@
     }
   ],
   "readme": "# ElevenLabs Music v2\n\nElevenLabs Music v2: studio-quality songs and instrumentals with vocals, up to 10 minutes.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Genre, mood, instruments, vocals, and lyrics. |\n| `force_instrumental` | boolean | false | Generate without vocals. |\n| `music_length_ms` | integer 3000–600000 | — | Length in milliseconds (3,000–600,000). |\n\n## Billing\n\n$0.75 per started minute, with a one-minute minimum. Without `music_length_ms` the quote assumes 1 minute.\n\n| Length | Price |\n|---|---|\n| 30s | $0.75 |\n| 60s | $0.75 |\n| 150s | $2.25 |\n| 600s | $7.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe structure and vocals; put lyrics in the prompt if you need exact words.\n\n## Limits\n\n- Up to 10 minutes.\n\n## Also on SandBase\n\nOther ElevenLabs Music versions: `elevenlabs/music`, `elevenlabs/music/2.5`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/elevenlabs/music/2/cover-flare-20261008040213.webp",
+  "cover_url": "https://static.sandbase.ai/covers/elevenlabs/music/2/cover-v9-0cd8d0f874.jpg",
   "page_url": "https://www.sandbase.ai/model/elevenlabs/music/2",
   "published_at": "2026-09-14T20:07:31.11Z",
   "created_at": "2026-10-06T05:33:51.089Z"

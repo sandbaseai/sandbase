@@ -351,10 +351,38 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "image": "https://static.sandbase.ai/examples/acf8a8b2-a319-4801-8ad5-43f65d1dc472/input/64648dd1-5634-45ab-b586-3a2346f8f946.jpg",
+        "prompt": "People walk past the bakery and the door swings open",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/acf8a8b2-a319-4801-8ad5-43f65d1dc472/output/ae84a52e-811d-4755-a0b1-d2af4a0c06c3.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "image": "https://static.sandbase.ai/examples/4eb2a83d-3198-43fa-905a-a45e5fd04ab6/input/66f5ec8c-acd4-4bf3-ab42-f2aa89e30101.jpg",
+        "prompt": "Sunlight moves across the room as the curtains sway in a breeze",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/4eb2a83d-3198-43fa-905a-a45e5fd04ab6/output/a165bea8-3f89-4b9f-81e9-dbb4739c9001.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Seedance 2.0 Image to Video\n\nSeedance 2.0 image-to-video: `image` becomes the first frame and the prompt directs motion, camera, and sound. Add `end_image` to set the final frame.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `end_image` | image URL | — | Optional last frame. |\n| `duration` | `auto` / 4 / 5 / 6 / 7 / 8 / 9 / 10 / 11 / 12 / 13 / 14 / 15 | 5 | Output length in seconds (4–15), or `auto` to let the model choose. |\n| `aspect_ratio` | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `21:9` | — | Output frame shape. |\n| `resolution` | `480p` / `720p` / `1080p` / `4k` | `720p` | Sets the per-second rate. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |\n| `seed` | integer -1–4294967295 | random | Fix it to compare prompt changes; `-1` is random. |\n\n## Billing\n\nYou pay for output seconds: $0.12 at 480p, $0.24 at 720p, $0.60 at 1080p, $1.20 at 4k. Audio is included. With `duration: \"auto\"` the quote assumes 15 seconds and the final charge uses the generated length.\n\n| Output | 480p | 720p | 1080p | 4k |\n|---|---|---|---|---|\n| 4s | $0.48 | $0.96 | $2.40 | $4.80 |\n| 5s (default) | $0.60 | $1.20 | $3.00 | $6.00 |\n| 10s | $1.20 | $2.40 | $6.00 | $12.00 |\n| 15s | $1.80 | $3.60 | $9.00 | $18.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe what moves and how the camera behaves, not what is already visible.\n- With two frames, describe the transition between them.\n\n## Limits\n\n- Clips are 4–15 seconds.\n\n## Also on SandBase\n\nOther Seedance 2.0 endpoints and tiers: `bytedance/seedance/2.0/text-to-video`, `bytedance/seedance/2.0/reference-to-video`, `bytedance/seedance/2.5/image-to-video`, `bytedance/seedance/2.0/fast/image-to-video`, `bytedance/seedance/2.0/mini/image-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/bytedance/seedance/2.0/image-to-video/cover-flare-20261004165448.webp",
+  "cover_url": "https://static.sandbase.ai/covers/bytedance/seedance/2.0/image-to-video/cover-v9-a6b8f6e403.jpg",
   "page_url": "https://www.sandbase.ai/model/bytedance/seedance/2.0/image-to-video",
   "published_at": "2026-04-01T18:47:20.614Z",
   "created_at": "2026-04-29T06:51:51.432Z"

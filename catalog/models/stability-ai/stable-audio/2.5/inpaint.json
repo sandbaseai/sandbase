@@ -175,7 +175,7 @@
     }
   ],
   "readme": "# Stable Audio 2.5 Inpaint\n\nRegenerates one time range of a source clip from a prompt and keeps the rest, up to 190 seconds of output.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text description of what the masked region should become. |\n| `audio` | audio file or URL, required | — | Source audio file or URL. Only the masked region is regenerated. |\n| `mask_start` | integer 0–190 | 30 | Start of the region to regenerate, in seconds. |\n| `mask_end` | integer 0–190 | 190 | End of the region to regenerate; must be after `mask_start`. |\n| `duration` | integer 1–190 | 190 | Length of the generated audio in seconds (1–190). |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.20 per generation, regardless of duration or settings.\n\n| Request | Price |\n|---|---|\n| One track | $0.20 |\n| 10 tracks | $2.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe only what the masked region should contain; keep `duration` equal to the source length to avoid padding.\n\n## Also on SandBase\n\nRelated: `stability-ai/stable-audio/2.5/audio-to-audio`, `stability-ai/stable-audio/2.5/text-to-audio`, `stability-ai/stable-audio/3/medium/audio-inpainting`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/stability-ai/stable-audio/2.5/inpaint/cover-fc3aa578909b.webp",
+  "cover_url": "https://static.sandbase.ai/covers/stability-ai/stable-audio/2.5/inpaint/cover-v9-742013657a.jpg",
   "page_url": "https://www.sandbase.ai/model/stability-ai/stable-audio/2.5/inpaint",
   "published_at": "2025-09-10T11:46:09.286Z",
   "created_at": "2026-06-01T14:34:44.767Z"

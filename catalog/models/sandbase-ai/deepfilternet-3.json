@@ -127,6 +127,18 @@
     },
     {
       "input": {
+        "audio": "https://static.sandbase.ai/examples/ed890669-4d57-4618-8a0c-a08507f56732/input/3e2d171b-8fb4-4ad5-bd1e-3b0b81975ad6.wav",
+        "output_format": "wav"
+      },
+      "output": [
+        {
+          "content_type": "audio/wav",
+          "url": "https://static.sandbase.ai/examples/ed890669-4d57-4618-8a0c-a08507f56732/output/88f8821f-17ba-449d-a1bc-feece3ec097c.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "audio": "https://static.sandbase.ai/examples/6c8dd9cc-fe09-4061-99ed-730c601d0255/input/d3e191cd-7912-4c27-aa4c-384442559603.m4a",
         "output_format": "wav"
       },
@@ -139,7 +151,7 @@
     }
   ],
   "readme": "# DeepFilterNet 3\n\nDeepFilterNet 3 removes background noise from speech and upsamples it to 48 kHz.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Noisy speech recording. |\n| `output_format` | `mp3` / `aac` / `m4a` / `ogg` / `opus` / `flac` / `wav` | `mp3` | Output file format. |\n\n## Billing\n\n$0.001 per second of input audio ($0.06 per minute), billed per started second of the measured length. If the length cannot be read, the quote assumes 10 minutes.\n\n| Audio | Price |\n|---|---|\n| 10 s | $0.01 |\n| 1 min | $0.06 |\n| 10 min | $0.60 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `veed/clean-audio`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/deepfilternet-3/cover-6de1c5e64c83.webp",
+  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/deepfilternet-3/cover-v9-3b169a4d38.jpg",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/deepfilternet-3",
   "published_at": "2026-01-07T23:34:22.008Z",
   "created_at": "2026-11-29T01:05:14.499Z"

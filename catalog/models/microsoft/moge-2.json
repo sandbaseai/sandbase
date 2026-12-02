@@ -146,7 +146,7 @@
     }
   ],
   "readme": "# MoGe-2\nMoGe-2 by Microsoft estimates metric 3D geometry from a single image and returns a textured GLB mesh, a PLY point cloud, and depth, normal and mask maps.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Input RGB image to reconstruct. |\n| `checkpoint` | `vitl-normal` / `vitl` / `vitb-normal` / `vits-normal` | `vitl-normal` | MoGe-2 checkpoint. '-normal' variants also predict surface normals; 'vitl' has no normal map; smaller ViT-B/ViT-S variants are faster. |\n| `resolution_level` | integer 0–9 | `9` | Processing resolution level (0-9). Higher values give finer detail but run slower; output size always matches the input. |\n| `fov_x` | number 1–179 | — | Known horizontal field of view in degrees. Estimated from the image when omitted. |\n| `apply_mask` | boolean | `true` | Mask out invalid regions (sky, background, uncertain) in the reconstruction. |\n## Output\n- `url`: Main 3D file (GLB unless another export format is selected).\n- `point_cloud`: Additional file returned by the provider.\n- `depth_map`: Additional file returned by the provider.\n- `normal_map`: Additional file returned by the provider.\n- `mask`: Additional file returned by the provider.\n## Billing\n$0.05 per request.\nFailed runs are not charged.\n## Also on SandBase\nOther Microsoft 3D endpoints: `microsoft/moge-3`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/microsoft/moge-2/cover-flare-20261111180856.webp",
+  "cover_url": "https://static.sandbase.ai/covers/microsoft/moge-2/cover-v9-a3d348b087.jpg",
   "page_url": "https://www.sandbase.ai/model/microsoft/moge-2",
   "published_at": "2026-11-06T19:50:02.828Z",
   "created_at": "2026-11-11T13:10:21.254Z"

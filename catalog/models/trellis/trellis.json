@@ -125,7 +125,7 @@
     }
   ],
   "readme": "# TRELLIS\nTRELLIS by Microsoft generates a textured 3D mesh (GLB) from a single image using structured 3D latents.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Image of the object to convert to 3D. |\n| `texture_size` | `512` / `1024` / `2048` | `1024` | Resolution of the baked texture image. |\n| `seed` | integer | — | Random seed for reproducible results. |\n## Output\n- `url`: Main 3D file (GLB unless another export format is selected).\n## Billing\n$0.02 per request.\nFailed runs are not charged.\n## Also on SandBase\nOther trellis 3D endpoints: `trellis/trellis-2`, `trellis/trellis-2/retexture`, `trellis/trellis/multi`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/trellis/trellis/cover-flare-20261111181115.webp",
+  "cover_url": "https://static.sandbase.ai/covers/trellis/trellis/cover-v9-c77ce7a1e4.jpg",
   "page_url": "https://www.sandbase.ai/model/trellis/trellis",
   "published_at": "2024-12-13T00:00:00Z",
   "created_at": "2026-05-15T23:12:15.747Z"

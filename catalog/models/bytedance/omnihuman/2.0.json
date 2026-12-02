@@ -146,7 +146,7 @@
     }
   ],
   "readme": "# ByteDance OmniHuman 2.0\nOmniHuman 2.0 turns a single image and an audio track into a talking or performing video, with lip sync, gestures and expressions that follow the audio.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Person or character to animate. 300–6000 px per side, aspect ratio 0.4–2.5, up to 30 MB. |\n| `audio` | audio URL, required | — | Speech or song, WAV or MP3, 4–300 seconds, up to 15 MB. |\n| `prompt` | string | — | Optional direction for scene, gestures and camera. |\n## Billing\n$0.105 per output second; the output is as long as the audio. The quote before submission assumes 5 seconds when the audio length cannot be read.\n| Audio | Price |\n|---|---|\n| 5s audio | $0.525 |\n| 30s audio | $3.15 |\n| 60s audio | $6.30 |\nFailed runs are not charged.\n## Prompting\n- Describe gestures and camera; the lips follow the audio automatically.\n## Limits\n- Audio must be 4–300 seconds.\n## Also on SandBase\nPrevious version: `bytedance/omnihuman/1.5`.",
-  "cover_url": "https://static.sandbase.ai/covers/bytedance/omnihuman/2.0/cover-flare-20261022111213.webp",
+  "cover_url": "https://static.sandbase.ai/covers/bytedance/omnihuman/2.0/cover-v9-52f164a307.jpg",
   "page_url": "https://www.sandbase.ai/model/bytedance/omnihuman/2.0",
   "published_at": "2026-10-15T22:00:29.888Z",
   "created_at": "2026-10-22T02:46:11.053Z"

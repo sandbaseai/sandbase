@@ -153,7 +153,7 @@
     }
   ],
   "readme": "# Gemini Omni Flash Text to Video\n\nGemini Omni Flash generates a 3–10 second clip with synchronized audio from a written prompt. It is Google's Gemini-native video model, built for fast turnaround and strong prompt following.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 20,000 characters. |\n| `aspect_ratio` | `16:9` / `9:16` | `16:9` | Output frame shape. |\n| `duration` | integer 3–10 | 8 | Output length in seconds (3–10). |\n\n## Billing\n\nYou pay $0.13 per output second.\n\n| Output | Price |\n|---|---|\n| 3s | $0.39 |\n| 8s (default) | $1.04 |\n| 10s | $1.30 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound in plain sentences.\n- Quote dialogue and name the speaker.\n\n## Limits\n\n- 16:9 or 9:16 only.\n\n## Also on SandBase\n\nOther Gemini Omni Flash endpoints: `google/gemini-omni-flash/image-to-video`, `google/gemini-omni-flash/reference-to-video`, `google/gemini-omni-flash/edit`, `google/gemini-omni-flash/1.1/text-to-video` (newer).\n",
-  "cover_url": "https://static.sandbase.ai/covers/google/gemini-omni-flash/text-to-video/cover-flare-20261005141705.webp",
+  "cover_url": "https://static.sandbase.ai/covers/google/gemini-omni-flash/text-to-video/cover-v9-ac758f7841.jpg",
   "page_url": "https://www.sandbase.ai/model/google/gemini-omni-flash/text-to-video",
   "published_at": "2026-06-30T17:26:03.038Z",
   "created_at": "2026-10-05T01:58:06.354Z"

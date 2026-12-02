@@ -165,7 +165,7 @@
     }
   ],
   "readme": "# InfiniteTalk Video to Video\n\nInfiniteTalk video-to-video dubs an existing clip, re-animating lips, face, and body to new speech.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Scene and gesture direction. |\n| `video` | video URL, required | — | Clip to re-animate. |\n| `audio` | audio URL, required | — | Speech that drives the lips. |\n| `num_frames` | integer 41–241 | 145 | Frames at 25fps when the length is not set by audio. |\n| `resolution` | `480p` / `720p` | `720p` | Sets the per-second rate. |\n| `seed` | integer 0–2147483647 | random | Fix it to compare prompt changes. |\n\n## Billing\n\nPer output second: $0.30 at 480p and $0.60 at 720p. Length follows the audio; without it, `num_frames` at 25fps (default 145 frames, 5.8 seconds).\n\n| Output | 480p | 720p |\n|---|---|---|\n| 6s | $1.80 | $3.60 |\n| 30s | $9.00 | $18.00 |\n| 60s | $18.00 | $36.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use a front-facing portrait with the mouth visible.\n\n## Also on SandBase\n\nOther InfiniteTalk endpoints: `meigen/infinitetalk/image-to-video`, `meigen/infinitetalk/text-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/meigen/infinitetalk/video-to-video/cover-flare-20261008040644.webp",
+  "cover_url": "https://static.sandbase.ai/covers/meigen/infinitetalk/video-to-video/cover-v9-b59153cd61.jpg",
   "page_url": "https://www.sandbase.ai/model/meigen/infinitetalk/video-to-video",
   "published_at": "2025-09-22T20:17:35.243Z",
   "created_at": "2026-10-06T08:20:20.676Z"

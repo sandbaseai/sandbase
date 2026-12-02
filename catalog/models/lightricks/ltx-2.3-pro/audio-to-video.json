@@ -148,7 +148,7 @@
     }
   ],
   "readme": "# LTX 2.3 Pro Audio to Video\n\nLTX 2.3 Pro audio-to-video: animate an image into a video that follows an audio track, such as a voice or song.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 5,000 characters. |\n| `image` | image URL, required | — | Image to animate. JPEG, PNG, or WebP URL. |\n| `audio` | audio URL, required | — | Audio that drives the video. |\n| `aspect_ratio` | `16:9` / `9:16` | — | Output frame shape. |\n\n## Billing\n\n$0.10 per output second; the output is as long as the audio. The quote before submission assumes 5 seconds.\n\n| Audio | Price |\n|---|---|\n| 5s audio | $0.50 |\n| 10s audio | $1.00 |\n| 20s audio | $2.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the scene and motion; timing follows the audio.\n\n## Also on SandBase\n\nOther LTX 2.3 endpoints: `lightricks/ltx-2.3-pro/text-to-video`, `lightricks/ltx-2.3-pro/image-to-video`, `lightricks/ltx-2.3-pro/retake`, `lightricks/ltx-2.3-pro/video-extend`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/lightricks/ltx-2.3-pro/audio-to-video/cover-flare-20261005042038.webp",
+  "cover_url": "https://static.sandbase.ai/covers/lightricks/ltx-2.3-pro/audio-to-video/cover-v9-4ad1c7093b.jpg",
   "page_url": "https://www.sandbase.ai/model/lightricks/ltx-2.3-pro/audio-to-video",
   "published_at": "2026-03-05T15:26:32.464Z",
   "created_at": "2026-05-15T11:53:16.322Z"

@@ -148,6 +148,18 @@
     },
     {
       "input": {
+        "speed": 1,
+        "text": "The polisher works for weeks on a single blade, moving through a dozen stones, each finer than the last, until the grain of the steel rises to the surface like frost on a window.",
+        "voice": "bm_george"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/4fd37fbe-c8b0-415c-8a28-828dc06a5e67/output/9c609df4-6147-4ffa-a2da-a93e8e8362d1.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "text": "Good evening. Here is the weather forecast: expect light rain across London tonight.",
         "voice": "bm_george"
       },
@@ -159,7 +171,7 @@
     }
   ],
   "readme": "# Kokoro TTS British English\n\nKokoro TTS British English is a lightweight 82M-parameter model that reads British English text quickly with 8 preset voices and adjustable speed.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | `bf_alice` / `bf_emma` / `bf_isabella` / `bf_lily` / `bm_daniel` / `bm_fable` / `bm_george` / `bm_lewis` | `bf_alice` | Preset voice (f = female, m = male). |\n| `speed` | number 0.1–5 | 1 | 0.1–5× speaking rate. |\n\n## Billing\n\n$0.02 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.004 |\n| 1,000 characters | $0.02 |\n| 5,000 characters | $0.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation to control pauses; spell out numbers for exact pronunciation.\n\n## Also on SandBase\n\nRelated: `sandbase-ai/kokoro-tts`, `sandbase-ai/kokoro-tts/brazilian-portuguese`, `sandbase-ai/kokoro-tts/french`, `sandbase-ai/kokoro-tts/hindi`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/kokoro-tts/british-english/cover-5300eb60337a.webp",
+  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/kokoro-tts/british-english/cover-v9-a322749d4f.jpg",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/kokoro-tts/british-english",
   "published_at": "2025-02-14T00:00:00Z",
   "created_at": "2026-11-29T01:08:40.904Z"

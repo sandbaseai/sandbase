@@ -318,10 +318,27 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "images": [
+          "https://static.sandbase.ai/examples/b9654b2b-4b4b-40fa-a416-0be4ef923afb/input/868dc74f-7e3b-4da6-84a6-ae84377e11fa.jpg",
+          "https://static.sandbase.ai/examples/b9654b2b-4b4b-40fa-a416-0be4ef923afb/input/b8366f04-06df-4367-9ee1-f2f56204cac7.jpg"
+        ],
+        "prompt": "character1 climbs into the driver's seat of character2, taps the dashboard, starts the engine and waves passengers aboard before pulling into busy Manila traffic. Tracking shot from the roadside, midday sun.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/b9654b2b-4b4b-40fa-a416-0be4ef923afb/output/bf7e1d11-8f47-4e12-b973-708322b0582c.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Happy Horse 1.1 Reference to Video\n\nCast subjects from reference images into a new Happy Horse 1.1 scene. Refer to each image by number in the prompt to keep its look while the scene plays out.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `images` | image URL[], required | — | Reference images, Image 1, Image 2, … |\n| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `duration` | 3–15 | 5 | Output length in seconds. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `16:9` | Output frame shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay for output seconds: $0.07 at 480p, $0.14 at 720p, and $0.18 at 1080p, Alibaba's list price.\n\n| Output | 480p | 720p | 1080p |\n|---|---|---|---|\n| 3s | $0.21 | $0.42 | $0.54 |\n| 5s (default) | $0.35 | $0.70 | $0.90 |\n| 10s | $0.70 | $1.40 | $1.80 |\n| 15s | $1.05 | $2.10 | $2.70 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Give each reference a role: “Image 1 is the rider, Image 2 is the horse”.\n- Keep one clear subject per reference image.\n\n## Limits\n\n- Reference images only; reference videos are not accepted.\n\n## Also on SandBase\n\nOther Happy Horse endpoints: `alibaba/happy-horse/1.1/text-to-video`, `alibaba/happy-horse/1.1/image-to-video`, `alibaba/happy-horse/video-edit` (edit an existing clip).\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/happy-horse/1.1/reference-to-video/cover-flare-20261004204551.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/happy-horse/1.1/reference-to-video/cover-v9-220f2a0fca.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/happy-horse/1.1/reference-to-video",
   "published_at": "2026-06-22T06:14:49.115Z",
   "created_at": "2026-08-17T09:00:03.847Z"

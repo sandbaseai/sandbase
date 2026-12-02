@@ -168,7 +168,7 @@
     }
   ],
   "readme": "# MiniMax Music 3\n\nMiniMax Music 3 composes a complete song up to five minutes long, with expressive vocals and evolving arrangements, from a style prompt and your lyrics.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Style: genre, mood, instruments, tempo. |\n| `lyrics` | string, required | — | Song lyrics; mark sections like `[verse]`, `[chorus]`. |\n| `duration` | integer 1–300 | 60 | Song length in seconds (1–300). |\n| `seed` | integer 0–2147483647 | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.002 per second of music; the final charge uses the generated length.\n\n| Song | Price |\n|---|---|\n| 30s | $0.06 |\n| 60s | $0.12 |\n| 180s | $0.36 |\n| 300s | $0.60 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Keep style and lyrics separate: style in `prompt`, words in `lyrics`.\n\n## Limits\n\n- Up to 5 minutes.\n\n## Also on SandBase\n\nRelated: `minimax/music/2.6`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/minimax/music/3/cover-flare-20261008040129.webp",
+  "cover_url": "https://static.sandbase.ai/covers/minimax/music/3/cover-v9-076dca865a.jpg",
   "page_url": "https://www.sandbase.ai/model/minimax/music/3",
   "published_at": "2026-10-05T09:33:18Z",
   "created_at": "2026-10-05T10:21:04.844Z"

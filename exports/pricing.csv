@@ -95,7 +95,7 @@ alibaba/qwen-3-tts/1.7b,audio,Alibaba,formula,,,,0.00099,0.00099,,async,POST /v1
 alibaba/qwen-3-tts/clone-voice/0.6b,audio,Alibaba,formula,,,,0.0007,0.0007,,async,POST /v1/run
 alibaba/qwen-3-tts/clone-voice/1.7b,audio,Alibaba,formula,,,,0.0008,0.0008,,async,POST /v1/run
 alibaba/qwen-3-tts/voice-design/1.7b,audio,Alibaba,formula,,,,0.00855,0.00855,,async,POST /v1/run
-alibaba/qwen-audio-3-tts,audio,Alibaba,formula,,,,0.00565,0.00565,,async,POST /v1/run
+alibaba/qwen-audio-3-tts,audio,Alibaba,formula,,,,0.0023,0.0023,,async,POST /v1/run
 alibaba/qwen-image-2,image,Alibaba,formula,,,,0.035,0.035,,async,POST /v1/run
 alibaba/qwen-image-3/edit,image,Alibaba,formula,,,,0.043,0.043,,async,POST /v1/run
 alibaba/qwen-image-3/text-to-image,image,Alibaba,formula,,,,0.04,0.45,,async,POST /v1/run
@@ -1263,7 +1263,7 @@ heygen/lipsync/precision,video,HeyGen,formula,,,,0.5,0.5,,async,POST /v1/run
 heygen/lipsync/speed,video,HeyGen,formula,,,,0.25,0.25,,async,POST /v1/run
 heygen/video-agent/v3,video,HeyGen,formula,,,,1.02,1.02,,async,POST /v1/run
 heygen/voice,audio,HeyGen,formula,,,,0.00264,0.00264,,async,POST /v1/run
-heygen/voice/turbo,audio,HeyGen,formula,,,,0.0003,0.0003,,async,POST /v1/run
+heygen/voice/turbo,audio,HeyGen,formula,,,,0.000544,0.000544,,async,POST /v1/run
 hidream-ai/hidream-o1/dev,image,HiDream,per_call,0.02,,,,,,async,POST /v1/run
 hitem3d/hi3d/image-to-3d,image,Hitem3D,formula,,,,0.4,0.9,,async,POST /v1/run
 hitem3d/hi3d/multi-view-to-3d,image,Hitem3D,formula,,,,0.4,0.9,,async,POST /v1/run
@@ -2472,6 +2472,7 @@ tripo3d/tripo/image-to-multiview,image,Tripo3D,per_call,0.1,,,,,,async,POST /v1/
 tripo3d/tripo/image-to-splat,image,Tripo3D,per_call,0.3,,,,,,async,POST /v1/run
 tripo3d/tripo/part-completion,image,Tripo3D,formula,,,,0.7,0.9,,async,POST /v1/run
 tripo3d/tripo/remesh,image,Tripo3D,formula,,,,0.1,0.4,,async,POST /v1/run
+tripo3d/tripo/retarget,image,Tripo3D,formula,,,,0.1,0.1,,async,POST /v1/run
 tripo3d/tripo/rig,image,Tripo3D,per_call,0.25,,,,,,async,POST /v1/run
 tripo3d/tripo/rig-check,image,Tripo3D,free,0,,,,,,async,POST /v1/run
 tripo3d/tripo/segment,image,Tripo3D,per_call,0.4,,,,,,async,POST /v1/run
@@ -2912,6 +2913,7 @@ z-ai/glm-5.2,llm,Z-Ai,per_token,,1.4,4.4,,,,sync,POST /v1/chat/completions
 z-ai/glm-5.3,llm,Z-Ai,per_token,,1.4,4.4,,,,sync,POST /v1/chat/completions
 z-ai/glm-5.3-flash,llm,Z-Ai,per_token,,0.15,0.5,,,,sync,POST /v1/chat/completions
 z-ai/glm-5.3-flashx,llm,Z-Ai,per_token,,0.37,1.25,,,,sync,POST /v1/chat/completions
+z-ai/glm-5.4,llm,Z-Ai,per_token,,1.4,4.4,,,,sync,POST /v1/chat/completions
 z-image/turbo,image,Z-Image,per_call,0.015,,,,,,async,POST /v1/run
 zhihu/answer-list,api,Zhihu,per_call,0.014286,,,,,,sync,POST /v1/run
 zhihu/search,api,Zhihu,per_call,0.028571,,,,,,sync,POST /v1/run

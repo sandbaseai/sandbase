@@ -251,7 +251,7 @@
     }
   ],
   "readme": "# Vidu Q3 Image to Video\n\nVidu Q3 image-to-video: animate a first frame, optionally toward a last frame, into a 1–16 second clip with native audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,000 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `end_image` | image URL | — | Optional last frame. |\n| `audio` | boolean | true | Generate native audio. Same price on or off. |\n| `resolution` | `360p` / `540p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `duration` | integer 1–16 | 5 | Output length in seconds. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay for output seconds: $0.07 at 360p or 540p, $0.154 at 720p, $0.16 at 1080p.\n\n| Output | 540p | 720p | 1080p |\n|---|---|---|---|\n| 4s | $0.28 | $0.616 | $0.64 |\n| 5s (default) | $0.35 | $0.77 | $0.80 |\n| 8s | $0.56 | $1.232 | $1.28 |\n| 16s | $1.12 | $2.464 | $2.56 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound.\n\n## Also on SandBase\n\nOther Vidu Q3 endpoints: `vidu/q3/text-to-video`, `vidu/q3/reference-to-video/mix`, `vidu/q3/text-to-video/turbo`, `vidu/q3/image-to-video/turbo`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/vidu/q3/image-to-video/cover-flare-20261005082741.webp",
+  "cover_url": "https://static.sandbase.ai/covers/vidu/q3/image-to-video/cover-v9-a94651e3cf.jpg",
   "page_url": "https://www.sandbase.ai/model/vidu/q3/image-to-video",
   "published_at": "2026-01-31T07:34:05.888Z",
   "created_at": "2026-05-15T11:01:23.743Z"

@@ -126,7 +126,7 @@
     }
   ],
   "readme": "# Sync 3 Avatar Image to Video\n\nSync 3 Avatar animates the face in a still image so it speaks the provided audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Face to animate. JPEG, PNG, or WebP URL. |\n| `audio` | audio URL, required | — | Speech to sync. |\n\n## Billing\n\n$0.135 per output second. The quote before submission assumes 5 seconds; the final charge uses the measured length.\n\n| Output | Price |\n|---|---|\n| 5s | $0.675 |\n| 30s | $4.05 |\n| 60s | $8.10 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `sync/lipsync/3.0/video-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/sync/lipsync/3.0/image-to-video/cover-flare-20261008040154.webp",
+  "cover_url": "https://static.sandbase.ai/covers/sync/lipsync/3.0/image-to-video/cover-v9-ec6e43db1d.jpg",
   "page_url": "https://www.sandbase.ai/model/sync/lipsync/3.0/image-to-video",
   "published_at": "2026-06-22T18:42:24.951Z",
   "created_at": "2026-10-06T08:11:12.185Z"

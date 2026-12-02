@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "bytedance/seed-audio/1.5/stem-separation", "audio": "https://storage.googleapis.com/falserverless/example_inputs/qwen3-tts/clone_in.mp3"}'
+  -d '{"model": "bytedance/seed-audio/1.5/stem-separation", "audio": "https://static.sandbase.ai/examples/194e5a57-f9c3-481a-ab69-87ffe4e149bb/input/aff7be17-3302-478d-b4e7-557c04a59124.mp3", "prompt": "Separate each speaker into its own track, then the rain and glass sound effects, then the jazz music. Name and describe each track."}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('bytedance/seed-audio/1.5/stem-separation', {'audio': 'https://storage.googleapis.com/falserverless/example_inputs/qwen3-tts/clone_in.mp3'})
+result = SandBase().run('bytedance/seed-audio/1.5/stem-separation', {'audio': 'https://static.sandbase.ai/examples/194e5a57-f9c3-481a-ab69-87ffe4e149bb/input/aff7be17-3302-478d-b4e7-557c04a59124.mp3', 'prompt': 'Separate each speaker into its own track, then the rain and glass sound effects, then the jazz music. Name and describe each track.'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("bytedance/seed-audio/1.5/stem-separation", {
-  "audio": "https://storage.googleapis.com/falserverless/example_inputs/qwen3-tts/clone_in.mp3"
+  "audio": "https://static.sandbase.ai/examples/194e5a57-f9c3-481a-ab69-87ffe4e149bb/input/aff7be17-3302-478d-b4e7-557c04a59124.mp3",
+  "prompt": "Separate each speaker into its own track, then the rain and glass sound effects, then the jazz music. Name and describe each track."
 });
 console.log(result.outputs);
 ```
@@ -49,7 +50,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "bytedance/seed-audio/1.5/stem-separation", sandbase.Params{
-	"audio": "https://storage.googleapis.com/falserverless/example_inputs/qwen3-tts/clone_in.mp3",
+	"audio": "https://static.sandbase.ai/examples/194e5a57-f9c3-481a-ab69-87ffe4e149bb/input/aff7be17-3302-478d-b4e7-557c04a59124.mp3",
+	"prompt": "Separate each speaker into its own track, then the rain and glass sound effects, then the jazz music. Name and describe each track.",
 })
 ```
 

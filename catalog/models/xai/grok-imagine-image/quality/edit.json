@@ -170,10 +170,36 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "images": [
+          "https://static.sandbase.ai/examples/850bc733-2ac3-4e49-9eaa-0553e7cef011/input/a2a67b4b-c4b1-4632-ae1f-14fce4047e2d.jpg"
+        ],
+        "prompt": "Change it to a snowy winter night with the aurora above the mountains"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/850bc733-2ac3-4e49-9eaa-0553e7cef011/output/0966bf9e-5a33-46c6-b5b9-be401304b69b.jpg"
+        }
+      ]
+    },
+    {
+      "input": {
+        "images": [
+          "https://static.sandbase.ai/examples/0a426d17-bfd8-447d-82e5-174d86e10e10/input/44b5310f-5ec8-4b87-b17b-ff0b038ae7c9.jpg"
+        ],
+        "prompt": "Make all the fruit look like it is made of clear coloured glass"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/0a426d17-bfd8-447d-82e5-174d86e10e10/output/f94e6af0-7044-4766-b42e-abb4dcb1a67e.jpg"
+        }
+      ]
     }
   ],
   "readme": "# Grok Imagine Image Quality Edit\n\nGrok Imagine Image (Quality) edit: change or combine images with an instruction.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 8,000 characters. |\n| `images` | image URL[] | — | Images to edit or combine, Image 1, Image 2, … |\n| `resolution` | `1k` / `2k` | `1k` | Sets the per-image rate. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n\n## Billing\n\n$0.05 per output image at 1K and $0.07 at 2K, plus $0.01 per input image.\n\n| Request | 1k | 2k |\n|---|---|---|\n| 1 input image | $0.06 | $0.08 |\n| 3 input images | $0.08 | $0.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Quote any text that must appear.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther Grok Imagine Image endpoints: `xai/grok-imagine-image/quality`, `xai/grok-imagine-image/edit`, `xai/grok-imagine-image/2.0/text-to-image`, `xai/grok-imagine-image/2.0/edit`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/xai/grok-imagine-image/quality/edit/cover-flare-20261005052402.webp",
+  "cover_url": "https://static.sandbase.ai/covers/xai/grok-imagine-image/quality/edit/cover-v9-079c4e9043.jpg",
   "page_url": "https://www.sandbase.ai/model/xai/grok-imagine-image/quality/edit",
   "published_at": "2026-05-07T00:48:30.326Z",
   "created_at": "2026-06-01T14:44:06.834Z"

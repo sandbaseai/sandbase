@@ -132,7 +132,7 @@
     }
   ],
   "readme": "# CassetteAI Sound Effects Generator\n\nCassetteAI Sound Effects Generator creates realistic sound effects up to 30 seconds long from a prompt.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Sound to generate. |\n| `duration` | integer 1–30 | 10 | Length in seconds. |\n\n## Billing\n\n$0.01 per generation, whatever the duration.\n\n| Request | Price |\n|---|---|\n| One sound | $0.01 |\n| 10 sounds | $0.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name the source and the setting, for example `glass shattering on a tile floor`.\n\n## Also on SandBase\n\nRelated: `cassetteai/music-generator`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/cassetteai/sound-effects-generator/cover-c30340ab24c6.webp",
+  "cover_url": "https://static.sandbase.ai/covers/cassetteai/sound-effects-generator/cover-v9-f1e835e5fa.jpg",
   "page_url": "https://www.sandbase.ai/model/cassetteai/sound-effects-generator",
   "published_at": "2025-04-03T22:14:05.362Z",
   "created_at": "2026-11-29T00:09:50.403Z"

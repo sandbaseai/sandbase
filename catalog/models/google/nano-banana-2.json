@@ -303,18 +303,31 @@
     },
     {
       "input": {
-        "aspect_ratio": "3:2",
-        "prompt": "Use image search to find accurate images of a resplendent quetzal bird. Create a beautiful 3:2 wallpaper of this bird, with a natural top to bottom gradient and minimal composition."
+        "aspect_ratio": "2:3",
+        "prompt": "A vintage travel poster that reads \"KYOTO 1965\" in bold serif letters at the top, a red pagoda under cherry blossoms, flat screen-print colours, paper texture",
+        "resolution": "1K"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/dafc3d87-77d0-4de2-ad2b-53e3afe77df1/output/ef02814d-4527-4d06-a933-2c265b757fa9.png"
+          "url": "https://static.sandbase.ai/examples/17b7cfdb-1b6c-4a45-a274-93d0b4836f1f/output/90d62a6c-4787-4c0b-a260-6c89a07c375d.jpg"
+        }
+      ]
+    },
+    {
+      "input": {
+        "aspect_ratio": "1:1",
+        "prompt": "Studio product shot of a matte ceramic coffee cup on a pale terracotta pedestal, a single soft key light, gentle shadow, minimal commercial photography",
+        "resolution": "1K"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/f1a8fd3e-edc9-4ddf-80a1-593e33ad67b9/output/c61d6b7d-06c2-4670-aa3a-aada8e2322dd.jpg"
         }
       ]
     }
   ],
   "readme": "# Nano Banana 2 Text to Image\n\nNano Banana 2 (Gemini 3.1 Flash Image) is Google's fast image model with near-Pro quality, extreme aspect ratios up to 8:1, and optional web and image search grounding for current or factual subjects.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` / `4:1` / `1:4` / `8:1` / `1:8` | `1:1` | Output frame shape. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `resolution` | `0.5K` / `1K` / `2K` / `4K` | `1K` | Sets the per-image rate. |\n| `enable_web_search` | boolean | false | Ground the image in Google Search results. |\n| `enable_image_search` | boolean | false | Use image search results as visual references. |\n\n## Billing\n\n$0.045 at 0.5K, $0.067 at 1K, $0.101 at 2K, and $0.151 at 4K per image, Google's list price. Turning on `enable_web_search` or `enable_image_search` adds $0.014 per request (charged once even if both are on).\n\n| Request | 0.5K | 1K | 2K | 4K |\n|---|---|---|---|---|\n| One image | $0.045 | $0.067 | $0.101 | $0.151 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Turn on `enable_web_search` for real places, products, or events.\n- Quote all text that must appear.\n\n## Limits\n\n- One image per request.\n\n## Also on SandBase\n\nOther Nano Banana endpoints: `google/nano-banana-pro`, `google/nano-banana-pro/edit`, `google/nano-banana-2/edit`, `google/nano-banana-2-lite`, `google/nano-banana-2-lite/edit`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/google/nano-banana-2/cover-flare-20261004201502.webp",
+  "cover_url": "https://static.sandbase.ai/covers/google/nano-banana-2/cover-v9-fef785d637.jpg",
   "page_url": "https://www.sandbase.ai/model/google/nano-banana-2",
   "published_at": "2026-02-26T16:08:01.361Z",
   "created_at": "2026-04-28T02:32:46.755Z"

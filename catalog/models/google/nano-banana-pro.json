@@ -175,28 +175,30 @@
     {
       "input": {
         "aspect_ratio": "1:1",
-        "prompt": "An icon representing a cute dog. The background is white. Make the icons in a colorful and tactile 3D style. No text."
+        "prompt": "Studio product shot of a matte ceramic coffee cup on a pale terracotta pedestal, a single soft key light, gentle shadow, minimal commercial photography",
+        "resolution": "1K"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/3b57bf51-38ae-4fa8-af73-be936b3802a1/output/d9a5e28a-4645-4889-9bfc-4a786e7e7e44.jpg"
+          "url": "https://static.sandbase.ai/examples/4fef9c42-ed79-4ae4-99fa-bd942fbef292/output/bfee7925-b074-4653-94cc-4a666bb5c11a.jpg"
         }
       ]
     },
     {
       "input": {
-        "aspect_ratio": "16:9",
-        "prompt": "A photo of an everyday scene at a busy cafe serving breakfast. In the foreground is an anime man with blue hair, one of the people is a pencil sketch, another is a claymation person."
+        "aspect_ratio": "4:5",
+        "prompt": "A street portrait of an elderly fisherman mending a net at dawn in a small harbour, weathered hands in focus, soft golden side light, shallow depth of field, 85mm photograph",
+        "resolution": "1K"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/3a28f7e5-c287-4150-b803-e479215b37a1/output/7258732f-1ed8-4ce6-bcc6-69c661b88657.jpg"
+          "url": "https://static.sandbase.ai/examples/a91e14bf-5b11-4757-9463-5a5ae2e9d05a/output/d6f87ed9-4f99-4725-a66c-b9bddf57e42e.jpg"
         }
       ]
     }
   ],
   "readme": "# Nano Banana Pro Text to Image\n\nNano Banana Pro (Gemini 3 Pro Image) is Google's highest-quality image model: strong reasoning over the prompt, accurate multilingual text in the image, and 1K to 4K output.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `1:1` | Output frame shape. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `resolution` | `1K` / `2K` / `4K` | `1K` | Sets the per-image rate. |\n\n## Billing\n\n$0.134 per image at 1K or 2K and $0.24 at 4K, Google's list price.\n\n| Request | 1K | 2K | 4K |\n|---|---|---|---|\n| One image | $0.134 | $0.134 | $0.24 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the image like a brief to a designer: subject, layout, style, and text.\n- Quote all text that must appear.\n- Use 2K or 4K for posters and print.\n\n## Limits\n\n- One image per request.\n\n## Also on SandBase\n\nOther Nano Banana endpoints: `google/nano-banana-pro/edit`, `google/nano-banana-2`, `google/nano-banana-2/edit`, `google/nano-banana-2-lite`, `google/nano-banana-2-lite/edit`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/google/nano-banana-pro/cover-flare-20261005084041.webp",
+  "cover_url": "https://static.sandbase.ai/covers/google/nano-banana-pro/cover-v9-58c2c0d949.jpg",
   "page_url": "https://www.sandbase.ai/model/google/nano-banana-pro",
   "published_at": "2025-11-20T14:24:45.001Z",
   "created_at": "2026-04-09T06:51:44.044Z"

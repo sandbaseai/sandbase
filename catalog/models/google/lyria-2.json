@@ -147,7 +147,7 @@
     }
   ],
   "readme": "# Lyria 2\n\nLyria 2 is Google's instrumental music model: one 30-second 48 kHz WAV clip per request.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, up to 2000 chars, required | — | Genre, mood, instruments, tempo. |\n| `negative_prompt` | string | `low quality` | What to leave out, e.g. `vocals`. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.10 per 30-second clip.\n\n| Request | Price |\n|---|---|\n| One clip | $0.10 |\n| 10 clips | $1.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Lyria 2 makes instrumentals only; describe instruments and mood rather than lyrics.\n\n## Also on SandBase\n\nRelated: `google/lyria-3.5`, `google/lyria-3-clip-preview`, `google/lyria-3-pro-preview`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/google/lyria-2/cover-a108c337883d.webp",
+  "cover_url": "https://static.sandbase.ai/covers/google/lyria-2/cover-v9-305b092746.jpg",
   "page_url": "https://www.sandbase.ai/model/google/lyria-2",
   "published_at": "2025-05-20T20:05:49.336Z",
   "created_at": "2026-05-15T23:12:55.324Z"

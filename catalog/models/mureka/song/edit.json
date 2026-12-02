@@ -495,7 +495,7 @@
     }
   ],
   "readme": "# Mureka Song Edit\n\nMureka Song Edit replaces the vocals in one region (at least 3 seconds) of a Mureka song or uploaded audio with new lyrics.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `song_id` | string | — | From `mureka/9.5/song`, `mureka/9/song` or `mureka/8/song`. One of `song_id` / `upload_audio_id`. |\n| `upload_audio_id` | string | — | From `mureka/files/upload` (purpose `audio`). One of `song_id` / `upload_audio_id`. |\n| `lyrics` | string, required, up to 3,000 chars | — | New lyrics for the region. |\n| `edit_start` | integer (ms), required | — | Region start in milliseconds. |\n| `edit_end` | integer (ms), required | — | Region end in milliseconds; region ≥ 3 s. |\n\n## Output\n\n- `url`: generated audio file.\n- `song_id`: reusable ID for other Mureka models that accept `song_id`.\n- `lyrics_sections`: timed lyric sections (times in milliseconds), when available.\n\n## Billing\n\n$0.10 per edited region. Each request returns one song.\n\n| Request | Price |\n|---|---|\n| One edit | $0.10 |\n| 10 edits | $1.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Match the replacement lyrics to the length of the region you rewrite.\n\n## Also on SandBase\n\nRelated: `mureka/9.5/song`, `mureka/8/song/extend`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/mureka/song/edit/cover-f5979c419a71.webp",
+  "cover_url": "https://static.sandbase.ai/covers/mureka/song/edit/cover-v9-d48f7fe364.jpg",
   "page_url": "https://www.sandbase.ai/model/mureka/song/edit",
   "published_at": "2026-10-30T21:13:58.965Z",
   "created_at": "2026-11-29T00:54:33.861Z"

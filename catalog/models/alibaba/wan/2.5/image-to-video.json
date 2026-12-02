@@ -203,7 +203,7 @@
     }
   ],
   "readme": "# Wan 2.5 Image to Video\n\nWan 2.5 image-to-video: animate a picture into a 5 or 10 second clip, optionally driven by an audio track.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `audio` | audio URL | — | Optional WAV/MP3 URL that drives speech or rhythm. |\n| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `duration` | 5 / 10 | 5 | Output length in seconds. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay for output seconds: $0.05 at 480p, $0.10 at 720p, and $0.15 at 1080p. Input images and audio are not metered.\n\n| Output | 480p | 720p | 1080p |\n|---|---|---|---|\n| 5s (default) | $0.25 | $0.50 | $0.75 |\n| 10s | $0.50 | $1.00 | $1.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the motion and camera, not what is already in the picture.\n\n## Limits\n\n- Durations are 5 or 10 seconds only.\n\n## Also on SandBase\n\nOther Wan 2.5 endpoints: `alibaba/wan/2.5/text-to-video`, `alibaba/wan/2.5/text-to-image`, `alibaba/wan/2.5/image-to-image`, `alibaba/wan/2.7/image-to-video` (newer).\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.5/image-to-video/cover-flare-20261005003355.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.5/image-to-video/cover-v9-1207309489.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/wan/2.5/image-to-video",
   "published_at": "2025-09-24T01:52:47.88Z",
   "created_at": "2026-05-15T03:29:52.467Z"

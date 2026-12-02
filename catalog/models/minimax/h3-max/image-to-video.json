@@ -187,10 +187,36 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "duration": 5,
+        "image": "https://static.sandbase.ai/examples/654bc09a-0358-4889-8889-efa12ea6da8c/input/e1866b6d-5c62-4cc3-9e9f-ab36078109de.jpg",
+        "prompt": "People walk past the bakery and the door swings open",
+        "resolution": "768P"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/654bc09a-0358-4889-8889-efa12ea6da8c/output/39eeefd0-e0f9-4e36-8360-578fa3ce43e2.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "duration": 5,
+        "image": "https://static.sandbase.ai/examples/05957ab9-f6e2-41da-af0b-c27033cb42ee/input/ea8057fc-f884-40bc-b8ed-77e3e3b7377d.jpg",
+        "prompt": "Sunlight moves across the room as the curtains sway in a breeze",
+        "resolution": "768P"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/05957ab9-f6e2-41da-af0b-c27033cb42ee/output/b192059d-b83b-440b-b00e-673d74c98cb5.mp4"
+        }
+      ]
     }
   ],
   "readme": "# MiniMax H3 Max Image to Video\n\nMiniMax H3 Max image-to-video: animate a first frame, optionally toward a last frame, into a 5–15 second clip with native audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `end_image` | image URL | — | Optional last frame. |\n| `resolution` | `480P` / `768P` | `768P` | Sets the per-second rate. |\n| `duration` | integer 5–15 | 5 | Output length in seconds. |\n| `prompt_expansion_mode` | `balanced` / `quality` | `balanced` | `balanced` rewrites the prompt lightly; `quality` expands it more for richer detail. |\n\n## Billing\n\nYou pay for output seconds: $0.08 at 768P and $0.05 at 480P.\n\n| Output | 768P | 480P |\n|---|---|---|\n| 5s (default) | $0.40 | $0.25 |\n| 10s | $0.80 | $0.50 |\n| 15s | $1.20 | $0.75 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound in order.\n- Quote dialogue and name the speaker.\n\n## Limits\n\n- Clips are 5–15 seconds.\n\n## Also on SandBase\n\nOther MiniMax H3 Max endpoints: `minimax/h3-max/text-to-video`, `minimax/h3-max/reference-to-video`, `minimax/h3/image-to-video` (2K).\n",
-  "cover_url": "https://static.sandbase.ai/covers/minimax/h3-max/image-to-video/cover-flare-20261004175940.webp",
+  "cover_url": "https://static.sandbase.ai/covers/minimax/h3-max/image-to-video/cover-v9-85bcca4ca3.jpg",
   "page_url": "https://www.sandbase.ai/model/minimax/h3-max/image-to-video",
   "published_at": "2026-08-26T20:25:10.052Z",
   "created_at": "2026-08-31T04:13:11.722Z"

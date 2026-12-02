@@ -185,7 +185,7 @@
     }
   ],
   "readme": "# Seedream 5.0 Pro Edit\n\nSeedream 5.0 Pro edit: change or fuse up to 10 images with an instruction while keeping identity, products, and text consistent.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `images` | image URL[] (≤10), required | — | Images to edit or combine, Image 1, Image 2, … |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Omit to follow the first input image. |\n| `num_images` | integer 1–1 | 1 | Fixed at 1. |\n| `output_format` | `jpeg` / `png` | `jpeg` | Output file format. |\n\n## Billing\n\n$0.09 per output image plus $0.003 for each input image after the first.\n\n| Inputs | Price |\n|---|---|\n| 1 input image | $0.09 |\n| 3 input images | $0.096 |\n| 10 input images | $0.117 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Say which image is the base and what each other image contributes.\n- List what must not change.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther Seedream endpoints: `bytedance/seedream/5.0/pro`, `bytedance/seedream/5.0/lite`, `bytedance/seedream/5.0/lite/edit`, `bytedance/seedream/5.0/flash`, `bytedance/seedream/5.0/flash/edit`, `bytedance/seedream/4.5`, `bytedance/seedream/4.5/edit`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/bytedance/seedream/5.0/pro/edit/cover-flare-20261004192108.webp",
+  "cover_url": "https://static.sandbase.ai/covers/bytedance/seedream/5.0/pro/edit/cover-v9-cd80d6e4e1.jpg",
   "page_url": "https://www.sandbase.ai/model/bytedance/seedream/5.0/pro/edit",
   "published_at": "2026-07-08T13:18:29.411Z",
   "created_at": "2026-07-11T02:10:31.84Z"

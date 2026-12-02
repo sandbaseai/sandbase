@@ -201,7 +201,7 @@
     }
   ],
   "readme": "# Flux 3 Edit\n\nFLUX 3 by Black Forest Labs edits up to 10 reference images from an instruction, with strong prompt adherence and typography at resolution tiers from 512px to 4K.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `images` | image URL[], required | — | Images to edit, Image 1 to Image 10. |\n| `resolution` | `512sq` / `768sq` / `1k` / `2k` / `4k` | `1k` | Size tier; sets the per-image rate. |\n| `output_format` | `jpeg` / `png` | `jpeg` | Output file format. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n\n## Billing\n\nBFL's official per-image tiers: $0.041 for the 512 and 768 square tiers, $0.048 at 1K, $0.10 at 2K, $0.607 at 4K.\n\n| Request | 512sq | 1k | 2k | 4k |\n|---|---|---|---|---|\n| One image | $0.041 | $0.048 | $0.10 | $0.607 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Quote any text that must appear and say where it goes.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther FLUX 3 endpoints: `bfl/flux-3/text-to-image`, `bfl/flux-3/text-to-video`, `bfl/flux-3/image-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/bfl/flux-2/pro/edit/cover-flare-20261005013628.webp",
+  "cover_url": "https://static.sandbase.ai/covers/bfl/flux-3/edit/cover-v9-352e2dddd2.jpg",
   "page_url": "https://www.sandbase.ai/model/bfl/flux-3/edit",
   "published_at": "2026-10-01T19:10:40.535Z",
   "created_at": "2026-10-06T10:42:31.124Z"

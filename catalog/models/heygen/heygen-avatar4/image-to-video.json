@@ -174,7 +174,7 @@
     }
   ],
   "readme": "# HeyGen Avatar 4 Image to Video\n\nHeyGen Avatar 4: turn a single photo into a talking presenter, driven by a script or an audio track.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string | — | Script to speak. |\n| `image` | image URL, required | — | Photo of the presenter. JPEG, PNG, or WebP URL. |\n| `audio` | audio URL | — | Optional voice track. |\n| `aspect_ratio` | `16:9` / `9:16` / `4:5` / `5:4` / `1:1` | — | Output frame shape. |\n| `voice` | string | `Melissa` | Voice for the script. |\n| `resolution` | `360p` / `480p` / `540p` / `720p` / `1080p` | `720p` | Video resolution preset. |\n| `talking_style` | `stable` / `expressive` | `stable` | `expressive` adds more head and hand motion. |\n\n## Billing\n\n$0.10 per output second; length follows the audio or the spoken script. The quote before submission assumes 5 seconds.\n\n| Output | Price |\n|---|---|\n| 5s | $0.50 |\n| 30s | $3.00 |\n| 60s | $6.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use a front-facing photo with the face clearly visible.\n\n## Also on SandBase\n\nRelated: `heygen/avatar5/digital-twin`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/heygen/heygen-avatar4/image-to-video/cover-flare-20261005033227.webp",
+  "cover_url": "https://static.sandbase.ai/covers/heygen/heygen-avatar4/image-to-video/cover-v9-d1fffc566f.jpg",
   "page_url": "https://www.sandbase.ai/model/heygen/heygen-avatar4/image-to-video",
   "published_at": "2026-02-23T18:33:44.115Z",
   "created_at": "2026-05-15T13:20:26.555Z"

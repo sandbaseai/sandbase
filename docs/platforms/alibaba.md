@@ -17,7 +17,7 @@ Call 88 Alibaba models through SandBase with one API key: no separate account, o
 | [`alibaba/qwen-3-tts/clone-voice/0.6b`](../models/alibaba/qwen-3-tts/clone-voice/0.6b.md) | Qwen 3 TTS - Clone Voice [0.6B] builds a reusable speaker embedding (safetensors file) from up to 5 minutes of reference speech. Pass the… | about $0.0007 per call |
 | [`alibaba/qwen-3-tts/clone-voice/1.7b`](../models/alibaba/qwen-3-tts/clone-voice/1.7b.md) | Qwen 3 TTS - Clone Voice [1.7B] builds a reusable speaker embedding (safetensors file) from up to 5 minutes of reference speech. Pass the… | about $0.0008 per call |
 | [`alibaba/qwen-3-tts/voice-design/1.7b`](../models/alibaba/qwen-3-tts/voice-design/1.7b.md) | Qwen 3 TTS Voice Design [1.7B] creates a new voice from a natural-language description and speaks your text with it, in 10 languages… | from $0.00855 per run, depending on parameters |
-| [`alibaba/qwen-audio-3-tts`](../models/alibaba/qwen-audio-3-tts.md) | Qwen Audio 3.0 TTS Flash by Alibaba converts text into natural speech in 10 languages with 45 preset voices. It is tuned for fast… | from $0.00565 per run, depending on parameters |
+| [`alibaba/qwen-audio-3-tts`](../models/alibaba/qwen-audio-3-tts.md) | Qwen Audio 3.0 TTS Flash by Alibaba converts text into natural speech in 10 languages with 45 preset voices. It is tuned for fast… | from $0.0023 per run, depending on parameters |
 | [`alibaba/qwen-image-2`](../models/alibaba/qwen-image-2.md) | Alibaba Qwen Image 2 text-to-image model with high-quality generation and configurable output format. | from $0.035 per run, depending on parameters |
 | [`alibaba/qwen-image-3/edit`](../models/alibaba/qwen-image-3/edit.md) | Alibaba Qwen Image 3 image editing model with support for up to three reference images. | from $0.043 per run, depending on parameters |
 | [`alibaba/qwen-image-3/text-to-image`](../models/alibaba/qwen-image-3/text-to-image.md) | Qwen Image 3 by Alibaba - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios, styles,… | from $0.04 to $0.45 per run, depending on parameters |
@@ -98,7 +98,7 @@ Call 88 Alibaba models through SandBase with one API key: no separate account, o
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/flashvsr", "video": "<video>", "resolution": "1080p"}'
+  -d '{"model": "alibaba/flashvsr", "resolution": "2k", "video": "https://static.sandbase.ai/examples/8acd0d8a-088b-4604-ad72-5a0dcbc434c7/input/1864c7a4-c2eb-424c-905d-26de902f8c5c.mp4"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

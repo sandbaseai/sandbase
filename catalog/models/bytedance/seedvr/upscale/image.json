@@ -131,7 +131,7 @@
     }
   ],
   "readme": "# SeedVR2 Image Upscale\n\nSeedVR2 restores and upscales a single image to 2K or 4K, sharpening detail without changing content.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Image to upscale. JPEG, PNG, or WebP URL. |\n| `target_resolution` | `2k` / `4k` | `4k` | Output long-side tier. |\n| `output_format` | `png` / `jpg` | `jpg` | Output file format. |\n\n## Billing\n\n$0.01 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.01 |\n\nFailed runs are not charged.\n\n## Limits\n\n- One image per request.\n\n## Also on SandBase\n\nRelated: `bytedance/seedvr/upscale/video`, `topaz/upscale/image` (Topaz).\n",
-  "cover_url": "https://static.sandbase.ai/covers/bytedance/seedvr/upscale/image/cover-flare-20261005014144.webp",
+  "cover_url": "https://static.sandbase.ai/covers/bytedance/seedvr/upscale/image/cover-v9-9df08d7cea.jpg",
   "page_url": "https://www.sandbase.ai/model/bytedance/seedvr/upscale/image",
   "published_at": "2025-09-22T18:19:28.476Z",
   "created_at": "2026-05-11T05:46:36.213Z"

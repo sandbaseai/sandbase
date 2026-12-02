@@ -1,14 +1,14 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-02T04:31:17Z",
+ "generated_at": "2026-12-02T08:33:32Z",
  "base_url": "https://api.sandbase.ai",
- "count": 2978,
+ "count": 2980,
  "counts_by_type": {
   "api": 2247,
-  "image": 219,
+  "image": 220,
   "video": 215,
   "audio": 162,
-  "llm": 133,
+  "llm": 134,
   "embedding": 2
  },
  "models": [
@@ -47022,8 +47022,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.00565,
-    "usd_to": 0.00565
+    "usd_from": 0.0023,
+    "usd_to": 0.0023
    },
    "record": "catalog/models/alibaba/qwen-audio-3-tts.json"
   },
@@ -47789,8 +47789,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.0003,
-    "usd_to": 0.0003
+    "usd_from": 0.000544,
+    "usd_to": 0.000544
    },
    "record": "catalog/models/heygen/voice/turbo.json"
   },
@@ -54288,6 +54288,27 @@
    "record": "catalog/models/tripo3d/tripo/remesh.json"
   },
   {
+   "name": "tripo3d/tripo/retarget",
+   "display_name": "Tripo Retarget",
+   "type": "image",
+   "vendor": "Tripo3D",
+   "description": "Tripo Retarget applies preset animations to an already-rigged 3D model, such as a Tripo Rig output, without rigging it again.",
+   "tags": [
+    "3d-to-3d",
+    "character-animation"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.1,
+    "usd_to": 0.1
+   },
+   "record": "catalog/models/tripo3d/tripo/retarget.json"
+  },
+  {
    "name": "tripo3d/tripo/rig",
    "display_name": "Tripo Rig",
    "type": "image",
@@ -57957,6 +57978,32 @@
     }
    },
    "record": "catalog/models/z-ai/glm-5.3-flashx.json"
+  },
+  {
+   "name": "z-ai/glm-5.4",
+   "display_name": "Z.ai: GLM 5.4",
+   "type": "llm",
+   "vendor": "Z-Ai",
+   "description": "GLM-5.4 is Z.ai's flagship model for complex software engineering, long-horizon agent work and code-driven tasks such as game building, video editing and 3D modeling. It is the first GLM built on a Loop Transformer, which runs 28 shared layers of the GLM-5 base model twice to…",
+   "tags": [
+    "chat",
+    "vision",
+    "reasoning",
+    "structured_output",
+    "function_calling"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/chat/completions",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 1.4,
+     "output": 4.4
+    }
+   },
+   "record": "catalog/models/z-ai/glm-5.4.json"
   },
   {
    "name": "z-ai/glm-5.5",

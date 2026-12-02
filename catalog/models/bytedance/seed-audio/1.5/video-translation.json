@@ -220,7 +220,46 @@
     ],
     "reference_price": 0.9
   },
+  "examples": [
+    {
+      "input": {
+        "target_language": "es-ES",
+        "video": "https://static.sandbase.ai/examples/e78354ab-8789-47c1-95db-ad648bb9eaaf/input/b6620cc0-4b46-46e6-9165-76ae63bcb22e.mp4"
+      },
+      "output": [
+        {
+          "audio_url": "https://static.sandbase.ai/examples/e78354ab-8789-47c1-95db-ad648bb9eaaf/output/d41bb325-e3ad-4ac2-8f43-401168ee697e.mp3",
+          "source_subtitles_url": "https://static.sandbase.ai/examples/e78354ab-8789-47c1-95db-ad648bb9eaaf/output/efd72d7f-89b1-4820-8b25-86cd4e3fa0dd.bin",
+          "subtitles_url": "https://static.sandbase.ai/examples/e78354ab-8789-47c1-95db-ad648bb9eaaf/output/0d6dcebe-fd01-4408-979d-a74aba09e6a6.bin",
+          "url": "https://static.sandbase.ai/examples/e78354ab-8789-47c1-95db-ad648bb9eaaf/output/a82e7987-cab1-4e83-a548-7f4d98fb0519.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "dialogue_enhancement": "medium",
+        "glossaries": [
+          {
+            "source": "OmniHuman",
+            "target": "OmniHuman"
+          }
+        ],
+        "target_language": "ja",
+        "video": "https://static.sandbase.ai/examples/61558c72-966a-46d6-844e-06b3550f9f3c/input/6b559b19-aa43-48f7-a24f-a62d781e4015.mp4"
+      },
+      "output": [
+        {
+          "audio_url": "https://static.sandbase.ai/examples/61558c72-966a-46d6-844e-06b3550f9f3c/output/375eb963-2553-4056-b9bf-7b9bb12109b6.mp3",
+          "source_subtitles_url": "https://static.sandbase.ai/examples/61558c72-966a-46d6-844e-06b3550f9f3c/output/b8dd421e-d598-4e36-8292-35adb24bf8e7.bin",
+          "subtitles_url": "https://static.sandbase.ai/examples/61558c72-966a-46d6-844e-06b3550f9f3c/output/13d51d6b-e2e4-4557-9b51-14d9c2c49dda.bin",
+          "url": "https://static.sandbase.ai/examples/61558c72-966a-46d6-844e-06b3550f9f3c/output/2283e803-c1ca-4d44-8179-1e191fffd502.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Seed Audio 1.5 Video Translation\n\nSeed Audio 1.5 Video Translation by ByteDance translates Chinese or English speech in a video into one of 30 languages and returns the dubbed video, the dubbed audio track, and target and source subtitles, keeping the original timing and voice.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | file or URL, required | — | Input video file or URL. |\n| `target_language` | `zh` / `en` / `ja` / `ko` / `de` / `fr` / `pt-BR` / `th` / `id` / `vi` / `ms` / `fil` / `it` / `ru` / `nl` / `pl` / `tr` / `sv` / `es-ES` / `es-MX` / `ar` / `pt-PT` / `fi` / `da` / `no` / `cs` / `hu` / `el` / `ro` / `hi`, required | — | Language to dub into. |\n| `subtitle` | string | — | Target-language SRT URL; skips machine translation. |\n| `glossaries` | array | — | `{source, target}` term pairs. |\n| `dialogue_enhancement` | `off` / `low` / `medium` / `high` | `off` | Dialogue enhancement level. |\n| `output_format` | `mp3` / `wav` / `pcm` / `ogg_opus` | `mp3` | Output audio format. |\n| `sample_rate` | `8000` / `16000` / `24000` / `32000` / `44100` / `48000` | — | Output sample rate in Hz; unset means 44100 (48000 for ogg_opus). |\n\n## Billing\n\n$0.90 per minute of input video, prorated by the second. Target language, glossaries, subtitles, and audio format do not change the price. The estimate before the run assumes 1 minute if the video length cannot be read.\n\n| Input video | Price |\n| --- | --- |\n| 10 s | $0.15 |\n| 1 min | $0.90 |\n| 6 min | $5.40 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- The source speech must be Chinese or English.\n- Use glossaries for names and product terms that must not be translated freely; use subtitle instead when you already have a target-language SRT.\n\n## Also on SandBase\n\nRelated: `bytedance/seed-audio/1.5/text-to-audio`, `bytedance/seed-audio/1.5/video-dubbing`, `bytedance/seed-audio/1.5/stem-separation`, `bytedance/seed-audio/1.0`, `bytedance/seed-tts/3.0`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/bytedance/seed-audio/1.5/video-translation/cover-v9-7fac4658d2.jpg",
   "page_url": "https://www.sandbase.ai/model/bytedance/seed-audio/1.5/video-translation",
   "published_at": "2026-11-30T00:00:00Z",
   "created_at": "2026-12-02T03:01:34.509Z"

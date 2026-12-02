@@ -165,6 +165,18 @@
     {
       "input": {
         "language": "Chinese",
+        "prompt": "A young woman in her mid-twenties, bright and clear voice, fast energetic pace, curious and playful like a science video host, slight smile in the voice.",
+        "text": "你有没有想过，天空为什么是蓝色的？其实是因为阳光里的蓝光波长短，被空气分子散射得最多，所以我们抬头看到的，到处都是蓝色。"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/823d0781-a61b-4d81-a45c-554bff066654/output/085ebdcd-0505-4da9-aae4-29537f43754b.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "language": "Chinese",
         "prompt": "A gentle middle-aged male radio host with a deep, calm voice, speaking slowly and warmly late at night.",
         "text": "晚上好，欢迎收听今天的深夜电台。窗外下着小雨，我们慢慢聊。"
       },
@@ -176,7 +188,7 @@
     }
   ],
   "readme": "# Qwen 3 TTS - Voice Design [1.7B]\n\nQwen 3 TTS - Voice Design [1.7B] designs a voice from a written description (age, timbre, accent, pace, emotion) and reads your text in that voice, with no reference audio. It supports 10 languages.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `prompt` | string, required | — | Description of the voice and delivery. |\n| `language` | `Auto` / `English` / `Chinese` / `Spanish` / `French` / `German` / `Italian` / `Japanese` / `Korean` / `Portuguese` / `Russian` | `Auto` | Spoken language; `Auto` detects it. |\n| `max_new_tokens` | integer 1–8192 | 200 | About 16 s of speech at the default; raise it for longer text. |\n\n## Billing\n\n$0.09 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 100 characters | $0.009 |\n| 1,000 characters | $0.09 |\n| 5,000 characters | $0.45 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe stable voice traits (age, gender, timbre, accent) first, then the emotion and pace for this line.\n- Keep each request to a few sentences; long passages may be cut short.\n\n## Also on SandBase\n\nRelated: `alibaba/qwen-3-tts/1.7b`, `alibaba/qwen-3-tts/clone-voice/1.7b`, `alibaba/qwen-3-tts/0.6b`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/qwen-3-tts/voice-design/1.7b/cover-8d5581179479.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/qwen-3-tts/voice-design/1.7b/cover-v9-717dd0098c.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/qwen-3-tts/voice-design/1.7b",
   "published_at": "2026-01-26T16:28:35.599Z",
   "created_at": "2026-06-01T12:51:57.492Z"

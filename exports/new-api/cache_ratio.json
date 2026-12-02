@@ -115,5 +115,6 @@
  "z-ai/glm-5.2": 0.1857,
  "z-ai/glm-5.3": 0.1857,
  "z-ai/glm-5.3-flash": 0.2,
- "z-ai/glm-5.3-flashx": 0.2432
+ "z-ai/glm-5.3-flashx": 0.2432,
+ "z-ai/glm-5.4": 0.1857
 }

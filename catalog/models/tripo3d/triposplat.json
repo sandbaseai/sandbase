@@ -121,7 +121,7 @@
     "per_call": 0.05
   },
   "readme": "# TripoSplat\nTripoSplat by Tripo3D turns a single image into a 3D Gaussian splat for real-time rendering. Output is a .ply or .splat file.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | URL of the input image to convert into a 3D Gaussian splat. |\n| `output_format` | `ply` / `splat` | `ply` | File format of the generated Gaussian splat. |\n| `num_gaussians` | integer 32768–262144 | `262144` | Target number of Gaussians. Higher means more detail but larger files. |\n| `seed` | integer | — | Seed for reproducible generation. Random when unset. |\n## Output\n- `url`: Main 3D file (GLB unless another export format is selected).\n- `thumbnail`: Preview image rendered by the provider.\n## Billing\n$0.05 per request.\nFailed runs are not charged.\n## Also on SandBase\nOther Tripo3D 3D endpoints: `tripo3d/tripo-h3.1/image-to-3d`, `tripo3d/tripo-h3.1/multiview-to-3d`, `tripo3d/tripo-h3.1/text-to-3d`, `tripo3d/tripo-p1/image-to-3d`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/tripo3d/triposplat/cover-flare-20261111181306.webp",
+  "cover_url": "https://static.sandbase.ai/covers/tripo3d/triposplat/cover-v9-3dbdda97fc.jpg",
   "page_url": "https://www.sandbase.ai/model/tripo3d/triposplat",
   "published_at": "2026-06-03T21:25:03.135Z",
   "created_at": "2026-08-17T09:12:49.203Z"

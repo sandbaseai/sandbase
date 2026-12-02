@@ -151,7 +151,7 @@
     }
   ],
   "readme": "# Hunyuan Image 3.0 Edit\n\nHunyuan Image 3.0 Instruct edit: change or combine images with an instruction.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `images` | image URL[] | — | Images to edit or combine, Image 1, Image 2, … |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n\n## Billing\n\n$0.45 per output image.\n\n| Request | Price |\n|---|---|\n| One image | $0.45 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- State the change and what must stay.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nRelated: `tencent/hunyuan-image/3.0`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/tencent/hunyuan-image/3.0/edit/cover-flare-20261005034141.webp",
+  "cover_url": "https://static.sandbase.ai/covers/tencent/hunyuan-image/3.0/edit/cover-v9-588eb3ca65.jpg",
   "page_url": "https://www.sandbase.ai/model/tencent/hunyuan-image/3.0/edit",
   "published_at": "2026-01-28T19:56:28.617Z",
   "created_at": "2026-05-15T12:21:14.88Z"

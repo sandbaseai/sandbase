@@ -163,7 +163,7 @@
     }
   ],
   "readme": "# Qwen Image Edit\n\nThe original Qwen Image Edit: change one image with an instruction, including Chinese and English text edits. `strength` controls how far the result may move from the input.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `image` | image URL, required | — | Image to edit. JPEG, PNG, or WebP URL. |\n| `strength` | number 0.01–1 | 0.94 | How much the output may differ from the input (0.01–1). |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Omit to follow the input image. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.045 per output image, Alibaba's list price.\n\n| Request | Price |\n|---|---|\n| One image | $0.045 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- State the change and what must stay the same.\n- Lower `strength` for subtle edits.\n\n## Limits\n\n- One input image per request; 2511 accepts several.\n\n## Also on SandBase\n\nRelated: `alibaba/qwen-image-edit/2511`, `alibaba/qwen-image-edit/2511/multiple-angles`, `alibaba/qwen-image-3/edit` (newer).\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/qwen-image-edit/cover-flare-20261005010245.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/qwen-image-edit/cover-v9-2242fdf335.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/qwen-image-edit",
   "published_at": "2025-09-30T17:20:50.035Z",
   "created_at": "2026-06-01T12:52:33.419Z"

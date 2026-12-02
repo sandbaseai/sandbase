@@ -239,7 +239,7 @@
     }
   ],
   "readme": "# Sonilo 1.1 Video to Sound Effects\n\nSonilo 1.1 Video to Sound Effects adds synchronized sound effects and foley to a video, scene by scene or from timed prompts.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video file or URL, required | — | Video to add sound to. |\n| `prompt` | string | — | Optional sound description for all scenes. |\n| `keep_speech_vocal` | boolean | false | Keep the original speech and mix the new sound under it. |\n| `output_format` | `wav` / `mp3` / `aac` / `flac` | `aac` | Output file format. |\n| `segments` | array of objects | — | `{start, end, prompt}` ranges; first starts at 0, no gaps. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | Audio file, same length as the video. |\n| `segments` | Segments used, with start, end, and sound tags. |\n\n## Billing\n\n$0.009 per started second of video. The quote uses the video length; the final charge uses the output length.\n\n| Video length | Price |\n|---|---|\n| 10 s | $0.09 |\n| 30 s | $0.27 |\n| 120 s | $1.08 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use `segments` when different shots need different sounds.\n\n## Also on SandBase\n\nRelated: `sonilo/1.1/text-to-music`, `sonilo/1.1/text-to-sound-effects`, `sonilo/1.1/video-to-music`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/sonilo/1.1/video-to-sound-effects/cover-4034c3ca6a61.webp",
+  "cover_url": "https://static.sandbase.ai/covers/sonilo/1.1/video-to-sound-effects/cover-v9-ab35dd282a.jpg",
   "page_url": "https://www.sandbase.ai/model/sonilo/1.1/video-to-sound-effects",
   "published_at": "2026-07-21T09:44:30.217Z",
   "created_at": "2026-08-17T09:11:18.039Z"

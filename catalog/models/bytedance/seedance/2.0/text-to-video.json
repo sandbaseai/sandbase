@@ -321,8 +321,49 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "prompt": "A young dancer spins across an empty sunlit studio, her skirt flowing, the camera slowly tracking around her",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/68798531-c5ea-487f-8b0d-9e8531d9cc8d/output/74b95fac-c864-4c8d-8dcd-71996ee916a3.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "prompt": "A corgi runs through a field of tall grass toward the camera, ears flopping, golden hour",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/855f4fcc-f271-4253-973c-c680024ca0aa/output/28338e81-5c8f-4a20-9793-c2c5452e47db.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "prompt": "A young dancer spins across an empty sunlit studio, her skirt flowing, the camera slowly tracking around her",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/93b85b22-9864-4583-8492-ddeaac3918e0/output/55404517-4327-4c72-87d8-d61987052d2c.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Seedance 2.0 Text to Video\n\nSeedance 2.0 text-to-video, ByteDance's flagship video model with native audio, multi-shot storytelling, and precise camera control. Write the scene, including dialogue and sound, and get back a 4–15 second clip.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `duration` | `auto` / 4 / 5 / 6 / 7 / 8 / 9 / 10 / 11 / 12 / 13 / 14 / 15 | 5 | Output length in seconds (4–15), or `auto` to let the model choose. |\n| `aspect_ratio` | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `21:9` | `16:9` | Output frame shape. |\n| `resolution` | `480p` / `720p` / `1080p` / `4k` | `720p` | Sets the per-second rate. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |\n| `seed` | integer -1–4294967295 | random | Fix it to compare prompt changes; `-1` is random. |\n\n## Billing\n\nYou pay for output seconds: $0.12 at 480p, $0.24 at 720p, $0.60 at 1080p, $1.20 at 4k. Audio is included. With `duration: \"auto\"` the quote assumes 15 seconds and the final charge uses the generated length.\n\n| Output | 480p | 720p | 1080p | 4k |\n|---|---|---|---|---|\n| 4s | $0.48 | $0.96 | $2.40 | $4.80 |\n| 5s (default) | $0.60 | $1.20 | $3.00 | $6.00 |\n| 10s | $1.20 | $2.40 | $6.00 | $12.00 |\n| 15s | $1.80 | $3.60 | $9.00 | $18.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera move, and light in order; add the sound last.\n- Quote dialogue and name the speaker.\n- For several shots, number them and give each a camera direction.\n\n## Limits\n\n- Clips are 4–15 seconds.\n\n## Also on SandBase\n\nOther Seedance 2.0 endpoints and tiers: `bytedance/seedance/2.0/image-to-video`, `bytedance/seedance/2.0/reference-to-video`, `bytedance/seedance/2.5/text-to-video`, `bytedance/seedance/2.0/fast/text-to-video`, `bytedance/seedance/2.0/mini/text-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/bytedance/seedance/2.0/text-to-video/cover-flare-20261004164800.webp",
+  "cover_url": "https://static.sandbase.ai/covers/bytedance/seedance/2.0/text-to-video/cover-v9-941467bd7c.jpg",
   "page_url": "https://www.sandbase.ai/model/bytedance/seedance/2.0/text-to-video",
   "published_at": "2026-04-01T18:49:18.123Z",
   "created_at": "2026-04-29T06:51:35.925Z"

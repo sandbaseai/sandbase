@@ -257,23 +257,29 @@
     },
     {
       "input": {
-        "crop_to_fill": false,
-        "enhancement_model": "High Fidelity V2",
-        "face_enhancement": false,
-        "image": "https://static.sandbase.ai/examples/837dea98-dbac-4482-b0ba-221473d90d81/input/743b1eb0-8027-4702-bee2-089ad9855502.png",
-        "output_format": "png",
-        "prompt": "Preserve the original panoramic composition, geometry, colors, and details while increasing resolution. Do not crop, reframe, or add new objects.",
-        "upscale_factor": 2.844444444444445
+        "image": "https://static.sandbase.ai/examples/e4109b70-ab47-4ba4-bbfa-1bc4129d88ad/input/a4743020-7bb8-4d81-9c96-3ae1ac01e18b.jpg",
+        "prompt": "Upscale and sharpen the fur and whiskers"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/837dea98-dbac-4482-b0ba-221473d90d81/output/f45e65fd-1f7f-41e5-813a-31e4986aefcd.png"
+          "url": "https://static.sandbase.ai/examples/e4109b70-ab47-4ba4-bbfa-1bc4129d88ad/output/be5fb063-73f7-48ec-82ec-72b5430a80eb.jpg"
+        }
+      ]
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/40422a37-55b6-43da-ac7b-1c1efa65d533/input/668e8b15-c994-4ff2-80ac-7bb8363833ba.jpg",
+        "prompt": "Upscale and restore the film photo, keep the grain natural"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/40422a37-55b6-43da-ac7b-1c1efa65d533/output/89792098-7db7-4d9c-a808-58e5f64cac7c.jpg"
         }
       ]
     }
   ],
   "readme": "# Topaz Upscale\n\nTopaz upscales and enhances images with model presets for low-resolution, CGI, high-fidelity, and face recovery work.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Optional description for generative models. |\n| `image` | image URL, required | — | Image to upscale. JPEG, PNG, or WebP URL. |\n| `strength` | number 0.01–1 | — | Enhancement strength (0.01-1.0). |\n| `output_format` | `jpeg` / `png` | `jpeg` | Output file format. |\n| `face_enhancement_creativity` | number 0–1 | 0 | Creativity level for face enhancement. |\n| `enhancement_model` | `Low Resolution V2` / `Standard V2` / `CGI` / `High Fidelity V2` / `Text Refine` / `Recovery` / `Redefine` / `Recovery V2` / `Standard MAX` / `Wonder` | `Standard V2` | Model preset. |\n| `subject_detection` | `All` / `Foreground` / `Background` | `All` | Subject detection mode for the image enhancement. |\n| `crop_to_fill` | boolean | false |  |\n| `fix_compression` | number 0–1 | — | Compression artifact removal level (0.0-1.0). |\n| `face_enhancement_strength` | number 0–1 | 0.8 | Strength of the face enhancement. |\n| `detail` | number 0–1 | — | Detail recovery level (0.0-1.0). |\n| `creativity` | integer 1–6 | — | Creativity level for generative upscaling (1-6). |\n| `autoprompt` | boolean | — | Enable automatic prompt generation for generative upscaling. |\n| `sharpen` | number 0–1 | — | Sharpening level (0.0-1.0). |\n| `upscale_factor` | number 1–4 | 2 | 1–4×. |\n| `texture` | integer 1–5 | — | Texture detail level for generative upscaling (1-5). |\n| `denoise` | number 0–1 | — | Denoising level (0.0-1.0). |\n| `face_enhancement` | boolean | true | Restore faces. |\n\n## Billing\n\nBilled by output size: $0.08 up to 24MP, $0.16 up to 48MP, $0.32 up to 96MP, $1.36 above. The quote before submission assumes the top tier; the final charge uses the measured output.\n\n| Output | Price |\n|---|---|\n| 2× of a 4MP photo (16MP) | $0.08 |\n| 4× of a 2MP photo (32MP) | $0.16 |\n| 4× of a 6MP photo (96MP) | $0.32 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `clarity-ai/clarity-upscaler`, `bytedance/seedvr/upscale/image`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/topaz/upscale/image/cover-flare-20261005015309.webp",
+  "cover_url": "https://static.sandbase.ai/covers/topaz/upscale/image/cover-v9-a34d5b96cf.jpg",
   "page_url": "https://www.sandbase.ai/model/topaz/upscale/image",
   "published_at": "2025-06-27T20:22:54.457Z",
   "created_at": "2026-05-12T09:09:34.24Z"

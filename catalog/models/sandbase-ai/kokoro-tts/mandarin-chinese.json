@@ -148,6 +148,18 @@
     },
     {
       "input": {
+        "speed": 1,
+        "text": "古时候有一种铜做的地动仪，外面有八条龙，每条龙嘴里含着一颗铜球。哪个方向发生地震，那条龙嘴里的球就会掉进下面蟾蜍的嘴里。",
+        "voice": "zf_xiaoxiao"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/20b5cdbc-e179-4f33-9498-455b7354103f/output/609dd611-2749-4fd7-9117-e547c8bb04e9.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "text": "各位听众朋友们，大家好，欢迎收听今天的科技新闻。",
         "voice": "zm_yunxi"
       },
@@ -159,7 +171,7 @@
     }
   ],
   "readme": "# Kokoro TTS Mandarin Chinese\n\nKokoro TTS Mandarin Chinese is a lightweight 82M-parameter model that reads Mandarin Chinese text quickly with 8 preset voices and adjustable speed.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | `zf_xiaobei` / `zf_xiaoni` / `zf_xiaoxiao` / `zf_xiaoyi` / `zm_yunjian` / `zm_yunxi` / `zm_yunxia` / `zm_yunyang` | `zf_xiaobei` | Preset voice (f = female, m = male). |\n| `speed` | number 0.1–5 | 1 | 0.1–5× speaking rate. |\n\n## Billing\n\n$0.02 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.004 |\n| 1,000 characters | $0.02 |\n| 5,000 characters | $0.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation to control pauses; spell out numbers for exact pronunciation.\n\n## Also on SandBase\n\nRelated: `sandbase-ai/kokoro-tts`, `sandbase-ai/kokoro-tts/british-english`, `sandbase-ai/kokoro-tts/brazilian-portuguese`, `sandbase-ai/kokoro-tts/french`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/kokoro-tts/mandarin-chinese/cover-95a520fb9180.webp",
+  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/kokoro-tts/mandarin-chinese/cover-v9-b8992ce15a.jpg",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/kokoro-tts/mandarin-chinese",
   "published_at": "2025-02-14T00:00:00Z",
   "created_at": "2026-11-29T01:13:02.201Z"

@@ -127,7 +127,7 @@
     }
   ],
   "readme": "# ElevenLabs Audio Isolation\n\nElevenLabs Audio Isolation strips background noise, music, and room sound from a recording and keeps the voice. It accepts an audio file or a video file.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL | — | Recording to clean. |\n| `video` | video file or URL | — | Use instead of `audio` to clean the speech in a video. |\n\nProvide one of `audio` or `video`. The output is an audio file.\n\n## Billing\n\n$0.10 per minute of input, billed per started second of the measured length.\n\n| Audio | Price |\n|---|---|\n| 30 s | $0.05 |\n| 5 min | $0.50 |\n| 30 min | $3.00 |\n\nFailed runs are not charged.\n",
-  "cover_url": "https://static.sandbase.ai/covers/elevenlabs/audio-isolation/cover-d7d9f666882d.webp",
+  "cover_url": "https://static.sandbase.ai/covers/elevenlabs/audio-isolation/cover-v9-b0e7dbb37e.jpg",
   "page_url": "https://www.sandbase.ai/model/elevenlabs/audio-isolation",
   "published_at": "2025-02-27T00:00:00Z",
   "created_at": "2026-05-16T01:49:20.991Z"

@@ -128,7 +128,7 @@
     ]
   },
   "readme": "# Mureka File Upload\n\nMureka File Upload uploads a file to Mureka and returns an `id` that other Mureka models accept as `reference_id`, `melody_id`, `instrumental_id`, `upload_audio_id`, `voice_id`, `image_id`, `video_id` or `background_id`, depending on `purpose`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `file` | audio, video or image file or URL, required | — | Max 10 MB (soundtrack: video 100 MB, image 50 MB). |\n| `purpose` | `reference` / `melody` / `instrumental` / `voice` / `audio` / `remix` / `soundtrack` / `lyrics-video`, required | — | Decides which Mureka field accepts the returned ID. |\n\n## Output\n\n- `id`: uploaded-file ID for the field matching `purpose`.\n- `purpose`, `filename`, `bytes`, `created_at`: upload details.\n\n## Billing\n\n$0.01 per uploaded file.\n\n| Request | Price |\n|---|---|\n| One upload | $0.01 |\n| 100 uploads | $1.00 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `mureka/9.5/song`, `mureka/song/edit`, `mureka/9.5/song/remix`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/mureka/files/upload/cover-48a63ba9fbfd.webp",
+  "cover_url": "https://static.sandbase.ai/covers/mureka/files/upload/cover-v9-8f4a01a873.jpg",
   "page_url": "https://www.sandbase.ai/model/mureka/files/upload",
   "published_at": "2026-10-30T21:03:13.948Z",
   "created_at": "2026-11-29T00:50:21.451Z"

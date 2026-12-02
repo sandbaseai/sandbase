@@ -134,7 +134,7 @@
     }
   ],
   "readme": "# Idol\nIdol by Sperid Labs turns a single image of an object into a 3D Gaussian splat (PLY) with a GLB point-cloud preview.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Image of a single object to convert into a 3D Gaussian splat. |\n| `image_type` | `synthetic` / `real` | `synthetic` | 'synthetic' for renders and generated images (tight crop), 'real' for photographs (looser crop). |\n| `num_gaussians` | integer 32768–1048576 | `262144` | Target number of Gaussians in the output splat. |\n| `seed` | integer | — | Random seed for reproducible results. |\n## Output\n- `url`: Main 3D file (GLB unless another export format is selected).\n- `thumbnail`: Preview image rendered by the provider.\n- `gaussian_splat`: Additional file returned by the provider.\n## Billing\n$0.10 per request.\nFailed runs are not charged.\n",
-  "cover_url": "https://static.sandbase.ai/covers/speridlabs/idol/cover-flare-20261111180904.webp",
+  "cover_url": "https://static.sandbase.ai/covers/speridlabs/idol/cover-v9-4267adc37f.jpg",
   "page_url": "https://www.sandbase.ai/model/speridlabs/idol",
   "published_at": "2026-10-30T22:18:06.298Z",
   "created_at": "2026-11-11T13:13:22.771Z"

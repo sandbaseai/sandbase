@@ -117,7 +117,7 @@
     }
   ],
   "readme": "# HeyGen Video Agent V3\n\nHeyGen Video Agent: describe the video you want and the agent writes, voices, and edits a complete presenter video.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | What the video should cover, its audience, length, and tone. |\n\n## Billing\n\n$0.034 per output second (rounded up). The quote before submission assumes 30 seconds.\n\n| Output | Price |\n|---|---|\n| 30s | $1.02 |\n| 60s | $2.04 |\n| 120s | $4.08 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- State the target length in the prompt.\n",
-  "cover_url": "https://static.sandbase.ai/covers/heygen/heygen/video-agent/v3/cover-flare-20261005044159.webp",
+  "cover_url": "https://static.sandbase.ai/covers/heygen/video-agent/v3/cover-v9-40710888bb.jpg",
   "page_url": "https://www.sandbase.ai/model/heygen/video-agent/v3",
   "published_at": "2026-04-16T16:49:14.52Z",
   "created_at": "2026-10-05T23:57:42.477Z"

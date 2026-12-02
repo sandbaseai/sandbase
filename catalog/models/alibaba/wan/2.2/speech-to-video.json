@@ -168,10 +168,24 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/c934dc82-1b69-44b0-9a85-d9646984bfe7/input/410a4f88-e16f-49f3-96c6-45ffcb25e661.wav",
+        "image": "https://static.sandbase.ai/examples/c934dc82-1b69-44b0-9a85-d9646984bfe7/input/7fb0ee0a-061b-4414-8a8c-ce41c8ceb8fb.jpg",
+        "num_frames": 80,
+        "prompt": "A lecturer explains to her class with open-hand gestures, nodding as she speaks, whiteboard with a simple map behind her.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/c934dc82-1b69-44b0-9a85-d9646984bfe7/output/1289acc4-62e7-4488-bba7-c220ae86ac4e.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Wan 2.2 Speech to Video\n\nTurn a portrait and a speech track into a talking video. Wan 2.2 lip-syncs the face in `image` to `audio` and animates head and body movement; the prompt sets the scene and gestures.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `image` | image URL, required | — | Portrait to animate. JPEG, PNG, or WebP URL. |\n| `audio` | audio URL, required | — | Speech track (WAV/MP3) that drives the lips. |\n| `num_frames` | integer 40–120 | 80 | Frames to generate (40–120, 16 frames per second of video). |\n| `resolution` | `480p` / `580p` / `720p` | `720p` | Sets the rate. |\n| `negative_prompt` | string | — | What to avoid. |\n| `seed` | integer 0–2147483647 | random | Fix it to compare prompt changes. |\n\n## Billing\n\nBilled per output second at the upstream rate: $0.10 at 480p, $0.15 at 580p, $0.20 at 720p. The default 80 frames is 5 seconds.\n\n| Output | 480p | 580p | 720p |\n|---|---|---|---|\n| 80 frames (5s, default) | $0.50 | $0.75 | $1.00 |\n| 120 frames (7.5s) | $0.75 | $1.125 | $1.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe gestures and setting; the lips follow the audio automatically.\n- Use a front-facing portrait with the mouth clearly visible.\n\n## Limits\n\n- Up to 120 frames (7.5 seconds) per request.\n\n## Also on SandBase\n\nOther Wan 2.2 endpoints: `alibaba/wan/2.2/animate/move`, `alibaba/wan/2.2/animate/replace`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.2/speech-to-video/cover-flare-20261005051132.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.2/speech-to-video/cover-v9-7ff882f627.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/wan/2.2/speech-to-video",
   "published_at": "2025-08-27T03:34:19.544Z",
   "created_at": "2026-06-01T13:03:23.383Z"

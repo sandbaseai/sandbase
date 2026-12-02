@@ -334,7 +334,7 @@
     ]
   },
   "readme": "# PixVerse C1 Image to Video\n\nPixVerse C1 image-to-video: animate a picture into a 1–15 second clip, with optional generated audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `resolution` | `360p` / `540p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `duration` | integer 1–15 | 5 | Output length in seconds. |\n| `generate_audio_switch` | boolean | false | Generate audio; raises the rate. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay per output second; the rate depends on resolution and whether audio is on:\n\n| Output | 360p | 540p | 720p | 1080p |\n|---|---|---|---|---|\n| 5s (default) | $0.15 | $0.20 | $0.25 | $0.475 |\n| 10s | $0.30 | $0.40 | $0.50 | $0.95 |\n| 5s with audio | $0.20 | $0.25 | $0.325 | $0.60 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the motion and camera in one or two sentences.\n\n## Also on SandBase\n\nRelated: `pixverse/v6/image-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/pixverse/c1/image-to-video/cover-flare-20261005043345.webp",
+  "cover_url": "https://static.sandbase.ai/covers/pixverse/c1/image-to-video/cover-v9-562de3a3b4.jpg",
   "page_url": "https://www.sandbase.ai/model/pixverse/c1/image-to-video",
   "published_at": "2026-04-09T23:44:02.328Z",
   "created_at": "2026-05-15T10:56:14.501Z"

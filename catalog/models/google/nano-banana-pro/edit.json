@@ -190,10 +190,38 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "4:5",
+        "images": [
+          "https://static.sandbase.ai/examples/cace185e-bb4d-4aaf-b098-12a5bfa9f5f5/input/d8590f28-7b17-4939-8676-0b5e6cddb980.jpg"
+        ],
+        "prompt": "Relight as a moody luxury ad: dark marble background, one hard spotlight, deep shadows"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/cace185e-bb4d-4aaf-b098-12a5bfa9f5f5/output/78a7958c-e1a7-4b52-a7b8-0d3ec336bcb2.jpg"
+        }
+      ]
+    },
+    {
+      "input": {
+        "aspect_ratio": "4:3",
+        "images": [
+          "https://static.sandbase.ai/examples/0e4ff9fb-4b90-4cea-8d51-b7bc28830957/input/f32e37d1-cd60-4d3a-b041-e5bd68a45343.jpg"
+        ],
+        "prompt": "Render this pencil sketch as a photorealistic modern villa at dusk with warm interior lights and a pool"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/0e4ff9fb-4b90-4cea-8d51-b7bc28830957/output/e751bd8b-f56c-4a8f-9f84-24e8b38ad571.jpg"
+        }
+      ]
     }
   ],
   "readme": "# Nano Banana Pro Edit\n\nEdit or combine images with Nano Banana Pro. Send one or more images with an instruction; the model keeps identity and layout where you do not ask for changes, and can render new text accurately.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `images` | image URL[], required | — | Images to edit or combine, Image 1, Image 2, … |\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Omit to follow the first input image. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `resolution` | `1K` / `2K` / `4K` | `1K` | Sets the per-image rate. |\n\n## Billing\n\n$0.134 per output image at 1K or 2K and $0.24 at 4K, plus $0.0011 per input image, Google's list price.\n\n| Inputs | 1K | 2K | 4K |\n|---|---|---|---|\n| 1 input image | $0.1351 | $0.1351 | $0.2411 |\n| 3 input images | $0.1373 | $0.1373 | $0.2433 |\n| 6 input images | $0.1406 | $0.1406 | $0.2466 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Say which image is the base and what each other image contributes.\n- List what must not change.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther Nano Banana endpoints: `google/nano-banana-pro`, `google/nano-banana-2`, `google/nano-banana-2/edit`, `google/nano-banana-2-lite`, `google/nano-banana-2-lite/edit`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/google/nano-banana-pro/edit/cover-flare-20261004202834.webp",
+  "cover_url": "https://static.sandbase.ai/covers/google/nano-banana-pro/edit/cover-v9-8431e8e091.jpg",
   "page_url": "https://www.sandbase.ai/model/google/nano-banana-pro/edit",
   "published_at": "2025-11-20T14:27:03.344Z",
   "created_at": "0001-01-01T00:00:00Z"

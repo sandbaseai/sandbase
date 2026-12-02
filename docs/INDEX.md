@@ -1,12 +1,12 @@
 # SandBase capability index
 
-2978 capabilities · generated 2026-12-02T04:31:17Z
+2980 capabilities · generated 2026-12-02T08:33:32Z
 
 - [api](#api) (2247)
 - [audio](#audio) (162)
 - [embedding](#embedding) (2)
-- [image](#image) (219)
-- [llm](#llm) (133)
+- [image](#image) (220)
+- [llm](#llm) (134)
 - [video](#video) (215)
 
 ## api
@@ -2275,7 +2275,7 @@
 | [`alibaba/qwen-3-tts/clone-voice/0.6b`](models/alibaba/qwen-3-tts/clone-voice/0.6b.md) | ~0.0007 | async | Qwen 3 TTS - Clone Voice [0.6B] builds a reusable speaker embedding (safetensors file) from up to 5 minutes of… |
 | [`alibaba/qwen-3-tts/clone-voice/1.7b`](models/alibaba/qwen-3-tts/clone-voice/1.7b.md) | ~0.0008 | async | Qwen 3 TTS - Clone Voice [1.7B] builds a reusable speaker embedding (safetensors file) from up to 5 minutes of… |
 | [`alibaba/qwen-3-tts/voice-design/1.7b`](models/alibaba/qwen-3-tts/voice-design/1.7b.md) | 0.00855 | async | Qwen 3 TTS Voice Design [1.7B] creates a new voice from a natural-language description and speaks your text with it,… |
-| [`alibaba/qwen-audio-3-tts`](models/alibaba/qwen-audio-3-tts.md) | 0.00565 | async | Qwen Audio 3.0 TTS Flash by Alibaba converts text into natural speech in 10 languages with 45 preset voices. It is… |
+| [`alibaba/qwen-audio-3-tts`](models/alibaba/qwen-audio-3-tts.md) | 0.0023 | async | Qwen Audio 3.0 TTS Flash by Alibaba converts text into natural speech in 10 languages with 45 preset voices. It is… |
 | [`async/tts-pro/1.0`](models/async/tts-pro/1.0.md) | 0.00055 | async | Async TTS Pro 1.0 generates professional voiceovers from text with 100 preset voices and text-based control over… |
 | [`bytedance/seed-audio/1.0`](models/bytedance/seed-audio/1.0.md) | ~0.1875 | async | Seed Audio 1.0 by ByteDance generates natural speech and audio from text, guided by a preset or cloned voice, up to… |
 | [`bytedance/seed-audio/1.5/stem-separation`](models/bytedance/seed-audio/1.5/stem-separation.md) | ~0.05 | async | Seed Audio 1.5 Stem Separation by ByteDance splits an audio recording into separate tracks such as vocals, sound… |
@@ -2313,7 +2313,7 @@
 | [`heygen/heygen-voice`](models/heygen/heygen-voice.md) | 0.03 | async | HeyGen Voice turns text into natural speech in 39 languages, with 24 public voices or a cloned voice from a reference… |
 | [`heygen/heygen-voice/turbo`](models/heygen/heygen-voice/turbo.md) | 0.004 | async | HeyGen Voice Turbo is the faster, lower-cost HeyGen text-to-speech model, with the same voices, languages and voice… |
 | [`heygen/voice`](models/heygen/voice.md) | 0.00264 | async | HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice… |
-| [`heygen/voice/turbo`](models/heygen/voice/turbo.md) | 0.0003 | async | HeyGen Voice Turbo turns text into natural, expressive speech in 39 languages with 24 public voices or an instant… |
+| [`heygen/voice/turbo`](models/heygen/voice/turbo.md) | 0.000544 | async | HeyGen Voice Turbo turns text into natural, expressive speech in 39 languages with 24 public voices or an instant… |
 | [`inworld/tts-1.5-max`](models/inworld/tts-1.5-max.md) | 0.00039 | async | Inworld TTS 1.5 Max converts text into natural, expressive speech with 113 preset voices across 15 languages,… |
 | [`kwaivgi/kling-tts`](models/kwaivgi/kling-tts.md) | 0.007 / call | async | Kling TTS by Kuaishou converts up to 500 characters of text into speech with 46 preset Chinese and English voices and… |
 | [`kwaivgi/kling-video/create-voice`](models/kwaivgi/kling-video/create-voice.md) | 0.007 / call | async | Kling Create Voice turns a 5-30 second voice sample into a reusable custom voice ID. Pass the returned voice_id in… |
@@ -2645,6 +2645,7 @@
 | [`tripo3d/tripo/image-to-splat`](models/tripo3d/tripo/image-to-splat.md) | 0.3 / call | async | Tripo Image to Splat turns one image into a 3D Gaussian splat scene (.splat). |
 | [`tripo3d/tripo/part-completion`](models/tripo3d/tripo/part-completion.md) | 0.7–0.9 | async | Tripo Part Completion splits a 3D model into parts and rebuilds the hidden or missing surfaces of each part in one… |
 | [`tripo3d/tripo/remesh`](models/tripo3d/tripo/remesh.md) | 0.1–0.4 | async | Tripo Remesh rebuilds an existing 3D model with clean triangle or quad topology at a target face count. Accepts GLB,… |
+| [`tripo3d/tripo/retarget`](models/tripo3d/tripo/retarget.md) | 0.1 | async | Tripo Retarget applies preset animations to an already-rigged 3D model, such as a Tripo Rig output, without rigging it… |
 | [`tripo3d/tripo/rig`](models/tripo3d/tripo/rig.md) | 0.25 / call | async | Tripo Rig adds a skeleton to a 3D character or creature, for humanoids, quadrupeds, birds, snakes, sea creatures and… |
 | [`tripo3d/tripo/rig-check`](models/tripo3d/tripo/rig-check.md) | 0 / call | async | Tripo Rig Check tells whether a 3D model can be auto-rigged and which skeleton type fits it. Free. |
 | [`tripo3d/tripo/segment`](models/tripo3d/tripo/segment.md) | 0.4 / call | async | Tripo Segment splits an existing 3D model into named parts. Accepts GLB, OBJ, FBX or STL input. |
@@ -2795,6 +2796,7 @@
 | [`z-ai/glm-5.3`](models/z-ai/glm-5.3.md) | 1.4 / 4.4 per 1M tok | sync | GLM-5.3 is Z.ai's flagship text model for complex software engineering and long-horizon agent work, built on the same… |
 | [`z-ai/glm-5.3-flash`](models/z-ai/glm-5.3-flash.md) | 0.15 / 0.5 per 1M tok | sync | GLM-5.3-Flash is the first native multimodal model in Z.ai's GLM-5 series, a 320B-parameter mixture-of-experts model… |
 | [`z-ai/glm-5.3-flashx`](models/z-ai/glm-5.3-flashx.md) | 0.37 / 1.25 per 1M tok | sync | GLM-5.3-FlashX is the high-speed tier of Z.ai's GLM-5.3-Flash, documented together with Flash and delivering inference… |
+| [`z-ai/glm-5.4`](models/z-ai/glm-5.4.md) | 1.4 / 4.4 per 1M tok | sync | GLM-5.4 is Z.ai's flagship model for complex software engineering, long-horizon agent work and code-driven tasks such… |
 | [`z-ai/glm-5.5`](models/z-ai/glm-5.5.md) | unknown | sync | GLM 5.5 is listed on SandBase as an upcoming model in Z.ai's GLM series and is not yet available on SandBase. As of… |
 
 ## video

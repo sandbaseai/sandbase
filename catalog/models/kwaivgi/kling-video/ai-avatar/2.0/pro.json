@@ -137,7 +137,7 @@
     }
   ],
   "readme": "# Kling AI Avatar 2.0 Pro\n\nKling AI Avatar 2.0 Pro: a talking-head video from one portrait and an audio track, with lip sync and natural head motion.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | `.` | Gesture, expression, and scene direction. |\n| `image` | image URL, required | — | Portrait. JPEG, PNG, or WebP URL. |\n| `audio` | audio URL, required | — | Speech that drives the lips. |\n\n## Billing\n\n$0.115 per output second; the output is as long as the audio. The quote before submission assumes 5 seconds.\n\n| Audio | Price |\n|---|---|\n| 5s audio | $0.575 |\n| 30s audio | $3.45 |\n| 60s audio | $6.90 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use a front-facing portrait with the mouth visible.\n\n## Limits\n\n- Output length follows the audio.\n\n## Also on SandBase\n\nRelated: `kwaivgi/kling-video/ai-avatar/2.0/standard`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-video/ai-avatar/2.0/pro/cover-flare-20261005031339.webp",
+  "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-video/ai-avatar/2.0/pro/cover-v9-56f6be893c.jpg",
   "page_url": "https://www.sandbase.ai/model/kwaivgi/kling-video/ai-avatar/2.0/pro",
   "published_at": "2025-12-04T12:58:48.77Z",
   "created_at": "2026-05-15T23:09:29.301Z"

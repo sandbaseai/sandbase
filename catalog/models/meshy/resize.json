@@ -151,7 +151,7 @@
     }
   ],
   "readme": "# Meshy Resize\nMeshy Resize scales an existing 3D model to a real-world height or longest side, or estimates the size automatically.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | URL of the 3D model (GLB, GLTF, FBX, OBJ or STL) as a public URL or data URI. |\n| `resize_height` | number 0– | — | Target height in meters. Send exactly one of resize_height, resize_longest_side or auto_size. |\n| `resize_longest_side` | number 0– | — | Target length of the longest side in meters. |\n| `auto_size` | boolean | `false` | Estimate the object's real-world size and scale the model to it. |\n| `origin_at` | `bottom` / `center` | `\"bottom\"` | Where to place the model origin. |\n## Output\n- `url`: Resized GLB.\n## Billing\n$0.04 per model.\n",
-  "cover_url": "https://static.sandbase.ai/covers/meshy/resize/cover-flare-20261120161224.webp",
+  "cover_url": "https://static.sandbase.ai/covers/meshy/resize/cover-v9-e94bae6180.jpg",
   "page_url": "https://www.sandbase.ai/model/meshy/resize",
   "created_at": "2026-11-20T01:30:29.819Z"
 }

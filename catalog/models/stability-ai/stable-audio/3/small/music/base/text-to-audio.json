@@ -153,7 +153,7 @@
     }
   ],
   "readme": "# Stable Audio 3 Small Music Base Text to Audio\n\nGenerates music up to 2 minutes (120 s) from a text prompt. It uses the non-distilled base checkpoint (50 sampling steps).\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text description of the audio to generate. |\n| `duration` | integer 1–120 | 30 | Length of the generated audio in seconds (1–120). |\n| `output_format` | `mp3` / `wav` / `flac` / `ogg` / `opus` / `m4a` / `aac` | `mp3` | Output file format. |\n| `negative_prompt` | string | — | What to avoid. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.0281 per generation, regardless of duration or settings.\n\n| Request | Price |\n|---|---|\n| One track | $0.0281 |\n| 10 tracks | $0.281 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name genre, instruments, tempo, and mood.\n\n## Also on SandBase\n\nRelated: `stability-ai/stable-audio/3/small/music/base/audio-to-audio`, `stability-ai/stable-audio/3/small/music/base/audio-inpainting`, `stability-ai/stable-audio/3/small/music/base/audio-outpainting`, `stability-ai/stable-audio/3/small/music/text-to-audio`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/stability-ai/stable-audio/3/small/music/base/text-to-audio/cover-f5bdafcfb13a.webp",
+  "cover_url": "https://static.sandbase.ai/covers/stability-ai/stable-audio/3/small/music/base/text-to-audio/cover-v9-81842ddc08.jpg",
   "page_url": "https://www.sandbase.ai/model/stability-ai/stable-audio/3/small/music/base/text-to-audio",
   "published_at": "2026-06-03T23:40:18.337Z",
   "created_at": "2026-11-29T01:35:00.751Z"

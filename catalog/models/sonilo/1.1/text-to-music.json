@@ -152,7 +152,7 @@
     }
   ],
   "readme": "# Sonilo 1.1 Text to Music\n\nSonilo 1.1 Text to Music generates a music track up to 10 minutes from a text prompt.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Style, mood, instruments. |\n| `duration` | integer 1–600 | 90 | Track length in seconds. |\n\n## Billing\n\n$0.0025 per second of requested duration.\n\n| Length | Price |\n|---|---|\n| 5 s | $0.0125 |\n| 90 s | $0.225 |\n| 600 s | $1.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- List genre, mood, and lead instruments in one sentence.\n\n## Also on SandBase\n\nRelated: `sonilo/1.1/text-to-sound-effects`, `sonilo/1.1/video-to-music`, `sonilo/1.1/video-to-sound-effects`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/sonilo/1.1/text-to-music/cover-ef893a963f14.webp",
+  "cover_url": "https://static.sandbase.ai/covers/sonilo/1.1/text-to-music/cover-v9-39d4a6535d.jpg",
   "page_url": "https://www.sandbase.ai/model/sonilo/1.1/text-to-music",
   "published_at": "2026-06-03T18:40:52.042Z",
   "created_at": "2026-08-17T09:10:40.204Z"

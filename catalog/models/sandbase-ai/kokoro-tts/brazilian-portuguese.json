@@ -143,6 +143,18 @@
     },
     {
       "input": {
+        "speed": 1,
+        "text": "Bem-vindos à Liberdade, o bairro japonês de São Paulo. Repare nas lanternas vermelhas dos postes e nas lojas que vendem desde papelaria japonesa até mudas de bonsai.",
+        "voice": "pm_alex"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/cfe551f2-1282-4c3a-b0a8-95bea12aa1f0/output/c4e5f162-8eff-48fc-bdce-7a57ce651a34.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "text": "Bom dia! Hoje vamos aprender a preparar um delicioso pão de queijo.",
         "voice": "pm_alex"
       },
@@ -154,7 +166,7 @@
     }
   ],
   "readme": "# Kokoro TTS Brazilian Portuguese\n\nKokoro TTS Brazilian Portuguese is a lightweight 82M-parameter model that reads Brazilian Portuguese text quickly with 3 preset voices and adjustable speed.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | `pf_dora` / `pm_alex` / `pm_santa` | `pf_dora` | Preset voice (f = female, m = male). |\n| `speed` | number 0.1–5 | 1 | 0.1–5× speaking rate. |\n\n## Billing\n\n$0.02 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.004 |\n| 1,000 characters | $0.02 |\n| 5,000 characters | $0.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation to control pauses; spell out numbers for exact pronunciation.\n\n## Also on SandBase\n\nRelated: `sandbase-ai/kokoro-tts`, `sandbase-ai/kokoro-tts/british-english`, `sandbase-ai/kokoro-tts/french`, `sandbase-ai/kokoro-tts/hindi`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/kokoro-tts/brazilian-portuguese/cover-02920c8a0206.webp",
+  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/kokoro-tts/brazilian-portuguese/cover-v9-c1acddd8cc.jpg",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/kokoro-tts/brazilian-portuguese",
   "published_at": "2025-02-14T00:00:00Z",
   "created_at": "2026-11-29T01:08:17.485Z"

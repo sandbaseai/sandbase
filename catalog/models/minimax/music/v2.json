@@ -181,7 +181,7 @@
     }
   ],
   "readme": "# MiniMax Music 2.0\n\nMiniMax Music 2.0 writes a full song with vocals and accompaniment from a style prompt and your lyrics.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, 10–2000 chars, required | — | Style: genre, mood, scenario. |\n| `lyrics` | string, 10–3000 chars, required | — | Lyrics with `[Verse]` / `[Chorus]` style tags. |\n| `sample_rate` | 8000 / 16000 / 22050 / 24000 / 32000 / 44100 | 44100 | Sample rate in Hz. |\n| `bitrate` | 32000 / 64000 / 128000 / 256000 | 256000 | Bitrate in bits per second. |\n| `format` | `mp3` / `pcm` / `flac` | `mp3` | Output file format. |\n\n## Billing\n\n$0.03 per song.\n\n| Request | Price |\n|---|---|\n| One song | $0.03 |\n| 10 songs | $0.30 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Put style in `prompt` and words in `lyrics`.\n\n## Also on SandBase\n\nRelated: `minimax/music/2.6`, `minimax/music/3`, `minimax/music/2.5`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/minimax/music/v2/cover-4f86ca07b9e3.webp",
+  "cover_url": "https://static.sandbase.ai/covers/minimax/music/v2/cover-v9-9c7bfa0000.jpg",
   "page_url": "https://www.sandbase.ai/model/minimax/music/v2",
   "published_at": "2025-10-30T22:33:42.886Z",
   "created_at": "2026-05-15T23:09:56.213Z"

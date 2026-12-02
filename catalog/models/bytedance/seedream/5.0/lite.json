@@ -152,7 +152,7 @@
     }
   ],
   "readme": "# Seedream 5.0 Lite Text to Image\n\nSeedream 5.0 Lite: the lightweight Seedream 5.0 tier, with good quality at lower latency and cost.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `1:1` | Output shape. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n\n## Billing\n\n$0.035 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.035 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write subject, layout, style, then light and color.\n- Quote any text that must appear.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther Seedream endpoints: `bytedance/seedream/5.0/pro`, `bytedance/seedream/5.0/pro/edit`, `bytedance/seedream/5.0/lite/edit`, `bytedance/seedream/5.0/flash`, `bytedance/seedream/5.0/flash/edit`, `bytedance/seedream/4.5`, `bytedance/seedream/4.5/edit`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/bytedance/seedream/5.0/lite/cover-flare-20261004212304.webp",
+  "cover_url": "https://static.sandbase.ai/covers/bytedance/seedream/5.0/lite/cover-v9-8164de4b53.jpg",
   "page_url": "https://www.sandbase.ai/model/bytedance/seedream/5.0/lite",
   "published_at": "2026-02-23T08:01:50.189Z",
   "created_at": "2026-04-28T09:06:11.603Z"

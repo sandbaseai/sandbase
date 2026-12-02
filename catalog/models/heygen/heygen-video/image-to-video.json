@@ -207,7 +207,7 @@
     }
   ],
   "readme": "# HeyGen Video Image to Video\nHeyGen Video animates a first-frame image into a 5–15 second video at up to 2K resolution.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Motion, camera and sound. |\n| `image` | image URL, required | — | First frame. JPEG, PNG or WebP URL. The output follows its aspect ratio. |\n| `resolution` | `480p` / `768p` / `1080p` / `2k` | `768p` | Output resolution; 1080p and 2k cost more. |\n| `duration` | 5–15 | 5 | Output length in seconds. |\n## Billing\nBilled per output second: $0.02 at 480p, $0.036 at 768p, $0.10 at 1080p and 2k.\n| Output | Price |\n|---|---|\n| 5s, 768p (default) | $0.18 |\n| 5s, 480p | $0.10 |\n| 5s, 1080p | $0.50 |\n| 15s, 2k | $1.50 |\nFailed runs are not charged.\n## Prompting\n- Describe what moves and how the camera moves; the image sets the look.\n## Limits\n- Clips are 5–15 seconds.\n## Also on SandBase\nOther HeyGen Video endpoints: `heygen/heygen-video/text-to-video`, `heygen/heygen-video/reference-to-video`.",
-  "cover_url": "https://static.sandbase.ai/covers/heygen/heygen-video/image-to-video/cover-flare-20261022111203.webp",
+  "cover_url": "https://static.sandbase.ai/covers/heygen/heygen-video/image-to-video/cover-v9-03aab8e138.jpg",
   "page_url": "https://www.sandbase.ai/model/heygen/heygen-video/image-to-video",
   "published_at": "2026-10-21T21:01:22.831Z",
   "created_at": "2026-10-22T02:42:22.806Z"

@@ -303,10 +303,23 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "3:2",
+        "duration": 5,
+        "prompt": "A primary-school teacher in a Seoul classroom draws the phases of the moon on a green chalkboard, from a thin crescent to a full circle, with the sun and Earth beside them. Children in the front row raise their hands. The camera holds on the board, then pans to the students. Soft daylight from tall windows.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/92bb8be6-ad2b-4e8e-97fc-7dbefbf72651/output/4065466f-9509-40cc-a9a1-7bd764cbd352.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Happy Horse 1.1 Text to Video\n\nHappy Horse 1.1 turns a written script into a 3–15 second cinematic clip with realistic motion, lighting, and fine detail. Version 1.1 adds a 480p draft tier and lowers the 1080p rate compared with 1.0.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `16:9` | Output frame shape. |\n| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `duration` | 3–15 | 5 | Output length in seconds. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay for output seconds: $0.07 at 480p, $0.14 at 720p, and $0.18 at 1080p, Alibaba's list price.\n\n| Output | 480p | 720p | 1080p |\n|---|---|---|---|\n| 3s | $0.21 | $0.42 | $0.54 |\n| 5s (default) | $0.35 | $0.70 | $0.90 |\n| 10s | $0.70 | $1.40 | $1.80 |\n| 15s | $1.05 | $2.10 | $2.70 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the shot in order: subject, action, setting, camera move, light, and sound.\n- Give camera timing explicitly, e.g. “holds for two seconds, then pushes in slowly”.\n- Put spoken lines in quotes and say who speaks them.\n\n## Limits\n\n- Text only; to start from a picture use `alibaba/happy-horse/1.1/image-to-video`.\n\n## Also on SandBase\n\nOther Happy Horse endpoints: `alibaba/happy-horse/1.1/image-to-video`, `alibaba/happy-horse/1.1/reference-to-video`, `alibaba/happy-horse/video-edit` (edit an existing clip).\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/happy-horse/1.1/text-to-video/cover-flare-20261004203345.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/happy-horse/1.1/text-to-video/cover-v9-9033b67a7d.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/happy-horse/1.1/text-to-video",
   "published_at": "2026-06-22T06:14:39.813Z",
   "created_at": "2026-08-17T09:00:05.645Z"

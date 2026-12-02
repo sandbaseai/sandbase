@@ -164,7 +164,7 @@
     }
   ],
   "readme": "# ElevenLabs Voice Changer\n\nElevenLabs Voice Changer (speech-to-speech) turns a spoken recording into a different voice. The timing, emotion, and inflection of the original performance carry over.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Speech to convert. |\n| `voice` | string | `Rachel` | Target voice name or ID. |\n| `remove_background_noise` | boolean | false | Clean the input before converting. |\n\n## Billing\n\n$0.30 per minute of input audio, billed per started second of the measured length.\n\n| Audio | Price |\n|---|---|\n| 30 s | $0.15 |\n| 3 min | $0.90 |\n| 5 min | $1.50 |\n\nFailed runs are not charged.\n",
-  "cover_url": "https://static.sandbase.ai/covers/elevenlabs/voice-changer/cover-e463a84f6979.webp",
+  "cover_url": "https://static.sandbase.ai/covers/elevenlabs/voice-changer/cover-v9-48ce39ab85.jpg",
   "page_url": "https://www.sandbase.ai/model/elevenlabs/voice-changer",
   "published_at": "2026-01-14T14:50:03.869Z",
   "created_at": "2026-05-14T02:54:40.362Z"

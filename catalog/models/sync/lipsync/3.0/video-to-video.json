@@ -142,7 +142,7 @@
     }
   ],
   "readme": "# Sync 3 Lipsync\n\nSync 3 re-animates the speaker's lips in an existing video to match new audio, with strong identity preservation.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video URL, required | — | Video with the speaker. |\n| `audio` | audio URL, required | — | Speech to sync. |\n| `sync_mode` | `cut_off` / `loop` / `bounce` / `silence` / `remap` | `cut_off` | What to do when audio and video lengths differ. |\n\n## Billing\n\n$0.135 per output second. The quote before submission assumes 5 seconds; the final charge uses the measured length.\n\n| Output | Price |\n|---|---|\n| 5s | $0.675 |\n| 30s | $4.05 |\n| 60s | $8.10 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `sync/lipsync/3.0/image-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/sync/lipsync/3.0/video-to-video/cover-flare-20261008040107.webp",
+  "cover_url": "https://static.sandbase.ai/covers/sync/lipsync/3.0/video-to-video/cover-v9-38284818f2.jpg",
   "page_url": "https://www.sandbase.ai/model/sync/lipsync/3.0/video-to-video",
   "published_at": "2026-04-06T11:59:40.659Z",
   "created_at": "2026-10-06T08:09:58.474Z"

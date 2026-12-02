@@ -26,7 +26,7 @@
 | [FRED](fred.md) | 35 | data API |
 | [MiniMax](minimax.md) | 35 | audio model, image generation model, video generation model |
 | [Reddit](reddit.md) | 35 | data API |
-| [Tripo3D](tripo3d.md) | 29 | image generation model |
+| [Tripo3D](tripo3d.md) | 30 | image generation model |
 | [X (Twitter)](x-twitter.md) | 29 | data API |
 | [Facebook](facebook.md) | 28 | data API |
 | [Tencent](tencent.md) | 28 | LLM, image generation model, video generation model |
@@ -88,6 +88,7 @@
 | [XE](xe.md) | 7 | data API |
 | [Ximalaya](ximalaya.md) | 7 | data API |
 | [Yellow Pages](yellow-pages.md) | 7 | data API |
+| [Z-Ai](z-ai.md) | 7 | LLM |
 | [Bing](bing.md) | 6 | data API |
 | [Clutch](clutch.md) | 6 | data API |
 | [Douban](douban.md) | 6 | data API |
@@ -100,7 +101,6 @@
 | [Xigua](xigua.md) | 6 | data API |
 | [Y Combinator](y-combinator.md) | 6 | data API |
 | [Yahoo Finance](yahoo-finance.md) | 6 | data API |
-| [Z-Ai](z-ai.md) | 6 | LLM |
 | [Zillow](zillow.md) | 6 | data API |
 | [ACE Studio](ace-studio.md) | 5 | audio model |
 | [Finviz](finviz.md) | 5 | data API |

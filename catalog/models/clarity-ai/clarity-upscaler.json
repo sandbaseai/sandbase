@@ -153,7 +153,7 @@
     "per_call": 0.03
   },
   "readme": "# Clarity Upscaler\n\nClarity Upscaler enlarges an image up to 4× while adding detail; `creativity` and `resemblance` balance new detail against faithfulness.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | `masterpiece, best quality, highres` | Describe the content to guide added detail. |\n| `image` | image URL, required | — | Image to upscale. JPEG, PNG, or WebP URL. |\n| `guidance_scale` | number 0–20 | 4 | How strictly to follow the prompt. |\n| `num_inference_steps` | integer 4–50 | 18 | More steps add detail and time. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `upscale_factor` | number 1–4 | 2 | 1–4×. |\n| `resemblance` | number 0–1 | 0.6 | Higher stays closer to the input. |\n| `creativity` | number 0–1 | 0.35 | Higher adds more invented detail. |\n\n## Billing\n\n$0.03 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.03 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `topaz/upscale/image`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/clarity-ai/clarity-upscaler/cover-flare-20261005015848.webp",
+  "cover_url": "https://static.sandbase.ai/covers/clarity-ai/clarity-upscaler/cover-v9-1b34751987.jpg",
   "page_url": "https://www.sandbase.ai/model/clarity-ai/clarity-upscaler",
   "published_at": "2024-02-04T00:00:00Z",
   "created_at": "2026-05-13T23:53:26.009Z"

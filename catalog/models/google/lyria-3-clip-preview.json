@@ -147,7 +147,7 @@
     }
   ],
   "readme": "# Lyria 3 Clip Preview\n\nLyria 3 Clip is Google's music model for 30-second clips and loops, with vocals and lyrics. An optional image sets the mood.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, up to 5000 chars, required | — | Genre, mood, instruments, tempo, vocal style, and lyrics. Up to 5,000 characters. |\n| `image` | image file or URL | — | Optional image whose mood the music should match. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | MP3 file. |\n| `lyrics` | Lyrics and caption the model used, when available. |\n\n## Billing\n\n$0.04 per clip.\n\n| Request | Price |\n|---|---|\n| One clip | $0.04 |\n| 10 clips | $0.40 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name the genre, tempo, and instrumentation first, then the vocal style.\n- Mark lyric sections, e.g. `[Verse]`, `[Chorus]`.\n\n## Also on SandBase\n\nRelated: `google/lyria-3.5`, `google/lyria-3-pro-preview`, `google/lyria-2`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/google/lyria-3-clip-preview/cover-c7374744b813.webp",
+  "cover_url": "https://static.sandbase.ai/covers/google/lyria-3-clip-preview/cover-v9-df09f9ce02.jpg",
   "page_url": "https://www.sandbase.ai/model/google/lyria-3-clip-preview",
   "published_at": "2026-03-30T21:47:35.284Z",
   "created_at": "2026-05-08T23:49:49.192Z"

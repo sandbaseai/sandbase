@@ -159,7 +159,7 @@
     }
   ],
   "readme": "# Wan 2.5 Image to Image\n\nWan 2.5 image editing: send one or more pictures and describe the change.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `images` | image URL[], required | — | Images to edit or combine, Image 1, Image 2, … |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Omit to follow the first input image. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.05 per output image. Input images are not metered.\n\n| Request | Price |\n|---|---|\n| One image | $0.05 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- State the change and what must stay the same.\n\n## Limits\n\n- One output image per request. Wan 2.7 is newer and cheaper.\n\n## Also on SandBase\n\nOther Wan 2.5 endpoints: `alibaba/wan/2.5/text-to-video`, `alibaba/wan/2.5/image-to-video`, `alibaba/wan/2.5/text-to-image`, `alibaba/wan/2.7/image-to-image` (newer).\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.5/image-to-image/cover-flare-20261005151916.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.5/image-to-image/cover-v9-c43c4f8cb1.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/wan/2.5/image-to-image",
   "published_at": "2025-09-25T20:59:52.034Z",
   "created_at": "2026-10-05T02:17:44.111Z"

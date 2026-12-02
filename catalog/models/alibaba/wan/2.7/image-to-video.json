@@ -268,10 +268,24 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "duration": 5,
+        "end_image": "https://static.sandbase.ai/examples/a492bf47-0d85-4496-89d6-8f91c711e7bf/input/48543054-66f5-459d-ac02-e0512cac79a4.jpg",
+        "image": "https://static.sandbase.ai/examples/a492bf47-0d85-4496-89d6-8f91c711e7bf/input/41de6b61-3583-40c2-b406-81792a2e4ffc.jpg",
+        "prompt": "Time-lapse from dawn to noon: the empty crossing fills with people, buses and taxis as the shadows shorten and the light warms. Locked-off high-angle camera. City hum rising.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/a492bf47-0d85-4496-89d6-8f91c711e7bf/output/46476198-d478-4da2-9e9c-ea5341b2246f.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Wan 2.7 Image to Video\n\nAnimate your own picture. `image` becomes the first frame; add `end_image` and Wan 2.7 interpolates the motion between the two. Clips run 2–15 seconds, optionally driven by an audio track.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `end_image` | image URL | — | Optional last frame. |\n| `audio` | audio URL | — | Optional WAV/MP3 URL that drives speech or rhythm. |\n| `duration` | 2–15 | 5 | Output length in seconds. |\n| `aspect_ratio` | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` | — | Omit to follow the input image. |\n| `resolution` | `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay for output seconds: $0.10 at 720p and $0.15 at 1080p, the same as Alibaba's list price. Input images and audio are not metered.\n\n| Output | 720p | 1080p |\n|---|---|---|\n| 2s | $0.20 | $0.30 |\n| 5s (default) | $0.50 | $0.75 |\n| 10s | $1.00 | $1.50 |\n| 15s | $1.50 | $2.25 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe what moves, not what is already visible: “the bus pulls away as rain starts and umbrellas open”.\n- With two frames, keep framing and lighting compatible or describe the transition explicitly.\n- Leave `aspect_ratio` unset to keep the image's own proportions.\n\n## Limits\n\n- One start image and one optional end image per request; for multi-subject references use `alibaba/wan/2.7/reference-to-video`.\n\n## Also on SandBase\n\nOther Wan 2.7 endpoints: `alibaba/wan/2.7/text-to-video`, `alibaba/wan/2.7/reference-to-video`, `alibaba/wan/2.7/video-edit`, `alibaba/wan/2.7/video-extend`, `alibaba/wan/3.0/video` (newer, up to 30s).\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.7/image-to-video/cover-flare-20261005084243.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.7/image-to-video/cover-v9-1498496097.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/wan/2.7/image-to-video",
   "published_at": "2026-03-28T19:58:40.182Z",
   "created_at": "2026-05-01T10:48:08.675Z"

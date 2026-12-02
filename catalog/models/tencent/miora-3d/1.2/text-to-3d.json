@@ -205,7 +205,7 @@
     }
   ],
   "readme": "# Miora 3D 1.2 Text to 3D\n\nMiora 3D 1.2 by Tencent Design turns a text prompt into a high-quality textured or untextured 3D asset.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text description of the 3D object to generate. |\n| `generate_type` | string | \"Normal\" | Normal: textured model. Geometry: untextured white model. |\n| `enable_pbr` | boolean | false | Generate PBR materials (metallic, roughness, normal). Ignored for Geometry output. |\n| `face_count` | integer | — | Target polygon face count. Uses the model default when unset. |\n\n## Billing\n\n| Request | Price |\n|---|---|\n| Default | $0.4286 |\n| Geometry (untextured) | $0.3429 |\n| With PBR | $0.6000 |\n| With custom face count | $0.6000 |\n\nPBR, a custom face count each add to the default price. Failed runs are not charged.\n",
-  "cover_url": "https://static.sandbase.ai/covers/tencent/miora-3d/1.2/text-to-3d/cover-flare-20261115181844.webp",
+  "cover_url": "https://static.sandbase.ai/covers/tencent/miora-3d/1.2/text-to-3d/cover-v9-a28be18622.jpg",
   "page_url": "https://www.sandbase.ai/model/tencent/miora-3d/1.2/text-to-3d",
   "created_at": "2026-11-15T08:55:43.002Z"
 }

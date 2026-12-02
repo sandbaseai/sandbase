@@ -125,7 +125,7 @@
     }
   ],
   "readme": "# Kling Create Voice\n\nKling Create Voice registers a custom voice from a 5–30 second sample of one clean speaker and returns a `voice_id`. Use it in `voice_ids` of `kwaivgi/kling-video/v2.6/pro/image-to-video` and reference it in the prompt as `<<<voice_1>>>`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `voice_url` | audio file or URL, required | — | .mp3/.wav audio or .mp4/.mov video, 5–30 seconds, one speaker, no background noise. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `voice_id` | Custom voice ID for Kling video generation. |\n| `url` | Preview clip of the voice, when the route returns one. |\n\n## Billing\n\n$0.007 per voice created.\n\n| Request | Price |\n|---|---|\n| One voice | $0.007 |\n| 10 voices | $0.07 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `kwaivgi/kling-video/v2.6/pro/image-to-video`, `kwaivgi/kling-tts`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-video/create-voice/cover-d0b9d181bbb6.webp",
+  "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-video/create-voice/cover-v9-daad91e1a9.jpg",
   "page_url": "https://www.sandbase.ai/model/kwaivgi/kling-video/create-voice",
   "published_at": "2025-12-16T15:32:04.208Z",
   "created_at": "2026-05-16T09:40:18.019Z"

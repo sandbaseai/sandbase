@@ -145,7 +145,7 @@
     }
   ],
   "readme": "# Z-Image Turbo Text to Image\n\nZ-Image Turbo, Alibaba's fast 6B model, generates photorealistic images with bilingual text in a few steps.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `16:9` | Output shape. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.015 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.015 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write subject, setting, style, then light.\n\n## Also on SandBase\n\nRelated: `alibaba/z-image/base`, `alibaba/z-image/turbo/edit`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/z-image/turbo/cover-flare-20261005000459.webp",
+  "cover_url": "https://static.sandbase.ai/covers/z-image/turbo/cover-v9-9d9f8e1cdd.jpg",
   "page_url": "https://www.sandbase.ai/model/z-image/turbo",
   "published_at": "2025-11-26T14:38:10.381Z",
   "created_at": "2026-05-11T13:32:59.159Z"

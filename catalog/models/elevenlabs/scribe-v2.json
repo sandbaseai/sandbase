@@ -120,7 +120,7 @@
     "reference_price": 0.008
   },
   "readme": "# Scribe V2\n\nElevenLabs Scribe v2 transcribes speech in 90+ languages with speaker diarization and tags for non-speech audio events.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio URL | — | Audio or video URL. |\n| `tag_audio_events` | boolean | true | Mark laughter, music, and other events. |\n| `diarize` | boolean | true | Label who is speaking. |\n| `language_code` | string | — | Force a language; omit to detect. |\n\n## Billing\n\n$0.008 per started minute of audio. The quote before submission assumes 1 minute; the final charge uses the measured length.\n\n| Audio | Price |\n|---|---|\n| 1 min | $0.008 |\n| 10 min | $0.08 |\n| 60 min | $0.48 |\n\nFailed runs are not charged.\n",
-  "cover_url": "https://static.sandbase.ai/covers/elevenlabs/scribe-v2/cover-flare-20261008040130.webp",
+  "cover_url": "https://static.sandbase.ai/covers/elevenlabs/scribe-v2/cover-v9-2747cf7c8d.jpg",
   "page_url": "https://www.sandbase.ai/model/elevenlabs/scribe-v2",
   "published_at": "2026-01-14T14:30:10.342Z",
   "created_at": "2026-05-16T09:29:21.012Z"

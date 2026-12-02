@@ -137,7 +137,7 @@
     }
   ],
   "readme": "# MiniMax Voice Design\n\nDesign a new reusable voice from a text description of its timbre, age, and style. The response includes the voice ID and a spoken preview.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Describe the voice: gender, age, timbre, accent, and mood. |\n| `preview_text` | string | — | Sentence spoken in the new voice. |\n\n## Billing\n\n$3.00 per designed voice plus $0.03 per started 1,000 description characters.\n\n| Request | Price |\n|---|---|\n| One voice | $3.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Be concrete: “warm, low female voice in her 40s, slight British accent, calm”.\n\n## Limits\n\n- Use the returned voice ID as `voice_id` in MiniMax Speech.\n\n## Also on SandBase\n\nRelated: `minimax/speech/2.8/hd`, `minimax/speech/2.8/turbo`, `minimax/voice-clone`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/minimax/voice-design/cover-flare-20261008040324.webp",
+  "cover_url": "https://static.sandbase.ai/covers/minimax/voice-design/cover-v9-e9f1873581.jpg",
   "page_url": "https://www.sandbase.ai/model/minimax/voice-design",
   "published_at": "2025-07-18T21:21:52.686Z",
   "created_at": "2026-06-01T14:17:19.544Z"

@@ -157,7 +157,7 @@
     }
   ],
   "readme": "# VEED Clean Audio\n\nVEED Clean Audio turns noisy speech (up to 30 minutes) into studio-quality, loudness-normalized 48 kHz mono voice.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Noisy recording (audio or video), up to 30 minutes and 512 MB. |\n| `strength` | number 0–1 | 0.874 | Noise suppression under speech; lower keeps more room tone. |\n| `target_lufs` | number -40–-8 | -19 | Output loudness in LUFS. |\n| `output_format` | `flac` / `wav` | `flac` | Output file format. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | Cleaned audio (48 kHz mono 16-bit, same length as the input). |\n| `content_type` | MIME type of the file. |\n| `audio_duration` | Input length in seconds. |\n\n## Billing\n\n$0.0125 per started minute of input audio, with a 1-minute minimum, using the measured length. If the length cannot be read, the quote assumes the 30-minute maximum.\n\n| Audio | Price |\n|---|---|\n| 1 min | $0.0125 |\n| 10 min | $0.125 |\n| 30 min | $0.375 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `sandbase-ai/deepfilternet-3`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/veed/clean-audio/cover-7693885d4dd9.webp",
+  "cover_url": "https://static.sandbase.ai/covers/veed/clean-audio/cover-v9-f1a5ce6251.jpg",
   "page_url": "https://www.sandbase.ai/model/veed/clean-audio",
   "published_at": "2026-09-30T15:01:28.049Z",
   "created_at": "2026-11-29T01:43:23.922Z"

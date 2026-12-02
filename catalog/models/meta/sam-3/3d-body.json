@@ -121,7 +121,7 @@
     }
   ],
   "readme": "# SAM 3 3D Body\nSAM 3D Body by Meta reconstructs the 3D shape and pose of the people in a single image and returns them as a GLB mesh.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Image containing one or more people. |\n| `mask` | image URL | — | Optional binary mask (white = person, black = background). When set, automatic person detection is skipped. |\n| `include_3d_keypoints` | boolean | `true` | Add 3D keypoint markers (spheres) to the GLB mesh. |\n## Output\n- `url`: Main 3D file (GLB unless another export format is selected).\n- `thumbnail`: Preview image rendered by the provider.\n## Billing\n$0.024 per request.\nFailed runs are not charged.\n## Also on SandBase\nOther Meta 3D endpoints: `meta/sam-3/3d-align`, `meta/sam-3/3d-objects`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/meta/sam-3/3d-body/cover-flare-20261111181021.webp",
+  "cover_url": "https://static.sandbase.ai/covers/meta/sam-3/3d-body/cover-v9-87477f1b0f.jpg",
   "page_url": "https://www.sandbase.ai/model/meta/sam-3/3d-body",
   "published_at": "2025-12-02T20:52:11.002Z",
   "created_at": "2026-05-16T09:40:57.334Z"

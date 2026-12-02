@@ -192,7 +192,7 @@
     }
   ],
   "readme": "# Kling Image O3 Edit\n\nKling Image O3 edit: change or combine images with an instruction, up to 4K.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,500 characters. |\n| `images` | image URL[], required | — | Images to edit or combine, @Image1, @Image2, … |\n| `resolution` | `1K` / `2K` / `4K` | `1K` | Sets the per-image rate. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `16:9` | Output shape. |\n\n## Billing\n\n$0.028 per image at 1K or 2K and $0.056 at 4K.\n\n| Request | 1K | 2K | 4K |\n|---|---|---|---|\n| One image | $0.028 | $0.028 | $0.056 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Quote any text that must appear.\n\n## Limits\n\n- One image per request.\n\n## Also on SandBase\n\nRelated: `kwaivgi/kling-image/o3`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-image/o3/edit/cover-flare-20261005152550.webp",
+  "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-image/o3/edit/cover-v9-a3cbe292b1.jpg",
   "page_url": "https://www.sandbase.ai/model/kwaivgi/kling-image/o3/edit",
   "published_at": "2026-02-03T18:26:40.782Z",
   "created_at": "2026-05-14T12:37:46.253Z"

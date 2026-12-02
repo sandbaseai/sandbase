@@ -174,7 +174,7 @@
     }
   ],
   "readme": "# Flux 2 Turbo Edit\n\nFLUX.2 Turbo, a distilled FLUX.2 for fast generation. Edit or combine images with an instruction.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `images` | image URL[] | — | Images to edit or combine, Image 1, Image 2, … |\n| `guidance_scale` | number 0–20 | 2.5 | How strictly to follow the prompt. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.048 per output image, plus $0.008 for each input image after the first.\n\n| Inputs | Price |\n|---|---|\n| 1 input image | $0.048 |\n| 2 input images | $0.056 |\n| 4 input images | $0.072 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Say which image is the base and what each other image contributes.\n- List what must not change.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther FLUX.2 endpoints: `bfl/flux-2/max/edit`, `bfl/flux-2/pro/edit`, `bfl/flux-2/flex/edit`, `bfl/flux-2/dev/edit`, `bfl/flux-2/turbo`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/bfl/flux-2/turbo/edit/cover-flare-20261005031007.webp",
+  "cover_url": "https://static.sandbase.ai/covers/bfl/flux-2/turbo/edit/cover-v9-18b0983a67.jpg",
   "page_url": "https://www.sandbase.ai/model/bfl/flux-2/turbo/edit",
   "published_at": "2025-12-16T14:07:03.662Z",
   "created_at": "2026-05-13T12:04:52.1Z"

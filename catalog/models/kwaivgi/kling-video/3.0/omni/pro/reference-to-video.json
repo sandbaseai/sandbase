@@ -247,7 +247,7 @@
     }
   ],
   "readme": "# Kling 3.0 Omni Pro Reference to Video\n\nKling 3.0 Omni Pro reference-to-video: cast characters and objects from reference images (and optional elements) into a new 3–10 second scene.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,500 characters. |\n| `images` | image URL[], required | — | Reference images, referred to as @Image1, @Image2, … in the prompt. |\n| `duration` | 3–10 | 5 | Output length in seconds. |\n| `elements` | object[] | — | Optional character or object elements to keep consistent. |\n| `aspect_ratio` | `16:9` / `9:16` / `1:1` | `16:9` | Output frame shape. |\n\n## Billing\n\n$0.112 per output second.\n\n| Output | Price |\n|---|---|\n| 3s | $0.336 |\n| 5s (default) | $0.56 |\n| 10s | $1.12 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Refer to each reference as @Image1, @Image2 and give it a role.\n\n## Limits\n\n- Clips are 3–10 seconds.\n\n## Also on SandBase\n\nOther Kling 3.0 Omni endpoints: `kwaivgi/kling-video/3.0/omni/pro/image-to-video`, `kwaivgi/kling-video/3.0/omni/pro/video-to-video/edit`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-video/3.0/omni/pro/reference-to-video/cover-flare-20261004223008.webp",
+  "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-video/3.0/omni/pro/reference-to-video/cover-v9-c5c669eacb.jpg",
   "page_url": "https://www.sandbase.ai/model/kwaivgi/kling-video/3.0/omni/pro/reference-to-video",
   "created_at": "2026-07-03T08:26:01.117Z"
 }

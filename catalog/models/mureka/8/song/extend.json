@@ -688,7 +688,7 @@
     }
   ],
   "readme": "# Mureka 8 Song Extend\n\nMureka 8 Song Extend continues a song from `extend_at` with new lyrics, either after it (`tail`) or before it (`head`).\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `song_id` | string | — | From `mureka/9.5/song`, `mureka/9/song` or `mureka/8/song`. One of `song_id` / `upload_audio_id`. |\n| `upload_audio_id` | string | — | From `mureka/files/upload` (purpose `audio`). One of `song_id` / `upload_audio_id`. |\n| `lyrics` | string, required, up to 3,000 chars | — | Lyrics for the new section. |\n| `extend_at` | integer (ms), required | — | Extension point in milliseconds. |\n| `extend_type` | `tail` / `head` | `tail` | Append (`tail`) or prepend (`head`). |\n\n## Output\n\n- `url`: generated audio file.\n- `song_id`: reusable ID for other Mureka models that accept `song_id`.\n- `lyrics_sections`: timed lyric sections (times in milliseconds), when available.\n\n## Billing\n\n$0.004 per extension. Each request returns one result.\n\n| Request | Price |\n|---|---|\n| One extension | $0.004 |\n| 10 extensions | $0.04 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write lyrics that continue naturally from the point you extend.\n\n## Also on SandBase\n\nRelated: `mureka/song/edit`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/mureka/8/song/extend/cover-65e1d3f12022.webp",
+  "cover_url": "https://static.sandbase.ai/covers/mureka/8/song/extend/cover-v9-db7e3b5b75.jpg",
   "page_url": "https://www.sandbase.ai/model/mureka/8/song/extend",
   "published_at": "2026-10-30T21:15:07.026Z",
   "created_at": "2026-11-29T00:39:51.771Z"

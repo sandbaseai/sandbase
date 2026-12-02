@@ -141,6 +141,18 @@
     },
     {
       "input": {
+        "speed": 1,
+        "text": "Bienvenue à la coopérative. Ici, chaque fil de soie est teint à la main, puis tissé sur des métiers en bois. Une seule écharpe demande près de trois jours de travail.",
+        "voice": "ff_siwis"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/5417adf1-889e-4ec7-81a1-dd6c20eb3657/output/e08447ce-d922-4036-b40f-4053ae153a9f.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "speed": 0.9,
         "text": "Bienvenue à Paris ! Le prochain train pour Lyon partira dans dix minutes.",
         "voice": "ff_siwis"
@@ -153,7 +165,7 @@
     }
   ],
   "readme": "# Kokoro TTS French\n\nKokoro TTS French is a lightweight 82M-parameter model that reads French text quickly with 1 preset voice and adjustable speed.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | `ff_siwis` | `ff_siwis` | Preset voice. |\n| `speed` | number 0.1–5 | 1 | 0.1–5× speaking rate. |\n\n## Billing\n\n$0.02 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.004 |\n| 1,000 characters | $0.02 |\n| 5,000 characters | $0.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation to control pauses; spell out numbers for exact pronunciation.\n\n## Also on SandBase\n\nRelated: `sandbase-ai/kokoro-tts`, `sandbase-ai/kokoro-tts/british-english`, `sandbase-ai/kokoro-tts/brazilian-portuguese`, `sandbase-ai/kokoro-tts/hindi`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/kokoro-tts/french/cover-587cc7174f29.webp",
+  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/kokoro-tts/french/cover-v9-e6d4960061.jpg",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/kokoro-tts/french",
   "published_at": "2025-02-14T00:00:00Z",
   "created_at": "2026-11-29T01:09:32.026Z"

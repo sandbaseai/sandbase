@@ -206,10 +206,24 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "duration": 10,
+        "image": "https://static.sandbase.ai/examples/a57f11ed-2b37-44da-92ba-7d76c8b1cbf5/input/ac3d3b43-d298-4b67-85d6-85ae130f0eec.jpg",
+        "multi_shots": true,
+        "prompt": "Shot 1: close-up of the canting pen drawing hot wax lines on the cloth. Shot 2: she dips the cloth into a blue dye bath. Shot 3: she lifts and unfurls the finished batik in the sunlit courtyard.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/a57f11ed-2b37-44da-92ba-7d76c8b1cbf5/output/79628c5b-82c9-4364-a0b7-2f778458c256.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Wan 2.6 Flash Image to Video\n\nThe fast, lower-cost Wan 2.6 image-to-video tier. Animate a picture into a 5, 10, or 15 second clip; turn on `multi_shots` to let the model cut between shots.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `audio` | audio URL | — | Optional WAV/MP3 URL that drives speech or rhythm. |\n| `resolution` | `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `duration` | 5 / 10 / 15 | 5 | Output length in seconds. |\n| `multi_shots` | boolean | false | Let the model cut between several shots. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay for output seconds: $0.05 at 720p and $0.075 at 1080p.\n\n| Output | 720p | 1080p |\n|---|---|---|\n| 5s (default) | $0.25 | $0.375 |\n| 10s | $0.50 | $0.75 |\n| 15s | $0.75 | $1.125 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the motion and camera move in one or two sentences.\n- With `multi_shots`, list the shots in order.\n\n## Limits\n\n- Use the non-Flash tier when motion quality matters more than speed and cost.\n\n## Also on SandBase\n\nOther Wan 2.6 endpoints: `alibaba/wan/2.6/text-to-video`, `alibaba/wan/2.6/image-to-video`, `alibaba/wan/2.6/reference-to-video`, `alibaba/wan/2.6/flash/reference-to-video`, `alibaba/wan/2.6/text-to-image`, `alibaba/wan/2.6/image-to-image`, `alibaba/wan/2.7/text-to-video` (newer).\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.6/flash/image-to-video/cover-flare-20261005150852.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.6/flash/image-to-video/cover-v9-e4e1031148.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/wan/2.6/flash/image-to-video",
   "published_at": "2026-01-18T08:06:36.211Z",
   "created_at": "2026-10-05T02:19:52.276Z"

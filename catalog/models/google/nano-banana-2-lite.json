@@ -162,17 +162,29 @@
     },
     {
       "input": {
-        "prompt": "An action shot of a black lab swimming in an inground suburban swimming pool. The camera is placed meticulously on the water line, dividing the image in half, revealing both the dogs head above water holding a tennis ball in it's mouth, and it's paws paddling underwater."
+        "aspect_ratio": "1:1",
+        "prompt": "A sticker sheet of cute kawaii vegetables with faces, white outlines, flat colours"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/c14ca644-0c27-4568-be9a-6911fcc22920/output/09170957-bb3f-4be0-bf29-825d093bb401.png"
+          "url": "https://static.sandbase.ai/examples/57e8ec3f-1995-4c5e-acac-5ac64e05fbe3/output/184b5f07-f318-43c4-9f3a-5bf688383786.jpg"
+        }
+      ]
+    },
+    {
+      "input": {
+        "aspect_ratio": "3:2",
+        "prompt": "A children's book illustration of a gentle whale carrying a lighthouse on its back across a calm sea, gouache"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/6ca75b62-772c-4ab8-8b97-29acaf242c78/output/aa8ee24c-d3b0-469a-84bc-c11330b984f3.jpg"
         }
       ]
     }
   ],
   "readme": "# Nano Banana 2 Lite Text to Image\n\nNano Banana 2 Lite (Gemini 3.1 Flash Lite Image) is the low-latency, lowest-cost Nano Banana tier for high-volume generation at 1K.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output frame shape. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `thinking_level` | `minimal` / `high` | — | `high` reasons more about the prompt before drawing; `minimal` is faster. |\n| `system_prompt` | string | — | Optional standing instructions applied to every request. |\n\n## Billing\n\n$0.0336 per 1K image, Google's list price.\n\n| Request | Price |\n|---|---|\n| One image | $0.0336 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Keep prompts direct; use `thinking_level: high` for complex layouts.\n\n## Limits\n\n- Output is 1K only.\n\n## Also on SandBase\n\nOther Nano Banana endpoints: `google/nano-banana-pro`, `google/nano-banana-pro/edit`, `google/nano-banana-2`, `google/nano-banana-2/edit`, `google/nano-banana-2-lite/edit`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/google/nano-banana-2-lite/cover-flare-20261004193030.webp",
+  "cover_url": "https://static.sandbase.ai/covers/google/nano-banana-2-lite/cover-v9-7745d01f35.jpg",
   "page_url": "https://www.sandbase.ai/model/google/nano-banana-2-lite",
   "published_at": "2026-06-30T19:23:11.948Z",
   "created_at": "2026-07-02T10:22:29.917Z"

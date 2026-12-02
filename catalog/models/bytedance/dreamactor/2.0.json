@@ -135,7 +135,7 @@
     }
   ],
   "readme": "# ByteDance DreamActor 2.0\n\nDreamActor 2.0 transfers body motion, facial expression, and lip movement from a driving `video` to the character in `image`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Character to animate. JPEG, PNG, or WebP URL. |\n| `video` | video URL, required | — | Driving video that supplies motion and expression. |\n| `trim_first_second` | boolean | true | Drop the first second, which is often used for alignment. |\n\n## Billing\n\n$0.05 per output second. The quote before submission assumes 5 seconds; the final charge uses the measured length.\n\n| Output | Price |\n|---|---|\n| 5s | $0.25 |\n| 10s | $0.50 |\n| 30s | $1.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use a driving video with one clearly visible face and body.\n- Match the character image's framing to the driving video.\n\n## Limits\n\n- Output length follows the driving video.\n\n## Also on SandBase\n\nRelated: `bytedance/omnihuman/1.5` (audio-driven).\n",
-  "cover_url": "https://static.sandbase.ai/covers/bytedance/dreamactor/2.0/cover-flare-20261008044700.webp",
+  "cover_url": "https://static.sandbase.ai/covers/bytedance/dreamactor/2.0/cover-v9-78c071dbad.jpg",
   "page_url": "https://www.sandbase.ai/model/bytedance/dreamactor/2.0",
   "published_at": "2026-02-06T12:48:06.506Z",
   "created_at": "2026-05-15T01:32:05.617Z"

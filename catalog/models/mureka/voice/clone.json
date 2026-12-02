@@ -112,7 +112,7 @@
     ]
   },
   "readme": "# Mureka Voice Clone\n\nMureka Voice Clone turns a 15–30 second vocal sample into a `vocal_id` that the `vocal_id` field of `mureka/9.5/song`, `mureka/9/song` and `mureka/8/song` accepts.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | MP3/M4A vocal, 15–30 s, < 10 MB. |\n| `description` | string, up to 1,024 chars | — | Note to identify the voice. |\n\n## Output\n\n- `vocal_id`: pass it as `vocal_id` to Mureka song models.\n- `description`, `created_at`: voice details.\n\n## Billing\n\n$5.00 per cloned voice.\n\n| Request | Price |\n|---|---|\n| One voice | $5.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use a clean solo vocal with no backing music.\n\n## Also on SandBase\n\nRelated: `mureka/9.5/song`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/mureka/voice/clone/cover-4ef5534eb2dd.webp",
+  "cover_url": "https://static.sandbase.ai/covers/mureka/voice/clone/cover-v9-eb7f9dde4d.jpg",
   "page_url": "https://www.sandbase.ai/model/mureka/voice/clone",
   "published_at": "2026-10-30T21:03:23.148Z",
   "created_at": "2026-11-29T00:58:10.81Z"

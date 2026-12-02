@@ -265,7 +265,7 @@
     }
   ],
   "readme": "# Inworld TTS 1.5 Max\n\nInworld TTS 1.5 Max reads up to 2,000 characters of text with 113 preset voices in 15 languages.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | string | `Craig (en)` | Preset voice; the suffix is its language. See the schema for supported values. |\n| `sample_rate` | 8000 / 16000 / 24000 / 32000 / 40000 / 48000 | 48000 | Output sample rate in Hz. |\n\n## Billing\n\n$0.01 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.002 |\n| 1,000 characters | $0.01 |\n| 5,000 characters | $0.05 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Pick a voice whose language suffix matches the text.\n",
-  "cover_url": "https://static.sandbase.ai/covers/inworld/tts-1.5-max/cover-2a9061e492ea.webp",
+  "cover_url": "https://static.sandbase.ai/covers/inworld/tts-1.5-max/cover-v9-35aad7d9e5.jpg",
   "page_url": "https://www.sandbase.ai/model/inworld/tts-1.5-max",
   "published_at": "2026-03-13T17:44:26.042Z",
   "created_at": "2026-11-29T00:14:37.904Z"

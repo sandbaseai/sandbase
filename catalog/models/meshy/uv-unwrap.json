@@ -124,7 +124,7 @@
     }
   ],
   "readme": "# Meshy UV Unwrap\nMeshy UV Unwrap creates a clean UV layout for an existing 3D model before texturing.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | URL of the 3D model (GLB, GLTF, FBX, OBJ or STL) as a public URL or data URI. |\n## Output\n- `url`: GLB with new UVs.\n- `thumbnail`: Preview image.\n## Billing\n$0.20 per model. The mesh can have at most 40,000 faces.\n",
-  "cover_url": "https://static.sandbase.ai/covers/meshy/uv-unwrap/cover-flare-20261120161202.webp",
+  "cover_url": "https://static.sandbase.ai/covers/meshy/uv-unwrap/cover-v9-bb54c68280.jpg",
   "page_url": "https://www.sandbase.ai/model/meshy/uv-unwrap",
   "created_at": "2026-11-20T01:31:44.508Z"
 }

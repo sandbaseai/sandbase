@@ -311,7 +311,7 @@
     "per_call": 0.005
   },
   "readme": "# SAM 3 Image\n\nSAM 3 segments objects in an image from a text, point, or box prompt and returns masks.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | `wheel` | What to segment, e.g. “the red car”. |\n| `image` | image URL, required | — | Image to segment. JPEG, PNG, or WebP URL. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `box_prompts` | item[] | `[]` | Optional boxes. |\n| `text_prompt` | string | — | [DEPRECATED] Use 'prompt' instead. |\n| `include_scores` | boolean | false | Whether to include mask confidence scores. |\n| `apply_mask` | boolean | true | Return the masked image. |\n| `point_prompts` | item[] | `[]` | Optional points. |\n| `return_multiple_masks` | boolean | false | If True, upload and return multiple generated masks as defined by `max_masks`. |\n| `max_masks` | integer 1–32 | 3 | Maximum masks to return. |\n| `include_boxes` | boolean | false | Whether to include bounding boxes for each mask (when available). |\n\n## Billing\n\n$0.005 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.005 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `meta/sam-3/3d-objects`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/meta/sam-3/image/cover-flare-20261005021027.webp",
+  "cover_url": "https://static.sandbase.ai/covers/meta/sam-3/image/cover-v9-d32567f659.jpg",
   "page_url": "https://www.sandbase.ai/model/meta/sam-3/image",
   "published_at": "2025-11-20T19:45:11.63Z",
   "created_at": "2026-05-17T02:00:12.655Z"

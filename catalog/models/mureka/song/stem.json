@@ -129,7 +129,7 @@
     ]
   },
   "readme": "# Mureka Stem Separation\n\nMureka Stem Separation splits an MP3 or M4A song (up to 10 MB) into stems; the available stems and MIDI output depend on `stem_model`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | MP3 or M4A, up to 10 MB. |\n| `stem_model` | `audio-separation-1` / `audio-separation-2` / `audio-separation-3` | `audio-separation-3` | Decides stems, MIDI output and price. |\n\n## Output\n\n- `url`: ZIP archive of the separated audio stems.\n- `midi_url`: ZIP archive of MIDI stems, when available.\n\n## Billing\n\nCharged per separated song; the price depends on `stem_model`.\n\n| Stem model | Price |\n|---|---|\n| `audio-separation-1` | $0.06 |\n| `audio-separation-3` (default) | $0.20 |\n| `audio-separation-2` | $0.70 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `mureka/8/track`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/mureka/song/stem/cover-cf6416d66b5c.webp",
+  "cover_url": "https://static.sandbase.ai/covers/mureka/song/stem/cover-v9-4636b222db.jpg",
   "page_url": "https://www.sandbase.ai/model/mureka/song/stem",
   "published_at": "2026-10-30T21:13:52.581Z",
   "created_at": "2026-11-29T00:57:18.512Z"

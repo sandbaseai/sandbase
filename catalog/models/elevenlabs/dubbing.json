@@ -157,7 +157,7 @@
     }
   ],
   "readme": "# ElevenLabs Dubbing\n\nElevenLabs Dubbing translates the speech in a video into another language while keeping each speaker's voice, timing, and the background audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video URL, required | — | Video to dub. |\n| `source_lang` | string | — | Source language; omit to detect. |\n| `num_speakers` | integer 1–50 | — | Speaker count; omit to detect. |\n| `target_lang` | string, required | — | Language to dub into. |\n| `highest_resolution` | boolean | true | Keep the source resolution. |\n\n## Billing\n\n$0.60 per started minute of video. The quote before submission assumes 1 minute; the final charge uses the measured length.\n\n| Video | Price |\n|---|---|\n| 1 min | $0.60 |\n| 5 min | $3.00 |\n| 15 min | $9.00 |\n\nFailed runs are not charged.\n",
-  "cover_url": "https://static.sandbase.ai/covers/elevenlabs/dubbing/cover-flare-20261005045342.webp",
+  "cover_url": "https://static.sandbase.ai/covers/elevenlabs/dubbing/cover-v9-de2553d342.jpg",
   "page_url": "https://www.sandbase.ai/model/elevenlabs/dubbing",
   "published_at": "2026-01-14T14:41:55.68Z",
   "created_at": "2026-06-01T13:53:52.937Z"

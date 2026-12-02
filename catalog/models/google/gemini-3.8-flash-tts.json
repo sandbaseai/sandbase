@@ -165,7 +165,7 @@
     }
   ],
   "readme": "# Gemini 3.8 Flash TTS\n\nGemini 3.8 Flash TTS turns text into expressive speech with 30 prebuilt voices. Direct the delivery in plain language with `style_instructions`, such as tone, pace, or accent.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text to speak. |\n| `style_instructions` | string | — | How to say it, e.g. “warm and unhurried, slight smile”. |\n| `voice` | `Achernar` / `Achird` / `Algenib` / `Algieba` / `Alnilam` / `Aoede` / `Autonoe` / `Callirrhoe` / `Charon` / `Despina` / `Enceladus` / `Erinome` / `Fenrir` / `Gacrux` / `Iapetus` / `Kore` / `Laomedeia` / `Leda` / `Orus` / `Pulcherrima` / `Puck` / `Rasalgethi` / `Sadachbia` / `Sadaltager` / `Schedar` / `Sulafat` / `Umbriel` / `Vindemiatrix` / `Zephyr` / `Zubenelgenubi` | `Kore` | Prebuilt voice. |\n\n## Billing\n\n$0.045 per started 1,000 characters of text, with a one-unit minimum.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.045 |\n| 1,000 characters | $0.045 |\n| 2,500 characters | $0.135 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Put delivery direction in `style_instructions`, not in the text itself.\n\n## Limits\n\n- Single speaker per request.\n\n## Also on SandBase\n\nRelated: `google/gemini-3.8-flash-lite-tts` (cheaper), `google/gemini-3.1-flash-tts` (multi-speaker).\n",
-  "cover_url": "https://static.sandbase.ai/covers/google/gemini-3.8-flash-tts/cover-flare-20261008044659.webp",
+  "cover_url": "https://static.sandbase.ai/covers/google/gemini-3.8-flash-tts/cover-v9-2fe154ccf3.jpg",
   "page_url": "https://www.sandbase.ai/model/google/gemini-3.8-flash-tts",
   "published_at": "2026-09-25T19:10:28.801Z",
   "created_at": "2026-10-06T10:45:01.671Z"

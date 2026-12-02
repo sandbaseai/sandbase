@@ -117,7 +117,7 @@
     "reference_price": 0.22
   },
   "readme": "# ElevenLabs Forced Alignment\n\nElevenLabs Forced Alignment takes an audio file and its transcript and returns when each word and character is spoken. Use it for subtitles, karaoke-style highlighting, and lip-sync timing when you already have the text.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Up to 3 GB and 10 hours. |\n| `text` | string, required | — | Transcript to align with the audio. |\n\n## Output\n\n`words` (text, start, end, loss per word), `characters` (text, start, end per character) and the average `loss`.\n\n## Billing\n\n$0.22 per started hour of input audio, minimum 1 hour. The charge uses the measured audio length.\n\n| Audio | Price |\n|---|---|\n| Up to 1 h | $0.22 |\n| 2 h | $0.44 |\n| 10 h | $2.20 |\n\nFailed runs are not charged.\n",
-  "cover_url": "https://static.sandbase.ai/covers/elevenlabs/forced-alignment/cover-1228c3939926.webp",
+  "cover_url": "https://static.sandbase.ai/covers/elevenlabs/forced-alignment/cover-v9-b4f4498cfc.jpg",
   "page_url": "https://www.sandbase.ai/model/elevenlabs/forced-alignment",
   "published_at": "2026-09-08T12:45:05.859Z",
   "created_at": "2026-11-28T16:10:25.656Z"

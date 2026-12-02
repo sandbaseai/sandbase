@@ -143,7 +143,7 @@
     "per_call": 0.04
   },
   "readme": "# Seedream 4.5 Text to Image\n\nSeedream 4.5 combines text-to-image and editing in one model, with sharp detail and strong typography. Seedream 5.0 is the newer generation.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `1:1` | Output shape. |\n| `image_size` | object | — | Optional explicit output size; overrides `aspect_ratio`. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n\n## Billing\n\n$0.04 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.04 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write subject, layout, style, then light and color.\n- Quote any text that must appear.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther Seedream endpoints: `bytedance/seedream/5.0/pro`, `bytedance/seedream/5.0/pro/edit`, `bytedance/seedream/5.0/lite`, `bytedance/seedream/5.0/lite/edit`, `bytedance/seedream/5.0/flash`, `bytedance/seedream/5.0/flash/edit`, `bytedance/seedream/4.5/edit`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/bytedance/seedream/4.5/cover-flare-20261005001436.webp",
+  "cover_url": "https://static.sandbase.ai/covers/bytedance/seedream/4.5/cover-v9-14e786c3a3.jpg",
   "page_url": "https://www.sandbase.ai/model/bytedance/seedream/4.5",
   "published_at": "2025-12-03T10:46:15.916Z",
   "created_at": "2026-04-28T13:00:47.042Z"

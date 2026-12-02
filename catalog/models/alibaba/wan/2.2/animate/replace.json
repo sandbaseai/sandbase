@@ -152,10 +152,22 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/80147a35-8d8e-4070-9bbf-bf102de46a76/input/c584b03f-bc99-45db-8019-b6a49f3242d0.jpg",
+        "resolution": "720p",
+        "video": "https://static.sandbase.ai/examples/80147a35-8d8e-4070-9bbf-bf102de46a76/input/e26a8cd3-271c-426d-aee7-2f01e0c936c4.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/80147a35-8d8e-4070-9bbf-bf102de46a76/output/19436375-ab50-4bb5-acfd-f0e1a6450185.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Wan 2.2 Animate Replace\n\nSwap the person in a reference `video` for the character in `image`. Motion, camera, and scene come from the video; the new character's look comes from the picture, relit to fit the scene.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Character image. JPEG, PNG, or WebP URL. |\n| `video` | video URL, required | — | Reference video that supplies the motion. |\n| `resolution` | `480p` / `580p` / `720p` | `720p` | Sets the rate. |\n| `use_turbo` | boolean | false | Faster generation at some quality cost. |\n| `seed` | integer 0–2147483647 | random | Fix it to compare prompt changes. |\n\n## Billing\n\nBilling follows the upstream unit: output seconds counted at 16 frames per second, so a 30fps output bills about 1.9× its wall-clock length. Rates per counted second: $0.04 at 480p, $0.06 at 580p, $0.08 at 720p. The quote before submission assumes a 5-second, 30fps result; the final charge uses the measured output.\n\n| Output | 480p | 580p | 720p |\n|---|---|---|---|\n| 5s at 30fps | $0.375 | $0.5625 | $0.75 |\n| 10s at 30fps | $0.75 | $1.125 | $1.50 |\n| 10s at 16fps | $0.40 | $0.60 | $0.80 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Match the character image's pose and framing to the person in the video where possible.\n- Avoid videos with several people overlapping the subject.\n\n## Limits\n\n- Output length follows the reference video.\n\n## Also on SandBase\n\nOther Wan 2.2 endpoints: `alibaba/wan/2.2/animate/move`, `alibaba/wan/2.2/speech-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.2/animate/replace/cover-flare-20261008040429.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.2/animate/replace/cover-v9-b786dfda31.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/wan/2.2/animate/replace",
   "published_at": "2025-09-21T22:34:12.372Z",
   "created_at": "2026-05-15T03:28:47.94Z"

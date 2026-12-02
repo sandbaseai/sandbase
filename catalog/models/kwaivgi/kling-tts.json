@@ -175,7 +175,7 @@
     }
   ],
   "readme": "# Kling TTS\n\nKling TTS reads up to 500 characters of text with one of 46 preset Chinese and English voices, at 0.8–2× speed. The voice IDs match the ones used by Kling lip-sync.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak, up to 500 characters. |\n| `voice_id` | string | `genshin_vindi2` | Preset voice. See the schema for supported values. |\n| `voice_speed` | number 0.8–2 | 1 | Speaking rate. |\n\n## Billing\n\n$0.007 per request.\n\n| Request | Price |\n|---|---|\n| One clip (up to 500 characters) | $0.007 |\n| 10 clips | $0.07 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `kwaivgi/kling-video/create-voice`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-tts/cover-01d0d0565498.webp",
+  "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-tts/cover-v9-a65d59facc.jpg",
   "page_url": "https://www.sandbase.ai/model/kwaivgi/kling-tts",
   "published_at": "2025-09-13T07:45:11.363Z",
   "created_at": "2026-06-01T13:58:45.188Z"

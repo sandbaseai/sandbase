@@ -46,7 +46,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "bytedance/seedance/2.0/text-to-video", "prompt": "Photorealistic style: Under a clear blue sky, a vast expanse of white daisy fields stretches out. The camera gradually zooms in and finally fixates on a close-up of a single daisy, with several glistening dewdrops resting on its petals."}'
+  -d '{"model": "bytedance/seedance/2.0/text-to-video", "aspect_ratio": "16:9", "duration": 5, "prompt": "A young dancer spins across an empty sunlit studio, her skirt flowing, the camera slowly tracking around her", "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -54,7 +54,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('bytedance/seedance/2.0/text-to-video', {'prompt': 'Photorealistic style: Under a clear blue sky, a vast expanse of white daisy fields stretches out. The camera gradually zooms in and finally fixates on a close-up of a single daisy, with several glistening dewdrops resting on its petals.'})
+result = SandBase().run('bytedance/seedance/2.0/text-to-video', {'aspect_ratio': '16:9', 'duration': 5, 'prompt': 'A young dancer spins across an empty sunlit studio, her skirt flowing, the camera slowly tracking around her', 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -64,7 +64,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("bytedance/seedance/2.0/text-to-video", {
-  "prompt": "Photorealistic style: Under a clear blue sky, a vast expanse of white daisy fields stretches out. The camera gradually zooms in and finally fixates on a close-up of a single daisy, with several glistening dewdrops resting on its petals."
+  "aspect_ratio": "16:9",
+  "duration": 5,
+  "prompt": "A young dancer spins across an empty sunlit studio, her skirt flowing, the camera slowly tracking around her",
+  "resolution": "720p"
 });
 console.log(result.outputs);
 ```
@@ -74,7 +77,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "bytedance/seedance/2.0/text-to-video", sandbase.Params{
-	"prompt": "Photorealistic style: Under a clear blue sky, a vast expanse of white daisy fields stretches out. The camera gradually zooms in and finally fixates on a close-up of a single daisy, with several glistening dewdrops resting on its petals.",
+	"aspect_ratio": "16:9",
+	"duration": 5,
+	"prompt": "A young dancer spins across an empty sunlit studio, her skirt flowing, the camera slowly tracking around her",
+	"resolution": "720p",
 })
 ```
 

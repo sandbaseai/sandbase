@@ -176,7 +176,7 @@
     }
   ],
   "readme": "# Demucs\n\nDemucs by Meta splits a song into separate stems: vocals, drums, bass, and other, plus guitar and piano with `htdemucs_6s`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Song to separate. |\n| `separation_model` | `htdemucs` / `htdemucs_ft` / `htdemucs_6s` / `hdemucs_mmi` / `mdx` / `mdx_extra` / `mdx_q` / `mdx_extra_q` | `htdemucs_6s` | Demucs variant; `htdemucs_6s` adds guitar and piano. |\n| `output_format` | `wav` / `mp3` | `mp3` | Format of each stem. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | Vocals stem. |\n| `drums_url` | Drums stem. |\n| `bass_url` | Bass stem. |\n| `other_url` | Everything else. |\n| `guitar_url` | Guitar stem (`htdemucs_6s` only). |\n| `piano_url` | Piano stem (`htdemucs_6s` only). |\n\n## Billing\n\n$0.0007 per started second of input audio. The quote uses the measured audio length.\n\n| Audio | Price |\n|---|---|\n| 1 min | $0.042 |\n| 3 min | $0.126 |\n| 10 min | $0.42 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `meta/sam-audio/separate`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/meta/demucs/cover-d08033733e25.webp",
+  "cover_url": "https://static.sandbase.ai/covers/meta/demucs/cover-v9-e62d69b707.jpg",
   "page_url": "https://www.sandbase.ai/model/meta/demucs",
   "published_at": "2025-10-27T21:40:53.677Z",
   "created_at": "2026-05-15T23:13:08.344Z"

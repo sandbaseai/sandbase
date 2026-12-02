@@ -212,7 +212,7 @@
     }
   ],
   "readme": "# HeyGen Voice Turbo\nHeyGen Voice Turbo is the faster, lower-cost HeyGen text-to-speech model, with the same voices, languages and voice cloning as HeyGen Voice.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Up to 5,000 characters. |\n| `voice` | 24 public voices | `Jonah` | Ignored when `reference_audio` is set. |\n| `language` | ISO 639-1 code (39 languages) | auto | Language of the text. |\n| `reference_audio` | audio URL | — | Single-speaker recording to clone; the first 3 minutes are used. |\n## Billing\n$0.004 per started 1,000 characters of input text.\n| Text | Price |\n|---|---|\n| Up to 1,000 characters | $0.004 |\n| 2,500 characters | $0.012 |\n| 5,000 characters | $0.02 |\nFailed runs are not charged.\n## Limits\n- Up to 5,000 characters per request.\n## Also on SandBase\nHigher-quality tier: `heygen/heygen-voice`.",
-  "cover_url": "https://static.sandbase.ai/covers/heygen/heygen-voice/turbo/cover-flare-20261022111258.webp",
+  "cover_url": "https://static.sandbase.ai/covers/heygen/heygen-voice/turbo/cover-v9-25a8a92c87.jpg",
   "page_url": "https://www.sandbase.ai/model/heygen/heygen-voice/turbo",
   "published_at": "2026-10-21T21:00:59.636Z",
   "created_at": "2026-10-22T02:43:55.587Z"

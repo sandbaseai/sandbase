@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "bytedance/seed-audio/1.5/video-translation", "video": "https://storage.googleapis.com/falserverless/example_outputs/omnihuman_output.mp4", "target_language": "es-ES"}'
+  -d '{"model": "bytedance/seed-audio/1.5/video-translation", "target_language": "es-ES", "video": "https://static.sandbase.ai/examples/e78354ab-8789-47c1-95db-ad648bb9eaaf/input/b6620cc0-4b46-46e6-9165-76ae63bcb22e.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('bytedance/seed-audio/1.5/video-translation', {'video': 'https://storage.googleapis.com/falserverless/example_outputs/omnihuman_output.mp4', 'target_language': 'es-ES'})
+result = SandBase().run('bytedance/seed-audio/1.5/video-translation', {'target_language': 'es-ES', 'video': 'https://static.sandbase.ai/examples/e78354ab-8789-47c1-95db-ad648bb9eaaf/input/b6620cc0-4b46-46e6-9165-76ae63bcb22e.mp4'})
 print(result["outputs"])
 ```
 
@@ -39,8 +39,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("bytedance/seed-audio/1.5/video-translation", {
-  "video": "https://storage.googleapis.com/falserverless/example_outputs/omnihuman_output.mp4",
-  "target_language": "es-ES"
+  "target_language": "es-ES",
+  "video": "https://static.sandbase.ai/examples/e78354ab-8789-47c1-95db-ad648bb9eaaf/input/b6620cc0-4b46-46e6-9165-76ae63bcb22e.mp4"
 });
 console.log(result.outputs);
 ```
@@ -50,8 +50,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "bytedance/seed-audio/1.5/video-translation", sandbase.Params{
-	"video": "https://storage.googleapis.com/falserverless/example_outputs/omnihuman_output.mp4",
 	"target_language": "es-ES",
+	"video": "https://static.sandbase.ai/examples/e78354ab-8789-47c1-95db-ad648bb9eaaf/input/b6620cc0-4b46-46e6-9165-76ae63bcb22e.mp4",
 })
 ```
 

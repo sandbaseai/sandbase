@@ -101,7 +101,7 @@
     "reference_price": 0.048
   },
   "readme": "# Canary Speech to Text\n\nNVIDIA Canary transcription for long recordings, with built-in punctuation and capitalization.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Recording to transcribe. |\n| `punctuation` | boolean | true | Add punctuation and capitalization. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `text` | Full transcript. |\n\n## Billing\n\n$0.0008 per second of input audio ($0.048 per minute), billed per started second of the measured length. If the length cannot be read, the quote assumes 10 minutes.\n\n| Audio | Price |\n|---|---|\n| 1 min | $0.048 |\n| 10 min | $0.48 |\n| 30 min | $1.44 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `sandbase-ai/speech-to-text/turbo`, `openai/wizper`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/speech-to-text/cover-9655c7f63c78.webp",
+  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/speech-to-text/cover-v9-633d8d087e.jpg",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/speech-to-text",
   "published_at": "2025-04-04T15:08:54.913Z",
   "created_at": "2026-11-29T01:15:51.111Z"

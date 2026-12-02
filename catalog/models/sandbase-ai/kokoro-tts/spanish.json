@@ -143,6 +143,18 @@
     },
     {
       "input": {
+        "speed": 1,
+        "text": "Indonesia tiene más de cien volcanes activos. Debajo de la tierra, la roca está tan caliente que se derrite, y cuando sube con fuerza, ¡el volcán entra en erupción!",
+        "voice": "em_alex"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/246d2003-6dc3-4b47-9d1d-5af6315a5485/output/8f79719c-57c7-4860-8ae9-6802a0645338.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "text": "¡Hola! Bienvenidos a nuestro canal. Hoy preparamos unas tapas muy fáciles.",
         "voice": "em_alex"
       },
@@ -154,7 +166,7 @@
     }
   ],
   "readme": "# Kokoro TTS Spanish\n\nKokoro TTS Spanish is a lightweight 82M-parameter model that reads Spanish text quickly with 3 preset voices and adjustable speed.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | `ef_dora` / `em_alex` / `em_santa` | `ef_dora` | Preset voice (f = female, m = male). |\n| `speed` | number 0.1–5 | 1 | 0.1–5× speaking rate. |\n\n## Billing\n\n$0.02 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.004 |\n| 1,000 characters | $0.02 |\n| 5,000 characters | $0.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation to control pauses; spell out numbers for exact pronunciation.\n\n## Also on SandBase\n\nRelated: `sandbase-ai/kokoro-tts`, `sandbase-ai/kokoro-tts/british-english`, `sandbase-ai/kokoro-tts/brazilian-portuguese`, `sandbase-ai/kokoro-tts/french`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/kokoro-tts/spanish/cover-3e3802bbcf0d.webp",
+  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/kokoro-tts/spanish/cover-v9-3b9ff095a0.jpg",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/kokoro-tts/spanish",
   "published_at": "2025-02-14T00:00:00Z",
   "created_at": "2026-11-29T01:13:18.977Z"

@@ -127,7 +127,7 @@
     }
   ],
   "readme": "# xAI Text to Speech\n\nxAI text-to-speech with five voices (Eve, Ara, Rex, Sal, Leo).\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string | — | Text to speak. |\n| `voice` | `eve` / `ara` / `rex` / `sal` / `leo` | — | Voice. |\n\n## Billing\n\n$0.015 per started 1,000 characters, with a one-unit minimum.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.015 |\n| 1,000 characters | $0.015 |\n| 2,500 characters | $0.045 |\n\nFailed runs are not charged.\n",
-  "cover_url": "https://static.sandbase.ai/covers/xai/grok-tts/cover-flare-20261008040303.webp",
+  "cover_url": "https://static.sandbase.ai/covers/xai/grok-tts/cover-v9-1dc7362159.jpg",
   "page_url": "https://www.sandbase.ai/model/xai/grok-tts",
   "published_at": "2026-03-17T00:21:43.728Z",
   "created_at": "2026-05-15T12:48:25.296Z"

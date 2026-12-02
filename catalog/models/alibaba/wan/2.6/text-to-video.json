@@ -187,10 +187,23 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "prompt": "Medium wide shot, fluorescent light, cool tones, 2 a.m. A young clerk restocks triangle kimbap in a Seoul convenience store while snow falls outside. A delivery rider in a padded jacket steps in, shakes off the snow and buys a hot can of coffee. The camera slowly dollies along the aisle.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/a5233fa3-a490-48e1-b9b1-2d02cd9a5054/output/b94ca786-427d-42d7-8b82-8c289923071b.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Wan 2.6 Text to Video\n\nGenerate a 5 or 10 second clip from a written scene, with optional driving audio. For longer clips and better motion, Wan 2.7 is the newer option.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `duration` | 5 / 10 | 5 | Output length in seconds. |\n| `audio` | audio URL | — | Optional WAV/MP3 URL that drives speech or rhythm. |\n| `aspect_ratio` | `1:1` / `4:3` / `3:4` / `16:9` / `9:16` | `16:9` | Output frame shape. |\n| `resolution` | `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay for output seconds: $0.10 at 720p and $0.15 at 1080p, Alibaba's list price.\n\n| Output | 720p | 1080p |\n|---|---|---|\n| 5s (default) | $0.50 | $0.75 |\n| 10s | $1.00 | $1.50 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the shot in order: subject, action, setting, camera move, light, and sound.\n- Give camera timing explicitly, e.g. “holds for two seconds, then pushes in slowly”.\n- Put spoken lines in quotes and say who speaks them.\n\n## Limits\n\n- Durations are 5 or 10 seconds only.\n\n## Also on SandBase\n\nOther Wan 2.6 endpoints: `alibaba/wan/2.6/image-to-video`, `alibaba/wan/2.6/reference-to-video`, `alibaba/wan/2.6/flash/image-to-video`, `alibaba/wan/2.6/flash/reference-to-video`, `alibaba/wan/2.6/text-to-image`, `alibaba/wan/2.6/image-to-image`, `alibaba/wan/2.7/text-to-video` (newer).\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.6/text-to-video/cover-flare-20261004230055.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.6/text-to-video/cover-v9-3f802b1a34.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/wan/2.6/text-to-video",
   "published_at": "2025-12-16T05:12:22.693Z",
   "created_at": "2026-05-02T04:33:43.324Z"

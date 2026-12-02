@@ -157,7 +157,7 @@
     }
   ],
   "readme": "# LTX 2.3 Pro Video Extend\n\nLTX 2.3 Pro extend: continue a clip with 2–20 seconds of new footage.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 5,000 characters. |\n| `video` | video URL, required | — | Clip to continue. |\n| `duration` | integer 2–20 | 5 | Seconds of new footage. |\n\n## Billing\n\n$0.10 per new second.\n\n| Output | Price |\n|---|---|\n| 2s | $0.20 |\n| 5s (default) | $0.50 |\n| 10s | $1.00 |\n| 20s | $2.00 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe what happens next.\n\n## Also on SandBase\n\nOther LTX 2.3 endpoints: `lightricks/ltx-2.3-pro/text-to-video`, `lightricks/ltx-2.3-pro/image-to-video`, `lightricks/ltx-2.3-pro/audio-to-video`, `lightricks/ltx-2.3-pro/retake`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/lightricks/ltx-2.3-pro/extend/cover-flare-20261005044500.webp",
+  "cover_url": "https://static.sandbase.ai/covers/lightricks/ltx-2.3-pro/video-extend/cover-v9-3ce6f213c4.jpg",
   "page_url": "https://www.sandbase.ai/model/lightricks/ltx-2.3-pro/video-extend",
   "published_at": "2026-03-05T15:25:00.377Z",
   "created_at": "2026-10-05T23:56:16.353Z"

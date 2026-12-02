@@ -181,6 +181,20 @@
       "input": {
         "aigc_watermark": false,
         "duration": 5,
+        "image": "https://static.sandbase.ai/examples/582b8bbd-152e-4e4f-b9c7-df1537227026/input/d04708b4-1f56-4fae-9512-c576940220e0.jpg",
+        "prompt": "Huge waves crash against the cliff as the lighthouse beam sweeps through the rain",
+        "resolution": "768P"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/582b8bbd-152e-4e4f-b9c7-df1537227026/output/db1232cb-039c-4da0-bd29-49c3b70ce76d.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "aigc_watermark": false,
+        "duration": 5,
         "image": "https://static.sandbase.ai/examples/c375cafc-7a48-4473-af89-323d11969730/input/b13dbd25-b7eb-4f11-a917-1c245919b466.jpg",
         "prompt": "The camera slowly pushes in toward the single glowing tree in the wet plaza. Mist drifts across the ruined streets, leaves tremble slightly, reflections shimmer on the rain-slick ground. Cinematic night lighting, no new objects, no text, no watermark.",
         "resolution": "768P"
@@ -190,24 +204,10 @@
           "url": "https://static.sandbase.ai/examples/c375cafc-7a48-4473-af89-323d11969730/output/524defa7-d1af-46d1-b6d7-ad0eb66cbc46.mp4"
         }
       ]
-    },
-    {
-      "input": {
-        "duration": 15,
-        "image": "https://static.sandbase.ai/examples/5b8ea529-00b1-4ea4-91de-bf9aa92233f0/input/e3014cf9-f667-4b58-976d-3c48a4a1887c.jpeg",
-        "prompt": "make my cleavage bigger and fatter and jigglier but not that much and my bottom part too\nwith my body and clothes are all sweaty and with some milk on it i dance front facing camera then i turn and jiggle my lower part a bit\nthen i drop on the floor knees first all hot and tired but enjoying my self the i grab a cucumber from the camera and i start sucking it it like its an ice cream \nthen small loads of milk drop on me from the camera while i laugh and enjoy myself\nmake sure to include every detail and make the video longer than the usual 15 seconds maybe 30 and take your time with it until you perfect it",
-        "resolution": "768P"
-      },
-      "output": [
-        {
-          "poster": "https://static.sandbase.ai/examples/posters/643554b45b8288ea410e.jpg",
-          "url": "https://static.sandbase.ai/examples/5b8ea529-00b1-4ea4-91de-bf9aa92233f0/output/f439bc16-2b3a-4249-8e1f-8ac01fe41371.mp4"
-        }
-      ]
     }
   ],
   "readme": "# MiniMax H3 Image to Video\n\nMiniMax H3 image-to-video: animate a first frame, optionally toward a last frame, into a 4–15 second native-stereo 2K clip.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 7,000 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `end_image` | image URL | — | Optional last frame. |\n| `duration` | 4–15, required | 5 | Output length in seconds. |\n| `resolution` | `768P` / `2K` | `2K` | Sets the per-second rate. |\n| `aigc_watermark` | boolean | false | Add MiniMax's AI-generated watermark. |\n\n## Billing\n\nYou pay for output seconds: $0.13 at 2K (the default) and $0.06 at 768P.\n\n| Output | 2K | 768P |\n|---|---|---|\n| 4s | $0.52 | $0.24 |\n| 5s (default) | $0.65 | $0.30 |\n| 10s | $1.30 | $0.60 |\n| 15s | $1.95 | $0.90 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound in order.\n- Quote dialogue and name the speaker.\n\n## Limits\n\n- `duration` is required.\n\n## Also on SandBase\n\nOther MiniMax H3 endpoints: `minimax/h3/text-to-video`, `minimax/h3/reference-to-video`, `minimax/h3-max/image-to-video` (faster, cheaper).\n",
-  "cover_url": "https://static.sandbase.ai/covers/minimax/h3/image-to-video/cover-flare-20261004185016.webp",
+  "cover_url": "https://static.sandbase.ai/covers/minimax/h3/image-to-video/cover-v9-96a07a5fd2.jpg",
   "page_url": "https://www.sandbase.ai/model/minimax/h3/image-to-video",
   "published_at": "2026-07-29T00:00:00Z",
   "created_at": "2026-07-31T07:27:26.602Z"

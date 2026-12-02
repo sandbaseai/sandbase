@@ -929,5 +929,12 @@
   "input_cost_per_token": 3.7e-07,
   "output_cost_per_token": 1.25e-06,
   "max_input_tokens": 1048576
+ },
+ "sandbase/z-ai/glm-5.4": {
+  "litellm_provider": "openai",
+  "mode": "chat",
+  "input_cost_per_token": 1.4e-06,
+  "output_cost_per_token": 4.4e-06,
+  "max_input_tokens": 1000000
  }
 }

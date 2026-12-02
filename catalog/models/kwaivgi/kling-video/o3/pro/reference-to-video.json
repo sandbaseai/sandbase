@@ -317,10 +317,39 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "image": "https://static.sandbase.ai/examples/1768d203-bfbf-4d58-a631-3ea8bf2f3bd2/input/b1943211-431d-4efe-a7d7-8deb6f6c3754.jpg",
+        "prompt": "The clay octopus from the reference plays a tiny drum kit on the sea floor, bubbles rising, stop-motion feel"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/1768d203-bfbf-4d58-a631-3ea8bf2f3bd2/output/f96b4ae5-2d31-48e7-8a03-093abc493496.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "image": "https://static.sandbase.ai/examples/292ae2c1-3ad4-408b-8bff-b825fd5b1eda/input/2cf7a697-b453-4f5f-bc18-48c624dd5a2b.jpg",
+        "images": [
+          "https://static.sandbase.ai/examples/292ae2c1-3ad4-408b-8bff-b825fd5b1eda/input/0ae65ed1-30b8-48d9-8980-bf7a67ee0876.jpg"
+        ],
+        "prompt": "The woman from the first reference walks slowly through the sunflower field from the second, wind in her dress"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/292ae2c1-3ad4-408b-8bff-b825fd5b1eda/output/fc3b42c1-8b14-4a3a-b7be-c06dc6fdc977.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Kling O3 Pro Reference to Video\n\nKling O3 Pro reference-to-video, the quality-first O3 tier. A start frame plus up to 6 reference images keep characters, objects, and style consistent; refer to them as @Image1, @Image2 in the prompt.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,500 characters. |\n| `image` | image URL, required | — | Start frame. JPEG, PNG, or WebP URL. |\n| `images` | image URL[] (≤6) | — | Reference images, referred to as @Image1, @Image2, … in the prompt. |\n| `end_image` | image URL | — | Optional last frame. |\n| `duration` | 3–15 | 5 | Output length in seconds. |\n| `generate_audio` | boolean | false | Generate native audio with the clip. |\n| `shot_type` | `customize` / `intelligent` | `customize` | `customize` follows your `multi_prompt` shot list; `intelligent` lets the model plan the cuts. |\n| `multi_prompt` | object[] | — | Optional list of shots, each with its own prompt and duration. |\n| `aspect_ratio` | `16:9` / `9:16` / `1:1` | `16:9` | Output frame shape. |\n\n## Billing\n\nYou pay for output seconds: $0.112 without audio and $0.14 with `generate_audio`.\n\n| Output | Without audio | With audio |\n|---|---|---|\n| 3s | $0.336 | $0.42 |\n| 5s (default) | $0.56 | $0.70 |\n| 10s | $1.12 | $1.40 |\n| 15s | $1.68 | $2.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Name each reference in the prompt: “@Image1 walks into the room from @Image2”.\n- Keep one clear subject per reference image.\n\n## Limits\n\n- Clips are 3–15 seconds.\n\n## Also on SandBase\n\nOther Kling O3 Pro endpoints and tiers: `kwaivgi/kling-video/o3/pro/text-to-video`, `kwaivgi/kling-video/o3/pro/image-to-video`, `kwaivgi/kling-video/o3/pro/edit`, `kwaivgi/kling-video/o3/pro/video-to-video`, `kwaivgi/kling-video/o3/standard/reference-to-video`, `kwaivgi/kling-video/o3/4k/reference-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-video/o3/pro/reference-to-video/cover-flare-20261004222238.webp",
+  "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-video/o3/pro/reference-to-video/cover-v9-03a0199159.jpg",
   "page_url": "https://www.sandbase.ai/model/kwaivgi/kling-video/o3/pro/reference-to-video",
   "published_at": "2026-02-04T15:48:44.935Z",
   "created_at": "2026-05-14T10:26:20.111Z"

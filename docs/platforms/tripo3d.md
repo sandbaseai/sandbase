@@ -1,6 +1,6 @@
-# Tripo3D models API: 29 endpoints with pricing and code examples
+# Tripo3D models API: 30 endpoints with pricing and code examples
 
-Call 29 Tripo3D models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 30 Tripo3D models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -26,6 +26,7 @@ Call 29 Tripo3D models through SandBase with one API key: no separate account, o
 | [`tripo3d/tripo/image-to-splat`](../models/tripo3d/tripo/image-to-splat.md) | Tripo Image to Splat turns one image into a 3D Gaussian splat scene (.splat). | $0.3 per call |
 | [`tripo3d/tripo/part-completion`](../models/tripo3d/tripo/part-completion.md) | Tripo Part Completion splits a 3D model into parts and rebuilds the hidden or missing surfaces of each part in one call (Tripo Segment +… | from $0.7 to $0.9 per run, depending on parameters |
 | [`tripo3d/tripo/remesh`](../models/tripo3d/tripo/remesh.md) | Tripo Remesh rebuilds an existing 3D model with clean triangle or quad topology at a target face count. Accepts GLB, OBJ, FBX or STL input. | from $0.1 to $0.4 per run, depending on parameters |
+| [`tripo3d/tripo/retarget`](../models/tripo3d/tripo/retarget.md) | Tripo Retarget applies preset animations to an already-rigged 3D model, such as a Tripo Rig output, without rigging it again. | from $0.1 per run, depending on parameters |
 | [`tripo3d/tripo/rig`](../models/tripo3d/tripo/rig.md) | Tripo Rig adds a skeleton to a 3D character or creature, for humanoids, quadrupeds, birds, snakes, sea creatures and more. | $0.25 per call |
 | [`tripo3d/tripo/rig-check`](../models/tripo3d/tripo/rig-check.md) | Tripo Rig Check tells whether a 3D model can be auto-rigged and which skeleton type fits it. Free. | free |
 | [`tripo3d/tripo/segment`](../models/tripo3d/tripo/segment.md) | Tripo Segment splits an existing 3D model into named parts. Accepts GLB, OBJ, FBX or STL input. | $0.4 per call |

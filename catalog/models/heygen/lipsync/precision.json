@@ -162,7 +162,7 @@
     }
   ],
   "readme": "# HeyGen Lipsync Precision\n\nHeyGen Lipsync (precision) replaces the speech in a video and re-syncs the speaker's lips to new audio. Precision gives the best sync.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video URL, required | — | Video with the speaker. |\n| `audio` | audio URL, required | — | New speech. |\n| `disable_music_track` | boolean | false | Drop background music. |\n| `enable_caption` | boolean | false | Burn in captions. |\n| `enable_dynamic_duration` | boolean | true | Adjust video length to the new audio. |\n| `enable_speech_enhancement` | boolean | false | Clean up the new speech. |\n| `end_time` | number | — | Optional end of the section. |\n| `start_time` | number | — | Optional start of the section to sync (seconds). |\n\n## Billing\n\n$0.10 per output second. The quote before submission assumes 5 seconds.\n\n| Output | Price |\n|---|---|\n| 5s | $0.50 |\n| 30s | $3.00 |\n| 60s | $6.00 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `heygen/lipsync/speed`, `sync/lipsync/3.0/video-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/heygen/lipsync/precision/cover-flare-20261008040239.webp",
+  "cover_url": "https://static.sandbase.ai/covers/heygen/lipsync/precision/cover-v9-67bb0a5c51.jpg",
   "page_url": "https://www.sandbase.ai/model/heygen/lipsync/precision",
   "published_at": "2026-04-16T16:49:06.953Z",
   "created_at": "2026-10-06T08:12:14.255Z"

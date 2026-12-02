@@ -152,10 +152,24 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "reference_audio": "https://static.sandbase.ai/examples/92b02773-d744-4849-8e6c-8209fca1c490/input/fd929c41-3713-43f9-8a99-682910c25c35.wav",
+        "reference_text": "Hi everyone, welcome back to the workshop. Grab a coffee, pull up a stool, and let's make something together today.",
+        "remove_silence": true,
+        "text": "Here are three ways to wrap a gift with a furoshiki cloth. Start with the square flat, place the box in the centre, and tie the opposite corners into a neat knot on top.",
+        "tts_model": "F5-TTS"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/92b02773-d744-4849-8e6c-8209fca1c490/output/32c0dff6-d757-4f44-849f-f984f277ef6c.wav"
+        }
+      ]
     }
   ],
   "readme": "# F5 TTS\n\nF5 TTS speaks up to 5,000 characters of text in a voice cloned from a reference clip, using the F5-TTS or E2-TTS model.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `reference_audio` | audio file or URL, required | — | Voice to clone. |\n| `reference_text` | string | `` | Transcript of the reference clip; auto-transcribed when empty. |\n| `tts_model` | `F5-TTS` / `E2-TTS` | `F5-TTS` | Synthesis model. |\n| `remove_silence` | boolean | true | Trim silences from the output. |\n\n## Billing\n\n$0.05 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.01 |\n| 1,000 characters | $0.05 |\n| 5,000 characters | $0.25 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Provide `reference_text` for the clip to avoid transcription errors.\n",
-  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/f5-tts/cover-243e3c54f098.webp",
+  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/f5-tts/cover-v9-1b00d7471d.jpg",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/f5-tts",
   "published_at": "2024-10-17T00:00:00Z",
   "created_at": "2026-11-29T01:05:58.992Z"

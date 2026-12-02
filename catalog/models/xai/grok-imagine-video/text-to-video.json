@@ -170,7 +170,7 @@
     }
   ],
   "readme": "# Grok Imagine Video Text to Video\n\nGrok Imagine Video turns a prompt into a 1–15 second clip with native audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 4,096 characters. |\n| `resolution` | `480p` / `720p` | `720p` | Sets the per-second rate. |\n| `duration` | integer 1–15 | 6 | Output length in seconds. |\n| `aspect_ratio` | `16:9` / `4:3` / `3:2` / `1:1` / `2:3` / `3:4` / `9:16` | `16:9` | Output frame shape. |\n\n## Billing\n\n$0.05 per output second.\n\n| Output | Price |\n|---|---|\n| 6s (default) | $0.30 |\n| 10s | $0.50 |\n| 15s | $0.75 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound.\n\n## Also on SandBase\n\nOther Grok Imagine Video endpoints: `xai/grok-imagine-video/image-to-video`, `xai/grok-imagine-video/reference-to-video`, `xai/grok-imagine-video/video-edit`, `xai/grok-imagine-video/video-extend`, `xai/grok-imagine-video/1.5/text-to-video` (1.5, newer).\n",
-  "cover_url": "https://static.sandbase.ai/covers/xai/grok-imagine-video/text-to-video/cover-flare-20261005001916.webp",
+  "cover_url": "https://static.sandbase.ai/covers/xai/grok-imagine-video/text-to-video/cover-v9-2e6f89fb92.jpg",
   "page_url": "https://www.sandbase.ai/model/xai/grok-imagine-video/text-to-video",
   "published_at": "2026-01-29T00:26:17.072Z",
   "created_at": "2026-05-15T12:51:58.569Z"

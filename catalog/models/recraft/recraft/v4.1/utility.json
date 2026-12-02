@@ -173,10 +173,32 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "2:3",
+        "prompt": "Minimalist single-line art poster of a vintage road bicycle, black line on cream, generous margins"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/025eabcb-e807-47b9-9336-63b88b3a5196/output/a9ddacd4-3228-409e-bec3-81890a9876d3.webp"
+        }
+      ]
+    },
+    {
+      "input": {
+        "aspect_ratio": "1:1",
+        "prompt": "A set of nine isometric weather icons (sun, rain, snow, storm, wind, fog, cloud, rainbow, moon), soft pastel colours, white background"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/adf6589f-680f-44ca-9021-6167b7848e43/output/35f38cea-43ca-4483-ac0f-ba2af4305b7e.webp"
+        }
+      ]
     }
   ],
   "readme": "# Recraft V4.1 Utility\n\nRecraft V4.1 Utility: fast, low-cost images for everyday design assets, with palette control.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 10,000 characters. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n| `background_color` | string | — | Background color. |\n| `colors` | object[] | `[]` | Preferred palette as RGB values. |\n\n## Billing\n\n$0.04 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.04 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `recraft/recraft/v4.1`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/recraft/recraft/v4.1/utility/cover-flare-20261005034006.webp",
+  "cover_url": "https://static.sandbase.ai/covers/recraft/recraft/v4.1/utility/cover-v9-a314c4eba7.jpg",
   "page_url": "https://www.sandbase.ai/model/recraft/recraft/v4.1/utility",
   "published_at": "2026-05-14T15:54:59.641Z",
   "created_at": "2026-05-15T10:30:51.438Z"

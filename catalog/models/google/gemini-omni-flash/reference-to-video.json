@@ -169,7 +169,7 @@
     }
   ],
   "readme": "# Gemini Omni Flash Reference to Video\n\nGemini Omni Flash reference-to-video: up to 10 reference images keep subjects, products, or style consistent in a new clip with synchronized audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 20,000 characters. |\n| `images` | image URL[] (≤10) | — | Up to 10 reference images, Image 1, Image 2, … |\n| `duration` | integer 3–10 | 8 | Output length in seconds (3–10). |\n| `aspect_ratio` | `16:9` / `9:16` | `16:9` | Output frame shape. |\n\n## Billing\n\nYou pay $0.13 per output second.\n\n| Output | Price |\n|---|---|\n| 3s | $0.39 |\n| 8s (default) | $1.04 |\n| 10s | $1.30 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Give each reference a role and refer to it by number.\n\n## Limits\n\n- Send at least one reference.\n\n## Also on SandBase\n\nOther Gemini Omni Flash endpoints: `google/gemini-omni-flash/text-to-video`, `google/gemini-omni-flash/image-to-video`, `google/gemini-omni-flash/edit`, `google/gemini-omni-flash/1.1/reference-to-video` (newer).\n",
-  "cover_url": "https://static.sandbase.ai/covers/google/gemini-omni-flash/reference-to-video/cover-flare-20261004201244.webp",
+  "cover_url": "https://static.sandbase.ai/covers/google/gemini-omni-flash/reference-to-video/cover-v9-8f9760623e.jpg",
   "page_url": "https://www.sandbase.ai/model/google/gemini-omni-flash/reference-to-video",
   "published_at": "2026-06-30T17:26:21.209Z",
   "created_at": "2026-07-02T10:24:10.209Z"

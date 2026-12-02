@@ -293,10 +293,23 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "duration": 5,
+        "image": "https://static.sandbase.ai/examples/d766fa3b-de1e-46d7-9b6a-3344cb4a5b8e/input/0db3c781-3071-46e4-896e-75bb8343f98a.jpg",
+        "prompt": "The smith lifts the hammer and strikes the glowing blade in a steady rhythm, orange sparks bursting with each blow, then quenches it in water with a burst of steam.",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/d766fa3b-de1e-46d7-9b6a-3344cb4a5b8e/output/a4a984d3-19df-475b-a292-b2e4f7685882.mp4"
+        }
+      ]
     }
   ],
   "readme": "# Happy Horse 1.1 Image to Video\n\nAnimate a picture with Happy Horse 1.1. `image` becomes the first frame and the prompt directs the action and camera over 3–15 seconds.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `duration` | 3–15 | 5 | Output length in seconds. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay for output seconds: $0.07 at 480p, $0.14 at 720p, and $0.18 at 1080p, Alibaba's list price.\n\n| Output | 480p | 720p | 1080p |\n|---|---|---|---|\n| 3s | $0.21 | $0.42 | $0.54 |\n| 5s (default) | $0.35 | $0.70 | $0.90 |\n| 10s | $0.70 | $1.40 | $1.80 |\n| 15s | $1.05 | $2.10 | $2.70 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe what moves and how the camera behaves, not what is already visible.\n- Draft at 480p, then rerun the chosen take at 1080p.\n\n## Limits\n\n- The output follows the input image's aspect ratio.\n\n## Also on SandBase\n\nOther Happy Horse endpoints: `alibaba/happy-horse/1.1/text-to-video`, `alibaba/happy-horse/1.1/reference-to-video`, `alibaba/happy-horse/video-edit` (edit an existing clip).\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/happy-horse/1.1/image-to-video/cover-flare-20261004203858.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/happy-horse/1.1/image-to-video/cover-v9-aa1e46b7c9.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/happy-horse/1.1/image-to-video",
   "published_at": "2026-06-22T06:15:01.07Z",
   "created_at": "2026-08-17T08:47:17.062Z"

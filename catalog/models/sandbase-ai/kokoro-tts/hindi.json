@@ -144,6 +144,18 @@
     },
     {
       "input": {
+        "speed": 1,
+        "text": "मेट्रो कार्ड रिचार्ज करना बहुत आसान है। मशीन पर कार्ड रखिए, राशि चुनिए, और भुगतान कीजिए। बस, आपका कार्ड यात्रा के लिए तैयार है।",
+        "voice": "hf_beta"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e056dcd1-f53c-4acc-875d-67e1d56e50a7/output/be33bf14-d944-46eb-a00a-2428996f5d55.wav"
+        }
+      ]
+    },
+    {
+      "input": {
         "text": "नमस्ते! आज हम सीखेंगे कि घर पर स्वादिष्ट चाय कैसे बनाएं।",
         "voice": "hm_omega"
       },
@@ -155,7 +167,7 @@
     }
   ],
   "readme": "# Kokoro TTS Hindi\n\nKokoro TTS Hindi is a lightweight 82M-parameter model that reads Hindi text quickly with 4 preset voices and adjustable speed.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak. |\n| `voice` | `hf_alpha` / `hf_beta` / `hm_omega` / `hm_psi` | `hf_alpha` | Preset voice (f = female, m = male). |\n| `speed` | number 0.1–5 | 1 | 0.1–5× speaking rate. |\n\n## Billing\n\n$0.02 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.004 |\n| 1,000 characters | $0.02 |\n| 5,000 characters | $0.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation to control pauses; spell out numbers for exact pronunciation.\n\n## Also on SandBase\n\nRelated: `sandbase-ai/kokoro-tts`, `sandbase-ai/kokoro-tts/british-english`, `sandbase-ai/kokoro-tts/brazilian-portuguese`, `sandbase-ai/kokoro-tts/french`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/kokoro-tts/hindi/cover-4d425fc54336.webp",
+  "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/kokoro-tts/hindi/cover-v9-53d8ca382a.jpg",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/kokoro-tts/hindi",
   "published_at": "2025-02-14T00:00:00Z",
   "created_at": "2026-11-29T01:10:40.573Z"

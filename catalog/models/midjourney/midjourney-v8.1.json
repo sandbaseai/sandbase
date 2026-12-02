@@ -183,7 +183,7 @@
     }
   ],
   "readme": "# Midjourney V8.1\n\nMidjourney V8.1 text-to-image: Midjourney's distinctive aesthetic, with draft and HD options.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 1,024 characters. |\n| `speed` | `draft` / `fast` | `fast` | `draft` is faster and cheaper. |\n| `quality` | `standard` / `hd` | `standard` | `hd` renders at higher resolution. |\n\n## Billing\n\nPer request: $0.08 draft, $0.10 standard, $0.12 HD.\n\n| Mode | Price |\n|---|---|\n| Draft | $0.08 |\n| Fast, standard | $0.10 |\n| Fast, HD | $0.12 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Midjourney prompt style works: subject, style, and parameters like `--ar 16:9`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/midjourney/midjourney-v8.1/cover-flare-20261004202031.webp",
+  "cover_url": "https://static.sandbase.ai/covers/midjourney/midjourney-v8.1/cover-v9-4d66526318.jpg",
   "page_url": "https://www.sandbase.ai/model/midjourney/midjourney-v8.1",
   "created_at": "2026-08-25T01:35:07.065Z"
 }

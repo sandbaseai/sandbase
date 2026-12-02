@@ -303,6 +303,21 @@
       "input": {
         "aspect_ratio": "16:9",
         "images": [
+          "https://static.sandbase.ai/examples/45018f5d-bb90-40d7-8add-3d5d8d66dee4/input/190fa1cb-e27b-49ee-9d33-2e6794768d19.jpg"
+        ],
+        "prompt": "Furnish this kitchen in a warm Japandi style: oak stools, ceramic jars, a pendant lamp, a bowl of lemons"
+      },
+      "output": [
+        {
+          "content_type": "image/png",
+          "url": "https://static.sandbase.ai/examples/45018f5d-bb90-40d7-8add-3d5d8d66dee4/output/31e87953-4c8c-422b-b9bd-93352cc94b3e.png"
+        }
+      ]
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "images": [
           "https://static.sandbase.ai/examples/a6d401f7-a933-45fd-8732-bbd6514c187a/input/8f5728c6-9dfb-4e4b-b8e1-d55d76c84fde.png"
         ],
         "prompt": "Turn this drawing into a photorealistic image.\nPreserve the exact layout, proportions, and perspective.\nChoose realistic materials and lighting consistent with the sketch intent.\nDo not add new elements or text."
@@ -312,24 +327,10 @@
           "url": "https://static.sandbase.ai/examples/a6d401f7-a933-45fd-8732-bbd6514c187a/output/de6d47a6-4b6e-454b-ab33-b52d0b9e52c9.png"
         }
       ]
-    },
-    {
-      "input": {
-        "aspect_ratio": "16:9",
-        "images": [
-          "https://static.sandbase.ai/examples/513c17a1-69ab-4eec-bb6b-31777c8e6a89/input/851b4d36-dcab-4cd7-ba78-a81beaf84f43.jpeg"
-        ],
-        "prompt": "In this room photo, replace ONLY white with chairs made of wood.\nPreserve camera angle, room lighting, floor shadows, and surrounding objects.\nKeep all other aspects of the image unchanged.\nPhotorealistic contact shadows and fabric texture."
-      },
-      "output": [
-        {
-          "url": "https://static.sandbase.ai/examples/513c17a1-69ab-4eec-bb6b-31777c8e6a89/output/88a17caf-e947-4829-bee2-8e69e236e87f.png"
-        }
-      ]
     }
   ],
   "readme": "# GPT Image 2.5 Sunburst Edit\n\nGPT Image 2.5 Sunburst edit: precise, fidelity-first edits and multi-image composition. Send images with an instruction; untouched areas, faces, and text stay as they were.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `images` | image URL[], required | — | Images to edit or combine, Image 1, Image 2, … |\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `quality` | `low` / `medium` / `high` / `xhigh` / `max` | `high` | Higher quality costs more; `high` is the default. |\n| `resolution` | `1k` / `2k` / `4k` | — | Output size tier; omit for 1K. |\n| `aspect_ratio` | `1:1` / `1:2` / `2:1` / `1:3` / `3:1` / `2:3` / `3:2` / `3:4` / `4:3` / `4:5` / `5:4` / `9:16` / `16:9` / `9:21` / `21:9` | — | Omit to follow the first input image. |\n| `output_format` | `jpeg` / `png` / `webp` | `png` | Output file format. |\n\n## Billing\n\nPrice depends on quality and resolution, per output image, plus $0.015 for each input image after the first:\n\n| Quality, 1 input | 1k | 2k | 4k |\n|---|---|---|---|\n| low | $0.025 | $0.035 | $0.045 |\n| medium | $0.039 | $0.055 | $0.085 |\n| high (default) | $0.105 | $0.165 | $0.285 |\n| xhigh | $0.175 | $0.285 | $0.495 |\n| max | $0.375 | $0.615 | $1.015 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Say which image is the base and what each other image adds.\n- List what must not change.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther GPT Image endpoints: `openai/gpt-image-2.5-sunburst`, `openai/gpt-image-2.5-flare`, `openai/gpt-image-2.5-flare/edit`, `openai/gpt-image-2`, `openai/gpt-image-2/edit`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/openai/gpt-image-2.5-sunburst/edit/cover-flare-20261004150903.webp",
+  "cover_url": "https://static.sandbase.ai/covers/openai/gpt-image-2.5-sunburst/edit/cover-v9-fa908d3b89.jpg",
   "page_url": "https://www.sandbase.ai/model/openai/gpt-image-2.5-sunburst/edit",
   "published_at": "2026-08-20T00:00:00Z",
   "created_at": "2026-09-09T11:13:13.391Z"

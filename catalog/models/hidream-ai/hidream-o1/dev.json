@@ -141,7 +141,7 @@
     "per_call": 0.02
   },
   "readme": "# HiDream O1 Dev\n\nHiDream O1 Dev generates images from a prompt, or edits when you pass `images`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `16:9` | Output shape. |\n| `images` | image URL[] | `[]` | Images to edit or combine, Image 1, Image 2, … |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n\n## Billing\n\n$0.02 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.02 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Quote any text that must appear.\n",
-  "cover_url": "https://static.sandbase.ai/covers/hidream-ai/hidream-o1/dev/cover-flare-20261005043152.webp",
+  "cover_url": "https://static.sandbase.ai/covers/hidream-ai/hidream-o1/dev/cover-v9-d23af2bc8c.jpg",
   "page_url": "https://www.sandbase.ai/model/hidream-ai/hidream-o1/dev",
   "published_at": "2026-05-09T22:26:28.913Z",
   "created_at": "2026-05-14T03:53:44.186Z"

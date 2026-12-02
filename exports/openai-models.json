@@ -786,6 +786,12 @@
    "object": "model",
    "created": 0,
    "owned_by": "z-ai"
+  },
+  {
+   "id": "z-ai/glm-5.4",
+   "object": "model",
+   "created": 0,
+   "owned_by": "z-ai"
   }
  ]
 }

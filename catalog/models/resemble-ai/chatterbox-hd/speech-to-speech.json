@@ -154,7 +154,7 @@
     }
   ],
   "readme": "# Chatterbox HD Speech to Speech\n\nResemble AI Chatterbox HD Speech to Speech re-voices a speech recording with a preset voice or a target voice sample, with optional 48 kHz output.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Speech to re-voice. |\n| `voice` | `Aurora` / `Blade` / `Britney` / `Carl` / `Cliff` / `Richard` / `Rico` / `Siobhan` / `Vicky` | — | Preset target voice; random when neither is set. |\n| `reference_audio` | audio file or URL | — | Target voice sample; overrides `voice`. |\n| `high_quality` | boolean | false | 48 kHz output instead of 24 kHz; slower. |\n\n## Billing\n\n$0.02 per minute of source audio, billed per started second of the measured length.\n\n| Audio | Price |\n|---|---|\n| 30 s | $0.01 |\n| 1 min | $0.02 |\n| 2 min 10 s | $0.0433 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `resemble-ai/chatterbox/speech-to-speech`, `resemble-ai/chatterbox-hd/text-to-speech`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/resemble-ai/chatterbox-hd/speech-to-speech/cover-300fea885e3b.webp",
+  "cover_url": "https://static.sandbase.ai/covers/resemble-ai/chatterbox-hd/speech-to-speech/cover-v9-9277978be5.jpg",
   "page_url": "https://www.sandbase.ai/model/resemble-ai/chatterbox-hd/speech-to-speech",
   "published_at": "2025-06-02T19:21:41.438Z",
   "created_at": "2026-11-29T01:00:15.521Z"

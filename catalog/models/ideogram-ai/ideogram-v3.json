@@ -175,7 +175,7 @@
     }
   ],
   "readme": "# Ideogram 3.0 Text to Image\n\nIdeogram 3.0 text-to-image with strong typography, at three rendering speeds.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `images` | image URL[] | — | Optional style references. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `rendering_speed` | `TURBO` / `BALANCED` / `QUALITY` | `BALANCED` | Sets the per-image rate. |\n\n## Billing\n\nPer image: $0.03 Turbo, $0.06 Balanced, $0.09 Quality.\n\n| Speed | Price |\n|---|---|\n| TURBO | $0.03 |\n| BALANCED | $0.06 |\n| QUALITY | $0.09 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Quote all text that must appear.\n\n## Also on SandBase\n\nRelated: `ideogram/4.5` (newer).\n",
-  "cover_url": "https://static.sandbase.ai/covers/ideogram-ai/ideogram-v3/cover-flare-20261005015518.webp",
+  "cover_url": "https://static.sandbase.ai/covers/ideogram-ai/ideogram-v3/cover-v9-5a1cb007b4.jpg",
   "page_url": "https://www.sandbase.ai/model/ideogram-ai/ideogram-v3",
   "published_at": "2025-05-01T16:04:02.805Z",
   "created_at": "2026-05-13T00:20:33.451Z"

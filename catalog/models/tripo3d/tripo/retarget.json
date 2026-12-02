@@ -1,0 +1,166 @@
+{
+  "name": "tripo3d/tripo/retarget",
+  "display_name": "Tripo Retarget",
+  "type": "image",
+  "vendor": "Tripo3D",
+  "vendor_slug": "tripo3d",
+  "description": "Tripo Retarget applies preset animations to an already-rigged 3D model, such as a Tripo Rig output, without rigging it again.",
+  "tags": [
+    "3d-to-3d",
+    "character-animation"
+  ],
+  "capabilities": [
+    "3d-to-3d",
+    "character-animation"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "model_url"
+    ],
+    "properties": {
+      "animation": {
+        "type": "string",
+        "title": "Animation",
+        "description": "One preset, e.g. preset:walk. The preset must match how the model was rigged. Tripo Rig v3.0 biped: preset:idle, walk, run, dive, climb, jump, slash, shoot, hurt, fall, turn. Quadruped and other rig types: preset:quadruped:walk, preset:hexapod:walk, preset:octopod:walk, preset:serpentine:march, preset:aquatic:march. Tripo Rig v1.0: preset:biped:<name>. Use animation or animations."
+      },
+      "model_url": {
+        "type": "string",
+        "title": "Rigged Model URL",
+        "examples": [
+          "https://static.sandbase.ai/examples/d9a9a5f7-4984-4f25-82aa-e2b924cad17b/output/2c74700e-48a8-4b4e-8e72-bb55f8b3651e.glb"
+        ],
+        "description": "File or URL of a rigged 3D model (GLB, GLTF, FBX, OBJ or STL, up to 150 MB), for example the output of Tripo Rig. The run fails if the model has no usable skeleton."
+      },
+      "animations": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Animations",
+        "maxItems": 5,
+        "minItems": 1,
+        "description": "1 to 5 presets in one file (same names as animation). Each animation is billed."
+      },
+      "out_format": {
+        "enum": [
+          "glb",
+          "fbx"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "glb",
+        "description": "Format of the animated model."
+      },
+      "animate_in_place": {
+        "type": "boolean",
+        "title": "Animate in Place",
+        "default": false,
+        "description": "Remove root motion so the character stays in place."
+      },
+      "export_with_geometry": {
+        "type": "boolean",
+        "title": "Export with Geometry",
+        "default": true,
+        "description": "Include the mesh in the animated file; false exports the skeleton animation only."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.10 * Math.max(1.0, len(params.animations ?? []) * 1.0)",
+    "formula_variables": [
+      "params.animations"
+    ],
+    "reference_price": 0.1,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.1
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "animation": "preset:walk",
+        "model_url": "https://static.sandbase.ai/examples/ec353d22-8715-4031-a06f-3d1ceed5e084/input/d8515c01-7130-40d4-be19-39c185d0edfc.glb"
+      },
+      "output": [
+        {
+          "poster": "https://static.sandbase.ai/examples/ec353d22-8715-4031-a06f-3d1ceed5e084/output/26661a5b-9d47-404c-bc37-9b725e7c2b25.webp",
+          "thumbnail": "https://static.sandbase.ai/examples/ec353d22-8715-4031-a06f-3d1ceed5e084/output/26661a5b-9d47-404c-bc37-9b725e7c2b25.webp",
+          "url": "https://static.sandbase.ai/examples/ec353d22-8715-4031-a06f-3d1ceed5e084/output/47d404e3-ea67-49fe-8cee-de63556d94a7.glb"
+        }
+      ],
+      "default": true
+    }
+  ],
+  "readme": "# Tripo Retarget\nTripo Retarget applies preset animations to an already-rigged 3D model, such as a Tripo Rig output, without rigging it again.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | File or URL of a rigged 3D model (GLB, GLTF, FBX, OBJ or STL, up to 150 MB), for example the output of Tripo Rig. The run fails if the model has no usable skeleton. |\n| `animation` | string | — | One preset, e.g. preset:walk. The preset must match how the model was rigged. Tripo Rig v3.0 biped: preset:idle, walk, run, dive, climb, jump, slash, shoot, hurt, fall, turn. Quadruped and other rig types: preset:quadruped:walk, preset:hexapod:walk, preset:octopod:walk, preset:serpentine:march, preset:aquatic:march. Tripo Rig v1.0: preset:biped:<name>. Use animation or animations. |\n| `animations` | array | — | 1 to 5 presets in one file (same names as animation). Each animation is billed. |\n| `out_format` | `glb` / `fbx` | `glb` | Format of the animated model. |\n| `export_with_geometry` | boolean | `true` | Include the mesh in the animated file; false exports the skeleton animation only. |\n| `animate_in_place` | boolean | `false` | Remove root motion so the character stays in place. |\n## Output\n- `url`: Animated model.\n- `thumbnail`: Preview render.\n## Billing\n$0.10 per animation. Failed runs are not charged.\n\nTo rig and animate an unrigged model in one call, use Tripo Animate.",
+  "cover_url": "https://static.sandbase.ai/covers/tripo3d/tripo/retarget/cover-v9-10855e0453.jpg",
+  "page_url": "https://www.sandbase.ai/model/tripo3d/tripo/retarget",
+  "created_at": "2026-12-02T04:08:17.316Z"
+}

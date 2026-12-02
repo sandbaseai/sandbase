@@ -111,8 +111,32 @@
     ],
     "reference_price": 0.155
   },
+  "examples": [
+    {
+      "input": {
+        "resolution": "2k",
+        "video": "https://static.sandbase.ai/examples/8acd0d8a-088b-4604-ad72-5a0dcbc434c7/input/1864c7a4-c2eb-424c-905d-26de902f8c5c.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/8acd0d8a-088b-4604-ad72-5a0dcbc434c7/output/0eb00641-6465-4958-b79c-dac8259936b2.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "resolution": "1080p",
+        "video": "https://static.sandbase.ai/examples/a00a416f-4ccc-4bf8-8b12-a7094bfd8f0e/input/684f7447-51e0-443d-8550-51b0ce19b719.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/a00a416f-4ccc-4bf8-8b12-a7094bfd8f0e/output/afdb54b1-e3ff-49c0-b7ca-69574d8d6371.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# FlashVSR\n\nUpscale an existing video to 720p, 1080p, 2K, or 4K with FlashVSR's fast video super-resolution, which restores detail while keeping motion stable.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video URL, required | — | Video to upscale. |\n| `resolution` | `720p` / `1080p` / `2k` / `4k`, required | `1080p` | Target resolution; sets the per-second rate. |\n\n## Billing\n\nYou pay per second of output video: $0.014 at 720p, $0.031 at 1080p, $0.055 at 2K, and $0.124 at 4K. The quote before submission assumes 5 seconds; the final charge uses the measured length.\n\n| Video length | 720p | 1080p | 2k | 4k |\n|---|---|---|---|---|\n| 5s | $0.07 | $0.155 | $0.275 | $0.62 |\n| 10s | $0.14 | $0.31 | $0.55 | $1.24 |\n| 30s | $0.42 | $0.93 | $1.65 | $3.72 |\n\nFailed runs are not charged.\n\n## Limits\n\n- Upscaling restores detail but cannot fix heavy blur or compression artifacts completely.\n\n## Also on SandBase\n\nRelated: `bytedance/upscaler/video` (ByteDance video upscaler).\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/flashvsr/cover-flare-20261005053235.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/flashvsr/cover-v9-3cf963549f.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/flashvsr",
   "created_at": "2026-06-22T14:44:13.271Z"
 }

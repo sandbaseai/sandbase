@@ -164,7 +164,7 @@
     }
   ],
   "readme": "# Kling V4 Flash Text to Video\nKling V4 Flash text-to-video is the faster, lower-cost tier of Kling V4: write a scene and get back a 3–20 second 720p clip with sound.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Describe subject, action, camera and light. |\n| `aspect_ratio` | `16:9` / `9:16` / `1:1` / `21:9` | `16:9` | Output frame shape. |\n| `duration` | 3–20 | 5 | Output length in seconds. |\n## Billing\nBilled per output second: $0.094 at 720p.\n| Output | Price |\n|---|---|\n| 5s (default) | $0.47 |\n| 10s | $0.94 |\n| 20s | $1.88 |\nFailed runs are not charged.\n## Prompting\n- Describe subject, action, camera move and light in order.\n## Limits\n- Output is 720p only; clips are 3–20 seconds.\n## Also on SandBase\nOther Kling V4 Flash endpoints: `kwaivgi/kling-video/v4/flash/text-to-video`, `kwaivgi/kling-video/v4/flash/image-to-video`, `kwaivgi/kling-video/v4/flash/reference-to-video`, `kwaivgi/kling-video/v4/flash/video-edit`. For 1080p or clips up to 30 seconds, use Kling V4 (`kwaivgi/kling-video/v4/text-to-video` and its siblings).",
-  "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-video/v4/flash/text-to-video/cover-flare-20261116135825.webp",
+  "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-video/v4/flash/text-to-video/cover-v9-fbcd8c1d33.jpg",
   "page_url": "https://www.sandbase.ai/model/kwaivgi/kling-video/v4/flash/text-to-video",
   "published_at": "2026-11-16T00:00:00Z",
   "created_at": "2026-11-16T05:35:29.159Z"
