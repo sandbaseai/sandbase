@@ -116,13 +116,13 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "0.375 + ((params.enable_pbr ?? false) && (params.generate_type ?? \"Normal\") != \"Geometry\" ? 0.15 : 0.0) + ((params.face_count ?? 0) > 0 ? 0.15 : 0.0)",
+    "formula": "((params.generate_type ?? \"Normal\") == \"Geometry\" ? 0.30 : 0.40) + ((params.enable_pbr ?? false) && (params.generate_type ?? \"Normal\") != \"Geometry\" ? 0.20 : 0.0) + ((params.face_count ?? 0) > 0 ? 0.20 : 0.0)",
     "formula_variables": [
       "params.enable_pbr",
       "params.face_count",
       "params.generate_type"
     ],
-    "reference_price": 0.375,
+    "reference_price": 0.4,
     "price_examples": [
       {
         "params": {
@@ -130,7 +130,7 @@
           "face_count": 40000,
           "generate_type": "Normal"
         },
-        "usd": 0.525
+        "usd": 0.6
       },
       {
         "params": {
@@ -138,7 +138,7 @@
           "face_count": 40000,
           "generate_type": "Geometry"
         },
-        "usd": 0.525
+        "usd": 0.5
       },
       {
         "params": {
@@ -146,7 +146,7 @@
           "face_count": 1500000,
           "generate_type": "Normal"
         },
-        "usd": 0.525
+        "usd": 0.6
       },
       {
         "params": {
@@ -154,7 +154,7 @@
           "face_count": 1500000,
           "generate_type": "Geometry"
         },
-        "usd": 0.525
+        "usd": 0.5
       },
       {
         "params": {
@@ -162,7 +162,7 @@
           "face_count": 40000,
           "generate_type": "Normal"
         },
-        "usd": 0.675
+        "usd": 0.8
       },
       {
         "params": {
@@ -170,7 +170,7 @@
           "face_count": 40000,
           "generate_type": "Geometry"
         },
-        "usd": 0.525
+        "usd": 0.5
       },
       {
         "params": {
@@ -178,7 +178,7 @@
           "face_count": 1500000,
           "generate_type": "Normal"
         },
-        "usd": 0.675
+        "usd": 0.8
       },
       {
         "params": {
@@ -186,7 +186,7 @@
           "face_count": 1500000,
           "generate_type": "Geometry"
         },
-        "usd": 0.525
+        "usd": 0.5
       }
     ]
   },
@@ -205,7 +205,7 @@
       "default": true
     }
   ],
-  "readme": "# Hunyuan 3D 3.1 Pro Text to 3D\n\nHunyuan 3D 3.1 Pro turns a text prompt into a high-detail textured or geometry-only 3D model.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 1,024 characters. |\n| `enable_pbr` | boolean | false | PBR materials. |\n| `face_count` | integer 40000–1500000 | — | Target face count. |\n| `generate_type` | `Normal` / `Geometry` | `Normal` | `Normal` textured, `LowPoly`, or `Geometry` (untextured). |\n\n## Billing\n\n$0.375 per model; PBR, a custom face count, and extra views each add $0.15.\n\n| Request | Price |\n|---|---|\n| Default | $0.375 |\n| With PBR | $0.525 |\n| With custom face count | $0.525 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nOther Hunyuan 3D endpoints: `tencent/hunyuan-3d/3.1/pro/image-to-3d`, `tencent/hunyuan-3d/3.0/image-to-3d`.\n",
+  "readme": "# Hunyuan 3D 3.1 Pro Text to 3D\n\nHunyuan 3D 3.1 Pro turns a text prompt into a high-detail textured or geometry-only 3D model.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 1,024 characters. |\n| `enable_pbr` | boolean | false | PBR materials. |\n| `face_count` | integer 40000–1500000 | — | Target face count. |\n| `generate_type` | `Normal` / `Geometry` | `Normal` | `Normal` textured, `LowPoly`, or `Geometry` (untextured). |\n\n## Billing\nTencent list price: $0.40 per textured model, $0.30 for geometry only (`generate_type: Geometry`). PBR, a custom face count each add $0.20.\n\n| Option | Price |\n|---|---|\n| Default | $0.40 |\n| Geometry only | $0.30 |\n| With PBR | $0.60 |\n| With custom face count | $0.60 |\nFailed runs are not charged.\n\n## Also on SandBase\n\nOther Hunyuan 3D endpoints: `tencent/hunyuan-3d/3.1/pro/image-to-3d`, `tencent/hunyuan-3d/3.0/image-to-3d`.\n",
   "cover_url": "https://static.sandbase.ai/covers/tencent/hunyuan-3d/3.1/pro/text-to-3d/cover-v9-34f4efda44.jpg",
   "page_url": "https://www.sandbase.ai/model/tencent/hunyuan-3d/3.1/pro/text-to-3d",
   "published_at": "2026-01-27T22:41:02.852Z",

@@ -1,0 +1,130 @@
+{
+  "name": "tencent/hunyuan-3d/motion",
+  "display_name": "Hunyuan 3D Motion",
+  "type": "image",
+  "vendor": "Tencent",
+  "vendor_slug": "tencent",
+  "description": "Hunyuan 3D Motion by Tencent generates a 3D human animation from a text prompt and returns it as an FBX on a built-in humanoid rig, 1 to 12 seconds long.",
+  "tags": [
+    "text-to-3d",
+    "character-animation"
+  ],
+  "capabilities": [
+    "text-to-3d",
+    "character-animation"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "A person walks forward, then waves with the right hand"
+        ],
+        "maxLength": 128,
+        "description": "Motion description, up to 128 characters."
+      },
+      "duration": {
+        "type": "integer",
+        "title": "Duration",
+        "default": 5,
+        "maximum": 12,
+        "minimum": 1,
+        "description": "Length of the motion in seconds, 1 to 12."
+      },
+      "enable_mesh": {
+        "type": "boolean",
+        "title": "Include Mesh",
+        "default": true,
+        "description": "Include the skinned character mesh in the FBX; false returns the skeleton animation only."
+      },
+      "enable_rewrite": {
+        "type": "boolean",
+        "title": "Rewrite Prompt",
+        "default": false,
+        "description": "Expand the prompt before generating."
+      },
+      "enable_duration_est": {
+        "type": "boolean",
+        "title": "Auto Duration",
+        "default": false,
+        "description": "Let the model choose a duration that fits the prompt."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.2
+  },
+  "readme": "# Hunyuan 3D Motion\nHunyuan 3D Motion by Tencent generates a 3D human animation from a text prompt and returns it as an FBX on a built-in humanoid rig, 1 to 12 seconds long.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Motion description, up to 128 characters. |\n| `duration` | integer 1-12 | `5` | Length of the motion in seconds, 1 to 12. |\n| `enable_duration_est` | boolean | `false` | Let the model choose a duration that fits the prompt. |\n| `enable_rewrite` | boolean | `false` | Expand the prompt before generating. |\n| `enable_mesh` | boolean | `true` | Include the skinned character mesh in the FBX; false returns the skeleton animation only. |\n## Output\n- `url`: Animated FBX.\n## Billing\n$0.20 per run (10 Tencent Hy3D credits). Failed runs are not charged.\n",
+  "cover_url": "https://static.sandbase.ai/covers/tencent/hunyuan-3d/motion/cover-f84c7ed0ab93.webp",
+  "page_url": "https://www.sandbase.ai/model/tencent/hunyuan-3d/motion",
+  "created_at": "2026-12-02T10:10:21.746Z"
+}

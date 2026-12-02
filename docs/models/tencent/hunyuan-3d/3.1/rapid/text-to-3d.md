@@ -2,7 +2,7 @@
 
 `tencent/hunyuan-3d/3.1/rapid/text-to-3d` · image generation model · Tencent · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.27 to $0.375 per run, depending on parameters · **Modes:** async
+**Price:** from $0.3 to $0.5 per run, depending on parameters · **Modes:** async
 
 Hunyuan 3D 3.1 Rapid by Tencent quickly generates a textured or geometry-only 3D model from a text prompt.
 
@@ -12,10 +12,10 @@ Hunyuan 3D 3.1 Rapid by Tencent quickly generates a textured or geometry-only 3D
 
 | parameters | USD |
 |---|---|
-| enable_pbr=false | 0.27 |
-| enable_pbr=true | 0.375 |
+| enable_pbr=false | 0.3 |
+| enable_pbr=true | 0.5 |
 
-Formula: `(params.enable_pbr ?? false) ? 0.375 : 0.27`
+Formula: `(params.enable_pbr ?? false) ? 0.50 : 0.30`
 
 ## Call it
 
@@ -85,12 +85,14 @@ Hunyuan 3D 3.1 Rapid by Tencent quickly generates a textured or geometry-only 3D
 - `url`: Main 3D file (GLB unless another export format is selected).
 - `thumbnail`: Preview image rendered by the provider.
 ### Billing
-$0.27 per request with default settings. Price by option (other settings at default):
+Tencent list price: $0.30 per request; PBR adds $0.20.
+
 | Option | Price |
 |---|---|
-| enable_pbr on | $0.375 |
-| enable_pbr off | $0.27 |
+| Default | $0.30 |
+| enable_pbr on | $0.50 |
 Failed runs are not charged.
+
 ### Also on SandBase
 Other Tencent 3D endpoints: `tencent/hunyuan-3d/3.0/image-to-3d`, `tencent/hunyuan-3d/3.1/part`, `tencent/hunyuan-3d/3.1/pro/image-to-3d`, `tencent/hunyuan-3d/3.1/pro/text-to-3d`.
 

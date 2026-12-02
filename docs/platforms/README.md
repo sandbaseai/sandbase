@@ -26,10 +26,10 @@
 | [FRED](fred.md) | 35 | data API |
 | [MiniMax](minimax.md) | 35 | audio model, image generation model, video generation model |
 | [Reddit](reddit.md) | 35 | data API |
-| [Tencent](tencent.md) | 31 | LLM, image generation model, video generation model |
-| [Tripo3D](tripo3d.md) | 30 | image generation model |
+| [Tripo3D](tripo3d.md) | 29 | image generation model |
 | [X (Twitter)](x-twitter.md) | 29 | data API |
 | [Facebook](facebook.md) | 28 | data API |
+| [Tencent](tencent.md) | 27 | LLM, image generation model, video generation model |
 | [Stability AI](stability-ai.md) | 26 | audio model |
 | [Mureka](mureka.md) | 25 | audio model, video generation model |
 | [Similarweb](similarweb.md) | 25 | data API |

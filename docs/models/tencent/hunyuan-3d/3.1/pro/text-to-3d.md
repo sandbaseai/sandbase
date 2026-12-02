@@ -2,7 +2,7 @@
 
 `tencent/hunyuan-3d/3.1/pro/text-to-3d` · image generation model · Tencent · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.525 to $0.675 per run, depending on parameters · **Modes:** async
+**Price:** from $0.5 to $0.8 per run, depending on parameters · **Modes:** async
 
 Hunyuan 3d 3.1 Pro is Tencent's text-to-3D AI model. Turn written descriptions into textured 3D objects with realistic geometry and materials.
 
@@ -12,16 +12,16 @@ Hunyuan 3d 3.1 Pro is Tencent's text-to-3D AI model. Turn written descriptions i
 
 | parameters | USD |
 |---|---|
-| enable_pbr=false, face_count=40000, generate_type="Normal" | 0.525 |
-| enable_pbr=false, face_count=40000, generate_type="Geometry" | 0.525 |
-| enable_pbr=false, face_count=1500000, generate_type="Normal" | 0.525 |
-| enable_pbr=false, face_count=1500000, generate_type="Geometry" | 0.525 |
-| enable_pbr=true, face_count=40000, generate_type="Normal" | 0.675 |
-| enable_pbr=true, face_count=40000, generate_type="Geometry" | 0.525 |
-| enable_pbr=true, face_count=1500000, generate_type="Normal" | 0.675 |
-| enable_pbr=true, face_count=1500000, generate_type="Geometry" | 0.525 |
+| enable_pbr=false, face_count=40000, generate_type="Normal" | 0.6 |
+| enable_pbr=false, face_count=40000, generate_type="Geometry" | 0.5 |
+| enable_pbr=false, face_count=1500000, generate_type="Normal" | 0.6 |
+| enable_pbr=false, face_count=1500000, generate_type="Geometry" | 0.5 |
+| enable_pbr=true, face_count=40000, generate_type="Normal" | 0.8 |
+| enable_pbr=true, face_count=40000, generate_type="Geometry" | 0.5 |
+| enable_pbr=true, face_count=1500000, generate_type="Normal" | 0.8 |
+| enable_pbr=true, face_count=1500000, generate_type="Geometry" | 0.5 |
 
-Formula: `0.375 + ((params.enable_pbr ?? false) && (params.generate_type ?? "Normal") != "Geometry" ? 0.15 : 0.0) + ((params.face_count ?? 0) > 0 ? 0.15 : 0.0)`
+Formula: `((params.generate_type ?? "Normal") == "Geometry" ? 0.30 : 0.40) + ((params.enable_pbr ?? false) && (params.generate_type ?? "Normal") != "Geometry" ? 0.20 : 0.0) + ((params.face_count ?? 0) > 0 ? 0.20 : 0.0)`
 
 ## Call it
 
@@ -93,15 +93,14 @@ Hunyuan 3D 3.1 Pro turns a text prompt into a high-detail textured or geometry-o
 | `generate_type` | `Normal` / `Geometry` | `Normal` | `Normal` textured, `LowPoly`, or `Geometry` (untextured). |
 
 ### Billing
+Tencent list price: $0.40 per textured model, $0.30 for geometry only (`generate_type: Geometry`). PBR, a custom face count each add $0.20.
 
-$0.375 per model; PBR, a custom face count, and extra views each add $0.15.
-
-| Request | Price |
+| Option | Price |
 |---|---|
-| Default | $0.375 |
-| With PBR | $0.525 |
-| With custom face count | $0.525 |
-
+| Default | $0.40 |
+| Geometry only | $0.30 |
+| With PBR | $0.60 |
+| With custom face count | $0.60 |
 Failed runs are not charged.
 
 ### Also on SandBase

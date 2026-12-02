@@ -2193,27 +2193,23 @@ tencent-huxuan/finder-publisher-rank-finder-content,api,Tencent Huxuan,per_call,
 tencent-huxuan/finder-publisher-search,api,Tencent Huxuan,per_call,0.071429,,,,,,sync,POST /v1/run
 tencent-huxuan/mp-publisher-search,api,Tencent Huxuan,per_call,0.071429,,,,,,sync,POST /v1/run
 tencent/hunyuan-3d/3.0/image-to-3d,image,Tencent,formula,,,,0.45,0.9,,async,POST /v1/run
-tencent/hunyuan-3d/3.1/part,image,Tencent,per_call,0.45,,,,,,async,POST /v1/run
-tencent/hunyuan-3d/3.1/pro/image-to-3d,image,Tencent,formula,,,,0.525,0.675,,async,POST /v1/run
-tencent/hunyuan-3d/3.1/pro/text-to-3d,image,Tencent,formula,,,,0.525,0.675,,async,POST /v1/run
-tencent/hunyuan-3d/3.1/rapid/image-to-3d,image,Tencent,formula,,,,0.27,0.375,,async,POST /v1/run
-tencent/hunyuan-3d/3.1/rapid/text-to-3d,image,Tencent,formula,,,,0.27,0.375,,async,POST /v1/run
-tencent/hunyuan-3d/3.1/smart-topology,image,Tencent,per_call,0.75,,,,,,async,POST /v1/run
+tencent/hunyuan-3d/3.1/part,image,Tencent,per_call,1,,,,,,async,POST /v1/run
+tencent/hunyuan-3d/3.1/pro/image-to-3d,image,Tencent,formula,,,,0.5,0.8,,async,POST /v1/run
+tencent/hunyuan-3d/3.1/pro/text-to-3d,image,Tencent,formula,,,,0.5,0.8,,async,POST /v1/run
+tencent/hunyuan-3d/3.1/rapid/image-to-3d,image,Tencent,formula,,,,0.3,0.5,,async,POST /v1/run
+tencent/hunyuan-3d/3.1/rapid/text-to-3d,image,Tencent,formula,,,,0.3,0.5,,async,POST /v1/run
+tencent/hunyuan-3d/3.1/smart-topology,image,Tencent,per_call,1,,,,,,async,POST /v1/run
 tencent/hunyuan-3d/3.6/image-to-3d,image,Tencent,formula,,,,0.6,1.4,,async,POST /v1/run
 tencent/hunyuan-3d/3.6/text-to-3d,image,Tencent,formula,,,,0.8,2,,async,POST /v1/run
 tencent/hunyuan-3d/format,image,Tencent,per_call,0.1,,,,,,async,POST /v1/run
+tencent/hunyuan-3d/motion,image,Tencent,per_call,0.2,,,,,,async,POST /v1/run
 tencent/hunyuan-3d/rigging,image,Tencent,per_call,0.2,,,,,,async,POST /v1/run
 tencent/hunyuan-3d/texture,image,Tencent,per_call,0.6,,,,,,async,POST /v1/run
-tencent/hunyuan-3d/v2,image,Tencent,formula,,,,0.16,0.48,,async,POST /v1/run
-tencent/hunyuan-3d/v2/mini,image,Tencent,formula,,,,0.1,0.3,,async,POST /v1/run
-tencent/hunyuan-3d/v2/mini-turbo,image,Tencent,formula,,,,0.08,0.24,,async,POST /v1/run
-tencent/hunyuan-3d/v2/multi-view,image,Tencent,formula,,,,0.16,0.48,,async,POST /v1/run
-tencent/hunyuan-3d/v2/multi-view-turbo,image,Tencent,formula,,,,0.14,0.42,,async,POST /v1/run
+tencent/hunyuan-3d/uv,image,Tencent,per_call,0.2,,,,,,async,POST /v1/run
 tencent/hunyuan-3d/v3/text-to-3d,image,Tencent,formula,,,,0.45,0.9,,async,POST /v1/run
 tencent/hunyuan-image/3.0,image,Tencent,per_call,0.1,,,,,,async,POST /v1/run
 tencent/hunyuan-image/3.0/edit,image,Tencent,per_call,0.45,,,,,,async,POST /v1/run
 tencent/hunyuan-video/1.5/text-to-video,video,Tencent,formula,,,,0.375,0.375,,async,POST /v1/run
-tencent/hunyuan3d/v2/turbo,image,Tencent,formula,,,,0.14,0.42,,async,POST /v1/run
 tencent/hy3,llm,Tencent,per_token,,0.132,0.528,,,,sync,POST /v1/chat/completions
 tencent/hy4,llm,Tencent,per_token,,0.834,2.501,,,,sync,POST /v1/chat/completions
 tencent/hy4-flash,llm,Tencent,per_token,,0.07,0.281,,,,sync,POST /v1/chat/completions
@@ -2482,7 +2478,6 @@ tripo3d/tripo/segment,image,Tripo3D,per_call,0.4,,,,,,async,POST /v1/run
 tripo3d/tripo/smart-segment,image,Tripo3D,formula,,,,0.55,0.85,,async,POST /v1/run
 tripo3d/tripo/smart-uv,image,Tripo3D,per_call,0.2,,,,,,async,POST /v1/run
 tripo3d/tripo/texture,image,Tripo3D,formula,,,,0.1,0.3,,async,POST /v1/run
-tripo3d/triposplat,image,Tripo3D,per_call,0.05,,,,,,async,POST /v1/run
 trustpilot/categories,api,Trustpilot,per_call,0.01,,,,,,async,POST /v1/run
 trustpilot/companies-by-category,api,Trustpilot,per_call,0.01,,,,,,async,POST /v1/run
 trustpilot/company-overview,api,Trustpilot,per_call,0.03,,,,,,async,POST /v1/run

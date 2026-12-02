@@ -4,7 +4,7 @@
   "type": "image",
   "vendor": "Tencent",
   "vendor_slug": "tencent",
-  "description": "Hunyuan 3D 3.1 Part by Tencent splits an FBX 3D model into its separate parts and returns one FBX file per part.",
+  "description": "Hunyuan 3D 3.1 Part by Tencent splits an FBX 3D model into its separate parts and returns one GLB with each part as its own mesh.",
   "tags": [
     "3d-to-3d",
     "part-segmentation"
@@ -34,7 +34,7 @@
         "examples": [
           "https://static.sandbase.ai/examples/tencent/hunyuan-3d/3.1/part/input_input_file_url_0.fbx"
         ],
-        "description": "URL of the FBX model to split. FBX only, max 100MB, up to 30,000 faces. AI-generated models work best."
+        "description": "File or URL of the FBX model to split. FBX only, up to about 30,000 faces. AI-generated models work best."
       }
     }
   },
@@ -95,9 +95,21 @@
   "pricing": {
     "currency": "USD",
     "model": "per_call",
-    "per_call": 0.45
+    "per_call": 1
   },
   "examples": [
+    {
+      "input": {
+        "model_url": "https://static.sandbase.ai/examples/7d2e1d82-54bd-4f9b-8b71-ce0d445b1dc6/input/e2992cb8-8f2e-4f4f-9a4a-12cc18540e8c.fbx"
+      },
+      "output": [
+        {
+          "format": "glb",
+          "url": "https://static.sandbase.ai/examples/7d2e1d82-54bd-4f9b-8b71-ce0d445b1dc6/output/db60d34c-2264-4d71-96f0-50461ac7cadb.glb"
+        }
+      ],
+      "default": true
+    },
     {
       "input": {
         "model_url": "https://static.sandbase.ai/examples/bd2981e7-1b78-4c83-87eb-c29133c990fd/input/130e3fe0-a645-4cf7-aee7-7fbe15596c7a.fbx"
@@ -187,11 +199,10 @@
           "poster": "https://static.sandbase.ai/examples/bd2981e7-1b78-4c83-87eb-c29133c990fd/output/eda9b6a2-fcde-4a30-9652-5a1bf582fc17.png",
           "url": "https://static.sandbase.ai/examples/bd2981e7-1b78-4c83-87eb-c29133c990fd/output/27ba8166-d2b6-44c0-9d6e-7e19993cb5c2.glb"
         }
-      ],
-      "default": true
+      ]
     }
   ],
-  "readme": "# Hunyuan 3D 3.1 Part Splitter\nHunyuan 3D 3.1 Part by Tencent splits an FBX 3D model into its separate parts and returns one FBX file per part.\n## Highlights\n- Provides an image-to-3D part-generation pipeline.\n- Uses P3-SAM for part detection and segmentation.\n- Produces semantic features, part segments, and part bounding boxes.\n- Uses X-Part to complete the detected components.\n- Operates its part-analysis workflow on an input mesh.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | URL of the FBX model to split. FBX only, max 100MB, up to 30,000 faces. AI-generated models work best. |\n## Output\n- `url`: Main 3D file (GLB unless another export format is selected).\n## Billing\n$0.45 per request.\nFailed runs are not charged.\n## Also on SandBase\nOther Tencent 3D endpoints: `tencent/hunyuan-3d/3.0/image-to-3d`, `tencent/hunyuan-3d/3.1/pro/image-to-3d`, `tencent/hunyuan-3d/3.1/pro/text-to-3d`, `tencent/hunyuan-3d/3.1/rapid/image-to-3d`.\n",
+  "readme": "# Hunyuan 3D 3.1 Part Splitter\nHunyuan 3D 3.1 Part by Tencent splits an FBX 3D model into its separate parts and returns one GLB with each part as its own mesh.\n## Highlights\n- Provides an image-to-3D part-generation pipeline.\n- Uses P3-SAM for part detection and segmentation.\n- Produces semantic features, part segments, and part bounding boxes.\n- Uses X-Part to complete the detected components.\n- Operates its part-analysis workflow on an input mesh.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | File or URL of the FBX model to split. FBX only, up to about 30,000 faces. AI-generated models work best. |\n## Output\n- `url`: GLB containing the separated parts.\n## Billing\n$1.00 per request.\nFailed runs are not charged.\n## Also on SandBase\nOther Tencent 3D endpoints: `tencent/hunyuan-3d/3.0/image-to-3d`, `tencent/hunyuan-3d/3.1/pro/image-to-3d`, `tencent/hunyuan-3d/3.1/pro/text-to-3d`, `tencent/hunyuan-3d/3.1/rapid/image-to-3d`.\n",
   "cover_url": "https://static.sandbase.ai/covers/tencent/hunyuan-3d/3.1/part/cover-v9-92507e8f19.jpg",
   "page_url": "https://www.sandbase.ai/model/tencent/hunyuan-3d/3.1/part",
   "published_at": "2026-01-27T21:42:17.195Z",

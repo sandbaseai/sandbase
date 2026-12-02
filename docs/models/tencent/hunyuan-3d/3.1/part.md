@@ -2,13 +2,13 @@
 
 `tencent/hunyuan-3d/3.1/part` · image generation model · Tencent · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.45 per call · **Modes:** async
+**Price:** $1 per call · **Modes:** async
 
-Hunyuan 3D 3.1 Part by Tencent splits an FBX 3D model into its separate parts and returns one FBX file per part.
+Hunyuan 3D 3.1 Part by Tencent splits an FBX 3D model into its separate parts and returns one GLB with each part as its own mesh.
 
 ## Pricing
 
-- **$0.45 per call** (USD)
+- **$1 per call** (USD)
 
 ## Call it
 
@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "tencent/hunyuan-3d/3.1/part", "model_url": "https://static.sandbase.ai/examples/bd2981e7-1b78-4c83-87eb-c29133c990fd/input/130e3fe0-a645-4cf7-aee7-7fbe15596c7a.fbx"}'
+  -d '{"model": "tencent/hunyuan-3d/3.1/part", "model_url": "https://static.sandbase.ai/examples/7d2e1d82-54bd-4f9b-8b71-ce0d445b1dc6/input/e2992cb8-8f2e-4f4f-9a4a-12cc18540e8c.fbx"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('tencent/hunyuan-3d/3.1/part', {'model_url': 'https://static.sandbase.ai/examples/bd2981e7-1b78-4c83-87eb-c29133c990fd/input/130e3fe0-a645-4cf7-aee7-7fbe15596c7a.fbx'})
+result = SandBase().run('tencent/hunyuan-3d/3.1/part', {'model_url': 'https://static.sandbase.ai/examples/7d2e1d82-54bd-4f9b-8b71-ce0d445b1dc6/input/e2992cb8-8f2e-4f4f-9a4a-12cc18540e8c.fbx'})
 print(result["outputs"])
 ```
 
@@ -37,7 +37,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("tencent/hunyuan-3d/3.1/part", {
-  "model_url": "https://static.sandbase.ai/examples/bd2981e7-1b78-4c83-87eb-c29133c990fd/input/130e3fe0-a645-4cf7-aee7-7fbe15596c7a.fbx"
+  "model_url": "https://static.sandbase.ai/examples/7d2e1d82-54bd-4f9b-8b71-ce0d445b1dc6/input/e2992cb8-8f2e-4f4f-9a4a-12cc18540e8c.fbx"
 });
 console.log(result.outputs);
 ```
@@ -47,7 +47,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "tencent/hunyuan-3d/3.1/part", sandbase.Params{
-	"model_url": "https://static.sandbase.ai/examples/bd2981e7-1b78-4c83-87eb-c29133c990fd/input/130e3fe0-a645-4cf7-aee7-7fbe15596c7a.fbx",
+	"model_url": "https://static.sandbase.ai/examples/7d2e1d82-54bd-4f9b-8b71-ce0d445b1dc6/input/e2992cb8-8f2e-4f4f-9a4a-12cc18540e8c.fbx",
 })
 ```
 
@@ -61,11 +61,11 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 
 | name | type | required | description |
 |---|---|---|---|
-| `model_url` | string | yes | URL of the FBX model to split. FBX only, max 100MB, up to 30,000 faces. AI-generated models work best.  |
+| `model_url` | string | yes | File or URL of the FBX model to split. FBX only, up to about 30,000 faces. AI-generated models work best.  |
 
 ## Details
 
-Hunyuan 3D 3.1 Part by Tencent splits an FBX 3D model into its separate parts and returns one FBX file per part.
+Hunyuan 3D 3.1 Part by Tencent splits an FBX 3D model into its separate parts and returns one GLB with each part as its own mesh.
 ### Highlights
 - Provides an image-to-3D part-generation pipeline.
 - Uses P3-SAM for part detection and segmentation.
@@ -75,11 +75,11 @@ Hunyuan 3D 3.1 Part by Tencent splits an FBX 3D model into its separate parts an
 ### Fields
 | Field | Type | Default | Notes |
 |---|---|---|---|
-| `model_url` | string, required | — | URL of the FBX model to split. FBX only, max 100MB, up to 30,000 faces. AI-generated models work best. |
+| `model_url` | string, required | — | File or URL of the FBX model to split. FBX only, up to about 30,000 faces. AI-generated models work best. |
 ### Output
-- `url`: Main 3D file (GLB unless another export format is selected).
+- `url`: GLB containing the separated parts.
 ### Billing
-$0.45 per request.
+$1.00 per request.
 Failed runs are not charged.
 ### Also on SandBase
 Other Tencent 3D endpoints: `tencent/hunyuan-3d/3.0/image-to-3d`, `tencent/hunyuan-3d/3.1/pro/image-to-3d`, `tencent/hunyuan-3d/3.1/pro/text-to-3d`, `tencent/hunyuan-3d/3.1/rapid/image-to-3d`.

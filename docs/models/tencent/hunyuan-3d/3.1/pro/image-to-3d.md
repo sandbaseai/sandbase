@@ -2,7 +2,7 @@
 
 `tencent/hunyuan-3d/3.1/pro/image-to-3d` · image generation model · Tencent · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.525 to $0.675 per run, depending on parameters · **Modes:** async
+**Price:** from $0.5 to $0.8 per run, depending on parameters · **Modes:** async
 
 Hunyuan 3d 3.1 Pro by Tencent - convert 2D images into 3D models with AI. Generate textured 3D assets from single photos for games, AR/VR, e-commerce, and digital content creation.
 
@@ -12,14 +12,14 @@ Hunyuan 3d 3.1 Pro by Tencent - convert 2D images into 3D models with AI. Genera
 
 | parameters | USD |
 |---|---|
-| enable_pbr=false, face_count=40000, generate_type="Normal" | 0.525 |
-| enable_pbr=false, face_count=40000, generate_type="Geometry" | 0.525 |
-| enable_pbr=false, face_count=1500000, generate_type="Normal" | 0.525 |
-| enable_pbr=false, face_count=1500000, generate_type="Geometry" | 0.525 |
-| enable_pbr=true, face_count=40000, generate_type="Normal" | 0.675 |
-| enable_pbr=true, face_count=40000, generate_type="Geometry" | 0.525 |
-| enable_pbr=true, face_count=1500000, generate_type="Normal" | 0.675 |
-| enable_pbr=true, face_count=1500000, generate_type="Geometry" | 0.525 |
+| enable_pbr=false, face_count=40000, generate_type="Normal" | 0.6 |
+| enable_pbr=false, face_count=40000, generate_type="Geometry" | 0.5 |
+| enable_pbr=false, face_count=1500000, generate_type="Normal" | 0.6 |
+| enable_pbr=false, face_count=1500000, generate_type="Geometry" | 0.5 |
+| enable_pbr=true, face_count=40000, generate_type="Normal" | 0.8 |
+| enable_pbr=true, face_count=40000, generate_type="Geometry" | 0.5 |
+| enable_pbr=true, face_count=1500000, generate_type="Normal" | 0.8 |
+| enable_pbr=true, face_count=1500000, generate_type="Geometry" | 0.5 |
 
 Formula: see the JSON record.
 
@@ -107,15 +107,15 @@ Hunyuan 3D 3.1 Pro turns an image (plus up to six extra views) into a high-detai
 | `right_front_image` | image URL | — | Optional extra view. |
 
 ### Billing
+Tencent list price: $0.40 per textured model, $0.30 for geometry only (`generate_type: Geometry`). PBR, a custom face count, and extra views each add $0.20.
 
-$0.375 per model; PBR, a custom face count, and extra views each add $0.15.
-
-| Request | Price |
+| Option | Price |
 |---|---|
-| Default | $0.375 |
-| With PBR | $0.525 |
-| With custom face count | $0.525 |
-
+| Default | $0.40 |
+| Geometry only | $0.30 |
+| With PBR | $0.60 |
+| With custom face count | $0.60 |
+| With extra views | $0.60 |
 Failed runs are not charged.
 
 ### Also on SandBase

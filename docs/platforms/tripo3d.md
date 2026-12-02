@@ -1,6 +1,6 @@
-# Tripo3D models API: 30 endpoints with pricing and code examples
+# Tripo3D models API: 29 endpoints with pricing and code examples
 
-Call 30 Tripo3D models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 29 Tripo3D models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -33,7 +33,6 @@ Call 30 Tripo3D models through SandBase with one API key: no separate account, o
 | [`tripo3d/tripo/smart-segment`](../models/tripo3d/tripo/smart-segment.md) | Tripo Smart Segment splits an image or a 3D model into named semantic parts, returning a segmented 3D model and a part mask. | from $0.55 to $0.85 per run, depending on parameters |
 | [`tripo3d/tripo/smart-uv`](../models/tripo3d/tripo/smart-uv.md) | Tripo Smart UV unwraps an existing 3D model into a clean UV layout, optionally baking the textures onto it. | $0.2 per call |
 | [`tripo3d/tripo/texture`](../models/tripo3d/tripo/texture.md) | Tripo Texture paints new textures on an existing 3D model from a text prompt, one image or multiple views. | from $0.1 to $0.3 per run, depending on parameters |
-| [`tripo3d/triposplat`](../models/tripo3d/triposplat.md) | TripoSplat by Tripo3D turns a single image into a 3D Gaussian splat for real-time rendering. Output is a .ply or .splat file. | $0.05 per call |
 
 ## Quick start
 

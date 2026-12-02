@@ -150,7 +150,7 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "0.375 + ((params.enable_pbr ?? false) && (params.generate_type ?? \"Normal\") != \"Geometry\" ? 0.15 : 0.0) + ((params.face_count ?? 0) > 0 ? 0.15 : 0.0) + (((params.back_image ?? \"\") != \"\" || (params.left_image ?? \"\") != \"\" || (params.right_image ?? \"\") != \"\" || (params.top_image ?? \"\") != \"\" || (params.bottom_image ?? \"\") != \"\" || (params.left_front_image ?? \"\") != \"\" || (params.right_front_image ?? \"\") != \"\") ? 0.15 : 0.0)",
+    "formula": "((params.generate_type ?? \"Normal\") == \"Geometry\" ? 0.30 : 0.40) + ((params.enable_pbr ?? false) && (params.generate_type ?? \"Normal\") != \"Geometry\" ? 0.20 : 0.0) + ((params.face_count ?? 0) > 0 ? 0.20 : 0.0) + (((params.back_image ?? \"\") != \"\" || (params.left_image ?? \"\") != \"\" || (params.right_image ?? \"\") != \"\" || (params.top_image ?? \"\") != \"\" || (params.bottom_image ?? \"\") != \"\" || (params.left_front_image ?? \"\") != \"\" || (params.right_front_image ?? \"\") != \"\") ? 0.20 : 0.0)",
     "formula_variables": [
       "params.back_image",
       "params.bottom_image",
@@ -163,7 +163,7 @@
       "params.right_image",
       "params.top_image"
     ],
-    "reference_price": 0.375,
+    "reference_price": 0.4,
     "price_examples": [
       {
         "params": {
@@ -171,7 +171,7 @@
           "face_count": 40000,
           "generate_type": "Normal"
         },
-        "usd": 0.525
+        "usd": 0.6
       },
       {
         "params": {
@@ -179,7 +179,7 @@
           "face_count": 40000,
           "generate_type": "Geometry"
         },
-        "usd": 0.525
+        "usd": 0.5
       },
       {
         "params": {
@@ -187,7 +187,7 @@
           "face_count": 1500000,
           "generate_type": "Normal"
         },
-        "usd": 0.525
+        "usd": 0.6
       },
       {
         "params": {
@@ -195,7 +195,7 @@
           "face_count": 1500000,
           "generate_type": "Geometry"
         },
-        "usd": 0.525
+        "usd": 0.5
       },
       {
         "params": {
@@ -203,7 +203,7 @@
           "face_count": 40000,
           "generate_type": "Normal"
         },
-        "usd": 0.675
+        "usd": 0.8
       },
       {
         "params": {
@@ -211,7 +211,7 @@
           "face_count": 40000,
           "generate_type": "Geometry"
         },
-        "usd": 0.525
+        "usd": 0.5
       },
       {
         "params": {
@@ -219,7 +219,7 @@
           "face_count": 1500000,
           "generate_type": "Normal"
         },
-        "usd": 0.675
+        "usd": 0.8
       },
       {
         "params": {
@@ -227,7 +227,7 @@
           "face_count": 1500000,
           "generate_type": "Geometry"
         },
-        "usd": 0.525
+        "usd": 0.5
       }
     ]
   },
@@ -246,7 +246,7 @@
       "default": true
     }
   ],
-  "readme": "# Hunyuan 3D 3.1 Pro Image to 3D\n\nHunyuan 3D 3.1 Pro turns an image (plus up to six extra views) into a high-detail textured or geometry-only 3D model.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Front view. JPEG, PNG, or WebP URL. |\n| `top_image` | image URL | — | Optional extra view. |\n| `back_image` | image URL | — | Optional extra view. |\n| `enable_pbr` | boolean | false | PBR materials. |\n| `face_count` | integer 40000–1500000 | — | Target face count. |\n| `left_image` | image URL | — | Optional extra view. |\n| `right_image` | image URL | — | Optional extra view. |\n| `bottom_image` | image URL | — | Optional extra view. |\n| `generate_type` | `Normal` / `Geometry` | `Normal` | `Normal` textured, `LowPoly`, or `Geometry` (untextured). |\n| `left_front_image` | image URL | — | Optional extra view. |\n| `right_front_image` | image URL | — | Optional extra view. |\n\n## Billing\n\n$0.375 per model; PBR, a custom face count, and extra views each add $0.15.\n\n| Request | Price |\n|---|---|\n| Default | $0.375 |\n| With PBR | $0.525 |\n| With custom face count | $0.525 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nOther Hunyuan 3D endpoints: `tencent/hunyuan-3d/3.1/pro/text-to-3d`, `tencent/hunyuan-3d/3.0/image-to-3d`.\n",
+  "readme": "# Hunyuan 3D 3.1 Pro Image to 3D\n\nHunyuan 3D 3.1 Pro turns an image (plus up to six extra views) into a high-detail textured or geometry-only 3D model.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Front view. JPEG, PNG, or WebP URL. |\n| `top_image` | image URL | — | Optional extra view. |\n| `back_image` | image URL | — | Optional extra view. |\n| `enable_pbr` | boolean | false | PBR materials. |\n| `face_count` | integer 40000–1500000 | — | Target face count. |\n| `left_image` | image URL | — | Optional extra view. |\n| `right_image` | image URL | — | Optional extra view. |\n| `bottom_image` | image URL | — | Optional extra view. |\n| `generate_type` | `Normal` / `Geometry` | `Normal` | `Normal` textured, `LowPoly`, or `Geometry` (untextured). |\n| `left_front_image` | image URL | — | Optional extra view. |\n| `right_front_image` | image URL | — | Optional extra view. |\n\n## Billing\nTencent list price: $0.40 per textured model, $0.30 for geometry only (`generate_type: Geometry`). PBR, a custom face count, and extra views each add $0.20.\n\n| Option | Price |\n|---|---|\n| Default | $0.40 |\n| Geometry only | $0.30 |\n| With PBR | $0.60 |\n| With custom face count | $0.60 |\n| With extra views | $0.60 |\nFailed runs are not charged.\n\n## Also on SandBase\n\nOther Hunyuan 3D endpoints: `tencent/hunyuan-3d/3.1/pro/text-to-3d`, `tencent/hunyuan-3d/3.0/image-to-3d`.\n",
   "cover_url": "https://static.sandbase.ai/covers/tencent/hunyuan-3d/3.1/pro/image-to-3d/cover-v9-c813ae904e.jpg",
   "page_url": "https://www.sandbase.ai/model/tencent/hunyuan-3d/3.1/pro/image-to-3d",
   "published_at": "2026-01-27T22:01:04.639Z",

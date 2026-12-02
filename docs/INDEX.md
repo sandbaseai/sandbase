@@ -1,11 +1,11 @@
 # SandBase capability index
 
-2983 capabilities · generated 2026-12-02T12:36:58Z
+2978 capabilities · generated 2026-12-02T16:29:23Z
 
 - [api](#api) (2247)
 - [audio](#audio) (162)
 - [embedding](#embedding) (2)
-- [image](#image) (223)
+- [image](#image) (218)
 - [llm](#llm) (134)
 - [video](#video) (215)
 
@@ -2596,26 +2596,22 @@
 | [`sandbase-ai/cat-vton`](models/sandbase-ai/cat-vton.md) | 0.00125 / call | async | CatVTON is a virtual try-on model. It dresses the person in a photo with a garment from a second image, with controls… |
 | [`speridlabs/idol`](models/speridlabs/idol.md) | 0.1 / call | async | Idol by Sperid Labs turns a single image of an object into a 3D Gaussian splat (PLY) with a GLB point-cloud preview. |
 | [`tencent/hunyuan-3d/3.0/image-to-3d`](models/tencent/hunyuan-3d/3.0/image-to-3d.md) | 0.45–0.9 | async | Hunyuan 3d V3 is Tencent's image-to-3D AI model. Transform photographs into production-ready 3D meshes with accurate… |
-| [`tencent/hunyuan-3d/3.1/part`](models/tencent/hunyuan-3d/3.1/part.md) | 0.45 / call | async | Hunyuan 3D 3.1 Part by Tencent splits an FBX 3D model into its separate parts and returns one FBX file per part. |
-| [`tencent/hunyuan-3d/3.1/pro/image-to-3d`](models/tencent/hunyuan-3d/3.1/pro/image-to-3d.md) | 0.525–0.675 | async | Hunyuan 3d 3.1 Pro by Tencent - convert 2D images into 3D models with AI. Generate textured 3D assets from single… |
-| [`tencent/hunyuan-3d/3.1/pro/text-to-3d`](models/tencent/hunyuan-3d/3.1/pro/text-to-3d.md) | 0.525–0.675 | async | Hunyuan 3d 3.1 Pro is Tencent's text-to-3D AI model. Turn written descriptions into textured 3D objects with realistic… |
-| [`tencent/hunyuan-3d/3.1/rapid/image-to-3d`](models/tencent/hunyuan-3d/3.1/rapid/image-to-3d.md) | 0.27–0.375 | async | Hunyuan 3D 3.1 Rapid by Tencent quickly turns a single image into a textured or geometry-only 3D model. |
-| [`tencent/hunyuan-3d/3.1/rapid/text-to-3d`](models/tencent/hunyuan-3d/3.1/rapid/text-to-3d.md) | 0.27–0.375 | async | Hunyuan 3D 3.1 Rapid by Tencent quickly generates a textured or geometry-only 3D model from a text prompt. |
-| [`tencent/hunyuan-3d/3.1/smart-topology`](models/tencent/hunyuan-3d/3.1/smart-topology.md) | 0.75 / call | async | Hunyuan 3D 3.1 Smart Topology by Tencent retopologizes a GLB or OBJ model into a clean triangle or quad mesh at a… |
+| [`tencent/hunyuan-3d/3.1/part`](models/tencent/hunyuan-3d/3.1/part.md) | 1 / call | async | Hunyuan 3D 3.1 Part by Tencent splits an FBX 3D model into its separate parts and returns one GLB with each part as… |
+| [`tencent/hunyuan-3d/3.1/pro/image-to-3d`](models/tencent/hunyuan-3d/3.1/pro/image-to-3d.md) | 0.5–0.8 | async | Hunyuan 3d 3.1 Pro by Tencent - convert 2D images into 3D models with AI. Generate textured 3D assets from single… |
+| [`tencent/hunyuan-3d/3.1/pro/text-to-3d`](models/tencent/hunyuan-3d/3.1/pro/text-to-3d.md) | 0.5–0.8 | async | Hunyuan 3d 3.1 Pro is Tencent's text-to-3D AI model. Turn written descriptions into textured 3D objects with realistic… |
+| [`tencent/hunyuan-3d/3.1/rapid/image-to-3d`](models/tencent/hunyuan-3d/3.1/rapid/image-to-3d.md) | 0.3–0.5 | async | Hunyuan 3D 3.1 Rapid by Tencent quickly turns a single image into a textured or geometry-only 3D model. |
+| [`tencent/hunyuan-3d/3.1/rapid/text-to-3d`](models/tencent/hunyuan-3d/3.1/rapid/text-to-3d.md) | 0.3–0.5 | async | Hunyuan 3D 3.1 Rapid by Tencent quickly generates a textured or geometry-only 3D model from a text prompt. |
+| [`tencent/hunyuan-3d/3.1/smart-topology`](models/tencent/hunyuan-3d/3.1/smart-topology.md) | 1 / call | async | Hunyuan 3D 3.1 Smart Topology by Tencent retopologizes a GLB or OBJ model into a clean triangle or quad mesh at a… |
 | [`tencent/hunyuan-3d/3.6/image-to-3d`](models/tencent/hunyuan-3d/3.6/image-to-3d.md) | 0.6–1.4 | async | Hunyuan 3D 3.6 (Hy3D 3.6) is Tencent's newest native 3D generation model. Turn a reference image, with optional extra… |
 | [`tencent/hunyuan-3d/3.6/text-to-3d`](models/tencent/hunyuan-3d/3.6/text-to-3d.md) | 0.8–2 | async | Hunyuan 3D 3.6 (Hy3D 3.6) is Tencent's newest native 3D generation model. Turn a text prompt into a detailed high-poly… |
 | [`tencent/hunyuan-3d/format`](models/tencent/hunyuan-3d/format.md) | 0.1 / call | async | Hunyuan 3D Format by Tencent converts an FBX or GLB model, or a zipped OBJ, to STL, USDZ, FBX, OBJ or GLB, or renders… |
+| [`tencent/hunyuan-3d/motion`](models/tencent/hunyuan-3d/motion.md) | 0.2 / call | async | Hunyuan 3D Motion by Tencent generates a 3D human animation from a text prompt and returns it as an FBX on a built-in… |
 | [`tencent/hunyuan-3d/rigging`](models/tencent/hunyuan-3d/rigging.md) | 0.2 / call | async | Hunyuan 3D Rigging by Tencent adds a skeleton and skin weights to a human or animal model and returns a rigged FBX,… |
 | [`tencent/hunyuan-3d/texture`](models/tencent/hunyuan-3d/texture.md) | 0.6 / call | async | Hunyuan 3D Texture by Tencent paints new texture maps onto an existing OBJ or GLB model, guided by one reference… |
-| [`tencent/hunyuan-3d/v2`](models/tencent/hunyuan-3d/v2.md) | 0.16–0.48 | async | Hunyuan3D 2.0 by Tencent generates a 3D mesh from a single image, as a white mesh or with textures. |
-| [`tencent/hunyuan-3d/v2/mini`](models/tencent/hunyuan-3d/v2/mini.md) | 0.1–0.3 | async | Hunyuan3D 2.0 Mini by Tencent, a smaller and cheaper version of Hunyuan3D 2.0, generates a 3D mesh from a single… |
-| [`tencent/hunyuan-3d/v2/mini-turbo`](models/tencent/hunyuan-3d/v2/mini-turbo.md) | 0.08–0.24 | async | Hunyuan3D 2.0 Mini Turbo by Tencent, the fast variant of Hunyuan3D 2.0 Mini, generates a 3D mesh from a single image,… |
-| [`tencent/hunyuan-3d/v2/multi-view`](models/tencent/hunyuan-3d/v2/multi-view.md) | 0.16–0.48 | async | Hunyuan3D 2.0 Multi-View by Tencent generates a 3D mesh from front, back, and left view images, as a white mesh or… |
-| [`tencent/hunyuan-3d/v2/multi-view-turbo`](models/tencent/hunyuan-3d/v2/multi-view-turbo.md) | 0.14–0.42 | async | Hunyuan3D 2.0 Multi-View Turbo by Tencent, the fast multi-view variant, generates a 3D mesh from front, back, and left… |
+| [`tencent/hunyuan-3d/uv`](models/tencent/hunyuan-3d/uv.md) | 0.2 / call | async | Hunyuan 3D UV by Tencent unwraps an existing FBX, OBJ or GLB model into a clean UV layout with well-placed seams. |
 | [`tencent/hunyuan-3d/v3/text-to-3d`](models/tencent/hunyuan-3d/v3/text-to-3d.md) | 0.45–0.9 | async | Hunyuan 3D 3.0 by Tencent generates a textured, low-poly, or geometry-only 3D model from a text prompt. |
 | [`tencent/hunyuan-image/3.0`](models/tencent/hunyuan-image/3.0.md) | 0.1 / call | async | Hunyuan Image 3.0 is Tencent's advanced text-to-image AI model. Create photorealistic images, illustrations, and… |
 | [`tencent/hunyuan-image/3.0/edit`](models/tencent/hunyuan-image/3.0/edit.md) | 0.45 / call | async | Hunyuan Image 3.0 Edit by Tencent - AI-powered image editing, style transfer, and transformation. Edit photos with… |
-| [`tencent/hunyuan3d/v2/turbo`](models/tencent/hunyuan3d/v2/turbo.md) | 0.14–0.42 | async | Hunyuan3D 2.0 Turbo by Tencent, the fast variant of Hunyuan3D 2.0, generates a 3D mesh from a single image, as a white… |
 | [`tencent/miora-3d/1.2/image-to-3d`](models/tencent/miora-3d/1.2/image-to-3d.md) | 0.428571–0.685714 | async | Miora 3D 1.2 by Tencent Design turns a single image into a high-quality textured or untextured 3D asset, with improved… |
 | [`tencent/miora-3d/1.2/text-to-3d`](models/tencent/miora-3d/1.2/text-to-3d.md) | 0.514286–0.771429 | async | Miora 3D 1.2 by Tencent Design turns a text prompt into a high-quality textured or untextured 3D asset. |
 | [`tencent/miora-3d/multi-view-to-3d`](models/tencent/miora-3d/multi-view-to-3d.md) | 0.6–0.857143 | async | Miora 3D by Tencent Design reconstructs a textured or untextured 3D asset from a front image plus optional back, side,… |
@@ -2655,7 +2651,6 @@
 | [`tripo3d/tripo/smart-segment`](models/tripo3d/tripo/smart-segment.md) | 0.55–0.85 | async | Tripo Smart Segment splits an image or a 3D model into named semantic parts, returning a segmented 3D model and a part… |
 | [`tripo3d/tripo/smart-uv`](models/tripo3d/tripo/smart-uv.md) | 0.2 / call | async | Tripo Smart UV unwraps an existing 3D model into a clean UV layout, optionally baking the textures onto it. |
 | [`tripo3d/tripo/texture`](models/tripo3d/tripo/texture.md) | 0.1–0.3 | async | Tripo Texture paints new textures on an existing 3D model from a text prompt, one image or multiple views. |
-| [`tripo3d/triposplat`](models/tripo3d/triposplat.md) | 0.05 / call | async | TripoSplat by Tripo3D turns a single image into a 3D Gaussian splat for real-time rendering. Output is a .ply or… |
 | [`xai/grok-imagine-image/2.0/edit`](models/xai/grok-imagine-image/2.0/edit.md) | 0.04–0.08 | async | Grok Imagine Image 2.0 Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing… |
 | [`xai/grok-imagine-image/2.0/text-to-image`](models/xai/grok-imagine-image/2.0/text-to-image.md) | 0.04–0.08 | async | Grok Imagine Image 2.0 by xAI - generate stunning images from text prompts with state-of-the-art AI. Supports multiple… |
 | [`xai/grok-imagine-image/edit`](models/xai/grok-imagine-image/edit.md) | 0.02 | async | Grok Imagine Image Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing images… |

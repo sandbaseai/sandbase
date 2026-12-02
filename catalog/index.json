@@ -1,11 +1,11 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-02T12:36:58Z",
+ "generated_at": "2026-12-02T16:29:23Z",
  "base_url": "https://api.sandbase.ai",
- "count": 2983,
+ "count": 2978,
  "counts_by_type": {
   "api": 2247,
-  "image": 223,
+  "image": 218,
   "video": 215,
   "audio": 162,
   "llm": 134,
@@ -53300,7 +53300,7 @@
    "display_name": "Hunyuan 3D 3.1 Part Splitter",
    "type": "image",
    "vendor": "Tencent",
-   "description": "Hunyuan 3D 3.1 Part by Tencent splits an FBX 3D model into its separate parts and returns one FBX file per part.",
+   "description": "Hunyuan 3D 3.1 Part by Tencent splits an FBX 3D model into its separate parts and returns one GLB with each part as its own mesh.",
    "tags": [
     "3d-to-3d",
     "part-segmentation"
@@ -53311,7 +53311,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "per_call",
-    "usd_per_call": 0.45
+    "usd_per_call": 1
    },
    "record": "catalog/models/tencent/hunyuan-3d/3.1/part.json"
   },
@@ -53330,8 +53330,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.525,
-    "usd_to": 0.675
+    "usd_from": 0.5,
+    "usd_to": 0.8
    },
    "record": "catalog/models/tencent/hunyuan-3d/3.1/pro/image-to-3d.json"
   },
@@ -53350,8 +53350,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.525,
-    "usd_to": 0.675
+    "usd_from": 0.5,
+    "usd_to": 0.8
    },
    "record": "catalog/models/tencent/hunyuan-3d/3.1/pro/text-to-3d.json"
   },
@@ -53370,8 +53370,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.27,
-    "usd_to": 0.375
+    "usd_from": 0.3,
+    "usd_to": 0.5
    },
    "record": "catalog/models/tencent/hunyuan-3d/3.1/rapid/image-to-3d.json"
   },
@@ -53390,8 +53390,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.27,
-    "usd_to": 0.375
+    "usd_from": 0.3,
+    "usd_to": 0.5
    },
    "record": "catalog/models/tencent/hunyuan-3d/3.1/rapid/text-to-3d.json"
   },
@@ -53411,7 +53411,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "per_call",
-    "usd_per_call": 0.75
+    "usd_per_call": 1
    },
    "record": "catalog/models/tencent/hunyuan-3d/3.1/smart-topology.json"
   },
@@ -53476,6 +53476,26 @@
    "record": "catalog/models/tencent/hunyuan-3d/format.json"
   },
   {
+   "name": "tencent/hunyuan-3d/motion",
+   "display_name": "Hunyuan 3D Motion",
+   "type": "image",
+   "vendor": "Tencent",
+   "description": "Hunyuan 3D Motion by Tencent generates a 3D human animation from a text prompt and returns it as an FBX on a built-in humanoid rig, 1 to 12 seconds long.",
+   "tags": [
+    "text-to-3d",
+    "character-animation"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.2
+   },
+   "record": "catalog/models/tencent/hunyuan-3d/motion.json"
+  },
+  {
    "name": "tencent/hunyuan-3d/rigging",
    "display_name": "Hunyuan 3D Rigging",
    "type": "image",
@@ -53516,106 +53536,24 @@
    "record": "catalog/models/tencent/hunyuan-3d/texture.json"
   },
   {
-   "name": "tencent/hunyuan-3d/v2",
-   "display_name": "Hunyuan3D 2.0",
+   "name": "tencent/hunyuan-3d/uv",
+   "display_name": "Hunyuan 3D UV",
    "type": "image",
    "vendor": "Tencent",
-   "description": "Hunyuan3D 2.0 by Tencent generates a 3D mesh from a single image, as a white mesh or with textures.",
+   "description": "Hunyuan 3D UV by Tencent unwraps an existing FBX, OBJ or GLB model into a clean UV layout with well-placed seams.",
    "tags": [
-    "image-to-3d"
+    "3d-to-3d",
+    "uv-unwrapping"
    ],
    "modes": [
     "async"
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "formula",
-    "usd_from": 0.16,
-    "usd_to": 0.48
+    "model": "per_call",
+    "usd_per_call": 0.2
    },
-   "record": "catalog/models/tencent/hunyuan-3d/v2.json"
-  },
-  {
-   "name": "tencent/hunyuan-3d/v2/mini",
-   "display_name": "Hunyuan3D 2.0 Mini",
-   "type": "image",
-   "vendor": "Tencent",
-   "description": "Hunyuan3D 2.0 Mini by Tencent, a smaller and cheaper version of Hunyuan3D 2.0, generates a 3D mesh from a single image, as a white mesh or with textures.",
-   "tags": [
-    "image-to-3d"
-   ],
-   "modes": [
-    "async"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_from": 0.1,
-    "usd_to": 0.3
-   },
-   "record": "catalog/models/tencent/hunyuan-3d/v2/mini.json"
-  },
-  {
-   "name": "tencent/hunyuan-3d/v2/mini-turbo",
-   "display_name": "Hunyuan3D 2.0 Mini Turbo",
-   "type": "image",
-   "vendor": "Tencent",
-   "description": "Hunyuan3D 2.0 Mini Turbo by Tencent, the fast variant of Hunyuan3D 2.0 Mini, generates a 3D mesh from a single image, as a white mesh or with textures.",
-   "tags": [
-    "image-to-3d"
-   ],
-   "modes": [
-    "async"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_from": 0.08,
-    "usd_to": 0.24
-   },
-   "record": "catalog/models/tencent/hunyuan-3d/v2/mini-turbo.json"
-  },
-  {
-   "name": "tencent/hunyuan-3d/v2/multi-view",
-   "display_name": "Hunyuan3D 2.0 Multi-View",
-   "type": "image",
-   "vendor": "Tencent",
-   "description": "Hunyuan3D 2.0 Multi-View by Tencent generates a 3D mesh from front, back, and left view images, as a white mesh or with textures.",
-   "tags": [
-    "image-to-3d",
-    "multiview-to-3d"
-   ],
-   "modes": [
-    "async"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_from": 0.16,
-    "usd_to": 0.48
-   },
-   "record": "catalog/models/tencent/hunyuan-3d/v2/multi-view.json"
-  },
-  {
-   "name": "tencent/hunyuan-3d/v2/multi-view-turbo",
-   "display_name": "Hunyuan3D 2.0 Multi-View Turbo",
-   "type": "image",
-   "vendor": "Tencent",
-   "description": "Hunyuan3D 2.0 Multi-View Turbo by Tencent, the fast multi-view variant, generates a 3D mesh from front, back, and left view images, as a white mesh or with textures.",
-   "tags": [
-    "image-to-3d",
-    "multiview-to-3d"
-   ],
-   "modes": [
-    "async"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_from": 0.14,
-    "usd_to": 0.42
-   },
-   "record": "catalog/models/tencent/hunyuan-3d/v2/multi-view-turbo.json"
+   "record": "catalog/models/tencent/hunyuan-3d/uv.json"
   },
   {
    "name": "tencent/hunyuan-3d/v3/text-to-3d",
@@ -53675,26 +53613,6 @@
     "usd_per_call": 0.45
    },
    "record": "catalog/models/tencent/hunyuan-image/3.0/edit.json"
-  },
-  {
-   "name": "tencent/hunyuan3d/v2/turbo",
-   "display_name": "Hunyuan3D 2.0 Turbo",
-   "type": "image",
-   "vendor": "Tencent",
-   "description": "Hunyuan3D 2.0 Turbo by Tencent, the fast variant of Hunyuan3D 2.0, generates a 3D mesh from a single image, as a white mesh or with textures.",
-   "tags": [
-    "image-to-3d"
-   ],
-   "modes": [
-    "async"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_from": 0.14,
-    "usd_to": 0.42
-   },
-   "record": "catalog/models/tencent/hunyuan3d/v2/turbo.json"
   },
   {
    "name": "tencent/miora-3d/1.2/image-to-3d",
@@ -54490,26 +54408,6 @@
     "usd_to": 0.3
    },
    "record": "catalog/models/tripo3d/tripo/texture.json"
-  },
-  {
-   "name": "tripo3d/triposplat",
-   "display_name": "TripoSplat",
-   "type": "image",
-   "vendor": "Tripo3D",
-   "description": "TripoSplat by Tripo3D turns a single image into a 3D Gaussian splat for real-time rendering. Output is a .ply or .splat file.",
-   "tags": [
-    "image-to-3d",
-    "gaussian-splatting"
-   ],
-   "modes": [
-    "async"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
-   },
-   "record": "catalog/models/tripo3d/triposplat.json"
   },
   {
    "name": "xai/grok-imagine-image/2.0/edit",
