@@ -98,7 +98,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `pose_mode` | string |  | a-pose, t-pose or empty for none. one of: `a-pose`, `t-pose`, ``; default `""` |
 | `enable_pbr` | boolean |  | Generate PBR maps (metallic, roughness, normal). default `false` |
 | `model_type` | string |  | Model type. Only standard is supported by Meshy 7.1; use Meshy T2 / T2.5 for Smart Topology meshes. one of: `standard`; default `"standard"` |
-| `symmetry_mode` | string |  | off / auto / on. one of: `off`, `auto`, `on`; default `"auto"` |
+| `symmetry_mode` | string |  | Deprecated by Meshy (2026-05-11): accepted for compatibility and ignored. one of: `off`, `auto`, `on`; default `"auto"` |
 | `texture_image` | string |  | Image URL to guide texturing.  |
 | `enable_rigging` | boolean |  | Rig the model as a humanoid character (+$0.20). default `false` |
 | `texture_prompt` | string |  | Text prompt to guide texturing.  |

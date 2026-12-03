@@ -96,7 +96,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `origin_at` | string |  | Where to place the model origin. one of: `bottom`, `center` |
 | `pose_mode` | string |  | Generate the character in an A-pose or T-pose; empty for no specific pose. one of: `a-pose`, `t-pose`, ``; default `""` |
 | `enable_pbr` | boolean |  | Generate PBR maps (metallic, roughness, normal) in addition to base color. default `false` |
-| `symmetry_mode` | string |  | Symmetry enforcement: off, auto or on. one of: `off`, `auto`, `on`; default `"auto"` |
+| `symmetry_mode` | string |  | Deprecated by Meshy (2026-05-11): accepted for compatibility and ignored. one of: `off`, `auto`, `on`; default `"auto"` |
 | `texture_image` | string |  | Image URL to guide texturing.  |
 | `texture_model` | string |  | Texture model that paints the mesh; leave empty for the geometry model's default. meshy-n1 textures from the image only (no text prompt, no PBR, 2k only). one of: `meshy-7`, `meshy-n1`, `meshy-6-lite` |
 | `enable_rigging` | boolean |  | Rig the model as a humanoid character. The rigged GLB is returned as rigged_glb. default `false` |
@@ -156,6 +156,8 @@ $1.20 per request with default settings. Price by option (other settings at defa
 Failed runs are not charged.
 ### Also on SandBase
 Other Meshy 3D endpoints: `meshy/6.0-lite/retexture`, `meshy/6.0/retexture`, `meshy/7.0/multi-image-to-3d`, `meshy/7.0/retexture`.
+
+Meshy retired Meshy 7 as a geometry model on 2026-12-31; this endpoint now runs on Meshy 7.1 at the same price.
 
 ---
 Machine-readable: [`catalog/models/meshy/7.0/image-to-3d.json`](../../../../catalog/models/meshy/7.0/image-to-3d.json) · Store page: https://www.sandbase.ai/model/meshy/7.0/image-to-3d

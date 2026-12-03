@@ -89,7 +89,7 @@
         "type": "string",
         "title": "Symmetry Mode",
         "default": "auto",
-        "description": "off / auto / on."
+        "description": "Deprecated by Meshy (2026-05-11): accepted for compatibility and ignored."
       },
       "texture_image": {
         "type": "string",
