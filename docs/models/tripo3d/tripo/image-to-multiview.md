@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "tripo3d/tripo/image-to-multiview", "image": "https://static.sandbase.ai/examples/tripo3d/tripo-h3.1/image-to-3d/input_image_0.png"}'
+  -d '{"model": "tripo3d/tripo/image-to-multiview", "image": "https://static.sandbase.ai/examples/a0f0ff78-8ebc-45f7-a676-ff0aeaf9aac0/input/d5fc9bf9-9eab-486a-8615-82d785011e08.jpg"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('tripo3d/tripo/image-to-multiview', {'image': 'https://static.sandbase.ai/examples/tripo3d/tripo-h3.1/image-to-3d/input_image_0.png'})
+result = SandBase().run('tripo3d/tripo/image-to-multiview', {'image': 'https://static.sandbase.ai/examples/a0f0ff78-8ebc-45f7-a676-ff0aeaf9aac0/input/d5fc9bf9-9eab-486a-8615-82d785011e08.jpg'})
 print(result["outputs"])
 ```
 
@@ -37,7 +37,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("tripo3d/tripo/image-to-multiview", {
-  "image": "https://static.sandbase.ai/examples/tripo3d/tripo-h3.1/image-to-3d/input_image_0.png"
+  "image": "https://static.sandbase.ai/examples/a0f0ff78-8ebc-45f7-a676-ff0aeaf9aac0/input/d5fc9bf9-9eab-486a-8615-82d785011e08.jpg"
 });
 console.log(result.outputs);
 ```
@@ -47,7 +47,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "tripo3d/tripo/image-to-multiview", sandbase.Params{
-	"image": "https://static.sandbase.ai/examples/tripo3d/tripo-h3.1/image-to-3d/input_image_0.png",
+	"image": "https://static.sandbase.ai/examples/a0f0ff78-8ebc-45f7-a676-ff0aeaf9aac0/input/d5fc9bf9-9eab-486a-8615-82d785011e08.jpg",
 })
 ```
 

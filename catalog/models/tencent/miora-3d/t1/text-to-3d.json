@@ -202,6 +202,17 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "prompt": "A green cast-iron Art Nouveau metro entrance arch with curling plant-stem lamp posts and two amber glass lamps"
+      },
+      "output": [
+        {
+          "format": "glb",
+          "url": "https://static.sandbase.ai/examples/0a661b0d-ede1-449d-9369-effcf132a0bb/output/1ef9b3de-83c0-4767-95ae-c66304144384.glb"
+        }
+      ]
     }
   ],
   "readme": "# Miora 3D T1 Text to 3D\n\nMiora 3D T1 by Tencent Design is the fast Miora 3D model: it turns a text prompt into a textured or untextured 3D asset in about two minutes.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text description of the 3D object to generate. |\n| `generate_type` | string | \"Normal\" | Normal: textured model. Geometry: untextured white model. |\n| `enable_pbr` | boolean | false | Generate PBR materials (metallic, roughness, normal). Ignored for Geometry output. |\n| `face_count` | integer | — | Target polygon face count. Uses the model default when unset. |\n\n## Billing\n\n| Request | Price |\n|---|---|\n| Default | $0.3429 |\n| Geometry (untextured) | $0.3429 |\n| With PBR | $0.5143 |\n| With custom face count | $0.5143 |\n\nPBR, a custom face count each add to the default price. Failed runs are not charged.\n",

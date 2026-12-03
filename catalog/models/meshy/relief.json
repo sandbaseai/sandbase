@@ -200,6 +200,24 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "bend_angle": 40,
+        "bend_mode": "convex",
+        "image": "https://static.sandbase.ai/examples/59c2cfd1-d83a-470f-825a-2ed33ef7d53c/input/09b80072-5465-45b1-9cce-c6f04b3eac3d.jpg",
+        "size_mm": 80,
+        "variant": "high"
+      },
+      "output": [
+        {
+          "depth_map": "https://static.sandbase.ai/examples/59c2cfd1-d83a-470f-825a-2ed33ef7d53c/output/b2f665bd-1259-4122-ae2b-9eaf17417d6d.png",
+          "poster": "https://static.sandbase.ai/examples/59c2cfd1-d83a-470f-825a-2ed33ef7d53c/output/72f93e96-fb05-46d3-a2f9-bb24344a05b8.png",
+          "stl": "https://static.sandbase.ai/examples/59c2cfd1-d83a-470f-825a-2ed33ef7d53c/output/e221f9c8-7dd2-476e-8384-0022da9c55d1.stl",
+          "thumbnail": "https://static.sandbase.ai/examples/59c2cfd1-d83a-470f-825a-2ed33ef7d53c/output/72f93e96-fb05-46d3-a2f9-bb24344a05b8.png",
+          "url": "https://static.sandbase.ai/examples/59c2cfd1-d83a-470f-825a-2ed33ef7d53c/output/4f5d4fc4-1caf-4d73-bfaf-d9a7462d488b.glb"
+        }
+      ]
     }
   ],
   "readme": "# Meshy Relief\nMeshy Relief turns a photo into a printable 3D relief (GLB and STL) with emboss or engrave carving and an optional curved bend.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Photo to turn into a relief. Works best with one clear subject on a plain background. JPG, PNG or WebP up to 20 MB. |\n| `variant` | `low` / `high` | `low` | 'low' gives slight depth and finer detail (patterns, badges, seals); 'high' gives bold, sculptural depth (pets, portraits, characters). |\n| `carving_mode` | `emboss` / `engrave` | `emboss` | 'emboss' makes nearer parts stand out; 'engrave' cuts them in. |\n| `size_mm` | number 20–250 | `60` | Length of the photo's long side in millimeters, measured flat before any bend. |\n| `carving_depth_mm` | number 0–60 | — | Carving depth in millimeters. Defaults to 3 for 'low' and 6 for 'high'. |\n| `base_thickness_mm` | number 0.1–10 | — | Base plate thickness in millimeters (default 1). Not allowed with remove_base. |\n| `remove_base` | boolean | `false` | Cut away the background and build no base plate. |\n| `bend_mode` | `off` / `convex` / `concave` | `off` | Bend the relief into a convex or concave curve. |\n| `bend_axis` | `xz` / `yz` | `xz` | 'xz' curls the left and right edges, 'yz' the top and bottom. |\n| `bend_angle` | number 0–360 | `60` | Bend angle in degrees when bending is on. |\n| `mesh_resolution` | integer 512–2048 | `1024` | Mesh points along the long side. At 2048 the GLB reaches about 150 MB and the STL about 300 MB. |\n| `color_mapping` | boolean | `false` | Also produce a colored relief from the photo. |\n## Output\n- `url`: Main 3D file (GLB unless another export format is selected).\n- `thumbnail`: Preview image rendered by the provider.\n- `stl`: Additional file returned by the provider.\n- `depth_map`: Additional file returned by the provider.\n## Billing\n$0.80 per request.\nFailed runs are not charged.\n## Also on SandBase\nOther Meshy 3D endpoints: `meshy/6.0-lite/retexture`, `meshy/6.0/retexture`, `meshy/7.0/image-to-3d`, `meshy/7.0/multi-image-to-3d`.\n",

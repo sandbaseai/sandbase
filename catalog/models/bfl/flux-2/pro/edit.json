@@ -153,6 +153,19 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "images": [
+          "https://static.sandbase.ai/examples/ac07d078-c7f9-4510-9f41-a34cfb5d0d10/input/772f95d7-b608-4e52-ade6-a0447ae75192.jpg"
+        ],
+        "prompt": "Print a title on the blank book cover: \"Salt & Smoke\" in large cream serif letters centered on the upper half, and below it in small caps \"RECIPES FROM A COASTAL KITCHEN\". Keep the book, linen and rosemary unchanged."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/ac07d078-c7f9-4510-9f41-a34cfb5d0d10/output/e12eca45-433f-4068-853d-63130d58d972.jpg"
+        }
+      ]
     }
   ],
   "readme": "# Flux 2 Pro Edit\n\nFLUX.2 [pro], BFL's production tier: high quality at a predictable per-image price. Edit or combine images with an instruction.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `images` | image URL[] | — | Images to edit or combine, Image 1, Image 2, … |\n| `output_format` | `jpeg` / `png` | `jpeg` | Output file format. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.06 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.06 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Say which image is the base and what each other image contributes.\n- List what must not change.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther FLUX.2 endpoints: `bfl/flux-2/max/edit`, `bfl/flux-2/flex/edit`, `bfl/flux-2/dev/edit`, `bfl/flux-2/turbo/edit`, `bfl/flux-2/pro`.\n",

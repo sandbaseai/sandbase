@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/qwen-image-2", "prompt": "A red fox in a snowy forest at sunrise, photorealistic"}'
+  -d '{"model": "alibaba/qwen-image-2", "aspect_ratio": "16:9", "prompt": "Clean flat infographic titled \"手冲咖啡五步法 / Pour-Over in 5 Steps\", five numbered panels left to right with simple line icons: rinse filter, add 15 g grounds, bloom 30 s, pour in circles, serve; each step labeled in Chinese and English, warm beige and dark brown palette"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/qwen-image-2', {'prompt': 'A red fox in a snowy forest at sunrise, photorealistic'})
+result = SandBase().run('alibaba/qwen-image-2', {'aspect_ratio': '16:9', 'prompt': 'Clean flat infographic titled "手冲咖啡五步法 / Pour-Over in 5 Steps", five numbered panels left to right with simple line icons: rinse filter, add 15 g grounds, bloom 30 s, pour in circles, serve; each step labeled in Chinese and English, warm beige and dark brown palette'})
 print(result["outputs"])
 ```
 
@@ -43,7 +43,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("alibaba/qwen-image-2", {
-  "prompt": "A red fox in a snowy forest at sunrise, photorealistic"
+  "aspect_ratio": "16:9",
+  "prompt": "Clean flat infographic titled \"手冲咖啡五步法 / Pour-Over in 5 Steps\", five numbered panels left to right with simple line icons: rinse filter, add 15 g grounds, bloom 30 s, pour in circles, serve; each step labeled in Chinese and English, warm beige and dark brown palette"
 });
 console.log(result.outputs);
 ```
@@ -53,7 +54,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "alibaba/qwen-image-2", sandbase.Params{
-	"prompt": "A red fox in a snowy forest at sunrise, photorealistic",
+	"aspect_ratio": "16:9",
+	"prompt": "Clean flat infographic titled \"手冲咖啡五步法 / Pour-Over in 5 Steps\", five numbered panels left to right with simple line icons: rinse filter, add 15 g grounds, bloom 30 s, pour in circles, serve; each step labeled in Chinese and English, warm beige and dark brown palette",
 })
 ```
 

@@ -26,7 +26,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "tencent/hunyuan-3d/3.1/rapid/text-to-3d", "prompt": "A rustic wooden treasure chest with metal bands and ornate lock"}'
+  -d '{"model": "tencent/hunyuan-3d/3.1/rapid/text-to-3d", "enable_pbr": true, "prompt": "A Chinese lion dance head with glossy red and gold scales, big fluffy eyebrows, mirror on the forehead and a hinged jaw"}'
 ```
 
 **Python** ([sdk/python](../../../../../../sdk/python))
@@ -34,7 +34,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('tencent/hunyuan-3d/3.1/rapid/text-to-3d', {'prompt': 'A rustic wooden treasure chest with metal bands and ornate lock'})
+result = SandBase().run('tencent/hunyuan-3d/3.1/rapid/text-to-3d', {'enable_pbr': True, 'prompt': 'A Chinese lion dance head with glossy red and gold scales, big fluffy eyebrows, mirror on the forehead and a hinged jaw'})
 print(result["outputs"])
 ```
 
@@ -44,7 +44,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("tencent/hunyuan-3d/3.1/rapid/text-to-3d", {
-  "prompt": "A rustic wooden treasure chest with metal bands and ornate lock"
+  "enable_pbr": true,
+  "prompt": "A Chinese lion dance head with glossy red and gold scales, big fluffy eyebrows, mirror on the forehead and a hinged jaw"
 });
 console.log(result.outputs);
 ```
@@ -54,7 +55,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "tencent/hunyuan-3d/3.1/rapid/text-to-3d", sandbase.Params{
-	"prompt": "A rustic wooden treasure chest with metal bands and ornate lock",
+	"enable_pbr": true,
+	"prompt": "A Chinese lion dance head with glossy red and gold scales, big fluffy eyebrows, mirror on the forehead and a hinged jaw",
 })
 ```
 

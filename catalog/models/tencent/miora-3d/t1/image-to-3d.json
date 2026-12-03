@@ -202,6 +202,17 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/68afe5c2-780e-4446-936a-cdbb204dd1ce/input/b67414ac-eaff-4aab-9734-bec529bf0f18.jpg"
+      },
+      "output": [
+        {
+          "format": "glb",
+          "url": "https://static.sandbase.ai/examples/68afe5c2-780e-4446-936a-cdbb204dd1ce/output/ca6d1505-d532-49e4-832d-4256e6cc0b7c.glb"
+        }
+      ]
     }
   ],
   "readme": "# Miora 3D T1 Image to 3D\n\nMiora 3D T1 by Tencent Design is the fast Miora 3D model: it turns a single image into a textured or untextured 3D asset in about two minutes.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Front view image URL. 128-5000 px per side, up to 10 MB, JPG/PNG/WEBP. Works best with a single object on a simple background. |\n| `generate_type` | string | \"Normal\" | Normal: textured model. Geometry: untextured white model. |\n| `enable_pbr` | boolean | false | Generate PBR materials (metallic, roughness, normal). Ignored for Geometry output. |\n| `face_count` | integer | — | Target polygon face count. Uses the model default when unset. |\n\n## Billing\n\n| Request | Price |\n|---|---|\n| Default | $0.2571 |\n| Geometry (untextured) | $0.2571 |\n| With PBR | $0.4286 |\n| With custom face count | $0.4286 |\n\nPBR, a custom face count each add to the default price. Failed runs are not charged.\n",

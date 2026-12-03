@@ -217,6 +217,17 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "decimation_target": 30000,
+        "image": "https://static.sandbase.ai/examples/a899b55c-a388-4256-a0f8-6df49c618af9/input/e5468491-4e9d-4918-a6ae-332ecf4e5f37.jpg"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/a899b55c-a388-4256-a0f8-6df49c618af9/output/25c12e8c-3748-48f6-b6dc-25cf42ced421.glb"
+        }
+      ]
     }
   ],
   "readme": "# TRELLIS.2\nTRELLIS.2 by Microsoft generates a textured 3D model (GLB with PBR materials) from a single image.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Image of the object to convert to 3D. |\n| `resolution` | `512` / `1024` / `1536` | `1024` | Generation resolution. Higher is slower and more detailed, and changes the price. |\n| `texture_size` | `1024` / `2048` / `4096` | `2048` | Resolution of the baked texture image. Higher values keep finer surface detail but produce larger files. |\n| `decimation_target` | integer 5000–2000000 | `500000` | Target number of vertices in the final mesh. Lower values give smaller files; 20k-50k suits web and mobile. |\n| `remesh` | boolean | `true` | Rebuild the mesh topology for cleaner triangles. Slower, but usually better for animation or 3D printing. |\n| `seed` | integer | — | Random seed for reproducible results. |\n## Output\n- `url`: Main 3D file (GLB unless another export format is selected).\n## Billing\n$0.30 per request with default settings. Price by option (other settings at default):\n| Option | Price |\n|---|---|\n| resolution = 512 | $0.25 |\n| resolution = 1024 | $0.30 |\n| resolution = 1536 | $0.40 |\n| texture_size = 1024 | $0.30 |\n| texture_size = 2048 | $0.30 |\n| texture_size = 4096 | $0.30 |\nFailed runs are not charged.\n## Also on SandBase\nOther trellis 3D endpoints: `trellis/trellis`, `trellis/trellis-2/retexture`, `trellis/trellis/multi`.\n",

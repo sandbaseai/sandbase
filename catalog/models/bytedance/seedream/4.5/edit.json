@@ -154,6 +154,37 @@
     "model": "per_call",
     "per_call": 0.04
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "9:16",
+        "images": [
+          "https://static.sandbase.ai/examples/8f425cbf-d36a-4f0b-9324-0173a69a6ed2/input/dab9f55d-8321-45c2-949b-22b775898219.jpg",
+          "https://static.sandbase.ai/examples/8f425cbf-d36a-4f0b-9324-0173a69a6ed2/input/9990122d-8c5f-4c85-a77a-515893fa5704.jpg"
+        ],
+        "prompt": "Print the blue and white tile pattern from image 2 across the top of the skateboard deck in image 1, keep the wood grain on the edges, studio product shot"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/8f425cbf-d36a-4f0b-9324-0173a69a6ed2/output/22f3ac43-72c9-4375-8ab8-60f1c54b856a.jpg"
+        }
+      ]
+    },
+    {
+      "input": {
+        "aspect_ratio": "3:4",
+        "images": [
+          "https://static.sandbase.ai/examples/de5574a1-c000-4def-ba33-87ee6bbeb9eb/input/138e7841-91b0-43a1-938b-41e8cecb5381.jpg"
+        ],
+        "prompt": "Redraw image 1 as an architect's blueprint: white technical line drawing on blue paper, dimension lines and a small title block, keep the exact building shape"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/de5574a1-c000-4def-ba33-87ee6bbeb9eb/output/80930fe4-9abd-4232-a7c3-69e6f19047c4.jpg"
+        }
+      ]
+    }
+  ],
   "readme": "# Seedream 4.5 Edit\n\nSeedream 4.5 edit: instruction-based edits and multi-image composition with consistent identity and typography.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `images` | image URL[], required | — | Images to edit or combine, Image 1, Image 2, … |\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `1:1` / `3:4` / `2:3` / `9:16` | — | Omit to follow the first input image. |\n| `image_size` | object | — | Optional explicit output size; overrides `aspect_ratio`. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n\n## Billing\n\n$0.04 per output image.\n\n| Request | Price |\n|---|---|\n| One image | $0.04 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Say which image is the base and what each other image contributes.\n- List what must not change.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther Seedream endpoints: `bytedance/seedream/5.0/pro`, `bytedance/seedream/5.0/pro/edit`, `bytedance/seedream/5.0/lite`, `bytedance/seedream/5.0/lite/edit`, `bytedance/seedream/5.0/flash`, `bytedance/seedream/5.0/flash/edit`, `bytedance/seedream/4.5`.\n",
   "cover_url": "https://static.sandbase.ai/covers/bytedance/seedream/4.5/edit/cover-v9-71488049f3.jpg",
   "page_url": "https://www.sandbase.ai/model/bytedance/seedream/4.5/edit",

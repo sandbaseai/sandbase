@@ -154,6 +154,17 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "1:1",
+        "prompt": "Isometric cutaway illustration of a two-floor board game cafe: shelves of game boxes, players around tables with cards and dice, a barista counter, a spiral staircase, warm pastel colors, crisp clean lines"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/21521c2f-4200-4276-b106-e46bb15e678f/output/fb86cd3b-9d9c-4a4a-a3a9-3d564e06de82.jpg"
+        }
+      ]
     }
   ],
   "readme": "# Grok Imagine Image Quality Text to Image\n\nGrok Imagine Image (Quality) generates detailed images at 1K or 2K.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 8,000 characters. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n| `resolution` | `1k` / `2k` | `1k` | Sets the per-image rate. |\n\n## Billing\n\n$0.05 per image at 1K and $0.07 at 2K.\n\n| Request | 1k | 2k |\n|---|---|---|\n| One image | $0.05 | $0.07 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Quote any text that must appear.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther Grok Imagine Image endpoints: `xai/grok-imagine-image/quality/edit`, `xai/grok-imagine-image/edit`, `xai/grok-imagine-image/2.0/text-to-image`, `xai/grok-imagine-image/2.0/edit`.\n",

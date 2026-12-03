@@ -61,7 +61,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 |---|---|---|---|
 | `inputs` | array |  | A list of dialogue inputs, each containing text and a voice ID which will be converted into speech.  |
 | `stability` | number |  | Determines how stable the voice is and the randomness between each generation. Lower values introduce broader emotional range for the voice. Higher values can result in a monotonous voice with limited emotion. Must be… range 0–1 |
-| `language_code` | string |  | Language code (ISO 639-3) used to enforce a language for the model. one of: ``, `afr`, `ara`, `hye`, `asm`, `aze`, `bel`, `ben`, `bos`, `bul`, `cat`, `ceb` … |
+| `language_code` | string |  | Two-letter ISO 639-1 language code (for example `en`, `ja`, `zh`) used to enforce a language for the model. Leave empty to detect the language automatically.  |
 
 ## Details
 
@@ -72,7 +72,7 @@ ElevenLabs text-to-dialogue (Eleven v3): a multi-speaker conversation from a lis
 | Field | Type | Default | Notes |
 |---|---|---|---|
 | `inputs` | item[] | — | List of `{text, voice}` lines in speaking order. |
-| `language_code` | `` / `afr` / `ara` / `hye` / `asm` / `aze` / `bel` / `ben` / `bos` / `bul` / `cat` / `ceb` / `nya` / `hrv` / `ces` / `dan` / `nld` / `eng` / `est` / `fil` / `fin` / `fra` / `glg` / `kat` / `deu` / `ell` / `guj` / `hau` / `heb` / `hin` / `hun` / `isl` / `ind` / `gle` / `ita` / `jpn` / `jav` / `kan` / `kaz` / `kir` / `kor` / `lav` / `lin` / `lit` / `ltz` / `mkd` / `msa` / `mal` / `cmn` / `mar` / `nep` / `nor` / `pus` / `fas` / `pol` / `por` / `pan` / `ron` / `rus` / `srp` / `snd` / `slk` / `slv` / `som` / `spa` / `swa` / `swe` / `tam` / `tel` / `tha` / `tur` / `ukr` / `urd` / `vie` / `cym` | — | Force a language. |
+| `language_code` | string | — | Two-letter ISO 639-1 code such as `en` or `ja`; leave empty to auto-detect. |
 | `stability` | number 0–1 | — | Lower is more expressive. |
 
 ### Billing

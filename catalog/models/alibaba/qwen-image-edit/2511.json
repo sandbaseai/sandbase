@@ -153,6 +153,21 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "4:3",
+        "images": [
+          "https://static.sandbase.ai/examples/e5ab75d7-ee2f-4ad2-b803-d74492f5570d/input/10de3912-9d65-4e42-aaf7-117f4a7e38f4.jpg",
+          "https://static.sandbase.ai/examples/e5ab75d7-ee2f-4ad2-b803-d74492f5570d/input/b604df62-9891-4772-a0af-70528d90d020.jpg"
+        ],
+        "prompt": "Place the brass floor lamp from image 1 in the empty space to the left of the armchair in image 2, switched on with a warm glow, at a realistic scale with a matching floor shadow. Keep the room unchanged."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e5ab75d7-ee2f-4ad2-b803-d74492f5570d/output/36e22435-6c40-4389-9be4-17858f8fcf60.png"
+        }
+      ]
     }
   ],
   "readme": "# Qwen Image Edit 2511\n\nQwen Image Edit 2511 improves consistency over the original edit model: faces, products, and text stay stable while you change pose, background, or style, and several images can be combined.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `images` | image URL[] | — | Images to edit or combine, Image 1, Image 2, … |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Omit to follow the first input image. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.03 per output image.\n\n| Request | Price |\n|---|---|\n| One image | $0.03 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Say which image supplies which element when combining.\n- List what must not change.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nRelated: `alibaba/qwen-image-edit`, `alibaba/qwen-image-edit/2511/multiple-angles`, `alibaba/qwen-image-3/edit` (newer).\n",

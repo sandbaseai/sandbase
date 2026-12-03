@@ -131,6 +131,30 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "prompt": "Clean flat infographic titled \"手冲咖啡五步法 / Pour-Over in 5 Steps\", five numbered panels left to right with simple line icons: rinse filter, add 15 g grounds, bloom 30 s, pour in circles, serve; each step labeled in Chinese and English, warm beige and dark brown palette"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/8b2fac0a-4643-4f22-a3e9-14cfd1c2e93a/output/8c91dfd3-12d0-4c4f-8109-37e573483c63.png"
+        }
+      ]
+    },
+    {
+      "input": {
+        "aspect_ratio": "3:4",
+        "prompt": "中秋节手作月饼店海报，深蓝夜空与一轮金色满月，前景是木质点心盒里摆着的莲蓉月饼，竖排书法大字“月满中秋”，下方小字“手作月饼 · 每日现烤”，传统剪纸花纹边框，印刷质感"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/f6105a47-3971-4251-ad83-dfdbf0f09df2/output/4d30fd43-e833-48e1-a855-9b879642f8b8.png"
+        }
+      ]
+    }
+  ],
   "readme": "# Qwen Image 2\n\nQwen Image 2 text-to-image, with strong Chinese and English text rendering for posters and graphics. Qwen Image 3 is the newer model.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 10,000 characters. |\n| `aspect_ratio` | `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` / `9:21` | `16:9` | Output shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n\n## Billing\n\n$0.035 per image, Alibaba's list price.\n\n| Request | Price |\n|---|---|\n| One image | $0.035 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Quote any text that must appear in the image.\n\n## Limits\n\n- One image per request.\n\n## Also on SandBase\n\nRelated: `alibaba/qwen-image-3/text-to-image` (newer).\n",
   "cover_url": "https://static.sandbase.ai/covers/alibaba/qwen-image-2/cover-v9-3bb5958d2f.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/qwen-image-2",

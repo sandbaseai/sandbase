@@ -139,6 +139,23 @@
     "model": "per_call",
     "per_call": 0.1
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "3:4",
+        "images": [
+          "https://static.sandbase.ai/examples/15c15180-8ae4-4514-a655-c578b3e5ea4b/input/b616b4d4-c76c-41de-accd-bff743f6a028.jpg",
+          "https://static.sandbase.ai/examples/15c15180-8ae4-4514-a655-c578b3e5ea4b/input/c2f195cb-cb31-4dc3-b38c-77a54f17ad63.jpg"
+        ],
+        "prompt": "Retile the back wall of the bathroom in image 1 from floor to ceiling using the blue and ochre cement tile pattern from image 2, with thin grey grout lines. Keep the bathtub, taps, window and lighting unchanged."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/15c15180-8ae4-4514-a655-c578b3e5ea4b/output/636cf521-d873-491a-adca-96909100615f.jpg"
+        }
+      ]
+    }
+  ],
   "readme": "# Flux 2 Max Edit\n\nFLUX.2 [max], BFL's highest-quality FLUX.2 tier, with the best prompt following and detail. Edit or combine images with an instruction.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `images` | image URL[] | — | Images to edit or combine, Image 1, Image 2, … |\n| `output_format` | `jpeg` / `png` | `jpeg` | Output file format. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.10 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Say which image is the base and what each other image contributes.\n- List what must not change.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther FLUX.2 endpoints: `bfl/flux-2/pro/edit`, `bfl/flux-2/flex/edit`, `bfl/flux-2/dev/edit`, `bfl/flux-2/turbo/edit`, `bfl/flux-2/max`.\n",
   "cover_url": "https://static.sandbase.ai/covers/bfl/flux-2/max/edit/cover-v9-01f7892397.jpg",
   "page_url": "https://www.sandbase.ai/model/bfl/flux-2/max/edit",

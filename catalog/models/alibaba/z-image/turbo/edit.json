@@ -159,6 +159,18 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/20bfdf29-ce29-410f-a637-b7fcc186b5e0/input/230c9d86-090d-4108-afb9-f97564608760.jpg",
+        "prompt": "Paint the hallway walls a deep terracotta, add a long patterned wool runner rug in rust and cream, and hang a round mirror on the left wall. Keep the door and floor.",
+        "strength": 0.7
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/20bfdf29-ce29-410f-a637-b7fcc186b5e0/output/eefa99eb-7386-4aef-9d2a-6c641deed252.png"
+        }
+      ]
     }
   ],
   "readme": "# Z-Image Turbo Edit\n\nZ-Image Turbo image-to-image: restyle or adjust a picture from a prompt in a few steps. `strength` sets how much of the original is kept.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `image` | image URL, required | — | Image to transform. JPEG, PNG, or WebP URL. |\n| `strength` | number | 0.6 | Higher values change more of the input. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Omit to follow the input image. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.005 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.005 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe the target look; lower `strength` keeps more of the original.\n\n## Limits\n\n- One image in, one image out.\n\n## Also on SandBase\n\nRelated: `alibaba/z-image/base`, `z-image/turbo`.\n",

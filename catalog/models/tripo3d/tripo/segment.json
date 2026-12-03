@@ -143,6 +143,19 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "model_url": "https://static.sandbase.ai/examples/8a601602-f226-46b7-b6af-8525aed7cefd/input/ceb6a87a-1305-41b6-abb7-a6b1ea89d7ba.glb",
+        "segmentation_granularity": "detailed"
+      },
+      "output": [
+        {
+          "poster": "https://static.sandbase.ai/examples/8a601602-f226-46b7-b6af-8525aed7cefd/output/33a223da-8e56-4fea-9405-439edc59554b.webp",
+          "thumbnail": "https://static.sandbase.ai/examples/8a601602-f226-46b7-b6af-8525aed7cefd/output/33a223da-8e56-4fea-9405-439edc59554b.webp",
+          "url": "https://static.sandbase.ai/examples/8a601602-f226-46b7-b6af-8525aed7cefd/output/3f56e708-7811-4415-a686-e4a8ea5d723d.glb"
+        }
+      ]
     }
   ],
   "readme": "# Tripo Segment\nTripo Segment splits an existing 3D model into named parts. Accepts GLB, OBJ, FBX or STL input.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | URL of the input 3D model (GLB, GLTF, FBX, OBJ or STL, up to 150 MB). |\n| `model_version` | `v2.0-20260430` | `v2.0-20260430` | v2.0-20260430 splits by meaning (semantic labels plus geometry). Tripo retired v1.0-20250506 on 2026-12-01. |\n| `segmentation_granularity` | `simple` / `balanced` / `detailed` | `balanced` | Part granularity. Ignored when ref_image is set. |\n| `split_by_connectivity` | boolean | `true` | v2.0 only. Also split disconnected pieces. |\n| `ref_image` | string | — | v2.0 only. Reference image guiding the parts; granularity and split_by_connectivity are then ignored. |\n## Output\n- `url`: Segmented GLB; parts are nodes named tripo_part_0, tripo_part_1, ...\n- `thumbnail`: Preview render.\n## Billing\n$0.40 per model.\nFailed runs are not charged.\n",

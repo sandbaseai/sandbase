@@ -4,8 +4,8 @@ Call 29 Tripo3D models through SandBase with one API key: no separate account, o
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`tripo3d/tripo-h3.0/image-to-3d`](../models/tripo3d/tripo-h3.0/image-to-3d.md) | Tripo H3.0 Image to 3D by Tripo3D: turn one image into a textured 3D model. | from $0.3 to $0.5 per run, depending on parameters |
-| [`tripo3d/tripo-h3.0/multiview-to-3d`](../models/tripo3d/tripo-h3.0/multiview-to-3d.md) | Tripo H3.0 Multiview to 3D by Tripo3D: build a textured 3D model from 2 to 4 views of the same object. | from $0.3 to $0.5 per run, depending on parameters |
+| [`tripo3d/tripo-h3.0/image-to-3d`](../models/tripo3d/tripo-h3.0/image-to-3d.md) | Tripo H3.0 Image to 3D by Tripo3D: turn one image into a textured 3D model. | from $0.3 to $0.6 per run, depending on parameters |
+| [`tripo3d/tripo-h3.0/multiview-to-3d`](../models/tripo3d/tripo-h3.0/multiview-to-3d.md) | Tripo H3.0 Multiview to 3D by Tripo3D: build a textured 3D model from 2 to 4 views of the same object. | from $0.2 to $0.6 per run, depending on parameters |
 | [`tripo3d/tripo-h3.0/text-to-3d`](../models/tripo3d/tripo-h3.0/text-to-3d.md) | Tripo H3.0 Text to 3D by Tripo3D: turn a text prompt into a textured 3D model. | from $0.2 to $0.4 per run, depending on parameters |
 | [`tripo3d/tripo-h3.1/image-to-3d`](../models/tripo3d/tripo-h3.1/image-to-3d.md) | Tripo H3.1 by Tripo3D - convert 2D images into 3D models with AI. Generate textured 3D assets from single photos for games, AR/VR,… | from $0.3 to $0.5 per run, depending on parameters |
 | [`tripo3d/tripo-h3.1/multiview-to-3d`](../models/tripo3d/tripo-h3.1/multiview-to-3d.md) | Tripo H3.1 Multiview To 3d by Tripo3D - convert 2D images into 3D models with AI. Generate textured 3D assets from single photos for… | from $0.3 to $0.5 per run, depending on parameters |
@@ -21,7 +21,7 @@ Call 29 Tripo3D models through SandBase with one API key: no separate account, o
 | [`tripo3d/tripo-p2/text-to-3d`](../models/tripo3d/tripo-p2/text-to-3d.md) | Tripo P2 is Tripo3D's latest flagship 3D generation model. It turns a text description into a production-ready mesh with optional PBR… | from $1 to $1.3 per run, depending on parameters |
 | [`tripo3d/tripo/animate`](../models/tripo3d/tripo/animate.md) | Tripo Animate rigs a 3D character or creature and applies preset animations to it in one call (Tripo Rig + Animation Retarget). | from $0.35 per run, depending on parameters |
 | [`tripo3d/tripo/convert`](../models/tripo3d/tripo/convert.md) | Tripo Convert exports a 3D model to GLTF, FBX, USDZ, OBJ, STL or 3MF, with optional quad remesh, scaling and texture settings. | from $0.1 per run, depending on parameters |
-| [`tripo3d/tripo/edit-multiview`](../models/tripo3d/tripo/edit-multiview.md) | Tripo Edit Multiview generates front, left, back and right views from one image and applies text edits to chosen views, keeping the views… | from $0.1 per run, depending on parameters |
+| [`tripo3d/tripo/edit-multiview`](../models/tripo3d/tripo/edit-multiview.md) | Tripo Edit Multiview generates front, left, back and right views from one image and applies text edits to chosen views, keeping the views… | from $0.2 per run, depending on parameters |
 | [`tripo3d/tripo/image-to-multiview`](../models/tripo3d/tripo/image-to-multiview.md) | Tripo Image to Multiview generates front, left, back and right views of an object from one image, ready for multiview-to-3D. | $0.1 per call |
 | [`tripo3d/tripo/image-to-splat`](../models/tripo3d/tripo/image-to-splat.md) | Tripo Image to Splat turns one image into a 3D Gaussian splat scene (.splat). | $0.3 per call |
 | [`tripo3d/tripo/part-completion`](../models/tripo3d/tripo/part-completion.md) | Tripo Part Completion splits a 3D model into parts and rebuilds the hidden or missing surfaces of each part in one call (Tripo Segment +… | from $0.7 to $0.9 per run, depending on parameters |
@@ -39,7 +39,7 @@ Call 29 Tripo3D models through SandBase with one API key: no separate account, o
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "tripo3d/tripo-h3.0/image-to-3d", "image": "https://static.sandbase.ai/examples/tripo3d/tripo-h3.1/image-to-3d/input_image_0.png"}'
+  -d '{"model": "tripo3d/tripo-h3.0/image-to-3d", "image": "https://static.sandbase.ai/examples/c48b1191-14d7-4e5d-9a80-699347d2fba5/input/0141278b-13fd-4d49-aa4e-99ab47231c49.jpg", "smart_low_poly": true}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

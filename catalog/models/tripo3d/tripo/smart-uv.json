@@ -121,6 +121,33 @@
     "model": "per_call",
     "per_call": 0.2
   },
+  "examples": [
+    {
+      "input": {
+        "bake": true,
+        "compress": "geometry",
+        "model_url": "https://static.sandbase.ai/examples/c4dd9478-a049-4881-832a-12d5d5dcd7bc/input/019c1f3c-59bf-4552-8b30-8e25d3a2bac2.glb"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/c4dd9478-a049-4881-832a-12d5d5dcd7bc/output/533c1dbf-262c-4257-a4d5-245c5232fcc2.glb",
+          "uv_render": "https://static.sandbase.ai/examples/c4dd9478-a049-4881-832a-12d5d5dcd7bc/output/2bb55727-942d-417d-ad68-1cf80203d245.webp"
+        }
+      ]
+    },
+    {
+      "input": {
+        "bake": true,
+        "model_url": "https://static.sandbase.ai/examples/467f5cac-fe9d-4a8a-b942-2609d2f790f9/input/704a0774-e0b8-4893-994e-849a1411febb.glb"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/467f5cac-fe9d-4a8a-b942-2609d2f790f9/output/c0c19842-1534-48c8-b2e9-6adf93045d43.glb",
+          "uv_render": "https://static.sandbase.ai/examples/467f5cac-fe9d-4a8a-b942-2609d2f790f9/output/ec1c7ae8-ac7b-4155-9b51-15c91ce6e129.webp"
+        }
+      ]
+    }
+  ],
   "readme": "# Tripo Smart UV\nTripo Smart UV unwraps an existing 3D model into a clean UV layout, optionally baking the textures onto it.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | URL of the input 3D model, up to 80,000 triangles (a quad counts as 2). |\n| `bake` | boolean | `true` | Bake the existing textures onto the new UVs. false returns UVs only. |\n| `export_orientation` | `+x` / `-x` / `+y` / `-y` | — | Forward axis of the exported model. Leave unset if you will post-process the model. |\n| `compress` | `geometry` | — | geometry applies meshopt compression to reduce file size. |\n## Output\n- `url`: GLB with the new UVs.\n- `uv_render`: UV atlas preview.\n## Billing\n$0.20 per model.\nFailed runs are not charged.\n",
   "cover_url": "https://static.sandbase.ai/covers/tripo3d/tripo/smart-uv/cover-v9-8b08b0d0e5.jpg",
   "page_url": "https://www.sandbase.ai/model/tripo3d/tripo/smart-uv",

@@ -69,7 +69,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 
 | name | type | required | description |
 |---|---|---|---|
-| `file` | string | yes | Audio file or URL to upload (also accepts video and image files or URLs for purpose `soundtrack`, and images for `lyrics-video`). Up to 10 MB; for purpose `soundtrack`, videos up to 100 MB and images up to 50 MB.  |
+| `file` | string | yes | MP3 or M4A audio file or URL to upload (WAV is not accepted; also accepts video and image files or URLs for purpose `soundtrack`, and images for `lyrics-video`). Up to 10 MB; for purpose `soundtrack`, videos up to 100…  |
 | `purpose` | string | yes | Where the returned ID will be used: `reference` → `reference_id` and `melody` → `melody_id` in `mureka/9.5/song`, `mureka/9/song`, `mureka/8/song`; `instrumental` → `instrumental_id` in the Mureka instrumental models;… one of: `reference`, `melody`, `instrumental`, `voice`, `audio`, `remix`, `soundtrack`, `lyrics-video` |
 
 ## Details
@@ -80,7 +80,7 @@ Mureka File Upload uploads a file to Mureka and returns an `id` that other Murek
 
 | Field | Type | Default | Notes |
 |---|---|---|---|
-| `file` | audio, video or image file or URL, required | — | Max 10 MB (soundtrack: video 100 MB, image 50 MB). |
+| `file` | audio, video or image file or URL, required | — | Audio must be MP3 or M4A (WAV is rejected). Max 10 MB (soundtrack: video 100 MB, image 50 MB). |
 | `purpose` | `reference` / `melody` / `instrumental` / `voice` / `audio` / `remix` / `soundtrack` / `lyrics-video`, required | — | Decides which Mureka field accepts the returned ID. |
 
 ### Output

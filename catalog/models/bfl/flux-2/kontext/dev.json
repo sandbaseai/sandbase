@@ -172,6 +172,18 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/3eb1ef6a-a1fa-49e1-aa59-1f2a0a475c07/input/5f287e6d-82be-4e71-9c87-fa755f0a2a29.jpg",
+        "prompt": "Show the same barista with the same hair and denim apron, now standing outside the cafe at night holding a paper cup, rain-wet pavement and warm light spilling from the window behind",
+        "resolution_mode": "match_input"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/3eb1ef6a-a1fa-49e1-aa59-1f2a0a475c07/output/8acdb1ec-da38-486d-bde4-161563eb993a.jpg"
+        }
+      ]
     }
   ],
   "readme": "# FLUX.1 Kontext [dev]\n\nFLUX.1 Kontext [dev] edits a single image from an instruction: change objects, text, or style while keeping the rest consistent.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `image` | image URL, required | — | Image to edit. JPEG, PNG, or WebP URL. |\n| `guidance_scale` | number 1–20 | 2.5 | How strictly to follow the prompt. |\n| `num_inference_steps` | integer 10–50 | 28 | More steps add detail and time. |\n| `output_format` | `jpeg` / `png` | `jpeg` | Output file format. |\n| `resolution_mode` | `auto` / `match_input` / `1:1` / `16:9` / `21:9` / `3:2` / `2:3` / `4:5` / `5:4` / `3:4` / `4:3` / `9:16` / `9:21` | `match_input` | `match_input` keeps the input size; or choose a ratio. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.025 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.025 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- State the change and what must stay the same.\n\n## Limits\n\n- One input image.\n\n## Also on SandBase\n\nRelated: `bfl/flux-2/dev/edit` (FLUX.2, multi-image).\n",

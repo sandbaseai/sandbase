@@ -41,7 +41,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "tripo3d/tripo-h3.0/text-to-3d", "prompt": "A low-poly medieval wooden treasure chest with iron hinges and a rusty lock."}'
+  -d '{"model": "tripo3d/tripo-h3.0/text-to-3d", "negative_prompt": "stand, label, text, glass dome", "prompt": "A geode rock split in half, rough grey outer crust and a hollow centre packed with sharp purple amethyst crystals, natural mineral specimen"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -49,7 +49,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('tripo3d/tripo-h3.0/text-to-3d', {'prompt': 'A low-poly medieval wooden treasure chest with iron hinges and a rusty lock.'})
+result = SandBase().run('tripo3d/tripo-h3.0/text-to-3d', {'negative_prompt': 'stand, label, text, glass dome', 'prompt': 'A geode rock split in half, rough grey outer crust and a hollow centre packed with sharp purple amethyst crystals, natural mineral specimen'})
 print(result["outputs"])
 ```
 
@@ -59,7 +59,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("tripo3d/tripo-h3.0/text-to-3d", {
-  "prompt": "A low-poly medieval wooden treasure chest with iron hinges and a rusty lock."
+  "negative_prompt": "stand, label, text, glass dome",
+  "prompt": "A geode rock split in half, rough grey outer crust and a hollow centre packed with sharp purple amethyst crystals, natural mineral specimen"
 });
 console.log(result.outputs);
 ```
@@ -69,7 +70,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "tripo3d/tripo-h3.0/text-to-3d", sandbase.Params{
-	"prompt": "A low-poly medieval wooden treasure chest with iron hinges and a rusty lock.",
+	"negative_prompt": "stand, label, text, glass dome",
+	"prompt": "A geode rock split in half, rough grey outer crust and a hollow centre packed with sharp purple amethyst crystals, natural mineral specimen",
 })
 ```
 

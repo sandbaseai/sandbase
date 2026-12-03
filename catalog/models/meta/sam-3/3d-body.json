@@ -118,6 +118,19 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/be99ffeb-8e4f-458b-88c9-93bf31987f8f/input/8a55ae36-910d-4813-b4b9-768accce8dbb.jpg",
+        "include_3d_keypoints": true
+      },
+      "output": [
+        {
+          "poster": "https://static.sandbase.ai/examples/be99ffeb-8e4f-458b-88c9-93bf31987f8f/output/b1e70c1b-998a-4455-b3fc-b36bbab8eda4.jpg",
+          "thumbnail": "https://static.sandbase.ai/examples/be99ffeb-8e4f-458b-88c9-93bf31987f8f/output/b1e70c1b-998a-4455-b3fc-b36bbab8eda4.jpg",
+          "url": "https://static.sandbase.ai/examples/be99ffeb-8e4f-458b-88c9-93bf31987f8f/output/7877c8f8-980a-4fc6-9329-3bacf4847378.glb"
+        }
+      ]
     }
   ],
   "readme": "# SAM 3 3D Body\nSAM 3D Body by Meta reconstructs the 3D shape and pose of the people in a single image and returns them as a GLB mesh.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Image containing one or more people. |\n| `mask` | image URL | — | Optional binary mask (white = person, black = background). When set, automatic person detection is skipped. |\n| `include_3d_keypoints` | boolean | `true` | Add 3D keypoint markers (spheres) to the GLB mesh. |\n## Output\n- `url`: Main 3D file (GLB unless another export format is selected).\n- `thumbnail`: Preview image rendered by the provider.\n## Billing\n$0.024 per request.\nFailed runs are not charged.\n## Also on SandBase\nOther Meta 3D endpoints: `meta/sam-3/3d-align`, `meta/sam-3/3d-objects`.\n",

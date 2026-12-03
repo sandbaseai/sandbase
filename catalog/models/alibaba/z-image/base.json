@@ -140,6 +140,17 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "prompt": "Candid documentary photo of a cheerful school canteen cook in a hairnet and white apron ladling vegetable soup onto steel trays held out by children, steam rising, bright institutional kitchen"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/d5534074-26d3-497b-bdee-8dd05ce4ec7e/output/67dae552-3962-4e9f-b343-2089938f4a0d.png"
+        }
+      ]
     }
   ],
   "readme": "# Z Image Base\n\nZ-Image Base is Alibaba's 6B open text-to-image model: photorealistic results and bilingual text rendering at a low per-image cost.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.01 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.01 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write subject, setting, style, then light and color.\n- Quote text that must appear.\n\n## Limits\n\n- One image per request.\n\n## Also on SandBase\n\nRelated: `alibaba/z-image/turbo/edit`, `z-image/turbo`.\n",

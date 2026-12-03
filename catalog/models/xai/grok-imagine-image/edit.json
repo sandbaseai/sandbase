@@ -169,6 +169,20 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "images": [
+          "https://static.sandbase.ai/examples/3906a5f8-2c65-4b5a-9191-6006aa7cbcae/input/6bf3279d-6aef-4ffd-b0b1-5708c3fb4023.jpg"
+        ],
+        "prompt": "Turn this scene into a stop-motion claymation set: plasticine chess pieces with fingerprints, felt leaves, miniature handmade table, keep the composition"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/3906a5f8-2c65-4b5a-9191-6006aa7cbcae/output/df8d48d9-e8c0-4e41-9f3e-17a304a4f65d.jpg"
+        }
+      ]
     }
   ],
   "readme": "# Grok Imagine Image Edit\n\nGrok Imagine Image edit (standard): fast, low-cost image edits.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 8,000 characters. |\n| `images` | image URL[] | — | Images to edit or combine, Image 1, Image 2, … |\n| `resolution` | `1k` / `2k` | `1k` | Sets the per-image rate. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n| `output_format` | `jpeg` / `png` | `jpeg` | Output file format. |\n\n## Billing\n\n$0.02 per output image plus $0.002 per input image.\n\n| Request | Price |\n|---|---|\n| 1 input image | $0.022 |\n| 3 input images | $0.026 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Quote any text that must appear.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther Grok Imagine Image endpoints: `xai/grok-imagine-image/quality`, `xai/grok-imagine-image/quality/edit`, `xai/grok-imagine-image/2.0/text-to-image`, `xai/grok-imagine-image/2.0/edit`.\n",

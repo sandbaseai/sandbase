@@ -140,10 +140,58 @@
     "price_examples": [
       {
         "params": {},
-        "usd": 0.1
+        "usd": 0.2
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/1b1ef445-233f-489b-a7bf-5387efc18004/input/e376eac6-762c-4781-a154-8ef6acea5057.jpg",
+        "prompts": [
+          {
+            "prompt": "turn the rings into glittering ice crystals",
+            "view": "front"
+          },
+          {
+            "prompt": "add a small grey cratered moon orbiting on a thin wire",
+            "view": "right"
+          }
+        ]
+      },
+      "output": [
+        {
+          "back_view": "https://static.sandbase.ai/examples/1b1ef445-233f-489b-a7bf-5387efc18004/output/eff85094-740d-4af2-8f92-358502f7ca63.jpg",
+          "left_view": "https://static.sandbase.ai/examples/1b1ef445-233f-489b-a7bf-5387efc18004/output/a8a211c6-80e0-4a0c-b83c-1ec9d0a0a68e.jpg",
+          "right_view": "https://static.sandbase.ai/examples/1b1ef445-233f-489b-a7bf-5387efc18004/output/f1638b12-55c6-48c6-b60e-b9d27525386d.png",
+          "url": "https://static.sandbase.ai/examples/1b1ef445-233f-489b-a7bf-5387efc18004/output/0995d3c1-c0ef-4af7-a83d-4a40f221ced9.png"
+        }
+      ]
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/e8b3b9eb-9a44-4479-86be-74b34d9b24c5/input/e8e1d0a1-2f41-47a9-8183-4372fa764bc6.jpg",
+        "prompts": [
+          {
+            "prompt": "add a red knitted scarf wrapped around the neck",
+            "view": "front"
+          },
+          {
+            "prompt": "add a small blue canvas backpack",
+            "view": "back"
+          }
+        ]
+      },
+      "output": [
+        {
+          "back_view": "https://static.sandbase.ai/examples/e8b3b9eb-9a44-4479-86be-74b34d9b24c5/output/96a8833c-4866-494f-b8ab-42cabbe6f85a.png",
+          "left_view": "https://static.sandbase.ai/examples/e8b3b9eb-9a44-4479-86be-74b34d9b24c5/output/a3ffc326-ea48-40d2-ba9a-630e26e92352.jpg",
+          "right_view": "https://static.sandbase.ai/examples/e8b3b9eb-9a44-4479-86be-74b34d9b24c5/output/96866c46-8b22-4516-94bd-4c341e20b141.jpg",
+          "url": "https://static.sandbase.ai/examples/e8b3b9eb-9a44-4479-86be-74b34d9b24c5/output/0f07440f-1991-4751-a124-e4e983249163.png"
+        }
+      ]
+    }
+  ],
   "readme": "# Tripo Edit Multiview\nTripo Edit Multiview generates front, left, back and right views from one image and applies text edits to chosen views, keeping the views consistent.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | string, required | — | Input image; the subject should stand out from a clean background. |\n| `prompts` | array, required | — | 1 to 4 edits, one per view: {\"view\": \"front|left|back|right\", \"prompt\": \"...\"} (prompt up to 1,024 characters). |\n## Output\n- `url`: Front view (edited if requested).\n- `left_view`: Left view.\n- `back_view`: Back view.\n- `right_view`: Right view.\n## Billing\n$0.10 for the four views plus $0.05 per edited view.\nFailed runs are not charged.\n",
   "cover_url": "https://static.sandbase.ai/covers/tripo3d/tripo/edit-multiview/cover-v9-2d4e8dcadc.jpg",
   "page_url": "https://www.sandbase.ai/model/tripo3d/tripo/edit-multiview",

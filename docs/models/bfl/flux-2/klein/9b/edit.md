@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "bfl/flux-2/klein/9b/edit", "prompt": "Turn this into a realistic image"}'
+  -d '{"model": "bfl/flux-2/klein/9b/edit", "aspect_ratio": "16:9", "images": ["https://static.sandbase.ai/examples/a2e610dd-7157-417f-8ce1-d92ff917a517/input/8ad4eec5-d077-469e-b6ad-968ef97c36a8.jpg"], "prompt": "Add a brown kraft paper label to each jar with handwritten black ink names, left to right: \"Oats\", \"Lentils\", \"Rice\", \"Flour\". Keep the jars, contents and shelf unchanged."}'
 ```
 
 **Python** ([sdk/python](../../../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('bfl/flux-2/klein/9b/edit', {'prompt': 'Turn this into a realistic image'})
+result = SandBase().run('bfl/flux-2/klein/9b/edit', {'aspect_ratio': '16:9', 'images': ['https://static.sandbase.ai/examples/a2e610dd-7157-417f-8ce1-d92ff917a517/input/8ad4eec5-d077-469e-b6ad-968ef97c36a8.jpg'], 'prompt': 'Add a brown kraft paper label to each jar with handwritten black ink names, left to right: "Oats", "Lentils", "Rice", "Flour". Keep the jars, contents and shelf unchanged.'})
 print(result["outputs"])
 ```
 
@@ -37,7 +37,11 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("bfl/flux-2/klein/9b/edit", {
-  "prompt": "Turn this into a realistic image"
+  "aspect_ratio": "16:9",
+  "images": [
+    "https://static.sandbase.ai/examples/a2e610dd-7157-417f-8ce1-d92ff917a517/input/8ad4eec5-d077-469e-b6ad-968ef97c36a8.jpg"
+  ],
+  "prompt": "Add a brown kraft paper label to each jar with handwritten black ink names, left to right: \"Oats\", \"Lentils\", \"Rice\", \"Flour\". Keep the jars, contents and shelf unchanged."
 });
 console.log(result.outputs);
 ```
@@ -47,7 +51,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "bfl/flux-2/klein/9b/edit", sandbase.Params{
-	"prompt": "Turn this into a realistic image",
+	"aspect_ratio": "16:9",
+	"images": []any{"https://static.sandbase.ai/examples/a2e610dd-7157-417f-8ce1-d92ff917a517/input/8ad4eec5-d077-469e-b6ad-968ef97c36a8.jpg"},
+	"prompt": "Add a brown kraft paper label to each jar with handwritten black ink names, left to right: \"Oats\", \"Lentils\", \"Rice\", \"Flour\". Keep the jars, contents and shelf unchanged.",
 })
 ```
 

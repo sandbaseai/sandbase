@@ -133,6 +133,19 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "model_url": "https://static.sandbase.ai/examples/354529de-0374-4b61-8a4c-efc299132bc3/input/3d99d792-2a1a-4cd7-a25e-565dd45c3f1c.glb",
+        "text_style_prompt": "Swedish Dala horse folk-art paint: glossy tomato-red body with white, yellow and green painted harness and flower motifs, black mane"
+      },
+      "output": [
+        {
+          "poster": "https://static.sandbase.ai/examples/354529de-0374-4b61-8a4c-efc299132bc3/output/cbba01c7-49d8-4021-8fb2-6c0218939ff2.png",
+          "thumbnail": "https://static.sandbase.ai/examples/354529de-0374-4b61-8a4c-efc299132bc3/output/cbba01c7-49d8-4021-8fb2-6c0218939ff2.png",
+          "url": "https://static.sandbase.ai/examples/354529de-0374-4b61-8a4c-efc299132bc3/output/8e6cbedd-5660-48b0-9809-328ef23d6a7e.glb"
+        }
+      ]
     }
   ],
   "readme": "# Meshy 6 Lite Retexture\nMeshy 6 Lite Retexture is the lower-cost Meshy retexturing model: repaint an existing 3D model from a text or image style.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | 3D model URL, required | — | .glb, .gltf, .obj, .fbx or .stl. |\n| `text_style_prompt` | string | — | Texture style, up to 800 characters. Required when `image_style_url` is not set. |\n| `image_style_url` | image URL | — | JPG or PNG style reference; takes precedence over the text prompt. |\n| `enable_pbr` | boolean | false | Also generate metallic, roughness and normal maps. |\n| `enable_original_uv` | boolean | true | Keep the model's UV layout. |\n## Billing\n$0.40 per retextured model; PBR maps are included.\n| Request | Price |\n|---|---|\n| Retexture | $0.40 |\n| Retexture + PBR | $0.40 |\nFailed runs are not charged.\n## Prompting\n- Name materials and finish, e.g. \"weathered bronze with green patina\".\n- Provide either `text_style_prompt` or `image_style_url`.\n## Also on SandBase\nHigher-detail retexture models: `meshy/7.0/retexture`, `meshy/6.0/retexture`.",

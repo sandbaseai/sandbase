@@ -157,6 +157,20 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "animate_in_place": true,
+        "animation": "preset:jump",
+        "model_url": "https://static.sandbase.ai/examples/2d325aec-4a78-49c6-927f-8c8edee3f236/input/418ef3f7-e049-4319-838d-e8a7ea124e0a.glb"
+      },
+      "output": [
+        {
+          "poster": "https://static.sandbase.ai/examples/2d325aec-4a78-49c6-927f-8c8edee3f236/output/4f2aab4a-6a3b-44df-98a8-8e65eaf6ef65.webp",
+          "thumbnail": "https://static.sandbase.ai/examples/2d325aec-4a78-49c6-927f-8c8edee3f236/output/4f2aab4a-6a3b-44df-98a8-8e65eaf6ef65.webp",
+          "url": "https://static.sandbase.ai/examples/2d325aec-4a78-49c6-927f-8c8edee3f236/output/9b235306-0063-48c5-bd87-1135cd530fb6.glb"
+        }
+      ]
     }
   ],
   "readme": "# Tripo Retarget\nTripo Retarget applies preset animations to an already-rigged 3D model, such as a Tripo Rig output, without rigging it again.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | File or URL of a rigged 3D model (GLB, GLTF, FBX, OBJ or STL, up to 150 MB), for example the output of Tripo Rig. The run fails if the model has no usable skeleton. |\n| `animation` | string | — | One preset, e.g. preset:walk. The preset must match how the model was rigged. Tripo Rig v3.0 biped: preset:idle, walk, run, dive, climb, jump, slash, shoot, hurt, fall, turn. Quadruped and other rig types: preset:quadruped:walk, preset:hexapod:walk, preset:octopod:walk, preset:serpentine:march, preset:aquatic:march. Tripo Rig v1.0: preset:biped:<name>. Use animation or animations. |\n| `animations` | array | — | 1 to 5 presets in one file (same names as animation). Each animation is billed. |\n| `out_format` | `glb` / `fbx` | `glb` | Format of the animated model. |\n| `export_with_geometry` | boolean | `true` | Include the mesh in the animated file; false exports the skeleton animation only. |\n| `animate_in_place` | boolean | `false` | Remove root motion so the character stays in place. |\n## Output\n- `url`: Animated model.\n- `thumbnail`: Preview render.\n## Billing\n$0.10 per animation. Failed runs are not charged.\n\nTo rig and animate an unrigged model in one call, use Tripo Animate.",

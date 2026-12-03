@@ -135,6 +135,17 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "3:4",
+        "prompt": "A vertical festival poster for a dragon boat race: three long boats with dragon heads racing on a green river, drummers at the bows, spray flying, paper-cut style clouds. Large red calligraphy headline \"端午龙舟赛\" at the top and smaller text \"五月初五 · 江心码头\" at the bottom."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/c81c5fae-1ad6-4599-869a-2ffcd35e9f80/output/33a36155-5855-4026-95f1-0c02b7295d6b.png"
+        }
+      ]
     }
   ],
   "readme": "# Hunyuan Image 3.0 Text to Image\n\nHunyuan Image 3.0, Tencent's multimodal image model, renders detailed images with strong world knowledge and bilingual text.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n\n## Billing\n\n$0.10 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.10 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Long, descriptive prompts work well.\n\n## Limits\n\n- One image per request.\n\n## Also on SandBase\n\nRelated: `tencent/hunyuan-image/3.0/edit`.\n",

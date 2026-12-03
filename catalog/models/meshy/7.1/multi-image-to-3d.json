@@ -744,6 +744,22 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "images": [
+          "https://static.sandbase.ai/examples/332c709b-77c3-4af1-af7c-bf61a22ae1eb/input/ab74ef03-df86-439a-857a-c450280171b5.jpg",
+          "https://static.sandbase.ai/examples/332c709b-77c3-4af1-af7c-bf61a22ae1eb/input/7902795a-044d-4ee2-9354-51ef92d80473.jpg"
+        ],
+        "texture_prompt": "tan vegetable-tanned leather with cream stitching and brushed brass buckles"
+      },
+      "output": [
+        {
+          "poster": "https://static.sandbase.ai/examples/332c709b-77c3-4af1-af7c-bf61a22ae1eb/output/da91c8d1-a285-4b07-bc0b-7da8dc64276a.png",
+          "thumbnail": "https://static.sandbase.ai/examples/332c709b-77c3-4af1-af7c-bf61a22ae1eb/output/da91c8d1-a285-4b07-bc0b-7da8dc64276a.png",
+          "url": "https://static.sandbase.ai/examples/332c709b-77c3-4af1-af7c-bf61a22ae1eb/output/d7a4f9c3-43d8-4ed6-aef2-7f84c331e5b9.glb"
+        }
+      ]
     }
   ],
   "readme": "# Meshy 7.1 Multi-Image to 3D\n\nMeshy 7.1 turns 1–4 views of the same object into a textured 3D model, optionally rigged and animated.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `images` | image URL[] (≤4), required | — | 1–4 views of the same object. |\n| `symmetry_mode` | `off` / `auto` / `on` | `auto` | Enforce symmetry. |\n| `topology` | `quad` / `triangle` | `triangle` | Quad or triangle mesh. |\n| `enable_rigging` | boolean | false | Add a humanoid rig. |\n| `enable_animation` | boolean | false | Add a walk/run animation (requires rigging). |\n| `enable_pbr` | boolean | false | PBR texture maps. |\n| `target_polycount` | integer 100–300000 | 30000 | Target polygon count. |\n| `geometry_resolution` | `standard` / `2k` | `standard` | Mesh detail; higher tiers cost more. |\n| `should_texture` | boolean | true | Generate textures; untextured costs less. |\n| `pose_mode` | `a-pose` / `t-pose` / `` | — | Force an A- or T-pose. |\n| `texture_prompt` | string | — | Optional texture description. |\n| `texture_image` | image URL | — | Optional texture reference image. |\n\n| `texture_resolution` | `2k` / `4k` / `8k` | `\"2k\"` | Base color texture resolution. 8k costs $0.20 more. |\n| `texture_model` | `meshy-n1` | — | Texture model that paints the mesh; leave empty for the geometry model's default. meshy-n1 textures from the image only (no text prompt, no PBR, 2k only). |\n| `auto_size` | boolean | `false` | Estimate the object's real-world height and scale the model to it. The origin goes to the bottom unless origin_at is set. |\n| `origin_at` | `bottom` / `center` | — | Where to place the model origin. |\n| `image_enhancement` | boolean | — | Optimize the input image before generating; false keeps its exact look. Not supported by Meshy 6 Lite or Smart Topology. |\n| `remove_lighting` | boolean | — | Remove baked highlights and shadows from the base color texture. Takes effect with the Meshy 6 texture model. |\n| `texture_image_urls` | array of image URLs | — | Several texture reference images (alternative to texture_image). |\n## Billing\n$1.20 per textured model ($0.80 untextured); 2K geometry adds $0.20; rigging adds $0.20 and animation (includes rigging) another $0.12.\n| Request | Price |\n|---|---|\n| Textured | $1.20 |\n| Untextured | $0.80 |\n| Textured, 2K geometry | $1.40 |\n| Textured + rig + animation | $1.52 |\n8k textures add $0.20 (textured requests only).\nFailed runs are not charged.\n## Prompting\n\n- Describe or show one object; plain backgrounds work best.\n\n## Also on SandBase\n\nOther Meshy 7.1 endpoints: `meshy/7.1/text-to-3d`, `meshy/7.1/image-to-3d`.\n",

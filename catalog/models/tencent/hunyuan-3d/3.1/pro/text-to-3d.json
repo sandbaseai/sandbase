@@ -203,6 +203,20 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "generate_type": "Geometry",
+        "prompt": "A miniature Gothic cathedral facade with twin spires, flying buttresses, pointed arches and a large rose window"
+      },
+      "output": [
+        {
+          "format": "glb",
+          "poster": "https://static.sandbase.ai/examples/3d480061-4c29-498f-adff-359862b0bd1e/output/9d21e0d8-6280-40be-8bae-bba3828b4310.png",
+          "thumbnail": "https://static.sandbase.ai/examples/3d480061-4c29-498f-adff-359862b0bd1e/output/9d21e0d8-6280-40be-8bae-bba3828b4310.png",
+          "url": "https://static.sandbase.ai/examples/3d480061-4c29-498f-adff-359862b0bd1e/output/bd11057d-ea03-4324-9b07-e8a8cdef2acc.glb"
+        }
+      ]
     }
   ],
   "readme": "# Hunyuan 3D 3.1 Pro Text to 3D\n\nHunyuan 3D 3.1 Pro turns a text prompt into a high-detail textured or geometry-only 3D model.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 1,024 characters. |\n| `enable_pbr` | boolean | false | PBR materials. |\n| `face_count` | integer 40000–1500000 | — | Target face count. |\n| `generate_type` | `Normal` / `Geometry` | `Normal` | `Normal` textured, `LowPoly`, or `Geometry` (untextured). |\n\n## Billing\nTencent list price: $0.40 per textured model, $0.30 for geometry only (`generate_type: Geometry`). PBR, a custom face count each add $0.20.\n\n| Option | Price |\n|---|---|\n| Default | $0.40 |\n| Geometry only | $0.30 |\n| With PBR | $0.60 |\n| With custom face count | $0.60 |\nFailed runs are not charged.\n\n## Also on SandBase\n\nOther Hunyuan 3D endpoints: `tencent/hunyuan-3d/3.1/pro/image-to-3d`, `tencent/hunyuan-3d/3.0/image-to-3d`.\n",

@@ -194,6 +194,21 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "generate_type": "LowPoly",
+        "polygon_type": "quadrilateral",
+        "prompt": "A streamlined white high-speed bullet train locomotive with a long tapered nose and a blue stripe along the side, no logos"
+      },
+      "output": [
+        {
+          "format": "glb",
+          "poster": "https://static.sandbase.ai/examples/4ee517fe-2161-4db5-b2a6-c63b753f2e32/output/84cb1b6d-aaa6-4fb9-ad29-22f570c0329e.png",
+          "thumbnail": "https://static.sandbase.ai/examples/4ee517fe-2161-4db5-b2a6-c63b753f2e32/output/84cb1b6d-aaa6-4fb9-ad29-22f570c0329e.png",
+          "url": "https://static.sandbase.ai/examples/4ee517fe-2161-4db5-b2a6-c63b753f2e32/output/198505ab-3e2a-4915-8ec8-7b5a1331c712.glb"
+        }
+      ]
     }
   ],
   "readme": "# Hunyuan 3D 3.0 Text to 3D\nHunyuan 3D 3.0 by Tencent generates a textured, low-poly, or geometry-only 3D model from a text prompt.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text description of the 3D object to generate. Up to 1024 characters. |\n| `generate_type` | `Normal` / `LowPoly` / `Geometry` | `Normal` | Normal: textured model. LowPoly: polygon reduction. Geometry: white model without texture. |\n| `enable_pbr` | boolean | `false` | Generate PBR materials (metallic, roughness, normal maps). Ignored for Geometry output. |\n| `face_count` | integer 40000–1500000 | — | Target polygon face count (40,000-1,500,000). Leave empty for the default of 500,000. |\n| `polygon_type` | `triangle` / `quadrilateral` | `triangle` | Polygon type. Only takes effect when Generate Type is LowPoly. |\n## Output\n- `url`: Main 3D file (GLB unless another export format is selected).\n- `thumbnail`: Preview image rendered by the provider.\n## Billing\n$0.63 per request with default settings. Price by option (other settings at default):\n| Option | Price |\n|---|---|\n| enable_pbr on | $0.81 |\n| enable_pbr off | $0.63 |\n| generate_type = Normal | $0.63 |\n| generate_type = LowPoly | $0.72 |\n| generate_type = Geometry | $0.45 |\nFailed runs are not charged.\n## Also on SandBase\nOther Tencent 3D endpoints: `tencent/hunyuan-3d/3.0/image-to-3d`, `tencent/hunyuan-3d/3.1/part`, `tencent/hunyuan-3d/3.1/pro/image-to-3d`, `tencent/hunyuan-3d/3.1/pro/text-to-3d`.\n",

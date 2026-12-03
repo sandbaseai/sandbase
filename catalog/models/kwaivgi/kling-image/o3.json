@@ -158,6 +158,20 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "3:4",
+        "prompt": "A street during the Holi spring festival: people throwing clouds of pink, yellow and green colour powder, a rickshaw passing, sunlit pastel facades, laughter and motion blur, documentary photo",
+        "resolution": "2K"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/440eab0a-95c9-4a30-a0a0-d4725944dd29/output/91afbb0a-a245-412d-b80c-d2b703016aa4.png"
+        }
+      ]
+    }
+  ],
   "readme": "# Kling Image O3 Text to Image\n\nKling Image O3 text-to-image: detailed images at 1K, 2K, or 4K.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,500 characters. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `16:9` | Output shape. |\n| `resolution` | `1K` / `2K` / `4K` | `1K` | Sets the per-image rate. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n\n## Billing\n\n$0.028 per image at 1K or 2K and $0.056 at 4K.\n\n| Request | 1K | 2K | 4K |\n|---|---|---|---|\n| One image | $0.028 | $0.028 | $0.056 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Quote any text that must appear.\n\n## Limits\n\n- One image per request.\n\n## Also on SandBase\n\nRelated: `kwaivgi/kling-image/o3/edit`.\n",
   "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-image/o3/cover-v9-c4ad000065.jpg",
   "page_url": "https://www.sandbase.ai/model/kwaivgi/kling-image/o3",

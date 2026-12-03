@@ -157,6 +157,17 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "2:3",
+        "prompt": "Two-color letterpress gig poster for a small jazz club, deep blue and warm red ink on off-white cotton paper, a stylized upright bass silhouette, bold condensed wood-type lettering reading \"LATE SET\" and smaller \"FRIDAYS 10 PM\", visible ink texture and slight misregistration"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/9018546f-21e6-4c12-86aa-91b5b8d09a21/output/dbcc2842-1a88-4660-abc4-fca807a125da.png"
+        }
+      ]
     }
   ],
   "readme": "# Flux 2 Flash Text to Image\n\nFLUX.2 Flash, the fastest, lowest-cost FLUX.2 variant. Text to image.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `guidance_scale` | number 0–20 | 2.5 | How strictly to follow the prompt. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `16:9` | Output shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.025 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.025 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write subject, setting, composition, style, then light.\n- Quote any text that must appear.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther FLUX.2 endpoints: `bfl/flux-2/max`, `bfl/flux-2/pro`, `bfl/flux-2/flex`, `bfl/flux-2/dev`, `bfl/flux-2/flash/edit`.\n",

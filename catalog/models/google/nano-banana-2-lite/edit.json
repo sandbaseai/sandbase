@@ -176,6 +176,20 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "images": [
+          "https://static.sandbase.ai/examples/3bc72c12-a5df-415c-961c-2eb78333e1df/input/bb664a7f-9769-4049-9caa-bab68205ec36.jpg",
+          "https://static.sandbase.ai/examples/3bc72c12-a5df-415c-961c-2eb78333e1df/input/a80cb1f2-fd1b-4434-bb8e-22d0a91c7624.jpg"
+        ],
+        "prompt": "Paint the kingfisher from the first image as a delicate watercolor illustration on the empty notebook page from the second image, and add a small handwritten label underneath: \"Common Kingfisher, Alcedo atthis\""
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/3bc72c12-a5df-415c-961c-2eb78333e1df/output/76fb0554-9da6-41f5-96d0-bbe2a00cfeb4.jpg"
+        }
+      ]
     }
   ],
   "readme": "# Nano Banana 2 Lite Edit\n\nNano Banana 2 Lite Edit: fast, low-cost edits and multi-image composition at 1K with Gemini 3.1 Flash Lite Image.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `images` | image URL[], required | — | Images to edit or combine, Image 1, Image 2, … |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `system_prompt` | string | — | Optional standing instructions applied to every request. |\n| `thinking_level` | `minimal` / `high` | — | `high` reasons more about the prompt before drawing; `minimal` is faster. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Omit to follow the first input image. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.0336 per 1K image, Google's list price.\n\n| Request | Price |\n|---|---|\n| One image | $0.0336 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Keep prompts direct; use `thinking_level: high` for complex layouts.\n\n## Limits\n\n- Output is 1K only.\n\n## Also on SandBase\n\nOther Nano Banana endpoints: `google/nano-banana-pro`, `google/nano-banana-pro/edit`, `google/nano-banana-2`, `google/nano-banana-2/edit`, `google/nano-banana-2-lite`.\n",

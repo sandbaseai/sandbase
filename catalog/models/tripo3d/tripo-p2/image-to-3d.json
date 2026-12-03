@@ -354,6 +354,19 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/70ea2275-49bf-400a-af93-891793740f21/input/b3fe20d8-8a08-4592-903f-e19ed7e3570c.jpg",
+        "pbr": true
+      },
+      "output": [
+        {
+          "poster": "https://static.sandbase.ai/examples/70ea2275-49bf-400a-af93-891793740f21/output/cdede771-2b9f-446a-83fa-08b4fb4eb43d.webp",
+          "thumbnail": "https://static.sandbase.ai/examples/70ea2275-49bf-400a-af93-891793740f21/output/cdede771-2b9f-446a-83fa-08b4fb4eb43d.webp",
+          "url": "https://static.sandbase.ai/examples/70ea2275-49bf-400a-af93-891793740f21/output/bdeb7895-74ac-4ae8-b577-c3869bdad28d.glb"
+        }
+      ]
     }
   ],
   "readme": "# Tripo P2 Image to 3D\nTripo P2 (P2-20260801) produces production-ready low-poly meshes with native quad topology (48–50,000 faces).\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | string, required | — | Input image URL for 3D model creation. |\n| `texture` | boolean | `true` | Generate textures. Set texture and pbr to false for bare geometry (cheaper). |\n| `pbr` | boolean | `true` | PBR material maps (base color, metallic, roughness, normal). true also turns texture on. |\n| `texture_quality` | `fast` / `standard` / `detailed` / `extreme` | `standard` | fast and standard cost the same; detailed (HD) and extreme (8K) are add-ons. |\n| `quad` | boolean | `false` | Quad topology instead of triangles. Output becomes FBX; 10,000 faces when face_limit is unset. |\n| `face_limit` | integer 48–50000 | — | Maximum face count (48-50,000). Adaptive when unset. |\n| `texture_alignment` | `original_image` / `geometry` | `original_image` | original_image keeps textures close to the input image; geometry favors the mesh. |\n| `orientation` | `default` / `align_image` | `default` | align_image rotates the model to match the input image (needs texture). |\n| `enable_image_autofix` | boolean | `false` | Enhance the input image before generation. |\n| `seed` | integer | — | Seed for geometry generation (Tripo model_seed). Same seed and input give the same mesh. |\n| `texture_seed` | integer | — | Seed for texture generation. Keep seed and change texture_seed for new textures on the same geometry. |\n| `texture_version` | `v3.5-20260815` / `v3.0-20250812` | — | Texture model. v3.5-20260815 is current; v3.0-20250812 runs as v3.5. |\n| `delight` | boolean | `false` | Remove baked-in lighting from the reference image before texturing (texture v3.5). |\n| `export_uv` | boolean | `true` | UV-unwrap during generation. false is faster and smaller; UVs are then made during texturing. |\n| `export_orientation` | `+x` / `-x` / `+y` / `-y` | — | Forward axis of the exported model. Leave unset if you will post-process the model. |\n| `auto_size` | boolean | `false` | Scale the model to real-world size in meters. |\n## Output\n- `url`: 3D model (GLB; FBX when quad is on).\n- `thumbnail`: Preview render.\n## Billing\n$1.10 textured (standard or fast texture), $1.00 untextured (texture and pbr false).\n| Add-on | Price |\n|---|---|\n| texture_quality = detailed | +$0.10 |\n| texture_quality = extreme | +$0.20 |\nFailed runs are not charged.\n",

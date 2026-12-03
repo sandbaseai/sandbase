@@ -151,6 +151,20 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "3:4",
+        "images": [
+          "https://static.sandbase.ai/examples/6696aa42-4826-4bd5-99a7-f77f7503238c/input/cbea8fa6-2e61-4edd-8772-c115c5aa4237.jpg"
+        ],
+        "prompt": "Convert this photo into a two-ink risograph print in fluorescent pink and teal, coarse grain, slight misregistration, halftone shading, keep the locksmith and composition recognizable"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/6696aa42-4826-4bd5-99a7-f77f7503238c/output/c6f8bf68-3bb6-4555-a5eb-73d7bca67f8b.png"
+        }
+      ]
     }
   ],
   "readme": "# Wan 2.6 Image to Image\n\nWan 2.6 image editing: send one or more pictures and describe the change, such as a restyle, object swap, or new background.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 10,000 characters. |\n| `images` | image URL[], required | — | Images to edit or combine, Image 1, Image 2, … |\n| `aspect_ratio` | `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` / `9:21` | — | Omit to follow the first input image. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.03 per output image, Alibaba's list price. Input images are not metered.\n\n| Request | Price |\n|---|---|\n| One image | $0.03 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- State the change and what must stay the same.\n\n## Limits\n\n- One output image per request. Wan 2.7 image-to-image is the newer model at the same price.\n\n## Also on SandBase\n\nOther Wan 2.6 endpoints: `alibaba/wan/2.6/text-to-video`, `alibaba/wan/2.6/image-to-video`, `alibaba/wan/2.6/reference-to-video`, `alibaba/wan/2.6/flash/image-to-video`, `alibaba/wan/2.6/flash/reference-to-video`, `alibaba/wan/2.6/text-to-image`, `alibaba/wan/2.7/text-to-video` (newer), `alibaba/wan/2.7/image-to-image` (newer, same price).\n",

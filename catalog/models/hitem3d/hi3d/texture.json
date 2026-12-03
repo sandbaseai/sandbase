@@ -153,6 +153,20 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/33596d71-8cec-45fd-b77e-15d206852baf/input/9442a0e7-0108-40cf-b285-777cf2936d8f.jpg",
+        "model_url": "https://static.sandbase.ai/examples/33596d71-8cec-45fd-b77e-15d206852baf/input/d87e39f9-bac9-4b8b-989b-34c6d9db0a16.glb",
+        "resolution": "1024"
+      },
+      "output": [
+        {
+          "poster": "https://static.sandbase.ai/examples/33596d71-8cec-45fd-b77e-15d206852baf/output/c794db19-6b20-4a45-a6ab-fcea88a99804.webp",
+          "thumbnail": "https://static.sandbase.ai/examples/33596d71-8cec-45fd-b77e-15d206852baf/output/c794db19-6b20-4a45-a6ab-fcea88a99804.webp",
+          "url": "https://static.sandbase.ai/examples/33596d71-8cec-45fd-b77e-15d206852baf/output/415c3f2e-94cf-4478-ae0f-6cb9abf38cd4.glb"
+        }
+      ]
     }
   ],
   "readme": "# Hitem3D Hi3D Texture\nHi3D Texture by Hitem3D adds textures to an untextured GLB model using a reference image. It uses the v1.5 texture models.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | URL of the GLB geometry model to texture (e.g. Hi3D image-to-3d output with texture off). |\n| `image` | image URL, required | — | Reference image URL used to texture the model. PNG, JPEG and WebP, up to 20MB. |\n| `version` | `hitem3dv1.5` / `scene-portraitv1.5` | `hitem3dv1.5` | Texture model version. |\n| `resolution` | `512` / `1024` / `1536` / `1536pro` | — | Texture resolution. hitem3dv1.5 accepts 512, 1024, 1536, 1536pro; scene-portraitv1.5 accepts 1536. Uses the model's recommended value when unset. |\n| `export_format` | `glb` / `obj` / `stl` / `fbx` / `usdz` | `glb` | File format of the generated model. |\n## Output\n- `url`: Main 3D file (GLB unless another export format is selected).\n- `thumbnail`: Preview image rendered by the provider.\n## Billing\n$0.20 per request.\nFailed runs are not charged.\n## Also on SandBase\nOther Hitem3D 3D endpoints: `hitem3d/hi3d/image-to-3d`, `hitem3d/hi3d/multi-view-to-3d`, `hitem3d/hi3d/multicolor`, `hitem3d/hi3d/split`.\n",

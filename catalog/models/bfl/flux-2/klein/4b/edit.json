@@ -161,6 +161,19 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "images": [
+          "https://static.sandbase.ai/examples/78d03d03-53b2-408c-bf9e-1ecbc918024c/input/64167e5c-c81d-436f-9c60-2d2b7277bd79.jpg"
+        ],
+        "prompt": "Restyle this photo as a loose watercolor illustration for a cookbook page, soft yellow washes, visible paper grain and pencil outlines, white background left unpainted"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/78d03d03-53b2-408c-bf9e-1ecbc918024c/output/98bdd8de-cbbf-4615-b85b-ae576f650937.png"
+        }
+      ]
     }
   ],
   "readme": "# Flux 2 Klein 4B Edit\n\nFLUX.2 [klein] 4B, the smallest FLUX.2 model, built for speed. Edit or combine images with an instruction.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `images` | image URL[] | — | Images to edit or combine, Image 1, Image 2, … |\n| `num_inference_steps` | integer 4–8 | 4 | More steps add detail and time. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.02 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.02 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Say which image is the base and what each other image contributes.\n- List what must not change.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther FLUX.2 endpoints: `bfl/flux-2/max/edit`, `bfl/flux-2/pro/edit`, `bfl/flux-2/flex/edit`, `bfl/flux-2/dev/edit`, `bfl/flux-2/klein/4b`.\n",

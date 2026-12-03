@@ -96,6 +96,34 @@
     "model": "per_call",
     "per_call": 0.1
   },
+  "examples": [
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/a0f0ff78-8ebc-45f7-a676-ff0aeaf9aac0/input/d5fc9bf9-9eab-486a-8615-82d785011e08.jpg"
+      },
+      "output": [
+        {
+          "back_view": "https://static.sandbase.ai/examples/a0f0ff78-8ebc-45f7-a676-ff0aeaf9aac0/output/63432304-b0eb-4481-80ea-7332eff6df8f.jpg",
+          "left_view": "https://static.sandbase.ai/examples/a0f0ff78-8ebc-45f7-a676-ff0aeaf9aac0/output/0234bdcc-ff75-43aa-b660-e21bd85e9fc2.jpg",
+          "right_view": "https://static.sandbase.ai/examples/a0f0ff78-8ebc-45f7-a676-ff0aeaf9aac0/output/08398cb0-b0b6-4470-a88d-94be1086dd78.jpg",
+          "url": "https://static.sandbase.ai/examples/a0f0ff78-8ebc-45f7-a676-ff0aeaf9aac0/output/2793065a-b086-4be1-8375-6ff0e2066ea1.jpg"
+        }
+      ]
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/be5e413f-fece-441b-940f-2f766d55261d/input/74a44c96-d07e-47f0-b41c-f6a4b325be73.jpg"
+      },
+      "output": [
+        {
+          "back_view": "https://static.sandbase.ai/examples/be5e413f-fece-441b-940f-2f766d55261d/output/08692fae-8552-4d15-8556-1697e10120b4.jpg",
+          "left_view": "https://static.sandbase.ai/examples/be5e413f-fece-441b-940f-2f766d55261d/output/a579ea10-378e-41be-80e7-964f2282e486.jpg",
+          "right_view": "https://static.sandbase.ai/examples/be5e413f-fece-441b-940f-2f766d55261d/output/352040df-7d8a-4ebd-a68f-acd49103a334.jpg",
+          "url": "https://static.sandbase.ai/examples/be5e413f-fece-441b-940f-2f766d55261d/output/fc08e8cd-3160-43ee-aefd-c5c6ed56d4a2.jpg"
+        }
+      ]
+    }
+  ],
   "readme": "# Tripo Image to Multiview\nTripo Image to Multiview generates front, left, back and right views of an object from one image, ready for multiview-to-3D.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | string, required | — | Input image; the subject should stand out from a clean background. |\n## Output\n- `url`: Front view image.\n- `left_view`: Left view image.\n- `back_view`: Back view image.\n- `right_view`: Right view image.\n## Billing\n$0.10 per request (4 views).\nFailed runs are not charged.\n",
   "cover_url": "https://static.sandbase.ai/covers/tripo3d/tripo/image-to-multiview/cover-v9-829955198c.jpg",
   "page_url": "https://www.sandbase.ai/model/tripo3d/tripo/image-to-multiview",

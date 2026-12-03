@@ -165,6 +165,19 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "3:2",
+        "guidance_scale": 5,
+        "num_inference_steps": 28,
+        "prompt": "Photo of a weathered vintage enamel sign mounted on a brick wall, cream background with a teal border, red script heading \"Suds & Sons\" and below in block capitals \"WASH · DRY · FOLD\", chipped enamel edges and rust around the screws"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/0d2e4394-0323-41cf-92d4-b8fd415a468d/output/74a90f36-659f-4411-9a94-75d7624f4a6b.jpg"
+        }
+      ]
     }
   ],
   "readme": "# Flux 2 Flex Text to Image\n\nFLUX.2 [flex], the tunable tier: adjust steps and guidance for typography-heavy or detailed work. Text to image.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `guidance_scale` | number 1.5–10 | 3.5 | How strictly to follow the prompt. |\n| `num_inference_steps` | integer 2–50 | 28 | More steps add detail and time. |\n| `output_format` | `jpeg` / `png` | `jpeg` | Output file format. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `16:9` | Output shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.06 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.06 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write subject, setting, composition, style, then light.\n- Quote any text that must appear.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther FLUX.2 endpoints: `bfl/flux-2/max`, `bfl/flux-2/pro`, `bfl/flux-2/dev`, `bfl/flux-2/turbo`, `bfl/flux-2/flex/edit`.\n",

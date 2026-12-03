@@ -139,6 +139,22 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "apply_mask": false,
+        "image": "https://static.sandbase.ai/examples/f67fddc7-7059-4080-b4c6-c94f0de39370/input/0659c405-5570-42c4-a9f3-dd691349d51d.jpg",
+        "num_refinement_steps": 4
+      },
+      "output": [
+        {
+          "depth_map": "https://static.sandbase.ai/examples/f67fddc7-7059-4080-b4c6-c94f0de39370/output/d0a7c5c1-e4f7-4ca3-90c6-3a0e84ac75d0.png",
+          "mask": "https://static.sandbase.ai/examples/f67fddc7-7059-4080-b4c6-c94f0de39370/output/b3d85855-9ee1-474d-b7de-cebddedcf4bc.png",
+          "normal_map": "https://static.sandbase.ai/examples/f67fddc7-7059-4080-b4c6-c94f0de39370/output/6c0ca173-d3e3-4c55-9b43-bfc06a8020c7.png",
+          "point_cloud": "https://static.sandbase.ai/examples/f67fddc7-7059-4080-b4c6-c94f0de39370/output/6f3a15fe-3389-4aa7-b8f4-286dbf30fc9c.ply",
+          "url": "https://static.sandbase.ai/examples/f67fddc7-7059-4080-b4c6-c94f0de39370/output/33e9e157-24d2-4d34-beb5-7e1184a0ca54.glb"
+        }
+      ]
     }
   ],
   "readme": "# MoGe-3\nMoGe-3 by Microsoft estimates metric 3D geometry from a single image, refining depth with a sparse 3D refiner, and returns a textured GLB mesh, a PLY point cloud, and depth, normal and mask maps.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Input RGB image to reconstruct. |\n| `num_refinement_steps` | integer 0–5 | `3` | Number of sparse 3D refinement passes over the predicted depth. 0 skips the refiner. |\n| `resolution_level` | integer 0–9 | `9` | Processing resolution level (0-9). Higher values give finer detail but run slower; output size always matches the input. |\n| `fov_x` | number 1–179 | — | Known horizontal field of view in degrees. Estimated from the image when omitted. |\n| `apply_mask` | boolean | `true` | Mask out invalid regions (sky, background, uncertain) in the reconstruction. |\n## Output\n- `url`: Main 3D file (GLB unless another export format is selected).\n- `point_cloud`: Additional file returned by the provider.\n- `depth_map`: Additional file returned by the provider.\n- `normal_map`: Additional file returned by the provider.\n- `mask`: Additional file returned by the provider.\n## Billing\n$0.075 per request.\nFailed runs are not charged.\n## Also on SandBase\nOther Microsoft 3D endpoints: `microsoft/moge-2`.\n",

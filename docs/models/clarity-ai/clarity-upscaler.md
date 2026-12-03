@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "clarity-ai/clarity-upscaler", "prompt": "masterpiece, best quality, highres", "image": "https://static.sandbase.ai/examples/bytedance/seedvr/upscale/image/input_image_0.png"}'
+  -d '{"model": "clarity-ai/clarity-upscaler", "creativity": 0.2, "image": "https://static.sandbase.ai/examples/df9f57c7-f355-4956-8234-66814b391d82/input/32c81b8d-c107-4f98-a1b8-8d8af8bee862.jpg", "prompt": "detailed lunar surface, crisp crater rims, clean shadows, astrophotography", "resemblance": 0.85, "upscale_factor": 2}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('clarity-ai/clarity-upscaler', {'prompt': 'masterpiece, best quality, highres', 'image': 'https://static.sandbase.ai/examples/bytedance/seedvr/upscale/image/input_image_0.png'})
+result = SandBase().run('clarity-ai/clarity-upscaler', {'creativity': 0.2, 'image': 'https://static.sandbase.ai/examples/df9f57c7-f355-4956-8234-66814b391d82/input/32c81b8d-c107-4f98-a1b8-8d8af8bee862.jpg', 'prompt': 'detailed lunar surface, crisp crater rims, clean shadows, astrophotography', 'resemblance': 0.85, 'upscale_factor': 2})
 print(result["outputs"])
 ```
 
@@ -37,8 +37,11 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("clarity-ai/clarity-upscaler", {
-  "prompt": "masterpiece, best quality, highres",
-  "image": "https://static.sandbase.ai/examples/bytedance/seedvr/upscale/image/input_image_0.png"
+  "creativity": 0.2,
+  "image": "https://static.sandbase.ai/examples/df9f57c7-f355-4956-8234-66814b391d82/input/32c81b8d-c107-4f98-a1b8-8d8af8bee862.jpg",
+  "prompt": "detailed lunar surface, crisp crater rims, clean shadows, astrophotography",
+  "resemblance": 0.85,
+  "upscale_factor": 2
 });
 console.log(result.outputs);
 ```
@@ -48,8 +51,11 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "clarity-ai/clarity-upscaler", sandbase.Params{
-	"prompt": "masterpiece, best quality, highres",
-	"image": "https://static.sandbase.ai/examples/bytedance/seedvr/upscale/image/input_image_0.png",
+	"creativity": 0.2,
+	"image": "https://static.sandbase.ai/examples/df9f57c7-f355-4956-8234-66814b391d82/input/32c81b8d-c107-4f98-a1b8-8d8af8bee862.jpg",
+	"prompt": "detailed lunar surface, crisp crater rims, clean shadows, astrophotography",
+	"resemblance": 0.85,
+	"upscale_factor": 2,
 })
 ```
 

@@ -148,6 +148,20 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "4:3",
+        "images": [
+          "https://static.sandbase.ai/examples/a7ddc94a-a712-44ad-bd30-7ee05bdd0d03/input/91e29102-d08a-4d2b-b833-fe54700a3fab.jpg"
+        ],
+        "prompt": "Turn this into an early winter morning after heavy snowfall: snow on the roof tiles and the parked bicycles, footprints in the lane, soft blue light"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/a7ddc94a-a712-44ad-bd30-7ee05bdd0d03/output/aae35092-3f59-45e6-9004-717d69c8d531.png"
+        }
+      ]
     }
   ],
   "readme": "# Hunyuan Image 3.0 Edit\n\nHunyuan Image 3.0 Instruct edit: change or combine images with an instruction.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `images` | image URL[] | — | Images to edit or combine, Image 1, Image 2, … |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n\n## Billing\n\n$0.45 per output image.\n\n| Request | Price |\n|---|---|\n| One image | $0.45 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- State the change and what must stay.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nRelated: `tencent/hunyuan-image/3.0`.\n",

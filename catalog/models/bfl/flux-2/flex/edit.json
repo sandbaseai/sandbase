@@ -169,6 +169,20 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "images": [
+          "https://static.sandbase.ai/examples/f176131d-de62-4ff5-af02-902ba482f864/input/e4ef5c0e-7fb1-4e4f-8763-a7b215556d75.jpg"
+        ],
+        "prompt": "Furnish this empty loft as a mid-century reading area: a walnut lounge chair with cognac leather, a low round coffee table, a tall fiddle-leaf fig, a long walnut bookshelf against the brick wall and a jute rug. Keep the windows, floor and light unchanged."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/f176131d-de62-4ff5-af02-902ba482f864/output/940b3fd2-9b2e-47c0-9c9a-23f0b418fbe5.jpg"
+        }
+      ]
     }
   ],
   "readme": "# Flux 2 Flex Edit\n\nFLUX.2 [flex], the tunable tier: adjust steps and guidance for typography-heavy or detailed work. Edit or combine images with an instruction.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `images` | image URL[] | — | Images to edit or combine, Image 1, Image 2, … |\n| `guidance_scale` | number 1.5–10 | 3.5 | How strictly to follow the prompt. |\n| `num_inference_steps` | integer 2–50 | 28 | More steps add detail and time. |\n| `output_format` | `jpeg` / `png` | `jpeg` | Output file format. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.12 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.12 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Say which image is the base and what each other image contributes.\n- List what must not change.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther FLUX.2 endpoints: `bfl/flux-2/max/edit`, `bfl/flux-2/pro/edit`, `bfl/flux-2/dev/edit`, `bfl/flux-2/turbo/edit`, `bfl/flux-2/flex`.\n",

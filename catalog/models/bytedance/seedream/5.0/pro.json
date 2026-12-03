@@ -158,6 +158,17 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "3:2",
+        "prompt": "Photograph of the rooftop terraces of an old medina at dusk, rugs drying over railings, satellite dishes, a minaret silhouette against a pink sky, swallows in flight, 35mm, natural colour"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/13e0043c-189f-4b3a-892b-1e782698b1d7/output/fe1ab36e-a9de-4cc8-a441-f00862449808.jpg"
+        }
+      ]
     }
   ],
   "readme": "# Seedream 5.0 Pro Text to Image\n\nSeedream 5.0 Pro is ByteDance's top image tier: photorealistic detail, dense layouts, and reliable Chinese and English text.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n| `num_images` | integer 1–1 | 1 | Fixed at 1. |\n| `output_format` | `jpeg` / `png` | `jpeg` | Output file format. |\n\n## Billing\n\n$0.09 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.09 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write subject, layout, style, then light and color.\n- Quote any text that must appear.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther Seedream endpoints: `bytedance/seedream/5.0/pro/edit`, `bytedance/seedream/5.0/lite`, `bytedance/seedream/5.0/lite/edit`, `bytedance/seedream/5.0/flash`, `bytedance/seedream/5.0/flash/edit`, `bytedance/seedream/4.5`, `bytedance/seedream/4.5/edit`.\n",

@@ -162,6 +162,21 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "model_url": "https://static.sandbase.ai/examples/405a99ea-6ebc-440c-85a1-254e91a7c7b0/input/0cb416d7-3104-4fc8-8454-beba9e6d4c67.glb",
+        "model_version": "v3.0-20260909",
+        "rig_type": "biped",
+        "spec": "mixamo"
+      },
+      "output": [
+        {
+          "poster": "https://static.sandbase.ai/examples/405a99ea-6ebc-440c-85a1-254e91a7c7b0/output/f1740f4b-ec2e-4123-b726-cc48da6ef80c.webp",
+          "thumbnail": "https://static.sandbase.ai/examples/405a99ea-6ebc-440c-85a1-254e91a7c7b0/output/f1740f4b-ec2e-4123-b726-cc48da6ef80c.webp",
+          "url": "https://static.sandbase.ai/examples/405a99ea-6ebc-440c-85a1-254e91a7c7b0/output/3c85c48b-1292-4c8f-aa91-2cb57cebb338.glb"
+        }
+      ]
     }
   ],
   "readme": "# Tripo Rig\nTripo Rig adds a skeleton to a 3D character or creature, for humanoids, quadrupeds, birds, snakes, sea creatures and more.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | URL of the 3D model (GLB, FBX, OBJ or STL, up to 150 MB). |\n| `model_version` | `v3.0-20260909` / `v2.5-20260210` / `v1.0-20240301` | `v3.0-20260909` | v3.0-20260909 is recommended for humanoids and supports others; v2.5-20260210 for non-humanoids; v1.0-20240301 biped only. |\n| `rig_type` | `biped` / `quadruped` / `hexapod` / `octopod` / `avian` / `serpentine` / `aquatic` / `others` | `biped` | Skeleton type. Use Tripo Rig Check to find it. |\n| `spec` | `tripo` / `mixamo` / `actorcore` / `unity` / `unreal` / `vrm` | `tripo` | Bone naming for biped rigs. actorcore, unity, unreal and vrm need rig model v3.0-20260909. |\n| `out_format` | `glb` / `fbx` | `glb` | Rigged model format. |\n## Output\n- `url`: Rigged model.\n- `thumbnail`: Preview render.\n## Billing\n$0.25 per model.\nFailed runs are not charged.\n",

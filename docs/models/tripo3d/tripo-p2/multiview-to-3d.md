@@ -40,7 +40,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "tripo3d/tripo-p2/multiview-to-3d", "images": ["https://static.sandbase.ai/examples/tripo3d/tripo/shared/front.jpg", "https://static.sandbase.ai/examples/tripo3d/tripo/shared/left.jpg", "https://static.sandbase.ai/examples/tripo3d/tripo/shared/back.jpg", "https://static.sandbase.ai/examples/tripo3d/tripo/shared/right.jpg"]}'
+  -d '{"model": "tripo3d/tripo-p2/multiview-to-3d", "images": ["https://static.sandbase.ai/examples/483bddf3-d4b2-4616-a75d-06fa387846df/input/dbf6b844-f4db-43fb-83ad-b26e7fa7e9ed.jpg", "https://static.sandbase.ai/examples/483bddf3-d4b2-4616-a75d-06fa387846df/input/7e4a5f2a-4b4c-4212-b682-bfda0d7e1b7b.jpg"]}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -48,7 +48,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('tripo3d/tripo-p2/multiview-to-3d', {'images': ['https://static.sandbase.ai/examples/tripo3d/tripo/shared/front.jpg', 'https://static.sandbase.ai/examples/tripo3d/tripo/shared/left.jpg', 'https://static.sandbase.ai/examples/tripo3d/tripo/shared/back.jpg', 'https://static.sandbase.ai/examples/tripo3d/tripo/shared/right.jpg']})
+result = SandBase().run('tripo3d/tripo-p2/multiview-to-3d', {'images': ['https://static.sandbase.ai/examples/483bddf3-d4b2-4616-a75d-06fa387846df/input/dbf6b844-f4db-43fb-83ad-b26e7fa7e9ed.jpg', 'https://static.sandbase.ai/examples/483bddf3-d4b2-4616-a75d-06fa387846df/input/7e4a5f2a-4b4c-4212-b682-bfda0d7e1b7b.jpg']})
 print(result["outputs"])
 ```
 
@@ -59,10 +59,8 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("tripo3d/tripo-p2/multiview-to-3d", {
   "images": [
-    "https://static.sandbase.ai/examples/tripo3d/tripo/shared/front.jpg",
-    "https://static.sandbase.ai/examples/tripo3d/tripo/shared/left.jpg",
-    "https://static.sandbase.ai/examples/tripo3d/tripo/shared/back.jpg",
-    "https://static.sandbase.ai/examples/tripo3d/tripo/shared/right.jpg"
+    "https://static.sandbase.ai/examples/483bddf3-d4b2-4616-a75d-06fa387846df/input/dbf6b844-f4db-43fb-83ad-b26e7fa7e9ed.jpg",
+    "https://static.sandbase.ai/examples/483bddf3-d4b2-4616-a75d-06fa387846df/input/7e4a5f2a-4b4c-4212-b682-bfda0d7e1b7b.jpg"
   ]
 });
 console.log(result.outputs);
@@ -73,7 +71,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "tripo3d/tripo-p2/multiview-to-3d", sandbase.Params{
-	"images": []any{"https://static.sandbase.ai/examples/tripo3d/tripo/shared/front.jpg", "https://static.sandbase.ai/examples/tripo3d/tripo/shared/left.jpg", "https://static.sandbase.ai/examples/tripo3d/tripo/shared/back.jpg", "https://static.sandbase.ai/examples/tripo3d/tripo/shared/right.jpg"},
+	"images": []any{"https://static.sandbase.ai/examples/483bddf3-d4b2-4616-a75d-06fa387846df/input/dbf6b844-f4db-43fb-83ad-b26e7fa7e9ed.jpg", "https://static.sandbase.ai/examples/483bddf3-d4b2-4616-a75d-06fa387846df/input/7e4a5f2a-4b4c-4212-b682-bfda0d7e1b7b.jpg"},
 })
 ```
 

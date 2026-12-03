@@ -136,6 +136,37 @@
     "model": "per_call",
     "per_call": 0.035
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "images": [
+          "https://static.sandbase.ai/examples/fbfd4c20-f856-4aa1-ac58-763fcceedee5/input/1475b868-b00b-4797-a76d-c576af7dc97f.jpg",
+          "https://static.sandbase.ai/examples/fbfd4c20-f856-4aa1-ac58-763fcceedee5/input/efd2a682-a5b6-42a7-82cb-849d4784e814.jpg"
+        ],
+        "prompt": "Repaint image 1 in the painting style of image 2: thick brush strokes, pastel morning light, keep the boat and rowers in place"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/fbfd4c20-f856-4aa1-ac58-763fcceedee5/output/4157e9e0-d91c-40f1-889d-ef001235ad9b.jpg"
+        }
+      ]
+    },
+    {
+      "input": {
+        "aspect_ratio": "3:2",
+        "images": [
+          "https://static.sandbase.ai/examples/18a9752e-dc4e-4594-98a4-884806b217ba/input/2c280460-9c89-4bd9-a41a-97853a3a1b6f.jpg"
+        ],
+        "prompt": "Turn image 1 into a winter Christmas market at dusk: wooden stalls with string lights, a decorated tree beside the fountain, light snow and people in coats"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/18a9752e-dc4e-4594-98a4-884806b217ba/output/2ff5ebf8-d78f-4d2a-afd5-2781d474a899.jpg"
+        }
+      ]
+    }
+  ],
   "readme": "# Seedream 5.0 Lite Edit\n\nSeedream 5.0 Lite edit: fast, low-cost edits and multi-image composition.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `images` | image URL[], required | — | Images to edit or combine, Image 1, Image 2, … |\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `1:1` / `3:4` / `2:3` / `9:16` | — | Omit to follow the first input image. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n\n## Billing\n\n$0.035 per output image.\n\n| Request | Price |\n|---|---|\n| One image | $0.035 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Say which image is the base and what each other image contributes.\n- List what must not change.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther Seedream endpoints: `bytedance/seedream/5.0/pro`, `bytedance/seedream/5.0/pro/edit`, `bytedance/seedream/5.0/lite`, `bytedance/seedream/5.0/flash`, `bytedance/seedream/5.0/flash/edit`, `bytedance/seedream/4.5`, `bytedance/seedream/4.5/edit`.\n",
   "cover_url": "https://static.sandbase.ai/covers/bytedance/seedream/5.0/lite/edit/cover-v9-8f16915aa2.jpg",
   "page_url": "https://www.sandbase.ai/model/bytedance/seedream/5.0/lite/edit",

@@ -1,6 +1,6 @@
 # SandBase capability index
 
-2978 capabilities · generated 2026-12-03T04:30:44Z
+2978 capabilities · generated 2026-12-03T08:34:03Z
 
 - [api](#api) (2247)
 - [audio](#audio) (162)
@@ -2622,8 +2622,8 @@
 | [`trellis/trellis-2`](models/trellis/trellis-2.md) | 0.25–0.45 | async | TRELLIS.2 by Microsoft generates a textured 3D model (GLB with PBR materials) from a single image. |
 | [`trellis/trellis-2/retexture`](models/trellis/trellis-2/retexture.md) | 0.2–0.24 | async | TRELLIS.2 Retexture by Microsoft paints new textures onto an existing 3D mesh (GLB, OBJ, PLY or STL) from a reference… |
 | [`trellis/trellis/multi`](models/trellis/trellis/multi.md) | 0.02 / call | async | TRELLIS by Microsoft generates a textured 3D mesh (GLB) from several views of the same object. |
-| [`tripo3d/tripo-h3.0/image-to-3d`](models/tripo3d/tripo-h3.0/image-to-3d.md) | 0.3–0.5 | async | Tripo H3.0 Image to 3D by Tripo3D: turn one image into a textured 3D model. |
-| [`tripo3d/tripo-h3.0/multiview-to-3d`](models/tripo3d/tripo-h3.0/multiview-to-3d.md) | 0.3–0.5 | async | Tripo H3.0 Multiview to 3D by Tripo3D: build a textured 3D model from 2 to 4 views of the same object. |
+| [`tripo3d/tripo-h3.0/image-to-3d`](models/tripo3d/tripo-h3.0/image-to-3d.md) | 0.3–0.6 | async | Tripo H3.0 Image to 3D by Tripo3D: turn one image into a textured 3D model. |
+| [`tripo3d/tripo-h3.0/multiview-to-3d`](models/tripo3d/tripo-h3.0/multiview-to-3d.md) | 0.2–0.6 | async | Tripo H3.0 Multiview to 3D by Tripo3D: build a textured 3D model from 2 to 4 views of the same object. |
 | [`tripo3d/tripo-h3.0/text-to-3d`](models/tripo3d/tripo-h3.0/text-to-3d.md) | 0.2–0.4 | async | Tripo H3.0 Text to 3D by Tripo3D: turn a text prompt into a textured 3D model. |
 | [`tripo3d/tripo-h3.1/image-to-3d`](models/tripo3d/tripo-h3.1/image-to-3d.md) | 0.3–0.5 | async | Tripo H3.1 by Tripo3D - convert 2D images into 3D models with AI. Generate textured 3D assets from single photos for… |
 | [`tripo3d/tripo-h3.1/multiview-to-3d`](models/tripo3d/tripo-h3.1/multiview-to-3d.md) | 0.3–0.5 | async | Tripo H3.1 Multiview To 3d by Tripo3D - convert 2D images into 3D models with AI. Generate textured 3D assets from… |
@@ -2639,7 +2639,7 @@
 | [`tripo3d/tripo-p2/text-to-3d`](models/tripo3d/tripo-p2/text-to-3d.md) | 1–1.3 | async | Tripo P2 is Tripo3D's latest flagship 3D generation model. It turns a text description into a production-ready mesh… |
 | [`tripo3d/tripo/animate`](models/tripo3d/tripo/animate.md) | 0.35 | async | Tripo Animate rigs a 3D character or creature and applies preset animations to it in one call (Tripo Rig + Animation… |
 | [`tripo3d/tripo/convert`](models/tripo3d/tripo/convert.md) | 0.1 | async | Tripo Convert exports a 3D model to GLTF, FBX, USDZ, OBJ, STL or 3MF, with optional quad remesh, scaling and texture… |
-| [`tripo3d/tripo/edit-multiview`](models/tripo3d/tripo/edit-multiview.md) | 0.1 | async | Tripo Edit Multiview generates front, left, back and right views from one image and applies text edits to chosen… |
+| [`tripo3d/tripo/edit-multiview`](models/tripo3d/tripo/edit-multiview.md) | 0.2 | async | Tripo Edit Multiview generates front, left, back and right views from one image and applies text edits to chosen… |
 | [`tripo3d/tripo/image-to-multiview`](models/tripo3d/tripo/image-to-multiview.md) | 0.1 / call | async | Tripo Image to Multiview generates front, left, back and right views of an object from one image, ready for… |
 | [`tripo3d/tripo/image-to-splat`](models/tripo3d/tripo/image-to-splat.md) | 0.3 / call | async | Tripo Image to Splat turns one image into a 3D Gaussian splat scene (.splat). |
 | [`tripo3d/tripo/part-completion`](models/tripo3d/tripo/part-completion.md) | 0.7–0.9 | async | Tripo Part Completion splits a 3D model into parts and rebuilds the hidden or missing surfaces of each part in one… |

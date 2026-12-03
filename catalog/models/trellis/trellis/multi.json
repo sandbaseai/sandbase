@@ -134,6 +134,19 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "images": [
+          "https://static.sandbase.ai/examples/3c4c320d-19cd-4284-8764-d9ff4beadbcf/input/c13cb540-eb76-4a05-9b8f-9b38e60da611.jpg",
+          "https://static.sandbase.ai/examples/3c4c320d-19cd-4284-8764-d9ff4beadbcf/input/15b29507-9291-4d03-be0d-9fa8becf70db.jpg"
+        ]
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/3c4c320d-19cd-4284-8764-d9ff4beadbcf/output/9c23a9d1-fba1-40ff-877d-9d222a937a3f.glb"
+        }
+      ]
     }
   ],
   "readme": "# TRELLIS Multi-Image\nTRELLIS by Microsoft generates a textured 3D mesh (GLB) from several views of the same object.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `images` | image URLs, required | — | 2 or more views of the same object. |\n| `texture_size` | `512` / `1024` / `2048` | `1024` | Resolution of the baked texture image. |\n| `seed` | integer | — | Random seed for reproducible results. |\n## Output\n- `url`: Main 3D file (GLB unless another export format is selected).\n## Billing\n$0.02 per request.\nFailed runs are not charged.\n## Also on SandBase\nOther trellis 3D endpoints: `trellis/trellis`, `trellis/trellis-2`, `trellis/trellis-2/retexture`.\n",

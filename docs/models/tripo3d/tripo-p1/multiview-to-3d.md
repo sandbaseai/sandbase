@@ -40,7 +40,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "tripo3d/tripo-p1/multiview-to-3d", "images": ["https://static.sandbase.ai/examples/tripo3d/tripo/shared/front.jpg", "https://static.sandbase.ai/examples/tripo3d/tripo/shared/left.jpg", "https://static.sandbase.ai/examples/tripo3d/tripo/shared/back.jpg", "https://static.sandbase.ai/examples/tripo3d/tripo/shared/right.jpg"]}'
+  -d '{"model": "tripo3d/tripo-p1/multiview-to-3d", "images": ["https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/2ede6170-a15f-4909-a46d-b3d49a6599a3.jpg", "https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/f90d97a9-f127-4e7f-b4d5-f22bba2e497b.jpg", "https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/9276cf5d-2c34-4f34-a637-a540d7029f2d.jpg", "https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/30a2be58-5cfe-4671-be16-5aeedcc0f0a2.jpg"], "texture_alignment": "geometry"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -48,7 +48,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('tripo3d/tripo-p1/multiview-to-3d', {'images': ['https://static.sandbase.ai/examples/tripo3d/tripo/shared/front.jpg', 'https://static.sandbase.ai/examples/tripo3d/tripo/shared/left.jpg', 'https://static.sandbase.ai/examples/tripo3d/tripo/shared/back.jpg', 'https://static.sandbase.ai/examples/tripo3d/tripo/shared/right.jpg']})
+result = SandBase().run('tripo3d/tripo-p1/multiview-to-3d', {'images': ['https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/2ede6170-a15f-4909-a46d-b3d49a6599a3.jpg', 'https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/f90d97a9-f127-4e7f-b4d5-f22bba2e497b.jpg', 'https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/9276cf5d-2c34-4f34-a637-a540d7029f2d.jpg', 'https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/30a2be58-5cfe-4671-be16-5aeedcc0f0a2.jpg'], 'texture_alignment': 'geometry'})
 print(result["outputs"])
 ```
 
@@ -59,11 +59,12 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("tripo3d/tripo-p1/multiview-to-3d", {
   "images": [
-    "https://static.sandbase.ai/examples/tripo3d/tripo/shared/front.jpg",
-    "https://static.sandbase.ai/examples/tripo3d/tripo/shared/left.jpg",
-    "https://static.sandbase.ai/examples/tripo3d/tripo/shared/back.jpg",
-    "https://static.sandbase.ai/examples/tripo3d/tripo/shared/right.jpg"
-  ]
+    "https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/2ede6170-a15f-4909-a46d-b3d49a6599a3.jpg",
+    "https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/f90d97a9-f127-4e7f-b4d5-f22bba2e497b.jpg",
+    "https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/9276cf5d-2c34-4f34-a637-a540d7029f2d.jpg",
+    "https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/30a2be58-5cfe-4671-be16-5aeedcc0f0a2.jpg"
+  ],
+  "texture_alignment": "geometry"
 });
 console.log(result.outputs);
 ```
@@ -73,7 +74,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "tripo3d/tripo-p1/multiview-to-3d", sandbase.Params{
-	"images": []any{"https://static.sandbase.ai/examples/tripo3d/tripo/shared/front.jpg", "https://static.sandbase.ai/examples/tripo3d/tripo/shared/left.jpg", "https://static.sandbase.ai/examples/tripo3d/tripo/shared/back.jpg", "https://static.sandbase.ai/examples/tripo3d/tripo/shared/right.jpg"},
+	"images": []any{"https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/2ede6170-a15f-4909-a46d-b3d49a6599a3.jpg", "https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/f90d97a9-f127-4e7f-b4d5-f22bba2e497b.jpg", "https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/9276cf5d-2c34-4f34-a637-a540d7029f2d.jpg", "https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/30a2be58-5cfe-4671-be16-5aeedcc0f0a2.jpg"},
+	"texture_alignment": "geometry",
 })
 ```
 

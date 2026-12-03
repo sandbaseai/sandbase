@@ -224,6 +224,17 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/e157d242-616d-41ef-959c-576431e93c51/input/c0b9a717-985f-421d-a6cd-1ca5d6f821b7.jpg",
+        "prompt": "stool"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e157d242-616d-41ef-959c-576431e93c51/output/4967d528-4bdd-4ffd-876d-81de30440458.glb"
+        }
+      ]
     }
   ],
   "readme": "# SAM 3 3D Objects\n\nSAM 3D Objects reconstructs a segmented object from a single image as a 3D model.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | `car` | What to reconstruct. |\n| `image` | image URL, required | — | Image containing the object. JPEG, PNG, or WebP URL. |\n| `point_prompts` | object[] | `[]` | Point prompts for auto-segmentation when no masks provided |\n| `detection_threshold` | number 0.1–1 | — | Detection confidence threshold (0.1-1.0). |\n| `box_prompts` | object[] | `[]` | Box prompts for auto-segmentation when no masks provided. |\n| `pointmap_url` | string | — | Optional URL to external pointmap/depth data (NPY or NPZ format) for improved 3D reconstruction depth estimation |\n| `export_textured_glb` | boolean | false | Export a textured GLB. |\n| `mask_urls` | image URL[] | — | Optional list of mask URLs (one per object). |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.024 per object.\n\n| Request | Price |\n|---|---|\n| One object | $0.024 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `meta/sam-3/image`.\n",

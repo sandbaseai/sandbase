@@ -244,6 +244,21 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "back_image": "https://static.sandbase.ai/examples/df177a39-a77a-41c2-bd27-71f0d792a228/input/4a02cc11-941d-4646-9b76-77310ada51f0.jpg",
+        "image": "https://static.sandbase.ai/examples/df177a39-a77a-41c2-bd27-71f0d792a228/input/ecb07823-f7c3-4205-8ee1-bd7032eb00c1.jpg",
+        "left_image": "https://static.sandbase.ai/examples/df177a39-a77a-41c2-bd27-71f0d792a228/input/d15cef26-e0d2-44e9-b195-f9e2b71e9f5e.jpg"
+      },
+      "output": [
+        {
+          "format": "glb",
+          "poster": "https://static.sandbase.ai/examples/df177a39-a77a-41c2-bd27-71f0d792a228/output/b77672a7-9cc5-429a-b319-582e5b515863.png",
+          "thumbnail": "https://static.sandbase.ai/examples/df177a39-a77a-41c2-bd27-71f0d792a228/output/b77672a7-9cc5-429a-b319-582e5b515863.png",
+          "url": "https://static.sandbase.ai/examples/df177a39-a77a-41c2-bd27-71f0d792a228/output/7a7232be-6adc-41cf-a72f-9573c6030bb6.glb"
+        }
+      ]
     }
   ],
   "readme": "# Hunyuan 3D 3.1 Pro Image to 3D\n\nHunyuan 3D 3.1 Pro turns an image (plus up to six extra views) into a high-detail textured or geometry-only 3D model.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Front view. JPEG, PNG, or WebP URL. |\n| `top_image` | image URL | — | Optional extra view. |\n| `back_image` | image URL | — | Optional extra view. |\n| `enable_pbr` | boolean | false | PBR materials. |\n| `face_count` | integer 40000–1500000 | — | Target face count. |\n| `left_image` | image URL | — | Optional extra view. |\n| `right_image` | image URL | — | Optional extra view. |\n| `bottom_image` | image URL | — | Optional extra view. |\n| `generate_type` | `Normal` / `Geometry` | `Normal` | `Normal` textured, `LowPoly`, or `Geometry` (untextured). |\n| `left_front_image` | image URL | — | Optional extra view. |\n| `right_front_image` | image URL | — | Optional extra view. |\n\n## Billing\nTencent list price: $0.40 per textured model, $0.30 for geometry only (`generate_type: Geometry`). PBR, a custom face count, and extra views each add $0.20.\n\n| Option | Price |\n|---|---|\n| Default | $0.40 |\n| Geometry only | $0.30 |\n| With PBR | $0.60 |\n| With custom face count | $0.60 |\n| With extra views | $0.60 |\nFailed runs are not charged.\n\n## Also on SandBase\n\nOther Hunyuan 3D endpoints: `tencent/hunyuan-3d/3.1/pro/text-to-3d`, `tencent/hunyuan-3d/3.0/image-to-3d`.\n",

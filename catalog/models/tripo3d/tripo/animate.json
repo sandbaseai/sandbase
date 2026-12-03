@@ -201,6 +201,23 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "animation": "preset:quadruped:walk",
+        "model_url": "https://static.sandbase.ai/examples/54d83a85-947d-4aa5-904e-08c21e98dce6/input/45607769-e267-4c5a-8339-11614ece55f9.glb",
+        "model_version": "v2.5-20260210",
+        "out_format": "glb",
+        "rig_type": "quadruped"
+      },
+      "output": [
+        {
+          "poster": "https://static.sandbase.ai/examples/54d83a85-947d-4aa5-904e-08c21e98dce6/output/88f97267-0e5c-4eb0-8b50-277d4f3b8e1c.webp",
+          "rigged": "https://static.sandbase.ai/examples/54d83a85-947d-4aa5-904e-08c21e98dce6/output/8445df4f-320f-458d-a234-e1135f3d1672.glb",
+          "thumbnail": "https://static.sandbase.ai/examples/54d83a85-947d-4aa5-904e-08c21e98dce6/output/88f97267-0e5c-4eb0-8b50-277d4f3b8e1c.webp",
+          "url": "https://static.sandbase.ai/examples/54d83a85-947d-4aa5-904e-08c21e98dce6/output/6727f2a6-4108-445c-a43c-69ffe2ee45a0.glb"
+        }
+      ]
     }
   ],
   "readme": "# Tripo Animate\nTripo Animate rigs a 3D character or creature and applies preset animations to it in one call (Tripo Rig + Animation Retarget).\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | URL of the 3D model (GLB, FBX, OBJ or STL, up to 150 MB). |\n| `animation` | string | — | One preset, e.g. preset:walk. Rig v3.0 biped: preset:idle, walk, run, dive, climb, jump, slash, shoot, hurt, fall, turn. Non-biped: preset:quadruped:walk, preset:hexapod:walk, preset:octopod:walk, preset:serpentine:march, preset:aquatic:march. Rig v1.0: preset:biped:<name>. Use animation or animations. |\n| `animations` | array | — | 1 to 5 presets in one file (same names as animation). Each animation is billed. |\n| `model_version` | `v3.0-20260909` / `v2.5-20260210` / `v1.0-20240301` | `v3.0-20260909` | v3.0-20260909 is recommended for humanoids and supports others; v2.5-20260210 for non-humanoids; v1.0-20240301 biped only (90+ presets). |\n| `rig_type` | `biped` / `quadruped` / `hexapod` / `octopod` / `avian` / `serpentine` / `aquatic` / `others` | `biped` | Skeleton type. Use Tripo Rig Check to find it. |\n| `spec` | `tripo` / `mixamo` / `actorcore` / `unity` / `unreal` / `vrm` | `tripo` | Bone naming for biped rigs. actorcore, unity, unreal and vrm need rig model v3.0-20260909. |\n| `out_format` | `glb` / `fbx` | `glb` | Format of the rigged and the animated model. |\n| `export_with_geometry` | boolean | `true` | Include the mesh in the animated file; false exports the skeleton animation only. |\n| `animate_in_place` | boolean | `false` | Remove root motion so the character stays in place. |\n## Output\n- `url`: Animated model.\n- `rigged`: Rigged model without animation.\n- `thumbnail`: Preview render.\n## Billing\n$0.25 for rigging plus $0.10 per animation ($0.35 with one animation).\nFailed runs are not charged.\n",

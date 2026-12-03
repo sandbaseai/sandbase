@@ -139,6 +139,17 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "3:2",
+        "prompt": "Documentary photo of a mail carrier in a navy uniform sorting letters into a wall of wooden pigeonholes in a small-town post office at dawn, cool morning light through dusty windows, canvas mail bag at her feet"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/fc1a7b52-a5a8-4dbc-a481-b3cf168795b9/output/0a8bb033-e24d-44d5-80a8-28be3b60a1c2.png"
+        }
+      ]
     }
   ],
   "readme": "# Wan 2.5 Text to Image\n\nWan 2.5 text-to-image: one image from a written brief in Chinese or English.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.05 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.05 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write subject, setting, composition, style, then light and color.\n\n## Limits\n\n- One image per request. Wan 2.7 is newer and cheaper.\n\n## Also on SandBase\n\nOther Wan 2.5 endpoints: `alibaba/wan/2.5/text-to-video`, `alibaba/wan/2.5/image-to-video`, `alibaba/wan/2.5/image-to-image`, `alibaba/wan/2.7/text-to-image` (newer).\n",

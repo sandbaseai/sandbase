@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "bfl/flux-2/max", "prompt": "A red fox in a snowy forest at sunrise, photorealistic"}'
+  -d '{"model": "bfl/flux-2/max", "aspect_ratio": "16:9", "prompt": "Editorial food photograph of a whole roasted cauliflower with charred edges on a hand-thrown speckled platter, drizzled with tahini, pomegranate seeds, chopped pistachios and fresh mint, linen napkin, low raking afternoon light, magazine quality"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('bfl/flux-2/max', {'prompt': 'A red fox in a snowy forest at sunrise, photorealistic'})
+result = SandBase().run('bfl/flux-2/max', {'aspect_ratio': '16:9', 'prompt': 'Editorial food photograph of a whole roasted cauliflower with charred edges on a hand-thrown speckled platter, drizzled with tahini, pomegranate seeds, chopped pistachios and fresh mint, linen napkin, low raking afternoon light, magazine quality'})
 print(result["outputs"])
 ```
 
@@ -37,7 +37,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("bfl/flux-2/max", {
-  "prompt": "A red fox in a snowy forest at sunrise, photorealistic"
+  "aspect_ratio": "16:9",
+  "prompt": "Editorial food photograph of a whole roasted cauliflower with charred edges on a hand-thrown speckled platter, drizzled with tahini, pomegranate seeds, chopped pistachios and fresh mint, linen napkin, low raking afternoon light, magazine quality"
 });
 console.log(result.outputs);
 ```
@@ -47,7 +48,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "bfl/flux-2/max", sandbase.Params{
-	"prompt": "A red fox in a snowy forest at sunrise, photorealistic",
+	"aspect_ratio": "16:9",
+	"prompt": "Editorial food photograph of a whole roasted cauliflower with charred edges on a hand-thrown speckled platter, drizzled with tahini, pomegranate seeds, chopped pistachios and fresh mint, linen napkin, low raking afternoon light, magazine quality",
 })
 ```
 

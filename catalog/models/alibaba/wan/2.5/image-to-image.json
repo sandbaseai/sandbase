@@ -156,6 +156,20 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "2:3",
+        "images": [
+          "https://static.sandbase.ai/examples/68a4af91-e666-4524-abd0-9d39df5e7d58/input/5e663a15-9706-4f36-92d4-4b028096b649.jpg"
+        ],
+        "prompt": "Turn this pencil thumbnail into a finished three-color screen-printed film festival poster: orange sun, navy wavy sea lines, cream paper, bold block lettering \"FILM FEST\" at the bottom, follow the sketch's layout exactly"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/68a4af91-e666-4524-abd0-9d39df5e7d58/output/d8bab545-3fe7-4bd2-8fbc-20e2fc4748da.png"
+        }
+      ]
     }
   ],
   "readme": "# Wan 2.5 Image to Image\n\nWan 2.5 image editing: send one or more pictures and describe the change.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `images` | image URL[], required | — | Images to edit or combine, Image 1, Image 2, … |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Omit to follow the first input image. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.05 per output image. Input images are not metered.\n\n| Request | Price |\n|---|---|\n| One image | $0.05 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- State the change and what must stay the same.\n\n## Limits\n\n- One output image per request. Wan 2.7 is newer and cheaper.\n\n## Also on SandBase\n\nOther Wan 2.5 endpoints: `alibaba/wan/2.5/text-to-video`, `alibaba/wan/2.5/image-to-video`, `alibaba/wan/2.5/text-to-image`, `alibaba/wan/2.7/image-to-image` (newer).\n",

@@ -149,6 +149,17 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "4:5",
+        "prompt": "Photorealistic portrait of an older cobbler with rolled sleeves hammering a new leather sole onto a brown boot on a cast-iron last, cluttered workbench with awls and thread, single warm side light, shallow depth of field"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/ed89f803-3dab-4a55-b11f-d2f5382e7c73/output/e5efd048-aec0-496d-bb76-27b98d97c6c0.png"
+        }
+      ]
     }
   ],
   "readme": "# Flux 2 Klein 4B Text to Image\n\nFLUX.2 [klein] 4B, the smallest FLUX.2 model, built for speed. Text to image.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `num_inference_steps` | integer 4–8 | 4 | More steps add detail and time. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `16:9` | Output shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.008 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.008 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write subject, setting, composition, style, then light.\n- Quote any text that must appear.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther FLUX.2 endpoints: `bfl/flux-2/max`, `bfl/flux-2/pro`, `bfl/flux-2/flex`, `bfl/flux-2/dev`, `bfl/flux-2/klein/4b/edit`.\n",

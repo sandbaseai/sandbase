@@ -142,6 +142,17 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "4:5",
+        "prompt": "Photo of a small traditional kite shop in an old hutong, a hand-painted wooden sign above the door reading \"老张风筝铺\" in black calligraphy, swallow-shaped paper kites with bright painted patterns hanging from the eaves, soft morning light"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/dfdaa02f-a0b3-4696-9b18-bb8588064db7/output/97d38d49-167c-4011-a89f-39347a848d52.png"
+        }
+      ]
     }
   ],
   "readme": "# Z-Image Turbo Text to Image\n\nZ-Image Turbo, Alibaba's fast 6B model, generates photorealistic images with bilingual text in a few steps.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `16:9` | Output shape. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.015 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.015 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write subject, setting, style, then light.\n\n## Also on SandBase\n\nRelated: `alibaba/z-image/base`, `alibaba/z-image/turbo/edit`.\n",

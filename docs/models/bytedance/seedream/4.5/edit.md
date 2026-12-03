@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "bytedance/seedream/4.5/edit", "prompt": "Replace the clothing in image 1 with the outfit from image 2.", "images": "https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/4b4464161cf3463db6f9463b10939178~tplv-goo7wpa0wc-image.image"}'
+  -d '{"model": "bytedance/seedream/4.5/edit", "aspect_ratio": "9:16", "images": ["https://static.sandbase.ai/examples/8f425cbf-d36a-4f0b-9324-0173a69a6ed2/input/dab9f55d-8321-45c2-949b-22b775898219.jpg", "https://static.sandbase.ai/examples/8f425cbf-d36a-4f0b-9324-0173a69a6ed2/input/9990122d-8c5f-4c85-a77a-515893fa5704.jpg"], "prompt": "Print the blue and white tile pattern from image 2 across the top of the skateboard deck in image 1, keep the wood grain on the edges, studio product shot"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('bytedance/seedream/4.5/edit', {'prompt': 'Replace the clothing in image 1 with the outfit from image 2.', 'images': 'https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/4b4464161cf3463db6f9463b10939178~tplv-goo7wpa0wc-image.image'})
+result = SandBase().run('bytedance/seedream/4.5/edit', {'aspect_ratio': '9:16', 'images': ['https://static.sandbase.ai/examples/8f425cbf-d36a-4f0b-9324-0173a69a6ed2/input/dab9f55d-8321-45c2-949b-22b775898219.jpg', 'https://static.sandbase.ai/examples/8f425cbf-d36a-4f0b-9324-0173a69a6ed2/input/9990122d-8c5f-4c85-a77a-515893fa5704.jpg'], 'prompt': 'Print the blue and white tile pattern from image 2 across the top of the skateboard deck in image 1, keep the wood grain on the edges, studio product shot'})
 print(result["outputs"])
 ```
 
@@ -37,8 +37,12 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("bytedance/seedream/4.5/edit", {
-  "prompt": "Replace the clothing in image 1 with the outfit from image 2.",
-  "images": "https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/4b4464161cf3463db6f9463b10939178~tplv-goo7wpa0wc-image.image"
+  "aspect_ratio": "9:16",
+  "images": [
+    "https://static.sandbase.ai/examples/8f425cbf-d36a-4f0b-9324-0173a69a6ed2/input/dab9f55d-8321-45c2-949b-22b775898219.jpg",
+    "https://static.sandbase.ai/examples/8f425cbf-d36a-4f0b-9324-0173a69a6ed2/input/9990122d-8c5f-4c85-a77a-515893fa5704.jpg"
+  ],
+  "prompt": "Print the blue and white tile pattern from image 2 across the top of the skateboard deck in image 1, keep the wood grain on the edges, studio product shot"
 });
 console.log(result.outputs);
 ```
@@ -48,8 +52,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "bytedance/seedream/4.5/edit", sandbase.Params{
-	"prompt": "Replace the clothing in image 1 with the outfit from image 2.",
-	"images": "https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/4b4464161cf3463db6f9463b10939178~tplv-goo7wpa0wc-image.image",
+	"aspect_ratio": "9:16",
+	"images": []any{"https://static.sandbase.ai/examples/8f425cbf-d36a-4f0b-9324-0173a69a6ed2/input/dab9f55d-8321-45c2-949b-22b775898219.jpg", "https://static.sandbase.ai/examples/8f425cbf-d36a-4f0b-9324-0173a69a6ed2/input/9990122d-8c5f-4c85-a77a-515893fa5704.jpg"},
+	"prompt": "Print the blue and white tile pattern from image 2 across the top of the skateboard deck in image 1, keep the wood grain on the edges, studio product shot",
 })
 ```
 

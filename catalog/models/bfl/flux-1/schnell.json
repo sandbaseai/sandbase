@@ -158,6 +158,18 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "1:1",
+        "num_inference_steps": 4,
+        "prompt": "Overhead food photo of Korean bibimbap in a sizzling black stone pot: rice topped with spinach, bean sprouts, julienned carrots, shiitake, gochujang and a sunny-side egg, sesame seeds, on a slate table"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/0f100874-410c-4dc6-a841-a59ce540101d/output/6371e8bc-9809-4d33-b7bb-3dd85476261a.jpg"
+        }
+      ]
     }
   ],
   "readme": "# Flux 1 Schnell\n\nFLUX.1 [schnell] generates an image in 1–4 steps, the cheapest FLUX option for quick drafts.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `16:9` | Output shape. |\n| `guidance_scale` | number 1–20 | 3.5 | How strictly to follow the prompt. |\n| `num_inference_steps` | integer 1–12 | 4 | More steps add detail and time. |\n| `output_format` | `jpeg` / `png` | `jpeg` | Output file format. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.003 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.003 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Keep prompts short and concrete.\n\n## Limits\n\n- One image per request.\n\n## Also on SandBase\n\nRelated: `bfl/flux-2/klein/4b` (newer, fast).\n",

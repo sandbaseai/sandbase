@@ -142,6 +142,30 @@
     "model": "per_call",
     "per_call": 0.04
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "2:3",
+        "prompt": "Art Deco travel poster: white cube houses and blue domes on a cliff above a deep blue sea, a small ferry below, flat inked shapes and grain. Bold title \"SANTORINI\" across the top and \"BY SEA, EVERY MORNING\" at the bottom."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/9a873401-711f-45e9-b231-5820128d32f8/output/ef6b59e3-785a-49c3-bf81-05b69db2e09c.jpg"
+        }
+      ]
+    },
+    {
+      "input": {
+        "aspect_ratio": "21:9",
+        "prompt": "Ultra-wide aerial photograph of thousands of marathon runners streaming across a long suspension bridge at sunrise, blank race bibs, mist over the bay, long shadows, crisp detail"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/890fda2d-3ef7-4b2b-8bb5-42566bbc97be/output/d12672c5-cac4-455d-ab59-c1d99c9cde57.jpg"
+        }
+      ]
+    }
+  ],
   "readme": "# Seedream 4.5 Text to Image\n\nSeedream 4.5 combines text-to-image and editing in one model, with sharp detail and strong typography. Seedream 5.0 is the newer generation.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `1:1` | Output shape. |\n| `image_size` | object | — | Optional explicit output size; overrides `aspect_ratio`. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n\n## Billing\n\n$0.04 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.04 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write subject, layout, style, then light and color.\n- Quote any text that must appear.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther Seedream endpoints: `bytedance/seedream/5.0/pro`, `bytedance/seedream/5.0/pro/edit`, `bytedance/seedream/5.0/lite`, `bytedance/seedream/5.0/lite/edit`, `bytedance/seedream/5.0/flash`, `bytedance/seedream/5.0/flash/edit`, `bytedance/seedream/4.5/edit`.\n",
   "cover_url": "https://static.sandbase.ai/covers/bytedance/seedream/4.5/cover-v9-14e786c3a3.jpg",
   "page_url": "https://www.sandbase.ai/model/bytedance/seedream/4.5",

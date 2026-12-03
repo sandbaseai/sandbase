@@ -152,6 +152,35 @@
     "model": "per_call",
     "per_call": 0.03
   },
+  "examples": [
+    {
+      "input": {
+        "creativity": 0.2,
+        "image": "https://static.sandbase.ai/examples/df9f57c7-f355-4956-8234-66814b391d82/input/32c81b8d-c107-4f98-a1b8-8d8af8bee862.jpg",
+        "prompt": "detailed lunar surface, crisp crater rims, clean shadows, astrophotography",
+        "resemblance": 0.85,
+        "upscale_factor": 2
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/df9f57c7-f355-4956-8234-66814b391d82/output/26c58dee-c299-4fa1-a188-3b7287e5a108.png"
+        }
+      ]
+    },
+    {
+      "input": {
+        "creativity": 0.4,
+        "image": "https://static.sandbase.ai/examples/737fdfb2-43f4-412b-bc6f-1e9976a3db60/input/f1c5a5e0-f576-478a-9b9a-badce37e5990.jpg",
+        "prompt": "macro photograph of orange and green lichen on granite, sharp crust texture, fine mineral grain, highres",
+        "upscale_factor": 2
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/737fdfb2-43f4-412b-bc6f-1e9976a3db60/output/d7559c24-4d39-4569-96c0-f04c58627ce9.png"
+        }
+      ]
+    }
+  ],
   "readme": "# Clarity Upscaler\n\nClarity Upscaler enlarges an image up to 4× while adding detail; `creativity` and `resemblance` balance new detail against faithfulness.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | `masterpiece, best quality, highres` | Describe the content to guide added detail. |\n| `image` | image URL, required | — | Image to upscale. JPEG, PNG, or WebP URL. |\n| `guidance_scale` | number 0–20 | 4 | How strictly to follow the prompt. |\n| `num_inference_steps` | integer 4–50 | 18 | More steps add detail and time. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `upscale_factor` | number 1–4 | 2 | 1–4×. |\n| `resemblance` | number 0–1 | 0.6 | Higher stays closer to the input. |\n| `creativity` | number 0–1 | 0.35 | Higher adds more invented detail. |\n\n## Billing\n\n$0.03 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.03 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `topaz/upscale/image`.\n",
   "cover_url": "https://static.sandbase.ai/covers/clarity-ai/clarity-upscaler/cover-v9-1b34751987.jpg",
   "page_url": "https://www.sandbase.ai/model/clarity-ai/clarity-upscaler",

@@ -184,6 +184,22 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "enable_animation": true,
+        "height_meters": 0.5,
+        "model_url": "https://static.sandbase.ai/examples/d7f6dd3b-4e49-4c10-b580-cb604e6f1c20/input/09e379c6-24f9-4245-a215-af1b542630d5.glb",
+        "skeleton_template": "mixamo"
+      },
+      "output": [
+        {
+          "animation_fbx": "https://static.sandbase.ai/examples/d7f6dd3b-4e49-4c10-b580-cb604e6f1c20/output/3851f8d4-faeb-45ef-ae1c-2fc07bfec55b.fbx",
+          "animation_glb": "https://static.sandbase.ai/examples/d7f6dd3b-4e49-4c10-b580-cb604e6f1c20/output/8f7a04d9-47b9-4f40-86e1-56e15c4beeda.glb",
+          "fbx": "https://static.sandbase.ai/examples/d7f6dd3b-4e49-4c10-b580-cb604e6f1c20/output/694fd451-80e2-45eb-ac16-b3b58c0f1388.fbx",
+          "url": "https://static.sandbase.ai/examples/d7f6dd3b-4e49-4c10-b580-cb604e6f1c20/output/c598b3ed-eac7-426d-aaee-0252b8b82f07.glb"
+        }
+      ]
     }
   ],
   "readme": "# Meshy Rigging\nMeshy Rigging adds a humanoid skeleton to an existing character model and can also apply one animation preset.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | URL of a humanoid character model in GLB format with clearly defined limbs. Works with models from Meshy, Hunyuan, Trellis or any other 3D tool. |\n| `enable_animation` | boolean | `false` | Also generate one animation clip on the rig. Returned as animation_glb / animation_fbx. |\n| `animation_action_id` | integer 0–696 | `92` | Animation preset ID from Meshy's animation library (0 is Idle). Only used when animation is enabled. |\n| `skeleton_template` | `mixamo` / `ue5_mannequin` / `unity_humanoid` / `maya_human_ik` / `blender_rigify_basic_human` / `max_biped` / `cc5_hd_neutral_base` / `daz_genesis9` / `meshyrig` | `meshyrig` | Skeleton template for the rig (e.g. mixamo, ue5_mannequin, unity_humanoid). Some models can only be rigged on meshyrig without fingers. |\n| `include_fingers` | boolean | `false` | Rig the character's fingers. |\n| `height_meters` | number | `1.7` | Approximate height of the character in meters. |\n| `animation_type` | `biped` / `quadruped` | `\"biped\"` | biped for humanoid characters, quadruped for four-legged animals. skeleton_template and include_fingers apply to biped only. |\n## Output\n- `url`: Main 3D file (GLB unless another export format is selected).\n- `fbx`: Additional file returned by the provider.\n- `animation_glb`: Additional file returned by the provider.\n- `animation_fbx`: Additional file returned by the provider.\n## Billing\n$0.20 per request with default settings. Price by option (other settings at default):\n| Option | Price |\n|---|---|\n| enable_animation on | $0.32 |\n| enable_animation off | $0.20 |\nFailed runs are not charged.\n## Also on SandBase\nOther Meshy 3D endpoints: `meshy/6.0-lite/retexture`, `meshy/6.0/retexture`, `meshy/7.0/image-to-3d`, `meshy/7.0/multi-image-to-3d`.\n",

@@ -171,6 +171,19 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "images": [
+          "https://static.sandbase.ai/examples/73423223-3f5b-4b43-af3d-041d6a446558/input/af4c27d9-067b-4643-ba2b-5404d85b21d4.jpg"
+        ],
+        "prompt": "Add toppings to the ramen: a halved soft-boiled egg with a jammy yolk, three slices of chashu pork, two sheets of nori standing at the rim, sliced scallions and a wisp of steam. Keep the bowl, counter and lighting the same."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/73423223-3f5b-4b43-af3d-041d6a446558/output/3a708c8f-0560-4e3c-93de-0e9cdf4f682d.png"
+        }
+      ]
     }
   ],
   "readme": "# Flux 2 Flash Edit\n\nFLUX.2 Flash, the fastest, lowest-cost FLUX.2 variant. Edit or combine images with an instruction.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `images` | image URL[] | — | Images to edit or combine, Image 1, Image 2, … |\n| `guidance_scale` | number 0–20 | 2.5 | How strictly to follow the prompt. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.03 per output image, plus $0.005 for each input image after the first.\n\n| Inputs | Price |\n|---|---|\n| 1 input image | $0.03 |\n| 2 input images | $0.035 |\n| 4 input images | $0.045 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Say which image is the base and what each other image contributes.\n- List what must not change.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther FLUX.2 endpoints: `bfl/flux-2/max/edit`, `bfl/flux-2/pro/edit`, `bfl/flux-2/flex/edit`, `bfl/flux-2/dev/edit`, `bfl/flux-2/flash`.\n",

@@ -143,6 +143,22 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "checkpoint": "vitl-normal",
+        "fov_x": 75,
+        "image": "https://static.sandbase.ai/examples/a98b0c77-cf16-43b8-991b-a5310d9423de/input/8b4ea422-0cea-4225-8cb9-2bbba2881bce.jpg"
+      },
+      "output": [
+        {
+          "depth_map": "https://static.sandbase.ai/examples/a98b0c77-cf16-43b8-991b-a5310d9423de/output/273a2326-f8ab-4660-99c7-692302f9a5d4.png",
+          "mask": "https://static.sandbase.ai/examples/a98b0c77-cf16-43b8-991b-a5310d9423de/output/fae0782c-7151-475b-8234-52ca51ce293d.png",
+          "normal_map": "https://static.sandbase.ai/examples/a98b0c77-cf16-43b8-991b-a5310d9423de/output/68545156-b3c0-4ed1-9a78-29d816208a5a.png",
+          "point_cloud": "https://static.sandbase.ai/examples/a98b0c77-cf16-43b8-991b-a5310d9423de/output/ccd4bd43-a6d6-49ce-9140-cd81273748f5.ply",
+          "url": "https://static.sandbase.ai/examples/a98b0c77-cf16-43b8-991b-a5310d9423de/output/63d6f961-6c76-47df-9f82-b114a459b78a.glb"
+        }
+      ]
     }
   ],
   "readme": "# MoGe-2\nMoGe-2 by Microsoft estimates metric 3D geometry from a single image and returns a textured GLB mesh, a PLY point cloud, and depth, normal and mask maps.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Input RGB image to reconstruct. |\n| `checkpoint` | `vitl-normal` / `vitl` / `vitb-normal` / `vits-normal` | `vitl-normal` | MoGe-2 checkpoint. '-normal' variants also predict surface normals; 'vitl' has no normal map; smaller ViT-B/ViT-S variants are faster. |\n| `resolution_level` | integer 0–9 | `9` | Processing resolution level (0-9). Higher values give finer detail but run slower; output size always matches the input. |\n| `fov_x` | number 1–179 | — | Known horizontal field of view in degrees. Estimated from the image when omitted. |\n| `apply_mask` | boolean | `true` | Mask out invalid regions (sky, background, uncertain) in the reconstruction. |\n## Output\n- `url`: Main 3D file (GLB unless another export format is selected).\n- `point_cloud`: Additional file returned by the provider.\n- `depth_map`: Additional file returned by the provider.\n- `normal_map`: Additional file returned by the provider.\n- `mask`: Additional file returned by the provider.\n## Billing\n$0.05 per request.\nFailed runs are not charged.\n## Also on SandBase\nOther Microsoft 3D endpoints: `microsoft/moge-3`.\n",

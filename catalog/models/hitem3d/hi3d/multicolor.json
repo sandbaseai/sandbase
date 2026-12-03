@@ -128,6 +128,19 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "model_url": "https://static.sandbase.ai/examples/ed83bfcf-6499-4769-823b-501ad0edb364/input/921b63cc-b8e2-46a5-aeb8-40496e4544fd.glb",
+        "number_of_colors": 3
+      },
+      "output": [
+        {
+          "poster": "https://static.sandbase.ai/examples/ed83bfcf-6499-4769-823b-501ad0edb364/output/3a41e671-5221-4b26-95af-28dfde4f1e8f.webp",
+          "thumbnail": "https://static.sandbase.ai/examples/ed83bfcf-6499-4769-823b-501ad0edb364/output/3a41e671-5221-4b26-95af-28dfde4f1e8f.webp",
+          "url": "https://static.sandbase.ai/examples/ed83bfcf-6499-4769-823b-501ad0edb364/output/2666e0eb-7177-4656-8f14-6f344dcedd71.glb"
+        }
+      ]
     }
   ],
   "readme": "# Hitem3D Hi3D Multicolor\nHi3D Multicolor by Hitem3D converts a textured GLB model into a model with a limited set of flat colors, for multi-color 3D printing.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | URL of the input textured model. GLB only, up to 200MB. |\n| `number_of_colors` | integer 0–8 | `4` | Number of colors (1-8), or 0 for the maximum. |\n| `export_format` | `glb` / `obj` / `fbx` | `glb` | File format of the generated model. |\n## Output\n- `url`: Main 3D file (GLB unless another export format is selected).\n- `thumbnail`: Preview image rendered by the provider.\n## Billing\n$0.40 per request.\nFailed runs are not charged.\n## Also on SandBase\nOther Hitem3D 3D endpoints: `hitem3d/hi3d/image-to-3d`, `hitem3d/hi3d/multi-view-to-3d`, `hitem3d/hi3d/split`, `hitem3d/hi3d/texture`.\n",

@@ -2,7 +2,7 @@
 
 `tripo3d/tripo-h3.0/image-to-3d` · image generation model · Tripo3D · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.3 to $0.5 per run, depending on parameters · **Modes:** async
+**Price:** from $0.3 to $0.6 per run, depending on parameters · **Modes:** async
 
 Tripo H3.0 Image to 3D by Tripo3D: turn one image into a textured 3D model.
 
@@ -12,23 +12,23 @@ Tripo H3.0 Image to 3D by Tripo3D: turn one image into a textured 3D model.
 
 | parameters | USD |
 |---|---|
-| defaults | 0.3 |
-| generate_parts=false | 0.3 |
-| generate_parts=true | 0.5 |
-| geometry_quality="standard" | 0.3 |
-| geometry_quality="detailed" | 0.5 |
-| pbr=false | 0.3 |
-| pbr=true | 0.3 |
-| quad=false | 0.3 |
-| quad=true | 0.35 |
+| defaults | 0.4 |
+| generate_parts=false | 0.4 |
+| generate_parts=true | 0.6 |
+| geometry_quality="standard" | 0.4 |
+| geometry_quality="detailed" | 0.6 |
+| pbr=false | 0.4 |
+| pbr=true | 0.4 |
+| quad=false | 0.4 |
+| quad=true | 0.45 |
 | smart_low_poly=false | 0.3 |
 | smart_low_poly=true | 0.4 |
-| texture=false | 0.3 |
-| texture=true | 0.3 |
-| texture_quality="fast" | 0.3 |
-| texture_quality="standard" | 0.3 |
-| texture_quality="detailed" | 0.4 |
-| texture_quality="extreme" | 0.5 |
+| texture=false | 0.4 |
+| texture=true | 0.4 |
+| texture_quality="fast" | 0.4 |
+| texture_quality="standard" | 0.4 |
+| texture_quality="detailed" | 0.5 |
+| texture_quality="extreme" | 0.6 |
 
 Formula: see the JSON record.
 
@@ -41,7 +41,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "tripo3d/tripo-h3.0/image-to-3d", "image": "https://static.sandbase.ai/examples/tripo3d/tripo-h3.1/image-to-3d/input_image_0.png"}'
+  -d '{"model": "tripo3d/tripo-h3.0/image-to-3d", "image": "https://static.sandbase.ai/examples/c48b1191-14d7-4e5d-9a80-699347d2fba5/input/0141278b-13fd-4d49-aa4e-99ab47231c49.jpg", "smart_low_poly": true}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -49,7 +49,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('tripo3d/tripo-h3.0/image-to-3d', {'image': 'https://static.sandbase.ai/examples/tripo3d/tripo-h3.1/image-to-3d/input_image_0.png'})
+result = SandBase().run('tripo3d/tripo-h3.0/image-to-3d', {'image': 'https://static.sandbase.ai/examples/c48b1191-14d7-4e5d-9a80-699347d2fba5/input/0141278b-13fd-4d49-aa4e-99ab47231c49.jpg', 'smart_low_poly': True})
 print(result["outputs"])
 ```
 
@@ -59,7 +59,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("tripo3d/tripo-h3.0/image-to-3d", {
-  "image": "https://static.sandbase.ai/examples/tripo3d/tripo-h3.1/image-to-3d/input_image_0.png"
+  "image": "https://static.sandbase.ai/examples/c48b1191-14d7-4e5d-9a80-699347d2fba5/input/0141278b-13fd-4d49-aa4e-99ab47231c49.jpg",
+  "smart_low_poly": true
 });
 console.log(result.outputs);
 ```
@@ -69,7 +70,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "tripo3d/tripo-h3.0/image-to-3d", sandbase.Params{
-	"image": "https://static.sandbase.ai/examples/tripo3d/tripo-h3.1/image-to-3d/input_image_0.png",
+	"image": "https://static.sandbase.ai/examples/c48b1191-14d7-4e5d-9a80-699347d2fba5/input/0141278b-13fd-4d49-aa4e-99ab47231c49.jpg",
+	"smart_low_poly": true,
 })
 ```
 

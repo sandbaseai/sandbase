@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "bytedance/seedream/5.0/lite/edit", "prompt": "Generate 3 images of a girl and a cow plushie happily riding a roller coaster in an amusement park, depicting morning, noon, and night.", "images": "https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/77024d8e03f24862b066bfc385301120~tplv-goo7wpa0wc-image.image"}'
+  -d '{"model": "bytedance/seedream/5.0/lite/edit", "aspect_ratio": "16:9", "images": ["https://static.sandbase.ai/examples/fbfd4c20-f856-4aa1-ac58-763fcceedee5/input/1475b868-b00b-4797-a76d-c576af7dc97f.jpg", "https://static.sandbase.ai/examples/fbfd4c20-f856-4aa1-ac58-763fcceedee5/input/efd2a682-a5b6-42a7-82cb-849d4784e814.jpg"], "prompt": "Repaint image 1 in the painting style of image 2: thick brush strokes, pastel morning light, keep the boat and rowers in place"}'
 ```
 
 **Python** ([sdk/python](../../../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('bytedance/seedream/5.0/lite/edit', {'prompt': 'Generate 3 images of a girl and a cow plushie happily riding a roller coaster in an amusement park, depicting morning, noon, and night.', 'images': 'https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/77024d8e03f24862b066bfc385301120~tplv-goo7wpa0wc-image.image'})
+result = SandBase().run('bytedance/seedream/5.0/lite/edit', {'aspect_ratio': '16:9', 'images': ['https://static.sandbase.ai/examples/fbfd4c20-f856-4aa1-ac58-763fcceedee5/input/1475b868-b00b-4797-a76d-c576af7dc97f.jpg', 'https://static.sandbase.ai/examples/fbfd4c20-f856-4aa1-ac58-763fcceedee5/input/efd2a682-a5b6-42a7-82cb-849d4784e814.jpg'], 'prompt': 'Repaint image 1 in the painting style of image 2: thick brush strokes, pastel morning light, keep the boat and rowers in place'})
 print(result["outputs"])
 ```
 
@@ -37,8 +37,12 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("bytedance/seedream/5.0/lite/edit", {
-  "prompt": "Generate 3 images of a girl and a cow plushie happily riding a roller coaster in an amusement park, depicting morning, noon, and night.",
-  "images": "https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/77024d8e03f24862b066bfc385301120~tplv-goo7wpa0wc-image.image"
+  "aspect_ratio": "16:9",
+  "images": [
+    "https://static.sandbase.ai/examples/fbfd4c20-f856-4aa1-ac58-763fcceedee5/input/1475b868-b00b-4797-a76d-c576af7dc97f.jpg",
+    "https://static.sandbase.ai/examples/fbfd4c20-f856-4aa1-ac58-763fcceedee5/input/efd2a682-a5b6-42a7-82cb-849d4784e814.jpg"
+  ],
+  "prompt": "Repaint image 1 in the painting style of image 2: thick brush strokes, pastel morning light, keep the boat and rowers in place"
 });
 console.log(result.outputs);
 ```
@@ -48,8 +52,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "bytedance/seedream/5.0/lite/edit", sandbase.Params{
-	"prompt": "Generate 3 images of a girl and a cow plushie happily riding a roller coaster in an amusement park, depicting morning, noon, and night.",
-	"images": "https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/77024d8e03f24862b066bfc385301120~tplv-goo7wpa0wc-image.image",
+	"aspect_ratio": "16:9",
+	"images": []any{"https://static.sandbase.ai/examples/fbfd4c20-f856-4aa1-ac58-763fcceedee5/input/1475b868-b00b-4797-a76d-c576af7dc97f.jpg", "https://static.sandbase.ai/examples/fbfd4c20-f856-4aa1-ac58-763fcceedee5/input/efd2a682-a5b6-42a7-82cb-849d4784e814.jpg"},
+	"prompt": "Repaint image 1 in the painting style of image 2: thick brush strokes, pastel morning light, keep the boat and rowers in place",
 })
 ```
 

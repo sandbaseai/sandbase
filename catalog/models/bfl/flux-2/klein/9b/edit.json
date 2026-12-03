@@ -147,6 +147,35 @@
     "model": "per_call",
     "per_call": 0.022
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "images": [
+          "https://static.sandbase.ai/examples/a2e610dd-7157-417f-8ce1-d92ff917a517/input/8ad4eec5-d077-469e-b6ad-968ef97c36a8.jpg"
+        ],
+        "prompt": "Add a brown kraft paper label to each jar with handwritten black ink names, left to right: \"Oats\", \"Lentils\", \"Rice\", \"Flour\". Keep the jars, contents and shelf unchanged."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/a2e610dd-7157-417f-8ce1-d92ff917a517/output/c4ed6ef0-1eda-4187-86ce-900b136c1462.png"
+        }
+      ]
+    },
+    {
+      "input": {
+        "images": [
+          "https://static.sandbase.ai/examples/da7635dd-e36b-42b1-8bf1-e0bcbb6020b3/input/d159697b-0a8c-47d3-b1ec-70daaea12cf8.jpg"
+        ],
+        "prompt": "Change the florist's apron to deep forest-green linen and add a small chalkboard on the wall behind her that reads \"Fresh today\" in white hand lettering. Keep her face, hands and the bouquet unchanged."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/da7635dd-e36b-42b1-8bf1-e0bcbb6020b3/output/658ebb59-aba3-4804-9143-444a349b3870.png"
+        }
+      ]
+    }
+  ],
   "readme": "# Flux 2 Klein 9B Edit\n\nFLUX.2 [klein] 9B, a compact open model for fast, low-cost images. Edit or combine images with an instruction.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `images` | image URL[] | — | Images to edit or combine, Image 1, Image 2, … |\n| `num_inference_steps` | integer 4–8 | 4 | More steps add detail and time. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.022 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.022 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Say which image is the base and what each other image contributes.\n- List what must not change.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther FLUX.2 endpoints: `bfl/flux-2/max/edit`, `bfl/flux-2/pro/edit`, `bfl/flux-2/flex/edit`, `bfl/flux-2/dev/edit`, `bfl/flux-2/klein/9b`.\n",
   "cover_url": "https://static.sandbase.ai/covers/bfl/flux-2/klein/9b/edit/cover-v9-a0844d75f5.jpg",
   "page_url": "https://www.sandbase.ai/model/bfl/flux-2/klein/9b/edit",

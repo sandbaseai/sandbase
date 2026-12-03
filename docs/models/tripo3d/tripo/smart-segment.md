@@ -26,7 +26,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "tripo3d/tripo/smart-segment", "seg_type": "image"}'
+  -d '{"model": "tripo3d/tripo/smart-segment", "granularity": "coarse", "hint": "solar panels, dish antenna, main body", "model_url": "https://static.sandbase.ai/examples/a9942c48-5b8e-4290-a8ee-d7b802091730/input/fc3d58b6-494e-4d56-9093-3a6ec20e6f2a.glb", "seg_type": "model"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -34,7 +34,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('tripo3d/tripo/smart-segment', {'seg_type': 'image'})
+result = SandBase().run('tripo3d/tripo/smart-segment', {'granularity': 'coarse', 'hint': 'solar panels, dish antenna, main body', 'model_url': 'https://static.sandbase.ai/examples/a9942c48-5b8e-4290-a8ee-d7b802091730/input/fc3d58b6-494e-4d56-9093-3a6ec20e6f2a.glb', 'seg_type': 'model'})
 print(result["outputs"])
 ```
 
@@ -44,7 +44,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("tripo3d/tripo/smart-segment", {
-  "seg_type": "image"
+  "granularity": "coarse",
+  "hint": "solar panels, dish antenna, main body",
+  "model_url": "https://static.sandbase.ai/examples/a9942c48-5b8e-4290-a8ee-d7b802091730/input/fc3d58b6-494e-4d56-9093-3a6ec20e6f2a.glb",
+  "seg_type": "model"
 });
 console.log(result.outputs);
 ```
@@ -54,7 +57,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "tripo3d/tripo/smart-segment", sandbase.Params{
-	"seg_type": "image",
+	"granularity": "coarse",
+	"hint": "solar panels, dish antenna, main body",
+	"model_url": "https://static.sandbase.ai/examples/a9942c48-5b8e-4290-a8ee-d7b802091730/input/fc3d58b6-494e-4d56-9093-3a6ec20e6f2a.glb",
+	"seg_type": "model",
 })
 ```
 

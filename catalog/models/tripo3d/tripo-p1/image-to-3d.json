@@ -348,6 +348,19 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "face_limit": 8000,
+        "image": "https://static.sandbase.ai/examples/32f84ab8-18f2-4097-90c2-8e3e5c1c201b/input/7f497098-3867-4623-b6a8-1b6a1aa75b38.jpg"
+      },
+      "output": [
+        {
+          "poster": "https://static.sandbase.ai/examples/32f84ab8-18f2-4097-90c2-8e3e5c1c201b/output/f4be5eec-13fe-4c53-b804-9cb0d265a9e0.webp",
+          "thumbnail": "https://static.sandbase.ai/examples/32f84ab8-18f2-4097-90c2-8e3e5c1c201b/output/f4be5eec-13fe-4c53-b804-9cb0d265a9e0.webp",
+          "url": "https://static.sandbase.ai/examples/32f84ab8-18f2-4097-90c2-8e3e5c1c201b/output/ff689df6-158f-4ee0-ab2c-3ec10cc015e5.glb"
+        }
+      ]
     }
   ],
   "readme": "# Tripo P1 Image to 3D\nTripo P1 (P1-20260311) produces clean low-poly meshes (50–20,000 faces).\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | string, required | — | Input image URL for 3D model creation. |\n| `texture` | boolean | `true` | Generate textures. Set texture and pbr to false for bare geometry (cheaper). |\n| `pbr` | boolean | `true` | PBR material maps (base color, metallic, roughness, normal). true also turns texture on. |\n| `texture_quality` | `fast` / `standard` / `detailed` / `extreme` | `standard` | fast and standard cost the same; detailed (HD) and extreme (8K) are add-ons. |\n| `face_limit` | integer 50–20000 | — | Maximum face count (50-20,000). Adaptive when unset. |\n| `texture_alignment` | `original_image` / `geometry` | `original_image` | original_image keeps textures close to the input image; geometry favors the mesh. |\n| `orientation` | `default` / `align_image` | `default` | align_image rotates the model to match the input image (needs texture). |\n| `enable_image_autofix` | boolean | `false` | Enhance the input image before generation. |\n| `seed` | integer | — | Seed for geometry generation (Tripo model_seed). Same seed and input give the same mesh. |\n| `texture_seed` | integer | — | Seed for texture generation. Keep seed and change texture_seed for new textures on the same geometry. |\n| `texture_version` | `v3.5-20260815` / `v3.0-20250812` | — | Texture model. v3.5-20260815 is current; v3.0-20250812 runs as v3.5. |\n| `delight` | boolean | `false` | Remove baked-in lighting from the reference image before texturing (texture v3.5). |\n| `export_uv` | boolean | `true` | UV-unwrap during generation. false is faster and smaller; UVs are then made during texturing. |\n| `export_orientation` | `+x` / `-x` / `+y` / `-y` | — | Forward axis of the exported model. Leave unset if you will post-process the model. |\n| `auto_size` | boolean | `false` | Scale the model to real-world size in meters. |\n## Output\n- `url`: 3D model (GLB; FBX when quad is on).\n- `thumbnail`: Preview render.\n## Billing\n$0.50 textured (standard or fast texture), $0.40 untextured (texture and pbr false).\n| Add-on | Price |\n|---|---|\n| texture_quality = detailed | +$0.10 |\n| texture_quality = extreme | +$0.20 |\nFailed runs are not charged.\n",

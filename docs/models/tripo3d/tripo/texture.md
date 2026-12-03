@@ -28,7 +28,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "tripo3d/tripo/texture", "model_url": "https://static.sandbase.ai/examples/tripo3d/tripo/shared/object.glb"}'
+  -d '{"model": "tripo3d/tripo/texture", "delight": true, "image": "https://static.sandbase.ai/examples/a195dbdd-0cad-4d59-a0a9-c1e0d2ce525b/input/724465ac-f573-4053-b8ae-616aab9984ea.jpg", "model_url": "https://static.sandbase.ai/examples/a195dbdd-0cad-4d59-a0a9-c1e0d2ce525b/input/497f70ae-b5fd-4b59-90a6-31d3d0523cc6.glb"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -36,7 +36,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('tripo3d/tripo/texture', {'model_url': 'https://static.sandbase.ai/examples/tripo3d/tripo/shared/object.glb'})
+result = SandBase().run('tripo3d/tripo/texture', {'delight': True, 'image': 'https://static.sandbase.ai/examples/a195dbdd-0cad-4d59-a0a9-c1e0d2ce525b/input/724465ac-f573-4053-b8ae-616aab9984ea.jpg', 'model_url': 'https://static.sandbase.ai/examples/a195dbdd-0cad-4d59-a0a9-c1e0d2ce525b/input/497f70ae-b5fd-4b59-90a6-31d3d0523cc6.glb'})
 print(result["outputs"])
 ```
 
@@ -46,7 +46,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("tripo3d/tripo/texture", {
-  "model_url": "https://static.sandbase.ai/examples/tripo3d/tripo/shared/object.glb"
+  "delight": true,
+  "image": "https://static.sandbase.ai/examples/a195dbdd-0cad-4d59-a0a9-c1e0d2ce525b/input/724465ac-f573-4053-b8ae-616aab9984ea.jpg",
+  "model_url": "https://static.sandbase.ai/examples/a195dbdd-0cad-4d59-a0a9-c1e0d2ce525b/input/497f70ae-b5fd-4b59-90a6-31d3d0523cc6.glb"
 });
 console.log(result.outputs);
 ```
@@ -56,7 +58,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "tripo3d/tripo/texture", sandbase.Params{
-	"model_url": "https://static.sandbase.ai/examples/tripo3d/tripo/shared/object.glb",
+	"delight": true,
+	"image": "https://static.sandbase.ai/examples/a195dbdd-0cad-4d59-a0a9-c1e0d2ce525b/input/724465ac-f573-4053-b8ae-616aab9984ea.jpg",
+	"model_url": "https://static.sandbase.ai/examples/a195dbdd-0cad-4d59-a0a9-c1e0d2ce525b/input/497f70ae-b5fd-4b59-90a6-31d3d0523cc6.glb",
 })
 ```
 

@@ -141,6 +141,17 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "4:5",
+        "prompt": "Photorealistic portrait of a woman welder in a steel fabrication workshop, flipping up her welding mask with a gloved hand, soot on her cheek, orange sparks behind her, blue-hour light from a roll-up door, 85mm lens"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e0da940d-4550-4538-b40e-1a7d8ef51be3/output/d4a6f084-713c-461e-b471-29f96f4cad31.jpg"
+        }
+      ]
     }
   ],
   "readme": "# Flux 2 Pro Text to Image\n\nFLUX.2 [pro], BFL's production tier: high quality at a predictable per-image price. Text to image.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `output_format` | `jpeg` / `png` | `jpeg` | Output file format. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `16:9` | Output shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.03 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.03 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write subject, setting, composition, style, then light.\n- Quote any text that must appear.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther FLUX.2 endpoints: `bfl/flux-2/max`, `bfl/flux-2/flex`, `bfl/flux-2/dev`, `bfl/flux-2/turbo`, `bfl/flux-2/pro/edit`.\n",

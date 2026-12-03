@@ -65,12 +65,12 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 |---|---|---|---|
 | `seed` | integer |  | Random seed for reproducible generation. range 0–2147483647 |
 | `prompt` | string | yes | The prompt to generate the video.  |
-| `resolution` | string |  | The resolution of the video. one of: `480p`; default `"480p"` |
+| `resolution` | string |  | The resolution of the video. one of: `720p`; default `"720p"` |
 | `aspect_ratio` | string |  | The aspect ratio of the generated image. one of: `16:9`, `9:16`; default `"16:9"` |
 
 ## Details
 
-Hunyuan Video 1.5, Tencent's open video model, turns a prompt into a short 480p clip.
+Hunyuan Video 1.5, Tencent's open video model, turns a prompt into a 5-second 720p clip.
 
 ### Fields
 
@@ -78,7 +78,7 @@ Hunyuan Video 1.5, Tencent's open video model, turns a prompt into a short 480p 
 |---|---|---|---|
 | `prompt` | string, required | — | Text instruction. |
 | `aspect_ratio` | `16:9` / `9:16` | `16:9` | Output frame shape. |
-| `resolution` | `480p` | `480p` | Sets the per-second rate. |
+| `resolution` | `720p` | `720p` | Output is 720p. |
 | `seed` | integer 0–2147483647 | random | Fix it to compare prompt changes. |
 
 ### Billing
@@ -97,7 +97,7 @@ Failed runs are not charged.
 
 ### Limits
 
-- 480p only.
+- 720p only; each clip is 5 seconds.
 
 ---
 Machine-readable: [`catalog/models/tencent/hunyuan-video/1.5/text-to-video.json`](../../../../../catalog/models/tencent/hunyuan-video/1.5/text-to-video.json) · Store page: https://www.sandbase.ai/model/tencent/hunyuan-video/1.5/text-to-video
