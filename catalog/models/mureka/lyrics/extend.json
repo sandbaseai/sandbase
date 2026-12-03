@@ -99,6 +99,39 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "lyrics": "[Verse]\n In the stormy night, I wander alone\nLost in the rain, feeling like I have been thrown"
+      },
+      "output": [
+        {
+          "lyrics": "With every tear, a new dawn is shown"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "lyrics": "[Verso]\nZapatos rojos en el escaparate\nbrillan bajo la luz de la tarde\nlos miro cada día al pasar\ny sueño con salir a bailar\n\n[Coro]\nTacón, tacón, que suene el corazón\nesta noche bailo sin razón"
+      },
+      "output": [
+        {
+          "lyrics": "Suelto las cuerdas, que el ritmo nos guíe"
+        }
+      ]
+    },
+    {
+      "input": {
+        "lyrics": "[Verse]\nFound it on the last rack, corduroy and brown\nSomebody's initials stitched inside the gown\nPockets full of ticket stubs from towns I've never seen\nIt fits me like it knew me, like it's waited here for me\n\n[Chorus]\nSecond-hand stories, I'm wearing them well\nEvery loose thread has a secret to tell"
+      },
+      "output": [
+        {
+          "lyrics": "Third-hand wisdom, I'm living it bold"
+        }
+      ]
+    }
+  ],
   "readme": "# Mureka Lyrics Extension\n\nMureka Lyrics Extension continues lyrics you already have, keeping their theme and section structure.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `lyrics` | string, required | — | Lyrics to continue, with section labels. |\n\n## Output\n\n- `lyrics`: the extended lyrics.\n\n## Billing\n\n$0.002 per extension.\n\n| Request | Price |\n|---|---|\n| One request | $0.002 |\n| 100 requests | $0.20 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Keep section labels in the input so the continuation follows the same structure.\n\n## Also on SandBase\n\nRelated: `mureka/lyrics`, `mureka/9.5/song`.\n",
   "cover_url": "https://static.sandbase.ai/covers/mureka/lyrics/extend/cover-v9-413c548b8b.jpg",
   "page_url": "https://www.sandbase.ai/model/mureka/lyrics/extend",

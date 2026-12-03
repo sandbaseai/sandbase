@@ -122,6 +122,42 @@
     ],
     "reference_price": 0.004167
   },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/8f2fae53-004d-40a6-bda5-b3b63cef537d/input/78a3ce1d-29f7-4c60-a516-e8bd9dba5d02.mp3"
+      },
+      "output": [
+        {
+          "text": " Maria, what do we do today? No, I don't know. We do pollo frito, or pollo asado, or something. Mejor a plancha, I don't know what we do. A plancha. And we do a salad with tomato and all that stuff. So, what do we do today?"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/3affb5d5-f216-4417-8224-cb819b5fbc32/input/8d34e3a9-bf1e-4e2b-80eb-e13b82e567bf.wav",
+        "language": "pt",
+        "punctuation": false
+      },
+      "output": [
+        {
+          "text": " pessoal atenção os surdos entram primeiro depois os tamborins"
+        }
+      ]
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/6ad4e297-2ccb-46a8-94a3-faed7d4864ed/input/a607a4cb-dc74-41aa-a8c3-16d2d60a27ba.wav",
+        "language": "ja"
+      },
+      "output": [
+        {
+          "text": " のテーマは、あたのお日です。アニメのアフレコでは、かがば、していないこともいいんです。だから、のが一番、おなんですよ。"
+        }
+      ]
+    }
+  ],
   "readme": "# Cohere Transcribe\n\nCohere Transcribe turns recorded speech in 14 languages into clean text, ready for search, analytics and automation.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Recording to transcribe (mp3, mp4, m4a, wav, webm, ogg, flac). |\n| `language` | string | `en` | Spoken language of the recording. |\n| `punctuation` | boolean | true | Add punctuation and capitalization. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `text` | Full transcript. |\n\n## Billing\n\n$0.25 per hour of input audio ($0.004167 per minute), billed per started second of the measured audio length. If the length cannot be read, the quote assumes 10 minutes.\n\n| Audio | Price |\n|---|---|\n| 1 min | $0.004167 |\n| 10 min | $0.041667 |\n| 60 min | $0.25 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `openai/wizper`, `elevenlabs/scribe-v2`.\n",
   "cover_url": "https://static.sandbase.ai/covers/cohere/transcribe/cover-v9-8b1244b4ee.jpg",
   "page_url": "https://www.sandbase.ai/model/cohere/transcribe",

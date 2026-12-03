@@ -2150,6 +2150,7 @@ steam/app,api,Steam,per_call,0.00015,,,,,,async,POST /v1/run
 steam/app-reviews,api,Steam,per_call,0.03,,,,,,sync,POST /v1/run
 steam/featured,api,Steam,per_call,0.03,,,,,,sync,POST /v1/run
 steam/search,api,Steam,per_call,0.00015,,,,,,async,POST /v1/run
+stepfun/step-5,llm,Stepfun,per_token,,1,2.7,,,,sync,POST /v1/chat/completions
 stepfun/step-5-preview,llm,Stepfun,per_token,,1,2.7,,,,sync,POST /v1/chat/completions
 stockanalysis/market-movers-premarket,api,StockAnalysis,per_call,0.01,,,,,,async,POST /v1/run
 stockanalysis/search-stocks,api,StockAnalysis,per_call,0.01,,,,,,async,POST /v1/run

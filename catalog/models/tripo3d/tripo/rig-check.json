@@ -96,6 +96,42 @@
     "model": "free",
     "per_call": 0
   },
+  "examples": [
+    {
+      "input": {
+        "model_url": "https://static.sandbase.ai/examples/a3bc35ce-9c14-4aee-9681-259defc1d8cb/input/e2ff0fa6-2dc2-497b-96a6-8f9be6f2f66e.glb"
+      },
+      "output": [
+        {
+          "rig_type": "biped",
+          "riggable": true
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "model_url": "https://static.sandbase.ai/examples/73211fb6-7092-4ede-a578-c8c82686356e/input/1c01bb3d-b928-4357-90c1-1ba18eb4c836.glb"
+      },
+      "output": [
+        {
+          "rig_type": "hexapod",
+          "riggable": true
+        }
+      ]
+    },
+    {
+      "input": {
+        "model_url": "https://static.sandbase.ai/examples/4545ab48-9d61-4e37-8de9-a5cec7a25142/input/90a0beda-31f2-4bf3-9770-6debdc2d63d4.fbx"
+      },
+      "output": [
+        {
+          "rig_type": "avian",
+          "riggable": true
+        }
+      ]
+    }
+  ],
   "readme": "# Tripo Rig Check\nTripo Rig Check tells whether a 3D model can be auto-rigged and which skeleton type fits it. Free.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | URL of the 3D model (GLB, FBX, OBJ or STL, up to 150 MB). |\n## Output\n- `riggable`: true when the model can be rigged.\n- `rig_type`: biped, quadruped, hexapod, octopod, avian, serpentine, aquatic or others.\n## Billing\nFree.\nFailed runs are not charged.\n",
   "cover_url": "https://static.sandbase.ai/covers/tripo3d/tripo/rig-check/cover-v9-475911d1e3.jpg",
   "page_url": "https://www.sandbase.ai/model/tripo3d/tripo/rig-check",

@@ -1381,6 +1381,18 @@
    }
   },
   {
+   "id": "stepfun/step-5",
+   "name": "StepFun: Step 5",
+   "description": "Step 5 is StepFun's flagship model for agentic work, built on a sparse Mixture-of-Experts architecture with 27B active and 600B total parameters. It accepts text, image, and video input with a 1M-token context window, and supports tool calling, structured outputs, and configurable reasoning effort. It is the stable release that succeeds Step 5 Preview, designed for software engineering, long-horizon agent workflows, and professional knowledge tasks. StepFun reports higher benchmark scores than\u2026",
+   "context_length": 1000000,
+   "pricing": {
+    "prompt": "0.000001",
+    "completion": "0.0000027",
+    "request": "0",
+    "image": "0"
+   }
+  },
+  {
    "id": "stepfun/step-5-preview",
    "name": "StepFun: Step 5 Preview",
    "description": "Step 5 Preview is StepFun's flagship model for agentic work, built on a sparse Mixture-of-Experts architecture with 27B active and 600B total parameters. It accepts text, image, and video input with a 1M-token context window, and supports tool calling, structured outputs, and configurable reasoning. It is designed for software engineering, long-horizon agent workflows, and professional knowledge tasks. As a preview release, its behavior may change before the stable version.",

@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "elevenlabs/forced-alignment", "audio": "https://static.sandbase.ai/examples/elevenlabs/scribe-v2/input_audio_0.mp3", "text": "<text>"}'
+  -d '{"model": "elevenlabs/forced-alignment", "audio": "https://static.sandbase.ai/examples/a44974a4-2ec8-42cf-9683-d70e450fc785/input/c808398f-94e7-4f6f-aa81-7ceef254913f.wav", "text": "老张的印刷铺开在巷子尽头。每天清晨，他先给铅字上油，再把新到的纸张整整齐齐地码在机器旁边。"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('elevenlabs/forced-alignment', {'audio': 'https://static.sandbase.ai/examples/elevenlabs/scribe-v2/input_audio_0.mp3', 'text': '<text>'})
+result = SandBase().run('elevenlabs/forced-alignment', {'audio': 'https://static.sandbase.ai/examples/a44974a4-2ec8-42cf-9683-d70e450fc785/input/c808398f-94e7-4f6f-aa81-7ceef254913f.wav', 'text': '老张的印刷铺开在巷子尽头。每天清晨，他先给铅字上油，再把新到的纸张整整齐齐地码在机器旁边。'})
 print(result["outputs"])
 ```
 
@@ -39,8 +39,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("elevenlabs/forced-alignment", {
-  "audio": "https://static.sandbase.ai/examples/elevenlabs/scribe-v2/input_audio_0.mp3",
-  "text": "<text>"
+  "audio": "https://static.sandbase.ai/examples/a44974a4-2ec8-42cf-9683-d70e450fc785/input/c808398f-94e7-4f6f-aa81-7ceef254913f.wav",
+  "text": "老张的印刷铺开在巷子尽头。每天清晨，他先给铅字上油，再把新到的纸张整整齐齐地码在机器旁边。"
 });
 console.log(result.outputs);
 ```
@@ -50,8 +50,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "elevenlabs/forced-alignment", sandbase.Params{
-	"audio": "https://static.sandbase.ai/examples/elevenlabs/scribe-v2/input_audio_0.mp3",
-	"text": "<text>",
+	"audio": "https://static.sandbase.ai/examples/a44974a4-2ec8-42cf-9683-d70e450fc785/input/c808398f-94e7-4f6f-aa81-7ceef254913f.wav",
+	"text": "老张的印刷铺开在巷子尽头。每天清晨，他先给铅字上油，再把新到的纸张整整齐齐地码在机器旁边。",
 })
 ```
 

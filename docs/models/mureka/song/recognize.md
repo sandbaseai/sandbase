@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "mureka/song/recognize", "upload_audio_id": "<upload_audio_id>"}'
+  -d '{"model": "mureka/song/recognize", "upload_audio_id": "174588403187713"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('mureka/song/recognize', {'upload_audio_id': '<upload_audio_id>'})
+result = SandBase().run('mureka/song/recognize', {'upload_audio_id': '174588403187713'})
 print(result["outputs"])
 ```
 
@@ -43,7 +43,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("mureka/song/recognize", {
-  "upload_audio_id": "<upload_audio_id>"
+  "upload_audio_id": "174588403187713"
 });
 console.log(result.outputs);
 ```
@@ -53,7 +53,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "mureka/song/recognize", sandbase.Params{
-	"upload_audio_id": "<upload_audio_id>",
+	"upload_audio_id": "174588403187713",
 })
 ```
 

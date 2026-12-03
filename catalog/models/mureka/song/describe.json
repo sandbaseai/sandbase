@@ -118,6 +118,113 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/6b2cb3a4-2e64-42d8-8521-b3e2a7456913/input/3d58da9a-88b9-42a7-8128-28afdd549d60.mp3"
+      },
+      "output": [
+        {
+          "description": "This is an upbeat and optimistic acoustic pop track built around a bright, clean female lead vocal and intricate nylon-string guitar work. The song's foundation is a tight and driving rhythm section, featuring a crisp drum kit with a steady backbeat and a solid bassline that provides a constant forward momentum. The arrangement is richly layered, with a prominent piano playing both rhythmic chords and melodic fills that interweave seamlessly with the guitar. A warm synth pad subtly fills out the background, adding depth without cluttering the mix. The song's structure is dynamic, building from relatively sparse verses into fuller, more expansive choruses where all instruments come together to create a powerful and uplifting sound. The overall mood is overwhelmingly positive and cheerful, designed for maximum catchiness and singalong appeal.",
+          "genres": [
+            "Pop",
+            "Singer-Songwriter",
+            "Acoustic Pop"
+          ],
+          "instruments": [
+            "Lead Vocal (Female, Clear, Light)",
+            "Nylon-String Acoustic Guitar",
+            "Piano",
+            "Drum Kit",
+            "Bass Guitar",
+            "Synth Pad"
+          ],
+          "tags": [
+            "uplifting",
+            "optimistic",
+            "feel-good",
+            "melodic",
+            "catchy",
+            "bright",
+            "cheerful",
+            "sunny",
+            "hopeful",
+            "driving rhythm",
+            "singalong"
+          ]
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/074ba7f0-28a1-4e32-bb5a-58c81ba8283f/input/13867e62-59d8-4193-86b7-d14cb2ae9afc.mp3"
+      },
+      "output": [
+        {
+          "description": "This track is built on a foundation of classic reggae and soul influences, creating a warm and uplifting atmosphere. The arrangement begins sparsely with just a clean piano melody and a soulful male lead vocal, establishing an intimate feel before the full band enters. The rhythm section is defined by a tight, driving drum kit pattern with a prominent snare rimshot and a deep, melodic electric bass line that provides both rhythmic pulse and harmonic depth. Layered on top, hand claps add a percussive texture, while subtle synth pads fill out the background, enhancing the song's spaciousness. The song's structure builds dynamically; verses are more restrained, allowing the vocals to shine, while the choruses erupt into a fuller, more anthemic sound with layered backing vocals that create a rich, singalong quality. The most memorable element is the chorus hook, where the combination of the catchy vocal melody and the driving rhythm creates an irresistibly positive and feel-good mood.",
+          "genres": [
+            "Reggae",
+            "Soul",
+            "Rocksteady"
+          ],
+          "instruments": [
+            "Lead Vocal (Male, Soulful, Raspy)",
+            "Backing Vocals",
+            "Drum Kit",
+            "Electric Bass",
+            "Piano",
+            "Hand Claps",
+            "Synth Pad"
+          ],
+          "tags": [
+            "uplifting",
+            "positive",
+            "feel-good",
+            "summer",
+            "relaxing",
+            "driving",
+            "catchy",
+            "roots reggae",
+            "soulful"
+          ]
+        }
+      ]
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/c5881be6-0df4-406a-8d26-3a13fd2d96d9/input/e380f89e-72fd-4925-ab68-5e97814f43e2.mp3"
+      },
+      "output": [
+        {
+          "description": "This is a vibrant and energetic chiptune track with a distinct video game music aesthetic. The song's identity is defined by its bright, plucky synth lead, which delivers an incredibly catchy and memorable main melody. This lead is supported by a simple but effective harmonic foundation provided by a round, bouncy synth bass line. The rhythm section is driven by a classic, punchy electronic drum kit, featuring a crisp snare and a steady kick pattern that propels the track forward with relentless energy. A subtle shaker adds a light, rhythmic texture to the mix. The arrangement is clean and focused, maintaining a high level of playfulness and excitement throughout. The overall mood is overwhelmingly happy and optimistic, evoking a sense of fun and adventure.",
+          "genres": [
+            "Chiptune",
+            "Video Game Music",
+            "Pop"
+          ],
+          "instruments": [
+            "Synth Lead (Bright, Plucky)",
+            "Synth Bass",
+            "Electronic Drum Kit",
+            "Shaker"
+          ],
+          "tags": [
+            "Upbeat",
+            "Energetic",
+            "Happy",
+            "Playful",
+            "Catchy",
+            "Nostalgic",
+            "Driving",
+            "Bouncy",
+            "8-bit",
+            "Retro"
+          ]
+        }
+      ]
+    }
+  ],
   "readme": "# Mureka Song Description\n\nMureka Song Description listens to an MP3 or M4A song (up to 10 MB) and returns a description, instruments, genres and tags.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | MP3 or M4A, up to 10 MB. |\n\n## Output\n\n- `description`: written description.\n- `instruments`, `genres`, `tags`: lists of strings.\n\n## Billing\n\n$0.10 per analyzed song.\n\n| Request | Price |\n|---|---|\n| One song | $0.10 |\n| 10 songs | $1.00 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `mureka/song/recognize`, `mureka/song/transcribe`.\n",
   "cover_url": "https://static.sandbase.ai/covers/mureka/song/describe/cover-v9-bd8ab7f62f.jpg",
   "page_url": "https://www.sandbase.ai/model/mureka/song/describe",

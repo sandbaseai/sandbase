@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "mureka/lyrics/extend", "lyrics": "[Verse]\nIn the stormy night, I wander alone\nLost in the rain, feeling like I have been thrown"}'
+  -d '{"model": "mureka/lyrics/extend", "lyrics": "[Verse]\n In the stormy night, I wander alone\nLost in the rain, feeling like I have been thrown"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('mureka/lyrics/extend', {'lyrics': '[Verse]\nIn the stormy night, I wander alone\nLost in the rain, feeling like I have been thrown'})
+result = SandBase().run('mureka/lyrics/extend', {'lyrics': '[Verse]\n In the stormy night, I wander alone\nLost in the rain, feeling like I have been thrown'})
 print(result["outputs"])
 ```
 
@@ -43,7 +43,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("mureka/lyrics/extend", {
-  "lyrics": "[Verse]\nIn the stormy night, I wander alone\nLost in the rain, feeling like I have been thrown"
+  "lyrics": "[Verse]\n In the stormy night, I wander alone\nLost in the rain, feeling like I have been thrown"
 });
 console.log(result.outputs);
 ```
@@ -53,7 +53,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "mureka/lyrics/extend", sandbase.Params{
-	"lyrics": "[Verse]\nIn the stormy night, I wander alone\nLost in the rain, feeling like I have been thrown",
+	"lyrics": "[Verse]\n In the stormy night, I wander alone\nLost in the rain, feeling like I have been thrown",
 })
 ```
 

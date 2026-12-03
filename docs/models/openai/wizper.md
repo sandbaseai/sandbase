@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "openai/wizper"}'
+  -d '{"model": "openai/wizper", "audio": "https://static.sandbase.ai/examples/9a8dcd55-ad4d-4ef6-b8a6-fb977acc926e/input/a854cae2-ac54-4df5-bb68-324477ae2ae5.wav", "language": "zh", "task": "transcribe"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('openai/wizper', {})
+result = SandBase().run('openai/wizper', {'audio': 'https://static.sandbase.ai/examples/9a8dcd55-ad4d-4ef6-b8a6-fb977acc926e/input/a854cae2-ac54-4df5-bb68-324477ae2ae5.wav', 'language': 'zh', 'task': 'transcribe'})
 print(result["outputs"])
 ```
 
@@ -36,7 +36,11 @@ print(result["outputs"])
 ```ts
 import { SandBase } from "@sandbaseai/sdk";
 
-const result = await new SandBase().run("openai/wizper", {});
+const result = await new SandBase().run("openai/wizper", {
+  "audio": "https://static.sandbase.ai/examples/9a8dcd55-ad4d-4ef6-b8a6-fb977acc926e/input/a854cae2-ac54-4df5-bb68-324477ae2ae5.wav",
+  "language": "zh",
+  "task": "transcribe"
+});
 console.log(result.outputs);
 ```
 
@@ -44,7 +48,11 @@ console.log(result.outputs);
 
 ```go
 c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "openai/wizper", sandbase.Params{})
+run, err := c.Run(ctx, "openai/wizper", sandbase.Params{
+	"audio": "https://static.sandbase.ai/examples/9a8dcd55-ad4d-4ef6-b8a6-fb977acc926e/input/a854cae2-ac54-4df5-bb68-324477ae2ae5.wav",
+	"language": "zh",
+	"task": "transcribe",
+})
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

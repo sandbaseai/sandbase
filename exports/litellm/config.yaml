@@ -938,6 +938,14 @@ model_list:
     model_info:
       input_cost_per_token: 1.3e-07
       output_cost_per_token: 0
+  - model_name: stepfun/step-5
+    litellm_params:
+      model: openai/stepfun/step-5
+      api_base: https://api.sandbase.ai/v1
+      api_key: os.environ/SANDBASE_API_KEY
+    model_info:
+      input_cost_per_token: 1e-06
+      output_cost_per_token: 2.7e-06
   - model_name: stepfun/step-5-preview
     litellm_params:
       model: openai/stepfun/step-5-preview

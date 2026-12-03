@@ -692,6 +692,12 @@
    "owned_by": "openai"
   },
   {
+   "id": "stepfun/step-5",
+   "object": "model",
+   "created": 0,
+   "owned_by": "stepfun"
+  },
+  {
    "id": "stepfun/step-5-preview",
    "object": "model",
    "created": 0,

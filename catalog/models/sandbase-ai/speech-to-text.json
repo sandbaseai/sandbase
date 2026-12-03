@@ -100,6 +100,40 @@
     ],
     "reference_price": 0.048
   },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/4b8b8397-de01-49aa-abb8-02096669df03/input/3a95e2f8-e4d9-4657-aa60-53f899defd8d.mp3"
+      },
+      "output": [
+        {
+          "text": "Artificial intelligence AI refers to the simulation of human intelligence in machines that are programmed To think, learn and adapt like humans, it encompasses a wide range of technologies, including including machine learning natural language processing computer vision and robotics AI systems are are capable of analyzing vast amounts of data, identifying patterns, making decisions. and even predicting future outcomes with remarkable accuracy from virtual assistance and recommendations. Engines to autonomous vehicle medical diagnostics. AI is transferring. performing industries and redefining the way we live and work. In healthcare AI helps detect Diseases early in personalized treatment plans. In finance, it enhances fraud detection and algorithms. Despite its immense potential, AI also raises ethical and societal concerns such as jobs. Displacement data privacy and decision making transparency ensuring responsible development and Deployment of AI is crucial to mitigate risks and maximize its benefits. As research progresses, AI is expected to become even more advanced and integrated into our daily lives, driving innovation efficiency. across all sectors. Its future lies in creating systems that not only perform their own. complex tasks, but also understand and interact with the world in human like ways. Ultimately. contributing to a smarter, more connected and efficient world."
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/674e20d7-4b0d-46e5-9fde-71839404e94c/input/b5ead00b-b6fd-432b-9728-3e403bd4c651.wav",
+        "punctuation": false
+      },
+      "output": [
+        {
+          "text": "attack on the last climb the corridor of the maillot orange gets up and then they are the first to be able to get the first to be able to get the first to be able to get the first to be able to get the first to be able to get the first to be able to get the first to be able to get the first to be able to get the first to be able to get the first to be able to aha it's already fifteen seconds"
+        }
+      ]
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/7e51800e-8549-4c9c-97c4-12b73aba7da8/input/195ca9f7-e563-4daf-8052-c0b127e2f3a9.wav"
+      },
+      "output": [
+        {
+          "text": "The train now arriving at platform four is the twelve fifteen service to the coast. Calling at all stations. Please stand behind the yellow line. The front two carriages will be quiet. coaches."
+        }
+      ]
+    }
+  ],
   "readme": "# Canary Speech to Text\n\nNVIDIA Canary transcription for long recordings, with built-in punctuation and capitalization.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Recording to transcribe. |\n| `punctuation` | boolean | true | Add punctuation and capitalization. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `text` | Full transcript. |\n\n## Billing\n\n$0.0008 per second of input audio ($0.048 per minute), billed per started second of the measured length. If the length cannot be read, the quote assumes 10 minutes.\n\n| Audio | Price |\n|---|---|\n| 1 min | $0.048 |\n| 10 min | $0.48 |\n| 30 min | $1.44 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `sandbase-ai/speech-to-text/turbo`, `openai/wizper`.\n",
   "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/speech-to-text/cover-v9-633d8d087e.jpg",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/speech-to-text",

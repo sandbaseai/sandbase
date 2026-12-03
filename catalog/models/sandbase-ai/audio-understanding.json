@@ -111,6 +111,43 @@
     ],
     "reference_price": 0.01
   },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/e7689774-e5a2-470c-b0ef-6616c9d25d86/input/c135d046-fb4d-4a12-b396-8f852d6bd1bf.mp3",
+        "prompt": "What is being discussed in this audio?"
+      },
+      "output": [
+        {
+          "text": "Based on the audio, the two speakers, a man and a woman named Maria, are discussing **what to have for dinner**.\n\nThe man suggests fried or roasted chicken. The woman prefers grilled chicken (\"a la plancha\") because it's less fattening. They agree on grilled chicken and also decide to make a salad to go with it."
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/09dba1b6-0c9c-42b8-b209-b3e3cd6236df/input/59e99de8-fc05-4336-a026-0ad7b9e9eda4.wav",
+        "detailed_analysis": true,
+        "prompt": "Summarise in English what the guide says, and describe their tone and pace."
+      },
+      "output": [
+        {
+          "text": "Of course. Here is a detailed analysis of the audio clip.\n\n### Summary of the Guide's Speech\n\nThe guide welcomes a group to Montmartre, a famous district in Paris. Standing at the bottom of a hill, she points out a small, cobblestone street behind her that ascends to the basilica (the Sacré-Cœur). She provides a brief historical insight, explaining that in the 19th century, painters were drawn to this area because the rents were low. She finishes with a practical warning, telling the group to watch their step as they begin to walk up the hill slowly.\n\n### Tone and Pace\n\n*   **Tone:** The guide's tone is welcoming, friendly, and informative. She speaks with the calm authority of an experienced tour guide, making her listeners feel both engaged and well-cared for. Her warning about the steps is delivered in a gentle, concerned manner.\n*   **Pace:** Her pace is measured and unhurried. She speaks clearly and deliberately, allowing her audience to easily understand and absorb the information. The pace perfectly matches her final instruction to \"go up slowly,\" reinforcing a relaxed and comfortable touring atmosphere.\n\n---\n\n### Detailed Analysis\n\n#### Main Topics and Themes Discussed\n*   **Introduction to Montmartre:** The audio serves as an initial orientation to the location.\n*   **Geography and Architecture:** The guide highlights the physical characteristics of the area, specifically the \"petite rue pavée\" (small cobblestone street) and the upward climb to the basilica.\n*   **Artistic History:** A key theme is the historical significance of Montmartre as a 19th-century hub for artists, linking the location to its bohemian past.\n*   **Practical Guidance and Safety:** The tour involves physical activity (walking uphill), and the guide addresses this with a safety warning about the steps.\n\n#### Speakers and their Characteristics\n*   There is one speaker, a woman who is clearly a tour guide.\n*   She speaks standard, fluent French with excellent enunciation, suggesting she is a native speaker or professionally trained.\n*   Her delivery is characteristic of a professional guide: she seamlessly blends a warm welcome with historical facts and practical instructions.\n\n#### Emotional Tone and Atmosphere\n*   The emotional tone is positive, pleasant, and engaging. The speaker's friendly voice creates a welcoming atmosphere right from the start.\n*   The atmosphere feels authentic and \"on-location,\" as if the listener is standing at the foot of the hill in Montmartre, about to begin the ascent. It’s calm and anticipatory.\n\n#### Key Points and Arguments\nThe guide presents a series of key points rather than an argument:\n1.  **Welcome:** The group has arrived in Montmartre.\n2.  **Orientation:** A specific cobblestone street leads up to the famous basilica.\n3.  **Historical Context:** Painters came here in the 19th century for economic reasons (low rent).\n4.  **Instruction:** The group must be careful as they are now beginning their slow ascent.\n\n#### Background Sounds and Context\n*   **Background Sounds:** The audio is very clean, with no discernible background noise like traffic, wind, or other people talking. This suggests it might be a professional recording for an audio guide (e.g., for a self-guided tour app) rather than a live recording of a tour with a group.\n*   **Context:** The context is clearly the beginning of a walking tour in Montmartre, Paris. The group is positioned at a lower point and is about to walk up the hill toward the iconic Sacré-Cœur Basilica.\n\n#### Language and Communication Style\n*   **Language:** The guide uses simple, clear, and accessible French.\n*   **Communication Style:** Her style is direct and inclusive. She uses \"Bienvenue\" to welcome the group and \"Attention\" to give a direct command. The use of \"on monte\" (\"we are going up\") is a common French construction that creates a sense of a shared, collective experience, making the group feel united in the activity.\n\n#### Overall Mood and Sentiment\n*   **Mood:** The overall mood is calm, educational, and pleasant. It sets a positive and relaxed tone for the tour that is about to unfold.\n*   **Sentiment:** The sentiment is entirely positive. The guide successfully establishes herself as a friendly and competent host, making the listeners feel welcome and excited for the experience ahead."
+        }
+      ]
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/444ae58c-73e9-449a-a50f-240d9a00a6e3/input/8751afec-51dc-48ee-b4d1-f24f693f8990.mp3",
+        "prompt": "What kind of event is this, and what happens in the last few seconds?"
+      },
+      "output": [
+        {
+          "text": "Based on the audio and visual cues, here's an analysis of the event:\n\n**What kind of event is this?**\n\nThis appears to be a **live performance event in a theater or concert hall**.\n\nThe combination of the massive, enthusiastic crowd cheering and the visual of a lit stage with an audience in the foreground points to events such as:\n*   A play or musical (at the end of a powerful scene or the final curtain call)\n*   An opera\n*   A concert (especially classical, or the end of a major performance)\n*   An award ceremony\n\nThe audience's roar suggests a highly emotional and appreciative response to something that just happened on stage.\n\n**What happens in the last few seconds?**\n\nIn the last few seconds of the audio, the sound of the crowd's vocal cheering and roaring begins to subside and is replaced by the distinct, rhythmic sound of **widespread applause**. The cheering transitions into clapping as the audience continues to show their appreciation."
+        }
+      ]
+    }
+  ],
   "readme": "# Audio Understanding\n\nAsk a question about an audio recording and get a text answer: topics, speakers, emotions, sounds and more.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Recording to analyze. |\n| `prompt` | string, required | — | Question about the audio, up to 10,000 characters. |\n| `detailed_analysis` | boolean | false | Ask for a longer, more detailed answer. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `text` | Answer to the prompt. |\n\n## Billing\n\n$0.01 per started 5 seconds of input audio ($0.12 per minute), using the measured audio length. If the length cannot be read, the quote assumes 10 minutes.\n\n| Audio | Price |\n|---|---|\n| 5 s | $0.01 |\n| 1 min | $0.12 |\n| 5 min | $0.60 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Ask one specific question per request, such as the main topic, the number of speakers or the mood.\n",
   "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/audio-understanding/cover-v9-f7bab23229.jpg",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/audio-understanding",

@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "elevenlabs/scribe-v2"}'
+  -d '{"model": "elevenlabs/scribe-v2", "audio": "https://static.sandbase.ai/examples/5ca39c94-fdd8-4320-b916-66282d2b3ac1/input/ace89b63-3479-49a1-a1c9-caa2c0fc87a9.wav", "diarize": false}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('elevenlabs/scribe-v2', {})
+result = SandBase().run('elevenlabs/scribe-v2', {'audio': 'https://static.sandbase.ai/examples/5ca39c94-fdd8-4320-b916-66282d2b3ac1/input/ace89b63-3479-49a1-a1c9-caa2c0fc87a9.wav', 'diarize': False})
 print(result["outputs"])
 ```
 
@@ -38,7 +38,10 @@ print(result["outputs"])
 ```ts
 import { SandBase } from "@sandbaseai/sdk";
 
-const result = await new SandBase().run("elevenlabs/scribe-v2", {});
+const result = await new SandBase().run("elevenlabs/scribe-v2", {
+  "audio": "https://static.sandbase.ai/examples/5ca39c94-fdd8-4320-b916-66282d2b3ac1/input/ace89b63-3479-49a1-a1c9-caa2c0fc87a9.wav",
+  "diarize": false
+});
 console.log(result.outputs);
 ```
 
@@ -46,7 +49,10 @@ console.log(result.outputs);
 
 ```go
 c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "elevenlabs/scribe-v2", sandbase.Params{})
+run, err := c.Run(ctx, "elevenlabs/scribe-v2", sandbase.Params{
+	"audio": "https://static.sandbase.ai/examples/5ca39c94-fdd8-4320-b916-66282d2b3ac1/input/ace89b63-3479-49a1-a1c9-caa2c0fc87a9.wav",
+	"diarize": false,
+})
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

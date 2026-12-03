@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "mureka/files/upload", "file": "<file>", "purpose": "reference"}'
+  -d '{"model": "mureka/files/upload", "file": "https://static.sandbase.ai/examples/94a01361-5278-464b-8360-b337262f05e7/input/39944de1-1946-4001-8cd4-3a39b3316f1f.mp3", "purpose": "audio"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('mureka/files/upload', {'file': '<file>', 'purpose': 'reference'})
+result = SandBase().run('mureka/files/upload', {'file': 'https://static.sandbase.ai/examples/94a01361-5278-464b-8360-b337262f05e7/input/39944de1-1946-4001-8cd4-3a39b3316f1f.mp3', 'purpose': 'audio'})
 print(result["outputs"])
 ```
 
@@ -43,8 +43,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("mureka/files/upload", {
-  "file": "<file>",
-  "purpose": "reference"
+  "file": "https://static.sandbase.ai/examples/94a01361-5278-464b-8360-b337262f05e7/input/39944de1-1946-4001-8cd4-3a39b3316f1f.mp3",
+  "purpose": "audio"
 });
 console.log(result.outputs);
 ```
@@ -54,8 +54,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "mureka/files/upload", sandbase.Params{
-	"file": "<file>",
-	"purpose": "reference",
+	"file": "https://static.sandbase.ai/examples/94a01361-5278-464b-8360-b337262f05e7/input/39944de1-1946-4001-8cd4-3a39b3316f1f.mp3",
+	"purpose": "audio",
 })
 ```
 

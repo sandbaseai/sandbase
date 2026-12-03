@@ -103,6 +103,42 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "prompt": "Embrace of Night"
+      },
+      "output": [
+        {
+          "lyrics": "[Verse]\nThe coffee’s cold and the clock is slow.\nI’ve got nowhere left that I need to go.\nI pull the curtains and I lock the door.\nI don't want to see the sun anymore.\n\n[Chorus]\nGive me the dark and the quiet air.\nI’ll find a little bit of comfort there.\nSafe in the embrace of night.\nSafe in the embrace of night.\n\n[Verse]\nThere’s a heavy peace when the traffic dies.\nNo more keeping up with the busy lies.\nI can be myself when the world is gone.\nI don’t have to wait for a better dawn.\n\n[Chorus]\nGive me the dark and the quiet air.\nI’ll find a little bit of comfort there.\nSafe in the embrace of night.\nSafe in the embrace of night.\n\n[Verse]\nThe moon is hanging like a friendly face.\nWatching over all this empty space.\nI’m sinking down where the shadows grow.\nLetting everything I carry go.\n\n[Chorus]\nGive me the dark and the quiet air.\nI’ll find a little bit of comfort there.\nSafe in the embrace of night.\nSafe in the embrace of night.\n\n[Outro]",
+          "title": "Embrace of Night"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "prompt": "Le vieux manège qui tourne encore la nuit, une chanson française nostalgique"
+      },
+      "output": [
+        {
+          "lyrics": "[Verse]\nLa fête foraine a plié ses bagages\nSous le ciel lourd du vieux quartier\nIl ne reste qu'un drôle d'équipage\nSur le parquet de bois usé\nLes chevaux de bois n'ont plus d'âge\nLeurs yeux de verre sont fatigués\nIls font encore le même voyage\nDans le silence des allées\n\n[Chorus]\nTourne, tourne, vieux manège\nDanse encore une dernière fois\nLe temps tombe comme la neige\nDans tes bras de bois\nTourne, tourne, vieux manège\nOn oublie tout ce qu'on voit\nTourne encore, vieux manège\nRien que pour moi\n\n[Verse]\nOn entend grincer la mécanique\nUn vieux ressort qui veut chanter\nC'est une étrange et douce musique\nQui nous ramène à l'autre été\nTu tenais fort la barre métallique\nJe regardais tes cheveux voler\nLe monde était un grand cirque\nEt nous ne voulions plus rentrer\n\n[Chorus]\nTourne, tourne, vieux manège\nDanse encore une dernière fois\nLe temps tombe comme la neige\nDans tes bras de bois\nTourne, tourne, vieux manège\nOn oublie tout ce qu'on voit\nTourne encore, vieux manège\nRien que pour moi\n\n[Bridge]\nLes lumières s'éteignent une à une\nSur le miroir des souvenirs\nOn décroche enfin le croissant de lune\nPour ne plus jamais repartir\n\n[Chorus]\nTourne, tourne, vieux manège\nDanse encore une dernière fois\nLe temps tombe comme la neige\nDans tes bras de bois\nTourne, tourne, vieux manège\nOn oublie tout ce qu'on voit\nTourne encore, vieux manège\nRien que pour moi\n\n[Outro]",
+          "title": "Le vieux manège"
+        }
+      ]
+    },
+    {
+      "input": {
+        "prompt": "A tender folk song about a grandmother's patchwork quilt sewn from the family's outgrown clothes"
+      },
+      "output": [
+        {
+          "lyrics": "[Verse]\nA pair of overalls that saw the spring,\nA cotton dress that danced in the rain.\nShe saves the parts that remember a thing,\nTo keep us away from the cold and the pain.\nHer silver needle dives through the blue,\nPicking up pieces of me and of you.\n\n[Chorus]\nStitch by stitch, the story grows,\nFrom the muddy knees to the Sunday clothes.\nEvery scrap is a day we lived,\nEvery square is a love she gives.\nStitch by stitch, she holds us tight.\nStitch by stitch, through the winter night.\n\n[Verse]\nThe flannel shirt that Grandpa used to wear,\nA ribbon from a birthday in July.\nShe finds a place for every little tear,\nUnder the gaze of a needle’s eye.\nIt’s heavy on the lap but light on the heart,\nHealing the world, one little part.\n\n[Chorus]\nStitch by stitch, the story grows,\nFrom the muddy knees to the Sunday clothes.\nEvery scrap is a day we lived,\nEvery square is a love she gives.\nStitch by stitch, she holds us tight.\nStitch by stitch, through the winter night.\n\n[Bridge]\nThe colors don't match and the edges are frayed,\nBut that’s how a life and a family are made.\nIt’s a map of the years that have hurried along,\nWrapped in the hum of a rocking chair song.\n\n[Chorus]\nStitch by stitch, the story grows,\nFrom the muddy knees to the Sunday clothes.\nEvery scrap is a day we lived,\nEvery square is a love she gives.\nStitch by stitch, she holds us tight.\nStitch by stitch, through the winter night.\n\n[Outro]",
+          "title": "Grandma's Patchwork Quilt"
+        }
+      ]
+    }
+  ],
   "readme": "# Mureka Lyrics Generation\n\nMureka Lyrics Generation writes a title and full song lyrics with section labels from a short prompt; the output can go straight into the `lyrics` field of Mureka song models.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Topic, theme or title. |\n\n## Output\n\n- `lyrics`: generated lyrics with section labels.\n- `title`: generated song title.\n\n## Billing\n\n$0.009 per set of lyrics.\n\n| Request | Price |\n|---|---|\n| One request | $0.009 |\n| 100 requests | $0.90 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- A short theme or title works; add mood or story details to steer the words.\n\n## Also on SandBase\n\nRelated: `mureka/lyrics/extend`, `mureka/9.5/song`.\n",
   "cover_url": "https://static.sandbase.ai/covers/mureka/lyrics/cover-v9-61e851a801.jpg",
   "page_url": "https://www.sandbase.ai/model/mureka/lyrics",

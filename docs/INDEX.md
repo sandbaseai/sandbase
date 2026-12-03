@@ -1,12 +1,12 @@
 # SandBase capability index
 
-2980 capabilities · generated 2026-12-03T12:36:22Z
+2981 capabilities · generated 2026-12-03T16:31:00Z
 
 - [api](#api) (2247)
 - [audio](#audio) (162)
 - [embedding](#embedding) (2)
 - [image](#image) (218)
-- [llm](#llm) (136)
+- [llm](#llm) (137)
 - [video](#video) (215)
 
 ## api
@@ -2778,6 +2778,7 @@
 | [`openai/gpt-6.2-sol`](models/openai/gpt-6.2-sol.md) | 2 / 10 per 1M tok | sync | GPT-6.2 Sol is OpenAI's upgrade to GPT-6.1 Sol, positioned below the flagship GPT-6.2 Astra in the GPT-6.2 series,… |
 | [`openai/gpt-6.2-sol-pro`](models/openai/gpt-6.2-sol-pro.md) | 2 / 10 per 1M tok | sync | GPT-6.2 Sol Pro is the same GPT-6.2 Sol model served in OpenAI's pro reasoning mode rather than as different weights.… |
 | [`openai/gpt-oss-120b`](models/openai/gpt-oss-120b.md) | 0.039 / 0.18 per 1M tok | sync | gpt-oss-120b is OpenAI's largest open-weight reasoning model, released in August 2025 under the Apache 2.0 license: a… |
+| [`stepfun/step-5`](models/stepfun/step-5.md) | 1 / 2.7 per 1M tok | sync | Step 5 is StepFun's flagship model for agentic work, built on a sparse Mixture-of-Experts architecture with 27B active… |
 | [`stepfun/step-5-preview`](models/stepfun/step-5-preview.md) | 1 / 2.7 per 1M tok | sync | Step 5 Preview is StepFun's flagship model for agentic work, built on a sparse Mixture-of-Experts architecture with… |
 | [`tencent/hy3`](models/tencent/hy3.md) | 0.132 / 0.528 per 1M tok | sync | Hy3 is a 295B-parameter Mixture-of-Experts model from Tencent (21B active, 192 experts with top-8 routing) built for… |
 | [`tencent/hy4`](models/tencent/hy4.md) | 0.834 / 2.501 per 1M tok | sync | Hy4 is the official release of Tencent Hunyuan's Hy4 generation, following Hy4 Preview with broad improvements,… |

@@ -119,6 +119,43 @@
     ],
     "reference_price": 0.008
   },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/5ca39c94-fdd8-4320-b916-66282d2b3ac1/input/ace89b63-3479-49a1-a1c9-caa2c0fc87a9.wav",
+        "diarize": false
+      },
+      "output": [
+        {
+          "text": "Nesta planta, a cozinha fica aberta para a sala e a varanda recebe sol da manhã. Tiramos uma parede para ganhar luz no corredor"
+        }
+      ]
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/09d59c0e-c53b-4725-a3d2-3ca978f62766/input/a3427ba0-2f84-47fb-84de-85f16bb4c01b.wav",
+        "language_code": "hi",
+        "tag_audio_events": true
+      },
+      "output": [
+        {
+          "text": "गरम गरम चाय अदरक वाली चाय सिर्फ ₹10 में। भैया एक कप ले लीजिए। सुबह की ठंड में इससे अच्छा कुछ नहीं।"
+        }
+      ]
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/0d1bd66a-e288-401c-bf20-96c57bce2693/input/0ac0053b-be23-41d9-842f-418e3a4c1586.wav",
+        "diarize": false,
+        "tag_audio_events": true
+      },
+      "output": [
+        {
+          "text": "You push open the iron gate. The torchlight shows a long hall of statues, each holding a sword pointed at the floor. One statue is missing its sword. Roll for perception"
+        }
+      ]
+    }
+  ],
   "readme": "# Scribe V2\n\nElevenLabs Scribe v2 transcribes speech in 90+ languages with speaker diarization and tags for non-speech audio events.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio URL | — | Audio or video URL. |\n| `tag_audio_events` | boolean | true | Mark laughter, music, and other events. |\n| `diarize` | boolean | true | Label who is speaking. |\n| `language_code` | string | — | Force a language; omit to detect. |\n\n## Billing\n\n$0.008 per started minute of audio. The quote before submission assumes 1 minute; the final charge uses the measured length.\n\n| Audio | Price |\n|---|---|\n| 1 min | $0.008 |\n| 10 min | $0.08 |\n| 60 min | $0.48 |\n\nFailed runs are not charged.\n",
   "cover_url": "https://static.sandbase.ai/covers/elevenlabs/scribe-v2/cover-v9-2747cf7c8d.jpg",
   "page_url": "https://www.sandbase.ai/model/elevenlabs/scribe-v2",

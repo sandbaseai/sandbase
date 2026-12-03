@@ -1,14 +1,14 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-03T12:36:22Z",
+ "generated_at": "2026-12-03T16:31:00Z",
  "base_url": "https://api.sandbase.ai",
- "count": 2980,
+ "count": 2981,
  "counts_by_type": {
   "api": 2247,
   "image": 218,
   "video": 215,
   "audio": 162,
-  "llm": 136,
+  "llm": 137,
   "embedding": 2
  },
  "models": [
@@ -57529,6 +57529,32 @@
     }
    },
    "record": "catalog/models/openai/gpt-oss-120b.json"
+  },
+  {
+   "name": "stepfun/step-5",
+   "display_name": "StepFun: Step 5",
+   "type": "llm",
+   "vendor": "Stepfun",
+   "description": "Step 5 is StepFun's flagship model for agentic work, built on a sparse Mixture-of-Experts architecture with 27B active and 600B total parameters. It accepts text, image, and video input with a 1M-token context window, and supports tool calling, structured outputs, and…",
+   "tags": [
+    "chat",
+    "vision",
+    "reasoning",
+    "structured_output",
+    "function_calling"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/chat/completions",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 1,
+     "output": 2.7
+    }
+   },
+   "record": "catalog/models/stepfun/step-5.json"
   },
   {
    "name": "stepfun/step-5-preview",

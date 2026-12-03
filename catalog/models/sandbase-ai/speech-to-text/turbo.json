@@ -100,6 +100,39 @@
     ],
     "reference_price": 0.048
   },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/76d25044-ff35-4ddc-b97b-f319a2374e25/input/3404ec9f-511c-4d80-9d6c-8944ac8f208c.mp3"
+      },
+      "output": [
+        {
+          "text": "Artificial intelligence AI refers to the simulation of human intelligence in machines that are programmed to think, learn and adapt like humans. It encompasses a wide range of technologies, including capable of analyzing vast amounts of data, identifying patterns, making decisions. And even predicting future outcomes with remarkable accuracy from virtual assistance and recommendations. diseases early in personalized treatment plans in finance, it enhances fraud detection and algorithms. Rhythmic trading. Despite its immense potential, AI also raises ethical and societal concerns such as jobs. Job displacement, data privacy and decision making transparency, ensuring responsible development and deployment. Deployment of AI is crucial to mitigate risks and maximize its benefits as research progresses. AI is expected to become even more advanced and integrated into our daily lives, driving innovation efficiency. across all sectors. Its future lies in creating systems that not only perform complex task, but also understand and interact with the world in human like ways. Ultimately, contributing to a smarter, more connected and efficient world."
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/4b0d7e35-ad9a-4885-8000-b75b5fb34ea8/input/c9ac08fa-4a9b-4347-b976-82bb7beaec10.wav"
+      },
+      "output": [
+        {
+          "text": "We are today at the Volksfest. Behind me turns the Liesenrad, and over all wheat it's after burnt mandlen. Gleich plays the blasphemy in the great tent, as a comte mitte."
+        }
+      ]
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/758a3eec-169a-4f60-9361-af588c0b1095/input/a1f3d6c1-7ab1-47e5-a92d-2453aa6d0fee.wav"
+      },
+      "output": [
+        {
+          "text": "The footbridge is a single steel arch, about eighty meters long. We kept the deck very thin so that"
+        }
+      ]
+    }
+  ],
   "readme": "# Canary Speech to Text Turbo\n\nFaster NVIDIA Canary transcription for long recordings, with built-in punctuation and capitalization.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Recording to transcribe. |\n| `punctuation` | boolean | true | Add punctuation and capitalization. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `text` | Full transcript. |\n\n## Billing\n\n$0.0008 per second of input audio ($0.048 per minute), billed per started second of the measured length. If the length cannot be read, the quote assumes 10 minutes.\n\n| Audio | Price |\n|---|---|\n| 1 min | $0.048 |\n| 10 min | $0.48 |\n| 30 min | $1.44 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `sandbase-ai/speech-to-text`, `openai/wizper`.\n",
   "cover_url": "https://static.sandbase.ai/covers/sandbase-ai/speech-to-text/turbo/cover-v9-870feb1b2d.jpg",
   "page_url": "https://www.sandbase.ai/model/sandbase-ai/speech-to-text/turbo",

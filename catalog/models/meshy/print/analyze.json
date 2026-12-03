@@ -120,6 +120,62 @@
     "model": "free",
     "per_call": 0
   },
+  "examples": [
+    {
+      "input": {
+        "intended_print_longest_side_mm": 80,
+        "model_url": "https://static.sandbase.ai/examples/12caf7af-29a9-4f4e-8a09-4a881d6e8409/input/a98bdec7-c8d1-434c-88a4-c60abb8d22df.glb",
+        "printer_type": "sla"
+      },
+      "output": [
+        {
+          "error_count": 1,
+          "issue_count": 4,
+          "metrics": {
+            "degenerate_faces": 3145724,
+            "holes": 2,
+            "is_watertight": false,
+            "non_manifold_edges": 7160,
+            "volume": 6.785171664742539e-06
+          },
+          "status": "error",
+          "thin_walls": {
+            "has_thin_walls": true,
+            "status": "healthy",
+            "thin_area_ratio": 0.006846743290090604
+          },
+          "warning_count": 3
+        }
+      ]
+    },
+    {
+      "input": {
+        "intended_print_height_mm": 90,
+        "model_url": "https://static.sandbase.ai/examples/094107d5-6f99-46a5-ba08-20593e4a514c/input/e2db90ad-17b7-4ba7-8667-8d6c573a2a59.glb",
+        "printer_type": "fdm"
+      },
+      "output": [
+        {
+          "error_count": 0,
+          "issue_count": 2,
+          "metrics": {
+            "degenerate_faces": 0,
+            "holes": 0,
+            "is_watertight": false,
+            "non_manifold_edges": 15,
+            "volume": 1.826575122529562
+          },
+          "status": "warning",
+          "thin_walls": {
+            "has_thin_walls": true,
+            "status": "healthy",
+            "thin_area_ratio": 0.0013073979930160096
+          },
+          "warning_count": 2
+        }
+      ]
+    }
+  ],
   "readme": "# Meshy Analyze Printability\nMeshy Analyze Printability checks a 3D model for watertightness, holes, non-manifold edges, degenerate faces and thin walls before printing.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | URL of the 3D model (GLB, GLTF, FBX, OBJ or STL) as a public URL or data URI. |\n| `printer_type` | `fdm` / `sla` / `full_color` | — | Printer that sets the minimum wall thickness. |\n| `intended_print_height_mm` | number 1–1000 | — | Planned print height in millimeters (GLB input). |\n| `intended_print_longest_side_mm` | number 1–1000 | — | Planned print size by its longest side in millimeters (exclusive with intended_print_height_mm). |\n## Output\n- `status`: `ok`, `warning` or `error`.\n- `issue_count / error_count / warning_count`: Issue counts.\n- `metrics`: is_watertight, volume, holes, non_manifold_edges, degenerate_faces.\n- `thin_walls`: Thin-wall check when a print size is given.\n## Billing\nFree (Meshy charges 0 credits).\n",
   "cover_url": "https://static.sandbase.ai/covers/meshy/print/analyze/cover-v9-e0e61ea491.jpg",
   "page_url": "https://www.sandbase.ai/model/meshy/print/analyze",

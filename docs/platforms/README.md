@@ -186,6 +186,7 @@
 | [Slickdeals](slickdeals.md) | 2 | data API |
 | [Sprouts Farmers Market](sprouts-farmers-market.md) | 2 | data API |
 | [stability-ai](stability-ai.md) | 2 | audio model |
+| [Stepfun](stepfun.md) | 2 | LLM |
 | [Sync Labs](sync-labs.md) | 2 | video generation model |
 | [Topaz Labs](topaz-labs.md) | 2 | image generation model, video generation model |
 | [Trader Joe's](trader-joe-s.md) | 2 | data API |
@@ -236,7 +237,6 @@
 | [Snapchat](snapchat.md) | 1 | data API |
 | [SoundCloud](soundcloud.md) | 1 | data API |
 | [speridlabs](speridlabs.md) | 1 | image generation model |
-| [Stepfun](stepfun.md) | 1 | LLM |
 | [Substack](substack.md) | 1 | data API |
 | [Unsplash](unsplash.md) | 1 | data API |
 | [Upwork](upwork.md) | 1 | data API |

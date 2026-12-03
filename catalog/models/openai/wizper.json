@@ -230,6 +230,44 @@
     "model": "per_call",
     "per_call": 0.006
   },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/9a8dcd55-ad4d-4ef6-b8a6-fb977acc926e/input/a854cae2-ac54-4df5-bb68-324477ae2ae5.wav",
+        "language": "zh",
+        "task": "transcribe"
+      },
+      "output": [
+        {
+          "text": "这里是冰雪大世界眼前这座冰城堡有三层楼那么高晚上灯一亮整座城堡会变成蓝色和紫色气温零下20度大家记得戴好手套"
+        }
+      ]
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/40ec8cdb-5101-447c-a497-a286c422f64d/input/75c69de4-174d-466d-86c7-014c95296f66.wav",
+        "language": "ja",
+        "task": "translate"
+      },
+      "output": [
+        {
+          "text": "\"Osan konoi no oppunikaru to noi desu\" is a common word, so I can read \"i\" quite well. Here, \"i\" and \"i\" may be the same word."
+        }
+      ]
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/8c465b2c-cf15-4c9b-b911-2a875bd1346d/input/25f58df2-490d-4b75-b9f3-213059c90d7f.wav",
+        "language": "zh",
+        "task": "translate"
+      },
+      "output": [
+        {
+          "text": "You can go for a walk first if you change the screen to a original one for 200 yuan and change the factory for 120 yuan for half an hour."
+        }
+      ]
+    }
+  ],
   "readme": "# Wizper (Whisper v3)\n\nWizper is a fast Whisper v3 speech-to-text model: transcribe audio in about 100 languages, or translate it to English.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio URL | — | Audio or video URL to transcribe. |\n| `task` | `transcribe` / `translate` | `transcribe` | `transcribe` keeps the source language; `translate` outputs English. |\n| `chunk_level` | string | `segment` | Timestamp granularity. |\n| `max_segment_len` | integer 10–29 | 29 | Maximum segment length in seconds. |\n| `language` | `af` / `am` / `ar` / `as` / `az` / `ba` / `be` / `bg` / `bn` / `bo` / `br` / `bs` / `ca` / `cs` / `cy` / `da` / `de` / `el` / `en` / `es` / `et` / `eu` / `fa` / `fi` / `fo` / `fr` / `gl` / `gu` / `ha` / `haw` / `he` / `hi` / `hr` / `ht` / `hu` / `hy` / `id` / `is` / `it` / `ja` / `jw` / `ka` / `kk` / `km` / `kn` / `ko` / `la` / `lb` / `ln` / `lo` / `lt` / `lv` / `mg` / `mi` / `mk` / `ml` / `mn` / `mr` / `ms` / `mt` / `my` / `ne` / `nl` / `nn` / `no` / `oc` / `pa` / `pl` / `ps` / `pt` / `ro` / `ru` / `sa` / `sd` / `si` / `sk` / `sl` / `sn` / `so` / `sq` / `sr` / `su` / `sv` / `sw` / `ta` / `te` / `tg` / `th` / `tk` / `tl` / `tr` / `tt` / `uk` / `ur` / `uz` / `vi` / `yi` / `yo` / `zh` | `en` | Source language code. |\n| `version` | string | `3` | Version of the model to use. |\n| `merge_chunks` | boolean | true | Merge short segments. |\n\n## Billing\n\n$0.006 per request, whatever the audio length.\n\n| Request | Price |\n|---|---|\n| One file | $0.006 |\n\nFailed runs are not charged.\n\n## Limits\n\n- One audio file per request.\n",
   "cover_url": "https://static.sandbase.ai/covers/openai/wizper/cover-v9-d44db7a43d.jpg",
   "page_url": "https://www.sandbase.ai/model/openai/wizper",

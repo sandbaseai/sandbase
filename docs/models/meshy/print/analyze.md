@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "meshy/print/analyze", "model_url": "https://storage.googleapis.com/falserverless/model_tests/video_models/base_basic_shaded.glb"}'
+  -d '{"model": "meshy/print/analyze", "intended_print_longest_side_mm": 80, "model_url": "https://static.sandbase.ai/examples/12caf7af-29a9-4f4e-8a09-4a881d6e8409/input/a98bdec7-c8d1-434c-88a4-c60abb8d22df.glb", "printer_type": "sla"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('meshy/print/analyze', {'model_url': 'https://storage.googleapis.com/falserverless/model_tests/video_models/base_basic_shaded.glb'})
+result = SandBase().run('meshy/print/analyze', {'intended_print_longest_side_mm': 80, 'model_url': 'https://static.sandbase.ai/examples/12caf7af-29a9-4f4e-8a09-4a881d6e8409/input/a98bdec7-c8d1-434c-88a4-c60abb8d22df.glb', 'printer_type': 'sla'})
 print(result["outputs"])
 ```
 
@@ -37,7 +37,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("meshy/print/analyze", {
-  "model_url": "https://storage.googleapis.com/falserverless/model_tests/video_models/base_basic_shaded.glb"
+  "intended_print_longest_side_mm": 80,
+  "model_url": "https://static.sandbase.ai/examples/12caf7af-29a9-4f4e-8a09-4a881d6e8409/input/a98bdec7-c8d1-434c-88a4-c60abb8d22df.glb",
+  "printer_type": "sla"
 });
 console.log(result.outputs);
 ```
@@ -47,7 +49,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "meshy/print/analyze", sandbase.Params{
-	"model_url": "https://storage.googleapis.com/falserverless/model_tests/video_models/base_basic_shaded.glb",
+	"intended_print_longest_side_mm": 80,
+	"model_url": "https://static.sandbase.ai/examples/12caf7af-29a9-4f4e-8a09-4a881d6e8409/input/a98bdec7-c8d1-434c-88a4-c60abb8d22df.glb",
+	"printer_type": "sla",
 })
 ```
 

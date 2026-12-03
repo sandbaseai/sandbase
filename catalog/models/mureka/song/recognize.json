@@ -105,6 +105,2926 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "upload_audio_id": "174588403187713"
+      },
+      "output": [
+        {
+          "duration": 121417,
+          "lyrics_sections": [
+            {
+              "end": 48534,
+              "lines": [
+                {
+                  "end": 24880,
+                  "start": 17774,
+                  "text": "Sunlight on the river, morning in my eyes",
+                  "words": [
+                    {
+                      "end": 18789,
+                      "start": 17774,
+                      "text": "Sunlight"
+                    },
+                    {
+                      "end": 19314,
+                      "start": 18994,
+                      "text": "on"
+                    },
+                    {
+                      "end": 19714,
+                      "start": 19334,
+                      "text": "the"
+                    },
+                    {
+                      "end": 20819,
+                      "start": 19734,
+                      "text": "river,"
+                    },
+                    {
+                      "end": 23054,
+                      "start": 22154,
+                      "text": "morning"
+                    },
+                    {
+                      "end": 23514,
+                      "start": 23074,
+                      "text": "in"
+                    },
+                    {
+                      "end": 24154,
+                      "start": 23534,
+                      "text": "my"
+                    },
+                    {
+                      "end": 24880,
+                      "start": 24174,
+                      "text": "eyes"
+                    }
+                  ]
+                },
+                {
+                  "end": 40080,
+                  "start": 35794,
+                  "text": "Sing along with me under open skies",
+                  "words": [
+                    {
+                      "end": 36314,
+                      "start": 35794,
+                      "text": "Sing"
+                    },
+                    {
+                      "end": 36614,
+                      "start": 36334,
+                      "text": "along"
+                    },
+                    {
+                      "end": 36913,
+                      "start": 36634,
+                      "text": "with"
+                    },
+                    {
+                      "end": 37360,
+                      "start": 36934,
+                      "text": "me"
+                    },
+                    {
+                      "end": 38493,
+                      "start": 37794,
+                      "text": "under"
+                    },
+                    {
+                      "end": 38993,
+                      "start": 38513,
+                      "text": "open"
+                    },
+                    {
+                      "end": 40080,
+                      "start": 39013,
+                      "text": "skies"
+                    }
+                  ]
+                },
+                {
+                  "end": 48534,
+                  "start": 44514,
+                  "text": "Sing along with me, we will learn to fly",
+                  "words": [
+                    {
+                      "end": 44754,
+                      "start": 44534,
+                      "text": "Sing"
+                    },
+                    {
+                      "end": 45334,
+                      "start": 44774,
+                      "text": "along"
+                    },
+                    {
+                      "end": 45614,
+                      "start": 45354,
+                      "text": "with"
+                    },
+                    {
+                      "end": 45960,
+                      "start": 45634,
+                      "text": "me,"
+                    },
+                    {
+                      "end": 46694,
+                      "start": 46174,
+                      "text": "we"
+                    },
+                    {
+                      "end": 47254,
+                      "start": 46714,
+                      "text": "will"
+                    },
+                    {
+                      "end": 47654,
+                      "start": 47274,
+                      "text": "learn"
+                    },
+                    {
+                      "end": 47919,
+                      "start": 47674,
+                      "text": "to"
+                    },
+                    {
+                      "end": 48534,
+                      "start": 48094,
+                      "text": "fly"
+                    }
+                  ]
+                }
+              ],
+              "start": 17774
+            }
+          ]
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "upload_audio_id": "175115245649923"
+      },
+      "output": [
+        {
+          "duration": 131918,
+          "lyrics_sections": [
+            {
+              "end": 118382,
+              "lines": [
+                {
+                  "end": 15549,
+                  "start": 15286,
+                  "text": "Yeah",
+                  "words": [
+                    {
+                      "end": 15549,
+                      "start": 15286,
+                      "text": "Yeah"
+                    }
+                  ]
+                },
+                {
+                  "end": 20160,
+                  "start": 18306,
+                  "text": "Dust on the cardboard sleeve",
+                  "words": [
+                    {
+                      "end": 18686,
+                      "start": 18306,
+                      "text": "Dust"
+                    },
+                    {
+                      "end": 18826,
+                      "start": 18706,
+                      "text": "on"
+                    },
+                    {
+                      "end": 18966,
+                      "start": 18846,
+                      "text": "the"
+                    },
+                    {
+                      "end": 19626,
+                      "start": 18986,
+                      "text": "cardboard"
+                    },
+                    {
+                      "end": 20160,
+                      "start": 19646,
+                      "text": "sleeve"
+                    }
+                  ]
+                },
+                {
+                  "end": 22739,
+                  "start": 20966,
+                  "text": "Sip cold brew, take my lead",
+                  "words": [
+                    {
+                      "end": 21306,
+                      "start": 20966,
+                      "text": "Sip"
+                    },
+                    {
+                      "end": 21646,
+                      "start": 21326,
+                      "text": "cold"
+                    },
+                    {
+                      "end": 21966,
+                      "start": 21666,
+                      "text": "brew,"
+                    },
+                    {
+                      "end": 22206,
+                      "start": 21986,
+                      "text": "take"
+                    },
+                    {
+                      "end": 22386,
+                      "start": 22226,
+                      "text": "my"
+                    },
+                    {
+                      "end": 22739,
+                      "start": 22406,
+                      "text": "lead"
+                    }
+                  ]
+                },
+                {
+                  "end": 25239,
+                  "start": 23706,
+                  "text": "Thumb through the classic stack",
+                  "words": [
+                    {
+                      "end": 24006,
+                      "start": 23706,
+                      "text": "Thumb"
+                    },
+                    {
+                      "end": 24226,
+                      "start": 24026,
+                      "text": "through"
+                    },
+                    {
+                      "end": 24346,
+                      "start": 24246,
+                      "text": "the"
+                    },
+                    {
+                      "end": 24826,
+                      "start": 24366,
+                      "text": "classic"
+                    },
+                    {
+                      "end": 25239,
+                      "start": 24846,
+                      "text": "stack"
+                    }
+                  ]
+                },
+                {
+                  "end": 27826,
+                  "start": 26386,
+                  "text": "Black lacquer, bring it back",
+                  "words": [
+                    {
+                      "end": 26746,
+                      "start": 26386,
+                      "text": "Black"
+                    },
+                    {
+                      "end": 27066,
+                      "start": 26766,
+                      "text": "lacquer,"
+                    },
+                    {
+                      "end": 27366,
+                      "start": 27086,
+                      "text": "bring"
+                    },
+                    {
+                      "end": 27605,
+                      "start": 27386,
+                      "text": "it"
+                    },
+                    {
+                      "end": 27826,
+                      "start": 27625,
+                      "text": "back"
+                    }
+                  ]
+                },
+                {
+                  "end": 30730,
+                  "start": 29106,
+                  "text": "Fingertips coated gray",
+                  "words": [
+                    {
+                      "end": 29766,
+                      "start": 29106,
+                      "text": "Fingertips"
+                    },
+                    {
+                      "end": 30266,
+                      "start": 29786,
+                      "text": "coated"
+                    },
+                    {
+                      "end": 30730,
+                      "start": 30286,
+                      "text": "gray"
+                    }
+                  ]
+                },
+                {
+                  "end": 33519,
+                  "start": 31805,
+                  "text": "Diggin' wax all day",
+                  "words": [
+                    {
+                      "end": 32165,
+                      "start": 31805,
+                      "text": "Diggin'"
+                    },
+                    {
+                      "end": 32605,
+                      "start": 32186,
+                      "text": "wax"
+                    },
+                    {
+                      "end": 33006,
+                      "start": 32625,
+                      "text": "all"
+                    },
+                    {
+                      "end": 33519,
+                      "start": 33026,
+                      "text": "day"
+                    }
+                  ]
+                },
+                {
+                  "end": 35926,
+                  "start": 34486,
+                  "text": "Found that forgotten break",
+                  "words": [
+                    {
+                      "end": 34906,
+                      "start": 34486,
+                      "text": "Found"
+                    },
+                    {
+                      "end": 35006,
+                      "start": 34926,
+                      "text": "that"
+                    },
+                    {
+                      "end": 35686,
+                      "start": 35026,
+                      "text": "forgotten"
+                    },
+                    {
+                      "end": 35926,
+                      "start": 35706,
+                      "text": "break"
+                    }
+                  ]
+                },
+                {
+                  "end": 38666,
+                  "start": 36886,
+                  "text": "That's a vibe I gotta take",
+                  "words": [
+                    {
+                      "end": 37105,
+                      "start": 36886,
+                      "text": "That's"
+                    },
+                    {
+                      "end": 37186,
+                      "start": 37126,
+                      "text": "a"
+                    },
+                    {
+                      "end": 37705,
+                      "start": 37206,
+                      "text": "vibe"
+                    },
+                    {
+                      "end": 37846,
+                      "start": 37726,
+                      "text": "I"
+                    },
+                    {
+                      "end": 38346,
+                      "start": 37866,
+                      "text": "gotta"
+                    },
+                    {
+                      "end": 38666,
+                      "start": 38366,
+                      "text": "take"
+                    }
+                  ]
+                },
+                {
+                  "end": 40250,
+                  "start": 38866,
+                  "text": "Drop the needle, let it spin",
+                  "words": [
+                    {
+                      "end": 39086,
+                      "start": 38866,
+                      "text": "Drop"
+                    },
+                    {
+                      "end": 39226,
+                      "start": 39106,
+                      "text": "the"
+                    },
+                    {
+                      "end": 39586,
+                      "start": 39246,
+                      "text": "needle,"
+                    },
+                    {
+                      "end": 39705,
+                      "start": 39606,
+                      "text": "let"
+                    },
+                    {
+                      "end": 39846,
+                      "start": 39726,
+                      "text": "it"
+                    },
+                    {
+                      "end": 40250,
+                      "start": 39866,
+                      "text": "spin"
+                    }
+                  ]
+                },
+                {
+                  "end": 43126,
+                  "start": 41586,
+                  "text": "Hear that dusty groove begin",
+                  "words": [
+                    {
+                      "end": 41766,
+                      "start": 41586,
+                      "text": "Hear"
+                    },
+                    {
+                      "end": 41925,
+                      "start": 41786,
+                      "text": "that"
+                    },
+                    {
+                      "end": 42266,
+                      "start": 41946,
+                      "text": "dusty"
+                    },
+                    {
+                      "end": 42486,
+                      "start": 42286,
+                      "text": "groove"
+                    },
+                    {
+                      "end": 43126,
+                      "start": 42506,
+                      "text": "begin"
+                    }
+                  ]
+                },
+                {
+                  "end": 46326,
+                  "start": 44226,
+                  "text": "45 or 33",
+                  "words": [
+                    {
+                      "end": 44346,
+                      "start": 44226,
+                      "text": "45"
+                    },
+                    {
+                      "end": 44446,
+                      "start": 44366,
+                      "text": "or"
+                    },
+                    {
+                      "end": 46326,
+                      "start": 44466,
+                      "text": "33"
+                    }
+                  ]
+                },
+                {
+                  "end": 48360,
+                  "start": 46966,
+                  "text": "Crates are setting spirit free",
+                  "words": [
+                    {
+                      "end": 47205,
+                      "start": 46966,
+                      "text": "Crates"
+                    },
+                    {
+                      "end": 47306,
+                      "start": 47226,
+                      "text": "are"
+                    },
+                    {
+                      "end": 47605,
+                      "start": 47326,
+                      "text": "setting"
+                    },
+                    {
+                      "end": 48005,
+                      "start": 47626,
+                      "text": "spirit"
+                    },
+                    {
+                      "end": 48360,
+                      "start": 48025,
+                      "text": "free"
+                    }
+                  ]
+                },
+                {
+                  "end": 52280,
+                  "start": 50706,
+                  "text": "Basement shop off the grid",
+                  "words": [
+                    {
+                      "end": 51086,
+                      "start": 50706,
+                      "text": "Basement"
+                    },
+                    {
+                      "end": 51465,
+                      "start": 51106,
+                      "text": "shop"
+                    },
+                    {
+                      "end": 51705,
+                      "start": 51486,
+                      "text": "off"
+                    },
+                    {
+                      "end": 51885,
+                      "start": 51726,
+                      "text": "the"
+                    },
+                    {
+                      "end": 52280,
+                      "start": 51906,
+                      "text": "grid"
+                    }
+                  ]
+                },
+                {
+                  "end": 54980,
+                  "start": 53326,
+                  "text": "Smell the past like a kid",
+                  "words": [
+                    {
+                      "end": 53565,
+                      "start": 53326,
+                      "text": "Smell"
+                    },
+                    {
+                      "end": 53725,
+                      "start": 53586,
+                      "text": "the"
+                    },
+                    {
+                      "end": 54126,
+                      "start": 53745,
+                      "text": "past"
+                    },
+                    {
+                      "end": 54446,
+                      "start": 54146,
+                      "text": "like"
+                    },
+                    {
+                      "end": 54586,
+                      "start": 54466,
+                      "text": "a"
+                    },
+                    {
+                      "end": 54980,
+                      "start": 54606,
+                      "text": "kid"
+                    }
+                  ]
+                },
+                {
+                  "end": 57730,
+                  "start": 56086,
+                  "text": "Blue note with golden spine",
+                  "words": [
+                    {
+                      "end": 56346,
+                      "start": 56086,
+                      "text": "Blue"
+                    },
+                    {
+                      "end": 56605,
+                      "start": 56366,
+                      "text": "note"
+                    },
+                    {
+                      "end": 56766,
+                      "start": 56626,
+                      "text": "with"
+                    },
+                    {
+                      "end": 57186,
+                      "start": 56786,
+                      "text": "golden"
+                    },
+                    {
+                      "end": 57730,
+                      "start": 57206,
+                      "text": "spine"
+                    }
+                  ]
+                },
+                {
+                  "end": 60406,
+                  "start": 58426,
+                  "text": "Smooth brass and mellow wine",
+                  "words": [
+                    {
+                      "end": 58785,
+                      "start": 58426,
+                      "text": "Smooth"
+                    },
+                    {
+                      "end": 59225,
+                      "start": 58806,
+                      "text": "brass"
+                    },
+                    {
+                      "end": 59465,
+                      "start": 59245,
+                      "text": "and"
+                    },
+                    {
+                      "end": 59965,
+                      "start": 59486,
+                      "text": "mellow"
+                    },
+                    {
+                      "end": 60406,
+                      "start": 59986,
+                      "text": "wine"
+                    }
+                  ]
+                },
+                {
+                  "end": 62330,
+                  "start": 60426,
+                  "text": "Static hissing through the wire",
+                  "words": [
+                    {
+                      "end": 60846,
+                      "start": 60426,
+                      "text": "Static"
+                    },
+                    {
+                      "end": 61145,
+                      "start": 60866,
+                      "text": "hissing"
+                    },
+                    {
+                      "end": 61385,
+                      "start": 61166,
+                      "text": "through"
+                    },
+                    {
+                      "end": 61466,
+                      "start": 61406,
+                      "text": "the"
+                    },
+                    {
+                      "end": 62330,
+                      "start": 61486,
+                      "text": "wire"
+                    }
+                  ]
+                },
+                {
+                  "end": 65010,
+                  "start": 63066,
+                  "text": "That warm soul sparks a fire",
+                  "words": [
+                    {
+                      "end": 63205,
+                      "start": 63066,
+                      "text": "That"
+                    },
+                    {
+                      "end": 63505,
+                      "start": 63226,
+                      "text": "warm"
+                    },
+                    {
+                      "end": 63766,
+                      "start": 63525,
+                      "text": "soul"
+                    },
+                    {
+                      "end": 64106,
+                      "start": 63786,
+                      "text": "sparks"
+                    },
+                    {
+                      "end": 64206,
+                      "start": 64126,
+                      "text": "a"
+                    },
+                    {
+                      "end": 65010,
+                      "start": 64226,
+                      "text": "fire"
+                    }
+                  ]
+                },
+                {
+                  "end": 67426,
+                  "start": 65806,
+                  "text": "Snare snap hits the chest",
+                  "words": [
+                    {
+                      "end": 66126,
+                      "start": 65806,
+                      "text": "Snare"
+                    },
+                    {
+                      "end": 66526,
+                      "start": 66146,
+                      "text": "snap"
+                    },
+                    {
+                      "end": 66746,
+                      "start": 66545,
+                      "text": "hits"
+                    },
+                    {
+                      "end": 66886,
+                      "start": 66765,
+                      "text": "the"
+                    },
+                    {
+                      "end": 67426,
+                      "start": 66906,
+                      "text": "chest"
+                    }
+                  ]
+                },
+                {
+                  "end": 70066,
+                  "start": 68306,
+                  "text": "Old school is always best",
+                  "words": [
+                    {
+                      "end": 68486,
+                      "start": 68306,
+                      "text": "Old"
+                    },
+                    {
+                      "end": 68986,
+                      "start": 68506,
+                      "text": "school"
+                    },
+                    {
+                      "end": 69206,
+                      "start": 69006,
+                      "text": "is"
+                    },
+                    {
+                      "end": 69586,
+                      "start": 69226,
+                      "text": "always"
+                    },
+                    {
+                      "end": 70066,
+                      "start": 69606,
+                      "text": "best"
+                    }
+                  ]
+                },
+                {
+                  "end": 72786,
+                  "start": 71265,
+                  "text": "Drop the needle, let it spin",
+                  "words": [
+                    {
+                      "end": 71486,
+                      "start": 71265,
+                      "text": "Drop"
+                    },
+                    {
+                      "end": 71626,
+                      "start": 71506,
+                      "text": "the"
+                    },
+                    {
+                      "end": 71966,
+                      "start": 71646,
+                      "text": "needle,"
+                    },
+                    {
+                      "end": 72106,
+                      "start": 71986,
+                      "text": "let"
+                    },
+                    {
+                      "end": 72246,
+                      "start": 72126,
+                      "text": "it"
+                    },
+                    {
+                      "end": 72786,
+                      "start": 72265,
+                      "text": "spin"
+                    }
+                  ]
+                },
+                {
+                  "end": 75234,
+                  "start": 74014,
+                  "text": "Hear that dusty groove begin",
+                  "words": [
+                    {
+                      "end": 74134,
+                      "start": 74014,
+                      "text": "Hear"
+                    },
+                    {
+                      "end": 74314,
+                      "start": 74154,
+                      "text": "that"
+                    },
+                    {
+                      "end": 74634,
+                      "start": 74333,
+                      "text": "dusty"
+                    },
+                    {
+                      "end": 74854,
+                      "start": 74654,
+                      "text": "groove"
+                    },
+                    {
+                      "end": 75234,
+                      "start": 74874,
+                      "text": "begin"
+                    }
+                  ]
+                },
+                {
+                  "end": 78734,
+                  "start": 75253,
+                  "text": "45 or 33",
+                  "words": [
+                    {
+                      "end": 76434,
+                      "start": 75253,
+                      "text": "45"
+                    },
+                    {
+                      "end": 77753,
+                      "start": 76734,
+                      "text": "or"
+                    },
+                    {
+                      "end": 78734,
+                      "start": 77773,
+                      "text": "33"
+                    }
+                  ]
+                },
+                {
+                  "end": 80860,
+                  "start": 79333,
+                  "text": "Crates are set and spirit free",
+                  "words": [
+                    {
+                      "end": 79594,
+                      "start": 79333,
+                      "text": "Crates"
+                    },
+                    {
+                      "end": 79694,
+                      "start": 79613,
+                      "text": "are"
+                    },
+                    {
+                      "end": 79893,
+                      "start": 79714,
+                      "text": "set"
+                    },
+                    {
+                      "end": 79974,
+                      "start": 79913,
+                      "text": "and"
+                    },
+                    {
+                      "end": 80354,
+                      "start": 79994,
+                      "text": "spirit"
+                    },
+                    {
+                      "end": 80860,
+                      "start": 80374,
+                      "text": "free"
+                    }
+                  ]
+                },
+                {
+                  "end": 84054,
+                  "start": 82374,
+                  "text": "Shop the sample, loop the tab",
+                  "words": [
+                    {
+                      "end": 82613,
+                      "start": 82374,
+                      "text": "Shop"
+                    },
+                    {
+                      "end": 82734,
+                      "start": 82633,
+                      "text": "the"
+                    },
+                    {
+                      "end": 83113,
+                      "start": 82753,
+                      "text": "sample,"
+                    },
+                    {
+                      "end": 83393,
+                      "start": 83133,
+                      "text": "loop"
+                    },
+                    {
+                      "end": 83574,
+                      "start": 83413,
+                      "text": "the"
+                    },
+                    {
+                      "end": 84054,
+                      "start": 83594,
+                      "text": "tab"
+                    }
+                  ]
+                },
+                {
+                  "end": 85280,
+                  "start": 84074,
+                  "text": "From the noise we escape",
+                  "words": [
+                    {
+                      "end": 84274,
+                      "start": 84074,
+                      "text": "From"
+                    },
+                    {
+                      "end": 84414,
+                      "start": 84294,
+                      "text": "the"
+                    },
+                    {
+                      "end": 84673,
+                      "start": 84434,
+                      "text": "noise"
+                    },
+                    {
+                      "end": 84794,
+                      "start": 84693,
+                      "text": "we"
+                    },
+                    {
+                      "end": 85280,
+                      "start": 84814,
+                      "text": "escape"
+                    }
+                  ]
+                },
+                {
+                  "end": 86794,
+                  "start": 85434,
+                  "text": "Hear the sax cut the air",
+                  "words": [
+                    {
+                      "end": 85594,
+                      "start": 85434,
+                      "text": "Hear"
+                    },
+                    {
+                      "end": 85754,
+                      "start": 85613,
+                      "text": "the"
+                    },
+                    {
+                      "end": 86094,
+                      "start": 85774,
+                      "text": "sax"
+                    },
+                    {
+                      "end": 86314,
+                      "start": 86113,
+                      "text": "cut"
+                    },
+                    {
+                      "end": 86514,
+                      "start": 86333,
+                      "text": "the"
+                    },
+                    {
+                      "end": 86794,
+                      "start": 86533,
+                      "text": "air"
+                    }
+                  ]
+                },
+                {
+                  "end": 88154,
+                  "start": 86814,
+                  "text": "Heavy bass everywhere",
+                  "words": [
+                    {
+                      "end": 87113,
+                      "start": 86814,
+                      "text": "Heavy"
+                    },
+                    {
+                      "end": 87514,
+                      "start": 87133,
+                      "text": "bass"
+                    },
+                    {
+                      "end": 88154,
+                      "start": 87533,
+                      "text": "everywhere"
+                    }
+                  ]
+                },
+                {
+                  "end": 90060,
+                  "start": 88173,
+                  "text": "Dusty hands in dollar bin",
+                  "words": [
+                    {
+                      "end": 88494,
+                      "start": 88173,
+                      "text": "Dusty"
+                    },
+                    {
+                      "end": 88893,
+                      "start": 88514,
+                      "text": "hands"
+                    },
+                    {
+                      "end": 89113,
+                      "start": 88913,
+                      "text": "in"
+                    },
+                    {
+                      "end": 89654,
+                      "start": 89133,
+                      "text": "dollar"
+                    },
+                    {
+                      "end": 90060,
+                      "start": 89673,
+                      "text": "bin"
+                    }
+                  ]
+                },
+                {
+                  "end": 92689,
+                  "start": 91113,
+                  "text": "Found the gem deep within",
+                  "words": [
+                    {
+                      "end": 91354,
+                      "start": 91113,
+                      "text": "Found"
+                    },
+                    {
+                      "end": 91474,
+                      "start": 91374,
+                      "text": "the"
+                    },
+                    {
+                      "end": 91833,
+                      "start": 91494,
+                      "text": "gem"
+                    },
+                    {
+                      "end": 92154,
+                      "start": 91853,
+                      "text": "deep"
+                    },
+                    {
+                      "end": 92689,
+                      "start": 92173,
+                      "text": "within"
+                    }
+                  ]
+                },
+                {
+                  "end": 95360,
+                  "start": 93494,
+                  "text": "Kick drum knocks on the beat",
+                  "words": [
+                    {
+                      "end": 93693,
+                      "start": 93494,
+                      "text": "Kick"
+                    },
+                    {
+                      "end": 94154,
+                      "start": 93814,
+                      "text": "drum"
+                    },
+                    {
+                      "end": 94594,
+                      "start": 94173,
+                      "text": "knocks"
+                    },
+                    {
+                      "end": 94914,
+                      "start": 94613,
+                      "text": "on"
+                    },
+                    {
+                      "end": 95034,
+                      "start": 94934,
+                      "text": "the"
+                    },
+                    {
+                      "end": 95360,
+                      "start": 95054,
+                      "text": "beat"
+                    }
+                  ]
+                },
+                {
+                  "end": 97960,
+                  "start": 96214,
+                  "text": "Rhymes roll down the street",
+                  "words": [
+                    {
+                      "end": 96574,
+                      "start": 96214,
+                      "text": "Rhymes"
+                    },
+                    {
+                      "end": 97173,
+                      "start": 96594,
+                      "text": "roll"
+                    },
+                    {
+                      "end": 97434,
+                      "start": 97193,
+                      "text": "down"
+                    },
+                    {
+                      "end": 97613,
+                      "start": 97454,
+                      "text": "the"
+                    },
+                    {
+                      "end": 97960,
+                      "start": 97633,
+                      "text": "street"
+                    }
+                  ]
+                },
+                {
+                  "end": 100080,
+                  "start": 98314,
+                  "text": "MPC pad tapping slow",
+                  "words": [
+                    {
+                      "end": 98854,
+                      "start": 98314,
+                      "text": "MPC"
+                    },
+                    {
+                      "end": 99173,
+                      "start": 98874,
+                      "text": "pad"
+                    },
+                    {
+                      "end": 99673,
+                      "start": 99193,
+                      "text": "tapping"
+                    },
+                    {
+                      "end": 100080,
+                      "start": 99693,
+                      "text": "slow"
+                    }
+                  ]
+                },
+                {
+                  "end": 103054,
+                  "start": 100893,
+                  "text": "Watch the vinyl start to glow",
+                  "words": [
+                    {
+                      "end": 101094,
+                      "start": 100893,
+                      "text": "Watch"
+                    },
+                    {
+                      "end": 101194,
+                      "start": 101113,
+                      "text": "the"
+                    },
+                    {
+                      "end": 101794,
+                      "start": 101214,
+                      "text": "vinyl"
+                    },
+                    {
+                      "end": 102134,
+                      "start": 101814,
+                      "text": "start"
+                    },
+                    {
+                      "end": 102393,
+                      "start": 102154,
+                      "text": "to"
+                    },
+                    {
+                      "end": 103054,
+                      "start": 102413,
+                      "text": "glow"
+                    }
+                  ]
+                },
+                {
+                  "end": 105669,
+                  "start": 103562,
+                  "text": "Keep the art alive today",
+                  "words": [
+                    {
+                      "end": 103782,
+                      "start": 103562,
+                      "text": "Keep"
+                    },
+                    {
+                      "end": 103889,
+                      "start": 103802,
+                      "text": "the"
+                    },
+                    {
+                      "end": 104302,
+                      "start": 104062,
+                      "text": "art"
+                    },
+                    {
+                      "end": 104902,
+                      "start": 104322,
+                      "text": "alive"
+                    },
+                    {
+                      "end": 105669,
+                      "start": 104922,
+                      "text": "today"
+                    }
+                  ]
+                },
+                {
+                  "end": 108300,
+                  "start": 106242,
+                  "text": "Crate diggers lead the way",
+                  "words": [
+                    {
+                      "end": 106582,
+                      "start": 106242,
+                      "text": "Crate"
+                    },
+                    {
+                      "end": 107142,
+                      "start": 106602,
+                      "text": "diggers"
+                    },
+                    {
+                      "end": 107582,
+                      "start": 107162,
+                      "text": "lead"
+                    },
+                    {
+                      "end": 107782,
+                      "start": 107602,
+                      "text": "the"
+                    },
+                    {
+                      "end": 108300,
+                      "start": 107802,
+                      "text": "way"
+                    }
+                  ]
+                },
+                {
+                  "end": 110280,
+                  "start": 108922,
+                  "text": "Drop the needle, let it spin",
+                  "words": [
+                    {
+                      "end": 109162,
+                      "start": 108922,
+                      "text": "Drop"
+                    },
+                    {
+                      "end": 109282,
+                      "start": 109182,
+                      "text": "the"
+                    },
+                    {
+                      "end": 109602,
+                      "start": 109302,
+                      "text": "needle,"
+                    },
+                    {
+                      "end": 109822,
+                      "start": 109622,
+                      "text": "let"
+                    },
+                    {
+                      "end": 109882,
+                      "start": 109842,
+                      "text": "it"
+                    },
+                    {
+                      "end": 110280,
+                      "start": 109902,
+                      "text": "spin"
+                    }
+                  ]
+                },
+                {
+                  "end": 112842,
+                  "start": 111602,
+                  "text": "Hear that dusty groove begin",
+                  "words": [
+                    {
+                      "end": 111762,
+                      "start": 111602,
+                      "text": "Hear"
+                    },
+                    {
+                      "end": 111942,
+                      "start": 111782,
+                      "text": "that"
+                    },
+                    {
+                      "end": 112262,
+                      "start": 111962,
+                      "text": "dusty"
+                    },
+                    {
+                      "end": 112482,
+                      "start": 112282,
+                      "text": "groove"
+                    },
+                    {
+                      "end": 112842,
+                      "start": 112502,
+                      "text": "begin"
+                    }
+                  ]
+                },
+                {
+                  "end": 115842,
+                  "start": 112862,
+                  "text": "45 or 33",
+                  "words": [
+                    {
+                      "end": 113882,
+                      "start": 112862,
+                      "text": "45"
+                    },
+                    {
+                      "end": 115362,
+                      "start": 114362,
+                      "text": "or"
+                    },
+                    {
+                      "end": 115842,
+                      "start": 115382,
+                      "text": "33"
+                    }
+                  ]
+                },
+                {
+                  "end": 118382,
+                  "start": 116922,
+                  "text": "Crates are setting spirit free",
+                  "words": [
+                    {
+                      "end": 117162,
+                      "start": 116922,
+                      "text": "Crates"
+                    },
+                    {
+                      "end": 117262,
+                      "start": 117182,
+                      "text": "are"
+                    },
+                    {
+                      "end": 117542,
+                      "start": 117282,
+                      "text": "setting"
+                    },
+                    {
+                      "end": 117902,
+                      "start": 117562,
+                      "text": "spirit"
+                    },
+                    {
+                      "end": 118382,
+                      "start": 117922,
+                      "text": "free"
+                    }
+                  ]
+                }
+              ],
+              "start": 15286
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "input": {
+        "upload_audio_id": "175115252006913"
+      },
+      "output": [
+        {
+          "duration": 160783,
+          "lyrics_sections": [
+            {
+              "end": 151482,
+              "lines": [
+                {
+                  "end": 5166,
+                  "start": 2706,
+                  "text": "Ah-ah-ah, yeah",
+                  "words": [
+                    {
+                      "end": 4406,
+                      "start": 2706,
+                      "text": "Ah-ah-ah,"
+                    },
+                    {
+                      "end": 5166,
+                      "start": 4426,
+                      "text": "yeah"
+                    }
+                  ]
+                },
+                {
+                  "end": 5766,
+                  "start": 5186,
+                  "text": "Ah-ah-ah",
+                  "words": [
+                    {
+                      "end": 5766,
+                      "start": 5186,
+                      "text": "Ah-ah-ah"
+                    }
+                  ]
+                },
+                {
+                  "end": 10580,
+                  "start": 6805,
+                  "text": "Ah-ah-ah, yeah, eh-eh",
+                  "words": [
+                    {
+                      "end": 8926,
+                      "start": 6805,
+                      "text": "Ah-ah-ah,"
+                    },
+                    {
+                      "end": 9946,
+                      "start": 8946,
+                      "text": "yeah,"
+                    },
+                    {
+                      "end": 10580,
+                      "start": 9986,
+                      "text": "eh-eh"
+                    }
+                  ]
+                },
+                {
+                  "end": 22110,
+                  "start": 20606,
+                  "text": "Fuego en mi tacón",
+                  "words": [
+                    {
+                      "end": 20926,
+                      "start": 20606,
+                      "text": "Fuego"
+                    },
+                    {
+                      "end": 21086,
+                      "start": 20946,
+                      "text": "en"
+                    },
+                    {
+                      "end": 21366,
+                      "start": 21106,
+                      "text": "mi"
+                    },
+                    {
+                      "end": 22110,
+                      "start": 21386,
+                      "text": "tacón"
+                    }
+                  ]
+                },
+                {
+                  "end": 24300,
+                  "start": 22826,
+                  "text": "Siento la pasión",
+                  "words": [
+                    {
+                      "end": 23306,
+                      "start": 22826,
+                      "text": "Siento"
+                    },
+                    {
+                      "end": 23586,
+                      "start": 23326,
+                      "text": "la"
+                    },
+                    {
+                      "end": 24300,
+                      "start": 23606,
+                      "text": "pasión"
+                    }
+                  ]
+                },
+                {
+                  "end": 26739,
+                  "start": 24806,
+                  "text": "Golpea mi cajón",
+                  "words": [
+                    {
+                      "end": 25526,
+                      "start": 24806,
+                      "text": "Golpea"
+                    },
+                    {
+                      "end": 25806,
+                      "start": 25546,
+                      "text": "mi"
+                    },
+                    {
+                      "end": 26739,
+                      "start": 25826,
+                      "text": "cajón"
+                    }
+                  ]
+                },
+                {
+                  "end": 28910,
+                  "start": 27286,
+                  "text": "Sombra en el rincón",
+                  "words": [
+                    {
+                      "end": 27746,
+                      "start": 27286,
+                      "text": "Sombra"
+                    },
+                    {
+                      "end": 27846,
+                      "start": 27766,
+                      "text": "en"
+                    },
+                    {
+                      "end": 28046,
+                      "start": 27866,
+                      "text": "el"
+                    },
+                    {
+                      "end": 28910,
+                      "start": 28066,
+                      "text": "rincón"
+                    }
+                  ]
+                },
+                {
+                  "end": 32466,
+                  "start": 29526,
+                  "text": "Huele a mi vestido carmesí",
+                  "words": [
+                    {
+                      "end": 29946,
+                      "start": 29526,
+                      "text": "Huele"
+                    },
+                    {
+                      "end": 29986,
+                      "start": 29966,
+                      "text": "a"
+                    },
+                    {
+                      "end": 30346,
+                      "start": 30006,
+                      "text": "mi"
+                    },
+                    {
+                      "end": 31086,
+                      "start": 30366,
+                      "text": "vestido"
+                    },
+                    {
+                      "end": 32466,
+                      "start": 31106,
+                      "text": "carmesí"
+                    }
+                  ]
+                },
+                {
+                  "end": 36430,
+                  "start": 34006,
+                  "text": "Todo te lo doy a ti",
+                  "words": [
+                    {
+                      "end": 34405,
+                      "start": 34006,
+                      "text": "Todo"
+                    },
+                    {
+                      "end": 34806,
+                      "start": 34425,
+                      "text": "te"
+                    },
+                    {
+                      "end": 35105,
+                      "start": 34826,
+                      "text": "lo"
+                    },
+                    {
+                      "end": 35725,
+                      "start": 35126,
+                      "text": "doy"
+                    },
+                    {
+                      "end": 35905,
+                      "start": 35745,
+                      "text": "a"
+                    },
+                    {
+                      "end": 36430,
+                      "start": 35925,
+                      "text": "ti"
+                    }
+                  ]
+                },
+                {
+                  "end": 39705,
+                  "start": 37346,
+                  "text": "Palmas al compás",
+                  "words": [
+                    {
+                      "end": 37925,
+                      "start": 37346,
+                      "text": "Palmas"
+                    },
+                    {
+                      "end": 38145,
+                      "start": 37946,
+                      "text": "al"
+                    },
+                    {
+                      "end": 39705,
+                      "start": 38166,
+                      "text": "compás"
+                    }
+                  ]
+                },
+                {
+                  "end": 41419,
+                  "start": 39726,
+                  "text": "No mires atrás",
+                  "words": [
+                    {
+                      "end": 39965,
+                      "start": 39726,
+                      "text": "No"
+                    },
+                    {
+                      "end": 40445,
+                      "start": 39986,
+                      "text": "mires"
+                    },
+                    {
+                      "end": 41419,
+                      "start": 40465,
+                      "text": "atrás"
+                    }
+                  ]
+                },
+                {
+                  "end": 44145,
+                  "start": 41806,
+                  "text": "Ven y dame más",
+                  "words": [
+                    {
+                      "end": 42025,
+                      "start": 41806,
+                      "text": "Ven"
+                    },
+                    {
+                      "end": 42225,
+                      "start": 42046,
+                      "text": "y"
+                    },
+                    {
+                      "end": 42885,
+                      "start": 42245,
+                      "text": "dame"
+                    },
+                    {
+                      "end": 44145,
+                      "start": 42906,
+                      "text": "más"
+                    }
+                  ]
+                },
+                {
+                  "end": 45366,
+                  "start": 44166,
+                  "text": "Hasta que te vas",
+                  "words": [
+                    {
+                      "end": 44545,
+                      "start": 44166,
+                      "text": "Hasta"
+                    },
+                    {
+                      "end": 44825,
+                      "start": 44565,
+                      "text": "que"
+                    },
+                    {
+                      "end": 45126,
+                      "start": 44846,
+                      "text": "te"
+                    },
+                    {
+                      "end": 45366,
+                      "start": 45146,
+                      "text": "vas"
+                    }
+                  ]
+                },
+                {
+                  "end": 48046,
+                  "start": 46226,
+                  "text": "Baila conmigo gitana",
+                  "words": [
+                    {
+                      "end": 46505,
+                      "start": 46226,
+                      "text": "Baila"
+                    },
+                    {
+                      "end": 47005,
+                      "start": 46525,
+                      "text": "conmigo"
+                    },
+                    {
+                      "end": 48046,
+                      "start": 47025,
+                      "text": "gitana"
+                    }
+                  ]
+                },
+                {
+                  "end": 49782,
+                  "start": 48202,
+                  "text": "Hasta la mañana",
+                  "words": [
+                    {
+                      "end": 48861,
+                      "start": 48202,
+                      "text": "Hasta"
+                    },
+                    {
+                      "end": 49121,
+                      "start": 48882,
+                      "text": "la"
+                    },
+                    {
+                      "end": 49782,
+                      "start": 49141,
+                      "text": "mañana"
+                    }
+                  ]
+                },
+                {
+                  "end": 51861,
+                  "start": 49802,
+                  "text": "Siente el calor de nuestro amor",
+                  "words": [
+                    {
+                      "end": 50202,
+                      "start": 49802,
+                      "text": "Siente"
+                    },
+                    {
+                      "end": 50382,
+                      "start": 50222,
+                      "text": "el"
+                    },
+                    {
+                      "end": 50941,
+                      "start": 50402,
+                      "text": "calor"
+                    },
+                    {
+                      "end": 51102,
+                      "start": 50961,
+                      "text": "de"
+                    },
+                    {
+                      "end": 51501,
+                      "start": 51122,
+                      "text": "nuestro"
+                    },
+                    {
+                      "end": 51861,
+                      "start": 51522,
+                      "text": "amor"
+                    }
+                  ]
+                },
+                {
+                  "end": 53981,
+                  "start": 51882,
+                  "text": "Hoy este son late el corazón",
+                  "words": [
+                    {
+                      "end": 52282,
+                      "start": 51882,
+                      "text": "Hoy"
+                    },
+                    {
+                      "end": 52602,
+                      "start": 52302,
+                      "text": "este"
+                    },
+                    {
+                      "end": 52882,
+                      "start": 52622,
+                      "text": "son"
+                    },
+                    {
+                      "end": 53181,
+                      "start": 52902,
+                      "text": "late"
+                    },
+                    {
+                      "end": 53302,
+                      "start": 53202,
+                      "text": "el"
+                    },
+                    {
+                      "end": 53981,
+                      "start": 53322,
+                      "text": "corazón"
+                    }
+                  ]
+                },
+                {
+                  "end": 56321,
+                  "start": 54001,
+                  "text": "Fuerza y clamor, todo es puro ardor",
+                  "words": [
+                    {
+                      "end": 54541,
+                      "start": 54001,
+                      "text": "Fuerza"
+                    },
+                    {
+                      "end": 54662,
+                      "start": 54562,
+                      "text": "y"
+                    },
+                    {
+                      "end": 55102,
+                      "start": 54682,
+                      "text": "clamor,"
+                    },
+                    {
+                      "end": 55382,
+                      "start": 55122,
+                      "text": "todo"
+                    },
+                    {
+                      "end": 55541,
+                      "start": 55402,
+                      "text": "es"
+                    },
+                    {
+                      "end": 55842,
+                      "start": 55562,
+                      "text": "puro"
+                    },
+                    {
+                      "end": 56321,
+                      "start": 55862,
+                      "text": "ardor"
+                    }
+                  ]
+                },
+                {
+                  "end": 58000,
+                  "start": 56342,
+                  "text": "Olé con olé ya",
+                  "words": [
+                    {
+                      "end": 56922,
+                      "start": 56342,
+                      "text": "Olé"
+                    },
+                    {
+                      "end": 57162,
+                      "start": 56942,
+                      "text": "con"
+                    },
+                    {
+                      "end": 57761,
+                      "start": 57182,
+                      "text": "olé"
+                    },
+                    {
+                      "end": 58000,
+                      "start": 57782,
+                      "text": "ya"
+                    }
+                  ]
+                },
+                {
+                  "end": 60782,
+                  "start": 58482,
+                  "text": "Nadie nos detendrá",
+                  "words": [
+                    {
+                      "end": 59022,
+                      "start": 58482,
+                      "text": "Nadie"
+                    },
+                    {
+                      "end": 59162,
+                      "start": 59042,
+                      "text": "nos"
+                    },
+                    {
+                      "end": 60782,
+                      "start": 59182,
+                      "text": "detendrá"
+                    }
+                  ]
+                },
+                {
+                  "end": 64702,
+                  "start": 60802,
+                  "text": "Olé con olé ya, la noche brillará",
+                  "words": [
+                    {
+                      "end": 61239,
+                      "start": 60802,
+                      "text": "Olé"
+                    },
+                    {
+                      "end": 61602,
+                      "start": 61382,
+                      "text": "con"
+                    },
+                    {
+                      "end": 62221,
+                      "start": 61622,
+                      "text": "olé"
+                    },
+                    {
+                      "end": 62400,
+                      "start": 62242,
+                      "text": "ya,"
+                    },
+                    {
+                      "end": 62882,
+                      "start": 62662,
+                      "text": "la"
+                    },
+                    {
+                      "end": 63461,
+                      "start": 62902,
+                      "text": "noche"
+                    },
+                    {
+                      "end": 64702,
+                      "start": 63482,
+                      "text": "brillará"
+                    }
+                  ]
+                },
+                {
+                  "end": 76942,
+                  "start": 64721,
+                  "text": "Olé con olé ya",
+                  "words": [
+                    {
+                      "end": 68039,
+                      "start": 64721,
+                      "text": "Olé"
+                    },
+                    {
+                      "end": 72010,
+                      "start": 70182,
+                      "text": "con"
+                    },
+                    {
+                      "end": 76642,
+                      "start": 72282,
+                      "text": "olé"
+                    },
+                    {
+                      "end": 76942,
+                      "start": 76662,
+                      "text": "ya"
+                    }
+                  ]
+                },
+                {
+                  "end": 80810,
+                  "start": 78190,
+                  "text": "Ah-ah-ah-ah-ah-uh",
+                  "words": [
+                    {
+                      "end": 80810,
+                      "start": 78190,
+                      "text": "Ah-ah-ah-ah-ah-uh"
+                    }
+                  ]
+                },
+                {
+                  "end": 82210,
+                  "start": 80830,
+                  "text": "Ah-ah-ah-ah, uh-uh",
+                  "words": [
+                    {
+                      "end": 81190,
+                      "start": 80830,
+                      "text": "Ah-ah-ah-ah,"
+                    },
+                    {
+                      "end": 82210,
+                      "start": 81210,
+                      "text": "uh-uh"
+                    }
+                  ]
+                },
+                {
+                  "end": 84339,
+                  "start": 82910,
+                  "text": "Cuerdas de metal",
+                  "words": [
+                    {
+                      "end": 83350,
+                      "start": 82910,
+                      "text": "Cuerdas"
+                    },
+                    {
+                      "end": 83610,
+                      "start": 83370,
+                      "text": "de"
+                    },
+                    {
+                      "end": 84339,
+                      "start": 83630,
+                      "text": "metal"
+                    }
+                  ]
+                },
+                {
+                  "end": 86569,
+                  "start": 85130,
+                  "text": "Viento de cristal",
+                  "words": [
+                    {
+                      "end": 85570,
+                      "start": 85130,
+                      "text": "Viento"
+                    },
+                    {
+                      "end": 85810,
+                      "start": 85590,
+                      "text": "de"
+                    },
+                    {
+                      "end": 86569,
+                      "start": 85830,
+                      "text": "cristal"
+                    }
+                  ]
+                },
+                {
+                  "end": 89250,
+                  "start": 87370,
+                  "text": "Vuela la mirada",
+                  "words": [
+                    {
+                      "end": 87790,
+                      "start": 87370,
+                      "text": "Vuela"
+                    },
+                    {
+                      "end": 88050,
+                      "start": 87810,
+                      "text": "la"
+                    },
+                    {
+                      "end": 89250,
+                      "start": 88070,
+                      "text": "mirada"
+                    }
+                  ]
+                },
+                {
+                  "end": 91230,
+                  "start": 89270,
+                  "text": "La noche plateada",
+                  "words": [
+                    {
+                      "end": 89570,
+                      "start": 89270,
+                      "text": "La"
+                    },
+                    {
+                      "end": 89950,
+                      "start": 89590,
+                      "text": "noche"
+                    },
+                    {
+                      "end": 91230,
+                      "start": 89970,
+                      "text": "plateada"
+                    }
+                  ]
+                },
+                {
+                  "end": 94030,
+                  "start": 91830,
+                  "text": "Bebo de tu copa sin temor",
+                  "words": [
+                    {
+                      "end": 92210,
+                      "start": 91830,
+                      "text": "Bebo"
+                    },
+                    {
+                      "end": 92510,
+                      "start": 92230,
+                      "text": "de"
+                    },
+                    {
+                      "end": 92790,
+                      "start": 92530,
+                      "text": "tu"
+                    },
+                    {
+                      "end": 93310,
+                      "start": 92810,
+                      "text": "copa"
+                    },
+                    {
+                      "end": 93610,
+                      "start": 93330,
+                      "text": "sin"
+                    },
+                    {
+                      "end": 94030,
+                      "start": 93630,
+                      "text": "temor"
+                    }
+                  ]
+                },
+                {
+                  "end": 96830,
+                  "start": 94050,
+                  "text": "Canto con orgullo y con dolor",
+                  "words": [
+                    {
+                      "end": 94470,
+                      "start": 94050,
+                      "text": "Canto"
+                    },
+                    {
+                      "end": 94830,
+                      "start": 94490,
+                      "text": "con"
+                    },
+                    {
+                      "end": 95430,
+                      "start": 94850,
+                      "text": "orgullo"
+                    },
+                    {
+                      "end": 95550,
+                      "start": 95450,
+                      "text": "y"
+                    },
+                    {
+                      "end": 95830,
+                      "start": 95570,
+                      "text": "con"
+                    },
+                    {
+                      "end": 96830,
+                      "start": 95850,
+                      "text": "dolor"
+                    }
+                  ]
+                },
+                {
+                  "end": 99750,
+                  "start": 97370,
+                  "text": "Palmas al compás",
+                  "words": [
+                    {
+                      "end": 97990,
+                      "start": 97370,
+                      "text": "Palmas"
+                    },
+                    {
+                      "end": 98190,
+                      "start": 98010,
+                      "text": "al"
+                    },
+                    {
+                      "end": 99750,
+                      "start": 98210,
+                      "text": "compás"
+                    }
+                  ]
+                },
+                {
+                  "end": 101439,
+                  "start": 99770,
+                  "text": "No mires atrás",
+                  "words": [
+                    {
+                      "end": 100010,
+                      "start": 99770,
+                      "text": "No"
+                    },
+                    {
+                      "end": 100490,
+                      "start": 100030,
+                      "text": "mires"
+                    },
+                    {
+                      "end": 101439,
+                      "start": 100510,
+                      "text": "atrás"
+                    }
+                  ]
+                },
+                {
+                  "end": 104150,
+                  "start": 101830,
+                  "text": "Ven y dame más",
+                  "words": [
+                    {
+                      "end": 102050,
+                      "start": 101830,
+                      "text": "Ven"
+                    },
+                    {
+                      "end": 102250,
+                      "start": 102070,
+                      "text": "y"
+                    },
+                    {
+                      "end": 102930,
+                      "start": 102270,
+                      "text": "dame"
+                    },
+                    {
+                      "end": 104150,
+                      "start": 102950,
+                      "text": "más"
+                    }
+                  ]
+                },
+                {
+                  "end": 105590,
+                  "start": 104170,
+                  "text": "Hasta que te vas",
+                  "words": [
+                    {
+                      "end": 104590,
+                      "start": 104170,
+                      "text": "Hasta"
+                    },
+                    {
+                      "end": 104850,
+                      "start": 104610,
+                      "text": "que"
+                    },
+                    {
+                      "end": 105150,
+                      "start": 104870,
+                      "text": "te"
+                    },
+                    {
+                      "end": 105590,
+                      "start": 105170,
+                      "text": "vas"
+                    }
+                  ]
+                },
+                {
+                  "end": 109830,
+                  "start": 106289,
+                  "text": "Baila conmigo, gitana, hasta la mañana",
+                  "words": [
+                    {
+                      "end": 106550,
+                      "start": 106289,
+                      "text": "Baila"
+                    },
+                    {
+                      "end": 107070,
+                      "start": 106570,
+                      "text": "conmigo,"
+                    },
+                    {
+                      "end": 108060,
+                      "start": 107089,
+                      "text": "gitana,"
+                    },
+                    {
+                      "end": 108910,
+                      "start": 108229,
+                      "text": "hasta"
+                    },
+                    {
+                      "end": 109170,
+                      "start": 108929,
+                      "text": "la"
+                    },
+                    {
+                      "end": 109830,
+                      "start": 109190,
+                      "text": "mañana"
+                    }
+                  ]
+                },
+                {
+                  "end": 111890,
+                  "start": 109850,
+                  "text": "Siente el calor de nuestro amor",
+                  "words": [
+                    {
+                      "end": 110270,
+                      "start": 109850,
+                      "text": "Siente"
+                    },
+                    {
+                      "end": 110429,
+                      "start": 110289,
+                      "text": "el"
+                    },
+                    {
+                      "end": 110970,
+                      "start": 110449,
+                      "text": "calor"
+                    },
+                    {
+                      "end": 111130,
+                      "start": 110990,
+                      "text": "de"
+                    },
+                    {
+                      "end": 111490,
+                      "start": 111149,
+                      "text": "nuestro"
+                    },
+                    {
+                      "end": 111890,
+                      "start": 111509,
+                      "text": "amor"
+                    }
+                  ]
+                },
+                {
+                  "end": 114010,
+                  "start": 111910,
+                  "text": "Hoy es de sol, late el corazón",
+                  "words": [
+                    {
+                      "end": 112310,
+                      "start": 111910,
+                      "text": "Hoy"
+                    },
+                    {
+                      "end": 112510,
+                      "start": 112330,
+                      "text": "es"
+                    },
+                    {
+                      "end": 112649,
+                      "start": 112530,
+                      "text": "de"
+                    },
+                    {
+                      "end": 112929,
+                      "start": 112669,
+                      "text": "sol,"
+                    },
+                    {
+                      "end": 113210,
+                      "start": 112949,
+                      "text": "late"
+                    },
+                    {
+                      "end": 113350,
+                      "start": 113229,
+                      "text": "el"
+                    },
+                    {
+                      "end": 114010,
+                      "start": 113369,
+                      "text": "corazón"
+                    }
+                  ]
+                },
+                {
+                  "end": 116270,
+                  "start": 114030,
+                  "text": "Fuerza y clamor, todo es puro ardor",
+                  "words": [
+                    {
+                      "end": 114570,
+                      "start": 114030,
+                      "text": "Fuerza"
+                    },
+                    {
+                      "end": 114710,
+                      "start": 114589,
+                      "text": "y"
+                    },
+                    {
+                      "end": 115149,
+                      "start": 114729,
+                      "text": "clamor,"
+                    },
+                    {
+                      "end": 115410,
+                      "start": 115169,
+                      "text": "todo"
+                    },
+                    {
+                      "end": 115570,
+                      "start": 115429,
+                      "text": "es"
+                    },
+                    {
+                      "end": 115850,
+                      "start": 115589,
+                      "text": "puro"
+                    },
+                    {
+                      "end": 116270,
+                      "start": 115869,
+                      "text": "ardor"
+                    }
+                  ]
+                },
+                {
+                  "end": 117939,
+                  "start": 116289,
+                  "text": "Toca la palma fuerte",
+                  "words": [
+                    {
+                      "end": 116550,
+                      "start": 116289,
+                      "text": "Toca"
+                    },
+                    {
+                      "end": 116690,
+                      "start": 116570,
+                      "text": "la"
+                    },
+                    {
+                      "end": 117090,
+                      "start": 116710,
+                      "text": "palma"
+                    },
+                    {
+                      "end": 117939,
+                      "start": 117110,
+                      "text": "fuerte"
+                    }
+                  ]
+                },
+                {
+                  "end": 120339,
+                  "start": 118509,
+                  "text": "Para cambiar la suerte",
+                  "words": [
+                    {
+                      "end": 118770,
+                      "start": 118509,
+                      "text": "Para"
+                    },
+                    {
+                      "end": 119190,
+                      "start": 118789,
+                      "text": "cambiar"
+                    },
+                    {
+                      "end": 119310,
+                      "start": 119210,
+                      "text": "la"
+                    },
+                    {
+                      "end": 120339,
+                      "start": 119330,
+                      "text": "suerte"
+                    }
+                  ]
+                },
+                {
+                  "end": 122460,
+                  "start": 120750,
+                  "text": "Mueve la falda al viento",
+                  "words": [
+                    {
+                      "end": 121010,
+                      "start": 120750,
+                      "text": "Mueve"
+                    },
+                    {
+                      "end": 121149,
+                      "start": 121030,
+                      "text": "la"
+                    },
+                    {
+                      "end": 121490,
+                      "start": 121169,
+                      "text": "falda"
+                    },
+                    {
+                      "end": 121570,
+                      "start": 121509,
+                      "text": "al"
+                    },
+                    {
+                      "end": 122460,
+                      "start": 121589,
+                      "text": "viento"
+                    }
+                  ]
+                },
+                {
+                  "end": 124560,
+                  "start": 122690,
+                  "text": "Vive este sentimiento",
+                  "words": [
+                    {
+                      "end": 123050,
+                      "start": 122690,
+                      "text": "Vive"
+                    },
+                    {
+                      "end": 123350,
+                      "start": 123070,
+                      "text": "este"
+                    },
+                    {
+                      "end": 124560,
+                      "start": 123369,
+                      "text": "sentimiento"
+                    }
+                  ]
+                },
+                {
+                  "end": 129000,
+                  "start": 125169,
+                  "text": "Bajo la luna llena",
+                  "words": [
+                    {
+                      "end": 125450,
+                      "start": 125169,
+                      "text": "Bajo"
+                    },
+                    {
+                      "end": 125610,
+                      "start": 125470,
+                      "text": "la"
+                    },
+                    {
+                      "end": 125970,
+                      "start": 125630,
+                      "text": "luna"
+                    },
+                    {
+                      "end": 129000,
+                      "start": 125990,
+                      "text": "llena"
+                    }
+                  ]
+                },
+                {
+                  "end": 132730,
+                  "start": 129590,
+                  "text": "Se borra toda pena",
+                  "words": [
+                    {
+                      "end": 129729,
+                      "start": 129590,
+                      "text": "Se"
+                    },
+                    {
+                      "end": 130029,
+                      "start": 129750,
+                      "text": "borra"
+                    },
+                    {
+                      "end": 130449,
+                      "start": 130049,
+                      "text": "toda"
+                    },
+                    {
+                      "end": 132730,
+                      "start": 130470,
+                      "text": "pena"
+                    }
+                  ]
+                },
+                {
+                  "end": 136501,
+                  "start": 132982,
+                  "text": "Baila conmigo, gitana, hasta la mañana",
+                  "words": [
+                    {
+                      "end": 133242,
+                      "start": 132982,
+                      "text": "Baila"
+                    },
+                    {
+                      "end": 133721,
+                      "start": 133262,
+                      "text": "conmigo,"
+                    },
+                    {
+                      "end": 134669,
+                      "start": 133742,
+                      "text": "gitana,"
+                    },
+                    {
+                      "end": 135581,
+                      "start": 134922,
+                      "text": "hasta"
+                    },
+                    {
+                      "end": 135861,
+                      "start": 135601,
+                      "text": "la"
+                    },
+                    {
+                      "end": 136501,
+                      "start": 135881,
+                      "text": "mañana"
+                    }
+                  ]
+                },
+                {
+                  "end": 138622,
+                  "start": 136522,
+                  "text": "Siente el calor de nuestro amor",
+                  "words": [
+                    {
+                      "end": 136962,
+                      "start": 136522,
+                      "text": "Siente"
+                    },
+                    {
+                      "end": 137122,
+                      "start": 136982,
+                      "text": "el"
+                    },
+                    {
+                      "end": 137661,
+                      "start": 137142,
+                      "text": "calor"
+                    },
+                    {
+                      "end": 137802,
+                      "start": 137682,
+                      "text": "de"
+                    },
+                    {
+                      "end": 138221,
+                      "start": 137822,
+                      "text": "nuestro"
+                    },
+                    {
+                      "end": 138622,
+                      "start": 138242,
+                      "text": "amor"
+                    }
+                  ]
+                },
+                {
+                  "end": 140701,
+                  "start": 138642,
+                  "text": "Oye, espesón, late el corazón",
+                  "words": [
+                    {
+                      "end": 139081,
+                      "start": 138642,
+                      "text": "Oye,"
+                    },
+                    {
+                      "end": 139601,
+                      "start": 139101,
+                      "text": "espesón,"
+                    },
+                    {
+                      "end": 139881,
+                      "start": 139622,
+                      "text": "late"
+                    },
+                    {
+                      "end": 140022,
+                      "start": 139902,
+                      "text": "el"
+                    },
+                    {
+                      "end": 140701,
+                      "start": 140042,
+                      "text": "corazón"
+                    }
+                  ]
+                },
+                {
+                  "end": 143041,
+                  "start": 140721,
+                  "text": "Fuerza y clamor, todo es puro ardor",
+                  "words": [
+                    {
+                      "end": 141242,
+                      "start": 140721,
+                      "text": "Fuerza"
+                    },
+                    {
+                      "end": 141381,
+                      "start": 141262,
+                      "text": "y"
+                    },
+                    {
+                      "end": 141821,
+                      "start": 141402,
+                      "text": "clamor,"
+                    },
+                    {
+                      "end": 142081,
+                      "start": 141841,
+                      "text": "todo"
+                    },
+                    {
+                      "end": 142242,
+                      "start": 142101,
+                      "text": "es"
+                    },
+                    {
+                      "end": 142522,
+                      "start": 142262,
+                      "text": "puro"
+                    },
+                    {
+                      "end": 143041,
+                      "start": 142542,
+                      "text": "ardor"
+                    }
+                  ]
+                },
+                {
+                  "end": 147522,
+                  "start": 143061,
+                  "text": "Olé con olé, ya, nadie nos detendrá",
+                  "words": [
+                    {
+                      "end": 143641,
+                      "start": 143061,
+                      "text": "Olé"
+                    },
+                    {
+                      "end": 143861,
+                      "start": 143661,
+                      "text": "con"
+                    },
+                    {
+                      "end": 144481,
+                      "start": 143881,
+                      "text": "olé,"
+                    },
+                    {
+                      "end": 144582,
+                      "start": 144501,
+                      "text": "ya,"
+                    },
+                    {
+                      "end": 145742,
+                      "start": 145202,
+                      "text": "nadie"
+                    },
+                    {
+                      "end": 145902,
+                      "start": 145762,
+                      "text": "nos"
+                    },
+                    {
+                      "end": 147522,
+                      "start": 145922,
+                      "text": "detendrá"
+                    }
+                  ]
+                },
+                {
+                  "end": 151482,
+                  "start": 147542,
+                  "text": "Olé con olé, yah, la noche brillará",
+                  "words": [
+                    {
+                      "end": 148122,
+                      "start": 147542,
+                      "text": "Olé"
+                    },
+                    {
+                      "end": 148321,
+                      "start": 148142,
+                      "text": "con"
+                    },
+                    {
+                      "end": 148921,
+                      "start": 148341,
+                      "text": "olé,"
+                    },
+                    {
+                      "end": 149082,
+                      "start": 148941,
+                      "text": "yah,"
+                    },
+                    {
+                      "end": 149601,
+                      "start": 149362,
+                      "text": "la"
+                    },
+                    {
+                      "end": 150182,
+                      "start": 149622,
+                      "text": "noche"
+                    },
+                    {
+                      "end": 151482,
+                      "start": 150202,
+                      "text": "brillará"
+                    }
+                  ]
+                }
+              ],
+              "start": 2706
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "readme": "# Mureka Lyrics Recognition\n\nMureka Lyrics Recognition returns the duration and timed lyrics of a song uploaded through `mureka/files/upload`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `upload_audio_id` | string, required | — | From `mureka/files/upload` (purpose `audio`). |\n\n## Output\n\n- `duration`: song length in milliseconds.\n- `lyrics_sections`: recognized lyric sections with line and word timing (milliseconds), when available.\n\n## Billing\n\n$0.01 per recognized song.\n\n| Request | Price |\n|---|---|\n| One song | $0.01 |\n| 100 songs | $1.00 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `mureka/song/describe`, `mureka/song/transcribe`.\n",
   "cover_url": "https://static.sandbase.ai/covers/mureka/song/recognize/cover-v9-1b6a767fb0.jpg",
   "page_url": "https://www.sandbase.ai/model/mureka/song/recognize",

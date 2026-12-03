@@ -115,6 +115,47 @@
     "note": "Billed per call from metered usage; the reference price is typical.",
     "reference_price": 0.01
   },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/1cf99969-e18a-4724-8430-7882f44c81b1/input/1f7e307e-a69a-4b1c-969a-3f692538e203.mp3",
+        "prompt": "Summarize what the people in this conversation are talking about."
+      },
+      "output": [
+        {
+          "finish_reason": "stop",
+          "text": "In the conversation, the adult woman is planning a meal with the children, asking what they would like to eat and confirming their choices of fried chicken, roasted chicken, and salad with tomato, then asking if they are ready to begin."
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/cefef098-48aa-43eb-8528-911fa96c3099/input/bf6bee5b-cc17-4abd-ad23-3c09a2d8fe57.wav",
+        "prompt": "What is the total baking time, and at which temperatures? Show the sum.",
+        "reasoning_mode": "think"
+      },
+      "output": [
+        {
+          "finish_reason": "stop",
+          "text": "<think>\nWe need total baking time sum of times: 45 minutes at 250°C, then 20 minutes covered, then 25 minutes after uncover (at 230°C). So total minutes = 45+20+25 = 90 minutes. Temperatures: 250°C for 45 min, 230°C for remaining 45 min (20+25). Sum of temperatures? The question: \"What is the total baking time, and at which temperatures? Show the sum.\" Likely they want sum of times (90) and list temperatures with durations, and maybe sum of temperatures? But \"Show the sum.\" Could be sum of the times. Let's interpret: total baking time = 90 minutes. At which temperatures? 250°C for 45 min, 230°C for 45 min. Show the sum: 45+20+25 = 90. Also maybe sum of temperatures? 250+230 = 480. But likely just sum of times. Provide answer: 90 minutes total, with 45 minutes at 250°C and 45 minutes at 230°C. Show sum: 45 + 20 + 25 = 90.\n</think>\n\nTotal baking time: **90 minutes**  \n- 45 minutes at **250 °C**  \n- 20 minutes covered, then 25 minutes uncovered at **230 °C**  \n\n**Sum of the time intervals:** 45 + 20 + 25 = **90 minutes**."
+        }
+      ]
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/2fdfbb98-7c49-45ef-a9e6-0e3791cf4080/input/f32ae183-89e7-43d1-a3dc-58ecb7c236ac.wav",
+        "prompt": "List the action items from this recording as bullet points, with the owner and deadline for each.",
+        "reasoning_mode": "no_think"
+      },
+      "output": [
+        {
+          "finish_reason": "stop",
+          "text": "- Adjust the headline size (owner: speaker, deadline: immediate)  \n- Move the date to the top right (owner: speaker, deadline: immediate)  \n- Swap teal for warmer orange (owner: speaker, deadline: immediate)  \n- Maya to send revised files (owner: Maya, deadline: Thursday)  \n- Book the print shop (owner: speaker, deadline: Monday)"
+        }
+      ]
+    }
+  ],
   "readme": "# Nemotron 3 Nano Omni Audio\n\nNemotron 3 Nano Omni Audio is NVIDIA's 30B-A3B open multimodal model applied to audio: it takes a wav or mp3 clip up to 50 minutes plus an English prompt and returns text, for transcription, summaries, and questions about the recording.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | wav or mp3, up to 50 minutes. |\n| `prompt` | string, required | — | Instruction or question about the audio, in English. |\n| `reasoning_mode` | `think` / `no_think` | `no_think` | `think` adds a reasoning trace before the answer. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `text` | The answer. |\n| `finish_reason` | `stop`, or `length` if the answer hit the output limit. |\n\n## Billing\n\n$0.01 per 1,000 tokens, input plus output, using the token counts the model reports. Audio takes about 800 input tokens per minute; output is capped at 1,024 tokens. The quote before the run assumes 800 tokens per minute of audio plus 1,024 output tokens.\n\n| Request | Price |\n|---|---|\n| 30 s audio, short answer (≈400 + 100 tokens) | ≈ $0.005 |\n| 2 min audio, detailed answer (≈1,550 + 570 tokens) | ≈ $0.021 |\n| 10 min audio, 1,024-token answer | ≈ $0.09 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Ask for one task per request, e.g. \"Transcribe verbatim\" or \"List the action items\".\n",
   "cover_url": "https://static.sandbase.ai/covers/nvidia/nemotron-3-nano-omni/audio/cover-v9-8037fc0a53.jpg",
   "page_url": "https://www.sandbase.ai/model/nvidia/nemotron-3-nano-omni/audio",

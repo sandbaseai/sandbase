@@ -127,6 +127,54 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "file": "https://static.sandbase.ai/examples/94a01361-5278-464b-8360-b337262f05e7/input/39944de1-1946-4001-8cd4-3a39b3316f1f.mp3",
+        "purpose": "audio"
+      },
+      "output": [
+        {
+          "bytes": 3886228,
+          "created_at": 1795928638,
+          "filename": "0.mp3",
+          "id": "174588403187713",
+          "purpose": "audio"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "file": "https://static.sandbase.ai/examples/da5a1657-851b-4526-ae9f-22e7e2491aad/input/d208c857-f4c2-4e1b-962e-58848125cb76.mp3",
+        "purpose": "voice"
+      },
+      "output": [
+        {
+          "bytes": 306861,
+          "created_at": 1796181966,
+          "filename": "0.mp3",
+          "id": "175119670575105",
+          "purpose": "voice"
+        }
+      ]
+    },
+    {
+      "input": {
+        "file": "https://static.sandbase.ai/examples/b09be5c0-0b98-4b01-86b7-fe2c51f53185/input/c57e0d2a-b66e-4b75-a647-9b0a45ae05e6.jpg",
+        "purpose": "soundtrack"
+      },
+      "output": [
+        {
+          "bytes": 959259,
+          "created_at": 1796179823,
+          "filename": "0.jpg",
+          "id": "175115176443905",
+          "purpose": "soundtrack"
+        }
+      ]
+    }
+  ],
   "readme": "# Mureka File Upload\n\nMureka File Upload uploads a file to Mureka and returns an `id` that other Mureka models accept as `reference_id`, `melody_id`, `instrumental_id`, `upload_audio_id`, `voice_id`, `image_id`, `video_id` or `background_id`, depending on `purpose`.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `file` | audio, video or image file or URL, required | — | Audio must be MP3 or M4A (WAV is rejected). Max 10 MB (soundtrack: video 100 MB, image 50 MB). |\n| `purpose` | `reference` / `melody` / `instrumental` / `voice` / `audio` / `remix` / `soundtrack` / `lyrics-video`, required | — | Decides which Mureka field accepts the returned ID. |\n\n## Output\n\n- `id`: uploaded-file ID for the field matching `purpose`.\n- `purpose`, `filename`, `bytes`, `created_at`: upload details.\n\n## Billing\n\n$0.01 per uploaded file.\n\n| Request | Price |\n|---|---|\n| One upload | $0.01 |\n| 100 uploads | $1.00 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `mureka/9.5/song`, `mureka/song/edit`, `mureka/9.5/song/remix`.\n",
   "cover_url": "https://static.sandbase.ai/covers/mureka/files/upload/cover-v9-8f4a01a873.jpg",
   "page_url": "https://www.sandbase.ai/model/mureka/files/upload",
