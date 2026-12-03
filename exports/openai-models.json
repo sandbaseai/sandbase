@@ -392,6 +392,12 @@
    "owned_by": "meta"
   },
   {
+   "id": "meta/llama-guard-4-12b",
+   "object": "model",
+   "created": 0,
+   "owned_by": "meta"
+  },
+  {
    "id": "minimax/minimax-m2.5",
    "object": "model",
    "created": 0,
@@ -411,6 +417,12 @@
   },
   {
    "id": "minimax/minimax-m3.1-flash",
+   "object": "model",
+   "created": 0,
+   "owned_by": "minimax"
+  },
+  {
+   "id": "minimax/minimax-m4",
    "object": "model",
    "created": 0,
    "owned_by": "minimax"

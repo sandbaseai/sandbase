@@ -1680,6 +1680,7 @@ meshy/text-to-motion,image,Meshy,formula,,,,0.12,0.4,,async,POST /v1/run
 meshy/uv-unwrap,image,Meshy,per_call,0.2,,,,,,async,POST /v1/run
 meta/demucs,audio,Meta,formula,,,,0.042,0.042,,async,POST /v1/run
 meta/llama-3.3-70b-instruct,llm,Meta,per_token,,0.1,0.32,,,,sync,POST /v1/chat/completions
+meta/llama-guard-4-12b,llm,Meta,per_token,,0.18,0.18,,,,sync,POST /v1/chat/completions
 meta/sam-3/3d-align,image,Meta,per_call,0.024,,,,,,async,POST /v1/run
 meta/sam-3/3d-body,image,Meta,per_call,0.024,,,,,,async,POST /v1/run
 meta/sam-3/3d-objects,image,Meta,formula,,,,0.024,0.024,,async,POST /v1/run
@@ -1722,6 +1723,7 @@ minimax/minimax-m2.5,llm,Minimax,per_token,,0.3,1.2,,,,sync,POST /v1/chat/comple
 minimax/minimax-m2.7,llm,Minimax,per_token,,0.3,1.2,,,,sync,POST /v1/chat/completions
 minimax/minimax-m3,llm,Minimax,per_token,,0.3,1.2,,,,sync,POST /v1/chat/completions
 minimax/minimax-m3.1-flash,llm,Minimax,per_token,,0.15,0.6,,,,sync,POST /v1/chat/completions
+minimax/minimax-m4,llm,Minimax,per_token,,0.8,3.1,,,,sync,POST /v1/chat/completions
 minimax/minimax-music,audio,MiniMax,formula,,,,0.035,0.035,,async,POST /v1/run
 minimax/music/2.5,audio,MiniMax,formula,,,,0.15,0.15,,async,POST /v1/run
 minimax/music/2.6,audio,MiniMax,formula,,,,0.15,0.15,,async,POST /v1/run

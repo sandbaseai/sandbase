@@ -1,0 +1,37 @@
+{
+  "name": "meta/llama-guard-4-12b",
+  "display_name": "Meta: Llama Guard 4 12B",
+  "type": "llm",
+  "vendor": "Meta",
+  "vendor_slug": "meta",
+  "description": "Llama Guard 4 is a Llama 4 Scout-derived multimodal pretrained model, fine-tuned for content safety classification. Similar to previous versions, it can be used to classify content in both LLM...",
+  "tags": [
+    "chat",
+    "vision"
+  ],
+  "capabilities": [
+    "chat",
+    "vision"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "chat_completions": "POST /v1/chat/completions",
+    "responses": "POST /v1/responses",
+    "messages": "POST /v1/messages"
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_token",
+    "per_million_tokens": {
+      "input": 0.18,
+      "output": 0.18
+    }
+  },
+  "page_url": "https://www.sandbase.ai/model/meta/llama-guard-4-12b",
+  "published_at": "2025-04-30T01:06:33Z",
+  "created_at": "2026-05-08T23:51:06.214Z",
+  "context_length": 163840
+}

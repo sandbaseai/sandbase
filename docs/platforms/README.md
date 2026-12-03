@@ -66,8 +66,8 @@
 | [DeepSeek](deepseek.md) | 10 | LLM |
 | [ESPN](espn.md) | 10 | data API |
 | [GetApp](getapp.md) | 10 | data API |
+| [Meta](meta.md) | 10 | LLM, audio model, image generation model |
 | [Temu](temu.md) | 10 | data API |
-| [Meta](meta.md) | 9 | LLM, audio model, image generation model |
 | [SECForm4](secform4.md) | 9 | data API |
 | [Threads](threads.md) | 9 | data API |
 | [Web3.career](web3-career.md) | 9 | data API |
@@ -108,6 +108,7 @@
 | [G2](g2.md) | 5 | data API |
 | [Google Hotels](google-hotels.md) | 5 | data API |
 | [hyper3d](hyper3d.md) | 5 | image generation model |
+| [Minimax](minimax.md) | 5 | LLM |
 | [Naver](naver.md) | 5 | data API |
 | [Opoint](opoint.md) | 5 | data API |
 | [Resemble AI](resemble-ai.md) | 5 | audio model |
@@ -126,7 +127,6 @@
 | [Hacker News](hacker-news.md) | 4 | data API |
 | [IQAir](iqair.md) | 4 | data API |
 | [Kalshi](kalshi.md) | 4 | data API |
-| [Minimax](minimax.md) | 4 | LLM |
 | [Moonshotai](moonshotai.md) | 4 | LLM |
 | [Pinterest](pinterest.md) | 4 | data API |
 | [Sand AI](sand-ai.md) | 4 | video generation model |

@@ -781,6 +781,18 @@
    }
   },
   {
+   "id": "meta/llama-guard-4-12b",
+   "name": "Meta: Llama Guard 4 12B",
+   "description": "Llama Guard 4 is a Llama 4 Scout-derived multimodal pretrained model, fine-tuned for content safety classification. Similar to previous versions, it can be used to classify content in both LLM...",
+   "context_length": 163840,
+   "pricing": {
+    "prompt": "0.00000018",
+    "completion": "0.00000018",
+    "request": "0",
+    "image": "0"
+   }
+  },
+  {
    "id": "minimax/minimax-m2.5",
    "name": "MiniMax: MiniMax M2.5",
    "description": "MiniMax-M2.5 is a MiniMax M2-series language model released in February 2026 for real-world productivity, trained with reinforcement learning across hundreds of thousands of complex real-world environments. MiniMax highlights coding across more than ten languages and the full development lifecycle, planning projects like a software architect before writing code, plus agentic search, tool use and office work. MiniMax now lists it as a legacy model behind M2.7 and M3.",
@@ -824,6 +836,18 @@
    "pricing": {
     "prompt": "0.00000015",
     "completion": "0.0000006",
+    "request": "0",
+    "image": "0"
+   }
+  },
+  {
+   "id": "minimax/minimax-m4",
+   "name": "MiniMax: MiniMax M4",
+   "description": "MiniMax M4 is the latest generation of MiniMax models. It accepts text, image and video input, always reasons before answering with adjustable reasoning depth, supports function calling and JSON output, and handles up to a 1M-token context.",
+   "context_length": 1000000,
+   "pricing": {
+    "prompt": "0.0000008",
+    "completion": "0.0000031",
     "request": "0",
     "image": "0"
    }

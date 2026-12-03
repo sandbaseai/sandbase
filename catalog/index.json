@@ -1,14 +1,14 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-03T08:34:03Z",
+ "generated_at": "2026-12-03T12:36:22Z",
  "base_url": "https://api.sandbase.ai",
- "count": 2978,
+ "count": 2980,
  "counts_by_type": {
   "api": 2247,
   "image": 218,
   "video": 215,
   "audio": 162,
-  "llm": 134,
+  "llm": 136,
   "embedding": 2
  },
  "models": [
@@ -56245,6 +56245,29 @@
    "record": "catalog/models/meta/llama-3.3-70b-instruct.json"
   },
   {
+   "name": "meta/llama-guard-4-12b",
+   "display_name": "Meta: Llama Guard 4 12B",
+   "type": "llm",
+   "vendor": "Meta",
+   "description": "Llama Guard 4 is a Llama 4 Scout-derived multimodal pretrained model, fine-tuned for content safety classification. Similar to previous versions, it can be used to classify content in both LLM...",
+   "tags": [
+    "chat",
+    "vision"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/chat/completions",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 0.18,
+     "output": 0.18
+    }
+   },
+   "record": "catalog/models/meta/llama-guard-4-12b.json"
+  },
+  {
    "name": "minimax/minimax-m2.5",
    "display_name": "MiniMax: MiniMax M2.5",
    "type": "llm",
@@ -56345,6 +56368,32 @@
     }
    },
    "record": "catalog/models/minimax/minimax-m3.1-flash.json"
+  },
+  {
+   "name": "minimax/minimax-m4",
+   "display_name": "MiniMax: MiniMax M4",
+   "type": "llm",
+   "vendor": "Minimax",
+   "description": "MiniMax M4 is the latest generation of MiniMax models. It accepts text, image and video input, always reasons before answering with adjustable reasoning depth, supports function calling and JSON output, and handles up to a 1M-token context.",
+   "tags": [
+    "chat",
+    "vision",
+    "reasoning",
+    "structured_output",
+    "function_calling"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/chat/completions",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 0.8,
+     "output": 3.1
+    }
+   },
+   "record": "catalog/models/minimax/minimax-m4.json"
   },
   {
    "name": "moonshotai/kimi-k2.5",

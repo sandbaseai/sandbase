@@ -1,12 +1,12 @@
 # SandBase capability index
 
-2978 capabilities · generated 2026-12-03T08:34:03Z
+2980 capabilities · generated 2026-12-03T12:36:22Z
 
 - [api](#api) (2247)
 - [audio](#audio) (162)
 - [embedding](#embedding) (2)
 - [image](#image) (218)
-- [llm](#llm) (134)
+- [llm](#llm) (136)
 - [video](#video) (215)
 
 ## api
@@ -2728,10 +2728,12 @@
 | [`google/gemini-4-neon`](models/google/gemini-4-neon.md) | 3 / 15 per 1M tok | sync | Gemini 4 Neon is a fast, mid-priced model in Google's Gemini 4 family, released on November 18, 2026. Google built it… |
 | [`google/gemini-nano-banana-2.1`](models/google/gemini-nano-banana-2.1.md) | 1.5 / 7.5 per 1M tok | sync | Nano Banana 2.1 (Gemini Nano Banana 2.1) is Google's Flash-tier image generation and editing model, succeeding Nano… |
 | [`meta/llama-3.3-70b-instruct`](models/meta/llama-3.3-70b-instruct.md) | 0.1 / 0.32 per 1M tok | sync | Llama 3.3 70B Instruct is Meta's instruction-tuned, text-only multilingual model released on December 6, 2024, built… |
+| [`meta/llama-guard-4-12b`](models/meta/llama-guard-4-12b.md) | 0.18 / 0.18 per 1M tok | sync | Llama Guard 4 is a Llama 4 Scout-derived multimodal pretrained model, fine-tuned for content safety classification.… |
 | [`minimax/minimax-m2.5`](models/minimax/minimax-m2.5.md) | 0.3 / 1.2 per 1M tok | sync | MiniMax-M2.5 is a MiniMax M2-series language model released in February 2026 for real-world productivity, trained with… |
 | [`minimax/minimax-m2.7`](models/minimax/minimax-m2.7.md) | 0.3 / 1.2 per 1M tok | sync | MiniMax-M2.7 is a MiniMax M2-series language model that MiniMax describes as its first model to take part in its own… |
 | [`minimax/minimax-m3`](models/minimax/minimax-m3.md) | 0.3 / 1.2 per 1M tok | sync | MiniMax-M3 is MiniMax's flagship multimodal foundation model, which MiniMax describes as open-weight. It is built on… |
 | [`minimax/minimax-m3.1-flash`](models/minimax/minimax-m3.1-flash.md) | 0.15 / 0.6 per 1M tok | sync | MiniMax-M3.1-Flash is the fast, cost-efficient tier of MiniMax's M3.1 generation, which MiniMax describes as an… |
+| [`minimax/minimax-m4`](models/minimax/minimax-m4.md) | 0.8 / 3.1 per 1M tok | sync | MiniMax M4 is the latest generation of MiniMax models. It accepts text, image and video input, always reasons before… |
 | [`moonshotai/kimi-k2.5`](models/moonshotai/kimi-k2.5.md) | 0.6 / 3 per 1M tok | sync | Kimi K2.5 is Moonshot AI's open-source native multimodal agentic model, built by continuing pretraining of Kimi K2 on… |
 | [`moonshotai/kimi-k2.6`](models/moonshotai/kimi-k2.6.md) | 0.95 / 4 per 1M tok | sync | Kimi K2.6 is Moonshot AI's general-purpose multimodal model, taking text, image and video input with both thinking and… |
 | [`moonshotai/kimi-k3`](models/moonshotai/kimi-k3.md) | 3 / 15 per 1M tok | sync | Kimi K3 is Moonshot AI's flagship model, a 2.8-trillion-parameter open-weight mixture-of-experts model with native… |
