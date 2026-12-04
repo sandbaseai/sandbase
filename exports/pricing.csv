@@ -337,6 +337,7 @@ brave/news,api,Brave,per_call,0.005,,,,,,sync,POST /v1/run
 brave/videos,api,Brave,per_call,0.005,,,,,,sync,POST /v1/run
 brave/web,api,Brave,per_call,0.005,,,,,,sync,POST /v1/run
 brave/web-rich,api,Brave,per_call,0.005,,,,,,sync,POST /v1/run
+bria/video/increase-resolution,video,Bria,formula,,,,0.7,0.7,,async,POST /v1/run
 builtin/suggest-job-titles,api,Built In,per_call,0.01,,,,,,async,POST /v1/run
 bytedance/dreamactor/2.0,video,Bytedance,formula,,,,0.25,0.25,,async,POST /v1/run
 bytedance/omnihuman/1.5,video,Bytedance,formula,,,,0.8,0.8,,async,POST /v1/run
@@ -1575,6 +1576,7 @@ lightricks/ltx-2.3-pro/image-to-video,video,Lightricks,formula,,,,0.48,3.2,,asyn
 lightricks/ltx-2.3-pro/retake,video,Lightricks,formula,,,,0.2,2,,async,POST /v1/run
 lightricks/ltx-2.3-pro/text-to-video,video,Lightricks,formula,,,,0.48,3.2,,async,POST /v1/run
 lightricks/ltx-2.3-pro/video-extend,video,Lightricks,formula,,,,0.2,2,,async,POST /v1/run
+lightricks/ltx-2.5/upscale,video,Lightricks,formula,,,,0.4,0.4,,async,POST /v1/run
 linkedin/ad,api,LinkedIn,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 linkedin/ads,api,LinkedIn,usage_based,,,,0.0331,0.0331,,sync,POST /v1/run
 linkedin/ads-search,api,LinkedIn,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run

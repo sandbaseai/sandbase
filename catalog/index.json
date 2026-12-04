@@ -1,12 +1,12 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-04T04:22:22Z",
+ "generated_at": "2026-12-04T08:25:50Z",
  "base_url": "https://api.sandbase.ai",
- "count": 2981,
+ "count": 2983,
  "counts_by_type": {
   "api": 2247,
   "image": 218,
-  "video": 215,
+  "video": 217,
   "audio": 162,
   "llm": 137,
   "embedding": 2
@@ -58126,7 +58126,7 @@
    "display_name": "Happy Horse 1.1 Text to Video",
    "type": "video",
    "vendor": "Alibaba",
-   "description": "Happy Horse 1.1 is Alibaba's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.",
+   "description": "Happy Horse 1.1 Text to Video by Alibaba generates a 3 to 15 second clip from a text prompt at 480p, 720p, or 1080p, in 10 aspect ratios from 21:9 to 9:16, with an optional seed.",
    "tags": [
     "text-to-video"
    ],
@@ -58206,7 +58206,7 @@
    "display_name": "Happy Horse Video Edit",
    "type": "video",
    "vendor": "Alibaba",
-   "description": "Happy Horse Video Edit by Alibaba - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and visual effects to existing videos with natural language instructions.",
+   "description": "Happy Horse Video Edit by Alibaba changes the look, objects, or scene of a 3 to 60 second clip from a text instruction and up to 5 reference images, keeping its motion and length, at 720p or 1080p.",
    "tags": [
     "video-to-video",
     "video-edit"
@@ -58305,7 +58305,7 @@
    "display_name": "Wan 2.5 Text to Video",
    "type": "video",
    "vendor": "Alibaba",
-   "description": "Wan 2.5 is Alibaba's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.",
+   "description": "Wan 2.5 Text to Video by Alibaba generates a 5 or 10 second clip from a Chinese or English text prompt at 480p, 720p, or 1080p, with an optional audio track as background music.",
    "tags": [
     "text-to-video"
    ],
@@ -59014,7 +59014,7 @@
    "display_name": "Flux 3 Image to Video",
    "type": "video",
    "vendor": "BFL",
-   "description": "Flux 3 is BFL's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
+   "description": "Flux 3 Image to Video by BFL animates a first-frame image into a 5 to 20 second clip from a text prompt, at 720p or 1080p in 7 aspect ratios from 21:9 to 9:16, with optional native audio.",
    "tags": [
     "image-to-video"
    ],
@@ -59050,6 +59050,26 @@
    "record": "catalog/models/bfl/flux-3/text-to-video.json"
   },
   {
+   "name": "bria/video/increase-resolution",
+   "display_name": "Video Increase Resolution",
+   "type": "video",
+   "vendor": "Bria",
+   "description": "Video Increase Resolution by Bria enlarges a video under 30 seconds by 2× or 4×, optionally keeping its audio, and exports to MP4, MOV, MKV, WebM, or GIF with H.264, H.265, VP9, or ProRes.",
+   "tags": [
+    "video-to-video",
+    "upscaling"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.7
+   },
+   "record": "catalog/models/bria/video/increase-resolution.json"
+  },
+  {
    "name": "bytedance/dreamactor/2.0",
    "display_name": "ByteDance DreamActor 2.0",
    "type": "video",
@@ -59074,7 +59094,7 @@
    "display_name": "ByteDance OmniHuman 1.5",
    "type": "video",
    "vendor": "Bytedance",
-   "description": "Omnihuman 1.5 is Bytedance's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
+   "description": "ByteDance OmniHuman 1.5 animates the person in a single image into a talking or performing video driven by an audio track, with optional prompt and speaker mask, at 720p or 1080p.",
    "tags": [
     "image-to-video",
     "avatar-video"
@@ -59251,7 +59271,7 @@
    "display_name": "Seedance 2.0 Mini Text to Video",
    "type": "video",
    "vendor": "Bytedance",
-   "description": "Seedance 2.0 Mini is Bytedance's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.",
+   "description": "Seedance 2.0 Mini Text to Video by ByteDance, the Seedance 2.0 tier for drafts and volume, generates a 4 to 15 second clip (or auto length) from a text prompt at 480p or 720p, with optional native audio.",
    "tags": [
     "text-to-video"
    ],
@@ -59568,7 +59588,7 @@
    "display_name": "Gemini Omni Flash 1.1 Text to Video",
    "type": "video",
    "vendor": "Google",
-   "description": "Gemini Omni Flash 1.1 is Google's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.",
+   "description": "Gemini Omni Flash 1.1 Text to Video by Google generates a 3 to 10 second clip with synchronized audio from a text prompt, at 360p, 720p, 1080p, or 4K in 16:9 or 9:16.",
    "tags": [
     "text-to-video"
    ],
@@ -59728,7 +59748,7 @@
    "display_name": "Gemini Omni Flash Text to Video",
    "type": "video",
    "vendor": "Google",
-   "description": "Gemini Omni Flash is Google's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.",
+   "description": "Gemini Omni Flash Text to Video by Google generates a 3 to 10 second clip with synchronized audio from a text prompt, in 16:9 or 9:16, with no resolution setting.",
    "tags": [
     "text-to-video"
    ],
@@ -59748,7 +59768,7 @@
    "display_name": "Veo 3.1 Fast First-Last Frame to Video",
    "type": "video",
    "vendor": "Google",
-   "description": "Veo3.1 Fast First Last Frame To Video is Google's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
+   "description": "Veo 3.1 Fast First-Last Frame to Video by Google generates the motion between a required start image and end image over 4, 6, or 8 seconds, at 720p, 1080p, or 4K with optional native audio.",
    "tags": [
     "image-to-video",
     "first-last-frame-to-video"
@@ -59769,7 +59789,7 @@
    "display_name": "Veo 3.1 Fast Image to Video",
    "type": "video",
    "vendor": "Google",
-   "description": "Veo 3.1 Fast is Google's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
+   "description": "Veo 3.1 Fast Image to Video by Google, the faster Veo 3.1 tier, animates a first-frame image into a 4, 6, or 8 second clip from a text prompt, at 720p, 1080p, or 4K with optional native audio.",
    "tags": [
     "image-to-video"
    ],
@@ -59809,7 +59829,7 @@
    "display_name": "Veo 3.1 Fast Text to Video",
    "type": "video",
    "vendor": "Google",
-   "description": "Veo3.1 Fast is Google's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.",
+   "description": "Veo 3.1 Fast Text to Video by Google, the faster Veo 3.1 tier, generates a 4, 6, or 8 second clip from a text prompt at 720p, 1080p, or 4K, with optional native audio and a negative prompt.",
    "tags": [
     "text-to-video"
    ],
@@ -59829,7 +59849,7 @@
    "display_name": "Veo 3.1 Fast Video Extend",
    "type": "video",
    "vendor": "Google",
-   "description": "Veo3.1 Fast Extend Video by Google - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and visual effects to existing videos with natural language instructions.",
+   "description": "Veo 3.1 Fast Video Extend by Google adds 7 seconds to an existing 720p clip from a text prompt on the Fast tier, keeping subject, motion, and audio consistent; repeat calls extend it further.",
    "tags": [
     "video-to-video",
     "video-extend"
@@ -59891,7 +59911,7 @@
    "display_name": "Veo 3.1 Lite First-Last Frame to Video",
    "type": "video",
    "vendor": "Google",
-   "description": "Veo3.1 Lite First Last Frame To Video is Google's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
+   "description": "Veo 3.1 Lite First-Last Frame to Video by Google generates the motion between a required start image and end image over 4, 6, or 8 seconds, at 720p or 1080p (no 4K) with optional native audio.",
    "tags": [
     "image-to-video",
     "first-last-frame-to-video"
@@ -59932,7 +59952,7 @@
    "display_name": "Veo 3.1 Lite Text to Video",
    "type": "video",
    "vendor": "Google",
-   "description": "Veo3.1 Lite is Google's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.",
+   "description": "Veo 3.1 Lite Text to Video by Google, the Veo 3.1 tier for high-volume drafts, generates a 4, 6, or 8 second clip from a text prompt at 720p or 1080p (no 4K), with optional native audio.",
    "tags": [
     "text-to-video"
    ],
@@ -59952,7 +59972,7 @@
    "display_name": "Veo 3.1 Reference to Video",
    "type": "video",
    "vendor": "Google",
-   "description": "Veo3.1 is Google's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
+   "description": "Veo 3.1 Reference to Video by Google generates an 8 second clip from a text prompt and up to 3 reference images that keep a character, product, or style consistent, at 720p, 1080p, or 4K with optional audio.",
    "tags": [
     "reference-to-video"
    ],
@@ -59992,7 +60012,7 @@
    "display_name": "Veo 3.1 Video Extend",
    "type": "video",
    "vendor": "Google",
-   "description": "Veo3.1 Extend Video is Google's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.",
+   "description": "Veo 3.1 Video Extend by Google adds 7 seconds to an existing 720p clip from a text prompt on the full Veo 3.1 model, keeping subject, motion, and audio consistent; repeat calls extend it further.",
    "tags": [
     "video-to-video",
     "video-extend"
@@ -60153,7 +60173,7 @@
    "display_name": "HeyGen Avatar 4 Image to Video",
    "type": "video",
    "vendor": "HeyGen",
-   "description": "Heygen Avatar4 is HeyGen's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
+   "description": "HeyGen Avatar 4 Image to Video turns a photo with a clear face into a talking presenter that speaks a text script in a chosen voice or follows an audio track, at 360p to 1080p.",
    "tags": [
     "image-to-video",
     "avatar-video"
@@ -60273,7 +60293,7 @@
    "display_name": "HeyGen Video Agent V3",
    "type": "video",
    "vendor": "HeyGen",
-   "description": "Heygen Video Agent V3 is HeyGen's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.",
+   "description": "HeyGen Video Agent V3 turns one text prompt describing topic, audience, length, and tone into a complete presenter video, choosing the avatar and writing, voicing, and editing the script itself.",
    "tags": [
     "text-to-video"
    ],
@@ -61215,7 +61235,7 @@
    "display_name": "LTX 2.3 Fast Image to Video",
    "type": "video",
    "vendor": "Lightricks",
-   "description": "Ltx 2.3 Fast is Lightricks's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
+   "description": "LTX 2.3 Fast Image to Video by Lightricks animates a first-frame image, with an optional last frame, into a 6 to 20 second clip from a text prompt at 1080p, 1440p, or 2160p; clips over 10 seconds need 1080p at 25fps.",
    "tags": [
     "image-to-video"
    ],
@@ -61315,7 +61335,7 @@
    "display_name": "LTX 2.3 Pro Text to Video",
    "type": "video",
    "vendor": "Lightricks",
-   "description": "Ltx 2.3 Pro is Lightricks's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.",
+   "description": "LTX 2.3 Pro Text to Video by Lightricks generates a 6, 8, or 10 second clip from a text prompt at 1080p, 1440p, or 2160p in 16:9 or 9:16, with optional native audio.",
    "tags": [
     "text-to-video"
    ],
@@ -61335,7 +61355,7 @@
    "display_name": "LTX 2.3 Pro Video Extend",
    "type": "video",
    "vendor": "Lightricks",
-   "description": "Ltx 2.3 Pro Extend by Lightricks - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and visual effects to existing videos with natural language instructions.",
+   "description": "LTX 2.3 Pro Video Extend by Lightricks continues an existing clip with 2 to 20 seconds of new footage (default 5), following a text prompt that describes what happens next.",
    "tags": [
     "video-to-video",
     "video-extend"
@@ -61350,6 +61370,26 @@
     "usd_to": 2
    },
    "record": "catalog/models/lightricks/ltx-2.3-pro/video-extend.json"
+  },
+  {
+   "name": "lightricks/ltx-2.5/upscale",
+   "display_name": "Ltx 2.5 Upscale",
+   "type": "video",
+   "vendor": "Lightricks",
+   "description": "Ltx 2.5 Upscale by Lightricks upscales an H.264 or HEVC video of up to 200 MB, with a short side of at least 480 pixels, to a target resolution of 1080p, 4K, or 8K.",
+   "tags": [
+    "video-to-video",
+    "upscaling"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.4
+   },
+   "record": "catalog/models/lightricks/ltx-2.5/upscale.json"
   },
   {
    "name": "luma/ray/3.2/image-to-video",
@@ -61376,7 +61416,7 @@
    "display_name": "Luma Ray 3.2 Text to Video",
    "type": "video",
    "vendor": "Luma",
-   "description": "Agent Ray 3.2 is Luma's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.",
+   "description": "Luma Ray 3.2 Text to Video generates a 5 or 10 second clip from a text prompt at 540p, 720p, or 1080p, with an optional seamless loop or 16-bit HDR output for 5 second clips.",
    "tags": [
     "text-to-video"
    ],
@@ -61793,7 +61833,7 @@
    "display_name": "PixVerse C1 Image to Video",
    "type": "video",
    "vendor": "PixVerse",
-   "description": "C1 is PixVerse's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
+   "description": "PixVerse C1 Image to Video animates a first-frame image into a 1 to 15 second clip from a text prompt at 360p, 540p, 720p, or 1080p, with optional generated music, sound effects, and dialogue.",
    "tags": [
     "image-to-video"
    ],
@@ -61813,7 +61853,7 @@
    "display_name": "PixVerse V6 Image to Video",
    "type": "video",
    "vendor": "PixVerse",
-   "description": "V6 is PixVerse's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
+   "description": "PixVerse V6 Image to Video animates a first-frame image into a 1 to 15 second clip from a text prompt at 360p to 1080p, with optional audio and anime, 3D animation, clay, comic, or cyberpunk styles.",
    "tags": [
     "image-to-video"
    ],
@@ -61975,7 +62015,7 @@
    "display_name": "Hunyuan Video 1.5 Text to Video",
    "type": "video",
    "vendor": "Tencent",
-   "description": "Hunyuan Video 1.5 is Tencent's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.",
+   "description": "Hunyuan Video 1.5 Text to Video by Tencent, an open video model, generates a 5 second 720p clip from a text prompt in 16:9 or 9:16, with an optional seed for repeatable results.",
    "tags": [
     "text-to-video"
    ],
@@ -62094,7 +62134,7 @@
    "display_name": "Vidu Q3 Text to Video",
    "type": "video",
    "vendor": "Vidu",
-   "description": "Vidu Q3 is Shengshu's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.",
+   "description": "Vidu Q3 Text to Video, the standard Vidu Q3 tier, generates a 1 to 16 second clip from a text prompt at 360p, 540p, 720p, or 1080p in 5 aspect ratios, with optional native audio.",
    "tags": [
     "text-to-video"
    ],
@@ -62114,7 +62154,7 @@
    "display_name": "Vidu Q3 Text to Video Turbo",
    "type": "video",
    "vendor": "Vidu",
-   "description": "Vidu Q3 Turbo is Shengshu's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.",
+   "description": "Vidu Q3 Text to Video Turbo, the faster Vidu Q3 tier, generates a 1 to 16 second clip from a text prompt at 360p, 540p, 720p, or 1080p in 5 aspect ratios, with optional native audio.",
    "tags": [
     "text-to-video"
    ],
@@ -62174,7 +62214,7 @@
    "display_name": "Grok Imagine Video 1.5 Image to Video",
    "type": "video",
    "vendor": "xAI",
-   "description": "Grok Imagine Video 1.5 is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
+   "description": "Grok Imagine Video 1.5 Image to Video by xAI animates an image, used as the first frame, into a 1 to 15 second clip with native audio from a text prompt, at 480p or 720p.",
    "tags": [
     "image-to-video"
    ],
@@ -62234,7 +62274,7 @@
    "display_name": "Grok Imagine Video 1.5 Reference to Video",
    "type": "video",
    "vendor": "xAI",
-   "description": "Grok Imagine Video 1.5 is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
+   "description": "Grok Imagine Video 1.5 Reference to Video by xAI generates a 1 to 15 second clip from a text prompt and up to 7 reference images that keep characters and objects consistent, at 480p or 720p.",
    "tags": [
     "reference-to-video"
    ],
@@ -62274,7 +62314,7 @@
    "display_name": "Grok Imagine Video Image to Video",
    "type": "video",
    "vendor": "xAI",
-   "description": "Grok Imagine Video is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
+   "description": "Grok Imagine Video Image to Video by xAI animates an image, used as the first frame, into a 1 to 15 second clip with native audio from a text prompt, at 480p or 720p in 7 aspect ratios.",
    "tags": [
     "image-to-video"
    ],
@@ -62294,7 +62334,7 @@
    "display_name": "Grok Imagine Video Reference to Video",
    "type": "video",
    "vendor": "xAI",
-   "description": "Grok Imagine Video is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
+   "description": "Grok Imagine Video Reference to Video by xAI generates a 1 to 10 second clip from a text prompt and up to 7 reference images that keep characters and objects consistent, at 480p or 720p.",
    "tags": [
     "reference-to-video"
    ],
@@ -62334,7 +62374,7 @@
    "display_name": "Grok Imagine Video Edit",
    "type": "video",
    "vendor": "xAI",
-   "description": "Grok Imagine Video Edit is xAI's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.",
+   "description": "Grok Imagine Video Edit by xAI changes an existing clip from a text instruction while keeping its motion; the input is resized to at most 854x480 and trimmed to 8 seconds.",
    "tags": [
     "video-to-video",
     "video-edit"
@@ -62354,7 +62394,7 @@
    "display_name": "Grok Imagine Video Extend",
    "type": "video",
    "vendor": "xAI",
-   "description": "Grok Imagine Video Extend is xAI's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.",
+   "description": "Grok Imagine Video Extend by xAI continues a 2 to 15 second MP4 clip with 2 to 10 seconds of new footage, following a text prompt that describes what happens next.",
    "tags": [
     "video-to-video",
     "video-extend"

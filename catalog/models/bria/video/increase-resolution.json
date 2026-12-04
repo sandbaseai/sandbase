@@ -1,0 +1,168 @@
+{
+  "name": "bria/video/increase-resolution",
+  "display_name": "Video Increase Resolution",
+  "type": "video",
+  "vendor": "Bria",
+  "vendor_slug": "bria",
+  "description": "Video Increase Resolution by Bria enlarges a video under 30 seconds by 2× or 4×, optionally keeping its audio, and exports to MP4, MOV, MKV, WebM, or GIF with H.264, H.265, VP9, or ProRes.",
+  "tags": [
+    "video-to-video",
+    "upscaling"
+  ],
+  "capabilities": [
+    "video-to-video",
+    "upscaling"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "video"
+    ],
+    "properties": {
+      "video": {
+        "type": "string",
+        "title": "Video Url",
+        "examples": [
+          "https://bria-datasets.s3.us-east-1.amazonaws.com/video_increase_res/3446608-sd_426_240_25fps.mp4"
+        ],
+        "description": "Input video to increase resolution. Size should be less than 7680,4320 and duration less than 30s."
+      },
+      "preserve_audio": {
+        "type": "boolean",
+        "title": "Preserve Audio",
+        "default": true,
+        "description": "If true, audio will be preserved in the output video."
+      },
+      "desired_increase": {
+        "enum": [
+          "2",
+          "4"
+        ],
+        "type": "string",
+        "title": "Desired Increase",
+        "default": "2",
+        "description": "desired_increase factor. Options: 2x, 4x."
+      },
+      "output_container_and_codec": {
+        "enum": [
+          "mp4_h265",
+          "mp4_h264",
+          "webm_vp9",
+          "mov_h265",
+          "mov_proresks",
+          "mkv_h265",
+          "mkv_h264",
+          "mkv_vp9",
+          "gif"
+        ],
+        "type": "string",
+        "title": "Output Container And Codec",
+        "default": "mp4_h264",
+        "description": "Output container and codec. Options: mp4_h265, mp4_h264, webm_vp9, mov_h265, mov_proresks, mkv_h265, mkv_h264, mkv_vp9, gif."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(usage.duration ?? media_duration(params.video) ?? 5.0) * 0.14",
+    "formula_variables": [
+      "params.video",
+      "usage.duration"
+    ],
+    "reference_price": 0.7
+  },
+  "examples": [
+    {
+      "input": {
+        "desired_increase": "4",
+        "output_container_and_codec": "mp4_h264",
+        "video": "https://static.sandbase.ai/examples/5ca0be1c-f675-4476-b60f-7d19128444ab/input/95fe8c25-1194-4804-b701-7b0fc16a4c1b.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/5ca0be1c-f675-4476-b60f-7d19128444ab/output/ab077700-a94c-4600-8a00-02d184f620db.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "desired_increase": "2",
+        "output_container_and_codec": "mp4_h264",
+        "preserve_audio": true,
+        "video": "https://static.sandbase.ai/examples/a53e4aa0-e86e-49c2-8bf5-d498f1a062d8/input/885a4db0-7cea-48e4-babd-12bbf0a0f7fd.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/a53e4aa0-e86e-49c2-8bf5-d498f1a062d8/output/ec568050-9853-4936-8c89-97f9473c0548.mp4"
+        }
+      ]
+    }
+  ],
+  "readme": "# Bria Video Increase Resolution\n\nBria Video Increase Resolution enlarges a video by 2× or 4×, optionally keeping its audio track, and exports it in the container and codec you choose.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video URL, required | — | Video to enlarge. Must be under 30 seconds and smaller than 7680×4320. |\n| `desired_increase` | `2` / `4` | `2` | Enlargement factor. |\n| `preserve_audio` | boolean | `true` | Keep the input audio in the output. |\n| `output_container_and_codec` | `mp4_h264` / `mp4_h265` / `webm_vp9` / `mov_h265` / `mov_proresks` / `mkv_h264` / `mkv_h265` / `mkv_vp9` / `gif` | `mp4_h264` | Output container and codec. |\n\n## Billing\n\n$0.14 per second of video.\n\n| Output | Price |\n|---|---|\n| 5s | $0.70 |\n| 10s | $1.40 |\n| 30s | $4.20 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nOther video upscalers: `topaz/upscale/video`, `bytedance/seedvr/upscale/video`, `lightricks/ltx-2.5/upscale`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/bria/video/increase-resolution/cover-v9-aab7d4c996.jpg",
+  "page_url": "https://www.sandbase.ai/model/bria/video/increase-resolution",
+  "created_at": "2026-11-23T23:05:56.285Z"
+}

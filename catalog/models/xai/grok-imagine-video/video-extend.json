@@ -4,7 +4,7 @@
   "type": "video",
   "vendor": "xAI",
   "vendor_slug": "xai",
-  "description": "Grok Imagine Video Extend is xAI's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.",
+  "description": "Grok Imagine Video Extend by xAI continues a 2 to 15 second MP4 clip with 2 to 10 seconds of new footage, following a text prompt that describes what happens next.",
   "tags": [
     "video-to-video",
     "video-extend"

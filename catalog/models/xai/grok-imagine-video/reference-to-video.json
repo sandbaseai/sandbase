@@ -4,7 +4,7 @@
   "type": "video",
   "vendor": "xAI",
   "vendor_slug": "xai",
-  "description": "Grok Imagine Video is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
+  "description": "Grok Imagine Video Reference to Video by xAI generates a 1 to 10 second clip from a text prompt and up to 7 reference images that keep characters and objects consistent, at 480p or 720p.",
   "tags": [
     "reference-to-video"
   ],

@@ -4,7 +4,7 @@
 
 **Price:** from $0.32 to $2.4 per run, depending on parameters · **Modes:** async
 
-Veo 3.1 Fast is Google's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.
+Veo 3.1 Fast Image to Video by Google, the faster Veo 3.1 tier, animates a first-frame image into a 4, 6, or 8 second clip from a text prompt, at 720p, 1080p, or 4K with optional native audio.
 
 ## Pricing
 

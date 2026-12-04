@@ -8,9 +8,9 @@ Topaz Video Upscale enlarges a video 1× to 4× and cleans it up with adjustable
 
 ## Pricing
 
-- Depends on parameters (`params.model`, `params.target_fps`, `params.video`, `usage.duration`, `usage.fps`, `usage.height`, `usage.width`).
+- Depends on parameters (`params.enhancement_model`, `params.target_fps`, `params.video`, `usage.duration`, `usage.fps`, `usage.height`, `usage.width`).
 
-Formula: `Math.max((usage.duration ?? media_duration(params.video) ?? 0.0), 5.0) * (((usage.width ?? 0.0) * (usage.height ?? 0.0)) <= 0.0 ? 0.02 : ((usage.width * usage.height) <= 921600.0 ? 0.01 : ((usage.width * usage.height) <= 2073600.0 ? 0.02 : 0.08))) * ((usage.fps ?? (params.target_fps ?? 30.0)) >= 60.0 ? 2.0 : 1.0) * ((params.model ?? "") == "Gaia 2" ? 0.5 : 1.0)`
+Formula: `Math.max((usage.duration ?? media_duration(params.video) ?? 0.0), 5.0) * (((usage.width ?? 0.0) * (usage.height ?? 0.0)) <= 0.0 ? 0.02 : ((usage.width * usage.height) <= 921600.0 ? 0.01 : ((usage.width * usage.height) <= 2073600.0 ? 0.02 : 0.08))) * ((usage.fps ?? (params.target_fps ?? 30.0)) >= 60.0 ? 2.0 : 1.0) * ((params.enhancement_model ?? "") == "Gaia 2" ? 0.5 : 1.0)`
 
 ## Call it
 
@@ -65,7 +65,6 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 |---|---|---|---|
 | `halo` | number |  | Halo reduction level (0.0-1.0). Default varies by model. range 0–1 |
 | `grain` | number |  | Film grain amount (0.0-0.1). Default varies by model. range 0–0.1 |
-| `model` | string |  | Video enhancement model, grouped by family. Precision: Proteus fits most footage, Artemis denoises and sharpens degraded sources, Gaia HQ/CG refine rendered content, Gaia 2 handles animation and motion graphics at 2x.… one of: `Proteus`, `Artemis HQ`, `Artemis MQ`, `Artemis LQ`, `Gaia HQ`, `Gaia CG`, `Gaia 2`, `Nyx`, `Nyx Fast`, `Nyx XL`, `Nyx HF`, `Starlight Precise 2.5` …; default `"Proteus"` |
 | `noise` | number |  | Noise reduction level (0.0-1.0). Default varies by model. range 0–1 |
 | `video` | string | yes | URL of the video to upscale  |
 | `target_fps` | integer |  | Target FPS for frame interpolation. If set, frame interpolation will be enabled. range 16–60 |
@@ -73,6 +72,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `compression` | number |  | Compression artifact removal level (0.0-1.0). Default varies by model. range 0–1 |
 | `recover_detail` | number |  | Recover original detail level (0.0-1.0). Higher values preserve more original detail. range 0–1 |
 | `upscale_factor` | number |  | Factor to upscale the video by (e.g. 2.0 doubles width and height) default `2`; range 1–4 |
+| `enhancement_model` | string |  | Video enhancement model, grouped by family. Precision: Proteus fits most footage, Artemis denoises and sharpens degraded sources, Gaia HQ/CG refine rendered content, Gaia 2 handles animation and motion graphics at 2x.… one of: `Proteus`, `Artemis HQ`, `Artemis MQ`, `Artemis LQ`, `Gaia HQ`, `Gaia CG`, `Gaia 2`, `Nyx`, `Nyx Fast`, `Nyx XL`, `Nyx HF`, `Starlight Precise 2.5` …; default `"Proteus"` |
 
 ## Details
 
@@ -83,6 +83,7 @@ Topaz upscales and enhances video, with optional frame interpolation to 60fps.
 | Field | Type | Default | Notes |
 |---|---|---|---|
 | `video` | video URL, required | — | Video to upscale. |
+| `enhancement_model` | string | Proteus | Enhancement algorithm, such as Proteus, Gaia 2, Nyx or Starlight. |
 | `noise` | number 0–1 | — | Noise reduction level (0.0-1.0). |
 | `upscale_factor` | number 1–4 | 2 | 1–4×. |
 | `halo` | number 0–1 | — | Halo reduction level (0.0-1.0). |

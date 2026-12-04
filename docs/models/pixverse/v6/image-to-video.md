@@ -4,7 +4,7 @@
 
 **Price:** from $0.025 to $1.725 per run, depending on parameters · **Modes:** async
 
-V6 is PixVerse's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.
+PixVerse V6 Image to Video animates a first-frame image into a 1 to 15 second clip from a text prompt at 360p to 1080p, with optional audio and anime, 3D animation, clay, comic, or cyberpunk styles.
 
 ## Pricing
 

@@ -4,7 +4,7 @@
 
 **Price:** from $0.2 to $2 per run, depending on parameters · **Modes:** async
 
-Ltx 2.3 Pro Extend by Lightricks - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and visual effects to existing videos with natural language instructions.
+LTX 2.3 Pro Video Extend by Lightricks continues an existing clip with 2 to 20 seconds of new footage (default 5), following a text prompt that describes what happens next.
 
 ## Pricing
 

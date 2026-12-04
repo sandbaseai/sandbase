@@ -58,7 +58,7 @@ Same call via the path form: `POST /v1/api/duckduckgo/ai-chat` with the body abo
 | name | type | required | description |
 |---|---|---|---|
 | `q` | string | yes | Parameter defines the prompt you want to send to Duck AI, DuckDuckGo's AI chat.  |
-| `model` | string |  | Parameter defines the AI model that answers the prompt. It can be set to: `gpt-5.6-luna` - GPT-5.6 Luna `gpt-6-luna` - GPT-6 Luna `gpt-5.4-mini` - GPT-5.4 mini `claude-haiku-4-5` - Claude Haiku 4.5 `mistral-small-2603`…  |
+| `chat_model` | string |  | Parameter defines the AI model that answers the prompt. It can be set to: `gpt-5.6-luna` - GPT-5.6 Luna `gpt-6-luna` - GPT-6 Luna `gpt-5.4-mini` - GPT-5.4 mini `claude-haiku-4-5` - Claude Haiku 4.5 `mistral-small-2603`…  |
 | `json_restrictor` | string |  | Parameter defines the fields you want to include in the output, reducing payload size for faster response. See the JSON Restrictor documentation for more details.  |
 | `subsequent_request_token` | string |  | Parameter defines the token used to continue a Duck AI conversation. Pass this token with a new `q` to send a follow-up prompt that includes the previous prompts and answers as context (multi-turn). The token is…  |
 
@@ -82,7 +82,7 @@ The result is returned in `outputs[0].data` as structured JSON.
 | Name | Type | Required | Description |
 |---|---|---|---|
 | `q` | string | Yes | Parameter defines the prompt you want to send to Duck AI, DuckDuckGo's AI chat. |
-| `model` | string | No | Parameter defines the AI model that answers the prompt. It can be set to: `gpt-5.6-luna` - GPT-5.6 Luna `gpt-6-luna` - GPT-6 Luna `gpt-5.4-mini` - GPT-5.4 mini `claude-haiku-4-5` - Claude Haiku 4.5 `mistral-small-2603` - Mistral Small 4 `ti |
+| `chat_model` | string | No | Parameter defines the AI model that answers the prompt. It can be set to: `gpt-5.6-luna` - GPT-5.6 Luna `gpt-6-luna` - GPT-6 Luna `gpt-5.4-mini` - GPT-5.4 mini `claude-haiku-4-5` - Claude Haiku 4.5 `mistral-small-2603` - Mistral Small 4 `ti |
 | `subsequent_request_token` | string | No | Parameter defines the token used to continue a Duck AI conversation. Pass this token with a new `q` to send a follow-up prompt that includes the previous prompts and answers as context (multi-turn). The token is returned by the API from you |
 | `json_restrictor` | string | No | Parameter defines the fields you want to include in the output, reducing payload size for faster response. See the JSON Restrictor documentation for more details. |
 

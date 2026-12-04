@@ -4,7 +4,7 @@
   "type": "video",
   "vendor": "Google",
   "vendor_slug": "google",
-  "description": "Veo3.1 is Google's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
+  "description": "Veo 3.1 Reference to Video by Google generates an 8 second clip from a text prompt and up to 3 reference images that keep a character, product, or style consistent, at 720p, 1080p, or 4K with optional audio.",
   "tags": [
     "reference-to-video"
   ],

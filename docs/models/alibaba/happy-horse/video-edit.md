@@ -4,7 +4,7 @@
 
 **Price:** about $1.4 per call · **Modes:** async
 
-Happy Horse Video Edit by Alibaba - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and visual effects to existing videos with natural language instructions.
+Happy Horse Video Edit by Alibaba changes the look, objects, or scene of a 3 to 60 second clip from a text instruction and up to 5 reference images, keeping its motion and length, at 720p or 1080p.
 
 ## Pricing
 

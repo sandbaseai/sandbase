@@ -4,7 +4,7 @@
 
 **Price:** about $0.3 per call · **Modes:** async
 
-Grok Imagine Video Edit is xAI's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.
+Grok Imagine Video Edit by xAI changes an existing clip from a text instruction while keeping its motion; the input is resized to at most 854x480 and trimmed to 8 seconds.
 
 ## Pricing
 

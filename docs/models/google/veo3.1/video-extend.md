@@ -4,7 +4,7 @@
 
 **Price:** from $1.4 to $2.8 per run, depending on parameters · **Modes:** async
 
-Veo3.1 Extend Video is Google's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.
+Veo 3.1 Video Extend by Google adds 7 seconds to an existing 720p clip from a text prompt on the full Veo 3.1 model, keeping subject, motion, and audio consistent; repeat calls extend it further.
 
 ## Pricing
 

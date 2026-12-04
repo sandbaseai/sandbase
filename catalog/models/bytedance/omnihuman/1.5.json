@@ -4,7 +4,7 @@
   "type": "video",
   "vendor": "Bytedance",
   "vendor_slug": "bytedance",
-  "description": "Omnihuman 1.5 is Bytedance's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
+  "description": "ByteDance OmniHuman 1.5 animates the person in a single image into a talking or performing video driven by an audio track, with optional prompt and speaker mask, at 720p or 1080p.",
   "tags": [
     "image-to-video",
     "avatar-video"

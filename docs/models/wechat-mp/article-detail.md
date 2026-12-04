@@ -57,12 +57,12 @@ Same call via the path form: `POST /v1/api/wechat-mp/article-detail` with the bo
 
 | name | type | required | description |
 |---|---|---|---|
-| `mode` | string |  | Article body format. TEXT returns plain text, and RICH_TEXT returns rich text when supported. one of: `TEXT`, `RICH_TEXT`; default `"TEXT"` |
 | `articleUrl` | string | yes | WeChat Official Account article URL used to fetch article detail content and metadata.  |
+| `content_format` | string |  | Article body format. TEXT returns plain text, and RICH_TEXT returns rich text when supported. one of: `TEXT`, `RICH_TEXT`; default `"TEXT"` |
 
 ## Details
 
-Returns the content and metadata of one WeChat Official Account article. It needs the article URL as `articleUrl`, and an optional `mode` of `TEXT` or `RICH_TEXT` to choose the body format.
+Returns the content and metadata of one WeChat Official Account article. It needs the article URL as `articleUrl`, and an optional `content_format` of `TEXT` or `RICH_TEXT` to choose the body format.
 
 ### Use cases
 
@@ -87,7 +87,7 @@ The result is returned in `outputs[0].data`.
 | Name | Type | Required | Description |
 |---|---|---|---|
 | `articleUrl` | string | Yes | WeChat Official Account article URL used to fetch article detail content and metadata. |
-| `mode` | string | No | Article body format. TEXT returns plain text, and RICH_TEXT returns rich text when supported. |
+| `content_format` | string | No | Article body format. TEXT returns plain text, and RICH_TEXT returns rich text when supported. |
 
 ### Example response
 
@@ -147,7 +147,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Copy `articleUrl` from a WeChat article link. The sample URL contains the `__biz`, `mid`, `idx` and `sn` parameters, which match `biz`, `mid`, `idx` and `hashid` in the response.
-- Set `mode` to `RICH_TEXT` to ask for rich text. The default is `TEXT`.
+- Set `content_format` to `RICH_TEXT` to ask for rich text. The default is `TEXT`.
 - For view and like counts, call [WeChat MP Article Metrics](/apis/wechat-mp/article-metrics). For reader comments, call [WeChat MP Article Comments](/apis/wechat-mp/article-comment).
 - A newer version of this endpoint is available as [WeChat MP Article Detail (H5, Recommended)](/apis/wechat-mp/v2/article-detail-h5).
 

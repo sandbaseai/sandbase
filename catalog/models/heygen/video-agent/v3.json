@@ -4,7 +4,7 @@
   "type": "video",
   "vendor": "HeyGen",
   "vendor_slug": "heygen",
-  "description": "Heygen Video Agent V3 is HeyGen's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.",
+  "description": "HeyGen Video Agent V3 turns one text prompt describing topic, audience, length, and tone into a complete presenter video, choosing the avatar and writing, voicing, and editing the script itself.",
   "tags": [
     "text-to-video"
   ],

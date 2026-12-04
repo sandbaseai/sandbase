@@ -5,7 +5,7 @@ Call 2 Luma models through SandBase with one API key: no separate account, one b
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`luma/ray/3.2/image-to-video`](../models/luma/ray/3.2/image-to-video.md) | Agent Ray 3.2 by Luma - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion,… | from $0.5 to $12 per run, depending on parameters |
-| [`luma/ray/3.2/text-to-video`](../models/luma/ray/3.2/text-to-video.md) | Agent Ray 3.2 is Luma's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic… | from $0.5 to $4 per run, depending on parameters |
+| [`luma/ray/3.2/text-to-video`](../models/luma/ray/3.2/text-to-video.md) | Luma Ray 3.2 Text to Video generates a 5 or 10 second clip from a text prompt at 540p, 720p, or 1080p, with an optional seamless loop or… | from $0.5 to $4 per run, depending on parameters |
 
 ## Quick start
 

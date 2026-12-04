@@ -1,13 +1,13 @@
 # SandBase capability index
 
-2981 capabilities · generated 2026-12-04T04:22:22Z
+2983 capabilities · generated 2026-12-04T08:25:50Z
 
 - [api](#api) (2247)
 - [audio](#audio) (162)
 - [embedding](#embedding) (2)
 - [image](#image) (218)
 - [llm](#llm) (137)
-- [video](#video) (215)
+- [video](#video) (217)
 
 ## api
 
@@ -2807,16 +2807,16 @@
 | [`alibaba/flashvsr`](models/alibaba/flashvsr.md) | ~0.155 | async | FlashVSR is a video super-resolution model that upscales videos to higher resolutions (720p / 1080p / 2K / 4K) with… |
 | [`alibaba/happy-horse/1.1/image-to-video`](models/alibaba/happy-horse/1.1/image-to-video.md) | 0.21–1.44 | async | Happy Horse 1.1 by Alibaba - animate still images into dynamic videos with AI. Transform photos into cinematic clips… |
 | [`alibaba/happy-horse/1.1/reference-to-video`](models/alibaba/happy-horse/1.1/reference-to-video.md) | 0.21–1.44 | async | Happy Horse 1.1 by Alibaba - animate still images into dynamic videos with AI. Transform photos into cinematic clips… |
-| [`alibaba/happy-horse/1.1/text-to-video`](models/alibaba/happy-horse/1.1/text-to-video.md) | 0.21–1.44 | async | Happy Horse 1.1 is Alibaba's text-to-video AI model. Turn written scripts and prompts into professional-quality video… |
+| [`alibaba/happy-horse/1.1/text-to-video`](models/alibaba/happy-horse/1.1/text-to-video.md) | 0.21–1.44 | async | Happy Horse 1.1 Text to Video by Alibaba generates a 3 to 15 second clip from a text prompt at 480p, 720p, or 1080p,… |
 | [`alibaba/happy-horse/image-to-video`](models/alibaba/happy-horse/image-to-video.md) | 0.42–1.92 | async | Alibaba's #1-ranked Happy Horse 1.0 generates stunning 1080p videos with synchronized native audio and multilingual… |
 | [`alibaba/happy-horse/reference-to-video`](models/alibaba/happy-horse/reference-to-video.md) | 0.42–1.92 | async | Alibaba's #1-ranked Happy Horse 1.0 generates stunning 1080p videos with synchronized native audio and multilingual… |
 | [`alibaba/happy-horse/text-to-video`](models/alibaba/happy-horse/text-to-video.md) | 0.42–1.92 | async | Alibaba's #1-ranked Happy Horse 1.0 generates stunning 1080p videos with synchronized native audio and multilingual… |
-| [`alibaba/happy-horse/video-edit`](models/alibaba/happy-horse/video-edit.md) | ~1.4 | async | Happy Horse Video Edit by Alibaba - AI-powered video editing and transformation. Apply style transfer, motion control,… |
+| [`alibaba/happy-horse/video-edit`](models/alibaba/happy-horse/video-edit.md) | ~1.4 | async | Happy Horse Video Edit by Alibaba changes the look, objects, or scene of a 3 to 60 second clip from a text instruction… |
 | [`alibaba/wan/2.2/animate/move`](models/alibaba/wan/2.2/animate/move.md) | ~0.75 | async | Wan 2.2 Animate Move animates the character in the image with the motion of the reference video. |
 | [`alibaba/wan/2.2/animate/replace`](models/alibaba/wan/2.2/animate/replace.md) | ~0.75 | async | Wan 2.2 Animate Replace replaces the person in the reference video with the character from the image. |
 | [`alibaba/wan/2.2/speech-to-video`](models/alibaba/wan/2.2/speech-to-video.md) | ~1 | async | Wan 2.2 Speech to Video turns a portrait image and a speech audio into a talking video guided by a prompt. |
 | [`alibaba/wan/2.5/image-to-video`](models/alibaba/wan/2.5/image-to-video.md) | 0.25–1.5 | async | Wan 2.5 by Alibaba - animate still images into dynamic videos with AI. Transform photos into cinematic clips with… |
-| [`alibaba/wan/2.5/text-to-video`](models/alibaba/wan/2.5/text-to-video.md) | 0.25–1.5 | async | Wan 2.5 is Alibaba's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips… |
+| [`alibaba/wan/2.5/text-to-video`](models/alibaba/wan/2.5/text-to-video.md) | 0.25–1.5 | async | Wan 2.5 Text to Video by Alibaba generates a 5 or 10 second clip from a Chinese or English text prompt at 480p, 720p,… |
 | [`alibaba/wan/2.6/flash/image-to-video`](models/alibaba/wan/2.6/flash/image-to-video.md) | 0.25–1.125 | async | Wan 2.6 Flash by Alibaba - animate still images into dynamic videos with AI. Transform photos into cinematic clips… |
 | [`alibaba/wan/2.6/flash/reference-to-video`](models/alibaba/wan/2.6/flash/reference-to-video.md) | 0.25–1.5 | async | Alibaba Wan 2.6 Flash reference-to-video model that places characters from reference images or videos into a new… |
 | [`alibaba/wan/2.6/image-to-video`](models/alibaba/wan/2.6/image-to-video.md) | 0.5–1.5 | async | Alibaba Wan 2.6 image-to-video model transforming still images into video. Supports first-frame-to-video only. |
@@ -2851,10 +2851,11 @@
 | [`alibaba/wan/3.0/video`](models/alibaba/wan/3.0/video.md) | ~0.5 | async | Alibaba Wan 3.0 Video generates videos up to 30 seconds with native audio from text, a first/last frame, or reference… |
 | [`alibaba/wan/3.0/video-edit`](models/alibaba/wan/3.0/video-edit.md) | ~1 | async | Wan 3.0 Video Edit by Alibaba restyles or modifies an input video from a text instruction, optionally guided by… |
 | [`alibaba/wan/3.0/video-extend`](models/alibaba/wan/3.0/video-extend.md) | ~2 | async | Wan 3.0 Video Extend by Alibaba continues an input video forward from a text instruction, optionally guided by… |
-| [`bfl/flux-3/image-to-video`](models/bfl/flux-3/image-to-video.md) | 0.85–2.9 | async | Flux 3 is BFL's image-to-video AI model. Bring static images to life with fluid animation, consistent character… |
+| [`bfl/flux-3/image-to-video`](models/bfl/flux-3/image-to-video.md) | 0.85–2.9 | async | Flux 3 Image to Video by BFL animates a first-frame image into a 5 to 20 second clip from a text prompt, at 720p or… |
 | [`bfl/flux-3/text-to-video`](models/bfl/flux-3/text-to-video.md) | 0.85–2.9 | async | Flux 3 by BFL - generate cinematic videos from text descriptions with AI. Create high-quality video content with… |
+| [`bria/video/increase-resolution`](models/bria/video/increase-resolution.md) | ~0.7 | async | Video Increase Resolution by Bria enlarges a video under 30 seconds by 2× or 4×, optionally keeping its audio, and… |
 | [`bytedance/dreamactor/2.0`](models/bytedance/dreamactor/2.0.md) | ~0.25 | async | DreamActor 2.0 by ByteDance transfers motion, facial expressions and lip movement from a driving video to the… |
-| [`bytedance/omnihuman/1.5`](models/bytedance/omnihuman/1.5.md) | ~0.8 | async | Omnihuman 1.5 is Bytedance's image-to-video AI model. Bring static images to life with fluid animation, consistent… |
+| [`bytedance/omnihuman/1.5`](models/bytedance/omnihuman/1.5.md) | ~0.8 | async | ByteDance OmniHuman 1.5 animates the person in a single image into a talking or performing video driven by an audio… |
 | [`bytedance/omnihuman/2.0`](models/bytedance/omnihuman/2.0.md) | ~0.525 | async | OmniHuman 2.0 by ByteDance turns a single image and an audio track into a talking or performing video that follows the… |
 | [`bytedance/seed-audio/1.5/video-translation`](models/bytedance/seed-audio/1.5/video-translation.md) | ~0.9 | async | Seed Audio 1.5 Video Translation by ByteDance translates Chinese or English speech in a video into one of 30 languages… |
 | [`bytedance/seedance/2.0/fast/image-to-video`](models/bytedance/seedance/2.0/fast/image-to-video.md) | 0.4–1.6 | async | ByteDance's most advanced image-to-video model in its fast tier delivering lower latency and cost without compromising… |
@@ -2863,7 +2864,7 @@
 | [`bytedance/seedance/2.0/image-to-video`](models/bytedance/seedance/2.0/image-to-video.md) | 0.48–9.6 | async | ByteDance's most advanced image-to-video model transforming still images into cinematic video with native audio,… |
 | [`bytedance/seedance/2.0/mini/image-to-video`](models/bytedance/seedance/2.0/mini/image-to-video.md) | 0.24–0.96 | async | Seedance 2.0 Mini by Bytedance - animate still images into dynamic videos with AI. Transform photos into cinematic… |
 | [`bytedance/seedance/2.0/mini/reference-to-video`](models/bytedance/seedance/2.0/mini/reference-to-video.md) | ~0.6 | async | Seedance 2.0 Mini by Bytedance - animate still images into dynamic videos with AI. Transform photos into cinematic… |
-| [`bytedance/seedance/2.0/mini/text-to-video`](models/bytedance/seedance/2.0/mini/text-to-video.md) | 0.24–0.96 | async | Seedance 2.0 Mini is Bytedance's text-to-video AI model. Turn written scripts and prompts into professional-quality… |
+| [`bytedance/seedance/2.0/mini/text-to-video`](models/bytedance/seedance/2.0/mini/text-to-video.md) | 0.24–0.96 | async | Seedance 2.0 Mini Text to Video by ByteDance, the Seedance 2.0 tier for drafts and volume, generates a 4 to 15 second… |
 | [`bytedance/seedance/2.0/reference-to-video`](models/bytedance/seedance/2.0/reference-to-video.md) | ~1.2 | async | ByteDance's most advanced reference-to-video model generating cinematic video guided by reference content, with native… |
 | [`bytedance/seedance/2.0/text-to-video`](models/bytedance/seedance/2.0/text-to-video.md) | 0.48–9.6 | async | ByteDance's most advanced text-to-video model delivering cinematic output, native audio, multi-shot editing, and… |
 | [`bytedance/seedance/2.5/flash/image-to-video`](models/bytedance/seedance/2.5/flash/image-to-video.md) | 0.48–1.92 | async | ByteDance's Seedance 2.5 Flash image-to-video model, a faster and lower-cost tier of Seedance 2.5 that animates a… |
@@ -2879,7 +2880,7 @@
 | [`google/gemini-omni-flash/1.1/edit`](models/google/gemini-omni-flash/1.1/edit.md) | ~1.12 | async | Gemini Omni Flash 1.1 Edit by Google applies natural-language edits to an existing video of up to ten seconds, such as… |
 | [`google/gemini-omni-flash/1.1/image-to-video`](models/google/gemini-omni-flash/1.1/image-to-video.md) | 0.09–3 | async | Gemini Omni Flash 1.1 by Google - animate still images into dynamic videos with AI. Transform photos into cinematic… |
 | [`google/gemini-omni-flash/1.1/reference-to-video`](models/google/gemini-omni-flash/1.1/reference-to-video.md) | 0.09–3 | async | Gemini Omni Flash 1.1 Reference to Video by Google generates a short video with synchronized audio guided by up to ten… |
-| [`google/gemini-omni-flash/1.1/text-to-video`](models/google/gemini-omni-flash/1.1/text-to-video.md) | 0.09–3 | async | Gemini Omni Flash 1.1 is Google's text-to-video AI model. Turn written scripts and prompts into professional-quality… |
+| [`google/gemini-omni-flash/1.1/text-to-video`](models/google/gemini-omni-flash/1.1/text-to-video.md) | 0.09–3 | async | Gemini Omni Flash 1.1 Text to Video by Google generates a 3 to 10 second clip with synchronized audio from a text… |
 | [`google/gemini-omni-flash/1.2/edit`](models/google/gemini-omni-flash/1.2/edit.md) | ~0.832 | async | Gemini Omni Flash 1.2 Edit by Google applies natural-language edits to an existing video of up to 15 seconds, such as… |
 | [`google/gemini-omni-flash/1.2/image-to-video`](models/google/gemini-omni-flash/1.2/image-to-video.md) | 0.069–3.15 | async | Gemini Omni Flash 1.2 Image to Video by Google animates a still image into a 3–15 second clip with synchronized audio,… |
 | [`google/gemini-omni-flash/1.2/reference-to-video`](models/google/gemini-omni-flash/1.2/reference-to-video.md) | 0.069–3.15 | async | Gemini Omni Flash 1.2 Reference to Video by Google generates a clip with synchronized audio guided by up to ten… |
@@ -2887,20 +2888,20 @@
 | [`google/gemini-omni-flash/edit`](models/google/gemini-omni-flash/edit.md) | ~1.2 | async | Gemini Omni Flash Edit by Google applies natural-language edits to an existing short video, such as changing style,… |
 | [`google/gemini-omni-flash/image-to-video`](models/google/gemini-omni-flash/image-to-video.md) | 0.39–1.3 | async | Gemini Omni Flash by Google - animate still images into dynamic videos with AI. Transform photos into cinematic clips… |
 | [`google/gemini-omni-flash/reference-to-video`](models/google/gemini-omni-flash/reference-to-video.md) | 0.39–1.3 | async | Gemini Omni Flash Reference to Video by Google generates a short video with synchronized audio that keeps subjects,… |
-| [`google/gemini-omni-flash/text-to-video`](models/google/gemini-omni-flash/text-to-video.md) | 0.39–1.3 | async | Gemini Omni Flash is Google's text-to-video AI model. Turn written scripts and prompts into professional-quality video… |
-| [`google/veo3.1/fast/first-last-frame-to-video`](models/google/veo3.1/fast/first-last-frame-to-video.md) | 0.32–2.4 | async | Veo3.1 Fast First Last Frame To Video is Google's image-to-video AI model. Bring static images to life with fluid… |
-| [`google/veo3.1/fast/image-to-video`](models/google/veo3.1/fast/image-to-video.md) | 0.32–2.4 | async | Veo 3.1 Fast is Google's image-to-video AI model. Bring static images to life with fluid animation, consistent… |
+| [`google/gemini-omni-flash/text-to-video`](models/google/gemini-omni-flash/text-to-video.md) | 0.39–1.3 | async | Gemini Omni Flash Text to Video by Google generates a 3 to 10 second clip with synchronized audio from a text prompt,… |
+| [`google/veo3.1/fast/first-last-frame-to-video`](models/google/veo3.1/fast/first-last-frame-to-video.md) | 0.32–2.4 | async | Veo 3.1 Fast First-Last Frame to Video by Google generates the motion between a required start image and end image… |
+| [`google/veo3.1/fast/image-to-video`](models/google/veo3.1/fast/image-to-video.md) | 0.32–2.4 | async | Veo 3.1 Fast Image to Video by Google, the faster Veo 3.1 tier, animates a first-frame image into a 4, 6, or 8 second… |
 | [`google/veo3.1/fast/reference-to-video`](models/google/veo3.1/fast/reference-to-video.md) | 0.64–2.4 | async | Veo3.1 Fast by Google - animate still images into dynamic videos with AI. Transform photos into cinematic clips with… |
-| [`google/veo3.1/fast/text-to-video`](models/google/veo3.1/fast/text-to-video.md) | 0.32–2.4 | async | Veo3.1 Fast is Google's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips… |
-| [`google/veo3.1/fast/video-extend`](models/google/veo3.1/fast/video-extend.md) | 0.56–0.7 | async | Veo3.1 Fast Extend Video by Google - AI-powered video editing and transformation. Apply style transfer, motion… |
+| [`google/veo3.1/fast/text-to-video`](models/google/veo3.1/fast/text-to-video.md) | 0.32–2.4 | async | Veo 3.1 Fast Text to Video by Google, the faster Veo 3.1 tier, generates a 4, 6, or 8 second clip from a text prompt… |
+| [`google/veo3.1/fast/video-extend`](models/google/veo3.1/fast/video-extend.md) | 0.56–0.7 | async | Veo 3.1 Fast Video Extend by Google adds 7 seconds to an existing 720p clip from a text prompt on the Fast tier,… |
 | [`google/veo3.1/first-last-frame-to-video`](models/google/veo3.1/first-last-frame-to-video.md) | 0.8–4.8 | async | Veo3.1 First Last Frame To Video by Google - animate still images into dynamic videos with AI. Transform photos into… |
 | [`google/veo3.1/image-to-video`](models/google/veo3.1/image-to-video.md) | 0.8–4.8 | async | Veo 3.1 by Google - animate still images into dynamic videos with AI. Transform photos into cinematic clips with… |
-| [`google/veo3.1/lite/first-last-frame-to-video`](models/google/veo3.1/lite/first-last-frame-to-video.md) | 0.12–0.64 | async | Veo3.1 Lite First Last Frame To Video is Google's image-to-video AI model. Bring static images to life with fluid… |
+| [`google/veo3.1/lite/first-last-frame-to-video`](models/google/veo3.1/lite/first-last-frame-to-video.md) | 0.12–0.64 | async | Veo 3.1 Lite First-Last Frame to Video by Google generates the motion between a required start image and end image… |
 | [`google/veo3.1/lite/image-to-video`](models/google/veo3.1/lite/image-to-video.md) | 0.12–0.64 | async | Veo3.1 Lite by Google - animate still images into dynamic videos with AI. Transform photos into cinematic clips with… |
-| [`google/veo3.1/lite/text-to-video`](models/google/veo3.1/lite/text-to-video.md) | 0.12–0.64 | async | Veo3.1 Lite is Google's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips… |
-| [`google/veo3.1/reference-to-video`](models/google/veo3.1/reference-to-video.md) | 1.6–4.8 | async | Veo3.1 is Google's image-to-video AI model. Bring static images to life with fluid animation, consistent character… |
+| [`google/veo3.1/lite/text-to-video`](models/google/veo3.1/lite/text-to-video.md) | 0.12–0.64 | async | Veo 3.1 Lite Text to Video by Google, the Veo 3.1 tier for high-volume drafts, generates a 4, 6, or 8 second clip from… |
+| [`google/veo3.1/reference-to-video`](models/google/veo3.1/reference-to-video.md) | 1.6–4.8 | async | Veo 3.1 Reference to Video by Google generates an 8 second clip from a text prompt and up to 3 reference images that… |
 | [`google/veo3.1/text-to-video`](models/google/veo3.1/text-to-video.md) | 0.8–4.8 | async | Veo3.1 by Google - generate cinematic videos from text descriptions with AI. Create high-quality video content with… |
-| [`google/veo3.1/video-extend`](models/google/veo3.1/video-extend.md) | 1.4–2.8 | async | Veo3.1 Extend Video is Google's video-to-video AI model. Transform, enhance, and edit video content using text prompts… |
+| [`google/veo3.1/video-extend`](models/google/veo3.1/video-extend.md) | 1.4–2.8 | async | Veo 3.1 Video Extend by Google adds 7 seconds to an existing 720p clip from a text prompt on the full Veo 3.1 model,… |
 | [`heygen/avatar5/digital-twin`](models/heygen/avatar5/digital-twin.md) | ~0.6 | async | Avatar5 Digital Twin by HeyGen - generate cinematic videos from text descriptions with AI. Create high-quality video… |
 | [`heygen/avatar6-turbo/identity-to-video`](models/heygen/avatar6-turbo/identity-to-video.md) | ~0.3 | async | HeyGen Avatar 6 Turbo by HeyGen creates a talking video with a public HeyGen avatar from a script or speech audio.… |
 | [`heygen/avatar6-turbo/image-to-video`](models/heygen/avatar6-turbo/image-to-video.md) | ~0.3 | async | HeyGen Avatar 6 Turbo by HeyGen turns a photo of a person and a speech track into a lifelike talking video. Turbo is… |
@@ -2908,13 +2909,13 @@
 | [`heygen/avatar6/identity-to-video`](models/heygen/avatar6/identity-to-video.md) | ~0.6 | async | HeyGen Avatar 6 by HeyGen creates a talking video with a public HeyGen avatar from a script or speech audio. |
 | [`heygen/avatar6/image-to-video`](models/heygen/avatar6/image-to-video.md) | ~0.6 | async | HeyGen Avatar 6 by HeyGen turns a photo of a person and a speech track into a lifelike talking video. |
 | [`heygen/avatar6/ref-video-to-video`](models/heygen/avatar6/ref-video-to-video.md) | ~0.6 | async | HeyGen Avatar 6 by HeyGen animates an illustrated or animated character from a reference video, lip-synced to speech… |
-| [`heygen/heygen-avatar4/image-to-video`](models/heygen/heygen-avatar4/image-to-video.md) | ~0.5 | async | Heygen Avatar4 is HeyGen's image-to-video AI model. Bring static images to life with fluid animation, consistent… |
+| [`heygen/heygen-avatar4/image-to-video`](models/heygen/heygen-avatar4/image-to-video.md) | ~0.5 | async | HeyGen Avatar 4 Image to Video turns a photo with a clear face into a talking presenter that speaks a text script in a… |
 | [`heygen/heygen-video/image-to-video`](models/heygen/heygen-video/image-to-video.md) | 0.1–1.5 | async | HeyGen Video Image to Video animates a first-frame image into a 5-15 second video at up to 2K resolution. |
 | [`heygen/heygen-video/reference-to-video`](models/heygen/heygen-video/reference-to-video.md) | 0.35–2.7 | async | HeyGen Video Reference to Video generates a 5-15 second video guided by reference images, videos and audio. |
 | [`heygen/heygen-video/text-to-video`](models/heygen/heygen-video/text-to-video.md) | 0.1–0.9 | async | HeyGen Video Text to Video turns a text prompt into a 5-15 second video at up to 2K resolution. |
 | [`heygen/lipsync/precision`](models/heygen/lipsync/precision.md) | ~0.5 | async | HeyGen v3 Lipsync (precision) replaces the speech in a video and re-syncs the speaker's lips to the new audio. |
 | [`heygen/lipsync/speed`](models/heygen/lipsync/speed.md) | ~0.25 | async | HeyGen v3 Lipsync (speed) replaces the speech in a video and re-syncs the speaker's lips to the new audio. |
-| [`heygen/video-agent/v3`](models/heygen/video-agent/v3.md) | ~1.02 | async | Heygen Video Agent V3 is HeyGen's text-to-video AI model. Turn written scripts and prompts into professional-quality… |
+| [`heygen/video-agent/v3`](models/heygen/video-agent/v3.md) | ~1.02 | async | HeyGen Video Agent V3 turns one text prompt describing topic, audience, length, and tone into a complete presenter… |
 | [`kwaivgi/kling-video/3.0/omni/pro/image-to-video`](models/kwaivgi/kling-video/3.0/omni/pro/image-to-video.md) | 0.336–0.896 | async | Kling 3.0 Omni Pro Image to Video by Kuaishou animates a start image, optionally toward an end image, into a 3-10… |
 | [`kwaivgi/kling-video/3.0/omni/pro/reference-to-video`](models/kwaivgi/kling-video/3.0/omni/pro/reference-to-video.md) | 0.336–0.896 | async | Kling 3.0 Omni Pro Reference to Video by Kuaishou generates a 3-10 second 1080p video that keeps characters and… |
 | [`kwaivgi/kling-video/3.0/omni/pro/video-to-video/edit`](models/kwaivgi/kling-video/3.0/omni/pro/video-to-video/edit.md) | ~0.84 | async | Kling 3.0 Omni Pro Video Edit by Kuaishou edits an input video from a text instruction, optionally guided by reference… |
@@ -2961,15 +2962,16 @@
 | [`kwaivgi/kling-video/v4/reference-to-video`](models/kwaivgi/kling-video/v4/reference-to-video.md) | ~1.175 | async | Kling V4 Reference to Video by Kuaishou generates a 3-30 second video that keeps characters, objects and motion from… |
 | [`kwaivgi/kling-video/v4/text-to-video`](models/kwaivgi/kling-video/v4/text-to-video.md) | 0.471–18.81 | async | Kling V4 Text to Video by Kuaishou turns a text prompt into a 3-30 second video at 720p, 1080p or 4K. |
 | [`kwaivgi/kling-video/v4/video-edit`](models/kwaivgi/kling-video/v4/video-edit.md) | ~8.46 | async | Kling V4 Video Edit by Kuaishou edits a 3-30 second source video from a text instruction and optional reference images. |
-| [`lightricks/ltx-2.3-fast/image-to-video`](models/lightricks/ltx-2.3-fast/image-to-video.md) | 0.36–3.84 | async | Ltx 2.3 Fast is Lightricks's image-to-video AI model. Bring static images to life with fluid animation, consistent… |
+| [`lightricks/ltx-2.3-fast/image-to-video`](models/lightricks/ltx-2.3-fast/image-to-video.md) | 0.36–3.84 | async | LTX 2.3 Fast Image to Video by Lightricks animates a first-frame image, with an optional last frame, into a 6 to 20… |
 | [`lightricks/ltx-2.3-fast/text-to-video`](models/lightricks/ltx-2.3-fast/text-to-video.md) | 0.36–3.84 | async | Ltx 2.3 Fast by Lightricks - generate cinematic videos from text descriptions with AI. Create high-quality video… |
 | [`lightricks/ltx-2.3-pro/audio-to-video`](models/lightricks/ltx-2.3-pro/audio-to-video.md) | ~0.5 | async | Ltx 2.3 Pro Audio To Video by Lightricks - advanced AI model for audio-to-video. Delivers high-quality results with… |
 | [`lightricks/ltx-2.3-pro/image-to-video`](models/lightricks/ltx-2.3-pro/image-to-video.md) | 0.48–3.2 | async | Ltx 2.3 Pro by Lightricks - animate still images into dynamic videos with AI. Transform photos into cinematic clips… |
 | [`lightricks/ltx-2.3-pro/retake`](models/lightricks/ltx-2.3-pro/retake.md) | 0.2–2 | async | LTX 2.3 Pro Retake by Lightricks regenerates a 2 to 20 second section of an existing clip from a text prompt while… |
-| [`lightricks/ltx-2.3-pro/text-to-video`](models/lightricks/ltx-2.3-pro/text-to-video.md) | 0.48–3.2 | async | Ltx 2.3 Pro is Lightricks's text-to-video AI model. Turn written scripts and prompts into professional-quality video… |
-| [`lightricks/ltx-2.3-pro/video-extend`](models/lightricks/ltx-2.3-pro/video-extend.md) | 0.2–2 | async | Ltx 2.3 Pro Extend by Lightricks - AI-powered video editing and transformation. Apply style transfer, motion control,… |
+| [`lightricks/ltx-2.3-pro/text-to-video`](models/lightricks/ltx-2.3-pro/text-to-video.md) | 0.48–3.2 | async | LTX 2.3 Pro Text to Video by Lightricks generates a 6, 8, or 10 second clip from a text prompt at 1080p, 1440p, or… |
+| [`lightricks/ltx-2.3-pro/video-extend`](models/lightricks/ltx-2.3-pro/video-extend.md) | 0.2–2 | async | LTX 2.3 Pro Video Extend by Lightricks continues an existing clip with 2 to 20 seconds of new footage (default 5),… |
+| [`lightricks/ltx-2.5/upscale`](models/lightricks/ltx-2.5/upscale.md) | ~0.4 | async | Ltx 2.5 Upscale by Lightricks upscales an H.264 or HEVC video of up to 200 MB, with a short side of at least 480… |
 | [`luma/ray/3.2/image-to-video`](models/luma/ray/3.2/image-to-video.md) | 0.5–12 | async | Agent Ray 3.2 by Luma - animate still images into dynamic videos with AI. Transform photos into cinematic clips with… |
-| [`luma/ray/3.2/text-to-video`](models/luma/ray/3.2/text-to-video.md) | 0.5–4 | async | Agent Ray 3.2 is Luma's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips… |
+| [`luma/ray/3.2/text-to-video`](models/luma/ray/3.2/text-to-video.md) | 0.5–4 | async | Luma Ray 3.2 Text to Video generates a 5 or 10 second clip from a text prompt at 540p, 720p, or 1080p, with an… |
 | [`meigen/infinitetalk/image-to-video`](models/meigen/infinitetalk/image-to-video.md) | ~2.32 | async | InfiniteTalk turns a portrait image and speech audio into a long-form talking video with natural lip sync, head and… |
 | [`meigen/infinitetalk/text-to-video`](models/meigen/infinitetalk/text-to-video.md) | ~2.32 | async | InfiniteTalk speaks the given text with a chosen voice and animates the portrait into a talking video. |
 | [`meigen/infinitetalk/video-to-video`](models/meigen/infinitetalk/video-to-video.md) | ~3.48 | async | InfiniteTalk dubs an existing video: it re-animates lips, face and body to match new speech audio. |
@@ -2990,8 +2992,8 @@
 | [`minimax/hailuo/2.3/standard/text-to-video`](models/minimax/hailuo/2.3/standard/text-to-video.md) | 0.28–0.56 | async | MiniMax Hailuo 2.3 Standard by MiniMax turns a text prompt into a 6 or 10 second 768P video with realistic motion. |
 | [`mureka/lyrics-video`](models/mureka/lyrics-video.md) | 0.1 | async | Mureka Lyrics Video turns a Mureka song or uploaded audio into a lyrics video with selectable layout, aspect ratio,… |
 | [`openimaginglab/flashvsr-plus`](models/openimaginglab/flashvsr-plus.md) | ~0.156 | async | FlashVSR+ by OpenImagingLab upscales a video 1× to 4× (capped at about 4K) with turbo, base or v1 weights, optional… |
-| [`pixverse/c1/image-to-video`](models/pixverse/c1/image-to-video.md) | 0.03–1.8 | async | C1 is PixVerse's image-to-video AI model. Bring static images to life with fluid animation, consistent character… |
-| [`pixverse/v6/image-to-video`](models/pixverse/v6/image-to-video.md) | 0.025–1.725 | async | V6 is PixVerse's image-to-video AI model. Bring static images to life with fluid animation, consistent character… |
+| [`pixverse/c1/image-to-video`](models/pixverse/c1/image-to-video.md) | 0.03–1.8 | async | PixVerse C1 Image to Video animates a first-frame image into a 1 to 15 second clip from a text prompt at 360p, 540p,… |
+| [`pixverse/v6/image-to-video`](models/pixverse/v6/image-to-video.md) | 0.025–1.725 | async | PixVerse V6 Image to Video animates a first-frame image into a 1 to 15 second clip from a text prompt at 360p to… |
 | [`sandai/magi-2`](models/sandai/magi-2.md) | 0.32–2.4 | async | MAGI-2 by Sand AI turns text, a first and last frame, or reference images, videos and audio into a 1080p video of 4 to… |
 | [`sandai/magi-2/image-to-video`](models/sandai/magi-2/image-to-video.md) | 0.32–2.4 | async | MAGI-2 by Sand AI animates a first frame, or a first and last frame, into a 1080p video of 4 to 30 seconds with native… |
 | [`sandai/magi-2/reference-to-video`](models/sandai/magi-2/reference-to-video.md) | 0.32–2.4 | async | MAGI-2 by Sand AI creates a 1080p video of 4 to 30 seconds with native audio, guided by up to 10 reference images, 5… |
@@ -2999,23 +3001,23 @@
 | [`sandbase-ai/video-upscaler`](models/sandbase-ai/video-upscaler.md) | ~0.249 | async | Video Upscaler by SandBase AI enlarges an input video by a scale factor from 1× to 8× (default 2×) and returns the… |
 | [`sync/lipsync/3.0/image-to-video`](models/sync/lipsync/3.0/image-to-video.md) | ~0.675 | async | Sync 3 animates the face in a still image so it speaks the provided audio; the output matches the audio length. |
 | [`sync/lipsync/3.0/video-to-video`](models/sync/lipsync/3.0/video-to-video.md) | ~0.675 | async | Sync 3 by sync. re-animates the speaker's lips in an existing video to match new audio, with studio-grade identity… |
-| [`tencent/hunyuan-video/1.5/text-to-video`](models/tencent/hunyuan-video/1.5/text-to-video.md) | ~0.375 | async | Hunyuan Video 1.5 is Tencent's text-to-video AI model. Turn written scripts and prompts into professional-quality… |
+| [`tencent/hunyuan-video/1.5/text-to-video`](models/tencent/hunyuan-video/1.5/text-to-video.md) | ~0.375 | async | Hunyuan Video 1.5 Text to Video by Tencent, an open video model, generates a 5 second 720p clip from a text prompt in… |
 | [`topaz/upscale/video`](models/topaz/upscale/video.md) | ~0.1 | async | Topaz Video Upscale enlarges a video 1× to 4× and cleans it up with adjustable noise, halo and compression-artifact… |
 | [`veed/lipsync/2.0`](models/veed/lipsync/2.0.md) | ~0.375 | async | VEED Lipsync 2.0 makes the person in a video articulate a new audio track. |
 | [`vidu/q3/image-to-video`](models/vidu/q3/image-to-video.md) | 0.07–2.56 | async | Vidu Q3 by Shengshu - animate still images into dynamic videos with AI. Transform photos into cinematic clips with… |
 | [`vidu/q3/image-to-video/turbo`](models/vidu/q3/image-to-video/turbo.md) | 0.04–1.28 | async | Vidu Q3 Turbo by Shengshu - animate still images into dynamic videos with AI. Transform photos into cinematic clips… |
 | [`vidu/q3/reference-to-video/mix`](models/vidu/q3/reference-to-video/mix.md) | 0.07–2.464 | async | Vidu Q3 Mix by Shengshu - animate still images into dynamic videos with AI. Transform photos into cinematic clips with… |
-| [`vidu/q3/text-to-video`](models/vidu/q3/text-to-video.md) | 0.07–2.56 | async | Vidu Q3 is Shengshu's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips… |
-| [`vidu/q3/text-to-video/turbo`](models/vidu/q3/text-to-video/turbo.md) | 0.04–1.28 | async | Vidu Q3 Turbo is Shengshu's text-to-video AI model. Turn written scripts and prompts into professional-quality video… |
+| [`vidu/q3/text-to-video`](models/vidu/q3/text-to-video.md) | 0.07–2.56 | async | Vidu Q3 Text to Video, the standard Vidu Q3 tier, generates a 1 to 16 second clip from a text prompt at 360p, 540p,… |
+| [`vidu/q3/text-to-video/turbo`](models/vidu/q3/text-to-video/turbo.md) | 0.04–1.28 | async | Vidu Q3 Text to Video Turbo, the faster Vidu Q3 tier, generates a 1 to 16 second clip from a text prompt at 360p,… |
 | [`vidu/q4/image-to-video`](models/vidu/q4/image-to-video.md) | 0.135–6.24 | async | Vidu Q4 Preview by Shengshu animates a first-frame image into a 3 to 16 second video at up to 4K. Prompts can direct… |
 | [`vidu/q4/reference-to-video`](models/vidu/q4/reference-to-video.md) | 0.135–6.24 | async | Vidu Q4 Preview by Shengshu builds a 3 to 16 second video at up to 4K from up to 12 reference images and 3 voice… |
-| [`xai/grok-imagine-video/1.5/image-to-video`](models/xai/grok-imagine-video/1.5/image-to-video.md) | 0.09–2.11 | async | Grok Imagine Video 1.5 is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent… |
+| [`xai/grok-imagine-video/1.5/image-to-video`](models/xai/grok-imagine-video/1.5/image-to-video.md) | 0.09–2.11 | async | Grok Imagine Video 1.5 Image to Video by xAI animates an image, used as the first frame, into a 1 to 15 second clip… |
 | [`xai/grok-imagine-video/1.5/lite/image-to-video`](models/xai/grok-imagine-video/1.5/lite/image-to-video.md) | 0.03–2.11 | async | Grok Imagine Video 1.5 Lite, the low-cost tier of xAI's video model, animates an image into a 1-15 second video with… |
 | [`xai/grok-imagine-video/1.5/lite/text-to-video`](models/xai/grok-imagine-video/1.5/lite/text-to-video.md) | 0.02–2.1 | async | Grok Imagine Video 1.5 Lite, the low-cost tier of xAI's video model, turns a text prompt into a 1-15 second video with… |
-| [`xai/grok-imagine-video/1.5/reference-to-video`](models/xai/grok-imagine-video/1.5/reference-to-video.md) | 0.09–2.11 | async | Grok Imagine Video 1.5 is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent… |
+| [`xai/grok-imagine-video/1.5/reference-to-video`](models/xai/grok-imagine-video/1.5/reference-to-video.md) | 0.09–2.11 | async | Grok Imagine Video 1.5 Reference to Video by xAI generates a 1 to 15 second clip from a text prompt and up to 7… |
 | [`xai/grok-imagine-video/1.5/text-to-video`](models/xai/grok-imagine-video/1.5/text-to-video.md) | 0.08–3.75 | async | Grok Imagine Video 1.5 by xAI - generate cinematic videos from text descriptions with AI. Create high-quality video… |
-| [`xai/grok-imagine-video/image-to-video`](models/xai/grok-imagine-video/image-to-video.md) | 0.052–1.052 | async | Grok Imagine Video is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent… |
-| [`xai/grok-imagine-video/reference-to-video`](models/xai/grok-imagine-video/reference-to-video.md) | 0.052–0.702 | async | Grok Imagine Video is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent… |
+| [`xai/grok-imagine-video/image-to-video`](models/xai/grok-imagine-video/image-to-video.md) | 0.052–1.052 | async | Grok Imagine Video Image to Video by xAI animates an image, used as the first frame, into a 1 to 15 second clip with… |
+| [`xai/grok-imagine-video/reference-to-video`](models/xai/grok-imagine-video/reference-to-video.md) | 0.052–0.702 | async | Grok Imagine Video Reference to Video by xAI generates a 1 to 10 second clip from a text prompt and up to 7 reference… |
 | [`xai/grok-imagine-video/text-to-video`](models/xai/grok-imagine-video/text-to-video.md) | 0.05–0.75 | async | Grok Imagine Video by xAI - generate cinematic videos from text descriptions with AI. Create high-quality video… |
-| [`xai/grok-imagine-video/video-edit`](models/xai/grok-imagine-video/video-edit.md) | ~0.3 | async | Grok Imagine Video Edit is xAI's video-to-video AI model. Transform, enhance, and edit video content using text… |
-| [`xai/grok-imagine-video/video-extend`](models/xai/grok-imagine-video/video-extend.md) | 0.12–0.6 | async | Grok Imagine Video Extend is xAI's video-to-video AI model. Transform, enhance, and edit video content using text… |
+| [`xai/grok-imagine-video/video-edit`](models/xai/grok-imagine-video/video-edit.md) | ~0.3 | async | Grok Imagine Video Edit by xAI changes an existing clip from a text instruction while keeping its motion; the input is… |
+| [`xai/grok-imagine-video/video-extend`](models/xai/grok-imagine-video/video-extend.md) | 0.12–0.6 | async | Grok Imagine Video Extend by xAI continues a 2 to 15 second MP4 clip with 2 to 10 seconds of new footage, following a… |

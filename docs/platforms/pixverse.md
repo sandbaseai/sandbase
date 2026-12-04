@@ -4,8 +4,8 @@ Call 2 PixVerse models through SandBase with one API key: no separate account, o
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`pixverse/c1/image-to-video`](../models/pixverse/c1/image-to-video.md) | C1 is PixVerse's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and… | from $0.03 to $1.8 per run, depending on parameters |
-| [`pixverse/v6/image-to-video`](../models/pixverse/v6/image-to-video.md) | V6 is PixVerse's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and… | from $0.025 to $1.725 per run, depending on parameters |
+| [`pixverse/c1/image-to-video`](../models/pixverse/c1/image-to-video.md) | PixVerse C1 Image to Video animates a first-frame image into a 1 to 15 second clip from a text prompt at 360p, 540p, 720p, or 1080p, with… | from $0.03 to $1.8 per run, depending on parameters |
+| [`pixverse/v6/image-to-video`](../models/pixverse/v6/image-to-video.md) | PixVerse V6 Image to Video animates a first-frame image into a 1 to 15 second clip from a text prompt at 360p to 1080p, with optional… | from $0.025 to $1.725 per run, depending on parameters |
 
 ## Quick start
 

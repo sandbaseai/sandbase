@@ -1,6 +1,6 @@
 # Platforms
 
-241 platforms and model makers, each reachable with one SandBase API key.
+242 platforms and model makers, each reachable with one SandBase API key.
 
 | Platform | Capabilities | Types |
 |---|---|---|
@@ -75,12 +75,12 @@
 | [Apollo](apollo.md) | 8 | data API |
 | [Google Maps](google-maps.md) | 8 | data API |
 | [Levels.fyi](levels-fyi.md) | 8 | data API |
+| [Lightricks](lightricks.md) | 8 | video generation model |
 | [Shop](shop.md) | 8 | data API |
 | [Taobao](taobao.md) | 8 | data API |
 | [TikTok Shop](tiktok-shop.md) | 8 | data API |
 | [Toutiao](toutiao.md) | 8 | data API |
 | [Hitem3D](hitem3d.md) | 7 | image generation model |
-| [Lightricks](lightricks.md) | 7 | video generation model |
 | [Spotify](spotify.md) | 7 | data API |
 | [Telegram](telegram.md) | 7 | data API |
 | [Vidu](vidu.md) | 7 | video generation model |
@@ -203,6 +203,7 @@
 | [Bing Maps](bing-maps.md) | 1 | data API |
 | [Booking.com](booking-com.md) | 1 | data API |
 | [BOSS Zhipin](boss-zhipin.md) | 1 | data API |
+| [Bria](bria.md) | 1 | video generation model |
 | [Built In](built-in.md) | 1 | data API |
 | [ChatGPT](chatgpt.md) | 1 | data API |
 | [China Social Media](china-social-media.md) | 1 | data API |

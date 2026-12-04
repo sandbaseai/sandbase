@@ -4,7 +4,7 @@
 
 **Price:** from $0.36 to $3.84 per run, depending on parameters · **Modes:** async
 
-Ltx 2.3 Fast is Lightricks's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.
+LTX 2.3 Fast Image to Video by Lightricks animates a first-frame image, with an optional last frame, into a 6 to 20 second clip from a text prompt at 1080p, 1440p, or 2160p; clips over 10 seconds need 1080p at 25fps.
 
 ## Pricing
 

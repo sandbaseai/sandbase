@@ -57,20 +57,20 @@ Same call via the path form: `POST /v1/api/weibo/web-v2/video-search` with the b
 
 | name | type | required | description |
 |---|---|---|---|
-| `mode` | string |  | Search mode hot=popular / all=all (default hot) default `"hot"` |
 | `page` | integer |  | Page number (default 1) default `1` |
 | `query` | string | yes | Search keyword (required)  |
+| `search_mode` | string |  | Search mode hot=popular / all=all (default hot) default `"hot"` |
 
 ## Details
 
-Searches Weibo video posts by keyword and returns matching posts with the post text, author details, video stream URLs, and like, comment and repost counts. It needs one input: `query`. You can also set `mode` and `page`.
+Searches Weibo video posts by keyword and returns matching posts with the post text, author details, video stream URLs, and like, comment and repost counts. It needs one input: `query`. You can also set `search_mode` and `page`.
 
 ### Use cases
 
 - Collect Weibo video posts that mention a brand or product name such as `OpenAI`.
 - Download or preview the video files attached to posts on a topic using the stream URLs.
 - Find which accounts post videos about a keyword and link to their profile pages.
-- Compare popular and all results for the same keyword by switching `mode`.
+- Compare popular and all results for the same keyword by switching `search_mode`.
 
 ### Request
 
@@ -88,7 +88,7 @@ The result is returned in `outputs[0].data`.
 | Name | Type | Required | Description |
 |---|---|---|---|
 | `query` | string | Yes | Search keyword (required) |
-| `mode` | string | No | Search mode hot=popular / all=all (default hot) |
+| `search_mode` | string | No | Search mode hot=popular / all=all (default hot) |
 | `page` | integer | No | Page number (default 1) |
 
 ### Example response
@@ -159,7 +159,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The video URLs carry an `Expires` value in the query string, so download them soon after the call.
-- `mode` accepts `hot` for popular results or `all` for all results. The default is `hot`.
+- `search_mode` accepts `hot` for popular results or `all` for all results. The default is `hot`.
 - Use `page` to move through results. In the sample response `parsed_data.pagination` is empty, so step the page number yourself.
 - To get full details for one post, pass its `weibo_id` to [Weibo Post Detail](/apis/weibo/web-v2/post-detail).
 

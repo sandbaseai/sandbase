@@ -4,7 +4,7 @@
 
 **Price:** from $0.03 to $1.8 per run, depending on parameters · **Modes:** async
 
-C1 is PixVerse's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.
+PixVerse C1 Image to Video animates a first-frame image into a 1 to 15 second clip from a text prompt at 360p, 540p, 720p, or 1080p, with optional generated music, sound effects, and dialogue.
 
 ## Pricing
 

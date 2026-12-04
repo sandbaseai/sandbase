@@ -4,7 +4,7 @@
   "type": "video",
   "vendor": "Bytedance",
   "vendor_slug": "bytedance",
-  "description": "Seedance 2.0 Mini is Bytedance's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.",
+  "description": "Seedance 2.0 Mini Text to Video by ByteDance, the Seedance 2.0 tier for drafts and volume, generates a 4 to 15 second clip (or auto length) from a text prompt at 480p or 720p, with optional native audio.",
   "tags": [
     "text-to-video"
   ],

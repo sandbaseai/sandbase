@@ -4,7 +4,7 @@
 
 **Price:** from $0.48 to $3.2 per run, depending on parameters · **Modes:** async
 
-Ltx 2.3 Pro is Lightricks's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.
+LTX 2.3 Pro Text to Video by Lightricks generates a 6, 8, or 10 second clip from a text prompt at 1080p, 1440p, or 2160p in 16:9 or 9:16, with optional native audio.
 
 ## Pricing
 

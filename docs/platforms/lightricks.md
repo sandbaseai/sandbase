@@ -1,16 +1,17 @@
-# Lightricks models API: 7 endpoints with pricing and code examples
+# Lightricks models API: 8 endpoints with pricing and code examples
 
-Call 7 Lightricks models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 8 Lightricks models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`lightricks/ltx-2.3-fast/image-to-video`](../models/lightricks/ltx-2.3-fast/image-to-video.md) | Ltx 2.3 Fast is Lightricks's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and… | from $0.36 to $3.84 per run, depending on parameters |
+| [`lightricks/ltx-2.3-fast/image-to-video`](../models/lightricks/ltx-2.3-fast/image-to-video.md) | LTX 2.3 Fast Image to Video by Lightricks animates a first-frame image, with an optional last frame, into a 6 to 20 second clip from a… | from $0.36 to $3.84 per run, depending on parameters |
 | [`lightricks/ltx-2.3-fast/text-to-video`](../models/lightricks/ltx-2.3-fast/text-to-video.md) | Ltx 2.3 Fast by Lightricks - generate cinematic videos from text descriptions with AI. Create high-quality video content with natural… | from $0.36 to $3.84 per run, depending on parameters |
 | [`lightricks/ltx-2.3-pro/audio-to-video`](../models/lightricks/ltx-2.3-pro/audio-to-video.md) | Ltx 2.3 Pro Audio To Video by Lightricks - advanced AI model for audio-to-video. Delivers high-quality results with fast inference,… | about $0.5 per call |
 | [`lightricks/ltx-2.3-pro/image-to-video`](../models/lightricks/ltx-2.3-pro/image-to-video.md) | Ltx 2.3 Pro by Lightricks - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion,… | from $0.48 to $3.2 per run, depending on parameters |
 | [`lightricks/ltx-2.3-pro/retake`](../models/lightricks/ltx-2.3-pro/retake.md) | LTX 2.3 Pro Retake by Lightricks regenerates a 2 to 20 second section of an existing clip from a text prompt while keeping the rest of the… | from $0.2 to $2 per run, depending on parameters |
-| [`lightricks/ltx-2.3-pro/text-to-video`](../models/lightricks/ltx-2.3-pro/text-to-video.md) | Ltx 2.3 Pro is Lightricks's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic… | from $0.48 to $3.2 per run, depending on parameters |
-| [`lightricks/ltx-2.3-pro/video-extend`](../models/lightricks/ltx-2.3-pro/video-extend.md) | Ltx 2.3 Pro Extend by Lightricks - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and visual… | from $0.2 to $2 per run, depending on parameters |
+| [`lightricks/ltx-2.3-pro/text-to-video`](../models/lightricks/ltx-2.3-pro/text-to-video.md) | LTX 2.3 Pro Text to Video by Lightricks generates a 6, 8, or 10 second clip from a text prompt at 1080p, 1440p, or 2160p in 16:9 or 9:16,… | from $0.48 to $3.2 per run, depending on parameters |
+| [`lightricks/ltx-2.3-pro/video-extend`](../models/lightricks/ltx-2.3-pro/video-extend.md) | LTX 2.3 Pro Video Extend by Lightricks continues an existing clip with 2 to 20 seconds of new footage (default 5), following a text prompt… | from $0.2 to $2 per run, depending on parameters |
+| [`lightricks/ltx-2.5/upscale`](../models/lightricks/ltx-2.5/upscale.md) | Ltx 2.5 Upscale by Lightricks upscales an H.264 or HEVC video of up to 200 MB, with a short side of at least 480 pixels, to a target… | about $0.4 per call |
 
 ## Quick start
 

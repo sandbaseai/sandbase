@@ -76,13 +76,13 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | name | type | required | description |
 |---|---|---|---|
 | `seed` | integer |  | The random seed used for the generation process.  |
-| `model` | string |  | turbo: fastest (hybrid sliding attention). base: highest quality. v1: FlashVSR v1.1 weights with the base configuration. one of: `turbo`, `base`, `v1`; default `"turbo"` |
 | `video` | string |  | The input video to upscale.  |
 | `color_fix` | boolean |  | Apply low-frequency wavelet color correction. default `false` |
 | `video_quality` | string |  | Output encoding quality. one of: `low`, `medium`, `high`, `maximum`; default `"high"` |
 | `preserve_audio` | boolean |  | Copy the input audio track into the output. default `true` |
 | `upscale_factor` | number |  | Spatial upscaling factor. Output is capped at about 4K. default `2`; range 1–4 |
 | `video_write_mode` | string |  | Output write mode. one of: `fast`, `balanced`, `small`; default `"balanced"` |
+| `enhancement_model` | string |  | turbo: fastest (hybrid sliding attention). base: highest quality. v1: FlashVSR v1.1 weights with the base configuration. one of: `turbo`, `base`, `v1`; default `"turbo"` |
 | `video_output_type` | string |  | Output container/codec. one of: `X264 (.mp4)`, `VP9 (.webm)`, `PRORES4444 (.mov)`, `GIF (.gif)`; default `"X264 (.mp4)"` |
 | `temporal_compression` | integer |  | Input frames per latent frame. Use 2 or 1 for large motion; inference cost rises about 2x or 4x. one of: `1`, `2`, `4`; default `4` |
 

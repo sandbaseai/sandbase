@@ -4,7 +4,7 @@
 
 **Price:** from $0.39 to $1.3 per run, depending on parameters · **Modes:** async
 
-Gemini Omni Flash is Google's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.
+Gemini Omni Flash Text to Video by Google generates a 3 to 10 second clip with synchronized audio from a text prompt, in 16:9 or 9:16, with no resolution setting.
 
 ## Pricing
 

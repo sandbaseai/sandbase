@@ -4,7 +4,7 @@
 
 **Price:** from $0.12 to $0.64 per run, depending on parameters · **Modes:** async
 
-Veo3.1 Lite First Last Frame To Video is Google's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.
+Veo 3.1 Lite First-Last Frame to Video by Google generates the motion between a required start image and end image over 4, 6, or 8 seconds, at 720p or 1080p (no 4K) with optional native audio.
 
 ## Pricing
 

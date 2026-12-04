@@ -4,7 +4,7 @@
 
 **Price:** from $0.32 to $2.4 per run, depending on parameters · **Modes:** async
 
-Veo3.1 Fast is Google's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.
+Veo 3.1 Fast Text to Video by Google, the faster Veo 3.1 tier, generates a 4, 6, or 8 second clip from a text prompt at 720p, 1080p, or 4K, with optional native audio and a negative prompt.
 
 ## Pricing
 

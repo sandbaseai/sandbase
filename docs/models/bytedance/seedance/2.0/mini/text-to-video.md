@@ -4,7 +4,7 @@
 
 **Price:** from $0.24 to $0.96 per run, depending on parameters · **Modes:** async
 
-Seedance 2.0 Mini is Bytedance's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.
+Seedance 2.0 Mini Text to Video by ByteDance, the Seedance 2.0 tier for drafts and volume, generates a 4 to 15 second clip (or auto length) from a text prompt at 480p or 720p, with optional native audio.
 
 ## Pricing
 

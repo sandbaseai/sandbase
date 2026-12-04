@@ -4,7 +4,7 @@
 
 **Price:** from $0.07 to $2.56 per run, depending on parameters · **Modes:** async
 
-Vidu Q3 is Shengshu's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.
+Vidu Q3 Text to Video, the standard Vidu Q3 tier, generates a 1 to 16 second clip from a text prompt at 360p, 540p, 720p, or 1080p in 5 aspect ratios, with optional native audio.
 
 ## Pricing
 

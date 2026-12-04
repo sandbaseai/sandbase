@@ -29,17 +29,6 @@
         "title": "Seed",
         "description": "The random seed used for the generation process."
       },
-      "model": {
-        "enum": [
-          "turbo",
-          "base",
-          "v1"
-        ],
-        "type": "string",
-        "title": "Model",
-        "default": "turbo",
-        "description": "turbo: fastest (hybrid sliding attention). base: highest quality. v1: FlashVSR v1.1 weights with the base configuration."
-      },
       "video": {
         "type": "string",
         "title": "Video Url",
@@ -90,6 +79,17 @@
         "title": "Video Write Mode",
         "default": "balanced",
         "description": "Output write mode."
+      },
+      "enhancement_model": {
+        "enum": [
+          "turbo",
+          "base",
+          "v1"
+        ],
+        "type": "string",
+        "title": "Model",
+        "default": "turbo",
+        "description": "turbo: fastest (hybrid sliding attention). base: highest quality. v1: FlashVSR v1.1 weights with the base configuration."
       },
       "video_output_type": {
         "enum": [

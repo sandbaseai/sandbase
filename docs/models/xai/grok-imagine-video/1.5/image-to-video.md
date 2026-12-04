@@ -4,7 +4,7 @@
 
 **Price:** from $0.09 to $2.11 per run, depending on parameters · **Modes:** async
 
-Grok Imagine Video 1.5 is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.
+Grok Imagine Video 1.5 Image to Video by xAI animates an image, used as the first frame, into a 1 to 15 second clip with native audio from a text prompt, at 480p or 720p.
 
 ## Pricing
 

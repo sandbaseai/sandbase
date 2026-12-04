@@ -4,7 +4,7 @@
 
 **Price:** from $0.5 to $4 per run, depending on parameters · **Modes:** async
 
-Agent Ray 3.2 is Luma's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.
+Luma Ray 3.2 Text to Video generates a 5 or 10 second clip from a text prompt at 540p, 720p, or 1080p, with an optional seamless loop or 16-bit HDR output for 5 second clips.
 
 ## Pricing
 

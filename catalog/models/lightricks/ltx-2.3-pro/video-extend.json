@@ -4,7 +4,7 @@
   "type": "video",
   "vendor": "Lightricks",
   "vendor_slug": "lightricks",
-  "description": "Ltx 2.3 Pro Extend by Lightricks - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and visual effects to existing videos with natural language instructions.",
+  "description": "LTX 2.3 Pro Video Extend by Lightricks continues an existing clip with 2 to 20 seconds of new footage (default 5), following a text prompt that describes what happens next.",
   "tags": [
     "video-to-video",
     "video-extend"

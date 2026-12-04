@@ -4,7 +4,7 @@
 
 **Price:** about $0.375 per call · **Modes:** async
 
-Hunyuan Video 1.5 is Tencent's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.
+Hunyuan Video 1.5 Text to Video by Tencent, an open video model, generates a 5 second 720p clip from a text prompt in 16:9 or 9:16, with an optional seed for repeatable results.
 
 ## Pricing
 

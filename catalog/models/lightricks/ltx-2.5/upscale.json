@@ -1,0 +1,141 @@
+{
+  "name": "lightricks/ltx-2.5/upscale",
+  "display_name": "Ltx 2.5 Upscale",
+  "type": "video",
+  "vendor": "Lightricks",
+  "vendor_slug": "lightricks",
+  "description": "Ltx 2.5 Upscale by Lightricks upscales an H.264 or HEVC video of up to 200 MB, with a short side of at least 480 pixels, to a target resolution of 1080p, 4K, or 8K.",
+  "tags": [
+    "video-to-video",
+    "upscaling"
+  ],
+  "capabilities": [
+    "video-to-video",
+    "upscaling"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "video"
+    ],
+    "properties": {
+      "video": {
+        "type": "string",
+        "title": "Video Url",
+        "description": "URL of an H.264 or HEVC video, at most 200 MB. Input must have at least 2 frames and 1 fps, a short side of at least 480 pixels, a long side at most 7680 and short side at most 4320 pixels. Maximum frames: 2401 for 1080p, 601 for 4k, 241 for 8k. Output keeps input audio in stereo and rounds input fps to an integer."
+      },
+      "resolution": {
+        "enum": [
+          "1080p",
+          "4k",
+          "8k"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "1080p",
+        "description": "Target output resolution."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(usage.duration ?? media_duration(params.video) ?? 5.0) * ((params.resolution ?? '1080p') == '1080p' ? 0.08 : (params.resolution ?? '1080p') == '4k' ? 0.30 : 1.20)",
+    "formula_variables": [
+      "params.resolution",
+      "params.video",
+      "usage.duration"
+    ],
+    "reference_price": 0.4
+  },
+  "examples": [
+    {
+      "input": {
+        "resolution": "4k",
+        "video": "https://static.sandbase.ai/examples/f9027f0e-5616-4907-bea8-566f8bad5e11/input/d63677af-527b-4483-8a0c-eac01c3b563e.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/f9027f0e-5616-4907-bea8-566f8bad5e11/output/38b6165f-505e-4f82-b354-bb0c3dfc2d72.mp4"
+        }
+      ]
+    },
+    {
+      "input": {
+        "resolution": "1080p",
+        "video": "https://static.sandbase.ai/examples/a23f0f86-cdd1-4b34-994f-2ec9e66b6014/input/55b84a67-323e-4475-b864-d0d6290fd674.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/a23f0f86-cdd1-4b34-994f-2ec9e66b6014/output/a95426df-2ee7-4f65-9c26-bf81cd20bc83.mp4"
+        }
+      ]
+    }
+  ],
+  "readme": "# LTX 2.5 Upscale\n\nLTX 2.5 Upscale by Lightricks upscales a video to 1080p, 4K, or 8K. The output keeps the input audio in stereo and rounds the frame rate to a whole number.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video URL, required | — | H.264 or HEVC, at most 200 MB, at least 2 frames and 1 fps. Short side 480–4320 px, long side at most 7680 px. |\n| `resolution` | `1080p` / `4k` / `8k` | `1080p` | Target output resolution. |\n\nMaximum input length by target: 2,401 frames for 1080p, 601 frames for 4K, 241 frames for 8K.\n\n## Billing\n\nPer second of input video, by target resolution.\n\n| Input | 1080p | 4K | 8K |\n|---|---|---|---|\n| per second | $0.08 | $0.30 | $1.20 |\n| 5s | $0.40 | $1.50 | $6.00 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nOther video upscalers: `topaz/upscale/video`, `bytedance/seedvr/upscale/video`, `bria/video/increase-resolution`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/lightricks/ltx-2.5/upscale/cover-v9-5b7dbd1154.jpg",
+  "page_url": "https://www.sandbase.ai/model/lightricks/ltx-2.5/upscale",
+  "created_at": "2026-11-23T23:07:02.7Z"
+}

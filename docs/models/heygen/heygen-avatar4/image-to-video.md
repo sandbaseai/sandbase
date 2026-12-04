@@ -4,7 +4,7 @@
 
 **Price:** about $0.5 per call · **Modes:** async
 
-Heygen Avatar4 is HeyGen's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.
+HeyGen Avatar 4 Image to Video turns a photo with a clear face into a talking presenter that speaks a text script in a chosen voice or follows an audio track, at 360p to 1080p.
 
 ## Pricing
 

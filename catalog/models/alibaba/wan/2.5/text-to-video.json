@@ -4,7 +4,7 @@
   "type": "video",
   "vendor": "Alibaba",
   "vendor_slug": "alibaba",
-  "description": "Wan 2.5 is Alibaba's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.",
+  "description": "Wan 2.5 Text to Video by Alibaba generates a 5 or 10 second clip from a Chinese or English text prompt at 480p, 720p, or 1080p, with an optional audio track as background music.",
   "tags": [
     "text-to-video"
   ],

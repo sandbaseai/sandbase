@@ -4,7 +4,7 @@
   "type": "video",
   "vendor": "BFL",
   "vendor_slug": "bfl",
-  "description": "Flux 3 is BFL's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
+  "description": "Flux 3 Image to Video by BFL animates a first-frame image into a 5 to 20 second clip from a text prompt, at 720p or 1080p in 7 aspect ratios from 21:9 to 9:16, with optional native audio.",
   "tags": [
     "image-to-video"
   ],

@@ -4,7 +4,7 @@
 
 **Price:** from $0.25 to $1.5 per run, depending on parameters · **Modes:** async
 
-Wan 2.5 is Alibaba's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.
+Wan 2.5 Text to Video by Alibaba generates a 5 or 10 second clip from a Chinese or English text prompt at 480p, 720p, or 1080p, with an optional audio track as background music.
 
 ## Pricing
 

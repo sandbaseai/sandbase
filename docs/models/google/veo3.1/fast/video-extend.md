@@ -4,7 +4,7 @@
 
 **Price:** from $0.56 to $0.7 per run, depending on parameters · **Modes:** async
 
-Veo3.1 Fast Extend Video by Google - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and visual effects to existing videos with natural language instructions.
+Veo 3.1 Fast Video Extend by Google adds 7 seconds to an existing 720p clip from a text prompt on the Fast tier, keeping subject, motion, and audio consistent; repeat calls extend it further.
 
 ## Pricing
 

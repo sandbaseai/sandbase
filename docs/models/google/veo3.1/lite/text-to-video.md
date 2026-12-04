@@ -4,7 +4,7 @@
 
 **Price:** from $0.12 to $0.64 per run, depending on parameters · **Modes:** async
 
-Veo3.1 Lite is Google's text-to-video AI model. Turn written scripts and prompts into professional-quality video clips with realistic motion, lighting, and scene composition.
+Veo 3.1 Lite Text to Video by Google, the Veo 3.1 tier for high-volume drafts, generates a 4, 6, or 8 second clip from a text prompt at 720p or 1080p (no 4K), with optional native audio.
 
 ## Pricing
 

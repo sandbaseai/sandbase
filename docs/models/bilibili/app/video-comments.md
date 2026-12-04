@@ -59,9 +59,9 @@ Same call via the path form: `POST /v1/api/bilibili/app/video-comments` with the
 
 | name | type | required | description |
 |---|---|---|---|
-| `mode` | integer |  | Sort mode (3=hot, 2=time) default `3` |
 | `av_id` | string |  | AV ID (choose one of av_id or bv_id)  |
 | `bv_id` | string |  | BV ID (choose one of av_id or bv_id)  |
+| `sort_mode` | integer |  | Sort mode (3=hot, 2=time) default `3` |
 | `next_offset` | integer |  | Pagination cursor default `1` |
 
 ## Details
@@ -71,7 +71,7 @@ Returns a page of comments for one Bilibili video, including each comment's text
 ### Use cases
 
 - Pull the top comments of a video to study what viewers agree or argue about.
-- Sort comments by post time with `mode` set to `2` to follow how a discussion develops.
+- Sort comments by post time with `sort_mode` set to `2` to follow how a discussion develops.
 - Collect comment authors' `mid` values to find active commenters on a video.
 - Export comment text and like counts for sentiment analysis of a video.
 
@@ -92,7 +92,7 @@ The result is returned in `outputs[0].data`.
 |---|---|---|---|
 | `av_id` | string | No | AV ID (choose one of av_id or bv_id) |
 | `bv_id` | string | No | BV ID (choose one of av_id or bv_id) |
-| `mode` | integer | No | Sort mode (3=hot, 2=time) |
+| `sort_mode` | integer | No | Sort mode (3=hot, 2=time) |
 | `next_offset` | integer | No | Pagination cursor |
 
 ### Example response
@@ -206,7 +206,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Send either `av_id` or `bv_id`. The BV ID looks like `BV18SCrBGE9E` and the AV ID is a number like `115568241811221`. The comments' `oid_str` matches the AV ID.
-- Set `mode` to `3` for hot comments or `2` for time order. The response lists these values in `data.cursor.support_mode`.
+- Set `sort_mode` to `3` for hot comments or `2` for time order. The response lists these values in `data.cursor.support_mode`.
 - For more pages, check `data.cursor.is_end`. The response gives `data.cursor.next` (`2` on the first page) and `data.cursor.pagination_reply.next_offset` (a string cursor). Use these to set `next_offset` for the next call.
 - To get details of the video itself, call [Bilibili App Single Video Details](/apis/bilibili/app/one-video). For a commenter's profile, call [Bilibili App User Info](/apis/bilibili/app/user-info).
 
