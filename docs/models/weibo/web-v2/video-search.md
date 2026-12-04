@@ -75,10 +75,10 @@ Searches Weibo video posts by keyword and returns matching posts with the post t
 ### Request
 
 ```bash
-curl -X POST "https://api.sandbase.ai/v1/api/weibo/web-v2/video-search" \
+curl -X POST "https://api.sandbase.ai/v1/run" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"query": "OpenAI"}'
+  -d '{"model": "weibo/web-v2/video-search", "query": "OpenAI"}'
 ```
 
 The result is returned in `outputs[0].data`.

@@ -97,6 +97,8 @@ Topaz upscales and enhances video, with optional frame interpolation to 60fps.
 
 Per output second (minimum 5): $0.01 up to 720p, $0.02 up to 1080p, $0.08 above; 60fps doubles the rate.
 
+Selecting `enhancement_model` as `Gaia 2` halves these rates. For example, a 5.375-second 2560×1440 output at 24fps costs 5.375 × $0.08 × 0.5 = $0.215.
+
 | Output | 720p | 1080p | 4K |
 |---|---|---|---|
 | 10s | $0.10 | $0.20 | $0.80 |

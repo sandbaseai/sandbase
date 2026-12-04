@@ -86,5 +86,39 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `video_output_type` | string |  | Output container/codec. one of: `X264 (.mp4)`, `VP9 (.webm)`, `PRORES4444 (.mov)`, `GIF (.gif)`; default `"X264 (.mp4)"` |
 | `temporal_compression` | integer |  | Input frames per latent frame. Use 2 or 1 for large motion; inference cost rises about 2x or 4x. one of: `1`, `2`, `4`; default `4` |
 
+## Details
+
+FlashVSR+ by OpenImagingLab upscales video by 1× to 4×, with output capped at about 4K. Choose turbo, base or v1 weights, optionally correct colors, and keep the original audio track.
+
+### Request
+
+```bash
+curl -X POST "https://api.sandbase.ai/v1/run" \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "openimaginglab/flashvsr-plus", "video": "https://storage.googleapis.com/falserverless/example_inputs/birefnet-video-input.mp4", "enhancement_model": "turbo", "upscale_factor": 2}'
+```
+
+The request runs asynchronously. Use the returned ID to poll `GET /v1/run/{id}` until the task completes; the video URL is returned in `outputs`.
+
+### Parameters
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `video` | string, required | — | URL of the input video. |
+| `enhancement_model` | string | `turbo` | `turbo` for speed, `base` for highest quality, or `v1` for FlashVSR v1.1 weights with the base configuration. |
+| `upscale_factor` | number | 2 | Scale from 1 to 4. Output is capped at about 4K. |
+| `temporal_compression` | integer | 4 | Input frames per latent frame: 1, 2 or 4. Use 2 or 1 for large motion; these cost 2× or 4× the default. |
+| `seed` | integer | — | Seed used for generation. |
+| `preserve_audio` | boolean | true | Copy the input audio track into the output. |
+| `color_fix` | boolean | false | Apply low-frequency wavelet color correction. |
+| `video_quality` | string | `high` | Encoding quality: `low`, `medium`, `high` or `maximum`. |
+| `video_write_mode` | string | `balanced` | Output write mode: `fast`, `balanced` or `small`. |
+| `video_output_type` | string | `X264 (.mp4)` | Container or codec: `X264 (.mp4)`, `VP9 (.webm)`, `PRORES4444 (.mov)` or `GIF (.gif)`. |
+
+### Billing
+
+The charge depends on output duration and pixel dimensions. Setting `temporal_compression` to 2 doubles the rate; setting it to 1 multiplies the rate by four. Failed runs are not charged.
+
 ---
 Machine-readable: [`catalog/models/openimaginglab/flashvsr-plus.json`](../../../catalog/models/openimaginglab/flashvsr-plus.json) · Store page: https://www.sandbase.ai/model/openimaginglab/flashvsr-plus

@@ -78,10 +78,10 @@ Returns a page of comments for one Bilibili video, including each comment's text
 ### Request
 
 ```bash
-curl -X POST "https://api.sandbase.ai/v1/api/bilibili/app/video-comments" \
+curl -X POST "https://api.sandbase.ai/v1/run" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"av_id": "115568241811221", "bv_id": "BV18SCrBGE9E"}'
+  -d '{"model": "bilibili/app/video-comments", "bv_id": "BV18SCrBGE9E"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -217,7 +217,7 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 ### Related APIs
 
 - [Bilibili App Bangumi Tab](/apis/bilibili/app/bangumi-tab): Returns Bilibili app bangumi tab data, providing curated anime recommendations, feed items, and category listings for mobile clients.
-- [Bilibili App Cinema Tab](/apis/bilibili/app/cinema-tab): Returns cinema tab content from the Bilibili app, featuring curated movies, TV shows, and entertainment recommendations without requiring additional query para…
+- [Bilibili App Cinema Tab](/apis/bilibili/app/cinema-tab): Returns curated movies, TV shows and entertainment recommendations from the Bilibili app cinema tab.
 - [Bilibili App Home Feed](/apis/bilibili/app/home-feed): Returns recommended video items from the Bilibili app home feed.
 
 ---

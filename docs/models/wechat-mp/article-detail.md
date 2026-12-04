@@ -74,10 +74,10 @@ Returns the content and metadata of one WeChat Official Account article. It need
 ### Request
 
 ```bash
-curl -X POST "https://api.sandbase.ai/v1/api/wechat-mp/article-detail" \
+curl -X POST "https://api.sandbase.ai/v1/run" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"articleUrl": "http://mp.weixin.qq.com/s?__biz=MjM5NzI3NDg4MA==&mid=2659064933&idx=1&sn=c536f78d7358bc2dfe90cde700e21d55&chksm=bc881cb3f28a27f35e0711803b28d8110305cfc1b8beb651674e1aa7870ddf963c658f4dc19a&scene=7#rd"}'
+  -d '{"model": "wechat-mp/article-detail", "articleUrl": "http://mp.weixin.qq.com/s?__biz=MjM5NzI3NDg4MA==&mid=2659064933&idx=1&sn=c536f78d7358bc2dfe90cde700e21d55&chksm=bc881cb3f28a27f35e0711803b28d8110305cfc1b8beb651674e1aa7870ddf963c658f4dc19a&scene=7#rd"}'
 ```
 
 The result is returned in `outputs[0].data`.
