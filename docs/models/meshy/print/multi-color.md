@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "meshy/print/multi-color", "model_url": "https://storage.googleapis.com/falserverless/model_tests/video_models/base_basic_shaded.glb"}'
+  -d '{"model": "meshy/print/multi-color", "max_colors": 5, "model_url": "https://static.sandbase.ai/examples/d096eff5-05e2-41c0-8d9d-23fbebd14f12/input/92fd0213-e2b7-491e-815d-2a39406fa52c.glb", "printer_brand": "bambu", "style": "cartoon"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('meshy/print/multi-color', {'model_url': 'https://storage.googleapis.com/falserverless/model_tests/video_models/base_basic_shaded.glb'})
+result = SandBase().run('meshy/print/multi-color', {'max_colors': 5, 'model_url': 'https://static.sandbase.ai/examples/d096eff5-05e2-41c0-8d9d-23fbebd14f12/input/92fd0213-e2b7-491e-815d-2a39406fa52c.glb', 'printer_brand': 'bambu', 'style': 'cartoon'})
 print(result["outputs"])
 ```
 
@@ -37,7 +37,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("meshy/print/multi-color", {
-  "model_url": "https://storage.googleapis.com/falserverless/model_tests/video_models/base_basic_shaded.glb"
+  "max_colors": 5,
+  "model_url": "https://static.sandbase.ai/examples/d096eff5-05e2-41c0-8d9d-23fbebd14f12/input/92fd0213-e2b7-491e-815d-2a39406fa52c.glb",
+  "printer_brand": "bambu",
+  "style": "cartoon"
 });
 console.log(result.outputs);
 ```
@@ -47,7 +50,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "meshy/print/multi-color", sandbase.Params{
-	"model_url": "https://storage.googleapis.com/falserverless/model_tests/video_models/base_basic_shaded.glb",
+	"max_colors": 5,
+	"model_url": "https://static.sandbase.ai/examples/d096eff5-05e2-41c0-8d9d-23fbebd14f12/input/92fd0213-e2b7-491e-815d-2a39406fa52c.glb",
+	"printer_brand": "bambu",
+	"style": "cartoon",
 })
 ```
 

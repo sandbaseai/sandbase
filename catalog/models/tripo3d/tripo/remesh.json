@@ -202,6 +202,21 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "face_limit": 5000,
+        "model_url": "https://static.sandbase.ai/examples/957cb2f4-941c-4f58-ac26-626c0d61ee5c/input/fcf346db-fa29-4f1c-af72-5c27daae56d9.glb",
+        "model_version": "v3.0",
+        "quad": true
+      },
+      "output": [
+        {
+          "poster": "https://static.sandbase.ai/examples/957cb2f4-941c-4f58-ac26-626c0d61ee5c/output/8995d62a-cc00-49f8-a420-e2fa2ae46a7d.webp",
+          "thumbnail": "https://static.sandbase.ai/examples/957cb2f4-941c-4f58-ac26-626c0d61ee5c/output/8995d62a-cc00-49f8-a420-e2fa2ae46a7d.webp",
+          "url": "https://static.sandbase.ai/examples/957cb2f4-941c-4f58-ac26-626c0d61ee5c/output/5f20989a-afc0-4117-86bf-348285782d8a.fbx"
+        }
+      ]
     }
   ],
   "readme": "# Tripo Remesh\nTripo Remesh rebuilds an existing 3D model with clean triangle or quad topology at a target face count. Accepts GLB, OBJ, FBX or STL input.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | URL of the input 3D model (GLB, GLTF, FBX, OBJ or STL, up to 150 MB). |\n| `model_version` | `v3.0` / `v2.0` / `v1.0` | `v3.0` | v3.0 is the newest; v2.0 smart; v1.0 basic (no bake or part_names). |\n| `quad` | boolean | `false` | Quad topology instead of triangles. |\n| `face_limit` | integer 500–20000 | — | Target face count. v3.0: 500-20,000 (500-10,000 with quad). Adaptive when unset. |\n| `smart_uv` | boolean | `false` | Also unwrap UVs (v3.0 only). |\n| `bake` | boolean | `true` | Bake textures onto the new mesh (not v1.0). |\n| `part_names` | array | — | Only process these parts (node names from a segmentation, e.g. tripo_part_0). All parts when unset. |\n## Output\n- `url`: Remeshed model (FBX with quad).\n- `thumbnail`: Preview render.\n## Billing\n| model | Price |\n|---|---|\n| v3.0 triangle | $0.35 |\n| v3.0 quad | $0.40 |\n| v2.0 | $0.30 |\n| v1.0 | $0.10 |\nFailed runs are not charged.\n",

@@ -5,7 +5,7 @@ Call 2 Topaz Labs models through SandBase with one API key: no separate account,
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`topaz/upscale/image`](../models/topaz/upscale/image.md) | Upscale Image is Topaz Labs's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from… | about $0.08 per call |
-| [`topaz/upscale/video`](../models/topaz/upscale/video.md) | Upscale Video is Topaz Labs's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes… | about $0.1 per call |
+| [`topaz/upscale/video`](../models/topaz/upscale/video.md) | Topaz Video Upscale enlarges a video 1× to 4× and cleans it up with adjustable noise, halo and compression-artifact reduction, detail… | about $0.1 per call |
 
 ## Quick start
 

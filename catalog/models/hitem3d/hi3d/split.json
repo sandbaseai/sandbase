@@ -168,6 +168,21 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "export_format": "stl",
+        "level": "medium",
+        "model_url": "https://static.sandbase.ai/examples/6e66cd5f-9a77-4c07-bd0f-b5522289e4ba/input/477ec893-6ac4-40f6-acb8-b696c5761ec8.glb",
+        "split_mode": "general"
+      },
+      "output": [
+        {
+          "poster": "https://static.sandbase.ai/examples/6e66cd5f-9a77-4c07-bd0f-b5522289e4ba/output/beb4f06e-38fa-4647-a963-e9f26cc06154.webp",
+          "thumbnail": "https://static.sandbase.ai/examples/6e66cd5f-9a77-4c07-bd0f-b5522289e4ba/output/beb4f06e-38fa-4647-a963-e9f26cc06154.webp",
+          "url": "https://static.sandbase.ai/examples/6e66cd5f-9a77-4c07-bd0f-b5522289e4ba/output/67d18a83-1d68-44ff-94d3-f393aee7953e.stl"
+        }
+      ]
     }
   ],
   "readme": "# Hitem3D Hi3D Split\nHi3D Split by Hitem3D splits a 3D model into parts, either by a humanoid character template with optional joints or by granularity for general objects.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | URL of the input model. GLB, STL or OBJ, up to 200MB. |\n| `split_mode` | `character` / `general` | `character` | character splits humanoid models using a template; general splits any model by granularity. |\n| `part` | `a` / `b` / `c` / `d` / `e` / `f` | `a` | Character split template: a 6 parts, b 5, c 4 without head, d 4 with head, e 3, f 2. |\n| `joint` | `none` / `ball` / `dovetail` | `ball` | Joint type added between character parts. |\n| `level` | `low` / `medium` / `high` | `medium` | Split granularity for general mode. |\n| `export_format` | `glb` / `obj` / `stl` / `fbx` / `usdz` | `glb` | File format of the generated model. Character split supports only glb. |\n## Output\n- `url`: Main 3D file (GLB unless another export format is selected).\n- `thumbnail`: Preview image rendered by the provider.\n## Billing\n$0.40 per request.\nFailed runs are not charged.\n## Also on SandBase\nOther Hitem3D 3D endpoints: `hitem3d/hi3d/image-to-3d`, `hitem3d/hi3d/multi-view-to-3d`, `hitem3d/hi3d/multicolor`, `hitem3d/hi3d/texture`.\n",

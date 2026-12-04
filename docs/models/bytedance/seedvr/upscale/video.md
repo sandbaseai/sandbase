@@ -4,7 +4,7 @@
 
 **Price:** about $0.31104 per call · **Modes:** async
 
-Seedvr Upscale Video by Bytedance - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and visual effects to existing videos with natural language instructions.
+SeedVR2 Video Upscale by ByteDance restores and enlarges a video by a factor (1× to 10×, default 2×) or to a target resolution from 720p to 2160p, keeping frames temporally consistent.
 
 ## Pricing
 

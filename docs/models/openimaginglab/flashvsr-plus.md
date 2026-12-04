@@ -4,7 +4,7 @@
 
 **Price:** about $0.156 per call · **Modes:** async
 
-Flashvsr Plus is openimaginglab's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.
+FlashVSR+ by OpenImagingLab upscales a video 1× to 4× (capped at about 4K) with turbo, base or v1 weights, optional color correction, and the original audio kept.
 
 ## Pricing
 

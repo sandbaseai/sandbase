@@ -2453,7 +2453,7 @@ tripadvisor/place,api,Tripadvisor,per_call,0.00015,,,,,,async,POST /v1/run
 tripadvisor/reviews,api,Tripadvisor,per_call,0.00015,,,,,,sync,POST /v1/run
 tripadvisor/search,api,Tripadvisor,per_call,0.00015,,,,,,sync,POST /v1/run
 tripo3d/tripo-h3.0/image-to-3d,image,Tripo3D,formula,,,,0.3,0.6,,async,POST /v1/run
-tripo3d/tripo-h3.0/multiview-to-3d,image,Tripo3D,formula,,,,0.2,0.6,,async,POST /v1/run
+tripo3d/tripo-h3.0/multiview-to-3d,image,Tripo3D,formula,,,,0.3,0.55,,async,POST /v1/run
 tripo3d/tripo-h3.0/text-to-3d,image,Tripo3D,formula,,,,0.2,0.4,,async,POST /v1/run
 tripo3d/tripo-h3.1/image-to-3d,image,Tripo3D,formula,,,,0.3,0.5,,async,POST /v1/run
 tripo3d/tripo-h3.1/multiview-to-3d,image,Tripo3D,formula,,,,0.3,0.5,,async,POST /v1/run

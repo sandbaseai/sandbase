@@ -4,7 +4,7 @@
 
 **Price:** about $0.1 per call · **Modes:** async
 
-Upscale Video is Topaz Labs's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.
+Topaz Video Upscale enlarges a video 1× to 4× and cleans it up with adjustable noise, halo and compression-artifact reduction, detail recovery, film grain, and optional frame interpolation up to 60fps.
 
 ## Pricing
 

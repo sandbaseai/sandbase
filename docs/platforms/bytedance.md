@@ -41,7 +41,7 @@ Call 39 Bytedance models through SandBase with one API key: no separate account,
 | [`bytedance/seedream/5.5`](../models/bytedance/seedream/5.5.md) | Seedream 5.5 by ByteDance generates photorealistic images from text prompts, with accurate small and multilingual text and native… | from $0.02 to $0.035 per run, depending on parameters |
 | [`bytedance/seedream/5.5/edit`](../models/bytedance/seedream/5.5/edit.md) | Seedream 5.5 Edit by ByteDance edits images with text instructions and up to 10 reference images. It keeps unedited regions stable across… | from $0.028 to $0.043 per run, depending on parameters |
 | [`bytedance/seedvr/upscale/image`](../models/bytedance/seedvr/upscale/image.md) | Seedvr Upscale Image by Bytedance - AI-powered image editing, style transfer, and transformation. Edit photos with natural language… | $0.01 per call |
-| [`bytedance/seedvr/upscale/video`](../models/bytedance/seedvr/upscale/video.md) | Seedvr Upscale Video by Bytedance - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and… | about $0.31104 per call |
+| [`bytedance/seedvr/upscale/video`](../models/bytedance/seedvr/upscale/video.md) | SeedVR2 Video Upscale by ByteDance restores and enlarges a video by a factor (1× to 10×, default 2×) or to a target resolution from 720p… | about $0.31104 per call |
 | [`bytedance/upscaler/video`](../models/bytedance/upscaler/video.md) | Bytedance Video Upscaler upscales videos to 4K resolution with AI-powered enhancement. Supports multiple quality tiers (fast, standard,… | about $0.036 per call |
 
 ## Quick start

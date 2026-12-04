@@ -129,6 +129,21 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "duration": 5,
+        "motion_mode": "prime",
+        "prompt": "A person skips rope in place with light double-foot bounces, turning the rope with the wrists, then crosses arms for one criss-cross jump and lands"
+      },
+      "output": [
+        {
+          "format": "fbx",
+          "url": "https://static.sandbase.ai/examples/7d5d579e-cc34-4f66-b3d8-17d31c30e4d2/output/ce41ad2d-f60f-49f9-b7c7-cf862e428bc8.fbx"
+        }
+      ]
+    }
+  ],
   "readme": "# Meshy Text to Motion\nMeshy Text to Motion generates a standalone character motion clip from a text prompt, as FBX (prime) or BVH (swift).\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Describe the motion, up to 400 characters. |\n| `duration` | number 2–10 | `3` | Clip length in seconds, 2–10 in 0.5 s steps. |\n| `motion_mode` | `prime` / `swift` | `\"prime\"` | prime: higher quality FBX clip; swift: faster BVH clip. |\n## Output\n- `url`: Motion clip. prime returns an FBX file; swift returns BVH text content, stored with a `.bin` file name, so save it as `.bvh` before importing.\n- `format`: `fbx` or `bvh`.\n## Billing\n$0.40 per clip (prime), $0.12 (swift).\n",
   "cover_url": "https://static.sandbase.ai/covers/meshy/text-to-motion/cover-v9-10da21872d.jpg",
   "page_url": "https://www.sandbase.ai/model/meshy/text-to-motion",

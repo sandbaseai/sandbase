@@ -4,7 +4,7 @@
 
 **Price:** about $1.037 per call · **Modes:** async
 
-Crystal Video Upscaler by ClarityAI - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and visual effects to existing videos with natural language instructions.
+Crystal Video Upscaler by ClarityAI enlarges an input video by a chosen scale factor (default 2×), as long as the upscaled result stays within 5K resolution.
 
 ## Pricing
 

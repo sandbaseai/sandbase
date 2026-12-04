@@ -4,7 +4,7 @@
   "type": "video",
   "vendor": "Topaz Labs",
   "vendor_slug": "topaz",
-  "description": "Upscale Video is Topaz Labs's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.",
+  "description": "Topaz Video Upscale enlarges a video 1× to 4× and cleans it up with adjustable noise, halo and compression-artifact reduction, detail recovery, film grain, and optional frame interpolation up to 60fps.",
   "tags": [
     "video-to-video",
     "upscaling"

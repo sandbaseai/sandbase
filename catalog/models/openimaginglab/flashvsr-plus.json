@@ -4,7 +4,7 @@
   "type": "video",
   "vendor": "openimaginglab",
   "vendor_slug": "openimaginglab",
-  "description": "Flashvsr Plus is openimaginglab's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.",
+  "description": "FlashVSR+ by OpenImagingLab upscales a video 1× to 4× (capped at about 4K) with turbo, base or v1 weights, optional color correction, and the original audio kept.",
   "tags": [
     "video-to-video",
     "upscaling"

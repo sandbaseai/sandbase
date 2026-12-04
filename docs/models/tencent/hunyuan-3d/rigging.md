@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "tencent/hunyuan-3d/rigging", "model_url": "https://static.sandbase.ai/examples/d9a9a5f7-4984-4f25-82aa-e2b924cad17b/input/39186980-1bbc-4882-b636-98b22d92b6b9.glb"}'
+  -d '{"model": "tencent/hunyuan-3d/rigging", "model_url": "https://static.sandbase.ai/examples/9262c380-6d64-404c-8c69-0b34e48fcf72/input/1f8ee955-be1e-45b9-ae79-00a9a2ca19d4.glb"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('tencent/hunyuan-3d/rigging', {'model_url': 'https://static.sandbase.ai/examples/d9a9a5f7-4984-4f25-82aa-e2b924cad17b/input/39186980-1bbc-4882-b636-98b22d92b6b9.glb'})
+result = SandBase().run('tencent/hunyuan-3d/rigging', {'model_url': 'https://static.sandbase.ai/examples/9262c380-6d64-404c-8c69-0b34e48fcf72/input/1f8ee955-be1e-45b9-ae79-00a9a2ca19d4.glb'})
 print(result["outputs"])
 ```
 
@@ -37,7 +37,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("tencent/hunyuan-3d/rigging", {
-  "model_url": "https://static.sandbase.ai/examples/d9a9a5f7-4984-4f25-82aa-e2b924cad17b/input/39186980-1bbc-4882-b636-98b22d92b6b9.glb"
+  "model_url": "https://static.sandbase.ai/examples/9262c380-6d64-404c-8c69-0b34e48fcf72/input/1f8ee955-be1e-45b9-ae79-00a9a2ca19d4.glb"
 });
 console.log(result.outputs);
 ```
@@ -47,7 +47,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "tencent/hunyuan-3d/rigging", sandbase.Params{
-	"model_url": "https://static.sandbase.ai/examples/d9a9a5f7-4984-4f25-82aa-e2b924cad17b/input/39186980-1bbc-4882-b636-98b22d92b6b9.glb",
+	"model_url": "https://static.sandbase.ai/examples/9262c380-6d64-404c-8c69-0b34e48fcf72/input/1f8ee955-be1e-45b9-ae79-00a9a2ca19d4.glb",
 })
 ```
 

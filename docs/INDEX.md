@@ -1,6 +1,6 @@
 # SandBase capability index
 
-2981 capabilities · generated 2026-12-03T16:31:00Z
+2981 capabilities · generated 2026-12-04T04:22:22Z
 
 - [api](#api) (2247)
 - [audio](#audio) (162)
@@ -2623,7 +2623,7 @@
 | [`trellis/trellis-2/retexture`](models/trellis/trellis-2/retexture.md) | 0.2–0.24 | async | TRELLIS.2 Retexture by Microsoft paints new textures onto an existing 3D mesh (GLB, OBJ, PLY or STL) from a reference… |
 | [`trellis/trellis/multi`](models/trellis/trellis/multi.md) | 0.02 / call | async | TRELLIS by Microsoft generates a textured 3D mesh (GLB) from several views of the same object. |
 | [`tripo3d/tripo-h3.0/image-to-3d`](models/tripo3d/tripo-h3.0/image-to-3d.md) | 0.3–0.6 | async | Tripo H3.0 Image to 3D by Tripo3D: turn one image into a textured 3D model. |
-| [`tripo3d/tripo-h3.0/multiview-to-3d`](models/tripo3d/tripo-h3.0/multiview-to-3d.md) | 0.2–0.6 | async | Tripo H3.0 Multiview to 3D by Tripo3D: build a textured 3D model from 2 to 4 views of the same object. |
+| [`tripo3d/tripo-h3.0/multiview-to-3d`](models/tripo3d/tripo-h3.0/multiview-to-3d.md) | 0.3–0.55 | async | Tripo H3.0 Multiview to 3D by Tripo3D: build a textured 3D model from 2 to 4 views of the same object. |
 | [`tripo3d/tripo-h3.0/text-to-3d`](models/tripo3d/tripo-h3.0/text-to-3d.md) | 0.2–0.4 | async | Tripo H3.0 Text to 3D by Tripo3D: turn a text prompt into a textured 3D model. |
 | [`tripo3d/tripo-h3.1/image-to-3d`](models/tripo3d/tripo-h3.1/image-to-3d.md) | 0.3–0.5 | async | Tripo H3.1 by Tripo3D - convert 2D images into 3D models with AI. Generate textured 3D assets from single photos for… |
 | [`tripo3d/tripo-h3.1/multiview-to-3d`](models/tripo3d/tripo-h3.1/multiview-to-3d.md) | 0.3–0.5 | async | Tripo H3.1 Multiview To 3d by Tripo3D - convert 2D images into 3D models with AI. Generate textured 3D assets from… |
@@ -2872,9 +2872,9 @@
 | [`bytedance/seedance/2.5/image-to-video`](models/bytedance/seedance/2.5/image-to-video.md) | 0.72–7.2 | async | ByteDance's next-generation image-to-video model, animating a single still into a native clip up to 30 seconds at 720p… |
 | [`bytedance/seedance/2.5/reference-to-video`](models/bytedance/seedance/2.5/reference-to-video.md) | ~1.8 | async | ByteDance's next-generation reference-to-video model, generating video from multimodal references (images, videos,… |
 | [`bytedance/seedance/2.5/text-to-video`](models/bytedance/seedance/2.5/text-to-video.md) | 0.72–7.2 | async | ByteDance's next-generation text-to-video model, generating native single-shot clips up to 30 seconds at 720p with… |
-| [`bytedance/seedvr/upscale/video`](models/bytedance/seedvr/upscale/video.md) | ~0.31104 | async | Seedvr Upscale Video by Bytedance - AI-powered video editing and transformation. Apply style transfer, motion control,… |
+| [`bytedance/seedvr/upscale/video`](models/bytedance/seedvr/upscale/video.md) | ~0.31104 | async | SeedVR2 Video Upscale by ByteDance restores and enlarges a video by a factor (1× to 10×, default 2×) or to a target… |
 | [`bytedance/upscaler/video`](models/bytedance/upscaler/video.md) | ~0.036 | async | Bytedance Video Upscaler upscales videos to 4K resolution with AI-powered enhancement. Supports multiple quality tiers… |
-| [`clarityai/crystal-video-upscaler`](models/clarityai/crystal-video-upscaler.md) | ~1.037 | async | Crystal Video Upscaler by ClarityAI - AI-powered video editing and transformation. Apply style transfer, motion… |
+| [`clarityai/crystal-video-upscaler`](models/clarityai/crystal-video-upscaler.md) | ~1.037 | async | Crystal Video Upscaler by ClarityAI enlarges an input video by a chosen scale factor (default 2×), as long as the… |
 | [`elevenlabs/dubbing`](models/elevenlabs/dubbing.md) | ~0.6 | async | ElevenLabs Dubbing translates the speech in a video into another language while preserving each speaker's voice,… |
 | [`google/gemini-omni-flash/1.1/edit`](models/google/gemini-omni-flash/1.1/edit.md) | ~1.12 | async | Gemini Omni Flash 1.1 Edit by Google applies natural-language edits to an existing video of up to ten seconds, such as… |
 | [`google/gemini-omni-flash/1.1/image-to-video`](models/google/gemini-omni-flash/1.1/image-to-video.md) | 0.09–3 | async | Gemini Omni Flash 1.1 by Google - animate still images into dynamic videos with AI. Transform photos into cinematic… |
@@ -2965,7 +2965,7 @@
 | [`lightricks/ltx-2.3-fast/text-to-video`](models/lightricks/ltx-2.3-fast/text-to-video.md) | 0.36–3.84 | async | Ltx 2.3 Fast by Lightricks - generate cinematic videos from text descriptions with AI. Create high-quality video… |
 | [`lightricks/ltx-2.3-pro/audio-to-video`](models/lightricks/ltx-2.3-pro/audio-to-video.md) | ~0.5 | async | Ltx 2.3 Pro Audio To Video by Lightricks - advanced AI model for audio-to-video. Delivers high-quality results with… |
 | [`lightricks/ltx-2.3-pro/image-to-video`](models/lightricks/ltx-2.3-pro/image-to-video.md) | 0.48–3.2 | async | Ltx 2.3 Pro by Lightricks - animate still images into dynamic videos with AI. Transform photos into cinematic clips… |
-| [`lightricks/ltx-2.3-pro/retake`](models/lightricks/ltx-2.3-pro/retake.md) | 0.2–2 | async | Ltx 2.3 Pro Retake by Lightricks - AI-powered video editing and transformation. Apply style transfer, motion control,… |
+| [`lightricks/ltx-2.3-pro/retake`](models/lightricks/ltx-2.3-pro/retake.md) | 0.2–2 | async | LTX 2.3 Pro Retake by Lightricks regenerates a 2 to 20 second section of an existing clip from a text prompt while… |
 | [`lightricks/ltx-2.3-pro/text-to-video`](models/lightricks/ltx-2.3-pro/text-to-video.md) | 0.48–3.2 | async | Ltx 2.3 Pro is Lightricks's text-to-video AI model. Turn written scripts and prompts into professional-quality video… |
 | [`lightricks/ltx-2.3-pro/video-extend`](models/lightricks/ltx-2.3-pro/video-extend.md) | 0.2–2 | async | Ltx 2.3 Pro Extend by Lightricks - AI-powered video editing and transformation. Apply style transfer, motion control,… |
 | [`luma/ray/3.2/image-to-video`](models/luma/ray/3.2/image-to-video.md) | 0.5–12 | async | Agent Ray 3.2 by Luma - animate still images into dynamic videos with AI. Transform photos into cinematic clips with… |
@@ -2989,18 +2989,18 @@
 | [`minimax/hailuo/2.3/standard/image-to-video`](models/minimax/hailuo/2.3/standard/image-to-video.md) | 0.28–0.56 | async | MiniMax Hailuo 2.3 Standard by MiniMax animates a still image into a 6 or 10 second 768P video with realistic motion. |
 | [`minimax/hailuo/2.3/standard/text-to-video`](models/minimax/hailuo/2.3/standard/text-to-video.md) | 0.28–0.56 | async | MiniMax Hailuo 2.3 Standard by MiniMax turns a text prompt into a 6 or 10 second 768P video with realistic motion. |
 | [`mureka/lyrics-video`](models/mureka/lyrics-video.md) | 0.1 | async | Mureka Lyrics Video turns a Mureka song or uploaded audio into a lyrics video with selectable layout, aspect ratio,… |
-| [`openimaginglab/flashvsr-plus`](models/openimaginglab/flashvsr-plus.md) | ~0.156 | async | Flashvsr Plus is openimaginglab's video-to-video AI model. Transform, enhance, and edit video content using text… |
+| [`openimaginglab/flashvsr-plus`](models/openimaginglab/flashvsr-plus.md) | ~0.156 | async | FlashVSR+ by OpenImagingLab upscales a video 1× to 4× (capped at about 4K) with turbo, base or v1 weights, optional… |
 | [`pixverse/c1/image-to-video`](models/pixverse/c1/image-to-video.md) | 0.03–1.8 | async | C1 is PixVerse's image-to-video AI model. Bring static images to life with fluid animation, consistent character… |
 | [`pixverse/v6/image-to-video`](models/pixverse/v6/image-to-video.md) | 0.025–1.725 | async | V6 is PixVerse's image-to-video AI model. Bring static images to life with fluid animation, consistent character… |
 | [`sandai/magi-2`](models/sandai/magi-2.md) | 0.32–2.4 | async | MAGI-2 by Sand AI turns text, a first and last frame, or reference images, videos and audio into a 1080p video of 4 to… |
 | [`sandai/magi-2/image-to-video`](models/sandai/magi-2/image-to-video.md) | 0.32–2.4 | async | MAGI-2 by Sand AI animates a first frame, or a first and last frame, into a 1080p video of 4 to 30 seconds with native… |
 | [`sandai/magi-2/reference-to-video`](models/sandai/magi-2/reference-to-video.md) | 0.32–2.4 | async | MAGI-2 by Sand AI creates a 1080p video of 4 to 30 seconds with native audio, guided by up to 10 reference images, 5… |
 | [`sandai/magi-2/text-to-video`](models/sandai/magi-2/text-to-video.md) | 0.32–2.4 | async | MAGI-2 by Sand AI turns a text prompt into a 1080p video of 4 to 30 seconds with native audio, with strong instruction… |
-| [`sandbase-ai/video-upscaler`](models/sandbase-ai/video-upscaler.md) | ~0.249 | async | Video Upscaler by SandBase AI - AI-powered video editing and transformation. Apply style transfer, motion control,… |
+| [`sandbase-ai/video-upscaler`](models/sandbase-ai/video-upscaler.md) | ~0.249 | async | Video Upscaler by SandBase AI enlarges an input video by a scale factor from 1× to 8× (default 2×) and returns the… |
 | [`sync/lipsync/3.0/image-to-video`](models/sync/lipsync/3.0/image-to-video.md) | ~0.675 | async | Sync 3 animates the face in a still image so it speaks the provided audio; the output matches the audio length. |
 | [`sync/lipsync/3.0/video-to-video`](models/sync/lipsync/3.0/video-to-video.md) | ~0.675 | async | Sync 3 by sync. re-animates the speaker's lips in an existing video to match new audio, with studio-grade identity… |
 | [`tencent/hunyuan-video/1.5/text-to-video`](models/tencent/hunyuan-video/1.5/text-to-video.md) | ~0.375 | async | Hunyuan Video 1.5 is Tencent's text-to-video AI model. Turn written scripts and prompts into professional-quality… |
-| [`topaz/upscale/video`](models/topaz/upscale/video.md) | ~0.1 | async | Upscale Video is Topaz Labs's video-to-video AI model. Transform, enhance, and edit video content using text prompts -… |
+| [`topaz/upscale/video`](models/topaz/upscale/video.md) | ~0.1 | async | Topaz Video Upscale enlarges a video 1× to 4× and cleans it up with adjustable noise, halo and compression-artifact… |
 | [`veed/lipsync/2.0`](models/veed/lipsync/2.0.md) | ~0.375 | async | VEED Lipsync 2.0 makes the person in a video articulate a new audio track. |
 | [`vidu/q3/image-to-video`](models/vidu/q3/image-to-video.md) | 0.07–2.56 | async | Vidu Q3 by Shengshu - animate still images into dynamic videos with AI. Transform photos into cinematic clips with… |
 | [`vidu/q3/image-to-video/turbo`](models/vidu/q3/image-to-video/turbo.md) | 0.04–1.28 | async | Vidu Q3 Turbo by Shengshu - animate still images into dynamic videos with AI. Transform photos into cinematic clips… |

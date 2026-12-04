@@ -101,6 +101,28 @@
     "model": "per_call",
     "per_call": 0.3
   },
+  "examples": [
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/bfcbd9dc-e39d-49d1-b5b2-8e9d200b58fe/input/f3ae5d44-3795-4aed-bab6-505036d6e739.jpg"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/bfcbd9dc-e39d-49d1-b5b2-8e9d200b58fe/output/4877634d-2b5c-41f2-b664-ceda1e210a9a.splat"
+        }
+      ]
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/e083e1f8-a158-4606-9983-e670e1fa9cd2/input/ce9ecc2d-a9e3-4578-82ea-0b9a113c9cda.jpg"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e083e1f8-a158-4606-9983-e670e1fa9cd2/output/e37e5b54-13aa-4296-b207-17ca0d5a5ac3.splat"
+        }
+      ]
+    }
+  ],
   "readme": "# Tripo Image to Splat\nTripo Image to Splat turns one image into a 3D Gaussian splat scene (.splat).\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | string, required | — | Input image URL (PNG, JPEG or WebP, up to 20 MB). |\n| `seed` | integer | — | Seed for geometry generation (Tripo model_seed). Same seed and input give the same mesh. |\n## Output\n- `url`: Gaussian splat file (.splat).\n## Billing\n$0.30 per scene.\nFailed runs are not charged.\n",
   "cover_url": "https://static.sandbase.ai/covers/tripo3d/tripo/image-to-splat/cover-v9-cff1d84497.jpg",
   "page_url": "https://www.sandbase.ai/model/tripo3d/tripo/image-to-splat",

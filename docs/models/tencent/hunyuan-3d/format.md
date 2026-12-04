@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "tencent/hunyuan-3d/format", "model_url": "https://static.sandbase.ai/examples/tripo3d/tripo/shared/object.glb", "format": "STL"}'
+  -d '{"model": "tencent/hunyuan-3d/format", "format": "STL", "model_url": "https://static.sandbase.ai/examples/092341e0-2ef8-44e1-b1b4-7cff7715fe7e/input/5a32fb85-e309-4c63-99ef-954bd36bc4b4.glb"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('tencent/hunyuan-3d/format', {'model_url': 'https://static.sandbase.ai/examples/tripo3d/tripo/shared/object.glb', 'format': 'STL'})
+result = SandBase().run('tencent/hunyuan-3d/format', {'format': 'STL', 'model_url': 'https://static.sandbase.ai/examples/092341e0-2ef8-44e1-b1b4-7cff7715fe7e/input/5a32fb85-e309-4c63-99ef-954bd36bc4b4.glb'})
 print(result["outputs"])
 ```
 
@@ -37,8 +37,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("tencent/hunyuan-3d/format", {
-  "model_url": "https://static.sandbase.ai/examples/tripo3d/tripo/shared/object.glb",
-  "format": "STL"
+  "format": "STL",
+  "model_url": "https://static.sandbase.ai/examples/092341e0-2ef8-44e1-b1b4-7cff7715fe7e/input/5a32fb85-e309-4c63-99ef-954bd36bc4b4.glb"
 });
 console.log(result.outputs);
 ```
@@ -48,8 +48,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "tencent/hunyuan-3d/format", sandbase.Params{
-	"model_url": "https://static.sandbase.ai/examples/tripo3d/tripo/shared/object.glb",
 	"format": "STL",
+	"model_url": "https://static.sandbase.ai/examples/092341e0-2ef8-44e1-b1b4-7cff7715fe7e/input/5a32fb85-e309-4c63-99ef-954bd36bc4b4.glb",
 })
 ```
 

@@ -4,7 +4,7 @@
 
 **Price:** about $0.249 per call · **Modes:** async
 
-Video Upscaler by SandBase AI - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and visual effects to existing videos with natural language instructions.
+Video Upscaler by SandBase AI enlarges an input video by a scale factor from 1× to 8× (default 2×) and returns the higher-resolution clip.
 
 ## Pricing
 

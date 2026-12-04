@@ -128,6 +128,21 @@
   "examples": [
     {
       "input": {
+        "prompt": "A cute cartoon corgi wearing a red scarf, sitting"
+      },
+      "output": [
+        {
+          "mtl": "https://static.sandbase.ai/examples/a2314f09-d707-4e3a-9c29-f851acd5e19c/output/bff0d808-20e3-49c0-9043-6b38a0983869.mtl",
+          "poster": "https://static.sandbase.ai/examples/a2314f09-d707-4e3a-9c29-f851acd5e19c/output/969fcbce-1cd3-47b4-b3e3-dce3945c43af.png",
+          "texture": "https://static.sandbase.ai/examples/a2314f09-d707-4e3a-9c29-f851acd5e19c/output/08601bec-a478-4e01-b7d9-45b6643a0ac8.png",
+          "thumbnail": "https://static.sandbase.ai/examples/a2314f09-d707-4e3a-9c29-f851acd5e19c/output/969fcbce-1cd3-47b4-b3e3-dce3945c43af.png",
+          "url": "https://static.sandbase.ai/examples/a2314f09-d707-4e3a-9c29-f851acd5e19c/output/acf7b294-d613-4182-8529-64420f5944fd.obj"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
         "enable_pbr": true,
         "prompt": "A Chinese lion dance head with glossy red and gold scales, big fluffy eyebrows, mirror on the forehead and a hinged jaw"
       },

@@ -252,107 +252,123 @@
     "price_examples": [
       {
         "params": {},
-        "usd": 0.4
+        "usd": 0.35
       },
       {
         "params": {
           "generate_parts": false
         },
-        "usd": 0.2
+        "usd": 0.35
       },
       {
         "params": {
           "generate_parts": true
         },
-        "usd": 0.4
+        "usd": 0.55
       },
       {
         "params": {
           "geometry_quality": "standard"
         },
-        "usd": 0.4
+        "usd": 0.35
       },
       {
         "params": {
           "geometry_quality": "detailed"
         },
-        "usd": 0.6
+        "usd": 0.55
       },
       {
         "params": {
           "pbr": false
         },
-        "usd": 0.4
+        "usd": 0.35
       },
       {
         "params": {
           "pbr": true
         },
-        "usd": 0.5
+        "usd": 0.35
       },
       {
         "params": {
           "quad": false
         },
-        "usd": 0.4
+        "usd": 0.3
       },
       {
         "params": {
           "quad": true
         },
-        "usd": 0.45
+        "usd": 0.35
       },
       {
         "params": {
           "smart_low_poly": false
         },
-        "usd": 0.4
+        "usd": 0.35
       },
       {
         "params": {
           "smart_low_poly": true
         },
-        "usd": 0.5
+        "usd": 0.45
       },
       {
         "params": {
           "texture": false
         },
-        "usd": 0.4
+        "usd": 0.35
       },
       {
         "params": {
           "texture": true
         },
-        "usd": 0.5
+        "usd": 0.35
       },
       {
         "params": {
           "texture_quality": "fast"
         },
-        "usd": 0.4
+        "usd": 0.35
       },
       {
         "params": {
           "texture_quality": "standard"
         },
-        "usd": 0.4
+        "usd": 0.35
       },
       {
         "params": {
           "texture_quality": "detailed"
         },
-        "usd": 0.4
+        "usd": 0.45
       },
       {
         "params": {
           "texture_quality": "extreme"
         },
-        "usd": 0.4
+        "usd": 0.55
       }
     ]
   },
   "examples": [
+    {
+      "input": {
+        "images": [
+          "https://static.sandbase.ai/examples/255b89e8-0179-4304-8938-096153a35ecc/input/67d3eb01-8e88-447e-b636-4192cea84ec6.jpg",
+          "https://static.sandbase.ai/examples/255b89e8-0179-4304-8938-096153a35ecc/input/2ee216ab-4af5-4ce1-8eab-676958e6c8a0.jpg"
+        ],
+        "quad": true
+      },
+      "output": [
+        {
+          "poster": "https://static.sandbase.ai/examples/255b89e8-0179-4304-8938-096153a35ecc/output/faf1449c-4036-4f49-b7f3-03424ddd5e89.webp",
+          "thumbnail": "https://static.sandbase.ai/examples/255b89e8-0179-4304-8938-096153a35ecc/output/faf1449c-4036-4f49-b7f3-03424ddd5e89.webp",
+          "url": "https://static.sandbase.ai/examples/255b89e8-0179-4304-8938-096153a35ecc/output/9d878f5d-6a8c-4efa-a090-68697d05064b.fbx"
+        }
+      ]
+    },
     {
       "input": {
         "generate_parts": true,

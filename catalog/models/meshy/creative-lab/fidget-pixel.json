@@ -129,6 +129,38 @@
     "model": "per_call",
     "per_call": 1.44
   },
+  "examples": [
+    {
+      "input": {
+        "color_count": 6,
+        "grid_size": 16,
+        "image": "https://static.sandbase.ai/examples/fef009e4-e591-4259-b83f-449e664c9285/input/f4ce8911-d0b0-460c-bbe6-d231ecac8b99.jpg",
+        "shape": "hex",
+        "type": "other"
+      },
+      "output": [
+        {
+          "concept_image": "https://static.sandbase.ai/examples/fef009e4-e591-4259-b83f-449e664c9285/output/43da1cf2-da70-4413-a2f8-1017058a4283.jpg",
+          "url": "https://static.sandbase.ai/examples/fef009e4-e591-4259-b83f-449e664c9285/output/eb473d5d-ab1b-4b1c-9f9d-5949f21060a1.3mf"
+        }
+      ]
+    },
+    {
+      "input": {
+        "color_count": 10,
+        "grid_size": 32,
+        "image": "https://static.sandbase.ai/examples/5620c8d7-a675-44e3-808d-c18be6600f83/input/88dc320d-566f-4a22-af93-affb6835ec99.jpg",
+        "shape": "square",
+        "type": "person"
+      },
+      "output": [
+        {
+          "concept_image": "https://static.sandbase.ai/examples/5620c8d7-a675-44e3-808d-c18be6600f83/output/4d2812a2-18ea-4420-8a8a-2a882165eed2.jpg",
+          "url": "https://static.sandbase.ai/examples/5620c8d7-a675-44e3-808d-c18be6600f83/output/92a1bec3-5098-429e-841d-52ac82f0d0df.3mf"
+        }
+      ]
+    }
+  ],
   "readme": "# Meshy Creative Lab Fidget Pixel\nTurns a photo into a multi-color pixel-art fidget board, returned as a 3MF.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | string, required | — | Photo of the subject, as an image URL or base64 data URI (JPG, PNG or WebP). |\n| `type` | `person` / `other` | `\"other\"` | person: chibi sprite; other: bead-art icon. |\n| `shape` | `square` / `hex` | `\"square\"` | Footprint of each piece. |\n| `grid_size` | `16` / `32` | `32` | Cells per side. |\n| `color_count` | integer 2–16 | `8` | Number of colors. |\n## Output\n- `url`: Multi-color 3MF.\n- `concept_image`: Pixel-art image.\n## Billing\n$1.44 per object (concept image + 3D build).\n",
   "cover_url": "https://static.sandbase.ai/covers/meshy/creative-lab/fidget-pixel/cover-v9-b4720b9590.jpg",
   "page_url": "https://www.sandbase.ai/model/meshy/creative-lab/fidget-pixel",

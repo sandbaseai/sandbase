@@ -26,7 +26,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "tencent/hunyuan-3d/3.1/rapid/image-to-3d", "image": "https://static.sandbase.ai/examples/00ecefd0-3cc4-41e5-bb83-0049f3ebdba9/input/5e4f3869-d3eb-4dc0-9564-dcfc332cd2d6.jpg"}'
+  -d '{"model": "tencent/hunyuan-3d/3.1/rapid/image-to-3d", "image": "https://static.sandbase.ai/examples/c1cfc6e7-b75c-4fe7-b4f4-6b4b0d279221/input/9f0154d8-af20-49a4-8a12-83f61d74315e.png"}'
 ```
 
 **Python** ([sdk/python](../../../../../../sdk/python))
@@ -34,7 +34,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('tencent/hunyuan-3d/3.1/rapid/image-to-3d', {'image': 'https://static.sandbase.ai/examples/00ecefd0-3cc4-41e5-bb83-0049f3ebdba9/input/5e4f3869-d3eb-4dc0-9564-dcfc332cd2d6.jpg'})
+result = SandBase().run('tencent/hunyuan-3d/3.1/rapid/image-to-3d', {'image': 'https://static.sandbase.ai/examples/c1cfc6e7-b75c-4fe7-b4f4-6b4b0d279221/input/9f0154d8-af20-49a4-8a12-83f61d74315e.png'})
 print(result["outputs"])
 ```
 
@@ -44,7 +44,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("tencent/hunyuan-3d/3.1/rapid/image-to-3d", {
-  "image": "https://static.sandbase.ai/examples/00ecefd0-3cc4-41e5-bb83-0049f3ebdba9/input/5e4f3869-d3eb-4dc0-9564-dcfc332cd2d6.jpg"
+  "image": "https://static.sandbase.ai/examples/c1cfc6e7-b75c-4fe7-b4f4-6b4b0d279221/input/9f0154d8-af20-49a4-8a12-83f61d74315e.png"
 });
 console.log(result.outputs);
 ```
@@ -54,7 +54,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "tencent/hunyuan-3d/3.1/rapid/image-to-3d", sandbase.Params{
-	"image": "https://static.sandbase.ai/examples/00ecefd0-3cc4-41e5-bb83-0049f3ebdba9/input/5e4f3869-d3eb-4dc0-9564-dcfc332cd2d6.jpg",
+	"image": "https://static.sandbase.ai/examples/c1cfc6e7-b75c-4fe7-b4f4-6b4b0d279221/input/9f0154d8-af20-49a4-8a12-83f61d74315e.png",
 })
 ```
 

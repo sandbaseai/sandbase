@@ -103,6 +103,44 @@
     "model": "per_call",
     "per_call": 0.2
   },
+  "examples": [
+    {
+      "input": {
+        "model_url": "https://static.sandbase.ai/examples/9262c380-6d64-404c-8c69-0b34e48fcf72/input/1f8ee955-be1e-45b9-ae79-00a9a2ca19d4.glb"
+      },
+      "output": [
+        {
+          "format": "fbx",
+          "url": "https://static.sandbase.ai/examples/9262c380-6d64-404c-8c69-0b34e48fcf72/output/caad165f-137c-4d2d-bbaa-9c165791cbaf.fbx"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "model_url": "https://static.sandbase.ai/examples/c7f7ce05-d5a8-4fb2-9f5f-c69b2fb597f8/input/eb1cb728-10f0-4db4-b914-fe9d4d65c8fe.glb",
+        "motion_type": 28
+      },
+      "output": [
+        {
+          "format": "fbx",
+          "url": "https://static.sandbase.ai/examples/c7f7ce05-d5a8-4fb2-9f5f-c69b2fb597f8/output/c4c0cf13-d1ac-4668-a9f5-41a0c19ec4a4.fbx"
+        }
+      ]
+    },
+    {
+      "input": {
+        "model_url": "https://static.sandbase.ai/examples/3060941d-e502-4085-9d23-5d5a4b41024e/input/f35e134c-4ba1-4f5e-8614-d03ddca94c35.glb",
+        "motion_type": 34
+      },
+      "output": [
+        {
+          "format": "fbx",
+          "url": "https://static.sandbase.ai/examples/3060941d-e502-4085-9d23-5d5a4b41024e/output/1df38985-4e43-4a12-95b0-7e663780c40c.fbx"
+        }
+      ]
+    }
+  ],
   "readme": "# Hunyuan 3D Rigging\nHunyuan 3D Rigging by Tencent adds a skeleton and skin weights to a human or animal model and returns a rigged FBX, optionally with a preset humanoid animation.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | File or URL of the model to rig (FBX or GLB, up to 60 MB). Humanoids should stand in an A-pose or T-pose without mounts, wings or loose clothing; animals should be a single biped, quadruped or bird in a simple pose. |\n| `motion_type` | integer 1-48 | — | Optional preset animation for humanoids, 1 to 48 (for example 23-25 walk, 26-27 idle, 32-33 jog, 34 run, 21 backflip, 28 hip-hop dance). Not supported for animals. |\n## Output\n- `url`: Rigged model (FBX).\n## Billing\n$0.20 per run (10 Tencent Hy3D credits). Failed runs are not charged.\n",
   "cover_url": "https://static.sandbase.ai/covers/tencent/hunyuan-3d/rigging/cover-d41f8ccd1d1e.webp",
   "page_url": "https://www.sandbase.ai/model/tencent/hunyuan-3d/rigging",

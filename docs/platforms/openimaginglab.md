@@ -4,7 +4,7 @@ Call 1 openimaginglab models through SandBase with one API key: no separate acco
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`openimaginglab/flashvsr-plus`](../models/openimaginglab/flashvsr-plus.md) | Flashvsr Plus is openimaginglab's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style… | about $0.156 per call |
+| [`openimaginglab/flashvsr-plus`](../models/openimaginglab/flashvsr-plus.md) | FlashVSR+ by OpenImagingLab upscales a video 1× to 4× (capped at about 4K) with turbo, base or v1 weights, optional color correction, and… | about $0.156 per call |
 
 ## Quick start
 

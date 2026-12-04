@@ -5,7 +5,7 @@ Call 29 Tripo3D models through SandBase with one API key: no separate account, o
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`tripo3d/tripo-h3.0/image-to-3d`](../models/tripo3d/tripo-h3.0/image-to-3d.md) | Tripo H3.0 Image to 3D by Tripo3D: turn one image into a textured 3D model. | from $0.3 to $0.6 per run, depending on parameters |
-| [`tripo3d/tripo-h3.0/multiview-to-3d`](../models/tripo3d/tripo-h3.0/multiview-to-3d.md) | Tripo H3.0 Multiview to 3D by Tripo3D: build a textured 3D model from 2 to 4 views of the same object. | from $0.2 to $0.6 per run, depending on parameters |
+| [`tripo3d/tripo-h3.0/multiview-to-3d`](../models/tripo3d/tripo-h3.0/multiview-to-3d.md) | Tripo H3.0 Multiview to 3D by Tripo3D: build a textured 3D model from 2 to 4 views of the same object. | from $0.3 to $0.55 per run, depending on parameters |
 | [`tripo3d/tripo-h3.0/text-to-3d`](../models/tripo3d/tripo-h3.0/text-to-3d.md) | Tripo H3.0 Text to 3D by Tripo3D: turn a text prompt into a textured 3D model. | from $0.2 to $0.4 per run, depending on parameters |
 | [`tripo3d/tripo-h3.1/image-to-3d`](../models/tripo3d/tripo-h3.1/image-to-3d.md) | Tripo H3.1 by Tripo3D - convert 2D images into 3D models with AI. Generate textured 3D assets from single photos for games, AR/VR,… | from $0.3 to $0.5 per run, depending on parameters |
 | [`tripo3d/tripo-h3.1/multiview-to-3d`](../models/tripo3d/tripo-h3.1/multiview-to-3d.md) | Tripo H3.1 Multiview To 3d by Tripo3D - convert 2D images into 3D models with AI. Generate textured 3D assets from single photos for… | from $0.3 to $0.5 per run, depending on parameters |

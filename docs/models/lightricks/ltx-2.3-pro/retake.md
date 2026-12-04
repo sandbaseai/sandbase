@@ -4,7 +4,7 @@
 
 **Price:** from $0.2 to $2 per run, depending on parameters · **Modes:** async
 
-Ltx 2.3 Pro Retake by Lightricks - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and visual effects to existing videos with natural language instructions.
+LTX 2.3 Pro Retake by Lightricks regenerates a 2 to 20 second section of an existing clip from a text prompt while keeping the rest of the video unchanged.
 
 ## Pricing
 

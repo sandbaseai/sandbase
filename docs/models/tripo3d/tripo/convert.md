@@ -48,7 +48,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "tripo3d/tripo/convert", "model_url": "https://static.sandbase.ai/examples/tripo3d/tripo/shared/object.glb", "format": "FBX"}'
+  -d '{"model": "tripo3d/tripo/convert", "flatten_bottom": true, "format": "STL", "model_url": "https://static.sandbase.ai/examples/56b6daa2-9d24-49a2-ac15-9160159770de/input/5769fb4b-050d-440e-a3e0-ca144cf8be07.glb", "pivot_to_center_bottom": true, "scale_factor": 0.5}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -56,7 +56,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('tripo3d/tripo/convert', {'model_url': 'https://static.sandbase.ai/examples/tripo3d/tripo/shared/object.glb', 'format': 'FBX'})
+result = SandBase().run('tripo3d/tripo/convert', {'flatten_bottom': True, 'format': 'STL', 'model_url': 'https://static.sandbase.ai/examples/56b6daa2-9d24-49a2-ac15-9160159770de/input/5769fb4b-050d-440e-a3e0-ca144cf8be07.glb', 'pivot_to_center_bottom': True, 'scale_factor': 0.5})
 print(result["outputs"])
 ```
 
@@ -66,8 +66,11 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("tripo3d/tripo/convert", {
-  "model_url": "https://static.sandbase.ai/examples/tripo3d/tripo/shared/object.glb",
-  "format": "FBX"
+  "flatten_bottom": true,
+  "format": "STL",
+  "model_url": "https://static.sandbase.ai/examples/56b6daa2-9d24-49a2-ac15-9160159770de/input/5769fb4b-050d-440e-a3e0-ca144cf8be07.glb",
+  "pivot_to_center_bottom": true,
+  "scale_factor": 0.5
 });
 console.log(result.outputs);
 ```
@@ -77,8 +80,11 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "tripo3d/tripo/convert", sandbase.Params{
-	"model_url": "https://static.sandbase.ai/examples/tripo3d/tripo/shared/object.glb",
-	"format": "FBX",
+	"flatten_bottom": true,
+	"format": "STL",
+	"model_url": "https://static.sandbase.ai/examples/56b6daa2-9d24-49a2-ac15-9160159770de/input/5769fb4b-050d-440e-a3e0-ca144cf8be07.glb",
+	"pivot_to_center_bottom": true,
+	"scale_factor": 0.5,
 })
 ```
 
