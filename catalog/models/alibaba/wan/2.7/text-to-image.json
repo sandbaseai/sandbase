@@ -120,11 +120,12 @@
   "examples": [
     {
       "input": {
-        "prompt": "A red paper lantern hanging in a quiet bamboo forest at dusk"
+        "aspect_ratio": "1:1",
+        "prompt": "A round glass terrarium on a walnut table containing a tiny Icelandic landscape: black sand, green moss hills and a miniature waterfall, macro product photo, shallow depth of field"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/1120b1b3-a8ca-4a22-86df-376fe23a0049/output/c5a68eee-7c2d-4071-8c37-9f508b4008a6.png"
+          "url": "https://static.sandbase.ai/examples/697466d3-8e4f-4741-82a8-f59351213ce7/output/41b12009-8c5b-4fa6-8384-c06bd20379da.png"
         }
       ],
       "default": true

@@ -33,7 +33,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "lightricks/ltx-2.3-pro/text-to-video", "prompt": "Through-the-veil shot of a bride'\''s face during an Indian wedding ceremony, camera positioned behind the sheer red dupatta fabric, the embroidered pattern creating a textured overlay on her face, her eyes lined with kohl looking down at henna-covered hands, marigold garlands in soft background bokeh, 85mm f/1.2 focused through the fabric layer, warm tungsten and candlelight, Mira Nair Monsoon Wedding intimacy"}'
+  -d '{"model": "lightricks/ltx-2.3-pro/text-to-video", "aspect_ratio": "16:9", "duration": 6, "generate_audio": true, "prompt": "A Mexican grandmother with silver braids presses fresh corn tortillas on a wooden board in a sunlit kitchen and lays one on a hot comal, flour dust floating in the light, close shots of her hands, the tortilla puffs up, sizzling sound", "resolution": "1080p"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -41,7 +41,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('lightricks/ltx-2.3-pro/text-to-video', {'prompt': "Through-the-veil shot of a bride's face during an Indian wedding ceremony, camera positioned behind the sheer red dupatta fabric, the embroidered pattern creating a textured overlay on her face, her eyes lined with kohl looking down at henna-covered hands, marigold garlands in soft background bokeh, 85mm f/1.2 focused through the fabric layer, warm tungsten and candlelight, Mira Nair Monsoon Wedding intimacy"})
+result = SandBase().run('lightricks/ltx-2.3-pro/text-to-video', {'aspect_ratio': '16:9', 'duration': 6, 'generate_audio': True, 'prompt': 'A Mexican grandmother with silver braids presses fresh corn tortillas on a wooden board in a sunlit kitchen and lays one on a hot comal, flour dust floating in the light, close shots of her hands, the tortilla puffs up, sizzling sound', 'resolution': '1080p'})
 print(result["outputs"])
 ```
 
@@ -51,7 +51,11 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("lightricks/ltx-2.3-pro/text-to-video", {
-  "prompt": "Through-the-veil shot of a bride's face during an Indian wedding ceremony, camera positioned behind the sheer red dupatta fabric, the embroidered pattern creating a textured overlay on her face, her eyes lined with kohl looking down at henna-covered hands, marigold garlands in soft background bokeh, 85mm f/1.2 focused through the fabric layer, warm tungsten and candlelight, Mira Nair Monsoon Wedding intimacy"
+  "aspect_ratio": "16:9",
+  "duration": 6,
+  "generate_audio": true,
+  "prompt": "A Mexican grandmother with silver braids presses fresh corn tortillas on a wooden board in a sunlit kitchen and lays one on a hot comal, flour dust floating in the light, close shots of her hands, the tortilla puffs up, sizzling sound",
+  "resolution": "1080p"
 });
 console.log(result.outputs);
 ```
@@ -61,7 +65,11 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "lightricks/ltx-2.3-pro/text-to-video", sandbase.Params{
-	"prompt": "Through-the-veil shot of a bride's face during an Indian wedding ceremony, camera positioned behind the sheer red dupatta fabric, the embroidered pattern creating a textured overlay on her face, her eyes lined with kohl looking down at henna-covered hands, marigold garlands in soft background bokeh, 85mm f/1.2 focused through the fabric layer, warm tungsten and candlelight, Mira Nair Monsoon Wedding intimacy",
+	"aspect_ratio": "16:9",
+	"duration": 6,
+	"generate_audio": true,
+	"prompt": "A Mexican grandmother with silver braids presses fresh corn tortillas on a wooden board in a sunlit kitchen and lays one on a hot comal, flour dust floating in the light, close shots of her hands, the tortilla puffs up, sizzling sound",
+	"resolution": "1080p",
 })
 ```
 

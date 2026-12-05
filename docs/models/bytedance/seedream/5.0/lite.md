@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "bytedance/seedream/5.0/lite", "prompt": "Search for the popular elegant penguin meme, the penguin dons an all-black tactical techwear suit and narrow-frame futuristic sunglasses, riding a matte silver-black checkered manta ray flying vehicle; metal braided ropes, polar snowstorm backdrop, surreal futuristic techwear style, commercial fashion blockbuster aesthetic, high-definition with strong dynamic tension."}'
+  -d '{"model": "bytedance/seedream/5.0/lite", "aspect_ratio": "4:3", "prompt": "A pastel mint food truck selling gelato on a Mediterranean seaside promenade, a hand-painted menu board reads \"GELATO · SORBETTO\", striped awning, palm trees, bright summer afternoon, commercial photo"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('bytedance/seedream/5.0/lite', {'prompt': 'Search for the popular elegant penguin meme, the penguin dons an all-black tactical techwear suit and narrow-frame futuristic sunglasses, riding a matte silver-black checkered manta ray flying vehicle; metal braided ropes, polar snowstorm backdrop, surreal futuristic techwear style, commercial fashion blockbuster aesthetic, high-definition with strong dynamic tension.'})
+result = SandBase().run('bytedance/seedream/5.0/lite', {'aspect_ratio': '4:3', 'prompt': 'A pastel mint food truck selling gelato on a Mediterranean seaside promenade, a hand-painted menu board reads "GELATO · SORBETTO", striped awning, palm trees, bright summer afternoon, commercial photo'})
 print(result["outputs"])
 ```
 
@@ -37,7 +37,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("bytedance/seedream/5.0/lite", {
-  "prompt": "Search for the popular elegant penguin meme, the penguin dons an all-black tactical techwear suit and narrow-frame futuristic sunglasses, riding a matte silver-black checkered manta ray flying vehicle; metal braided ropes, polar snowstorm backdrop, surreal futuristic techwear style, commercial fashion blockbuster aesthetic, high-definition with strong dynamic tension."
+  "aspect_ratio": "4:3",
+  "prompt": "A pastel mint food truck selling gelato on a Mediterranean seaside promenade, a hand-painted menu board reads \"GELATO · SORBETTO\", striped awning, palm trees, bright summer afternoon, commercial photo"
 });
 console.log(result.outputs);
 ```
@@ -47,7 +48,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "bytedance/seedream/5.0/lite", sandbase.Params{
-	"prompt": "Search for the popular elegant penguin meme, the penguin dons an all-black tactical techwear suit and narrow-frame futuristic sunglasses, riding a matte silver-black checkered manta ray flying vehicle; metal braided ropes, polar snowstorm backdrop, surreal futuristic techwear style, commercial fashion blockbuster aesthetic, high-definition with strong dynamic tension.",
+	"aspect_ratio": "4:3",
+	"prompt": "A pastel mint food truck selling gelato on a Mediterranean seaside promenade, a hand-painted menu board reads \"GELATO · SORBETTO\", striped awning, palm trees, bright summer afternoon, commercial photo",
 })
 ```
 

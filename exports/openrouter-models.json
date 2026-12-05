@@ -769,6 +769,42 @@
    }
   },
   {
+   "id": "google/gemini-omni-1.1-flash-preview",
+   "name": "Google: Gemini Omni 1.1 Flash Preview",
+   "description": "Gemini Omni 1.1 Flash Preview is Google's natively multimodal Omni model, served through the Gemini Interactions API (/v1beta/interactions). It accepts text, image, audio and video input and returns multimodal output, including video generation and editing.",
+   "context_length": null,
+   "pricing": {
+    "prompt": "0.0000015",
+    "completion": "0.000009",
+    "request": "0",
+    "image": "0"
+   }
+  },
+  {
+   "id": "google/gemini-omni-1.2-flash",
+   "name": "Google: Gemini Omni 1.2 Flash",
+   "description": "Gemini Omni 1.2 Flash is Google's natively multimodal Omni model, served through the Gemini Interactions API (/v1beta/interactions). It accepts text, image and video input and returns text and video output, including video generation, editing and extension.",
+   "context_length": null,
+   "pricing": {
+    "prompt": "0.0000015",
+    "completion": "0.000009",
+    "request": "0",
+    "image": "0"
+   }
+  },
+  {
+   "id": "google/gemini-omni-flash-preview",
+   "name": "Google: Gemini Omni Flash Preview",
+   "description": "Gemini Omni Flash Preview is Google's natively multimodal Omni model, served through the Gemini Interactions API (/v1beta/interactions). It accepts text, image, audio and video input and returns multimodal output, including video generation and editing.",
+   "context_length": null,
+   "pricing": {
+    "prompt": "0.0000015",
+    "completion": "0.000009",
+    "request": "0",
+    "image": "0"
+   }
+  },
+  {
    "id": "meta/llama-3.3-70b-instruct",
    "name": "Meta: Llama 3.3 70B Instruct",
    "description": "Llama 3.3 70B Instruct is Meta's instruction-tuned, text-only multilingual model released on December 6, 2024, built on an optimized transformer with grouped-query attention and a 128K-token context. It is optimized for assistant-style multilingual dialogue in eight officially supported languages, including English, German, French, Spanish, Hindi and Thai. It is a static open-weight model with a December 2023 knowledge cutoff, and its license also permits synthetic data generation and\u2026",

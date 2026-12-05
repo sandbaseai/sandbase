@@ -134,23 +134,24 @@
   "examples": [
     {
       "input": {
-        "aspect_ratio": "16:9",
-        "prompt": "Clean flat infographic titled \"手冲咖啡五步法 / Pour-Over in 5 Steps\", five numbered panels left to right with simple line icons: rinse filter, add 15 g grounds, bloom 30 s, pour in circles, serve; each step labeled in Chinese and English, warm beige and dark brown palette"
+        "aspect_ratio": "3:4",
+        "prompt": "Retro screen-print travel poster with the headline \"PATAGONIA\" in bold cream letters and the line \"Torres del Paine · Chile\" below, three granite towers above a turquoise lake, a guanaco in the foreground, limited palette of teal, cream and burnt orange, paper grain texture"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/8b2fac0a-4643-4f22-a3e9-14cfd1c2e93a/output/8c91dfd3-12d0-4c4f-8109-37e573483c63.png"
+          "url": "https://static.sandbase.ai/examples/34d59fa7-2e22-4aeb-8141-9da73432039e/output/48393623-67d9-4d75-86b3-a0f13cf6b15f.png"
         }
-      ]
+      ],
+      "default": true
     },
     {
       "input": {
-        "aspect_ratio": "3:4",
-        "prompt": "中秋节手作月饼店海报，深蓝夜空与一轮金色满月，前景是木质点心盒里摆着的莲蓉月饼，竖排书法大字“月满中秋”，下方小字“手作月饼 · 每日现烤”，传统剪纸花纹边框，印刷质感"
+        "aspect_ratio": "16:9",
+        "prompt": "Clean flat vector recipe card titled \"Sourdough in 6 Steps\", six numbered panels left to right with simple icons and short captions: \"Feed starter\", \"Mix dough\", \"Stretch & fold\", \"Shape\", \"Proof overnight\", \"Bake at 250°C\", warm beige background, brown and terracotta accents"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/f6105a47-3971-4251-ad83-dfdbf0f09df2/output/4d30fd43-e833-48e1-a855-9b879642f8b8.png"
+          "url": "https://static.sandbase.ai/examples/154d145f-c29f-4e7b-9043-1cdb63d22386/output/39b9ab2e-4b78-4115-90b9-d396e3aa29b4.png"
         }
       ]
     }

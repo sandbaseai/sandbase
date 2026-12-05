@@ -208,16 +208,15 @@
         "aspect_ratio": "16:9",
         "duration": 5,
         "images": [
-          "https://static.sandbase.ai/examples/8505ec7f-11c2-489c-b2eb-b56324b14ed3/input/107dce3c-39fb-4ca3-aa3d-17a6f355adeb.jpg",
-          "https://static.sandbase.ai/examples/8505ec7f-11c2-489c-b2eb-b56324b14ed3/input/e7ddf61a-ad33-4aee-ad24-07239f0b7c3a.jpg",
-          "https://static.sandbase.ai/examples/8505ec7f-11c2-489c-b2eb-b56324b14ed3/input/526f1cb9-0b70-4736-be1c-cd233a8fe67a.jpg"
+          "https://static.sandbase.ai/examples/813e92df-8c22-4faf-a2ce-3315792951f0/input/595d6ffc-6fac-452b-ba76-98ef75eb760b.jpg",
+          "https://static.sandbase.ai/examples/813e92df-8c22-4faf-a2ce-3315792951f0/input/3ff47fb4-d280-4959-9169-76532894a097.jpg"
         ],
-        "prompt": "Image1 fixes the bicycle from Image2 at the sidewalk stall from Image3: he spins the wheel, tightens a spoke and pumps the tyre, then pats the seat and says to the camera, '好了，再骑二十年没问题。' Medium shot, dappled shade from the plane trees.",
+        "prompt": "In a bright restaurant kitchen, Image1 stirs a red sauce in the copper pan from Image2, tastes it from a wooden spoon, nods and says: \"Perfect. Send it out.\"",
         "resolution": "720p"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/8505ec7f-11c2-489c-b2eb-b56324b14ed3/output/ef89b769-d5a8-4409-b3b4-1c5df3354772.mp4"
+          "url": "https://static.sandbase.ai/examples/813e92df-8c22-4faf-a2ce-3315792951f0/output/b5742c8a-ece2-4dbe-b2ab-95fa4ea6e677.mp4"
         }
       ]
     }

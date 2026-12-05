@@ -36,7 +36,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/wan/2.7/text-to-video", "aspect_ratio": "9:16", "duration": 2, "prompt": "A red paper lantern swaying gently in a quiet bamboo forest at dusk", "resolution": "720p"}'
+  -d '{"model": "alibaba/wan/2.7/text-to-video", "aspect_ratio": "9:16", "duration": 5, "prompt": "A Brazilian street dancer in a yellow t-shirt and white sneakers performs a lively samba step on a sunny Rio de Janeiro sidewalk with wavy black-and-white tiles, full body in frame, static camera, upbeat percussion", "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -44,7 +44,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/wan/2.7/text-to-video', {'aspect_ratio': '9:16', 'duration': 2, 'prompt': 'A red paper lantern swaying gently in a quiet bamboo forest at dusk', 'resolution': '720p'})
+result = SandBase().run('alibaba/wan/2.7/text-to-video', {'aspect_ratio': '9:16', 'duration': 5, 'prompt': 'A Brazilian street dancer in a yellow t-shirt and white sneakers performs a lively samba step on a sunny Rio de Janeiro sidewalk with wavy black-and-white tiles, full body in frame, static camera, upbeat percussion', 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -55,8 +55,8 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("alibaba/wan/2.7/text-to-video", {
   "aspect_ratio": "9:16",
-  "duration": 2,
-  "prompt": "A red paper lantern swaying gently in a quiet bamboo forest at dusk",
+  "duration": 5,
+  "prompt": "A Brazilian street dancer in a yellow t-shirt and white sneakers performs a lively samba step on a sunny Rio de Janeiro sidewalk with wavy black-and-white tiles, full body in frame, static camera, upbeat percussion",
   "resolution": "720p"
 });
 console.log(result.outputs);
@@ -68,8 +68,8 @@ console.log(result.outputs);
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "alibaba/wan/2.7/text-to-video", sandbase.Params{
 	"aspect_ratio": "9:16",
-	"duration": 2,
-	"prompt": "A red paper lantern swaying gently in a quiet bamboo forest at dusk",
+	"duration": 5,
+	"prompt": "A Brazilian street dancer in a yellow t-shirt and white sneakers performs a lively samba step on a sunny Rio de Janeiro sidewalk with wavy black-and-white tiles, full body in frame, static camera, upbeat percussion",
 	"resolution": "720p",
 })
 ```

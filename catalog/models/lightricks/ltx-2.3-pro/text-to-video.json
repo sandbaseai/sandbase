@@ -210,12 +210,15 @@
   "examples": [
     {
       "input": {
-        "prompt": "Through-the-veil shot of a bride's face during an Indian wedding ceremony, camera positioned behind the sheer red dupatta fabric, the embroidered pattern creating a textured overlay on her face, her eyes lined with kohl looking down at henna-covered hands, marigold garlands in soft background bokeh, 85mm f/1.2 focused through the fabric layer, warm tungsten and candlelight, Mira Nair Monsoon Wedding intimacy"
+        "aspect_ratio": "16:9",
+        "duration": 6,
+        "generate_audio": true,
+        "prompt": "A Mexican grandmother with silver braids presses fresh corn tortillas on a wooden board in a sunlit kitchen and lays one on a hot comal, flour dust floating in the light, close shots of her hands, the tortilla puffs up, sizzling sound",
+        "resolution": "1080p"
       },
       "output": [
         {
-          "poster": "https://static.sandbase.ai/examples/posters/a8cbceec64320c3a0a92.jpg",
-          "url": "https://static.sandbase.ai/examples/d4c6d611-4992-47c5-86ac-76033f80cc37/output/b085f6d3-4597-4bf5-af23-030dcf777999.mp4"
+          "url": "https://static.sandbase.ai/examples/7b99ff59-e387-4096-8c05-7b6ed8eb18a6/output/c420845c-ac8a-4ff7-9570-049c5a10e46f.mp4"
         }
       ],
       "default": true

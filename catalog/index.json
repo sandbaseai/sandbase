@@ -1,14 +1,14 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-05T12:25:22Z",
+ "generated_at": "2026-12-05T16:21:30Z",
  "base_url": "https://api.sandbase.ai",
- "count": 2966,
+ "count": 2969,
  "counts_by_type": {
   "api": 2247,
   "image": 218,
   "video": 216,
   "audio": 146,
-  "llm": 137,
+  "llm": 140,
   "embedding": 2
  },
  "models": [
@@ -55901,6 +55901,75 @@
     }
    },
    "record": "catalog/models/google/gemini-nano-banana-2.1.json"
+  },
+  {
+   "name": "google/gemini-omni-1.1-flash-preview",
+   "display_name": "Google: Gemini Omni 1.1 Flash Preview",
+   "type": "llm",
+   "vendor": "Google",
+   "description": "Gemini Omni 1.1 Flash Preview is Google's natively multimodal Omni model, served through the Gemini Interactions API (/v1beta/interactions). It accepts text, image, audio and video input and returns multimodal output, including video generation and editing.",
+   "tags": [
+    "chat",
+    "video_output"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/chat/completions",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 1.5,
+     "output": 9
+    }
+   },
+   "record": "catalog/models/google/gemini-omni-1.1-flash-preview.json"
+  },
+  {
+   "name": "google/gemini-omni-1.2-flash",
+   "display_name": "Google: Gemini Omni 1.2 Flash",
+   "type": "llm",
+   "vendor": "Google",
+   "description": "Gemini Omni 1.2 Flash is Google's natively multimodal Omni model, served through the Gemini Interactions API (/v1beta/interactions). It accepts text, image and video input and returns text and video output, including video generation, editing and extension.",
+   "tags": [
+    "chat",
+    "video_output"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/chat/completions",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 1.5,
+     "output": 9
+    }
+   },
+   "record": "catalog/models/google/gemini-omni-1.2-flash.json"
+  },
+  {
+   "name": "google/gemini-omni-flash-preview",
+   "display_name": "Google: Gemini Omni Flash Preview",
+   "type": "llm",
+   "vendor": "Google",
+   "description": "Gemini Omni Flash Preview is Google's natively multimodal Omni model, served through the Gemini Interactions API (/v1beta/interactions). It accepts text, image, audio and video input and returns multimodal output, including video generation and editing.",
+   "tags": [
+    "chat",
+    "video_output"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/chat/completions",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 1.5,
+     "output": 9
+    }
+   },
+   "record": "catalog/models/google/gemini-omni-flash-preview.json"
   },
   {
    "name": "meta/llama-3.3-70b-instruct",

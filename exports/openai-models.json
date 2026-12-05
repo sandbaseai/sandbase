@@ -386,6 +386,24 @@
    "owned_by": "google"
   },
   {
+   "id": "google/gemini-omni-1.1-flash-preview",
+   "object": "model",
+   "created": 0,
+   "owned_by": "google"
+  },
+  {
+   "id": "google/gemini-omni-1.2-flash",
+   "object": "model",
+   "created": 0,
+   "owned_by": "google"
+  },
+  {
+   "id": "google/gemini-omni-flash-preview",
+   "object": "model",
+   "created": 0,
+   "owned_by": "google"
+  },
+  {
    "id": "meta/llama-3.3-70b-instruct",
    "object": "model",
    "created": 0,

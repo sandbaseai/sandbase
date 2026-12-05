@@ -28,7 +28,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/wan/2.6/text-to-video", "aspect_ratio": "9:16", "duration": 5, "prompt": "A red paper lantern swaying gently in a quiet bamboo forest at dusk", "resolution": "720p"}'
+  -d '{"model": "alibaba/wan/2.6/text-to-video", "aspect_ratio": "16:9", "duration": 5, "prompt": "Medium tracking shot, crisp daylight: a Norwegian woman skier in a blue jacket carves through fresh powder on a mountain slope, spraying snow, then stops beside the camera, lifts her goggles and laughs, \"That was the best run of the season!\"", "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -36,7 +36,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/wan/2.6/text-to-video', {'aspect_ratio': '9:16', 'duration': 5, 'prompt': 'A red paper lantern swaying gently in a quiet bamboo forest at dusk', 'resolution': '720p'})
+result = SandBase().run('alibaba/wan/2.6/text-to-video', {'aspect_ratio': '16:9', 'duration': 5, 'prompt': 'Medium tracking shot, crisp daylight: a Norwegian woman skier in a blue jacket carves through fresh powder on a mountain slope, spraying snow, then stops beside the camera, lifts her goggles and laughs, "That was the best run of the season!"', 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -46,9 +46,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("alibaba/wan/2.6/text-to-video", {
-  "aspect_ratio": "9:16",
+  "aspect_ratio": "16:9",
   "duration": 5,
-  "prompt": "A red paper lantern swaying gently in a quiet bamboo forest at dusk",
+  "prompt": "Medium tracking shot, crisp daylight: a Norwegian woman skier in a blue jacket carves through fresh powder on a mountain slope, spraying snow, then stops beside the camera, lifts her goggles and laughs, \"That was the best run of the season!\"",
   "resolution": "720p"
 });
 console.log(result.outputs);
@@ -59,9 +59,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "alibaba/wan/2.6/text-to-video", sandbase.Params{
-	"aspect_ratio": "9:16",
+	"aspect_ratio": "16:9",
 	"duration": 5,
-	"prompt": "A red paper lantern swaying gently in a quiet bamboo forest at dusk",
+	"prompt": "Medium tracking shot, crisp daylight: a Norwegian woman skier in a blue jacket carves through fresh powder on a mountain slope, spraying snow, then stops beside the camera, lifts her goggles and laughs, \"That was the best run of the season!\"",
 	"resolution": "720p",
 })
 ```

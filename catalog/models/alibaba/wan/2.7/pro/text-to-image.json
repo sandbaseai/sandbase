@@ -120,11 +120,12 @@
   "examples": [
     {
       "input": {
-        "prompt": "A red paper lantern hanging in a quiet bamboo forest at dusk"
+        "aspect_ratio": "4:3",
+        "prompt": "Architectural photo of a Moorish courtyard in Seville, blue-and-white geometric tiles, a small marble fountain, an orange tree in a terracotta pot, carved arches, soft morning light, wide angle"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/43aa7be8-641e-4695-bdba-78f93f50103f/output/06263e17-fb7d-4bbe-ae60-26b1c1fc0da7.png"
+          "url": "https://static.sandbase.ai/examples/f1be612d-3294-467c-9a0b-bd975007d5ce/output/06d14766-5d1f-46e9-9398-af0f62ffb9ff.png"
         }
       ],
       "default": true

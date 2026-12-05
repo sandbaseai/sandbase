@@ -1,0 +1,39 @@
+{
+  "name": "google/gemini-omni-1.1-flash-preview",
+  "display_name": "Google: Gemini Omni 1.1 Flash Preview",
+  "type": "llm",
+  "vendor": "Google",
+  "vendor_slug": "google",
+  "description": "Gemini Omni 1.1 Flash Preview is Google's natively multimodal Omni model, served through the Gemini Interactions API (/v1beta/interactions). It accepts text, image, audio and video input and returns multimodal output, including video generation and editing.",
+  "tags": [
+    "chat",
+    "video_output"
+  ],
+  "capabilities": [
+    "chat",
+    "video_output"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "chat_completions": "POST /v1/chat/completions",
+    "responses": "POST /v1/responses",
+    "messages": "POST /v1/messages"
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_token",
+    "per_million_tokens": {
+      "input": 1.5,
+      "output": 9,
+      "reasoning": 9
+    }
+  },
+  "readme": "# Gemini Omni 1.1 Flash Preview\n\nGemini Omni 1.1 Flash Preview is Google's natively multimodal Omni model. It takes text, images and video as input and returns video with synchronized audio, plus text. Google model ID: `gemini-omni-1.1-flash-preview`.\n\n**Status:** Preview. Google has deprecated this model; new integrations should use `google/gemini-omni-1.2-flash`.\n\n## Endpoint\n\nThis model is only available on the Gemini Interactions API. It does not accept `/v1/chat/completions` or `generateContent`.\n\n```\nPOST https://api.sandbase.ai/v1beta/interactions\nAuthorization: Bearer $SANDBASE_API_KEY\nContent-Type: application/json\n```\n\nRequest and response bodies follow [Google's Interactions API](https://ai.google.dev/gemini-api/docs/omni), so the official Google SDK works when pointed at the SandBase base URL.\n\n## Generate a video from text\n\n```bash\ncurl -sS --max-time 600 https://api.sandbase.ai/v1beta/interactions \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": \"google/gemini-omni-1.1-flash-preview\",\n    \"input\": \"A red paper boat floating on a calm pond, gentle ripples.\",\n    \"response_format\": {\n      \"type\": \"video\",\n      \"aspect_ratio\": \"16:9\",\n      \"resolution\": \"720p\",\n      \"duration\": \"8s\"\n    }\n  }'\n```\n\n| `response_format` field | Values |\n|---|---|\n| `aspect_ratio` | `16:9`, `9:16` |\n| `resolution` | `360p`, `720p` (default), `1080p`, `4k` |\n| `duration` | 3–10 seconds (default 8), written as a string such as `\"8s\"` |\n\n## Use images or a video as input\n\nPut media parts before the text prompt in `input`. Send files as base64 without line breaks.\n\n```json\n{\n  \"model\": \"google/gemini-omni-1.1-flash-preview\",\n  \"input\": [\n    {\"type\": \"image\", \"data\": \"<base64>\", \"mime_type\": \"image/jpeg\"},\n    {\"type\": \"text\", \"text\": \"Animate this scene with a slow camera push-in.\"}\n  ]\n}\n```\n\nFor editing, send the source video as `{\"type\": \"video\", \"data\": \"<base64>\", \"mime_type\": \"video/mp4\"}`. Large videos produce large request bodies; build the JSON in a file and send it with `curl --data-binary @request.json` rather than as a command-line argument.\n\nSupported tasks (per Google's model page): text to video, image to video, subject references, first and last frames, video editing and video extension. To force a task, set `\"generation_config\": {\"video_config\": {\"task\": \"image_to_video\"}}` (`text_to_video`, `image_to_video`, `reference_to_video`, `edit`).\n\n## Response\n\nThe request waits for the result and returns an Interaction object. Always check `status`:\n\n- `completed`: the video is in `steps[]`, in the step with `\"type\": \"model_output\"`, as `{\"type\": \"video\", \"mime_type\": \"video/mp4\", \"data\": \"<base64>\"}`. Decode `data` to get the MP4.\n- `in_progress`: the generation is still running. Fetch it later with `GET /v1beta/interactions/{id}`, using the `id` from the response.\n\nExample of decoding the result in Python:\n\n```python\nimport base64, json\nresp = json.load(open(\"response.json\"))\nfor step in resp[\"steps\"]:\n    for part in step.get(\"content\") or []:\n        if part.get(\"type\") == \"video\":\n            open(\"output.mp4\", \"wb\").write(base64.b64decode(part[\"data\"]))\n```\n\n## Run in the background\n\nTo return immediately and poll, add `\"background\": true` and `\"store\": true`. The response has `\"status\": \"in_progress\"` and an `id`; poll until `status` is no longer `in_progress`:\n\n```bash\ncurl -sS https://api.sandbase.ai/v1beta/interactions/$INTERACTION_ID \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\"\n```\n\n## Billing\n\nYou pay per token, using the counts in the response `usage`:\n\n| Token type | Price per 1M tokens |\n|---|---|\n| Input (text, image, video) | $1.50 |\n| Text output | $9.00 |\n| Thinking (`total_thought_tokens`) | $9.00 |\n| Video output | $17.50 |\n\nGoogle counts output video at a fixed number of tokens per second: 1,931 at 360p, 5,792 at 720p, 8,688 at 1080p, 17,376 at 4k. Approximate video cost:\n\n| | 360p | 720p | 1080p | 4k |\n|---|---|---|---|---|\n| Per second | $0.034 | $0.101 | $0.152 | $0.304 |\n| 8 seconds | $0.27 | $0.81 | $1.22 | $2.43 |\n\nThinking and input tokens are added on top. The model may return a video even when the prompt only asks for text, so budget for a video-length charge on every request. Failed requests are not charged.\n\n## Also on SandBase\n\nFor single generations without multi-turn editing, the same model is available as task models on `/v1/run`, for example `google/gemini-omni-flash/1.1/text-to-video`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/google/gemini-omni-1.1-flash-preview/cover-flare-20261005091120.webp",
+  "page_url": "https://www.sandbase.ai/model/google/gemini-omni-1.1-flash-preview",
+  "published_at": "2026-08-27T00:00:00Z",
+  "created_at": "2026-08-29T01:59:27.881Z"
+}

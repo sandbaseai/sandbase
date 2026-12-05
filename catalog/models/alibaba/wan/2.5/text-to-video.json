@@ -208,12 +208,12 @@
       "input": {
         "aspect_ratio": "16:9",
         "duration": 5,
-        "prompt": "重庆的轻轨列车从一栋高层居民楼中间穿过，站台上的人们抬头看着列车驶入，雾气笼罩着山城，镜头从楼下缓缓仰拍，伴随列车进站的轰鸣声。",
+        "prompt": "A San Francisco cable car climbs a steep hill at sunrise, its bell clanging, fog rolling over the bay in the distance, low camera on the street looking up as it passes, rails humming",
         "resolution": "720p"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/040723fc-c73f-44e7-9926-125964ea597c/output/32f2a1e9-090d-45b1-a19c-d076815bd308.mp4"
+          "url": "https://static.sandbase.ai/examples/a3419e62-2b15-4da1-8eea-30d0b3816ac2/output/5037c6dd-8902-42f2-a208-891dcfa3ac06.mp4"
         }
       ]
     }

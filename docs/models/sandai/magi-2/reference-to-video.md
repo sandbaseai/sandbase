@@ -119,11 +119,11 @@ Stop polling when `status` is `failed` and read the error message. You can also 
 | | This model | [MAGI-2, all inputs](/models/sandai/magi-2) |
 |---|---|---|
 | `model` | `sandai/magi-2/reference-to-video` | `sandai/magi-2` |
-| APIs | `POST /v1/run` with the fields below | `POST /v1/run` with the same flat fields, or the Ark compatible API (`POST /api/v3/contents/generations/tasks` with `"model": "magi-2"` and a `content` array) |
+| APIs | `POST /v1/run` with the fields below | `POST /v1/run` with the same flat fields, the Ark compatible API (`POST /api/v3/contents/generations/tasks` with a `content` array), or Sand AI's native API (`POST /v2/generations` with a `parts` array, text and references only) |
 | Inputs | Reference images, videos and audio | Text, first and last frame, or references, all in one model |
 | Providers | Switches to another provider if one is unavailable | One provider |
 | Price | $0.08 per second | $0.08 per second |
-Use this model when you want a switch to another provider if one is unavailable. Use [MAGI-2 with all inputs](/models/sandai/magi-2) to send every kind of input to one model on `/v1/run`, or if your code already calls Sand AI's API or the Ark SDK. [Compare the APIs on the MAGI-2 page](/models/magi-2).
+Use this model when you want a switch to another provider if one is unavailable. Use [MAGI-2 with all inputs](/models/sandai/magi-2) to send every kind of input to one model on `/v1/run`, or if your code already calls Sand AI's native API, Ark API or the Ark SDK. [Compare the APIs on the MAGI-2 page](/models/magi-2).
 ### Fields
 | Field | Type | Default | Notes |
 |---|---|---|---|

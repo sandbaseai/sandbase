@@ -244,28 +244,27 @@
     {
       "input": {
         "aspect_ratio": "9:16",
-        "duration": 2,
-        "prompt": "A red paper lantern swaying gently in a quiet bamboo forest at dusk",
+        "duration": 5,
+        "prompt": "A Brazilian street dancer in a yellow t-shirt and white sneakers performs a lively samba step on a sunny Rio de Janeiro sidewalk with wavy black-and-white tiles, full body in frame, static camera, upbeat percussion",
         "resolution": "720p"
       },
       "output": [
         {
-          "poster": "https://static.sandbase.ai/examples/posters/62d6c65f456a00aa82c4.jpg",
-          "url": "https://static.sandbase.ai/examples/d56c64fc-c0b4-4239-bf64-f44516cb32dd/output/ed7c2887-2f0b-4919-86b9-9712c1675007.mp4"
+          "url": "https://static.sandbase.ai/examples/c0497329-410c-41a3-9fba-2649119b7061/output/c41227cb-8eb9-4c54-ac5a-96eb25091dd5.mp4"
         }
       ],
       "default": true
     },
     {
       "input": {
-        "aspect_ratio": "16:9",
+        "aspect_ratio": "9:16",
         "duration": 5,
-        "prompt": "In a Taipei after-school class, a calligraphy teacher guides a boy's brush through a large character on rice paper, then says in Mandarin, \"慢一点，让墨自己走。\" The boy laughs. Close shot on the brush, then over-the-shoulder on the teacher. Rain-free afternoon light, quiet classroom murmur.",
+        "prompt": "A Black woman in a red windbreaker jogs along the Thames embankment toward the camera at sunrise, Tower Bridge softly blurred behind, full body in frame, camera steady at chest height, footsteps and distant gulls",
         "resolution": "720p"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/ef41fc29-08a4-4ad7-bc53-c9ae21c6c69f/output/63ce2da6-70b8-4e89-be39-29815115e41b.mp4"
+          "url": "https://static.sandbase.ai/examples/7b4cf74e-35dd-4142-a189-c7830e5db186/output/ce504a2e-6c44-4e32-b6aa-572bb88f953e.mp4"
         }
       ]
     }

@@ -1,12 +1,12 @@
 # SandBase capability index
 
-2966 capabilities · generated 2026-12-05T12:25:22Z
+2969 capabilities · generated 2026-12-05T16:21:30Z
 
 - [api](#api) (2247)
 - [audio](#audio) (146)
 - [embedding](#embedding) (2)
 - [image](#image) (218)
-- [llm](#llm) (137)
+- [llm](#llm) (140)
 - [video](#video) (216)
 
 ## api
@@ -2711,6 +2711,9 @@
 | [`google/gemini-4-hydrogen`](models/google/gemini-4-hydrogen.md) | 1.5 / 7.5 per 1M tok | sync | Gemini 4 Hydrogen is the high-efficiency model of Google's Gemini 4 family, released on November 12, 2026. Google… |
 | [`google/gemini-4-neon`](models/google/gemini-4-neon.md) | 3 / 15 per 1M tok | sync | Gemini 4 Neon is a fast, mid-priced model in Google's Gemini 4 family, released on November 18, 2026. Google built it… |
 | [`google/gemini-nano-banana-2.1`](models/google/gemini-nano-banana-2.1.md) | 1.5 / 7.5 per 1M tok | sync | Nano Banana 2.1 (Gemini Nano Banana 2.1) is Google's Flash-tier image generation and editing model, succeeding Nano… |
+| [`google/gemini-omni-1.1-flash-preview`](models/google/gemini-omni-1.1-flash-preview.md) | 1.5 / 9 per 1M tok | sync | Gemini Omni 1.1 Flash Preview is Google's natively multimodal Omni model, served through the Gemini Interactions API… |
+| [`google/gemini-omni-1.2-flash`](models/google/gemini-omni-1.2-flash.md) | 1.5 / 9 per 1M tok | sync | Gemini Omni 1.2 Flash is Google's natively multimodal Omni model, served through the Gemini Interactions API… |
+| [`google/gemini-omni-flash-preview`](models/google/gemini-omni-flash-preview.md) | 1.5 / 9 per 1M tok | sync | Gemini Omni Flash Preview is Google's natively multimodal Omni model, served through the Gemini Interactions API… |
 | [`meta/llama-3.3-70b-instruct`](models/meta/llama-3.3-70b-instruct.md) | 0.1 / 0.32 per 1M tok | sync | Llama 3.3 70B Instruct is Meta's instruction-tuned, text-only multilingual model released on December 6, 2024, built… |
 | [`meta/llama-guard-4-12b`](models/meta/llama-guard-4-12b.md) | 0.18 / 0.18 per 1M tok | sync | Llama Guard 4 is a Llama 4 Scout-derived multimodal pretrained model, fine-tuned for content safety classification.… |
 | [`minimax/minimax-m2.5`](models/minimax/minimax-m2.5.md) | 0.3 / 1.2 per 1M tok | sync | MiniMax-M2.5 is a MiniMax M2-series language model released in February 2026 for real-world productivity, trained with… |

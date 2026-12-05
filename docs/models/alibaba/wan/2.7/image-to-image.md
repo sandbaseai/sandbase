@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/wan/2.7/image-to-image", "aspect_ratio": "9:16", "images": ["https://static.sandbase.ai/examples/0eeefa8f-0c4d-4a75-ad7e-6ead1df9e998/input/2a3945fe-b5cb-4a5c-bc95-e9b14b69d6ed.png"], "prompt": "Turn the scene into a snowy winter night"}'
+  -d '{"model": "alibaba/wan/2.7/image-to-image", "aspect_ratio": "16:9", "images": ["https://static.sandbase.ai/examples/5168bbeb-0560-4bbb-9930-33f62eaf6ffa/input/25c0f736-eb2f-4251-85bc-a79ea4282b40.jpg"], "prompt": "Turn the scene into a snowy winter night: snow on the roof and cypress trees, warm light glowing in the windows, a clear starry sky, keep the house and composition the same"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/wan/2.7/image-to-image', {'aspect_ratio': '9:16', 'images': ['https://static.sandbase.ai/examples/0eeefa8f-0c4d-4a75-ad7e-6ead1df9e998/input/2a3945fe-b5cb-4a5c-bc95-e9b14b69d6ed.png'], 'prompt': 'Turn the scene into a snowy winter night'})
+result = SandBase().run('alibaba/wan/2.7/image-to-image', {'aspect_ratio': '16:9', 'images': ['https://static.sandbase.ai/examples/5168bbeb-0560-4bbb-9930-33f62eaf6ffa/input/25c0f736-eb2f-4251-85bc-a79ea4282b40.jpg'], 'prompt': 'Turn the scene into a snowy winter night: snow on the roof and cypress trees, warm light glowing in the windows, a clear starry sky, keep the house and composition the same'})
 print(result["outputs"])
 ```
 
@@ -43,11 +43,11 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("alibaba/wan/2.7/image-to-image", {
-  "aspect_ratio": "9:16",
+  "aspect_ratio": "16:9",
   "images": [
-    "https://static.sandbase.ai/examples/0eeefa8f-0c4d-4a75-ad7e-6ead1df9e998/input/2a3945fe-b5cb-4a5c-bc95-e9b14b69d6ed.png"
+    "https://static.sandbase.ai/examples/5168bbeb-0560-4bbb-9930-33f62eaf6ffa/input/25c0f736-eb2f-4251-85bc-a79ea4282b40.jpg"
   ],
-  "prompt": "Turn the scene into a snowy winter night"
+  "prompt": "Turn the scene into a snowy winter night: snow on the roof and cypress trees, warm light glowing in the windows, a clear starry sky, keep the house and composition the same"
 });
 console.log(result.outputs);
 ```
@@ -57,9 +57,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "alibaba/wan/2.7/image-to-image", sandbase.Params{
-	"aspect_ratio": "9:16",
-	"images": []any{"https://static.sandbase.ai/examples/0eeefa8f-0c4d-4a75-ad7e-6ead1df9e998/input/2a3945fe-b5cb-4a5c-bc95-e9b14b69d6ed.png"},
-	"prompt": "Turn the scene into a snowy winter night",
+	"aspect_ratio": "16:9",
+	"images": []any{"https://static.sandbase.ai/examples/5168bbeb-0560-4bbb-9930-33f62eaf6ffa/input/25c0f736-eb2f-4251-85bc-a79ea4282b40.jpg"},
+	"prompt": "Turn the scene into a snowy winter night: snow on the roof and cypress trees, warm light glowing in the windows, a clear starry sky, keep the house and composition the same",
 })
 ```
 

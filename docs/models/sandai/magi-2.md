@@ -99,11 +99,12 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 
 [MAGI-2](https://sand.ai/blog/magi-2/) by [Sand AI](https://sand.ai/) generates a 1080p video of 4 to 30 seconds from text, a first and last frame, or reference images, videos and audio, with dialogue, sound effects and music generated together with the picture. [See MAGI-2 results](https://www.sandbase.ai/lab/ai-videos/magi-2) first if you want to judge the quality.
 
-This one model takes every kind of input on two APIs, with the same API key and price:
+This one model takes your request on three APIs, with the same API key and price:
 - **`/v1/run`**: SandBase's request format, with the flat fields below. The form on this page sends the same request.
 - **Volcengine Ark compatible API**: the request body Sand AI documents, with a `content` array.
+- **Sand AI native API**: `POST /v2/generations` with a `parts` array, for text and references.
 
-See [Two ways to call MAGI-2](#two-ways-to-call-magi-2) to choose.
+See [Three ways to call MAGI-2](#three-ways-to-call-magi-2) to choose.
 ### Inputs
 Pick one way to guide the video:
 - **Text only**: a prompt.
@@ -178,7 +179,34 @@ The response is `{"id": "..."}`. Poll `GET /api/v3/contents/generations/tasks/{i
 Requests and responses use the format in the [Sand AI documentation](https://platform.sand.ai/docs/ark-generations/). Media URLs can be public HTTPS or `data:` URLs: images JPEG, PNG, WebP, GIF, BMP, TIFF, HEIC or HEIF under 30,000,000 bytes, audio MP3 or WAV up to 15,000,000 bytes. A request body can be up to 64,000,000 bytes, of which at most 2 MiB is not media; put `model` near the start of large requests. Also note:
 - `X-Request-Id` is returned only when a task is created.
 - References are sent to the model grouped by type (images, then videos, then audio); the order within each type is kept.
-- `sandai/magi-2` runs on one provider on both APIs. The per-mode models can switch providers; see below.
+- `sandai/magi-2` runs on one provider on every API. The per-mode models can switch providers; see below.
+### Sand AI native API
+SandBase also implements Sand AI's [native API](https://platform.sand.ai/docs/create-generation/) for `magi-2`. Use your SandBase API key and change the base URL; requests that pass media as HTTPS URLs stay the same:
+| | Sand AI | SandBase |
+|---|---|---|
+| Base URL | `https://api.sand.ai` | `https://api.sandbase.ai` |
+| Create a generation | `POST /v2/generations` | `POST /v2/generations` |
+| Retrieve a generation | `GET /v2/generations/{id}` | `GET /v2/generations/{id}` |
+| `model` | `magi-2` | `magi-2` |
+```bash
+curl https://api.sandbase.ai/v2/generations \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "magi-2",
+    "parts": [
+      {"type": "text", "text": "Keep the coastline of the reference image and animate the waves gently."},
+      {"type": "reference_image", "image": {"url": "https://example.com/reference.jpg"}}
+    ],
+    "duration": 5,
+    "aspectRatio": "16:9"
+  }'
+```
+The response is HTTP 202 with `{"id": "..."}`. Poll `GET /v2/generations/{id}` every 10 seconds. `queued` and `processing` mean keep polling. On `succeeded`, download `output.videoUrl`; `failed` and `canceled` are final, and failed generations carry `error.code` and `error.message`. Requests, responses and error codes follow the Sand AI documentation. On SandBase:
+- `parts` needs exactly one text item plus up to 10 `reference_image`, 5 `reference_video` and 5 `reference_audio` items. The native API has no first or last frame; use `/v1/run` or the Ark compatible API for frames.
+- Pass media as public HTTPS URLs. Uploaded asset IDs (`assetId`, `asset://`) are not supported.
+- References are sent to the model grouped by type (images, then videos, then audio); the order within each type is kept.
+- The video URL does not expire, so `urlExpiresAt` is `null`. Generation IDs are UUID strings, not integers; treat them as opaque. The request body is limited to 4 MiB. Rate limits follow your SandBase organization.
 ### Billing
 $0.08 per second of output video, with native audio included in the price. Resolution is fixed at 1080p. Failed runs are not billed.
 | Output length | Price |
@@ -187,15 +215,16 @@ $0.08 per second of output video, with native audio included in the price. Resol
 | 5s (default) | $0.40 |
 | 10s | $0.80 |
 | 30s | $2.40 |
-### Two ways to call MAGI-2
-Both APIs run this model and make the same video at the same price.
-| | `/v1/run` | Ark compatible API |
-|---|---|---|
-| Request | `POST /v1/run` with flat fields | `POST /api/v3/contents/generations/tasks` with a `content` array |
-| `model` | `sandai/magi-2` | `magi-2` |
-| Result | `GET /v1/run/{id}`, then `outputs[0].url` | `GET /api/v3/contents/generations/tasks/{id}`, then `content.video_url` |
-| Best for | New integrations and apps that call other SandBase models | Code already written for Sand AI's API or the Ark SDK |
-| Price | $0.08 per second | $0.08 per second |
+### Three ways to call MAGI-2
+All three APIs run this model and make the same video at the same price.
+| | `/v1/run` | Ark compatible API | Sand AI native API |
+|---|---|---|---|
+| Request | `POST /v1/run` with flat fields | `POST /api/v3/contents/generations/tasks` with a `content` array | `POST /v2/generations` with a `parts` array |
+| `model` | `sandai/magi-2` | `magi-2` | `magi-2` |
+| Inputs | Text, first and last frame, or references | Text, first and last frame, or references | Text and references |
+| Result | `GET /v1/run/{id}`, then `outputs[0].url` | `GET /api/v3/contents/generations/tasks/{id}`, then `content.video_url` | `GET /v2/generations/{id}`, then `output.videoUrl` |
+| Best for | New integrations and apps that call other SandBase models | Code already written for Sand AI's Ark API or the Ark SDK | Code already written for Sand AI's native API |
+| Price | $0.08 per second | $0.08 per second | $0.08 per second |
 This model runs on one provider. If you need a switch to another provider when one is unavailable, call the per-mode models on `/v1/run`: [Text to Video](/models/sandai/magi-2/text-to-video), [Image to Video](/models/sandai/magi-2/image-to-video), [Reference to Video](/models/sandai/magi-2/reference-to-video). [Compare the APIs on the MAGI-2 page](/models/magi-2).
 ### See what MAGI-2 can do
 - [MAGI-2 videos from X](https://www.sandbase.ai/lab/ai-videos/magi-2): the most-liked MAGI-2 clips, credited to the people who made them. Short films, ads and anime.

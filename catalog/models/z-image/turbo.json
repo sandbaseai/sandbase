@@ -146,11 +146,11 @@
     {
       "input": {
         "aspect_ratio": "4:5",
-        "prompt": "Photo of a small traditional kite shop in an old hutong, a hand-painted wooden sign above the door reading \"老张风筝铺\" in black calligraphy, swallow-shaped paper kites with bright painted patterns hanging from the eaves, soft morning light"
+        "prompt": "Photo of a tiny antique map shop in Prague old town, a hand-painted wooden sign above the door reads \"MAPS & GLOBES\", old globes and framed maps in the window, cobblestones, warm evening light"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/dfdaa02f-a0b3-4696-9b18-bb8588064db7/output/97d38d49-167c-4011-a89f-39347a848d52.png"
+          "url": "https://static.sandbase.ai/examples/2a185848-a0b3-4477-898c-e461720f7198/output/d11fa3e7-7391-4190-9584-cd4a2612ff7f.png"
         }
       ]
     }

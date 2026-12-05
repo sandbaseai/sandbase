@@ -175,15 +175,14 @@
   "examples": [
     {
       "input": {
-        "aspect_ratio": "9:16",
+        "aspect_ratio": "16:9",
         "duration": 5,
-        "prompt": "A red paper lantern swaying gently in a quiet bamboo forest at dusk",
+        "prompt": "Medium tracking shot, crisp daylight: a Norwegian woman skier in a blue jacket carves through fresh powder on a mountain slope, spraying snow, then stops beside the camera, lifts her goggles and laughs, \"That was the best run of the season!\"",
         "resolution": "720p"
       },
       "output": [
         {
-          "poster": "https://static.sandbase.ai/examples/posters/e4d87c467f5be798b303.jpg",
-          "url": "https://static.sandbase.ai/examples/18612ce9-4ed4-4f8e-aeb4-7c8b64e9c1cd/output/0db076c1-5405-4fca-b247-fc6a92374587.mp4"
+          "url": "https://static.sandbase.ai/examples/93e213c1-7534-4db9-8ff7-962a99a4061b/output/589cd717-a375-4208-9119-a91407fa6d2a.mp4"
         }
       ],
       "default": true

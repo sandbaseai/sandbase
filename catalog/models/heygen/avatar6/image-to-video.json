@@ -151,15 +151,14 @@
     },
     {
       "input": {
-        "audio": "https://static.sandbase.ai/examples/73e642ba-c020-4211-9bce-889c71ab02e4/input/4e06f916-b86a-45d2-983f-ca3a0bf1a92d.wav",
-        "image": "https://static.sandbase.ai/examples/73e642ba-c020-4211-9bce-889c71ab02e4/input/036e7c1e-954f-4651-b2ac-d9ed1429a3a3.jpg",
-        "motion_expressiveness": "less",
-        "motion_prompt": "Gentle, proud expression, slight nods.",
+        "audio": "https://static.sandbase.ai/examples/c0052bd5-d27c-4514-a209-eabacd509db5/input/d5c13f06-307b-4210-b16e-e2b29171b6c8.wav",
+        "image": "https://static.sandbase.ai/examples/c0052bd5-d27c-4514-a209-eabacd509db5/input/8d38df17-b1f0-4a0b-89f1-a45f30fc9c21.jpg",
+        "motion_prompt": "friendly presenter, natural head movement and small hand gestures",
         "resolution": "1080p"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/73e642ba-c020-4211-9bce-889c71ab02e4/output/f6bf9f17-3bf4-4cd0-832c-fc85e7c95925.mp4"
+          "url": "https://static.sandbase.ai/examples/c0052bd5-d27c-4514-a209-eabacd509db5/output/f06ce15a-d2b7-43ba-9764-aabc8d4ce110.mp4"
         }
       ]
     }

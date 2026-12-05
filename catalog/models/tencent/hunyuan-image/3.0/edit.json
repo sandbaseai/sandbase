@@ -153,13 +153,13 @@
       "input": {
         "aspect_ratio": "4:3",
         "images": [
-          "https://static.sandbase.ai/examples/a7ddc94a-a712-44ad-bd30-7ee05bdd0d03/input/91e29102-d08a-4d2b-b833-fe54700a3fab.jpg"
+          "https://static.sandbase.ai/examples/b5b1d3f7-4c25-4a99-b2bb-354abac46cb0/input/e7a08ef1-881c-430d-bad2-528ce18fc151.jpg"
         ],
-        "prompt": "Turn this into an early winter morning after heavy snowfall: snow on the roof tiles and the parked bicycles, footprints in the lane, soft blue light"
+        "prompt": "Turn this into an early winter morning after heavy snowfall: snow on the roofs, railings and the bicycles, footprints on the white pavement, soft blue light, keep the houses unchanged"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/a7ddc94a-a712-44ad-bd30-7ee05bdd0d03/output/aae35092-3f59-45e6-9004-717d69c8d531.png"
+          "url": "https://static.sandbase.ai/examples/b5b1d3f7-4c25-4a99-b2bb-354abac46cb0/output/43f7f67e-5afb-44d2-88ad-f482c5387009.png"
         }
       ]
     }

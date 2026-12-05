@@ -306,14 +306,14 @@
     },
     {
       "input": {
-        "aspect_ratio": "3:2",
+        "aspect_ratio": "16:9",
         "duration": 5,
-        "prompt": "A primary-school teacher in a Seoul classroom draws the phases of the moon on a green chalkboard, from a thin crescent to a full circle, with the sun and Earth beside them. Children in the front row raise their hands. The camera holds on the board, then pans to the students. Soft daylight from tall windows.",
+        "prompt": "Wide drone shot following an elderly Scottish shepherd in a flat cap and wax jacket walking down a misty green hillside while his black-and-white border collie runs in an arc and guides a flock of sheep toward a stone wall, soft morning light",
         "resolution": "720p"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/92bb8be6-ad2b-4e8e-97fc-7dbefbf72651/output/4065466f-9509-40cc-a9a1-7bd764cbd352.mp4"
+          "url": "https://static.sandbase.ai/examples/678abfe6-3074-4a44-957a-29cde703ea04/output/ce922451-b17f-4d9a-995d-b17f0959a451.mp4"
         }
       ]
     }

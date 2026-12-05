@@ -454,6 +454,24 @@
   "output_cost_per_token": 7.5e-06,
   "max_input_tokens": 65536
  },
+ "sandbase/google/gemini-omni-1.1-flash-preview": {
+  "litellm_provider": "openai",
+  "mode": "chat",
+  "input_cost_per_token": 1.5e-06,
+  "output_cost_per_token": 9e-06
+ },
+ "sandbase/google/gemini-omni-1.2-flash": {
+  "litellm_provider": "openai",
+  "mode": "chat",
+  "input_cost_per_token": 1.5e-06,
+  "output_cost_per_token": 9e-06
+ },
+ "sandbase/google/gemini-omni-flash-preview": {
+  "litellm_provider": "openai",
+  "mode": "chat",
+  "input_cost_per_token": 1.5e-06,
+  "output_cost_per_token": 9e-06
+ },
  "sandbase/meta/llama-3.3-70b-instruct": {
   "litellm_provider": "openai",
   "mode": "chat",

@@ -124,6 +124,31 @@
     "model": "per_call",
     "per_call": 0.035
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "4:3",
+        "prompt": "A pastel mint food truck selling gelato on a Mediterranean seaside promenade, a hand-painted menu board reads \"GELATO · SORBETTO\", striped awning, palm trees, bright summer afternoon, commercial photo"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/9442886a-edb8-4f71-a281-980065394365/output/5669ce14-9aac-4504-bb2f-49b9d86ce709.jpg"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "2:3",
+        "prompt": "Fashion editorial photo: a tall Senegalese woman model in a sculptural cobalt-blue wool coat stands on white salt flats under a pale sky, strong graphic shadows, minimal composition"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/74d7701b-2778-407d-9aa0-b20296ee93a7/output/37cc02f8-6884-47d8-a87e-377f6ebd3ad3.jpg"
+        }
+      ]
+    }
+  ],
   "readme": "# Seedream 5.0 Lite Text to Image\n\nSeedream 5.0 Lite: the lightweight Seedream 5.0 tier, with good quality at lower latency and cost.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `1:1` | Output shape. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n\n## Billing\n\n$0.035 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.035 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write subject, layout, style, then light and color.\n- Quote any text that must appear.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther Seedream endpoints: `bytedance/seedream/5.0/pro`, `bytedance/seedream/5.0/pro/edit`, `bytedance/seedream/5.0/lite/edit`, `bytedance/seedream/5.0/flash`, `bytedance/seedream/5.0/flash/edit`, `bytedance/seedream/4.5`, `bytedance/seedream/4.5/edit`.\n",
   "page_url": "https://www.sandbase.ai/model/bytedance/seedream/5.0/lite",
   "published_at": "2026-02-23T08:01:50.189Z",

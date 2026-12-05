@@ -139,11 +139,11 @@
     {
       "input": {
         "aspect_ratio": "3:4",
-        "prompt": "A vertical festival poster for a dragon boat race: three long boats with dragon heads racing on a green river, drummers at the bows, spray flying, paper-cut style clouds. Large red calligraphy headline \"端午龙舟赛\" at the top and smaller text \"五月初五 · 江心码头\" at the bottom."
+        "prompt": "Vertical festival poster: dozens of colourful hot-air balloons rising over a red desert mesa at dawn, bold retro headline \"HIGH DESERT BALLOON FESTIVAL\" and the line \"October 4–12\" at the bottom, warm sunrise palette, risograph texture"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/c81c5fae-1ad6-4599-869a-2ffcd35e9f80/output/33a36155-5855-4026-95f1-0c02b7295d6b.png"
+          "url": "https://static.sandbase.ai/examples/d7ac48e0-a226-4651-b54b-5e38efc9eba4/output/0eaa82a3-7bad-4973-b7a6-7d2f042b6b18.png"
         }
       ]
     }

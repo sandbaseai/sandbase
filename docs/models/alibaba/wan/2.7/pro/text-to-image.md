@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/wan/2.7/pro/text-to-image", "prompt": "A red paper lantern hanging in a quiet bamboo forest at dusk"}'
+  -d '{"model": "alibaba/wan/2.7/pro/text-to-image", "aspect_ratio": "4:3", "prompt": "Architectural photo of a Moorish courtyard in Seville, blue-and-white geometric tiles, a small marble fountain, an orange tree in a terracotta pot, carved arches, soft morning light, wide angle"}'
 ```
 
 **Python** ([sdk/python](../../../../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/wan/2.7/pro/text-to-image', {'prompt': 'A red paper lantern hanging in a quiet bamboo forest at dusk'})
+result = SandBase().run('alibaba/wan/2.7/pro/text-to-image', {'aspect_ratio': '4:3', 'prompt': 'Architectural photo of a Moorish courtyard in Seville, blue-and-white geometric tiles, a small marble fountain, an orange tree in a terracotta pot, carved arches, soft morning light, wide angle'})
 print(result["outputs"])
 ```
 
@@ -43,7 +43,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("alibaba/wan/2.7/pro/text-to-image", {
-  "prompt": "A red paper lantern hanging in a quiet bamboo forest at dusk"
+  "aspect_ratio": "4:3",
+  "prompt": "Architectural photo of a Moorish courtyard in Seville, blue-and-white geometric tiles, a small marble fountain, an orange tree in a terracotta pot, carved arches, soft morning light, wide angle"
 });
 console.log(result.outputs);
 ```
@@ -53,7 +54,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "alibaba/wan/2.7/pro/text-to-image", sandbase.Params{
-	"prompt": "A red paper lantern hanging in a quiet bamboo forest at dusk",
+	"aspect_ratio": "4:3",
+	"prompt": "Architectural photo of a Moorish courtyard in Seville, blue-and-white geometric tiles, a small marble fountain, an orange tree in a terracotta pot, carved arches, soft morning light, wide angle",
 })
 ```
 
