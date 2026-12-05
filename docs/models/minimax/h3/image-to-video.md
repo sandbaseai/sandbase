@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "minimax/h3/image-to-video", "duration": 15, "image": "https://static.sandbase.ai/examples/23ca8902-929b-4b32-912d-ce1d7dd40a79/input/9a0ddc5e-266d-45c2-a34f-9db1ce9044ab.jpeg", "prompt": "make my cleavage bigger and fatter and jigglier  and my bottom part too\nwith my body and clothes are all sweaty and with some milk on it i seductively dance then turn around and jiggle my lower behind part up and down\nthen i drop on the floor knees first all hot and tired but enjoying my self the i grab a cucumber from the camera and i lick and suck it seductively \nthen  loads of milk drop on me from the camera while i laugh and enjoy myself", "resolution": "768P"}'
+  -d '{"model": "minimax/h3/image-to-video", "aigc_watermark": false, "duration": 5, "image": "https://static.sandbase.ai/examples/582b8bbd-152e-4e4f-b9c7-df1537227026/input/d04708b4-1f56-4fae-9512-c576940220e0.jpg", "prompt": "Huge waves crash against the cliff as the lighthouse beam sweeps through the rain", "resolution": "768P"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('minimax/h3/image-to-video', {'duration': 15, 'image': 'https://static.sandbase.ai/examples/23ca8902-929b-4b32-912d-ce1d7dd40a79/input/9a0ddc5e-266d-45c2-a34f-9db1ce9044ab.jpeg', 'prompt': 'make my cleavage bigger and fatter and jigglier  and my bottom part too\nwith my body and clothes are all sweaty and with some milk on it i seductively dance then turn around and jiggle my lower behind part up and down\nthen i drop on the floor knees first all hot and tired but enjoying my self the i grab a cucumber from the camera and i lick and suck it seductively \nthen  loads of milk drop on me from the camera while i laugh and enjoy myself', 'resolution': '768P'})
+result = SandBase().run('minimax/h3/image-to-video', {'aigc_watermark': False, 'duration': 5, 'image': 'https://static.sandbase.ai/examples/582b8bbd-152e-4e4f-b9c7-df1537227026/input/d04708b4-1f56-4fae-9512-c576940220e0.jpg', 'prompt': 'Huge waves crash against the cliff as the lighthouse beam sweeps through the rain', 'resolution': '768P'})
 print(result["outputs"])
 ```
 
@@ -39,9 +39,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("minimax/h3/image-to-video", {
-  "duration": 15,
-  "image": "https://static.sandbase.ai/examples/23ca8902-929b-4b32-912d-ce1d7dd40a79/input/9a0ddc5e-266d-45c2-a34f-9db1ce9044ab.jpeg",
-  "prompt": "make my cleavage bigger and fatter and jigglier  and my bottom part too\nwith my body and clothes are all sweaty and with some milk on it i seductively dance then turn around and jiggle my lower behind part up and down\nthen i drop on the floor knees first all hot and tired but enjoying my self the i grab a cucumber from the camera and i lick and suck it seductively \nthen  loads of milk drop on me from the camera while i laugh and enjoy myself",
+  "aigc_watermark": false,
+  "duration": 5,
+  "image": "https://static.sandbase.ai/examples/582b8bbd-152e-4e4f-b9c7-df1537227026/input/d04708b4-1f56-4fae-9512-c576940220e0.jpg",
+  "prompt": "Huge waves crash against the cliff as the lighthouse beam sweeps through the rain",
   "resolution": "768P"
 });
 console.log(result.outputs);
@@ -52,9 +53,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "minimax/h3/image-to-video", sandbase.Params{
-	"duration": 15,
-	"image": "https://static.sandbase.ai/examples/23ca8902-929b-4b32-912d-ce1d7dd40a79/input/9a0ddc5e-266d-45c2-a34f-9db1ce9044ab.jpeg",
-	"prompt": "make my cleavage bigger and fatter and jigglier  and my bottom part too\nwith my body and clothes are all sweaty and with some milk on it i seductively dance then turn around and jiggle my lower behind part up and down\nthen i drop on the floor knees first all hot and tired but enjoying my self the i grab a cucumber from the camera and i lick and suck it seductively \nthen  loads of milk drop on me from the camera while i laugh and enjoy myself",
+	"aigc_watermark": false,
+	"duration": 5,
+	"image": "https://static.sandbase.ai/examples/582b8bbd-152e-4e4f-b9c7-df1537227026/input/d04708b4-1f56-4fae-9512-c576940220e0.jpg",
+	"prompt": "Huge waves crash against the cliff as the lighthouse beam sweeps through the rain",
 	"resolution": "768P",
 })
 ```

@@ -164,21 +164,6 @@
   "examples": [
     {
       "input": {
-        "duration": 15,
-        "image": "https://static.sandbase.ai/examples/23ca8902-929b-4b32-912d-ce1d7dd40a79/input/9a0ddc5e-266d-45c2-a34f-9db1ce9044ab.jpeg",
-        "prompt": "make my cleavage bigger and fatter and jigglier  and my bottom part too\nwith my body and clothes are all sweaty and with some milk on it i seductively dance then turn around and jiggle my lower behind part up and down\nthen i drop on the floor knees first all hot and tired but enjoying my self the i grab a cucumber from the camera and i lick and suck it seductively \nthen  loads of milk drop on me from the camera while i laugh and enjoy myself",
-        "resolution": "768P"
-      },
-      "output": [
-        {
-          "poster": "https://static.sandbase.ai/examples/posters/c0d98c0689b259fac83b.jpg",
-          "url": "https://static.sandbase.ai/examples/23ca8902-929b-4b32-912d-ce1d7dd40a79/output/9a5939f1-e402-4344-8460-c7d593c3bd52.mp4"
-        }
-      ],
-      "default": true
-    },
-    {
-      "input": {
         "aigc_watermark": false,
         "duration": 5,
         "image": "https://static.sandbase.ai/examples/582b8bbd-152e-4e4f-b9c7-df1537227026/input/d04708b4-1f56-4fae-9512-c576940220e0.jpg",
@@ -189,7 +174,8 @@
         {
           "url": "https://static.sandbase.ai/examples/582b8bbd-152e-4e4f-b9c7-df1537227026/output/db1232cb-039c-4da0-bd29-49c3b70ce76d.mp4"
         }
-      ]
+      ],
+      "default": true
     },
     {
       "input": {
