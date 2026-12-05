@@ -1,13 +1,13 @@
 # SandBase capability index
 
-2983 capabilities · generated 2026-12-05T04:23:18Z
+2966 capabilities · generated 2026-12-05T08:23:45Z
 
 - [api](#api) (2247)
-- [audio](#audio) (162)
+- [audio](#audio) (146)
 - [embedding](#embedding) (2)
 - [image](#image) (218)
 - [llm](#llm) (137)
-- [video](#video) (217)
+- [video](#video) (216)
 
 ## api
 
@@ -2286,22 +2286,6 @@
 | [`cassetteai/music-generator`](models/cassetteai/music-generator.md) | 0.003333–0.06 | async | CassetteAI Music Generator creates instrumental music from a text prompt as 44.1 kHz stereo audio, from 10 seconds to… |
 | [`cassetteai/sound-effects-generator`](models/cassetteai/sound-effects-generator.md) | 0.01 / call | async | CassetteAI Sound Effects Generator creates realistic sound effects from a text prompt, up to 30 seconds long, in about… |
 | [`cohere/transcribe`](models/cohere/transcribe.md) | ~0.004167 | async | Cohere Transcribe converts recorded speech in 14 languages into accurate text with optional punctuation and… |
-| [`elevenlabs/audio-isolation`](models/elevenlabs/audio-isolation.md) | ~0.1 | async | ElevenLabs Audio Isolation removes background noise and music from an audio or video file and returns the clean speech… |
-| [`elevenlabs/forced-alignment`](models/elevenlabs/forced-alignment.md) | ~0.22 | async | ElevenLabs Forced Alignment matches a known transcript to an audio file and returns start and end timestamps for every… |
-| [`elevenlabs/multilingual-v2`](models/elevenlabs/multilingual-v2.md) | 0.2 | async | Eleven Multilingual v2 is ElevenLabs' stable, lifelike text-to-speech model for 29 languages. Choose a voice, set… |
-| [`elevenlabs/music`](models/elevenlabs/music.md) | 0.6–6 | async | Music is ElevenLabs's AI audio generation model. Produce high-quality music tracks, sound effects, and audio… |
-| [`elevenlabs/music/2`](models/elevenlabs/music/2.md) | 0.75–7.5 | async | ElevenLabs Music v2 generates studio-quality songs and instrumentals with vocals from a text prompt, up to 10 minutes… |
-| [`elevenlabs/music/2.5`](models/elevenlabs/music/2.5.md) | 0.75–7.5 | async | ElevenLabs Music v2.5 generates studio-quality songs and instrumentals with vocals from a text prompt, up to 10… |
-| [`elevenlabs/scribe-v2`](models/elevenlabs/scribe-v2.md) | ~0.008 | async | Scribe V2 is ElevenLabs's speech recognition model. Transcribe audio content with industry-leading accuracy across… |
-| [`elevenlabs/sound-effects-v2`](models/elevenlabs/sound-effects-v2.md) | 0.001–0.044 | async | Sound Effects V2 by ElevenLabs - generate music, sound effects, and audio from text descriptions with AI. Create… |
-| [`elevenlabs/sound-effects-v3`](models/elevenlabs/sound-effects-v3.md) | ~0.01 | async | ElevenLabs Sound Effects v3 generates sound effects and ambiences from a text description, 0.5 to 30 seconds long,… |
-| [`elevenlabs/speech-to-text`](models/elevenlabs/speech-to-text.md) | ~0.03 | async | ElevenLabs Speech to Text (Scribe v1) transcribes audio with word timestamps, speaker labels, and tags for non-speech… |
-| [`elevenlabs/text-to-dialogue`](models/elevenlabs/text-to-dialogue.md) | ~0.2 | async | ElevenLabs Text to Dialogue uses Eleven v3 to turn a list of lines into a multi-speaker conversation, with a separate… |
-| [`elevenlabs/turbo-v2.5`](models/elevenlabs/turbo-v2.5.md) | 0.1 | async | Turbo V2.5 by ElevenLabs - convert text to natural-sounding speech with AI. Supports multiple voices, languages,… |
-| [`elevenlabs/v3`](models/elevenlabs/v3.md) | 0.2 | async | Eleven v3 is ElevenLabs' expressive multilingual text-to-speech model. It follows inline audio tags such as [whispers]… |
-| [`elevenlabs/v4`](models/elevenlabs/v4.md) | 0.08 | async | Eleven v4 is ElevenLabs' most expressive text-to-speech model, with natural pacing, emotion and multilingual delivery. |
-| [`elevenlabs/v4-turbo`](models/elevenlabs/v4-turbo.md) | 0.04 | async | Eleven v4 Turbo is the low-latency tier of ElevenLabs' v4 text-to-speech generation, for real-time and high-volume… |
-| [`elevenlabs/voice-changer`](models/elevenlabs/voice-changer.md) | ~0.3 | async | ElevenLabs Voice Changer re-voices a recording with a different voice while keeping the original timing, emotion, and… |
 | [`google/gemini-3.1-flash-tts`](models/google/gemini-3.1-flash-tts.md) | 0.05 | async | Gemini 3.1 Flash Tts by Google - convert text to natural-sounding speech with AI. Supports multiple voices, languages,… |
 | [`google/gemini-3.8-flash-lite-tts`](models/google/gemini-3.8-flash-lite-tts.md) | 0.03 | async | Gemini 3.8 Flash Lite TTS by Google turns text into expressive speech with 30 prebuilt voices and natural-language… |
 | [`google/gemini-3.8-flash-tts`](models/google/gemini-3.8-flash-tts.md) | 0.045 | async | Gemini 3.8 Flash TTS by Google turns text into expressive speech with 30 prebuilt voices and natural-language style… |
@@ -2876,7 +2860,6 @@
 | [`bytedance/seedvr/upscale/video`](models/bytedance/seedvr/upscale/video.md) | ~0.31104 | async | SeedVR2 Video Upscale by ByteDance restores and enlarges a video by a factor (1× to 10×, default 2×) or to a target… |
 | [`bytedance/upscaler/video`](models/bytedance/upscaler/video.md) | ~0.036 | async | Bytedance Video Upscaler upscales videos to 4K resolution with AI-powered enhancement. Supports multiple quality tiers… |
 | [`clarityai/crystal-video-upscaler`](models/clarityai/crystal-video-upscaler.md) | ~1.037 | async | Crystal Video Upscaler by ClarityAI enlarges an input video by a chosen scale factor (default 2×), as long as the… |
-| [`elevenlabs/dubbing`](models/elevenlabs/dubbing.md) | ~0.6 | async | ElevenLabs Dubbing translates the speech in a video into another language while preserving each speaker's voice,… |
 | [`google/gemini-omni-flash/1.1/edit`](models/google/gemini-omni-flash/1.1/edit.md) | ~1.12 | async | Gemini Omni Flash 1.1 Edit by Google applies natural-language edits to an existing video of up to ten seconds, such as… |
 | [`google/gemini-omni-flash/1.1/image-to-video`](models/google/gemini-omni-flash/1.1/image-to-video.md) | 0.09–3 | async | Gemini Omni Flash 1.1 by Google - animate still images into dynamic videos with AI. Transform photos into cinematic… |
 | [`google/gemini-omni-flash/1.1/reference-to-video`](models/google/gemini-omni-flash/1.1/reference-to-video.md) | 0.09–3 | async | Gemini Omni Flash 1.1 Reference to Video by Google generates a short video with synchronized audio guided by up to ten… |
