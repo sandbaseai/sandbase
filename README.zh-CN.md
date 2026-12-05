@@ -116,7 +116,7 @@ TypeScript 和 Go 的用法一样，见 [`sdk/typescript`](sdk/typescript) 和 [
 | **AI 模型** | 700+ | LLM 100+、视频 200+、图像 200+、音频 100+：Alibaba, Google, Kling, OpenAI, Meshy, ByteDance, MiniMax, Tripo3D 等 |
 | 社媒与内容 | 1,200+ | Douyin, TikTok, Instagram, Xiaohongshu, Weibo, YouTube, Zhihu, Bilibili, Kuaishou, LinkedIn 等 |
 | 搜索、SEO 与网页数据 | 250+ | DataForSEO, Ahrefs, Google, Similarweb, Brave, Bing, DuckDuckGo, Firecrawl, Artificial Analysis, arXiv 等 |
-| 电商、应用与点评 | 150+ | 1688, Amazon, GetApp, Temu, Google Maps, Taobao, TikTok Shop, Clutch, Google Play, JD.com 等 |
+| 电商、应用与点评 | 150+ | 1688, Amazon, GetApp, Temu, Taobao, Google Maps, TikTok Shop, Clutch, Google Play, JD.com 等 |
 | 金融、加密与市场 | 150+ | Polymarket, FRED, Financial Datasets, CoinGecko, Nasdaq, MarketBeat, SECForm4, StockAnalysis, Yahoo Finance, Kalshi 等 |
 | 公司、人物与招聘 | 50+ | Web3.career, Akta, Apollo, Levels.fyi, Y Combinator, Wellfound, Crunchbase, Glassdoor, Hunter, Indeed 等 |
 | 更多 | 300+ | Semrush, IMDb, AAA, Epic Games Store, H&M, Open-Meteo, Tendata, Baidu, Channel3, Eastmoney 等 |

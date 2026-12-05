@@ -1,0 +1,51 @@
+{
+  "name": "taobao/item/detail-v2",
+  "display_name": "Taobao Product Details V2",
+  "type": "api",
+  "vendor": "Taobao",
+  "vendor_slug": "taobao",
+  "description": "Get a Taobao or Tmall product by item ID: title, images, video, prices, attributes, SKU options with stock, shop and shipping origin. Works for items that Taobao Product Details does not support.",
+  "tags": [
+    "api",
+    "taobao",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "taobao",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/taobao/item/detail-v2"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "itemId"
+    ],
+    "properties": {
+      "itemId": {
+        "type": "string",
+        "example": "920640959876",
+        "description": "Unique product identifier on Taobao/Tmall (item ID)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.02
+  },
+  "readme": "# Taobao Product Details V2 API\n\nReturns the details of one Taobao or Tmall product: title, main images, video, prices, attributes, SKU options with stock, shop info and shipping origin. It needs one input, the product `itemId`.\n\nUse this API when [Taobao Product Details](/apis/taobao/item/detail) returns an error for an item. Some Tmall items are not supported by that API but are returned here. The two APIs return different response formats.\n\n## Use cases\n\n- Track the sale price and original price of each SKU of a listing.\n- Check stock per SKU before placing a sourcing order.\n- Build a product page with the title, main images, video and attributes of an item.\n- Match a product to its shop using `shop_info.shop_id` and `shop_info.shop_name`.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/taobao/item/detail-v2\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"itemId\": \"925329371469\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `itemId` | string | Yes | Unique product identifier on Taobao/Tmall (item ID). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"item_id\": 925329371469,\n  \"product_url\": \"https://detail.tmall.com/item.htm?id=925329371469\",\n  \"title\": \"美格泰苏糖酸镁头痛成人女士补镁片刘国松国产儿童旗舰店补充剂\",\n  \"main_imgs\": [\n    \"https://img.alicdn.com/imgextra/i3/2928278102/O1CN01JAxqiL29im4Xo6k29_!!4611686018427386…\"\n  ],\n  \"video_url\": \"https://cloud.video.taobao.com/play/u/3356902309/p/2/e/6/t/1/544143070438.mp4\",\n  \"currency\": \"CNY\",\n  \"price_info\": {\n    \"price\": \"152.00\",\n    \"origin_price\": null\n  },\n  \"category_id\": 125038023,\n  \"product_props\": [\n    {\n      \"品牌\": \"Magtein/美格泰\"\n    }\n  ],\n  \"delivery_info\": {\n    \"area_from\": [\"广东省\"],\n    \"area_id\": \"\",\n    \"postage\": \"\"\n  },\n  \"shop_info\": {\n    \"shop_id\": 163215406,\n    \"seller_id\": 2928278102,\n    \"shop_name\": \"阿里健康大药房\",\n    \"shop_url\": \"https://shop163215406.taobao.com\"\n  },\n  \"sku_props\": [\n    {\n      \"pid\": \"1627207\",\n      \"prop_name\": \"颜色分类\",\n      \"values\": [\n        {\n          \"vid\": \"3232483\",\n          \"name\": \"一盒装（60粒）【专利L-苏糖酸镁】\",\n          \"imageUrl\": \"https://img.alicdn.com/imgextra/i1/2928278102/O1CN01a62a8d29im6CvCe6M_!!2928278102.jpg\"\n        }\n      ]\n    }\n  ],\n  \"skus\": [\n    {\n      \"skuid\": \"5807435681062\",\n      \"sale_price\": \"152.00\",\n      \"origin_price\": \"324.00\",\n      \"stock\": 200,\n      \"props_ids\": \"1627207:3232483\",\n      \"props_names\": \"颜色分类:一盒装（60粒）【专利L-苏糖酸镁】\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `title` / `product_url` | Product title and product page link. |\n| `main_imgs[]` / `video_url` | Main image URLs and the product video URL. |\n| `price_info.price` / `price_info.origin_price` | Displayed price and original price of the item, as strings in `currency`. |\n| `product_props[]` | Product attributes. Each entry is an object with one attribute name and its value, such as brand. |\n| `sku_props[]` | The option groups, such as color or bundle type. Each group has a `pid`, a `prop_name` and a list of `values` with `vid`, `name` and sometimes `imageUrl`. |\n| `skus[]` | One row per SKU combination with `skuid`, `sale_price`, `origin_price`, `stock`, `props_ids` and `props_names`. |\n| `shop_info` | Shop ID, seller ID, shop name and shop page link. |\n| `delivery_info.area_from` / `delivery_info.postage` | Shipping origin and postage. |\n\n## Notes\n\n- Use the number in the product page URL (`item.htm?id=...`) as `itemId`.\n- `props_ids` is a list of `pid:vid` pairs joined by `;`. Match them to `sku_props[].pid` and `sku_props[].values[].vid` to find the option names, or read `props_names` directly.\n- Some fields can be `null` or empty for a given item, such as `comment_count`, `root_category_id`, `price_info.origin_price` and `delivery_info.postage`.\n- This API does not return description images. Use [Taobao Product Description Images](/apis/taobao/item/description-images) for those.\n\n## Pricing\n\n$0.02 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/taobao/item/detail-v2",
+  "created_at": "2026-12-05T17:29:26.077Z"
+}

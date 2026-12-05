@@ -1,8 +1,8 @@
 # SandBase capability index
 
-2969 capabilities · generated 2026-12-05T16:21:30Z
+2970 capabilities · generated 2026-12-05T20:21:16Z
 
-- [api](#api) (2247)
+- [api](#api) (2248)
 - [audio](#audio) (146)
 - [embedding](#embedding) (2)
 - [image](#image) (218)
@@ -1548,6 +1548,7 @@
 | [`substack/posts`](models/substack/posts.md) | ~0.0444 | sync | Pull posts from any Substack publication by its URL, or pass a single post URL (…/p/slug) to fetch just that one… |
 | [`taobao/item/description-images`](models/taobao/item/description-images.md) | 0.021429 / call | sync | Get the description HTML and the list of description images for a Taobao or Tmall product by item ID, for catalog… |
 | [`taobao/item/detail`](models/taobao/item/detail.md) | 0.021429 / call | sync | Get a Taobao or Tmall product by item ID: title, images, price, SKU options, delivery and seller details. |
+| [`taobao/item/detail-v2`](models/taobao/item/detail-v2.md) | 0.02 / call | sync | Get a Taobao or Tmall product by item ID: title, images, video, prices, attributes, SKU options with stock, shop and… |
 | [`taobao/item/questions`](models/taobao/item/questions.md) | 0.021429 / call | sync | Get buyer questions and answers for a Taobao or Tmall product by item ID, page by page. |
 | [`taobao/item/reviews`](models/taobao/item/reviews.md) | 0.028571 / call | sync | Get Taobao and Tmall product reviews by item ID with pagination, sorted by latest or default, for customer feedback… |
 | [`taobao/search/items`](models/taobao/search/items.md) | 0.028571 / call | sync | Search Taobao and Tmall products by keyword with titles, prices, images, sales and shop info. Sort by sales or price,… |

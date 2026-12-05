@@ -1,10 +1,10 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-05T16:21:30Z",
+ "generated_at": "2026-12-05T20:21:16Z",
  "base_url": "https://api.sandbase.ai",
- "count": 2969,
+ "count": 2970,
  "counts_by_type": {
-  "api": 2247,
+  "api": 2248,
   "image": 218,
   "video": 216,
   "audio": 146,
@@ -32062,6 +32062,27 @@
     "usd_per_call": 0.021429
    },
    "record": "catalog/models/taobao/item/detail.json"
+  },
+  {
+   "name": "taobao/item/detail-v2",
+   "display_name": "Taobao Product Details V2",
+   "type": "api",
+   "vendor": "Taobao",
+   "description": "Get a Taobao or Tmall product by item ID: title, images, video, prices, attributes, SKU options with stock, shop and shipping origin. Works for items that Taobao Product Details does not support.",
+   "tags": [
+    "api",
+    "taobao",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.02
+   },
+   "record": "catalog/models/taobao/item/detail-v2.json"
   },
   {
    "name": "taobao/item/questions",

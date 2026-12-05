@@ -2151,6 +2151,7 @@ sync/lipsync/3.0/image-to-video,video,Sync Labs,formula,,,,0.675,0.675,,async,PO
 sync/lipsync/3.0/video-to-video,video,Sync Labs,formula,,,,0.675,0.675,,async,POST /v1/run
 taobao/item/description-images,api,Taobao,per_call,0.021429,,,,,,sync,POST /v1/run
 taobao/item/detail,api,Taobao,per_call,0.021429,,,,,,sync,POST /v1/run
+taobao/item/detail-v2,api,Taobao,per_call,0.02,,,,,,sync,POST /v1/run
 taobao/item/questions,api,Taobao,per_call,0.021429,,,,,,sync,POST /v1/run
 taobao/item/reviews,api,Taobao,per_call,0.028571,,,,,,sync,POST /v1/run
 taobao/search/items,api,Taobao,per_call,0.028571,,,,,,sync,POST /v1/run

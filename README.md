@@ -199,7 +199,7 @@ Open [`examples/http/sandbase.http`](examples/http/sandbase.http) and click *Sen
 | **AI models** | 700+ | 100+ LLMs, 200+ video, 200+ image, 100+ audio: Alibaba, Google, Kling, OpenAI, Meshy, ByteDance, MiniMax, Tripo3D, … |
 | Social & content | 1,200+ | Douyin, TikTok, Instagram, Xiaohongshu, Weibo, YouTube, Zhihu, Bilibili, Kuaishou, LinkedIn, … |
 | Search, SEO & web data | 250+ | DataForSEO, Ahrefs, Google, Similarweb, Brave, Bing, DuckDuckGo, Firecrawl, Artificial Analysis, arXiv, … |
-| E-commerce, apps & reviews | 150+ | 1688, Amazon, GetApp, Temu, Google Maps, Taobao, TikTok Shop, Clutch, Google Play, JD.com, … |
+| E-commerce, apps & reviews | 150+ | 1688, Amazon, GetApp, Temu, Taobao, Google Maps, TikTok Shop, Clutch, Google Play, JD.com, … |
 | Finance, crypto & markets | 150+ | Polymarket, FRED, Financial Datasets, CoinGecko, Nasdaq, MarketBeat, SECForm4, StockAnalysis, Yahoo Finance, Kalshi, … |
 | Companies, people & jobs | 50+ | Web3.career, Akta, Apollo, Levels.fyi, Y Combinator, Wellfound, Crunchbase, Glassdoor, Hunter, Indeed, … |
 | More | 300+ | Semrush, IMDb, AAA, Epic Games Store, H&M, Open-Meteo, Tendata, Baidu, Channel3, Eastmoney, … |
