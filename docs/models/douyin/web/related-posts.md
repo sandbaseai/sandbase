@@ -19,7 +19,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "douyin/web/related-posts", "aweme_id": "7393365489105358132"}'
+  -d '{"model": "douyin/web/related-posts", "aweme_id": "7393365489105358132", "count": 20, "refresh_index": 1}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('douyin/web/related-posts', {'aweme_id': '7393365489105358132'})
+result = SandBase().run('douyin/web/related-posts', {'aweme_id': '7393365489105358132', 'count': 20, 'refresh_index': 1})
 print(result["outputs"])
 ```
 
@@ -37,7 +37,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("douyin/web/related-posts", {
-  "aweme_id": "7393365489105358132"
+  "aweme_id": "7393365489105358132",
+  "count": 20,
+  "refresh_index": 1
 });
 console.log(result.outputs);
 ```
@@ -48,6 +50,8 @@ console.log(result.outputs);
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "douyin/web/related-posts", sandbase.Params{
 	"aweme_id": "7393365489105358132",
+	"count": 20,
+	"refresh_index": 1,
 })
 ```
 

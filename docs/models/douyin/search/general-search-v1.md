@@ -19,7 +19,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "douyin/search/general-search-v1"}'
+  -d '{"model": "douyin/search/general-search-v1", "backtrace": "", "content_type": "0", "cursor": 0, "filter_duration": "0", "keyword": "猫咪", "publish_time": "0", "search_id": "", "sort_type": "0"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('douyin/search/general-search-v1', {})
+result = SandBase().run('douyin/search/general-search-v1', {'backtrace': '', 'content_type': '0', 'cursor': 0, 'filter_duration': '0', 'keyword': '猫咪', 'publish_time': '0', 'search_id': '', 'sort_type': '0'})
 print(result["outputs"])
 ```
 
@@ -36,7 +36,16 @@ print(result["outputs"])
 ```ts
 import { SandBase } from "@sandbaseai/sdk";
 
-const result = await new SandBase().run("douyin/search/general-search-v1", {});
+const result = await new SandBase().run("douyin/search/general-search-v1", {
+  "backtrace": "",
+  "content_type": "0",
+  "cursor": 0,
+  "filter_duration": "0",
+  "keyword": "猫咪",
+  "publish_time": "0",
+  "search_id": "",
+  "sort_type": "0"
+});
 console.log(result.outputs);
 ```
 
@@ -44,7 +53,16 @@ console.log(result.outputs);
 
 ```go
 c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "douyin/search/general-search-v1", sandbase.Params{})
+run, err := c.Run(ctx, "douyin/search/general-search-v1", sandbase.Params{
+	"backtrace": "",
+	"content_type": "0",
+	"cursor": 0,
+	"filter_duration": "0",
+	"keyword": "猫咪",
+	"publish_time": "0",
+	"search_id": "",
+	"sort_type": "0",
+})
 ```
 
 Same call via the path form: `POST /v1/api/douyin/search/general-search-v1` with the body above minus `model`.
