@@ -797,11 +797,9 @@ def build_openapi(records: dict[str, dict], generated_at: str) -> dict:
     }
 
 
-def nice(n: int, headline: bool = False) -> str:
-    """Round down for marketing copy so numbers stay true as the catalog changes: 2,130 -> 2,000+, 176 -> 150+."""
-    if headline and n >= 2000:
-        step = 1000
-    elif n >= 1000:
+def nice(n: int) -> str:
+    """Round down for marketing copy so numbers stay true as the catalog changes: 2,972 -> 2,900+, 176 -> 150+."""
+    if n >= 1000:
         step = 100
     elif n >= 100:
         step = 50
@@ -820,10 +818,10 @@ def update_readme_counts(index: dict):
     vendors = Counter(m["vendor"] for m in apis)
     fq = index.get("free_quota") or {}
 
-    en = (f"<b>{nice(index['count'], True)} models &amp; APIs</b> · {nice(n_ai)} AI models · {nice(len(apis))} data APIs "
+    en = (f"<b>{nice(index['count'])} models &amp; APIs</b> · {nice(n_ai)} AI models · {nice(len(apis))} data APIs "
           f"from {nice(len(vendors))} platforms<br><b>{fq.get('daily_calls_per_org', 100)} free API calls / day</b>"
           " · <b>Free sandboxes</b> · <b>Free agents</b>")
-    zh = (f"<b>{nice(index['count'], True)} 个模型和 API</b> · {nice(n_ai)} 个 AI 模型 · {nice(len(apis))} 个数据 API，"
+    zh = (f"<b>{nice(index['count'])} 个模型和 API</b> · {nice(n_ai)} 个 AI 模型 · {nice(len(apis))} 个数据 API，"
           f"来自 {nice(len(vendors))} 个平台<br><b>每天 {fq.get('daily_calls_per_org', 100)} 次免费 API 调用</b>"
           " · <b>沙箱免费</b> · <b>Agent 免费</b>")
 
@@ -850,11 +848,15 @@ def update_readme_counts(index: dict):
     table_en = "\n".join(["| | Count | Includes |", "|---|---|---|", *rows_en])
     table_zh = "\n".join(["| | 数量 | 包括 |", "|---|---|---|", *rows_zh])
 
+    # inline counts in hand-written prose: <!-- n:total -->2,900+<!-- /n:total -->, <!-- n:platforms -->150+<!-- /n:platforms -->
+    inline = {"total": nice(index["count"]), "platforms": nice(len(vendors))}
     for fname, tag, text, table in (("README.md", "en", en, table_en), ("README.zh-CN.md", "zh", zh, table_zh)):
         path = ROOT / fname
         if not path.exists():
             continue
         body = path.read_text()
+        for key, val in inline.items():
+            body = re.sub(rf"<!-- n:{key} -->.*?<!-- /n:{key} -->", lambda _, k=key, v=val: f"<!-- n:{k} -->{v}<!-- /n:{k} -->", body)
         body = re.sub(rf"<!-- counts:{tag} -->.*?<!-- /counts:{tag} -->", lambda _: f"<!-- counts:{tag} -->{text}<!-- /counts:{tag} -->", body, flags=re.S)
         body = re.sub(rf"<!-- inside:{tag} -->.*?<!-- /inside:{tag} -->", lambda _: f"<!-- inside:{tag} -->\n{table}\n<!-- /inside:{tag} -->", body, flags=re.S)
         path.write_text(body)
@@ -869,7 +871,7 @@ def write_llms_txt(index: dict) -> None:
         "# SandBase",
         "",
         "> One API key to build your personal agent: AI models, data APIs, sandboxes and agents, pay as you go. "
-        f"{nice(index['count'], True)} capabilities ({nice(by_type.get('api', 0))} data APIs, "
+        f"{nice(index['count'])} capabilities ({nice(by_type.get('api', 0))} data APIs, "
         f"{nice(sum(n for t, n in by_type.items() if t != 'api'))} AI models), 100 free data-API calls a day, "
         "free sandboxes (E2B-compatible) and free Agents (OpenAI Agents API-compatible).",
         "",

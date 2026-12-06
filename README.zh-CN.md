@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <!-- counts:zh --><b>2,000+ 个模型和 API</b> · 700+ 个 AI 模型 · 2,200+ 个数据 API，来自 150+ 个平台<br><b>每天 100 次免费 API 调用</b> · <b>沙箱免费</b> · <b>Agent 免费</b><!-- /counts:zh -->
+  <!-- counts:zh --><b>2,900+ 个模型和 API</b> · 700+ 个 AI 模型 · 2,200+ 个数据 API，来自 150+ 个平台<br><b>每天 100 次免费 API 调用</b> · <b>沙箱免费</b> · <b>Agent 免费</b><!-- /counts:zh -->
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@
 
 ## 一次调用，拥有你的个人 Agent
 
-创建一个 Agent，交给它任务，拿到结果。每个 Agent 都能自己找到并调用 SandBase 上的 2,000+ 模型和 API，在自己的沙箱里干活。Agent 和沙箱免费，只为 Agent 用到的模型和 API 付费。
+创建一个 Agent，交给它任务，拿到结果。每个 Agent 都能自己找到并调用 SandBase 上的 <!-- n:total -->2,900+<!-- /n:total --> 模型和 API，在自己的沙箱里干活。Agent 和沙箱免费，只为 Agent 用到的模型和 API 付费。
 
 ```python
 # pip install "git+https://github.com/sandbaseai/sandbase#subdirectory=sdk/python"
@@ -57,7 +57,7 @@ Agent 可以发现 X API、读取输入 Schema 和价格，并调用它来生成
 
 | | 你的 Agent 得到什么 | 价格 |
 |---|---|---|
-| 🧰 **工具箱** | 2,000+ 模型和 API：LLM、图像、视频、音频，以及 100+ 平台的社媒、搜索、SEO、电商、金融数据 | 按量付费 · **每天 100 次免费 API 调用** |
+| 🧰 **工具箱** | <!-- n:total -->2,900+<!-- /n:total --> 模型和 API：LLM、图像、视频、音频，以及 <!-- n:platforms -->150+<!-- /n:platforms --> 平台的社媒、搜索、SEO、电商、金融数据 | 按量付费 · **每天 100 次免费 API 调用** |
 | 📦 **工作环境** | 隔离沙箱，可以运行代码、执行命令、读写文件，兼容 E2B SDK | **免费** |
 | 🤖 **任务** | 基于 OpenAgentCore 运行时的 Session、HTTP Service、定时任务，通过 OpenAI Agents API 调用 | **免费** |
 
@@ -115,11 +115,12 @@ TypeScript 和 Go 的用法一样，见 [`sdk/typescript`](sdk/typescript) 和 [
 |---|---|---|
 | **AI 模型** | 700+ | LLM 100+、视频 200+、图像 200+、音频 100+：Alibaba, Google, Kling, OpenAI, Meshy, ByteDance, MiniMax, Tripo3D 等 |
 | 社媒与内容 | 1,200+ | Douyin, TikTok, Instagram, Xiaohongshu, Weibo, YouTube, Zhihu, Bilibili, Kuaishou, LinkedIn 等 |
-| 搜索、SEO 与网页数据 | 250+ | DataForSEO, Ahrefs, Google, Similarweb, Brave, Bing, DuckDuckGo, Firecrawl, Artificial Analysis, arXiv 等 |
-| 电商、应用与点评 | 150+ | 1688, Amazon, GetApp, Temu, Taobao, Google Maps, TikTok Shop, Clutch, Google Play, JD.com 等 |
-| 金融、加密与市场 | 150+ | Polymarket, FRED, Financial Datasets, CoinGecko, Nasdaq, MarketBeat, SECForm4, StockAnalysis, Yahoo Finance, Kalshi 等 |
-| 公司、人物与招聘 | 50+ | Web3.career, Akta, Apollo, Levels.fyi, Y Combinator, Wellfound, Crunchbase, Glassdoor, Hunter, Indeed 等 |
-| 更多 | 300+ | Semrush, IMDb, AAA, Epic Games Store, H&M, Open-Meteo, Tendata, Baidu, Channel3, Eastmoney 等 |
+| 搜索、SEO 与网页数据 | 350+ | DataForSEO, Ahrefs, Google, Similarweb, Semrush, Baidu, Brave, Bing, DuckDuckGo, Firecrawl 等 |
+| 电商、应用与点评 | 200+ | 1688, Amazon, Epic Games Store, H&M, Channel3, GetApp, Temu, Taobao, Shop, TikTok Shop 等 |
+| 金融、加密与市场 | 200+ | Polymarket, FRED, Financial Datasets, CoinGecko, Nasdaq, MarketBeat, Eastmoney, SECForm4, X-Rates, XE 等 |
+| 公司、人物与招聘 | 70+ | Tendata, Web3.career, Akta, Apollo, Levels.fyi, Y Combinator, Wellfound, Crunchbase, Fundable, Glassdoor 等 |
+| 出行、本地生活与天气 | 70+ | AAA, Open-Meteo, Google Maps, Yellow Pages, Google Hotels, Google Flights, IQAir, AccuWeather, Tripadvisor, Yelp 等 |
+| 更多 | 10+ | ESPN, Vaquill, US Census 等 |
 <!-- /inside:zh -->
 
 每个模型和 API 都有一页文档，写明 schema、价格，并附四种语言的示例。完整列表见[全部模型和 API](docs/INDEX.md)，也可以[按平台浏览](docs/platforms/README.md)：[抖音](docs/platforms/douyin.md) · [小红书](docs/platforms/xiaohongshu.md) · [TikTok](docs/platforms/tiktok.md) · [Instagram](docs/platforms/instagram.md) · [YouTube](docs/platforms/youtube.md) · [微博](docs/platforms/weibo.md) · [知乎](docs/platforms/zhihu.md) · [B 站](docs/platforms/bilibili.md) · [OpenAI](docs/platforms/openai.md) · [可灵](docs/platforms/kwaivgi.md)
