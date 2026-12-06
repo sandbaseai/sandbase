@@ -1,6 +1,6 @@
-# Google models API: 92 endpoints with pricing and code examples
+# Google models API: 91 endpoints with pricing and code examples
 
-Call 92 Google models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 91 Google models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -48,7 +48,6 @@ Call 92 Google models through SandBase with one API key: no separate account, on
 | [`google/gemini-omni-flash/1.2/image-to-video`](../models/google/gemini-omni-flash/1.2/image-to-video.md) | Gemini Omni Flash 1.2 Image to Video by Google animates a still image into a 3–15 second clip with synchronized audio, with an optional… | from $0.069 to $3.15 per run, depending on parameters |
 | [`google/gemini-omni-flash/1.2/reference-to-video`](../models/google/gemini-omni-flash/1.2/reference-to-video.md) | Gemini Omni Flash 1.2 Reference to Video by Google generates a clip with synchronized audio guided by up to ten reference images and up to… | from $0.069 to $3.15 per run, depending on parameters |
 | [`google/gemini-omni-flash/1.2/text-to-video`](../models/google/gemini-omni-flash/1.2/text-to-video.md) | Gemini Omni Flash 1.2 is Google's text-to-video model. Generate 3–15 second clips with synchronized audio from a written prompt, at 360p… | from $0.069 to $3.15 per run, depending on parameters |
-| [`google/gemini-omni-flash/1.2/upscale`](../models/google/gemini-omni-flash/1.2/upscale.md) | Gemini Omni Flash 1.2 Upscale is Google's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from… | about $0.4095 per call |
 | [`google/gemini-omni-flash/edit`](../models/google/gemini-omni-flash/edit.md) | Gemini Omni Flash Edit by Google applies natural-language edits to an existing short video, such as changing style, lighting, or objects,… | about $1.2 per call |
 | [`google/gemini-omni-flash/image-to-video`](../models/google/gemini-omni-flash/image-to-video.md) | Gemini Omni Flash by Google - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion,… | from $0.39 to $1.3 per run, depending on parameters |
 | [`google/gemini-omni-flash/reference-to-video`](../models/google/gemini-omni-flash/reference-to-video.md) | Gemini Omni Flash Reference to Video by Google generates a short video with synchronized audio that keeps subjects, products, or style… | from $0.39 to $1.3 per run, depending on parameters |

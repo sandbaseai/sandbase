@@ -2,7 +2,7 @@
 
 `heygen/voice/turbo` · audio model · HeyGen · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.00018 per run, depending on parameters · **Modes:** async
+**Price:** from $0.000544 per run, depending on parameters · **Modes:** async
 
 HeyGen Voice Turbo turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice clone from a reference recording. Turbo is the faster, lower-cost tier.
 
@@ -12,7 +12,7 @@ HeyGen Voice Turbo turns text into natural, expressive speech in 39 languages wi
 
 | parameters | USD |
 |---|---|
-| defaults | 0.00018 |
+| defaults | 0.000544 |
 
 Formula: `len(params.text ?? "") / 1000 * 0.004`
 
@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "heygen/voice/turbo", "text": "Hello! This is HeyGen Voice, speaking on fal."}'
+  -d '{"model": "heygen/voice/turbo", "language": "en", "reference_audio": "https://static.sandbase.ai/examples/2c502f6e-d560-489f-adbb-72466f11e66c/input/fafd1d8e-92b1-45f4-ae9b-e531f444e364.wav", "text": "Welcome to the hall of old sea charts. These maps were drawn by hand, and some of them show islands that turned out not to exist at all."}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('heygen/voice/turbo', {'text': 'Hello! This is HeyGen Voice, speaking on fal.'})
+result = SandBase().run('heygen/voice/turbo', {'language': 'en', 'reference_audio': 'https://static.sandbase.ai/examples/2c502f6e-d560-489f-adbb-72466f11e66c/input/fafd1d8e-92b1-45f4-ae9b-e531f444e364.wav', 'text': 'Welcome to the hall of old sea charts. These maps were drawn by hand, and some of them show islands that turned out not to exist at all.'})
 print(result["outputs"])
 ```
 
@@ -43,7 +43,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("heygen/voice/turbo", {
-  "text": "Hello! This is HeyGen Voice, speaking on fal."
+  "language": "en",
+  "reference_audio": "https://static.sandbase.ai/examples/2c502f6e-d560-489f-adbb-72466f11e66c/input/fafd1d8e-92b1-45f4-ae9b-e531f444e364.wav",
+  "text": "Welcome to the hall of old sea charts. These maps were drawn by hand, and some of them show islands that turned out not to exist at all."
 });
 console.log(result.outputs);
 ```
@@ -53,7 +55,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "heygen/voice/turbo", sandbase.Params{
-	"text": "Hello! This is HeyGen Voice, speaking on fal.",
+	"language": "en",
+	"reference_audio": "https://static.sandbase.ai/examples/2c502f6e-d560-489f-adbb-72466f11e66c/input/fafd1d8e-92b1-45f4-ae9b-e531f444e364.wav",
+	"text": "Welcome to the hall of old sea charts. These maps were drawn by hand, and some of them show islands that turned out not to exist at all.",
 })
 ```
 

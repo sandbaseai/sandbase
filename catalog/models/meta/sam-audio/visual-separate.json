@@ -30,9 +30,6 @@
       "video": {
         "type": "string",
         "title": "Video",
-        "examples": [
-          "https://v3b.fal.media/files/b/0a8850d1/gff7zKI-6XwIbBBip4946_office.mp4"
-        ],
         "description": "Video file or URL to process (MP4, MOV, etc.)."
       },
       "prompt": {

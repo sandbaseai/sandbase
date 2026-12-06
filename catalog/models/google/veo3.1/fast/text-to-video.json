@@ -35,9 +35,6 @@
       "prompt": {
         "type": "string",
         "title": "Prompt",
-        "examples": [
-          "Two person street interview in New York City.\nSample Dialogue:\nHost: \"Did you hear the news?\"\nPerson: \"Yes! Veo 3.1 is now available on fal. If you want to see it, go check their website.\""
-        ],
         "maxLength": 20000,
         "description": "The text prompt describing the video you want to generate"
       },
@@ -301,18 +298,6 @@
     ]
   },
   "examples": [
-    {
-      "input": {
-        "prompt": "Two person street interview in New York City.\nSample Dialogue:\nHost: \"Did you hear the news?\"\nPerson: \"Yes! Veo 3.1 is now available on fal. If you want to see it, go check their website.\""
-      },
-      "output": [
-        {
-          "poster": "https://static.sandbase.ai/examples/posters/c0b5f95d4906de9fa834.jpg",
-          "url": "https://static.sandbase.ai/examples/c1de6ce6-4f61-44b7-8539-176f63874ba9/output/562b899b-77e5-4454-8e71-d932e0cabfa4.mp4"
-        }
-      ],
-      "default": true
-    },
     {
       "input": {
         "aspect_ratio": "16:9",

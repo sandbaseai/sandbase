@@ -1,12 +1,12 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-06T14:11:19Z",
+ "generated_at": "2026-12-06T08:24:36Z",
  "base_url": "https://api.sandbase.ai",
- "count": 2973,
+ "count": 2972,
  "counts_by_type": {
   "api": 2248,
   "image": 222,
-  "video": 217,
+  "video": 216,
   "audio": 146,
   "llm": 138,
   "embedding": 2
@@ -33918,7 +33918,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "per_call",
-    "usd_per_call": 0.001
+    "usd_per_call": 0.001,
+    "free_quota": true
    },
    "record": "catalog/models/tiktok/app-v3/content-translate.json"
   },
@@ -47471,8 +47472,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.00135,
-    "usd_to": 0.00135
+    "usd_from": 0.00423,
+    "usd_to": 0.00423
    },
    "record": "catalog/models/heygen/voice.json"
   },
@@ -47491,8 +47492,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.00018,
-    "usd_to": 0.00018
+    "usd_from": 0.000544,
+    "usd_to": 0.000544
    },
    "record": "catalog/models/heygen/voice/turbo.json"
   },
@@ -59463,25 +59464,6 @@
    "record": "catalog/models/google/gemini-omni-flash/1.2/text-to-video.json"
   },
   {
-   "name": "google/gemini-omni-flash/1.2/upscale",
-   "display_name": "Gemini Omni Flash 1.2 Upscale",
-   "type": "video",
-   "vendor": "Google",
-   "description": "Gemini Omni Flash 1.2 Upscale is Google's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.",
-   "tags": [
-    "video-to-video"
-   ],
-   "modes": [
-    "async"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.4095
-   },
-   "record": "catalog/models/google/gemini-omni-flash/1.2/upscale.json"
-  },
-  {
    "name": "google/gemini-omni-flash/edit",
    "display_name": "Gemini Omni Flash Edit",
    "type": "video",
@@ -61294,7 +61276,7 @@
    "display_name": "MiniMax H3 Max Turbo Image to Video",
    "type": "video",
    "vendor": "MiniMax",
-   "description": "MiniMax H3 Max Turbo, the fastest tier of the H3 family post-trained by fal, animates a first frame (and optional last frame) into a 5-15 second video with native audio.",
+   "description": "MiniMax H3 Max Turbo, the fastest tier of the H3 family, animates a first frame (and optional last frame) into a 5-15 second video with native audio.",
    "tags": [
     "image-to-video"
    ],
@@ -61314,7 +61296,7 @@
    "display_name": "MiniMax H3 Max Turbo Text to Video",
    "type": "video",
    "vendor": "MiniMax",
-   "description": "MiniMax H3 Max Turbo, the fastest tier of the H3 family post-trained by fal, turns a text prompt into a 5-15 second video with native audio.",
+   "description": "MiniMax H3 Max Turbo, the fastest tier of the H3 family, turns a text prompt into a 5-15 second video with native audio.",
    "tags": [
     "text-to-video"
    ],
@@ -61334,10 +61316,9 @@
    "display_name": "MiniMax H3 Max Turbo Video Extend",
    "type": "video",
    "vendor": "MiniMax",
-   "description": "MiniMax H3 Max Turbo, the fastest tier of the H3 family post-trained by fal, continues an existing video with 1-15 seconds of new footage with native audio.",
+   "description": "MiniMax H3 Max Turbo, the fastest tier of the H3 family, continues an existing video with 1-15 seconds of new footage with native audio.",
    "tags": [
-    "video-to-video",
-    "video-extend"
+    "video-to-video"
    ],
    "modes": [
     "async"
@@ -62211,7 +62192,7 @@
   }
  ],
  "free_quota": {
-  "apis": 200,
+  "apis": 201,
   "daily_calls_per_org": 100,
   "note": "Shared across all free-quota APIs per organization; resets 00:00 UTC."
  },

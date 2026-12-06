@@ -35,9 +35,6 @@
       "image": {
         "type": "string",
         "title": "Image Url",
-        "examples": [
-          "https://v3b.fal.media/files/b/0a90062c/A7EIviZqNxZ2HAs0yHeZ6_77a05b99-8588-4ffc-90aa-be7f9d34e9d3.png"
-        ],
         "description": "URL of the image to animate. The image should contain a clear face."
       },
       "voice": {

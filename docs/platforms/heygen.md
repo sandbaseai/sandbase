@@ -20,8 +20,8 @@ Call 18 HeyGen models through SandBase with one API key: no separate account, on
 | [`heygen/lipsync/precision`](../models/heygen/lipsync/precision.md) | HeyGen v3 Lipsync (precision) replaces the speech in a video and re-syncs the speaker's lips to the new audio. | about $0.5 per call |
 | [`heygen/lipsync/speed`](../models/heygen/lipsync/speed.md) | HeyGen v3 Lipsync (speed) replaces the speech in a video and re-syncs the speaker's lips to the new audio. | about $0.25 per call |
 | [`heygen/video-agent/v3`](../models/heygen/video-agent/v3.md) | HeyGen Video Agent V3 turns one text prompt describing topic, audience, length, and tone into a complete presenter video, choosing the… | about $1.02 per call |
-| [`heygen/voice`](../models/heygen/voice.md) | HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice clone from a reference… | from $0.00135 per run, depending on parameters |
-| [`heygen/voice/turbo`](../models/heygen/voice/turbo.md) | HeyGen Voice Turbo turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice clone from a… | from $0.00018 per run, depending on parameters |
+| [`heygen/voice`](../models/heygen/voice.md) | HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice clone from a reference… | from $0.00423 per run, depending on parameters |
+| [`heygen/voice/turbo`](../models/heygen/voice/turbo.md) | HeyGen Voice Turbo turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice clone from a… | from $0.000544 per run, depending on parameters |
 
 ## Quick start
 

@@ -113,9 +113,6 @@
           "properties": {
             "url": {
               "type": "string",
-              "examples": [
-                "https://v3b.fal.media/files/b/0a8c9189/n9z3uUDPqmU2msAtqr25-_output.mp4"
-              ],
               "description": "The URL where the generated content can be downloaded from."
             },
             "content_type": {

@@ -67,11 +67,6 @@
           "_fal_ui_field": "image"
         },
         "title": "Images",
-        "examples": [
-          "https://v3.fal.media/files/panda/l7mQrG8plbB42lBNqVjm0_image.png",
-          "https://v3b.fal.media/files/b/kangaroo/scq50Bf1PB2NZOW8szphV_image.png",
-          "https://v3.fal.media/files/penguin/X21qtlVMazAtljzRCJD2__image.png"
-        ],
         "maxItems": 5,
         "minItems": 1,
         "description": "1 to 5 images of the object."

@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/qwen-audio-3-tts", "language": "English", "text": "Hello! This is Qwen Audio 3.0 speaking on fal.", "voice": "Cherry"}'
+  -d '{"model": "alibaba/qwen-audio-3-tts", "language": "Chinese", "text": "欢迎收听《老物件》。今天我们聊一把折扇：竹子做骨，宣纸做面，一开一合之间，藏着几百年的手艺。", "voice": "Cherry"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/qwen-audio-3-tts', {'language': 'English', 'text': 'Hello! This is Qwen Audio 3.0 speaking on fal.', 'voice': 'Cherry'})
+result = SandBase().run('alibaba/qwen-audio-3-tts', {'language': 'Chinese', 'text': '欢迎收听《老物件》。今天我们聊一把折扇：竹子做骨，宣纸做面，一开一合之间，藏着几百年的手艺。', 'voice': 'Cherry'})
 print(result["outputs"])
 ```
 
@@ -43,8 +43,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("alibaba/qwen-audio-3-tts", {
-  "language": "English",
-  "text": "Hello! This is Qwen Audio 3.0 speaking on fal.",
+  "language": "Chinese",
+  "text": "欢迎收听《老物件》。今天我们聊一把折扇：竹子做骨，宣纸做面，一开一合之间，藏着几百年的手艺。",
   "voice": "Cherry"
 });
 console.log(result.outputs);
@@ -55,8 +55,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "alibaba/qwen-audio-3-tts", sandbase.Params{
-	"language": "English",
-	"text": "Hello! This is Qwen Audio 3.0 speaking on fal.",
+	"language": "Chinese",
+	"text": "欢迎收听《老物件》。今天我们聊一把折扇：竹子做骨，宣纸做面，一开一合之间，藏着几百年的手艺。",
 	"voice": "Cherry",
 })
 ```

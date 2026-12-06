@@ -99,9 +99,6 @@
           "properties": {
             "url": {
               "type": "string",
-              "examples": [
-                "https://fal.media/files/kangaroo/E_itKJKZKRNaO-QtU77k1_tmpe1qso5xp.wav"
-              ],
               "description": "The URL where the generated audio can be downloaded from."
             },
             "content_type": {

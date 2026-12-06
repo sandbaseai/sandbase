@@ -1,13 +1,13 @@
 # SandBase capability index
 
-2973 capabilities · generated 2026-12-06T14:11:19Z
+2972 capabilities · generated 2026-12-06T08:24:36Z
 
 - [api](#api) (2248)
 - [audio](#audio) (146)
 - [embedding](#embedding) (2)
 - [image](#image) (222)
 - [llm](#llm) (138)
-- [video](#video) (217)
+- [video](#video) (216)
 
 ## api
 
@@ -1636,7 +1636,7 @@
 | [`tiktok/analytics/video-metrics`](models/tiktok/analytics/video-metrics.md) | 0.001 / call (free quota) | sync | Retrieve detailed analytics for TikTok videos, including total views, likes, comments, favorites, and 14-day daily… |
 | [`tiktok/app-v3/check-live-room-online`](models/tiktok/app-v3/check-live-room-online.md) | 0.001 / call | sync | Check whether a TikTok LIVE room is currently live by room ID. |
 | [`tiktok/app-v3/check-live-room-online-batch`](models/tiktok/app-v3/check-live-room-online-batch.md) | 0.01 / call | sync | Returns the online availability status for multiple TikTok broadcast rooms in a single request. Accepts a list of up… |
-| [`tiktok/app-v3/content-translate`](models/tiktok/app-v3/content-translate.md) | 0.001 / call | sync | Translates provided text content into a designated target language. Accepts source text up to 5000 characters and… |
+| [`tiktok/app-v3/content-translate`](models/tiktok/app-v3/content-translate.md) | 0.001 / call (free quota) | sync | Translates provided text content into a designated target language. Accepts source text up to 5000 characters and… |
 | [`tiktok/app-v3/creator-search-insights`](models/tiktok/app-v3/creator-search-insights.md) | 0.001 / call (free quota) | sync | Get TikTok Creator Search Insights: trending search queries with popularity scores, trend history and video counts,… |
 | [`tiktok/app-v3/creator-search-insights-detail`](models/tiktok/app-v3/creator-search-insights-detail.md) | 0.001 / call (free quota) | sync | Get detailed statistics for a TikTok Creator Search Insights query: popularity over time and audience breakdown by… |
 | [`tiktok/app-v3/creator-search-insights-trend`](models/tiktok/app-v3/creator-search-insights-trend.md) | 0.001 / call | sync | Returns creator search insights trend data, covering search popularity across regions and time periods for a specified… |
@@ -2297,8 +2297,8 @@
 | [`google/lyria-3.5`](models/google/lyria-3.5.md) | 0 / 0 per 1M tok | async | Lyria 3.5 is Google's flagship music generation model for full-length songs up to a few minutes, with verses,… |
 | [`heygen/heygen-voice`](models/heygen/heygen-voice.md) | 0.03 | async | HeyGen Voice turns text into natural speech in 39 languages, with 24 public voices or a cloned voice from a reference… |
 | [`heygen/heygen-voice/turbo`](models/heygen/heygen-voice/turbo.md) | 0.004 | async | HeyGen Voice Turbo is the faster, lower-cost HeyGen text-to-speech model, with the same voices, languages and voice… |
-| [`heygen/voice`](models/heygen/voice.md) | 0.00135 | async | HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice… |
-| [`heygen/voice/turbo`](models/heygen/voice/turbo.md) | 0.00018 | async | HeyGen Voice Turbo turns text into natural, expressive speech in 39 languages with 24 public voices or an instant… |
+| [`heygen/voice`](models/heygen/voice.md) | 0.00423 | async | HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice… |
+| [`heygen/voice/turbo`](models/heygen/voice/turbo.md) | 0.000544 | async | HeyGen Voice Turbo turns text into natural, expressive speech in 39 languages with 24 public voices or an instant… |
 | [`inworld/tts-1.5-max`](models/inworld/tts-1.5-max.md) | 0.00039 | async | Inworld TTS 1.5 Max converts text into natural, expressive speech with 113 preset voices across 15 languages,… |
 | [`kwaivgi/kling-tts`](models/kwaivgi/kling-tts.md) | 0.007 / call | async | Kling TTS by Kuaishou converts up to 500 characters of text into speech with 46 preset Chinese and English voices and… |
 | [`kwaivgi/kling-video/create-voice`](models/kwaivgi/kling-video/create-voice.md) | 0.007 / call | async | Kling Create Voice turns a 5-30 second voice sample into a reusable custom voice ID. Pass the returned voice_id in… |
@@ -2874,7 +2874,6 @@
 | [`google/gemini-omni-flash/1.2/image-to-video`](models/google/gemini-omni-flash/1.2/image-to-video.md) | 0.069–3.15 | async | Gemini Omni Flash 1.2 Image to Video by Google animates a still image into a 3–15 second clip with synchronized audio,… |
 | [`google/gemini-omni-flash/1.2/reference-to-video`](models/google/gemini-omni-flash/1.2/reference-to-video.md) | 0.069–3.15 | async | Gemini Omni Flash 1.2 Reference to Video by Google generates a clip with synchronized audio guided by up to ten… |
 | [`google/gemini-omni-flash/1.2/text-to-video`](models/google/gemini-omni-flash/1.2/text-to-video.md) | 0.069–3.15 | async | Gemini Omni Flash 1.2 is Google's text-to-video model. Generate 3–15 second clips with synchronized audio from a… |
-| [`google/gemini-omni-flash/1.2/upscale`](models/google/gemini-omni-flash/1.2/upscale.md) | ~0.4095 | async | Gemini Omni Flash 1.2 Upscale is Google's video-to-video AI model. Transform, enhance, and edit video content using… |
 | [`google/gemini-omni-flash/edit`](models/google/gemini-omni-flash/edit.md) | ~1.2 | async | Gemini Omni Flash Edit by Google applies natural-language edits to an existing short video, such as changing style,… |
 | [`google/gemini-omni-flash/image-to-video`](models/google/gemini-omni-flash/image-to-video.md) | 0.39–1.3 | async | Gemini Omni Flash by Google - animate still images into dynamic videos with AI. Transform photos into cinematic clips… |
 | [`google/gemini-omni-flash/reference-to-video`](models/google/gemini-omni-flash/reference-to-video.md) | 0.39–1.3 | async | Gemini Omni Flash Reference to Video by Google generates a short video with synchronized audio that keeps subjects,… |
@@ -2965,9 +2964,9 @@
 | [`meigen/infinitetalk/image-to-video`](models/meigen/infinitetalk/image-to-video.md) | ~2.32 | async | InfiniteTalk turns a portrait image and speech audio into a long-form talking video with natural lip sync, head and… |
 | [`meigen/infinitetalk/text-to-video`](models/meigen/infinitetalk/text-to-video.md) | ~2.32 | async | InfiniteTalk speaks the given text with a chosen voice and animates the portrait into a talking video. |
 | [`meigen/infinitetalk/video-to-video`](models/meigen/infinitetalk/video-to-video.md) | ~3.48 | async | InfiniteTalk dubs an existing video: it re-animates lips, face and body to match new speech audio. |
-| [`minimax/h3-max-turbo/image-to-video`](models/minimax/h3-max-turbo/image-to-video.md) | 0.125–1.2 | async | MiniMax H3 Max Turbo, the fastest tier of the H3 family post-trained by fal, animates a first frame (and optional last… |
-| [`minimax/h3-max-turbo/text-to-video`](models/minimax/h3-max-turbo/text-to-video.md) | 0.125–1.2 | async | MiniMax H3 Max Turbo, the fastest tier of the H3 family post-trained by fal, turns a text prompt into a 5-15 second… |
-| [`minimax/h3-max-turbo/video-extend`](models/minimax/h3-max-turbo/video-extend.md) | 0.025–2.4 | async | MiniMax H3 Max Turbo, the fastest tier of the H3 family post-trained by fal, continues an existing video with 1-15… |
+| [`minimax/h3-max-turbo/image-to-video`](models/minimax/h3-max-turbo/image-to-video.md) | 0.125–1.2 | async | MiniMax H3 Max Turbo, the fastest tier of the H3 family, animates a first frame (and optional last frame) into a 5-15… |
+| [`minimax/h3-max-turbo/text-to-video`](models/minimax/h3-max-turbo/text-to-video.md) | 0.125–1.2 | async | MiniMax H3 Max Turbo, the fastest tier of the H3 family, turns a text prompt into a 5-15 second video with native audio. |
+| [`minimax/h3-max-turbo/video-extend`](models/minimax/h3-max-turbo/video-extend.md) | 0.025–2.4 | async | MiniMax H3 Max Turbo, the fastest tier of the H3 family, continues an existing video with 1-15 seconds of new footage… |
 | [`minimax/h3-max/image-to-video`](models/minimax/h3-max/image-to-video.md) | 0.25–1.2 | async | MiniMax H3 Max by MiniMax animates a first frame, optionally toward a last frame, into a 5-15 second video with native… |
 | [`minimax/h3-max/reference-to-video`](models/minimax/h3-max/reference-to-video.md) | ~0.4 | async | MiniMax H3 Max by MiniMax generates a 5-15 second video with native audio at 480P or 768P that keeps subjects, motion,… |
 | [`minimax/h3-max/text-to-video`](models/minimax/h3-max/text-to-video.md) | 0.25–1.2 | async | MiniMax H3 Max by MiniMax turns a text prompt into a 5-15 second video with native audio at 480P or 768P, generating… |

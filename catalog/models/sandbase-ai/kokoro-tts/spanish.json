@@ -101,9 +101,6 @@
           "properties": {
             "url": {
               "type": "string",
-              "examples": [
-                "https://fal.media/files/monkey/5rBM3qVCED73Lxs5XLcwj_tmp4f2z_qrf.wav"
-              ],
               "description": "The URL where the generated audio can be downloaded from."
             },
             "content_type": {

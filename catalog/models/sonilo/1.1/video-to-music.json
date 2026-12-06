@@ -30,9 +30,6 @@
       "video": {
         "type": "string",
         "title": "Video",
-        "examples": [
-          "https://v3b.fal.media/files/b/0a9ddd00/2QssaYyFxstvVlmIraSns_Sonilo_Demo_Original_1.mp4"
-        ],
         "description": "Source video file or URL to score."
       },
       "prompt": {
@@ -106,9 +103,6 @@
           "properties": {
             "url": {
               "type": "string",
-              "examples": [
-                "https://v3b.fal.media/files/b/0a9ddd01/p5KXdY9tTYJH4f-ZQnZJ__Sonilo_Demo_Original_1_gen.m4a"
-              ],
               "description": "The URL where the generated content can be downloaded from."
             },
             "content_type": {

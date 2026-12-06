@@ -30,9 +30,6 @@
       "audio": {
         "type": "string",
         "title": "Audio",
-        "examples": [
-          "https://v3b.fal.media/files/b/0a8a4022/DLoZhabKeVjd3urncoRE4_dirty.mp3"
-        ],
         "description": "Speech audio file or URL to enhance."
       },
       "output_format": {

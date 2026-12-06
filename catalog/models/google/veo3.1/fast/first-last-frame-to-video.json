@@ -44,9 +44,6 @@
       "prompt": {
         "type": "string",
         "title": "Prompt",
-        "examples": [
-          "A woman looks into the camera, breathes in, then exclaims energetically, \"have you guys checked out Veo3.1 First-Last-Frame-to-Video on Fal? It's incredible!\""
-        ],
         "maxLength": 20000,
         "description": "The text prompt describing the video you want to generate"
       },

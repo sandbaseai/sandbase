@@ -31,17 +31,11 @@
       "audio": {
         "type": "string",
         "title": "Audio",
-        "examples": [
-          "https://v3.fal.media/files/rabbit/Ql3ade3wEKlZXRQLRbhxm_tts.mp3"
-        ],
         "description": "Input audio URL."
       },
       "video": {
         "type": "string",
         "title": "Video",
-        "examples": [
-          "https://v3.fal.media/files/monkey/q1fDPhrpfjfsaRmbhTed4_influencer.mp4"
-        ],
         "description": "Input video URL."
       }
     }

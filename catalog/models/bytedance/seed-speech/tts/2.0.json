@@ -201,9 +201,6 @@
           "properties": {
             "url": {
               "type": "string",
-              "examples": [
-                "https://v3b.fal.media/files/b/0a9abcc6/Si0ucRYji4wPj7Z2H2XFL_audio.mp3"
-              ],
               "description": "The URL where the generated content can be downloaded from."
             },
             "content_type": {

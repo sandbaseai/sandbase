@@ -4,7 +4,7 @@
   "type": "video",
   "vendor": "MiniMax",
   "vendor_slug": "minimax",
-  "description": "MiniMax H3 Max Turbo, the fastest tier of the H3 family post-trained by fal, animates a first frame (and optional last frame) into a 5-15 second video with native audio.",
+  "description": "MiniMax H3 Max Turbo, the fastest tier of the H3 family, animates a first frame (and optional last frame) into a 5-15 second video with native audio.",
   "tags": [
     "image-to-video"
   ],
@@ -215,23 +215,10 @@
         }
       ],
       "default": true
-    },
-    {
-      "input": {
-        "duration": 5,
-        "image": "https://static.sandbase.ai/examples/b11939d1-f788-4839-867d-e63dd52f2a8b/input/e49e7ed8-66e5-4bc8-95e6-9f54f8955aea.jpg",
-        "prompt": "Dad opens the basket and hands out sandwiches, the kids grab strawberries, a breeze lifts the corner of the blanket, laughter",
-        "resolution": "768P"
-      },
-      "output": [
-        {
-          "url": "https://static.sandbase.ai/examples/b11939d1-f788-4839-867d-e63dd52f2a8b/output/46c68e7e-05ae-44ed-9b27-c648510065e6.mp4"
-        }
-      ]
     }
   ],
   "readme": "# MiniMax H3 Max Turbo Image to Video\n\nMiniMax H3 Max Turbo image-to-video: the fastest H3 tier, animating a first frame (and optional last frame) into a 5–15 second clip.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `end_image` | image URL | — | Optional last frame. |\n| `resolution` | `480P` / `768P` / `1080P` | `768P` | Sets the per-second rate. |\n| `duration` | integer 5–15 | 5 | Output length in seconds. |\n| `target_audio_url` | audio URL | — | Optional audio the clip should follow. |\n| `prompt_expansion_mode` | string | `balanced` | `balanced` rewrites the prompt lightly; `quality` expands it more for richer detail. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\nYou pay for new seconds: $0.025 at 480P, $0.04 at 768P, $0.08 at 1080P.\n\n| Output | 480P | 768P | 1080P |\n|---|---|---|---|\n| 5s (default) | $0.125 | $0.20 | $0.40 |\n| 10s | $0.25 | $0.40 | $0.80 |\n| 15s | $0.375 | $0.60 | $1.20 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound in order.\n- Quote dialogue and name the speaker.\n\n## Also on SandBase\n\nOther H3 Max Turbo endpoints: `minimax/h3-max-turbo/text-to-video`, `minimax/h3-max-turbo/video-extend`, `minimax/h3-max/text-to-video` (H3 Max).\n",
-  "cover_url": "https://static.sandbase.ai/covers/minimax/h3-max-turbo/image-to-video/cover-v9-41beef9e7d.jpg",
+  "cover_url": "https://static.sandbase.ai/covers/minimax/h3-max/image-to-video/cover-flare-20261004175940.webp",
   "page_url": "https://www.sandbase.ai/model/minimax/h3-max-turbo/image-to-video",
   "published_at": "2026-09-02T17:55:11.477Z",
   "created_at": "2026-10-06T10:47:40.285Z"

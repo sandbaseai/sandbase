@@ -46,9 +46,6 @@
       "prompt": {
         "type": "string",
         "title": "Prompt",
-        "examples": [
-          "A high-fashion magazine cover featuring an android in an avant-garde geometric cloth dress, with logo prints from @Image1. The backdrop is an eye-catching scenery. The title text 'FAL MAGAZINE' spans the top in bold white serif font. Overlay text at the bottom right reads 'THE FUTURE OF AI' in a sleek, thin sans-serif font."
-        ],
         "description": "The prompt to generate an image from."
       },
       "aspect_ratio": {
@@ -143,17 +140,6 @@
     "per_call": 0.1
   },
   "examples": [
-    {
-      "input": {
-        "prompt": "A high-fashion magazine cover featuring an android in an avant-garde geometric cloth dress, with logo prints from @Image1. The backdrop is an eye-catching scenery. The title text 'FAL MAGAZINE' spans the top in bold white serif font. Overlay text at the bottom right reads 'THE FUTURE OF AI' in a sleek, thin sans-serif font."
-      },
-      "output": [
-        {
-          "url": "https://static.sandbase.ai/examples/dcc744ea-18b7-46e5-b2de-bafdb1626ed6/output/0aeca521-0c58-4f3b-adcc-45cc7c336148.jpg"
-        }
-      ],
-      "default": true
-    },
     {
       "input": {
         "aspect_ratio": "3:4",

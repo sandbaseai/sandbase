@@ -31,9 +31,6 @@
       "audio": {
         "type": "string",
         "title": "Audio",
-        "examples": [
-          "https://v3b.fal.media/files/b/0a8853d1/T7zRmsiculA6u_V6RCF2c_man.mp3"
-        ],
         "description": "Audio file or URL to process."
       },
       "spans": {

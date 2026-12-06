@@ -103,9 +103,6 @@
           "properties": {
             "url": {
               "type": "string",
-              "examples": [
-                "https://fal.media/files/lion/piLhqKO8LJxrWaNg2dVUv_tmpp6eff6zl.wav"
-              ],
               "description": "The URL where the generated audio can be downloaded from."
             },
             "content_type": {

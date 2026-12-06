@@ -28,7 +28,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/qwen-image-3/text-to-image", "prompt": "Night photo inside a small Brooklyn neon sign workshop, a glowing pink neon sign reading \"OPEN LATE\" hangs on a brick wall, glass tubes and tools on the workbench, reflections on the concrete floor, cinematic", "resolution": "1K"}'
+  -d '{"model": "alibaba/qwen-image-3/text-to-image", "prompt": "A cute baby koala holding a card that says \"Qwen Image 3 is now available\" while on a water slide"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -36,7 +36,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/qwen-image-3/text-to-image', {'prompt': 'Night photo inside a small Brooklyn neon sign workshop, a glowing pink neon sign reading "OPEN LATE" hangs on a brick wall, glass tubes and tools on the workbench, reflections on the concrete floor, cinematic', 'resolution': '1K'})
+result = SandBase().run('alibaba/qwen-image-3/text-to-image', {'prompt': 'A cute baby koala holding a card that says "Qwen Image 3 is now available" while on a water slide'})
 print(result["outputs"])
 ```
 
@@ -46,8 +46,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("alibaba/qwen-image-3/text-to-image", {
-  "prompt": "Night photo inside a small Brooklyn neon sign workshop, a glowing pink neon sign reading \"OPEN LATE\" hangs on a brick wall, glass tubes and tools on the workbench, reflections on the concrete floor, cinematic",
-  "resolution": "1K"
+  "prompt": "A cute baby koala holding a card that says \"Qwen Image 3 is now available\" while on a water slide"
 });
 console.log(result.outputs);
 ```
@@ -57,8 +56,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "alibaba/qwen-image-3/text-to-image", sandbase.Params{
-	"prompt": "Night photo inside a small Brooklyn neon sign workshop, a glowing pink neon sign reading \"OPEN LATE\" hangs on a brick wall, glass tubes and tools on the workbench, reflections on the concrete floor, cinematic",
-	"resolution": "1K",
+	"prompt": "A cute baby koala holding a card that says \"Qwen Image 3 is now available\" while on a water slide",
 })
 ```
 
@@ -75,7 +73,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `seed` | integer |  | Random seed for reproducibility (0-2147483647).  |
 | `prompt` | string | yes | Text prompt describing the desired image. Supports Chinese and English. Max 5000 characters.  |
 | `num_images` | integer |  |  default `1`; range 1–6 |
-| `resolution` | string |  | Output resolution tier used by fal billing. one of: `1K`, `2K`; default `"1K"` |
+| `resolution` | string |  | Output resolution tier; the price depends on it. one of: `1K`, `2K`; default `"1K"` |
 | `output_format` | string |  | The format of the generated image. one of: `jpeg`, `png`; default `"png"` |
 
 ## Details

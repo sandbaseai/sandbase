@@ -44,9 +44,6 @@
       "model_url": {
         "type": "string",
         "title": "Model URL",
-        "examples": [
-          "https://v3b.fal.media/files/b/0a8439f9/5LVt3C2YesqnQzg-CxPpu_combined_bodies.glb"
-        ],
         "description": "URL of the SAM 3D Body mesh (.ply or .glb) to align."
       },
       "focal_length": {

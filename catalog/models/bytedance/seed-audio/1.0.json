@@ -164,9 +164,6 @@
           "properties": {
             "url": {
               "type": "string",
-              "examples": [
-                "https://v3b.fal.media/files/b/0aa97081/TYxWX8Yp1jjq9qObOdSRn_speech.mp3"
-              ],
               "description": "The URL where the generated audio can be downloaded from."
             },
             "content_type": {

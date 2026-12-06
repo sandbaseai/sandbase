@@ -163,17 +163,6 @@
   "examples": [
     {
       "input": {
-        "text": "Hello world! Kling TTS is available on FAL!"
-      },
-      "output": [
-        {
-          "url": "https://static.sandbase.ai/examples/3500254f-ff5c-4e16-8665-0fe746a06a5a/output/5e3ef736-9510-4e9c-8283-74044afcb243.mp3"
-        }
-      ],
-      "default": true
-    },
-    {
-      "input": {
         "text": "Once upon a time, a little striped sock woke up in the laundry basket and found its partner was gone. It searched under the bed, behind the dryer, and inside a boot, until at last it heard a tiny voice from the pillowcase.",
         "voice_id": "calm_story1",
         "voice_speed": 0.9

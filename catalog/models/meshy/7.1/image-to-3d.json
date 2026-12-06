@@ -28,9 +28,6 @@
       "image": {
         "type": "string",
         "title": "Image",
-        "examples": [
-          "https://v3b.fal.media/files/b/zebra/3osHJDI8IZ2wl6sGtEUeB_image.png"
-        ],
         "description": "Image URL or base64 data URI for 3D model creation. Supports .jpg, .jpeg, and .png formats. Also supports AVIF and HEIF formats which will be automatically converted."
       },
       "topology": {

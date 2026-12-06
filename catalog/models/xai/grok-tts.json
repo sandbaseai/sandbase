@@ -25,9 +25,6 @@
       "text": {
         "type": "string",
         "title": "Text",
-        "examples": [
-          "Hello! This is xAI text to speech, brought to you by Fal AI."
-        ],
         "maxLength": 15000,
         "minLength": 1,
         "description": "The text to convert to speech. Maximum 15,000 characters. Supports speech tags for expressive delivery: inline tags like [laugh], [pause], [sigh] and wrapping tags like <whisper>text</whisper>, <slow>text</slow>."

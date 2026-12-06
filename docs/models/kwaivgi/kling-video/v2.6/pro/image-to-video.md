@@ -76,7 +76,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `prompt` | string | yes | Prompt  |
 | `duration` | integer |  | The duration of the generated video in seconds one of: `5`, `10`; default `5` |
 | `end_image` | string |  | URL of the image to be used for the end of the video  |
-| `voice_ids` | array |  | Optional Voice IDs for video generation. Reference voices in your prompt with <<<voice_1>>> and <<<voice_2>>> (maximum 2 voices per task). Get voice IDs from the kling video create-voice endpoint:…  |
+| `voice_ids` | array |  | Optional Voice IDs for video generation. Reference voices in your prompt with <<<voice_1>>> and <<<voice_2>>> (maximum 2 voices per task). Get voice IDs from the `kwaivgi/kling-video/create-voice` model.  |
 | `generate_audio` | boolean |  | Whether to generate native audio for the video. Supports Chinese and English voice output. Other languages are automatically translated to English. For English speech, use lowercase letters; for acronyms or proper… default `true` |
 
 ## Details

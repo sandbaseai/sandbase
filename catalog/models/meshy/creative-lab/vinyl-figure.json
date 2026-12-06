@@ -28,9 +28,6 @@
       "image": {
         "type": "string",
         "title": "Image",
-        "examples": [
-          "https://v3b.fal.media/files/b/zebra/3osHJDI8IZ2wl6sGtEUeB_image.png"
-        ],
         "description": "Photo of the subject, as an image URL or base64 data URI (JPG, PNG or WebP)."
       }
     }

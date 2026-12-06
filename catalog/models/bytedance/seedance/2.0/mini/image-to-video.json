@@ -36,9 +36,6 @@
       "image": {
         "type": "string",
         "title": "Image",
-        "examples": [
-          "https://v3b.fal.media/files/b/0a8eba37/Cqg-4Uwzyz4DELfceT1CF_a17e588773ec45b1a9e6f100a787b80b.jpg"
-        ],
         "description": "The URL of the starting frame image to animate. Supported formats: JPEG, PNG, WebP. Max 30 MB."
       },
       "prompt": {

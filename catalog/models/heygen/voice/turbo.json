@@ -194,22 +194,11 @@
     "price_examples": [
       {
         "params": {},
-        "usd": 0.00018
+        "usd": 0.000544
       }
     ]
   },
   "examples": [
-    {
-      "input": {
-        "text": "Hello! This is HeyGen Voice, speaking on fal."
-      },
-      "output": [
-        {
-          "url": "https://static.sandbase.ai/examples/ce4b8eb4-4cea-459e-a7fc-bfa088f28b50/output/7d10e093-3285-4b1b-b65e-a6283b66be4d.wav"
-        }
-      ],
-      "default": true
-    },
     {
       "input": {
         "language": "en",

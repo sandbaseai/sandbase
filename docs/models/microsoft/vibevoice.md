@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "microsoft/vibevoice", "speakers": [{"preset": "Frank [EN]"}, {"preset": "Carter [EN]"}], "text": "Speaker 0: VibeVoice is now available on Fal. Isn'\''t that right, Carter?\nSpeaker 1: That'\''s right Frank, and it supports up to four speakers at once. Try it now!"}'
+  -d '{"model": "microsoft/vibevoice", "speakers": [{"preset": "Alice [EN]"}, {"preset": "Carter [EN]"}, {"preset": "Maya [EN]"}], "text": "Speaker 0: Okay, the plan is four nights in Algonquin, starting at Canoe Lake.\nSpeaker 1: Four nights means at least three portages. Who'\''s carrying the canoe?\nSpeaker 2: Not me, I'\''m carrying the food barrel. That'\''s heavier anyway.\nSpeaker 0: Fair. And we hang it high every night, the bears up there are smart.\nSpeaker 1: Then I want the campsite with the rock ledge. Sunset swims every evening."}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('microsoft/vibevoice', {'speakers': [{'preset': 'Frank [EN]'}, {'preset': 'Carter [EN]'}], 'text': "Speaker 0: VibeVoice is now available on Fal. Isn't that right, Carter?\nSpeaker 1: That's right Frank, and it supports up to four speakers at once. Try it now!"})
+result = SandBase().run('microsoft/vibevoice', {'speakers': [{'preset': 'Alice [EN]'}, {'preset': 'Carter [EN]'}, {'preset': 'Maya [EN]'}], 'text': "Speaker 0: Okay, the plan is four nights in Algonquin, starting at Canoe Lake.\nSpeaker 1: Four nights means at least three portages. Who's carrying the canoe?\nSpeaker 2: Not me, I'm carrying the food barrel. That's heavier anyway.\nSpeaker 0: Fair. And we hang it high every night, the bears up there are smart.\nSpeaker 1: Then I want the campsite with the rock ledge. Sunset swims every evening."})
 print(result["outputs"])
 ```
 
@@ -41,13 +41,16 @@ import { SandBase } from "@sandbaseai/sdk";
 const result = await new SandBase().run("microsoft/vibevoice", {
   "speakers": [
     {
-      "preset": "Frank [EN]"
+      "preset": "Alice [EN]"
     },
     {
       "preset": "Carter [EN]"
+    },
+    {
+      "preset": "Maya [EN]"
     }
   ],
-  "text": "Speaker 0: VibeVoice is now available on Fal. Isn't that right, Carter?\nSpeaker 1: That's right Frank, and it supports up to four speakers at once. Try it now!"
+  "text": "Speaker 0: Okay, the plan is four nights in Algonquin, starting at Canoe Lake.\nSpeaker 1: Four nights means at least three portages. Who's carrying the canoe?\nSpeaker 2: Not me, I'm carrying the food barrel. That's heavier anyway.\nSpeaker 0: Fair. And we hang it high every night, the bears up there are smart.\nSpeaker 1: Then I want the campsite with the rock ledge. Sunset swims every evening."
 });
 console.log(result.outputs);
 ```
@@ -58,11 +61,13 @@ console.log(result.outputs);
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "microsoft/vibevoice", sandbase.Params{
 	"speakers": []any{map[string]any{
-		"preset": "Frank [EN]",
+		"preset": "Alice [EN]",
 	}, map[string]any{
 		"preset": "Carter [EN]",
+	}, map[string]any{
+		"preset": "Maya [EN]",
 	}},
-	"text": "Speaker 0: VibeVoice is now available on Fal. Isn't that right, Carter?\nSpeaker 1: That's right Frank, and it supports up to four speakers at once. Try it now!",
+	"text": "Speaker 0: Okay, the plan is four nights in Algonquin, starting at Canoe Lake.\nSpeaker 1: Four nights means at least three portages. Who's carrying the canoe?\nSpeaker 2: Not me, I'm carrying the food barrel. That's heavier anyway.\nSpeaker 0: Fair. And we hang it high every night, the bears up there are smart.\nSpeaker 1: Then I want the campsite with the rock ledge. Sunset swims every evening.",
 })
 ```
 

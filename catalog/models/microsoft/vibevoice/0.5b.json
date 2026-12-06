@@ -124,18 +124,6 @@
   "examples": [
     {
       "input": {
-        "text": "VibeVoice is now available on Fal!",
-        "voice": "Frank"
-      },
-      "output": [
-        {
-          "url": "https://static.sandbase.ai/examples/1d76865d-b41c-4078-bf28-e01def07305d/output/454f31be-09f7-49c0-987b-2ead7775a039.mp3"
-        }
-      ],
-      "default": true
-    },
-    {
-      "input": {
         "text": "Most years the Atacama is the driest place on Earth, a brown plain where nothing seems to move. But every so often a little rain arrives, and the seeds that have waited in the dust for years wake all at once. Within weeks the desert turns purple, yellow and white. People drive for hours just to stand among the flowers, knowing that in a month the colour will be gone and the waiting will begin again.",
         "voice": "Grace"
       },
