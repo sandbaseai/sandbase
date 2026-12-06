@@ -32,12 +32,12 @@
 | [Tencent](tencent.md) | 27 | LLM, image generation model, video generation model |
 | [BFL](bfl.md) | 26 | image generation model, video generation model |
 | [Stability AI](stability-ai.md) | 26 | audio model |
+| [xAI](xai.md) | 26 | LLM, audio model, image generation model, video generation model |
 | [Mureka](mureka.md) | 25 | audio model, video generation model |
 | [Similarweb](similarweb.md) | 25 | data API |
 | [Financial Datasets](financial-datasets.md) | 24 | data API |
 | [CoinGecko](coingecko.md) | 22 | data API |
 | [WeChat Channels](wechat-channels.md) | 22 | data API |
-| [xAI](xai.md) | 21 | LLM, audio model, image generation model, video generation model |
 | [Semrush](semrush.md) | 19 | data API |
 | [HeyGen](heygen.md) | 18 | audio model, video generation model |
 | [Twitter](twitter.md) | 18 | data API |

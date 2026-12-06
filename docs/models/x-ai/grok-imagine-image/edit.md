@@ -2,19 +2,13 @@
 
 `x-ai/grok-imagine-image/edit` · image generation model · xAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.02 per run, depending on parameters · **Modes:** sync, async
+**Price:** about $0.02 per call · **Modes:** sync, async
 
 Grok Imagine Image Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.
 
 ## Pricing
 
-- Depends on parameters (`params.images`).
-
-| parameters | USD |
-|---|---|
-| defaults | 0.02 |
-
-Formula: `0.02 + len(params.images ?? []) * 0.002`
+- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.02**
 
 ## Call it
 
@@ -106,9 +100,9 @@ Failed runs are not charged.
 
 - One output image per request.
 
-### Also on SandBase
+### All modes in one model
 
-Other Grok Imagine Image endpoints: `xai/grok-imagine-image/quality`, `xai/grok-imagine-image/quality/edit`, `xai/grok-imagine-image/2.0/text-to-image`, `xai/grok-imagine-image/2.0/edit`.
+[Grok Imagine Image](/models/x-ai/grok-imagine-image) takes every input mode in one model and also serves the xAI API (`https://api.sandbase.ai/grok/v1`, `model: grok-imagine-image`).
 
 ---
 Machine-readable: [`catalog/models/x-ai/grok-imagine-image/edit.json`](../../../../catalog/models/x-ai/grok-imagine-image/edit.json) · Store page: https://www.sandbase.ai/model/x-ai/grok-imagine-image/edit

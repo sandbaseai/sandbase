@@ -2,27 +2,13 @@
 
 `x-ai/grok-imagine-video/1.5/lite/text-to-video` · video generation model · xAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.02 to $2.1 per run, depending on parameters · **Modes:** async
+**Price:** about $0.18 per call · **Modes:** async
 
 Grok Imagine Video 1.5 Lite, the low-cost tier of xAI's video model, turns a text prompt into a 1-15 second video with native audio.
 
 ## Pricing
 
-- Depends on parameters (`params.duration`, `params.resolution`).
-
-| parameters | USD |
-|---|---|
-| duration=1, resolution="480p" | 0.02 |
-| duration=1, resolution="720p" | 0.03 |
-| duration=1, resolution="1080p" | 0.14 |
-| duration=6, resolution="480p" | 0.12 |
-| duration=6, resolution="720p" | 0.18 |
-| duration=6, resolution="1080p" | 0.84 |
-| duration=15, resolution="480p" | 0.3 |
-| duration=15, resolution="720p" | 0.45 |
-| duration=15, resolution="1080p" | 2.1 |
-
-Formula: `(params.duration ?? 6) * ((params.resolution ?? "720p") == "1080p" ? 0.14 : (params.resolution ?? "720p") == "480p" ? 0.02 : 0.03)`
+- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.18**
 
 ## Call it
 
@@ -109,9 +95,9 @@ Failed runs are not charged.
 
 - Describe subject, action, camera, and sound.
 
-### Also on SandBase
+### All modes in one model
 
-Other Grok Imagine Video 1.5 endpoints: `xai/grok-imagine-video/1.5/text-to-video`, `xai/grok-imagine-video/1.5/image-to-video`, `xai/grok-imagine-video/1.5/reference-to-video`, `xai/grok-imagine-video/1.5/lite/image-to-video`, `xai/grok-imagine-video/text-to-video` (previous version).
+[Grok Imagine Video 1.5 Lite](/models/x-ai/grok-imagine-video-1.5-lite) takes every input mode in one model and also serves the xAI API (`https://api.sandbase.ai/grok/v1`, `model: grok-imagine-video-1.5-lite`).
 
 ---
 Machine-readable: [`catalog/models/x-ai/grok-imagine-video/1.5/lite/text-to-video.json`](../../../../../../catalog/models/x-ai/grok-imagine-video/1.5/lite/text-to-video.json) · Store page: https://www.sandbase.ai/model/x-ai/grok-imagine-video/1.5/lite/text-to-video

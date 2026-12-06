@@ -2,21 +2,13 @@
 
 `x-ai/grok-imagine-video/text-to-video` · video generation model · xAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.05 to $0.75 per run, depending on parameters · **Modes:** async
+**Price:** about $0.42 per call · **Modes:** async
 
 Grok Imagine Video by xAI - generate cinematic videos from text descriptions with AI. Create high-quality video content with natural motion, camera control, and optional audio generation.
 
 ## Pricing
 
-- Depends on parameters (`params.duration`).
-
-| parameters | USD |
-|---|---|
-| duration=1 | 0.05 |
-| duration=6 | 0.3 |
-| duration=15 | 0.75 |
-
-Formula: `(params.duration ?? 6) * 0.05`
+- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.42**
 
 ## Call it
 
@@ -89,13 +81,13 @@ Grok Imagine Video turns a prompt into a 1–15 second clip with native audio.
 
 ### Billing
 
-$0.05 per output second.
+$0.05 per output second at 480p and $0.07 at 720p (default).
 
-| Output | Price |
-|---|---|
-| 6s (default) | $0.30 |
-| 10s | $0.50 |
-| 15s | $0.75 |
+| Output | 480p | 720p |
+|---|---|---|
+| 6s (default) | $0.30 | $0.42 |
+| 10s | $0.50 | $0.70 |
+| 15s | $0.75 | $1.05 |
 
 Failed runs are not charged.
 
@@ -103,9 +95,9 @@ Failed runs are not charged.
 
 - Describe subject, action, camera, and sound.
 
-### Also on SandBase
+### All modes in one model
 
-Other Grok Imagine Video endpoints: `xai/grok-imagine-video/image-to-video`, `xai/grok-imagine-video/reference-to-video`, `xai/grok-imagine-video/video-edit`, `xai/grok-imagine-video/video-extend`, `xai/grok-imagine-video/1.5/text-to-video` (1.5, newer).
+[Grok Imagine Video](/models/x-ai/grok-imagine-video) takes every input mode in one model and also serves the xAI API (`https://api.sandbase.ai/grok/v1`, `model: grok-imagine-video`).
 
 ---
 Machine-readable: [`catalog/models/x-ai/grok-imagine-video/text-to-video.json`](../../../../catalog/models/x-ai/grok-imagine-video/text-to-video.json) · Store page: https://www.sandbase.ai/model/x-ai/grok-imagine-video/text-to-video

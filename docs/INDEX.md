@@ -1,13 +1,13 @@
 # SandBase capability index
 
-2973 capabilities · generated 2026-12-06T16:46:37Z
+2978 capabilities · generated 2026-12-06T20:21:20Z
 
 - [api](#api) (2248)
 - [audio](#audio) (146)
 - [embedding](#embedding) (2)
-- [image](#image) (222)
+- [image](#image) (224)
 - [llm](#llm) (138)
-- [video](#video) (217)
+- [video](#video) (220)
 
 ## api
 
@@ -2640,9 +2640,11 @@
 | [`tripo3d/tripo/smart-segment`](models/tripo3d/tripo/smart-segment.md) | 0.55–0.85 | async | Tripo Smart Segment splits an image or a 3D model into named semantic parts, returning a segmented 3D model and a part… |
 | [`tripo3d/tripo/smart-uv`](models/tripo3d/tripo/smart-uv.md) | 0.2 / call | async | Tripo Smart UV unwraps an existing 3D model into a clean UV layout, optionally baking the textures onto it. |
 | [`tripo3d/tripo/texture`](models/tripo3d/tripo/texture.md) | 0.1–0.3 | async | Tripo Texture paints new textures on an existing 3D model from a text prompt, one image or multiple views. |
-| [`x-ai/grok-imagine-image/2.0/edit`](models/x-ai/grok-imagine-image/2.0/edit.md) | 0.04–0.08 | async | Grok Imagine Image 2.0 Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing… |
-| [`x-ai/grok-imagine-image/2.0/text-to-image`](models/x-ai/grok-imagine-image/2.0/text-to-image.md) | 0.04–0.08 | async | Grok Imagine Image 2.0 by xAI - generate stunning images from text prompts with state-of-the-art AI. Supports multiple… |
-| [`x-ai/grok-imagine-image/edit`](models/x-ai/grok-imagine-image/edit.md) | 0.02 | sync, async | Grok Imagine Image Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing images… |
+| [`x-ai/grok-imagine-image`](models/x-ai/grok-imagine-image.md) | ~0.02 | sync, async | Grok Imagine Image by xAI generates images from a prompt or edits up to 5 input images, at $0.02 per image. Call it… |
+| [`x-ai/grok-imagine-image-2.0`](models/x-ai/grok-imagine-image-2.0.md) | ~0.04 | sync, async | Grok Imagine Image 2.0 by xAI generates images from a prompt or edits up to 5 input images at 1K, 1.5K or 2K. Call it… |
+| [`x-ai/grok-imagine-image/2.0/edit`](models/x-ai/grok-imagine-image/2.0/edit.md) | ~0.06 | async | Grok Imagine Image 2.0 Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing… |
+| [`x-ai/grok-imagine-image/2.0/text-to-image`](models/x-ai/grok-imagine-image/2.0/text-to-image.md) | ~0.06 | async | Grok Imagine Image 2.0 by xAI - generate stunning images from text prompts with state-of-the-art AI. Supports multiple… |
+| [`x-ai/grok-imagine-image/edit`](models/x-ai/grok-imagine-image/edit.md) | ~0.02 | sync, async | Grok Imagine Image Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing images… |
 | [`x-ai/grok-imagine-image/quality`](models/x-ai/grok-imagine-image/quality.md) | 0.05–0.07 | async | Grok Imagine Image Quality by xAI - generate stunning images from text prompts with state-of-the-art AI. Supports… |
 | [`x-ai/grok-imagine-image/quality/edit`](models/x-ai/grok-imagine-image/quality/edit.md) | 0.05–0.07 | async | Grok Imagine Image Quality Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing… |
 | [`z-image/turbo`](models/z-image/turbo.md) | 0.015 / call | async | Turbo is Z-Image's advanced text-to-image AI model. Create photorealistic images, illustrations, and concept art from… |
@@ -3001,13 +3003,16 @@
 | [`vidu/q3/text-to-video/turbo`](models/vidu/q3/text-to-video/turbo.md) | 0.04–1.28 | async | Vidu Q3 Text to Video Turbo, the faster Vidu Q3 tier, generates a 1 to 16 second clip from a text prompt at 360p,… |
 | [`vidu/q4/image-to-video`](models/vidu/q4/image-to-video.md) | 0.135–6.24 | async | Vidu Q4 Preview by Shengshu animates a first-frame image into a 3 to 16 second video at up to 4K. Prompts can direct… |
 | [`vidu/q4/reference-to-video`](models/vidu/q4/reference-to-video.md) | 0.135–6.24 | async | Vidu Q4 Preview by Shengshu builds a 3 to 16 second video at up to 4K from up to 12 reference images and 3 voice… |
-| [`x-ai/grok-imagine-video/1.5/image-to-video`](models/x-ai/grok-imagine-video/1.5/image-to-video.md) | 0.09–2.11 | async | Grok Imagine Video 1.5 is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent… |
-| [`x-ai/grok-imagine-video/1.5/lite/image-to-video`](models/x-ai/grok-imagine-video/1.5/lite/image-to-video.md) | 0.03–2.11 | async | Grok Imagine Video 1.5 Lite, the low-cost tier of xAI's video model, animates an image into a 1-15 second video with… |
-| [`x-ai/grok-imagine-video/1.5/lite/text-to-video`](models/x-ai/grok-imagine-video/1.5/lite/text-to-video.md) | 0.02–2.1 | async | Grok Imagine Video 1.5 Lite, the low-cost tier of xAI's video model, turns a text prompt into a 1-15 second video with… |
-| [`x-ai/grok-imagine-video/1.5/reference-to-video`](models/x-ai/grok-imagine-video/1.5/reference-to-video.md) | 0.08–2.1 | async | Grok Imagine Video 1.5 is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent… |
-| [`x-ai/grok-imagine-video/1.5/text-to-video`](models/x-ai/grok-imagine-video/1.5/text-to-video.md) | 0.08–3.75 | async | Grok Imagine Video 1.5 by xAI - generate cinematic videos from text descriptions with AI. Create high-quality video… |
-| [`x-ai/grok-imagine-video/image-to-video`](models/x-ai/grok-imagine-video/image-to-video.md) | 0.052–1.052 | async | Grok Imagine Video is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent… |
-| [`x-ai/grok-imagine-video/reference-to-video`](models/x-ai/grok-imagine-video/reference-to-video.md) | 0.052–0.702 | async | Grok Imagine Video is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent… |
-| [`x-ai/grok-imagine-video/text-to-video`](models/x-ai/grok-imagine-video/text-to-video.md) | 0.05–0.75 | async | Grok Imagine Video by xAI - generate cinematic videos from text descriptions with AI. Create high-quality video… |
-| [`x-ai/grok-imagine-video/video-edit`](models/x-ai/grok-imagine-video/video-edit.md) | ~0.3 | async | Grok Imagine Video Edit is xAI's video-to-video AI model. Transform, enhance, and edit video content using text… |
-| [`x-ai/grok-imagine-video/video-extend`](models/x-ai/grok-imagine-video/video-extend.md) | 0.12–0.6 | async | Grok Imagine Video Extend is xAI's video-to-video AI model. Transform, enhance, and edit video content using text… |
+| [`x-ai/grok-imagine-video`](models/x-ai/grok-imagine-video.md) | ~0.4 | async | Grok Imagine Video by xAI makes a 1 to 15 second video with native audio at 480p or 720p from text, a first frame or… |
+| [`x-ai/grok-imagine-video-1.5`](models/x-ai/grok-imagine-video-1.5.md) | ~0.64 | async | Grok Imagine Video 1.5 by xAI makes a 1 to 15 second video with native audio, up to 1080p, from text, a first and last… |
+| [`x-ai/grok-imagine-video-1.5-lite`](models/x-ai/grok-imagine-video-1.5-lite.md) | ~0.16 | async | Grok Imagine Video 1.5 Lite by xAI makes a 1 to 15 second video with native audio, up to 1080p, from text or a first… |
+| [`x-ai/grok-imagine-video/1.5/image-to-video`](models/x-ai/grok-imagine-video/1.5/image-to-video.md) | ~0.85 | async | Grok Imagine Video 1.5 is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent… |
+| [`x-ai/grok-imagine-video/1.5/lite/image-to-video`](models/x-ai/grok-imagine-video/1.5/lite/image-to-video.md) | ~0.19 | async | Grok Imagine Video 1.5 Lite, the low-cost tier of xAI's video model, animates an image into a 1-15 second video with… |
+| [`x-ai/grok-imagine-video/1.5/lite/text-to-video`](models/x-ai/grok-imagine-video/1.5/lite/text-to-video.md) | ~0.18 | async | Grok Imagine Video 1.5 Lite, the low-cost tier of xAI's video model, turns a text prompt into a 1-15 second video with… |
+| [`x-ai/grok-imagine-video/1.5/reference-to-video`](models/x-ai/grok-imagine-video/1.5/reference-to-video.md) | ~1.13 | async | Grok Imagine Video 1.5 is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent… |
+| [`x-ai/grok-imagine-video/1.5/text-to-video`](models/x-ai/grok-imagine-video/1.5/text-to-video.md) | ~0.84 | async | Grok Imagine Video 1.5 by xAI - generate cinematic videos from text descriptions with AI. Create high-quality video… |
+| [`x-ai/grok-imagine-video/image-to-video`](models/x-ai/grok-imagine-video/image-to-video.md) | ~0.422 | async | Grok Imagine Video is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent… |
+| [`x-ai/grok-imagine-video/reference-to-video`](models/x-ai/grok-imagine-video/reference-to-video.md) | ~0.562 | async | Grok Imagine Video is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent… |
+| [`x-ai/grok-imagine-video/text-to-video`](models/x-ai/grok-imagine-video/text-to-video.md) | ~0.42 | async | Grok Imagine Video by xAI - generate cinematic videos from text descriptions with AI. Create high-quality video… |
+| [`x-ai/grok-imagine-video/video-edit`](models/x-ai/grok-imagine-video/video-edit.md) | ~0.4 | async | Grok Imagine Video Edit is xAI's video-to-video AI model. Transform, enhance, and edit video content using text… |
+| [`x-ai/grok-imagine-video/video-extend`](models/x-ai/grok-imagine-video/video-extend.md) | ~0.5 | async | Grok Imagine Video Extend is xAI's video-to-video AI model. Transform, enhance, and edit video content using text… |

@@ -2,24 +2,13 @@
 
 `x-ai/grok-imagine-video/image-to-video` · video generation model · xAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.052 to $1.052 per run, depending on parameters · **Modes:** async
+**Price:** about $0.422 per call · **Modes:** async
 
 Grok Imagine Video is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.
 
 ## Pricing
 
-- Depends on parameters (`params.duration`, `params.resolution`).
-
-| parameters | USD |
-|---|---|
-| duration=1, resolution="480p" | 0.052 |
-| duration=1, resolution="720p" | 0.072 |
-| duration=6, resolution="480p" | 0.302 |
-| duration=6, resolution="720p" | 0.422 |
-| duration=15, resolution="480p" | 0.752 |
-| duration=15, resolution="720p" | 1.052 |
-
-Formula: `(params.duration ?? 6) * ((params.resolution ?? "720p") == "480p" ? 0.05 : 0.07) + 0.002`
+- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.422**
 
 ## Call it
 
@@ -110,9 +99,9 @@ Failed runs are not charged.
 
 - Describe subject, action, camera, and sound.
 
-### Also on SandBase
+### All modes in one model
 
-Other Grok Imagine Video endpoints: `xai/grok-imagine-video/text-to-video`, `xai/grok-imagine-video/reference-to-video`, `xai/grok-imagine-video/video-edit`, `xai/grok-imagine-video/video-extend`, `xai/grok-imagine-video/1.5/text-to-video` (1.5, newer).
+[Grok Imagine Video](/models/x-ai/grok-imagine-video) takes every input mode in one model and also serves the xAI API (`https://api.sandbase.ai/grok/v1`, `model: grok-imagine-video`).
 
 ---
 Machine-readable: [`catalog/models/x-ai/grok-imagine-video/image-to-video.json`](../../../../catalog/models/x-ai/grok-imagine-video/image-to-video.json) · Store page: https://www.sandbase.ai/model/x-ai/grok-imagine-video/image-to-video

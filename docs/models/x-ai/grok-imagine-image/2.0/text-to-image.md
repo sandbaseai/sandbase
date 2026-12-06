@@ -2,22 +2,13 @@
 
 `x-ai/grok-imagine-image/2.0/text-to-image` · image generation model · xAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.04 to $0.08 per run, depending on parameters · **Modes:** async
+**Price:** about $0.06 per call · **Modes:** async
 
 Grok Imagine Image 2.0 by xAI - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios, styles, and high-resolution output for creative and commercial use.
 
 ## Pricing
 
-- Depends on parameters (`params.quality`, `params.resolution`).
-
-| parameters | USD |
-|---|---|
-| quality="low", resolution="1k" | 0.04 |
-| quality="low", resolution="2k" | 0.06 |
-| quality="medium", resolution="1k" | 0.06 |
-| quality="medium", resolution="2k" | 0.08 |
-
-Formula: `((params.resolution ?? "1k") == "2k" ? ((params.quality ?? "medium") == "low" ? 0.06 : 0.08) : ((params.quality ?? "medium") == "low" ? 0.04 : 0.06))`
+- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.06**
 
 ## Call it
 
@@ -109,9 +100,9 @@ Failed runs are not charged.
 
 - One output image per request.
 
-### Also on SandBase
+### All modes in one model
 
-Other Grok Imagine Image endpoints: `xai/grok-imagine-image/quality`, `xai/grok-imagine-image/quality/edit`, `xai/grok-imagine-image/edit`, `xai/grok-imagine-image/2.0/edit`.
+[Grok Imagine Image 2.0](/models/x-ai/grok-imagine-image-2.0) takes every input mode in one model and also serves the xAI API (`https://api.sandbase.ai/grok/v1`, `model: grok-imagine-image-2.0`).
 
 ---
 Machine-readable: [`catalog/models/x-ai/grok-imagine-image/2.0/text-to-image.json`](../../../../../catalog/models/x-ai/grok-imagine-image/2.0/text-to-image.json) · Store page: https://www.sandbase.ai/model/x-ai/grok-imagine-image/2.0/text-to-image

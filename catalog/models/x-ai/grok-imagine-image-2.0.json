@@ -1,0 +1,169 @@
+{
+  "name": "x-ai/grok-imagine-image-2.0",
+  "display_name": "Grok Imagine Image 2.0",
+  "type": "image",
+  "vendor": "xAI",
+  "vendor_slug": "x-ai",
+  "description": "Grok Imagine Image 2.0 by xAI generates images from a prompt or edits up to 5 input images at 1K, 1.5K or 2K. Call it from this page, through /v1/run, or with the xAI Images API at SandBase.",
+  "tags": [
+    "text-to-image",
+    "image-to-image"
+  ],
+  "capabilities": [
+    "text-to-image",
+    "image-to-image"
+  ],
+  "modes": [
+    "sync",
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "title": "Number of Images",
+        "default": 1,
+        "maximum": 10,
+        "minimum": 1,
+        "description": "Images to generate (1-10). Each image is billed."
+      },
+      "images": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Input Images",
+        "maxItems": 5,
+        "description": "Up to 5 images to edit or combine (upload or public HTTPS URL). Leave empty to generate from the prompt."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "A red fox standing in fresh snow at sunrise, soft golden light, shallow depth of field"
+        ],
+        "description": "Describe the image, or the change to make to the input images."
+      },
+      "quality": {
+        "enum": [
+          "auto",
+          "low",
+          "medium"
+        ],
+        "type": "string",
+        "title": "Quality",
+        "default": "auto",
+        "description": "auto lets xAI choose (billed as low when generating, medium when editing)."
+      },
+      "resolution": {
+        "enum": [
+          "1k",
+          "1.5k",
+          "2k"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "1k",
+        "description": "Output size: 1k, 1.5k or 2k."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "auto",
+          "1:1",
+          "16:9",
+          "9:16",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3",
+          "2:1",
+          "1:2",
+          "19.5:9",
+          "9:19.5",
+          "20:9",
+          "9:20",
+          "21:9",
+          "5:2"
+        ],
+        "type": "string",
+        "title": "Aspect Ratio",
+        "default": "auto",
+        "description": "Output aspect ratio. auto picks one from the prompt or the first input image."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.04
+  },
+  "readme": "# Grok Imagine Image 2.0\n\n[Grok Imagine Image 2.0](https://docs.x.ai/docs/models/grok-imagine-image-2.0) is xAI's current image model. It generates images from a prompt, or edits and combines up to 5 input images, at 1K, 1.5K or 2K.\n\nUse the form on this page, call `x-ai/grok-imagine-image-2.0` through `/v1/run`, or call the xAI API below with `model: grok-imagine-image-2.0`. Both bill the same as xAI.\n\n## Inputs\n\nLeave `images` empty to generate from the prompt; add images to edit them.\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | What to draw, or what to change. |\n| `images` | image list, up to 5 | — | Images to edit or combine. Refer to them in the prompt in order. |\n| `n` | integer 1–10 | 1 | Images to generate. |\n| `aspect_ratio` | `auto` / `1:1` / `16:9` / `9:16` / `4:3` / `3:4` / `3:2` / `2:3` / `2:1` / `1:2` / `19.5:9` / `9:19.5` / `20:9` / `9:20` / `21:9` / `5:2` | `auto` | Output shape. |\n| `resolution` | `1k` / `1.5k` / `2k` | `1k` | Output size. |\n| `quality` | `low` / `medium` / `auto` | `auto` | `auto` lets xAI choose; it bills as `low` when generating and as `medium` when editing. |\n\n## xAI API\n\nSandBase implements xAI's Images and Videos API under `https://api.sandbase.ai/grok/v1`. Requests and responses match [xAI's API reference](https://docs.x.ai/docs/guides/image-generations) field by field, so the xAI SDK or any OpenAI-style HTTP client works after you change the base URL and use your SandBase API key.\n\n| | xAI | SandBase |\n|---|---|---|\n| Base URL | `https://api.x.ai/v1` | `https://api.sandbase.ai/grok/v1` |\n| Generate | `POST /images/generations` | `POST /images/generations` |\n| Edit | `POST /images/edits` | `POST /images/edits` |\n| Deferred result | `GET /images/{request_id}` | `GET /images/{request_id}` |\n| `model` | `grok-imagine-image-2.0` | `grok-imagine-image-2.0` |\n\n```bash\ncurl https://api.sandbase.ai/grok/v1/images/generations \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": \"grok-imagine-image-2.0\",\n    \"prompt\": \"A red fox standing in fresh snow at sunrise\",\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"2k\",\n    \"quality\": \"medium\",\n    \"response_format\": \"url\"\n  }'\n```\n\nTo edit, post to `/images/edits` with `\"image\": {\"url\": \"https://...\"}` or `\"images\": [{\"url\": \"...\"}, ...]`. The response is `{\"data\": [{\"url\": \"...\", \"mime_type\": \"image/jpeg\"}], \"usage\": {\"cost_in_usd_ticks\": ...}}`, where `cost_in_usd_ticks` is the charge in units of 1/10,000,000,000 USD. `response_format` can be `url` or `b64_json`; add `\"deferred\": true` to get a `request_id` and fetch the result later. `output` and `storage_options` are not supported.\n\n## Billing\n\nPer image: $0.04, plus $0.02 for medium quality, plus $0.01 at 1.5K or $0.02 at 2K. Editing adds $0.01 per input image. Failed runs are not billed.\n\n| Request, 1 image | 1k | 1.5k | 2k |\n|---|---|---|---|\n| Generate, low or auto | $0.04 | $0.05 | $0.06 |\n| Generate, medium | $0.06 | $0.07 | $0.08 |\n| Edit 1 image, low | $0.05 | $0.06 | $0.07 |\n| Edit 1 image, medium or auto | $0.07 | $0.08 | $0.09 |\n\n## One mode at a time\n\n- [Grok Imagine Image 2.0 Text to Image](/models/x-ai/grok-imagine-image/2.0/text-to-image)\n- [Grok Imagine Image 2.0 Edit](/models/x-ai/grok-imagine-image/2.0/edit)\n\n## Learn more\n\n- [xAI image generation guide](https://docs.x.ai/docs/guides/image-generations): the official request and response reference.\n- [Grok Imagine Image (previous version)](/models/x-ai/grok-imagine-image): $0.02 per image.\n",
+  "cover_url": "https://static.sandbase.ai/covers/xai/grok-imagine-image/2.0/text-to-image/cover-flare-20261004184422.webp",
+  "page_url": "https://www.sandbase.ai/model/x-ai/grok-imagine-image-2.0",
+  "published_at": "2026-12-07T00:00:00Z",
+  "created_at": "2026-12-05T10:22:29.989Z"
+}

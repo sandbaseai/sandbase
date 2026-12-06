@@ -2,15 +2,13 @@
 
 `x-ai/grok-imagine-video/video-edit` · video generation model · xAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** about $0.3 per call · **Modes:** async
+**Price:** about $0.4 per call · **Modes:** async
 
 Grok Imagine Video Edit is xAI's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.
 
 ## Pricing
 
-- Depends on parameters (`params.resolution`, `params.video`, `usage.duration`).
-
-Formula: `(params.resolution ?? "auto") == "720p" ? (usage.duration ?? media_duration(params.video) ?? 5.0) * 0.08 : (usage.duration ?? media_duration(params.video) ?? 5.0) * 0.06`
+- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.4**
 
 ## Call it
 
@@ -79,17 +77,17 @@ Grok Imagine Video edit: change an existing clip with an instruction while keepi
 |---|---|---|---|
 | `prompt` | string, required | — | Up to 4,096 characters. |
 | `video` | video URL, required | — | Source clip. |
-| `resolution` | `auto` / `480p` / `720p` | `auto` | Sets the per-second rate. |
+| `resolution` | `auto` / `480p` / `720p` | `auto` | Ignored: the output keeps the source resolution. |
 
 ### Billing
 
-$0.08 per output second at 720p and $0.06 otherwise; the output matches the source length. The quote before submission assumes 5 seconds.
+$0.06 per second for a 480p source and $0.08 for a 720p source; the output keeps the source length and resolution. The quote before submission assumes 5 seconds at 720p.
 
-| Output | auto | 480p | 720p |
-|---|---|---|---|
-| 3s source | $0.18 | $0.18 | $0.24 |
-| 5s source | $0.30 | $0.30 | $0.40 |
-| 8s source | $0.48 | $0.48 | $0.64 |
+| Source | 480p | 720p |
+|---|---|---|
+| 3s | $0.18 | $0.24 |
+| 5s | $0.30 | $0.40 |
+| 8s | $0.48 | $0.64 |
 
 Failed runs are not charged.
 
@@ -97,9 +95,9 @@ Failed runs are not charged.
 
 - Describe subject, action, camera, and sound.
 
-### Also on SandBase
+### All modes in one model
 
-Other Grok Imagine Video endpoints: `xai/grok-imagine-video/text-to-video`, `xai/grok-imagine-video/image-to-video`, `xai/grok-imagine-video/reference-to-video`, `xai/grok-imagine-video/video-extend`, `xai/grok-imagine-video/1.5/text-to-video` (1.5, newer).
+[Grok Imagine Video](/models/x-ai/grok-imagine-video) takes every input mode in one model and also serves the xAI API (`https://api.sandbase.ai/grok/v1`, `model: grok-imagine-video`).
 
 ---
 Machine-readable: [`catalog/models/x-ai/grok-imagine-video/video-edit.json`](../../../../catalog/models/x-ai/grok-imagine-video/video-edit.json) · Store page: https://www.sandbase.ai/model/x-ai/grok-imagine-video/video-edit

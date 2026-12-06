@@ -2,21 +2,13 @@
 
 `x-ai/grok-imagine-video/video-extend` · video generation model · xAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.12 to $0.6 per run, depending on parameters · **Modes:** async
+**Price:** about $0.5 per call · **Modes:** async
 
 Grok Imagine Video Extend is xAI's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.
 
 ## Pricing
 
-- Depends on parameters (`params.duration`).
-
-| parameters | USD |
-|---|---|
-| duration=2 | 0.12 |
-| duration=6 | 0.36 |
-| duration=10 | 0.6 |
-
-Formula: `(params.duration ?? 6) * 0.06`
+- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.5**
 
 ## Call it
 
@@ -89,13 +81,13 @@ Grok Imagine Video extend: continue a clip with 2–10 seconds of new footage.
 
 ### Billing
 
-$0.06 per new second.
+Per new second: $0.05 for a 480p source and $0.07 for a 720p source, plus $0.01 per second of the source video. The output is the full extended video. The quote before submission assumes a 720p source.
 
-| Output | Price |
-|---|---|
-| 2s | $0.12 |
-| 6s (default) | $0.36 |
-| 10s | $0.60 |
+| Extension, 8s source | 480p source | 720p source |
+|---|---|---|
+| 2s | $0.18 | $0.22 |
+| 6s (default) | $0.38 | $0.50 |
+| 10s | $0.58 | $0.78 |
 
 Failed runs are not charged.
 
@@ -103,9 +95,9 @@ Failed runs are not charged.
 
 - Describe subject, action, camera, and sound.
 
-### Also on SandBase
+### All modes in one model
 
-Other Grok Imagine Video endpoints: `xai/grok-imagine-video/text-to-video`, `xai/grok-imagine-video/image-to-video`, `xai/grok-imagine-video/reference-to-video`, `xai/grok-imagine-video/video-edit`, `xai/grok-imagine-video/1.5/text-to-video` (1.5, newer).
+[Grok Imagine Video](/models/x-ai/grok-imagine-video) takes every input mode in one model and also serves the xAI API (`https://api.sandbase.ai/grok/v1`, `model: grok-imagine-video`).
 
 ---
 Machine-readable: [`catalog/models/x-ai/grok-imagine-video/video-extend.json`](../../../../catalog/models/x-ai/grok-imagine-video/video-extend.json) · Store page: https://www.sandbase.ai/model/x-ai/grok-imagine-video/video-extend

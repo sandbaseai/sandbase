@@ -112,34 +112,11 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "formula",
-    "formula": "(params.duration ?? 6) * 0.06",
-    "formula_variables": [
-      "params.duration"
-    ],
-    "reference_price": 0.36,
-    "price_examples": [
-      {
-        "params": {
-          "duration": 2
-        },
-        "usd": 0.12
-      },
-      {
-        "params": {
-          "duration": 6
-        },
-        "usd": 0.36
-      },
-      {
-        "params": {
-          "duration": 10
-        },
-        "usd": 0.6
-      }
-    ]
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.5
   },
-  "readme": "# Grok Imagine Video Extend\n\nGrok Imagine Video extend: continue a clip with 2–10 seconds of new footage.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 4,096 characters. |\n| `video` | video URL, required | — | Source clip. |\n| `duration` | integer 2–10 | 6 | Output length in seconds. |\n\n## Billing\n\n$0.06 per new second.\n\n| Output | Price |\n|---|---|\n| 2s | $0.12 |\n| 6s (default) | $0.36 |\n| 10s | $0.60 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound.\n\n## Also on SandBase\n\nOther Grok Imagine Video endpoints: `xai/grok-imagine-video/text-to-video`, `xai/grok-imagine-video/image-to-video`, `xai/grok-imagine-video/reference-to-video`, `xai/grok-imagine-video/video-edit`, `xai/grok-imagine-video/1.5/text-to-video` (1.5, newer).\n",
+  "readme": "# Grok Imagine Video Extend\n\nGrok Imagine Video extend: continue a clip with 2–10 seconds of new footage.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 4,096 characters. |\n| `video` | video URL, required | — | Source clip. |\n| `duration` | integer 2–10 | 6 | Output length in seconds. |\n\n## Billing\n\nPer new second: $0.05 for a 480p source and $0.07 for a 720p source, plus $0.01 per second of the source video. The output is the full extended video. The quote before submission assumes a 720p source.\n\n| Extension, 8s source | 480p source | 720p source |\n|---|---|---|\n| 2s | $0.18 | $0.22 |\n| 6s (default) | $0.38 | $0.50 |\n| 10s | $0.58 | $0.78 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound.\n\n## All modes in one model\n\n[Grok Imagine Video](/models/x-ai/grok-imagine-video) takes every input mode in one model and also serves the xAI API (`https://api.sandbase.ai/grok/v1`, `model: grok-imagine-video`).\n",
   "cover_url": "https://static.sandbase.ai/covers/xai/grok-imagine-video/extend/cover-flare-20261005002920.webp",
   "page_url": "https://www.sandbase.ai/model/x-ai/grok-imagine-video/video-extend",
   "published_at": "2026-03-24T17:54:09.171Z",

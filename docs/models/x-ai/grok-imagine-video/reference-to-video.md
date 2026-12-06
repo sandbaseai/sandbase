@@ -2,24 +2,13 @@
 
 `x-ai/grok-imagine-video/reference-to-video` · video generation model · xAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.052 to $0.702 per run, depending on parameters · **Modes:** async
+**Price:** about $0.562 per call · **Modes:** async
 
 Grok Imagine Video is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.
 
 ## Pricing
 
-- Depends on parameters (`params.duration`, `params.resolution`).
-
-| parameters | USD |
-|---|---|
-| duration=1, resolution="480p" | 0.052 |
-| duration=1, resolution="720p" | 0.072 |
-| duration=8, resolution="480p" | 0.402 |
-| duration=8, resolution="720p" | 0.562 |
-| duration=10, resolution="480p" | 0.502 |
-| duration=10, resolution="720p" | 0.702 |
-
-Formula: `(params.resolution ?? "720p") == "720p" ? (params.duration ?? 8) * 0.07 + 0.002 : (params.duration ?? 8) * 0.05 + 0.002`
+- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.562**
 
 ## Call it
 
@@ -96,9 +85,9 @@ Grok Imagine Video reference-to-video: up to 7 reference images keep characters 
 
 ### Billing
 
-$0.07 per output second at 720p and $0.05 at 480p, plus $0.002 per request.
+$0.07 per output second at 720p and $0.05 at 480p, plus $0.002 per reference image.
 
-| Output | 480p | 720p |
+| Output, 1 reference image | 480p | 720p |
 |---|---|---|
 | 6s | $0.302 | $0.422 |
 | 8s (default) | $0.402 | $0.562 |
@@ -110,9 +99,9 @@ Failed runs are not charged.
 
 - Describe subject, action, camera, and sound.
 
-### Also on SandBase
+### All modes in one model
 
-Other Grok Imagine Video endpoints: `xai/grok-imagine-video/text-to-video`, `xai/grok-imagine-video/image-to-video`, `xai/grok-imagine-video/video-edit`, `xai/grok-imagine-video/video-extend`, `xai/grok-imagine-video/1.5/text-to-video` (1.5, newer).
+[Grok Imagine Video](/models/x-ai/grok-imagine-video) takes every input mode in one model and also serves the xAI API (`https://api.sandbase.ai/grok/v1`, `model: grok-imagine-video`).
 
 ---
 Machine-readable: [`catalog/models/x-ai/grok-imagine-video/reference-to-video.json`](../../../../catalog/models/x-ai/grok-imagine-video/reference-to-video.json) · Store page: https://www.sandbase.ai/model/x-ai/grok-imagine-video/reference-to-video

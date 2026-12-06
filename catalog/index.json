@@ -1,12 +1,12 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-06T16:46:37Z",
+ "generated_at": "2026-12-06T20:21:20Z",
  "base_url": "https://api.sandbase.ai",
- "count": 2973,
+ "count": 2978,
  "counts_by_type": {
   "api": 2248,
-  "image": 222,
-  "video": 217,
+  "image": 224,
+  "video": 220,
   "audio": 146,
   "llm": 138,
   "embedding": 2
@@ -54194,6 +54194,48 @@
    "record": "catalog/models/tripo3d/tripo/texture.json"
   },
   {
+   "name": "x-ai/grok-imagine-image",
+   "display_name": "Grok Imagine Image",
+   "type": "image",
+   "vendor": "xAI",
+   "description": "Grok Imagine Image by xAI generates images from a prompt or edits up to 5 input images, at $0.02 per image. Call it from this page, through /v1/run, or with the xAI Images API at SandBase.",
+   "tags": [
+    "text-to-image",
+    "image-to-image"
+   ],
+   "modes": [
+    "sync",
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "usage_based",
+    "usd_reference": 0.02
+   },
+   "record": "catalog/models/x-ai/grok-imagine-image.json"
+  },
+  {
+   "name": "x-ai/grok-imagine-image-2.0",
+   "display_name": "Grok Imagine Image 2.0",
+   "type": "image",
+   "vendor": "xAI",
+   "description": "Grok Imagine Image 2.0 by xAI generates images from a prompt or edits up to 5 input images at 1K, 1.5K or 2K. Call it from this page, through /v1/run, or with the xAI Images API at SandBase.",
+   "tags": [
+    "text-to-image",
+    "image-to-image"
+   ],
+   "modes": [
+    "sync",
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "usage_based",
+    "usd_reference": 0.04
+   },
+   "record": "catalog/models/x-ai/grok-imagine-image-2.0.json"
+  },
+  {
    "name": "x-ai/grok-imagine-image/2.0/edit",
    "display_name": "Grok Imagine Image 2.0 Edit",
    "type": "image",
@@ -54207,9 +54249,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "formula",
-    "usd_from": 0.04,
-    "usd_to": 0.08
+    "model": "usage_based",
+    "usd_reference": 0.06
    },
    "record": "catalog/models/x-ai/grok-imagine-image/2.0/edit.json"
   },
@@ -54227,9 +54268,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "formula",
-    "usd_from": 0.04,
-    "usd_to": 0.08
+    "model": "usage_based",
+    "usd_reference": 0.06
    },
    "record": "catalog/models/x-ai/grok-imagine-image/2.0/text-to-image.json"
   },
@@ -54248,9 +54288,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "formula",
-    "usd_from": 0.02,
-    "usd_to": 0.02
+    "model": "usage_based",
+    "usd_reference": 0.02
    },
    "record": "catalog/models/x-ai/grok-imagine-image/edit.json"
   },
@@ -62007,6 +62046,69 @@
    "record": "catalog/models/vidu/q4/reference-to-video.json"
   },
   {
+   "name": "x-ai/grok-imagine-video",
+   "display_name": "Grok Imagine Video",
+   "type": "video",
+   "vendor": "xAI",
+   "description": "Grok Imagine Video by xAI makes a 1 to 15 second video with native audio at 480p or 720p from text, a first frame or up to 7 reference images, and edits or extends videos. Call it from this page, through /v1/run, or with the xAI Videos API at SandBase.",
+   "tags": [
+    "text-to-video",
+    "image-to-video",
+    "reference-to-video",
+    "video-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "usage_based",
+    "usd_reference": 0.4
+   },
+   "record": "catalog/models/x-ai/grok-imagine-video.json"
+  },
+  {
+   "name": "x-ai/grok-imagine-video-1.5",
+   "display_name": "Grok Imagine Video 1.5",
+   "type": "video",
+   "vendor": "xAI",
+   "description": "Grok Imagine Video 1.5 by xAI makes a 1 to 15 second video with native audio, up to 1080p, from text, a first and last frame, or up to 14 reference images. Call it from this page, through /v1/run, or with the xAI Videos API at SandBase.",
+   "tags": [
+    "text-to-video",
+    "image-to-video",
+    "reference-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "usage_based",
+    "usd_reference": 0.64
+   },
+   "record": "catalog/models/x-ai/grok-imagine-video-1.5.json"
+  },
+  {
+   "name": "x-ai/grok-imagine-video-1.5-lite",
+   "display_name": "Grok Imagine Video 1.5 Lite",
+   "type": "video",
+   "vendor": "xAI",
+   "description": "Grok Imagine Video 1.5 Lite by xAI makes a 1 to 15 second video with native audio, up to 1080p, from text or a first frame, from $0.02 per second. Call it from this page, through /v1/run, or with the xAI Videos API at SandBase.",
+   "tags": [
+    "text-to-video",
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "usage_based",
+    "usd_reference": 0.16
+   },
+   "record": "catalog/models/x-ai/grok-imagine-video-1.5-lite.json"
+  },
+  {
    "name": "x-ai/grok-imagine-video/1.5/image-to-video",
    "display_name": "Grok Imagine Video 1.5 Image to Video",
    "type": "video",
@@ -62020,9 +62122,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "formula",
-    "usd_from": 0.09,
-    "usd_to": 2.11
+    "model": "usage_based",
+    "usd_reference": 0.85
    },
    "record": "catalog/models/x-ai/grok-imagine-video/1.5/image-to-video.json"
   },
@@ -62040,9 +62141,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "formula",
-    "usd_from": 0.03,
-    "usd_to": 2.11
+    "model": "usage_based",
+    "usd_reference": 0.19
    },
    "record": "catalog/models/x-ai/grok-imagine-video/1.5/lite/image-to-video.json"
   },
@@ -62060,9 +62160,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "formula",
-    "usd_from": 0.02,
-    "usd_to": 2.1
+    "model": "usage_based",
+    "usd_reference": 0.18
    },
    "record": "catalog/models/x-ai/grok-imagine-video/1.5/lite/text-to-video.json"
   },
@@ -62080,9 +62179,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "formula",
-    "usd_from": 0.08,
-    "usd_to": 2.1
+    "model": "usage_based",
+    "usd_reference": 1.13
    },
    "record": "catalog/models/x-ai/grok-imagine-video/1.5/reference-to-video.json"
   },
@@ -62100,9 +62198,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "formula",
-    "usd_from": 0.08,
-    "usd_to": 3.75
+    "model": "usage_based",
+    "usd_reference": 0.84
    },
    "record": "catalog/models/x-ai/grok-imagine-video/1.5/text-to-video.json"
   },
@@ -62120,9 +62217,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "formula",
-    "usd_from": 0.052,
-    "usd_to": 1.052
+    "model": "usage_based",
+    "usd_reference": 0.422
    },
    "record": "catalog/models/x-ai/grok-imagine-video/image-to-video.json"
   },
@@ -62140,9 +62236,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "formula",
-    "usd_from": 0.052,
-    "usd_to": 0.702
+    "model": "usage_based",
+    "usd_reference": 0.562
    },
    "record": "catalog/models/x-ai/grok-imagine-video/reference-to-video.json"
   },
@@ -62160,9 +62255,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "formula",
-    "usd_from": 0.05,
-    "usd_to": 0.75
+    "model": "usage_based",
+    "usd_reference": 0.42
    },
    "record": "catalog/models/x-ai/grok-imagine-video/text-to-video.json"
   },
@@ -62180,8 +62274,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "formula",
-    "usd_reference": 0.3
+    "model": "usage_based",
+    "usd_reference": 0.4
    },
    "record": "catalog/models/x-ai/grok-imagine-video/video-edit.json"
   },
@@ -62199,9 +62293,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "formula",
-    "usd_from": 0.12,
-    "usd_to": 0.6
+    "model": "usage_based",
+    "usd_reference": 0.5
    },
    "record": "catalog/models/x-ai/grok-imagine-video/video-extend.json"
   }
