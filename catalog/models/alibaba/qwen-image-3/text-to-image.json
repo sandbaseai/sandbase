@@ -34,7 +34,7 @@
         "type": "string",
         "title": "Prompt",
         "examples": [
-          "A cute baby koala holding a card that says \"Qwen Image 3 is now available\" while on a water slide"
+          "A cute baby koala holding a card that says \"Qwen Image 3\" while on a water slide"
         ],
         "maxLength": 5000,
         "minLength": 1,
@@ -53,7 +53,7 @@
         ],
         "type": "string",
         "default": "1K",
-        "description": "Output resolution tier; the price depends on it."
+        "description": "Output resolution tier."
       },
       "output_format": {
         "enum": [
@@ -161,8 +161,44 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "prompt": "Night photo inside a small Brooklyn neon sign workshop, a glowing pink neon sign reading \"OPEN LATE\" hangs on a brick wall, glass tubes and tools on the workbench, reflections on the concrete floor, cinematic",
+        "resolution": "1K"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/14d2d9b8-6e97-4a59-be36-fc3d46c12576/output/cdb8ab4b-79b4-420c-83bb-0545e589ab2a.png"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "prompt": "Top-down photo of a vintage travel flat-lay on a worn wooden table: an old leather notebook, two paper tram tickets, a brass compass and a handwritten postcard that reads \"Greetings from Lisbon!\" in blue ink, soft window light",
+        "resolution": "1K"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e9b26516-150f-4065-8a53-8bed90ef8813/output/3fb1bddc-885a-4b9e-a4c6-8e9ae57f9898.png"
+        }
+      ]
+    },
+    {
+      "input": {
+        "prompt": "Magazine cover with the masthead \"WILD ATLAS\", issue line \"No. 12 · Winter\", and the cover story \"The Return of the Wolves\", a grey wolf standing in deep snow in a Yellowstone valley at dawn, clean modern layout",
+        "resolution": "1K"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/ab32380a-5403-48c3-b4c0-dcf6df8482db/output/247ac266-5b7b-4fbf-a6a4-6009ebe09d9b.png"
+        }
+      ]
+    }
+  ],
   "readme": "# Qwen Image 3 Text to Image\n\nQwen Image 3 (Pro) generates photorealistic images and dense layouts such as posters, infographics, and slides, with accurate Chinese and English text rendering. Up to 6 images per request at 1K or 2K.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 5,000 characters. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `num_images` | integer 1–6 | 1 | Images to generate (1–6); each is billed. |\n| `resolution` | `1K` / `2K` | `1K` | Sets the per-image rate. |\n\n## Billing\n\n$0.04 per image at 1K and $0.075 at 2K, Alibaba's list price for Qwen Image 3.0 Pro.\n\n| Images | 1K | 2K |\n|---|---|---|\n| 1 | $0.04 | $0.075 |\n| 2 | $0.08 | $0.15 |\n| 4 | $0.16 | $0.30 |\n| 6 | $0.24 | $0.45 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Quote every piece of text that must appear and say where it goes.\n- For infographics and slides, describe the layout region by region.\n- Name the style explicitly: photo, flat illustration, 3D render.\n\n## Limits\n\n- Up to 6 images per request.\n\n## Also on SandBase\n\nRelated: `alibaba/qwen-image-3/edit` (edit with Qwen Image 3), `alibaba/qwen-image-2`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/qwen-image-3/text-to-image/cover-flare-20261004192412.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/qwen-image-3/text-to-image/cover-v9-bc7c79b272.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/qwen-image-3/text-to-image",
   "published_at": "2026-07-21T12:20:35.851Z",
   "created_at": "2026-08-17T09:00:07.455Z"

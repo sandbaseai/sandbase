@@ -1,6 +1,6 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-06T08:24:36Z",
+ "generated_at": "2026-12-06T16:21:40Z",
  "base_url": "https://api.sandbase.ai",
  "count": 2972,
  "counts_by_type": {
@@ -49726,7 +49726,7 @@
    "record": "catalog/models/veed/clean-audio.json"
   },
   {
-   "name": "xai/grok-tts",
+   "name": "x-ai/grok-tts",
    "display_name": "xAI Text to Speech",
    "type": "audio",
    "vendor": "xAI",
@@ -49743,10 +49743,10 @@
     "usd_from": 0.015,
     "usd_to": 0.015
    },
-   "record": "catalog/models/xai/grok-tts.json"
+   "record": "catalog/models/x-ai/grok-tts.json"
   },
   {
-   "name": "xai/grok-voice",
+   "name": "x-ai/grok-voice",
    "display_name": "Grok Voice",
    "type": "audio",
    "vendor": "xAI",
@@ -49764,7 +49764,7 @@
     "model": "formula",
     "usd_reference": 0.0249
    },
-   "record": "catalog/models/xai/grok-voice.json"
+   "record": "catalog/models/x-ai/grok-voice.json"
   },
   {
    "name": "alibaba/text-embedding-v4",
@@ -54195,14 +54195,13 @@
    "record": "catalog/models/tripo3d/tripo/texture.json"
   },
   {
-   "name": "xai/grok-imagine-image/2.0/edit",
+   "name": "x-ai/grok-imagine-image/2.0/edit",
    "display_name": "Grok Imagine Image 2.0 Edit",
    "type": "image",
    "vendor": "xAI",
    "description": "Grok Imagine Image 2.0 Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.",
    "tags": [
-    "image-to-image",
-    "image-editing"
+    "image-to-image"
    ],
    "modes": [
     "async"
@@ -54213,10 +54212,10 @@
     "usd_from": 0.04,
     "usd_to": 0.08
    },
-   "record": "catalog/models/xai/grok-imagine-image/2.0/edit.json"
+   "record": "catalog/models/x-ai/grok-imagine-image/2.0/edit.json"
   },
   {
-   "name": "xai/grok-imagine-image/2.0/text-to-image",
+   "name": "x-ai/grok-imagine-image/2.0/text-to-image",
    "display_name": "Grok Imagine Image 2.0 Text to Image",
    "type": "image",
    "vendor": "xAI",
@@ -54233,19 +54232,19 @@
     "usd_from": 0.04,
     "usd_to": 0.08
    },
-   "record": "catalog/models/xai/grok-imagine-image/2.0/text-to-image.json"
+   "record": "catalog/models/x-ai/grok-imagine-image/2.0/text-to-image.json"
   },
   {
-   "name": "xai/grok-imagine-image/edit",
+   "name": "x-ai/grok-imagine-image/edit",
    "display_name": "Grok Imagine Image Edit",
    "type": "image",
    "vendor": "xAI",
    "description": "Grok Imagine Image Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.",
    "tags": [
-    "image-to-image",
-    "image-editing"
+    "image-to-image"
    ],
    "modes": [
+    "sync",
     "async"
    ],
    "endpoint": "POST /v1/run",
@@ -54254,10 +54253,10 @@
     "usd_from": 0.02,
     "usd_to": 0.02
    },
-   "record": "catalog/models/xai/grok-imagine-image/edit.json"
+   "record": "catalog/models/x-ai/grok-imagine-image/edit.json"
   },
   {
-   "name": "xai/grok-imagine-image/quality",
+   "name": "x-ai/grok-imagine-image/quality",
    "display_name": "Grok Imagine Image Quality Text to Image",
    "type": "image",
    "vendor": "xAI",
@@ -54274,18 +54273,17 @@
     "usd_from": 0.05,
     "usd_to": 0.07
    },
-   "record": "catalog/models/xai/grok-imagine-image/quality.json"
+   "record": "catalog/models/x-ai/grok-imagine-image/quality.json"
   },
   {
-   "name": "xai/grok-imagine-image/quality/edit",
+   "name": "x-ai/grok-imagine-image/quality/edit",
    "display_name": "Grok Imagine Image Quality Edit",
    "type": "image",
    "vendor": "xAI",
    "description": "Grok Imagine Image Quality Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.",
    "tags": [
     "image-to-image",
-    "mcp_exposable",
-    "image-editing"
+    "mcp_exposable"
    ],
    "modes": [
     "async"
@@ -54296,7 +54294,7 @@
     "usd_from": 0.05,
     "usd_to": 0.07
    },
-   "record": "catalog/models/xai/grok-imagine-image/quality/edit.json"
+   "record": "catalog/models/x-ai/grok-imagine-image/quality/edit.json"
   },
   {
    "name": "z-image/turbo",
@@ -61990,11 +61988,11 @@
    "record": "catalog/models/vidu/q4/reference-to-video.json"
   },
   {
-   "name": "xai/grok-imagine-video/1.5/image-to-video",
+   "name": "x-ai/grok-imagine-video/1.5/image-to-video",
    "display_name": "Grok Imagine Video 1.5 Image to Video",
    "type": "video",
    "vendor": "xAI",
-   "description": "Grok Imagine Video 1.5 Image to Video by xAI animates an image, used as the first frame, into a 1 to 15 second clip with native audio from a text prompt, at 480p or 720p.",
+   "description": "Grok Imagine Video 1.5 is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
    "tags": [
     "image-to-video"
    ],
@@ -62007,10 +62005,10 @@
     "usd_from": 0.09,
     "usd_to": 2.11
    },
-   "record": "catalog/models/xai/grok-imagine-video/1.5/image-to-video.json"
+   "record": "catalog/models/x-ai/grok-imagine-video/1.5/image-to-video.json"
   },
   {
-   "name": "xai/grok-imagine-video/1.5/lite/image-to-video",
+   "name": "x-ai/grok-imagine-video/1.5/lite/image-to-video",
    "display_name": "Grok Imagine Video 1.5 Lite Image to Video",
    "type": "video",
    "vendor": "xAI",
@@ -62027,10 +62025,10 @@
     "usd_from": 0.03,
     "usd_to": 2.11
    },
-   "record": "catalog/models/xai/grok-imagine-video/1.5/lite/image-to-video.json"
+   "record": "catalog/models/x-ai/grok-imagine-video/1.5/lite/image-to-video.json"
   },
   {
-   "name": "xai/grok-imagine-video/1.5/lite/text-to-video",
+   "name": "x-ai/grok-imagine-video/1.5/lite/text-to-video",
    "display_name": "Grok Imagine Video 1.5 Lite Text to Video",
    "type": "video",
    "vendor": "xAI",
@@ -62047,14 +62045,14 @@
     "usd_from": 0.02,
     "usd_to": 2.1
    },
-   "record": "catalog/models/xai/grok-imagine-video/1.5/lite/text-to-video.json"
+   "record": "catalog/models/x-ai/grok-imagine-video/1.5/lite/text-to-video.json"
   },
   {
-   "name": "xai/grok-imagine-video/1.5/reference-to-video",
+   "name": "x-ai/grok-imagine-video/1.5/reference-to-video",
    "display_name": "Grok Imagine Video 1.5 Reference to Video",
    "type": "video",
    "vendor": "xAI",
-   "description": "Grok Imagine Video 1.5 Reference to Video by xAI generates a 1 to 15 second clip from a text prompt and up to 7 reference images that keep characters and objects consistent, at 480p or 720p.",
+   "description": "Grok Imagine Video 1.5 is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
    "tags": [
     "reference-to-video"
    ],
@@ -62064,13 +62062,13 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.09,
-    "usd_to": 2.11
+    "usd_from": 0.08,
+    "usd_to": 2.1
    },
-   "record": "catalog/models/xai/grok-imagine-video/1.5/reference-to-video.json"
+   "record": "catalog/models/x-ai/grok-imagine-video/1.5/reference-to-video.json"
   },
   {
-   "name": "xai/grok-imagine-video/1.5/text-to-video",
+   "name": "x-ai/grok-imagine-video/1.5/text-to-video",
    "display_name": "Grok Imagine Video 1.5 Text to Video",
    "type": "video",
    "vendor": "xAI",
@@ -62087,14 +62085,14 @@
     "usd_from": 0.08,
     "usd_to": 3.75
    },
-   "record": "catalog/models/xai/grok-imagine-video/1.5/text-to-video.json"
+   "record": "catalog/models/x-ai/grok-imagine-video/1.5/text-to-video.json"
   },
   {
-   "name": "xai/grok-imagine-video/image-to-video",
+   "name": "x-ai/grok-imagine-video/image-to-video",
    "display_name": "Grok Imagine Video Image to Video",
    "type": "video",
    "vendor": "xAI",
-   "description": "Grok Imagine Video Image to Video by xAI animates an image, used as the first frame, into a 1 to 15 second clip with native audio from a text prompt, at 480p or 720p in 7 aspect ratios.",
+   "description": "Grok Imagine Video is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
    "tags": [
     "image-to-video"
    ],
@@ -62107,14 +62105,14 @@
     "usd_from": 0.052,
     "usd_to": 1.052
    },
-   "record": "catalog/models/xai/grok-imagine-video/image-to-video.json"
+   "record": "catalog/models/x-ai/grok-imagine-video/image-to-video.json"
   },
   {
-   "name": "xai/grok-imagine-video/reference-to-video",
+   "name": "x-ai/grok-imagine-video/reference-to-video",
    "display_name": "Grok Imagine Video Reference to Video",
    "type": "video",
    "vendor": "xAI",
-   "description": "Grok Imagine Video Reference to Video by xAI generates a 1 to 10 second clip from a text prompt and up to 7 reference images that keep characters and objects consistent, at 480p or 720p.",
+   "description": "Grok Imagine Video is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.",
    "tags": [
     "reference-to-video"
    ],
@@ -62127,10 +62125,10 @@
     "usd_from": 0.052,
     "usd_to": 0.702
    },
-   "record": "catalog/models/xai/grok-imagine-video/reference-to-video.json"
+   "record": "catalog/models/x-ai/grok-imagine-video/reference-to-video.json"
   },
   {
-   "name": "xai/grok-imagine-video/text-to-video",
+   "name": "x-ai/grok-imagine-video/text-to-video",
    "display_name": "Grok Imagine Video Text to Video",
    "type": "video",
    "vendor": "xAI",
@@ -62147,17 +62145,16 @@
     "usd_from": 0.05,
     "usd_to": 0.75
    },
-   "record": "catalog/models/xai/grok-imagine-video/text-to-video.json"
+   "record": "catalog/models/x-ai/grok-imagine-video/text-to-video.json"
   },
   {
-   "name": "xai/grok-imagine-video/video-edit",
+   "name": "x-ai/grok-imagine-video/video-edit",
    "display_name": "Grok Imagine Video Edit",
    "type": "video",
    "vendor": "xAI",
-   "description": "Grok Imagine Video Edit by xAI changes an existing clip from a text instruction while keeping its motion; the input is resized to at most 854x480 and trimmed to 8 seconds.",
+   "description": "Grok Imagine Video Edit is xAI's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.",
    "tags": [
-    "video-to-video",
-    "video-edit"
+    "video-to-video"
    ],
    "modes": [
     "async"
@@ -62167,17 +62164,16 @@
     "model": "formula",
     "usd_reference": 0.3
    },
-   "record": "catalog/models/xai/grok-imagine-video/video-edit.json"
+   "record": "catalog/models/x-ai/grok-imagine-video/video-edit.json"
   },
   {
-   "name": "xai/grok-imagine-video/video-extend",
+   "name": "x-ai/grok-imagine-video/video-extend",
    "display_name": "Grok Imagine Video Extend",
    "type": "video",
    "vendor": "xAI",
-   "description": "Grok Imagine Video Extend by xAI continues a 2 to 15 second MP4 clip with 2 to 10 seconds of new footage, following a text prompt that describes what happens next.",
+   "description": "Grok Imagine Video Extend is xAI's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.",
    "tags": [
-    "video-to-video",
-    "video-extend"
+    "video-to-video"
    ],
    "modes": [
     "async"
@@ -62188,7 +62184,7 @@
     "usd_from": 0.12,
     "usd_to": 0.6
    },
-   "record": "catalog/models/xai/grok-imagine-video/video-extend.json"
+   "record": "catalog/models/x-ai/grok-imagine-video/video-extend.json"
   }
  ],
  "free_quota": {

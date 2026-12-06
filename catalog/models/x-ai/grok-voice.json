@@ -1,0 +1,159 @@
+{
+  "name": "x-ai/grok-voice",
+  "display_name": "Grok Voice",
+  "type": "audio",
+  "vendor": "xAI",
+  "vendor_slug": "x-ai",
+  "description": "Grok Voice listens to a recording of a user's speech and replies as a Grok voice agent with spoken audio and its transcript. Optional instructions set the agent's persona, and 28 built-in xAI voices are available.",
+  "tags": [
+    "audio-to-audio",
+    "audio-to-text",
+    "voice-conversation"
+  ],
+  "capabilities": [
+    "audio-to-audio",
+    "audio-to-text",
+    "voice-conversation"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "audio"
+    ],
+    "properties": {
+      "audio": {
+        "type": "string",
+        "title": "Audio",
+        "description": "Audio file or URL with the user's speech. Most common formats are supported; maximum duration 10 minutes, maximum file size 50 MB."
+      },
+      "voice": {
+        "enum": [
+          "carina",
+          "zagan",
+          "helix",
+          "orion",
+          "luna",
+          "iris",
+          "altair",
+          "zenith",
+          "perseus",
+          "helios",
+          "lux",
+          "kepler",
+          "rigel",
+          "cosmo",
+          "celeste",
+          "ursa",
+          "sirius",
+          "lumen",
+          "castor",
+          "naksh",
+          "atlas",
+          "aurora",
+          "liora",
+          "ara",
+          "eve",
+          "leo",
+          "rex",
+          "sal"
+        ],
+        "type": "string",
+        "title": "Voice",
+        "description": "Built-in xAI voice for the agent's reply. Uses Grok's default voice when omitted."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "You are a friendly assistant. Answer briefly and concretely."
+        ],
+        "maxLength": 20000,
+        "description": "Optional instructions describing the agent's persona and conversation context (up to 20,000 characters). Uses Grok's default persona when omitted."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "URL of the agent's spoken reply (WAV, 24 kHz mono)."
+            },
+            "text": {
+              "type": "string",
+              "description": "Transcript of the spoken reply (empty when Grok does not provide one)."
+            },
+            "duration": {
+              "type": "number",
+              "description": "Length of the reply audio in seconds."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(usage.duration ?? 30.0) * 0.00083",
+    "formula_variables": [
+      "usage.duration"
+    ],
+    "reference_price": 0.0249
+  },
+  "readme": "# Grok Voice\n\nGrok Voice turns a spoken question (up to 10 minutes) into a spoken Grok reply plus its transcript, with 28 built-in voices.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | User speech, up to 10 minutes and 50 MB. |\n| `prompt` | string | — | Persona and context for the agent; omit for Grok's default. |\n| `voice` | string | — | Reply voice; omit for Grok's default. See the schema for supported values. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | Spoken reply (WAV, 24 kHz mono). |\n| `content_type` | MIME type of the reply. |\n| `text` | Transcript of the reply (empty when not provided). |\n| `duration` | Reply length in seconds. |\n\n## Billing\n\n$0.00083 per second of the spoken reply (about $0.05 per minute), using the measured reply length. The quote before submission assumes a 30-second reply.\n\n| Reply | Price |\n|---|---|\n| 10 s | $0.0083 |\n| 30 s | $0.0249 |\n| 60 s | $0.0498 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Keep the persona short and say how long answers should be.\n\n## Also on SandBase\n\nRelated: `xai/grok-tts`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/xai/grok-voice/cover-v9-7776fff1e3.jpg",
+  "page_url": "https://www.sandbase.ai/model/x-ai/grok-voice",
+  "published_at": "2026-09-16T19:06:25.061Z",
+  "created_at": "2026-12-06T15:35:28.614Z"
+}

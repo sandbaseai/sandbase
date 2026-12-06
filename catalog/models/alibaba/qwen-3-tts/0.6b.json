@@ -157,7 +157,7 @@
       "speaker_voice_embedding_file_url": {
         "type": "string",
         "title": "Speaker Voice Embedding File Url",
-        "description": "URL to a speaker embedding file in safetensors format. If provided, the TTS model will use the cloned voice for synthesis instead of the predefined voices."
+        "description": "URL to a speaker embedding file in safetensors format, from the `alibaba/qwen-3-tts/clone-voice/0.6b` model. If provided, the TTS model will use the cloned voice for synthesis instead of the predefined voices."
       }
     }
   },
@@ -245,10 +245,34 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "language": "Korean",
+        "prompt": "처마 밑을 올려다보세요. 이 화려한 무늬를 단청이라고 합니다. 색을 칠하면 나무가 오래 보존되고, 건물의 격도 함께 보여 줍니다.",
+        "voice": "Sohee"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/d65d162d-7d49-4043-9e59-ed0786583c5c/output/af48e129-fa06-4e10-ad7a-4a77d65df213.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "language": "Chinese",
+        "prompt": "各位往这边看，这条胡同有七百多年了。门口这对石墩儿叫门墩，看它的形状，就知道以前住的是文官还是武官。",
+        "voice": "Dylan"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/b98b0e4d-aacb-42b0-95c5-3ad602ed3747/output/1d5fb69a-a1b0-43de-b8d5-79efb91fddfd.mp3"
+        }
+      ]
     }
   ],
   "readme": "# Qwen 3 TTS - Text to Speech [0.6B]\n\nQwen 3 TTS 0.6B, the open-weights Qwen speech model: text to speech in 10 languages with nine preset voices, or a cloned voice from a speaker-embedding file. The 0.6B model is the faster, cheaper size.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text to speak. |\n| `text` | string | — | Alias of `prompt`; if both are sent, `text` is used. |\n| `top_p` | number 0–1 | 1 | Sampling setting. |\n| `subtalker_top_p` | number 0–1 | 1 | Sub-model sampling setting. |\n| `voice` | `Vivian` / `Serena` / `Uncle_Fu` / `Dylan` / `Eric` / `Ryan` / `Aiden` / `Ono_Anna` / `Sohee` | — | Preset voice; ignored when a speaker embedding is supplied. |\n| `repetition_penalty` | number | 1.05 | Reduces repeated sounds. |\n| `subtalker_top_k` | integer | 50 | Sub-model sampling setting. |\n| `top_k` | integer | 50 | Sampling setting; leave at default unless delivery is unstable. |\n| `reference_text` | string | — | Transcript used when the embedding was created; improves cloned-voice quality. |\n| `temperature` | number 0–1 | 0.9 | Higher values give more varied delivery. |\n| `max_new_tokens` | integer 1–8192 | 200 | Caps the generated audio length; raise it for long text. |\n| `language` | `Auto` / `English` / `Chinese` / `Spanish` / `French` / `German` / `Italian` / `Japanese` / `Korean` / `Portuguese` / `Russian` | `Auto` | Spoken language; `Auto` detects it. |\n| `subtalker_dosample` | boolean | true | Sampling switch for the acoustic sub-model. |\n| `subtalker_temperature` | number 0–1 | 0.9 | Sub-model temperature. |\n| `speaker_voice_embedding_file_url` | string | — | Optional cloned-voice embedding (safetensors) to use instead of a preset voice. |\n\n## Billing\n\n$0.07 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 100 characters | $0.007 |\n| 1,000 characters | $0.07 |\n| 5,000 characters | $0.35 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation to control pauses; break long passages into paragraphs.\n- Pick a voice whose primary language matches the text.\n\n## Limits\n\n- `max_new_tokens` (default 200) caps the audio length; long text needs a higher value.\n\n## Also on SandBase\n\nRelated: `alibaba/qwen-3-tts/1.7b`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/qwen-3-tts/0.6b/cover-flare-20261008043931.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/qwen-3-tts/0.6b/cover-v9-91b3a2263d.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/qwen-3-tts/0.6b",
   "published_at": "2026-01-26T16:24:48.185Z",
   "created_at": "2026-06-01T12:51:35.09Z"

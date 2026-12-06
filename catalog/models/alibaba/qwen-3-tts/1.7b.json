@@ -163,7 +163,7 @@
         "examples": [
           "https://static.sandbase.ai/examples/alibaba/qwen-3-tts/1.7b/output_url_0.safetensors"
         ],
-        "description": "URL to a speaker embedding file in safetensors format. If provided, the TTS model will use the cloned voice for synthesis instead of the predefined voices."
+        "description": "URL to a speaker embedding file in safetensors format, from the `alibaba/qwen-3-tts/clone-voice/1.7b` model. If provided, the TTS model will use the cloned voice for synthesis instead of the predefined voices."
       }
     }
   },
@@ -251,10 +251,34 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "language": "Japanese",
+        "prompt": "まもなく二番線に、各駅停車がまいります。危ないですから、黄色い線の内側までお下がりください。",
+        "voice": "Ono_Anna"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/edeb21b9-5071-4dd4-853a-0c6a9c34b2ec/output/cda86aab-e0d3-4483-a1e2-3c3f0f039e40.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "language": "Chinese",
+        "prompt": "算盘上面一颗珠子代表五，下面每颗代表一。拨上去就是加，拨下来就是减，熟练了，比计算器还快。",
+        "voice": "Uncle_Fu"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/1dfbc2d8-c118-4acf-bef1-8f6964272e3a/output/ea3b11bc-7724-41c4-bb0a-0280c5335c5d.mp3"
+        }
+      ]
     }
   ],
   "readme": "# Qwen 3 TTS - Text to Speech [1.7B]\n\nQwen 3 TTS 1.7B, the open-weights Qwen speech model: text to speech in 10 languages with nine preset voices, or a cloned voice from a speaker-embedding file. The 1.7B model gives more natural prosody than 0.6B.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text to speak. |\n| `text` | string | — | Alias of `prompt`; if both are sent, `text` is used. |\n| `subtalker_temperature` | number 0–1 | 0.9 | Sub-model temperature. |\n| `speaker_voice_embedding_file_url` | string | — | Optional cloned-voice embedding (safetensors) to use instead of a preset voice. |\n| `repetition_penalty` | number | 1.05 | Reduces repeated sounds. |\n| `language` | `Auto` / `English` / `Chinese` / `Spanish` / `French` / `German` / `Italian` / `Japanese` / `Korean` / `Portuguese` / `Russian` | `Auto` | Spoken language; `Auto` detects it. |\n| `subtalker_top_p` | number 0–1 | 1 | Sub-model sampling setting. |\n| `top_p` | number 0–1 | 1 | Sampling setting. |\n| `reference_text` | string | — | Transcript used when the embedding was created; improves cloned-voice quality. |\n| `top_k` | integer | 50 | Sampling setting; leave at default unless delivery is unstable. |\n| `subtalker_top_k` | integer | 50 | Sub-model sampling setting. |\n| `temperature` | number 0–1 | 0.9 | Higher values give more varied delivery. |\n| `voice` | `Vivian` / `Serena` / `Uncle_Fu` / `Dylan` / `Eric` / `Ryan` / `Aiden` / `Ono_Anna` / `Sohee` | — | Preset voice; ignored when a speaker embedding is supplied. |\n| `max_new_tokens` | integer 1–8192 | 200 | Caps the generated audio length; raise it for long text. |\n| `subtalker_dosample` | boolean | true | Sampling switch for the acoustic sub-model. |\n\n## Billing\n\n$0.09 per 1,000 characters of input text, billed per character.\n\n| Text | Price |\n|---|---|\n| 100 characters | $0.009 |\n| 1,000 characters | $0.09 |\n| 5,000 characters | $0.45 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Use punctuation to control pauses; break long passages into paragraphs.\n- Pick a voice whose primary language matches the text.\n\n## Limits\n\n- `max_new_tokens` (default 200) caps the audio length; long text needs a higher value.\n\n## Also on SandBase\n\nRelated: `alibaba/qwen-3-tts/0.6b`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/qwen-3-tts/1.7b/cover-flare-20261008045027.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/qwen-3-tts/1.7b/cover-v9-8f5123b348.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/qwen-3-tts/1.7b",
   "published_at": "2026-01-26T16:26:09.816Z",
   "created_at": "2026-05-15T03:26:31.91Z"
