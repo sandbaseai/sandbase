@@ -1,6 +1,6 @@
-# BFL models API: 22 endpoints with pricing and code examples
+# BFL models API: 26 endpoints with pricing and code examples
 
-Call 22 BFL models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 26 BFL models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -22,6 +22,10 @@ Call 22 BFL models through SandBase with one API key: no separate account, one b
 | [`bfl/flux-2/pro/edit`](../models/bfl/flux-2/pro/edit.md) | Flux 2 Pro Edit is BFL's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from… | $0.06 per call |
 | [`bfl/flux-2/turbo`](../models/bfl/flux-2/turbo.md) | Flux 2 Turbo by BFL - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios, styles, and… | $0.04 per call |
 | [`bfl/flux-2/turbo/edit`](../models/bfl/flux-2/turbo/edit.md) | Flux 2 Turbo Edit is BFL's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from… | from $0.048 per run, depending on parameters |
+| [`bfl/flux-3.1/edit`](../models/bfl/flux-3.1/edit.md) | FLUX 3.1 by Black Forest Labs edits up to 10 reference images from a text instruction, with optional bounding boxes for layout control, at… | from $0.03 to $0.28 per run, depending on parameters |
+| [`bfl/flux-3.1/fast/edit`](../models/bfl/flux-3.1/fast/edit.md) | FLUX 3.1 Fast by Black Forest Labs edits up to 10 reference images from a text instruction, with optional bounding boxes for layout… | from $0.015 to $0.11 per run, depending on parameters |
+| [`bfl/flux-3.1/fast/text-to-image`](../models/bfl/flux-3.1/fast/text-to-image.md) | FLUX 3.1 Fast by Black Forest Labs generates images from a text prompt, with optional bounding boxes for layout control, at 1K to 4K… | from $0.015 to $0.11 per run, depending on parameters |
+| [`bfl/flux-3.1/text-to-image`](../models/bfl/flux-3.1/text-to-image.md) | FLUX 3.1 by Black Forest Labs generates images from a text prompt, with optional bounding boxes for layout control, at 1K to 4K resolution… | from $0.03 to $0.28 per run, depending on parameters |
 | [`bfl/flux-3/edit`](../models/bfl/flux-3/edit.md) | FLUX 3 by Black Forest Labs edits up to 10 reference images from a text instruction, with strong prompt adherence and typography at 512px… | from $0.041 to $0.607 per run, depending on parameters |
 | [`bfl/flux-3/image-to-video`](../models/bfl/flux-3/image-to-video.md) | Flux 3 Image to Video by BFL animates a first-frame image into a 5 to 20 second clip from a text prompt, at 720p or 1080p in 7 aspect… | from $0.85 to $2.9 per run, depending on parameters |
 | [`bfl/flux-3/text-to-image`](../models/bfl/flux-3/text-to-image.md) | FLUX 3 by Black Forest Labs generates images from a text prompt, with strong prompt adherence and typography at 512px to 4K resolution… | from $0.041 to $0.607 per run, depending on parameters |

@@ -1,11 +1,11 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-06T04:23:04Z",
+ "generated_at": "2026-12-06T08:24:36Z",
  "base_url": "https://api.sandbase.ai",
- "count": 2968,
+ "count": 2972,
  "counts_by_type": {
   "api": 2248,
-  "image": 218,
+  "image": 222,
   "video": 216,
   "audio": 146,
   "llm": 138,
@@ -50491,6 +50491,88 @@
     "usd_to": 0.048
    },
    "record": "catalog/models/bfl/flux-2/turbo/edit.json"
+  },
+  {
+   "name": "bfl/flux-3.1/edit",
+   "display_name": "Flux 3.1 Edit",
+   "type": "image",
+   "vendor": "BFL",
+   "description": "FLUX 3.1 by Black Forest Labs edits up to 10 reference images from a text instruction, with optional bounding boxes for layout control, at 1K to 4K resolution tiers. Quality mode is best for typography and fine detail.",
+   "tags": [
+    "image-to-image",
+    "image-editing"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.03,
+    "usd_to": 0.28
+   },
+   "record": "catalog/models/bfl/flux-3.1/edit.json"
+  },
+  {
+   "name": "bfl/flux-3.1/fast/edit",
+   "display_name": "Flux 3.1 Fast Edit",
+   "type": "image",
+   "vendor": "BFL",
+   "description": "FLUX 3.1 Fast by Black Forest Labs edits up to 10 reference images from a text instruction, with optional bounding boxes for layout control, at 1K to 4K resolution tiers. Fast mode is tuned for volume at a lower price.",
+   "tags": [
+    "image-to-image",
+    "image-editing"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.015,
+    "usd_to": 0.11
+   },
+   "record": "catalog/models/bfl/flux-3.1/fast/edit.json"
+  },
+  {
+   "name": "bfl/flux-3.1/fast/text-to-image",
+   "display_name": "Flux 3.1 Fast Text to Image",
+   "type": "image",
+   "vendor": "BFL",
+   "description": "FLUX 3.1 Fast by Black Forest Labs generates images from a text prompt, with optional bounding boxes for layout control, at 1K to 4K resolution tiers. Fast mode is tuned for volume at a lower price.",
+   "tags": [
+    "text-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.015,
+    "usd_to": 0.11
+   },
+   "record": "catalog/models/bfl/flux-3.1/fast/text-to-image.json"
+  },
+  {
+   "name": "bfl/flux-3.1/text-to-image",
+   "display_name": "Flux 3.1 Text to Image",
+   "type": "image",
+   "vendor": "BFL",
+   "description": "FLUX 3.1 by Black Forest Labs generates images from a text prompt, with optional bounding boxes for layout control, at 1K to 4K resolution tiers. Quality mode is best for typography and fine detail.",
+   "tags": [
+    "text-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.03,
+    "usd_to": 0.28
+   },
+   "record": "catalog/models/bfl/flux-3.1/text-to-image.json"
   },
   {
    "name": "bfl/flux-3/edit",

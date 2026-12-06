@@ -1,0 +1,402 @@
+{
+  "name": "bfl/flux-3.1/edit",
+  "display_name": "Flux 3.1 Edit",
+  "type": "image",
+  "vendor": "BFL",
+  "vendor_slug": "bfl",
+  "description": "FLUX 3.1 by Black Forest Labs edits up to 10 reference images from a text instruction, with optional bounding boxes for layout control, at 1K to 4K resolution tiers. Quality mode is best for typography and fine detail.",
+  "tags": [
+    "image-to-image",
+    "image-editing"
+  ],
+  "capabilities": [
+    "image-to-image",
+    "image-editing"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt",
+      "images"
+    ],
+    "properties": {
+      "images": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Image Urls",
+        "examples": [
+          "https://storage.googleapis.com/falserverless/example_inputs/flux2_pro_edit_input.png"
+        ],
+        "maxItems": 10,
+        "description": "Reference image URLs or data URIs, in image 1 through image 10 order. Each must be at least 256 pixels per dimension. Oversized images are automatically downscaled to at most 4 megapixels while preserving aspect ratio. The first controls auto aspect ratio."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "A red fox leaping over a stream in a pine forest, low-angle wildlife photograph."
+        ],
+        "description": "The prompt to generate an image from."
+      },
+      "resolution": {
+        "enum": [
+          "1k",
+          "2k",
+          "4k"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "1k",
+        "description": "Output resolution tier."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "21:9",
+          "16:9",
+          "3:2",
+          "4:3",
+          "5:4",
+          "1:1",
+          "4:5",
+          "3:4",
+          "2:3",
+          "9:16"
+        ],
+        "type": "string",
+        "title": "Aspect Ratio",
+        "description": "The aspect ratio of the generated image."
+      },
+      "output_format": {
+        "enum": [
+          "jpeg",
+          "png"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "jpeg",
+        "description": "The format of the generated image."
+      },
+      "bounding_boxes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "description"
+          ],
+          "properties": {
+            "box": {
+              "type": "object",
+              "required": [
+                "x_min",
+                "y_min",
+                "x_max",
+                "y_max"
+              ],
+              "properties": {
+                "x_max": {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0,
+                  "examples": [
+                    0.7
+                  ],
+                  "description": "Right edge as a fraction of the image width (0-1)."
+                },
+                "x_min": {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0,
+                  "examples": [
+                    0.3
+                  ],
+                  "description": "Left edge as a fraction of the image width (0-1)."
+                },
+                "y_max": {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0,
+                  "examples": [
+                    0.9
+                  ],
+                  "description": "Bottom edge as a fraction of the image height (0-1)."
+                },
+                "y_min": {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0,
+                  "examples": [
+                    0.4
+                  ],
+                  "description": "Top edge as a fraction of the image height (0-1)."
+                }
+              },
+              "description": "Where a new object goes in the output image. Use instead of `source_box`/`target_box`."
+            },
+            "label": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+              "examples": [
+                "fox"
+              ],
+              "maxLength": 64,
+              "description": "Short name for the object in this box, e.g. `fox`. Write `<fox>` in the prompt to tie the box to those words; a box the prompt doesn't name is added to the scene. Defaults to `obj_<n>`."
+            },
+            "source_box": {
+              "type": "object",
+              "required": [
+                "x_min",
+                "y_min",
+                "x_max",
+                "y_max"
+              ],
+              "properties": {
+                "x_max": {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0,
+                  "examples": [
+                    0.7
+                  ],
+                  "description": "Right edge as a fraction of the image width (0-1)."
+                },
+                "x_min": {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0,
+                  "examples": [
+                    0.3
+                  ],
+                  "description": "Left edge as a fraction of the image width (0-1)."
+                },
+                "y_max": {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0,
+                  "examples": [
+                    0.9
+                  ],
+                  "description": "Bottom edge as a fraction of the image height (0-1)."
+                },
+                "y_min": {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0,
+                  "examples": [
+                    0.4
+                  ],
+                  "description": "Top edge as a fraction of the image height (0-1)."
+                }
+              },
+              "description": "Where the object is in the reference image. Requires `source_image_index`."
+            },
+            "target_box": {
+              "type": "object",
+              "required": [
+                "x_min",
+                "y_min",
+                "x_max",
+                "y_max"
+              ],
+              "properties": {
+                "x_max": {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0,
+                  "examples": [
+                    0.7
+                  ],
+                  "description": "Right edge as a fraction of the image width (0-1)."
+                },
+                "x_min": {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0,
+                  "examples": [
+                    0.3
+                  ],
+                  "description": "Left edge as a fraction of the image width (0-1)."
+                },
+                "y_max": {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0,
+                  "examples": [
+                    0.9
+                  ],
+                  "description": "Bottom edge as a fraction of the image height (0-1)."
+                },
+                "y_min": {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0,
+                  "examples": [
+                    0.4
+                  ],
+                  "description": "Top edge as a fraction of the image height (0-1)."
+                }
+              },
+              "description": "Where the object goes in the output image. Leave unset to remove a referenced object; set both boxes to move or resize it."
+            },
+            "description": {
+              "type": "string",
+              "examples": [
+                "a red fox with thick orange fur and a white-tipped tail"
+              ],
+              "maxLength": 500,
+              "description": "What to draw in this box: the object and its look."
+            },
+            "source_image_index": {
+              "type": "integer",
+              "maximum": 9,
+              "minimum": 0,
+              "description": "0-based index into `images` of the reference the object comes from. Leave unset for a new object."
+            }
+          }
+        },
+        "title": "Bounding Boxes",
+        "description": "Optional layout, with (0, 0) at the top-left of each image: keep, move, resize or remove objects from the references, or place new ones. Name boxes in the prompt by label, e.g. `<dragon>`."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(params.resolution ?? \"1k\") == \"4k\" ? 0.28 : (params.resolution ?? \"1k\") == \"2k\" ? 0.06 : 0.03",
+    "formula_variables": [
+      "params.resolution"
+    ],
+    "reference_price": 0.03,
+    "price_examples": [
+      {
+        "params": {
+          "resolution": "1k"
+        },
+        "usd": 0.03
+      },
+      {
+        "params": {
+          "resolution": "2k"
+        },
+        "usd": 0.06
+      },
+      {
+        "params": {
+          "resolution": "4k"
+        },
+        "usd": 0.28
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "bounding_boxes": [
+          {
+            "box": {
+              "x_max": 0.86,
+              "x_min": 0.68,
+              "y_max": 0.32,
+              "y_min": 0.05
+            },
+            "description": "a small red and white striped hot-air balloon",
+            "label": "balloon"
+          }
+        ],
+        "images": [
+          "https://static.sandbase.ai/examples/55c5f3f0-d26f-4aee-b7c2-cb30f55dc9b3/input/9f96f8b9-e7d4-4e9d-8e3d-b3fca81a882e.png"
+        ],
+        "prompt": "Add a small striped hot-air balloon <balloon> in the sky, keep everything else unchanged"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/55c5f3f0-d26f-4aee-b7c2-cb30f55dc9b3/output/c88b1370-aed4-477e-be26-449f37420c8c.jpg"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "images": [
+          "https://static.sandbase.ai/examples/4b1a6a59-9070-4595-9c94-0cc8bf9ac1e1/input/490d6fd4-86b2-45d7-a961-09fb73e792e2.png"
+        ],
+        "prompt": "Turn the scene into a snowy winter evening with warm window light, keep the composition"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/4b1a6a59-9070-4595-9c94-0cc8bf9ac1e1/output/68a050af-e5fb-4eb4-b3ea-d4c95ff752ff.jpg"
+        }
+      ]
+    }
+  ],
+  "readme": "# Flux 3.1 Edit\n\nFLUX 3.1 by Black Forest Labs edits up to 10 reference images from a text instruction, with optional bounding boxes for layout control, at 1K to 4K resolution tiers. Quality mode is best for typography and fine detail.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `images` | image URL[], required | — | Reference images, Image 1 to Image 10. Each side at least 256 px; images over 4 MP are downscaled. |\n| `resolution` | `1k` / `2k` / `4k` | `1k` | Size tier; sets the per-image rate. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. Follows Image 1 when omitted. |\n| `output_format` | `jpeg` / `png` | `jpeg` | Output file format. |\n| `bounding_boxes` | object[] | — | Optional layout boxes, with (0, 0) at the top-left. Keep, move, resize or remove objects from the references, or place new ones. Each box has a `description`, an optional `label`, and edges `{x_min, y_min, x_max, y_max}` as 0-1 fractions; use `box` for a new object, or `source_image_index` + `source_box` / `target_box` to move, resize or remove one. Write `<label>` in the prompt to tie it to a box. |\n\n## Billing\n\nBFL's official per-image price for FLUX 3.1 Image Quality: $0.03 at 1K, $0.06 at 2K, $0.28 at 4K. Reference images are included at no extra charge. \n\n| Request | 1k | 2k | 4k |\n|---|---|---|---|\n| One image | $0.03 | $0.06 | $0.28 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Quote any text that must appear and say where it goes.\n- Name a bounding box in the prompt by its label to control where that object goes.\n\n## Limits\n\n- One output image per request.\n- Maximum output size is 4 MP.\n\n## Also on SandBase\n\nOther FLUX 3.1 endpoints: `bfl/flux-3.1/text-to-image`, `bfl/flux-3.1/fast/text-to-image`, `bfl/flux-3.1/fast/edit`. Previous generation: `bfl/flux-3/text-to-image`, `bfl/flux-3/edit`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/bfl/flux-3.1/edit/cover-fb319df72e31.webp",
+  "page_url": "https://www.sandbase.ai/model/bfl/flux-3.1/edit",
+  "published_at": "2026-12-03T18:11:41.416Z",
+  "created_at": "2026-12-06T04:42:46.253Z"
+}

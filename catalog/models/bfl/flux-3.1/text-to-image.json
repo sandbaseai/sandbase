@@ -1,0 +1,301 @@
+{
+  "name": "bfl/flux-3.1/text-to-image",
+  "display_name": "Flux 3.1 Text to Image",
+  "type": "image",
+  "vendor": "BFL",
+  "vendor_slug": "bfl",
+  "description": "FLUX 3.1 by Black Forest Labs generates images from a text prompt, with optional bounding boxes for layout control, at 1K to 4K resolution tiers. Quality mode is best for typography and fine detail.",
+  "tags": [
+    "text-to-image"
+  ],
+  "capabilities": [
+    "text-to-image"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "A red fox leaping over a stream in a pine forest, low-angle wildlife photograph."
+        ],
+        "description": "The prompt to generate an image from."
+      },
+      "resolution": {
+        "enum": [
+          "1k",
+          "2k",
+          "4k"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "1k",
+        "description": "Output resolution tier."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "21:9",
+          "16:9",
+          "3:2",
+          "4:3",
+          "5:4",
+          "1:1",
+          "4:5",
+          "3:4",
+          "2:3",
+          "9:16"
+        ],
+        "type": "string",
+        "title": "Aspect Ratio",
+        "description": "The aspect ratio of the generated image."
+      },
+      "output_format": {
+        "enum": [
+          "jpeg",
+          "png"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "jpeg",
+        "description": "The format of the generated image."
+      },
+      "bounding_boxes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "description",
+            "box"
+          ],
+          "properties": {
+            "box": {
+              "type": "object",
+              "required": [
+                "x_min",
+                "y_min",
+                "x_max",
+                "y_max"
+              ],
+              "properties": {
+                "x_max": {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0,
+                  "examples": [
+                    0.7
+                  ],
+                  "description": "Right edge as a fraction of the image width (0-1)."
+                },
+                "x_min": {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0,
+                  "examples": [
+                    0.3
+                  ],
+                  "description": "Left edge as a fraction of the image width (0-1)."
+                },
+                "y_max": {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0,
+                  "examples": [
+                    0.9
+                  ],
+                  "description": "Bottom edge as a fraction of the image height (0-1)."
+                },
+                "y_min": {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0,
+                  "examples": [
+                    0.4
+                  ],
+                  "description": "Top edge as a fraction of the image height (0-1)."
+                }
+              },
+              "description": "Where the object goes in the output image."
+            },
+            "label": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+              "examples": [
+                "fox"
+              ],
+              "maxLength": 64,
+              "description": "Short name for the object in this box, e.g. `fox`. Write `<fox>` in the prompt to tie the box to those words; a box the prompt doesn't name is added to the scene. Defaults to `obj_<n>`."
+            },
+            "description": {
+              "type": "string",
+              "examples": [
+                "a red fox with thick orange fur and a white-tipped tail"
+              ],
+              "maxLength": 500,
+              "description": "What to draw in this box: the object and its look."
+            }
+          }
+        },
+        "title": "Bounding Boxes",
+        "description": "Optional layout: draw each described object inside its box. Box edges are fractions of the image size, with (0, 0) at the top-left. Name boxes in the prompt by label, e.g. `A red fox <fox> sits under a red umbrella <umbrella>`."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(params.resolution ?? \"1k\") == \"4k\" ? 0.28 : (params.resolution ?? \"1k\") == \"2k\" ? 0.06 : 0.03",
+    "formula_variables": [
+      "params.resolution"
+    ],
+    "reference_price": 0.03,
+    "price_examples": [
+      {
+        "params": {
+          "resolution": "1k"
+        },
+        "usd": 0.03
+      },
+      {
+        "params": {
+          "resolution": "2k"
+        },
+        "usd": 0.06
+      },
+      {
+        "params": {
+          "resolution": "4k"
+        },
+        "usd": 0.28
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "bounding_boxes": [
+          {
+            "box": {
+              "x_max": 0.75,
+              "x_min": 0.3,
+              "y_max": 0.55,
+              "y_min": 0.05
+            },
+            "description": "a large red umbrella",
+            "label": "umbrella"
+          },
+          {
+            "box": {
+              "x_max": 0.66,
+              "x_min": 0.42,
+              "y_max": 0.95,
+              "y_min": 0.45
+            },
+            "description": "a red fox sitting, looking at the camera",
+            "label": "fox"
+          }
+        ],
+        "prompt": "A red fox <fox> sits under a red umbrella <umbrella> on a rainy cobblestone street at dusk, cinematic photograph"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/4f65adff-fc1c-4ab4-88c8-a54b0b4b9e83/output/335fcc25-593f-4c89-8df0-0d134647eb6d.jpg"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "prompt": "A minimalist poster for a jazz night: the words \"BLUE NOTE FRIDAYS\" in bold cream letters above a saxophone silhouette, deep navy background, risograph texture"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/c3e3a7e0-77f3-4d87-a793-cfd06e162dea/output/4b4eaf3c-4664-4fd1-a29f-b29c666b4f9c.jpg"
+        }
+      ]
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "prompt": "A red fox leaping over a stream in a pine forest at dawn, low-angle wildlife photograph"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/024d8c88-b870-4b5a-8b78-0bab40c5792d/output/25bb1c13-efc6-497c-b8a6-22d07d17d4f3.jpg"
+        }
+      ]
+    }
+  ],
+  "readme": "# Flux 3.1 Text to Image\n\nFLUX 3.1 by Black Forest Labs generates images from a text prompt, with optional bounding boxes for layout control, at 1K to 4K resolution tiers. Quality mode is best for typography and fine detail.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `resolution` | `1k` / `2k` / `4k` | `1k` | Size tier; sets the per-image rate. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n| `output_format` | `jpeg` / `png` | `jpeg` | Output file format. |\n| `bounding_boxes` | object[] | — | Optional layout boxes, with (0, 0) at the top-left. Place objects in given regions. Each box has a `description`, an optional `label`, and edges `{x_min, y_min, x_max, y_max}` as 0-1 fractions; Write `<label>` in the prompt to tie it to a box. |\n\n## Billing\n\nBFL's official per-image price for FLUX 3.1 Image Quality: $0.03 at 1K, $0.06 at 2K, $0.28 at 4K. \n\n| Request | 1k | 2k | 4k |\n|---|---|---|---|\n| One image | $0.03 | $0.06 | $0.28 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Quote any text that must appear and say where it goes.\n- Name a bounding box in the prompt by its label to control where that object goes.\n\n## Limits\n\n- One output image per request.\n- Maximum output size is 4 MP.\n\n## Also on SandBase\n\nOther FLUX 3.1 endpoints: `bfl/flux-3.1/edit`, `bfl/flux-3.1/fast/text-to-image`, `bfl/flux-3.1/fast/edit`. Previous generation: `bfl/flux-3/text-to-image`, `bfl/flux-3/edit`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/bfl/flux-3.1/text-to-image/cover-8763d09a6978.webp",
+  "page_url": "https://www.sandbase.ai/model/bfl/flux-3.1/text-to-image",
+  "published_at": "2026-12-03T18:11:12.26Z",
+  "created_at": "2026-12-06T04:39:48.244Z"
+}

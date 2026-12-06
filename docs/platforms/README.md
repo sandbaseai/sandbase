@@ -30,11 +30,11 @@
 | [X (Twitter)](x-twitter.md) | 29 | data API |
 | [Facebook](facebook.md) | 28 | data API |
 | [Tencent](tencent.md) | 27 | LLM, image generation model, video generation model |
+| [BFL](bfl.md) | 26 | image generation model, video generation model |
 | [Stability AI](stability-ai.md) | 26 | audio model |
 | [Mureka](mureka.md) | 25 | audio model, video generation model |
 | [Similarweb](similarweb.md) | 25 | data API |
 | [Financial Datasets](financial-datasets.md) | 24 | data API |
-| [BFL](bfl.md) | 22 | image generation model, video generation model |
 | [CoinGecko](coingecko.md) | 22 | data API |
 | [WeChat Channels](wechat-channels.md) | 22 | data API |
 | [xAI](xai.md) | 21 | LLM, audio model, image generation model, video generation model |

@@ -1,11 +1,11 @@
 # SandBase capability index
 
-2968 capabilities · generated 2026-12-06T04:23:04Z
+2972 capabilities · generated 2026-12-06T08:24:36Z
 
 - [api](#api) (2248)
 - [audio](#audio) (146)
 - [embedding](#embedding) (2)
-- [image](#image) (218)
+- [image](#image) (222)
 - [llm](#llm) (138)
 - [video](#video) (216)
 
@@ -2458,6 +2458,10 @@
 | [`bfl/flux-2/pro/edit`](models/bfl/flux-2/pro/edit.md) | 0.06 / call | async | Flux 2 Pro Edit is BFL's intelligent image editing model. Transform, retouch, and reimagine existing images using text… |
 | [`bfl/flux-2/turbo`](models/bfl/flux-2/turbo.md) | 0.04 / call | async | Flux 2 Turbo by BFL - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect… |
 | [`bfl/flux-2/turbo/edit`](models/bfl/flux-2/turbo/edit.md) | 0.048 | async | Flux 2 Turbo Edit is BFL's intelligent image editing model. Transform, retouch, and reimagine existing images using… |
+| [`bfl/flux-3.1/edit`](models/bfl/flux-3.1/edit.md) | 0.03–0.28 | async | FLUX 3.1 by Black Forest Labs edits up to 10 reference images from a text instruction, with optional bounding boxes… |
+| [`bfl/flux-3.1/fast/edit`](models/bfl/flux-3.1/fast/edit.md) | 0.015–0.11 | async | FLUX 3.1 Fast by Black Forest Labs edits up to 10 reference images from a text instruction, with optional bounding… |
+| [`bfl/flux-3.1/fast/text-to-image`](models/bfl/flux-3.1/fast/text-to-image.md) | 0.015–0.11 | async | FLUX 3.1 Fast by Black Forest Labs generates images from a text prompt, with optional bounding boxes for layout… |
+| [`bfl/flux-3.1/text-to-image`](models/bfl/flux-3.1/text-to-image.md) | 0.03–0.28 | async | FLUX 3.1 by Black Forest Labs generates images from a text prompt, with optional bounding boxes for layout control, at… |
 | [`bfl/flux-3/edit`](models/bfl/flux-3/edit.md) | 0.041–0.607 | async | FLUX 3 by Black Forest Labs edits up to 10 reference images from a text instruction, with strong prompt adherence and… |
 | [`bfl/flux-3/text-to-image`](models/bfl/flux-3/text-to-image.md) | 0.041–0.607 | async | FLUX 3 by Black Forest Labs generates images from a text prompt, with strong prompt adherence and typography at 512px… |
 | [`bytedance/seedream/4.5`](models/bytedance/seedream/4.5.md) | 0.04 / call | async | A new-generation image creation model from ByteDance, Seedream 4.5 integrates text-to-image generation and image… |

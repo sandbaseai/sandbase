@@ -263,6 +263,10 @@ bfl/flux-2/pro,image,BFL,per_call,0.03,,,,,,async,POST /v1/run
 bfl/flux-2/pro/edit,image,BFL,per_call,0.06,,,,,,async,POST /v1/run
 bfl/flux-2/turbo,image,BFL,per_call,0.04,,,,,,async,POST /v1/run
 bfl/flux-2/turbo/edit,image,BFL,formula,,,,0.048,0.048,,async,POST /v1/run
+bfl/flux-3.1/edit,image,BFL,formula,,,,0.03,0.28,,async,POST /v1/run
+bfl/flux-3.1/fast/edit,image,BFL,formula,,,,0.015,0.11,,async,POST /v1/run
+bfl/flux-3.1/fast/text-to-image,image,BFL,formula,,,,0.015,0.11,,async,POST /v1/run
+bfl/flux-3.1/text-to-image,image,BFL,formula,,,,0.03,0.28,,async,POST /v1/run
 bfl/flux-3/edit,image,BFL,formula,,,,0.041,0.607,,async,POST /v1/run
 bfl/flux-3/image-to-video,video,BFL,formula,,,,0.85,2.9,,async,POST /v1/run
 bfl/flux-3/text-to-image,image,BFL,formula,,,,0.041,0.607,,async,POST /v1/run
