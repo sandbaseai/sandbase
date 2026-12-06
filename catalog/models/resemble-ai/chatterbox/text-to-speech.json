@@ -101,6 +101,9 @@
           "properties": {
             "url": {
               "type": "string",
+              "examples": [
+                "https://v3.fal.media/files/kangaroo/RQ_pxc7oPdueYqWUqEbPE_tmpjnzvvzx_.wav"
+              ],
               "description": "The URL where the generated audio can be downloaded from."
             },
             "content_type": {

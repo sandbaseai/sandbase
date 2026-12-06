@@ -4,7 +4,7 @@
 
 **Price:** from $0.125 to $1.2 per run, depending on parameters · **Modes:** async
 
-MiniMax H3 Max Turbo, the fastest tier of the H3 family, turns a text prompt into a 5-15 second video with native audio.
+MiniMax H3 Max Turbo, the fastest tier of the H3 family post-trained by fal, turns a text prompt into a 5-15 second video with native audio.
 
 ## Pricing
 

@@ -55,31 +55,33 @@ def get_authed(url: str, key: str, header: str = "Authorization") -> dict | list
         return json.load(resp)
 
 
+PUBLIC_SKILLS = "https://www.sandbase.ai/api/skills"
 def fetch_platform(base: str, failures: list[str]) -> None:
-    """The Skill catalog and Sandbox templates need a key (any SandBase key works).
-    Without SANDBASE_API_KEY they are skipped and the previous snapshot is kept."""
-    key = os.environ.get("SANDBASE_API_KEY")
-    if not key:
-        print("SANDBASE_API_KEY not set: skipping agents, skills and sandbox templates")
-        return
+    """Public Skills come from the anonymous catalog. Sandbox templates still need a key
+    (any SandBase key works); without SANDBASE_API_KEY the previous template snapshot is kept."""
     out = {}
     try:
         skills, after = [], ""
         for _ in range(50):
-            page = get_authed(f"{base}/v1/skills/catalog?limit=100" + (f"&after={after}" if after else ""), key)
+            page = get_json(f"{PUBLIC_SKILLS}?limit=100" + (f"&after={after}" if after else ""))
             skills += page.get("data", [])
             if not page.get("has_more"):
                 break
             after = page.get("last_id") or ""
         out["skills"] = skills
-        out["sandbox_templates"] = get_authed("https://sandbox.sandbase.ai/v2/templates?limit=100", key, "X-API-Key")
     except Exception as exc:  # noqa: BLE001
-        failures.append(f"platform catalog: {exc}")
+        failures.append(f"skill catalog: {exc}")
         return
+    key = os.environ.get("SANDBASE_API_KEY")
+    if key:
+        try:
+            out["sandbox_templates"] = get_authed("https://sandbox.sandbase.ai/v2/templates?limit=100", key, "X-API-Key")
+        except Exception as exc:  # noqa: BLE001
+            failures.append(f"sandbox templates: {exc}")
+    else:
+        print("SANDBASE_API_KEY not set: keeping the previous sandbox template snapshot")
     (RAW / "platform.json").write_text(json.dumps(out, ensure_ascii=False))
-    print(f"platform: {len(out['skills'])} skills, {len(out['sandbox_templates'])} templates")
-
-
+    print(f"platform: {len(out['skills'])} skills, " + (f"{len(out['sandbox_templates'])} templates" if "sandbox_templates" in out else "templates skipped"))
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default=DEFAULT_BASE)

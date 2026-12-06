@@ -101,6 +101,9 @@
           "properties": {
             "url": {
               "type": "string",
+              "examples": [
+                "https://fal.media/files/rabbit/Y9-bWJt5lixo8PTCmncN6_tmpyh7u57oa.wav"
+              ],
               "description": "The URL where the generated audio can be downloaded from."
             },
             "content_type": {

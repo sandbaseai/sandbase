@@ -31,6 +31,9 @@
       "audio": {
         "type": "string",
         "title": "Audio",
+        "examples": [
+          "https://v3b.fal.media/files/b/0ab0e602/eeEMX2kTC9XI8yzGCEi1w_a.mp3"
+        ],
         "description": "Speech audio, file or URL. It sets the video length."
       },
       "image": {

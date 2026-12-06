@@ -28,6 +28,9 @@
       "image": {
         "type": "string",
         "title": "Image",
+        "examples": [
+          "https://v3b.fal.media/files/b/0a93b559/qjT9o0CId1B65PbD6Yp06_9c94501900464c5aa98f302fa4b00375.png"
+        ],
         "description": "Optional image file or URL used as inspiration; the music will match the mood and theme of the image."
       },
       "prompt": {

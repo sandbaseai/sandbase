@@ -28,6 +28,9 @@
       "image": {
         "type": "string",
         "title": "Image",
+        "examples": [
+          "https://v3b.fal.media/files/b/zebra/3osHJDI8IZ2wl6sGtEUeB_image.png"
+        ],
         "description": "Image URL or base64 data URI of the object. Supports .jpg, .jpeg and .png; AVIF and HEIF are converted automatically."
       },
       "topology": {

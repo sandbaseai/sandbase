@@ -154,6 +154,9 @@
           "properties": {
             "url": {
               "type": "string",
+              "examples": [
+                "https://v3b.fal.media/files/b/0aa31e93/W1mDF9_5NWnOPVZzccqP2_njpi6QRK.wav"
+              ],
               "description": "The URL where the generated audio can be downloaded from."
             },
             "content_type": {
@@ -182,6 +185,19 @@
     ]
   },
   "examples": [
+    {
+      "input": {
+        "language": "English",
+        "text": "Hello! This is Qwen Audio 3.0 speaking on fal.",
+        "voice": "Cherry"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/44c0f6cc-7155-4050-a127-ea133f9e484f/output/6c4052d7-9abf-414b-bfd7-c1ba478d2c43.wav"
+        }
+      ],
+      "default": true
+    },
     {
       "input": {
         "language": "Chinese",

@@ -213,6 +213,9 @@
           "properties": {
             "url": {
               "type": "string",
+              "examples": [
+                "https://v3b.fal.media/files/b/0a920730/38aud4s6sF7bOWFoQHaJk_tmpvv2htrpc.wav"
+              ],
               "description": "The URL where the generated audio can be downloaded from."
             },
             "content_type": {

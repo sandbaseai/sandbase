@@ -34,6 +34,11 @@
           "_fal_ui_field": "image"
         },
         "title": "Images",
+        "examples": [
+          "https://v3b.fal.media/files/b/kangaroo/cPyD3-por0XI7jDa9F9vP_image%20(3).png",
+          "https://v3b.fal.media/files/b/elephant/9sd5JWAOJBcR7G3NMjPVs_image%20(2).png",
+          "https://v3b.fal.media/files/b/tiger/TP4sTzPATX_w1Tn4m6kYM_image%20(1).png"
+        ],
         "maxItems": 4,
         "minItems": 1,
         "description": "1 to 4 images of the same object from different angles."

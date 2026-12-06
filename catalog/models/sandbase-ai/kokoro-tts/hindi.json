@@ -102,6 +102,9 @@
           "properties": {
             "url": {
               "type": "string",
+              "examples": [
+                "https://fal.media/files/elephant/3sGUskl1AFG4TN_NAinO8_tmpdq_1m8og.wav"
+              ],
               "description": "The URL where the generated audio can be downloaded from."
             },
             "content_type": {

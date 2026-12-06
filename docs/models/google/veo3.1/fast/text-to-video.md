@@ -42,7 +42,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "google/veo3.1/fast/text-to-video", "aspect_ratio": "16:9", "duration": 6, "generate_audio": true, "negative_prompt": "music, text, subtitles", "prompt": "A six-person raft plunges into a big rapid on the Colorado River between towering red canyon walls. The guide at the back shouts: \"Forward two! Dig in!\" The crew yells as cold water crashes over the bow. Roaring rapids, paddles slapping water.", "resolution": "720p"}'
+  -d '{"model": "google/veo3.1/fast/text-to-video", "prompt": "Two person street interview in New York City.\nSample Dialogue:\nHost: \"Did you hear the news?\"\nPerson: \"Yes! Veo 3.1 is now available on fal. If you want to see it, go check their website.\""}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -50,7 +50,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('google/veo3.1/fast/text-to-video', {'aspect_ratio': '16:9', 'duration': 6, 'generate_audio': True, 'negative_prompt': 'music, text, subtitles', 'prompt': 'A six-person raft plunges into a big rapid on the Colorado River between towering red canyon walls. The guide at the back shouts: "Forward two! Dig in!" The crew yells as cold water crashes over the bow. Roaring rapids, paddles slapping water.', 'resolution': '720p'})
+result = SandBase().run('google/veo3.1/fast/text-to-video', {'prompt': 'Two person street interview in New York City.\nSample Dialogue:\nHost: "Did you hear the news?"\nPerson: "Yes! Veo 3.1 is now available on fal. If you want to see it, go check their website."'})
 print(result["outputs"])
 ```
 
@@ -60,12 +60,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("google/veo3.1/fast/text-to-video", {
-  "aspect_ratio": "16:9",
-  "duration": 6,
-  "generate_audio": true,
-  "negative_prompt": "music, text, subtitles",
-  "prompt": "A six-person raft plunges into a big rapid on the Colorado River between towering red canyon walls. The guide at the back shouts: \"Forward two! Dig in!\" The crew yells as cold water crashes over the bow. Roaring rapids, paddles slapping water.",
-  "resolution": "720p"
+  "prompt": "Two person street interview in New York City.\nSample Dialogue:\nHost: \"Did you hear the news?\"\nPerson: \"Yes! Veo 3.1 is now available on fal. If you want to see it, go check their website.\""
 });
 console.log(result.outputs);
 ```
@@ -75,12 +70,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "google/veo3.1/fast/text-to-video", sandbase.Params{
-	"aspect_ratio": "16:9",
-	"duration": 6,
-	"generate_audio": true,
-	"negative_prompt": "music, text, subtitles",
-	"prompt": "A six-person raft plunges into a big rapid on the Colorado River between towering red canyon walls. The guide at the back shouts: \"Forward two! Dig in!\" The crew yells as cold water crashes over the bow. Roaring rapids, paddles slapping water.",
-	"resolution": "720p",
+	"prompt": "Two person street interview in New York City.\nSample Dialogue:\nHost: \"Did you hear the news?\"\nPerson: \"Yes! Veo 3.1 is now available on fal. If you want to see it, go check their website.\"",
 })
 ```
 

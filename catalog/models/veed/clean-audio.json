@@ -30,6 +30,9 @@
       "audio": {
         "type": "string",
         "title": "Audio",
+        "examples": [
+          "https://v3b.fal.media/files/b/0aaaa91c/5KspxZ3psz3KmDvSeYVk__noisy_example.m4a"
+        ],
         "description": "Audio or video file or URL to clean (wav, mp3, m4a, aac, ogg, mp4, mov, webm, ...). A video's audio track is used; multi-channel input is mixed to mono. Up to 30 minutes and 512 MB."
       },
       "strength": {

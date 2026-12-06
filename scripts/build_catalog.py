@@ -1012,8 +1012,14 @@ def build_platform(generated_at: str) -> dict:
     """Whitelisted public Agent catalog, Skill catalog and Sandbox templates (from fetch_catalog.py)."""
     path = RAW / "platform.json"
     if not path.exists():
-        return keep_previous_platform("no fresh platform data (SANDBASE_API_KEY not set or fetch failed)")
+        return keep_previous_platform("no fresh platform data (skill catalog fetch failed)")
     raw = json.loads(path.read_text())
+    if "sandbox_templates" not in raw:
+        # templates need SANDBASE_API_KEY; reuse the published list so Skills can still refresh
+        prev = ROOT / "catalog" / "sandbox.json"
+        raw["sandbox_templates"] = [{"templateID": t["id"], "names": t["names"], "cpuCount": t["cpu_count"], "memoryMB": t["memory_mb"],
+                                     "diskSizeMB": t["disk_mb"], "public": True, "buildStatus": "ready"}
+                                    for t in (json.loads(prev.read_text()).get("public_templates", []) if prev.exists() else [])]
     skills = [{"id": s["id"], "name": s.get("name"), "description": s.get("description"),
                "version": s.get("latest_version") or s.get("default_version")} for s in raw.get("skills", [])]
     templates = [{"id": t.get("templateID"), "names": t.get("names") or t.get("aliases") or [], "cpu_count": t.get("cpuCount"),

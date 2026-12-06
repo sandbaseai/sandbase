@@ -39,6 +39,9 @@
       "reference_audio": {
         "type": "string",
         "title": "Reference Audio",
+        "examples": [
+          "https://v3.fal.media/files/tiger/0XODRhebRLiBdu8MqgZc5_tmpljqsylwu.wav"
+        ],
         "description": "Target voice sample as an audio file or URL (required). The output takes this voice."
       }
     }
@@ -85,6 +88,9 @@
           "properties": {
             "url": {
               "type": "string",
+              "examples": [
+                "https://v3.fal.media/files/kangaroo/RQ_pxc7oPdueYqWUqEbPE_tmpjnzvvzx_.wav"
+              ],
               "description": "The URL where the generated audio can be downloaded from."
             },
             "content_type": {

@@ -4,7 +4,7 @@
 
 **Price:** from $0.025 to $2.4 per run, depending on parameters · **Modes:** async
 
-MiniMax H3 Max Turbo, the fastest tier of the H3 family, continues an existing video with 1-15 seconds of new footage with native audio.
+MiniMax H3 Max Turbo, the fastest tier of the H3 family post-trained by fal, continues an existing video with 1-15 seconds of new footage with native audio.
 
 ## Pricing
 

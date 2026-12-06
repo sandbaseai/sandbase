@@ -28,6 +28,9 @@
       "text": {
         "type": "string",
         "title": "Text",
+        "examples": [
+          "Hello! This is HeyGen Voice, speaking on fal."
+        ],
         "maxLength": 5000,
         "minLength": 1,
         "description": "Text to speak, up to 5,000 characters."

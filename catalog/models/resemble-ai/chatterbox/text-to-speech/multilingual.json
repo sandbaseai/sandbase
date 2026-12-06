@@ -159,6 +159,9 @@
           "properties": {
             "url": {
               "type": "string",
+              "examples": [
+                "https://v3.fal.media/files/example/multilingual_speech_output.wav"
+              ],
               "description": "The URL where the generated audio can be downloaded from."
             },
             "content_type": {

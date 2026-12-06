@@ -31,6 +31,9 @@
       "audio": {
         "type": "string",
         "title": "Audio",
+        "examples": [
+          "https://v3b.fal.media/files/b/0a88511f/tUUCI9eDmeC2RqJEOXrZk_assets_avatar_multi_sing_woman.WAV"
+        ],
         "description": "Audio file or URL to process (WAV, MP3, FLAC)."
       },
       "prompt": {

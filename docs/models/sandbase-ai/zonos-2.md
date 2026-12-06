@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "sandbase-ai/zonos-2", "accurate_mode": false, "clean_speaker_background": true, "language": "ja", "reference_audio": "https://static.sandbase.ai/examples/ddd6eb6c-e131-44ad-b3a1-60368584a151/input/99ea3b66-ab90-4a62-9611-780fbe779384.wav", "text": "祖父は六十年、竹かごを編み続けてきました。一本の竹から、細いひごを何百本も作るんです。"}'
+  -d '{"model": "sandbase-ai/zonos-2", "language": "en_us", "reference_audio": "https://static.sandbase.ai/examples/e552a04a-4bbc-42c5-9a78-71a42d92ddc3/input/0653e760-c3e0-4f89-a073-efd9dbecdfdd.wav", "text": "\"Fal\" is the fastest solution for your audio generation."}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('sandbase-ai/zonos-2', {'accurate_mode': False, 'clean_speaker_background': True, 'language': 'ja', 'reference_audio': 'https://static.sandbase.ai/examples/ddd6eb6c-e131-44ad-b3a1-60368584a151/input/99ea3b66-ab90-4a62-9611-780fbe779384.wav', 'text': '祖父は六十年、竹かごを編み続けてきました。一本の竹から、細いひごを何百本も作るんです。'})
+result = SandBase().run('sandbase-ai/zonos-2', {'language': 'en_us', 'reference_audio': 'https://static.sandbase.ai/examples/e552a04a-4bbc-42c5-9a78-71a42d92ddc3/input/0653e760-c3e0-4f89-a073-efd9dbecdfdd.wav', 'text': '"Fal" is the fastest solution for your audio generation.'})
 print(result["outputs"])
 ```
 
@@ -39,11 +39,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("sandbase-ai/zonos-2", {
-  "accurate_mode": false,
-  "clean_speaker_background": true,
-  "language": "ja",
-  "reference_audio": "https://static.sandbase.ai/examples/ddd6eb6c-e131-44ad-b3a1-60368584a151/input/99ea3b66-ab90-4a62-9611-780fbe779384.wav",
-  "text": "祖父は六十年、竹かごを編み続けてきました。一本の竹から、細いひごを何百本も作るんです。"
+  "language": "en_us",
+  "reference_audio": "https://static.sandbase.ai/examples/e552a04a-4bbc-42c5-9a78-71a42d92ddc3/input/0653e760-c3e0-4f89-a073-efd9dbecdfdd.wav",
+  "text": "\"Fal\" is the fastest solution for your audio generation."
 });
 console.log(result.outputs);
 ```
@@ -53,11 +51,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "sandbase-ai/zonos-2", sandbase.Params{
-	"accurate_mode": false,
-	"clean_speaker_background": true,
-	"language": "ja",
-	"reference_audio": "https://static.sandbase.ai/examples/ddd6eb6c-e131-44ad-b3a1-60368584a151/input/99ea3b66-ab90-4a62-9611-780fbe779384.wav",
-	"text": "祖父は六十年、竹かごを編み続けてきました。一本の竹から、細いひごを何百本も作るんです。",
+	"language": "en_us",
+	"reference_audio": "https://static.sandbase.ai/examples/e552a04a-4bbc-42c5-9a78-71a42d92ddc3/input/0653e760-c3e0-4f89-a073-efd9dbecdfdd.wav",
+	"text": "\"Fal\" is the fastest solution for your audio generation.",
 })
 ```
 

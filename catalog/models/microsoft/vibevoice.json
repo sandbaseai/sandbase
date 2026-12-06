@@ -156,6 +156,25 @@
       "input": {
         "speakers": [
           {
+            "preset": "Frank [EN]"
+          },
+          {
+            "preset": "Carter [EN]"
+          }
+        ],
+        "text": "Speaker 0: VibeVoice is now available on Fal. Isn't that right, Carter?\nSpeaker 1: That's right Frank, and it supports up to four speakers at once. Try it now!"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/7cb48f79-e3fa-4a36-abc0-dbff8105c7d6/output/8849c489-14a6-4f18-831b-b646f9d7161f.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "speakers": [
+          {
             "preset": "Alice [EN]"
           },
           {

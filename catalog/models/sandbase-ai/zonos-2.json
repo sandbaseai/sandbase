@@ -138,6 +138,19 @@
   "examples": [
     {
       "input": {
+        "language": "en_us",
+        "reference_audio": "https://static.sandbase.ai/examples/e552a04a-4bbc-42c5-9a78-71a42d92ddc3/input/0653e760-c3e0-4f89-a073-efd9dbecdfdd.wav",
+        "text": "\"Fal\" is the fastest solution for your audio generation."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e552a04a-4bbc-42c5-9a78-71a42d92ddc3/output/914ea0fd-d85a-4b9f-b71b-a44b01199546.wav"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
         "accurate_mode": false,
         "clean_speaker_background": true,
         "language": "ja",

@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "bfl/flux-2/max/edit", "aspect_ratio": "3:4", "images": ["https://static.sandbase.ai/examples/15c15180-8ae4-4514-a655-c578b3e5ea4b/input/b616b4d4-c76c-41de-accd-bff743f6a028.jpg", "https://static.sandbase.ai/examples/15c15180-8ae4-4514-a655-c578b3e5ea4b/input/c2f195cb-cb31-4dc3-b38c-77a54f17ad63.jpg"], "prompt": "Retile the back wall of the bathroom in image 1 from floor to ceiling using the blue and ochre cement tile pattern from image 2, with thin grey grout lines. Keep the bathtub, taps, window and lighting unchanged."}'
+  -d '{"model": "bfl/flux-2/max/edit", "prompt": "A high-fashion magazine cover featuring an android in an avant-garde geometric cloth dress, with logo prints from @Image1. The backdrop is an eye-catching scenery. The title text '\''FAL MAGAZINE'\'' spans the top in bold white serif font. Overlay text at the bottom right reads '\''THE FUTURE OF AI'\'' in a sleek, thin sans-serif font."}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('bfl/flux-2/max/edit', {'aspect_ratio': '3:4', 'images': ['https://static.sandbase.ai/examples/15c15180-8ae4-4514-a655-c578b3e5ea4b/input/b616b4d4-c76c-41de-accd-bff743f6a028.jpg', 'https://static.sandbase.ai/examples/15c15180-8ae4-4514-a655-c578b3e5ea4b/input/c2f195cb-cb31-4dc3-b38c-77a54f17ad63.jpg'], 'prompt': 'Retile the back wall of the bathroom in image 1 from floor to ceiling using the blue and ochre cement tile pattern from image 2, with thin grey grout lines. Keep the bathtub, taps, window and lighting unchanged.'})
+result = SandBase().run('bfl/flux-2/max/edit', {'prompt': "A high-fashion magazine cover featuring an android in an avant-garde geometric cloth dress, with logo prints from @Image1. The backdrop is an eye-catching scenery. The title text 'FAL MAGAZINE' spans the top in bold white serif font. Overlay text at the bottom right reads 'THE FUTURE OF AI' in a sleek, thin sans-serif font."})
 print(result["outputs"])
 ```
 
@@ -37,12 +37,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("bfl/flux-2/max/edit", {
-  "aspect_ratio": "3:4",
-  "images": [
-    "https://static.sandbase.ai/examples/15c15180-8ae4-4514-a655-c578b3e5ea4b/input/b616b4d4-c76c-41de-accd-bff743f6a028.jpg",
-    "https://static.sandbase.ai/examples/15c15180-8ae4-4514-a655-c578b3e5ea4b/input/c2f195cb-cb31-4dc3-b38c-77a54f17ad63.jpg"
-  ],
-  "prompt": "Retile the back wall of the bathroom in image 1 from floor to ceiling using the blue and ochre cement tile pattern from image 2, with thin grey grout lines. Keep the bathtub, taps, window and lighting unchanged."
+  "prompt": "A high-fashion magazine cover featuring an android in an avant-garde geometric cloth dress, with logo prints from @Image1. The backdrop is an eye-catching scenery. The title text 'FAL MAGAZINE' spans the top in bold white serif font. Overlay text at the bottom right reads 'THE FUTURE OF AI' in a sleek, thin sans-serif font."
 });
 console.log(result.outputs);
 ```
@@ -52,9 +47,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "bfl/flux-2/max/edit", sandbase.Params{
-	"aspect_ratio": "3:4",
-	"images": []any{"https://static.sandbase.ai/examples/15c15180-8ae4-4514-a655-c578b3e5ea4b/input/b616b4d4-c76c-41de-accd-bff743f6a028.jpg", "https://static.sandbase.ai/examples/15c15180-8ae4-4514-a655-c578b3e5ea4b/input/c2f195cb-cb31-4dc3-b38c-77a54f17ad63.jpg"},
-	"prompt": "Retile the back wall of the bathroom in image 1 from floor to ceiling using the blue and ochre cement tile pattern from image 2, with thin grey grout lines. Keep the bathtub, taps, window and lighting unchanged.",
+	"prompt": "A high-fashion magazine cover featuring an android in an avant-garde geometric cloth dress, with logo prints from @Image1. The backdrop is an eye-catching scenery. The title text 'FAL MAGAZINE' spans the top in bold white serif font. Overlay text at the bottom right reads 'THE FUTURE OF AI' in a sleek, thin sans-serif font.",
 })
 ```
 

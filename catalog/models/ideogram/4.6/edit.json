@@ -144,6 +144,9 @@
           "properties": {
             "url": {
               "type": "string",
+              "examples": [
+                "https://v3.fal.media/files/penguin/lHdRabS80guysb8Zw1kul_image.png"
+              ],
               "description": "The URL where the generated content can be downloaded from."
             },
             "content_type": {

@@ -39,6 +39,9 @@
       "preview_text": {
         "type": "string",
         "title": "Preview Text",
+        "examples": [
+          "Oh my gosh, hi. It's like so amazing to be here. This new endpoint just dropped on fal and the results have been like totally incredible. Use it now, It's gonna be like epic!"
+        ],
         "maxLength": 500,
         "description": "Text for audio preview. Limited to 500 characters. A fee of $30 per 1M characters will be charged for the generation of the preview audio."
       }

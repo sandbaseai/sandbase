@@ -2,7 +2,7 @@
 
 `heygen/voice` · audio model · HeyGen · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.00423 per run, depending on parameters · **Modes:** async
+**Price:** from $0.00135 per run, depending on parameters · **Modes:** async
 
 HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice clone from a reference recording.
 
@@ -12,7 +12,7 @@ HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 
 
 | parameters | USD |
 |---|---|
-| defaults | 0.00423 |
+| defaults | 0.00135 |
 
 Formula: `len(params.text ?? "") / 1000 * 0.03`
 
@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "heygen/voice", "expressiveness_boost": 0.6, "language": "id", "text": "Layang-layang ini butuh dua minggu untuk dibuat. Rangkanya dari bambu, kainnya dijahit tangan, dan butuh sepuluh orang untuk menerbangkannya.", "voice": "Bram"}'
+  -d '{"model": "heygen/voice", "text": "Hello! This is HeyGen Voice, speaking on fal."}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('heygen/voice', {'expressiveness_boost': 0.6, 'language': 'id', 'text': 'Layang-layang ini butuh dua minggu untuk dibuat. Rangkanya dari bambu, kainnya dijahit tangan, dan butuh sepuluh orang untuk menerbangkannya.', 'voice': 'Bram'})
+result = SandBase().run('heygen/voice', {'text': 'Hello! This is HeyGen Voice, speaking on fal.'})
 print(result["outputs"])
 ```
 
@@ -43,10 +43,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("heygen/voice", {
-  "expressiveness_boost": 0.6,
-  "language": "id",
-  "text": "Layang-layang ini butuh dua minggu untuk dibuat. Rangkanya dari bambu, kainnya dijahit tangan, dan butuh sepuluh orang untuk menerbangkannya.",
-  "voice": "Bram"
+  "text": "Hello! This is HeyGen Voice, speaking on fal."
 });
 console.log(result.outputs);
 ```
@@ -56,10 +53,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "heygen/voice", sandbase.Params{
-	"expressiveness_boost": 0.6,
-	"language": "id",
-	"text": "Layang-layang ini butuh dua minggu untuk dibuat. Rangkanya dari bambu, kainnya dijahit tangan, dan butuh sepuluh orang untuk menerbangkannya.",
-	"voice": "Bram",
+	"text": "Hello! This is HeyGen Voice, speaking on fal.",
 })
 ```
 

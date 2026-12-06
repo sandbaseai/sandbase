@@ -20,8 +20,8 @@ jobs:
         with:
           node-version: "22"
       - name: Fetch catalog
-        # read-only key: used to list public Skills and sandbox templates.
-        # Without it the previous Skills / Sandbox snapshot is kept.
+        # Skills come from the public catalog. The key is only used to list sandbox
+        # templates; without it the previous template snapshot is kept.
         env:
           SANDBASE_API_KEY: ${{ secrets.SANDBASE_CATALOG_KEY }}
         run: python scripts/fetch_catalog.py

@@ -85,6 +85,9 @@
           "properties": {
             "url": {
               "type": "string",
+              "examples": [
+                "https://fal.media/files/lion/SI-MFSBz0WtUMW4dAhhQs_jazz1.m4a"
+              ],
               "description": "The URL where the generated content can be downloaded from."
             },
             "content_type": {

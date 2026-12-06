@@ -28,6 +28,9 @@
       "prompt": {
         "type": "string",
         "title": "Prompt",
+        "examples": [
+          "A poster design says 'Kling Omni 3 Image is available on fal' with a cool font in the background as several rows and big font size. Big gap between the rows. High fashion model wearing a dress made entirely of living moss and small white flowers, standing in an abandoned greenhouse, shafts of light, editorial photography."
+        ],
         "maxLength": 2500,
         "description": "Text prompt for image generation. Max 2500 characters."
       },
@@ -159,6 +162,17 @@
     ]
   },
   "examples": [
+    {
+      "input": {
+        "prompt": "A poster design says 'Kling Omni 3 Image is available on fal' with a cool font in the background as several rows and big font size. Big gap between the rows. High fashion model wearing a dress made entirely of living moss and small white flowers, standing in an abandoned greenhouse, shafts of light, editorial photography."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/8d1fb982-5b52-44bc-ab9b-4350cbd63518/output/e5dbf7db-75ce-4bd5-a99e-88abcfe051a6.png"
+        }
+      ],
+      "default": true
+    },
     {
       "input": {
         "aspect_ratio": "3:4",

@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "kwaivgi/kling-tts", "text": "Once upon a time, a little striped sock woke up in the laundry basket and found its partner was gone. It searched under the bed, behind the dryer, and inside a boot, until at last it heard a tiny voice from the pillowcase.", "voice_id": "calm_story1", "voice_speed": 0.9}'
+  -d '{"model": "kwaivgi/kling-tts", "text": "Hello world! Kling TTS is available on FAL!"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('kwaivgi/kling-tts', {'text': 'Once upon a time, a little striped sock woke up in the laundry basket and found its partner was gone. It searched under the bed, behind the dryer, and inside a boot, until at last it heard a tiny voice from the pillowcase.', 'voice_id': 'calm_story1', 'voice_speed': 0.9})
+result = SandBase().run('kwaivgi/kling-tts', {'text': 'Hello world! Kling TTS is available on FAL!'})
 print(result["outputs"])
 ```
 
@@ -37,9 +37,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("kwaivgi/kling-tts", {
-  "text": "Once upon a time, a little striped sock woke up in the laundry basket and found its partner was gone. It searched under the bed, behind the dryer, and inside a boot, until at last it heard a tiny voice from the pillowcase.",
-  "voice_id": "calm_story1",
-  "voice_speed": 0.9
+  "text": "Hello world! Kling TTS is available on FAL!"
 });
 console.log(result.outputs);
 ```
@@ -49,9 +47,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "kwaivgi/kling-tts", sandbase.Params{
-	"text": "Once upon a time, a little striped sock woke up in the laundry basket and found its partner was gone. It searched under the bed, behind the dryer, and inside a boot, until at last it heard a tiny voice from the pillowcase.",
-	"voice_id": "calm_story1",
-	"voice_speed": 0.9,
+	"text": "Hello world! Kling TTS is available on FAL!",
 })
 ```
 

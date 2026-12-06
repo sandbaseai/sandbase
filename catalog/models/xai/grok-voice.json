@@ -32,6 +32,9 @@
       "audio": {
         "type": "string",
         "title": "Audio",
+        "examples": [
+          "https://v3b.fal.media/files/b/0a8dd5a2/hS140ygvRuxn-eY_qPhlv_assets_test_input_service.wav"
+        ],
         "description": "Audio file or URL with the user's speech. Most common formats are supported; maximum duration 10 minutes, maximum file size 50 MB."
       },
       "voice": {

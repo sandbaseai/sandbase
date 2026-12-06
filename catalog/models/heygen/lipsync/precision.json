@@ -31,6 +31,9 @@
       "audio": {
         "type": "string",
         "title": "Audio",
+        "examples": [
+          "https://v3.fal.media/files/rabbit/Ql3ade3wEKlZXRQLRbhxm_tts.mp3"
+        ],
         "description": "Input audio URL."
       },
       "video": {
