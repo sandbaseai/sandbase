@@ -1,27 +1,39 @@
 name: Label
 
-# pull_request_target runs with a token that can label fork PRs. It never checks out
-# or runs code from the pull request.
+# Run trusted default-branch code after PR CI; never check out PR code or artifacts.
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number to label
+        required: true
+        type: number
 
 permissions:
+  actions: read
   pull-requests: write
 
 jobs:
   label:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Label by changed paths
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR: ${{ github.event.pull_request.number }}
+          PR_INPUT: ${{ inputs.pr }}
+          PRS_JSON: ${{ toJSON(github.event.workflow_run.pull_requests) }}
           REPO: ${{ github.repository }}
         run: |
+          prs="${PR_INPUT:-$(jq -r '.[]?.number' <<<"$PRS_JSON")} "
+          for PR in $prs; do
           files=$(gh pr view "$PR" -R "$REPO" --json files --jq '.files[].path')
           labels=()
           grep -q '^integrations/' <<<"$files" && labels+=(integration)
           grep -q '^sdk/' <<<"$files" && labels+=(sdk)
           grep -qE '^(docs|README|examples)/?' <<<"$files" && labels+=(docs)
           for l in "${labels[@]}"; do gh pr edit "$PR" -R "$REPO" --add-label "$l"; done
+          done
