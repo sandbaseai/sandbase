@@ -5,7 +5,7 @@
 <h3 align="center">One API Key. Build Your Personal Agent.</h3>
 
 <p align="center">
-  <!-- counts:en --><b>2,000+ models &amp; APIs</b> · 700+ AI models · 2,200+ data APIs from 150+ platforms<br><b>100 free API calls / day</b> · <b>Free sandboxes</b> · <b>Free agents</b><!-- /counts:en -->
+  <!-- counts:en --><b>2,900+ models &amp; APIs</b> · 700+ AI models · 2,200+ data APIs from 150+ platforms<br><b>100 free API calls / day</b> · <b>Free sandboxes</b> · <b>Free agents</b><!-- /counts:en -->
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@ This repository contains SDKs, examples and the daily catalog snapshot. Use the 
 
 ## Your personal agent in one call
 
-Create an agent, give it a job, get the answer. Every agent can find and call any of the 2,000+ models and APIs on SandBase on its own, and it works in its own sandbox. Agents and sandboxes are free. You pay only for the models and APIs your agent uses.
+Create an agent, give it a job, get the answer. Every agent can find and call any of the <!-- n:total -->2,900+<!-- /n:total --> models and APIs on SandBase on its own, and it works in its own sandbox. Agents and sandboxes are free. You pay only for the models and APIs your agent uses.
 
 ```python
 # pip install "git+https://github.com/sandbaseai/sandbase#subdirectory=sdk/python"
@@ -84,7 +84,7 @@ Keep the conversation going with `sb.send(reply["session_id"], "...")`. When the
 
 | | | Price |
 |---|---|---|
-| 🧰 **A toolkit** | 2,000+ models and APIs: LLMs, image, video and audio models, plus social, search, SEO, e-commerce and finance data from 100+ platforms | Pay as you go · **100 free API calls / day** |
+| 🧰 **A toolkit** | <!-- n:total -->2,900+<!-- /n:total --> models and APIs: LLMs, image, video and audio models, plus social, search, SEO, e-commerce and finance data from <!-- n:platforms -->150+<!-- /n:platforms --> platforms | Pay as you go · **100 free API calls / day** |
 | 📦 **A place to work** | An isolated sandbox for code, commands and files, compatible with the E2B SDK | **Free** |
 | 🤖 **A job** | Sessions, HTTP Services and Schedules on the OpenAgentCore runtime, called through the OpenAI Agents API | **Free** |
 
@@ -198,11 +198,12 @@ Open [`examples/http/sandbase.http`](examples/http/sandbase.http) and click *Sen
 |---|---|---|
 | **AI models** | 700+ | 100+ LLMs, 200+ video, 200+ image, 100+ audio: Alibaba, Google, Kling, OpenAI, Meshy, ByteDance, MiniMax, Tripo3D, … |
 | Social & content | 1,200+ | Douyin, TikTok, Instagram, Xiaohongshu, Weibo, YouTube, Zhihu, Bilibili, Kuaishou, LinkedIn, … |
-| Search, SEO & web data | 250+ | DataForSEO, Ahrefs, Google, Similarweb, Brave, Bing, DuckDuckGo, Firecrawl, Artificial Analysis, arXiv, … |
-| E-commerce, apps & reviews | 150+ | 1688, Amazon, GetApp, Temu, Taobao, Google Maps, TikTok Shop, Clutch, Google Play, JD.com, … |
-| Finance, crypto & markets | 150+ | Polymarket, FRED, Financial Datasets, CoinGecko, Nasdaq, MarketBeat, SECForm4, StockAnalysis, Yahoo Finance, Kalshi, … |
-| Companies, people & jobs | 50+ | Web3.career, Akta, Apollo, Levels.fyi, Y Combinator, Wellfound, Crunchbase, Glassdoor, Hunter, Indeed, … |
-| More | 300+ | Semrush, IMDb, AAA, Epic Games Store, H&M, Open-Meteo, Tendata, Baidu, Channel3, Eastmoney, … |
+| Search, SEO & web data | 350+ | DataForSEO, Ahrefs, Google, Similarweb, Semrush, Baidu, Brave, Bing, DuckDuckGo, Firecrawl, … |
+| E-commerce, apps & reviews | 200+ | 1688, Amazon, Epic Games Store, H&M, Channel3, GetApp, Temu, Taobao, Shop, TikTok Shop, … |
+| Finance, crypto & markets | 200+ | Polymarket, FRED, Financial Datasets, CoinGecko, Nasdaq, MarketBeat, Eastmoney, SECForm4, X-Rates, XE, … |
+| Companies, people & jobs | 70+ | Tendata, Web3.career, Akta, Apollo, Levels.fyi, Y Combinator, Wellfound, Crunchbase, Fundable, Glassdoor, … |
+| Travel, local & weather | 70+ | AAA, Open-Meteo, Google Maps, Yellow Pages, Google Hotels, Google Flights, IQAir, AccuWeather, Tripadvisor, Yelp, … |
+| More | 10+ | ESPN, Vaquill, US Census, … |
 <!-- /inside:en -->
 
 Every entry has a page with its schema, price and code in four languages. See [all models &amp; APIs](docs/INDEX.md) or [browse by platform](docs/platforms/README.md): [TikTok](docs/platforms/tiktok.md) · [Instagram](docs/platforms/instagram.md) · [YouTube](docs/platforms/youtube.md) · [LinkedIn](docs/platforms/linkedin.md) · [Reddit](docs/platforms/reddit.md) · [Douyin](docs/platforms/douyin.md) · [Xiaohongshu](docs/platforms/xiaohongshu.md) · [DataForSEO](docs/platforms/dataforseo.md) · [Polymarket](docs/platforms/polymarket.md) · [OpenAI](docs/platforms/openai.md) · [Google](docs/platforms/google.md) · [Kling](docs/platforms/kwaivgi.md)

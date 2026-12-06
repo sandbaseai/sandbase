@@ -6,6 +6,7 @@
     "commerce",
     "finance",
     "business",
+    "local",
     "more"
   ],
   "labels": {
@@ -28,6 +29,10 @@
     "business": [
       "Companies, people & jobs",
       "公司、人物与招聘"
+    ],
+    "local": [
+      "Travel, local & weather",
+      "出行、本地生活与天气"
     ],
     "more": [
       "More",
@@ -76,7 +81,11 @@
       "Medium",
       "Substack",
       "Quora",
-      "GitHub"
+      "GitHub",
+      "IMDb",
+      "Ximalaya",
+      "China Social Media",
+      "Hybrid"
     ],
     "search": [
       "DataForSEO",
@@ -99,7 +108,21 @@
       "Artificial Analysis",
       "Wikipedia",
       "arXiv",
-      "LMArena"
+      "LMArena",
+      "Semrush",
+      "Baidu",
+      "Naver",
+      "Yandex",
+      "Yahoo",
+      "ChatGPT",
+      "Perplexity",
+      "Querit",
+      "Opoint",
+      "Pexels",
+      "Unsplash",
+      "Foreplay",
+      "TikTok Ads Library",
+      "Vela Breakout"
     ],
     "commerce": [
       "1688",
@@ -123,11 +146,6 @@
       "Product Hunt",
       "Home Depot",
       "Kelley Blue Book",
-      "Booking.com",
-      "Airbnb",
-      "Tripadvisor",
-      "Yelp",
-      "Google Maps",
       "Xianyu",
       "AliExpress",
       "AutoZone",
@@ -137,7 +155,32 @@
       "Meijer",
       "Segari",
       "Target",
-      "Watsons"
+      "Watsons",
+      "H&M",
+      "Channel3",
+      "Shop",
+      "Shopify",
+      "Best Buy",
+      "Mercari",
+      "Yahoo! Auctions Japan",
+      "ASOS",
+      "IKEA",
+      "Kroger",
+      "Sam's Club",
+      "Slickdeals",
+      "Sprouts Farmers Market",
+      "Trader Joe's",
+      "Whole Foods Market",
+      "Alibaba.com",
+      "Wayfair",
+      "NAPA",
+      "Epic Games Store",
+      "Steam",
+      "Zoopla",
+      "Apartments.com",
+      "Realtor.com",
+      "Redfin",
+      "Homes.com"
     ],
     "finance": [
       "Polymarket",
@@ -153,7 +196,13 @@
       "Limitless",
       "DefiLlama",
       "Binance",
-      "CoinMarketCap"
+      "CoinMarketCap",
+      "Eastmoney",
+      "Finviz",
+      "TradingView",
+      "XE",
+      "X-Rates",
+      "US Congress"
     ],
     "business": [
       "Apollo",
@@ -169,7 +218,35 @@
       "Glassdoor",
       "SEC",
       "OpenCorporates",
-      "Built In"
+      "Built In",
+      "Tendata",
+      "Fundable",
+      "SEC EDGAR",
+      "EDINET",
+      "BOSS Zhipin",
+      "Upwork"
+    ],
+    "local": [
+      "Booking.com",
+      "Airbnb",
+      "Tripadvisor",
+      "Yelp",
+      "Google Maps",
+      "Vrbo",
+      "Google Hotels",
+      "Google Flights",
+      "Flightradar24",
+      "Apple Maps",
+      "Yellow Pages",
+      "Nextdoor",
+      "Eventbrite",
+      "OpenTable",
+      "DoorDash",
+      "AAA",
+      "Open-Meteo",
+      "AccuWeather",
+      "IQAir",
+      "Weather Underground"
     ]
   },
   "display": {
