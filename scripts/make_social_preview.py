@@ -9,12 +9,16 @@ X banner SVG given with --banner; they are not stored in this repository.
 import argparse
 import base64
 import io
+import json
 import re
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from build_catalog import nice  # same rounding as the README counts
 W, H = 1280, 640
 SS = 2                                   # supersampling for smooth text and logo edges
 BG = (14, 11, 26)                        # #0E0B1A
@@ -93,6 +97,8 @@ def main():
     ap.add_argument("--out", type=Path, default=ROOT / ".github" / "social-preview.png")
     a = ap.parse_args()
     fonts, art, mark = load_brand(a.banner)
+    index = json.loads((ROOT / "catalog" / "index.json").read_text())
+    platforms = len({m["vendor"] for m in index["models"] if m["type"] == "api"})
     font = lambda size, weight="400": ImageFont.truetype(io.BytesIO(fonts[weight]), size * SS)
 
     img = Image.new("RGB", (W * SS, H * SS), BG)
@@ -122,7 +128,7 @@ def main():
     d.rectangle([x0, y0 + 8 * SS, x0 + bbox[2] + 22 * SS, y0 + 86 * SS], fill=LIME)
     d.text((x0 + 11 * SS, y0), word, font=h1, fill=BG)
 
-    d.text((m, 440 * SS), "2,000+ models & APIs across 100+ platforms", font=font(26, "500"), fill=WHITE)
+    d.text((m, 440 * SS), f"{nice(index['count'])} models & APIs across {nice(platforms)} platforms", font=font(26, "500"), fill=WHITE)
     d.text((m, 480 * SS), "100 free API calls daily · Free sandboxes · Free agents", font=font(22), fill=MUTED)
     d.text((m, 570 * SS), "github.com/sandbaseai/sandbase", font=font(20), fill=MUTED)
 
