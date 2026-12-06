@@ -1,12 +1,12 @@
 # SandBase capability index
 
-2970 capabilities · generated 2026-12-05T20:21:16Z
+2968 capabilities · generated 2026-12-06T04:23:04Z
 
 - [api](#api) (2248)
 - [audio](#audio) (146)
 - [embedding](#embedding) (2)
 - [image](#image) (218)
-- [llm](#llm) (140)
+- [llm](#llm) (138)
 - [video](#video) (216)
 
 ## api
@@ -2692,9 +2692,7 @@
 | [`deepseek/deepseek-v4.1-flash`](models/deepseek/deepseek-v4.1-flash.md) | 0.3 / 1.2 per 1M tok | sync | DeepSeek V4.1 Flash is the smallest model in DeepSeek's V4.1 architecture family, released in September 2026 with… |
 | [`deepseek/deepseek-v4.1-flash-economy`](models/deepseek/deepseek-v4.1-flash-economy.md) | 0.3 / 1.2 per 1M tok | sync | DeepSeek V4.1 Flash Economy is a lower-cost service tier of the October 17, 2026 snapshot of DeepSeek V4.1 Flash,… |
 | [`deepseek/deepseek-v4.1-flash:free`](models/deepseek/deepseek-v4.1-flash:free.md) | 0 / 0 per 1M tok | sync | DeepSeek V4.1 Flash is the smallest model in DeepSeek's V4.1 architecture family, released in September 2026 with… |
-| [`google/gemini-2.5-flash`](models/google/gemini-2.5-flash.md) | 0.3 / 2.5 per 1M tok | sync | Gemini 2.5 Flash is the workhorse model of Google's Gemini 2.5 family, a thinking model released as stable in June… |
 | [`google/gemini-2.5-flash-lite`](models/google/gemini-2.5-flash-lite.md) | 0.1 / 0.4 per 1M tok | sync | Gemini 2.5 Flash-Lite is the lightweight tier of Google's Gemini 2.5 family, released in July 2025 and described by… |
-| [`google/gemini-2.5-pro`](models/google/gemini-2.5-pro.md) | 1.25 / 10 per 1M tok | sync | Gemini 2.5 Pro is the Pro-tier thinking model of Google's Gemini 2.5 family, released as stable in June 2025 and… |
 | [`google/gemini-3-flash-preview`](models/google/gemini-3-flash-preview.md) | 0.5 / 3 per 1M tok | sync | Gemini 3 Flash Preview is the preview release of the Flash tier in Google's Gemini 3 series, released in December… |
 | [`google/gemini-3-pro-image`](models/google/gemini-3-pro-image.md) | 2 / 12 per 1M tok | sync | Nano Banana Pro (Gemini 3 Pro Image) is the Pro-tier image generation and editing model of Google's Gemini 3 line,… |
 | [`google/gemini-3.1-flash-image`](models/google/gemini-3.1-flash-image.md) | 0.5 / 3 per 1M tok | sync | Nano Banana 2 (Gemini 3.1 Flash Image) is Google's image generation and conversational image editing model in the… |

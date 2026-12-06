@@ -314,25 +314,11 @@
   "output_cost_per_token": 0.0,
   "max_input_tokens": 1048576
  },
- "sandbase/google/gemini-2.5-flash": {
-  "litellm_provider": "openai",
-  "mode": "chat",
-  "input_cost_per_token": 3e-07,
-  "output_cost_per_token": 2.5e-06,
-  "max_input_tokens": 1048576
- },
  "sandbase/google/gemini-2.5-flash-lite": {
   "litellm_provider": "openai",
   "mode": "chat",
   "input_cost_per_token": 1.0000000000000001e-07,
   "output_cost_per_token": 4.0000000000000003e-07,
-  "max_input_tokens": 1048576
- },
- "sandbase/google/gemini-2.5-pro": {
-  "litellm_provider": "openai",
-  "mode": "chat",
-  "input_cost_per_token": 1.25e-06,
-  "output_cost_per_token": 1e-05,
   "max_input_tokens": 1048576
  },
  "sandbase/google/gemini-3-flash-preview": {

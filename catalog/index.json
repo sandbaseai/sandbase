@@ -1,14 +1,14 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-05T20:21:16Z",
+ "generated_at": "2026-12-06T04:23:04Z",
  "base_url": "https://api.sandbase.ai",
- "count": 2970,
+ "count": 2968,
  "counts_by_type": {
   "api": 2248,
   "image": 218,
   "video": 216,
   "audio": 146,
-  "llm": 140,
+  "llm": 138,
   "embedding": 2
  },
  "models": [
@@ -55390,33 +55390,6 @@
    "record": "catalog/models/deepseek/deepseek-v4.1-flash:free.json"
   },
   {
-   "name": "google/gemini-2.5-flash",
-   "display_name": "Google: Gemini 2.5 Flash",
-   "type": "llm",
-   "vendor": "Google",
-   "description": "Gemini 2.5 Flash is the workhorse model of Google's Gemini 2.5 family, a thinking model released as stable in June 2025. Google positions it for large-scale processing, low-latency and high-volume tasks that require reasoning, and agentic use cases, with text, image, video and…",
-   "tags": [
-    "chat",
-    "vision",
-    "audio_input",
-    "reasoning",
-    "structured_output",
-    "function_calling"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/chat/completions",
-   "price": {
-    "model": "per_token",
-    "usd_per_million_tokens": {
-     "input": 0.3,
-     "output": 2.5
-    }
-   },
-   "record": "catalog/models/google/gemini-2.5-flash.json"
-  },
-  {
    "name": "google/gemini-2.5-flash-lite",
    "display_name": "Google: Gemini 2.5 Flash Lite",
    "type": "llm",
@@ -55442,33 +55415,6 @@
     }
    },
    "record": "catalog/models/google/gemini-2.5-flash-lite.json"
-  },
-  {
-   "name": "google/gemini-2.5-pro",
-   "display_name": "Google: Gemini 2.5 Pro",
-   "type": "llm",
-   "vendor": "Google",
-   "description": "Gemini 2.5 Pro is the Pro-tier thinking model of Google's Gemini 2.5 family, released as stable in June 2025 and described by Google as its most advanced model in that family. It is built for reasoning over complex problems in code, math and STEM, and for analyzing large…",
-   "tags": [
-    "chat",
-    "vision",
-    "audio_input",
-    "reasoning",
-    "structured_output",
-    "function_calling"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/chat/completions",
-   "price": {
-    "model": "per_token",
-    "usd_per_million_tokens": {
-     "input": 1.25,
-     "output": 10
-    }
-   },
-   "record": "catalog/models/google/gemini-2.5-pro.json"
   },
   {
    "name": "google/gemini-3-flash-preview",

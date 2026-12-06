@@ -1147,9 +1147,7 @@ google/finance,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
 google/finance-autocomplete,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
 google/finance-markets,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
 google/forums,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
-google/gemini-2.5-flash,llm,Google,per_token,,0.3,2.5,,,,sync,POST /v1/chat/completions
 google/gemini-2.5-flash-lite,llm,Google,per_token,,0.1,0.4,,,,sync,POST /v1/chat/completions
-google/gemini-2.5-pro,llm,Google,per_token,,1.25,10,,,,sync,POST /v1/chat/completions
 google/gemini-3-flash-preview,llm,Google,per_token,,0.5,3,,,,sync,POST /v1/chat/completions
 google/gemini-3-pro-image,llm,Google,per_token,,2,12,,,,sync,POST /v1/chat/completions
 google/gemini-3.1-flash-image,llm,Google,per_token,,0.5,3,,,,sync,POST /v1/chat/completions

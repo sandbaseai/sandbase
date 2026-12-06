@@ -1,6 +1,6 @@
-# Google models API: 93 endpoints with pricing and code examples
+# Google models API: 91 endpoints with pricing and code examples
 
-Call 93 Google models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 91 Google models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -15,9 +15,7 @@ Call 93 Google models through SandBase with one API key: no separate account, on
 | [`google/finance-autocomplete`](../models/google/finance-autocomplete.md) | Get Google Finance ticker suggestions for a partial company name or symbol, with exchange and instrument type. | $0.01 per call |
 | [`google/finance-markets`](../models/google/finance-markets.md) | List Google Finance market movers and overviews such as indexes, most active, gainers, losers, crypto and currencies, with price and… | $0.01 per call |
 | [`google/forums`](../models/google/forums.md) | Get Google's Forums results for a query: discussion threads from Reddit, Quora and other forums with title, snippet, source and answer… | $0.01 per call |
-| [`google/gemini-2.5-flash`](../models/google/gemini-2.5-flash.md) | Gemini 2.5 Flash is the workhorse model of Google's Gemini 2.5 family, a thinking model released as stable in June 2025. Google positions… | $0.3 input / $2.5 output per 1M tokens |
 | [`google/gemini-2.5-flash-lite`](../models/google/gemini-2.5-flash-lite.md) | Gemini 2.5 Flash-Lite is the lightweight tier of Google's Gemini 2.5 family, released in July 2025 and described by Google as the fastest… | $0.1 input / $0.4 output per 1M tokens |
-| [`google/gemini-2.5-pro`](../models/google/gemini-2.5-pro.md) | Gemini 2.5 Pro is the Pro-tier thinking model of Google's Gemini 2.5 family, released as stable in June 2025 and described by Google as… | $1.25 input / $10 output per 1M tokens |
 | [`google/gemini-3-flash-preview`](../models/google/gemini-3-flash-preview.md) | Gemini 3 Flash Preview is the preview release of the Flash tier in Google's Gemini 3 series, released in December 2025. Google described… | $0.5 input / $3 output per 1M tokens |
 | [`google/gemini-3-pro-image`](../models/google/gemini-3-pro-image.md) | Nano Banana Pro (Gemini 3 Pro Image) is the Pro-tier image generation and editing model of Google's Gemini 3 line, using a reasoning core… | $2 input / $12 output per 1M tokens |
 | [`google/gemini-3.1-flash-image`](../models/google/gemini-3.1-flash-image.md) | Nano Banana 2 (Gemini 3.1 Flash Image) is Google's image generation and conversational image editing model in the Gemini 3 series,… | $0.5 input / $3 output per 1M tokens |
