@@ -1184,6 +1184,7 @@ google/gemini-omni-flash/1.2/edit,video,Google,formula,,,,0.832,0.832,,async,POS
 google/gemini-omni-flash/1.2/image-to-video,video,Google,formula,,,,0.069,3.15,,async,POST /v1/run
 google/gemini-omni-flash/1.2/reference-to-video,video,Google,formula,,,,0.069,3.15,,async,POST /v1/run
 google/gemini-omni-flash/1.2/text-to-video,video,Google,formula,,,,0.069,3.15,,async,POST /v1/run
+google/gemini-omni-flash/1.2/upscale,video,Google,formula,,,,0.4095,0.4095,,async,POST /v1/run
 google/gemini-omni-flash/edit,video,Google,formula,,,,1.2,1.2,,async,POST /v1/run
 google/gemini-omni-flash/image-to-video,video,Google,formula,,,,0.39,1.3,,async,POST /v1/run
 google/gemini-omni-flash/reference-to-video,video,Google,formula,,,,0.39,1.3,,async,POST /v1/run
@@ -2268,7 +2269,7 @@ tiktok/analytics/detect-fake-views,api,TikTok,per_call,0.01,,,,,,sync,POST /v1/r
 tiktok/analytics/video-metrics,api,TikTok,per_call,0.001,,,,,yes,sync,POST /v1/run
 tiktok/app-v3/check-live-room-online,api,TikTok,per_call,0.001,,,,,,sync,POST /v1/run
 tiktok/app-v3/check-live-room-online-batch,api,TikTok,per_call,0.01,,,,,,sync,POST /v1/run
-tiktok/app-v3/content-translate,api,TikTok,per_call,0.001,,,,,yes,sync,POST /v1/run
+tiktok/app-v3/content-translate,api,TikTok,per_call,0.001,,,,,,sync,POST /v1/run
 tiktok/app-v3/creator-search-insights,api,TikTok,per_call,0.001,,,,,yes,sync,POST /v1/run
 tiktok/app-v3/creator-search-insights-detail,api,TikTok,per_call,0.001,,,,,yes,sync,POST /v1/run
 tiktok/app-v3/creator-search-insights-trend,api,TikTok,per_call,0.001,,,,,,sync,POST /v1/run

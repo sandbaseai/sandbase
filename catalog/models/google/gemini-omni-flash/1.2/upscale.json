@@ -1,0 +1,111 @@
+{
+  "name": "google/gemini-omni-flash/1.2/upscale",
+  "display_name": "Gemini Omni Flash 1.2 Upscale",
+  "type": "video",
+  "vendor": "Google",
+  "vendor_slug": "google",
+  "description": "Gemini Omni Flash 1.2 Upscale raises an existing video of up to 15 seconds to 720p, 1080p, or 4K resolution.",
+  "tags": [
+    "video-to-video"
+  ],
+  "capabilities": [
+    "video-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "video": {
+        "type": "string",
+        "title": "Video URL",
+        "description": "URL of the video to upscale. Must be at most 15 seconds long."
+      },
+      "resolution": {
+        "enum": [
+          "720p",
+          "1080p",
+          "4k"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "1080p",
+        "description": "The target resolution of the upscaled video. Must be higher than the source video's resolution."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(usage.duration ?? media_duration(params.video) ?? 5.0) * ((params.resolution ?? '1080p') == '720p' ? 0.041 : (params.resolution ?? '1080p') == '1080p' ? 0.0819 : 0.1638)",
+    "formula_variables": [
+      "params.resolution",
+      "params.video",
+      "usage.duration"
+    ],
+    "reference_price": 0.4095
+  },
+  "readme": "# Gemini Omni Flash 1.2 Upscale\nGemini Omni Flash 1.2 upscale: raise an existing clip of up to 15 seconds to 720p, 1080p, or 4K.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video URL | — | Source clip, up to 15 seconds. |\n| `resolution` | `720p` / `1080p` / `4k` | `1080p` | Target resolution. Must be higher than the source resolution. Sets the per-second rate. |\n## Billing\nBilling is per second of video: $0.041 at 720p, $0.0819 at 1080p, $0.1638 at 4K. The quote before submission assumes a 5-second clip when the length is not known.\n| Video length | 720p | 1080p | 4k |\n|---|---|---|---|\n| 5s video | $0.205 | $0.4095 | $0.819 |\n| 10s video | $0.41 | $0.819 | $1.638 |\n| 15s video | $0.615 | $1.2285 | $2.457 |\n## Also on SandBase\nOther Gemini Omni Flash 1.2 endpoints: `google/gemini-omni-flash/1.2/text-to-video`, `google/gemini-omni-flash/1.2/image-to-video`, `google/gemini-omni-flash/1.2/reference-to-video`, `google/gemini-omni-flash/1.2/edit`.\n",
+  "page_url": "https://www.sandbase.ai/model/google/gemini-omni-flash/1.2/upscale",
+  "created_at": "2026-11-23T23:08:12.181Z"
+}

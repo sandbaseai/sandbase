@@ -1,13 +1,13 @@
 # SandBase capability index
 
-2972 capabilities · generated 2026-12-06T16:21:40Z
+2973 capabilities · generated 2026-12-06T16:46:37Z
 
 - [api](#api) (2248)
 - [audio](#audio) (146)
 - [embedding](#embedding) (2)
 - [image](#image) (222)
 - [llm](#llm) (138)
-- [video](#video) (216)
+- [video](#video) (217)
 
 ## api
 
@@ -1636,7 +1636,7 @@
 | [`tiktok/analytics/video-metrics`](models/tiktok/analytics/video-metrics.md) | 0.001 / call (free quota) | sync | Retrieve detailed analytics for TikTok videos, including total views, likes, comments, favorites, and 14-day daily… |
 | [`tiktok/app-v3/check-live-room-online`](models/tiktok/app-v3/check-live-room-online.md) | 0.001 / call | sync | Check whether a TikTok LIVE room is currently live by room ID. |
 | [`tiktok/app-v3/check-live-room-online-batch`](models/tiktok/app-v3/check-live-room-online-batch.md) | 0.01 / call | sync | Returns the online availability status for multiple TikTok broadcast rooms in a single request. Accepts a list of up… |
-| [`tiktok/app-v3/content-translate`](models/tiktok/app-v3/content-translate.md) | 0.001 / call (free quota) | sync | Translates provided text content into a designated target language. Accepts source text up to 5000 characters and… |
+| [`tiktok/app-v3/content-translate`](models/tiktok/app-v3/content-translate.md) | 0.001 / call | sync | Translates provided text content into a designated target language. Accepts source text up to 5000 characters and… |
 | [`tiktok/app-v3/creator-search-insights`](models/tiktok/app-v3/creator-search-insights.md) | 0.001 / call (free quota) | sync | Get TikTok Creator Search Insights: trending search queries with popularity scores, trend history and video counts,… |
 | [`tiktok/app-v3/creator-search-insights-detail`](models/tiktok/app-v3/creator-search-insights-detail.md) | 0.001 / call (free quota) | sync | Get detailed statistics for a TikTok Creator Search Insights query: popularity over time and audience breakdown by… |
 | [`tiktok/app-v3/creator-search-insights-trend`](models/tiktok/app-v3/creator-search-insights-trend.md) | 0.001 / call | sync | Returns creator search insights trend data, covering search popularity across regions and time periods for a specified… |
@@ -2874,6 +2874,7 @@
 | [`google/gemini-omni-flash/1.2/image-to-video`](models/google/gemini-omni-flash/1.2/image-to-video.md) | 0.069–3.15 | async | Gemini Omni Flash 1.2 Image to Video by Google animates a still image into a 3–15 second clip with synchronized audio,… |
 | [`google/gemini-omni-flash/1.2/reference-to-video`](models/google/gemini-omni-flash/1.2/reference-to-video.md) | 0.069–3.15 | async | Gemini Omni Flash 1.2 Reference to Video by Google generates a clip with synchronized audio guided by up to ten… |
 | [`google/gemini-omni-flash/1.2/text-to-video`](models/google/gemini-omni-flash/1.2/text-to-video.md) | 0.069–3.15 | async | Gemini Omni Flash 1.2 is Google's text-to-video model. Generate 3–15 second clips with synchronized audio from a… |
+| [`google/gemini-omni-flash/1.2/upscale`](models/google/gemini-omni-flash/1.2/upscale.md) | ~0.4095 | async | Gemini Omni Flash 1.2 Upscale raises an existing video of up to 15 seconds to 720p, 1080p, or 4K resolution. |
 | [`google/gemini-omni-flash/edit`](models/google/gemini-omni-flash/edit.md) | ~1.2 | async | Gemini Omni Flash Edit by Google applies natural-language edits to an existing short video, such as changing style,… |
 | [`google/gemini-omni-flash/image-to-video`](models/google/gemini-omni-flash/image-to-video.md) | 0.39–1.3 | async | Gemini Omni Flash by Google - animate still images into dynamic videos with AI. Transform photos into cinematic clips… |
 | [`google/gemini-omni-flash/reference-to-video`](models/google/gemini-omni-flash/reference-to-video.md) | 0.39–1.3 | async | Gemini Omni Flash Reference to Video by Google generates a short video with synchronized audio that keeps subjects,… |

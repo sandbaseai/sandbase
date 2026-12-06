@@ -1,12 +1,12 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-06T16:21:40Z",
+ "generated_at": "2026-12-06T16:46:37Z",
  "base_url": "https://api.sandbase.ai",
- "count": 2972,
+ "count": 2973,
  "counts_by_type": {
   "api": 2248,
   "image": 222,
-  "video": 216,
+  "video": 217,
   "audio": 146,
   "llm": 138,
   "embedding": 2
@@ -33918,8 +33918,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "per_call",
-    "usd_per_call": 0.001,
-    "free_quota": true
+    "usd_per_call": 0.001
    },
    "record": "catalog/models/tiktok/app-v3/content-translate.json"
   },
@@ -59462,6 +59461,25 @@
    "record": "catalog/models/google/gemini-omni-flash/1.2/text-to-video.json"
   },
   {
+   "name": "google/gemini-omni-flash/1.2/upscale",
+   "display_name": "Gemini Omni Flash 1.2 Upscale",
+   "type": "video",
+   "vendor": "Google",
+   "description": "Gemini Omni Flash 1.2 Upscale raises an existing video of up to 15 seconds to 720p, 1080p, or 4K resolution.",
+   "tags": [
+    "video-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.4095
+   },
+   "record": "catalog/models/google/gemini-omni-flash/1.2/upscale.json"
+  },
+  {
    "name": "google/gemini-omni-flash/edit",
    "display_name": "Gemini Omni Flash Edit",
    "type": "video",
@@ -61316,7 +61334,8 @@
    "vendor": "MiniMax",
    "description": "MiniMax H3 Max Turbo, the fastest tier of the H3 family, continues an existing video with 1-15 seconds of new footage with native audio.",
    "tags": [
-    "video-to-video"
+    "video-to-video",
+    "video-extend"
    ],
    "modes": [
     "async"
@@ -62188,7 +62207,7 @@
   }
  ],
  "free_quota": {
-  "apis": 201,
+  "apis": 200,
   "daily_calls_per_org": 100,
   "note": "Shared across all free-quota APIs per organization; resets 00:00 UTC."
  },

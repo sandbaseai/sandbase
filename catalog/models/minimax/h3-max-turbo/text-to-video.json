@@ -214,10 +214,23 @@
         }
       ],
       "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "9:16",
+        "duration": 5,
+        "prompt": "Early morning, the owner of a small vintage clothing shop pulls up a rattling metal shutter, flips the door sign to OPEN and wheels a rack of denim jackets onto the pavement, birds and distant traffic",
+        "resolution": "768P"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/fe726fcd-f7c7-4b1d-bf01-579535f3b92a/output/f52c80a9-ac4d-46cb-813a-886e32c05c4a.mp4"
+        }
+      ]
     }
   ],
   "readme": "# MiniMax H3 Max Turbo Text to Video\n\nMiniMax H3 Max Turbo, the fastest H3 tier, turns a prompt into a 5–15 second video with native audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `aspect_ratio` | `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | `16:9` | Output frame shape. |\n| `resolution` | `480P` / `768P` / `1080P` | `768P` | Sets the per-second rate. |\n| `duration` | integer 5–15 | 5 | Output length in seconds. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `target_audio_url` | audio URL | — | Optional audio the clip should follow. |\n| `prompt_expansion_mode` | string | `balanced` | `balanced` rewrites the prompt lightly; `quality` expands it more for richer detail. |\n\n## Billing\n\nYou pay for new seconds: $0.025 at 480P, $0.04 at 768P, $0.08 at 1080P.\n\n| Output | 480P | 768P | 1080P |\n|---|---|---|---|\n| 5s (default) | $0.125 | $0.20 | $0.40 |\n| 10s | $0.25 | $0.40 | $0.80 |\n| 15s | $0.375 | $0.60 | $1.20 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound in order.\n- Quote dialogue and name the speaker.\n\n## Also on SandBase\n\nOther H3 Max Turbo endpoints: `minimax/h3-max-turbo/image-to-video`, `minimax/h3-max-turbo/video-extend`, `minimax/h3-max/text-to-video` (H3 Max).\n",
-  "cover_url": "https://static.sandbase.ai/covers/minimax/h3-max/text-to-video/cover-flare-20261004175812.webp",
+  "cover_url": "https://static.sandbase.ai/covers/minimax/h3-max-turbo/text-to-video/cover-v9-41468bcc44.jpg",
   "page_url": "https://www.sandbase.ai/model/minimax/h3-max-turbo/text-to-video",
   "published_at": "2026-09-02T17:55:19.999Z",
   "created_at": "2026-10-06T10:46:49.062Z"
