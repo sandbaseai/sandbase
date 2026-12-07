@@ -12,7 +12,11 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
+      # Check out the branch head, not the triggering commit: a run queued behind another
+      # refresh would otherwise build on a stale base and conflict when it pushes.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
