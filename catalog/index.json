@@ -1,11 +1,11 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-07T12:28:26Z",
+ "generated_at": "2026-12-07T16:23:22Z",
  "base_url": "https://api.sandbase.ai",
- "count": 2986,
+ "count": 2990,
  "counts_by_type": {
   "api": 2248,
-  "video": 228,
+  "video": 232,
   "image": 224,
   "audio": 146,
   "llm": 138,
@@ -58076,11 +58076,70 @@
    "record": "catalog/models/alibaba/happywan/image-to-video.json"
   },
   {
+   "name": "alibaba/happywan/prime/image-to-video",
+   "display_name": "HappyWan Prime Image to Video",
+   "type": "video",
+   "vendor": "Alibaba",
+   "description": "HappyWan Prime - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement, and optional audio generation. Currently powered by Alibaba Wan 3.0 Prime.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.136,
+    "usd_to": 1.68
+   },
+   "record": "catalog/models/alibaba/happywan/prime/image-to-video.json"
+  },
+  {
+   "name": "alibaba/happywan/prime/reference-to-video",
+   "display_name": "HappyWan Prime Reference to Video",
+   "type": "video",
+   "vendor": "Alibaba",
+   "description": "HappyWan Prime generates up to 30-second videos with native audio from reference images, videos, and audio, keeping subjects, motion, and voice consistent with the references. Currently powered by Alibaba Wan 3.0 Prime.",
+   "tags": [
+    "reference-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.7
+   },
+   "record": "catalog/models/alibaba/happywan/prime/reference-to-video.json"
+  },
+  {
+   "name": "alibaba/happywan/prime/text-to-video",
+   "display_name": "HappyWan Prime Text to Video",
+   "type": "video",
+   "vendor": "Alibaba",
+   "description": "HappyWan Prime turns a text prompt into a video of up to 30 seconds at 30fps, with native dialogue, music, and sound effects. Currently powered by Alibaba Wan 3.0 Prime.",
+   "tags": [
+    "text-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.136,
+    "usd_to": 1.68
+   },
+   "record": "catalog/models/alibaba/happywan/prime/text-to-video.json"
+  },
+  {
    "name": "alibaba/happywan/prime/video",
    "display_name": "HappyWan Prime Video",
    "type": "video",
    "vendor": "Alibaba",
-   "description": "HappyWan Prime Video generates videos up to 30 seconds with native audio from text, a first/last frame, or reference images, videos, and audio. Currently powered by Alibaba Wan 3.0 Prime.",
+   "description": "HappyWan Prime Video generates videos up to 45 seconds with native audio from text, a first/last frame, or reference images, videos, and audio. Currently powered by Alibaba Wan 3.0 Prime.",
    "tags": [
     "text-to-video",
     "image-to-video",
@@ -58097,6 +58156,26 @@
     "usd_reference": 0.7
    },
    "record": "catalog/models/alibaba/happywan/prime/video.json"
+  },
+  {
+   "name": "alibaba/happywan/prime/video-edit",
+   "display_name": "HappyWan Prime Video Edit",
+   "type": "video",
+   "vendor": "Alibaba",
+   "description": "HappyWan Prime Video Edit restyles or modifies an input video from a text instruction, optionally guided by reference images and audio, keeping the original length. Currently powered by Alibaba Wan 3.0 Prime.",
+   "tags": [
+    "video-to-video",
+    "video-edit"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 1.12
+   },
+   "record": "catalog/models/alibaba/happywan/prime/video-edit.json"
   },
   {
    "name": "alibaba/happywan/prime/video-extend",

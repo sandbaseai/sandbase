@@ -83,17 +83,15 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 
 | name | type | required | description |
 |---|---|---|---|
-| `seed` | integer |  | Random seed (0-2147483647) for reproducible results. Omit for a random seed; the same seed may still produce slightly different results. range 0–2147483647 |
 | `prompt` | string | yes | Text prompt for the generated video.  |
 | `duration` | enum |  | Output duration in seconds (2-45), or `auto` to let the model pick a length from the prompt and inputs. `auto` is pre-authorized at 45 seconds and billed on the actual output length. one of: `auto`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12` …; default `5` |
 | `resolution` | string |  | Output video resolution tier. one of: `480p`, `720p`, `1080p`; default `"720p"` |
 | `aspect_ratio` | string |  | Output aspect ratio. Defaults to 16:9. one of: `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`; default `"16:9"` |
-| `prompt_extend` | boolean |  | Let the model rewrite your prompt with an LLM before generating. Helps short prompts but adds latency. Set false to use the prompt exactly as written. default `true` |
 | `generate_audio` | boolean |  | Generate a synchronized audio track. Pricing is the same either way. default `true` |
 
 ## Details
 
-HappyWan currently runs on Alibaba Wan 3.0 and is billed at the same per-second rate as `alibaba/wan/3.0/text-to-video`, with durations up to 45 seconds.
+HappyWan currently runs on Alibaba Wan 3.0 and is billed at the same per-second rate as `alibaba/wan/3.0/text-to-video`.
 
 Write a scene and get back a 2–45 second, 30fps clip with matching dialogue, music, and sound effects. No images or reference media are needed.
 
@@ -101,13 +99,11 @@ Write a scene and get back a 2–45 second, 30fps clip with matching dialogue, m
 
 | Field | Type | Default | Notes |
 |---|---|---|---|
-| `prompt` | string, required | — | Up to 5,000 characters. |
+| `prompt` | string, required | — | Up to 25,000 characters; longer prompts are truncated. |
 | `duration` | 2–45 or `auto` | 5 | `auto` lets the model pick the length. |
 | `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |
 | `aspect_ratio` | `adaptive` / `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | `adaptive` | `adaptive` follows the prompt and inputs. |
 | `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |
-| `seed` | integer 0–2147483647 | random | Fix it to compare prompt changes. |
-| `prompt_extend` | boolean | true | LLM rewrites the prompt before generating. Set false to keep it verbatim. |
 
 ### Billing
 

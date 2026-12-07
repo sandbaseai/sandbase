@@ -89,6 +89,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `videos` | array |  | Up to 5 MP4/MOV files or URLs, 2-30 s each and 30 s in total, up to 200 MB each.  |
 | `duration` | integer |  | Output video duration in seconds (4-30). Billed per second. default `5`; range 4–30 |
 | `end_image` | string |  | Optional last frame; requires a first frame.  |
+| `watermark` | boolean |  | Add a visible watermark to the video. default `false` |
 | `resolution` | string |  | Output resolution. MAGI-2 renders 1080p only. one of: `1080p`; default `"1080p"` |
 | `aspect_ratio` | string |  | Output aspect ratio. one of: `16:9`, `9:16`, `1:1`, `4:3`, `3:4`, `21:9`; default `"16:9"` |
 | `enhance_prompt` | boolean |  | Turn prompt enhancement on or off. Omit to use the model default.  |
@@ -126,6 +127,7 @@ Frames and references cannot be combined in one request.
 | `generate_audio` | boolean | true | Native audio track, included in the price. |
 | `seed` | integer 0–4294967295 | random | Fix the seed for reproducible results. |
 | `enhance_prompt` | boolean | model default | Turn prompt enhancement on or off. |
+| `watermark` | boolean | false | `true` adds a visible watermark. |
 | `omni_reference_task_type` | `auto` | — | Optional. |
 ### Quickstart: /v1/run
 Set `model` to `sandai/magi-2`. The fields you send pick the input: `prompt` alone, `image` with an optional `end_image`, or `images`, `videos` and `audios` as references.
@@ -172,7 +174,7 @@ curl https://api.sandbase.ai/api/v3/contents/generations/tasks \
     "resolution": "1080p"
   }'
 ```
-In this API, `duration` (4 to 30) and `ratio` are required, either as top-level fields or as prompt suffixes such as `--rt 16:9 --dur 5`; top-level fields win. Omit `watermark` and the other fields Sand AI lists as unsupported: any value other than `null` returns 400.
+In this API, `duration` (4 to 30) and `ratio` are required, either as top-level fields or as prompt suffixes such as `--rt 16:9 --dur 5`; top-level fields win. `watermark` is optional (default `false`; `true` adds a visible watermark), as in Sand AI's [China platform documentation](https://platform.sandai.cn/docs/ark-generations/). Omit the fields Sand AI lists as unsupported: any value other than `null` returns 400.
 
 The response is `{"id": "..."}`. Poll `GET /api/v3/contents/generations/tasks/{id}` every 10 seconds. `queued` and `running` mean keep polling. On `succeeded`, download `content.video_url`; the task also reports `duration`, `framespersecond`, `resolution`, `ratio` and `generate_audio` when known. `failed`, `expired` and `cancelled` are final; failed and expired tasks carry `error.code` and `error.message`.
 
@@ -231,6 +233,7 @@ This model runs on one provider. If you need a switch to another provider when o
 - Open a SandBase API model page above to see its examples.
 ### Learn more
 - [Sand AI Ark compatibility API](https://platform.sand.ai/docs/ark-generations/): the official request and response reference, to compare with SandBase.
+- [Sand AI Ark compatibility API (China)](https://platform.sandai.cn/docs/ark-generations/): the China platform version, which documents `watermark`.
 - [MAGI-2 announcement from Sand AI](https://sand.ai/blog/magi-2/): model overview and release notes.
 - [Sand AI](https://sand.ai/): the team behind MAGI-2.
 

@@ -25,20 +25,13 @@
       "prompt"
     ],
     "properties": {
-      "seed": {
-        "type": "integer",
-        "title": "Seed",
-        "maximum": 2147483647,
-        "minimum": 0,
-        "description": "Random seed (0-2147483647) for reproducible results. Omit for a random seed; the same seed may still produce slightly different results."
-      },
       "prompt": {
         "type": "string",
         "title": "Prompt",
         "examples": [
           "A red panda walking through a bamboo forest at sunrise"
         ],
-        "maxLength": 5000,
+        "maxLength": 25000,
         "minLength": 1,
         "description": "Text prompt for the generated video."
       },
@@ -118,12 +111,6 @@
         "title": "Aspect Ratio",
         "default": "16:9",
         "description": "Output aspect ratio. Defaults to 16:9."
-      },
-      "prompt_extend": {
-        "type": "boolean",
-        "title": "Prompt Extend",
-        "default": true,
-        "description": "Let the model rewrite your prompt with an LLM before generating. Helps short prompts but adds latency. Set false to use the prompt exactly as written."
       },
       "generate_audio": {
         "type": "boolean",
@@ -320,7 +307,7 @@
       }
     ]
   },
-  "readme": "# HappyWan Text to Video\n\nHappyWan currently runs on Alibaba Wan 3.0 and is billed at the same per-second rate as `alibaba/wan/3.0/text-to-video`, with durations up to 45 seconds.\n\nWrite a scene and get back a 2–45 second, 30fps clip with matching dialogue, music, and sound effects. No images or reference media are needed.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 5,000 characters. |\n| `duration` | 2–45 or `auto` | 5 | `auto` lets the model pick the length. |\n| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `aspect_ratio` | `adaptive` / `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | `adaptive` | `adaptive` follows the prompt and inputs. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |\n| `seed` | integer 0–2147483647 | random | Fix it to compare prompt changes. |\n| `prompt_extend` | boolean | true | LLM rewrites the prompt before generating. Set false to keep it verbatim. |\n\n## Billing\n\nYou pay for output seconds only: $0.05 at 480p, $0.10 at 720p, $0.20 at 1080p. Input images, audio, and video are not metered.\n\n| Output | 480p | 720p | 1080p |\n|---|---|---|---|\n| 2s | $0.10 | $0.20 | $0.40 |\n| 5s (default) | $0.25 | $0.50 | $1.00 |\n| 10s | $0.50 | $1.00 | $2.00 |\n| 45s | $2.25 | $4.50 | $9.00 |\n\nWith `duration: \"auto\"` the run is pre-authorized at 45 seconds, then settled on the length that was actually generated. Failed runs are not charged. Output files are copied to SandBase storage and the returned URL stays valid for 7 days; download anything you need to keep.\n\n## Prompting\n\n- Cover subject, action, setting, camera, light, and sound in one or two sentences each.\n- Spell out camera timing, e.g. “holds for two seconds, then cranes up over the rooftops”.\n- Quote dialogue and say who speaks it.\n\n> At night a kitten trots along a wet rooftop; neon signs flicker across the city behind it. Low tracking shot that rises as it leaps a gap, soft rain and distant traffic.\n\n## Limits\n\n- This endpoint accepts no media inputs. To animate a picture use image-to-video; to steer with references use reference-to-video.\n\n## Also on SandBase\n\nOther HappyWan endpoints: `alibaba/happywan/video` (all modes in one schema), `alibaba/happywan/image-to-video`, `alibaba/happywan/reference-to-video`, `alibaba/happywan/video-edit`, `alibaba/happywan/video-extend`.",
+  "readme": "# HappyWan Text to Video\n\nHappyWan currently runs on Alibaba Wan 3.0 and is billed at the same per-second rate as `alibaba/wan/3.0/text-to-video`.\n\nWrite a scene and get back a 2–45 second, 30fps clip with matching dialogue, music, and sound effects. No images or reference media are needed.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 25,000 characters; longer prompts are truncated. |\n| `duration` | 2–45 or `auto` | 5 | `auto` lets the model pick the length. |\n| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `aspect_ratio` | `adaptive` / `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | `adaptive` | `adaptive` follows the prompt and inputs. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |\n\n## Billing\n\nYou pay for output seconds only: $0.05 at 480p, $0.10 at 720p, $0.20 at 1080p. Input images, audio, and video are not metered.\n\n| Output | 480p | 720p | 1080p |\n|---|---|---|---|\n| 2s | $0.10 | $0.20 | $0.40 |\n| 5s (default) | $0.25 | $0.50 | $1.00 |\n| 10s | $0.50 | $1.00 | $2.00 |\n| 45s | $2.25 | $4.50 | $9.00 |\n\nWith `duration: \"auto\"` the run is pre-authorized at 45 seconds, then settled on the length that was actually generated. Failed runs are not charged. Output files are copied to SandBase storage and the returned URL stays valid for 7 days; download anything you need to keep.\n\n## Prompting\n\n- Cover subject, action, setting, camera, light, and sound in one or two sentences each.\n- Spell out camera timing, e.g. “holds for two seconds, then cranes up over the rooftops”.\n- Quote dialogue and say who speaks it.\n\n> At night a kitten trots along a wet rooftop; neon signs flicker across the city behind it. Low tracking shot that rises as it leaps a gap, soft rain and distant traffic.\n\n## Limits\n\n- This endpoint accepts no media inputs. To animate a picture use image-to-video; to steer with references use reference-to-video.\n\n## Also on SandBase\n\nOther HappyWan endpoints: `alibaba/happywan/video` (all modes in one schema), `alibaba/happywan/image-to-video`, `alibaba/happywan/reference-to-video`, `alibaba/happywan/video-edit`, `alibaba/happywan/video-extend`.",
   "page_url": "https://www.sandbase.ai/model/alibaba/happywan/text-to-video",
   "published_at": "2026-12-07T00:00:00Z",
   "created_at": "2026-12-07T10:42:11.367Z"

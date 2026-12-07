@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/happywan/video", "prompt": "A cinematic tracking shot of a sailboat crossing a glowing sea at sunset"}'
+  -d '{"model": "alibaba/happywan/video"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/happywan/video', {'prompt': 'A cinematic tracking shot of a sailboat crossing a glowing sea at sunset'})
+result = SandBase().run('alibaba/happywan/video', {})
 print(result["outputs"])
 ```
 
@@ -38,9 +38,7 @@ print(result["outputs"])
 ```ts
 import { SandBase } from "@sandbaseai/sdk";
 
-const result = await new SandBase().run("alibaba/happywan/video", {
-  "prompt": "A cinematic tracking shot of a sailboat crossing a glowing sea at sunset"
-});
+const result = await new SandBase().run("alibaba/happywan/video", {});
 console.log(result.outputs);
 ```
 
@@ -48,9 +46,7 @@ console.log(result.outputs);
 
 ```go
 c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "alibaba/happywan/video", sandbase.Params{
-	"prompt": "A cinematic tracking shot of a sailboat crossing a glowing sea at sunset",
-})
+run, err := c.Run(ctx, "alibaba/happywan/video", sandbase.Params{})
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:
@@ -63,22 +59,20 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 
 | name | type | required | description |
 |---|---|---|---|
-| `seed` | integer |  | Random seed (0-2147483647) for reproducible results. Omit for a random seed; the same seed may still produce slightly different results. range 0–2147483647 |
-| `image` | string |  | URL of the image used as the first frame (JPEG, PNG, BMP, or WebP). Cannot be combined with `images`, `videos`, or `audios`.  |
-| `audios` | array |  | Up to 5 reference audio URLs (WAV or MP3; 1-15s each, 15s total, under 15MB each). Cannot be combined with `image` or `end_image`.  |
-| `images` | array |  | Up to 10 reference image URLs (JPEG, PNG, BMP, or WebP; up to 20MB each, 240-8000px per side). Refer to them in the prompt as Image 1, Image 2, and so on. Cannot be combined with `image` or `end_image`.  |
-| `prompt` | string | yes | Text instruction for the generated video. default `"A cinematic tracking shot of a sailboat crossing a glowing sea at sunset"` |
-| `videos` | array |  | Up to 5 reference video URLs (MP4 or MOV; 1-15s each, 15s total, under 100MB each). Cannot be combined with `image` or `end_image`.  |
+| `image` | string |  | URL of the image used as the first frame (JPEG, PNG, BMP, WebP, HEIC, HEIF, TIFF, or GIF; up to 30MB; Base64 data URIs accepted). Cannot be combined with `images`, `videos`, or `audios`.  |
+| `audios` | array |  | Up to 10 reference audio URLs or Base64 data URIs (WAV or MP3; 2-45s each, 45s total, under 15MB each). Cannot be combined with `image` or `end_image`.  |
+| `images` | array |  | Up to 50 reference image URLs or Base64 data URIs (JPEG, PNG, BMP, WebP, HEIC, HEIF, TIFF, or GIF; up to 30MB each, 240-8000px per side). Refer to them in the prompt as Image 1, Image 2, and so on. Cannot be combined…  |
+| `prompt` | string |  | Text instruction for the generated video. Optional when media is provided. default `"A cinematic tracking shot of a sailboat crossing a glowing sea at sunset"` |
+| `videos` | array |  | Up to 10 reference video URLs (MP4 or MOV; 2-45s each, 45s total, 24-60 fps, under 200MB each). Cannot be combined with `image` or `end_image`.  |
 | `duration` | enum |  | Output duration in seconds (2-45), or `auto` to let the model pick a length from the prompt and inputs. `auto` is pre-authorized at 45 seconds and billed on the actual output length. one of: `auto`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12` …; default `5` |
-| `end_image` | string |  | URL of the image used as the last frame (JPEG, PNG, BMP, or WebP). Cannot be combined with `images`, `videos`, or `audios`.  |
+| `end_image` | string |  | URL of the image used as the last frame (JPEG, PNG, BMP, WebP, HEIC, HEIF, TIFF, or GIF; up to 30MB; Base64 data URIs accepted). Cannot be combined with `images`, `videos`, or `audios`.  |
 | `resolution` | string |  | Output video resolution. one of: `480p`, `720p`, `1080p`; default `"720p"` |
 | `aspect_ratio` | string |  | Output aspect ratio. Omit to let the model choose: 16:9 for text-only requests, otherwise matching the input image. one of: `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16` |
-| `prompt_extend` | boolean |  | Let the model rewrite your prompt with an LLM before generating. Helps short prompts but adds latency. Set false to use the prompt exactly as written. default `true` |
 | `generate_audio` | boolean |  | Generate a synchronized audio track. Pricing is the same either way. default `true` |
 
 ## Details
 
-HappyWan currently runs on Alibaba Wan 3.0 and is billed at the same per-second rate as `alibaba/wan/3.0/video`, with durations up to 45 seconds.
+HappyWan currently runs on Alibaba Wan 3.0 and is billed at the same per-second rate as `alibaba/wan/3.0/video`.
 
 A single endpoint for the whole HappyWan model. Send only a prompt for text-to-video, a first/last frame for image-to-video, or any mix of reference images, videos, and audio for reference-driven generation. Clips run 2–45 seconds at 30fps with sound generated alongside the picture.
 
@@ -96,22 +90,20 @@ Mixing frames and references is rejected with a 400 before anything is billed. A
 
 | Field | Type | Default | Notes |
 |---|---|---|---|
-| `prompt` | string, required | — | Up to 5,000 characters. |
-| `image` | image URL | — | First frame. JPEG/PNG/BMP/WebP, 240–8000px per side, ≤20MB, no transparency. |
+| `prompt` | string | — | Up to 25,000 characters; longer prompts are truncated. |
+| `image` | image URL | — | First frame. JPEG/PNG/BMP/WebP/HEIC/HEIF/TIFF/GIF, 240–8000px per side, ≤30MB. |
 | `end_image` | image URL | — | Last frame; needs `image`. |
-| `images` | image URL[] (≤10) | — | Referenced as Image 1, Image 2, … |
-| `videos` | video URL[] (≤5) | — | MP4/MOV, 1–15s each, 15s total, ≤100MB. Referenced as Video 1, … |
-| `audios` | audio URL[] (≤5) | — | WAV/MP3, 1–15s each, 15s total, ≤15MB. Referenced as Audio 1, … |
+| `images` | image URL[] (≤50) | — | Referenced as Image 1, Image 2, … |
+| `videos` | video URL[] (≤10) | — | MP4/MOV, 2–45s each, 45s total, 24–60fps, ≤200MB. Referenced as Video 1, … |
+| `audios` | audio URL[] (≤10) | — | WAV/MP3, 2–45s each, 45s total, ≤15MB. Referenced as Audio 1, … |
 | `duration` | 2–45 or `auto` | 5 | `auto` lets the model pick the length. |
 | `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |
 | `aspect_ratio` | `adaptive` / `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | `adaptive` | `adaptive` follows the prompt and inputs. |
 | `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |
-| `seed` | integer 0–2147483647 | random | Fix it to compare prompt changes. |
-| `prompt_extend` | boolean | true | LLM rewrites the prompt before generating. Set false to keep it verbatim. |
 
 ### Billing
 
-Billed seconds are the output length plus the total length of any reference `videos` (rounded up, counted up to 15s): $0.05 at 480p, $0.10 at 720p, $0.20 at 1080p. Input images and audio are not metered. If the reference video length cannot be read, 15s is assumed.
+Billed seconds are the output length plus the total length of any reference `videos` (rounded up, counted up to 45s): $0.05 at 480p, $0.10 at 720p, $0.20 at 1080p. Input images and audio are not metered. If the reference video length cannot be read, 15s is assumed.
 
 | Request | 480p | 720p | 1080p |
 |---|---|---|---|
@@ -133,7 +125,7 @@ With `duration: "auto"` the run is pre-authorized at 45 seconds, then settled on
 ### Limits
 
 - Reference video length plus output length must stay within 45 seconds.
-- Up to 10 images, 5 videos (15s total), and 5 audio clips (15s total) per request.
+- Up to 50 images, 10 videos (45s total), and 10 audio clips (45s total) per request.
 - Older integrations that send `media: [{type, url}]` are still accepted and treated as reference images; new integrations should use the fields above.
 
 ### Also on SandBase

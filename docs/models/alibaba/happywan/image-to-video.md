@@ -41,7 +41,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/happywan/image-to-video", "prompt": "A red fox runs through a snowy forest at sunrise, cinematic tracking shot", "image": "https://static.sandbase.ai/samples/image-to-video/i2v-black-cat-sky-img0.png"}'
+  -d '{"model": "alibaba/happywan/image-to-video", "image": "https://static.sandbase.ai/samples/image-to-video/i2v-black-cat-sky-img0.png"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -49,7 +49,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/happywan/image-to-video', {'prompt': 'A red fox runs through a snowy forest at sunrise, cinematic tracking shot', 'image': 'https://static.sandbase.ai/samples/image-to-video/i2v-black-cat-sky-img0.png'})
+result = SandBase().run('alibaba/happywan/image-to-video', {'image': 'https://static.sandbase.ai/samples/image-to-video/i2v-black-cat-sky-img0.png'})
 print(result["outputs"])
 ```
 
@@ -59,7 +59,6 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("alibaba/happywan/image-to-video", {
-  "prompt": "A red fox runs through a snowy forest at sunrise, cinematic tracking shot",
   "image": "https://static.sandbase.ai/samples/image-to-video/i2v-black-cat-sky-img0.png"
 });
 console.log(result.outputs);
@@ -70,7 +69,6 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "alibaba/happywan/image-to-video", sandbase.Params{
-	"prompt": "A red fox runs through a snowy forest at sunrise, cinematic tracking shot",
 	"image": "https://static.sandbase.ai/samples/image-to-video/i2v-black-cat-sky-img0.png",
 })
 ```
@@ -85,19 +83,17 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 
 | name | type | required | description |
 |---|---|---|---|
-| `seed` | integer |  | Random seed (0-2147483647) for reproducible results. Omit for a random seed; the same seed may still produce slightly different results. range 0–2147483647 |
-| `image` | string | yes | URL of the image used as the first frame (JPEG, PNG, BMP, or WebP). Cannot be combined with `images`, `videos`, or `audios`.  |
-| `prompt` | string | yes | Text prompt describing the motion to generate.  |
+| `image` | string | yes | URL of the image used as the first frame (JPEG, PNG, BMP, WebP, HEIC, HEIF, TIFF, or GIF; up to 30MB; Base64 data URIs accepted). Cannot be combined with `images`, `videos`, or `audios`.  |
+| `prompt` | string |  | Text prompt describing the motion to generate. Optional when media is provided.  |
 | `duration` | enum |  | Output duration in seconds (2-45), or `auto` to let the model pick a length from the prompt and inputs. `auto` is pre-authorized at 45 seconds and billed on the actual output length. one of: `auto`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12` …; default `5` |
-| `end_image` | string |  | URL of the image used as the last frame (JPEG, PNG, BMP, or WebP). Cannot be combined with `images`, `videos`, or `audios`.  |
+| `end_image` | string |  | URL of the image used as the last frame (JPEG, PNG, BMP, WebP, HEIC, HEIF, TIFF, or GIF; up to 30MB; Base64 data URIs accepted). Cannot be combined with `images`, `videos`, or `audios`.  |
 | `resolution` | string |  | Output video resolution tier. one of: `480p`, `720p`, `1080p`; default `"720p"` |
 | `aspect_ratio` | string |  | Output aspect ratio. Omit to match the input image. one of: `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16` |
-| `prompt_extend` | boolean |  | Let the model rewrite your prompt with an LLM before generating. Helps short prompts but adds latency. Set false to use the prompt exactly as written. default `true` |
 | `generate_audio` | boolean |  | Generate a synchronized audio track. Pricing is the same either way. default `true` |
 
 ## Details
 
-HappyWan currently runs on Alibaba Wan 3.0 and is billed at the same per-second rate as `alibaba/wan/3.0/image-to-video`, with durations up to 45 seconds.
+HappyWan currently runs on Alibaba Wan 3.0 and is billed at the same per-second rate as `alibaba/wan/3.0/image-to-video`.
 
 Start a clip from your own picture. `image` becomes the exact first frame; add `end_image` and the model interpolates the motion between the two. Clips run 2–45 seconds with native audio.
 
@@ -105,15 +101,13 @@ Start a clip from your own picture. `image` becomes the exact first frame; add `
 
 | Field | Type | Default | Notes |
 |---|---|---|---|
-| `prompt` | string, required | — | Up to 5,000 characters. |
-| `image` | image URL, required | — | First frame. JPEG/PNG/BMP/WebP, 240–8000px per side, ≤20MB, no transparency. |
+| `prompt` | string | — | Up to 25,000 characters; longer prompts are truncated. |
+| `image` | image URL, required | — | First frame. JPEG/PNG/BMP/WebP/HEIC/HEIF/TIFF/GIF, 240–8000px per side, ≤30MB. |
 | `end_image` | image URL | — | Last frame; needs `image`. |
 | `duration` | 2–45 or `auto` | 5 | `auto` lets the model pick the length. |
 | `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |
 | `aspect_ratio` | `adaptive` / `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | `adaptive` | `adaptive` follows the prompt and inputs. |
 | `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |
-| `seed` | integer 0–2147483647 | random | Fix it to compare prompt changes. |
-| `prompt_extend` | boolean | true | LLM rewrites the prompt before generating. Set false to keep it verbatim. |
 
 ### Billing
 

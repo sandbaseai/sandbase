@@ -10,7 +10,7 @@ Wan 3.0 Video Extend continues an input video forward from a text instruction, o
 
 - Depends on parameters (`params.duration`, `params.resolution`, `params.video`, `usage.duration`).
 
-Formula: `((params.duration ?? 5) == "auto" ? Math.round(usage.duration ?? 45.0) : (params.duration ?? 5)) * ((params.resolution ?? "720p") == "1080p" ? 0.2 : (params.resolution ?? "720p") == "480p" ? 0.05 : 0.1) + Math.ceil(Math.min(media_duration(params.video) ?? 15.0, 15.0)) * ((params.resolution ?? "720p") == "1080p" ? 0.2 : (params.resolution ?? "720p") == "480p" ? 0.05 : 0.1)`
+Formula: `((params.duration ?? 5) == "auto" ? Math.round(usage.duration ?? 30.0) : (params.duration ?? 5)) * ((params.resolution ?? "720p") == "1080p" ? 0.2 : (params.resolution ?? "720p") == "480p" ? 0.05 : 0.1) + Math.ceil(Math.min(media_duration(params.video) ?? 15.0, 15.0)) * ((params.resolution ?? "720p") == "1080p" ? 0.2 : (params.resolution ?? "720p") == "480p" ? 0.05 : 0.1)`
 
 ## Call it
 
@@ -70,14 +70,14 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `audios` | array |  | Up to 5 optional reference audio URLs (WAV or MP3; 1-15s each, 15s total, under 15MB each).  |
 | `images` | array |  | Up to 10 optional reference image URLs (JPEG, PNG, BMP, or WebP; up to 20MB each). Refer to them in the prompt as Image 1, Image 2, and so on.  |
 | `prompt` | string | yes | Text instruction describing the extension. Refer to the input video as Video 1 and to reference images or audio as Image 1, Audio 1, and so on.  |
-| `duration` | enum |  | Duration of the extension in seconds (2-45), or `auto` to let the model choose. The input video length plus this duration must not exceed 45 seconds. `auto` is pre-authorized at 45 seconds and billed on the actual… one of: `auto`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12` …; default `5` |
+| `duration` | enum |  | Duration of the extension in seconds (2-30), or `auto` to let the model choose. The input video length plus this duration must not exceed 30 seconds. `auto` is pre-authorized at 30 seconds and billed on the actual… one of: `auto`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12` …; default `5` |
 | `resolution` | string |  | Output video resolution tier. one of: `480p`, `720p`, `1080p`; default `"720p"` |
 | `prompt_extend` | boolean |  | Let the model rewrite your prompt with an LLM before generating. Helps short prompts but adds latency. Set false to use the prompt exactly as written. default `true` |
 | `generate_audio` | boolean |  | Generate a synchronized audio track. Pricing is the same either way. default `true` |
 
 ## Details
 
-HappyWan currently runs on Alibaba Wan 3.0 and is billed at the same per-second rate as `alibaba/wan/3.0/video-extend`, with durations up to 45 seconds.
+HappyWan currently runs on Alibaba Wan 3.0 and is billed at the same per-second rate as `alibaba/wan/3.0/video-extend`.
 
 Continue a clip past its last frame. The model carries over the subject, look, and camera language of the source and generates the next beat you describe. The response contains the new segment only, so you can cut it onto the original yourself.
 
@@ -89,7 +89,7 @@ Continue a clip past its last frame. The model carries over the subject, look, a
 | `video` | video URL, required | — | Source clip, Video 1 in the prompt. MP4/MOV, 1–15s, ≥16fps, 240–4096px per side, ≤100MB. |
 | `images` | image URL[] (≤10) | — | Referenced as Image 1, Image 2, … |
 | `audios` | audio URL[] (≤5) | — | WAV/MP3, 1–15s each, 15s total, ≤15MB. Referenced as Audio 1, … |
-| `duration` | 2–45 or `auto` | 5 | Length of the new segment. Source + duration ≤ 45s. |
+| `duration` | 2–30 or `auto` | 5 | Length of the new segment. Source + duration ≤ 30s. |
 | `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |
 | `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |
 | `seed` | integer 0–2147483647 | random | Fix it to compare prompt changes. |
@@ -106,15 +106,15 @@ Billed seconds are the source clip length (rounded up) plus the new segment: $0.
 | 5s + 5s | $0.50 | $1.00 | $2.00 |
 | 10s + 5s | $0.75 | $1.50 | $3.00 |
 | 15s + 5s (default) | $1.00 | $2.00 | $4.00 |
-| 15s + 30s | $2.25 | $4.50 | $9.00 |
+| 15s + 15s | $1.50 | $3.00 | $6.00 |
 
-With `duration: "auto"` the run is pre-authorized at 45 seconds, then settled on the length that was actually generated. Failed runs are not charged. Output files are copied to SandBase storage and the returned URL stays valid for 7 days; download anything you need to keep.
+With `duration: "auto"` the run is pre-authorized at 30 seconds, then settled on the length that was actually generated. Failed runs are not charged. Output files are copied to SandBase storage and the returned URL stays valid for 7 days; download anything you need to keep.
 
 ### Prompting
 
 - Describe what happens next, not what the source already shows: “Extend Video 1 forward: the baker carries the tray to the oven and the camera follows.”
 - Mention the subject and direction of movement again if continuity matters.
-- Keep the source short when you need a long extension; both count toward 45 seconds.
+- Keep the source short when you need a long extension; both count toward 30 seconds.
 
 ### Limits
 

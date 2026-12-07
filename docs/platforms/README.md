@@ -8,7 +8,7 @@
 | [TikTok](tiktok.md) | 175 | data API |
 | [DataForSEO](dataforseo.md) | 148 | data API |
 | [Instagram](instagram.md) | 107 | data API |
-| [Alibaba](alibaba.md) | 96 | LLM, audio model, embedding model, image generation model, video generation model |
+| [Alibaba](alibaba.md) | 100 | LLM, audio model, embedding model, image generation model, video generation model |
 | [Google](google.md) | 92 | LLM, audio model, data API, image generation model, video generation model |
 | [Xiaohongshu](xiaohongshu.md) | 68 | data API |
 | [Weibo](weibo.md) | 63 | data API |
