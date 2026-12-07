@@ -7,6 +7,7 @@ Only public, unauthenticated endpoints are used. Raw responses stay in .cache/
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import os
 import sys
@@ -32,7 +33,7 @@ def get_json(url: str, retries: int = 4) -> dict:
             req = urllib.request.Request(url, headers=HEADERS)
             with urllib.request.urlopen(req, timeout=60) as resp:
                 return json.load(resp)
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+        except (urllib.error.URLError, http.client.HTTPException, ConnectionError, TimeoutError, json.JSONDecodeError) as exc:
             last = exc
             if isinstance(exc, urllib.error.HTTPError) and exc.code == 404:
                 raise
@@ -56,32 +57,43 @@ def get_authed(url: str, key: str, header: str = "Authorization") -> dict | list
 
 
 PUBLIC_SKILLS = "https://www.sandbase.ai/api/skills"
-def fetch_platform(base: str, failures: list[str]) -> None:
+
+
+def fetch_platform(warnings: list[str]) -> None:
     """Public Skills come from the anonymous catalog. Sandbox templates still need a key
-    (any SandBase key works); without SANDBASE_API_KEY the previous template snapshot is kept."""
+    (any SandBase key works). Platform data is best-effort: a failure is reported as a
+    warning and the build keeps the previous snapshot, so it never blocks model updates."""
+    path = RAW / "platform.json"
+    path.unlink(missing_ok=True)  # a stale file from an earlier run must not stand in for fresh data
     out = {}
     try:
-        skills, after = [], ""
+        skills, seen, after = [], set(), ""
         for _ in range(50):
             page = get_json(f"{PUBLIC_SKILLS}?limit=100" + (f"&after={after}" if after else ""))
-            skills += page.get("data", [])
-            if not page.get("has_more"):
-                break
+            for skill in page.get("data", []):
+                if skill.get("id") not in seen:
+                    seen.add(skill.get("id"))
+                    skills.append(skill)
             after = page.get("last_id") or ""
+            if not page.get("has_more") or not after:
+                break
         out["skills"] = skills
     except Exception as exc:  # noqa: BLE001
-        failures.append(f"skill catalog: {exc}")
+        warnings.append(f"skill catalog: {exc}")
         return
     key = os.environ.get("SANDBASE_API_KEY")
     if key:
         try:
             out["sandbox_templates"] = get_authed("https://sandbox.sandbase.ai/v2/templates?limit=100", key, "X-API-Key")
         except Exception as exc:  # noqa: BLE001
-            failures.append(f"sandbox templates: {exc}")
+            warnings.append(f"sandbox templates: {exc}")
     else:
         print("SANDBASE_API_KEY not set: keeping the previous sandbox template snapshot")
-    (RAW / "platform.json").write_text(json.dumps(out, ensure_ascii=False))
-    print(f"platform: {len(out['skills'])} skills, " + (f"{len(out['sandbox_templates'])} templates" if "sandbox_templates" in out else "templates skipped"))
+    path.write_text(json.dumps(out, ensure_ascii=False))
+    print(f"platform: {len(out['skills'])} skills, "
+          + (f"{len(out['sandbox_templates'])} templates" if "sandbox_templates" in out else "templates skipped"))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default=DEFAULT_BASE)
@@ -118,10 +130,14 @@ def main() -> int:
             if i % 200 == 0:
                 print(f"  {i}/{len(listing)}")
 
-    fetch_platform(args.base, failures)
+    platform_warnings: list[str] = []
+    fetch_platform(platform_warnings)
+    for w in platform_warnings:
+        print(f"::warning::platform data skipped, previous snapshot kept: {w}")
 
     meta = {"fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "base": args.base,
-            "count": len(listing), "failures": failures}
+            "count": len(listing), "failures": failures,
+            "platform_warnings": platform_warnings}
     (RAW / "meta.json").write_text(json.dumps(meta, indent=2))
     print(f"details done, failures: {len(failures)}")
     for f in failures[:20]:
