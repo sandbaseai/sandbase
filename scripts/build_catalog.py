@@ -856,7 +856,9 @@ def update_readme_counts(index: dict):
             continue
         body = path.read_text()
         for key, val in inline.items():
-            body = re.sub(rf"<!-- n:{key} -->.*?<!-- /n:{key} -->", lambda _, k=key, v=val: f"<!-- n:{k} -->{v}<!-- /n:{k} -->", body)
+            body, hits = re.subn(rf"<!-- n:{key} -->.*?<!-- /n:{key} -->", lambda _, k=key, v=val: f"<!-- n:{k} -->{v}<!-- /n:{k} -->", body)
+            if not hits:
+                print(f"warning: {fname} has no <!-- n:{key} --> marker (keep each marker pair on one line)", file=sys.stderr)
         body = re.sub(rf"<!-- counts:{tag} -->.*?<!-- /counts:{tag} -->", lambda _: f"<!-- counts:{tag} -->{text}<!-- /counts:{tag} -->", body, flags=re.S)
         body = re.sub(rf"<!-- inside:{tag} -->.*?<!-- /inside:{tag} -->", lambda _: f"<!-- inside:{tag} -->\n{table}\n<!-- /inside:{tag} -->", body, flags=re.S)
         path.write_text(body)
@@ -1014,19 +1016,23 @@ def build_platform(generated_at: str) -> dict:
     """Whitelisted public Agent catalog, Skill catalog and Sandbox templates (from fetch_catalog.py)."""
     path = RAW / "platform.json"
     if not path.exists():
-        return keep_previous_platform("no fresh platform data (skill catalog fetch failed)")
+        return keep_previous_platform("no fresh platform data (skill catalog fetch failed, see platform_warnings)")
     raw = json.loads(path.read_text())
+    previous_templates = None
     if "sandbox_templates" not in raw:
         # templates need SANDBASE_API_KEY; reuse the published list so Skills can still refresh
-        prev = ROOT / "catalog" / "sandbox.json"
-        raw["sandbox_templates"] = [{"templateID": t["id"], "names": t["names"], "cpuCount": t["cpu_count"], "memoryMB": t["memory_mb"],
-                                     "diskSizeMB": t["disk_mb"], "public": True, "buildStatus": "ready"}
-                                    for t in (json.loads(prev.read_text()).get("public_templates", []) if prev.exists() else [])]
+        try:
+            previous_templates = json.loads((ROOT / "catalog" / "sandbox.json").read_text())["public_templates"]
+            if not isinstance(previous_templates, list):
+                raise TypeError("public_templates is not a list")
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            return keep_previous_platform(f"no fresh template data and the published sandbox.json is unusable ({type(exc).__name__})")
     skills = [{"id": s["id"], "name": s.get("name"), "description": s.get("description"),
                "version": s.get("latest_version") or s.get("default_version")} for s in raw.get("skills", [])]
-    templates = [{"id": t.get("templateID"), "names": t.get("names") or t.get("aliases") or [], "cpu_count": t.get("cpuCount"),
-                  "memory_mb": t.get("memoryMB"), "disk_mb": t.get("diskSizeMB")}
-                 for t in raw.get("sandbox_templates", []) if t.get("public") and t.get("buildStatus") == "ready"]
+    templates = previous_templates if previous_templates is not None else [
+        {"id": t.get("templateID"), "names": t.get("names") or t.get("aliases") or [], "cpu_count": t.get("cpuCount"),
+         "memory_mb": t.get("memoryMB"), "disk_mb": t.get("diskSizeMB")}
+        for t in raw.get("sandbox_templates", []) if t.get("public") and t.get("buildStatus") == "ready"]
     platform = {
         "generated_at": generated_at,
         "skills": sorted(skills, key=lambda s: (s["name"] or "").lower()),
