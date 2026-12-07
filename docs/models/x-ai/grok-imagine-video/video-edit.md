@@ -97,7 +97,7 @@ Failed runs are not charged.
 
 ### All modes in one model
 
-[Grok Imagine Video](/models/x-ai/grok-imagine-video) takes every input mode in one model and also serves the xAI API (`https://api.sandbase.ai/grok/v1`, `model: grok-imagine-video`).
+This page uses the SandBase API: `POST https://api.sandbase.ai/v1/run` with the fields above, and a SandBase response (`id`, then `outputs[].url` from `GET /v1/generations/{id}`). [Grok Imagine Video](/models/x-ai/grok-imagine-video) takes every input mode in one model, and also serves the xAI API at `https://api.sandbase.ai/grok/v1` (`model: grok-imagine-video`), which uses xAI's own request and response format.
 
 ---
 Machine-readable: [`catalog/models/x-ai/grok-imagine-video/video-edit.json`](../../../../catalog/models/x-ai/grok-imagine-video/video-edit.json) · Store page: https://www.sandbase.ai/model/x-ai/grok-imagine-video/video-edit

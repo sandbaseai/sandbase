@@ -1,6 +1,6 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-06T20:21:20Z",
+ "generated_at": "2026-12-07T00:43:36Z",
  "base_url": "https://api.sandbase.ai",
  "count": 2978,
  "counts_by_type": {
@@ -49761,7 +49761,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_reference": 0.0249
+    "usd_reference": 0.04
    },
    "record": "catalog/models/x-ai/grok-voice.json"
   },
@@ -54250,7 +54250,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.06
+    "usd_reference": 0.07
    },
    "record": "catalog/models/x-ai/grok-imagine-image/2.0/edit.json"
   },
@@ -54289,7 +54289,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.02
+    "usd_reference": 0.022
    },
    "record": "catalog/models/x-ai/grok-imagine-image/edit.json"
   },
@@ -54307,9 +54307,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "formula",
-    "usd_from": 0.05,
-    "usd_to": 0.07
+    "model": "usage_based",
+    "usd_reference": 0.06
    },
    "record": "catalog/models/x-ai/grok-imagine-image/quality.json"
   },
@@ -54328,9 +54327,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "formula",
-    "usd_from": 0.05,
-    "usd_to": 0.07
+    "model": "usage_based",
+    "usd_reference": 0.07
    },
    "record": "catalog/models/x-ai/grok-imagine-image/quality/edit.json"
   },

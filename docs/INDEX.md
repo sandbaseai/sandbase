@@ -1,6 +1,6 @@
 # SandBase capability index
 
-2978 capabilities · generated 2026-12-06T20:21:20Z
+2978 capabilities · generated 2026-12-07T00:43:36Z
 
 - [api](#api) (2248)
 - [audio](#audio) (146)
@@ -2411,7 +2411,7 @@
 | [`stability-ai/stable-audio/open`](models/stability-ai/stable-audio/open.md) | 0.02 / call | async | Stable Audio Open by Stability AI is an open-weight model that generates short music loops, drum beats and sound… |
 | [`veed/clean-audio`](models/veed/clean-audio.md) | ~0.0125 | async | VEED Clean Audio turns noisy speech recordings of up to 30 minutes into studio-quality 48 kHz voice with loudness… |
 | [`x-ai/grok-tts`](models/x-ai/grok-tts.md) | 0.015 | async | Grok Tts by xAI - convert text to natural-sounding speech with AI. Supports multiple voices, languages, emotions, and… |
-| [`x-ai/grok-voice`](models/x-ai/grok-voice.md) | ~0.0249 | async | Grok Voice listens to a recording of a user's speech and replies as a Grok voice agent with spoken audio and its… |
+| [`x-ai/grok-voice`](models/x-ai/grok-voice.md) | ~0.04 | async | Grok Voice listens to a recording of a user's speech and replies as a Grok voice agent with spoken audio and its… |
 
 ## embedding
 
@@ -2642,11 +2642,11 @@
 | [`tripo3d/tripo/texture`](models/tripo3d/tripo/texture.md) | 0.1–0.3 | async | Tripo Texture paints new textures on an existing 3D model from a text prompt, one image or multiple views. |
 | [`x-ai/grok-imagine-image`](models/x-ai/grok-imagine-image.md) | ~0.02 | sync, async | Grok Imagine Image by xAI generates images from a prompt or edits up to 5 input images, at $0.02 per image. Call it… |
 | [`x-ai/grok-imagine-image-2.0`](models/x-ai/grok-imagine-image-2.0.md) | ~0.04 | sync, async | Grok Imagine Image 2.0 by xAI generates images from a prompt or edits up to 5 input images at 1K, 1.5K or 2K. Call it… |
-| [`x-ai/grok-imagine-image/2.0/edit`](models/x-ai/grok-imagine-image/2.0/edit.md) | ~0.06 | async | Grok Imagine Image 2.0 Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing… |
+| [`x-ai/grok-imagine-image/2.0/edit`](models/x-ai/grok-imagine-image/2.0/edit.md) | ~0.07 | async | Grok Imagine Image 2.0 Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing… |
 | [`x-ai/grok-imagine-image/2.0/text-to-image`](models/x-ai/grok-imagine-image/2.0/text-to-image.md) | ~0.06 | async | Grok Imagine Image 2.0 by xAI - generate stunning images from text prompts with state-of-the-art AI. Supports multiple… |
-| [`x-ai/grok-imagine-image/edit`](models/x-ai/grok-imagine-image/edit.md) | ~0.02 | sync, async | Grok Imagine Image Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing images… |
-| [`x-ai/grok-imagine-image/quality`](models/x-ai/grok-imagine-image/quality.md) | 0.05–0.07 | async | Grok Imagine Image Quality by xAI - generate stunning images from text prompts with state-of-the-art AI. Supports… |
-| [`x-ai/grok-imagine-image/quality/edit`](models/x-ai/grok-imagine-image/quality/edit.md) | 0.05–0.07 | async | Grok Imagine Image Quality Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing… |
+| [`x-ai/grok-imagine-image/edit`](models/x-ai/grok-imagine-image/edit.md) | ~0.022 | sync, async | Grok Imagine Image Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing images… |
+| [`x-ai/grok-imagine-image/quality`](models/x-ai/grok-imagine-image/quality.md) | ~0.06 | async | Grok Imagine Image Quality by xAI - generate stunning images from text prompts with state-of-the-art AI. Supports… |
+| [`x-ai/grok-imagine-image/quality/edit`](models/x-ai/grok-imagine-image/quality/edit.md) | ~0.07 | async | Grok Imagine Image Quality Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing… |
 | [`z-image/turbo`](models/z-image/turbo.md) | 0.015 / call | async | Turbo is Z-Image's advanced text-to-image AI model. Create photorealistic images, illustrations, and concept art from… |
 
 ## llm

@@ -2,20 +2,13 @@
 
 `x-ai/grok-imagine-image/quality` · image generation model · xAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.05 to $0.07 per run, depending on parameters · **Modes:** async
+**Price:** about $0.06 per call · **Modes:** async
 
 Grok Imagine Image Quality by xAI - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios, styles, and high-resolution output for creative and commercial use.
 
 ## Pricing
 
-- Depends on parameters (`params.resolution`).
-
-| parameters | USD |
-|---|---|
-| resolution="1k" | 0.05 |
-| resolution="2k" | 0.07 |
-
-Formula: `((params.resolution ?? "1k") == "2k" ? 0.07 : 0.05)`
+- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.06**
 
 ## Call it
 
@@ -74,23 +67,23 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 
 ## Details
 
-Grok Imagine Image (Quality) generates detailed images at 1K or 2K.
+Grok Imagine Image Quality now runs on [Grok Imagine Image 2.0](/models/x-ai/grok-imagine-image-2.0), xAI's current image model, at medium quality. The earlier Quality model was a preview that xAI replaced with Image 2.0. Requests keep the same fields; there is nothing to change in your code.
 
 ### Fields
 
 | Field | Type | Default | Notes |
 |---|---|---|---|
 | `prompt` | string, required | — | Up to 8,000 characters. |
-| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |
+| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. `5:4` and `4:5` are sent as `4:3` and `3:4`, the closest shapes Image 2.0 supports. |
 | `resolution` | `1k` / `2k` | `1k` | Sets the per-image rate. |
 
 ### Billing
 
-$0.05 per image at 1K and $0.07 at 2K.
+xAI's price for Image 2.0 at medium quality: $0.06 per image at 1K and $0.08 at 2K.
 
 | Request | 1k | 2k |
 |---|---|---|
-| One image | $0.05 | $0.07 |
+| One image | $0.06 | $0.08 |
 
 Failed runs are not charged.
 
@@ -102,9 +95,9 @@ Failed runs are not charged.
 
 - One output image per request.
 
-### Also on SandBase
+### All modes in one model
 
-Other Grok Imagine Image endpoints: `xai/grok-imagine-image/quality/edit`, `xai/grok-imagine-image/edit`, `xai/grok-imagine-image/2.0/text-to-image`, `xai/grok-imagine-image/2.0/edit`.
+This page uses the SandBase API: `POST https://api.sandbase.ai/v1/run` with the fields above, and a SandBase response (`id`, then `outputs[].url` from `GET /v1/generations/{id}`). [Grok Imagine Image 2.0](/models/x-ai/grok-imagine-image-2.0) takes generation and editing in one model, with every quality level and 1.5K, and also serves the xAI API at `https://api.sandbase.ai/grok/v1` (`model: grok-imagine-image-2.0`), which uses xAI's own request and response format.
 
 ---
 Machine-readable: [`catalog/models/x-ai/grok-imagine-image/quality.json`](../../../../catalog/models/x-ai/grok-imagine-image/quality.json) · Store page: https://www.sandbase.ai/model/x-ai/grok-imagine-image/quality

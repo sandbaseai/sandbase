@@ -2697,11 +2697,11 @@ x-ai/grok-4.6,llm,xAI,per_token,,2,6,,,,sync,POST /v1/chat/completions
 x-ai/grok-4.7,llm,xAI,per_token,,2,6,,,,sync,POST /v1/chat/completions
 x-ai/grok-imagine-image,image,xAI,usage_based,,,,0.02,0.02,,sync async,POST /v1/run
 x-ai/grok-imagine-image-2.0,image,xAI,usage_based,,,,0.04,0.04,,sync async,POST /v1/run
-x-ai/grok-imagine-image/2.0/edit,image,xAI,usage_based,,,,0.06,0.06,,async,POST /v1/run
+x-ai/grok-imagine-image/2.0/edit,image,xAI,usage_based,,,,0.07,0.07,,async,POST /v1/run
 x-ai/grok-imagine-image/2.0/text-to-image,image,xAI,usage_based,,,,0.06,0.06,,async,POST /v1/run
-x-ai/grok-imagine-image/edit,image,xAI,usage_based,,,,0.02,0.02,,sync async,POST /v1/run
-x-ai/grok-imagine-image/quality,image,xAI,formula,,,,0.05,0.07,,async,POST /v1/run
-x-ai/grok-imagine-image/quality/edit,image,xAI,formula,,,,0.05,0.07,,async,POST /v1/run
+x-ai/grok-imagine-image/edit,image,xAI,usage_based,,,,0.022,0.022,,sync async,POST /v1/run
+x-ai/grok-imagine-image/quality,image,xAI,usage_based,,,,0.06,0.06,,async,POST /v1/run
+x-ai/grok-imagine-image/quality/edit,image,xAI,usage_based,,,,0.07,0.07,,async,POST /v1/run
 x-ai/grok-imagine-video,video,xAI,usage_based,,,,0.4,0.4,,async,POST /v1/run
 x-ai/grok-imagine-video-1.5,video,xAI,usage_based,,,,0.64,0.64,,async,POST /v1/run
 x-ai/grok-imagine-video-1.5-lite,video,xAI,usage_based,,,,0.16,0.16,,async,POST /v1/run
@@ -2716,7 +2716,7 @@ x-ai/grok-imagine-video/text-to-video,video,xAI,usage_based,,,,0.42,0.42,,async,
 x-ai/grok-imagine-video/video-edit,video,xAI,usage_based,,,,0.4,0.4,,async,POST /v1/run
 x-ai/grok-imagine-video/video-extend,video,xAI,usage_based,,,,0.5,0.5,,async,POST /v1/run
 x-ai/grok-tts,audio,xAI,formula,,,,0.015,0.015,,async,POST /v1/run
-x-ai/grok-voice,audio,xAI,formula,,,,0.0249,0.0249,,async,POST /v1/run
+x-ai/grok-voice,audio,xAI,formula,,,,0.04,0.04,,async,POST /v1/run
 x-rates/24h-percent-changes,api,X-Rates,per_call,0.03,,,,,,sync,POST /v1/run
 x-rates/convert-currency,api,X-Rates,per_call,0.03,,,,,,sync,POST /v1/run
 x-rates/current-rates-table,api,X-Rates,per_call,0.03,,,,,,sync,POST /v1/run

@@ -145,13 +145,13 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "(usage.duration ?? 30.0) * 0.00083",
+    "formula": "(usage.duration ?? 30.0) * 0.0013333",
     "formula_variables": [
       "usage.duration"
     ],
-    "reference_price": 0.0249
+    "reference_price": 0.04
   },
-  "readme": "# Grok Voice\n\nGrok Voice turns a spoken question (up to 10 minutes) into a spoken Grok reply plus its transcript, with 28 built-in voices.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | User speech, up to 10 minutes and 50 MB. |\n| `prompt` | string | — | Persona and context for the agent; omit for Grok's default. |\n| `voice` | string | — | Reply voice; omit for Grok's default. See the schema for supported values. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | Spoken reply (WAV, 24 kHz mono). |\n| `content_type` | MIME type of the reply. |\n| `text` | Transcript of the reply (empty when not provided). |\n| `duration` | Reply length in seconds. |\n\n## Billing\n\n$0.00083 per second of the spoken reply (about $0.05 per minute), using the measured reply length. The quote before submission assumes a 30-second reply.\n\n| Reply | Price |\n|---|---|\n| 10 s | $0.0083 |\n| 30 s | $0.0249 |\n| 60 s | $0.0498 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Keep the persona short and say how long answers should be.\n\n## Also on SandBase\n\nRelated: `xai/grok-tts`.\n",
+  "readme": "# Grok Voice\n\nGrok Voice turns a spoken question (up to 10 minutes) into a spoken Grok reply plus its transcript, with 28 built-in voices.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | User speech, up to 10 minutes and 50 MB. |\n| `prompt` | string | — | Persona and context for the agent; omit for Grok's default. |\n| `voice` | string | — | Reply voice; omit for Grok's default. See the schema for supported values. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | Spoken reply (WAV, 24 kHz mono). |\n| `content_type` | MIME type of the reply. |\n| `text` | Transcript of the reply (empty when not provided). |\n| `duration` | Reply length in seconds. |\n\n## Billing\n\n$0.08 per minute of the spoken reply (xAI's price), billed per second on the measured reply length. The quote before submission assumes a 30-second reply.\n\n| Reply | Price |\n|---|---|\n| 10 s | $0.0133 |\n| 30 s | $0.04 |\n| 60 s | $0.08 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Keep the persona short and say how long answers should be.\n\n## Also on SandBase\n\nRelated: `xai/grok-tts`.\n",
   "cover_url": "https://static.sandbase.ai/covers/xai/grok-voice/cover-v9-7776fff1e3.jpg",
   "page_url": "https://www.sandbase.ai/model/x-ai/grok-voice",
   "published_at": "2026-09-16T19:06:25.061Z",

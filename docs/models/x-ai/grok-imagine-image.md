@@ -71,21 +71,50 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 
 Grok Imagine Image is xAI's previous image model, at $0.02 per image. It generates images from a prompt, or edits and combines up to 5 input images. For better quality and 1.5K output, use [Grok Imagine Image 2.0](/models/x-ai/grok-imagine-image-2.0).
 
-Use the form on this page, call `x-ai/grok-imagine-image` through `/v1/run`, or call the xAI API below with `model: grok-imagine-image`. Both bill the same as xAI.
+### Two ways to call it
 
-### Inputs
+This model takes two protocols. Each one has its own request and response format; do not mix them.
+
+| | SandBase API | xAI API |
+|---|---|---|
+| Endpoint | `POST https://api.sandbase.ai/v1/run` | `POST https://api.sandbase.ai/grok/v1/images/generations` (generate) or `/images/edits` (edit) |
+| `model` | `x-ai/grok-imagine-image` | `grok-imagine-image` |
+| Request | SandBase format: the fields in the SandBase API section below, image URLs as strings: `"images": ["https://..."]` | xAI format, as in [xAI's API reference](https://docs.x.ai/docs/guides/image-generations): images as objects: `"image": {"url": "https://..."}` or `"images": [{"url": "..."}]` |
+| Response | SandBase format: `{"id": "...", "status": "pending"}`, then poll `GET /v1/generations/{id}` for `outputs[].url` | xAI format: `{"data": [{"url": "...", "mime_type": "image/jpeg"}], "usage": {"cost_in_usd_ticks": ...}}` |
+| Best for | The form on this page, and one request format for every SandBase model | Code already written for xAI: change the base URL to `https://api.sandbase.ai/grok/v1` and use your SandBase API key |
+
+Both use your SandBase API key (`Authorization: Bearer $SANDBASE_API_KEY`) and bill the same, at xAI's price.
+
+### SandBase API
+
+`POST https://api.sandbase.ai/v1/run` with `"model": "x-ai/grok-imagine-image"` and the fields below at the top level of the JSON body. Leave `images` empty to generate from the prompt; add images to edit them. The form on this page sends the same request.
 
 | Field | Type | Default | Notes |
 |---|---|---|---|
 | `prompt` | string, required | — | What to draw, or what to change. |
-| `images` | image list, up to 5 | — | Images to edit or combine. Leave empty to generate. |
+| `images` | list of image URLs (strings), up to 5 | — | Images to edit or combine. |
 | `n` | integer 1–10 | 1 | Images to generate. |
 | `aspect_ratio` | `auto` / `1:1` / `16:9` / `9:16` / `4:3` / `3:4` / `3:2` / `2:3` / `2:1` / `1:2` / `19.5:9` / `9:19.5` / `20:9` / `9:20` / `21:9` / `5:2` | `auto` | Output shape. |
 | `resolution` | `1k` / `2k` | `1k` | Output size; the price is the same. |
 
+#### Example
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "x-ai/grok-imagine-image", "prompt": "A red fox standing in fresh snow at sunrise", "n": 2, "aspect_ratio": "16:9"}'
+```
+
+The response is `{"id": "...", "status": "pending", "model": "x-ai/grok-imagine-image"}`. Poll `GET https://api.sandbase.ai/v1/generations/{id}` every 2 to 5 seconds until `status` is `completed` or `failed`:
+
+```json
+{"id": "...", "status": "completed", "model": "x-ai/grok-imagine-image", "outputs": [{"content_type": "image/jpeg", "url": "https://media.cloudflarestorages.net/files/.../0.jpg"}]}
+```
+
 ### xAI API
 
-SandBase implements xAI's Images and Videos API under `https://api.sandbase.ai/grok/v1`. Requests and responses match [xAI's API reference](https://docs.x.ai/docs/guides/image-generations) field by field, so the xAI SDK or any OpenAI-style HTTP client works after you change the base URL and use your SandBase API key.
+Requests and responses follow [xAI's API reference](https://docs.x.ai/docs/guides/image-generations) field by field, so the xAI SDK and existing xAI code work after changing the base URL. Use xAI's field names and formats here, not the SandBase fields above.
 
 | | xAI | SandBase |
 |---|---|---|
@@ -93,25 +122,28 @@ SandBase implements xAI's Images and Videos API under `https://api.sandbase.ai/g
 | Generate | `POST /images/generations` | `POST /images/generations` |
 | Edit | `POST /images/edits` | `POST /images/edits` |
 | Deferred result | `GET /images/{request_id}` | `GET /images/{request_id}` |
-| `model` | `grok-imagine-image` | `grok-imagine-image` |
+| model | `grok-imagine-image` | `grok-imagine-image` |
 
 ```bash
 curl https://api.sandbase.ai/grok/v1/images/edits \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{
-    "model": "grok-imagine-image",
-    "prompt": "Turn this photo into a watercolor painting",
-    "image": {"url": "https://example.com/photo.jpg"},
-    "response_format": "url"
-  }'
+  -d '{"model": "grok-imagine-image", "prompt": "Turn this photo into a watercolor painting", "image": {"url": "https://example.com/photo.jpg"}, "response_format": "url"}'
 ```
 
-`quality` and `resolution: 1.5k` are only available on Grok Imagine Image 2.0 and return 400 here, as they do at xAI.
+The response is xAI's, unchanged:
+
+```json
+{"data": [{"url": "https://...", "mime_type": "image/jpeg"}], "usage": {"cost_in_usd_ticks": 220000000}}
+```
+
+`cost_in_usd_ticks` is the charge in units of 1/10,000,000,000 USD. `response_format` is `url` or `b64_json`; with `"deferred": true` the response is `{"request_id": "..."}` and the result comes from `GET /grok/v1/images/{request_id}`.
+
+`quality` and `resolution: 1.5k` are only available on Grok Imagine Image 2.0 and return 400 here, as they do at xAI. `output` and `storage_options` are not supported. Media can be public HTTPS or `data:` URLs.
 
 ### Billing
 
-$0.02 per image. Editing adds $0.002 per input image. Failed runs are not billed.
+$0.02 per image. Editing adds $0.002 per input image. The same prices apply to both protocols. Failed runs are not billed.
 
 | Request | Price |
 |---|---|
@@ -121,11 +153,13 @@ $0.02 per image. Editing adds $0.002 per input image. Failed runs are not billed
 
 ### One mode at a time
 
+This SandBase API model takes one mode:
+
 - [Grok Imagine Image Edit](/models/x-ai/grok-imagine-image/edit)
 
 ### Learn more
 
-- [xAI image generation guide](https://docs.x.ai/docs/guides/image-generations): the official request and response reference.
+- [xAI image generation guide](https://docs.x.ai/docs/guides/image-generations): the official request and response reference for the xAI API.
 
 ---
 Machine-readable: [`catalog/models/x-ai/grok-imagine-image.json`](../../../catalog/models/x-ai/grok-imagine-image.json) · Store page: https://www.sandbase.ai/model/x-ai/grok-imagine-image

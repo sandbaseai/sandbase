@@ -122,28 +122,11 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "formula",
-    "formula": "((params.resolution ?? \"1k\") == \"2k\" ? 0.07 : 0.05)",
-    "formula_variables": [
-      "params.resolution"
-    ],
-    "reference_price": 0.05,
-    "price_examples": [
-      {
-        "params": {
-          "resolution": "1k"
-        },
-        "usd": 0.05
-      },
-      {
-        "params": {
-          "resolution": "2k"
-        },
-        "usd": 0.07
-      }
-    ]
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.06
   },
-  "readme": "# Grok Imagine Image Quality Text to Image\n\nGrok Imagine Image (Quality) generates detailed images at 1K or 2K.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 8,000 characters. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n| `resolution` | `1k` / `2k` | `1k` | Sets the per-image rate. |\n\n## Billing\n\n$0.05 per image at 1K and $0.07 at 2K.\n\n| Request | 1k | 2k |\n|---|---|---|\n| One image | $0.05 | $0.07 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Quote any text that must appear.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther Grok Imagine Image endpoints: `xai/grok-imagine-image/quality/edit`, `xai/grok-imagine-image/edit`, `xai/grok-imagine-image/2.0/text-to-image`, `xai/grok-imagine-image/2.0/edit`.\n",
+  "readme": "# Grok Imagine Image Quality Text to Image\n\nGrok Imagine Image Quality now runs on [Grok Imagine Image 2.0](/models/x-ai/grok-imagine-image-2.0), xAI's current image model, at medium quality. The earlier Quality model was a preview that xAI replaced with Image 2.0. Requests keep the same fields; there is nothing to change in your code.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 8,000 characters. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. `5:4` and `4:5` are sent as `4:3` and `3:4`, the closest shapes Image 2.0 supports. |\n| `resolution` | `1k` / `2k` | `1k` | Sets the per-image rate. |\n\n## Billing\n\nxAI's price for Image 2.0 at medium quality: $0.06 per image at 1K and $0.08 at 2K.\n\n| Request | 1k | 2k |\n|---|---|---|\n| One image | $0.06 | $0.08 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Quote any text that must appear.\n\n## Limits\n\n- One output image per request.\n\n## All modes in one model\n\nThis page uses the SandBase API: `POST https://api.sandbase.ai/v1/run` with the fields above, and a SandBase response (`id`, then `outputs[].url` from `GET /v1/generations/{id}`). [Grok Imagine Image 2.0](/models/x-ai/grok-imagine-image-2.0) takes generation and editing in one model, with every quality level and 1.5K, and also serves the xAI API at `https://api.sandbase.ai/grok/v1` (`model: grok-imagine-image-2.0`), which uses xAI's own request and response format.\n",
   "cover_url": "https://static.sandbase.ai/covers/xai/grok-imagine-image/quality/cover-flare-20261005052050.webp",
   "page_url": "https://www.sandbase.ai/model/x-ai/grok-imagine-image/quality",
   "published_at": "2026-05-07T00:49:05.554Z",

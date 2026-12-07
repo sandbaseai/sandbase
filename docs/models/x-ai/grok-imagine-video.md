@@ -68,26 +68,53 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 
 Grok Imagine Video is xAI's previous video model. It makes a 1 to 15 second clip with native audio at 480p or 720p from a prompt, a first frame, or up to 7 reference images, and it can also edit or extend an existing video. For 1080p and last frames, use [Grok Imagine Video 1.5](/models/x-ai/grok-imagine-video-1.5).
 
-Use the form on this page, call `x-ai/grok-imagine-video` through `/v1/run`, or call the xAI API below with `model: grok-imagine-video`. Both bill the same as xAI.
+### Two ways to call it
 
-### Inputs
+This model takes two protocols. Each one has its own request and response format; do not mix them.
 
-Pick one: text only, a first frame, or reference images (a first frame and reference images cannot be combined).
+| | SandBase API | xAI API |
+|---|---|---|
+| Endpoint | `POST https://api.sandbase.ai/v1/run` | `POST https://api.sandbase.ai/grok/v1/videos/generations` (also `/videos/edits` and `/videos/extensions`) |
+| `model` | `x-ai/grok-imagine-video` | `grok-imagine-video` |
+| Request | SandBase format: the fields in the SandBase API section below, image URLs as strings: `"image": "https://..."` | xAI format, as in [xAI's API reference](https://docs.x.ai/docs/guides/video-generations): images as objects: `"image": {"url": "https://..."}` |
+| Response | SandBase format: `{"id": "...", "status": "pending"}`, then poll `GET /v1/generations/{id}` for `outputs[].url` | xAI format: `{"request_id": "..."}`, then poll `GET /grok/v1/videos/{request_id}` for `video.url` |
+| Best for | The form on this page, and one request format for every SandBase model | Code already written for xAI: change the base URL to `https://api.sandbase.ai/grok/v1` and use your SandBase API key |
+
+Both use your SandBase API key (`Authorization: Bearer $SANDBASE_API_KEY`) and bill the same, at xAI's price.
+
+### SandBase API
+
+`POST https://api.sandbase.ai/v1/run` with `"model": "x-ai/grok-imagine-video"` and the fields below at the top level of the JSON body. Pick one: text only, a first frame, or reference images (a first frame and reference images cannot be combined). The form on this page sends the same request.
 
 | Field | Type | Default | Notes |
 |---|---|---|---|
 | `prompt` | string | — | Scene, motion, camera and sound. Required for text only. |
-| `image` | image | — | First frame. |
-| `reference_images` | image list, up to 7 | — | Characters, objects or styles to keep. Up to 10 seconds. |
+| `image` | image URL (string) | — | First frame. |
+| `reference_images` | list of image URLs (strings), up to 7 | — | Characters, objects or styles to keep. Up to 10 seconds. |
 | `duration` | integer 1–15 | 8 | Output length in seconds. |
 | `resolution` | `480p` / `720p` | `480p` | Sets the per-second rate. |
 | `aspect_ratio` | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `3:2` / `2:3` / `21:9` / `5:2` | 16:9, or the first frame's shape | Output shape. |
 
-To edit or extend a video, use the [Video Edit](/models/x-ai/grok-imagine-video/video-edit) and [Video Extend](/models/x-ai/grok-imagine-video/video-extend) models, or `/videos/edits` and `/videos/extensions` in the xAI API.
+To edit or extend a video through the SandBase API, use [Grok Imagine Video Edit](/models/x-ai/grok-imagine-video/video-edit) and [Grok Imagine Video Extend](/models/x-ai/grok-imagine-video/video-extend).
+
+#### Example
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "x-ai/grok-imagine-video", "prompt": "The fox walks through the forest", "reference_images": ["https://example.com/fox.jpg"], "duration": 6}'
+```
+
+The response is `{"id": "...", "status": "pending", "model": "x-ai/grok-imagine-video"}`. Poll `GET https://api.sandbase.ai/v1/generations/{id}` every 5 to 10 seconds until `status` is `completed` or `failed`:
+
+```json
+{"id": "...", "status": "completed", "model": "x-ai/grok-imagine-video", "outputs": [{"content_type": "video/mp4", "url": "https://media.cloudflarestorages.net/files/.../0.mp4"}]}
+```
 
 ### xAI API
 
-SandBase implements xAI's Images and Videos API under `https://api.sandbase.ai/grok/v1`. Requests and responses match [xAI's API reference](https://docs.x.ai/docs/guides/video-generations) field by field, so the xAI SDK or any OpenAI-style HTTP client works after you change the base URL and use your SandBase API key.
+Requests and responses follow [xAI's API reference](https://docs.x.ai/docs/guides/video-generations) field by field, so the xAI SDK and existing xAI code work after changing the base URL. Use xAI's field names and formats here, not the SandBase fields above.
 
 | | xAI | SandBase |
 |---|---|---|
@@ -96,25 +123,28 @@ SandBase implements xAI's Images and Videos API under `https://api.sandbase.ai/g
 | Edit a video | `POST /videos/edits` | `POST /videos/edits` |
 | Extend a video | `POST /videos/extensions` | `POST /videos/extensions` |
 | Retrieve | `GET /videos/{request_id}` | `GET /videos/{request_id}` |
-| `model` | `grok-imagine-video` | `grok-imagine-video` |
+| model | `grok-imagine-video` | `grok-imagine-video` |
 
 ```bash
 curl https://api.sandbase.ai/grok/v1/videos/extensions \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{
-    "model": "grok-imagine-video",
-    "prompt": "The fox keeps running into the forest",
-    "video": {"url": "https://example.com/fox.mp4"},
-    "duration": 4
-  }'
+  -d '{"model": "grok-imagine-video", "prompt": "The fox keeps running into the forest", "video": {"url": "https://example.com/fox.mp4"}, "duration": 4}'
 ```
 
-The response is `{"request_id": "..."}`. Poll `GET /grok/v1/videos/{request_id}` every 5 to 10 seconds. `pending` means keep polling; `done` returns `video.url`, `video.duration` and `usage.cost_in_usd_ticks` (the charge in units of 1/10,000,000,000 USD); `failed` and `expired` are final and are not billed. Media can be public HTTPS or `data:` URLs. `output` and `storage_options` are not supported. Edits keep the source length and resolution; extensions add 2 to 10 seconds and return the full video.
+The response is `{"request_id": "..."}`. Poll `GET https://api.sandbase.ai/grok/v1/videos/{request_id}` every 5 to 10 seconds; `pending` means keep polling:
+
+```json
+{"status": "done", "model": "grok-imagine-video", "video": {"url": "https://...", "duration": 12}, "usage": {"cost_in_usd_ticks": 2800000000}}
+```
+
+`cost_in_usd_ticks` is the charge in units of 1/10,000,000,000 USD. `failed` and `expired` are final and are not billed.
+
+Edits keep the source length and resolution; extensions add 2 to 10 seconds and return the full video. `output` and `storage_options` are not supported. Media can be public HTTPS or `data:` URLs.
 
 ### Billing
 
-Per output second: $0.05 at 480p, $0.07 at 720p. Each input image adds $0.002. Failed runs are not billed.
+Per output second: $0.05 at 480p, $0.07 at 720p. Each input image adds $0.002. The same prices apply to both protocols. Failed runs are not billed.
 
 | Request | 480p | 720p |
 |---|---|---|
@@ -125,6 +155,8 @@ Per output second: $0.05 at 480p, $0.07 at 720p. Each input image adds $0.002. F
 
 ### One mode at a time
 
+These SandBase API models take one mode each:
+
 - [Grok Imagine Video Text to Video](/models/x-ai/grok-imagine-video/text-to-video)
 - [Grok Imagine Video Image to Video](/models/x-ai/grok-imagine-video/image-to-video)
 - [Grok Imagine Video Reference to Video](/models/x-ai/grok-imagine-video/reference-to-video)
@@ -133,7 +165,7 @@ Per output second: $0.05 at 480p, $0.07 at 720p. Each input image adds $0.002. F
 
 ### Learn more
 
-- [xAI video generation guide](https://docs.x.ai/docs/guides/video-generations): the official request and response reference.
+- [xAI video generation guide](https://docs.x.ai/docs/guides/video-generations): the official request and response reference for the xAI API.
 
 ---
 Machine-readable: [`catalog/models/x-ai/grok-imagine-video.json`](../../../catalog/models/x-ai/grok-imagine-video.json) · Store page: https://www.sandbase.ai/model/x-ai/grok-imagine-video

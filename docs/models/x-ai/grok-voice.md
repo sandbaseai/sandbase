@@ -2,7 +2,7 @@
 
 `x-ai/grok-voice` · audio model · xAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** about $0.0249 per call · **Modes:** async
+**Price:** about $0.04 per call · **Modes:** async
 
 Grok Voice listens to a recording of a user's speech and replies as a Grok voice agent with spoken audio and its transcript. Optional instructions set the agent's persona, and 28 built-in xAI voices are available.
 
@@ -10,7 +10,7 @@ Grok Voice listens to a recording of a user's speech and replies as a Grok voice
 
 - Depends on parameters (`usage.duration`).
 
-Formula: `(usage.duration ?? 30.0) * 0.00083`
+Formula: `(usage.duration ?? 30.0) * 0.0013333`
 
 ## Call it
 
@@ -90,13 +90,13 @@ Grok Voice turns a spoken question (up to 10 minutes) into a spoken Grok reply p
 
 ### Billing
 
-$0.00083 per second of the spoken reply (about $0.05 per minute), using the measured reply length. The quote before submission assumes a 30-second reply.
+$0.08 per minute of the spoken reply (xAI's price), billed per second on the measured reply length. The quote before submission assumes a 30-second reply.
 
 | Reply | Price |
 |---|---|
-| 10 s | $0.0083 |
-| 30 s | $0.0249 |
-| 60 s | $0.0498 |
+| 10 s | $0.0133 |
+| 30 s | $0.04 |
+| 60 s | $0.08 |
 
 Failed runs are not charged.
 
