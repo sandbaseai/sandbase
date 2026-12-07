@@ -1,13 +1,13 @@
 # SandBase capability index
 
-2978 capabilities · generated 2026-12-07T04:26:20Z
+2986 capabilities · generated 2026-12-07T12:28:26Z
 
 - [api](#api) (2248)
 - [audio](#audio) (146)
 - [embedding](#embedding) (2)
 - [image](#image) (224)
 - [llm](#llm) (138)
-- [video](#video) (220)
+- [video](#video) (228)
 
 ## api
 
@@ -2804,6 +2804,14 @@
 | [`alibaba/happy-horse/reference-to-video`](models/alibaba/happy-horse/reference-to-video.md) | 0.42–1.92 | async | Alibaba's #1-ranked Happy Horse 1.0 generates stunning 1080p videos with synchronized native audio and multilingual… |
 | [`alibaba/happy-horse/text-to-video`](models/alibaba/happy-horse/text-to-video.md) | 0.42–1.92 | async | Alibaba's #1-ranked Happy Horse 1.0 generates stunning 1080p videos with synchronized native audio and multilingual… |
 | [`alibaba/happy-horse/video-edit`](models/alibaba/happy-horse/video-edit.md) | ~1.4 | async | Happy Horse Video Edit by Alibaba changes the look, objects, or scene of a 3 to 60 second clip from a text instruction… |
+| [`alibaba/happywan/image-to-video`](models/alibaba/happywan/image-to-video.md) | 0.1–1.2 | async | HappyWan - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural… |
+| [`alibaba/happywan/prime/video`](models/alibaba/happywan/prime/video.md) | ~0.7 | async | HappyWan Prime Video generates videos up to 30 seconds with native audio from text, a first/last frame, or reference… |
+| [`alibaba/happywan/prime/video-extend`](models/alibaba/happywan/prime/video-extend.md) | ~1.96 | async | HappyWan Prime Video Extend continues an input video forward from a text instruction, optionally guided by reference… |
+| [`alibaba/happywan/reference-to-video`](models/alibaba/happywan/reference-to-video.md) | ~0.5 | async | HappyWan generates up to 45-second videos with native audio from reference images, videos, and audio, keeping… |
+| [`alibaba/happywan/text-to-video`](models/alibaba/happywan/text-to-video.md) | 0.1–1.2 | async | HappyWan turns a text prompt into a video of up to 45 seconds at 30fps, with native dialogue, music, and sound… |
+| [`alibaba/happywan/video`](models/alibaba/happywan/video.md) | ~0.5 | async | HappyWan Video generates videos up to 45 seconds with native audio from text, a first/last frame, or reference images,… |
+| [`alibaba/happywan/video-edit`](models/alibaba/happywan/video-edit.md) | ~1 | async | Wan 3.0 Video Edit restyles or modifies an input video from a text instruction, optionally guided by reference images… |
+| [`alibaba/happywan/video-extend`](models/alibaba/happywan/video-extend.md) | ~2 | async | Wan 3.0 Video Extend continues an input video forward from a text instruction, optionally guided by reference images… |
 | [`alibaba/wan/2.2/animate/move`](models/alibaba/wan/2.2/animate/move.md) | ~0.75 | async | Wan 2.2 Animate Move animates the character in the image with the motion of the reference video. |
 | [`alibaba/wan/2.2/animate/replace`](models/alibaba/wan/2.2/animate/replace.md) | ~0.75 | async | Wan 2.2 Animate Replace replaces the person in the reference video with the character from the image. |
 | [`alibaba/wan/2.2/speech-to-video`](models/alibaba/wan/2.2/speech-to-video.md) | ~1 | async | Wan 2.2 Speech to Video turns a portrait image and a speech audio into a talking video guided by a prompt. |

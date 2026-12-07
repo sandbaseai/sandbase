@@ -90,6 +90,14 @@ alibaba/happy-horse/image-to-video,video,Alibaba,formula,,,,0.42,1.92,,async,POS
 alibaba/happy-horse/reference-to-video,video,Alibaba,formula,,,,0.42,1.92,,async,POST /v1/run
 alibaba/happy-horse/text-to-video,video,Alibaba,formula,,,,0.42,1.92,,async,POST /v1/run
 alibaba/happy-horse/video-edit,video,Alibaba,formula,,,,1.4,1.4,,async,POST /v1/run
+alibaba/happywan/image-to-video,video,Alibaba,formula,,,,0.1,1.2,,async,POST /v1/run
+alibaba/happywan/prime/video,video,Alibaba,formula,,,,0.7,0.7,,async,POST /v1/run
+alibaba/happywan/prime/video-extend,video,Alibaba,formula,,,,1.96,1.96,,async,POST /v1/run
+alibaba/happywan/reference-to-video,video,Alibaba,formula,,,,0.5,0.5,,async,POST /v1/run
+alibaba/happywan/text-to-video,video,Alibaba,formula,,,,0.1,1.2,,async,POST /v1/run
+alibaba/happywan/video,video,Alibaba,formula,,,,0.5,0.5,,async,POST /v1/run
+alibaba/happywan/video-edit,video,Alibaba,formula,,,,1,1,,async,POST /v1/run
+alibaba/happywan/video-extend,video,Alibaba,formula,,,,2,2,,async,POST /v1/run
 alibaba/qwen-3-tts/0.6b,audio,Alibaba,formula,,,,0.00077,0.00077,,async,POST /v1/run
 alibaba/qwen-3-tts/1.7b,audio,Alibaba,formula,,,,0.00099,0.00099,,async,POST /v1/run
 alibaba/qwen-3-tts/clone-voice/0.6b,audio,Alibaba,formula,,,,0.0007,0.0007,,async,POST /v1/run

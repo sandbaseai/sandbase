@@ -1,6 +1,6 @@
-# Alibaba models API: 88 endpoints with pricing and code examples
+# Alibaba models API: 96 endpoints with pricing and code examples
 
-Call 88 Alibaba models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 96 Alibaba models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -12,6 +12,14 @@ Call 88 Alibaba models through SandBase with one API key: no separate account, o
 | [`alibaba/happy-horse/reference-to-video`](../models/alibaba/happy-horse/reference-to-video.md) | Alibaba's #1-ranked Happy Horse 1.0 generates stunning 1080p videos with synchronized native audio and multilingual lip-sync, transforming… | from $0.42 to $1.92 per run, depending on parameters |
 | [`alibaba/happy-horse/text-to-video`](../models/alibaba/happy-horse/text-to-video.md) | Alibaba's #1-ranked Happy Horse 1.0 generates stunning 1080p videos with synchronized native audio and multilingual lip-sync, transforming… | from $0.42 to $1.92 per run, depending on parameters |
 | [`alibaba/happy-horse/video-edit`](../models/alibaba/happy-horse/video-edit.md) | Happy Horse Video Edit by Alibaba changes the look, objects, or scene of a 3 to 60 second clip from a text instruction and up to 5… | about $1.4 per call |
+| [`alibaba/happywan/image-to-video`](../models/alibaba/happywan/image-to-video.md) | HappyWan - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement,… | from $0.1 to $1.2 per run, depending on parameters |
+| [`alibaba/happywan/prime/video`](../models/alibaba/happywan/prime/video.md) | HappyWan Prime Video generates videos up to 30 seconds with native audio from text, a first/last frame, or reference images, videos, and… | about $0.7 per call |
+| [`alibaba/happywan/prime/video-extend`](../models/alibaba/happywan/prime/video-extend.md) | HappyWan Prime Video Extend continues an input video forward from a text instruction, optionally guided by reference images and audio,… | about $1.96 per call |
+| [`alibaba/happywan/reference-to-video`](../models/alibaba/happywan/reference-to-video.md) | HappyWan generates up to 45-second videos with native audio from reference images, videos, and audio, keeping subjects, motion, and voice… | about $0.5 per call |
+| [`alibaba/happywan/text-to-video`](../models/alibaba/happywan/text-to-video.md) | HappyWan turns a text prompt into a video of up to 45 seconds at 30fps, with native dialogue, music, and sound effects. Currently powered… | from $0.1 to $1.2 per run, depending on parameters |
+| [`alibaba/happywan/video`](../models/alibaba/happywan/video.md) | HappyWan Video generates videos up to 45 seconds with native audio from text, a first/last frame, or reference images, videos, and audio.… | about $0.5 per call |
+| [`alibaba/happywan/video-edit`](../models/alibaba/happywan/video-edit.md) | Wan 3.0 Video Edit restyles or modifies an input video from a text instruction, optionally guided by reference images and audio, keeping… | about $1 per call |
+| [`alibaba/happywan/video-extend`](../models/alibaba/happywan/video-extend.md) | Wan 3.0 Video Extend continues an input video forward from a text instruction, optionally guided by reference images and audio, with… | about $2 per call |
 | [`alibaba/qwen-3-tts/0.6b`](../models/alibaba/qwen-3-tts/0.6b.md) | Qwen 3 Tts 0.6b is Alibaba's text-to-speech AI model. Generate human-like voiceovers with expressive intonation, multilingual support, and… | from $0.00077 per run, depending on parameters |
 | [`alibaba/qwen-3-tts/1.7b`](../models/alibaba/qwen-3-tts/1.7b.md) | Qwen 3 Tts 1.7b is Alibaba's text-to-speech AI model. Generate human-like voiceovers with expressive intonation, multilingual support, and… | from $0.00099 per run, depending on parameters |
 | [`alibaba/qwen-3-tts/clone-voice/0.6b`](../models/alibaba/qwen-3-tts/clone-voice/0.6b.md) | Qwen 3 TTS - Clone Voice [0.6B] builds a reusable speaker embedding (safetensors file) from up to 5 minutes of reference speech. Pass the… | about $0.0007 per call |
