@@ -1,6 +1,6 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-07T00:43:36Z",
+ "generated_at": "2026-12-07T04:26:20Z",
  "base_url": "https://api.sandbase.ai",
  "count": 2978,
  "counts_by_type": {
@@ -54210,7 +54210,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.02
+    "usd_reference": 0.017
    },
    "record": "catalog/models/x-ai/grok-imagine-image.json"
   },
@@ -54231,7 +54231,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.04
+    "usd_reference": 0.034
    },
    "record": "catalog/models/x-ai/grok-imagine-image-2.0.json"
   },
@@ -54250,7 +54250,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.07
+    "usd_reference": 0.0595
    },
    "record": "catalog/models/x-ai/grok-imagine-image/2.0/edit.json"
   },
@@ -54269,7 +54269,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.06
+    "usd_reference": 0.051
    },
    "record": "catalog/models/x-ai/grok-imagine-image/2.0/text-to-image.json"
   },
@@ -54289,7 +54289,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.022
+    "usd_reference": 0.0187
    },
    "record": "catalog/models/x-ai/grok-imagine-image/edit.json"
   },
@@ -54308,7 +54308,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.06
+    "usd_reference": 0.051
    },
    "record": "catalog/models/x-ai/grok-imagine-image/quality.json"
   },
@@ -54328,7 +54328,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.07
+    "usd_reference": 0.0595
    },
    "record": "catalog/models/x-ai/grok-imagine-image/quality/edit.json"
   },
@@ -62061,7 +62061,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.4
+    "usd_reference": 0.34
    },
    "record": "catalog/models/x-ai/grok-imagine-video.json"
   },
@@ -62082,7 +62082,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.64
+    "usd_reference": 0.544
    },
    "record": "catalog/models/x-ai/grok-imagine-video-1.5.json"
   },
@@ -62102,7 +62102,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.16
+    "usd_reference": 0.136
    },
    "record": "catalog/models/x-ai/grok-imagine-video-1.5-lite.json"
   },
@@ -62121,7 +62121,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.85
+    "usd_reference": 0.7225
    },
    "record": "catalog/models/x-ai/grok-imagine-video/1.5/image-to-video.json"
   },
@@ -62140,7 +62140,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.19
+    "usd_reference": 0.1615
    },
    "record": "catalog/models/x-ai/grok-imagine-video/1.5/lite/image-to-video.json"
   },
@@ -62159,7 +62159,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.18
+    "usd_reference": 0.153
    },
    "record": "catalog/models/x-ai/grok-imagine-video/1.5/lite/text-to-video.json"
   },
@@ -62178,7 +62178,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 1.13
+    "usd_reference": 0.9605
    },
    "record": "catalog/models/x-ai/grok-imagine-video/1.5/reference-to-video.json"
   },
@@ -62197,7 +62197,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.84
+    "usd_reference": 0.714
    },
    "record": "catalog/models/x-ai/grok-imagine-video/1.5/text-to-video.json"
   },
@@ -62216,7 +62216,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.422
+    "usd_reference": 0.3587
    },
    "record": "catalog/models/x-ai/grok-imagine-video/image-to-video.json"
   },
@@ -62235,7 +62235,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.562
+    "usd_reference": 0.4777
    },
    "record": "catalog/models/x-ai/grok-imagine-video/reference-to-video.json"
   },
@@ -62254,7 +62254,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.42
+    "usd_reference": 0.357
    },
    "record": "catalog/models/x-ai/grok-imagine-video/text-to-video.json"
   },
@@ -62273,7 +62273,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.4
+    "usd_reference": 0.34
    },
    "record": "catalog/models/x-ai/grok-imagine-video/video-edit.json"
   },
@@ -62292,7 +62292,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.5
+    "usd_reference": 0.425
    },
    "record": "catalog/models/x-ai/grok-imagine-video/video-extend.json"
   }

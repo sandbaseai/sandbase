@@ -2,13 +2,13 @@
 
 `x-ai/grok-imagine-image` · image generation model · xAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** about $0.02 per call · **Modes:** sync, async
+**Price:** about $0.017 per call · **Modes:** sync, async
 
 Grok Imagine Image by xAI generates images from a prompt or edits up to 5 input images, at $0.02 per image. Call it from this page, through /v1/run, or with the xAI Images API at SandBase.
 
 ## Pricing
 
-- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.02**
+- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.017**
 
 ## Call it
 
@@ -83,7 +83,7 @@ This model takes two protocols. Each one has its own request and response format
 | Response | SandBase format: `{"id": "...", "status": "pending"}`, then poll `GET /v1/generations/{id}` for `outputs[].url` | xAI format: `{"data": [{"url": "...", "mime_type": "image/jpeg"}], "usage": {"cost_in_usd_ticks": ...}}` |
 | Best for | The form on this page, and one request format for every SandBase model | Code already written for xAI: change the base URL to `https://api.sandbase.ai/grok/v1` and use your SandBase API key |
 
-Both use your SandBase API key (`Authorization: Bearer $SANDBASE_API_KEY`) and bill the same, at xAI's price.
+Both use your SandBase API key (`Authorization: Bearer $SANDBASE_API_KEY`). The SandBase API bills 85% of xAI's price (15% off); the xAI API bills xAI's price.
 
 ### SandBase API
 
@@ -143,7 +143,7 @@ The response is xAI's, unchanged:
 
 ### Billing
 
-$0.02 per image. Editing adds $0.002 per input image. The same prices apply to both protocols. Failed runs are not billed.
+The prices below are xAI's and apply to the xAI API (`/grok/v1`). The SandBase API (`/v1/run`) charges 85% of them (15% off). $0.02 per image. Editing adds $0.002 per input image. Failed runs are not billed.
 
 | Request | Price |
 |---|---|

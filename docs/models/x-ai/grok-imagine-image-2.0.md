@@ -2,13 +2,13 @@
 
 `x-ai/grok-imagine-image-2.0` · image generation model · xAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** about $0.04 per call · **Modes:** sync, async
+**Price:** about $0.034 per call · **Modes:** sync, async
 
 Grok Imagine Image 2.0 by xAI generates images from a prompt or edits up to 5 input images at 1K, 1.5K or 2K. Call it from this page, through /v1/run, or with the xAI Images API at SandBase.
 
 ## Pricing
 
-- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.04**
+- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.034**
 
 ## Call it
 
@@ -84,7 +84,7 @@ This model takes two protocols. Each one has its own request and response format
 | Response | SandBase format: `{"id": "...", "status": "pending"}`, then poll `GET /v1/generations/{id}` for `outputs[].url` | xAI format: `{"data": [{"url": "...", "mime_type": "image/jpeg"}], "usage": {"cost_in_usd_ticks": ...}}` |
 | Best for | The form on this page, and one request format for every SandBase model | Code already written for xAI: change the base URL to `https://api.sandbase.ai/grok/v1` and use your SandBase API key |
 
-Both use your SandBase API key (`Authorization: Bearer $SANDBASE_API_KEY`) and bill the same, at xAI's price.
+Both use your SandBase API key (`Authorization: Bearer $SANDBASE_API_KEY`). The SandBase API bills 85% of xAI's price (15% off); the xAI API bills xAI's price.
 
 ### SandBase API
 
@@ -145,7 +145,7 @@ To edit, post to `/images/edits` with `"image": {"url": "https://..."}` or `"ima
 
 ### Billing
 
-Per image: $0.04, plus $0.02 for medium quality, plus $0.01 at 1.5K or $0.02 at 2K. Editing adds $0.01 per input image. The same prices apply to both protocols. Failed runs are not billed.
+The prices below are xAI's and apply to the xAI API (`/grok/v1`). The SandBase API (`/v1/run`) charges 85% of them (15% off). Per image: $0.04, plus $0.02 for medium quality, plus $0.01 at 1.5K or $0.02 at 2K. Editing adds $0.01 per input image. Failed runs are not billed.
 
 | Request, 1 image | 1k | 1.5k | 2k |
 |---|---|---|---|

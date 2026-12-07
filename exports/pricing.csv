@@ -2695,26 +2695,26 @@ x-ai/grok-4.3,llm,xAI,per_token,,1.25,2.5,,,,sync,POST /v1/chat/completions
 x-ai/grok-4.5,llm,xAI,per_token,,2,6,,,,sync,POST /v1/chat/completions
 x-ai/grok-4.6,llm,xAI,per_token,,2,6,,,,sync,POST /v1/chat/completions
 x-ai/grok-4.7,llm,xAI,per_token,,2,6,,,,sync,POST /v1/chat/completions
-x-ai/grok-imagine-image,image,xAI,usage_based,,,,0.02,0.02,,sync async,POST /v1/run
-x-ai/grok-imagine-image-2.0,image,xAI,usage_based,,,,0.04,0.04,,sync async,POST /v1/run
-x-ai/grok-imagine-image/2.0/edit,image,xAI,usage_based,,,,0.07,0.07,,async,POST /v1/run
-x-ai/grok-imagine-image/2.0/text-to-image,image,xAI,usage_based,,,,0.06,0.06,,async,POST /v1/run
-x-ai/grok-imagine-image/edit,image,xAI,usage_based,,,,0.022,0.022,,sync async,POST /v1/run
-x-ai/grok-imagine-image/quality,image,xAI,usage_based,,,,0.06,0.06,,async,POST /v1/run
-x-ai/grok-imagine-image/quality/edit,image,xAI,usage_based,,,,0.07,0.07,,async,POST /v1/run
-x-ai/grok-imagine-video,video,xAI,usage_based,,,,0.4,0.4,,async,POST /v1/run
-x-ai/grok-imagine-video-1.5,video,xAI,usage_based,,,,0.64,0.64,,async,POST /v1/run
-x-ai/grok-imagine-video-1.5-lite,video,xAI,usage_based,,,,0.16,0.16,,async,POST /v1/run
-x-ai/grok-imagine-video/1.5/image-to-video,video,xAI,usage_based,,,,0.85,0.85,,async,POST /v1/run
-x-ai/grok-imagine-video/1.5/lite/image-to-video,video,xAI,usage_based,,,,0.19,0.19,,async,POST /v1/run
-x-ai/grok-imagine-video/1.5/lite/text-to-video,video,xAI,usage_based,,,,0.18,0.18,,async,POST /v1/run
-x-ai/grok-imagine-video/1.5/reference-to-video,video,xAI,usage_based,,,,1.13,1.13,,async,POST /v1/run
-x-ai/grok-imagine-video/1.5/text-to-video,video,xAI,usage_based,,,,0.84,0.84,,async,POST /v1/run
-x-ai/grok-imagine-video/image-to-video,video,xAI,usage_based,,,,0.422,0.422,,async,POST /v1/run
-x-ai/grok-imagine-video/reference-to-video,video,xAI,usage_based,,,,0.562,0.562,,async,POST /v1/run
-x-ai/grok-imagine-video/text-to-video,video,xAI,usage_based,,,,0.42,0.42,,async,POST /v1/run
-x-ai/grok-imagine-video/video-edit,video,xAI,usage_based,,,,0.4,0.4,,async,POST /v1/run
-x-ai/grok-imagine-video/video-extend,video,xAI,usage_based,,,,0.5,0.5,,async,POST /v1/run
+x-ai/grok-imagine-image,image,xAI,usage_based,,,,0.017,0.017,,sync async,POST /v1/run
+x-ai/grok-imagine-image-2.0,image,xAI,usage_based,,,,0.034,0.034,,sync async,POST /v1/run
+x-ai/grok-imagine-image/2.0/edit,image,xAI,usage_based,,,,0.0595,0.0595,,async,POST /v1/run
+x-ai/grok-imagine-image/2.0/text-to-image,image,xAI,usage_based,,,,0.051,0.051,,async,POST /v1/run
+x-ai/grok-imagine-image/edit,image,xAI,usage_based,,,,0.0187,0.0187,,sync async,POST /v1/run
+x-ai/grok-imagine-image/quality,image,xAI,usage_based,,,,0.051,0.051,,async,POST /v1/run
+x-ai/grok-imagine-image/quality/edit,image,xAI,usage_based,,,,0.0595,0.0595,,async,POST /v1/run
+x-ai/grok-imagine-video,video,xAI,usage_based,,,,0.34,0.34,,async,POST /v1/run
+x-ai/grok-imagine-video-1.5,video,xAI,usage_based,,,,0.544,0.544,,async,POST /v1/run
+x-ai/grok-imagine-video-1.5-lite,video,xAI,usage_based,,,,0.136,0.136,,async,POST /v1/run
+x-ai/grok-imagine-video/1.5/image-to-video,video,xAI,usage_based,,,,0.7225,0.7225,,async,POST /v1/run
+x-ai/grok-imagine-video/1.5/lite/image-to-video,video,xAI,usage_based,,,,0.1615,0.1615,,async,POST /v1/run
+x-ai/grok-imagine-video/1.5/lite/text-to-video,video,xAI,usage_based,,,,0.153,0.153,,async,POST /v1/run
+x-ai/grok-imagine-video/1.5/reference-to-video,video,xAI,usage_based,,,,0.9605,0.9605,,async,POST /v1/run
+x-ai/grok-imagine-video/1.5/text-to-video,video,xAI,usage_based,,,,0.714,0.714,,async,POST /v1/run
+x-ai/grok-imagine-video/image-to-video,video,xAI,usage_based,,,,0.3587,0.3587,,async,POST /v1/run
+x-ai/grok-imagine-video/reference-to-video,video,xAI,usage_based,,,,0.4777,0.4777,,async,POST /v1/run
+x-ai/grok-imagine-video/text-to-video,video,xAI,usage_based,,,,0.357,0.357,,async,POST /v1/run
+x-ai/grok-imagine-video/video-edit,video,xAI,usage_based,,,,0.34,0.34,,async,POST /v1/run
+x-ai/grok-imagine-video/video-extend,video,xAI,usage_based,,,,0.425,0.425,,async,POST /v1/run
 x-ai/grok-tts,audio,xAI,formula,,,,0.015,0.015,,async,POST /v1/run
 x-ai/grok-voice,audio,xAI,formula,,,,0.04,0.04,,async,POST /v1/run
 x-rates/24h-percent-changes,api,X-Rates,per_call,0.03,,,,,,sync,POST /v1/run

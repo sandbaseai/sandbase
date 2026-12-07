@@ -2,13 +2,13 @@
 
 `x-ai/grok-imagine-video/1.5/lite/text-to-video` · video generation model · xAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** about $0.18 per call · **Modes:** async
+**Price:** about $0.153 per call · **Modes:** async
 
 Grok Imagine Video 1.5 Lite, the low-cost tier of xAI's video model, turns a text prompt into a 1-15 second video with native audio.
 
 ## Pricing
 
-- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.18**
+- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.153**
 
 ## Call it
 
@@ -81,7 +81,7 @@ Grok Imagine Video 1.5 Lite, the low-cost tier, turns a prompt into a 1–15 sec
 
 ### Billing
 
-Per output second: $0.02 at 480p, $0.03 at 720p, $0.14 at 1080p.
+On the SandBase API (`/v1/run`) you pay 85% of the prices below (15% off xAI's price). Per output second: $0.02 at 480p, $0.03 at 720p, $0.14 at 1080p.
 
 | Output | 480p | 720p | 1080p |
 |---|---|---|---|

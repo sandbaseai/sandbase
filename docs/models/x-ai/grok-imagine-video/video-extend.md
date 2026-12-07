@@ -2,13 +2,13 @@
 
 `x-ai/grok-imagine-video/video-extend` · video generation model · xAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** about $0.5 per call · **Modes:** async
+**Price:** about $0.425 per call · **Modes:** async
 
 Grok Imagine Video Extend is xAI's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.
 
 ## Pricing
 
-- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.5**
+- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.425**
 
 ## Call it
 
@@ -81,7 +81,7 @@ Grok Imagine Video extend: continue a clip with 2–10 seconds of new footage.
 
 ### Billing
 
-Per new second: $0.05 for a 480p source and $0.07 for a 720p source, plus $0.01 per second of the source video. The output is the full extended video. The quote before submission assumes a 720p source.
+On the SandBase API (`/v1/run`) you pay 85% of the prices below (15% off xAI's price). Per new second: $0.05 for a 480p source and $0.07 for a 720p source, plus $0.01 per second of the source video. The output is the full extended video. The quote before submission assumes a 720p source.
 
 | Extension, 8s source | 480p source | 720p source |
 |---|---|---|

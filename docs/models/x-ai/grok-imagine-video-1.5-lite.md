@@ -2,13 +2,13 @@
 
 `x-ai/grok-imagine-video-1.5-lite` · video generation model · xAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** about $0.16 per call · **Modes:** async
+**Price:** about $0.136 per call · **Modes:** async
 
 Grok Imagine Video 1.5 Lite by xAI makes a 1 to 15 second video with native audio, up to 1080p, from text or a first frame, from $0.02 per second. Call it from this page, through /v1/run, or with the xAI Videos API at SandBase.
 
 ## Pricing
 
-- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.16**
+- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.136**
 
 ## Call it
 
@@ -79,7 +79,7 @@ This model takes two protocols. Each one has its own request and response format
 | Response | SandBase format: `{"id": "...", "status": "pending"}`, then poll `GET /v1/generations/{id}` for `outputs[].url` | xAI format: `{"request_id": "..."}`, then poll `GET /grok/v1/videos/{request_id}` for `video.url` |
 | Best for | The form on this page, and one request format for every SandBase model | Code already written for xAI: change the base URL to `https://api.sandbase.ai/grok/v1` and use your SandBase API key |
 
-Both use your SandBase API key (`Authorization: Bearer $SANDBASE_API_KEY`) and bill the same, at xAI's price.
+Both use your SandBase API key (`Authorization: Bearer $SANDBASE_API_KEY`). The SandBase API bills 85% of xAI's price (15% off); the xAI API bills xAI's price.
 
 ### SandBase API
 
@@ -140,7 +140,7 @@ A first frame is `"image": {"url": "https://..."}`. `output` and `storage_option
 
 ### Billing
 
-Per output second: $0.02 at 480p, $0.03 at 720p, $0.14 at 1080p. A first frame adds $0.01. The same prices apply to both protocols. Failed runs are not billed.
+The prices below are xAI's and apply to the xAI API (`/grok/v1`). The SandBase API (`/v1/run`) charges 85% of them (15% off). Per output second: $0.02 at 480p, $0.03 at 720p, $0.14 at 1080p. A first frame adds $0.01. Failed runs are not billed.
 
 | Output | 480p | 720p | 1080p |
 |---|---|---|---|

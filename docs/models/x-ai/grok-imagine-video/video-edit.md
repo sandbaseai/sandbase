@@ -2,13 +2,13 @@
 
 `x-ai/grok-imagine-video/video-edit` · video generation model · xAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** about $0.4 per call · **Modes:** async
+**Price:** about $0.34 per call · **Modes:** async
 
 Grok Imagine Video Edit is xAI's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.
 
 ## Pricing
 
-- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.4**
+- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.34**
 
 ## Call it
 
@@ -81,7 +81,7 @@ Grok Imagine Video edit: change an existing clip with an instruction while keepi
 
 ### Billing
 
-$0.06 per second for a 480p source and $0.08 for a 720p source; the output keeps the source length and resolution. The quote before submission assumes 5 seconds at 720p.
+On the SandBase API (`/v1/run`) you pay 85% of the prices below (15% off xAI's price). $0.06 per second for a 480p source and $0.08 for a 720p source; the output keeps the source length and resolution. The quote before submission assumes 5 seconds at 720p.
 
 | Source | 480p | 720p |
 |---|---|---|

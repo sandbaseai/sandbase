@@ -2,13 +2,13 @@
 
 `x-ai/grok-imagine-image/quality` · image generation model · xAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** about $0.06 per call · **Modes:** async
+**Price:** about $0.051 per call · **Modes:** async
 
 Grok Imagine Image Quality by xAI - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios, styles, and high-resolution output for creative and commercial use.
 
 ## Pricing
 
-- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.06**
+- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.051**
 
 ## Call it
 
@@ -79,7 +79,7 @@ Grok Imagine Image Quality now runs on [Grok Imagine Image 2.0](/models/x-ai/gro
 
 ### Billing
 
-xAI's price for Image 2.0 at medium quality: $0.06 per image at 1K and $0.08 at 2K.
+On the SandBase API (`/v1/run`) you pay 85% of the prices below (15% off xAI's price). xAI's price for Image 2.0 at medium quality: $0.06 per image at 1K and $0.08 at 2K.
 
 | Request | 1k | 2k |
 |---|---|---|
