@@ -4,7 +4,7 @@
 
 **Price:** from $0.1 to $1.2 per run, depending on parameters · **Modes:** async
 
-HappyWan turns a text prompt into a video of up to 45 seconds at 30fps, with native dialogue, music, and sound effects. Currently powered by Alibaba Wan 3.0.
+HappyWan turns a text prompt into a video of up to 45 seconds at 24fps, with native dialogue, music, and sound effects.
 
 ## Pricing
 
@@ -41,7 +41,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/happywan/text-to-video", "prompt": "A red panda walking through a bamboo forest at sunrise"}'
+  -d '{"model": "alibaba/happywan/text-to-video", "aspect_ratio": "16:9", "duration": 5, "prompt": "A red paper lantern drifts down a quiet canal at dusk, warm reflections ripple on the water, gentle string music", "resolution": "480p"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -49,7 +49,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/happywan/text-to-video', {'prompt': 'A red panda walking through a bamboo forest at sunrise'})
+result = SandBase().run('alibaba/happywan/text-to-video', {'aspect_ratio': '16:9', 'duration': 5, 'prompt': 'A red paper lantern drifts down a quiet canal at dusk, warm reflections ripple on the water, gentle string music', 'resolution': '480p'})
 print(result["outputs"])
 ```
 
@@ -59,7 +59,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("alibaba/happywan/text-to-video", {
-  "prompt": "A red panda walking through a bamboo forest at sunrise"
+  "aspect_ratio": "16:9",
+  "duration": 5,
+  "prompt": "A red paper lantern drifts down a quiet canal at dusk, warm reflections ripple on the water, gentle string music",
+  "resolution": "480p"
 });
 console.log(result.outputs);
 ```
@@ -69,7 +72,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "alibaba/happywan/text-to-video", sandbase.Params{
-	"prompt": "A red panda walking through a bamboo forest at sunrise",
+	"aspect_ratio": "16:9",
+	"duration": 5,
+	"prompt": "A red paper lantern drifts down a quiet canal at dusk, warm reflections ripple on the water, gentle string music",
+	"resolution": "480p",
 })
 ```
 
@@ -91,9 +97,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 
 ## Details
 
-HappyWan currently runs on Alibaba Wan 3.0 and is billed at the same per-second rate as `alibaba/wan/3.0/text-to-video`.
-
-Write a scene and get back a 2–45 second, 30fps clip with matching dialogue, music, and sound effects. No images or reference media are needed.
+Write a scene and get back a 2–45 second, 24fps clip with matching dialogue, music, and sound effects. No images or reference media are needed.
 
 ### Fields
 

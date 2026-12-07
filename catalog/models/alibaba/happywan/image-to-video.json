@@ -4,7 +4,7 @@
   "type": "video",
   "vendor": "Alibaba",
   "vendor_slug": "alibaba",
-  "description": "HappyWan - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement, and optional audio generation. Currently powered by Alibaba Wan 3.0.",
+  "description": "HappyWan - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement, and optional audio generation.",
   "tags": [
     "image-to-video"
   ],
@@ -316,7 +316,38 @@
       }
     ]
   },
-  "readme": "# HappyWan Image to Video\n\nHappyWan currently runs on Alibaba Wan 3.0 and is billed at the same per-second rate as `alibaba/wan/3.0/image-to-video`.\n\nStart a clip from your own picture. `image` becomes the exact first frame; add `end_image` and the model interpolates the motion between the two. Clips run 2–45 seconds with native audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string | — | Up to 25,000 characters; longer prompts are truncated. |\n| `image` | image URL, required | — | First frame. JPEG/PNG/BMP/WebP/HEIC/HEIF/TIFF/GIF, 240–8000px per side, ≤30MB. |\n| `end_image` | image URL | — | Last frame; needs `image`. |\n| `duration` | 2–45 or `auto` | 5 | `auto` lets the model pick the length. |\n| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `aspect_ratio` | `adaptive` / `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | `adaptive` | `adaptive` follows the prompt and inputs. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |\n\n## Billing\n\nYou pay for output seconds only: $0.05 at 480p, $0.10 at 720p, $0.20 at 1080p. Input images, audio, and video are not metered.\n\n| Output | 480p | 720p | 1080p |\n|---|---|---|---|\n| 2s | $0.10 | $0.20 | $0.40 |\n| 5s (default) | $0.25 | $0.50 | $1.00 |\n| 10s | $0.50 | $1.00 | $2.00 |\n| 45s | $2.25 | $4.50 | $9.00 |\n\nWith `duration: \"auto\"` the run is pre-authorized at 45 seconds, then settled on the length that was actually generated. Failed runs are not charged. Output files are copied to SandBase storage and the returned URL stays valid for 7 days; download anything you need to keep.\n\n## Prompting\n\n- Describe what moves, not what is already visible: “she turns toward the lens as wind lifts her scarf”.\n- With two frames, keep them compatible in framing and lighting, or describe the transition explicitly.\n- Leave `aspect_ratio` on `adaptive` to keep the image's own proportions.\n\n> The subject slowly turns toward the camera as a breeze moves the fabric; subtle handheld push-in, natural daylight, no dialogue.\n\n## Limits\n\n- Reference images, videos, and audio are not accepted here; use reference-to-video instead.\n\n## Also on SandBase\n\nOther HappyWan endpoints: `alibaba/happywan/video` (all modes in one schema), `alibaba/happywan/text-to-video`, `alibaba/happywan/reference-to-video`, `alibaba/happywan/video-edit`, `alibaba/happywan/video-extend`.",
+  "examples": [
+    {
+      "input": {
+        "duration": 5,
+        "image": "https://static.sandbase.ai/examples/9552063d-77f4-4e70-8440-4df20e6dbe06/input/3ebe12e0-fb99-44f3-b2db-4d290123f62b.webp",
+        "prompt": "清晨阳光洒在南瓜地里，露珠闪烁，微风吹动叶片，镜头缓慢推近南瓜",
+        "resolution": "480p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/9552063d-77f4-4e70-8440-4df20e6dbe06/output/7db18480-73d5-40f5-82c4-fa672e0678c1.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "duration": 5,
+        "end_image": "https://static.sandbase.ai/examples/cc61fa19-ae23-4103-a8ad-a481ba6f942a/input/b153378a-d208-450f-b160-642189942c72.webp",
+        "image": "https://static.sandbase.ai/examples/cc61fa19-ae23-4103-a8ad-a481ba6f942a/input/2e294084-e594-4baa-b151-3432631fc92b.webp",
+        "prompt": "小南瓜裂开，金光与白雾中出现一只小兔子",
+        "resolution": "480p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/cc61fa19-ae23-4103-a8ad-a481ba6f942a/output/2d828c9c-f4fd-43e2-8ad8-2224311615d8.mp4"
+        }
+      ]
+    }
+  ],
+  "readme": "# HappyWan Image to Video\n\nStart a clip from your own picture. `image` becomes the exact first frame; add `end_image` and the model interpolates the motion between the two. Clips run 2–45 seconds with native audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string | — | Up to 25,000 characters; longer prompts are truncated. |\n| `image` | image URL, required | — | First frame. JPEG/PNG/BMP/WebP/HEIC/HEIF/TIFF/GIF, 240–8000px per side, ≤30MB. |\n| `end_image` | image URL | — | Last frame; needs `image`. |\n| `duration` | 2–45 or `auto` | 5 | `auto` lets the model pick the length. |\n| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `aspect_ratio` | `adaptive` / `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | `adaptive` | `adaptive` follows the prompt and inputs. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |\n\n## Billing\n\nYou pay for output seconds only: $0.05 at 480p, $0.10 at 720p, $0.20 at 1080p. Input images, audio, and video are not metered.\n\n| Output | 480p | 720p | 1080p |\n|---|---|---|---|\n| 2s | $0.10 | $0.20 | $0.40 |\n| 5s (default) | $0.25 | $0.50 | $1.00 |\n| 10s | $0.50 | $1.00 | $2.00 |\n| 45s | $2.25 | $4.50 | $9.00 |\n\nWith `duration: \"auto\"` the run is pre-authorized at 45 seconds, then settled on the length that was actually generated. Failed runs are not charged. Output files are copied to SandBase storage and the returned URL stays valid for 7 days; download anything you need to keep.\n\n## Prompting\n\n- Describe what moves, not what is already visible: “she turns toward the lens as wind lifts her scarf”.\n- With two frames, keep them compatible in framing and lighting, or describe the transition explicitly.\n- Leave `aspect_ratio` on `adaptive` to keep the image's own proportions.\n\n> The subject slowly turns toward the camera as a breeze moves the fabric; subtle handheld push-in, natural daylight, no dialogue.\n\n## Limits\n\n- Reference images, videos, and audio are not accepted here; use reference-to-video instead.\n\n## Also on SandBase\n\nOther HappyWan endpoints: `alibaba/happywan/video` (all modes in one schema), `alibaba/happywan/text-to-video`, `alibaba/happywan/reference-to-video`, `alibaba/happywan/video-edit`, `alibaba/happywan/video-extend`.",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/happywan/image-to-video/cover-fe24e047b7ec.webp",
   "page_url": "https://www.sandbase.ai/model/alibaba/happywan/image-to-video",
   "published_at": "2026-12-07T00:00:00Z",
   "created_at": "2026-12-07T10:44:48.279Z"

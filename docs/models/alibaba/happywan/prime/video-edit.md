@@ -4,7 +4,7 @@
 
 **Price:** about $1.12 per call · **Modes:** async
 
-HappyWan Prime Video Edit restyles or modifies an input video from a text instruction, optionally guided by reference images and audio, keeping the original length. Currently powered by Alibaba Wan 3.0 Prime.
+HappyWan Prime Video Edit restyles or modifies an input video from a text instruction, optionally guided by reference images and audio, keeping the original length.
 
 ## Pricing
 
@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/happywan/prime/video-edit", "prompt": "A red fox runs through a snowy forest at sunrise, cinematic tracking shot", "video": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260402/ldnfdf/wan2.7-videoedit-style-change.mp4"}'
+  -d '{"model": "alibaba/happywan/prime/video-edit", "prompt": "将整个画面转换为黏土风格", "resolution": "480p", "video": "https://static.sandbase.ai/examples/ca631789-3f7b-4f32-acce-94c5852c8b6f/input/813455d6-f268-4999-99ff-4fd17f89f32f.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/happywan/prime/video-edit', {'prompt': 'A red fox runs through a snowy forest at sunrise, cinematic tracking shot', 'video': 'https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260402/ldnfdf/wan2.7-videoedit-style-change.mp4'})
+result = SandBase().run('alibaba/happywan/prime/video-edit', {'prompt': '将整个画面转换为黏土风格', 'resolution': '480p', 'video': 'https://static.sandbase.ai/examples/ca631789-3f7b-4f32-acce-94c5852c8b6f/input/813455d6-f268-4999-99ff-4fd17f89f32f.mp4'})
 print(result["outputs"])
 ```
 
@@ -39,8 +39,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("alibaba/happywan/prime/video-edit", {
-  "prompt": "A red fox runs through a snowy forest at sunrise, cinematic tracking shot",
-  "video": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260402/ldnfdf/wan2.7-videoedit-style-change.mp4"
+  "prompt": "将整个画面转换为黏土风格",
+  "resolution": "480p",
+  "video": "https://static.sandbase.ai/examples/ca631789-3f7b-4f32-acce-94c5852c8b6f/input/813455d6-f268-4999-99ff-4fd17f89f32f.mp4"
 });
 console.log(result.outputs);
 ```
@@ -50,8 +51,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "alibaba/happywan/prime/video-edit", sandbase.Params{
-	"prompt": "A red fox runs through a snowy forest at sunrise, cinematic tracking shot",
-	"video": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260402/ldnfdf/wan2.7-videoedit-style-change.mp4",
+	"prompt": "将整个画面转换为黏土风格",
+	"resolution": "480p",
+	"video": "https://static.sandbase.ai/examples/ca631789-3f7b-4f32-acce-94c5852c8b6f/input/813455d6-f268-4999-99ff-4fd17f89f32f.mp4",
 })
 ```
 
@@ -65,18 +67,14 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 
 | name | type | required | description |
 |---|---|---|---|
-| `seed` | integer |  | Random seed (0-2147483647) for reproducible results. Omit for a random seed; the same seed may still produce slightly different results. range 0–2147483647 |
-| `video` | string | yes | URL of the input video (MP4 or MOV; 1-15 seconds, at least 16 fps, 240-4096px per side, under 100MB).  |
-| `audios` | array |  | Up to 5 optional reference audio URLs (WAV or MP3; 1-15s each, 15s total, under 15MB each).  |
-| `images` | array |  | Up to 10 optional reference image URLs (JPEG, PNG, BMP, or WebP; up to 20MB each). Refer to them in the prompt as Image 1, Image 2, and so on.  |
+| `video` | string | yes | URL of the input video (MP4 or MOV; 2-45 seconds, 24-60 fps, 240-4096px per side, under 200MB).  |
+| `audios` | array |  | Up to 10 optional reference audio URLs or Base64 data URIs (WAV or MP3; 2-45s each, 45s total, under 15MB each).  |
+| `images` | array |  | Up to 50 optional reference image URLs or Base64 data URIs (JPEG, PNG, BMP, WebP, HEIC, HEIF, TIFF, or GIF; up to 30MB each). Refer to them in the prompt as Image 1, Image 2, and so on.  |
 | `prompt` | string | yes | Text instruction describing the editing. Refer to the input video as Video 1 and to reference images or audio as Image 1, Audio 1, and so on.  |
 | `resolution` | string |  | Output video resolution tier. one of: `480p`, `720p`, `1080p`; default `"720p"` |
-| `prompt_extend` | boolean |  | Let the model rewrite your prompt with an LLM before generating. Helps short prompts but adds latency. Set false to use the prompt exactly as written. default `true` |
 | `generate_audio` | boolean |  | Generate a synchronized audio track. Pricing is the same either way. default `true` |
 
 ## Details
-
-HappyWan Prime currently runs on Alibaba Wan 3.0 Prime. Output is billed at the same per-second rate as `alibaba/wan/3.0/prime/video-edit`; the source video bills at 60% of that rate.
 
 Change an existing clip with a sentence: restyle it, swap a subject or prop, or rework the setting. Optional reference images and audio guide the change. The result keeps the length and framing of the source.
 
@@ -86,14 +84,12 @@ Prime is the faster HappyWan tier: the same inputs and output quality as standar
 
 | Field | Type | Default | Notes |
 |---|---|---|---|
-| `prompt` | string, required | — | Up to 5,000 characters. |
-| `video` | video URL, required | — | Source clip, Video 1 in the prompt. MP4/MOV, 1–15s, ≥16fps, 240–4096px per side, ≤100MB. |
-| `images` | image URL[] (≤10) | — | Referenced as Image 1, Image 2, … |
-| `audios` | audio URL[] (≤5) | — | WAV/MP3, 1–15s each, 15s total, ≤15MB. Referenced as Audio 1, … |
+| `prompt` | string, required | — | Up to 25,000 characters; longer prompts are truncated. |
+| `video` | video URL, required | — | Source clip, Video 1 in the prompt. MP4/MOV, 2–45s, 24–60fps, 240–4096px per side, ≤200MB. |
+| `images` | image URL[] (≤50) | — | Referenced as Image 1, Image 2, … |
+| `audios` | audio URL[] (≤10) | — | WAV/MP3, 2–45s each, 45s total, ≤15MB. Referenced as Audio 1, … |
 | `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |
 | `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |
-| `seed` | integer 0–2147483647 | random | Fix it to compare prompt changes. |
-| `prompt_extend` | boolean | true | LLM rewrites the prompt before generating. Set false to keep it verbatim. |
 
 There is no `duration` field; the output is as long as the source.
 

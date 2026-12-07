@@ -4,7 +4,7 @@
 
 **Price:** from $0.1 to $1.2 per run, depending on parameters · **Modes:** async
 
-HappyWan - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement, and optional audio generation. Currently powered by Alibaba Wan 3.0.
+HappyWan - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement, and optional audio generation.
 
 ## Pricing
 
@@ -41,7 +41,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/happywan/image-to-video", "image": "https://static.sandbase.ai/samples/image-to-video/i2v-black-cat-sky-img0.png"}'
+  -d '{"model": "alibaba/happywan/image-to-video", "duration": 5, "image": "https://static.sandbase.ai/examples/9552063d-77f4-4e70-8440-4df20e6dbe06/input/3ebe12e0-fb99-44f3-b2db-4d290123f62b.webp", "prompt": "清晨阳光洒在南瓜地里，露珠闪烁，微风吹动叶片，镜头缓慢推近南瓜", "resolution": "480p"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -49,7 +49,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/happywan/image-to-video', {'image': 'https://static.sandbase.ai/samples/image-to-video/i2v-black-cat-sky-img0.png'})
+result = SandBase().run('alibaba/happywan/image-to-video', {'duration': 5, 'image': 'https://static.sandbase.ai/examples/9552063d-77f4-4e70-8440-4df20e6dbe06/input/3ebe12e0-fb99-44f3-b2db-4d290123f62b.webp', 'prompt': '清晨阳光洒在南瓜地里，露珠闪烁，微风吹动叶片，镜头缓慢推近南瓜', 'resolution': '480p'})
 print(result["outputs"])
 ```
 
@@ -59,7 +59,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("alibaba/happywan/image-to-video", {
-  "image": "https://static.sandbase.ai/samples/image-to-video/i2v-black-cat-sky-img0.png"
+  "duration": 5,
+  "image": "https://static.sandbase.ai/examples/9552063d-77f4-4e70-8440-4df20e6dbe06/input/3ebe12e0-fb99-44f3-b2db-4d290123f62b.webp",
+  "prompt": "清晨阳光洒在南瓜地里，露珠闪烁，微风吹动叶片，镜头缓慢推近南瓜",
+  "resolution": "480p"
 });
 console.log(result.outputs);
 ```
@@ -69,7 +72,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "alibaba/happywan/image-to-video", sandbase.Params{
-	"image": "https://static.sandbase.ai/samples/image-to-video/i2v-black-cat-sky-img0.png",
+	"duration": 5,
+	"image": "https://static.sandbase.ai/examples/9552063d-77f4-4e70-8440-4df20e6dbe06/input/3ebe12e0-fb99-44f3-b2db-4d290123f62b.webp",
+	"prompt": "清晨阳光洒在南瓜地里，露珠闪烁，微风吹动叶片，镜头缓慢推近南瓜",
+	"resolution": "480p",
 })
 ```
 
@@ -92,8 +98,6 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `generate_audio` | boolean |  | Generate a synchronized audio track. Pricing is the same either way. default `true` |
 
 ## Details
-
-HappyWan currently runs on Alibaba Wan 3.0 and is billed at the same per-second rate as `alibaba/wan/3.0/image-to-video`.
 
 Start a clip from your own picture. `image` becomes the exact first frame; add `end_image` and the model interpolates the motion between the two. Clips run 2–45 seconds with native audio.
 

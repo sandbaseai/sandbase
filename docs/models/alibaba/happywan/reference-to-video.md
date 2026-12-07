@@ -4,7 +4,7 @@
 
 **Price:** about $0.5 per call · **Modes:** async
 
-HappyWan generates up to 45-second videos with native audio from reference images, videos, and audio, keeping subjects, motion, and voice consistent with the references. Currently powered by Alibaba Wan 3.0.
+HappyWan generates up to 45-second videos with native audio from reference images, videos, and audio, keeping subjects, motion, and voice consistent with the references.
 
 ## Pricing
 
@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/happywan/reference-to-video"}'
+  -d '{"model": "alibaba/happywan/reference-to-video", "aspect_ratio": "16:9", "duration": 5, "images": ["https://static.sandbase.ai/examples/a8d57c63-87f9-446d-ae10-056c20c62e9c/input/911f3ec4-475e-4ddc-a1ed-f28f63bdf25b.jpg"], "prompt": "图1中的女孩走在海边木栈道上，回头对着镜头挥手，海风吹起头发，夕阳暖光", "resolution": "480p"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/happywan/reference-to-video', {})
+result = SandBase().run('alibaba/happywan/reference-to-video', {'aspect_ratio': '16:9', 'duration': 5, 'images': ['https://static.sandbase.ai/examples/a8d57c63-87f9-446d-ae10-056c20c62e9c/input/911f3ec4-475e-4ddc-a1ed-f28f63bdf25b.jpg'], 'prompt': '图1中的女孩走在海边木栈道上，回头对着镜头挥手，海风吹起头发，夕阳暖光', 'resolution': '480p'})
 print(result["outputs"])
 ```
 
@@ -38,7 +38,15 @@ print(result["outputs"])
 ```ts
 import { SandBase } from "@sandbaseai/sdk";
 
-const result = await new SandBase().run("alibaba/happywan/reference-to-video", {});
+const result = await new SandBase().run("alibaba/happywan/reference-to-video", {
+  "aspect_ratio": "16:9",
+  "duration": 5,
+  "images": [
+    "https://static.sandbase.ai/examples/a8d57c63-87f9-446d-ae10-056c20c62e9c/input/911f3ec4-475e-4ddc-a1ed-f28f63bdf25b.jpg"
+  ],
+  "prompt": "图1中的女孩走在海边木栈道上，回头对着镜头挥手，海风吹起头发，夕阳暖光",
+  "resolution": "480p"
+});
 console.log(result.outputs);
 ```
 
@@ -46,7 +54,13 @@ console.log(result.outputs);
 
 ```go
 c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "alibaba/happywan/reference-to-video", sandbase.Params{})
+run, err := c.Run(ctx, "alibaba/happywan/reference-to-video", sandbase.Params{
+	"aspect_ratio": "16:9",
+	"duration": 5,
+	"images": []any{"https://static.sandbase.ai/examples/a8d57c63-87f9-446d-ae10-056c20c62e9c/input/911f3ec4-475e-4ddc-a1ed-f28f63bdf25b.jpg"},
+	"prompt": "图1中的女孩走在海边木栈道上，回头对着镜头挥手，海风吹起头发，夕阳暖光",
+	"resolution": "480p",
+})
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:
@@ -69,8 +83,6 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `generate_audio` | boolean |  | Generate a synchronized audio track. Pricing is the same either way. default `true` |
 
 ## Details
-
-HappyWan currently runs on Alibaba Wan 3.0 and is billed at the same per-second rate as `alibaba/wan/3.0/reference-to-video`.
 
 Generate a new shot that reuses what you already have: faces and products from images, motion and framing from clips, voices and music from audio. The prompt decides how the references come together.
 

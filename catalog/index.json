@@ -1,6 +1,6 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-07T16:23:22Z",
+ "generated_at": "2026-12-07T20:21:56Z",
  "base_url": "https://api.sandbase.ai",
  "count": 2990,
  "counts_by_type": {
@@ -58060,7 +58060,7 @@
    "display_name": "HappyWan Image to Video",
    "type": "video",
    "vendor": "Alibaba",
-   "description": "HappyWan - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement, and optional audio generation. Currently powered by Alibaba Wan 3.0.",
+   "description": "HappyWan - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement, and optional audio generation.",
    "tags": [
     "image-to-video"
    ],
@@ -58080,7 +58080,7 @@
    "display_name": "HappyWan Prime Image to Video",
    "type": "video",
    "vendor": "Alibaba",
-   "description": "HappyWan Prime - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement, and optional audio generation. Currently powered by Alibaba Wan 3.0 Prime.",
+   "description": "HappyWan Prime - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement, and optional audio generation.",
    "tags": [
     "image-to-video"
    ],
@@ -58100,7 +58100,7 @@
    "display_name": "HappyWan Prime Reference to Video",
    "type": "video",
    "vendor": "Alibaba",
-   "description": "HappyWan Prime generates up to 30-second videos with native audio from reference images, videos, and audio, keeping subjects, motion, and voice consistent with the references. Currently powered by Alibaba Wan 3.0 Prime.",
+   "description": "HappyWan Prime generates up to 45-second videos with native audio from reference images, videos, and audio, keeping subjects, motion, and voice consistent with the references.",
    "tags": [
     "reference-to-video"
    ],
@@ -58119,7 +58119,7 @@
    "display_name": "HappyWan Prime Text to Video",
    "type": "video",
    "vendor": "Alibaba",
-   "description": "HappyWan Prime turns a text prompt into a video of up to 30 seconds at 30fps, with native dialogue, music, and sound effects. Currently powered by Alibaba Wan 3.0 Prime.",
+   "description": "HappyWan Prime turns a text prompt into a video of up to 45 seconds at 24fps, with native dialogue, music, and sound effects.",
    "tags": [
     "text-to-video"
    ],
@@ -58139,7 +58139,7 @@
    "display_name": "HappyWan Prime Video",
    "type": "video",
    "vendor": "Alibaba",
-   "description": "HappyWan Prime Video generates videos up to 45 seconds with native audio from text, a first/last frame, or reference images, videos, and audio. Currently powered by Alibaba Wan 3.0 Prime.",
+   "description": "HappyWan Prime Video generates videos up to 45 seconds with native audio from text, a first/last frame, or reference images, videos, and audio.",
    "tags": [
     "text-to-video",
     "image-to-video",
@@ -58162,7 +58162,7 @@
    "display_name": "HappyWan Prime Video Edit",
    "type": "video",
    "vendor": "Alibaba",
-   "description": "HappyWan Prime Video Edit restyles or modifies an input video from a text instruction, optionally guided by reference images and audio, keeping the original length. Currently powered by Alibaba Wan 3.0 Prime.",
+   "description": "HappyWan Prime Video Edit restyles or modifies an input video from a text instruction, optionally guided by reference images and audio, keeping the original length.",
    "tags": [
     "video-to-video",
     "video-edit"
@@ -58182,7 +58182,7 @@
    "display_name": "HappyWan Prime Video Extend",
    "type": "video",
    "vendor": "Alibaba",
-   "description": "HappyWan Prime Video Extend continues an input video forward from a text instruction, optionally guided by reference images and audio, with native audio. Currently powered by Alibaba Wan 3.0 Prime.",
+   "description": "HappyWan Prime Video Extend continues an input video forward from a text instruction, optionally guided by reference images and audio, with native audio.",
    "tags": [
     "video-to-video",
     "video-extend"
@@ -58202,7 +58202,7 @@
    "display_name": "HappyWan Reference to Video",
    "type": "video",
    "vendor": "Alibaba",
-   "description": "HappyWan generates up to 45-second videos with native audio from reference images, videos, and audio, keeping subjects, motion, and voice consistent with the references. Currently powered by Alibaba Wan 3.0.",
+   "description": "HappyWan generates up to 45-second videos with native audio from reference images, videos, and audio, keeping subjects, motion, and voice consistent with the references.",
    "tags": [
     "reference-to-video"
    ],
@@ -58221,7 +58221,7 @@
    "display_name": "HappyWan Text to Video",
    "type": "video",
    "vendor": "Alibaba",
-   "description": "HappyWan turns a text prompt into a video of up to 45 seconds at 30fps, with native dialogue, music, and sound effects. Currently powered by Alibaba Wan 3.0.",
+   "description": "HappyWan turns a text prompt into a video of up to 45 seconds at 24fps, with native dialogue, music, and sound effects.",
    "tags": [
     "text-to-video"
    ],
@@ -58241,7 +58241,7 @@
    "display_name": "HappyWan Video",
    "type": "video",
    "vendor": "Alibaba",
-   "description": "HappyWan Video generates videos up to 45 seconds with native audio from text, a first/last frame, or reference images, videos, and audio. Currently powered by Alibaba Wan 3.0.",
+   "description": "HappyWan Video generates videos up to 45 seconds with native audio from text, a first/last frame, or reference images, videos, and audio.",
    "tags": [
     "text-to-video",
     "image-to-video",
@@ -58264,7 +58264,7 @@
    "display_name": "HappyWan Video Edit",
    "type": "video",
    "vendor": "Alibaba",
-   "description": "Wan 3.0 Video Edit restyles or modifies an input video from a text instruction, optionally guided by reference images and audio, keeping the original length. Currently powered by Alibaba Wan 3.0.",
+   "description": "Wan 3.0 Video Edit restyles or modifies an input video from a text instruction, optionally guided by reference images and audio, keeping the original length.",
    "tags": [
     "video-to-video",
     "video-edit"
@@ -58284,7 +58284,7 @@
    "display_name": "HappyWan Video Extend",
    "type": "video",
    "vendor": "Alibaba",
-   "description": "Wan 3.0 Video Extend continues an input video forward from a text instruction, optionally guided by reference images and audio, with native audio. Currently powered by Alibaba Wan 3.0.",
+   "description": "Wan 3.0 Video Extend continues an input video forward from a text instruction, optionally guided by reference images and audio, with native audio.",
    "tags": [
     "video-to-video",
     "video-extend"

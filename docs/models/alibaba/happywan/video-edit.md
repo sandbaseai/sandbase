@@ -4,7 +4,7 @@
 
 **Price:** about $1 per call · **Modes:** async
 
-Wan 3.0 Video Edit restyles or modifies an input video from a text instruction, optionally guided by reference images and audio, keeping the original length. Currently powered by Alibaba Wan 3.0.
+Wan 3.0 Video Edit restyles or modifies an input video from a text instruction, optionally guided by reference images and audio, keeping the original length.
 
 ## Pricing
 
@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/happywan/video-edit", "prompt": "A red fox runs through a snowy forest at sunrise, cinematic tracking shot", "video": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260402/ldnfdf/wan2.7-videoedit-style-change.mp4"}'
+  -d '{"model": "alibaba/happywan/video-edit", "prompt": "将整个画面转换为黏土风格", "resolution": "480p", "video": "https://static.sandbase.ai/examples/b46ea837-7168-49da-83e7-922e66d4f370/input/72207043-7201-4daf-90c4-5308a1048129.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/happywan/video-edit', {'prompt': 'A red fox runs through a snowy forest at sunrise, cinematic tracking shot', 'video': 'https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260402/ldnfdf/wan2.7-videoedit-style-change.mp4'})
+result = SandBase().run('alibaba/happywan/video-edit', {'prompt': '将整个画面转换为黏土风格', 'resolution': '480p', 'video': 'https://static.sandbase.ai/examples/b46ea837-7168-49da-83e7-922e66d4f370/input/72207043-7201-4daf-90c4-5308a1048129.mp4'})
 print(result["outputs"])
 ```
 
@@ -39,8 +39,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("alibaba/happywan/video-edit", {
-  "prompt": "A red fox runs through a snowy forest at sunrise, cinematic tracking shot",
-  "video": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260402/ldnfdf/wan2.7-videoedit-style-change.mp4"
+  "prompt": "将整个画面转换为黏土风格",
+  "resolution": "480p",
+  "video": "https://static.sandbase.ai/examples/b46ea837-7168-49da-83e7-922e66d4f370/input/72207043-7201-4daf-90c4-5308a1048129.mp4"
 });
 console.log(result.outputs);
 ```
@@ -50,8 +51,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "alibaba/happywan/video-edit", sandbase.Params{
-	"prompt": "A red fox runs through a snowy forest at sunrise, cinematic tracking shot",
-	"video": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260402/ldnfdf/wan2.7-videoedit-style-change.mp4",
+	"prompt": "将整个画面转换为黏土风格",
+	"resolution": "480p",
+	"video": "https://static.sandbase.ai/examples/b46ea837-7168-49da-83e7-922e66d4f370/input/72207043-7201-4daf-90c4-5308a1048129.mp4",
 })
 ```
 
@@ -73,8 +75,6 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `generate_audio` | boolean |  | Generate a synchronized audio track. Pricing is the same either way. default `true` |
 
 ## Details
-
-HappyWan currently runs on Alibaba Wan 3.0 and is billed at the same per-second rate as `alibaba/wan/3.0/video-edit`.
 
 Change an existing clip with a sentence: restyle it, swap a subject or prop, or rework the setting. Optional reference images and audio guide the change. The result keeps the length and framing of the source.
 

@@ -4,7 +4,7 @@
   "type": "video",
   "vendor": "Alibaba",
   "vendor_slug": "alibaba",
-  "description": "HappyWan Prime Video Edit restyles or modifies an input video from a text instruction, optionally guided by reference images and audio, keeping the original length. Currently powered by Alibaba Wan 3.0 Prime.",
+  "description": "HappyWan Prime Video Edit restyles or modifies an input video from a text instruction, optionally guided by reference images and audio, keeping the original length.",
   "tags": [
     "video-to-video",
     "video-edit"
@@ -28,20 +28,13 @@
       "video"
     ],
     "properties": {
-      "seed": {
-        "type": "integer",
-        "title": "Seed",
-        "maximum": 2147483647,
-        "minimum": 0,
-        "description": "Random seed (0-2147483647) for reproducible results. Omit for a random seed; the same seed may still produce slightly different results."
-      },
       "video": {
         "type": "string",
         "title": "Video",
         "examples": [
           "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260402/ldnfdf/wan2.7-videoedit-style-change.mp4"
         ],
-        "description": "URL of the input video (MP4 or MOV; 1-15 seconds, at least 16 fps, 240-4096px per side, under 100MB)."
+        "description": "URL of the input video (MP4 or MOV; 2-45 seconds, 24-60 fps, 240-4096px per side, under 200MB)."
       },
       "audios": {
         "type": "array",
@@ -50,8 +43,8 @@
         },
         "title": "Audios",
         "examples": [],
-        "maxItems": 5,
-        "description": "Up to 5 optional reference audio URLs (WAV or MP3; 1-15s each, 15s total, under 15MB each)."
+        "maxItems": 10,
+        "description": "Up to 10 optional reference audio URLs or Base64 data URIs (WAV or MP3; 2-45s each, 45s total, under 15MB each)."
       },
       "images": {
         "type": "array",
@@ -60,13 +53,13 @@
         },
         "title": "Images",
         "examples": [],
-        "maxItems": 10,
-        "description": "Up to 10 optional reference image URLs (JPEG, PNG, BMP, or WebP; up to 20MB each). Refer to them in the prompt as Image 1, Image 2, and so on."
+        "maxItems": 50,
+        "description": "Up to 50 optional reference image URLs or Base64 data URIs (JPEG, PNG, BMP, WebP, HEIC, HEIF, TIFF, or GIF; up to 30MB each). Refer to them in the prompt as Image 1, Image 2, and so on."
       },
       "prompt": {
         "type": "string",
         "title": "Prompt",
-        "maxLength": 5000,
+        "maxLength": 25000,
         "minLength": 1,
         "description": "Text instruction describing the editing. Refer to the input video as Video 1 and to reference images or audio as Image 1, Audio 1, and so on."
       },
@@ -80,12 +73,6 @@
         "title": "Resolution",
         "default": "720p",
         "description": "Output video resolution tier."
-      },
-      "prompt_extend": {
-        "type": "boolean",
-        "title": "Prompt Extend",
-        "default": true,
-        "description": "Let the model rewrite your prompt with an LLM before generating. Helps short prompts but adds latency. Set false to use the prompt exactly as written."
       },
       "generate_audio": {
         "type": "boolean",
@@ -160,7 +147,35 @@
     ],
     "reference_price": 1.12
   },
-  "readme": "# HappyWan Prime Video Edit\n\nHappyWan Prime currently runs on Alibaba Wan 3.0 Prime. Output is billed at the same per-second rate as `alibaba/wan/3.0/prime/video-edit`; the source video bills at 60% of that rate.\n\nChange an existing clip with a sentence: restyle it, swap a subject or prop, or rework the setting. Optional reference images and audio guide the change. The result keeps the length and framing of the source.\n\nPrime is the faster HappyWan tier: the same inputs and output quality as standard HappyWan, with significantly shorter end-to-end generation time and a higher per-second rate. Use standard HappyWan for batch or background jobs where turnaround does not matter.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 5,000 characters. |\n| `video` | video URL, required | — | Source clip, Video 1 in the prompt. MP4/MOV, 1–15s, ≥16fps, 240–4096px per side, ≤100MB. |\n| `images` | image URL[] (≤10) | — | Referenced as Image 1, Image 2, … |\n| `audios` | audio URL[] (≤5) | — | WAV/MP3, 1–15s each, 15s total, ≤15MB. Referenced as Audio 1, … |\n| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |\n| `seed` | integer 0–2147483647 | random | Fix it to compare prompt changes. |\n| `prompt_extend` | boolean | true | LLM rewrites the prompt before generating. Set false to keep it verbatim. |\n\nThere is no `duration` field; the output is as long as the source.\n\n## Billing\n\nBilling counts the source clip as input and the edited output, which has the same length. Each source second bills $0.1088 at 480p, $0.224 at 720p, $0.448 at 1080p (output rate plus the 60% input rate). References are not metered.\n\n| Source clip | 480p | 720p | 1080p |\n|---|---|---|---|\n| 2s | $0.2176 | $0.448 | $0.896 |\n| 5s | $0.544 | $1.12 | $2.24 |\n| 10s | $1.088 | $2.24 | $4.48 |\n| 15s | $1.632 | $3.36 | $6.72 |\n\nThe quote shown before submission assumes a 5-second source ($1.12 at 720p); the final charge uses the measured length. Failed runs are not charged. Output files are copied to SandBase storage and the returned URL stays valid for 7 days; download anything you need to keep.\n\n## Prompting\n\n- Lead with the change and state what must stay: “turn the scene into clay animation; keep her face and the camera motion”.\n- Refer to the source as Video 1 and to references as Image 1 or Audio 1.\n- Draft at 480p; edits cost twice the source length.\n\n## Limits\n\n- The output aspect ratio follows the source video.\n- To add new footage after the clip, use video-extend.\n\n## Also on SandBase\n\nOther HappyWan Prime endpoints: `alibaba/happywan/prime/video` (all modes in one schema), `alibaba/happywan/prime/text-to-video`, `alibaba/happywan/prime/image-to-video`, `alibaba/happywan/prime/reference-to-video`, `alibaba/happywan/prime/video-extend`. Standard tier: `alibaba/wan/3.0/video-edit`.",
+  "examples": [
+    {
+      "input": {
+        "prompt": "将整个画面转换为黏土风格",
+        "resolution": "480p",
+        "video": "https://static.sandbase.ai/examples/ca631789-3f7b-4f32-acce-94c5852c8b6f/input/813455d6-f268-4999-99ff-4fd17f89f32f.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/ca631789-3f7b-4f32-acce-94c5852c8b6f/output/3f1e507c-1b11-4fce-aa11-2314f88319a0.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "prompt": "把画面改成雪夜，屋外飘着大雪，室内亮起暖黄色灯光",
+        "resolution": "480p",
+        "video": "https://static.sandbase.ai/examples/9d963c0d-4417-46b9-b056-dd12bc4adcfd/input/4dbb1144-726f-4296-a6a4-98884d6c37f9.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/9d963c0d-4417-46b9-b056-dd12bc4adcfd/output/c135e6b6-753b-403f-a298-38174d216273.mp4"
+        }
+      ]
+    }
+  ],
+  "readme": "# HappyWan Prime Video Edit\n\nChange an existing clip with a sentence: restyle it, swap a subject or prop, or rework the setting. Optional reference images and audio guide the change. The result keeps the length and framing of the source.\n\nPrime is the faster HappyWan tier: the same inputs and output quality as standard HappyWan, with significantly shorter end-to-end generation time and a higher per-second rate. Use standard HappyWan for batch or background jobs where turnaround does not matter.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 25,000 characters; longer prompts are truncated. |\n| `video` | video URL, required | — | Source clip, Video 1 in the prompt. MP4/MOV, 2–45s, 24–60fps, 240–4096px per side, ≤200MB. |\n| `images` | image URL[] (≤50) | — | Referenced as Image 1, Image 2, … |\n| `audios` | audio URL[] (≤10) | — | WAV/MP3, 2–45s each, 45s total, ≤15MB. Referenced as Audio 1, … |\n| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |\n\nThere is no `duration` field; the output is as long as the source.\n\n## Billing\n\nBilling counts the source clip as input and the edited output, which has the same length. Each source second bills $0.1088 at 480p, $0.224 at 720p, $0.448 at 1080p (output rate plus the 60% input rate). References are not metered.\n\n| Source clip | 480p | 720p | 1080p |\n|---|---|---|---|\n| 2s | $0.2176 | $0.448 | $0.896 |\n| 5s | $0.544 | $1.12 | $2.24 |\n| 10s | $1.088 | $2.24 | $4.48 |\n| 15s | $1.632 | $3.36 | $6.72 |\n\nThe quote shown before submission assumes a 5-second source ($1.12 at 720p); the final charge uses the measured length. Failed runs are not charged. Output files are copied to SandBase storage and the returned URL stays valid for 7 days; download anything you need to keep.\n\n## Prompting\n\n- Lead with the change and state what must stay: “turn the scene into clay animation; keep her face and the camera motion”.\n- Refer to the source as Video 1 and to references as Image 1 or Audio 1.\n- Draft at 480p; edits cost twice the source length.\n\n## Limits\n\n- The output aspect ratio follows the source video.\n- To add new footage after the clip, use video-extend.\n\n## Also on SandBase\n\nOther HappyWan Prime endpoints: `alibaba/happywan/prime/video` (all modes in one schema), `alibaba/happywan/prime/text-to-video`, `alibaba/happywan/prime/image-to-video`, `alibaba/happywan/prime/reference-to-video`, `alibaba/happywan/prime/video-extend`. Standard tier: `alibaba/wan/3.0/video-edit`.",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/happywan/prime/video-edit/cover-94023bcb0c1e.webp",
   "page_url": "https://www.sandbase.ai/model/alibaba/happywan/prime/video-edit",
   "published_at": "2026-12-07T00:00:00Z",
   "created_at": "2026-12-07T11:10:15.562Z"
