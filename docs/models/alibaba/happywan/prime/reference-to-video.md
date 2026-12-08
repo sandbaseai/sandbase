@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/happywan/prime/reference-to-video", "aspect_ratio": "16:9", "duration": 5, "images": ["https://static.sandbase.ai/examples/cef3a985-e125-4c81-ab7c-1e338d669f71/input/c1fc0c9e-cfee-4d51-b290-72fb91995744.jpg"], "prompt": "图1中的女孩走在海边木栈道上，回头对着镜头挥手，海风吹起头发，夕阳暖光", "resolution": "480p"}'
+  -d '{"model": "alibaba/happywan/prime/reference-to-video", "aspect_ratio": "16:9", "duration": 5, "images": ["https://static.sandbase.ai/examples/0e61dc55-1e28-460f-b8c7-6b5c188e59d9/input/07258c64-5eba-4820-a542-37c62ee24ec5.jpg", "https://static.sandbase.ai/examples/0e61dc55-1e28-460f-b8c7-6b5c188e59d9/input/6f29f28f-a112-43fb-b880-19b3171700d5.jpg"], "prompt": "The piper from Image 1 stands on the grass in front of the castle from Image 2 and plays a slow Scottish air on his bagpipes, his kilt moving in the wind, camera slowly circles him", "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/happywan/prime/reference-to-video', {'aspect_ratio': '16:9', 'duration': 5, 'images': ['https://static.sandbase.ai/examples/cef3a985-e125-4c81-ab7c-1e338d669f71/input/c1fc0c9e-cfee-4d51-b290-72fb91995744.jpg'], 'prompt': '图1中的女孩走在海边木栈道上，回头对着镜头挥手，海风吹起头发，夕阳暖光', 'resolution': '480p'})
+result = SandBase().run('alibaba/happywan/prime/reference-to-video', {'aspect_ratio': '16:9', 'duration': 5, 'images': ['https://static.sandbase.ai/examples/0e61dc55-1e28-460f-b8c7-6b5c188e59d9/input/07258c64-5eba-4820-a542-37c62ee24ec5.jpg', 'https://static.sandbase.ai/examples/0e61dc55-1e28-460f-b8c7-6b5c188e59d9/input/6f29f28f-a112-43fb-b880-19b3171700d5.jpg'], 'prompt': 'The piper from Image 1 stands on the grass in front of the castle from Image 2 and plays a slow Scottish air on his bagpipes, his kilt moving in the wind, camera slowly circles him', 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -42,10 +42,11 @@ const result = await new SandBase().run("alibaba/happywan/prime/reference-to-vid
   "aspect_ratio": "16:9",
   "duration": 5,
   "images": [
-    "https://static.sandbase.ai/examples/cef3a985-e125-4c81-ab7c-1e338d669f71/input/c1fc0c9e-cfee-4d51-b290-72fb91995744.jpg"
+    "https://static.sandbase.ai/examples/0e61dc55-1e28-460f-b8c7-6b5c188e59d9/input/07258c64-5eba-4820-a542-37c62ee24ec5.jpg",
+    "https://static.sandbase.ai/examples/0e61dc55-1e28-460f-b8c7-6b5c188e59d9/input/6f29f28f-a112-43fb-b880-19b3171700d5.jpg"
   ],
-  "prompt": "图1中的女孩走在海边木栈道上，回头对着镜头挥手，海风吹起头发，夕阳暖光",
-  "resolution": "480p"
+  "prompt": "The piper from Image 1 stands on the grass in front of the castle from Image 2 and plays a slow Scottish air on his bagpipes, his kilt moving in the wind, camera slowly circles him",
+  "resolution": "720p"
 });
 console.log(result.outputs);
 ```
@@ -57,9 +58,9 @@ c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "alibaba/happywan/prime/reference-to-video", sandbase.Params{
 	"aspect_ratio": "16:9",
 	"duration": 5,
-	"images": []any{"https://static.sandbase.ai/examples/cef3a985-e125-4c81-ab7c-1e338d669f71/input/c1fc0c9e-cfee-4d51-b290-72fb91995744.jpg"},
-	"prompt": "图1中的女孩走在海边木栈道上，回头对着镜头挥手，海风吹起头发，夕阳暖光",
-	"resolution": "480p",
+	"images": []any{"https://static.sandbase.ai/examples/0e61dc55-1e28-460f-b8c7-6b5c188e59d9/input/07258c64-5eba-4820-a542-37c62ee24ec5.jpg", "https://static.sandbase.ai/examples/0e61dc55-1e28-460f-b8c7-6b5c188e59d9/input/6f29f28f-a112-43fb-b880-19b3171700d5.jpg"},
+	"prompt": "The piper from Image 1 stands on the grass in front of the castle from Image 2 and plays a slow Scottish air on his bagpipes, his kilt moving in the wind, camera slowly circles him",
+	"resolution": "720p",
 })
 ```
 

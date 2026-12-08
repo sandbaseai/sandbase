@@ -204,13 +204,12 @@
     {
       "input": {
         "duration": 5,
-        "prompt": "将视频1向后延长，面包师端上刷好的面包，镜头跟随她走向斜后方的烤炉",
-        "resolution": "480p",
-        "video": "https://static.sandbase.ai/examples/fa472cae-7b91-4ead-af26-39207616c2be/input/01cc45db-24d6-4e4f-872b-03a3912e3224.mp4"
+        "prompt": "Extend Video 1: the beekeeper opens the hive and lifts out a frame of golden honeycomb covered with bees, holding it up to the light",
+        "video": "https://static.sandbase.ai/examples/c0d9c87d-42e5-431c-8bcf-dd46cc70b643/input/98f6cfe4-1411-4f09-8b43-51ebd5145c1a.mp4"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/fa472cae-7b91-4ead-af26-39207616c2be/output/bd7882a1-1047-4937-88b1-61dbbf8fb12b.mp4"
+          "url": "https://static.sandbase.ai/examples/c0d9c87d-42e5-431c-8bcf-dd46cc70b643/output/aaf7c8e8-1126-4c61-9f7c-fe205d12c9a0.mp4"
         }
       ],
       "default": true
@@ -218,19 +217,18 @@
     {
       "input": {
         "duration": 5,
-        "prompt": "将视频1向前延长，展示面包师清晨推门走进烘焙房、系上围裙的过程",
-        "resolution": "480p",
-        "video": "https://static.sandbase.ai/examples/5d8474c5-185a-488a-b62f-ea4b23b1cbf5/input/faa74033-251b-4be3-a7e0-55e49f070395.mp4"
+        "prompt": "Extend Video 1: she paddles closer to the waterfall, mist drifting over the kayak, and raises her paddle to wave at the camera",
+        "video": "https://static.sandbase.ai/examples/b03cb53a-24d3-4b44-8faa-c4e18eabcf82/input/7ca4cb6a-51ee-4217-8287-c31ead9ac29e.mp4"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/5d8474c5-185a-488a-b62f-ea4b23b1cbf5/output/ab1a574b-164b-43a3-87a9-f09899f2b13d.mp4"
+          "url": "https://static.sandbase.ai/examples/b03cb53a-24d3-4b44-8faa-c4e18eabcf82/output/0ddc1cf9-35a5-432b-a0bb-970473655862.mp4"
         }
       ]
     }
   ],
   "readme": "# HappyWan Video Extend\n\nContinue a clip past its last frame. The model carries over the subject, look, and camera language of the source and generates the next beat you describe. The response contains the new segment only, so you can cut it onto the original yourself.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 25,000 characters; longer prompts are truncated. |\n| `video` | video URL, required | — | Source clip, Video 1 in the prompt. MP4/MOV, 2–45s, 24–60fps, 240–4096px per side, ≤200MB. |\n| `images` | image URL[] (≤50) | — | Referenced as Image 1, Image 2, … |\n| `audios` | audio URL[] (≤10) | — | WAV/MP3, 2–45s each, 45s total, ≤15MB. Referenced as Audio 1, … |\n| `duration` | 2–45 or `auto` | 5 | Length of the new segment. Source + duration ≤ 45s. |\n| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |\n\nThe aspect ratio always follows the source, so there is no `aspect_ratio` field.\n\n## Billing\n\nBilled seconds are the source clip length (rounded up) plus the new segment: $0.05 at 480p, $0.10 at 720p, $0.20 at 1080p per second. References are not metered. If the source length cannot be read, 15s is assumed, which is also what the listed starting price uses.\n\n| Source + new segment | 480p | 720p | 1080p |\n|---|---|---|---|\n| 5s + 5s | $0.50 | $1.00 | $2.00 |\n| 10s + 5s | $0.75 | $1.50 | $3.00 |\n| 15s + 5s (default) | $1.00 | $2.00 | $4.00 |\n| 15s + 30s | $2.25 | $4.50 | $9.00 |\n\nWith `duration: \"auto\"` the run is pre-authorized at 45 seconds, then settled on the length that was actually generated. Failed runs are not charged. Output files are copied to SandBase storage and the returned URL stays valid for 7 days; download anything you need to keep.\n\n## Prompting\n\n- Describe what happens next, not what the source already shows: “Extend Video 1 forward: the baker carries the tray to the oven and the camera follows.”\n- Mention the subject and direction of movement again if continuity matters.\n- Keep the source short when you need a long extension; both count toward 45 seconds.\n\n## Limits\n\n- The returned video is the extension only; the source is not included.\n- To change the existing footage instead, use video-edit.\n\n## Also on SandBase\n\nOther HappyWan endpoints: `alibaba/happywan/video` (all modes in one schema), `alibaba/happywan/text-to-video`, `alibaba/happywan/image-to-video`, `alibaba/happywan/reference-to-video`, `alibaba/happywan/video-edit`.",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/happywan/video-extend/cover-e116212b52fa.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/happywan/video-extend/cover-v9-9f691a0aa0.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/happywan/video-extend",
   "published_at": "2026-12-07T00:00:00Z",
   "created_at": "2026-12-07T10:53:28.204Z"

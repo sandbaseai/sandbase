@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/happywan/prime/video-edit", "prompt": "将整个画面转换为黏土风格", "resolution": "480p", "video": "https://static.sandbase.ai/examples/ca631789-3f7b-4f32-acce-94c5852c8b6f/input/813455d6-f268-4999-99ff-4fd17f89f32f.mp4"}'
+  -d '{"model": "alibaba/happywan/prime/video-edit", "prompt": "Change Video 1 to golden sunset light with long warm reflections on the river, and make the boat bright red, keep the rowers and camera move the same", "video": "https://static.sandbase.ai/examples/cebaffe2-1499-43a2-9c71-608f642ef13d/input/9e03c56c-4aec-4f79-aa4a-ed2013c293c2.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/happywan/prime/video-edit', {'prompt': '将整个画面转换为黏土风格', 'resolution': '480p', 'video': 'https://static.sandbase.ai/examples/ca631789-3f7b-4f32-acce-94c5852c8b6f/input/813455d6-f268-4999-99ff-4fd17f89f32f.mp4'})
+result = SandBase().run('alibaba/happywan/prime/video-edit', {'prompt': 'Change Video 1 to golden sunset light with long warm reflections on the river, and make the boat bright red, keep the rowers and camera move the same', 'video': 'https://static.sandbase.ai/examples/cebaffe2-1499-43a2-9c71-608f642ef13d/input/9e03c56c-4aec-4f79-aa4a-ed2013c293c2.mp4'})
 print(result["outputs"])
 ```
 
@@ -39,9 +39,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("alibaba/happywan/prime/video-edit", {
-  "prompt": "将整个画面转换为黏土风格",
-  "resolution": "480p",
-  "video": "https://static.sandbase.ai/examples/ca631789-3f7b-4f32-acce-94c5852c8b6f/input/813455d6-f268-4999-99ff-4fd17f89f32f.mp4"
+  "prompt": "Change Video 1 to golden sunset light with long warm reflections on the river, and make the boat bright red, keep the rowers and camera move the same",
+  "video": "https://static.sandbase.ai/examples/cebaffe2-1499-43a2-9c71-608f642ef13d/input/9e03c56c-4aec-4f79-aa4a-ed2013c293c2.mp4"
 });
 console.log(result.outputs);
 ```
@@ -51,9 +50,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "alibaba/happywan/prime/video-edit", sandbase.Params{
-	"prompt": "将整个画面转换为黏土风格",
-	"resolution": "480p",
-	"video": "https://static.sandbase.ai/examples/ca631789-3f7b-4f32-acce-94c5852c8b6f/input/813455d6-f268-4999-99ff-4fd17f89f32f.mp4",
+	"prompt": "Change Video 1 to golden sunset light with long warm reflections on the river, and make the boat bright red, keep the rowers and camera move the same",
+	"video": "https://static.sandbase.ai/examples/cebaffe2-1499-43a2-9c71-608f642ef13d/input/9e03c56c-4aec-4f79-aa4a-ed2013c293c2.mp4",
 })
 ```
 

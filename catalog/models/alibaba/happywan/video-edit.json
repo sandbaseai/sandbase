@@ -150,32 +150,30 @@
   "examples": [
     {
       "input": {
-        "prompt": "将整个画面转换为黏土风格",
-        "resolution": "480p",
-        "video": "https://static.sandbase.ai/examples/b46ea837-7168-49da-83e7-922e66d4f370/input/72207043-7201-4daf-90c4-5308a1048129.mp4"
+        "prompt": "Turn Video 1 into a hand-painted watercolour animation with soft paper texture and visible brush strokes, keep the motion and people the same",
+        "video": "https://static.sandbase.ai/examples/945db8cb-f5bf-4128-bc8f-1cd927784c1a/input/0057f048-c158-4987-a802-1cf9ba449cc8.mp4"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/b46ea837-7168-49da-83e7-922e66d4f370/output/768fd1ec-72ac-4f9f-823d-4d9eec575426.mp4"
+          "url": "https://static.sandbase.ai/examples/945db8cb-f5bf-4128-bc8f-1cd927784c1a/output/9fec052a-5a1f-4181-b934-13e924f0d263.mp4"
         }
       ],
       "default": true
     },
     {
       "input": {
-        "prompt": "把画面改成雪夜，屋外飘着大雪，室内亮起暖黄色灯光",
-        "resolution": "480p",
-        "video": "https://static.sandbase.ai/examples/df5f7af5-b555-44be-8f6c-6d82b47a9b8a/input/5d122705-de01-47b3-bed5-96ca1025a55b.mp4"
+        "prompt": "Make Video 1 a winter scene: snow covers the rocks and peaks and light snow falls, keep the ibex and their movement the same",
+        "video": "https://static.sandbase.ai/examples/33e99ff9-564e-44fa-9c8b-b602f8844d50/input/8f9c00b8-1e9f-4198-a17e-a53aa165579b.mp4"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/df5f7af5-b555-44be-8f6c-6d82b47a9b8a/output/f2ee5143-f099-4456-861a-54a96186f951.mp4"
+          "url": "https://static.sandbase.ai/examples/33e99ff9-564e-44fa-9c8b-b602f8844d50/output/d5f6ec18-5f3a-46ba-9e46-a8e3b60c870c.mp4"
         }
       ]
     }
   ],
   "readme": "# HappyWan Video Edit\n\nChange an existing clip with a sentence: restyle it, swap a subject or prop, or rework the setting. Optional reference images and audio guide the change. The result keeps the length and framing of the source.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 25,000 characters; longer prompts are truncated. |\n| `video` | video URL, required | — | Source clip, Video 1 in the prompt. MP4/MOV, 2–45s, 24–60fps, 240–4096px per side, ≤200MB. |\n| `images` | image URL[] (≤50) | — | Referenced as Image 1, Image 2, … |\n| `audios` | audio URL[] (≤10) | — | WAV/MP3, 2–45s each, 45s total, ≤15MB. Referenced as Audio 1, … |\n| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |\n\nThere is no `duration` field; the output is as long as the source.\n\n## Billing\n\nBilling counts the source clip as input and the edited output, which has the same length. Each source second bills $0.10 at 480p, $0.20 at 720p, $0.40 at 1080p. References are not metered.\n\n| Source clip | 480p | 720p | 1080p |\n|---|---|---|---|\n| 2s | $0.20 | $0.40 | $0.80 |\n| 5s | $0.50 | $1.00 | $2.00 |\n| 10s | $1.00 | $2.00 | $4.00 |\n| 15s | $1.50 | $3.00 | $6.00 |\n\nThe quote shown before submission assumes a 5-second source ($1.00 at 720p); the final charge uses the measured length. Failed runs are not charged. Output files are copied to SandBase storage and the returned URL stays valid for 7 days; download anything you need to keep.\n\n## Prompting\n\n- Lead with the change and state what must stay: “turn the scene into clay animation; keep her face and the camera motion”.\n- Refer to the source as Video 1 and to references as Image 1 or Audio 1.\n- Draft at 480p; edits cost twice the source length.\n\n## Limits\n\n- The output aspect ratio follows the source video.\n- To add new footage after the clip, use video-extend.\n\n## Also on SandBase\n\nOther HappyWan endpoints: `alibaba/happywan/video` (all modes in one schema), `alibaba/happywan/text-to-video`, `alibaba/happywan/image-to-video`, `alibaba/happywan/reference-to-video`, `alibaba/happywan/video-extend`.",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/happywan/video-edit/cover-a9663cf4dbf2.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/happywan/video-edit/cover-v9-a098ee38e6.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/happywan/video-edit",
   "published_at": "2026-12-07T00:00:00Z",
   "created_at": "2026-12-07T10:50:07.666Z"

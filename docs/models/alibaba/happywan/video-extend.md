@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/happywan/video-extend", "duration": 5, "prompt": "将视频1向后延长，面包师端上刷好的面包，镜头跟随她走向斜后方的烤炉", "resolution": "480p", "video": "https://static.sandbase.ai/examples/fa472cae-7b91-4ead-af26-39207616c2be/input/01cc45db-24d6-4e4f-872b-03a3912e3224.mp4"}'
+  -d '{"model": "alibaba/happywan/video-extend", "duration": 5, "prompt": "Extend Video 1: the beekeeper opens the hive and lifts out a frame of golden honeycomb covered with bees, holding it up to the light", "video": "https://static.sandbase.ai/examples/c0d9c87d-42e5-431c-8bcf-dd46cc70b643/input/98f6cfe4-1411-4f09-8b43-51ebd5145c1a.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/happywan/video-extend', {'duration': 5, 'prompt': '将视频1向后延长，面包师端上刷好的面包，镜头跟随她走向斜后方的烤炉', 'resolution': '480p', 'video': 'https://static.sandbase.ai/examples/fa472cae-7b91-4ead-af26-39207616c2be/input/01cc45db-24d6-4e4f-872b-03a3912e3224.mp4'})
+result = SandBase().run('alibaba/happywan/video-extend', {'duration': 5, 'prompt': 'Extend Video 1: the beekeeper opens the hive and lifts out a frame of golden honeycomb covered with bees, holding it up to the light', 'video': 'https://static.sandbase.ai/examples/c0d9c87d-42e5-431c-8bcf-dd46cc70b643/input/98f6cfe4-1411-4f09-8b43-51ebd5145c1a.mp4'})
 print(result["outputs"])
 ```
 
@@ -40,9 +40,8 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("alibaba/happywan/video-extend", {
   "duration": 5,
-  "prompt": "将视频1向后延长，面包师端上刷好的面包，镜头跟随她走向斜后方的烤炉",
-  "resolution": "480p",
-  "video": "https://static.sandbase.ai/examples/fa472cae-7b91-4ead-af26-39207616c2be/input/01cc45db-24d6-4e4f-872b-03a3912e3224.mp4"
+  "prompt": "Extend Video 1: the beekeeper opens the hive and lifts out a frame of golden honeycomb covered with bees, holding it up to the light",
+  "video": "https://static.sandbase.ai/examples/c0d9c87d-42e5-431c-8bcf-dd46cc70b643/input/98f6cfe4-1411-4f09-8b43-51ebd5145c1a.mp4"
 });
 console.log(result.outputs);
 ```
@@ -53,9 +52,8 @@ console.log(result.outputs);
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "alibaba/happywan/video-extend", sandbase.Params{
 	"duration": 5,
-	"prompt": "将视频1向后延长，面包师端上刷好的面包，镜头跟随她走向斜后方的烤炉",
-	"resolution": "480p",
-	"video": "https://static.sandbase.ai/examples/fa472cae-7b91-4ead-af26-39207616c2be/input/01cc45db-24d6-4e4f-872b-03a3912e3224.mp4",
+	"prompt": "Extend Video 1: the beekeeper opens the hive and lifts out a frame of golden honeycomb covered with bees, holding it up to the light",
+	"video": "https://static.sandbase.ai/examples/c0d9c87d-42e5-431c-8bcf-dd46cc70b643/input/98f6cfe4-1411-4f09-8b43-51ebd5145c1a.mp4",
 })
 ```
 

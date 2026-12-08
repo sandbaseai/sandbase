@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/happywan/video", "duration": 5, "image": "https://static.sandbase.ai/examples/4ed16dd2-92bf-4b62-b331-a5c4090909c3/input/aafe4202-b741-4be7-b1ef-a997ce5e0dd1.webp", "prompt": "清晨，南瓜地里一颗挂着露珠的小南瓜缓缓裂开，透出金光。", "resolution": "480p"}'
+  -d '{"model": "alibaba/happywan/video", "aspect_ratio": "16:9", "duration": 5, "prompt": "A paraglider pilot in a blue helmet runs off a grassy ridge and lifts into the air above Lake Annecy in the French Alps, the orange wing fills with wind, camera follows from behind as the turquoise lake opens below, wind rushing", "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/happywan/video', {'duration': 5, 'image': 'https://static.sandbase.ai/examples/4ed16dd2-92bf-4b62-b331-a5c4090909c3/input/aafe4202-b741-4be7-b1ef-a997ce5e0dd1.webp', 'prompt': '清晨，南瓜地里一颗挂着露珠的小南瓜缓缓裂开，透出金光。', 'resolution': '480p'})
+result = SandBase().run('alibaba/happywan/video', {'aspect_ratio': '16:9', 'duration': 5, 'prompt': 'A paraglider pilot in a blue helmet runs off a grassy ridge and lifts into the air above Lake Annecy in the French Alps, the orange wing fills with wind, camera follows from behind as the turquoise lake opens below, wind rushing', 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -39,10 +39,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("alibaba/happywan/video", {
+  "aspect_ratio": "16:9",
   "duration": 5,
-  "image": "https://static.sandbase.ai/examples/4ed16dd2-92bf-4b62-b331-a5c4090909c3/input/aafe4202-b741-4be7-b1ef-a997ce5e0dd1.webp",
-  "prompt": "清晨，南瓜地里一颗挂着露珠的小南瓜缓缓裂开，透出金光。",
-  "resolution": "480p"
+  "prompt": "A paraglider pilot in a blue helmet runs off a grassy ridge and lifts into the air above Lake Annecy in the French Alps, the orange wing fills with wind, camera follows from behind as the turquoise lake opens below, wind rushing",
+  "resolution": "720p"
 });
 console.log(result.outputs);
 ```
@@ -52,10 +52,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "alibaba/happywan/video", sandbase.Params{
+	"aspect_ratio": "16:9",
 	"duration": 5,
-	"image": "https://static.sandbase.ai/examples/4ed16dd2-92bf-4b62-b331-a5c4090909c3/input/aafe4202-b741-4be7-b1ef-a997ce5e0dd1.webp",
-	"prompt": "清晨，南瓜地里一颗挂着露珠的小南瓜缓缓裂开，透出金光。",
-	"resolution": "480p",
+	"prompt": "A paraglider pilot in a blue helmet runs off a grassy ridge and lifts into the air above Lake Annecy in the French Alps, the orange wing fills with wind, camera follows from behind as the turquoise lake opens below, wind rushing",
+	"resolution": "720p",
 })
 ```
 

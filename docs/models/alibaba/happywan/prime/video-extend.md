@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/happywan/prime/video-extend", "duration": 5, "prompt": "将视频1向后延长，面包师端上刷好的面包，镜头跟随她走向斜后方的烤炉", "resolution": "480p", "video": "https://static.sandbase.ai/examples/cbaa6f3b-be84-4401-9990-ced8b92535f4/input/80a78276-776b-4441-83b7-f3307ebebad0.mp4"}'
+  -d '{"model": "alibaba/happywan/prime/video-extend", "duration": 5, "prompt": "Extend Video 1: the bulldog turns around and trots through the open French door into a warm apartment, wagging its tail", "video": "https://static.sandbase.ai/examples/0bada606-8a72-40e8-8ef2-27890626e80e/input/45ecc1de-9b8b-4301-bf0c-467816c4b2d0.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/happywan/prime/video-extend', {'duration': 5, 'prompt': '将视频1向后延长，面包师端上刷好的面包，镜头跟随她走向斜后方的烤炉', 'resolution': '480p', 'video': 'https://static.sandbase.ai/examples/cbaa6f3b-be84-4401-9990-ced8b92535f4/input/80a78276-776b-4441-83b7-f3307ebebad0.mp4'})
+result = SandBase().run('alibaba/happywan/prime/video-extend', {'duration': 5, 'prompt': 'Extend Video 1: the bulldog turns around and trots through the open French door into a warm apartment, wagging its tail', 'video': 'https://static.sandbase.ai/examples/0bada606-8a72-40e8-8ef2-27890626e80e/input/45ecc1de-9b8b-4301-bf0c-467816c4b2d0.mp4'})
 print(result["outputs"])
 ```
 
@@ -40,9 +40,8 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("alibaba/happywan/prime/video-extend", {
   "duration": 5,
-  "prompt": "将视频1向后延长，面包师端上刷好的面包，镜头跟随她走向斜后方的烤炉",
-  "resolution": "480p",
-  "video": "https://static.sandbase.ai/examples/cbaa6f3b-be84-4401-9990-ced8b92535f4/input/80a78276-776b-4441-83b7-f3307ebebad0.mp4"
+  "prompt": "Extend Video 1: the bulldog turns around and trots through the open French door into a warm apartment, wagging its tail",
+  "video": "https://static.sandbase.ai/examples/0bada606-8a72-40e8-8ef2-27890626e80e/input/45ecc1de-9b8b-4301-bf0c-467816c4b2d0.mp4"
 });
 console.log(result.outputs);
 ```
@@ -53,9 +52,8 @@ console.log(result.outputs);
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "alibaba/happywan/prime/video-extend", sandbase.Params{
 	"duration": 5,
-	"prompt": "将视频1向后延长，面包师端上刷好的面包，镜头跟随她走向斜后方的烤炉",
-	"resolution": "480p",
-	"video": "https://static.sandbase.ai/examples/cbaa6f3b-be84-4401-9990-ced8b92535f4/input/80a78276-776b-4441-83b7-f3307ebebad0.mp4",
+	"prompt": "Extend Video 1: the bulldog turns around and trots through the open French door into a warm apartment, wagging its tail",
+	"video": "https://static.sandbase.ai/examples/0bada606-8a72-40e8-8ef2-27890626e80e/input/45ecc1de-9b8b-4301-bf0c-467816c4b2d0.mp4",
 })
 ```
 

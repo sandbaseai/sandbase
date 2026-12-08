@@ -249,14 +249,15 @@
         "aspect_ratio": "16:9",
         "duration": 5,
         "images": [
-          "https://static.sandbase.ai/examples/a8d57c63-87f9-446d-ae10-056c20c62e9c/input/911f3ec4-475e-4ddc-a1ed-f28f63bdf25b.jpg"
+          "https://static.sandbase.ai/examples/baa0e65c-c869-4556-9153-5fda123b14d9/input/0c4ac695-67b6-4312-bca2-f638a91bd5eb.jpg",
+          "https://static.sandbase.ai/examples/baa0e65c-c869-4556-9153-5fda123b14d9/input/ffebc04c-5f79-4c53-8384-3ebdfcf1f5d5.jpg"
         ],
-        "prompt": "图1中的女孩走在海边木栈道上，回头对着镜头挥手，海风吹起头发，夕阳暖光",
-        "resolution": "480p"
+        "prompt": "The woman from Image 1 paddles the red kayak from Image 2 across a calm Norwegian fjord, steep green cliffs and a waterfall behind, she smiles at the camera, paddle dripping",
+        "resolution": "720p"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/a8d57c63-87f9-446d-ae10-056c20c62e9c/output/f76590c7-17db-40cc-aae7-504d45530db8.mp4"
+          "url": "https://static.sandbase.ai/examples/baa0e65c-c869-4556-9153-5fda123b14d9/output/81b4c808-5d92-46b4-b79d-c001815ad29f.mp4"
         }
       ],
       "default": true
@@ -266,26 +267,21 @@
         "aspect_ratio": "16:9",
         "duration": 5,
         "images": [
-          "https://static.sandbase.ai/examples/1012ed7a-ba9e-4355-b19b-981e0c6a60af/input/dcc9c325-8c87-486e-a7e2-23385dbc05f6.jpg",
-          "https://static.sandbase.ai/examples/1012ed7a-ba9e-4355-b19b-981e0c6a60af/input/6d9455fb-d207-442c-813f-21f7b5934358.png",
-          "https://static.sandbase.ai/examples/1012ed7a-ba9e-4355-b19b-981e0c6a60af/input/a2e48db7-e2a4-4b86-8587-f68fd95a4aff.png",
-          "https://static.sandbase.ai/examples/1012ed7a-ba9e-4355-b19b-981e0c6a60af/input/25218521-0ec1-4ef8-ad5d-a46d5a83f071.png"
+          "https://static.sandbase.ai/examples/9cb5885d-38af-45d5-a85e-547083debed4/input/298eb0e1-d568-40bb-8676-7aac71b206b5.jpg",
+          "https://static.sandbase.ai/examples/9cb5885d-38af-45d5-a85e-547083debed4/input/454f250f-909a-49ca-9f5a-3fe8c2ed83ac.jpg"
         ],
-        "prompt": "视频1抱着图3，在图4的椅子上弹奏一支舒缓的乡村民谣，并说道：\"今天的阳光真好。\"图1手中拿着图2，路过视频1，把图2放到旁边的桌子上。",
-        "resolution": "480p",
-        "videos": [
-          "https://static.sandbase.ai/examples/1012ed7a-ba9e-4355-b19b-981e0c6a60af/input/cf2c2057-3eff-42b3-9556-dd4e2c43f04b.mp4"
-        ]
+        "prompt": "The Dalmatian from Image 1 sits proudly on the front seat of the fire truck from Image 2 as it drives slowly down a small-town American main street during a summer parade, flags and cheering families on the pavement, the truck bell rings",
+        "resolution": "720p"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/1012ed7a-ba9e-4355-b19b-981e0c6a60af/output/eae932c1-32fe-4f7f-8c90-b7c77b53223c.mp4"
+          "url": "https://static.sandbase.ai/examples/9cb5885d-38af-45d5-a85e-547083debed4/output/e042f48e-c5ec-4242-966e-510faad5d61b.mp4"
         }
       ]
     }
   ],
   "readme": "# HappyWan Reference to Video\n\nGenerate a new shot that reuses what you already have: faces and products from images, motion and framing from clips, voices and music from audio. The prompt decides how the references come together.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string | — | Up to 25,000 characters; longer prompts are truncated. |\n| `images` | image URL[] (≤50) | — | Referenced as Image 1, Image 2, … |\n| `videos` | video URL[] (≤10) | — | MP4/MOV, 2–45s each, 45s total, 24–60fps, ≤200MB. Referenced as Video 1, … |\n| `audios` | audio URL[] (≤10) | — | WAV/MP3, 2–45s each, 45s total, ≤15MB. Referenced as Audio 1, … |\n| `duration` | 2–45 or `auto` | 5 | `auto` lets the model pick the length. |\n| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `aspect_ratio` | `adaptive` / `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | `adaptive` | `adaptive` follows the prompt and inputs. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |\n\nSend at least one of `images`, `videos`, or `audios`; any combination works.\n\n## Billing\n\nBilled seconds are the output length plus the total length of any reference `videos` (rounded up, counted up to 45s): $0.05 at 480p, $0.10 at 720p, $0.20 at 1080p. Input images and audio are not metered. If the reference video length cannot be read, 15s is assumed.\n\n| Request | 480p | 720p | 1080p |\n|---|---|---|---|\n| 5s output (default) | $0.25 | $0.50 | $1.00 |\n| 10s output | $0.50 | $1.00 | $2.00 |\n| 45s output | $2.25 | $4.50 | $9.00 |\n| 5s output + 8s reference video | $0.65 | $1.30 | $2.60 |\n| 5s output + 15s reference videos | $1.00 | $2.00 | $4.00 |\n\nWith `duration: \"auto\"` the run is pre-authorized at 45 seconds, then settled on the length that was actually generated. Failed runs are not charged. Output files are copied to SandBase storage and the returned URL stays valid for 7 days; download anything you need to keep.\n\n## Prompting\n\n- Give every reference a job: “Image 1 is the cyclist, Video 1 provides the camera move.”\n- Several images of the same subject from different angles hold identity better than one.\n- Keep reference audio short and focused on the voice or sound you want carried over.\n\n> Image 1 is the cyclist; Video 1 supplies the camera movement. She rides through a rainy city at night in the same red jacket, with quiet traffic in the background.\n\n## Limits\n\n- Up to 50 images, 10 videos (45s total), and 10 audio clips (45s total).\n- Reference video length plus output length must stay within 45 seconds.\n- First/last frames are not accepted here; use image-to-video.\n\n## Also on SandBase\n\nOther HappyWan endpoints: `alibaba/happywan/video` (all modes in one schema), `alibaba/happywan/text-to-video`, `alibaba/happywan/image-to-video`, `alibaba/happywan/video-edit`, `alibaba/happywan/video-extend`.",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/happywan/reference-to-video/cover-858bf2626851.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/happywan/reference-to-video/cover-v9-855206f17d.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/happywan/reference-to-video",
   "published_at": "2026-12-07T00:00:00Z",
   "created_at": "2026-12-07T10:47:22.696Z"

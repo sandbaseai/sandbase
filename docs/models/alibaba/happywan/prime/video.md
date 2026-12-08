@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/happywan/prime/video", "aspect_ratio": "16:9", "duration": 5, "prompt": "一只小猫在月光下的屋顶上奔跑，城市的霓虹灯在远处闪烁，流畅运镜。", "resolution": "480p"}'
+  -d '{"model": "alibaba/happywan/prime/video", "aspect_ratio": "16:9", "duration": 5, "prompt": "Low tracking shot of a Kenyan long-distance runner in a green vest running along a red dirt road through the highlands at sunrise, dust lifting behind her shoes, acacia trees and distant zebras on the plain, steady breathing and footsteps", "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/happywan/prime/video', {'aspect_ratio': '16:9', 'duration': 5, 'prompt': '一只小猫在月光下的屋顶上奔跑，城市的霓虹灯在远处闪烁，流畅运镜。', 'resolution': '480p'})
+result = SandBase().run('alibaba/happywan/prime/video', {'aspect_ratio': '16:9', 'duration': 5, 'prompt': 'Low tracking shot of a Kenyan long-distance runner in a green vest running along a red dirt road through the highlands at sunrise, dust lifting behind her shoes, acacia trees and distant zebras on the plain, steady breathing and footsteps', 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -41,8 +41,8 @@ import { SandBase } from "@sandbaseai/sdk";
 const result = await new SandBase().run("alibaba/happywan/prime/video", {
   "aspect_ratio": "16:9",
   "duration": 5,
-  "prompt": "一只小猫在月光下的屋顶上奔跑，城市的霓虹灯在远处闪烁，流畅运镜。",
-  "resolution": "480p"
+  "prompt": "Low tracking shot of a Kenyan long-distance runner in a green vest running along a red dirt road through the highlands at sunrise, dust lifting behind her shoes, acacia trees and distant zebras on the plain, steady breathing and footsteps",
+  "resolution": "720p"
 });
 console.log(result.outputs);
 ```
@@ -54,8 +54,8 @@ c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "alibaba/happywan/prime/video", sandbase.Params{
 	"aspect_ratio": "16:9",
 	"duration": 5,
-	"prompt": "一只小猫在月光下的屋顶上奔跑，城市的霓虹灯在远处闪烁，流畅运镜。",
-	"resolution": "480p",
+	"prompt": "Low tracking shot of a Kenyan long-distance runner in a green vest running along a red dirt road through the highlands at sunrise, dust lifting behind her shoes, acacia trees and distant zebras on the plain, steady breathing and footsteps",
+	"resolution": "720p",
 })
 ```
 

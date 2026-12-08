@@ -204,13 +204,12 @@
     {
       "input": {
         "duration": 5,
-        "prompt": "将视频1向后延长，面包师端上刷好的面包，镜头跟随她走向斜后方的烤炉",
-        "resolution": "480p",
-        "video": "https://static.sandbase.ai/examples/cbaa6f3b-be84-4401-9990-ced8b92535f4/input/80a78276-776b-4441-83b7-f3307ebebad0.mp4"
+        "prompt": "Extend Video 1: the bulldog turns around and trots through the open French door into a warm apartment, wagging its tail",
+        "video": "https://static.sandbase.ai/examples/0bada606-8a72-40e8-8ef2-27890626e80e/input/45ecc1de-9b8b-4301-bf0c-467816c4b2d0.mp4"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/cbaa6f3b-be84-4401-9990-ced8b92535f4/output/92e42844-2e1c-4d36-9034-1610979fe496.mp4"
+          "url": "https://static.sandbase.ai/examples/0bada606-8a72-40e8-8ef2-27890626e80e/output/ab6a0988-968a-4560-af26-366d676804b5.mp4"
         }
       ],
       "default": true
@@ -218,19 +217,18 @@
     {
       "input": {
         "duration": 5,
-        "prompt": "将视频1向前延长，展示面包师清晨推门走进烘焙房、系上围裙的过程",
-        "resolution": "480p",
-        "video": "https://static.sandbase.ai/examples/bf8367ef-39e0-4c42-af7a-0245994670e1/input/c9ba9059-5343-4691-bfdf-cae7853ab96a.mp4"
+        "prompt": "Extend Video 1: the fire truck rolls to a stop, the Dalmatian barks happily and children on the pavement wave and cheer",
+        "video": "https://static.sandbase.ai/examples/c3c7fb4e-d616-4134-9df6-3a543cb0bdfe/input/2d666987-445e-45fc-9bec-1518bd4810d1.mp4"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/bf8367ef-39e0-4c42-af7a-0245994670e1/output/cc02dc56-7c9b-4fec-923f-431e215851c8.mp4"
+          "url": "https://static.sandbase.ai/examples/c3c7fb4e-d616-4134-9df6-3a543cb0bdfe/output/ab7fe178-d118-4434-abe7-97afe56b9a04.mp4"
         }
       ]
     }
   ],
   "readme": "# HappyWan Prime Video Extend\n\nContinue a clip past its last frame. The model carries over the subject, look, and camera language of the source and generates the next beat you describe. The response contains the new segment only, so you can cut it onto the original yourself.\n\nPrime is the faster HappyWan tier: the same inputs and output quality as standard HappyWan, with significantly shorter end-to-end generation time and a higher per-second rate. Use standard HappyWan for batch or background jobs where turnaround does not matter.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 25,000 characters; longer prompts are truncated. |\n| `video` | video URL, required | — | Source clip, Video 1 in the prompt. MP4/MOV, 2–45s, 24–60fps, 240–4096px per side, ≤200MB. |\n| `images` | image URL[] (≤50) | — | Referenced as Image 1, Image 2, … |\n| `audios` | audio URL[] (≤10) | — | WAV/MP3, 2–45s each, 45s total, ≤15MB. Referenced as Audio 1, … |\n| `duration` | 2–45 or `auto` | 5 | Length of the new segment. Source + duration ≤ 45s. |\n| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |\n\nThe aspect ratio always follows the source, so there is no `aspect_ratio` field.\n\n## Billing\n\nThe new segment bills at $0.068 at 480p, $0.14 at 720p, $0.28 at 1080p per second; the source clip (rounded up) bills at the lower input rate, $0.0408 at 480p, $0.084 at 720p, $0.168 at 1080p. References are not metered. If the source length cannot be read, 15s is assumed, which is also what the listed starting price uses.\n\n| Source + new segment | 480p | 720p | 1080p |\n|---|---|---|---|\n| 5s + 5s | $0.544 | $1.12 | $2.24 |\n| 10s + 5s | $0.748 | $1.54 | $3.08 |\n| 15s + 5s (default) | $0.952 | $1.96 | $3.92 |\n| 15s + 30s | $2.652 | $5.46 | $10.92 |\n\nWith `duration: \"auto\"` the run is pre-authorized at 45 seconds, then settled on the length that was actually generated. Failed runs are not charged. Output files are copied to SandBase storage and the returned URL stays valid for 7 days; download anything you need to keep.\n\n## Prompting\n\n- Describe what happens next, not what the source already shows: “Extend Video 1 forward: the baker carries the tray to the oven and the camera follows.”\n- Mention the subject and direction of movement again if continuity matters.\n- Keep the source short when you need a long extension; both count toward 45 seconds.\n\n## Limits\n\n- The returned video is the extension only; the source is not included.\n- To change the existing footage instead, use video-edit.\n\n## Also on SandBase\n\nOther HappyWan Prime endpoints: `alibaba/happywan/prime/video` (all modes in one schema), `alibaba/happywan/prime/text-to-video`, `alibaba/happywan/prime/image-to-video`, `alibaba/happywan/prime/reference-to-video`, `alibaba/happywan/prime/video-edit`. Standard tier: `alibaba/wan/3.0/video-extend`.",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/happywan/prime/video-extend/cover-3140d7ef2d9c.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/happywan/prime/video-extend/cover-v9-f20e46d49d.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/happywan/prime/video-extend",
   "published_at": "2026-12-07T00:00:00Z",
   "created_at": "2026-12-07T11:13:20.318Z"

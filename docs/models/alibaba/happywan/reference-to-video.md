@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/happywan/reference-to-video", "aspect_ratio": "16:9", "duration": 5, "images": ["https://static.sandbase.ai/examples/a8d57c63-87f9-446d-ae10-056c20c62e9c/input/911f3ec4-475e-4ddc-a1ed-f28f63bdf25b.jpg"], "prompt": "图1中的女孩走在海边木栈道上，回头对着镜头挥手，海风吹起头发，夕阳暖光", "resolution": "480p"}'
+  -d '{"model": "alibaba/happywan/reference-to-video", "aspect_ratio": "16:9", "duration": 5, "images": ["https://static.sandbase.ai/examples/baa0e65c-c869-4556-9153-5fda123b14d9/input/0c4ac695-67b6-4312-bca2-f638a91bd5eb.jpg", "https://static.sandbase.ai/examples/baa0e65c-c869-4556-9153-5fda123b14d9/input/ffebc04c-5f79-4c53-8384-3ebdfcf1f5d5.jpg"], "prompt": "The woman from Image 1 paddles the red kayak from Image 2 across a calm Norwegian fjord, steep green cliffs and a waterfall behind, she smiles at the camera, paddle dripping", "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/happywan/reference-to-video', {'aspect_ratio': '16:9', 'duration': 5, 'images': ['https://static.sandbase.ai/examples/a8d57c63-87f9-446d-ae10-056c20c62e9c/input/911f3ec4-475e-4ddc-a1ed-f28f63bdf25b.jpg'], 'prompt': '图1中的女孩走在海边木栈道上，回头对着镜头挥手，海风吹起头发，夕阳暖光', 'resolution': '480p'})
+result = SandBase().run('alibaba/happywan/reference-to-video', {'aspect_ratio': '16:9', 'duration': 5, 'images': ['https://static.sandbase.ai/examples/baa0e65c-c869-4556-9153-5fda123b14d9/input/0c4ac695-67b6-4312-bca2-f638a91bd5eb.jpg', 'https://static.sandbase.ai/examples/baa0e65c-c869-4556-9153-5fda123b14d9/input/ffebc04c-5f79-4c53-8384-3ebdfcf1f5d5.jpg'], 'prompt': 'The woman from Image 1 paddles the red kayak from Image 2 across a calm Norwegian fjord, steep green cliffs and a waterfall behind, she smiles at the camera, paddle dripping', 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -42,10 +42,11 @@ const result = await new SandBase().run("alibaba/happywan/reference-to-video", {
   "aspect_ratio": "16:9",
   "duration": 5,
   "images": [
-    "https://static.sandbase.ai/examples/a8d57c63-87f9-446d-ae10-056c20c62e9c/input/911f3ec4-475e-4ddc-a1ed-f28f63bdf25b.jpg"
+    "https://static.sandbase.ai/examples/baa0e65c-c869-4556-9153-5fda123b14d9/input/0c4ac695-67b6-4312-bca2-f638a91bd5eb.jpg",
+    "https://static.sandbase.ai/examples/baa0e65c-c869-4556-9153-5fda123b14d9/input/ffebc04c-5f79-4c53-8384-3ebdfcf1f5d5.jpg"
   ],
-  "prompt": "图1中的女孩走在海边木栈道上，回头对着镜头挥手，海风吹起头发，夕阳暖光",
-  "resolution": "480p"
+  "prompt": "The woman from Image 1 paddles the red kayak from Image 2 across a calm Norwegian fjord, steep green cliffs and a waterfall behind, she smiles at the camera, paddle dripping",
+  "resolution": "720p"
 });
 console.log(result.outputs);
 ```
@@ -57,9 +58,9 @@ c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "alibaba/happywan/reference-to-video", sandbase.Params{
 	"aspect_ratio": "16:9",
 	"duration": 5,
-	"images": []any{"https://static.sandbase.ai/examples/a8d57c63-87f9-446d-ae10-056c20c62e9c/input/911f3ec4-475e-4ddc-a1ed-f28f63bdf25b.jpg"},
-	"prompt": "图1中的女孩走在海边木栈道上，回头对着镜头挥手，海风吹起头发，夕阳暖光",
-	"resolution": "480p",
+	"images": []any{"https://static.sandbase.ai/examples/baa0e65c-c869-4556-9153-5fda123b14d9/input/0c4ac695-67b6-4312-bca2-f638a91bd5eb.jpg", "https://static.sandbase.ai/examples/baa0e65c-c869-4556-9153-5fda123b14d9/input/ffebc04c-5f79-4c53-8384-3ebdfcf1f5d5.jpg"},
+	"prompt": "The woman from Image 1 paddles the red kayak from Image 2 across a calm Norwegian fjord, steep green cliffs and a waterfall behind, she smiles at the camera, paddle dripping",
+	"resolution": "720p",
 })
 ```
 

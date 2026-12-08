@@ -320,13 +320,13 @@
     {
       "input": {
         "duration": 5,
-        "image": "https://static.sandbase.ai/examples/2a0336d0-1bc0-4da0-996e-9453e0625885/input/c6550193-5912-4ec7-993b-e2db4b9d6ab8.webp",
-        "prompt": "清晨阳光洒在南瓜地里，露珠闪烁，微风吹动叶片，镜头缓慢推近南瓜",
-        "resolution": "480p"
+        "image": "https://static.sandbase.ai/examples/6ca6d0e4-e5fc-41b2-8d3f-0b6e526a38f9/input/5953f1ee-0caf-44ef-bd00-0e95ca29943c.jpg",
+        "prompt": "The bulldog tilts its head at the camera, then shakes off the raindrops so they spray from its raincoat, rain pattering on the balcony",
+        "resolution": "720p"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/2a0336d0-1bc0-4da0-996e-9453e0625885/output/a9274443-c611-429d-80a2-0316491f400a.mp4"
+          "url": "https://static.sandbase.ai/examples/6ca6d0e4-e5fc-41b2-8d3f-0b6e526a38f9/output/49775ee8-7594-454f-8829-3cc48f1dec4e.mp4"
         }
       ],
       "default": true
@@ -334,20 +334,20 @@
     {
       "input": {
         "duration": 5,
-        "end_image": "https://static.sandbase.ai/examples/b5478f3f-50da-4a63-a862-71a7bcf32d23/input/91f64e3f-e43f-4e4b-9801-544891c23680.webp",
-        "image": "https://static.sandbase.ai/examples/b5478f3f-50da-4a63-a862-71a7bcf32d23/input/069d58b2-56b4-4b28-9b53-26b1534b8d75.webp",
-        "prompt": "小南瓜裂开，金光与白雾中出现一只小兔子",
-        "resolution": "480p"
+        "end_image": "https://static.sandbase.ai/examples/4bb1ef7f-3cf0-442d-a6bc-da8f8a577742/input/85ff6a99-0851-44a5-9001-b1aea74b8dcd.jpg",
+        "image": "https://static.sandbase.ai/examples/4bb1ef7f-3cf0-442d-a6bc-da8f8a577742/input/e3dc392b-06e2-4075-b614-6238f9d7c947.jpg",
+        "prompt": "Timelapse of a colourful chalk drawing of the solar system appearing stroke by stroke on the blackboard, chalk scratching sounds",
+        "resolution": "720p"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/b5478f3f-50da-4a63-a862-71a7bcf32d23/output/18afce11-296c-4172-80f5-1e1788ad2bd6.mp4"
+          "url": "https://static.sandbase.ai/examples/4bb1ef7f-3cf0-442d-a6bc-da8f8a577742/output/6a278f33-b3a0-4148-9247-a715be25a5b8.mp4"
         }
       ]
     }
   ],
   "readme": "# HappyWan Prime Image to Video\n\nStart a clip from your own picture. `image` becomes the exact first frame; add `end_image` and the model interpolates the motion between the two. Clips run 2–45 seconds with native audio.\n\nPrime is the faster HappyWan tier: the same inputs and output quality as standard HappyWan, with significantly shorter end-to-end generation time and a higher per-second rate. Use standard HappyWan for batch or background jobs where turnaround does not matter.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string | — | Up to 25,000 characters; longer prompts are truncated. |\n| `image` | image URL, required | — | First frame. JPEG/PNG/BMP/WebP/HEIC/HEIF/TIFF/GIF, 240–8000px per side, ≤30MB. |\n| `end_image` | image URL | — | Last frame; needs `image`. |\n| `duration` | 2–45 or `auto` | 5 | `auto` lets the model pick the length. |\n| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `aspect_ratio` | `adaptive` / `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | `adaptive` | `adaptive` follows the prompt and inputs. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |\n\n## Billing\n\nYou pay for output seconds only: $0.068 at 480p, $0.14 at 720p, $0.28 at 1080p. Input images, audio, and video are not metered.\n\n| Output | 480p | 720p | 1080p |\n|---|---|---|---|\n| 2s | $0.136 | $0.28 | $0.56 |\n| 5s (default) | $0.34 | $0.70 | $1.40 |\n| 10s | $0.68 | $1.40 | $2.80 |\n| 45s | $3.06 | $6.30 | $12.60 |\n\nWith `duration: \"auto\"` the run is pre-authorized at 45 seconds, then settled on the length that was actually generated. Failed runs are not charged. Output files are copied to SandBase storage and the returned URL stays valid for 7 days; download anything you need to keep.\n\n## Prompting\n\n- Describe what moves, not what is already visible: “she turns toward the lens as wind lifts her scarf”.\n- With two frames, keep them compatible in framing and lighting, or describe the transition explicitly.\n- Leave `aspect_ratio` on `adaptive` to keep the image's own proportions.\n\n> The subject slowly turns toward the camera as a breeze moves the fabric; subtle handheld push-in, natural daylight, no dialogue.\n\n## Limits\n\n- Reference images, videos, and audio are not accepted here; use reference-to-video instead.\n\n## Also on SandBase\n\nOther HappyWan Prime endpoints: `alibaba/happywan/prime/video` (all modes in one schema), `alibaba/happywan/prime/text-to-video`, `alibaba/happywan/prime/reference-to-video`, `alibaba/happywan/prime/video-edit`, `alibaba/happywan/prime/video-extend`. Standard tier: `alibaba/wan/3.0/image-to-video`.",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/happywan/prime/image-to-video/cover-cb909907f440.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/happywan/prime/image-to-video/cover-v9-0373388bb6.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/happywan/prime/image-to-video",
   "published_at": "2026-12-07T00:00:00Z",
   "created_at": "2026-12-07T11:03:21.94Z"

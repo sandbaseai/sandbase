@@ -41,7 +41,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/happywan/prime/image-to-video", "duration": 5, "image": "https://static.sandbase.ai/examples/2a0336d0-1bc0-4da0-996e-9453e0625885/input/c6550193-5912-4ec7-993b-e2db4b9d6ab8.webp", "prompt": "清晨阳光洒在南瓜地里，露珠闪烁，微风吹动叶片，镜头缓慢推近南瓜", "resolution": "480p"}'
+  -d '{"model": "alibaba/happywan/prime/image-to-video", "duration": 5, "image": "https://static.sandbase.ai/examples/6ca6d0e4-e5fc-41b2-8d3f-0b6e526a38f9/input/5953f1ee-0caf-44ef-bd00-0e95ca29943c.jpg", "prompt": "The bulldog tilts its head at the camera, then shakes off the raindrops so they spray from its raincoat, rain pattering on the balcony", "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -49,7 +49,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/happywan/prime/image-to-video', {'duration': 5, 'image': 'https://static.sandbase.ai/examples/2a0336d0-1bc0-4da0-996e-9453e0625885/input/c6550193-5912-4ec7-993b-e2db4b9d6ab8.webp', 'prompt': '清晨阳光洒在南瓜地里，露珠闪烁，微风吹动叶片，镜头缓慢推近南瓜', 'resolution': '480p'})
+result = SandBase().run('alibaba/happywan/prime/image-to-video', {'duration': 5, 'image': 'https://static.sandbase.ai/examples/6ca6d0e4-e5fc-41b2-8d3f-0b6e526a38f9/input/5953f1ee-0caf-44ef-bd00-0e95ca29943c.jpg', 'prompt': 'The bulldog tilts its head at the camera, then shakes off the raindrops so they spray from its raincoat, rain pattering on the balcony', 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -60,9 +60,9 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("alibaba/happywan/prime/image-to-video", {
   "duration": 5,
-  "image": "https://static.sandbase.ai/examples/2a0336d0-1bc0-4da0-996e-9453e0625885/input/c6550193-5912-4ec7-993b-e2db4b9d6ab8.webp",
-  "prompt": "清晨阳光洒在南瓜地里，露珠闪烁，微风吹动叶片，镜头缓慢推近南瓜",
-  "resolution": "480p"
+  "image": "https://static.sandbase.ai/examples/6ca6d0e4-e5fc-41b2-8d3f-0b6e526a38f9/input/5953f1ee-0caf-44ef-bd00-0e95ca29943c.jpg",
+  "prompt": "The bulldog tilts its head at the camera, then shakes off the raindrops so they spray from its raincoat, rain pattering on the balcony",
+  "resolution": "720p"
 });
 console.log(result.outputs);
 ```
@@ -73,9 +73,9 @@ console.log(result.outputs);
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "alibaba/happywan/prime/image-to-video", sandbase.Params{
 	"duration": 5,
-	"image": "https://static.sandbase.ai/examples/2a0336d0-1bc0-4da0-996e-9453e0625885/input/c6550193-5912-4ec7-993b-e2db4b9d6ab8.webp",
-	"prompt": "清晨阳光洒在南瓜地里，露珠闪烁，微风吹动叶片，镜头缓慢推近南瓜",
-	"resolution": "480p",
+	"image": "https://static.sandbase.ai/examples/6ca6d0e4-e5fc-41b2-8d3f-0b6e526a38f9/input/5953f1ee-0caf-44ef-bd00-0e95ca29943c.jpg",
+	"prompt": "The bulldog tilts its head at the camera, then shakes off the raindrops so they spray from its raincoat, rain pattering on the balcony",
+	"resolution": "720p",
 })
 ```
 

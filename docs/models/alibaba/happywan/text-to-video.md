@@ -41,7 +41,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/happywan/text-to-video", "aspect_ratio": "16:9", "duration": 5, "prompt": "A red paper lantern drifts down a quiet canal at dusk, warm reflections ripple on the water, gentle string music", "resolution": "480p"}'
+  -d '{"model": "alibaba/happywan/text-to-video", "aspect_ratio": "16:9", "duration": 5, "prompt": "In a sunny Brooklyn park, a Black grandmother in a purple cardigan jogs beside her seven-year-old grandson in a red helmet as he wobbles on his first bike ride, she lets go of the seat and he pedals on his own, she claps and shouts, \"You'\''ve got it, keep going!\"", "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -49,7 +49,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/happywan/text-to-video', {'aspect_ratio': '16:9', 'duration': 5, 'prompt': 'A red paper lantern drifts down a quiet canal at dusk, warm reflections ripple on the water, gentle string music', 'resolution': '480p'})
+result = SandBase().run('alibaba/happywan/text-to-video', {'aspect_ratio': '16:9', 'duration': 5, 'prompt': 'In a sunny Brooklyn park, a Black grandmother in a purple cardigan jogs beside her seven-year-old grandson in a red helmet as he wobbles on his first bike ride, she lets go of the seat and he pedals on his own, she claps and shouts, "You\'ve got it, keep going!"', 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -61,8 +61,8 @@ import { SandBase } from "@sandbaseai/sdk";
 const result = await new SandBase().run("alibaba/happywan/text-to-video", {
   "aspect_ratio": "16:9",
   "duration": 5,
-  "prompt": "A red paper lantern drifts down a quiet canal at dusk, warm reflections ripple on the water, gentle string music",
-  "resolution": "480p"
+  "prompt": "In a sunny Brooklyn park, a Black grandmother in a purple cardigan jogs beside her seven-year-old grandson in a red helmet as he wobbles on his first bike ride, she lets go of the seat and he pedals on his own, she claps and shouts, \"You've got it, keep going!\"",
+  "resolution": "720p"
 });
 console.log(result.outputs);
 ```
@@ -74,8 +74,8 @@ c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "alibaba/happywan/text-to-video", sandbase.Params{
 	"aspect_ratio": "16:9",
 	"duration": 5,
-	"prompt": "A red paper lantern drifts down a quiet canal at dusk, warm reflections ripple on the water, gentle string music",
-	"resolution": "480p",
+	"prompt": "In a sunny Brooklyn park, a Black grandmother in a purple cardigan jogs beside her seven-year-old grandson in a red helmet as he wobbles on his first bike ride, she lets go of the seat and he pedals on his own, she claps and shouts, \"You've got it, keep going!\"",
+	"resolution": "720p",
 })
 ```
 

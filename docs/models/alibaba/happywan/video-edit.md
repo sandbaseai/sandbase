@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/happywan/video-edit", "prompt": "将整个画面转换为黏土风格", "resolution": "480p", "video": "https://static.sandbase.ai/examples/b46ea837-7168-49da-83e7-922e66d4f370/input/72207043-7201-4daf-90c4-5308a1048129.mp4"}'
+  -d '{"model": "alibaba/happywan/video-edit", "prompt": "Turn Video 1 into a hand-painted watercolour animation with soft paper texture and visible brush strokes, keep the motion and people the same", "video": "https://static.sandbase.ai/examples/945db8cb-f5bf-4128-bc8f-1cd927784c1a/input/0057f048-c158-4987-a802-1cf9ba449cc8.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/happywan/video-edit', {'prompt': '将整个画面转换为黏土风格', 'resolution': '480p', 'video': 'https://static.sandbase.ai/examples/b46ea837-7168-49da-83e7-922e66d4f370/input/72207043-7201-4daf-90c4-5308a1048129.mp4'})
+result = SandBase().run('alibaba/happywan/video-edit', {'prompt': 'Turn Video 1 into a hand-painted watercolour animation with soft paper texture and visible brush strokes, keep the motion and people the same', 'video': 'https://static.sandbase.ai/examples/945db8cb-f5bf-4128-bc8f-1cd927784c1a/input/0057f048-c158-4987-a802-1cf9ba449cc8.mp4'})
 print(result["outputs"])
 ```
 
@@ -39,9 +39,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("alibaba/happywan/video-edit", {
-  "prompt": "将整个画面转换为黏土风格",
-  "resolution": "480p",
-  "video": "https://static.sandbase.ai/examples/b46ea837-7168-49da-83e7-922e66d4f370/input/72207043-7201-4daf-90c4-5308a1048129.mp4"
+  "prompt": "Turn Video 1 into a hand-painted watercolour animation with soft paper texture and visible brush strokes, keep the motion and people the same",
+  "video": "https://static.sandbase.ai/examples/945db8cb-f5bf-4128-bc8f-1cd927784c1a/input/0057f048-c158-4987-a802-1cf9ba449cc8.mp4"
 });
 console.log(result.outputs);
 ```
@@ -51,9 +50,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "alibaba/happywan/video-edit", sandbase.Params{
-	"prompt": "将整个画面转换为黏土风格",
-	"resolution": "480p",
-	"video": "https://static.sandbase.ai/examples/b46ea837-7168-49da-83e7-922e66d4f370/input/72207043-7201-4daf-90c4-5308a1048129.mp4",
+	"prompt": "Turn Video 1 into a hand-painted watercolour animation with soft paper texture and visible brush strokes, keep the motion and people the same",
+	"video": "https://static.sandbase.ai/examples/945db8cb-f5bf-4128-bc8f-1cd927784c1a/input/0057f048-c158-4987-a802-1cf9ba449cc8.mp4",
 })
 ```
 

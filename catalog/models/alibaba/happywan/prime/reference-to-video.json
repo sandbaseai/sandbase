@@ -249,14 +249,15 @@
         "aspect_ratio": "16:9",
         "duration": 5,
         "images": [
-          "https://static.sandbase.ai/examples/cef3a985-e125-4c81-ab7c-1e338d669f71/input/c1fc0c9e-cfee-4d51-b290-72fb91995744.jpg"
+          "https://static.sandbase.ai/examples/0e61dc55-1e28-460f-b8c7-6b5c188e59d9/input/07258c64-5eba-4820-a542-37c62ee24ec5.jpg",
+          "https://static.sandbase.ai/examples/0e61dc55-1e28-460f-b8c7-6b5c188e59d9/input/6f29f28f-a112-43fb-b880-19b3171700d5.jpg"
         ],
-        "prompt": "图1中的女孩走在海边木栈道上，回头对着镜头挥手，海风吹起头发，夕阳暖光",
-        "resolution": "480p"
+        "prompt": "The piper from Image 1 stands on the grass in front of the castle from Image 2 and plays a slow Scottish air on his bagpipes, his kilt moving in the wind, camera slowly circles him",
+        "resolution": "720p"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/cef3a985-e125-4c81-ab7c-1e338d669f71/output/7f21de01-3660-4b3b-ab75-1c4e898ce0ff.mp4"
+          "url": "https://static.sandbase.ai/examples/0e61dc55-1e28-460f-b8c7-6b5c188e59d9/output/e617d603-bcc9-4b7e-b072-92d3150b8e41.mp4"
         }
       ],
       "default": true
@@ -266,26 +267,21 @@
         "aspect_ratio": "16:9",
         "duration": 5,
         "images": [
-          "https://static.sandbase.ai/examples/ac27d0bd-124c-4296-9462-6c59b299cbaf/input/134d97b3-447f-42d9-b155-78bcf75049a3.jpg",
-          "https://static.sandbase.ai/examples/ac27d0bd-124c-4296-9462-6c59b299cbaf/input/9afdc083-5d68-4433-81ee-d72f34928189.png",
-          "https://static.sandbase.ai/examples/ac27d0bd-124c-4296-9462-6c59b299cbaf/input/4a1044a8-eafc-421f-bfc6-307c1be05b2b.png",
-          "https://static.sandbase.ai/examples/ac27d0bd-124c-4296-9462-6c59b299cbaf/input/5afe23fa-82b6-4814-900a-321e0e6fff0c.png"
+          "https://static.sandbase.ai/examples/5c5358f6-e070-4ef6-8f8b-b40894f05d3d/input/8b4eebdf-f4d7-45bc-a9f7-a0ce934435fe.jpg",
+          "https://static.sandbase.ai/examples/5c5358f6-e070-4ef6-8f8b-b40894f05d3d/input/878cf086-36c4-4118-b368-c0086ff17a8f.jpg"
         ],
-        "prompt": "视频1抱着图3，在图4的椅子上弹奏一支舒缓的乡村民谣，并说道：\"今天的阳光真好。\"图1手中拿着图2，路过视频1，把图2放到旁边的桌子上。",
-        "resolution": "480p",
-        "videos": [
-          "https://static.sandbase.ai/examples/ac27d0bd-124c-4296-9462-6c59b299cbaf/input/56a500f5-4916-4bf0-a542-e710babc4c5d.mp4"
-        ]
+        "prompt": "In a sunny country kitchen, the grandmother from Image 1 turns the crank of the pasta machine from Image 2, a long sheet of fresh pasta comes out, she lifts it up to the camera and says in Italian, \"Ecco, la pasta fresca!\"",
+        "resolution": "720p"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/ac27d0bd-124c-4296-9462-6c59b299cbaf/output/c8a6b35d-9320-4d44-971b-c716ba30becc.mp4"
+          "url": "https://static.sandbase.ai/examples/5c5358f6-e070-4ef6-8f8b-b40894f05d3d/output/b96ed265-8158-4f15-b1de-962a2a9d9de9.mp4"
         }
       ]
     }
   ],
   "readme": "# HappyWan Prime Reference to Video\n\nGenerate a new shot that reuses what you already have: faces and products from images, motion and framing from clips, voices and music from audio. The prompt decides how the references come together.\n\nPrime is the faster HappyWan tier: the same inputs and output quality as standard HappyWan, with significantly shorter end-to-end generation time and a higher per-second rate. Use standard HappyWan for batch or background jobs where turnaround does not matter.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string | — | Up to 25,000 characters; longer prompts are truncated. |\n| `images` | image URL[] (≤50) | — | Referenced as Image 1, Image 2, … |\n| `videos` | video URL[] (≤10) | — | MP4/MOV, 2–45s each, 45s total, 24–60fps, ≤200MB. Referenced as Video 1, … |\n| `audios` | audio URL[] (≤10) | — | WAV/MP3, 2–45s each, 45s total, ≤15MB. Referenced as Audio 1, … |\n| `duration` | 2–45 or `auto` | 5 | `auto` lets the model pick the length. |\n| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `aspect_ratio` | `adaptive` / `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | `adaptive` | `adaptive` follows the prompt and inputs. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |\n\nSend at least one of `images`, `videos`, or `audios`; any combination works.\n\n## Billing\n\nOutput seconds bill at $0.068 at 480p, $0.14 at 720p, $0.28 at 1080p. Reference `videos` bill at the lower input rate, $0.0408 at 480p, $0.084 at 720p, $0.168 at 1080p, on their total length (rounded up, counted up to 45s). Input images and audio are not metered. If the reference video length cannot be read, 15s is assumed.\n\n| Request | 480p | 720p | 1080p |\n|---|---|---|---|\n| 5s output (default) | $0.34 | $0.70 | $1.40 |\n| 10s output | $0.68 | $1.40 | $2.80 |\n| 45s output | $3.06 | $6.30 | $12.60 |\n| 5s output + 8s reference video | $0.6664 | $1.372 | $2.744 |\n| 5s output + 15s reference videos | $0.952 | $1.96 | $3.92 |\n\nWith `duration: \"auto\"` the run is pre-authorized at 45 seconds, then settled on the length that was actually generated. Failed runs are not charged. Output files are copied to SandBase storage and the returned URL stays valid for 7 days; download anything you need to keep.\n\n## Prompting\n\n- Give every reference a job: “Image 1 is the cyclist, Video 1 provides the camera move.”\n- Several images of the same subject from different angles hold identity better than one.\n- Keep reference audio short and focused on the voice or sound you want carried over.\n\n> Image 1 is the cyclist; Video 1 supplies the camera movement. She rides through a rainy city at night in the same red jacket, with quiet traffic in the background.\n\n## Limits\n\n- Up to 50 images, 10 videos (45s total), and 10 audio clips (45s total).\n- Reference video length plus output length must stay within 45 seconds.\n- First/last frames are not accepted here; use image-to-video.\n\n## Also on SandBase\n\nOther HappyWan Prime endpoints: `alibaba/happywan/prime/video` (all modes in one schema), `alibaba/happywan/prime/text-to-video`, `alibaba/happywan/prime/image-to-video`, `alibaba/happywan/prime/video-edit`, `alibaba/happywan/prime/video-extend`. Standard tier: `alibaba/wan/3.0/reference-to-video`.",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/happywan/prime/reference-to-video/cover-7b1200bc6707.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/happywan/prime/reference-to-video/cover-v9-a2bcb08df9.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/happywan/prime/reference-to-video",
   "published_at": "2026-12-07T00:00:00Z",
   "created_at": "2026-12-07T11:06:25.138Z"

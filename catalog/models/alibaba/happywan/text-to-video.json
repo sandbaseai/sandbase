@@ -312,32 +312,32 @@
       "input": {
         "aspect_ratio": "16:9",
         "duration": 5,
-        "prompt": "A red paper lantern drifts down a quiet canal at dusk, warm reflections ripple on the water, gentle string music",
-        "resolution": "480p"
+        "prompt": "In a sunny Brooklyn park, a Black grandmother in a purple cardigan jogs beside her seven-year-old grandson in a red helmet as he wobbles on his first bike ride, she lets go of the seat and he pedals on his own, she claps and shouts, \"You've got it, keep going!\"",
+        "resolution": "720p"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/36cabfca-ceed-4611-8928-b85ac9ca14e0/output/c943005a-f59a-40dd-be01-d684ad0d2e09.mp4"
+          "url": "https://static.sandbase.ai/examples/1911c75f-aa02-4293-960e-f809370c6ad1/output/9a16a946-2547-49e0-965a-e654e8e7927b.mp4"
         }
       ],
       "default": true
     },
     {
       "input": {
-        "aspect_ratio": "16:9",
-        "duration": 5,
-        "prompt": "一位老街咖啡师在清晨拉花，蒸汽缓缓升起，镜头从杯口拉远到整间小店，背景有轻快的爵士乐",
-        "resolution": "480p"
+        "aspect_ratio": "21:9",
+        "duration": 10,
+        "prompt": "Tracking shot alongside a rowing eight gliding over the Charles River in Boston at dawn, eight rowers in navy kit pull in perfect rhythm, the coxswain calls \"Stroke! Stroke!\", mist on the water, oars splashing, the Boston skyline in soft pink light",
+        "resolution": "720p"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/f12e1b4a-4128-42f2-82af-0fa66fd008e5/output/6fd58f3a-6436-4041-9ee6-1e14171a6758.mp4"
+          "url": "https://static.sandbase.ai/examples/95bae674-a9b5-4538-bd0c-f5f613f90234/output/05dc23f9-64e4-4cb5-9d28-81bb6860f615.mp4"
         }
       ]
     }
   ],
   "readme": "# HappyWan Text to Video\n\nWrite a scene and get back a 2–45 second, 24fps clip with matching dialogue, music, and sound effects. No images or reference media are needed.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 25,000 characters; longer prompts are truncated. |\n| `duration` | 2–45 or `auto` | 5 | `auto` lets the model pick the length. |\n| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `aspect_ratio` | `adaptive` / `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | `adaptive` | `adaptive` follows the prompt and inputs. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |\n\n## Billing\n\nYou pay for output seconds only: $0.05 at 480p, $0.10 at 720p, $0.20 at 1080p. Input images, audio, and video are not metered.\n\n| Output | 480p | 720p | 1080p |\n|---|---|---|---|\n| 2s | $0.10 | $0.20 | $0.40 |\n| 5s (default) | $0.25 | $0.50 | $1.00 |\n| 10s | $0.50 | $1.00 | $2.00 |\n| 45s | $2.25 | $4.50 | $9.00 |\n\nWith `duration: \"auto\"` the run is pre-authorized at 45 seconds, then settled on the length that was actually generated. Failed runs are not charged. Output files are copied to SandBase storage and the returned URL stays valid for 7 days; download anything you need to keep.\n\n## Prompting\n\n- Cover subject, action, setting, camera, light, and sound in one or two sentences each.\n- Spell out camera timing, e.g. “holds for two seconds, then cranes up over the rooftops”.\n- Quote dialogue and say who speaks it.\n\n> At night a kitten trots along a wet rooftop; neon signs flicker across the city behind it. Low tracking shot that rises as it leaps a gap, soft rain and distant traffic.\n\n## Limits\n\n- This endpoint accepts no media inputs. To animate a picture use image-to-video; to steer with references use reference-to-video.\n\n## Also on SandBase\n\nOther HappyWan endpoints: `alibaba/happywan/video` (all modes in one schema), `alibaba/happywan/image-to-video`, `alibaba/happywan/reference-to-video`, `alibaba/happywan/video-edit`, `alibaba/happywan/video-extend`.",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/happywan/text-to-video/cover-a1e850f7ed19.webp",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/happywan/text-to-video/cover-v9-c8f38cbfbc.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/happywan/text-to-video",
   "published_at": "2026-12-07T00:00:00Z",
   "created_at": "2026-12-07T10:42:11.367Z"
