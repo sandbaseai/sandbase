@@ -1,6 +1,6 @@
-# Google models API: 92 endpoints with pricing and code examples
+# Google models API: 95 endpoints with pricing and code examples
 
-Call 92 Google models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 95 Google models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -37,6 +37,7 @@ Call 92 Google models through SandBase with one API key: no separate account, on
 | [`google/gemini-4-neon`](../models/google/gemini-4-neon.md) | Gemini 4 Neon is a fast, mid-priced model in Google's Gemini 4 family, released on November 18, 2026. Google built it for coding and… | $3 input / $15 output per 1M tokens |
 | [`google/gemini-answer`](../models/google/gemini-answer.md) | Get the answer Google Gemini gives for a question in the Gemini web app, with answer text, cited sources and a token for follow-up… | $0.01 per call |
 | [`google/gemini-nano-banana-2.1`](../models/google/gemini-nano-banana-2.1.md) | Nano Banana 2.1 (Gemini Nano Banana 2.1) is Google's Flash-tier image generation and editing model, succeeding Nano Banana 2 and producing… | $1.5 input / $7.5 output per 1M tokens |
+| [`google/gemini-nano-banana-3`](../models/google/gemini-nano-banana-3.md) | Nano Banana 3 (Gemini Nano Banana 3) is Google's most precise image generation and editing model, producing images alongside text through… | $1.5 input / $7.5 output per 1M tokens |
 | [`google/gemini-omni-1.1-flash-preview`](../models/google/gemini-omni-1.1-flash-preview.md) | Gemini Omni 1.1 Flash Preview is Google's natively multimodal Omni model, served through the Gemini Interactions API… | $1.5 input / $9 output per 1M tokens |
 | [`google/gemini-omni-1.2-flash`](../models/google/gemini-omni-1.2-flash.md) | Gemini Omni 1.2 Flash is Google's natively multimodal Omni model, served through the Gemini Interactions API (/v1beta/interactions). It… | $1.5 input / $9 output per 1M tokens |
 | [`google/gemini-omni-flash-preview`](../models/google/gemini-omni-flash-preview.md) | Gemini Omni Flash Preview is Google's natively multimodal Omni model, served through the Gemini Interactions API (/v1beta/interactions).… | $1.5 input / $9 output per 1M tokens |
@@ -68,6 +69,8 @@ Call 92 Google models through SandBase with one API key: no separate account, on
 | [`google/nano-banana-2.1`](../models/google/nano-banana-2.1.md) | Nano Banana 2.1 is Google's latest fast image generation model, with better prompt adherence, cleaner text rendering, extreme aspect… | from $0.04 to $0.149 per run, depending on parameters |
 | [`google/nano-banana-2.1/edit`](../models/google/nano-banana-2.1/edit.md) | Nano Banana 2.1 Edit is Google's latest fast image editing model, fusing up to 14 reference images with stronger subject consistency and… | from $0.044 to $0.153 per run, depending on parameters |
 | [`google/nano-banana-2/edit`](../models/google/nano-banana-2/edit.md) | Nano Banana 2 is Google's new state-of-the-art image generation and editing model | from $0.045 to $0.165 per run, depending on parameters |
+| [`google/nano-banana-3`](../models/google/nano-banana-3.md) | Nano Banana 3 is Google's most precise fast image generation model, with native 1K to 8K output, extreme aspect ratios and optional web… | from $0.0336 to $0.3542 per run, depending on parameters |
+| [`google/nano-banana-3/edit`](../models/google/nano-banana-3/edit.md) | Nano Banana 3 Edit is Google's most precise image editing model, merging multiple reference images with strong subject consistency and 1K… | from $0.0336 to $0.3542 per run, depending on parameters |
 | [`google/nano-banana-pro`](../models/google/nano-banana-pro.md) | Nano Banana Pro is Google's new state-of-the-art image generation and editing model | from $0.134 to $0.24 per run, depending on parameters |
 | [`google/nano-banana-pro/edit`](../models/google/nano-banana-pro/edit.md) | Nano Banana Pro is Google's new state-of-the-art image generation and editing model | from $0.1362 to $0.2422 per run, depending on parameters |
 | [`google/news`](../models/google/news.md) | Search Google News by keyword, topic or publication and get headlines with source, date, thumbnail and story clusters, localized by… | $0.01 per call |

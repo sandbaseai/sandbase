@@ -52,6 +52,7 @@
  "google/gemini-4-hydrogen": 0.05,
  "google/gemini-4-neon": 0.05,
  "google/gemini-nano-banana-2.1": 1,
+ "google/gemini-nano-banana-3": 1,
  "minimax/minimax-m2.5": 0.1,
  "minimax/minimax-m2.7": 0.2,
  "minimax/minimax-m3": 0.2,

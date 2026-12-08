@@ -374,6 +374,12 @@
    "owned_by": "google"
   },
   {
+   "id": "google/gemini-nano-banana-3",
+   "object": "model",
+   "created": 0,
+   "owned_by": "google"
+  },
+  {
    "id": "google/gemini-omni-1.1-flash-preview",
    "object": "model",
    "created": 0,

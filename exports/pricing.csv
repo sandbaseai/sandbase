@@ -1185,6 +1185,7 @@ google/gemini-4-hydrogen,llm,Google,per_token,,1.5,7.5,,,,sync,POST /v1/chat/com
 google/gemini-4-neon,llm,Google,per_token,,3,15,,,,sync,POST /v1/chat/completions
 google/gemini-answer,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
 google/gemini-nano-banana-2.1,llm,Google,per_token,,1.5,7.5,,,,sync,POST /v1/chat/completions
+google/gemini-nano-banana-3,llm,Google,per_token,,1.5,7.5,,,,sync,POST /v1/chat/completions
 google/gemini-omni-1.1-flash-preview,llm,Google,per_token,,1.5,9,,,,sync,POST /v1/chat/completions
 google/gemini-omni-1.2-flash,llm,Google,per_token,,1.5,9,,,,sync,POST /v1/chat/completions
 google/gemini-omni-flash-preview,llm,Google,per_token,,1.5,9,,,,sync,POST /v1/chat/completions
@@ -1216,6 +1217,8 @@ google/nano-banana-2-lite/edit,image,Google,per_call,0.0336,,,,,,async,POST /v1/
 google/nano-banana-2.1,image,Google,formula,,,,0.04,0.149,,async,POST /v1/run
 google/nano-banana-2.1/edit,image,Google,formula,,,,0.044,0.153,,async,POST /v1/run
 google/nano-banana-2/edit,image,Google,formula,,,,0.045,0.165,,async,POST /v1/run
+google/nano-banana-3,image,Google,formula,,,,0.0336,0.3542,,async,POST /v1/run
+google/nano-banana-3/edit,image,Google,formula,,,,0.0336,0.3542,,async,POST /v1/run
 google/nano-banana-pro,image,Google,formula,,,,0.134,0.24,,async,POST /v1/run
 google/nano-banana-pro/edit,image,Google,formula,,,,0.1362,0.2422,,async,POST /v1/run
 google/news,api,Google,per_call,0.01,,,,,,sync,POST /v1/run

@@ -1,12 +1,12 @@
 # SandBase capability index
 
-2993 capabilities · generated 2026-12-08T16:23:40Z
+2996 capabilities · generated 2026-12-08T20:22:09Z
 
 - [api](#api) (2248)
 - [audio](#audio) (146)
 - [embedding](#embedding) (2)
-- [image](#image) (227)
-- [llm](#llm) (138)
+- [image](#image) (229)
+- [llm](#llm) (139)
 - [video](#video) (232)
 
 ## api
@@ -2482,6 +2482,8 @@
 | [`google/nano-banana-2.1`](models/google/nano-banana-2.1.md) | 0.04–0.149 | async | Nano Banana 2.1 is Google's latest fast image generation model, with better prompt adherence, cleaner text rendering,… |
 | [`google/nano-banana-2.1/edit`](models/google/nano-banana-2.1/edit.md) | 0.044–0.153 | async | Nano Banana 2.1 Edit is Google's latest fast image editing model, fusing up to 14 reference images with stronger… |
 | [`google/nano-banana-2/edit`](models/google/nano-banana-2/edit.md) | 0.045–0.165 | async | Nano Banana 2 is Google's new state-of-the-art image generation and editing model |
+| [`google/nano-banana-3`](models/google/nano-banana-3.md) | 0.0336–0.3542 | async | Nano Banana 3 is Google's most precise fast image generation model, with native 1K to 8K output, extreme aspect ratios… |
+| [`google/nano-banana-3/edit`](models/google/nano-banana-3/edit.md) | 0.0336–0.3542 | async | Nano Banana 3 Edit is Google's most precise image editing model, merging multiple reference images with strong subject… |
 | [`google/nano-banana-pro`](models/google/nano-banana-pro.md) | 0.134–0.24 | async | Nano Banana Pro is Google's new state-of-the-art image generation and editing model |
 | [`google/nano-banana-pro/edit`](models/google/nano-banana-pro/edit.md) | 0.1362–0.2422 | async | Nano Banana Pro is Google's new state-of-the-art image generation and editing model |
 | [`hidream-ai/hidream-o1/dev`](models/hidream-ai/hidream-o1/dev.md) | 0.02 / call | async | Hidream O1 Dev by hidream-ai - generate stunning images from text prompts with state-of-the-art AI. Supports multiple… |
@@ -2719,6 +2721,7 @@
 | [`google/gemini-4-hydrogen`](models/google/gemini-4-hydrogen.md) | 1.5 / 7.5 per 1M tok | sync | Gemini 4 Hydrogen is the high-efficiency model of Google's Gemini 4 family, released on November 12, 2026. Google… |
 | [`google/gemini-4-neon`](models/google/gemini-4-neon.md) | 3 / 15 per 1M tok | sync | Gemini 4 Neon is a fast, mid-priced model in Google's Gemini 4 family, released on November 18, 2026. Google built it… |
 | [`google/gemini-nano-banana-2.1`](models/google/gemini-nano-banana-2.1.md) | 1.5 / 7.5 per 1M tok | sync | Nano Banana 2.1 (Gemini Nano Banana 2.1) is Google's Flash-tier image generation and editing model, succeeding Nano… |
+| [`google/gemini-nano-banana-3`](models/google/gemini-nano-banana-3.md) | 1.5 / 7.5 per 1M tok | sync | Nano Banana 3 (Gemini Nano Banana 3) is Google's most precise image generation and editing model, producing images… |
 | [`google/gemini-omni-1.1-flash-preview`](models/google/gemini-omni-1.1-flash-preview.md) | 1.5 / 9 per 1M tok | sync | Gemini Omni 1.1 Flash Preview is Google's natively multimodal Omni model, served through the Gemini Interactions API… |
 | [`google/gemini-omni-1.2-flash`](models/google/gemini-omni-1.2-flash.md) | 1.5 / 9 per 1M tok | sync | Gemini Omni 1.2 Flash is Google's natively multimodal Omni model, served through the Gemini Interactions API… |
 | [`google/gemini-omni-flash-preview`](models/google/gemini-omni-flash-preview.md) | 1.5 / 9 per 1M tok | sync | Gemini Omni Flash Preview is Google's natively multimodal Omni model, served through the Gemini Interactions API… |

@@ -1,0 +1,350 @@
+{
+  "name": "google/nano-banana-3/edit",
+  "display_name": "Nano Banana 3 Edit",
+  "type": "image",
+  "vendor": "Google",
+  "vendor_slug": "google",
+  "description": "Nano Banana 3 Edit is Google's most precise image editing model, merging multiple reference images with strong subject consistency and 1K to 8K output.",
+  "tags": [
+    "image-to-image",
+    "commercial"
+  ],
+  "capabilities": [
+    "image-to-image",
+    "commercial"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt",
+      "images"
+    ],
+    "properties": {
+      "images": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Images",
+        "examples": [
+          "https://ai.google.dev/static/gemini-api/docs/images/man_in_white_glasses.jpg"
+        ],
+        "description": "The URLs of the images to use for image-to-image generation or image editing."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "default": "Make a 3 panel comic in a gritty, noir art style with high-contrast black and white inks. Put the character in a humurous scene.",
+        "maxLength": 50000,
+        "minLength": 3,
+        "description": "The text prompt to generate an image from."
+      },
+      "background": {
+        "enum": [
+          "auto",
+          "transparent",
+          "opaque"
+        ],
+        "type": "string",
+        "title": "Background",
+        "default": "auto",
+        "description": "Background mode. auto lets the model decide from the prompt and input images; transparent returns an RGBA PNG with an alpha channel; opaque forces a solid background."
+      },
+      "resolution": {
+        "enum": [
+          "1K",
+          "2K",
+          "4K",
+          "8K"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "1K",
+        "description": "The resolution of the image to generate."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "21:9",
+          "16:9",
+          "3:2",
+          "4:3",
+          "5:4",
+          "1:1",
+          "4:5",
+          "3:4",
+          "2:3",
+          "9:16",
+          "4:1",
+          "1:4",
+          "8:1",
+          "1:8"
+        ],
+        "type": "string",
+        "title": "Aspect Ratio",
+        "description": "The aspect ratio of the generated image. Leave empty to keep the aspect ratio of the input image."
+      },
+      "output_format": {
+        "enum": [
+          "jpeg",
+          "png"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "png",
+        "description": "The format of the generated image."
+      },
+      "enable_web_search": {
+        "type": "boolean",
+        "title": "Web Search",
+        "default": false,
+        "description": "Enable Google web search grounding to provide background context for image generation."
+      },
+      "enable_image_search": {
+        "type": "boolean",
+        "title": "Image Search",
+        "default": false,
+        "description": "Enable Google image search to retrieve web images as visual background reference for generation."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "((params.resolution ?? \"1K\") == \"8K\" ? 0.3402 : (params.resolution ?? \"1K\") == \"4K\" ? 0.113 : (params.resolution ?? \"1K\") == \"2K\" ? 0.0504 : 0.0336) + (((params.enable_web_search ?? false) || (params.enable_image_search ?? false)) ? 0.014 : 0.0)",
+    "formula_variables": [
+      "params.enable_image_search",
+      "params.enable_web_search",
+      "params.resolution"
+    ],
+    "reference_price": 0.0336,
+    "price_examples": [
+      {
+        "params": {
+          "enable_image_search": false,
+          "enable_web_search": false,
+          "resolution": "1K"
+        },
+        "usd": 0.0336
+      },
+      {
+        "params": {
+          "enable_image_search": false,
+          "enable_web_search": false,
+          "resolution": "2K"
+        },
+        "usd": 0.0504
+      },
+      {
+        "params": {
+          "enable_image_search": false,
+          "enable_web_search": false,
+          "resolution": "4K"
+        },
+        "usd": 0.113
+      },
+      {
+        "params": {
+          "enable_image_search": false,
+          "enable_web_search": false,
+          "resolution": "8K"
+        },
+        "usd": 0.3402
+      },
+      {
+        "params": {
+          "enable_image_search": false,
+          "enable_web_search": true,
+          "resolution": "1K"
+        },
+        "usd": 0.0476
+      },
+      {
+        "params": {
+          "enable_image_search": false,
+          "enable_web_search": true,
+          "resolution": "2K"
+        },
+        "usd": 0.0644
+      },
+      {
+        "params": {
+          "enable_image_search": false,
+          "enable_web_search": true,
+          "resolution": "4K"
+        },
+        "usd": 0.127
+      },
+      {
+        "params": {
+          "enable_image_search": false,
+          "enable_web_search": true,
+          "resolution": "8K"
+        },
+        "usd": 0.3542
+      },
+      {
+        "params": {
+          "enable_image_search": true,
+          "enable_web_search": false,
+          "resolution": "1K"
+        },
+        "usd": 0.0476
+      },
+      {
+        "params": {
+          "enable_image_search": true,
+          "enable_web_search": false,
+          "resolution": "2K"
+        },
+        "usd": 0.0644
+      },
+      {
+        "params": {
+          "enable_image_search": true,
+          "enable_web_search": false,
+          "resolution": "4K"
+        },
+        "usd": 0.127
+      },
+      {
+        "params": {
+          "enable_image_search": true,
+          "enable_web_search": false,
+          "resolution": "8K"
+        },
+        "usd": 0.3542
+      },
+      {
+        "params": {
+          "enable_image_search": true,
+          "enable_web_search": true,
+          "resolution": "1K"
+        },
+        "usd": 0.0476
+      },
+      {
+        "params": {
+          "enable_image_search": true,
+          "enable_web_search": true,
+          "resolution": "2K"
+        },
+        "usd": 0.0644
+      },
+      {
+        "params": {
+          "enable_image_search": true,
+          "enable_web_search": true,
+          "resolution": "4K"
+        },
+        "usd": 0.127
+      },
+      {
+        "params": {
+          "enable_image_search": true,
+          "enable_web_search": true,
+          "resolution": "8K"
+        },
+        "usd": 0.3542
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "images": [
+          "https://static.sandbase.ai/examples/c76458c7-64ee-4237-9b3b-0733fc744075/input/92b5656e-645a-4cc8-b35a-44e3fbb55191.png",
+          "https://static.sandbase.ai/examples/c76458c7-64ee-4237-9b3b-0733fc744075/input/ddbfa5e0-a11c-431a-a36b-6f7c917cd77e.png"
+        ],
+        "prompt": "Create a professional e-commerce fashion photo. Take the blue floral dress from the first image and let the woman from the second image wear it. Generate a realistic, full-body shot of the woman wearing the dress, with the lighting and shadows adjusted to match the outdoor environment."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/c76458c7-64ee-4237-9b3b-0733fc744075/output/1b88a99f-f772-4c1e-b879-da14328e085c.jpg"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "images": [
+          "https://static.sandbase.ai/examples/6e7a2a4e-7bd4-4450-88c8-103cc59f9934/input/e5623449-910f-4651-9b7e-ceb29bc54b15.jpg"
+        ],
+        "prompt": "Make a 3 panel comic in a gritty, noir art style with high-contrast black and white inks. Put the character in a humorous scene."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/6e7a2a4e-7bd4-4450-88c8-103cc59f9934/output/e85a1d35-605f-418b-ad32-9427745ea11e.jpg"
+        }
+      ]
+    }
+  ],
+  "readme": "# Nano Banana 3 Edit\n\nEdit or combine images with Nano Banana 3. Send images with an instruction to restyle, retouch, swap objects, or merge several inputs into one scene.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `images` | image URL[], required | — | Images to edit or combine, Image 1, Image 2, … |\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` / `4:1` / `1:4` / `8:1` / `1:8` | — | Omit to follow the first input image. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `resolution` | `1K` / `2K` / `4K` / `8K` | `1K` | Sets the per-image rate. |\n| `background` | `auto` / `transparent` / `opaque` | `auto` | `transparent` returns an RGBA PNG with an alpha channel. |\n| `enable_web_search` | boolean | false | Ground the image in Google Search results. |\n| `enable_image_search` | boolean | false | Use image search results as visual references. |\n\n## Billing\n\n$0.0336 at 1K, $0.0504 at 2K, $0.113 at 4K, and $0.3402 at 8K per image, Google's list price. Input images are not metered. Turning on `enable_web_search` or `enable_image_search` adds $0.014 per request (charged once even if both are on).\n\n| Request | 1K | 2K | 4K | 8K |\n|---|---|---|---|---|\n| One image | $0.0336 | $0.0504 | $0.113 | $0.3402 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Say which image is the base and what each other image contributes.\n- List what must not change.\n- 4K and 8K requests take noticeably longer; use 1K or 2K to iterate.\n\n## Limits\n\n- One image per request.\n\n## Also on SandBase\n\nOther Nano Banana endpoints: `google/nano-banana-3`, `google/nano-banana-2`, `google/nano-banana-2/edit`, `google/nano-banana-2.1`, `google/nano-banana-2.1/edit`, `google/nano-banana-pro`, `google/nano-banana-pro/edit`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/google/nano-banana-3/edit/cover-2ebf3c361997.webp",
+  "page_url": "https://www.sandbase.ai/model/google/nano-banana-3/edit",
+  "published_at": "2026-12-08T00:00:00Z",
+  "created_at": "2026-12-08T19:14:34.896Z"
+}
