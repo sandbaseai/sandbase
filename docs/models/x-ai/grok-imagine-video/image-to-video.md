@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "x-ai/grok-imagine-video/image-to-video", "prompt": "Medieval knight in ornate armor walking through a mystical forest, bioluminescent plants pulsing with light, ancient stone ruins overgrown with glowing vines, over-the-shoulder camera, dark fantasy aesthetic, volumetric fog and Lumen lighting", "image": "https://static.sandbase.ai/examples/xai/grok-imagine-video/image-to-video/input_image_0.png"}'
+  -d '{"model": "x-ai/grok-imagine-video/image-to-video", "duration": 6, "image": "https://static.sandbase.ai/examples/089766ff-4373-4240-9ed6-6813cb971f8e/input/4b35048e-4916-47ea-8668-5e74a3858e2e.jpg", "prompt": "The striped umbrella flaps in the sea breeze, seagulls glide past, waves roll in under the pier, distant fairground music", "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('x-ai/grok-imagine-video/image-to-video', {'prompt': 'Medieval knight in ornate armor walking through a mystical forest, bioluminescent plants pulsing with light, ancient stone ruins overgrown with glowing vines, over-the-shoulder camera, dark fantasy aesthetic, volumetric fog and Lumen lighting', 'image': 'https://static.sandbase.ai/examples/xai/grok-imagine-video/image-to-video/input_image_0.png'})
+result = SandBase().run('x-ai/grok-imagine-video/image-to-video', {'duration': 6, 'image': 'https://static.sandbase.ai/examples/089766ff-4373-4240-9ed6-6813cb971f8e/input/4b35048e-4916-47ea-8668-5e74a3858e2e.jpg', 'prompt': 'The striped umbrella flaps in the sea breeze, seagulls glide past, waves roll in under the pier, distant fairground music', 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -37,8 +37,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("x-ai/grok-imagine-video/image-to-video", {
-  "prompt": "Medieval knight in ornate armor walking through a mystical forest, bioluminescent plants pulsing with light, ancient stone ruins overgrown with glowing vines, over-the-shoulder camera, dark fantasy aesthetic, volumetric fog and Lumen lighting",
-  "image": "https://static.sandbase.ai/examples/xai/grok-imagine-video/image-to-video/input_image_0.png"
+  "duration": 6,
+  "image": "https://static.sandbase.ai/examples/089766ff-4373-4240-9ed6-6813cb971f8e/input/4b35048e-4916-47ea-8668-5e74a3858e2e.jpg",
+  "prompt": "The striped umbrella flaps in the sea breeze, seagulls glide past, waves roll in under the pier, distant fairground music",
+  "resolution": "720p"
 });
 console.log(result.outputs);
 ```
@@ -48,8 +50,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "x-ai/grok-imagine-video/image-to-video", sandbase.Params{
-	"prompt": "Medieval knight in ornate armor walking through a mystical forest, bioluminescent plants pulsing with light, ancient stone ruins overgrown with glowing vines, over-the-shoulder camera, dark fantasy aesthetic, volumetric fog and Lumen lighting",
-	"image": "https://static.sandbase.ai/examples/xai/grok-imagine-video/image-to-video/input_image_0.png",
+	"duration": 6,
+	"image": "https://static.sandbase.ai/examples/089766ff-4373-4240-9ed6-6813cb971f8e/input/4b35048e-4916-47ea-8668-5e74a3858e2e.jpg",
+	"prompt": "The striped umbrella flaps in the sea breeze, seagulls glide past, waves roll in under the pier, distant fairground music",
+	"resolution": "720p",
 })
 ```
 

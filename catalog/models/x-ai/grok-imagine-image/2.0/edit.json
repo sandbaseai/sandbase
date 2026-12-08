@@ -151,6 +151,37 @@
     "note": "Billed per call from metered usage; the reference price is typical.",
     "reference_price": 0.0595
   },
+  "examples": [
+    {
+      "input": {
+        "images": [
+          "https://static.sandbase.ai/examples/c5f6889b-621b-4c11-b991-b544148c79b3/input/161a47ec-7644-472f-a7e7-58785bd5ee16.jpg"
+        ],
+        "prompt": "Make this scene look like a real photograph of a medieval stone castle on a green hill with a moat, keep the same layout and camera angle",
+        "resolution": "1k"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/c5f6889b-621b-4c11-b991-b544148c79b3/output/854bd3f2-776a-4f0c-930a-33532de66844.jpg"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "images": [
+          "https://static.sandbase.ai/examples/3081f5a0-7cc5-4535-a6f8-5ed37bcecfb7/input/0620edd4-54e4-43b6-865e-876e6fa39bc4.jpg"
+        ],
+        "prompt": "Turn this into a snowy Christmas morning: frost on the glass, a small wreath, warm string lights inside, snow on the street, keep the bakery and bread the same",
+        "resolution": "1k"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/3081f5a0-7cc5-4535-a6f8-5ed37bcecfb7/output/fb401dcd-ab3b-4555-8f09-446055481f3a.jpg"
+        }
+      ]
+    }
+  ],
   "readme": "# Grok Imagine Image 2.0 Edit\n\nGrok Imagine Image 2.0 edit: change or combine images at two quality levels.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 8,000 characters. |\n| `images` | image URL[] | — | Images to edit or combine, Image 1, Image 2, … |\n| `resolution` | `1k` / `2k` | `1k` | Sets the per-image rate. |\n| `output_format` | `jpeg` / `png` | `jpeg` | Output file format. |\n| `quality` | `low` / `medium` | `medium` | Sets the per-image rate. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n\n## Billing\n\nOn the SandBase API (`/v1/run`) you pay 85% of the prices below (15% off xAI's price). Per output image: $0.04 (low) or $0.06 (medium) at 1K; $0.06 or $0.08 at 2K; plus $0.01 per input image.\n\n| Request | 1k | 2k |\n|---|---|---|\n| low, 1 input | $0.05 | $0.07 |\n| medium, 1 input | $0.07 | $0.09 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Quote any text that must appear.\n\n## Limits\n\n- One output image per request.\n\n## All modes in one model\n\nThis page uses the SandBase API: `POST https://api.sandbase.ai/v1/run` with the fields above, and a SandBase response (`id`, then `outputs[].url` from `GET /v1/generations/{id}`). [Grok Imagine Image 2.0](/models/x-ai/grok-imagine-image-2.0) takes every input mode in one model, and also serves the xAI API at `https://api.sandbase.ai/grok/v1` (`model: grok-imagine-image-2.0`), which uses xAI's own request and response format.\n",
   "cover_url": "https://static.sandbase.ai/covers/x-ai/grok-imagine-image/2.0/edit/cover-v9-affe4e8247.jpg",
   "page_url": "https://www.sandbase.ai/model/x-ai/grok-imagine-image/2.0/edit",

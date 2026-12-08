@@ -1,0 +1,368 @@
+{
+  "name": "meshy/7.5/image-to-3d",
+  "display_name": "Meshy 7.5 Image to 3D",
+  "type": "image",
+  "vendor": "Meshy",
+  "vendor_slug": "meshy",
+  "description": "Meshy 7.5 turns a single image into a textured, optionally rigged and animated 3D model. Optionally also returns a game-ready low-poly model with UVs and a baked normal map.",
+  "tags": [
+    "image-to-3d"
+  ],
+  "capabilities": [
+    "image-to-3d"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "image"
+    ],
+    "properties": {
+      "image": {
+        "type": "string",
+        "title": "Image",
+        "description": "Image URL or base64 data URI for 3D model creation. Supports .jpg, .jpeg, and .png formats. Also supports AVIF and HEIF formats which will be automatically converted."
+      },
+      "topology": {
+        "enum": [
+          "quad",
+          "triangle"
+        ],
+        "type": "string",
+        "title": "Topology",
+        "default": "triangle",
+        "description": "quad for smooth surfaces, triangle for detail."
+      },
+      "auto_size": {
+        "type": "boolean",
+        "title": "Auto Size",
+        "default": false,
+        "description": "Estimate the object's real-world height and scale the model to it. The origin goes to the bottom unless origin_at is set."
+      },
+      "origin_at": {
+        "enum": [
+          "bottom",
+          "center"
+        ],
+        "type": "string",
+        "title": "Origin",
+        "description": "Where to place the model origin."
+      },
+      "pose_mode": {
+        "enum": [
+          "a-pose",
+          "t-pose",
+          ""
+        ],
+        "type": "string",
+        "title": "Pose Mode",
+        "default": "",
+        "description": "a-pose, t-pose or empty for none."
+      },
+      "enable_pbr": {
+        "type": "boolean",
+        "title": "Enable PBR",
+        "default": false,
+        "description": "Generate PBR maps (metallic, roughness, normal)."
+      },
+      "model_type": {
+        "enum": [
+          "standard"
+        ],
+        "type": "string",
+        "title": "Model Type",
+        "default": "standard",
+        "description": "Model type. Only standard is supported by Meshy 7.5; use Meshy T2 / T2.5 for Smart Topology meshes."
+      },
+      "add_low_poly": {
+        "type": "boolean",
+        "title": "Add Low-Poly",
+        "default": false,
+        "description": "Also generate a game-ready low-poly model with UVs and a baked normal map (+$0.40). Returned as an extra output."
+      },
+      "symmetry_mode": {
+        "enum": [
+          "off",
+          "auto",
+          "on"
+        ],
+        "type": "string",
+        "title": "Symmetry Mode",
+        "default": "auto",
+        "description": "Deprecated by Meshy (2026-05-11): accepted for compatibility and ignored."
+      },
+      "texture_image": {
+        "type": "string",
+        "title": "Texture Image",
+        "description": "Image URL to guide texturing."
+      },
+      "texture_model": {
+        "enum": [
+          "meshy-7",
+          "meshy-n1",
+          "meshy-6-lite"
+        ],
+        "type": "string",
+        "title": "Texture Model",
+        "description": "Texture model that paints the mesh; leave empty for the geometry model's default. meshy-n1 textures from the image only (no text prompt, no PBR, 2k only)."
+      },
+      "enable_rigging": {
+        "type": "boolean",
+        "title": "Auto Rigging",
+        "default": false,
+        "description": "Rig the model as a humanoid character (+$0.20)."
+      },
+      "should_texture": {
+        "type": "boolean",
+        "title": "Texture",
+        "default": true,
+        "description": "Generate textures (untextured models are cheaper)."
+      },
+      "texture_prompt": {
+        "type": "string",
+        "title": "Texture Prompt",
+        "maxLength": 800,
+        "description": "Text prompt to guide texturing."
+      },
+      "low_poly_detail": {
+        "enum": [
+          "high",
+          "low"
+        ],
+        "type": "string",
+        "title": "Low-Poly Detail",
+        "default": "low",
+        "description": "How many faces the low-poly model keeps. Requires add_low_poly."
+      },
+      "remove_lighting": {
+        "type": "boolean",
+        "title": "Remove Lighting",
+        "description": "Remove baked highlights and shadows from the base color texture. Takes effect with the Meshy 6 texture model."
+      },
+      "enable_animation": {
+        "type": "boolean",
+        "title": "Animation",
+        "default": false,
+        "description": "Apply an animation preset; requires enable_rigging (+$0.12)."
+      },
+      "target_polycount": {
+        "type": "integer",
+        "title": "Target Polycount",
+        "default": 30000,
+        "maximum": 300000,
+        "minimum": 100,
+        "description": "Target polygon count (100–300,000)."
+      },
+      "image_enhancement": {
+        "type": "boolean",
+        "title": "Image Enhancement",
+        "description": "Optimize the input image before generating; false keeps its exact look. Not supported by Meshy 6 Lite or Smart Topology."
+      },
+      "texture_resolution": {
+        "enum": [
+          "2k",
+          "4k",
+          "8k"
+        ],
+        "type": "string",
+        "title": "Texture Resolution",
+        "default": "2k",
+        "description": "Base color texture resolution. 8k costs $0.20 more."
+      },
+      "geometry_resolution": {
+        "enum": [
+          "standard",
+          "2k",
+          "4k"
+        ],
+        "type": "string",
+        "title": "Geometry Resolution",
+        "default": "standard",
+        "description": "Geometry resolution."
+      },
+      "low_poly_target_formats": {
+        "type": "array",
+        "items": {
+          "enum": [
+            "glb",
+            "fbx",
+            "usdz"
+          ],
+          "type": "string"
+        },
+        "title": "Low-Poly Formats",
+        "description": "File formats of the low-poly model. Requires add_low_poly."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "((params.should_texture ?? true) ? 1.2 : 0.8) + ((params.geometry_resolution ?? \"standard\") != \"standard\" ? 0.2 : 0.0) + (((params.enable_rigging ?? false) || (params.enable_animation ?? false)) ? 0.2 : 0.0) + ((params.enable_animation ?? false) ? 0.12 : 0.0) + ((params.should_texture ?? true) ? ((params.texture_resolution ?? \"2k\") == \"8k\" ? 0.2 : 0.0) : 0.0) + ((params.add_low_poly ?? false) ? 0.4 : 0.0)",
+    "formula_variables": [
+      "params.add_low_poly",
+      "params.enable_animation",
+      "params.enable_rigging",
+      "params.geometry_resolution",
+      "params.should_texture",
+      "params.texture_resolution"
+    ],
+    "reference_price": 1.2,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 1.2
+      },
+      {
+        "params": {
+          "add_low_poly": false
+        },
+        "usd": 1.2
+      },
+      {
+        "params": {
+          "add_low_poly": true
+        },
+        "usd": 1.6
+      },
+      {
+        "params": {
+          "enable_animation": false
+        },
+        "usd": 1.2
+      },
+      {
+        "params": {
+          "enable_animation": true
+        },
+        "usd": 1.52
+      },
+      {
+        "params": {
+          "enable_rigging": false
+        },
+        "usd": 1.2
+      },
+      {
+        "params": {
+          "enable_rigging": true
+        },
+        "usd": 1.4
+      },
+      {
+        "params": {
+          "geometry_resolution": "standard"
+        },
+        "usd": 1.2
+      },
+      {
+        "params": {
+          "geometry_resolution": "2k"
+        },
+        "usd": 1.4
+      },
+      {
+        "params": {
+          "geometry_resolution": "4k"
+        },
+        "usd": 1.4
+      },
+      {
+        "params": {
+          "should_texture": false
+        },
+        "usd": 0.8
+      },
+      {
+        "params": {
+          "should_texture": true
+        },
+        "usd": 1.2
+      },
+      {
+        "params": {
+          "texture_resolution": "2k"
+        },
+        "usd": 1.2
+      },
+      {
+        "params": {
+          "texture_resolution": "4k"
+        },
+        "usd": 1.2
+      },
+      {
+        "params": {
+          "texture_resolution": "8k"
+        },
+        "usd": 1.4
+      }
+    ]
+  },
+  "readme": "# Meshy 7.5 Image to 3D\n\nMeshy 7.5 turns a single image into a textured 3D model, optionally rigged and animated.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Image URL or base64 data URI for 3D model creation. |\n| `symmetry_mode` | `off` / `auto` / `on` | `auto` | Enforce symmetry. |\n| `enable_rigging` | boolean | false | Add a humanoid rig. |\n| `model_type` | `standard` | `standard` | Only `standard` is supported; use Meshy T2 / T2.5 for Smart Topology meshes. |\n| `enable_pbr` | boolean | false | PBR texture maps. |\n| `pose_mode` | `a-pose` / `t-pose` / `` | — | Force an A- or T-pose. |\n| `should_texture` | boolean | true | Generate textures; untextured costs less. |\n| `enable_animation` | boolean | false | Add a walk/run animation (requires rigging). |\n| `texture_prompt` | string | — | Optional texture description. |\n| `geometry_resolution` | `standard` / `2k` / `4k` | `standard` | Mesh detail; higher tiers cost more. |\n| `target_polycount` | integer 100–300000 | 30000 | Target polygon count. |\n| `topology` | `quad` / `triangle` | `triangle` | Quad or triangle mesh. |\n| `texture_image` | image URL | — | Optional texture reference image. |\n\n| `texture_resolution` | `2k` / `4k` / `8k` | `\"2k\"` | Base color texture resolution. 8k costs $0.20 more. |\n| `texture_model` | `meshy-7` / `meshy-n1` / `meshy-6-lite` | — | Texture model that paints the mesh; leave empty for the geometry model's default. meshy-n1 textures from the image only (no text prompt, no PBR, 2k only). |\n| `auto_size` | boolean | `false` | Estimate the object's real-world height and scale the model to it. The origin goes to the bottom unless origin_at is set. |\n| `origin_at` | `bottom` / `center` | — | Where to place the model origin. |\n| `image_enhancement` | boolean | — | Optimize the input image before generating; false keeps its exact look. Not supported by Meshy 6 Lite or Smart Topology. |\n| `remove_lighting` | boolean | — | Remove baked highlights and shadows from the base color texture. Takes effect with the Meshy 6 texture model. |\n| `add_low_poly` | boolean | false | Also return a low-poly model with UVs and a baked normal map. Adds $0.40. |\n| `low_poly_detail` | `high` / `low` | `low` | Face budget of the low-poly model. |\n| `low_poly_target_formats` | `glb` / `fbx` / `usdz` list | `glb` | Low-poly file formats. |\n\n## Billing\n$1.20 per textured model ($0.80 untextured); 2K or 4K geometry adds $0.20; rigging adds $0.20 and animation (includes rigging) another $0.12.\n| Request | Price |\n|---|---|\n| Textured | $1.20 |\n| Untextured | $0.80 |\n| Textured, 2K or 4K geometry | $1.40 |\n| Textured + rig + animation | $1.52 |\n8k textures add $0.20 (textured requests only).\nLow-poly model (`add_low_poly`) adds $0.40; if it cannot be made the task still succeeds and the surcharge is refunded. Failed runs are not charged.\n## Prompting\n\n- Describe or show one object; plain backgrounds work best.\n\n## Also on SandBase\n\nOther Meshy 7.5 endpoints: `meshy/7.5/text-to-3d`, `meshy/7.5/multi-image-to-3d`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/meshy/7.5/image-to-3d/cover-5b4b5891c398.webp",
+  "page_url": "https://www.sandbase.ai/model/meshy/7.5/image-to-3d",
+  "published_at": "2026-12-08T13:20:00Z",
+  "created_at": "2026-12-08T13:46:47.369Z"
+}

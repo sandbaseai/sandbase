@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "x-ai/grok-imagine-video/1.5/image-to-video", "prompt": "Medieval knight in ornate armor walking through a mystical forest, bioluminescent plants pulsing with light, ancient stone ruins overgrown with glowing vines, over-the-shoulder camera, dark fantasy aesthetic, volumetric fog and Lumen lighting", "image": "https://static.sandbase.ai/examples/xai/grok-imagine-video/1.5/image-to-video/input_image_0.png"}'
+  -d '{"model": "x-ai/grok-imagine-video/1.5/image-to-video", "duration": 6, "image": "https://static.sandbase.ai/examples/0d6a1b6c-2b9b-4cfd-8103-75d27c3ca0ee/input/d5b28a8c-5a71-42b5-92f8-65e88a410fd6.jpg", "prompt": "The camera slowly rises and glides over the red boathouses toward the fjord, a small rowing boat leaves a gentle wake, gulls call", "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('x-ai/grok-imagine-video/1.5/image-to-video', {'prompt': 'Medieval knight in ornate armor walking through a mystical forest, bioluminescent plants pulsing with light, ancient stone ruins overgrown with glowing vines, over-the-shoulder camera, dark fantasy aesthetic, volumetric fog and Lumen lighting', 'image': 'https://static.sandbase.ai/examples/xai/grok-imagine-video/1.5/image-to-video/input_image_0.png'})
+result = SandBase().run('x-ai/grok-imagine-video/1.5/image-to-video', {'duration': 6, 'image': 'https://static.sandbase.ai/examples/0d6a1b6c-2b9b-4cfd-8103-75d27c3ca0ee/input/d5b28a8c-5a71-42b5-92f8-65e88a410fd6.jpg', 'prompt': 'The camera slowly rises and glides over the red boathouses toward the fjord, a small rowing boat leaves a gentle wake, gulls call', 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -37,8 +37,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("x-ai/grok-imagine-video/1.5/image-to-video", {
-  "prompt": "Medieval knight in ornate armor walking through a mystical forest, bioluminescent plants pulsing with light, ancient stone ruins overgrown with glowing vines, over-the-shoulder camera, dark fantasy aesthetic, volumetric fog and Lumen lighting",
-  "image": "https://static.sandbase.ai/examples/xai/grok-imagine-video/1.5/image-to-video/input_image_0.png"
+  "duration": 6,
+  "image": "https://static.sandbase.ai/examples/0d6a1b6c-2b9b-4cfd-8103-75d27c3ca0ee/input/d5b28a8c-5a71-42b5-92f8-65e88a410fd6.jpg",
+  "prompt": "The camera slowly rises and glides over the red boathouses toward the fjord, a small rowing boat leaves a gentle wake, gulls call",
+  "resolution": "720p"
 });
 console.log(result.outputs);
 ```
@@ -48,8 +50,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "x-ai/grok-imagine-video/1.5/image-to-video", sandbase.Params{
-	"prompt": "Medieval knight in ornate armor walking through a mystical forest, bioluminescent plants pulsing with light, ancient stone ruins overgrown with glowing vines, over-the-shoulder camera, dark fantasy aesthetic, volumetric fog and Lumen lighting",
-	"image": "https://static.sandbase.ai/examples/xai/grok-imagine-video/1.5/image-to-video/input_image_0.png",
+	"duration": 6,
+	"image": "https://static.sandbase.ai/examples/0d6a1b6c-2b9b-4cfd-8103-75d27c3ca0ee/input/d5b28a8c-5a71-42b5-92f8-65e88a410fd6.jpg",
+	"prompt": "The camera slowly rises and glides over the red boathouses toward the fjord, a small rowing boat leaves a gentle wake, gulls call",
+	"resolution": "720p",
 })
 ```
 

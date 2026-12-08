@@ -119,6 +119,33 @@
     "note": "Billed per call from metered usage; the reference price is typical.",
     "reference_price": 0.34
   },
+  "examples": [
+    {
+      "input": {
+        "prompt": "Turn the video into a moving oil painting with thick visible brush strokes, keep the motion the same",
+        "resolution": "auto",
+        "video": "https://static.sandbase.ai/examples/413b3781-e81f-4748-83d8-0fd04fa55945/input/e901c466-f9a5-4805-b5fc-4bf5b04951ac.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/413b3781-e81f-4748-83d8-0fd04fa55945/output/3a121752-ef6b-4fd6-8f31-98d99d95ff4e.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "prompt": "Change the scene to late night: the workshop lit only by warm pendant lamps, dark window behind, keep the chocolatier and his movements the same",
+        "resolution": "auto",
+        "video": "https://static.sandbase.ai/examples/8a267f2c-e5f6-4a44-8a1f-d86a5442975a/input/9df8eabc-4874-4782-b9dd-4181a9ad2bac.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/8a267f2c-e5f6-4a44-8a1f-d86a5442975a/output/07ff549b-cc37-4e33-81a6-2c0242b5ee47.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Grok Imagine Video Edit\n\nGrok Imagine Video edit: change an existing clip with an instruction while keeping its motion.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 4,096 characters. |\n| `video` | video URL, required | — | Source clip. |\n| `resolution` | `auto` / `480p` / `720p` | `auto` | Ignored: the output keeps the source resolution. |\n\n## Billing\n\nOn the SandBase API (`/v1/run`) you pay 85% of the prices below (15% off xAI's price). $0.06 per second for a 480p source and $0.08 for a 720p source; the output keeps the source length and resolution. The quote before submission assumes 5 seconds at 720p.\n\n| Source | 480p | 720p |\n|---|---|---|\n| 3s | $0.18 | $0.24 |\n| 5s | $0.30 | $0.40 |\n| 8s | $0.48 | $0.64 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound.\n\n## All modes in one model\n\nThis page uses the SandBase API: `POST https://api.sandbase.ai/v1/run` with the fields above, and a SandBase response (`id`, then `outputs[].url` from `GET /v1/generations/{id}`). [Grok Imagine Video](/models/x-ai/grok-imagine-video) takes every input mode in one model, and also serves the xAI API at `https://api.sandbase.ai/grok/v1` (`model: grok-imagine-video`), which uses xAI's own request and response format.\n",
   "cover_url": "https://static.sandbase.ai/covers/x-ai/grok-imagine-video/video-edit/cover-v9-7f979551fc.jpg",
   "page_url": "https://www.sandbase.ai/model/x-ai/grok-imagine-video/video-edit",

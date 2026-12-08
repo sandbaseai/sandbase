@@ -146,6 +146,43 @@
     "note": "Billed per call from metered usage; the reference price is typical.",
     "reference_price": 0.4777
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 6,
+        "prompt": "The husky from @Image1 pulls the wooden sled from @Image2 through a snowy pine forest, snow spraying, cinematic tracking shot",
+        "reference_image_urls": [
+          "https://static.sandbase.ai/examples/d5ed4b16-60d2-4ec4-bd49-5437be12848e/input/9e0ba239-1baa-47c5-8f4f-31ef8fafb2ab.jpg",
+          "https://static.sandbase.ai/examples/d5ed4b16-60d2-4ec4-bd49-5437be12848e/input/dcae090a-3399-4221-9d8d-2b9936801cb6.jpg"
+        ],
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/d5ed4b16-60d2-4ec4-bd49-5437be12848e/output/5744d406-6015-4c89-8269-0cae4e224571.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 6,
+        "prompt": "The violinist from @Image1 plays among the lemon trees in the orangery from @Image2, sunbeams through the glass, camera slowly circles her",
+        "reference_image_urls": [
+          "https://static.sandbase.ai/examples/5f9bea03-5023-4fa8-8d3c-ec5dcb522225/input/e4e13d8f-8c3f-4114-8553-069c0c37513b.jpg",
+          "https://static.sandbase.ai/examples/5f9bea03-5023-4fa8-8d3c-ec5dcb522225/input/b66c8f9e-24fa-45fc-bd2e-e7536923a9a2.jpg"
+        ],
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/5f9bea03-5023-4fa8-8d3c-ec5dcb522225/output/acceffdb-afd7-48dd-af76-1eaa01dc65f0.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Grok Imagine Video Reference to Video\n\nGrok Imagine Video reference-to-video: up to 7 reference images keep characters and objects consistent in a 1–10 second clip.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 4,096 characters. |\n| `aspect_ratio` | `16:9` / `4:3` / `3:2` / `1:1` / `2:3` / `3:4` / `9:16` | `16:9` | Output frame shape. |\n| `resolution` | `480p` / `720p` | `720p` | Sets the per-second rate. |\n| `duration` | integer 1–10 | 8 | Output length in seconds. |\n| `reference_image_urls` | image URL[] (≤7), required | — | Reference images, up to 7. |\n\n## Billing\n\nOn the SandBase API (`/v1/run`) you pay 85% of the prices below (15% off xAI's price). $0.07 per output second at 720p and $0.05 at 480p, plus $0.002 per reference image.\n\n| Output, 1 reference image | 480p | 720p |\n|---|---|---|\n| 6s | $0.302 | $0.422 |\n| 8s (default) | $0.402 | $0.562 |\n| 10s | $0.502 | $0.702 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound.\n\n## All modes in one model\n\nThis page uses the SandBase API: `POST https://api.sandbase.ai/v1/run` with the fields above, and a SandBase response (`id`, then `outputs[].url` from `GET /v1/generations/{id}`). [Grok Imagine Video](/models/x-ai/grok-imagine-video) takes every input mode in one model, and also serves the xAI API at `https://api.sandbase.ai/grok/v1` (`model: grok-imagine-video`), which uses xAI's own request and response format.\n",
   "cover_url": "https://static.sandbase.ai/covers/x-ai/grok-imagine-video/reference-to-video/cover-v9-a8cdfde9c0.jpg",
   "page_url": "https://www.sandbase.ai/model/x-ai/grok-imagine-video/reference-to-video",

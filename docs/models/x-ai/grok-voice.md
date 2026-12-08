@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "x-ai/grok-voice", "audio": "<audio>"}'
+  -d '{"model": "x-ai/grok-voice", "audio": "https://static.sandbase.ai/examples/1a8484f1-bb0b-4717-8af1-7c0a74a32c1c/input/0f0105d0-a655-47c7-9d95-09fde6ac6f57.wav", "prompt": "You are a friendly travel guide. Answer in two short sentences.", "voice": "eve"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('x-ai/grok-voice', {'audio': '<audio>'})
+result = SandBase().run('x-ai/grok-voice', {'audio': 'https://static.sandbase.ai/examples/1a8484f1-bb0b-4717-8af1-7c0a74a32c1c/input/0f0105d0-a655-47c7-9d95-09fde6ac6f57.wav', 'prompt': 'You are a friendly travel guide. Answer in two short sentences.', 'voice': 'eve'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("x-ai/grok-voice", {
-  "audio": "<audio>"
+  "audio": "https://static.sandbase.ai/examples/1a8484f1-bb0b-4717-8af1-7c0a74a32c1c/input/0f0105d0-a655-47c7-9d95-09fde6ac6f57.wav",
+  "prompt": "You are a friendly travel guide. Answer in two short sentences.",
+  "voice": "eve"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +51,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "x-ai/grok-voice", sandbase.Params{
-	"audio": "<audio>",
+	"audio": "https://static.sandbase.ai/examples/1a8484f1-bb0b-4717-8af1-7c0a74a32c1c/input/0f0105d0-a655-47c7-9d95-09fde6ac6f57.wav",
+	"prompt": "You are a friendly travel guide. Answer in two short sentences.",
+	"voice": "eve",
 })
 ```
 

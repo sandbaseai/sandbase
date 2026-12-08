@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "x-ai/grok-imagine-image/2.0/edit", "prompt": "Make this scene more realistic but still keep the game vibes"}'
+  -d '{"model": "x-ai/grok-imagine-image/2.0/edit", "images": ["https://static.sandbase.ai/examples/c5f6889b-621b-4c11-b991-b544148c79b3/input/161a47ec-7644-472f-a7e7-58785bd5ee16.jpg"], "prompt": "Make this scene look like a real photograph of a medieval stone castle on a green hill with a moat, keep the same layout and camera angle", "resolution": "1k"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('x-ai/grok-imagine-image/2.0/edit', {'prompt': 'Make this scene more realistic but still keep the game vibes'})
+result = SandBase().run('x-ai/grok-imagine-image/2.0/edit', {'images': ['https://static.sandbase.ai/examples/c5f6889b-621b-4c11-b991-b544148c79b3/input/161a47ec-7644-472f-a7e7-58785bd5ee16.jpg'], 'prompt': 'Make this scene look like a real photograph of a medieval stone castle on a green hill with a moat, keep the same layout and camera angle', 'resolution': '1k'})
 print(result["outputs"])
 ```
 
@@ -37,7 +37,11 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("x-ai/grok-imagine-image/2.0/edit", {
-  "prompt": "Make this scene more realistic but still keep the game vibes"
+  "images": [
+    "https://static.sandbase.ai/examples/c5f6889b-621b-4c11-b991-b544148c79b3/input/161a47ec-7644-472f-a7e7-58785bd5ee16.jpg"
+  ],
+  "prompt": "Make this scene look like a real photograph of a medieval stone castle on a green hill with a moat, keep the same layout and camera angle",
+  "resolution": "1k"
 });
 console.log(result.outputs);
 ```
@@ -47,7 +51,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "x-ai/grok-imagine-image/2.0/edit", sandbase.Params{
-	"prompt": "Make this scene more realistic but still keep the game vibes",
+	"images": []any{"https://static.sandbase.ai/examples/c5f6889b-621b-4c11-b991-b544148c79b3/input/161a47ec-7644-472f-a7e7-58785bd5ee16.jpg"},
+	"prompt": "Make this scene look like a real photograph of a medieval stone castle on a green hill with a moat, keep the same layout and camera angle",
+	"resolution": "1k",
 })
 ```
 

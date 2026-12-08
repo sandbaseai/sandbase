@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "x-ai/grok-imagine-image/quality/edit", "prompt": "Make this scene more realistic but still keep the game vibes"}'
+  -d '{"model": "x-ai/grok-imagine-image/quality/edit", "images": ["https://static.sandbase.ai/examples/928492e1-815b-41fa-9fec-7b41eb99eac4/input/cc0bdefe-c505-4d9d-b0c8-82605baa2638.jpg"], "prompt": "Relight this photo as a stormy night: the brass lantern is the only warm light on his face, rain streaks, dark blue sky with a lighthouse beam behind him; keep his face and clothes the same", "resolution": "1k"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('x-ai/grok-imagine-image/quality/edit', {'prompt': 'Make this scene more realistic but still keep the game vibes'})
+result = SandBase().run('x-ai/grok-imagine-image/quality/edit', {'images': ['https://static.sandbase.ai/examples/928492e1-815b-41fa-9fec-7b41eb99eac4/input/cc0bdefe-c505-4d9d-b0c8-82605baa2638.jpg'], 'prompt': 'Relight this photo as a stormy night: the brass lantern is the only warm light on his face, rain streaks, dark blue sky with a lighthouse beam behind him; keep his face and clothes the same', 'resolution': '1k'})
 print(result["outputs"])
 ```
 
@@ -37,7 +37,11 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("x-ai/grok-imagine-image/quality/edit", {
-  "prompt": "Make this scene more realistic but still keep the game vibes"
+  "images": [
+    "https://static.sandbase.ai/examples/928492e1-815b-41fa-9fec-7b41eb99eac4/input/cc0bdefe-c505-4d9d-b0c8-82605baa2638.jpg"
+  ],
+  "prompt": "Relight this photo as a stormy night: the brass lantern is the only warm light on his face, rain streaks, dark blue sky with a lighthouse beam behind him; keep his face and clothes the same",
+  "resolution": "1k"
 });
 console.log(result.outputs);
 ```
@@ -47,7 +51,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "x-ai/grok-imagine-image/quality/edit", sandbase.Params{
-	"prompt": "Make this scene more realistic but still keep the game vibes",
+	"images": []any{"https://static.sandbase.ai/examples/928492e1-815b-41fa-9fec-7b41eb99eac4/input/cc0bdefe-c505-4d9d-b0c8-82605baa2638.jpg"},
+	"prompt": "Relight this photo as a stormy night: the brass lantern is the only warm light on his face, rain streaks, dark blue sky with a lighthouse beam behind him; keep his face and clothes the same",
+	"resolution": "1k",
 })
 ```
 

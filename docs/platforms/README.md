@@ -18,8 +18,8 @@
 | [YouTube](youtube.md) | 54 | data API |
 | [Zhihu](zhihu.md) | 51 | data API |
 | [Bilibili](bilibili.md) | 46 | data API |
+| [Meshy](meshy.md) | 43 | image generation model |
 | [Kuaishou](kuaishou.md) | 40 | data API |
-| [Meshy](meshy.md) | 40 | image generation model |
 | [Bytedance](bytedance.md) | 39 | LLM, audio model, image generation model, video generation model |
 | [Ahrefs](ahrefs.md) | 38 | data API |
 | [LinkedIn](linkedin.md) | 38 | data API |

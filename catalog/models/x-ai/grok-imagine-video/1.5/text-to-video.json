@@ -132,6 +132,35 @@
     "note": "Billed per call from metered usage; the reference price is typical.",
     "reference_price": 0.714
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 6,
+        "prompt": "Close-up in a Paris chocolate workshop: a French chocolatier with a grey moustache pours glossy tempered dark chocolate over a marble slab and spreads it with a palette knife, soft clinks and a warm hum, shallow depth of field",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/ccfd3263-ecb3-4ee8-abba-abb1b5d97303/output/5fe982d3-6f6a-4788-ab0a-d0978c71d10f.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 6,
+        "prompt": "Wide shot from a small boat as a humpback whale breaches out of the dark water off the coast of Alaska, snowy mountains behind, a huge splash and the sound of the waves",
+        "resolution": "720p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/40e10527-faa5-48ba-94c4-bf7bab63b7c7/output/eee7a5d6-5a06-444e-8f96-0a6e5c8e3eea.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Grok Imagine Video 1.5 Text to Video\n\nGrok Imagine Video 1.5 turns a prompt into a 1–15 second clip with native audio, up to 1080p.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 4,096 characters. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output frame shape. |\n| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `duration` | integer 1–15 | 6 | Output length in seconds. |\n\n## Billing\n\nOn the SandBase API (`/v1/run`) you pay 85% of the prices below (15% off xAI's price). Per output second: $0.08 at 480p, $0.14 at 720p, $0.25 at 1080p.\n\n| Output | 480p | 720p | 1080p |\n|---|---|---|---|\n| 6s (default) | $0.48 | $0.84 | $1.50 |\n| 10s | $0.80 | $1.40 | $2.50 |\n| 15s | $1.20 | $2.10 | $3.75 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound.\n\n## All modes in one model\n\nThis page uses the SandBase API: `POST https://api.sandbase.ai/v1/run` with the fields above, and a SandBase response (`id`, then `outputs[].url` from `GET /v1/generations/{id}`). [Grok Imagine Video 1.5](/models/x-ai/grok-imagine-video-1.5) takes every input mode in one model, and also serves the xAI API at `https://api.sandbase.ai/grok/v1` (`model: grok-imagine-video-1.5`), which uses xAI's own request and response format.\n",
   "cover_url": "https://static.sandbase.ai/covers/x-ai/grok-imagine-video/1.5/text-to-video/cover-v9-16d07a32f4.jpg",
   "page_url": "https://www.sandbase.ai/model/x-ai/grok-imagine-video/1.5/text-to-video",

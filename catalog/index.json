@@ -1,12 +1,12 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-08T12:27:50Z",
+ "generated_at": "2026-12-08T16:23:40Z",
  "base_url": "https://api.sandbase.ai",
- "count": 2990,
+ "count": 2993,
  "counts_by_type": {
   "api": 2248,
   "video": 232,
-  "image": 224,
+  "image": 227,
   "audio": 146,
   "llm": 138,
   "embedding": 2
@@ -51755,6 +51755,67 @@
     "usd_to": 1.92
    },
    "record": "catalog/models/meshy/7.1/text-to-3d.json"
+  },
+  {
+   "name": "meshy/7.5/image-to-3d",
+   "display_name": "Meshy 7.5 Image to 3D",
+   "type": "image",
+   "vendor": "Meshy",
+   "description": "Meshy 7.5 turns a single image into a textured, optionally rigged and animated 3D model. Optionally also returns a game-ready low-poly model with UVs and a baked normal map.",
+   "tags": [
+    "image-to-3d"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.8,
+    "usd_to": 1.6
+   },
+   "record": "catalog/models/meshy/7.5/image-to-3d.json"
+  },
+  {
+   "name": "meshy/7.5/multi-image-to-3d",
+   "display_name": "Meshy 7.5 Multi-Image to 3D",
+   "type": "image",
+   "vendor": "Meshy",
+   "description": "Meshy 7.5 reconstructs a textured, optionally rigged 3D model from 1–4 views of the same object. Optionally also returns a game-ready low-poly model with UVs and a baked normal map.",
+   "tags": [
+    "image-to-3d",
+    "multiview-to-3d"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.8,
+    "usd_to": 1.6
+   },
+   "record": "catalog/models/meshy/7.5/multi-image-to-3d.json"
+  },
+  {
+   "name": "meshy/7.5/text-to-3d",
+   "display_name": "Meshy 7.5 Text to 3D",
+   "type": "image",
+   "vendor": "Meshy",
+   "description": "Meshy 7.5 generates a textured, optionally rigged and animated 3D model from a text prompt. Optionally also returns a game-ready low-poly model with UVs and a baked normal map.",
+   "tags": [
+    "text-to-3d"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 1.2,
+    "usd_to": 1.6
+   },
+   "record": "catalog/models/meshy/7.5/text-to-3d.json"
   },
   {
    "name": "meshy/convert",

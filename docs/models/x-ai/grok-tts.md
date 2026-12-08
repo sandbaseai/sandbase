@@ -25,7 +25,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "x-ai/grok-tts"}'
+  -d '{"model": "x-ai/grok-tts", "text": "Welcome to the North Gallery. The painting in front of you took eleven years to finish. Step a little closer and look at the light on the water. Can you see the tiny boat?", "voice": "eve"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('x-ai/grok-tts', {})
+result = SandBase().run('x-ai/grok-tts', {'text': 'Welcome to the North Gallery. The painting in front of you took eleven years to finish. Step a little closer and look at the light on the water. Can you see the tiny boat?', 'voice': 'eve'})
 print(result["outputs"])
 ```
 
@@ -42,7 +42,10 @@ print(result["outputs"])
 ```ts
 import { SandBase } from "@sandbaseai/sdk";
 
-const result = await new SandBase().run("x-ai/grok-tts", {});
+const result = await new SandBase().run("x-ai/grok-tts", {
+  "text": "Welcome to the North Gallery. The painting in front of you took eleven years to finish. Step a little closer and look at the light on the water. Can you see the tiny boat?",
+  "voice": "eve"
+});
 console.log(result.outputs);
 ```
 
@@ -50,7 +53,10 @@ console.log(result.outputs);
 
 ```go
 c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "x-ai/grok-tts", sandbase.Params{})
+run, err := c.Run(ctx, "x-ai/grok-tts", sandbase.Params{
+	"text": "Welcome to the North Gallery. The painting in front of you took eleven years to finish. Step a little closer and look at the light on the water. Can you see the tiny boat?",
+	"voice": "eve",
+})
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

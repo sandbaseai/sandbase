@@ -1,11 +1,11 @@
 # SandBase capability index
 
-2990 capabilities · generated 2026-12-08T12:27:50Z
+2993 capabilities · generated 2026-12-08T16:23:40Z
 
 - [api](#api) (2248)
 - [audio](#audio) (146)
 - [embedding](#embedding) (2)
-- [image](#image) (224)
+- [image](#image) (227)
 - [llm](#llm) (138)
 - [video](#video) (232)
 
@@ -2520,6 +2520,9 @@
 | [`meshy/7.1/image-to-3d`](models/meshy/7.1/image-to-3d.md) | 0.8–1.52 | async | Meshy 7.1 turns a single image into a textured, optionally rigged and animated 3D model. |
 | [`meshy/7.1/multi-image-to-3d`](models/meshy/7.1/multi-image-to-3d.md) | 0.8–1.92 | async | Meshy 7.1 reconstructs a textured, optionally rigged 3D model from 1–4 views of the same object. |
 | [`meshy/7.1/text-to-3d`](models/meshy/7.1/text-to-3d.md) | 1.2–1.92 | async | Meshy 7.1 generates a textured, optionally rigged and animated 3D model from a text prompt. |
+| [`meshy/7.5/image-to-3d`](models/meshy/7.5/image-to-3d.md) | 0.8–1.6 | async | Meshy 7.5 turns a single image into a textured, optionally rigged and animated 3D model. Optionally also returns a… |
+| [`meshy/7.5/multi-image-to-3d`](models/meshy/7.5/multi-image-to-3d.md) | 0.8–1.6 | async | Meshy 7.5 reconstructs a textured, optionally rigged 3D model from 1–4 views of the same object. Optionally also… |
+| [`meshy/7.5/text-to-3d`](models/meshy/7.5/text-to-3d.md) | 1.2–1.6 | async | Meshy 7.5 generates a textured, optionally rigged and animated 3D model from a text prompt. Optionally also returns a… |
 | [`meshy/convert`](models/meshy/convert.md) | 0.04 / call | async | Meshy Convert exports an existing 3D model to GLB, OBJ, FBX, STL, USDZ, BLEND or 3MF. |
 | [`meshy/creative-lab/brick-figure`](models/meshy/creative-lab/brick-figure.md) | 1.44 / call | async | Turns a photo into a textured brick-style minifigure. |
 | [`meshy/creative-lab/fidget-collapsible`](models/meshy/creative-lab/fidget-collapsible.md) | 0.24 / call | async | Turns a photo into a print-in-place collapsible fidget toy. |

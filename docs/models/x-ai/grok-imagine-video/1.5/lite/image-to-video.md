@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "x-ai/grok-imagine-video/1.5/lite/image-to-video", "prompt": "Medieval knight in ornate armor walking through a mystical forest, bioluminescent plants pulsing with light, ancient stone ruins overgrown with glowing vines, over-the-shoulder camera, dark fantasy aesthetic, volumetric fog and Lumen lighting", "image": "<image>"}'
+  -d '{"model": "x-ai/grok-imagine-video/1.5/lite/image-to-video", "duration": 6, "image": "https://static.sandbase.ai/examples/e08f78ca-0329-4f21-84cf-28d28e5ff197/input/6c5e78e1-5bc7-4eb4-8afa-0ff9b62849c9.jpg", "prompt": "The burner roars and the balloon fills and slowly rises upright off the field, the crew holding the basket, dawn light growing", "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('x-ai/grok-imagine-video/1.5/lite/image-to-video', {'prompt': 'Medieval knight in ornate armor walking through a mystical forest, bioluminescent plants pulsing with light, ancient stone ruins overgrown with glowing vines, over-the-shoulder camera, dark fantasy aesthetic, volumetric fog and Lumen lighting', 'image': '<image>'})
+result = SandBase().run('x-ai/grok-imagine-video/1.5/lite/image-to-video', {'duration': 6, 'image': 'https://static.sandbase.ai/examples/e08f78ca-0329-4f21-84cf-28d28e5ff197/input/6c5e78e1-5bc7-4eb4-8afa-0ff9b62849c9.jpg', 'prompt': 'The burner roars and the balloon fills and slowly rises upright off the field, the crew holding the basket, dawn light growing', 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -37,8 +37,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("x-ai/grok-imagine-video/1.5/lite/image-to-video", {
-  "prompt": "Medieval knight in ornate armor walking through a mystical forest, bioluminescent plants pulsing with light, ancient stone ruins overgrown with glowing vines, over-the-shoulder camera, dark fantasy aesthetic, volumetric fog and Lumen lighting",
-  "image": "<image>"
+  "duration": 6,
+  "image": "https://static.sandbase.ai/examples/e08f78ca-0329-4f21-84cf-28d28e5ff197/input/6c5e78e1-5bc7-4eb4-8afa-0ff9b62849c9.jpg",
+  "prompt": "The burner roars and the balloon fills and slowly rises upright off the field, the crew holding the basket, dawn light growing",
+  "resolution": "720p"
 });
 console.log(result.outputs);
 ```
@@ -48,8 +50,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "x-ai/grok-imagine-video/1.5/lite/image-to-video", sandbase.Params{
-	"prompt": "Medieval knight in ornate armor walking through a mystical forest, bioluminescent plants pulsing with light, ancient stone ruins overgrown with glowing vines, over-the-shoulder camera, dark fantasy aesthetic, volumetric fog and Lumen lighting",
-	"image": "<image>",
+	"duration": 6,
+	"image": "https://static.sandbase.ai/examples/e08f78ca-0329-4f21-84cf-28d28e5ff197/input/6c5e78e1-5bc7-4eb4-8afa-0ff9b62849c9.jpg",
+	"prompt": "The burner roars and the balloon fills and slowly rises upright off the field, the crew holding the basket, dawn light growing",
+	"resolution": "720p",
 })
 ```
 

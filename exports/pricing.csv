@@ -1653,6 +1653,9 @@ meshy/7.0/text-to-3d,image,Meshy,formula,,,,0.8,1.92,,async,POST /v1/run
 meshy/7.1/image-to-3d,image,Meshy,formula,,,,0.8,1.52,,async,POST /v1/run
 meshy/7.1/multi-image-to-3d,image,Meshy,formula,,,,0.8,1.92,,async,POST /v1/run
 meshy/7.1/text-to-3d,image,Meshy,formula,,,,1.2,1.92,,async,POST /v1/run
+meshy/7.5/image-to-3d,image,Meshy,formula,,,,0.8,1.6,,async,POST /v1/run
+meshy/7.5/multi-image-to-3d,image,Meshy,formula,,,,0.8,1.6,,async,POST /v1/run
+meshy/7.5/text-to-3d,image,Meshy,formula,,,,1.2,1.6,,async,POST /v1/run
 meshy/convert,image,Meshy,per_call,0.04,,,,,,async,POST /v1/run
 meshy/creative-lab/brick-figure,image,Meshy,per_call,1.44,,,,,,async,POST /v1/run
 meshy/creative-lab/fidget-collapsible,image,Meshy,per_call,0.24,,,,,,async,POST /v1/run

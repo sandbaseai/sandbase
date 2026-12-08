@@ -148,6 +148,39 @@
     "note": "Billed per call from metered usage; the reference price is typical.",
     "reference_price": 0.0187
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "4:3",
+        "images": [
+          "https://static.sandbase.ai/examples/12e4ef8c-39bf-4586-80b9-5cf39cb42bfd/input/99fa7583-5bc6-4585-a968-7bd819a04269.jpg"
+        ],
+        "prompt": "Turn this pencil sketch into a photorealistic interior photo with a sage green sofa, oak bookshelf, a lit fireplace and soft daylight from the window, same layout",
+        "resolution": "1k"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/12e4ef8c-39bf-4586-80b9-5cf39cb42bfd/output/2217ba39-9b52-4205-b37c-d28d07881c81.jpg"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "images": [
+          "https://static.sandbase.ai/examples/b8874851-d1b8-40f2-880f-49d7d0985f87/input/31114d88-8f6b-4e41-9077-497f0a138fb8.jpg"
+        ],
+        "prompt": "Keep the hot-air balloon exactly as it is and replace the landscape with a purple lavender field in Provence at sunset",
+        "resolution": "1k"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/b8874851-d1b8-40f2-880f-49d7d0985f87/output/dd888c74-b9ab-4f41-a165-9f31b446983b.jpg"
+        }
+      ]
+    }
+  ],
   "readme": "# Grok Imagine Image Edit\n\nGrok Imagine Image edit (standard): fast, low-cost image edits.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 8,000 characters. |\n| `images` | image URL[] | — | Images to edit or combine, Image 1, Image 2, … |\n| `resolution` | `1k` / `2k` | `1k` | Sets the per-image rate. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |\n| `output_format` | `jpeg` / `png` | `jpeg` | Output file format. |\n\n## Billing\n\nOn the SandBase API (`/v1/run`) you pay 85% of the prices below (15% off xAI's price). $0.02 per output image plus $0.002 per input image.\n\n| Request | Price |\n|---|---|\n| 1 input image | $0.022 |\n| 3 input images | $0.026 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Quote any text that must appear.\n\n## Limits\n\n- One output image per request.\n\n## All modes in one model\n\nThis page uses the SandBase API: `POST https://api.sandbase.ai/v1/run` with the fields above, and a SandBase response (`id`, then `outputs[].url` from `GET /v1/generations/{id}`). [Grok Imagine Image](/models/x-ai/grok-imagine-image) takes every input mode in one model, and also serves the xAI API at `https://api.sandbase.ai/grok/v1` (`model: grok-imagine-image`), which uses xAI's own request and response format.\n",
   "cover_url": "https://static.sandbase.ai/covers/x-ai/grok-imagine-image/edit/cover-v9-1f32bdfec6.jpg",
   "page_url": "https://www.sandbase.ai/model/x-ai/grok-imagine-image/edit",

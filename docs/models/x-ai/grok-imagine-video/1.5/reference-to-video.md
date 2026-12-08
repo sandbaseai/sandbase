@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "x-ai/grok-imagine-video/1.5/reference-to-video", "prompt": "The person from <IMAGE_0> walks through a rainy neon-lit street.", "images": ["<images>"]}'
+  -d '{"model": "x-ai/grok-imagine-video/1.5/reference-to-video", "aspect_ratio": "16:9", "duration": 6, "images": ["https://static.sandbase.ai/examples/0fd64d9e-cf30-48d5-906e-35af828031a6/input/6a537e37-982b-49cb-b0a2-f1fae3e4f446.jpg", "https://static.sandbase.ai/examples/0fd64d9e-cf30-48d5-906e-35af828031a6/input/ff8bc600-bdf2-449a-b860-fc10e493c9a7.jpg"], "prompt": "The man from <IMAGE_0> climbs into the lamp room from <IMAGE_1>, lights the big lamp and watches the beam sweep across the dark sea, wind howling outside", "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('x-ai/grok-imagine-video/1.5/reference-to-video', {'prompt': 'The person from <IMAGE_0> walks through a rainy neon-lit street.', 'images': ['<images>']})
+result = SandBase().run('x-ai/grok-imagine-video/1.5/reference-to-video', {'aspect_ratio': '16:9', 'duration': 6, 'images': ['https://static.sandbase.ai/examples/0fd64d9e-cf30-48d5-906e-35af828031a6/input/6a537e37-982b-49cb-b0a2-f1fae3e4f446.jpg', 'https://static.sandbase.ai/examples/0fd64d9e-cf30-48d5-906e-35af828031a6/input/ff8bc600-bdf2-449a-b860-fc10e493c9a7.jpg'], 'prompt': 'The man from <IMAGE_0> climbs into the lamp room from <IMAGE_1>, lights the big lamp and watches the beam sweep across the dark sea, wind howling outside', 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -37,10 +37,14 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("x-ai/grok-imagine-video/1.5/reference-to-video", {
-  "prompt": "The person from <IMAGE_0> walks through a rainy neon-lit street.",
+  "aspect_ratio": "16:9",
+  "duration": 6,
   "images": [
-    "<images>"
-  ]
+    "https://static.sandbase.ai/examples/0fd64d9e-cf30-48d5-906e-35af828031a6/input/6a537e37-982b-49cb-b0a2-f1fae3e4f446.jpg",
+    "https://static.sandbase.ai/examples/0fd64d9e-cf30-48d5-906e-35af828031a6/input/ff8bc600-bdf2-449a-b860-fc10e493c9a7.jpg"
+  ],
+  "prompt": "The man from <IMAGE_0> climbs into the lamp room from <IMAGE_1>, lights the big lamp and watches the beam sweep across the dark sea, wind howling outside",
+  "resolution": "720p"
 });
 console.log(result.outputs);
 ```
@@ -50,8 +54,11 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "x-ai/grok-imagine-video/1.5/reference-to-video", sandbase.Params{
-	"prompt": "The person from <IMAGE_0> walks through a rainy neon-lit street.",
-	"images": []any{"<images>"},
+	"aspect_ratio": "16:9",
+	"duration": 6,
+	"images": []any{"https://static.sandbase.ai/examples/0fd64d9e-cf30-48d5-906e-35af828031a6/input/6a537e37-982b-49cb-b0a2-f1fae3e4f446.jpg", "https://static.sandbase.ai/examples/0fd64d9e-cf30-48d5-906e-35af828031a6/input/ff8bc600-bdf2-449a-b860-fc10e493c9a7.jpg"},
+	"prompt": "The man from <IMAGE_0> climbs into the lamp room from <IMAGE_1>, lights the big lamp and watches the beam sweep across the dark sea, wind howling outside",
+	"resolution": "720p",
 })
 ```
 

@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "x-ai/grok-imagine-video/video-edit", "prompt": "Colorize the video", "video": "https://static.sandbase.ai/examples/xai/grok-imagine-video/edit/input_video_0.mp4"}'
+  -d '{"model": "x-ai/grok-imagine-video/video-edit", "prompt": "Turn the video into a moving oil painting with thick visible brush strokes, keep the motion the same", "resolution": "auto", "video": "https://static.sandbase.ai/examples/413b3781-e81f-4748-83d8-0fd04fa55945/input/e901c466-f9a5-4805-b5fc-4bf5b04951ac.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('x-ai/grok-imagine-video/video-edit', {'prompt': 'Colorize the video', 'video': 'https://static.sandbase.ai/examples/xai/grok-imagine-video/edit/input_video_0.mp4'})
+result = SandBase().run('x-ai/grok-imagine-video/video-edit', {'prompt': 'Turn the video into a moving oil painting with thick visible brush strokes, keep the motion the same', 'resolution': 'auto', 'video': 'https://static.sandbase.ai/examples/413b3781-e81f-4748-83d8-0fd04fa55945/input/e901c466-f9a5-4805-b5fc-4bf5b04951ac.mp4'})
 print(result["outputs"])
 ```
 
@@ -37,8 +37,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("x-ai/grok-imagine-video/video-edit", {
-  "prompt": "Colorize the video",
-  "video": "https://static.sandbase.ai/examples/xai/grok-imagine-video/edit/input_video_0.mp4"
+  "prompt": "Turn the video into a moving oil painting with thick visible brush strokes, keep the motion the same",
+  "resolution": "auto",
+  "video": "https://static.sandbase.ai/examples/413b3781-e81f-4748-83d8-0fd04fa55945/input/e901c466-f9a5-4805-b5fc-4bf5b04951ac.mp4"
 });
 console.log(result.outputs);
 ```
@@ -48,8 +49,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "x-ai/grok-imagine-video/video-edit", sandbase.Params{
-	"prompt": "Colorize the video",
-	"video": "https://static.sandbase.ai/examples/xai/grok-imagine-video/edit/input_video_0.mp4",
+	"prompt": "Turn the video into a moving oil painting with thick visible brush strokes, keep the motion the same",
+	"resolution": "auto",
+	"video": "https://static.sandbase.ai/examples/413b3781-e81f-4748-83d8-0fd04fa55945/input/e901c466-f9a5-4805-b5fc-4bf5b04951ac.mp4",
 })
 ```
 

@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "x-ai/grok-imagine-video/reference-to-video", "prompt": "A @Image1 running through a sunlit meadow, cinematic slow motion", "reference_image_urls": "https://static.sandbase.ai/examples/xai/grok-imagine-video/reference-to-video/input_reference_image_urls_0.png"}'
+  -d '{"model": "x-ai/grok-imagine-video/reference-to-video", "aspect_ratio": "16:9", "duration": 6, "prompt": "The husky from @Image1 pulls the wooden sled from @Image2 through a snowy pine forest, snow spraying, cinematic tracking shot", "reference_image_urls": ["https://static.sandbase.ai/examples/d5ed4b16-60d2-4ec4-bd49-5437be12848e/input/9e0ba239-1baa-47c5-8f4f-31ef8fafb2ab.jpg", "https://static.sandbase.ai/examples/d5ed4b16-60d2-4ec4-bd49-5437be12848e/input/dcae090a-3399-4221-9d8d-2b9936801cb6.jpg"], "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('x-ai/grok-imagine-video/reference-to-video', {'prompt': 'A @Image1 running through a sunlit meadow, cinematic slow motion', 'reference_image_urls': 'https://static.sandbase.ai/examples/xai/grok-imagine-video/reference-to-video/input_reference_image_urls_0.png'})
+result = SandBase().run('x-ai/grok-imagine-video/reference-to-video', {'aspect_ratio': '16:9', 'duration': 6, 'prompt': 'The husky from @Image1 pulls the wooden sled from @Image2 through a snowy pine forest, snow spraying, cinematic tracking shot', 'reference_image_urls': ['https://static.sandbase.ai/examples/d5ed4b16-60d2-4ec4-bd49-5437be12848e/input/9e0ba239-1baa-47c5-8f4f-31ef8fafb2ab.jpg', 'https://static.sandbase.ai/examples/d5ed4b16-60d2-4ec4-bd49-5437be12848e/input/dcae090a-3399-4221-9d8d-2b9936801cb6.jpg'], 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -37,8 +37,14 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("x-ai/grok-imagine-video/reference-to-video", {
-  "prompt": "A @Image1 running through a sunlit meadow, cinematic slow motion",
-  "reference_image_urls": "https://static.sandbase.ai/examples/xai/grok-imagine-video/reference-to-video/input_reference_image_urls_0.png"
+  "aspect_ratio": "16:9",
+  "duration": 6,
+  "prompt": "The husky from @Image1 pulls the wooden sled from @Image2 through a snowy pine forest, snow spraying, cinematic tracking shot",
+  "reference_image_urls": [
+    "https://static.sandbase.ai/examples/d5ed4b16-60d2-4ec4-bd49-5437be12848e/input/9e0ba239-1baa-47c5-8f4f-31ef8fafb2ab.jpg",
+    "https://static.sandbase.ai/examples/d5ed4b16-60d2-4ec4-bd49-5437be12848e/input/dcae090a-3399-4221-9d8d-2b9936801cb6.jpg"
+  ],
+  "resolution": "720p"
 });
 console.log(result.outputs);
 ```
@@ -48,8 +54,11 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "x-ai/grok-imagine-video/reference-to-video", sandbase.Params{
-	"prompt": "A @Image1 running through a sunlit meadow, cinematic slow motion",
-	"reference_image_urls": "https://static.sandbase.ai/examples/xai/grok-imagine-video/reference-to-video/input_reference_image_urls_0.png",
+	"aspect_ratio": "16:9",
+	"duration": 6,
+	"prompt": "The husky from @Image1 pulls the wooden sled from @Image2 through a snowy pine forest, snow spraying, cinematic tracking shot",
+	"reference_image_urls": []any{"https://static.sandbase.ai/examples/d5ed4b16-60d2-4ec4-bd49-5437be12848e/input/9e0ba239-1baa-47c5-8f4f-31ef8fafb2ab.jpg", "https://static.sandbase.ai/examples/d5ed4b16-60d2-4ec4-bd49-5437be12848e/input/dcae090a-3399-4221-9d8d-2b9936801cb6.jpg"},
+	"resolution": "720p",
 })
 ```
 

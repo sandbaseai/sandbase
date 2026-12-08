@@ -19,7 +19,7 @@ Modes: sync, async (default `async`). Only pass `mode` values listed here. The S
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "x-ai/grok-imagine-image/edit", "prompt": "Make this scene more realistic but still keep the game vibes"}'
+  -d '{"model": "x-ai/grok-imagine-image/edit", "aspect_ratio": "4:3", "images": ["https://static.sandbase.ai/examples/12e4ef8c-39bf-4586-80b9-5cf39cb42bfd/input/99fa7583-5bc6-4585-a968-7bd819a04269.jpg"], "prompt": "Turn this pencil sketch into a photorealistic interior photo with a sage green sofa, oak bookshelf, a lit fireplace and soft daylight from the window, same layout", "resolution": "1k"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('x-ai/grok-imagine-image/edit', {'prompt': 'Make this scene more realistic but still keep the game vibes'})
+result = SandBase().run('x-ai/grok-imagine-image/edit', {'aspect_ratio': '4:3', 'images': ['https://static.sandbase.ai/examples/12e4ef8c-39bf-4586-80b9-5cf39cb42bfd/input/99fa7583-5bc6-4585-a968-7bd819a04269.jpg'], 'prompt': 'Turn this pencil sketch into a photorealistic interior photo with a sage green sofa, oak bookshelf, a lit fireplace and soft daylight from the window, same layout', 'resolution': '1k'})
 print(result["outputs"])
 ```
 
@@ -37,7 +37,12 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("x-ai/grok-imagine-image/edit", {
-  "prompt": "Make this scene more realistic but still keep the game vibes"
+  "aspect_ratio": "4:3",
+  "images": [
+    "https://static.sandbase.ai/examples/12e4ef8c-39bf-4586-80b9-5cf39cb42bfd/input/99fa7583-5bc6-4585-a968-7bd819a04269.jpg"
+  ],
+  "prompt": "Turn this pencil sketch into a photorealistic interior photo with a sage green sofa, oak bookshelf, a lit fireplace and soft daylight from the window, same layout",
+  "resolution": "1k"
 });
 console.log(result.outputs);
 ```
@@ -47,7 +52,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "x-ai/grok-imagine-image/edit", sandbase.Params{
-	"prompt": "Make this scene more realistic but still keep the game vibes",
+	"aspect_ratio": "4:3",
+	"images": []any{"https://static.sandbase.ai/examples/12e4ef8c-39bf-4586-80b9-5cf39cb42bfd/input/99fa7583-5bc6-4585-a968-7bd819a04269.jpg"},
+	"prompt": "Turn this pencil sketch into a photorealistic interior photo with a sage green sofa, oak bookshelf, a lit fireplace and soft daylight from the window, same layout",
+	"resolution": "1k",
 })
 ```
 

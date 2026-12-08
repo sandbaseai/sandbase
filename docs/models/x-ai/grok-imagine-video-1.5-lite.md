@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "x-ai/grok-imagine-video-1.5-lite"}'
+  -d '{"model": "x-ai/grok-imagine-video-1.5-lite", "aspect_ratio": "16:9", "duration": 6, "prompt": "A tumbleweed rolls down the dusty main street of an empty Arizona ghost town, wooden saloon doors creak in the wind, wide static shot", "resolution": "480p"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('x-ai/grok-imagine-video-1.5-lite', {})
+result = SandBase().run('x-ai/grok-imagine-video-1.5-lite', {'aspect_ratio': '16:9', 'duration': 6, 'prompt': 'A tumbleweed rolls down the dusty main street of an empty Arizona ghost town, wooden saloon doors creak in the wind, wide static shot', 'resolution': '480p'})
 print(result["outputs"])
 ```
 
@@ -36,7 +36,12 @@ print(result["outputs"])
 ```ts
 import { SandBase } from "@sandbaseai/sdk";
 
-const result = await new SandBase().run("x-ai/grok-imagine-video-1.5-lite", {});
+const result = await new SandBase().run("x-ai/grok-imagine-video-1.5-lite", {
+  "aspect_ratio": "16:9",
+  "duration": 6,
+  "prompt": "A tumbleweed rolls down the dusty main street of an empty Arizona ghost town, wooden saloon doors creak in the wind, wide static shot",
+  "resolution": "480p"
+});
 console.log(result.outputs);
 ```
 
@@ -44,7 +49,12 @@ console.log(result.outputs);
 
 ```go
 c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "x-ai/grok-imagine-video-1.5-lite", sandbase.Params{})
+run, err := c.Run(ctx, "x-ai/grok-imagine-video-1.5-lite", sandbase.Params{
+	"aspect_ratio": "16:9",
+	"duration": 6,
+	"prompt": "A tumbleweed rolls down the dusty main street of an empty Arizona ghost town, wooden saloon doors creak in the wind, wide static shot",
+	"resolution": "480p",
+})
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

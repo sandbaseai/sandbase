@@ -1,6 +1,6 @@
-# Meshy models API: 40 endpoints with pricing and code examples
+# Meshy models API: 43 endpoints with pricing and code examples
 
-Call 40 Meshy models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 43 Meshy models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -16,6 +16,9 @@ Call 40 Meshy models through SandBase with one API key: no separate account, one
 | [`meshy/7.1/image-to-3d`](../models/meshy/7.1/image-to-3d.md) | Meshy 7.1 turns a single image into a textured, optionally rigged and animated 3D model. | from $0.8 to $1.52 per run, depending on parameters |
 | [`meshy/7.1/multi-image-to-3d`](../models/meshy/7.1/multi-image-to-3d.md) | Meshy 7.1 reconstructs a textured, optionally rigged 3D model from 1–4 views of the same object. | from $0.8 to $1.92 per run, depending on parameters |
 | [`meshy/7.1/text-to-3d`](../models/meshy/7.1/text-to-3d.md) | Meshy 7.1 generates a textured, optionally rigged and animated 3D model from a text prompt. | from $1.2 to $1.92 per run, depending on parameters |
+| [`meshy/7.5/image-to-3d`](../models/meshy/7.5/image-to-3d.md) | Meshy 7.5 turns a single image into a textured, optionally rigged and animated 3D model. Optionally also returns a game-ready low-poly… | from $0.8 to $1.6 per run, depending on parameters |
+| [`meshy/7.5/multi-image-to-3d`](../models/meshy/7.5/multi-image-to-3d.md) | Meshy 7.5 reconstructs a textured, optionally rigged 3D model from 1–4 views of the same object. Optionally also returns a game-ready… | from $0.8 to $1.6 per run, depending on parameters |
+| [`meshy/7.5/text-to-3d`](../models/meshy/7.5/text-to-3d.md) | Meshy 7.5 generates a textured, optionally rigged and animated 3D model from a text prompt. Optionally also returns a game-ready low-poly… | from $1.2 to $1.6 per run, depending on parameters |
 | [`meshy/convert`](../models/meshy/convert.md) | Meshy Convert exports an existing 3D model to GLB, OBJ, FBX, STL, USDZ, BLEND or 3MF. | $0.04 per call |
 | [`meshy/creative-lab/brick-figure`](../models/meshy/creative-lab/brick-figure.md) | Turns a photo into a textured brick-style minifigure. | $1.44 per call |
 | [`meshy/creative-lab/fidget-collapsible`](../models/meshy/creative-lab/fidget-collapsible.md) | Turns a photo into a print-in-place collapsible fidget toy. | $0.24 per call |

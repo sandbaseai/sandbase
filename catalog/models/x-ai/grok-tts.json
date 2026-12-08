@@ -115,6 +115,31 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "text": "Welcome to the North Gallery. The painting in front of you took eleven years to finish. Step a little closer and look at the light on the water. Can you see the tiny boat?",
+        "voice": "eve"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e858bd90-7bd0-44f3-9cdf-34b04386cfa2/output/3c847bed-a92d-47ee-87c3-4208a84edd3c.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "text": "Good morning! Expect sunshine until lunch, a few clouds this afternoon, and a cool, clear evening. Perfect weather for a walk by the river.",
+        "voice": "rex"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/ca237d9c-0d3c-49c9-a1aa-d6474599c5cb/output/88c6c19a-df67-40a1-b8ba-4647074b43c0.mp3"
+        }
+      ]
+    }
+  ],
   "readme": "# xAI Text to Speech\n\nxAI text-to-speech with five voices (Eve, Ara, Rex, Sal, Leo).\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string | — | Text to speak. |\n| `voice` | `eve` / `ara` / `rex` / `sal` / `leo` | — | Voice. |\n\n## Billing\n\n$0.015 per started 1,000 characters, with a one-unit minimum.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.015 |\n| 1,000 characters | $0.015 |\n| 2,500 characters | $0.045 |\n\nFailed runs are not charged.\n",
   "cover_url": "https://static.sandbase.ai/covers/x-ai/grok-tts/cover-v9-f60a99fe8b.jpg",
   "page_url": "https://www.sandbase.ai/model/x-ai/grok-tts",

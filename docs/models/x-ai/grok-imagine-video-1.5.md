@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "x-ai/grok-imagine-video-1.5"}'
+  -d '{"model": "x-ai/grok-imagine-video-1.5", "duration": 6, "image": "https://static.sandbase.ai/examples/8857ae29-73bb-426b-bd85-c672f1205963/input/ef989e58-ffe5-4d46-9849-02718cf536ce.jpg", "last_frame": "https://static.sandbase.ai/examples/8857ae29-73bb-426b-bd85-c672f1205963/input/4aaac259-c5f2-48a5-9ade-d3f950cbbfce.jpg", "prompt": "Timelapse of the seafront from bright noon to golden sunset, people passing quickly, the umbrella closing and the pier lights coming on", "resolution": "480p"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('x-ai/grok-imagine-video-1.5', {})
+result = SandBase().run('x-ai/grok-imagine-video-1.5', {'duration': 6, 'image': 'https://static.sandbase.ai/examples/8857ae29-73bb-426b-bd85-c672f1205963/input/ef989e58-ffe5-4d46-9849-02718cf536ce.jpg', 'last_frame': 'https://static.sandbase.ai/examples/8857ae29-73bb-426b-bd85-c672f1205963/input/4aaac259-c5f2-48a5-9ade-d3f950cbbfce.jpg', 'prompt': 'Timelapse of the seafront from bright noon to golden sunset, people passing quickly, the umbrella closing and the pier lights coming on', 'resolution': '480p'})
 print(result["outputs"])
 ```
 
@@ -36,7 +36,13 @@ print(result["outputs"])
 ```ts
 import { SandBase } from "@sandbaseai/sdk";
 
-const result = await new SandBase().run("x-ai/grok-imagine-video-1.5", {});
+const result = await new SandBase().run("x-ai/grok-imagine-video-1.5", {
+  "duration": 6,
+  "image": "https://static.sandbase.ai/examples/8857ae29-73bb-426b-bd85-c672f1205963/input/ef989e58-ffe5-4d46-9849-02718cf536ce.jpg",
+  "last_frame": "https://static.sandbase.ai/examples/8857ae29-73bb-426b-bd85-c672f1205963/input/4aaac259-c5f2-48a5-9ade-d3f950cbbfce.jpg",
+  "prompt": "Timelapse of the seafront from bright noon to golden sunset, people passing quickly, the umbrella closing and the pier lights coming on",
+  "resolution": "480p"
+});
 console.log(result.outputs);
 ```
 
@@ -44,7 +50,13 @@ console.log(result.outputs);
 
 ```go
 c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "x-ai/grok-imagine-video-1.5", sandbase.Params{})
+run, err := c.Run(ctx, "x-ai/grok-imagine-video-1.5", sandbase.Params{
+	"duration": 6,
+	"image": "https://static.sandbase.ai/examples/8857ae29-73bb-426b-bd85-c672f1205963/input/ef989e58-ffe5-4d46-9849-02718cf536ce.jpg",
+	"last_frame": "https://static.sandbase.ai/examples/8857ae29-73bb-426b-bd85-c672f1205963/input/4aaac259-c5f2-48a5-9ade-d3f950cbbfce.jpg",
+	"prompt": "Timelapse of the seafront from bright noon to golden sunset, people passing quickly, the umbrella closing and the pier lights coming on",
+	"resolution": "480p",
+})
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

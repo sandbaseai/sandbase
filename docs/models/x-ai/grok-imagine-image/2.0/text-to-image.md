@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "x-ai/grok-imagine-image/2.0/text-to-image", "prompt": "Abstract human silhouette, golden particles ready to burst outward representing joy, data visualization style, emotional expression through particles, artistic scientific"}'
+  -d '{"model": "x-ai/grok-imagine-image/2.0/text-to-image", "aspect_ratio": "1:1", "prompt": "A layered papercut illustration of a coral reef seen from above, sea turtles and clownfish between the coral, many layers of coloured paper casting soft shadows, turquoise and coral palette", "resolution": "1k"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('x-ai/grok-imagine-image/2.0/text-to-image', {'prompt': 'Abstract human silhouette, golden particles ready to burst outward representing joy, data visualization style, emotional expression through particles, artistic scientific'})
+result = SandBase().run('x-ai/grok-imagine-image/2.0/text-to-image', {'aspect_ratio': '1:1', 'prompt': 'A layered papercut illustration of a coral reef seen from above, sea turtles and clownfish between the coral, many layers of coloured paper casting soft shadows, turquoise and coral palette', 'resolution': '1k'})
 print(result["outputs"])
 ```
 
@@ -37,7 +37,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("x-ai/grok-imagine-image/2.0/text-to-image", {
-  "prompt": "Abstract human silhouette, golden particles ready to burst outward representing joy, data visualization style, emotional expression through particles, artistic scientific"
+  "aspect_ratio": "1:1",
+  "prompt": "A layered papercut illustration of a coral reef seen from above, sea turtles and clownfish between the coral, many layers of coloured paper casting soft shadows, turquoise and coral palette",
+  "resolution": "1k"
 });
 console.log(result.outputs);
 ```
@@ -47,7 +49,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "x-ai/grok-imagine-image/2.0/text-to-image", sandbase.Params{
-	"prompt": "Abstract human silhouette, golden particles ready to burst outward representing joy, data visualization style, emotional expression through particles, artistic scientific",
+	"aspect_ratio": "1:1",
+	"prompt": "A layered papercut illustration of a coral reef seen from above, sea turtles and clownfish between the coral, many layers of coloured paper casting soft shadows, turquoise and coral palette",
+	"resolution": "1k",
 })
 ```
 

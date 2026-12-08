@@ -139,6 +139,35 @@
     "note": "Billed per call from metered usage; the reference price is typical.",
     "reference_price": 0.136
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "duration": 6,
+        "prompt": "A tumbleweed rolls down the dusty main street of an empty Arizona ghost town, wooden saloon doors creak in the wind, wide static shot",
+        "resolution": "480p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/d5582786-26d0-4c36-b73c-c0899df7d83a/output/4680c0f8-14a7-422b-a027-2da0496618b6.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "duration": 6,
+        "image": "https://static.sandbase.ai/examples/75229375-3f7c-437f-90ed-67a9f6f5738c/input/df72f6d3-b5ff-4439-b0e9-540e3e62db27.jpg",
+        "prompt": "Slow dolly through the orangery, dust floats in the sunbeams and a lemon tree leaf drops to the tiled floor, birdsong outside",
+        "resolution": "480p"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/75229375-3f7c-437f-90ed-67a9f6f5738c/output/5cf17271-63f9-4d3f-a373-f1e456ea606d.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Grok Imagine Video 1.5 Lite\n\nGrok Imagine Video 1.5 Lite is the low-cost version of [Grok Imagine Video 1.5](/models/x-ai/grok-imagine-video-1.5), from $0.02 per second. It makes a 1 to 15 second clip with native audio from a prompt or a first frame, up to 1080p.\n\n## Two ways to call it\n\nThis model takes two protocols. Each one has its own request and response format; do not mix them.\n\n| | SandBase API | xAI API |\n|---|---|---|\n| Endpoint | `POST https://api.sandbase.ai/v1/run` | `POST https://api.sandbase.ai/grok/v1/videos/generations` |\n| `model` | `x-ai/grok-imagine-video-1.5-lite` | `grok-imagine-video-1.5-lite` |\n| Request | SandBase format: the fields in the SandBase API section below, image URLs as strings: `\"image\": \"https://...\"` | xAI format, as in [xAI's API reference](https://docs.x.ai/docs/guides/video-generations): images as objects: `\"image\": {\"url\": \"https://...\"}` |\n| Response | SandBase format: `{\"id\": \"...\", \"status\": \"pending\"}`, then poll `GET /v1/generations/{id}` for `outputs[].url` | xAI format: `{\"request_id\": \"...\"}`, then poll `GET /grok/v1/videos/{request_id}` for `video.url` |\n| Best for | The form on this page, and one request format for every SandBase model | Code already written for xAI: change the base URL to `https://api.sandbase.ai/grok/v1` and use your SandBase API key |\n\nBoth use your SandBase API key (`Authorization: Bearer $SANDBASE_API_KEY`). The SandBase API bills 85% of xAI's price (15% off); the xAI API bills xAI's price.\n\n## SandBase API\n\n`POST https://api.sandbase.ai/v1/run` with `\"model\": \"x-ai/grok-imagine-video-1.5-lite\"` and the fields below at the top level of the JSON body. The form on this page sends the same request.\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string | — | Scene, motion, camera and sound. Required without a first frame. |\n| `image` | image URL (string) | — | First frame. |\n| `duration` | integer 1–15 | 8 | Output length in seconds. |\n| `resolution` | `480p` / `720p` / `1080p` | `480p` | Sets the per-second rate. |\n| `aspect_ratio` | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `3:2` / `2:3` / `21:9` / `5:2` | 16:9, or the first frame's shape | Output shape. |\n\nReference images, a last frame, keyframes and reference audio are not available on Lite.\n\n### Example\n\n```bash\ncurl https://api.sandbase.ai/v1/run \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"model\": \"x-ai/grok-imagine-video-1.5-lite\", \"prompt\": \"A red fox runs through deep snow\", \"duration\": 8, \"resolution\": \"720p\"}'\n```\n\nThe response is `{\"id\": \"...\", \"status\": \"pending\", \"model\": \"x-ai/grok-imagine-video-1.5-lite\"}`. Poll `GET https://api.sandbase.ai/v1/generations/{id}` every 5 to 10 seconds until `status` is `completed` or `failed`:\n\n```json\n{\"id\": \"...\", \"status\": \"completed\", \"model\": \"x-ai/grok-imagine-video-1.5-lite\", \"outputs\": [{\"content_type\": \"video/mp4\", \"url\": \"https://media.cloudflarestorages.net/files/.../0.mp4\"}]}\n```\n\n## xAI API\n\nRequests and responses follow [xAI's API reference](https://docs.x.ai/docs/guides/video-generations) field by field, so the xAI SDK and existing xAI code work after changing the base URL. Use xAI's field names and formats here, not the SandBase fields above.\n\n| | xAI | SandBase |\n|---|---|---|\n| Base URL | `https://api.x.ai/v1` | `https://api.sandbase.ai/grok/v1` |\n| Create | `POST /videos/generations` | `POST /videos/generations` |\n| Retrieve | `GET /videos/{request_id}` | `GET /videos/{request_id}` |\n| model | `grok-imagine-video-1.5-lite` | `grok-imagine-video-1.5-lite` |\n\n```bash\ncurl https://api.sandbase.ai/grok/v1/videos/generations \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"model\": \"grok-imagine-video-1.5-lite\", \"prompt\": \"A red fox runs through deep snow\", \"duration\": 8, \"resolution\": \"720p\"}'\n```\n\nThe response is `{\"request_id\": \"...\"}`. Poll `GET https://api.sandbase.ai/grok/v1/videos/{request_id}` every 5 to 10 seconds; `pending` means keep polling:\n\n```json\n{\"status\": \"done\", \"model\": \"grok-imagine-video-1.5-lite\", \"video\": {\"url\": \"https://...\", \"duration\": 8}, \"usage\": {\"cost_in_usd_ticks\": 2400000000}}\n```\n\n`cost_in_usd_ticks` is the charge in units of 1/10,000,000,000 USD. `failed` and `expired` are final and are not billed.\n\nA first frame is `\"image\": {\"url\": \"https://...\"}`. `output` and `storage_options` are not supported. Media can be public HTTPS or `data:` URLs.\n\n## Billing\n\nThe prices below are xAI's and apply to the xAI API (`/grok/v1`). The SandBase API (`/v1/run`) charges 85% of them (15% off). Per output second: $0.02 at 480p, $0.03 at 720p, $0.14 at 1080p. A first frame adds $0.01. Failed runs are not billed.\n\n| Output | 480p | 720p | 1080p |\n|---|---|---|---|\n| 8s (default) | $0.16 | $0.24 | $1.12 |\n| 15s | $0.30 | $0.45 | $2.10 |\n\n## One mode at a time\n\nThese SandBase API models take one mode each:\n\n- [Grok Imagine Video 1.5 Lite Text to Video](/models/x-ai/grok-imagine-video/1.5/lite/text-to-video)\n- [Grok Imagine Video 1.5 Lite Image to Video](/models/x-ai/grok-imagine-video/1.5/lite/image-to-video)\n\n## Learn more\n\n- [xAI video generation guide](https://docs.x.ai/docs/guides/video-generations): the official request and response reference for the xAI API.\n",
   "cover_url": "https://static.sandbase.ai/covers/x-ai/grok-imagine-video-1.5-lite/cover-v9-a87c111fa0.jpg",
   "page_url": "https://www.sandbase.ai/model/x-ai/grok-imagine-video-1.5-lite",

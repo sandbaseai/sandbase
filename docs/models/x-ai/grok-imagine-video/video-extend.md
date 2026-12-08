@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "x-ai/grok-imagine-video/video-extend", "prompt": "The camera slowly zooms out to reveal the city skyline at sunset", "video": "https://static.sandbase.ai/examples/xai/grok-imagine-video/extend/input_video_0.mp4"}'
+  -d '{"model": "x-ai/grok-imagine-video/video-extend", "duration": 6, "prompt": "The whale dives back under, its tail lifts high out of the water and slips down, the boat rocks on the waves", "video": "https://static.sandbase.ai/examples/14f1c2f8-53b1-4ea6-be2b-1a6fe21f5a46/input/9935fa20-0678-4e27-a75d-c8ed204f38d9.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('x-ai/grok-imagine-video/video-extend', {'prompt': 'The camera slowly zooms out to reveal the city skyline at sunset', 'video': 'https://static.sandbase.ai/examples/xai/grok-imagine-video/extend/input_video_0.mp4'})
+result = SandBase().run('x-ai/grok-imagine-video/video-extend', {'duration': 6, 'prompt': 'The whale dives back under, its tail lifts high out of the water and slips down, the boat rocks on the waves', 'video': 'https://static.sandbase.ai/examples/14f1c2f8-53b1-4ea6-be2b-1a6fe21f5a46/input/9935fa20-0678-4e27-a75d-c8ed204f38d9.mp4'})
 print(result["outputs"])
 ```
 
@@ -37,8 +37,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("x-ai/grok-imagine-video/video-extend", {
-  "prompt": "The camera slowly zooms out to reveal the city skyline at sunset",
-  "video": "https://static.sandbase.ai/examples/xai/grok-imagine-video/extend/input_video_0.mp4"
+  "duration": 6,
+  "prompt": "The whale dives back under, its tail lifts high out of the water and slips down, the boat rocks on the waves",
+  "video": "https://static.sandbase.ai/examples/14f1c2f8-53b1-4ea6-be2b-1a6fe21f5a46/input/9935fa20-0678-4e27-a75d-c8ed204f38d9.mp4"
 });
 console.log(result.outputs);
 ```
@@ -48,8 +49,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "x-ai/grok-imagine-video/video-extend", sandbase.Params{
-	"prompt": "The camera slowly zooms out to reveal the city skyline at sunset",
-	"video": "https://static.sandbase.ai/examples/xai/grok-imagine-video/extend/input_video_0.mp4",
+	"duration": 6,
+	"prompt": "The whale dives back under, its tail lifts high out of the water and slips down, the boat rocks on the waves",
+	"video": "https://static.sandbase.ai/examples/14f1c2f8-53b1-4ea6-be2b-1a6fe21f5a46/input/9935fa20-0678-4e27-a75d-c8ed204f38d9.mp4",
 })
 ```
 

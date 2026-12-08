@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "x-ai/grok-imagine-video/text-to-video", "prompt": "Anime schoolgirl bursting out of house door, cherry blossoms blowing, morning light, speed lines indicating rush, chibi-ready expressions, classic shojo aesthetic, vibrant colors"}'
+  -d '{"model": "x-ai/grok-imagine-video/text-to-video", "aspect_ratio": "16:9", "duration": 6, "prompt": "A Swiss alphorn player with a grey beard in a red waistcoat plays a long wooden alphorn on a green alpine meadow at sunrise, cow bells ringing in the distance, the deep horn note echoing off the mountains, slow push-in", "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('x-ai/grok-imagine-video/text-to-video', {'prompt': 'Anime schoolgirl bursting out of house door, cherry blossoms blowing, morning light, speed lines indicating rush, chibi-ready expressions, classic shojo aesthetic, vibrant colors'})
+result = SandBase().run('x-ai/grok-imagine-video/text-to-video', {'aspect_ratio': '16:9', 'duration': 6, 'prompt': 'A Swiss alphorn player with a grey beard in a red waistcoat plays a long wooden alphorn on a green alpine meadow at sunrise, cow bells ringing in the distance, the deep horn note echoing off the mountains, slow push-in', 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -37,7 +37,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("x-ai/grok-imagine-video/text-to-video", {
-  "prompt": "Anime schoolgirl bursting out of house door, cherry blossoms blowing, morning light, speed lines indicating rush, chibi-ready expressions, classic shojo aesthetic, vibrant colors"
+  "aspect_ratio": "16:9",
+  "duration": 6,
+  "prompt": "A Swiss alphorn player with a grey beard in a red waistcoat plays a long wooden alphorn on a green alpine meadow at sunrise, cow bells ringing in the distance, the deep horn note echoing off the mountains, slow push-in",
+  "resolution": "720p"
 });
 console.log(result.outputs);
 ```
@@ -47,7 +50,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "x-ai/grok-imagine-video/text-to-video", sandbase.Params{
-	"prompt": "Anime schoolgirl bursting out of house door, cherry blossoms blowing, morning light, speed lines indicating rush, chibi-ready expressions, classic shojo aesthetic, vibrant colors",
+	"aspect_ratio": "16:9",
+	"duration": 6,
+	"prompt": "A Swiss alphorn player with a grey beard in a red waistcoat plays a long wooden alphorn on a green alpine meadow at sunrise, cow bells ringing in the distance, the deep horn note echoing off the mountains, slow push-in",
+	"resolution": "720p",
 })
 ```
 

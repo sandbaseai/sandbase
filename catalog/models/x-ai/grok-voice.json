@@ -151,6 +151,39 @@
     ],
     "reference_price": 0.04
   },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/1a8484f1-bb0b-4717-8af1-7c0a74a32c1c/input/0f0105d0-a655-47c7-9d95-09fde6ac6f57.wav",
+        "prompt": "You are a friendly travel guide. Answer in two short sentences.",
+        "voice": "eve"
+      },
+      "output": [
+        {
+          "content_type": "audio/wav",
+          "duration": 15.98,
+          "text": "You really shouldn't miss Belém, where you can see the Jerónimos Monastery and taste the original pastéis de Belém, and the Alfama district, Lisbon's oldest neighborhood, is perfect for wandering narrow medieval streets and catching live fado music in the evening.",
+          "url": "https://static.sandbase.ai/examples/1a8484f1-bb0b-4717-8af1-7c0a74a32c1c/output/020b814e-7a6c-4290-9701-d5bedeff236b.wav"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/2be8a1f8-621d-4da0-8a71-102f08a7dce2/input/2378177f-c01c-4cc3-9aa2-b8f5abd60fe5.wav",
+        "prompt": "You are a calm home-cooking helper. Answer briefly and concretely.",
+        "voice": "leo"
+      },
+      "output": [
+        {
+          "content_type": "audio/wav",
+          "duration": 14.06,
+          "text": "Boil about six to seven minutes. That gives you a jammy center — set around the edges but still soft in the middle. Start your timer once the water's at a full boil, then plunge the egg into ice water right away so it stops cooking.",
+          "url": "https://static.sandbase.ai/examples/2be8a1f8-621d-4da0-8a71-102f08a7dce2/output/7ad472e9-76bc-4e3a-8411-05f6c2bb1376.wav"
+        }
+      ]
+    }
+  ],
   "readme": "# Grok Voice\n\nGrok Voice turns a spoken question (up to 10 minutes) into a spoken Grok reply plus its transcript, with 28 built-in voices.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | User speech, up to 10 minutes and 50 MB. |\n| `prompt` | string | — | Persona and context for the agent; omit for Grok's default. |\n| `voice` | string | — | Reply voice; omit for Grok's default. See the schema for supported values. |\n\n## Output\n\n| Field | Notes |\n|---|---|\n| `url` | Spoken reply (WAV, 24 kHz mono). |\n| `content_type` | MIME type of the reply. |\n| `text` | Transcript of the reply (empty when not provided). |\n| `duration` | Reply length in seconds. |\n\n## Billing\n\n$0.08 per minute of the spoken reply (xAI's price), billed per second on the measured reply length. The quote before submission assumes a 30-second reply.\n\n| Reply | Price |\n|---|---|\n| 10 s | $0.0133 |\n| 30 s | $0.04 |\n| 60 s | $0.08 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Keep the persona short and say how long answers should be.\n\n## Also on SandBase\n\nRelated: `xai/grok-tts`.\n",
   "cover_url": "https://static.sandbase.ai/covers/xai/grok-voice/cover-v9-7776fff1e3.jpg",
   "page_url": "https://www.sandbase.ai/model/x-ai/grok-voice",

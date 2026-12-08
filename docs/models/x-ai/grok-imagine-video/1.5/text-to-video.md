@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "x-ai/grok-imagine-video/1.5/text-to-video", "prompt": "Anime schoolgirl bursting out of house door, cherry blossoms blowing, morning light, speed lines indicating rush, chibi-ready expressions, classic shojo aesthetic, vibrant colors"}'
+  -d '{"model": "x-ai/grok-imagine-video/1.5/text-to-video", "aspect_ratio": "16:9", "duration": 6, "prompt": "Close-up in a Paris chocolate workshop: a French chocolatier with a grey moustache pours glossy tempered dark chocolate over a marble slab and spreads it with a palette knife, soft clinks and a warm hum, shallow depth of field", "resolution": "720p"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('x-ai/grok-imagine-video/1.5/text-to-video', {'prompt': 'Anime schoolgirl bursting out of house door, cherry blossoms blowing, morning light, speed lines indicating rush, chibi-ready expressions, classic shojo aesthetic, vibrant colors'})
+result = SandBase().run('x-ai/grok-imagine-video/1.5/text-to-video', {'aspect_ratio': '16:9', 'duration': 6, 'prompt': 'Close-up in a Paris chocolate workshop: a French chocolatier with a grey moustache pours glossy tempered dark chocolate over a marble slab and spreads it with a palette knife, soft clinks and a warm hum, shallow depth of field', 'resolution': '720p'})
 print(result["outputs"])
 ```
 
@@ -37,7 +37,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("x-ai/grok-imagine-video/1.5/text-to-video", {
-  "prompt": "Anime schoolgirl bursting out of house door, cherry blossoms blowing, morning light, speed lines indicating rush, chibi-ready expressions, classic shojo aesthetic, vibrant colors"
+  "aspect_ratio": "16:9",
+  "duration": 6,
+  "prompt": "Close-up in a Paris chocolate workshop: a French chocolatier with a grey moustache pours glossy tempered dark chocolate over a marble slab and spreads it with a palette knife, soft clinks and a warm hum, shallow depth of field",
+  "resolution": "720p"
 });
 console.log(result.outputs);
 ```
@@ -47,7 +50,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "x-ai/grok-imagine-video/1.5/text-to-video", sandbase.Params{
-	"prompt": "Anime schoolgirl bursting out of house door, cherry blossoms blowing, morning light, speed lines indicating rush, chibi-ready expressions, classic shojo aesthetic, vibrant colors",
+	"aspect_ratio": "16:9",
+	"duration": 6,
+	"prompt": "Close-up in a Paris chocolate workshop: a French chocolatier with a grey moustache pours glossy tempered dark chocolate over a marble slab and spreads it with a palette knife, soft clinks and a warm hum, shallow depth of field",
+	"resolution": "720p",
 })
 ```
 
