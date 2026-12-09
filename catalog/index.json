@@ -1,11 +1,11 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-09T16:27:21Z",
+ "generated_at": "2026-12-09T20:24:11Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3016,
+ "count": 3018,
  "counts_by_type": {
   "api": 2248,
-  "video": 234,
+  "video": 236,
   "image": 229,
   "audio": 164,
   "llm": 139,
@@ -61974,6 +61974,25 @@
    "record": "catalog/models/lightricks/ltx-2.5/audio-to-video/fast.json"
   },
   {
+   "name": "lightricks/ltx-2.5/audio-to-video/pro",
+   "display_name": "LTX 2.5 Audio to Video Pro",
+   "type": "video",
+   "vendor": "Lightricks",
+   "description": "LTX 2.5 Audio to Video Pro by Lightricks generates a 1080p video driven by a 2 to 20 second audio clip, starting from an optional first-frame image and a prompt. It is the higher-quality tier.",
+   "tags": [
+    "audio-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 3.4
+   },
+   "record": "catalog/models/lightricks/ltx-2.5/audio-to-video/pro.json"
+  },
+  {
    "name": "lightricks/ltx-2.5/upscale",
    "display_name": "Ltx 2.5 Upscale",
    "type": "video",
@@ -62450,6 +62469,26 @@
     "usd_to": 1.8
    },
    "record": "catalog/models/pixverse/c1/image-to-video.json"
+  },
+  {
+   "name": "pixverse/music-video",
+   "display_name": "PixVerse Music Video",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse Music Video (VibeMV) turns a 10 second to 6 minute song into a music video in one of 16 visual styles, with optional character and style reference images, lyric subtitles and lip sync.",
+   "tags": [
+    "audio-to-video",
+    "music-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 21.6
+   },
+   "record": "catalog/models/pixverse/music-video.json"
   },
   {
    "name": "pixverse/v6/image-to-video",

@@ -1600,6 +1600,7 @@ lightricks/ltx-2.3-pro/retake,video,Lightricks,formula,,,,0.2,2,,async,POST /v1/
 lightricks/ltx-2.3-pro/text-to-video,video,Lightricks,formula,,,,0.48,3.2,,async,POST /v1/run
 lightricks/ltx-2.3-pro/video-extend,video,Lightricks,formula,,,,0.2,2,,async,POST /v1/run
 lightricks/ltx-2.5/audio-to-video/fast,video,Lightricks,formula,,,,2.6,2.6,,async,POST /v1/run
+lightricks/ltx-2.5/audio-to-video/pro,video,Lightricks,formula,,,,3.4,3.4,,async,POST /v1/run
 lightricks/ltx-2.5/upscale,video,Lightricks,formula,,,,0.4,0.4,,async,POST /v1/run
 linkedin/ad,api,LinkedIn,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 linkedin/ads,api,LinkedIn,usage_based,,,,0.0331,0.0331,,sync,POST /v1/run
@@ -1924,6 +1925,7 @@ pipixia/app/user-info,api,Pipixia,per_call,0.001,,,,,,sync,POST /v1/run
 pipixia/app/user-post-list,api,Pipixia,per_call,0.001,,,,,,sync,POST /v1/run
 pixal3d/pixal3d,image,pixal3d,formula,,,,0.3,0.42,,async,POST /v1/run
 pixverse/c1/image-to-video,video,PixVerse,formula,,,,0.03,1.8,,async,POST /v1/run
+pixverse/music-video,video,PixVerse,formula,,,,21.6,21.6,,async,POST /v1/run
 pixverse/v6/image-to-video,video,PixVerse,formula,,,,0.025,1.725,,async,POST /v1/run
 polymarket/activity,api,Polymarket,per_call,0.012,,,,,,sync,POST /v1/run
 polymarket/book,api,Polymarket,per_call,0.012,,,,,,sync,POST /v1/run

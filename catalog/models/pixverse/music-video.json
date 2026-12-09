@@ -1,0 +1,182 @@
+{
+  "name": "pixverse/music-video",
+  "display_name": "PixVerse Music Video",
+  "type": "video",
+  "vendor": "PixVerse",
+  "vendor_slug": "pixverse",
+  "description": "PixVerse Music Video (VibeMV) turns a 10 second to 6 minute song into a music video in one of 16 visual styles, with optional character and style reference images, lyric subtitles and lip sync.",
+  "tags": [
+    "audio-to-video",
+    "music-video"
+  ],
+  "capabilities": [
+    "audio-to-video",
+    "music-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "audio"
+    ],
+    "properties": {
+      "audio": {
+        "type": "string",
+        "title": "Audio URL",
+        "description": "MP3 or WAV song, 10 seconds to 6 minutes. The video matches its length."
+      },
+      "image": {
+        "type": "string",
+        "title": "Character Image",
+        "description": "Optional character reference image."
+      },
+      "style": {
+        "enum": [
+          "Custom",
+          "Cinematic",
+          "Lo-fi",
+          "Dreamscape",
+          "Woolen Felt",
+          "Candy",
+          "Golden Age",
+          "Voxel",
+          "Retro Game",
+          "Claymation",
+          "Woodland Tale",
+          "Impressionism",
+          "Decadence",
+          "Futuristic",
+          "Chromatic Clash",
+          "Holiday"
+        ],
+        "type": "string",
+        "title": "Style",
+        "default": "Cinematic",
+        "description": "Visual style. `Custom` uses `style_image`."
+      },
+      "lyrics": {
+        "type": "string",
+        "title": "Lyrics",
+        "description": "Optional lyrics shown as subtitles."
+      },
+      "lip_sync": {
+        "type": "boolean",
+        "title": "Lip Sync",
+        "default": false,
+        "description": "Make characters mouth the vocals. Works best with a character image."
+      },
+      "resolution": {
+        "enum": [
+          "720p",
+          "1080p"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "720p",
+        "description": "Output resolution."
+      },
+      "music_style": {
+        "type": "string",
+        "title": "Music Style",
+        "description": "Optional musical genre to guide the visuals, for example `synthwave`."
+      },
+      "style_image": {
+        "type": "string",
+        "title": "Style Image",
+        "description": "Optional style reference image, used only with the `Custom` style."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4"
+        ],
+        "type": "string",
+        "title": "Aspect Ratio",
+        "default": "16:9",
+        "description": "Output aspect ratio."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://static.sandbase.ai/examples/lightricks/ltx-2.3-pro/audio-to-video/output_url_2.mp4"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.min(360.0, Math.max(10.0, Math.ceil(usage.duration ?? media_duration(params.audio) ?? 360.0))) * ((params.resolution ?? \"720p\") == \"1080p\" ? 0.09 : 0.06)",
+    "formula_variables": [
+      "params.audio",
+      "params.resolution",
+      "usage.duration"
+    ],
+    "reference_price": 21.6
+  },
+  "readme": "# PixVerse Music Video\nPixVerse Music Video (VibeMV) turns a song of 10 seconds to 6 minutes into a music video of the same length, in one of 16 visual styles, with optional character and style references, lyric subtitles and lip sync.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio URL, required | — | MP3 or WAV, 10 seconds to 6 minutes. |\n| `style` | 16 styles, e.g. `Cinematic` / `Lo-fi` / `Claymation` / `Custom` | `Cinematic` | `Custom` uses `style_image`. |\n| `resolution` | `720p` / `1080p` | `720p` | Affects price. |\n| `aspect_ratio` | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` | `16:9` | |\n| `image` | image URL | — | Character reference. |\n| `style_image` | image URL | — | Style reference for `Custom`. |\n| `lyrics` | string | — | Shown as subtitles. |\n| `music_style` | string | — | Genre hint for the visuals. |\n| `lip_sync` | boolean | `false` | Characters mouth the vocals; best with `image`. |\n## Billing\nPer second of audio, rounded up, with a 10-second minimum: $0.06/s at 720p, $0.09/s at 1080p.\n| Audio | 720p | 1080p |\n|---|---|---|\n| 10 s | $0.60 | $0.90 |\n| 1 min | $3.60 | $5.40 |\n| 3 min | $10.80 | $16.20 |\nFailed runs are not charged.\n## Prompting\n- Add `lyrics` and `music_style` to steer scenes toward the song.\n- Turn on `lip_sync` with a character `image` for performance-style videos.\n## Also on SandBase\nRelated: `pixverse/lipsync`, `pixverse/v6`.\n",
+  "page_url": "https://www.sandbase.ai/model/pixverse/music-video",
+  "published_at": "2026-09-17T00:00:00Z",
+  "created_at": "2026-12-09T15:47:38.705Z"
+}

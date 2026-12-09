@@ -66,9 +66,9 @@
 | [DeepSeek](deepseek.md) | 10 | LLM |
 | [ESPN](espn.md) | 10 | data API |
 | [GetApp](getapp.md) | 10 | data API |
+| [Lightricks](lightricks.md) | 10 | video generation model |
 | [Meta](meta.md) | 10 | LLM, audio model, image generation model |
 | [Temu](temu.md) | 10 | data API |
-| [Lightricks](lightricks.md) | 9 | video generation model |
 | [SECForm4](secform4.md) | 9 | data API |
 | [Taobao](taobao.md) | 9 | data API |
 | [Threads](threads.md) | 9 | data API |
@@ -152,6 +152,7 @@
 | [Kelley Blue Book](kelley-blue-book.md) | 3 | data API |
 | [MeiGen-AI](meigen-ai.md) | 3 | video generation model |
 | [Mercari](mercari.md) | 3 | data API |
+| [PixVerse](pixverse.md) | 3 | video generation model |
 | [sandbase-ai](sandbase-ai.md) | 3 | audio model, image generation model |
 | [Scholar](scholar.md) | 3 | data API |
 | [Target](target.md) | 3 | data API |
@@ -178,7 +179,6 @@
 | [Kroger](kroger.md) | 2 | data API |
 | [Luma](luma.md) | 2 | video generation model |
 | [Mirelo](mirelo.md) | 2 | audio model |
-| [PixVerse](pixverse.md) | 2 | video generation model |
 | [Realtor.com](realtor-com.md) | 2 | data API |
 | [Recraft](recraft.md) | 2 | image generation model |
 | [Redfin](redfin.md) | 2 | data API |

@@ -1,13 +1,13 @@
 # SandBase capability index
 
-3016 capabilities · generated 2026-12-09T16:27:21Z
+3018 capabilities · generated 2026-12-09T20:24:11Z
 
 - [api](#api) (2248)
 - [audio](#audio) (164)
 - [embedding](#embedding) (2)
 - [image](#image) (229)
 - [llm](#llm) (139)
-- [video](#video) (234)
+- [video](#video) (236)
 
 ## api
 
@@ -2999,6 +2999,7 @@
 | [`lightricks/ltx-2.3-pro/text-to-video`](models/lightricks/ltx-2.3-pro/text-to-video.md) | 0.48–3.2 | async | LTX 2.3 Pro Text to Video by Lightricks generates a 6, 8, or 10 second clip from a text prompt at 1080p, 1440p, or… |
 | [`lightricks/ltx-2.3-pro/video-extend`](models/lightricks/ltx-2.3-pro/video-extend.md) | 0.2–2 | async | LTX 2.3 Pro Video Extend by Lightricks continues an existing clip with 2 to 20 seconds of new footage (default 5),… |
 | [`lightricks/ltx-2.5/audio-to-video/fast`](models/lightricks/ltx-2.5/audio-to-video/fast.md) | ~2.6 | async | LTX 2.5 Audio to Video Fast by Lightricks generates a 1080p video driven by a 2 to 20 second audio clip, starting from… |
+| [`lightricks/ltx-2.5/audio-to-video/pro`](models/lightricks/ltx-2.5/audio-to-video/pro.md) | ~3.4 | async | LTX 2.5 Audio to Video Pro by Lightricks generates a 1080p video driven by a 2 to 20 second audio clip, starting from… |
 | [`lightricks/ltx-2.5/upscale`](models/lightricks/ltx-2.5/upscale.md) | ~0.4 | async | Ltx 2.5 Upscale by Lightricks upscales an H.264 or HEVC video of up to 200 MB, with a short side of at least 480… |
 | [`luma/ray/3.2/image-to-video`](models/luma/ray/3.2/image-to-video.md) | 0.5–12 | async | Agent Ray 3.2 by Luma - animate still images into dynamic videos with AI. Transform photos into cinematic clips with… |
 | [`luma/ray/3.2/text-to-video`](models/luma/ray/3.2/text-to-video.md) | 0.5–4 | async | Luma Ray 3.2 Text to Video generates a 5 or 10 second clip from a text prompt at 540p, 720p, or 1080p, with an… |
@@ -3023,6 +3024,7 @@
 | [`mureka/lyrics-video`](models/mureka/lyrics-video.md) | 0.1 | async | Mureka Lyrics Video turns a Mureka song or uploaded audio into a lyrics video with selectable layout, aspect ratio,… |
 | [`openimaginglab/flashvsr-plus`](models/openimaginglab/flashvsr-plus.md) | ~0.156 | async | FlashVSR+ by OpenImagingLab upscales a video 1× to 4× (capped at about 4K) with turbo, base or v1 weights, optional… |
 | [`pixverse/c1/image-to-video`](models/pixverse/c1/image-to-video.md) | 0.03–1.8 | async | PixVerse C1 Image to Video animates a first-frame image into a 1 to 15 second clip from a text prompt at 360p, 540p,… |
+| [`pixverse/music-video`](models/pixverse/music-video.md) | ~21.6 | async | PixVerse Music Video (VibeMV) turns a 10 second to 6 minute song into a music video in one of 16 visual styles, with… |
 | [`pixverse/v6/image-to-video`](models/pixverse/v6/image-to-video.md) | 0.025–1.725 | async | PixVerse V6 Image to Video animates a first-frame image into a 1 to 15 second clip from a text prompt at 360p to… |
 | [`sandai/magi-2`](models/sandai/magi-2.md) | 0.32–2.4 | async | MAGI-2 by Sand AI turns text, a first and last frame, or reference images, videos and audio into a 1080p video of 4 to… |
 | [`sandai/magi-2/image-to-video`](models/sandai/magi-2/image-to-video.md) | 0.32–2.4 | async | MAGI-2 by Sand AI animates a first frame, or a first and last frame, into a 1080p video of 4 to 30 seconds with native… |

@@ -1,10 +1,11 @@
-# PixVerse models API: 2 endpoints with pricing and code examples
+# PixVerse models API: 3 endpoints with pricing and code examples
 
-Call 2 PixVerse models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 3 PixVerse models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`pixverse/c1/image-to-video`](../models/pixverse/c1/image-to-video.md) | PixVerse C1 Image to Video animates a first-frame image into a 1 to 15 second clip from a text prompt at 360p, 540p, 720p, or 1080p, with… | from $0.03 to $1.8 per run, depending on parameters |
+| [`pixverse/music-video`](../models/pixverse/music-video.md) | PixVerse Music Video (VibeMV) turns a 10 second to 6 minute song into a music video in one of 16 visual styles, with optional character… | about $21.6 per call |
 | [`pixverse/v6/image-to-video`](../models/pixverse/v6/image-to-video.md) | PixVerse V6 Image to Video animates a first-frame image into a 1 to 15 second clip from a text prompt at 360p to 1080p, with optional… | from $0.025 to $1.725 per run, depending on parameters |
 
 ## Quick start
