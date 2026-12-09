@@ -1,13 +1,13 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-08T20:22:09Z",
+ "generated_at": "2026-12-09T04:28:56Z",
  "base_url": "https://api.sandbase.ai",
- "count": 2996,
+ "count": 3013,
  "counts_by_type": {
   "api": 2248,
-  "video": 232,
+  "video": 233,
   "image": 229,
-  "audio": 146,
+  "audio": 162,
   "llm": 139,
   "embedding": 2
  },
@@ -47245,6 +47245,324 @@
    "record": "catalog/models/cohere/transcribe.json"
   },
   {
+   "name": "elevenlabs/audio-isolation",
+   "display_name": "ElevenLabs Audio Isolation",
+   "type": "audio",
+   "vendor": "ElevenLabs",
+   "description": "ElevenLabs Audio Isolation removes background noise and music from an audio or video file and returns the clean speech track.",
+   "tags": [
+    "audio-to-audio",
+    "voice-isolation"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.1
+   },
+   "record": "catalog/models/elevenlabs/audio-isolation.json"
+  },
+  {
+   "name": "elevenlabs/forced-alignment",
+   "display_name": "ElevenLabs Forced Alignment",
+   "type": "audio",
+   "vendor": "ElevenLabs",
+   "description": "ElevenLabs Forced Alignment matches a known transcript to an audio file and returns start and end timestamps for every word and character.",
+   "tags": [
+    "forced-alignment"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.22
+   },
+   "record": "catalog/models/elevenlabs/forced-alignment.json"
+  },
+  {
+   "name": "elevenlabs/multilingual-v2",
+   "display_name": "Multilingual V2",
+   "type": "audio",
+   "vendor": "ElevenLabs",
+   "description": "Eleven Multilingual v2 is ElevenLabs' stable, lifelike text-to-speech model for 29 languages. Choose a voice, set stability and speaking speed, and turn written text into narration.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.2,
+    "usd_to": 0.2
+   },
+   "record": "catalog/models/elevenlabs/multilingual-v2.json"
+  },
+  {
+   "name": "elevenlabs/music",
+   "display_name": "ElevenLabs Music",
+   "type": "audio",
+   "vendor": "ElevenLabs",
+   "description": "Music is ElevenLabs's AI audio generation model. Produce high-quality music tracks, sound effects, and audio landscapes from natural language prompts.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.6,
+    "usd_to": 6
+   },
+   "record": "catalog/models/elevenlabs/music.json"
+  },
+  {
+   "name": "elevenlabs/music/2",
+   "display_name": "ElevenLabs Music v2",
+   "type": "audio",
+   "vendor": "ElevenLabs",
+   "description": "ElevenLabs Music v2 generates studio-quality songs and instrumentals with vocals from a text prompt, up to 10 minutes long.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.75,
+    "usd_to": 7.5
+   },
+   "record": "catalog/models/elevenlabs/music/2.json"
+  },
+  {
+   "name": "elevenlabs/music/2.5",
+   "display_name": "ElevenLabs Music v2.5",
+   "type": "audio",
+   "vendor": "ElevenLabs",
+   "description": "ElevenLabs Music v2.5 generates studio-quality songs and instrumentals with vocals from a text prompt, up to 10 minutes long.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.75,
+    "usd_to": 7.5
+   },
+   "record": "catalog/models/elevenlabs/music/2.5.json"
+  },
+  {
+   "name": "elevenlabs/scribe-v2",
+   "display_name": "Scribe V2",
+   "type": "audio",
+   "vendor": "ElevenLabs",
+   "description": "Scribe V2 is ElevenLabs's speech recognition model. Transcribe audio content with industry-leading accuracy across multiple languages and accents.",
+   "tags": [
+    "speech-to-text"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.008
+   },
+   "record": "catalog/models/elevenlabs/scribe-v2.json"
+  },
+  {
+   "name": "elevenlabs/sound-effects-v2",
+   "display_name": "Sound Effects V2",
+   "type": "audio",
+   "vendor": "ElevenLabs",
+   "description": "Sound Effects V2 by ElevenLabs - generate music, sound effects, and audio from text descriptions with AI. Create original compositions, ambient sounds, and audio content for any creative project.",
+   "tags": [
+    "text-to-audio",
+    "sound-effects"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.001,
+    "usd_to": 0.044
+   },
+   "record": "catalog/models/elevenlabs/sound-effects-v2.json"
+  },
+  {
+   "name": "elevenlabs/sound-effects-v3",
+   "display_name": "Sound Effects V3",
+   "type": "audio",
+   "vendor": "ElevenLabs",
+   "description": "ElevenLabs Sound Effects v3 generates sound effects and ambiences from a text description, 0.5 to 30 seconds long, with optional seamless looping.",
+   "tags": [
+    "text-to-audio",
+    "sound-effects"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.01
+   },
+   "record": "catalog/models/elevenlabs/sound-effects-v3.json"
+  },
+  {
+   "name": "elevenlabs/speech-to-text",
+   "display_name": "ElevenLabs Speech to Text",
+   "type": "audio",
+   "vendor": "ElevenLabs",
+   "description": "ElevenLabs Speech to Text (Scribe v1) transcribes audio with word timestamps, speaker labels, and tags for non-speech events such as laughter.",
+   "tags": [
+    "speech-to-text"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.03
+   },
+   "record": "catalog/models/elevenlabs/speech-to-text.json"
+  },
+  {
+   "name": "elevenlabs/text-to-dialogue",
+   "display_name": "Text To Dialogue",
+   "type": "audio",
+   "vendor": "ElevenLabs",
+   "description": "ElevenLabs Text to Dialogue uses Eleven v3 to turn a list of lines into a multi-speaker conversation, with a separate voice for each line and inline audio tags for delivery.",
+   "tags": [
+    "text-to-speech",
+    "text-to-dialogue"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.2
+   },
+   "record": "catalog/models/elevenlabs/text-to-dialogue.json"
+  },
+  {
+   "name": "elevenlabs/turbo-v2.5",
+   "display_name": "Turbo V2.5",
+   "type": "audio",
+   "vendor": "ElevenLabs",
+   "description": "Turbo V2.5 by ElevenLabs - convert text to natural-sounding speech with AI. Supports multiple voices, languages, emotions, and speaking styles for content creation and accessibility.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.1,
+    "usd_to": 0.1
+   },
+   "record": "catalog/models/elevenlabs/turbo-v2.5.json"
+  },
+  {
+   "name": "elevenlabs/v3",
+   "display_name": "V3",
+   "type": "audio",
+   "vendor": "ElevenLabs",
+   "description": "Eleven v3 is ElevenLabs' expressive multilingual text-to-speech model. It follows inline audio tags such as [whispers] or [laughs] to direct delivery, emotion, and pacing.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.2,
+    "usd_to": 0.2
+   },
+   "record": "catalog/models/elevenlabs/v3.json"
+  },
+  {
+   "name": "elevenlabs/v4",
+   "display_name": "ElevenLabs Eleven v4",
+   "type": "audio",
+   "vendor": "ElevenLabs",
+   "description": "Eleven v4 is ElevenLabs' most expressive text-to-speech model, with natural pacing, emotion and multilingual delivery.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.08,
+    "usd_to": 0.08
+   },
+   "record": "catalog/models/elevenlabs/v4.json"
+  },
+  {
+   "name": "elevenlabs/v4-turbo",
+   "display_name": "ElevenLabs Eleven v4 Turbo",
+   "type": "audio",
+   "vendor": "ElevenLabs",
+   "description": "Eleven v4 Turbo is the low-latency tier of ElevenLabs' v4 text-to-speech generation, for real-time and high-volume narration.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.04,
+    "usd_to": 0.04
+   },
+   "record": "catalog/models/elevenlabs/v4-turbo.json"
+  },
+  {
+   "name": "elevenlabs/voice-changer",
+   "display_name": "ElevenLabs Voice Changer",
+   "type": "audio",
+   "vendor": "ElevenLabs",
+   "description": "ElevenLabs Voice Changer re-voices a recording with a different voice while keeping the original timing, emotion, and delivery.",
+   "tags": [
+    "audio-to-audio",
+    "voice-conversion"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.3
+   },
+   "record": "catalog/models/elevenlabs/voice-changer.json"
+  },
+  {
    "name": "google/gemini-3.1-flash-tts",
    "display_name": "Gemini 3.1 Flash Tts",
    "type": "audio",
@@ -59708,6 +60026,26 @@
     "usd_reference": 1.037
    },
    "record": "catalog/models/clarityai/crystal-video-upscaler.json"
+  },
+  {
+   "name": "elevenlabs/dubbing",
+   "display_name": "ElevenLabs Dubbing",
+   "type": "video",
+   "vendor": "ElevenLabs",
+   "description": "ElevenLabs Dubbing translates the speech in a video into another language while preserving each speaker's voice, timing, and background audio.",
+   "tags": [
+    "audio-to-video",
+    "dubbing"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.6
+   },
+   "record": "catalog/models/elevenlabs/dubbing.json"
   },
   {
    "name": "google/gemini-omni-flash/1.1/edit",

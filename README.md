@@ -5,7 +5,7 @@
 <h3 align="center">One API Key. Build Your Personal Agent.</h3>
 
 <p align="center">
-  <!-- counts:en --><b>2,900+ models &amp; APIs</b> · 700+ AI models · 2,200+ data APIs from 150+ platforms<br><b>100 free API calls / day</b> · <b>Free sandboxes</b> · <b>Free agents</b><!-- /counts:en -->
+  <!-- counts:en --><b>3,000+ models &amp; APIs</b> · 750+ AI models · 2,200+ data APIs from 150+ platforms<br><b>100 free API calls / day</b> · <b>Free sandboxes</b> · <b>Free agents</b><!-- /counts:en -->
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@ This repository contains SDKs, examples and the daily catalog snapshot. Use the 
 
 ## Your personal agent in one call
 
-Create an agent, give it a job, get the answer. Every agent can find and call any of the <!-- n:total -->2,900+<!-- /n:total --> models and APIs on SandBase on its own, and it works in its own sandbox. Agents and sandboxes are free. You pay only for the models and APIs your agent uses.
+Create an agent, give it a job, get the answer. Every agent can find and call any of the <!-- n:total -->3,000+<!-- /n:total --> models and APIs on SandBase on its own, and it works in its own sandbox. Agents and sandboxes are free. You pay only for the models and APIs your agent uses.
 
 ```python
 # pip install "git+https://github.com/sandbaseai/sandbase#subdirectory=sdk/python"
@@ -84,7 +84,7 @@ Keep the conversation going with `sb.send(reply["session_id"], "...")`. When the
 
 | | | Price |
 |---|---|---|
-| 🧰 **A toolkit** | <!-- n:total -->2,900+<!-- /n:total --> models and APIs: LLMs, image, video and audio models, plus social, search, SEO, e-commerce and finance data from <!-- n:platforms -->150+<!-- /n:platforms --> platforms | Pay as you go · **100 free API calls / day** |
+| 🧰 **A toolkit** | <!-- n:total -->3,000+<!-- /n:total --> models and APIs: LLMs, image, video and audio models, plus social, search, SEO, e-commerce and finance data from <!-- n:platforms -->150+<!-- /n:platforms --> platforms | Pay as you go · **100 free API calls / day** |
 | 📦 **A place to work** | An isolated sandbox for code, commands and files, compatible with the E2B SDK | **Free** |
 | 🤖 **A job** | Sessions, HTTP Services and Schedules on the OpenAgentCore runtime, called through the OpenAI Agents API | **Free** |
 
@@ -196,7 +196,7 @@ Open [`examples/http/sandbase.http`](examples/http/sandbase.http) and click *Sen
 <!-- inside:en -->
 | | Count | Includes |
 |---|---|---|
-| **AI models** | 700+ | 100+ LLMs, 200+ video, 200+ image, 100+ audio: Alibaba, Google, Kling, OpenAI, Meshy, ByteDance, MiniMax, Tripo3D, … |
+| **AI models** | 750+ | 100+ LLMs, 200+ video, 200+ image, 150+ audio: Alibaba, Google, Kling, OpenAI, Meshy, ByteDance, MiniMax, Tripo3D, … |
 | Social & content | 1,200+ | Douyin, TikTok, Instagram, Xiaohongshu, Weibo, YouTube, Zhihu, Bilibili, Kuaishou, LinkedIn, … |
 | Search, SEO & web data | 350+ | DataForSEO, Ahrefs, Google, Similarweb, Semrush, Baidu, Brave, Bing, DuckDuckGo, Firecrawl, … |
 | E-commerce, apps & reviews | 200+ | 1688, Amazon, Epic Games Store, H&M, Channel3, GetApp, Temu, Taobao, Shop, TikTok Shop, … |

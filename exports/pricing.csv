@@ -957,6 +957,23 @@ ebay/product,api,eBay,per_call,0.015,,,,,,async,POST /v1/run
 ebay/search,api,eBay,per_call,0.015,,,,,,async,POST /v1/run
 ebay/sold-listings,api,eBay,usage_based,,,,0.003,0.003,,sync,POST /v1/run
 edinet/documents,api,EDINET,usage_based,,,,1e-05,1e-05,,sync,POST /v1/run
+elevenlabs/audio-isolation,audio,ElevenLabs,formula,,,,0.1,0.1,,async,POST /v1/run
+elevenlabs/dubbing,video,ElevenLabs,formula,,,,0.6,0.6,,async,POST /v1/run
+elevenlabs/forced-alignment,audio,ElevenLabs,formula,,,,0.22,0.22,,async,POST /v1/run
+elevenlabs/multilingual-v2,audio,ElevenLabs,formula,,,,0.2,0.2,,async,POST /v1/run
+elevenlabs/music,audio,ElevenLabs,formula,,,,0.6,6,,async,POST /v1/run
+elevenlabs/music/2,audio,ElevenLabs,formula,,,,0.75,7.5,,async,POST /v1/run
+elevenlabs/music/2.5,audio,ElevenLabs,formula,,,,0.75,7.5,,async,POST /v1/run
+elevenlabs/scribe-v2,audio,ElevenLabs,formula,,,,0.008,0.008,,async,POST /v1/run
+elevenlabs/sound-effects-v2,audio,ElevenLabs,formula,,,,0.001,0.044,,async,POST /v1/run
+elevenlabs/sound-effects-v3,audio,ElevenLabs,formula,,,,0.01,0.01,,async,POST /v1/run
+elevenlabs/speech-to-text,audio,ElevenLabs,formula,,,,0.03,0.03,,async,POST /v1/run
+elevenlabs/text-to-dialogue,audio,ElevenLabs,formula,,,,0.2,0.2,,async,POST /v1/run
+elevenlabs/turbo-v2.5,audio,ElevenLabs,formula,,,,0.1,0.1,,async,POST /v1/run
+elevenlabs/v3,audio,ElevenLabs,formula,,,,0.2,0.2,,async,POST /v1/run
+elevenlabs/v4,audio,ElevenLabs,formula,,,,0.08,0.08,,async,POST /v1/run
+elevenlabs/v4-turbo,audio,ElevenLabs,formula,,,,0.04,0.04,,async,POST /v1/run
+elevenlabs/voice-changer,audio,ElevenLabs,formula,,,,0.3,0.3,,async,POST /v1/run
 epic-games/browse-discounted-games,api,Epic Games Store,per_call,0.03,,,,,,sync,POST /v1/run
 epic-games/browse-games,api,Epic Games Store,per_call,0.03,,,,,,sync,POST /v1/run
 epic-games/discover-something-new,api,Epic Games Store,per_call,0.03,,,,,,sync,POST /v1/run

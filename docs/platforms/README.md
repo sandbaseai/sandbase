@@ -1,6 +1,6 @@
 # Platforms
 
-241 platforms and model makers, each reachable with one SandBase API key.
+242 platforms and model makers, each reachable with one SandBase API key.
 
 | Platform | Capabilities | Types |
 |---|---|---|
@@ -42,6 +42,7 @@
 | [HeyGen](heygen.md) | 18 | audio model, video generation model |
 | [Twitter](twitter.md) | 18 | data API |
 | [WeChat MP](wechat-mp.md) | 18 | data API |
+| [ElevenLabs](elevenlabs.md) | 17 | audio model, video generation model |
 | [IMDb](imdb.md) | 17 | data API |
 | [Nasdaq](nasdaq.md) | 17 | data API |
 | [Pipixia](pipixia.md) | 17 | data API |

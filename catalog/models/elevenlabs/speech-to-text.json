@@ -1,0 +1,932 @@
+{
+  "name": "elevenlabs/speech-to-text",
+  "display_name": "ElevenLabs Speech to Text",
+  "type": "audio",
+  "vendor": "ElevenLabs",
+  "vendor_slug": "elevenlabs",
+  "description": "ElevenLabs Speech to Text (Scribe v1) transcribes audio with word timestamps, speaker labels, and tags for non-speech events such as laughter.",
+  "tags": [
+    "speech-to-text"
+  ],
+  "capabilities": [
+    "speech-to-text"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "audio"
+    ],
+    "properties": {
+      "audio": {
+        "type": "string",
+        "title": "Audio",
+        "examples": [
+          "https://static.sandbase.ai/examples/elevenlabs/speech-to-text/output_url_0.mp3"
+        ],
+        "description": "Audio or video file or URL to transcribe."
+      },
+      "diarize": {
+        "type": "boolean",
+        "title": "Diarize",
+        "default": true,
+        "description": "Whether to annotate who is speaking."
+      },
+      "language_code": {
+        "type": "string",
+        "title": "Language Code",
+        "examples": [
+          "eng",
+          "spa",
+          "fra",
+          "deu",
+          "jpn"
+        ],
+        "description": "Language code of the audio. Omit to detect automatically."
+      },
+      "tag_audio_events": {
+        "type": "boolean",
+        "title": "Tag Audio Events",
+        "default": true,
+        "description": "Tag audio events like laughter, applause, etc."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "The full transcribed text."
+            },
+            "words": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "description": "Word-level details: text, type, start, end (seconds) and speaker_id."
+            },
+            "language_code": {
+              "type": "string",
+              "description": "Detected or specified language code."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.ceil(media_duration(params.audio) ?? 36000.0) / 60.0 * 0.03",
+    "formula_variables": [
+      "params.audio"
+    ],
+    "reference_price": 0.03
+  },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/bc240114-a285-4fea-b9e8-afe4fb2c9e21/input/26d74fa4-74b3-4fb1-8b11-f1cadc245fb8.mp3",
+        "language_code": "eng"
+      },
+      "output": [
+        {
+          "language_code": "eng",
+          "text": "Hello. This is a test of the text-to-speech system powered by ElevenLabs. How does it sound?",
+          "words": [
+            {
+              "end": 0.56,
+              "speaker_id": "speaker_0",
+              "start": 0.18,
+              "text": "Hello.",
+              "type": "word"
+            },
+            {
+              "end": 0.74,
+              "speaker_id": "speaker_0",
+              "start": 0.56,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 0.84,
+              "speaker_id": "speaker_0",
+              "start": 0.74,
+              "text": "This",
+              "type": "word"
+            },
+            {
+              "end": 0.88,
+              "speaker_id": "speaker_0",
+              "start": 0.84,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 0.96,
+              "speaker_id": "speaker_0",
+              "start": 0.88,
+              "text": "is",
+              "type": "word"
+            },
+            {
+              "end": 1.02,
+              "speaker_id": "speaker_0",
+              "start": 0.96,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 1.06,
+              "speaker_id": "speaker_0",
+              "start": 1.02,
+              "text": "a",
+              "type": "word"
+            },
+            {
+              "end": 1.12,
+              "speaker_id": "speaker_0",
+              "start": 1.06,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 1.32,
+              "speaker_id": "speaker_0",
+              "start": 1.12,
+              "text": "test",
+              "type": "word"
+            },
+            {
+              "end": 1.36,
+              "speaker_id": "speaker_0",
+              "start": 1.32,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 1.42,
+              "speaker_id": "speaker_0",
+              "start": 1.38,
+              "text": "of",
+              "type": "word"
+            },
+            {
+              "end": 1.48,
+              "speaker_id": "speaker_0",
+              "start": 1.42,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 1.54,
+              "speaker_id": "speaker_0",
+              "start": 1.48,
+              "text": "the",
+              "type": "word"
+            },
+            {
+              "end": 1.6,
+              "speaker_id": "speaker_0",
+              "start": 1.54,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 2.22,
+              "speaker_id": "speaker_0",
+              "start": 1.6,
+              "text": "text-to-speech",
+              "type": "word"
+            },
+            {
+              "end": 2.28,
+              "speaker_id": "speaker_0",
+              "start": 2.22,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 2.64,
+              "speaker_id": "speaker_0",
+              "start": 2.28,
+              "text": "system",
+              "type": "word"
+            },
+            {
+              "end": 2.94,
+              "speaker_id": "speaker_0",
+              "start": 2.64,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 3.22,
+              "speaker_id": "speaker_0",
+              "start": 2.94,
+              "text": "powered",
+              "type": "word"
+            },
+            {
+              "end": 3.28,
+              "speaker_id": "speaker_0",
+              "start": 3.22,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 3.36,
+              "speaker_id": "speaker_0",
+              "start": 3.28,
+              "text": "by",
+              "type": "word"
+            },
+            {
+              "end": 3.42,
+              "speaker_id": "speaker_0",
+              "start": 3.36,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 4.08,
+              "speaker_id": "speaker_0",
+              "start": 3.42,
+              "text": "ElevenLabs.",
+              "type": "word"
+            },
+            {
+              "end": 4.5,
+              "speaker_id": "speaker_0",
+              "start": 4.08,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 4.58,
+              "speaker_id": "speaker_0",
+              "start": 4.5,
+              "text": "How",
+              "type": "word"
+            },
+            {
+              "end": 4.62,
+              "speaker_id": "speaker_0",
+              "start": 4.58,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 4.72,
+              "speaker_id": "speaker_0",
+              "start": 4.62,
+              "text": "does",
+              "type": "word"
+            },
+            {
+              "end": 4.76,
+              "speaker_id": "speaker_0",
+              "start": 4.72,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 4.84,
+              "speaker_id": "speaker_0",
+              "start": 4.76,
+              "text": "it",
+              "type": "word"
+            },
+            {
+              "end": 4.92,
+              "speaker_id": "speaker_0",
+              "start": 4.84,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 5.24,
+              "speaker_id": "speaker_0",
+              "start": 4.92,
+              "text": "sound?",
+              "type": "word"
+            }
+          ]
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/71cdde27-85bb-459b-9ebe-1d265354b078/input/61a6d3d7-c1d6-419b-9eb6-d0d2b68d805b.wav",
+        "diarize": true,
+        "tag_audio_events": false
+      },
+      "output": [
+        {
+          "language_code": "kor",
+          "text": "앞머리는 눈썹 바로 아래까지 자르고 옆은 턱선에 맞춰서 가볍게 층을 낼게요. 드라이할 때는 안쪽으로 말아주세요.",
+          "words": [
+            {
+              "end": 0.96,
+              "speaker_id": "speaker_0",
+              "start": 0.48,
+              "text": "앞머리는",
+              "type": "word"
+            },
+            {
+              "end": 1.1,
+              "speaker_id": "speaker_0",
+              "start": 0.96,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 1.36,
+              "speaker_id": "speaker_0",
+              "start": 1.1,
+              "text": "눈썹",
+              "type": "word"
+            },
+            {
+              "end": 1.44,
+              "speaker_id": "speaker_0",
+              "start": 1.36,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 1.6,
+              "speaker_id": "speaker_0",
+              "start": 1.48,
+              "text": "바로",
+              "type": "word"
+            },
+            {
+              "end": 1.68,
+              "speaker_id": "speaker_0",
+              "start": 1.6,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 2.1,
+              "speaker_id": "speaker_0",
+              "start": 1.68,
+              "text": "아래까지",
+              "type": "word"
+            },
+            {
+              "end": 2.24,
+              "speaker_id": "speaker_0",
+              "start": 2.1,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 3,
+              "speaker_id": "speaker_0",
+              "start": 2.24,
+              "text": "자르고",
+              "type": "word"
+            },
+            {
+              "end": 3.16,
+              "speaker_id": "speaker_0",
+              "start": 3,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 3.32,
+              "speaker_id": "speaker_0",
+              "start": 3.16,
+              "text": "옆은",
+              "type": "word"
+            },
+            {
+              "end": 3.44,
+              "speaker_id": "speaker_0",
+              "start": 3.32,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 3.72,
+              "speaker_id": "speaker_0",
+              "start": 3.44,
+              "text": "턱선에",
+              "type": "word"
+            },
+            {
+              "end": 3.8,
+              "speaker_id": "speaker_0",
+              "start": 3.72,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 4.48,
+              "speaker_id": "speaker_0",
+              "start": 3.8,
+              "text": "맞춰서",
+              "type": "word"
+            },
+            {
+              "end": 4.64,
+              "speaker_id": "speaker_0",
+              "start": 4.48,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 4.94,
+              "speaker_id": "speaker_0",
+              "start": 4.64,
+              "text": "가볍게",
+              "type": "word"
+            },
+            {
+              "end": 5.04,
+              "speaker_id": "speaker_0",
+              "start": 4.94,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 5.22,
+              "speaker_id": "speaker_0",
+              "start": 5.04,
+              "text": "층을",
+              "type": "word"
+            },
+            {
+              "end": 5.34,
+              "speaker_id": "speaker_0",
+              "start": 5.22,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 5.84,
+              "speaker_id": "speaker_0",
+              "start": 5.34,
+              "text": "낼게요.",
+              "type": "word"
+            },
+            {
+              "end": 6.3,
+              "speaker_id": "speaker_0",
+              "start": 5.84,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 6.7,
+              "speaker_id": "speaker_0",
+              "start": 6.34,
+              "text": "드라이할",
+              "type": "word"
+            },
+            {
+              "end": 6.82,
+              "speaker_id": "speaker_0",
+              "start": 6.7,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 7.14,
+              "speaker_id": "speaker_0",
+              "start": 6.82,
+              "text": "때는",
+              "type": "word"
+            },
+            {
+              "end": 7.32,
+              "speaker_id": "speaker_0",
+              "start": 7.14,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 7.66,
+              "speaker_id": "speaker_0",
+              "start": 7.32,
+              "text": "안쪽으로",
+              "type": "word"
+            },
+            {
+              "end": 7.8,
+              "speaker_id": "speaker_0",
+              "start": 7.66,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 8.38,
+              "speaker_id": "speaker_0",
+              "start": 7.82,
+              "text": "말아주세요.",
+              "type": "word"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/941ac7ba-9e36-4143-a80c-6961bc164e0d/input/76628db7-6342-45f3-b3c5-b4e2b1306c3e.wav",
+        "language_code": "de"
+      },
+      "output": [
+        {
+          "language_code": "deu",
+          "text": "Bevor wir den alten Lack entfernen, schleifen wir die Kanten leicht an. Danach tragen wir Schellack in dünnen Schichten auf, immer mit der Maserung.",
+          "words": [
+            {
+              "end": 0.38,
+              "speaker_id": "speaker_0",
+              "start": 0.1,
+              "text": "Bevor",
+              "type": "word"
+            },
+            {
+              "end": 0.42,
+              "speaker_id": "speaker_0",
+              "start": 0.38,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 0.56,
+              "speaker_id": "speaker_0",
+              "start": 0.42,
+              "text": "wir",
+              "type": "word"
+            },
+            {
+              "end": 0.58,
+              "speaker_id": "speaker_0",
+              "start": 0.56,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 0.72,
+              "speaker_id": "speaker_0",
+              "start": 0.58,
+              "text": "den",
+              "type": "word"
+            },
+            {
+              "end": 0.8,
+              "speaker_id": "speaker_0",
+              "start": 0.72,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 1.08,
+              "speaker_id": "speaker_0",
+              "start": 0.8,
+              "text": "alten",
+              "type": "word"
+            },
+            {
+              "end": 1.14,
+              "speaker_id": "speaker_0",
+              "start": 1.08,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 1.32,
+              "speaker_id": "speaker_0",
+              "start": 1.14,
+              "text": "Lack",
+              "type": "word"
+            },
+            {
+              "end": 1.36,
+              "speaker_id": "speaker_0",
+              "start": 1.32,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 2.02,
+              "speaker_id": "speaker_0",
+              "start": 1.36,
+              "text": "entfernen,",
+              "type": "word"
+            },
+            {
+              "end": 2.44,
+              "speaker_id": "speaker_0",
+              "start": 2.02,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 2.82,
+              "speaker_id": "speaker_0",
+              "start": 2.44,
+              "text": "schleifen",
+              "type": "word"
+            },
+            {
+              "end": 2.86,
+              "speaker_id": "speaker_0",
+              "start": 2.82,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 2.96,
+              "speaker_id": "speaker_0",
+              "start": 2.86,
+              "text": "wir",
+              "type": "word"
+            },
+            {
+              "end": 2.98,
+              "speaker_id": "speaker_0",
+              "start": 2.96,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 3.08,
+              "speaker_id": "speaker_0",
+              "start": 2.98,
+              "text": "die",
+              "type": "word"
+            },
+            {
+              "end": 3.14,
+              "speaker_id": "speaker_0",
+              "start": 3.08,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 3.46,
+              "speaker_id": "speaker_0",
+              "start": 3.14,
+              "text": "Kanten",
+              "type": "word"
+            },
+            {
+              "end": 3.52,
+              "speaker_id": "speaker_0",
+              "start": 3.46,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 3.84,
+              "speaker_id": "speaker_0",
+              "start": 3.52,
+              "text": "leicht",
+              "type": "word"
+            },
+            {
+              "end": 3.92,
+              "speaker_id": "speaker_0",
+              "start": 3.84,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 4.1,
+              "speaker_id": "speaker_0",
+              "start": 3.92,
+              "text": "an.",
+              "type": "word"
+            },
+            {
+              "end": 4.76,
+              "speaker_id": "speaker_0",
+              "start": 4.1,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 5.1,
+              "speaker_id": "speaker_0",
+              "start": 4.76,
+              "text": "Danach",
+              "type": "word"
+            },
+            {
+              "end": 5.16,
+              "speaker_id": "speaker_0",
+              "start": 5.1,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 5.44,
+              "speaker_id": "speaker_0",
+              "start": 5.16,
+              "text": "tragen",
+              "type": "word"
+            },
+            {
+              "end": 5.48,
+              "speaker_id": "speaker_0",
+              "start": 5.44,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 5.64,
+              "speaker_id": "speaker_0",
+              "start": 5.48,
+              "text": "wir",
+              "type": "word"
+            },
+            {
+              "end": 5.68,
+              "speaker_id": "speaker_0",
+              "start": 5.64,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 6.14,
+              "speaker_id": "speaker_0",
+              "start": 5.68,
+              "text": "Schellack",
+              "type": "word"
+            },
+            {
+              "end": 6.2,
+              "speaker_id": "speaker_0",
+              "start": 6.14,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 6.3,
+              "speaker_id": "speaker_0",
+              "start": 6.2,
+              "text": "in",
+              "type": "word"
+            },
+            {
+              "end": 6.36,
+              "speaker_id": "speaker_0",
+              "start": 6.3,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 6.64,
+              "speaker_id": "speaker_0",
+              "start": 6.36,
+              "text": "dünnen",
+              "type": "word"
+            },
+            {
+              "end": 6.68,
+              "speaker_id": "speaker_0",
+              "start": 6.64,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 7.1,
+              "speaker_id": "speaker_0",
+              "start": 6.68,
+              "text": "Schichten",
+              "type": "word"
+            },
+            {
+              "end": 7.24,
+              "speaker_id": "speaker_0",
+              "start": 7.1,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 7.44,
+              "speaker_id": "speaker_0",
+              "start": 7.24,
+              "text": "auf,",
+              "type": "word"
+            },
+            {
+              "end": 7.78,
+              "speaker_id": "speaker_0",
+              "start": 7.44,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 8.02,
+              "speaker_id": "speaker_0",
+              "start": 7.8,
+              "text": "immer",
+              "type": "word"
+            },
+            {
+              "end": 8.06,
+              "speaker_id": "speaker_0",
+              "start": 8.02,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 8.22,
+              "speaker_id": "speaker_0",
+              "start": 8.06,
+              "text": "mit",
+              "type": "word"
+            },
+            {
+              "end": 8.26,
+              "speaker_id": "speaker_0",
+              "start": 8.22,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 8.36,
+              "speaker_id": "speaker_0",
+              "start": 8.26,
+              "text": "der",
+              "type": "word"
+            },
+            {
+              "end": 8.42,
+              "speaker_id": "speaker_0",
+              "start": 8.36,
+              "text": " ",
+              "type": "spacing"
+            },
+            {
+              "end": 9.06,
+              "speaker_id": "speaker_0",
+              "start": 8.42,
+              "text": "Maserung.",
+              "type": "word"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "readme": "# ElevenLabs Speech to Text\n\nElevenLabs Speech to Text (Scribe v1) transcribes speech with word-level timestamps, speaker labels, and tags for non-speech events. For the newer model see Scribe V2.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio file or URL, required | — | Audio or video to transcribe. |\n| `tag_audio_events` | boolean | true | Mark laughter, music, and other events. |\n| `diarize` | boolean | true | Label who is speaking. |\n| `language_code` | string | — | Force a language; omit to detect. |\n\n## Output\n\n`text`, the detected `language_code`, and `words` with start/end times and speaker IDs.\n\n## Billing\n\n$0.03 per minute of input audio, billed per started second of the measured length.\n\n| Audio | Price |\n|---|---|\n| 30 s | $0.015 |\n| 10 min | $0.30 |\n| 60 min | $1.80 |\n\nFailed runs are not charged.\n",
+  "cover_url": "https://static.sandbase.ai/covers/elevenlabs/speech-to-text/cover-v9-91725c8016.jpg",
+  "page_url": "https://www.sandbase.ai/model/elevenlabs/speech-to-text",
+  "published_at": "2025-02-27T00:00:00Z",
+  "created_at": "2026-05-16T09:29:24.657Z"
+}
