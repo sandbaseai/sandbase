@@ -108,6 +108,8 @@ alibaba/qwen-3-tts/clone-voice/0.6b,audio,Alibaba,formula,,,,0.0007,0.0007,,asyn
 alibaba/qwen-3-tts/clone-voice/1.7b,audio,Alibaba,formula,,,,0.0008,0.0008,,async,POST /v1/run
 alibaba/qwen-3-tts/voice-design/1.7b,audio,Alibaba,formula,,,,0.00855,0.00855,,async,POST /v1/run
 alibaba/qwen-audio-3-tts,audio,Alibaba,formula,,,,0.0023,0.0023,,async,POST /v1/run
+alibaba/qwen-audio-3.1-tts/flash,audio,Alibaba,formula,,,,0,0,,async,POST /v1/run
+alibaba/qwen-audio-3.1-tts/plus,audio,Alibaba,formula,,,,0,0,,async,POST /v1/run
 alibaba/qwen-image-2,image,Alibaba,formula,,,,0.035,0.035,,async,POST /v1/run
 alibaba/qwen-image-3/edit,image,Alibaba,formula,,,,0.043,0.043,,async,POST /v1/run
 alibaba/qwen-image-3/text-to-image,image,Alibaba,formula,,,,0.04,0.45,,async,POST /v1/run

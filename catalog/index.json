@@ -1,13 +1,13 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-09T04:28:56Z",
+ "generated_at": "2026-12-09T08:30:23Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3013,
+ "count": 3015,
  "counts_by_type": {
   "api": 2248,
   "video": 233,
   "image": 229,
-  "audio": 162,
+  "audio": 164,
   "llm": 139,
   "embedding": 2
  },
@@ -47046,6 +47046,46 @@
     "usd_to": 0.0023
    },
    "record": "catalog/models/alibaba/qwen-audio-3-tts.json"
+  },
+  {
+   "name": "alibaba/qwen-audio-3.1-tts/flash",
+   "display_name": "Qwen Audio 3.1 TTS Flash",
+   "type": "audio",
+   "vendor": "Alibaba",
+   "description": "Qwen Audio 3.1 TTS Flash by Alibaba turns text into speech in 37 languages and Chinese dialects with 84 preset voices. It is the low-latency tier and follows natural-language instructions for emotion, pace and role.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "record": "catalog/models/alibaba/qwen-audio-3.1-tts/flash.json"
+  },
+  {
+   "name": "alibaba/qwen-audio-3.1-tts/plus",
+   "display_name": "Qwen Audio 3.1 TTS Plus",
+   "type": "audio",
+   "vendor": "Alibaba",
+   "description": "Qwen Audio 3.1 TTS Plus by Alibaba is the high-fidelity tier for brand voices, dubbing and audio content. It reads text in 37 languages and Chinese dialects with four premium Mandarin voices and follows natural-language instructions for emotion, pace and role.",
+   "tags": [
+    "text-to-speech"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "record": "catalog/models/alibaba/qwen-audio-3.1-tts/plus.json"
   },
   {
    "name": "async/tts-pro/1.0",

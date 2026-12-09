@@ -1,9 +1,9 @@
 # SandBase capability index
 
-3013 capabilities · generated 2026-12-09T04:28:56Z
+3015 capabilities · generated 2026-12-09T08:30:23Z
 
 - [api](#api) (2248)
-- [audio](#audio) (162)
+- [audio](#audio) (164)
 - [embedding](#embedding) (2)
 - [image](#image) (229)
 - [llm](#llm) (139)
@@ -2277,6 +2277,8 @@
 | [`alibaba/qwen-3-tts/clone-voice/1.7b`](models/alibaba/qwen-3-tts/clone-voice/1.7b.md) | ~0.0008 | async | Qwen 3 TTS - Clone Voice [1.7B] builds a reusable speaker embedding (safetensors file) from up to 5 minutes of… |
 | [`alibaba/qwen-3-tts/voice-design/1.7b`](models/alibaba/qwen-3-tts/voice-design/1.7b.md) | 0.00855 | async | Qwen 3 TTS Voice Design [1.7B] creates a new voice from a natural-language description and speaks your text with it,… |
 | [`alibaba/qwen-audio-3-tts`](models/alibaba/qwen-audio-3-tts.md) | 0.0023 | async | Qwen Audio 3.0 TTS Flash by Alibaba converts text into natural speech in 10 languages with 45 preset voices. It is… |
+| [`alibaba/qwen-audio-3.1-tts/flash`](models/alibaba/qwen-audio-3.1-tts/flash.md) | 0 | async | Qwen Audio 3.1 TTS Flash by Alibaba turns text into speech in 37 languages and Chinese dialects with 84 preset voices.… |
+| [`alibaba/qwen-audio-3.1-tts/plus`](models/alibaba/qwen-audio-3.1-tts/plus.md) | 0 | async | Qwen Audio 3.1 TTS Plus by Alibaba is the high-fidelity tier for brand voices, dubbing and audio content. It reads… |
 | [`async/tts-pro/1.0`](models/async/tts-pro/1.0.md) | 0.00055 | async | Async TTS Pro 1.0 generates professional voiceovers from text with 100 preset voices and text-based control over… |
 | [`bytedance/seed-audio/1.0`](models/bytedance/seed-audio/1.0.md) | ~0.1875 | async | Seed Audio 1.0 by ByteDance generates natural speech and audio from text, guided by a preset or cloned voice, up to… |
 | [`bytedance/seed-audio/1.5/stem-separation`](models/bytedance/seed-audio/1.5/stem-separation.md) | ~0.05 | async | Seed Audio 1.5 Stem Separation by ByteDance splits an audio recording into separate tracks such as vocals, sound… |

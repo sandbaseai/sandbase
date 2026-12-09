@@ -1,0 +1,162 @@
+{
+  "name": "alibaba/qwen-audio-3.1-tts/plus",
+  "display_name": "Qwen Audio 3.1 TTS Plus",
+  "type": "audio",
+  "vendor": "Alibaba",
+  "vendor_slug": "alibaba",
+  "description": "Qwen Audio 3.1 TTS Plus by Alibaba is the high-fidelity tier for brand voices, dubbing and audio content. It reads text in 37 languages and Chinese dialects with four premium Mandarin voices and follows natural-language instructions for emotion, pace and role.",
+  "tags": [
+    "text-to-speech"
+  ],
+  "capabilities": [
+    "text-to-speech"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "text"
+    ],
+    "properties": {
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "examples": [
+          "Hello! This is Qwen Audio 3.1 speaking on SandBase."
+        ],
+        "maxLength": 20000,
+        "minLength": 1,
+        "description": "The text to convert to speech."
+      },
+      "voice": {
+        "enum": [
+          "longanhuan_v3.1",
+          "longanlingxin_v3.1",
+          "longanfengyue_v3.1",
+          "xunanchuan_v3.1"
+        ],
+        "type": "string",
+        "title": "Voice",
+        "default": "longanhuan_v3.1",
+        "examples": [
+          "longanhuan_v3.1"
+        ],
+        "description": "Preset voice. See the [Qwen-Audio-TTS voice list](https://docs.qwencloud.com/developer-guides/speech/voice-list/qwen-audio-tts). Plus offers four premium Mandarin voices."
+      },
+      "language": {
+        "enum": [
+          "Auto",
+          "Chinese",
+          "English",
+          "French",
+          "German",
+          "Japanese",
+          "Korean",
+          "Russian",
+          "Portuguese",
+          "Thai",
+          "Indonesian",
+          "Vietnamese",
+          "Spanish",
+          "Italian",
+          "Malay",
+          "Filipino",
+          "Arabic"
+        ],
+        "type": "string",
+        "title": "Language",
+        "default": "Auto",
+        "description": "Language of the text. `Auto` lets the model detect it; set it when numbers, abbreviations or a less common language are read wrongly. For Chinese dialects such as Cantonese or Sichuanese, describe the dialect in `instruction`."
+      },
+      "instruction": {
+        "type": "string",
+        "title": "Instruction",
+        "examples": [
+          "Speak warmly and a little slower."
+        ],
+        "maxLength": 1000,
+        "description": "Optional natural-language direction for dialect, emotion, pace or role, for example `Speak gently at a slower pace` or `用粤语说`."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated audio can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "len(params.text ?? \"\") / 1000 * 0.03",
+    "formula_variables": [
+      "params.text"
+    ],
+    "reference_price": 0.03,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0
+      }
+    ]
+  },
+  "readme": "# Qwen Audio 3.1 TTS Plus\nAlibaba Qwen Audio 3.1 TTS Plus reads up to 20,000 characters of text per request. It is the high-fidelity tier for brand voices, dubbing and audio content, with four premium Mandarin voices, and it follows natural-language instructions for dialect, emotion, pace and role.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string, required | — | Text to speak, up to 20,000 characters. |\n| `voice` | string | `longanhuan_v3.1` | One of 4 preset voices. See the schema for supported values. |\n| `language` | `Auto` / `Chinese` / `English` / `French` / `German` / `Japanese` / `Korean` / `Russian` / `Portuguese` / `Thai` / `Indonesian` / `Vietnamese` / `Spanish` / `Italian` / `Malay` / `Filipino` / `Arabic` | `Auto` | `Auto` detects the language; set it when numbers, abbreviations or a less common language are read wrongly. |\n| `instruction` | string | — | Optional direction such as `Speak gently at a slower pace` or `用粤语说`, up to 1,000 characters. |\n## Billing\n$0.03 per 1,000 characters of input text, billed per character.\n| Text | Price |\n|---|---|\n| 200 characters | $0.006 |\n| 1,000 characters | $0.03 |\n| 10,000 characters | $0.30 |\nFailed runs are not charged.\n## Prompting\n- Put dialects (Cantonese, Sichuanese, Shanghainese and others) in `instruction`; `language` takes only the listed languages.\n- Do not repeat the `language` value in `instruction`.\n## Also on SandBase\nRelated: `alibaba/qwen-audio-3.1-tts/flash`, `alibaba/qwen-audio-3-tts`, `alibaba/qwen-3-tts/1.7b`.\n",
+  "page_url": "https://www.sandbase.ai/model/alibaba/qwen-audio-3.1-tts/plus",
+  "published_at": "2026-12-08T00:42:12.418Z",
+  "created_at": "2026-12-09T04:14:51.094Z"
+}
