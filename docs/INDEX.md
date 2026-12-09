@@ -1,13 +1,13 @@
 # SandBase capability index
 
-3015 capabilities · generated 2026-12-09T08:30:23Z
+3016 capabilities · generated 2026-12-09T16:27:21Z
 
 - [api](#api) (2248)
 - [audio](#audio) (164)
 - [embedding](#embedding) (2)
 - [image](#image) (229)
 - [llm](#llm) (139)
-- [video](#video) (233)
+- [video](#video) (234)
 
 ## api
 
@@ -2998,6 +2998,7 @@
 | [`lightricks/ltx-2.3-pro/retake`](models/lightricks/ltx-2.3-pro/retake.md) | 0.2–2 | async | LTX 2.3 Pro Retake by Lightricks regenerates a 2 to 20 second section of an existing clip from a text prompt while… |
 | [`lightricks/ltx-2.3-pro/text-to-video`](models/lightricks/ltx-2.3-pro/text-to-video.md) | 0.48–3.2 | async | LTX 2.3 Pro Text to Video by Lightricks generates a 6, 8, or 10 second clip from a text prompt at 1080p, 1440p, or… |
 | [`lightricks/ltx-2.3-pro/video-extend`](models/lightricks/ltx-2.3-pro/video-extend.md) | 0.2–2 | async | LTX 2.3 Pro Video Extend by Lightricks continues an existing clip with 2 to 20 seconds of new footage (default 5),… |
+| [`lightricks/ltx-2.5/audio-to-video/fast`](models/lightricks/ltx-2.5/audio-to-video/fast.md) | ~2.6 | async | LTX 2.5 Audio to Video Fast by Lightricks generates a 1080p video driven by a 2 to 20 second audio clip, starting from… |
 | [`lightricks/ltx-2.5/upscale`](models/lightricks/ltx-2.5/upscale.md) | ~0.4 | async | Ltx 2.5 Upscale by Lightricks upscales an H.264 or HEVC video of up to 200 MB, with a short side of at least 480… |
 | [`luma/ray/3.2/image-to-video`](models/luma/ray/3.2/image-to-video.md) | 0.5–12 | async | Agent Ray 3.2 by Luma - animate still images into dynamic videos with AI. Transform photos into cinematic clips with… |
 | [`luma/ray/3.2/text-to-video`](models/luma/ray/3.2/text-to-video.md) | 0.5–4 | async | Luma Ray 3.2 Text to Video generates a 5 or 10 second clip from a text prompt at 540p, 720p, or 1080p, with an… |

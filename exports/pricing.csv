@@ -1599,6 +1599,7 @@ lightricks/ltx-2.3-pro/image-to-video,video,Lightricks,formula,,,,0.48,3.2,,asyn
 lightricks/ltx-2.3-pro/retake,video,Lightricks,formula,,,,0.2,2,,async,POST /v1/run
 lightricks/ltx-2.3-pro/text-to-video,video,Lightricks,formula,,,,0.48,3.2,,async,POST /v1/run
 lightricks/ltx-2.3-pro/video-extend,video,Lightricks,formula,,,,0.2,2,,async,POST /v1/run
+lightricks/ltx-2.5/audio-to-video/fast,video,Lightricks,formula,,,,2.6,2.6,,async,POST /v1/run
 lightricks/ltx-2.5/upscale,video,Lightricks,formula,,,,0.4,0.4,,async,POST /v1/run
 linkedin/ad,api,LinkedIn,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 linkedin/ads,api,LinkedIn,usage_based,,,,0.0331,0.0331,,sync,POST /v1/run

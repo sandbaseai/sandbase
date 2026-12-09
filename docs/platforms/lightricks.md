@@ -1,6 +1,6 @@
-# Lightricks models API: 8 endpoints with pricing and code examples
+# Lightricks models API: 9 endpoints with pricing and code examples
 
-Call 8 Lightricks models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 9 Lightricks models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -11,6 +11,7 @@ Call 8 Lightricks models through SandBase with one API key: no separate account,
 | [`lightricks/ltx-2.3-pro/retake`](../models/lightricks/ltx-2.3-pro/retake.md) | LTX 2.3 Pro Retake by Lightricks regenerates a 2 to 20 second section of an existing clip from a text prompt while keeping the rest of the… | from $0.2 to $2 per run, depending on parameters |
 | [`lightricks/ltx-2.3-pro/text-to-video`](../models/lightricks/ltx-2.3-pro/text-to-video.md) | LTX 2.3 Pro Text to Video by Lightricks generates a 6, 8, or 10 second clip from a text prompt at 1080p, 1440p, or 2160p in 16:9 or 9:16,… | from $0.48 to $3.2 per run, depending on parameters |
 | [`lightricks/ltx-2.3-pro/video-extend`](../models/lightricks/ltx-2.3-pro/video-extend.md) | LTX 2.3 Pro Video Extend by Lightricks continues an existing clip with 2 to 20 seconds of new footage (default 5), following a text prompt… | from $0.2 to $2 per run, depending on parameters |
+| [`lightricks/ltx-2.5/audio-to-video/fast`](../models/lightricks/ltx-2.5/audio-to-video/fast.md) | LTX 2.5 Audio to Video Fast by Lightricks generates a 1080p video driven by a 2 to 20 second audio clip, starting from an optional… | about $2.6 per call |
 | [`lightricks/ltx-2.5/upscale`](../models/lightricks/ltx-2.5/upscale.md) | Ltx 2.5 Upscale by Lightricks upscales an H.264 or HEVC video of up to 200 MB, with a short side of at least 480 pixels, to a target… | about $0.4 per call |
 
 ## Quick start

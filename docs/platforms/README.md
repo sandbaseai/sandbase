@@ -68,6 +68,7 @@
 | [GetApp](getapp.md) | 10 | data API |
 | [Meta](meta.md) | 10 | LLM, audio model, image generation model |
 | [Temu](temu.md) | 10 | data API |
+| [Lightricks](lightricks.md) | 9 | video generation model |
 | [SECForm4](secform4.md) | 9 | data API |
 | [Taobao](taobao.md) | 9 | data API |
 | [Threads](threads.md) | 9 | data API |
@@ -76,7 +77,6 @@
 | [Apollo](apollo.md) | 8 | data API |
 | [Google Maps](google-maps.md) | 8 | data API |
 | [Levels.fyi](levels-fyi.md) | 8 | data API |
-| [Lightricks](lightricks.md) | 8 | video generation model |
 | [Shop](shop.md) | 8 | data API |
 | [TikTok Shop](tiktok-shop.md) | 8 | data API |
 | [Toutiao](toutiao.md) | 8 | data API |

@@ -1,11 +1,11 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-09T08:30:23Z",
+ "generated_at": "2026-12-09T16:27:21Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3015,
+ "count": 3016,
  "counts_by_type": {
   "api": 2248,
-  "video": 233,
+  "video": 234,
   "image": 229,
   "audio": 164,
   "llm": 139,
@@ -61953,6 +61953,25 @@
     "usd_to": 2
    },
    "record": "catalog/models/lightricks/ltx-2.3-pro/video-extend.json"
+  },
+  {
+   "name": "lightricks/ltx-2.5/audio-to-video/fast",
+   "display_name": "LTX 2.5 Audio to Video Fast",
+   "type": "video",
+   "vendor": "Lightricks",
+   "description": "LTX 2.5 Audio to Video Fast by Lightricks generates a 1080p video driven by a 2 to 20 second audio clip, starting from an optional first-frame image and a prompt. It is the faster, lower-cost tier.",
+   "tags": [
+    "audio-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 2.6
+   },
+   "record": "catalog/models/lightricks/ltx-2.5/audio-to-video/fast.json"
   },
   {
    "name": "lightricks/ltx-2.5/upscale",
