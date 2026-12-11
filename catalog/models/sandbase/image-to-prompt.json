@@ -1,0 +1,115 @@
+{
+  "name": "sandbase/image-to-prompt",
+  "display_name": "Image to Prompt",
+  "type": "api",
+  "vendor": "SandBase",
+  "vendor_slug": "sandbase",
+  "description": "Turn a picture into a text-to-image prompt and a negative prompt, written for Midjourney, Stable Diffusion or plain natural language.",
+  "tags": [
+    "image-to-prompt",
+    "vision",
+    "prompt-engineering"
+  ],
+  "capabilities": [
+    "image-to-prompt",
+    "vision",
+    "prompt-engineering"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sandbase/image-to-prompt"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "image": {
+        "type": "string",
+        "title": "Image",
+        "description": "Base64 JPEG, PNG or WebP (or a data URL), up to 1.5 MB. Send this or image_url."
+      },
+      "style": {
+        "enum": [
+          "natural",
+          "midjourney",
+          "stable-diffusion"
+        ],
+        "type": "string",
+        "title": "Style",
+        "description": "Prompt style: natural (default), midjourney or stable-diffusion."
+      },
+      "width": {
+        "type": "integer",
+        "title": "Width",
+        "description": "Optional image width in pixels, used for the aspect ratio (Midjourney gets --ar)."
+      },
+      "detail": {
+        "enum": [
+          "short",
+          "detailed"
+        ],
+        "type": "string",
+        "title": "Detail",
+        "description": "short or detailed (default)."
+      },
+      "height": {
+        "type": "integer",
+        "title": "Height",
+        "description": "Optional image height in pixels."
+      },
+      "image_url": {
+        "type": "string",
+        "title": "Image URL",
+        "description": "Public https URL of the picture. Send this or image."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "model": {
+        "type": "string",
+        "description": "The vision model that read the picture."
+      },
+      "style": {
+        "type": "string"
+      },
+      "detail": {
+        "type": "string"
+      },
+      "prompt": {
+        "type": "string",
+        "description": "The prompt for the chosen style."
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "nullable": true,
+        "description": "Nearest common ratio from width and height, or null."
+      },
+      "negative_prompt": {
+        "type": "string",
+        "description": "Things to avoid; empty when the style has none."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.003",
+    "formula_variables": [],
+    "reference_price": 0.003,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.003
+      }
+    ]
+  },
+  "readme": "# Image to Prompt\n\nSend a picture and get back a prompt that recreates it with a text-to-image model, plus a negative prompt.\n\n## Input\n\n- `image_url`: a public https URL, or `image`: base64 JPEG, PNG or WebP up to 1.5 MB.\n- `style`: `natural` (default), `midjourney` or `stable-diffusion`.\n- `detail`: `short` or `detailed` (default).\n- `width`, `height`: optional. With Midjourney, a non-square picture gets `--ar`.\n\n## Example\n\n```bash\ncurl https://api.sandbase.ai/v1/api/sandbase/image-to-prompt \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"image_url\":\"https://example.com/beach.jpg\",\"style\":\"midjourney\"}'\n```\n\nThe answer is in `outputs[0].data`: `prompt`, `negative_prompt`, `style`, `detail`, `aspect_ratio`, `model`.\n\n## Price\n\n$0.003 per call. Calls that fail (bad input, unreadable or refused picture) are not charged.\n\nPictures with nudity, sexual content or graphic violence are refused.\n",
+  "page_url": "https://www.sandbase.ai/model/sandbase/image-to-prompt",
+  "published_at": "2026-12-11T00:00:00Z",
+  "created_at": "2026-12-11T01:36:26.63Z"
+}

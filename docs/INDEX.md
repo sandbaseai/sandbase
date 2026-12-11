@@ -1,8 +1,8 @@
 # SandBase capability index
 
-3018 capabilities · generated 2026-12-09T20:24:11Z
+3020 capabilities · generated 2026-12-11T04:28:38Z
 
-- [api](#api) (2248)
+- [api](#api) (2250)
 - [audio](#audio) (164)
 - [embedding](#embedding) (2)
 - [image](#image) (229)
@@ -1451,6 +1451,8 @@
 | [`redfin/search`](models/redfin/search.md) | 0.00015 / call | async | Search Redfin home listings by region, map bounds or search URL with price, beds, baths, size, status and property… |
 | [`sams-club/product`](models/sams-club/product.md) | ~0.00319 | sync | Fetch a SamsClub.com product by URL and get title, member price, stock, brand, model, UPC, rating, description, and… |
 | [`sams-club/search`](models/sams-club/search.md) | ~0.00319 | sync | Search SamsClub.com by keyword with optional sort, price-range, and page filters and get title, member price, stock,… |
+| [`sandbase/image-to-prompt`](models/sandbase/image-to-prompt.md) | 0.003 | sync | Turn a picture into a text-to-image prompt and a negative prompt, written for Midjourney, Stable Diffusion or plain… |
+| [`sandbase/video-to-prompt`](models/sandbase/video-to-prompt.md) | 0.01 | sync | Watch a clip and write a text-to-video prompt for Sora, Veo, Kling or any model, with a negative prompt and a shot list. |
 | [`scholar/search-mixed`](models/scholar/search-mixed.md) | 0.0036 / call | sync | Returns scholarly and academic search results matching a query. Supports filtering by publication year range and… |
 | [`scholar/search-scholar`](models/scholar/search-scholar.md) | 0.0036 / call | sync | Search academic papers on Google Scholar: titles, authors, links, citation counts and snippets, with publication-year… |
 | [`scholar/search-web`](models/scholar/search-web.md) | 0.0036 / call | sync | Returns web search results tailored to academic and research topics. Supports filtering by publication year ranges and… |

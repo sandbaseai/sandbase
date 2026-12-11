@@ -1,0 +1,149 @@
+{
+  "name": "sandbase/video-to-prompt",
+  "display_name": "Video to Prompt",
+  "type": "api",
+  "vendor": "SandBase",
+  "vendor_slug": "sandbase",
+  "description": "Watch a clip and write a text-to-video prompt for Sora, Veo, Kling or any model, with a negative prompt and a shot list.",
+  "tags": [
+    "video-to-prompt",
+    "vision",
+    "prompt-engineering"
+  ],
+  "capabilities": [
+    "video-to-prompt",
+    "vision",
+    "prompt-engineering"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sandbase/video-to-prompt"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "video": {
+        "type": "string",
+        "title": "Video",
+        "description": "Base64 MP4, MOV or WebM (or a data URL), up to 20 MB. Send this, video_url or frames."
+      },
+      "width": {
+        "type": "integer",
+        "title": "Width",
+        "description": "With frames: video width in pixels."
+      },
+      "detail": {
+        "enum": [
+          "short",
+          "detailed"
+        ],
+        "type": "string",
+        "title": "Detail",
+        "description": "short or detailed (default)."
+      },
+      "frames": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "at": {
+              "type": "number"
+            },
+            "image": {
+              "type": "string"
+            }
+          }
+        },
+        "title": "Frames",
+        "description": "Instead of a video: 2 to 8 frames {image: base64 JPEG/PNG/WebP up to 300 kB, at: seconds}."
+      },
+      "height": {
+        "type": "integer",
+        "title": "Height",
+        "description": "With frames: video height in pixels."
+      },
+      "target": {
+        "enum": [
+          "general",
+          "sora",
+          "veo",
+          "kling"
+        ],
+        "type": "string",
+        "title": "Target model",
+        "description": "general (default), sora, veo or kling."
+      },
+      "duration": {
+        "type": "number",
+        "title": "Duration",
+        "description": "With frames: clip length in seconds."
+      },
+      "video_url": {
+        "type": "string",
+        "title": "Video URL",
+        "description": "Public https URL of an MP4, MOV or WebM up to 20 MB. The first 60 seconds are read."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "model": {
+        "type": "string"
+      },
+      "shots": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "at": {
+              "type": "number"
+            },
+            "text": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Shot list with start time in seconds."
+      },
+      "detail": {
+        "type": "string"
+      },
+      "prompt": {
+        "type": "string",
+        "description": "The prompt for the target model."
+      },
+      "source": {
+        "type": "string",
+        "description": "video (whole clip was read) or frames."
+      },
+      "target": {
+        "type": "string"
+      },
+      "negative_prompt": {
+        "type": "string"
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.01",
+    "formula_variables": [],
+    "reference_price": 0.01,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.01
+      }
+    ]
+  },
+  "readme": "# Video to Prompt\n\nSend a clip and get back a prompt that recreates it with a text-to-video model, plus a negative prompt and a shot list.\n\n## Input\n\n- `video_url`: a public https URL, or `video`: base64 MP4, MOV or WebM. Up to 20 MB; the first 60 seconds are read, with motion and camera moves.\n- Or `frames`: 2 to 8 stills `{image, at}`, with optional `duration`, `width`, `height`.\n- `target`: `general` (default), `sora`, `veo` or `kling`.\n- `detail`: `short` or `detailed` (default).\n\n## Example\n\n```bash\ncurl https://api.sandbase.ai/v1/api/sandbase/video-to-prompt \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"video_url\":\"https://example.com/clip.mp4\",\"target\":\"veo\"}'\n```\n\nThe answer is in `outputs[0].data`: `prompt`, `negative_prompt`, `shots`, `target`, `detail`, `source`, `model`.\n\n## Price\n\n$0.01 per call. Calls that fail (bad input, unreadable or refused video) are not charged.\n\nVideos with nudity, sexual content or graphic violence are refused.\n",
+  "page_url": "https://www.sandbase.ai/model/sandbase/video-to-prompt",
+  "published_at": "2026-12-11T00:00:00Z",
+  "created_at": "2026-12-11T01:38:32.287Z"
+}

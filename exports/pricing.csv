@@ -2060,6 +2060,8 @@ sandbase-ai/speech-to-text,audio,SandBase AI,formula,,,,0.048,0.048,,async,POST 
 sandbase-ai/speech-to-text/turbo,audio,SandBase AI,formula,,,,0.048,0.048,,async,POST /v1/run
 sandbase-ai/video-upscaler,video,SandBase AI,formula,,,,0.249,0.249,,async,POST /v1/run
 sandbase-ai/zonos-2,audio,SandBase AI,formula,,,,0.01,0.01,,async,POST /v1/run
+sandbase/image-to-prompt,api,SandBase,formula,,,,0.003,0.003,,sync,POST /v1/run
+sandbase/video-to-prompt,api,SandBase,formula,,,,0.01,0.01,,sync,POST /v1/run
 scholar/search-mixed,api,Scholar,per_call,0.0036,,,,,,sync,POST /v1/run
 scholar/search-scholar,api,Scholar,per_call,0.0036,,,,,,sync,POST /v1/run
 scholar/search-web,api,Scholar,per_call,0.0036,,,,,,sync,POST /v1/run

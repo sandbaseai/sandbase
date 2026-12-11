@@ -1,6 +1,6 @@
 # Platforms
 
-242 platforms and model makers, each reachable with one SandBase API key.
+243 platforms and model makers, each reachable with one SandBase API key.
 
 | Platform | Capabilities | Types |
 |---|---|---|
@@ -183,6 +183,7 @@
 | [Recraft](recraft.md) | 2 | image generation model |
 | [Redfin](redfin.md) | 2 | data API |
 | [Sam's Club](sam-s-club.md) | 2 | data API |
+| [SandBase](sandbase.md) | 2 | data API |
 | [Slickdeals](slickdeals.md) | 2 | data API |
 | [Sprouts Farmers Market](sprouts-farmers-market.md) | 2 | data API |
 | [stability-ai](stability-ai.md) | 2 | audio model |

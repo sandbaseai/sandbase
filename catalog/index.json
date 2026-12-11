@@ -1,10 +1,10 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-09T20:24:11Z",
+ "generated_at": "2026-12-11T04:28:38Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3018,
+ "count": 3020,
  "counts_by_type": {
-  "api": 2248,
+  "api": 2250,
   "video": 236,
   "image": 229,
   "audio": 164,
@@ -30009,6 +30009,50 @@
     "usd_reference": 0.00319
    },
    "record": "catalog/models/sams-club/search.json"
+  },
+  {
+   "name": "sandbase/image-to-prompt",
+   "display_name": "Image to Prompt",
+   "type": "api",
+   "vendor": "SandBase",
+   "description": "Turn a picture into a text-to-image prompt and a negative prompt, written for Midjourney, Stable Diffusion or plain natural language.",
+   "tags": [
+    "image-to-prompt",
+    "vision",
+    "prompt-engineering"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.003,
+    "usd_to": 0.003
+   },
+   "record": "catalog/models/sandbase/image-to-prompt.json"
+  },
+  {
+   "name": "sandbase/video-to-prompt",
+   "display_name": "Video to Prompt",
+   "type": "api",
+   "vendor": "SandBase",
+   "description": "Watch a clip and write a text-to-video prompt for Sora, Veo, Kling or any model, with a negative prompt and a shot list.",
+   "tags": [
+    "video-to-prompt",
+    "vision",
+    "prompt-engineering"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.01,
+    "usd_to": 0.01
+   },
+   "record": "catalog/models/sandbase/video-to-prompt.json"
   },
   {
    "name": "scholar/search-mixed",
