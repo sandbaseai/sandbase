@@ -102,7 +102,6 @@
  "openai/gpt-6.2-sol-pro": 0.05,
  "stepfun/step-5": 0.1,
  "stepfun/step-5-preview": 0.05,
- "tencent/hy3": 0.25,
  "tencent/hy4": 0.0504,
  "tencent/hy4-flash": 0.0429,
  "tencent/hy4-preview": 0.0504,

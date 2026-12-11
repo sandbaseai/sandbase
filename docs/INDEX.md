@@ -1,12 +1,12 @@
 # SandBase capability index
 
-3044 capabilities · generated 2026-12-11T08:29:53Z
+3041 capabilities · generated 2026-12-11T16:27:05Z
 
 - [api](#api) (2250)
 - [audio](#audio) (164)
 - [embedding](#embedding) (2)
 - [image](#image) (253)
-- [llm](#llm) (139)
+- [llm](#llm) (136)
 - [video](#video) (236)
 
 ## api
@@ -2702,11 +2702,9 @@
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
-| [`alibaba/qwen2.5-vl-72b-instruct`](models/alibaba/qwen2.5-vl-72b-instruct.md) | 0.25 / 0.75 per 1M tok | sync | Qwen2.5-VL 72B Instruct is the largest instruction-tuned model in Alibaba's open-weight Qwen2.5-VL vision-language… |
 | [`alibaba/qwen3-32b`](models/alibaba/qwen3-32b.md) | 0.16 / 0.64 per 1M tok | sync | Qwen3 32B is the largest dense model in Alibaba's open-weight Qwen3 family, released in April 2025 with 32.8 billion… |
 | [`alibaba/qwen3-vl-235b-a22b-instruct`](models/alibaba/qwen3-vl-235b-a22b-instruct.md) | 0.4 / 1.6 per 1M tok | sync | Qwen3-VL 235B A22B Instruct is the largest Mixture-of-Experts model in Alibaba's open-weight Qwen3-VL vision-language… |
 | [`alibaba/qwen3-vl-30b-a3b-instruct`](models/alibaba/qwen3-vl-30b-a3b-instruct.md) | 0.13 / 0.52 per 1M tok | sync | Qwen3-VL 30B A3B Instruct is the mid-size Mixture-of-Experts, non-thinking edition of Alibaba's open-weight Qwen3-VL… |
-| [`alibaba/qwen3-vl-8b-instruct`](models/alibaba/qwen3-vl-8b-instruct.md) | 0.18 / 0.7 per 1M tok | sync | Qwen3-VL 8B Instruct is the 8-billion-parameter dense, non-thinking edition of Alibaba's open-weight Qwen3-VL… |
 | [`alibaba/qwen3.5-35b-a3b`](models/alibaba/qwen3.5-35b-a3b.md) | 0.25 / 2 per 1M tok | sync | Qwen3.5 35B A3B is an open-weight native vision-language model from Alibaba's Qwen3.5 series, released in February… |
 | [`alibaba/qwen3.6-27b`](models/alibaba/qwen3.6-27b.md) | 0.6 / 3.6 per 1M tok | sync | Qwen3.6 27B is an open-weight dense 27-billion-parameter vision-language model in Alibaba's Qwen3.6 family, released… |
 | [`alibaba/qwen3.6-plus`](models/alibaba/qwen3.6-plus.md) | 0.5 / 3 per 1M tok | sync | Qwen3.6 Plus is the Plus tier of Alibaba's Qwen3.6 series, a hosted native vision-language reasoning model released in… |
@@ -2822,7 +2820,6 @@
 | [`openai/gpt-oss-120b`](models/openai/gpt-oss-120b.md) | 0.039 / 0.18 per 1M tok | sync | gpt-oss-120b is OpenAI's largest open-weight reasoning model, released in August 2025 under the Apache 2.0 license: a… |
 | [`stepfun/step-5`](models/stepfun/step-5.md) | 1 / 2.7 per 1M tok | sync | Step 5 is StepFun's flagship model for agentic work, built on a sparse Mixture-of-Experts architecture with 27B active… |
 | [`stepfun/step-5-preview`](models/stepfun/step-5-preview.md) | 1 / 2.7 per 1M tok | sync | Step 5 Preview is StepFun's flagship model for agentic work, built on a sparse Mixture-of-Experts architecture with… |
-| [`tencent/hy3`](models/tencent/hy3.md) | 0.132 / 0.528 per 1M tok | sync | Hy3 is a 295B-parameter Mixture-of-Experts model from Tencent (21B active, 192 experts with top-8 routing) built for… |
 | [`tencent/hy4`](models/tencent/hy4.md) | 0.834 / 2.501 per 1M tok | sync | Hy4 is the official release of Tencent Hunyuan's Hy4 generation, following Hy4 Preview with broad improvements,… |
 | [`tencent/hy4-flash`](models/tencent/hy4-flash.md) | 0.07 / 0.281 per 1M tok | sync | Hy4 flash is the cost-efficient tier of Tencent Hunyuan's Hy4 family, with roughly a quarter of the flagship's… |
 | [`tencent/hy4-preview`](models/tencent/hy4-preview.md) | 0.834 / 2.501 per 1M tok | sync | Hy4 preview is Tencent Hunyuan's open-source preview of its Hy4 generation, a mixture-of-experts language model with… |

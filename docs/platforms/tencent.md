@@ -1,6 +1,6 @@
-# Tencent models API: 27 endpoints with pricing and code examples
+# Tencent models API: 26 endpoints with pricing and code examples
 
-Call 27 Tencent models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 26 Tencent models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -22,7 +22,6 @@ Call 27 Tencent models through SandBase with one API key: no separate account, o
 | [`tencent/hunyuan-image/3.0`](../models/tencent/hunyuan-image/3.0.md) | Hunyuan Image 3.0 is Tencent's advanced text-to-image AI model. Create photorealistic images, illustrations, and concept art from natural… | $0.1 per call |
 | [`tencent/hunyuan-image/3.0/edit`](../models/tencent/hunyuan-image/3.0/edit.md) | Hunyuan Image 3.0 Edit by Tencent - AI-powered image editing, style transfer, and transformation. Edit photos with natural language… | $0.45 per call |
 | [`tencent/hunyuan-video/1.5/text-to-video`](../models/tencent/hunyuan-video/1.5/text-to-video.md) | Hunyuan Video 1.5 Text to Video by Tencent, an open video model, generates a 5 second 720p clip from a text prompt in 16:9 or 9:16, with… | about $0.375 per call |
-| [`tencent/hy3`](../models/tencent/hy3.md) | Hy3 is a 295B-parameter Mixture-of-Experts model from Tencent (21B active, 192 experts with top-8 routing) built for reasoning, agentic… | $0.132 input / $0.528 output per 1M tokens |
 | [`tencent/hy4`](../models/tencent/hy4.md) | Hy4 is the official release of Tencent Hunyuan's Hy4 generation, following Hy4 Preview with broad improvements, especially in agentic… | $0.834 input / $2.501 output per 1M tokens |
 | [`tencent/hy4-flash`](../models/tencent/hy4-flash.md) | Hy4 flash is the cost-efficient tier of Tencent Hunyuan's Hy4 family, with roughly a quarter of the flagship's parameters for lower… | $0.07 input / $0.281 output per 1M tokens |
 | [`tencent/hy4-preview`](../models/tencent/hy4-preview.md) | Hy4 preview is Tencent Hunyuan's open-source preview of its Hy4 generation, a mixture-of-experts language model with 770B total and 49B… | $0.834 input / $2.501 output per 1M tokens |

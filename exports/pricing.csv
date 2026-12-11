@@ -116,11 +116,9 @@ alibaba/qwen-image-3/text-to-image,image,Alibaba,formula,,,,0.04,0.45,,async,POS
 alibaba/qwen-image-edit,image,Alibaba,per_call,0.045,,,,,,async,POST /v1/run
 alibaba/qwen-image-edit/2511,image,Alibaba,per_call,0.03,,,,,,async,POST /v1/run
 alibaba/qwen-image-edit/2511/multiple-angles,image,Alibaba,per_call,0.035,,,,,,async,POST /v1/run
-alibaba/qwen2.5-vl-72b-instruct,llm,Alibaba,per_token,,0.25,0.75,,,,sync,POST /v1/chat/completions
 alibaba/qwen3-32b,llm,Alibaba,per_token,,0.16,0.64,,,,sync,POST /v1/chat/completions
 alibaba/qwen3-vl-235b-a22b-instruct,llm,Alibaba,per_token,,0.4,1.6,,,,sync,POST /v1/chat/completions
 alibaba/qwen3-vl-30b-a3b-instruct,llm,Alibaba,per_token,,0.13,0.52,,,,sync,POST /v1/chat/completions
-alibaba/qwen3-vl-8b-instruct,llm,Alibaba,per_token,,0.18,0.7,,,,sync,POST /v1/chat/completions
 alibaba/qwen3.5-35b-a3b,llm,Alibaba,per_token,,0.25,2,,,,sync,POST /v1/chat/completions
 alibaba/qwen3.6-27b,llm,Alibaba,per_token,,0.6,3.6,,,,sync,POST /v1/chat/completions
 alibaba/qwen3.6-plus,llm,Alibaba,per_token,,0.5,3,,,,sync,POST /v1/chat/completions
@@ -2271,7 +2269,6 @@ tencent/hunyuan-3d/v3/text-to-3d,image,Tencent,formula,,,,0.45,0.9,,async,POST /
 tencent/hunyuan-image/3.0,image,Tencent,per_call,0.1,,,,,,async,POST /v1/run
 tencent/hunyuan-image/3.0/edit,image,Tencent,per_call,0.45,,,,,,async,POST /v1/run
 tencent/hunyuan-video/1.5/text-to-video,video,Tencent,formula,,,,0.375,0.375,,async,POST /v1/run
-tencent/hy3,llm,Tencent,per_token,,0.132,0.528,,,,sync,POST /v1/chat/completions
 tencent/hy4,llm,Tencent,per_token,,0.834,2.501,,,,sync,POST /v1/chat/completions
 tencent/hy4-flash,llm,Tencent,per_token,,0.07,0.281,,,,sync,POST /v1/chat/completions
 tencent/hy4-preview,llm,Tencent,per_token,,0.834,2.501,,,,sync,POST /v1/chat/completions

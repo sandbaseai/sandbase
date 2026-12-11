@@ -1,14 +1,14 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-11T08:29:53Z",
+ "generated_at": "2026-12-11T16:27:05Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3044,
+ "count": 3041,
  "counts_by_type": {
   "api": 2250,
   "image": 253,
   "video": 236,
   "audio": 164,
-  "llm": 139,
+  "llm": 136,
   "embedding": 2
  },
  "models": [
@@ -55345,30 +55345,6 @@
    "record": "catalog/models/z-image/turbo.json"
   },
   {
-   "name": "alibaba/qwen2.5-vl-72b-instruct",
-   "display_name": "Qwen: Qwen2.5 VL 72B Instruct",
-   "type": "llm",
-   "vendor": "Alibaba",
-   "description": "Qwen2.5-VL 72B Instruct is the largest instruction-tuned model in Alibaba's open-weight Qwen2.5-VL vision-language family, released in early 2025. Qwen highlights recognition of common objects and analysis of text, charts, icons and layouts in images, visual localization with…",
-   "tags": [
-    "chat",
-    "vision",
-    "structured_output"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/chat/completions",
-   "price": {
-    "model": "per_token",
-    "usd_per_million_tokens": {
-     "input": 0.25,
-     "output": 0.75
-    }
-   },
-   "record": "catalog/models/alibaba/qwen2.5-vl-72b-instruct.json"
-  },
-  {
    "name": "alibaba/qwen3-32b",
    "display_name": "Qwen: Qwen3 32B",
    "type": "llm",
@@ -55442,31 +55418,6 @@
     }
    },
    "record": "catalog/models/alibaba/qwen3-vl-30b-a3b-instruct.json"
-  },
-  {
-   "name": "alibaba/qwen3-vl-8b-instruct",
-   "display_name": "Qwen: Qwen3 VL 8B Instruct",
-   "type": "llm",
-   "vendor": "Alibaba",
-   "description": "Qwen3-VL 8B Instruct is the 8-billion-parameter dense, non-thinking edition of Alibaba's open-weight Qwen3-VL vision-language family. Alibaba notes it needs less GPU memory while keeping the series' upgraded image and video understanding, long-document and long-video handling,…",
-   "tags": [
-    "chat",
-    "vision",
-    "structured_output",
-    "function_calling"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/chat/completions",
-   "price": {
-    "model": "per_token",
-    "usd_per_million_tokens": {
-     "input": 0.18,
-     "output": 0.7
-    }
-   },
-   "record": "catalog/models/alibaba/qwen3-vl-8b-instruct.json"
   },
   {
    "name": "alibaba/qwen3.5-35b-a3b",
@@ -58433,31 +58384,6 @@
     }
    },
    "record": "catalog/models/stepfun/step-5-preview.json"
-  },
-  {
-   "name": "tencent/hy3",
-   "display_name": "Tencent: Hy3",
-   "type": "llm",
-   "vendor": "Tencent",
-   "description": "Hy3 is a 295B-parameter Mixture-of-Experts model from Tencent (21B active, 192 experts with top-8 routing) built for reasoning, agentic workflows, and real-world production use. It supports configurable reasoning effort.",
-   "tags": [
-    "chat",
-    "reasoning",
-    "structured_output",
-    "function_calling"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/chat/completions",
-   "price": {
-    "model": "per_token",
-    "usd_per_million_tokens": {
-     "input": 0.132,
-     "output": 0.528
-    }
-   },
-   "record": "catalog/models/tencent/hy3.json"
   },
   {
    "name": "tencent/hy4",

@@ -1,9 +1,7 @@
 {
- "alibaba/qwen2.5-vl-72b-instruct": 0.125,
  "alibaba/qwen3-32b": 0.08,
  "alibaba/qwen3-vl-235b-a22b-instruct": 0.2,
  "alibaba/qwen3-vl-30b-a3b-instruct": 0.065,
- "alibaba/qwen3-vl-8b-instruct": 0.09,
  "alibaba/qwen3.5-35b-a3b": 0.125,
  "alibaba/qwen3.6-27b": 0.3,
  "alibaba/qwen3.6-plus": 0.25,
@@ -120,7 +118,6 @@
  "openai/text-embedding-3-large": 0.065,
  "stepfun/step-5": 0.5,
  "stepfun/step-5-preview": 0.5,
- "tencent/hy3": 0.066,
  "tencent/hy4": 0.417,
  "tencent/hy4-flash": 0.035,
  "tencent/hy4-preview": 0.417,

@@ -2,12 +2,6 @@
  "object": "list",
  "data": [
   {
-   "id": "alibaba/qwen2.5-vl-72b-instruct",
-   "object": "model",
-   "created": 0,
-   "owned_by": "alibaba"
-  },
-  {
    "id": "alibaba/qwen3-32b",
    "object": "model",
    "created": 0,
@@ -21,12 +15,6 @@
   },
   {
    "id": "alibaba/qwen3-vl-30b-a3b-instruct",
-   "object": "model",
-   "created": 0,
-   "owned_by": "alibaba"
-  },
-  {
-   "id": "alibaba/qwen3-vl-8b-instruct",
    "object": "model",
    "created": 0,
    "owned_by": "alibaba"
@@ -714,12 +702,6 @@
    "object": "model",
    "created": 0,
    "owned_by": "stepfun"
-  },
-  {
-   "id": "tencent/hy3",
-   "object": "model",
-   "created": 0,
-   "owned_by": "tencent"
   },
   {
    "id": "tencent/hy4",

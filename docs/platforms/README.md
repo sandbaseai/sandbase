@@ -8,7 +8,7 @@
 | [TikTok](tiktok.md) | 175 | data API |
 | [DataForSEO](dataforseo.md) | 148 | data API |
 | [Instagram](instagram.md) | 107 | data API |
-| [Alibaba](alibaba.md) | 102 | LLM, audio model, embedding model, image generation model, video generation model |
+| [Alibaba](alibaba.md) | 100 | LLM, audio model, embedding model, image generation model, video generation model |
 | [Google](google.md) | 95 | LLM, audio model, data API, image generation model, video generation model |
 | [Xiaohongshu](xiaohongshu.md) | 68 | data API |
 | [Weibo](weibo.md) | 63 | data API |
@@ -29,9 +29,9 @@
 | [Tripo3D](tripo3d.md) | 29 | image generation model |
 | [X (Twitter)](x-twitter.md) | 29 | data API |
 | [Facebook](facebook.md) | 28 | data API |
-| [Tencent](tencent.md) | 27 | LLM, image generation model, video generation model |
 | [BFL](bfl.md) | 26 | image generation model, video generation model |
 | [Stability AI](stability-ai.md) | 26 | audio model |
+| [Tencent](tencent.md) | 26 | LLM, image generation model, video generation model |
 | [xAI](xai.md) | 26 | LLM, audio model, image generation model, video generation model |
 | [Midjourney](midjourney.md) | 25 | image generation model |
 | [Mureka](mureka.md) | 25 | audio model, video generation model |
