@@ -1,0 +1,151 @@
+{
+  "name": "midjourney/midjourney-v7/enhance",
+  "display_name": "Midjourney V7 Enhance",
+  "type": "image",
+  "vendor": "Midjourney",
+  "vendor_slug": "midjourney",
+  "description": "Midjourney V7 Enhance re-renders a Midjourney V7 Draft result at full quality.",
+  "tags": [
+    "image-to-image"
+  ],
+  "capabilities": [
+    "image-to-image"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prediction_id"
+    ],
+    "properties": {
+      "image_number": {
+        "type": "integer",
+        "title": "Image Number",
+        "default": 0,
+        "maximum": 3,
+        "minimum": 0,
+        "description": "Which image of the source prediction to use (0-3)."
+      },
+      "prediction_id": {
+        "type": "string",
+        "title": "Source Prediction ID",
+        "maxLength": 128,
+        "minLength": 1,
+        "description": "ID of a completed Midjourney V7 prediction run with speed `draft`, from your organization."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "error": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The generated image URL."
+            },
+            "content_type": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.089",
+    "formula_variables": [],
+    "reference_price": 0.089,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.089
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "image_number": 0,
+        "prediction_id": "4f10663c-78ef-4f41-8dc6-cb099144790c"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/7af787a1-5859-49ad-9f5c-f6288c77b9ff/output/bf8dc9e6-63b8-436c-bab2-21dd2d194ffc.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/7af787a1-5859-49ad-9f5c-f6288c77b9ff/output/2bdbfb31-fc21-4cad-be14-daa7441358ab.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/7af787a1-5859-49ad-9f5c-f6288c77b9ff/output/ee49dfcd-d58a-4c60-9019-0394d021949a.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/7af787a1-5859-49ad-9f5c-f6288c77b9ff/output/8b6e74d4-f189-4c6d-bb32-cc7ff4e993e1.png"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "image_number": 2,
+        "prediction_id": "2c86c527-3dc8-4960-9c20-222602eb45f3"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/7beabc21-6d4f-420f-87f8-744595aa18db/output/66ea8c52-92d7-4415-902d-767c3d7d1a91.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/7beabc21-6d4f-420f-87f8-744595aa18db/output/5a34b9e9-688f-4e8d-85b9-7abbd9df9352.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/7beabc21-6d4f-420f-87f8-744595aa18db/output/93c386be-545f-426a-865d-49c1cb9c236a.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/7beabc21-6d4f-420f-87f8-744595aa18db/output/965eee98-b026-4230-9fff-c17a654bf2a0.png"
+        }
+      ]
+    }
+  ],
+  "readme": "# Midjourney V7 Enhance\n\nMidjourney V7 Enhance re-renders a Midjourney V7 Draft result at full quality.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prediction_id` | string, required | — | ID of a completed Midjourney V7 prediction run with speed `draft`, from your organization. |\n| `image_number` | integer 0-3 | `0` | Which image of the source prediction to use (0-3). |\n\n## Billing\n\nBilled per request, not per image.\n\n| Mode | Price |\n|---|---|\n| Per request | $0.089 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- `prediction_id` is the `id` of a completed prediction of: `midjourney/midjourney-v7`. It must belong to your organization.\n- `image_number` picks one of the 4 images of that result (0-3).\n\n## Limits\n\n- Output: 4 images per request. Midjourney moderates each image, so you may receive fewer; the run is still billed if at least one image passes.\n- Output links are valid for 7 days. Save results you want to keep.\n\n## Also on SandBase\n\n- `midjourney/midjourney-v7`: Midjourney V7\n- `midjourney/midjourney-v7/variation`: Midjourney V7 Variation\n- `midjourney/midjourney-v7/remix`: Midjourney V7 Remix\n- `midjourney/midjourney-v7/edit`: Midjourney V7 Canvas Edit\n- `midjourney/midjourney-v7/retexture`: Midjourney V7 Retexture\n- `midjourney/midjourney-v7/upload-paint`: Midjourney V7 Upload Paint\n- `midjourney/midjourney-v7/remove-bg`: Midjourney V7 Remove Background\n- `midjourney/midjourney-v7/upscale`: Midjourney V7 Upscale\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/6b4c2262-a72a-4f32-95f3-f4f2e72a8d06.jpg",
+  "page_url": "https://www.sandbase.ai/model/midjourney/midjourney-v7/enhance",
+  "created_at": "2026-12-11T05:17:48.493Z"
+}

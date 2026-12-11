@@ -1,0 +1,122 @@
+{
+  "name": "midjourney/midjourney-v8.2/remove-bg",
+  "display_name": "Midjourney V8.2 Remove Background",
+  "type": "image",
+  "vendor": "Midjourney",
+  "vendor_slug": "midjourney",
+  "description": "Midjourney V8.2 Remove Background cuts out the subject of an image and returns a transparent PNG.",
+  "tags": [
+    "image-to-image"
+  ],
+  "capabilities": [
+    "image-to-image"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "image"
+    ],
+    "properties": {
+      "image": {
+        "type": "string",
+        "title": "Image",
+        "format": "uri",
+        "description": "Input image file or URL. PNG, JPG, WEBP or GIF; the URL must be publicly reachable."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "error": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The generated image URL."
+            },
+            "content_type": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.089",
+    "formula_variables": [],
+    "reference_price": 0.089,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.089
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/afb11511-9d05-439a-a806-ae0ec3b2ae45/input/c53704d8-fd62-4bbc-a956-ff49ad7dface.png"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/afb11511-9d05-439a-a806-ae0ec3b2ae45/output/5dc6a265-e08d-4254-9c9a-5f2bbb9e5635.png"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/2f39c482-8d4f-4842-9555-6f2f8f811389/input/fe990908-06db-4a4e-b403-57d8ab867395.png"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/2f39c482-8d4f-4842-9555-6f2f8f811389/output/a4eda469-55d7-4323-9a17-6717c9dc2f0b.png"
+        }
+      ]
+    }
+  ],
+  "readme": "# Midjourney V8.2 Remove Background\n\nMidjourney V8.2 Remove Background cuts out the subject of an image and returns a transparent PNG.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | string, required | — | Input image file or URL. PNG, JPG, WEBP or GIF; the URL must be publicly reachable. |\n\n## Billing\n\nBilled per request, not per image.\n\n| Mode | Price |\n|---|---|\n| Per request | $0.089 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- The image URL must be public and load within about 10 seconds; images hosted outside fast CDNs often fail.\n\n## Limits\n\n- Output: 1 transparent PNG per request. Midjourney moderates each image, so you may receive fewer; the run is still billed if at least one image passes.\n- Output links are valid for 7 days. Save results you want to keep.\n\n## Also on SandBase\n\n- `midjourney/midjourney-v8.2`: Midjourney V8.2\n- `midjourney/midjourney-v8.2/variation`: Midjourney V8.2 Variation\n- `midjourney/midjourney-v8.2/remix`: Midjourney V8.2 Remix\n- `midjourney/midjourney-v8.2/edit`: Midjourney V8.2 Canvas Edit\n- `midjourney/midjourney-v8.2/retexture`: Midjourney V8.2 Retexture\n- `midjourney/midjourney-v8.2/upload-paint`: Midjourney V8.2 Upload Paint\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/5332298e-8bbb-4e6e-ad5a-163edef5c865.jpg",
+  "page_url": "https://www.sandbase.ai/model/midjourney/midjourney-v8.2/remove-bg",
+  "created_at": "2026-12-11T05:18:28.525Z"
+}

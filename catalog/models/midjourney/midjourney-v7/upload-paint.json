@@ -1,0 +1,361 @@
+{
+  "name": "midjourney/midjourney-v7/upload-paint",
+  "display_name": "Midjourney V7 Upload Paint",
+  "type": "image",
+  "vendor": "Midjourney",
+  "vendor_slug": "midjourney",
+  "description": "Midjourney V7 Upload Paint repaints a masked region of an uploaded image from a prompt, and can extend it on a larger canvas.",
+  "tags": [
+    "image-to-image",
+    "image-editing"
+  ],
+  "capabilities": [
+    "image-to-image",
+    "image-editing"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "image",
+      "prompt",
+      "canvas",
+      "img_pos",
+      "mask"
+    ],
+    "properties": {
+      "mask": {
+        "type": "object",
+        "anyOf": [
+          {
+            "required": [
+              "areas"
+            ]
+          },
+          {
+            "required": [
+              "url"
+            ]
+          }
+        ],
+        "title": "Mask",
+        "examples": [
+          {
+            "areas": [
+              {
+                "width": 1024,
+                "height": 1024,
+                "points": [
+                  256,
+                  256,
+                  768,
+                  256,
+                  768,
+                  768,
+                  256,
+                  768
+                ]
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Mask image file or URL."
+          },
+          "areas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "width",
+                "height",
+                "points"
+              ],
+              "properties": {
+                "width": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Basis width in source-image pixels."
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Basis height in source-image pixels."
+                },
+                "points": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  },
+                  "minItems": 6,
+                  "description": "Polygon vertices x1,y1,x2,y2,... in source-image pixels, clockwise."
+                }
+              }
+            },
+            "minItems": 1
+          }
+        },
+        "description": "Region to repaint. Either `areas` (polygons in source-image pixels) or `url` (black-and-white image the same size as the source; white = repaint)."
+      },
+      "image": {
+        "type": "string",
+        "title": "Image",
+        "format": "uri",
+        "description": "Input image file or URL. PNG, JPG, WEBP or GIF; the URL must be publicly reachable."
+      },
+      "canvas": {
+        "type": "object",
+        "title": "Canvas",
+        "examples": [
+          {
+            "width": 1024,
+            "height": 1024
+          }
+        ],
+        "required": [
+          "width",
+          "height"
+        ],
+        "properties": {
+          "width": {
+            "type": "integer",
+            "title": "Width",
+            "maximum": 8192,
+            "minimum": 1
+          },
+          "height": {
+            "type": "integer",
+            "title": "Height",
+            "maximum": 8192,
+            "minimum": 1
+          }
+        },
+        "description": "Output canvas size in pixels. Area outside the placed image is generated from the prompt (outpaint); a smaller canvas crops the image."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "maxLength": 8192,
+        "minLength": 1,
+        "description": "What to paint in the masked area and the empty canvas."
+      },
+      "img_pos": {
+        "type": "object",
+        "title": "Image Position",
+        "examples": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 1024,
+            "height": 1024
+          }
+        ],
+        "required": [
+          "width",
+          "height",
+          "x",
+          "y"
+        ],
+        "properties": {
+          "x": {
+            "type": "integer",
+            "title": "X",
+            "maximum": 8192,
+            "minimum": -8192
+          },
+          "y": {
+            "type": "integer",
+            "title": "Y",
+            "maximum": 8192,
+            "minimum": -8192
+          },
+          "width": {
+            "type": "integer",
+            "title": "Width",
+            "maximum": 8192,
+            "minimum": 1
+          },
+          "height": {
+            "type": "integer",
+            "title": "Height",
+            "maximum": 8192,
+            "minimum": 1
+          }
+        },
+        "description": "Where the source image sits on the canvas. width/height must keep the source image's aspect ratio; x/y are the top-left offset."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "error": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The generated image URL."
+            },
+            "content_type": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.133",
+    "formula_variables": [],
+    "reference_price": 0.133,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.133
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "canvas": {
+          "height": 1024,
+          "width": 1024
+        },
+        "image": "https://static.sandbase.ai/examples/de59124b-ab95-4dae-bba4-66a9ea80f783/input/e1436098-e5ee-4024-94e5-147c0dd46b2d.png",
+        "img_pos": {
+          "height": 1024,
+          "width": 1024,
+          "x": 0,
+          "y": 0
+        },
+        "mask": {
+          "areas": [
+            {
+              "height": 1024,
+              "points": [
+                200,
+                300,
+                820,
+                300,
+                820,
+                620,
+                200,
+                620
+              ],
+              "width": 1024
+            }
+          ]
+        },
+        "prompt": "Three handmade ceramic mugs in sage green on the shelf"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/de59124b-ab95-4dae-bba4-66a9ea80f783/output/ce99af72-70d6-4d04-b1b7-4fc0ff748b32.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/de59124b-ab95-4dae-bba4-66a9ea80f783/output/29cda1cf-e986-4ef2-b59b-f85debffa713.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/de59124b-ab95-4dae-bba4-66a9ea80f783/output/072f7285-6212-4ab9-8e73-5ea20d1b8667.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/de59124b-ab95-4dae-bba4-66a9ea80f783/output/07145fde-383a-413b-a0a6-66c3e2b6a2f3.png"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "canvas": {
+          "height": 1024,
+          "width": 1024
+        },
+        "image": "https://static.sandbase.ai/examples/4a09d225-5785-48b7-a47c-9a9d9da00dbb/input/b0512592-886e-4327-a0ec-f4c1356af3ea.png",
+        "img_pos": {
+          "height": 1024,
+          "width": 1024,
+          "x": 0,
+          "y": 0
+        },
+        "mask": {
+          "areas": [
+            {
+              "height": 1024,
+              "points": [
+                300,
+                700,
+                720,
+                700,
+                720,
+                940,
+                300,
+                940
+              ],
+              "width": 1024
+            }
+          ]
+        },
+        "prompt": "A red and white checked picnic blanket with a wicker basket on the grass"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/4a09d225-5785-48b7-a47c-9a9d9da00dbb/output/ac2ee4c8-8e97-4111-b27e-9fc5535d5ee7.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/4a09d225-5785-48b7-a47c-9a9d9da00dbb/output/2eb41442-24e8-4e14-8d16-c06cca9ec724.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/4a09d225-5785-48b7-a47c-9a9d9da00dbb/output/32a7f920-bf8d-43ee-9a21-edfc3bdea339.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/4a09d225-5785-48b7-a47c-9a9d9da00dbb/output/107dfdc4-175e-4817-a598-6a927494c22a.png"
+        }
+      ]
+    }
+  ],
+  "readme": "# Midjourney V7 Upload Paint\n\nMidjourney V7 Upload Paint repaints a masked region of an uploaded image from a prompt, and can extend it on a larger canvas.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | string, required | — | Input image file or URL. PNG, JPG, WEBP or GIF; the URL must be publicly reachable. |\n| `prompt` | string, required | — | Up to 8,192 characters. What to paint in the masked area and the empty canvas. |\n| `canvas` | object, required | — | Output canvas size in pixels. Area outside the placed image is generated from the prompt (outpaint); a smaller canvas crops the image. |\n| `img_pos` | object, required | — | Where the source image sits on the canvas. width/height must keep the source image's aspect ratio; x/y are the top-left offset. |\n| `mask` | object, required | — | Region to repaint. Either `areas` (polygons in source-image pixels) or `url` (black-and-white image the same size as the source; white = repaint). |\n\n## Billing\n\nBilled per request, not per image.\n\n| Mode | Price |\n|---|---|\n| Per request | $0.133 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- The image URL must be public and load within about 10 seconds; images hosted outside fast CDNs often fail.\n- `img_pos` must keep the uploaded image's aspect ratio. Mask coordinates are in source-image pixels.\n\n## Limits\n\n- Output: 4 images per request. Midjourney moderates each image, so you may receive fewer; the run is still billed if at least one image passes.\n- Output links are valid for 7 days. Save results you want to keep.\n\n## Also on SandBase\n\n- `midjourney/midjourney-v7`: Midjourney V7\n- `midjourney/midjourney-v7/variation`: Midjourney V7 Variation\n- `midjourney/midjourney-v7/remix`: Midjourney V7 Remix\n- `midjourney/midjourney-v7/edit`: Midjourney V7 Canvas Edit\n- `midjourney/midjourney-v7/retexture`: Midjourney V7 Retexture\n- `midjourney/midjourney-v7/remove-bg`: Midjourney V7 Remove Background\n- `midjourney/midjourney-v7/upscale`: Midjourney V7 Upscale\n- `midjourney/midjourney-v7/enhance`: Midjourney V7 Enhance\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/ef4ae9cb-ecda-43b3-874b-567aa067db19.jpg",
+  "page_url": "https://www.sandbase.ai/model/midjourney/midjourney-v7/upload-paint",
+  "created_at": "2026-12-11T05:18:01.395Z"
+}

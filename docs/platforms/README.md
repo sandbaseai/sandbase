@@ -33,6 +33,7 @@
 | [BFL](bfl.md) | 26 | image generation model, video generation model |
 | [Stability AI](stability-ai.md) | 26 | audio model |
 | [xAI](xai.md) | 26 | LLM, audio model, image generation model, video generation model |
+| [Midjourney](midjourney.md) | 25 | image generation model |
 | [Mureka](mureka.md) | 25 | audio model, video generation model |
 | [Similarweb](similarweb.md) | 25 | data API |
 | [Financial Datasets](financial-datasets.md) | 24 | data API |
@@ -222,7 +223,6 @@
 | [LMArena](lmarena.md) | 1 | data API |
 | [LoopNet](loopnet.md) | 1 | data API |
 | [Meijer](meijer.md) | 1 | data API |
-| [Midjourney](midjourney.md) | 1 | image generation model |
 | [NAPA](napa.md) | 1 | data API |
 | [Nextdoor](nextdoor.md) | 1 | data API |
 | [NVIDIA](nvidia.md) | 1 | audio model |

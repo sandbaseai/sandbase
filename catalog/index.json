@@ -1,12 +1,12 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-11T04:28:38Z",
+ "generated_at": "2026-12-11T08:29:53Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3020,
+ "count": 3044,
  "counts_by_type": {
   "api": 2250,
+  "image": 253,
   "video": 236,
-  "image": 229,
   "audio": 164,
   "llm": 139,
   "embedding": 2
@@ -53055,6 +53055,229 @@
    "record": "catalog/models/microsoft/moge-3.json"
   },
   {
+   "name": "midjourney/midjourney-v7",
+   "display_name": "Midjourney V7",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V7 text-to-image and image-prompt generation with native Midjourney prompt parameters.",
+   "tags": [
+    "text-to-image",
+    "commercial"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.044,
+    "usd_to": 0.177
+   },
+   "record": "catalog/models/midjourney/midjourney-v7.json"
+  },
+  {
+   "name": "midjourney/midjourney-v7/edit",
+   "display_name": "Midjourney V7 Canvas Edit",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V7 Canvas Edit places an earlier Midjourney V7 image on a canvas and repaints masked or empty areas from a prompt.",
+   "tags": [
+    "image-to-image",
+    "image-editing"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.133,
+    "usd_to": 0.133
+   },
+   "record": "catalog/models/midjourney/midjourney-v7/edit.json"
+  },
+  {
+   "name": "midjourney/midjourney-v7/enhance",
+   "display_name": "Midjourney V7 Enhance",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V7 Enhance re-renders a Midjourney V7 Draft result at full quality.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.089,
+    "usd_to": 0.089
+   },
+   "record": "catalog/models/midjourney/midjourney-v7/enhance.json"
+  },
+  {
+   "name": "midjourney/midjourney-v7/outpaint",
+   "display_name": "Midjourney V7 Outpaint",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V7 Outpaint zooms out from one image of an earlier Midjourney V7 prediction and fills in the surroundings.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.089,
+    "usd_to": 0.089
+   },
+   "record": "catalog/models/midjourney/midjourney-v7/outpaint.json"
+  },
+  {
+   "name": "midjourney/midjourney-v7/pan",
+   "display_name": "Midjourney V7 Pan",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V7 Pan extends one image from an earlier Midjourney V7 prediction in a chosen direction.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.089,
+    "usd_to": 0.089
+   },
+   "record": "catalog/models/midjourney/midjourney-v7/pan.json"
+  },
+  {
+   "name": "midjourney/midjourney-v7/remix",
+   "display_name": "Midjourney V7 Remix",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V7 Remix reinterprets one image from an earlier Midjourney V7 prediction with a new prompt.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.133,
+    "usd_to": 0.133
+   },
+   "record": "catalog/models/midjourney/midjourney-v7/remix.json"
+  },
+  {
+   "name": "midjourney/midjourney-v7/remove-bg",
+   "display_name": "Midjourney V7 Remove Background",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V7 Remove Background cuts out the subject of an image and returns a transparent PNG.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.089,
+    "usd_to": 0.089
+   },
+   "record": "catalog/models/midjourney/midjourney-v7/remove-bg.json"
+  },
+  {
+   "name": "midjourney/midjourney-v7/retexture",
+   "display_name": "Midjourney V7 Retexture",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V7 Retexture changes the materials, lighting and style of any image while keeping its structure.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.133,
+    "usd_to": 0.133
+   },
+   "record": "catalog/models/midjourney/midjourney-v7/retexture.json"
+  },
+  {
+   "name": "midjourney/midjourney-v7/upload-paint",
+   "display_name": "Midjourney V7 Upload Paint",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V7 Upload Paint repaints a masked region of an uploaded image from a prompt, and can extend it on a larger canvas.",
+   "tags": [
+    "image-to-image",
+    "image-editing"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.133,
+    "usd_to": 0.133
+   },
+   "record": "catalog/models/midjourney/midjourney-v7/upload-paint.json"
+  },
+  {
+   "name": "midjourney/midjourney-v7/upscale",
+   "display_name": "Midjourney V7 Upscale",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V7 Upscale renders one image from an earlier Midjourney V7 prediction at higher resolution.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.133,
+    "usd_to": 0.133
+   },
+   "record": "catalog/models/midjourney/midjourney-v7/upscale.json"
+  },
+  {
+   "name": "midjourney/midjourney-v7/variation",
+   "display_name": "Midjourney V7 Variation",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V7 Variation creates subtle or strong variations of one image from an earlier Midjourney V7 prediction.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.133,
+    "usd_to": 0.133
+   },
+   "record": "catalog/models/midjourney/midjourney-v7/variation.json"
+  },
+  {
    "name": "midjourney/midjourney-v8.1",
    "display_name": "Midjourney V8.1",
    "type": "image",
@@ -53070,10 +53293,275 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.08,
-    "usd_to": 0.12
+    "usd_from": 0.089,
+    "usd_to": 0.133
    },
    "record": "catalog/models/midjourney/midjourney-v8.1.json"
+  },
+  {
+   "name": "midjourney/midjourney-v8.1/edit",
+   "display_name": "Midjourney V8.1 Canvas Edit",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V8.1 Canvas Edit places an earlier Midjourney V8.1 image on a canvas and repaints masked or empty areas from a prompt.",
+   "tags": [
+    "image-to-image",
+    "image-editing"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.133,
+    "usd_to": 0.133
+   },
+   "record": "catalog/models/midjourney/midjourney-v8.1/edit.json"
+  },
+  {
+   "name": "midjourney/midjourney-v8.1/remix",
+   "display_name": "Midjourney V8.1 Remix",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V8.1 Remix reinterprets one image from an earlier Midjourney V8.1 prediction with a new prompt.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.133,
+    "usd_to": 0.133
+   },
+   "record": "catalog/models/midjourney/midjourney-v8.1/remix.json"
+  },
+  {
+   "name": "midjourney/midjourney-v8.1/remove-bg",
+   "display_name": "Midjourney V8.1 Remove Background",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V8.1 Remove Background cuts out the subject of an image and returns a transparent PNG.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.089,
+    "usd_to": 0.089
+   },
+   "record": "catalog/models/midjourney/midjourney-v8.1/remove-bg.json"
+  },
+  {
+   "name": "midjourney/midjourney-v8.1/retexture",
+   "display_name": "Midjourney V8.1 Retexture",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V8.1 Retexture changes the materials, lighting and style of any image while keeping its structure.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.133,
+    "usd_to": 0.133
+   },
+   "record": "catalog/models/midjourney/midjourney-v8.1/retexture.json"
+  },
+  {
+   "name": "midjourney/midjourney-v8.1/upload-paint",
+   "display_name": "Midjourney V8.1 Upload Paint",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V8.1 Upload Paint repaints a masked region of an uploaded image from a prompt, and can extend it on a larger canvas.",
+   "tags": [
+    "image-to-image",
+    "image-editing"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.133,
+    "usd_to": 0.133
+   },
+   "record": "catalog/models/midjourney/midjourney-v8.1/upload-paint.json"
+  },
+  {
+   "name": "midjourney/midjourney-v8.1/variation",
+   "display_name": "Midjourney V8.1 Variation",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V8.1 Variation creates subtle or strong variations of one image from an earlier Midjourney V8.1 prediction.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.133,
+    "usd_to": 0.133
+   },
+   "record": "catalog/models/midjourney/midjourney-v8.1/variation.json"
+  },
+  {
+   "name": "midjourney/midjourney-v8.2",
+   "display_name": "Midjourney V8.2",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V8.2 text-to-image and image-prompt generation with native Midjourney prompt parameters.",
+   "tags": [
+    "text-to-image",
+    "commercial"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.089,
+    "usd_to": 0.133
+   },
+   "record": "catalog/models/midjourney/midjourney-v8.2.json"
+  },
+  {
+   "name": "midjourney/midjourney-v8.2/edit",
+   "display_name": "Midjourney V8.2 Canvas Edit",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V8.2 Canvas Edit places an earlier Midjourney V8.2 image on a canvas and repaints masked or empty areas from a prompt.",
+   "tags": [
+    "image-to-image",
+    "image-editing"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.133,
+    "usd_to": 0.133
+   },
+   "record": "catalog/models/midjourney/midjourney-v8.2/edit.json"
+  },
+  {
+   "name": "midjourney/midjourney-v8.2/remix",
+   "display_name": "Midjourney V8.2 Remix",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V8.2 Remix reinterprets one image from an earlier Midjourney V8.2 prediction with a new prompt.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.133,
+    "usd_to": 0.133
+   },
+   "record": "catalog/models/midjourney/midjourney-v8.2/remix.json"
+  },
+  {
+   "name": "midjourney/midjourney-v8.2/remove-bg",
+   "display_name": "Midjourney V8.2 Remove Background",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V8.2 Remove Background cuts out the subject of an image and returns a transparent PNG.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.089,
+    "usd_to": 0.089
+   },
+   "record": "catalog/models/midjourney/midjourney-v8.2/remove-bg.json"
+  },
+  {
+   "name": "midjourney/midjourney-v8.2/retexture",
+   "display_name": "Midjourney V8.2 Retexture",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V8.2 Retexture changes the materials, lighting and style of any image while keeping its structure.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.133,
+    "usd_to": 0.133
+   },
+   "record": "catalog/models/midjourney/midjourney-v8.2/retexture.json"
+  },
+  {
+   "name": "midjourney/midjourney-v8.2/upload-paint",
+   "display_name": "Midjourney V8.2 Upload Paint",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V8.2 Upload Paint repaints a masked region of an uploaded image from a prompt, and can extend it on a larger canvas.",
+   "tags": [
+    "image-to-image",
+    "image-editing"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.133,
+    "usd_to": 0.133
+   },
+   "record": "catalog/models/midjourney/midjourney-v8.2/upload-paint.json"
+  },
+  {
+   "name": "midjourney/midjourney-v8.2/variation",
+   "display_name": "Midjourney V8.2 Variation",
+   "type": "image",
+   "vendor": "Midjourney",
+   "description": "Midjourney V8.2 Variation creates subtle or strong variations of one image from an earlier Midjourney V8.2 prediction.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.133,
+    "usd_to": 0.133
+   },
+   "record": "catalog/models/midjourney/midjourney-v8.2/variation.json"
   },
   {
    "name": "minimax/h3-image",

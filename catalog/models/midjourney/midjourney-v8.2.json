@@ -1,0 +1,253 @@
+{
+  "name": "midjourney/midjourney-v8.2",
+  "display_name": "Midjourney V8.2",
+  "type": "image",
+  "vendor": "Midjourney",
+  "vendor_slug": "midjourney",
+  "description": "Midjourney V8.2 text-to-image and image-prompt generation with native Midjourney prompt parameters.",
+  "tags": [
+    "text-to-image",
+    "commercial"
+  ],
+  "capabilities": [
+    "text-to-image",
+    "commercial"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "allOf": [
+      {
+        "not": {
+          "required": [
+            "speed",
+            "quality"
+          ],
+          "properties": {
+            "speed": {
+              "const": "draft"
+            },
+            "quality": {
+              "const": "hd"
+            }
+          }
+        }
+      }
+    ],
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "speed": {
+        "enum": [
+          "draft",
+          "fast"
+        ],
+        "type": "string",
+        "title": "Speed",
+        "default": "fast",
+        "description": "draft returns 24 small 0.5K sketches for the same price; fast returns 4 images."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "maxLength": 2048,
+        "minLength": 1,
+        "description": "Text prompt with native Midjourney parameters such as --ar 16:9 --s 500 --q 3. Put image URLs at the start for image prompts."
+      },
+      "quality": {
+        "enum": [
+          "standard",
+          "hd"
+        ],
+        "type": "string",
+        "title": "Quality",
+        "default": "standard",
+        "description": "hd renders native 2K. Not available with draft speed."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "error": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The generated image URL."
+            },
+            "content_type": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(params.quality ?? \"standard\") == \"hd\" ? 0.133 : 0.089",
+    "formula_variables": [
+      "params.quality"
+    ],
+    "reference_price": 0.089,
+    "price_examples": [
+      {
+        "params": {
+          "quality": "standard"
+        },
+        "usd": 0.089
+      },
+      {
+        "params": {
+          "quality": "hd"
+        },
+        "usd": 0.133
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "prompt": "A sunlit botanical greenhouse cafe in Copenhagen, marble tables, hanging ferns, editorial interior photograph --ar 16:9 --s 250 --q 4",
+        "quality": "hd"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/adb8db90-f290-4e33-8c71-9b4ab3dbfd57/output/161a3c73-916f-4de2-ae01-0c00784b0755.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/adb8db90-f290-4e33-8c71-9b4ab3dbfd57/output/5401428d-0154-4800-9ba9-164099fee602.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/adb8db90-f290-4e33-8c71-9b4ab3dbfd57/output/d76f18c5-ab1d-47ad-8fd8-55b4a975a922.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/adb8db90-f290-4e33-8c71-9b4ab3dbfd57/output/cd0ff498-440f-443c-9743-a2fa8a644810.png"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "prompt": "Concept art of a retro-futurist mountain rail station with copper domes and a sleek white train, wide establishing shot --ar 16:9 --chaos 20 --s 400",
+        "speed": "draft"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/7a9ee47b-ee83-4e4e-9919-e2e44070c7d3.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/38f19005-9e40-48b7-8e54-5fed8112ef29.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/e2c4b1c0-7481-409e-8b23-0942b0615fb9.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/a0f37642-088f-4423-a5e9-ef69479809d2.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/7a62c1c0-838f-46a9-ae02-36526374a619.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/4b2f9c09-1c72-4a8e-9752-65f4672c7593.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/ba812a66-2bd9-425f-b20e-2279b0104081.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/d71fa445-6dd0-4d19-a471-a2ef835dcb56.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/603f55f1-5d86-4acf-bab0-b8292687bbaa.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/98731a33-5108-4eb7-91cd-55cb0898a786.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/e02a3e5e-1cac-4366-a729-76a0d038f7da.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/1e35feb9-b7ee-4646-970f-5ed49cf6623d.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/67068893-1997-43dd-88b2-e5192f70c976.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/8f2e9596-a8c2-4747-9259-cc4111627b6b.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/01d0999b-6613-46ee-ae0d-30dd77128458.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/f24357c6-443a-4261-ab6f-147231e98fe3.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/87f7d92a-1c83-473e-a1aa-8adaa8981711.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/dceb09d1-39e1-49b8-a41c-59fd7642901b.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/9520128e-eed2-4ce4-9a21-a2f98c3c68a1.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/ffa95598-44c4-47fe-8aab-781168a17566.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/bb2373a6-ee6d-4abe-9ffb-4aa31cec138d.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/37349b00-85b9-4cb8-88dc-c0fd7a5d045c.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/2be021f8-2fe5-4ecb-bbeb-96aaca1f7280.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/e77ffaf6-8622-4470-a56d-2ca2eed0af46/output/cf7a0831-a78b-4d9b-a86f-29bfe0e25560.png"
+        }
+      ]
+    }
+  ],
+  "readme": "# Midjourney V8.2\n\nMidjourney V8.2 text-to-image and image-prompt generation with native Midjourney prompt parameters.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,048 characters. Text prompt with native Midjourney parameters such as --ar 16:9 --s 500 --q 3. Put image URLs at the start for image prompts. |\n| `speed` | `draft` / `fast` | `fast` | draft returns 24 small 0.5K sketches for the same price; fast returns 4 images. |\n| `quality` | `standard` / `hd` | `standard` | hd renders native 2K. Not available with draft speed. |\n\n## Billing\n\nBilled per request, not per image.\n\n| Mode | Price |\n|---|---|\n| Draft (24 sketches) | $0.089 |\n| Fast, standard | $0.089 |\n| Fast, HD | $0.133 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write native Midjourney syntax in the prompt: `--ar 16:9`, `--s 500`, `--chaos 15`, `--sref <url>`, `--seed`.\n- Image prompts: put public image URLs at the start of the prompt. One image needs text after it.\n- `--q 1`-`--q 4` sets the detail level at no extra cost. `--oref` and `--cref` are not supported on V8.2.\n- Use Draft to explore composition, then render the chosen idea with Fast + HD.\n- Speed and quality are request fields; `--v`, `--niji`, `--fast`, `--hd` in the prompt are ignored.\n\n## Limits\n\n- Output: 4 images per request (24 sketches in Draft). Midjourney moderates each image, so you may receive fewer; the run is still billed if at least one image passes.\n- Output links are valid for 7 days. Save results you want to keep.\n\n## Also on SandBase\n\n- `midjourney/midjourney-v8.2/variation`: Midjourney V8.2 Variation\n- `midjourney/midjourney-v8.2/remix`: Midjourney V8.2 Remix\n- `midjourney/midjourney-v8.2/edit`: Midjourney V8.2 Canvas Edit\n- `midjourney/midjourney-v8.2/retexture`: Midjourney V8.2 Retexture\n- `midjourney/midjourney-v8.2/upload-paint`: Midjourney V8.2 Upload Paint\n- `midjourney/midjourney-v8.2/remove-bg`: Midjourney V8.2 Remove Background\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/85e73ed3-aa59-4ce7-955b-6df0e84bd7e3.jpg",
+  "page_url": "https://www.sandbase.ai/model/midjourney/midjourney-v8.2",
+  "created_at": "2026-12-11T05:18:22.019Z"
+}

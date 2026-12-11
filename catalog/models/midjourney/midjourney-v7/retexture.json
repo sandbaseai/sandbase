@@ -1,0 +1,150 @@
+{
+  "name": "midjourney/midjourney-v7/retexture",
+  "display_name": "Midjourney V7 Retexture",
+  "type": "image",
+  "vendor": "Midjourney",
+  "vendor_slug": "midjourney",
+  "description": "Midjourney V7 Retexture changes the materials, lighting and style of any image while keeping its structure.",
+  "tags": [
+    "image-to-image"
+  ],
+  "capabilities": [
+    "image-to-image"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "image",
+      "prompt"
+    ],
+    "properties": {
+      "image": {
+        "type": "string",
+        "title": "Image",
+        "format": "uri",
+        "description": "Input image file or URL. PNG, JPG, WEBP or GIF; the URL must be publicly reachable."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "maxLength": 8192,
+        "minLength": 1,
+        "description": "New materials, lighting and style; the image structure is kept."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "error": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The generated image URL."
+            },
+            "content_type": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.133",
+    "formula_variables": [],
+    "reference_price": 0.133,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.133
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/6083755f-e820-4aad-8296-0248f4b50302/input/89fb0fe9-151d-4878-ae6a-495962146ec3.png",
+        "prompt": "Retexture the typewriter as carved marble with gold keys"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/6083755f-e820-4aad-8296-0248f4b50302/output/aae69641-80db-4cf2-8f9c-a9bbfdb5f50e.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/6083755f-e820-4aad-8296-0248f4b50302/output/18430a7c-1bc8-411a-a362-08b2c1e2aafb.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/6083755f-e820-4aad-8296-0248f4b50302/output/49192e81-f31a-49b8-a9f1-cfdaff8e0d6a.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/6083755f-e820-4aad-8296-0248f4b50302/output/7b393e61-909b-4516-883a-1baa8a670484.png"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/a7e29f4d-cd31-4a77-a7c8-b5ef8d4db9d2/input/a7b9cd21-5991-44ca-ba85-a8d34eb85606.png",
+        "prompt": "Retexture the chapel and hill as a snowy winter scene at dusk"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/a7e29f4d-cd31-4a77-a7c8-b5ef8d4db9d2/output/b814638c-afcc-4e9e-af1d-6e7d58d88f66.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/a7e29f4d-cd31-4a77-a7c8-b5ef8d4db9d2/output/c9de247a-699a-4b1e-aa04-ae09e7e003e4.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/a7e29f4d-cd31-4a77-a7c8-b5ef8d4db9d2/output/a84b02f6-774f-4e65-9972-64dcc6fe8e89.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/a7e29f4d-cd31-4a77-a7c8-b5ef8d4db9d2/output/ccaa9bb7-e182-4f9a-9da2-ae49bb0246ee.png"
+        }
+      ]
+    }
+  ],
+  "readme": "# Midjourney V7 Retexture\n\nMidjourney V7 Retexture changes the materials, lighting and style of any image while keeping its structure.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | string, required | — | Input image file or URL. PNG, JPG, WEBP or GIF; the URL must be publicly reachable. |\n| `prompt` | string, required | — | Up to 8,192 characters. New materials, lighting and style; the image structure is kept. |\n\n## Billing\n\nBilled per request, not per image.\n\n| Mode | Price |\n|---|---|\n| Per request | $0.133 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- The image URL must be public and load within about 10 seconds; images hosted outside fast CDNs often fail.\n\n## Limits\n\n- Output: 4 images per request. Midjourney moderates each image, so you may receive fewer; the run is still billed if at least one image passes.\n- Output links are valid for 7 days. Save results you want to keep.\n\n## Also on SandBase\n\n- `midjourney/midjourney-v7`: Midjourney V7\n- `midjourney/midjourney-v7/variation`: Midjourney V7 Variation\n- `midjourney/midjourney-v7/remix`: Midjourney V7 Remix\n- `midjourney/midjourney-v7/edit`: Midjourney V7 Canvas Edit\n- `midjourney/midjourney-v7/upload-paint`: Midjourney V7 Upload Paint\n- `midjourney/midjourney-v7/remove-bg`: Midjourney V7 Remove Background\n- `midjourney/midjourney-v7/upscale`: Midjourney V7 Upscale\n- `midjourney/midjourney-v7/enhance`: Midjourney V7 Enhance\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/615a0be2-cbea-4968-90c3-435657125801.jpg",
+  "page_url": "https://www.sandbase.ai/model/midjourney/midjourney-v7/retexture",
+  "created_at": "2026-12-11T05:17:59.153Z"
+}

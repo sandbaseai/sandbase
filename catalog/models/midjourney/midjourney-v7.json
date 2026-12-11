@@ -1,0 +1,171 @@
+{
+  "name": "midjourney/midjourney-v7",
+  "display_name": "Midjourney V7",
+  "type": "image",
+  "vendor": "Midjourney",
+  "vendor_slug": "midjourney",
+  "description": "Midjourney V7 text-to-image and image-prompt generation with native Midjourney prompt parameters.",
+  "tags": [
+    "text-to-image",
+    "commercial"
+  ],
+  "capabilities": [
+    "text-to-image",
+    "commercial"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "speed": {
+        "enum": [
+          "draft",
+          "fast",
+          "turbo"
+        ],
+        "type": "string",
+        "title": "Speed",
+        "default": "fast",
+        "description": "draft is cheapest, turbo is the fastest and costs about 2x fast."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "maxLength": 8192,
+        "minLength": 1,
+        "description": "Text prompt with native Midjourney parameters such as --ar 16:9 --s 500. Put image URLs at the start for image prompts."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "error": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The generated image URL."
+            },
+            "content_type": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(params.speed ?? \"fast\") == \"draft\" ? 0.044 : ((params.speed ?? \"fast\") == \"turbo\" ? 0.177 : 0.089)",
+    "formula_variables": [
+      "params.speed"
+    ],
+    "reference_price": 0.089,
+    "price_examples": [
+      {
+        "params": {
+          "speed": "draft"
+        },
+        "usd": 0.044
+      },
+      {
+        "params": {
+          "speed": "fast"
+        },
+        "usd": 0.089
+      },
+      {
+        "params": {
+          "speed": "turbo"
+        },
+        "usd": 0.177
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "prompt": "Isometric miniature diorama of a tiny French bakery with croissants in the window, tilt-shift, soft pastel colours --ar 16:9",
+        "speed": "turbo"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/2ff30e32-4da8-4214-a065-8f2c8e817cc7/output/e77d84b9-d0d4-4c36-a953-11524671bddb.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/2ff30e32-4da8-4214-a065-8f2c8e817cc7/output/4c96ff41-1ac2-4eed-901a-e4dbd04fb857.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/2ff30e32-4da8-4214-a065-8f2c8e817cc7/output/c1d7b04f-51f4-4f69-9bab-efe14203e86f.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/2ff30e32-4da8-4214-a065-8f2c8e817cc7/output/36881a54-b04f-4eb7-9762-52973d4ede79.png"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "prompt": "Surreal photograph of translucent jellyfish floating above a golden wheat field at sunset --ar 16:9 --weird 250"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/bf7653a7-4c91-4640-b254-219136937c14/output/aa6cb697-4504-492d-9de0-375c34501177.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/bf7653a7-4c91-4640-b254-219136937c14/output/4db01fba-c13d-4e8f-98b0-a8bed2005950.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/bf7653a7-4c91-4640-b254-219136937c14/output/f6911001-2526-4c96-bf81-7a734c1a872b.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/bf7653a7-4c91-4640-b254-219136937c14/output/b8c06beb-0e74-4a31-a451-9cd42991f3d8.png"
+        }
+      ]
+    }
+  ],
+  "readme": "# Midjourney V7\n\nMidjourney V7 text-to-image and image-prompt generation with native Midjourney prompt parameters.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 8,192 characters. Text prompt with native Midjourney parameters such as --ar 16:9 --s 500. Put image URLs at the start for image prompts. |\n| `speed` | `draft` / `fast` / `turbo` | `fast` | draft is cheapest, turbo is the fastest and costs about 2x fast. |\n\n## Billing\n\nBilled per request, not per image.\n\n| Mode | Price |\n|---|---|\n| Draft | $0.044 |\n| Fast | $0.089 |\n| Turbo | $0.177 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write native Midjourney syntax in the prompt: `--ar 16:9`, `--s 500`, `--chaos 15`, `--sref <url>`, `--seed`.\n- Image prompts: put public image URLs at the start of the prompt. One image needs text after it.\n- Speed and quality are request fields; `--v`, `--niji`, `--fast`, `--hd` in the prompt are ignored.\n\n## Limits\n\n- Output: 4 images per request. Midjourney moderates each image, so you may receive fewer; the run is still billed if at least one image passes.\n- Output links are valid for 7 days. Save results you want to keep.\n\n## Also on SandBase\n\n- `midjourney/midjourney-v7/variation`: Midjourney V7 Variation\n- `midjourney/midjourney-v7/remix`: Midjourney V7 Remix\n- `midjourney/midjourney-v7/edit`: Midjourney V7 Canvas Edit\n- `midjourney/midjourney-v7/retexture`: Midjourney V7 Retexture\n- `midjourney/midjourney-v7/upload-paint`: Midjourney V7 Upload Paint\n- `midjourney/midjourney-v7/remove-bg`: Midjourney V7 Remove Background\n- `midjourney/midjourney-v7/upscale`: Midjourney V7 Upscale\n- `midjourney/midjourney-v7/enhance`: Midjourney V7 Enhance\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/d998aed9-5892-40d9-80d5-57a7dd35382c.jpg",
+  "page_url": "https://www.sandbase.ai/model/midjourney/midjourney-v7",
+  "created_at": "2026-12-11T05:17:44.971Z"
+}

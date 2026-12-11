@@ -1,0 +1,171 @@
+{
+  "name": "midjourney/midjourney-v8.1/remix",
+  "display_name": "Midjourney V8.1 Remix",
+  "type": "image",
+  "vendor": "Midjourney",
+  "vendor_slug": "midjourney",
+  "description": "Midjourney V8.1 Remix reinterprets one image from an earlier Midjourney V8.1 prediction with a new prompt.",
+  "tags": [
+    "image-to-image"
+  ],
+  "capabilities": [
+    "image-to-image"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt",
+      "prediction_id"
+    ],
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "maxLength": 1024,
+        "minLength": 1,
+        "description": "New prompt applied to the source image."
+      },
+      "remix_mode": {
+        "enum": [
+          "strong",
+          "subtle"
+        ],
+        "type": "string",
+        "title": "Remix Mode",
+        "default": "strong",
+        "description": "strong follows the new prompt more; subtle stays closer to the source."
+      },
+      "image_number": {
+        "type": "integer",
+        "title": "Image Number",
+        "default": 0,
+        "maximum": 3,
+        "minimum": 0,
+        "description": "Which image of the source prediction to use (0-3)."
+      },
+      "prediction_id": {
+        "type": "string",
+        "title": "Source Prediction ID",
+        "maxLength": 128,
+        "minLength": 1,
+        "description": "ID of a completed Midjourney V8.1 prediction from your organization (the `id` returned by /v1/run). The selected image of that prediction is used as the source."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "error": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The generated image URL."
+            },
+            "content_type": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.133",
+    "formula_variables": [],
+    "reference_price": 0.133,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.133
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "prediction_id": "f0981a0b-f108-4106-b138-df7bc9c613f4",
+        "prompt": "The same greenhouse at night lit by hundreds of hanging lanterns",
+        "remix_mode": "strong"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/4aed69e7-2898-4ae3-83e1-82169b47397e/output/21c4acfe-0c0c-488d-a574-f5f8338f6b79.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/4aed69e7-2898-4ae3-83e1-82169b47397e/output/37cef60f-7a8d-41c8-9247-364ae4747f4b.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/4aed69e7-2898-4ae3-83e1-82169b47397e/output/e46db52a-21d3-49bd-a9b3-e8180047950d.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/4aed69e7-2898-4ae3-83e1-82169b47397e/output/4b6428e3-51ca-417f-bca9-8cf381a03f86.png"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "prediction_id": "53604ef1-254c-4bc3-8948-4d005f6d87d9",
+        "prompt": "The same bicycle alley painted as a vivid gouache illustration",
+        "remix_mode": "subtle"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/4c42130e-91e2-4640-863c-a0a55693d953/output/049ee41a-0bb9-4c3d-ab25-49cd28a286e0.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/4c42130e-91e2-4640-863c-a0a55693d953/output/f9d34d29-7bd1-433f-936f-2a70307d88fd.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/4c42130e-91e2-4640-863c-a0a55693d953/output/d5da471f-463e-47e3-b555-0935aa6df0ff.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/4c42130e-91e2-4640-863c-a0a55693d953/output/abefafe6-d46d-4fde-94bc-c021ba41fa70.png"
+        }
+      ]
+    }
+  ],
+  "readme": "# Midjourney V8.1 Remix\n\nMidjourney V8.1 Remix reinterprets one image from an earlier Midjourney V8.1 prediction with a new prompt.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 1,024 characters. New prompt applied to the source image. |\n| `prediction_id` | string, required | — | ID of a completed Midjourney V8.1 prediction from your organization (the `id` returned by /v1/run). The selected image of that prediction is used as the source. |\n| `image_number` | integer 0-3 | `0` | Which image of the source prediction to use (0-3). |\n| `remix_mode` | `strong` / `subtle` | `strong` | strong follows the new prompt more; subtle stays closer to the source. |\n\n## Billing\n\nBilled per request, not per image.\n\n| Mode | Price |\n|---|---|\n| Per request | $0.133 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- `prediction_id` is the `id` of a completed prediction of: `midjourney/midjourney-v8.1`, `midjourney/midjourney-v8.1/variation`, `midjourney/midjourney-v8.1/remix`, `midjourney/midjourney-v8.1/edit`. It must belong to your organization.\n- `image_number` picks one of the 4 images of that result (0-3).\n\n## Limits\n\n- Output: 4 images per request. Midjourney moderates each image, so you may receive fewer; the run is still billed if at least one image passes.\n- Output links are valid for 7 days. Save results you want to keep.\n\n## Also on SandBase\n\n- `midjourney/midjourney-v8.1`: Midjourney V8.1\n- `midjourney/midjourney-v8.1/variation`: Midjourney V8.1 Variation\n- `midjourney/midjourney-v8.1/edit`: Midjourney V8.1 Canvas Edit\n- `midjourney/midjourney-v8.1/retexture`: Midjourney V8.1 Retexture\n- `midjourney/midjourney-v8.1/upload-paint`: Midjourney V8.1 Upload Paint\n- `midjourney/midjourney-v8.1/remove-bg`: Midjourney V8.1 Remove Background\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/e4d8b267-5688-4f31-b757-811d8e5121ee.jpg",
+  "page_url": "https://www.sandbase.ai/model/midjourney/midjourney-v8.1/remix",
+  "created_at": "2026-12-11T05:18:11.4Z"
+}

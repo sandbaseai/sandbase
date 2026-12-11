@@ -1,0 +1,163 @@
+{
+  "name": "midjourney/midjourney-v8.2/variation",
+  "display_name": "Midjourney V8.2 Variation",
+  "type": "image",
+  "vendor": "Midjourney",
+  "vendor_slug": "midjourney",
+  "description": "Midjourney V8.2 Variation creates subtle or strong variations of one image from an earlier Midjourney V8.2 prediction.",
+  "tags": [
+    "image-to-image"
+  ],
+  "capabilities": [
+    "image-to-image"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prediction_id"
+    ],
+    "properties": {
+      "type": {
+        "enum": [
+          "subtle",
+          "strong"
+        ],
+        "type": "string",
+        "title": "Variation Strength",
+        "default": "subtle",
+        "description": "subtle keeps the composition close; strong explores further."
+      },
+      "image_number": {
+        "type": "integer",
+        "title": "Image Number",
+        "default": 0,
+        "maximum": 23,
+        "minimum": 0,
+        "description": "Which image of the source prediction to use: 0-3 for a Fast result, 0-23 for a Draft result."
+      },
+      "prediction_id": {
+        "type": "string",
+        "title": "Source Prediction ID",
+        "maxLength": 128,
+        "minLength": 1,
+        "description": "ID of a completed Midjourney V8.2 prediction from your organization (the `id` returned by /v1/run). The selected image of that prediction is used as the source."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "error": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The generated image URL."
+            },
+            "content_type": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.133",
+    "formula_variables": [],
+    "reference_price": 0.133,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.133
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "image_number": 1,
+        "prediction_id": "cd28fabd-92a3-4d57-b9af-2d818507c7f8",
+        "type": "subtle"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/b4be1e29-12a3-40a6-8420-b8323f55d548/output/69a576f8-e252-490c-a2c2-8361825a4c9b.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/b4be1e29-12a3-40a6-8420-b8323f55d548/output/4c0ae07a-9046-495c-9f04-176b0bcb6e88.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/b4be1e29-12a3-40a6-8420-b8323f55d548/output/1088da63-03b6-4863-a7c3-918822b56baa.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/b4be1e29-12a3-40a6-8420-b8323f55d548/output/da1b5ca7-114a-405c-b3ca-a7c1630eb702.png"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "image_number": 2,
+        "prediction_id": "a2aa32f7-83ac-4a14-8548-7a83cbda51dc",
+        "type": "strong"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/958c99c2-e6c6-46bb-9fea-618c8ec3f4eb/output/43995794-6f4b-4595-b512-6593cc97cf2d.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/958c99c2-e6c6-46bb-9fea-618c8ec3f4eb/output/661e2315-0d9b-47f0-b4b8-e2cb58dd1def.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/958c99c2-e6c6-46bb-9fea-618c8ec3f4eb/output/61cb8cb5-8515-4efd-b153-663011edbe1b.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/958c99c2-e6c6-46bb-9fea-618c8ec3f4eb/output/3af2e1d2-e1d3-42c8-a6b4-37737668b9ae.png"
+        }
+      ]
+    }
+  ],
+  "readme": "# Midjourney V8.2 Variation\n\nMidjourney V8.2 Variation creates subtle or strong variations of one image from an earlier Midjourney V8.2 prediction.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prediction_id` | string, required | — | ID of a completed Midjourney V8.2 prediction from your organization (the `id` returned by /v1/run). The selected image of that prediction is used as the source. |\n| `image_number` | integer 0-23 | `0` | Which image of the source prediction to use: 0-3 for a Fast result, 0-23 for a Draft result. |\n| `type` | `subtle` / `strong` | `subtle` | subtle keeps the composition close; strong explores further. |\n\n## Billing\n\nBilled per request, not per image.\n\n| Mode | Price |\n|---|---|\n| Per request | $0.133 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- `prediction_id` is the `id` of a completed prediction of: `midjourney/midjourney-v8.2`, `midjourney/midjourney-v8.2/variation`, `midjourney/midjourney-v8.2/remix`, `midjourney/midjourney-v8.2/edit`. It must belong to your organization.\n- `image_number` picks one image of that result: 0-3 for a Fast result, 0-23 for a Draft result.\n- Upstream renders V8.2 variation, remix and canvas edit with the V7 engine, so the style can differ slightly.\n\n## Limits\n\n- Output: 4 images per request. Midjourney moderates each image, so you may receive fewer; the run is still billed if at least one image passes.\n- Output links are valid for 7 days. Save results you want to keep.\n\n## Also on SandBase\n\n- `midjourney/midjourney-v8.2`: Midjourney V8.2\n- `midjourney/midjourney-v8.2/remix`: Midjourney V8.2 Remix\n- `midjourney/midjourney-v8.2/edit`: Midjourney V8.2 Canvas Edit\n- `midjourney/midjourney-v8.2/retexture`: Midjourney V8.2 Retexture\n- `midjourney/midjourney-v8.2/upload-paint`: Midjourney V8.2 Upload Paint\n- `midjourney/midjourney-v8.2/remove-bg`: Midjourney V8.2 Remove Background\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/27d0d885-90cd-40da-a44f-54952ac7b061.jpg",
+  "page_url": "https://www.sandbase.ai/model/midjourney/midjourney-v8.2/variation",
+  "created_at": "2026-12-11T05:18:34.905Z"
+}

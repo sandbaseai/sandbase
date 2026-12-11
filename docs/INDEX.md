@@ -1,11 +1,11 @@
 # SandBase capability index
 
-3020 capabilities · generated 2026-12-11T04:28:38Z
+3044 capabilities · generated 2026-12-11T08:29:53Z
 
 - [api](#api) (2250)
 - [audio](#audio) (164)
 - [embedding](#embedding) (2)
-- [image](#image) (229)
+- [image](#image) (253)
 - [llm](#llm) (139)
 - [video](#video) (236)
 
@@ -2585,7 +2585,31 @@
 | [`microsoft/mai-image-2.7/edit`](models/microsoft/mai-image-2.7/edit.md) | 0.07 | async | MAI Image 2.7 Edit by Microsoft edits images from a text instruction, combining up to five reference images. |
 | [`microsoft/moge-2`](models/microsoft/moge-2.md) | 0.05 / call | async | MoGe-2 by Microsoft estimates metric 3D geometry from a single image and returns a textured GLB mesh, a PLY point… |
 | [`microsoft/moge-3`](models/microsoft/moge-3.md) | 0.075 / call | async | MoGe-3 by Microsoft estimates metric 3D geometry from a single image, refining depth with a sparse 3D refiner, and… |
-| [`midjourney/midjourney-v8.1`](models/midjourney/midjourney-v8.1.md) | 0.08–0.12 | async | Midjourney V8.1 text-to-image generation. |
+| [`midjourney/midjourney-v7`](models/midjourney/midjourney-v7.md) | 0.044–0.177 | async | Midjourney V7 text-to-image and image-prompt generation with native Midjourney prompt parameters. |
+| [`midjourney/midjourney-v7/edit`](models/midjourney/midjourney-v7/edit.md) | 0.133 | async | Midjourney V7 Canvas Edit places an earlier Midjourney V7 image on a canvas and repaints masked or empty areas from a… |
+| [`midjourney/midjourney-v7/enhance`](models/midjourney/midjourney-v7/enhance.md) | 0.089 | async | Midjourney V7 Enhance re-renders a Midjourney V7 Draft result at full quality. |
+| [`midjourney/midjourney-v7/outpaint`](models/midjourney/midjourney-v7/outpaint.md) | 0.089 | async | Midjourney V7 Outpaint zooms out from one image of an earlier Midjourney V7 prediction and fills in the surroundings. |
+| [`midjourney/midjourney-v7/pan`](models/midjourney/midjourney-v7/pan.md) | 0.089 | async | Midjourney V7 Pan extends one image from an earlier Midjourney V7 prediction in a chosen direction. |
+| [`midjourney/midjourney-v7/remix`](models/midjourney/midjourney-v7/remix.md) | 0.133 | async | Midjourney V7 Remix reinterprets one image from an earlier Midjourney V7 prediction with a new prompt. |
+| [`midjourney/midjourney-v7/remove-bg`](models/midjourney/midjourney-v7/remove-bg.md) | 0.089 | async | Midjourney V7 Remove Background cuts out the subject of an image and returns a transparent PNG. |
+| [`midjourney/midjourney-v7/retexture`](models/midjourney/midjourney-v7/retexture.md) | 0.133 | async | Midjourney V7 Retexture changes the materials, lighting and style of any image while keeping its structure. |
+| [`midjourney/midjourney-v7/upload-paint`](models/midjourney/midjourney-v7/upload-paint.md) | 0.133 | async | Midjourney V7 Upload Paint repaints a masked region of an uploaded image from a prompt, and can extend it on a larger… |
+| [`midjourney/midjourney-v7/upscale`](models/midjourney/midjourney-v7/upscale.md) | 0.133 | async | Midjourney V7 Upscale renders one image from an earlier Midjourney V7 prediction at higher resolution. |
+| [`midjourney/midjourney-v7/variation`](models/midjourney/midjourney-v7/variation.md) | 0.133 | async | Midjourney V7 Variation creates subtle or strong variations of one image from an earlier Midjourney V7 prediction. |
+| [`midjourney/midjourney-v8.1`](models/midjourney/midjourney-v8.1.md) | 0.089–0.133 | async | Midjourney V8.1 text-to-image generation. |
+| [`midjourney/midjourney-v8.1/edit`](models/midjourney/midjourney-v8.1/edit.md) | 0.133 | async | Midjourney V8.1 Canvas Edit places an earlier Midjourney V8.1 image on a canvas and repaints masked or empty areas… |
+| [`midjourney/midjourney-v8.1/remix`](models/midjourney/midjourney-v8.1/remix.md) | 0.133 | async | Midjourney V8.1 Remix reinterprets one image from an earlier Midjourney V8.1 prediction with a new prompt. |
+| [`midjourney/midjourney-v8.1/remove-bg`](models/midjourney/midjourney-v8.1/remove-bg.md) | 0.089 | async | Midjourney V8.1 Remove Background cuts out the subject of an image and returns a transparent PNG. |
+| [`midjourney/midjourney-v8.1/retexture`](models/midjourney/midjourney-v8.1/retexture.md) | 0.133 | async | Midjourney V8.1 Retexture changes the materials, lighting and style of any image while keeping its structure. |
+| [`midjourney/midjourney-v8.1/upload-paint`](models/midjourney/midjourney-v8.1/upload-paint.md) | 0.133 | async | Midjourney V8.1 Upload Paint repaints a masked region of an uploaded image from a prompt, and can extend it on a… |
+| [`midjourney/midjourney-v8.1/variation`](models/midjourney/midjourney-v8.1/variation.md) | 0.133 | async | Midjourney V8.1 Variation creates subtle or strong variations of one image from an earlier Midjourney V8.1 prediction. |
+| [`midjourney/midjourney-v8.2`](models/midjourney/midjourney-v8.2.md) | 0.089–0.133 | async | Midjourney V8.2 text-to-image and image-prompt generation with native Midjourney prompt parameters. |
+| [`midjourney/midjourney-v8.2/edit`](models/midjourney/midjourney-v8.2/edit.md) | 0.133 | async | Midjourney V8.2 Canvas Edit places an earlier Midjourney V8.2 image on a canvas and repaints masked or empty areas… |
+| [`midjourney/midjourney-v8.2/remix`](models/midjourney/midjourney-v8.2/remix.md) | 0.133 | async | Midjourney V8.2 Remix reinterprets one image from an earlier Midjourney V8.2 prediction with a new prompt. |
+| [`midjourney/midjourney-v8.2/remove-bg`](models/midjourney/midjourney-v8.2/remove-bg.md) | 0.089 | async | Midjourney V8.2 Remove Background cuts out the subject of an image and returns a transparent PNG. |
+| [`midjourney/midjourney-v8.2/retexture`](models/midjourney/midjourney-v8.2/retexture.md) | 0.133 | async | Midjourney V8.2 Retexture changes the materials, lighting and style of any image while keeping its structure. |
+| [`midjourney/midjourney-v8.2/upload-paint`](models/midjourney/midjourney-v8.2/upload-paint.md) | 0.133 | async | Midjourney V8.2 Upload Paint repaints a masked region of an uploaded image from a prompt, and can extend it on a… |
+| [`midjourney/midjourney-v8.2/variation`](models/midjourney/midjourney-v8.2/variation.md) | 0.133 | async | Midjourney V8.2 Variation creates subtle or strong variations of one image from an earlier Midjourney V8.2 prediction. |
 | [`minimax/h3-image`](models/minimax/h3-image.md) | 0.03–0.09 | async | MiniMax H3 Image is MiniMax's flagship image generation model from the H3 family, turning text prompts into detailed,… |
 | [`minimax/h3-image-highspeed`](models/minimax/h3-image-highspeed.md) | 0.05–0.18 | async | MiniMax H3 Image Highspeed is the faster version of MiniMax's H3 image generation model, with the same prompt… |
 | [`minimax/h3-image-highspeed/edit`](models/minimax/h3-image-highspeed/edit.md) | 0.066–0.196 | async | MiniMax H3 Image Highspeed Edit is the faster version of MiniMax H3 Image Edit, editing and composing images from 1 to… |

@@ -1,0 +1,351 @@
+{
+  "name": "midjourney/midjourney-v7/edit",
+  "display_name": "Midjourney V7 Canvas Edit",
+  "type": "image",
+  "vendor": "Midjourney",
+  "vendor_slug": "midjourney",
+  "description": "Midjourney V7 Canvas Edit places an earlier Midjourney V7 image on a canvas and repaints masked or empty areas from a prompt.",
+  "tags": [
+    "image-to-image",
+    "image-editing"
+  ],
+  "capabilities": [
+    "image-to-image",
+    "image-editing"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt",
+      "prediction_id",
+      "canvas",
+      "img_pos"
+    ],
+    "properties": {
+      "mask": {
+        "type": "object",
+        "anyOf": [
+          {
+            "required": [
+              "areas"
+            ]
+          },
+          {
+            "required": [
+              "url"
+            ]
+          }
+        ],
+        "title": "Mask",
+        "examples": [
+          {
+            "areas": [
+              {
+                "width": 1024,
+                "height": 1024,
+                "points": [
+                  256,
+                  256,
+                  768,
+                  256,
+                  768,
+                  768,
+                  256,
+                  768
+                ]
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Mask image file or URL."
+          },
+          "areas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "width",
+                "height",
+                "points"
+              ],
+              "properties": {
+                "width": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Basis width in source-image pixels."
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Basis height in source-image pixels."
+                },
+                "points": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  },
+                  "minItems": 6,
+                  "description": "Polygon vertices x1,y1,x2,y2,... in source-image pixels, clockwise."
+                }
+              }
+            },
+            "minItems": 1
+          }
+        },
+        "description": "Region to repaint. Either `areas` (polygons in source-image pixels) or `url` (black-and-white image the same size as the source; white = repaint). Omit to regenerate only the area outside the placed image."
+      },
+      "canvas": {
+        "type": "object",
+        "title": "Canvas",
+        "examples": [
+          {
+            "width": 1024,
+            "height": 1024
+          }
+        ],
+        "required": [
+          "width",
+          "height"
+        ],
+        "properties": {
+          "width": {
+            "type": "integer",
+            "title": "Width",
+            "maximum": 8192,
+            "minimum": 1
+          },
+          "height": {
+            "type": "integer",
+            "title": "Height",
+            "maximum": 8192,
+            "minimum": 1
+          }
+        },
+        "description": "Output canvas size in pixels. Area outside the placed image is generated from the prompt (outpaint); a smaller canvas crops the image."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "maxLength": 8192,
+        "minLength": 1,
+        "description": "What to paint in the masked area and the empty canvas."
+      },
+      "img_pos": {
+        "type": "object",
+        "title": "Image Position",
+        "examples": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 1024,
+            "height": 1024
+          }
+        ],
+        "required": [
+          "width",
+          "height",
+          "x",
+          "y"
+        ],
+        "properties": {
+          "x": {
+            "type": "integer",
+            "title": "X",
+            "maximum": 8192,
+            "minimum": -8192
+          },
+          "y": {
+            "type": "integer",
+            "title": "Y",
+            "maximum": 8192,
+            "minimum": -8192
+          },
+          "width": {
+            "type": "integer",
+            "title": "Width",
+            "maximum": 8192,
+            "minimum": 1
+          },
+          "height": {
+            "type": "integer",
+            "title": "Height",
+            "maximum": 8192,
+            "minimum": 1
+          }
+        },
+        "description": "Where the source image sits on the canvas. width/height must keep the source image's aspect ratio; x/y are the top-left offset."
+      },
+      "image_number": {
+        "type": "integer",
+        "title": "Image Number",
+        "default": 0,
+        "maximum": 3,
+        "minimum": 0,
+        "description": "Which image of the source prediction to use (0-3)."
+      },
+      "prediction_id": {
+        "type": "string",
+        "title": "Source Prediction ID",
+        "maxLength": 128,
+        "minLength": 1,
+        "description": "ID of a completed Midjourney V7 prediction from your organization (the `id` returned by /v1/run). The selected image of that prediction is used as the source."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "error": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The generated image URL."
+            },
+            "content_type": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.133",
+    "formula_variables": [],
+    "reference_price": 0.133,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.133
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "canvas": {
+          "height": 1024,
+          "width": 1024
+        },
+        "img_pos": {
+          "height": 1024,
+          "width": 1024,
+          "x": 0,
+          "y": 0
+        },
+        "mask": {
+          "areas": [
+            {
+              "height": 1024,
+              "points": [
+                250,
+                260,
+                780,
+                260,
+                780,
+                640,
+                250,
+                640
+              ],
+              "width": 1024
+            }
+          ]
+        },
+        "prediction_id": "23c6b4fd-15a5-45d4-808b-bfa83ed8a74f",
+        "prompt": "A large colourful abstract sculpture made of bent steel ribbons"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/8a8c83b8-adf3-4586-bb4a-204c549b3865/output/c91d4edf-fa03-44e9-a2e7-3a5297acce40.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/8a8c83b8-adf3-4586-bb4a-204c549b3865/output/6780760d-ceaf-444e-b53f-791506e01b4e.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/8a8c83b8-adf3-4586-bb4a-204c549b3865/output/2497eaf4-915a-423d-8d83-8c1a5814e970.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/8a8c83b8-adf3-4586-bb4a-204c549b3865/output/f73d5bd4-3e7c-499f-af83-a2d386459fc6.png"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "canvas": {
+          "height": 1024,
+          "width": 1536
+        },
+        "img_pos": {
+          "height": 1024,
+          "width": 1024,
+          "x": 256,
+          "y": 0
+        },
+        "prediction_id": "f537c0aa-13dd-456d-8bae-4566b1cb8e75",
+        "prompt": "Extend the lake and birch shoreline on both sides, calm golden reflections"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/fa4cbbe2-1f57-4152-9ec4-b80105009770/output/fb16a010-f6e2-43f7-813f-1f7ec41a0ff8.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/fa4cbbe2-1f57-4152-9ec4-b80105009770/output/0d33b561-0bdb-42d8-abce-b276a2adcaa9.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/fa4cbbe2-1f57-4152-9ec4-b80105009770/output/ff653e4c-9d8c-46f4-a5d8-6b51f818c1b8.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/fa4cbbe2-1f57-4152-9ec4-b80105009770/output/02253ff1-6c39-4cfe-b037-6160963041b2.png"
+        }
+      ]
+    }
+  ],
+  "readme": "# Midjourney V7 Canvas Edit\n\nMidjourney V7 Canvas Edit places an earlier Midjourney V7 image on a canvas and repaints masked or empty areas from a prompt.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 8,192 characters. What to paint in the masked area and the empty canvas. |\n| `prediction_id` | string, required | — | ID of a completed Midjourney V7 prediction from your organization (the `id` returned by /v1/run). The selected image of that prediction is used as the source. |\n| `image_number` | integer 0-3 | `0` | Which image of the source prediction to use (0-3). |\n| `canvas` | object, required | — | Output canvas size in pixels. Area outside the placed image is generated from the prompt (outpaint); a smaller canvas crops the image. |\n| `img_pos` | object, required | — | Where the source image sits on the canvas. width/height must keep the source image's aspect ratio; x/y are the top-left offset. |\n| `mask` | object | — | Region to repaint. Either `areas` (polygons in source-image pixels) or `url` (black-and-white image the same size as the source; white = repaint). Omit to regenerate only the area outside the placed image. |\n\n## Billing\n\nBilled per request, not per image.\n\n| Mode | Price |\n|---|---|\n| Per request | $0.133 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- `prediction_id` is the `id` of a completed prediction of: `midjourney/midjourney-v7`, `midjourney/midjourney-v7/variation`, `midjourney/midjourney-v7/remix`, `midjourney/midjourney-v7/edit`, `midjourney/midjourney-v7/pan`, `midjourney/midjourney-v7/outpaint`. It must belong to your organization.\n- `image_number` picks one of the 4 images of that result (0-3).\n- `img_pos` must keep the source aspect ratio. Same size as `canvas` = repaint inside the mask; smaller = also extend outward.\n\n## Limits\n\n- Output: 4 images per request. Midjourney moderates each image, so you may receive fewer; the run is still billed if at least one image passes.\n- Output links are valid for 7 days. Save results you want to keep.\n\n## Also on SandBase\n\n- `midjourney/midjourney-v7`: Midjourney V7\n- `midjourney/midjourney-v7/variation`: Midjourney V7 Variation\n- `midjourney/midjourney-v7/remix`: Midjourney V7 Remix\n- `midjourney/midjourney-v7/retexture`: Midjourney V7 Retexture\n- `midjourney/midjourney-v7/upload-paint`: Midjourney V7 Upload Paint\n- `midjourney/midjourney-v7/remove-bg`: Midjourney V7 Remove Background\n- `midjourney/midjourney-v7/upscale`: Midjourney V7 Upscale\n- `midjourney/midjourney-v7/enhance`: Midjourney V7 Enhance\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/7c5cca22-8e46-4220-b471-2aef3d9dfc7d.jpg",
+  "page_url": "https://www.sandbase.ai/model/midjourney/midjourney-v7/edit",
+  "created_at": "2026-12-11T05:17:47.435Z"
+}

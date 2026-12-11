@@ -2,22 +2,20 @@
 
 `midjourney/midjourney-v8.1` · image generation model · Midjourney · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.08 to $0.12 per run, depending on parameters · **Modes:** async
+**Price:** from $0.089 to $0.133 per run, depending on parameters · **Modes:** async
 
 Midjourney V8.1 text-to-image generation.
 
 ## Pricing
 
-- Depends on parameters (`params.quality`, `params.speed`).
+- Depends on parameters (`params.quality`).
 
 | parameters | USD |
 |---|---|
-| quality="standard", speed="draft" | 0.08 |
-| quality="standard", speed="fast" | 0.1 |
-| quality="hd", speed="draft" | 0.08 |
-| quality="hd", speed="fast" | 0.12 |
+| quality="standard" | 0.089 |
+| quality="hd" | 0.133 |
 
-Formula: `(params.speed ?? "fast") == "draft" ? 0.08 : ((params.quality ?? "standard") == "hd" ? 0.12 : 0.10)`
+Formula: `(params.quality ?? "standard") == "hd" ? 0.133 : 0.089`
 
 ## Call it
 
@@ -76,31 +74,48 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 
 ## Details
 
-Midjourney V8.1 text-to-image: Midjourney's distinctive aesthetic, with draft and HD options.
+Midjourney V8.1 text-to-image and image-prompt generation with native Midjourney prompt parameters.
 
 ### Fields
 
 | Field | Type | Default | Notes |
 |---|---|---|---|
-| `prompt` | string, required | — | Up to 1,024 characters. |
-| `speed` | `draft` / `fast` | `fast` | `draft` is faster and cheaper. |
-| `quality` | `standard` / `hd` | `standard` | `hd` renders at higher resolution. |
+| `prompt` | string, required | — | Up to 1,024 characters. Text prompt with native Midjourney parameters such as --ar 16:9 --s 500. Put image URLs at the start for image prompts. |
+| `speed` | `draft` / `fast` | `fast` | draft returns 24 small 0.5K sketches for the same price; fast returns 4 images. |
+| `quality` | `standard` / `hd` | `standard` | hd renders native 2K. Not available with draft speed. |
 
 ### Billing
 
-Per request: $0.08 draft, $0.10 standard, $0.12 HD.
+Billed per request, not per image.
 
 | Mode | Price |
 |---|---|
-| Draft | $0.08 |
-| Fast, standard | $0.10 |
-| Fast, HD | $0.12 |
+| Draft (24 sketches) | $0.089 |
+| Fast, standard | $0.089 |
+| Fast, HD | $0.133 |
 
 Failed runs are not charged.
 
 ### Prompting
 
-- Midjourney prompt style works: subject, style, and parameters like `--ar 16:9`.
+- Write native Midjourney syntax in the prompt: `--ar 16:9`, `--s 500`, `--chaos 15`, `--sref <url>`, `--seed`.
+- Image prompts: put public image URLs at the start of the prompt. One image needs text after it.
+- Use Draft to explore composition, then render the chosen idea with Fast + HD.
+- Speed and quality are request fields; `--v`, `--niji`, `--fast`, `--hd` in the prompt are ignored.
+
+### Limits
+
+- Output: 4 images per request (24 sketches in Draft). Midjourney moderates each image, so you may receive fewer; the run is still billed if at least one image passes.
+- Output links are valid for 7 days. Save results you want to keep.
+
+### Also on SandBase
+
+- `midjourney/midjourney-v8.1/variation`: Midjourney V8.1 Variation
+- `midjourney/midjourney-v8.1/remix`: Midjourney V8.1 Remix
+- `midjourney/midjourney-v8.1/edit`: Midjourney V8.1 Canvas Edit
+- `midjourney/midjourney-v8.1/retexture`: Midjourney V8.1 Retexture
+- `midjourney/midjourney-v8.1/upload-paint`: Midjourney V8.1 Upload Paint
+- `midjourney/midjourney-v8.1/remove-bg`: Midjourney V8.1 Remove Background
 
 ---
 Machine-readable: [`catalog/models/midjourney/midjourney-v8.1.json`](../../../catalog/models/midjourney/midjourney-v8.1.json) · Store page: https://www.sandbase.ai/model/midjourney/midjourney-v8.1

@@ -1,0 +1,171 @@
+{
+  "name": "midjourney/midjourney-v7/remix",
+  "display_name": "Midjourney V7 Remix",
+  "type": "image",
+  "vendor": "Midjourney",
+  "vendor_slug": "midjourney",
+  "description": "Midjourney V7 Remix reinterprets one image from an earlier Midjourney V7 prediction with a new prompt.",
+  "tags": [
+    "image-to-image"
+  ],
+  "capabilities": [
+    "image-to-image"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt",
+      "prediction_id"
+    ],
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "maxLength": 8192,
+        "minLength": 1,
+        "description": "New prompt applied to the source image."
+      },
+      "remix_mode": {
+        "enum": [
+          "strong",
+          "subtle"
+        ],
+        "type": "string",
+        "title": "Remix Mode",
+        "default": "strong",
+        "description": "strong follows the new prompt more; subtle stays closer to the source."
+      },
+      "image_number": {
+        "type": "integer",
+        "title": "Image Number",
+        "default": 0,
+        "maximum": 3,
+        "minimum": 0,
+        "description": "Which image of the source prediction to use (0-3)."
+      },
+      "prediction_id": {
+        "type": "string",
+        "title": "Source Prediction ID",
+        "maxLength": 128,
+        "minLength": 1,
+        "description": "ID of a completed Midjourney V7 prediction from your organization (the `id` returned by /v1/run). The selected image of that prediction is used as the source."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "error": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The generated image URL."
+            },
+            "content_type": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.133",
+    "formula_variables": [],
+    "reference_price": 0.133,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.133
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "prediction_id": "110177b1-acc7-4ada-9979-aaea4b1f8c16",
+        "prompt": "The same forest road in spring with cherry blossoms and morning mist",
+        "remix_mode": "strong"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/481f2183-7e4b-4400-ae90-e05dc3217d72/output/2e562991-0e89-4a63-a7d2-f3c17d0167fd.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/481f2183-7e4b-4400-ae90-e05dc3217d72/output/09526519-79ad-49ac-86c7-bb1ba96fae7b.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/481f2183-7e4b-4400-ae90-e05dc3217d72/output/792ffab1-7564-4d7a-89cd-51fa6734175f.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/481f2183-7e4b-4400-ae90-e05dc3217d72/output/4d3b4c52-1df3-4bac-b0ba-0ff2bb49b826.png"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "prediction_id": "c465e967-9627-4611-af0d-5f938cff8c78",
+        "prompt": "The same terrarium rendered as a delicate pencil and ink botanical drawing",
+        "remix_mode": "subtle"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/043e9d94-345f-4ac3-86bb-c0b19cb88874/output/d5df9717-2b49-4438-867b-2f8c5f7d15e7.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/043e9d94-345f-4ac3-86bb-c0b19cb88874/output/42f80729-581b-4f55-88c2-8050cd68bbf5.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/043e9d94-345f-4ac3-86bb-c0b19cb88874/output/49c715ce-9a4d-49c7-a50d-7d759d577e55.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/043e9d94-345f-4ac3-86bb-c0b19cb88874/output/365bf12f-0687-4f72-b401-653a878fc32b.png"
+        }
+      ]
+    }
+  ],
+  "readme": "# Midjourney V7 Remix\n\nMidjourney V7 Remix reinterprets one image from an earlier Midjourney V7 prediction with a new prompt.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 8,192 characters. New prompt applied to the source image. |\n| `prediction_id` | string, required | — | ID of a completed Midjourney V7 prediction from your organization (the `id` returned by /v1/run). The selected image of that prediction is used as the source. |\n| `image_number` | integer 0-3 | `0` | Which image of the source prediction to use (0-3). |\n| `remix_mode` | `strong` / `subtle` | `strong` | strong follows the new prompt more; subtle stays closer to the source. |\n\n## Billing\n\nBilled per request, not per image.\n\n| Mode | Price |\n|---|---|\n| Per request | $0.133 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- `prediction_id` is the `id` of a completed prediction of: `midjourney/midjourney-v7`, `midjourney/midjourney-v7/variation`, `midjourney/midjourney-v7/remix`, `midjourney/midjourney-v7/edit`, `midjourney/midjourney-v7/pan`, `midjourney/midjourney-v7/outpaint`. It must belong to your organization.\n- `image_number` picks one of the 4 images of that result (0-3).\n\n## Limits\n\n- Output: 4 images per request. Midjourney moderates each image, so you may receive fewer; the run is still billed if at least one image passes.\n- Output links are valid for 7 days. Save results you want to keep.\n\n## Also on SandBase\n\n- `midjourney/midjourney-v7`: Midjourney V7\n- `midjourney/midjourney-v7/variation`: Midjourney V7 Variation\n- `midjourney/midjourney-v7/edit`: Midjourney V7 Canvas Edit\n- `midjourney/midjourney-v7/retexture`: Midjourney V7 Retexture\n- `midjourney/midjourney-v7/upload-paint`: Midjourney V7 Upload Paint\n- `midjourney/midjourney-v7/remove-bg`: Midjourney V7 Remove Background\n- `midjourney/midjourney-v7/upscale`: Midjourney V7 Upscale\n- `midjourney/midjourney-v7/enhance`: Midjourney V7 Enhance\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/7cea93d0-416e-4f9f-b556-3143b430a9c2.jpg",
+  "page_url": "https://www.sandbase.ai/model/midjourney/midjourney-v7/remix",
+  "created_at": "2026-12-11T05:17:54.502Z"
+}

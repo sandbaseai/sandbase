@@ -1,0 +1,171 @@
+{
+  "name": "midjourney/midjourney-v8.2/remix",
+  "display_name": "Midjourney V8.2 Remix",
+  "type": "image",
+  "vendor": "Midjourney",
+  "vendor_slug": "midjourney",
+  "description": "Midjourney V8.2 Remix reinterprets one image from an earlier Midjourney V8.2 prediction with a new prompt.",
+  "tags": [
+    "image-to-image"
+  ],
+  "capabilities": [
+    "image-to-image"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt",
+      "prediction_id"
+    ],
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "maxLength": 8100,
+        "minLength": 1,
+        "description": "New prompt applied to the source image."
+      },
+      "remix_mode": {
+        "enum": [
+          "strong",
+          "subtle"
+        ],
+        "type": "string",
+        "title": "Remix Mode",
+        "default": "strong",
+        "description": "strong follows the new prompt more; subtle stays closer to the source."
+      },
+      "image_number": {
+        "type": "integer",
+        "title": "Image Number",
+        "default": 0,
+        "maximum": 23,
+        "minimum": 0,
+        "description": "Which image of the source prediction to use: 0-3 for a Fast result, 0-23 for a Draft result."
+      },
+      "prediction_id": {
+        "type": "string",
+        "title": "Source Prediction ID",
+        "maxLength": 128,
+        "minLength": 1,
+        "description": "ID of a completed Midjourney V8.2 prediction from your organization (the `id` returned by /v1/run). The selected image of that prediction is used as the source."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "error": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The generated image URL."
+            },
+            "content_type": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.133",
+    "formula_variables": [],
+    "reference_price": 0.133,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.133
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "prediction_id": "2f637451-7f70-4bbc-a480-7c3ea27ae2bd",
+        "prompt": "The same alpine cabin buried in deep winter snow under the northern lights",
+        "remix_mode": "strong"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/94171bd7-996d-4718-b60c-17e98867c501/output/6595c1f5-d1f3-4f84-9ae1-981da4983ef6.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/94171bd7-996d-4718-b60c-17e98867c501/output/2ef7c0c3-e436-4010-9737-e00fea2a1f87.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/94171bd7-996d-4718-b60c-17e98867c501/output/c5662aff-1fdf-4248-8481-a819f4764c77.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/94171bd7-996d-4718-b60c-17e98867c501/output/eea76f3a-0d37-45b9-8699-a108ac28d042.png"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "prediction_id": "8d6038df-9b65-45ea-83c1-272926c51e20",
+        "prompt": "The same paper boat, now made of folded gold leaf, glowing in warm light",
+        "remix_mode": "subtle"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/857238d2-e66d-4825-be8a-522173d6475d/output/db72ca8d-7ede-4545-96f1-564455e64ac3.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/857238d2-e66d-4825-be8a-522173d6475d/output/9bde0678-b767-426a-bbfa-de62621831ae.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/857238d2-e66d-4825-be8a-522173d6475d/output/abd8ff9c-f873-4792-81ac-5188504a15f6.png"
+        },
+        {
+          "url": "https://static.sandbase.ai/examples/857238d2-e66d-4825-be8a-522173d6475d/output/cc4fe652-8d3c-4a82-b90e-238ba9c8e69f.png"
+        }
+      ]
+    }
+  ],
+  "readme": "# Midjourney V8.2 Remix\n\nMidjourney V8.2 Remix reinterprets one image from an earlier Midjourney V8.2 prediction with a new prompt.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 8,100 characters. New prompt applied to the source image. |\n| `prediction_id` | string, required | — | ID of a completed Midjourney V8.2 prediction from your organization (the `id` returned by /v1/run). The selected image of that prediction is used as the source. |\n| `image_number` | integer 0-23 | `0` | Which image of the source prediction to use: 0-3 for a Fast result, 0-23 for a Draft result. |\n| `remix_mode` | `strong` / `subtle` | `strong` | strong follows the new prompt more; subtle stays closer to the source. |\n\n## Billing\n\nBilled per request, not per image.\n\n| Mode | Price |\n|---|---|\n| Per request | $0.133 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- `prediction_id` is the `id` of a completed prediction of: `midjourney/midjourney-v8.2`, `midjourney/midjourney-v8.2/variation`, `midjourney/midjourney-v8.2/remix`, `midjourney/midjourney-v8.2/edit`. It must belong to your organization.\n- `image_number` picks one image of that result: 0-3 for a Fast result, 0-23 for a Draft result.\n- Upstream renders V8.2 variation, remix and canvas edit with the V7 engine, so the style can differ slightly.\n\n## Limits\n\n- Output: 4 images per request. Midjourney moderates each image, so you may receive fewer; the run is still billed if at least one image passes.\n- Output links are valid for 7 days. Save results you want to keep.\n\n## Also on SandBase\n\n- `midjourney/midjourney-v8.2`: Midjourney V8.2\n- `midjourney/midjourney-v8.2/variation`: Midjourney V8.2 Variation\n- `midjourney/midjourney-v8.2/edit`: Midjourney V8.2 Canvas Edit\n- `midjourney/midjourney-v8.2/retexture`: Midjourney V8.2 Retexture\n- `midjourney/midjourney-v8.2/upload-paint`: Midjourney V8.2 Upload Paint\n- `midjourney/midjourney-v8.2/remove-bg`: Midjourney V8.2 Remove Background\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/a94451d6-8186-48de-ab4e-eaf6f0dd966d.jpg",
+  "page_url": "https://www.sandbase.ai/model/midjourney/midjourney-v8.2/remix",
+  "created_at": "2026-12-11T05:18:26.515Z"
+}
