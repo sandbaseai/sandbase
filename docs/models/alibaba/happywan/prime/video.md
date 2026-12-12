@@ -78,7 +78,10 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `end_image` | string |  | URL of the image used as the last frame (JPEG, PNG, BMP, WebP, HEIC, HEIF, TIFF, or GIF; up to 30MB; Base64 data URIs accepted). Cannot be combined with `images`, `videos`, or `audios`.  |
 | `resolution` | string |  | Output video resolution. one of: `480p`, `720p`, `1080p`; default `"720p"` |
 | `aspect_ratio` | string |  | Output aspect ratio. Omit to let the model choose: 16:9 for text-only requests, otherwise matching the input image. one of: `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16` |
+| `output_format` | string |  | Container of the generated video. one of: `mp4`, `mov`; default `"mp4"` |
 | `generate_audio` | boolean |  | Generate a synchronized audio track. Pricing is the same either way. default `true` |
+| `return_last_frame` | boolean |  | Also return the last frame of the video as an image (`last_frame_url`), for chaining clips. default `false` |
+| `reference_task_type` | string |  | How to use the reference media: `auto` lets the model decide, `reference` generates from the references, `edit` edits the first reference video, `extend` extends it. `edit` and `extend` need a reference video; `edit`… one of: `auto`, `reference`, `edit`, `extend`; default `"auto"` |
 
 ## Details
 

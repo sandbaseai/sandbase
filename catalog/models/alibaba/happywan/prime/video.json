@@ -189,11 +189,39 @@
         "title": "Aspect Ratio",
         "description": "Output aspect ratio. Omit to let the model choose: 16:9 for text-only requests, otherwise matching the input image."
       },
+      "output_format": {
+        "enum": [
+          "mp4",
+          "mov"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "mp4",
+        "description": "Container of the generated video."
+      },
       "generate_audio": {
         "type": "boolean",
         "title": "Generate Audio",
         "default": true,
         "description": "Generate a synchronized audio track. Pricing is the same either way."
+      },
+      "return_last_frame": {
+        "type": "boolean",
+        "title": "Return Last Frame",
+        "default": false,
+        "description": "Also return the last frame of the video as an image (`last_frame_url`), for chaining clips."
+      },
+      "reference_task_type": {
+        "enum": [
+          "auto",
+          "reference",
+          "edit",
+          "extend"
+        ],
+        "type": "string",
+        "title": "Reference Task Type",
+        "default": "auto",
+        "description": "How to use the reference media: `auto` lets the model decide, `reference` generates from the references, `edit` edits the first reference video, `extend` extends it. `edit` and `extend` need a reference video; `edit` also needs `duration: auto`. Text-only and frame requests must use `auto`."
       }
     }
   },

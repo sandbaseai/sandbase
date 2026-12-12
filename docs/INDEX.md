@@ -1,6 +1,6 @@
 # SandBase capability index
 
-3042 capabilities · generated 2026-12-12T04:26:59Z
+3042 capabilities · generated 2026-12-12T12:29:13Z
 
 - [api](#api) (2250)
 - [audio](#audio) (164)
