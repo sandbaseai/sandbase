@@ -100,6 +100,7 @@
  "openai/gpt-6.2-astra-pro": 0.05,
  "openai/gpt-6.2-sol": 0.05,
  "openai/gpt-6.2-sol-pro": 0.05,
+ "openai/gpt-6.3-astra": 0.05,
  "stepfun/step-5": 0.1,
  "stepfun/step-5-preview": 0.05,
  "tencent/hy4": 0.0504,

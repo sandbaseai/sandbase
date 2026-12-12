@@ -686,6 +686,12 @@
    "owned_by": "openai"
   },
   {
+   "id": "openai/gpt-6.3-astra",
+   "object": "model",
+   "created": 0,
+   "owned_by": "openai"
+  },
+  {
    "id": "openai/gpt-oss-120b",
    "object": "model",
    "created": 0,

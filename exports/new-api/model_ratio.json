@@ -114,6 +114,7 @@
  "openai/gpt-6.2-astra-pro": 4.0,
  "openai/gpt-6.2-sol": 1.0,
  "openai/gpt-6.2-sol-pro": 1.0,
+ "openai/gpt-6.3-astra": 4.0,
  "openai/gpt-oss-120b": 0.0195,
  "openai/text-embedding-3-large": 0.065,
  "stepfun/step-5": 0.5,

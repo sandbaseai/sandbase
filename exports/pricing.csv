@@ -1899,6 +1899,7 @@ openai/gpt-6.2-astra,llm,OpenAI,per_token,,8,40,,,,sync,POST /v1/chat/completion
 openai/gpt-6.2-astra-pro,llm,OpenAI,per_token,,8,40,,,,sync,POST /v1/chat/completions
 openai/gpt-6.2-sol,llm,OpenAI,per_token,,2,10,,,,sync,POST /v1/chat/completions
 openai/gpt-6.2-sol-pro,llm,OpenAI,per_token,,2,10,,,,sync,POST /v1/chat/completions
+openai/gpt-6.3-astra,llm,OpenAI,per_token,,8,40,,,,sync,POST /v1/chat/completions
 openai/gpt-image-1-mini/edit,image,OpenAI,formula,,,,0.007,0.054,,async,POST /v1/run
 openai/gpt-image-1.5,image,OpenAI,formula,,,,0.014,0.205,,async,POST /v1/run
 openai/gpt-image-1.5/edit,image,OpenAI,formula,,,,0.009,0.2,,async,POST /v1/run

@@ -1,14 +1,14 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-11T16:27:05Z",
+ "generated_at": "2026-12-12T04:26:59Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3041,
+ "count": 3042,
  "counts_by_type": {
   "api": 2250,
   "image": 253,
   "video": 236,
   "audio": 164,
-  "llm": 136,
+  "llm": 137,
   "embedding": 2
  },
  "models": [
@@ -58307,6 +58307,32 @@
     }
    },
    "record": "catalog/models/openai/gpt-6.2-sol-pro.json"
+  },
+  {
+   "name": "openai/gpt-6.3-astra",
+   "display_name": "OpenAI: GPT-6.3 Astra",
+   "type": "llm",
+   "vendor": "OpenAI",
+   "description": "GPT-6.3 Astra is the flagship model of OpenAI's GPT-6.3 series, built for the most demanding work, with text, image, file and audio input and a context window of about 1M tokens. OpenAI positions it for agentic coding, frontend and physical engineering, and professional…",
+   "tags": [
+    "chat",
+    "vision",
+    "reasoning",
+    "structured_output",
+    "function_calling"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/chat/completions",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 8,
+     "output": 40
+    }
+   },
+   "record": "catalog/models/openai/gpt-6.3-astra.json"
   },
   {
    "name": "openai/gpt-oss-120b",

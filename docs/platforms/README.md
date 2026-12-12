@@ -13,7 +13,7 @@
 | [Xiaohongshu](xiaohongshu.md) | 68 | data API |
 | [Weibo](weibo.md) | 63 | data API |
 | [Polymarket](polymarket.md) | 59 | data API |
-| [OpenAI](openai.md) | 55 | LLM, audio model, embedding model, image generation model |
+| [OpenAI](openai.md) | 56 | LLM, audio model, embedding model, image generation model |
 | [KwaiVGI](kwaivgi.md) | 54 | audio model, image generation model, video generation model |
 | [YouTube](youtube.md) | 54 | data API |
 | [Zhihu](zhihu.md) | 51 | data API |

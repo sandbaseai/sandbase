@@ -922,6 +922,14 @@ model_list:
     model_info:
       input_cost_per_token: 2e-06
       output_cost_per_token: 1e-05
+  - model_name: openai/gpt-6.3-astra
+    litellm_params:
+      model: openai/openai/gpt-6.3-astra
+      api_base: https://api.sandbase.ai/v1
+      api_key: os.environ/SANDBASE_API_KEY
+    model_info:
+      input_cost_per_token: 8e-06
+      output_cost_per_token: 4e-05
   - model_name: openai/gpt-oss-120b
     litellm_params:
       model: openai/openai/gpt-oss-120b
