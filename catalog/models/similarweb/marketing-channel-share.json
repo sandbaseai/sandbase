@@ -1,0 +1,116 @@
+{
+  "name": "similarweb/marketing-channel-share",
+  "display_name": "Similarweb Marketing Channel Share",
+  "type": "api",
+  "vendor": "Similarweb",
+  "vendor_slug": "similarweb",
+  "description": "Get the share of a website's visits from each marketing channel (direct, search, social, referrals, mail, display) for one month.",
+  "tags": [
+    "api",
+    "similarweb",
+    "web-analytics"
+  ],
+  "capabilities": [
+    "api",
+    "similarweb",
+    "web-analytics"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/similarweb/marketing-channel-share"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "domain",
+      "start_date",
+      "end_date",
+      "limit"
+    ],
+    "properties": {
+      "asc": {
+        "type": "boolean",
+        "description": "Ascending sort when true."
+      },
+      "sort": {
+        "type": "string",
+        "description": "Response field to sort by."
+      },
+      "limit": {
+        "type": "integer",
+        "example": 5,
+        "description": "Maximum records to return. Billing is per record returned, up to 20."
+      },
+      "domain": {
+        "type": "string",
+        "example": "cnn.com",
+        "description": "Lowercase bare domain without www. or a URL path."
+      },
+      "offset": {
+        "type": "integer",
+        "description": "Number of records to skip."
+      },
+      "country": {
+        "enum": [
+          "ww"
+        ],
+        "type": "string",
+        "default": "ww",
+        "description": "Worldwide data only."
+      },
+      "end_date": {
+        "type": "string",
+        "example": "2026-11",
+        "description": "Same month as start_date, as YYYY-MM."
+      },
+      "start_date": {
+        "type": "string",
+        "example": "2026-11",
+        "description": "Month to query, as YYYY-MM."
+      },
+      "web_source": {
+        "enum": [
+          "desktop",
+          "mobile_web",
+          "total"
+        ],
+        "type": "string",
+        "default": "total",
+        "description": "Device scope."
+      },
+      "granularity": {
+        "enum": [
+          "monthly"
+        ],
+        "type": "string",
+        "default": "monthly",
+        "description": "Monthly observations."
+      },
+      "main_domain_only": {
+        "type": "boolean",
+        "default": true,
+        "description": "Exclude subdomains when true."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.5 * Math.max(1.0, Math.min(20.0, (output.data?.data != nil ? len(output.data.data) : (params.limit ?? 20)) * 1.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.5
+  },
+  "readme": "# Similarweb Marketing Channel Share API\n\nReturns how a website's visits split across marketing channels and sources for one month, such as direct, organic search, paid search, social, referrals, mail and display. You send a `domain`, one month as `start_date` and `end_date`, and a `limit`.\n\n## Use cases\n\n- Break down a competitor's traffic mix by channel.\n- Check how much of a site's traffic depends on organic search.\n- Compare the channel mix of two sites in the same market.\n- Track a site's shift from direct to search or social traffic month by month.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/similarweb/marketing-channel-share\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"domain\": \"cnn.com\", \"start_date\": \"2026-11\", \"end_date\": \"2026-11\", \"limit\": 3}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `domain` | string | Yes | Lowercase bare domain without www. or a URL path. |\n| `start_date` | string | Yes | Month to query, as YYYY-MM. |\n| `end_date` | string | Yes | Same month as start_date, as YYYY-MM. |\n| `limit` | integer | Yes | Maximum records to return. Billing is per record returned, up to 20. |\n| `offset` | integer | No | Number of records to skip. |\n| `web_source` | string | No | Device scope. Defaults to `total`. |\n| `main_domain_only` | boolean | No | Exclude subdomains when true. Defaults to `true`. |\n| `granularity` | string | No | Monthly observations. Defaults to `monthly`. |\n| `country` | string | No | Worldwide data only. Defaults to `ww`. |\n| `sort` | string | No | Response field to sort by. |\n| `asc` | boolean | No | Ascending sort when true. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item.\n\n```json\n{\n  \"data\": [\n    {\n      \"domain\": \"Direct\",\n      \"share\": 0.6504485784212903,\n      \"source_type\": \"Direct\"\n    }\n  ],\n  \"meta\": {\n    \"last_updated\": \"2026-11-30\",\n    \"query\": {\n      \"asc\": null,\n      \"limit\": 3,\n      \"offset\": 0,\n      \"sort\": null\n    },\n    \"request\": {\n      \"country\": \"ww\",\n      \"domain\": \"cnn.com\",\n      \"end_date\": \"2026-11-30\",\n      \"format\": \"json\",\n      \"granularity\": \"monthly\",\n      \"main_domain_only\": true,\n      \"mtd\": false,\n      \"start_date\": \"2026-11-01\",\n      \"web_source\": \"total\"\n    },\n    \"status\": \"success\",\n    \"visits\": 244885550\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data[].source_type` | Channel the traffic belongs to, for example `Direct` or `Search - Organic`. |\n| `data[].domain` | Source within the channel, for example `Google Search`. For direct traffic it is `Direct`. |\n| `data[].share` | Fraction of the site's visits from this source. `0.65` means about 65 percent. |\n| `meta.visits` | Total visits to the queried domain in the month. |\n| `meta.request` | The parameters the call applied, with the month expanded to full dates. |\n\n## Notes\n\n- Query one month at a time: `start_date` and `end_date` must be the same month. Data for a month is published by the 10th of the following month.\n- Pass the domain only. Leave out `www.`, the scheme and any path.\n- Use `limit` and `offset` to page through results.\n\n## Pricing\n\n$0.50 per record returned, up to 20 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/similarweb/marketing-channel-share",
+  "created_at": "2026-12-12T18:54:03.438Z"
+}

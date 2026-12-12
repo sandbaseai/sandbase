@@ -2137,7 +2137,9 @@ similarweb/audience-overlap,api,Similarweb,formula,,,,0.15,0.15,,sync,POST /v1/r
 similarweb/deduplicated-audience,api,Similarweb,formula,,,,0.525,0.525,,sync,POST /v1/run
 similarweb/demographics,api,Similarweb,per_call,0.6,,,,,,sync,POST /v1/run
 similarweb/keywords-overview,api,Similarweb,formula,,,,1.275,1.275,,sync,POST /v1/run
+similarweb/marketing-channel-share,api,Similarweb,formula,,,,0.5,0.5,,sync,POST /v1/run
 similarweb/marketing-channel-sources-legacy,api,Similarweb,formula,,,,0.525,0.525,,sync,POST /v1/run
+similarweb/outgoing-referrals,api,Similarweb,formula,,,,0.3,0.3,,sync,POST /v1/run
 similarweb/popular-pages,api,Similarweb,formula,,,,0.225,0.225,,sync,POST /v1/run
 similarweb/ppc-spend,api,Similarweb,formula,,,,0.075,0.075,,sync,POST /v1/run
 similarweb/ranking,api,Similarweb,formula,,,,0.15,0.15,,sync,POST /v1/run

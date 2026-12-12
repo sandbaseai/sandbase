@@ -1,0 +1,116 @@
+{
+  "name": "similarweb/outgoing-referrals",
+  "display_name": "Similarweb Outgoing Referrals",
+  "type": "api",
+  "vendor": "Similarweb",
+  "vendor_slug": "similarweb",
+  "description": "Get the websites a site's visitors go to next, with visits, share and change for each destination.",
+  "tags": [
+    "api",
+    "similarweb",
+    "web-analytics"
+  ],
+  "capabilities": [
+    "api",
+    "similarweb",
+    "web-analytics"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/similarweb/outgoing-referrals"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "domain",
+      "start_date",
+      "end_date",
+      "limit"
+    ],
+    "properties": {
+      "asc": {
+        "type": "boolean",
+        "description": "Orders the results by ascending or descending"
+      },
+      "sort": {
+        "type": "string",
+        "description": "Selects a specific metric to order results by"
+      },
+      "limit": {
+        "type": "integer",
+        "example": 5,
+        "description": "Maximum records to return. Billing is per record returned, up to 20."
+      },
+      "domain": {
+        "type": "string",
+        "example": "cnn.com",
+        "description": "Enter website of interest, without 'www.' or brackets {}"
+      },
+      "offset": {
+        "type": "integer",
+        "description": "Defines the number of results to skip"
+      },
+      "country": {
+        "enum": [
+          "ww"
+        ],
+        "type": "string",
+        "default": "ww",
+        "description": "Worldwide data only."
+      },
+      "end_date": {
+        "type": "string",
+        "example": "2026-11",
+        "description": "Same month as start_date, as YYYY-MM."
+      },
+      "start_date": {
+        "type": "string",
+        "example": "2026-11",
+        "description": "Month to query, as YYYY-MM."
+      },
+      "web_source": {
+        "enum": [
+          "desktop",
+          "mobile_web",
+          "total"
+        ],
+        "type": "string",
+        "default": "total",
+        "description": "The device/platform the traffic is coming from"
+      },
+      "granularity": {
+        "enum": [
+          "monthly"
+        ],
+        "type": "string",
+        "default": "monthly",
+        "description": "Time granularity for the returned values"
+      },
+      "main_domain_only": {
+        "type": "boolean",
+        "default": true,
+        "description": "True' will include only the main domain, 'false' will include subdomains. Default is 'false'"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.3 * Math.max(1.0, Math.min(20.0, (output.data?.data != nil ? len(output.data.data) : (params.limit ?? 20)) * 1.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.3
+  },
+  "readme": "# Similarweb Outgoing Referrals API\n\nReturns the websites that visitors go to after leaving a given domain, with each destination's share of outgoing traffic and its change from the prior period. You send a `domain`, one month as `start_date` and `end_date`, and a `limit`.\n\n## Use cases\n\n- See which sites a competitor's visitors move on to.\n- Find partner, affiliate or marketplace sites that receive a site's outgoing clicks.\n- Track whether outgoing traffic to a destination grew or fell month over month.\n- Compare desktop and mobile web behaviour by setting `web_source`.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/similarweb/outgoing-referrals\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"domain\": \"cnn.com\", \"start_date\": \"2026-11\", \"end_date\": \"2026-11\", \"limit\": 3}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `domain` | string | Yes | Enter website of interest, without 'www.' or brackets {} |\n| `start_date` | string | Yes | Month to query, as YYYY-MM. |\n| `end_date` | string | Yes | Same month as start_date, as YYYY-MM. |\n| `limit` | integer | Yes | Maximum records to return. Billing is per record returned, up to 20. |\n| `offset` | integer | No | Defines the number of results to skip |\n| `web_source` | string | No | The device/platform the traffic is coming from Defaults to `total`. |\n| `main_domain_only` | boolean | No | True' will include only the main domain, 'false' will include subdomains. Default is 'false' Defaults to `true`. |\n| `granularity` | string | No | Time granularity for the returned values Defaults to `monthly`. |\n| `country` | string | No | Worldwide data only. Defaults to `ww`. |\n| `sort` | string | No | Selects a specific metric to order results by |\n| `asc` | boolean | No | Orders the results by ascending or descending |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item.\n\n```json\n{\n  \"data\": [\n    {\n      \"change\": 0,\n      \"domain\": \"share.google\",\n      \"share\": 0.10396282560579716\n    }\n  ],\n  \"meta\": {\n    \"category\": \"News_and_Media\",\n    \"category_ranking\": 12,\n    \"global_ranking\": 122,\n    \"last_updated\": \"2026-11-30\",\n    \"main_domain_total_count\": 935,\n    \"query\": {\n      \"asc\": null,\n      \"limit\": 3,\n      \"offset\": 0,\n      \"sort\": null\n    },\n    \"request\": {\n      \"country\": \"ww\",\n      \"domain\": \"cnn.com\",\n      \"end_date\": \"2026-11-30\",\n      \"format\": \"json\",\n      \"granularity\": \"monthly\",\n      \"main_domain_only\": true,\n      \"start_date\": \"2026-11-01\",\n      \"web_source\": \"total\"\n    },\n    \"status\": \"success\",\n    \"total_count\": 1000,\n    \"visits\": 11274049\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data[].domain` | Destination website the visitors went to. |\n| `data[].share` | Fraction of the site's outgoing traffic sent to this destination. `0.10` means about 10 percent. |\n| `data[].change` | Change in share from the prior period. `0.60` means up 60 percent; `0` means no change or no prior data. |\n| `meta.visits` | Total visits to the queried domain in the month. |\n| `meta.total_count` | Number of destinations available before `limit` is applied. |\n| `meta.global_ranking / meta.category / meta.category_ranking` | The queried domain's global rank, its Similarweb category and its rank in that category. |\n| `meta.request` | The parameters the call applied, with the month expanded to full dates. |\n\n## Notes\n\n- Query one month at a time: `start_date` and `end_date` must be the same month. Data for a month is published by the 10th of the following month.\n- Pass the domain only. Leave out `www.`, the scheme and any path.\n- Use `limit` and `offset` to page through results.\n\n## Pricing\n\n$0.30 per destination returned, up to 20 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/similarweb/outgoing-referrals",
+  "created_at": "2026-12-12T18:52:35.743Z"
+}

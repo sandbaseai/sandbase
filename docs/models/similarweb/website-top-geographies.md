@@ -8,9 +8,9 @@ Get the countries a website's traffic comes from, with share and visits for each
 
 ## Pricing
 
-- Depends on parameters ().
+- Depends on parameters (`params.limit`).
 
-Formula: `0.225 * Math.max(1.0, Math.min(10.0, (output.data?.data?.countries != nil ? len(output.data.data.countries) : 10) * 1.0))`
+Formula: `0.225 * Math.max(1.0, Math.min(10.0, (output.data?.data != nil ? len(output.data.data) : (params.limit ?? 10)) * 1.0))`
 
 ## Call it
 
@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "similarweb/website-top-geographies", "domain": "cnn.com"}'
+  -d '{"model": "similarweb/website-top-geographies", "domain": "cnn.com", "start_date": "2026-11", "end_date": "2026-11", "metrics": "visits,share"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('similarweb/website-top-geographies', {'domain': 'cnn.com'})
+result = SandBase().run('similarweb/website-top-geographies', {'domain': 'cnn.com', 'start_date': '2026-11', 'end_date': '2026-11', 'metrics': 'visits,share'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("similarweb/website-top-geographies", {
-  "domain": "cnn.com"
+  "domain": "cnn.com",
+  "start_date": "2026-11",
+  "end_date": "2026-11",
+  "metrics": "visits,share"
 });
 console.log(result.outputs);
 ```
@@ -50,6 +53,9 @@ console.log(result.outputs);
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "similarweb/website-top-geographies", sandbase.Params{
 	"domain": "cnn.com",
+	"start_date": "2026-11",
+	"end_date": "2026-11",
+	"metrics": "visits,share",
 })
 ```
 
@@ -59,18 +65,27 @@ Same call via the path form: `POST /v1/api/similarweb/website-top-geographies` w
 
 | name | type | required | description |
 |---|---|---|---|
-| `month` | string |  | Complete month in YYYY-MM.  |
-| `domain` | string | yes | Bare website hostname without scheme, path, port, or credentials.  |
+| `asc` | boolean |  | Ascending sort when true.  |
+| `sort` | string |  | Response field to sort by.  |
+| `limit` | integer |  | Maximum countries to return (up to 100).  |
+| `domain` | string | yes | Bare website domain without www. or a URL path.  |
+| `offset` | integer |  | Page number, starting at 1.  |
+| `metrics` | string | yes | Comma-separated metrics: visits, rank, share.  |
+| `end_date` | string | yes | Same month as start_date, as YYYY-MM.  |
+| `start_date` | string | yes | Month to query, as YYYY-MM. One complete month; data for a month is published by the 10th of the following month.  |
+| `web_source` | string |  | Device scope. one of: `desktop`, `mobile_web`, `total`; default `"total"` |
+| `granularity` | string |  | Monthly observations. one of: `monthly`; default `"monthly"` |
+| `main_domain_only` | boolean |  | Exclude subdomains when true. default `true` |
 
 ## Details
 
-Returns the countries that send traffic to a website, with each country's share of traffic and visit count. It needs a bare `domain` such as `cnn.com` and can take a `month` in `YYYY-MM` format.
+Returns the countries that send traffic to a website for one month, with each country's share of traffic and visit count. You send a bare `domain` such as `cnn.com`, the month as `start_date` and `end_date` in `YYYY-MM` format, and the `metrics` you want.
 
 ### Use cases
 
 - Check which countries make up most of a news site's audience.
 - Compare the US share of visits for two competing websites.
-- Find smaller markets, such as India, where a site already gets traffic.
+- Find smaller markets where a site already gets traffic.
 - Feed country-level visit counts into a market sizing report.
 
 ### Request
@@ -79,7 +94,7 @@ Returns the countries that send traffic to a website, with each country's share 
 curl -X POST "https://api.sandbase.ai/v1/api/similarweb/website-top-geographies" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"domain": "cnn.com", "month": "2026-09"}'
+  -d '{"domain": "cnn.com", "start_date": "2026-11", "end_date": "2026-11", "metrics": "visits,share", "limit": 3}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,34 +103,59 @@ The result is returned in `outputs[0].data`.
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `domain` | string | Yes | Bare website hostname without scheme, path, port, or credentials. |
-| `month` | string | No | Complete month in YYYY-MM. |
+| `domain` | string | Yes | Bare website domain without `www.` or a URL path. |
+| `start_date` | string | Yes | Month to query, as `YYYY-MM`. |
+| `end_date` | string | Yes | Same month as `start_date`, as `YYYY-MM`. |
+| `metrics` | string | Yes | Comma-separated metrics: `visits`, `rank`, `share`. |
+| `web_source` | string | No | `desktop`, `mobile_web` or `total`. Defaults to `total`. |
+| `main_domain_only` | boolean | No | Exclude subdomains when `true`. Defaults to `true`. |
+| `granularity` | string | No | Only `monthly`. |
+| `limit` | integer | No | Maximum countries to return, up to 100. |
+| `offset` | integer | No | Page number, starting at 1. |
+| `sort` | string | No | Response field to sort by. |
+| `asc` | boolean | No | Ascending sort when `true`. |
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item.
 
 ```json
 {
-  "data": {
-    "countries": [
-      {
-        "country_code": "us",
-        "country_name": "United States",
-        "rank": null,
-        "share": 0.8111012961668697,
-        "visits": 153021200.49451894
-      }
-    ]
-  },
+  "data": [
+    {
+      "average_visit_duration": null,
+      "bounce_rate": null,
+      "country": "us",
+      "country_name": "United States",
+      "country_numeric": 840,
+      "pages_per_visit": null,
+      "rank": null,
+      "share": 0.8353308600062509,
+      "visits": 204560457.7072931
+    }
+  ],
   "meta": {
-    "country": "ww",
-    "end_date": "2026-09",
-    "granularity": "monthly",
-    "request_id": "imc_c30995d6af7ed527de005aaf6c0822d71f6c0fc719e2f31a4cb27ddb09d08ee5",
-    "retrieved_at": "2026-11-03T07:43:23.793583227Z",
-    "source": "similarweb",
-    "start_date": "2026-09"
+    "last_updated": "2026-11-30",
+    "query": {
+      "asc": null,
+      "limit": 3,
+      "offset": 0,
+      "sort": null
+    },
+    "request": {
+      "domain": "cnn.com",
+      "end_date": "2026-11-30",
+      "format": "json",
+      "granularity": "monthly",
+      "main_domain_only": true,
+      "metrics": [
+        "visits",
+        "share"
+      ],
+      "start_date": "2026-11-01",
+      "web_source": "total"
+    },
+    "status": "success"
   }
 }
 ```
@@ -124,26 +164,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 | Field | Meaning |
 |---|---|
-| `data.countries[]` | List of countries that send traffic to the domain. Each item is one country. |
-| `data.countries[].country_code` | Lowercase two-letter country code, for example `us`. |
-| `data.countries[].country_name` | English name of the country. |
-| `data.countries[].share` | Fraction of the site's traffic from this country. A value of `0.81` means about 81 percent. |
-| `data.countries[].visits` | Number of visits from this country. The value is a decimal, so round it for display. |
-| `data.countries[].rank` | Country rank value. It is `null` in this response. |
-| `meta.start_date / meta.end_date` | First and last month covered by the data, in `YYYY-MM` format. |
-| `meta.granularity` | Time step of the data. The value here is `monthly`. |
-| `meta.country` | Country scope of the request. The value `ww` is used here for all countries combined. |
+| `data[]` | One item per country, ordered by traffic. |
+| `data[].country` | Lowercase two-letter country code, for example `us`. |
+| `data[].country_name` | English name of the country. |
+| `data[].share` | Fraction of the site's traffic from this country. `0.84` means about 84 percent. |
+| `data[].visits` | Visits from this country in the month. The value is a decimal, so round it for display. |
+| `data[].rank` | Country rank. It is `null` unless you request `rank` in `metrics`. |
+| `meta.request` | The parameters the call applied, with the month expanded to full dates. |
+| `meta.last_updated` | Date of the most recent data update, as `YYYY-MM-DD`. |
 
 ### Notes
 
-- `month` is optional. Use a complete month in `YYYY-MM` format, such as `2026-09`.
-- Pass the hostname only. Leave out the scheme, path, port, and credentials.
-- The response has no pagination parameters. The pricing section says up to 10 countries come back.
-- For more on a site's traffic over time, call [Similarweb Website Traffic Trend](/apis/similarweb/website-traffic-trend).
+- Query one month at a time: `start_date` and `end_date` must be the same month. Data for a month is published by the 10th of the following month.
+- Pass the domain only. Leave out `www.`, the scheme and any path.
+- Metrics you do not request come back as `null`.
 
 ### Pricing
 
-Billed at the actual cost of each call, about $0.225 for the request above. Failed calls are not charged.
+$0.225 per country returned, up to 10 countries ($2.25) per call. Failed calls are not charged.
 
 ---
 Machine-readable: [`catalog/models/similarweb/website-top-geographies.json`](../../../catalog/models/similarweb/website-top-geographies.json) · Store page: https://www.sandbase.ai/model/similarweb/website-top-geographies

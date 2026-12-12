@@ -1,8 +1,8 @@
 # SandBase capability index
 
-3042 capabilities · generated 2026-12-12T12:29:13Z
+3044 capabilities · generated 2026-12-12T20:24:15Z
 
-- [api](#api) (2250)
+- [api](#api) (2252)
 - [audio](#audio) (164)
 - [embedding](#embedding) (2)
 - [image](#image) (253)
@@ -1505,7 +1505,9 @@
 | [`similarweb/deduplicated-audience`](models/similarweb/deduplicated-audience.md) | ~0.525 | sync | Get a website's deduplicated monthly audience across desktop and mobile web, with each platform's share. |
 | [`similarweb/demographics`](models/similarweb/demographics.md) | 0.6 / call | sync | Get the age and gender breakdown of a website's visitors for the selected period. |
 | [`similarweb/keywords-overview`](models/similarweb/keywords-overview.md) | ~1.275 | sync | Get search metrics for keywords: clicks, volume, CPC, competition, intent and SERP features such as AI Overviews. |
+| [`similarweb/marketing-channel-share`](models/similarweb/marketing-channel-share.md) | ~0.5 | sync | Get the share of a website's visits from each marketing channel (direct, search, social, referrals, mail, display) for… |
 | [`similarweb/marketing-channel-sources-legacy`](models/similarweb/marketing-channel-sources-legacy.md) | ~0.525 | sync | Get a website's visits by marketing channel (direct, search, social, referrals, mail, display) month by month. |
+| [`similarweb/outgoing-referrals`](models/similarweb/outgoing-referrals.md) | ~0.3 | sync | Get the websites a site's visitors go to next, with visits, share and change for each destination. |
 | [`similarweb/popular-pages`](models/similarweb/popular-pages.md) | ~0.225 | sync | Get a website's most visited pages with each page's traffic share and change. |
 | [`similarweb/ppc-spend`](models/similarweb/ppc-spend.md) | ~0.075 | sync | Get a website's estimated monthly paid-search (PPC) ad spend in USD. |
 | [`similarweb/ranking`](models/similarweb/ranking.md) | ~0.15 | sync | Get a website's global, country and category traffic rank month by month. |

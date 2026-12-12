@@ -29,13 +29,13 @@
 | [Tripo3D](tripo3d.md) | 29 | image generation model |
 | [X (Twitter)](x-twitter.md) | 29 | data API |
 | [Facebook](facebook.md) | 28 | data API |
+| [Similarweb](similarweb.md) | 27 | data API |
 | [BFL](bfl.md) | 26 | image generation model, video generation model |
 | [Stability AI](stability-ai.md) | 26 | audio model |
 | [Tencent](tencent.md) | 26 | LLM, image generation model, video generation model |
 | [xAI](xai.md) | 26 | LLM, audio model, image generation model, video generation model |
 | [Midjourney](midjourney.md) | 25 | image generation model |
 | [Mureka](mureka.md) | 25 | audio model, video generation model |
-| [Similarweb](similarweb.md) | 25 | data API |
 | [Financial Datasets](financial-datasets.md) | 24 | data API |
 | [CoinGecko](coingecko.md) | 22 | data API |
 | [WeChat Channels](wechat-channels.md) | 22 | data API |

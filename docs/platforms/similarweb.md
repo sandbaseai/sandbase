@@ -1,6 +1,6 @@
-# Similarweb API: 25 endpoints with pricing and code examples
+# Similarweb API: 27 endpoints with pricing and code examples
 
-Call 25 Similarweb endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 27 Similarweb endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -10,7 +10,9 @@ Call 25 Similarweb endpoints through SandBase with one API key: no separate acco
 | [`similarweb/deduplicated-audience`](../models/similarweb/deduplicated-audience.md) | Get a website's deduplicated monthly audience across desktop and mobile web, with each platform's share. | about $0.525 per call |
 | [`similarweb/demographics`](../models/similarweb/demographics.md) | Get the age and gender breakdown of a website's visitors for the selected period. | $0.6 per call |
 | [`similarweb/keywords-overview`](../models/similarweb/keywords-overview.md) | Get search metrics for keywords: clicks, volume, CPC, competition, intent and SERP features such as AI Overviews. | about $1.275 per call |
+| [`similarweb/marketing-channel-share`](../models/similarweb/marketing-channel-share.md) | Get the share of a website's visits from each marketing channel (direct, search, social, referrals, mail, display) for one month. | about $0.5 per call |
 | [`similarweb/marketing-channel-sources-legacy`](../models/similarweb/marketing-channel-sources-legacy.md) | Get a website's visits by marketing channel (direct, search, social, referrals, mail, display) month by month. | about $0.525 per call |
+| [`similarweb/outgoing-referrals`](../models/similarweb/outgoing-referrals.md) | Get the websites a site's visitors go to next, with visits, share and change for each destination. | about $0.3 per call |
 | [`similarweb/popular-pages`](../models/similarweb/popular-pages.md) | Get a website's most visited pages with each page's traffic share and change. | about $0.225 per call |
 | [`similarweb/ppc-spend`](../models/similarweb/ppc-spend.md) | Get a website's estimated monthly paid-search (PPC) ad spend in USD. | about $0.075 per call |
 | [`similarweb/ranking`](../models/similarweb/ranking.md) | Get a website's global, country and category traffic rank month by month. | about $0.15 per call |

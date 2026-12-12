@@ -1,10 +1,10 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-12T12:29:13Z",
+ "generated_at": "2026-12-12T20:24:15Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3042,
+ "count": 3044,
  "counts_by_type": {
-  "api": 2250,
+  "api": 2252,
   "image": 253,
   "video": 236,
   "audio": 164,
@@ -31150,6 +31150,27 @@
    "record": "catalog/models/similarweb/keywords-overview.json"
   },
   {
+   "name": "similarweb/marketing-channel-share",
+   "display_name": "Similarweb Marketing Channel Share",
+   "type": "api",
+   "vendor": "Similarweb",
+   "description": "Get the share of a website's visits from each marketing channel (direct, search, social, referrals, mail, display) for one month.",
+   "tags": [
+    "api",
+    "similarweb",
+    "web-analytics"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.5
+   },
+   "record": "catalog/models/similarweb/marketing-channel-share.json"
+  },
+  {
    "name": "similarweb/marketing-channel-sources-legacy",
    "display_name": "Similarweb Marketing Channel Sources",
    "type": "api",
@@ -31169,6 +31190,27 @@
     "usd_reference": 0.525
    },
    "record": "catalog/models/similarweb/marketing-channel-sources-legacy.json"
+  },
+  {
+   "name": "similarweb/outgoing-referrals",
+   "display_name": "Similarweb Outgoing Referrals",
+   "type": "api",
+   "vendor": "Similarweb",
+   "description": "Get the websites a site's visitors go to next, with visits, share and change for each destination.",
+   "tags": [
+    "api",
+    "similarweb",
+    "web-analytics"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.3
+   },
+   "record": "catalog/models/similarweb/outgoing-referrals.json"
   },
   {
    "name": "similarweb/popular-pages",
