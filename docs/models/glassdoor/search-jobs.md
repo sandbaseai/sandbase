@@ -114,63 +114,54 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "filters_applied": [
-    {
-      "key": "radius",
-      "value": "50"
-    }
-  ],
+  "filters_applied": [],
   "jobs": [
     {
-      "age_days": 228,
+      "age_days": 1,
       "easy_apply": false,
       "employer": {
-        "id": 607471,
-        "name": "Good Apple Publishing, LLC",
-        "rating": 3.4,
-        "short_name": "Good Apple"
+        "id": 42973,
+        "name": "Arkansas Department of Correction",
+        "rating": 3,
+        "short_name": "Arkansas Department of Correction"
       },
-      "listing_id": 1009262505840,
+      "listing_id": 1010351966861,
       "location": {
-        "id": 1132348,
-        "name": "New York, NY",
+        "id": 5022124,
+        "name": "Long Island-Queens",
         "type": "C"
       },
       "normalized_title": "data analyst",
       "pay": {
         "currency": "USD",
-        "p10": 69000,
-        "p50": 77000,
-        "p90": 85000,
+        "p10": 62868,
+        "p50": 67583,
+        "p90": 72298,
         "period": "ANNUAL",
         "source": "EMPLOYER_PROVIDED"
       },
-      "snippet": "Experience working with 3rd party media tools such as Google Campaign Manager, data visualization tools (Looker, Tableau), Cloud DBs (Snowflake, Redshift),…",
+      "snippet": "As a prospective employee of the City of New York, you may be eligible for federal loan forgiveness programs and state repayment assistance programs.",
       "sponsored": false,
       "title": "Data Analyst",
-      "url": "https://www.glassdoor.com/job-listing/data-analyst-good-apple-JV_IC1132348_KO0,12_KE13,23.htm?jl=1009262505840"
+      "url": "https://www.glassdoor.com/job-listing/data-analyst-arkansas-department-of-correction-JV_IC5022124_KO0,12_KE13,46.htm?jl=1010351966861"
     }
   ],
-  "next_cursor": "gd1|2|50|new-york-ny-data-analyst-jobs|IL.0,11_IC1132348_KO12,24|AB4AAYEAHgAAAAAAAAAAAAAAAmWcE48ARgEBAQsGF+TC1ZF1nQq+pZCG12OZ3omfXJdlahDJgvqdw7R0ui2UUDTDh6zH...",
-  "observed_at_ms": 1791944797644,
+  "next_cursor": "gd1|2||united-states-data-analyst-jobs|IL.0,13_KO14,26|AB4AAYEAHgAAAAAAAAAAAAAAAmkVDwcARAEBAQsChwWYDxGXf+Zx2jtIs5RGet2AhspFAKc/WRiNsVn6fMZ3fEiQw7YfJE17PLgNT4...",
+  "observed_at_ms": 1797150587618,
   "page": 1,
   "query": {
     "keyword": "data analyst",
-    "location": {
-      "id": 1132348,
-      "name": "New York, NY",
-      "type": "C"
-    }
+    "location": null
   },
   "related_job_titles": [
     "data specialist"
   ],
-  "source_url": "https://www.glassdoor.com/Job/new-york-ny-data-analyst-jobs-SRCH_IL.0,11_IC1132348_KO12,24.htm",
-  "total_jobs": 831
+  "source_url": "https://www.glassdoor.com/Job/united-states-data-analyst-jobs-SRCH_IL.0,13_KO14,26.htm",
+  "total_jobs": 14946
 }
 ```
 

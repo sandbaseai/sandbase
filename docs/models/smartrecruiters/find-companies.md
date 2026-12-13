@@ -86,7 +86,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -98,7 +98,7 @@ Example response published by the data provider, trimmed: lists keep their first
       "name": "Bosch Group"
     }
   ],
-  "observed_at_ms": 1792696293853,
+  "observed_at_ms": 1797150614256,
   "query": "bosch",
   "source": "smartrecruiters.com"
 }

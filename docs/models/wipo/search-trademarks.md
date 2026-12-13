@@ -106,69 +106,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 2,
-  "facets": null,
-  "next_cursor": "2",
-  "observed_at_ms": 1791012835600,
-  "query": {
-    "criteria": [
-      {
-        "key": "brandName",
-        "strategy": "Simple",
-        "value": "nike"
-      }
-    ],
-    "rows": 2,
-    "sort": "score desc"
-  },
-  "results": [
+  "alexandria": [
     {
-      "applicant_country_codes": [
-        "US"
-      ],
-      "applicants": [
-        "نايك إنوفيت سي . في"
-      ],
-      "application_date": "2018-01-01",
-      "application_number": "QA/T/1/119782",
-      "brand_names": [
-        "NIKE"
-      ],
-      "collection": "qatm",
-      "designations": [
-        "QA"
-      ],
-      "expiry_date": "2028-01-01",
-      "kind": [
-        "Individual"
-      ],
-      "logo_ids": [
-        "EED9DD50"
-      ],
-      "mark_feature": "Combined",
-      "nice_classes": [
-        35
-      ],
-      "office": "QA",
-      "record_url": "https://branddb.wipo.int/en/similarname/brand/QA502018000119782",
-      "registration_date": "2018-10-18",
-      "registration_number": "119782",
-      "score": 18.1302,
-      "st13": "QA502018000119782",
-      "status": "Registered",
-      "termination_date": null,
-      "thumbnail_urls": [
-        "https://images.branddb.wipo.int/brands/qatm/QA502018000119782/EED9DD50-th.jpg"
-      ],
-      "type": "TRADEMARK"
+      "alexandriaId": "821f6a5a7dfa586e29499cb4d1021772c8b9a8b25419df87be98ea340cd5409d",
+      "capability": "intellectual-property/search_trademarks",
+      "error": {
+        "code": "invalid_option",
+        "message": "The workflow rejected these input options: give at least one of brand_name, owner, number, goods_services, nice_classes, offices, designations, statuses",
+        "status": 400
+      },
+      "feedbackRef": "aUfK3Ekn5oj",
+      "feedbackToken": "v1.WyI4MjFmNmE1YTdkZmE1ODZlMjk0OTljYjRkMTAyMTc3MmM4YjlhOGIyNTQxOWRmODdiZTk4ZWEzNDBjZDU0MDlkIiwiYnJhbmRkYi13aXBvLWludCIsImludGVsbGVjdHVhbC1wcm9wZXJ0eS9zZWFyY2...",
+      "provider": "branddb-wipo-int",
+      "providerRequestId": "9876c44b-2c99-4728-9607-1eb84f2ee550",
+      "workflowRunId": "9876c44b-2c99-4728-9607-1eb84f2ee550"
     }
   ],
-  "start": 0,
-  "total": 14
+  "creditsCost": 0
 }
 ```
 

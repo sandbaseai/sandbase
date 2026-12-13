@@ -1,0 +1,93 @@
+{
+  "name": "etimad/search-prequalifications",
+  "display_name": "Etimad Tenders Search Prequalifications",
+  "type": "api",
+  "vendor": "Etimad",
+  "vendor_slug": "etimad",
+  "description": "To list pre-qualification invitations (a separate surface from tenders and announcements).",
+  "tags": [
+    "api",
+    "etimad",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "etimad",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/etimad/search-prequalifications"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "1-based page number. The response reports the total and the runner's `next_cursor` carries the next page number."
+      },
+      "query": {
+        "type": "string",
+        "description": "TenderName keyword."
+      },
+      "area_ids": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "description": "Area ids."
+      },
+      "page_size": {
+        "type": "number",
+        "example": 12,
+        "description": "Rows per page, 1-24 (the server caps every page at 24 rows)."
+      },
+      "activity_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Activity id."
+      },
+      "agency_code": {
+        "type": "string",
+        "description": "Pattern: ^[0-9]{12}$."
+      },
+      "tender_type_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Tender type id."
+      },
+      "sub_activity_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Sub activity id."
+      },
+      "reference_number": {
+        "type": "string",
+        "description": "Pattern: ^[0-9]{10,12}$."
+      },
+      "tender_status_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Tender status id."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Etimad Tenders Search Prequalifications API\n\nPre-qualification invitations open to visitors (AllPreQualificationsAsync): keyword, reference number, agency, type, status, activity and region filters with paging. Rows carry the invitation name, agency, type, Gregorian and Hijri deadlines, remaining time and the public detail URL.\n\n## When to use\n\nTo list pre-qualification invitations (a separate surface from tenders and announcements).\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/etimad/search-prequalifications\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `activity_id` | number | No | Activity id. |\n| `agency_code` | string | No | Pattern: ^[0-9]{12}$. |\n| `area_ids` | array<number> | No | Area ids. |\n| `page` | number | No | 1-based page number. The response reports the total and the runner's `next_cursor` carries the next page number. |\n| `page_size` | number | No | Rows per page, 1-24 (the server caps every page at 24 rows). |\n| `query` | string | No | TenderName keyword. |\n| `reference_number` | string | No | Pattern: ^[0-9]{10,12}$. |\n| `sub_activity_id` | number | No | Sub activity id. |\n| `tender_status_id` | number | No | Tender status id. |\n| `tender_type_id` | number | No | Tender type id. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 6,\n  \"observed_at_ms\": 1791131884287,\n  \"page\": 1,\n  \"page_size\": 6,\n  \"prequalifications\": [\n    {\n      \"activity_description\": \"توريد وتقديم خدمات الإعاشة لمنسوبي القوات البحرية بالمنطقة الوسطى\",\n      \"agency_code\": \"017001000000\",\n      \"agency_name\": \"وزارة الدفاع - الديوان العام\",\n      \"created_date\": \"2026-09-29T13:24:49.5146761\",\n      \"inside_ksa\": true,\n      \"last_enquiries_date\": \"2026-10-19T00:00:00\",\n      \"last_enquiries_date_hijri\": \"1448-05-08\",\n      \"last_offer_presentation_date\": \"2026-11-02T20:00:00\",\n      \"last_offer_presentation_date_hijri\": \"1448-05-22\",\n      \"offers_checking_date\": \"2026-11-03T08:00:00\",\n      \"offers_checking_date_hijri\": \"1448-05-23\",\n      \"qualification_name\": \"توريد وتقديم خدمات الإعاشة لمنسوبي القوات البحرية بالمنطقة الوسطى\",\n      \"qualification_type\": \"تأهيل مسبق\",\n      \"reference_number\": \"260940010410\",\n      \"remaining\": {\n        \"days\": 29,\n        \"hours\": 0,\n        \"minutes\": 21\n      },\n      \"source_url\": \"https://tenders.etimad.sa/Qualification/PrequalificationVisitorDetails/8b1vZ8Uh5wyT8Z9SpQ%2BdbA%3D%3D\",\n      \"submission_date\": \"2026-10-04T13:23:28.1410917\",\n      \"submission_date_hijri\": \"1448-04-23\",\n      \"tender_id\": 1107590,\n      \"tender_id_string\": \"8b1vZ8Uh5wyT8Z9SpQ dbA==\",\n      \"tender_status_id\": 4,\n      \"tender_type_id\": 3\n    }\n  ],\n  \"request_url\": \"https://tenders.etimad.sa/Qualification/AllPreQualificationsAsync?TenderName=%D8%A5%D8%B9%D8%A7%D8%B4%D8%A9&PageSize=6&pageNumber=1\",\n  \"source_url\": \"https://tenders.etimad.sa/Qualification/QualificationsForVisitor\",\n  \"total_count\": 46\n}\n```\n\n## Notes\n\n- Data comes from Etimad Tenders through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/etimad/search-prequalifications",
+  "created_at": "2026-12-13T12:17:47.746Z"
+}

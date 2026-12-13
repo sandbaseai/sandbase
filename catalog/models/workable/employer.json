@@ -1,0 +1,52 @@
+{
+  "name": "workable/employer",
+  "display_name": "Workable Employer",
+  "type": "api",
+  "vendor": "Workable",
+  "vendor_slug": "workable",
+  "description": "Resolve a careers URL or slug to the employer and learn which country/city, worktype and workplace values employer_jobs can filter on.",
+  "tags": [
+    "api",
+    "workable",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "workable",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/workable/employer"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "Url."
+      },
+      "account": {
+        "type": "string",
+        "description": "Pattern: ^[a-z0-9][a-z0-9-]{0,63}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Workable Employer API\n\nOne employer's Workable careers page summary by account slug, careers URL or apply.workable.com/api/v1/widget/accounts/<account> URL: name, about text, published job count, and the departments, locations, work types and workplaces its careers page offers as filters.\n\n## When to use\n\nResolve a careers URL or slug to the employer and learn which country/city, worktype and workplace values employer_jobs can filter on.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/workable/employer\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `account` | string | No | Pattern: ^[a-z0-9][a-z0-9-]{0,63}$. |\n| `url` | string | No | Url. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"5f2ca12bbf57bcbc3bb1e7b31cdd69d83eb41cace7cea1be1c949e51f4cc63fa\",\n      \"capability\": \"jobs/employer\",\n      \"error\": {\n        \"code\": \"missing_option\",\n        \"message\": \"jobs/employer requires one of account or url.\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"a4XASOlrts0\",\n      \"feedbackToken\": \"v1.WyI1ZjJjYTEyYmJmNTdiY2JjM2JiMWU3YjMxY2RkNjlkODNlYjQxY2FjZTdjZWExYmUxYzk0OWU1MWY0Y2M2M2ZhIiwid29ya2FibGUiLCJqb2JzL2VtcGxveWVyIiwxNzk3MTUwNjM0XQ.ORQPSuNePMJ...\",\n      \"provider\": \"workable\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from Workable through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/workable/employer",
+  "created_at": "2026-12-13T08:11:40.873Z"
+}

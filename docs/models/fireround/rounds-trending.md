@@ -90,82 +90,69 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "id": "universal-quantum:series_a:2026-10-08",
-      "url": "https://fireround.dev/companies/universal-quantum",
-      "company": {
-        "name": "Universal Quantum",
-        "domain": "universalquantum.com",
-        "website": "https://universalquantum.com",
-        "description": "a British startup seeking to build a working quantum computer",
-        "sector": "quantum",
-        "headquarters": "Haywards Heath, Sussex"
-      },
-      "stage": "series_a",
-      "stage_as_written": "Series A",
       "amount": {
-        "usd_millions": 100,
-        "as_written": "over $100 million",
-        "currency": "USD"
+        "as_written": "$320M",
+        "currency": "USD",
+        "usd_millions": 320
       },
-      "valuation": null,
-      "valuation_disclosed": null,
-      "total_as_written": null,
-      "announced_on": "2026-10-08",
-      "date_precision": "day",
+      "announced_on": "2026-12-10",
       "certainty": "announced",
-      "verified": true,
-      "provisional": false,
+      "company": {
+        "description": "a hardware company that builds data center cooling technology",
+        "domain": "karmanindustries.com",
+        "headquarters": "Torrance, California",
+        "name": "Karman Industries",
+        "sector": "energy",
+        "website": "https://karmanindustries.com"
+      },
+      "date_precision": "day",
       "earlier_round": false,
+      "evidence": "Heat pump startup Karman Industries on Friday said it had raised $320 million at a $1.6 billion post-money valuation on the back of a pivot from industrial h...",
+      "id": "karman-industries:series_b:2026-12-12:identity:google.com",
       "is_extension": false,
       "lead_investors": [
-        "DCVC"
+        "Interlagos"
       ],
       "other_investors": [
-        "Integral GlobalTech Partners"
+        "Jane Street"
       ],
-      "evidence": "A British startup seeking to build a working quantum computer has raised $100 million from a range of investors, including a Singapore government fund and Ro...",
+      "previous_rounds": [],
       "primary_source": {
-        "url": "https://universalquantum.com/knowledge-hub/universal-quantum-raises-over-100m-series-a-to-scale-quantum-computing-globally",
-        "kind": "company"
+        "kind": "wire",
+        "url": "https://www.globenewswire.com/news-release/2026/12/11/3419919/0/en/karman-industries-raises-320-million-to-build-modern-thermal-and-power-infrastructure-with..."
       },
+      "provisional": true,
+      "source_count": 260,
       "sources": [
         {
-          "url": "https://universalquantum.com/knowledge-hub/universal-quantum-raises-over-100m-series-a-to-scale-quantum-computing-globally",
-          "title": "Universal Quantum raises over $100m Series A to scale quantum computing globally",
-          "publisher": "universalquantum.com",
-          "published": "2026-10-08"
+          "published": "2026-12-11",
+          "publisher": "globenewswire.com",
+          "title": "Karman Industries Raises $320 Million to Build Modern Thermal and Power Infrastructure with over 3GW of Data Center Demand",
+          "url": "https://www.globenewswire.com/news-release/2026/12/11/3419919/0/en/karman-industries-raises-320-million-to-build-modern-thermal-and-power-infrastructure-with..."
         }
       ],
-      "source_count": 16,
+      "stage": "series_b",
+      "stage_as_written": "Series B",
+      "total_as_written": "320.0M USD",
       "trending": {
-        "rank": 1,
-        "people_on_x": 0,
-        "outlets": 15,
-        "hn_points": 0
+        "hn_points": 0,
+        "outlets": 49,
+        "people_on_x": 4,
+        "rank": 1
       },
-      "previous_rounds": [
-        {
-          "id": "universal-quantum:other:2020-06-14",
-          "stage": "other",
-          "stage_as_written": "early-stage funding round",
-          "amount": {
-            "usd_millions": 4.5,
-            "as_written": "$4.5 million"
-          },
-          "announced_on": "2020-06-14",
-          "lead_investors": [],
-          "url": "https://venturebeat.com/business/universal-quantum-raises-4-5-million-to-build-a-large-scale-quantum-computer"
-        }
-      ]
+      "url": "https://fireround.dev/companies/karman-industries",
+      "valuation": null,
+      "valuation_disclosed": null,
+      "verified": false
     }
   ],
-  "next_cursor": "trend:2"
+  "next_cursor": "trend:20"
 }
 ```
 

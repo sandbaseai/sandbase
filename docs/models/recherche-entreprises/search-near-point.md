@@ -102,139 +102,19 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "next_page": null,
   "notice": "Source: API Recherche d'entreprises (DINUM, annuaire-entreprises.data.gouv.fr), compiled from INSEE Sirene, INPI RNE and other French public registers; Licen...",
-  "observed_at_ms": 1791536460000,
+  "observed_at_ms": 1797150601541,
   "page": 1,
-  "per_page": 25,
-  "results": [
-    {
-      "acronym": null,
-      "activity": {
-        "naf25_code": "70.10Y",
-        "naf_code": "70.10Z",
-        "naf_label": "Activités des sièges sociaux",
-        "section": "M",
-        "section_label": "Activités spécialisées, scientifiques et techniques"
-      },
-      "association_id": null,
-      "category": {
-        "code": "GE",
-        "label": "Large enterprise (GE)",
-        "year": 2024
-      },
-      "ceased_on": null,
-      "created_on": "1954-01-01",
-      "diffusion_status": "O",
-      "establishments_count": 1568,
-      "executives": [
-        {
-          "birth_month": "1962-01",
-          "birth_year": 1962,
-          "first_names": "PRENOM1",
-          "kind": "person",
-          "last_name": "NOM1",
-          "name": null,
-          "nationality": null,
-          "role": "Président de SAS",
-          "siren": null
-        }
-      ],
-      "finances": [
-        {
-          "net_income": 761671037,
-          "revenue": 840807354,
-          "year": 2025
-        }
-      ],
-      "head_office": {
-        "address": "TOUR TOTAL 24 COURS MICHELET 92800 PUTEAUX",
-        "closed_on": null,
-        "commune": "PUTEAUX",
-        "commune_code": "92062",
-        "created_on": "1993-01-01",
-        "department": "92",
-        "foreign_country": null,
-        "headcount": {
-          "band": "41",
-          "label": "500 to 999 employees",
-          "max": 999,
-          "min": 500,
-          "year": 2024
-        },
-        "is_head_office": true,
-        "latitude": 48.888371966,
-        "longitude": 2.2452570987,
-        "naf_code": "70.10Z",
-        "postal_code": "92800",
-        "region": "Île-de-France",
-        "region_code": "11",
-        "signs": [],
-        "siret": "54203492116871",
-        "status": "active",
-        "trade_name": null
-      },
-      "headcount": {
-        "band": "42",
-        "label": "1,000 to 1,999 employees",
-        "max": 1999,
-        "min": 1000,
-        "year": 2024
-      },
-      "labels": [
-        "egapro"
-      ],
-      "legal_form": {
-        "code": "5710",
-        "label": "SAS, société par actions simplifiée"
-      },
-      "legal_name": "TOTALENERGIES MARKETING SERVICES",
-      "matching_establishments": [
-        {
-          "address": "COUPOLE 2 PLACE JEAN MILLIER 92400 COURBEVOIE",
-          "closed_on": null,
-          "commune": "COURBEVOIE",
-          "commune_code": "92026",
-          "created_on": "2025-01-01",
-          "department": "92",
-          "foreign_country": null,
-          "headcount": {
-            "band": "NN",
-            "label": "Non-employer unit (no employees during the reference year)",
-            "max": 0,
-            "min": 0,
-            "year": null
-          },
-          "is_head_office": false,
-          "latitude": 48.8927656039865,
-          "longitude": 2.24349467752444,
-          "naf_code": "46.71Z",
-          "postal_code": "92400",
-          "region": "Île-de-France",
-          "region_code": "11",
-          "signs": [],
-          "siret": "54203492121699",
-          "status": "active",
-          "trade_name": null
-        }
-      ],
-      "name": "TOTALENERGIES MARKETING SERVICES",
-      "open_establishments_count": 15,
-      "siren": "542034921",
-      "status": "active",
-      "updated_at": "2026-10-08T09:05:45",
-      "vat_numbers": [
-        "FR73542034921"
-      ]
-    }
-  ],
-  "source_url": "https://recherche-entreprises.api.gouv.fr/near_point?lat=48.892594&long=2.243059&radius=0.05&activite_principale=70.10Z&page=1&per_page=25",
-  "total_pages": 1,
-  "total_results": 9
+  "per_page": 10,
+  "results": [],
+  "source_url": "https://recherche-entreprises.api.gouv.fr/near_point?lat=10&long=10&radius=5&page=1&per_page=10",
+  "total_pages": 0,
+  "total_results": 0
 }
 ```
 

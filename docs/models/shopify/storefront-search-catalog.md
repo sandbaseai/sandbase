@@ -106,26 +106,119 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "messages": [],
+  "pagination": {
+    "cursor": "eyJncmFwaHFsX2N1cnNvciI6ImV5SndZV2RsSWpveUxDSnNZWE4wWDJsa0lqb3lORGszTWpjeE56a3hOamMwTENKeVpYWmxjbk5sSWpwMGNuVmxMQ0p2Wm1aelpYUWlPamw5IiwicGFnZSI6Mn0=",
+    "has_next_page": true
+  },
   "products": [
     {
-      "id": "<id>",
-      "title": "<title>",
-      "description": {},
-      "price_range": {},
-      "variants": [],
-      "media": [],
-      "options": [],
-      "url": "<url>",
-      "handle": "<handle>",
-      "list_price_range": {},
-      "categories": [],
-      "tags": [],
+      "categories": [
+        {
+          "taxonomy": "shopify",
+          "value": "gid://shopify/TaxonomyCategory/aa-8"
+        }
+      ],
+      "collections": [
+        {
+          "description": {
+            "html": "Welcome to the complete collection of Lems men's minimalist footwear, where style meets natural foot health. Every pair of our men's shoes, from casual sneak..."
+          },
+          "handle": "all-mens-products",
+          "id": "gid://shopify/Collection/40522055738",
+          "title": "All Men's Shoes & Boots"
+        }
+      ],
+      "description": {
+        "html": "This classic boat-style shoe is designed for both style and comfort, perfect for everything from casual strolls around town to more polished, dressy occasion..."
+      },
       "gift_card": false,
-      "collections": []
+      "handle": "mens-mariner",
+      "id": "gid://shopify/Product/1306374701114",
+      "list_price_range": {
+        "max": {
+          "amount": 14500,
+          "currency": "USD"
+        },
+        "min": {
+          "amount": 14500,
+          "currency": "USD"
+        }
+      },
+      "media": [
+        {
+          "alt_text": "Desert (Final Sale)",
+          "type": "image",
+          "url": "https://cdn.shopify.com/s/files/1/0076/8812/6522/files/desert-3qtrpair.jpg?v=1773210315"
+        }
+      ],
+      "options": [
+        {
+          "name": "Color",
+          "values": [
+            {
+              "label": "Desert (Final Sale)"
+            }
+          ]
+        }
+      ],
+      "price_range": {
+        "max": {
+          "amount": 7250,
+          "currency": "USD"
+        },
+        "min": {
+          "amount": 7250,
+          "currency": "USD"
+        }
+      },
+      "tags": [
+        "Blue"
+      ],
+      "title": "Men's Mariner",
+      "url": "https://www.lemsshoes.com/products/mens-mariner",
+      "variants": [
+        {
+          "availability": {
+            "available": true
+          },
+          "checkout_url": "https://lemsshoes.myshopify.com/cart/23418598195258:1",
+          "description": {
+            "html": "This classic boat-style shoe is designed for both style and comfort, perfect for everything from casual strolls around town to more polished, dressy occasion..."
+          },
+          "id": "gid://shopify/ProductVariant/23418598195258",
+          "list_price": {
+            "amount": 14500,
+            "currency": "USD"
+          },
+          "media": [
+            {
+              "alt_text": "Desert (Final Sale)",
+              "type": "image",
+              "url": "https://cdn.shopify.com/s/files/1/0076/8812/6522/files/desert-rightoutside.jpg?v=1773210315"
+            }
+          ],
+          "options": [
+            {
+              "label": "Desert (Final Sale)",
+              "name": "Color"
+            }
+          ],
+          "price": {
+            "amount": 7250,
+            "currency": "USD"
+          },
+          "requires": {
+            "shipping": true
+          },
+          "sku": "LEMS51-045M",
+          "title": "Desert (Final Sale) / 4.5"
+        }
+      ]
     }
   ]
 }

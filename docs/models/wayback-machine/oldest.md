@@ -86,7 +86,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -95,7 +95,7 @@ Example response published by the data provider, trimmed: lists keep their first
   ],
   "captures": [
     {
-      "archive_url": "https://web.archive.org/web/20240413234824/https://firecrawl.dev/",
+      "archive_url": "https://web.archive.org/web/20240413234824/https://www.firecrawl.dev/",
       "status": 200,
       "timestamp": "20240413234824"
     }
@@ -103,7 +103,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "exact_date_match": null,
   "mode": "oldest",
   "requested_date": null,
-  "url": "https://firecrawl.dev/"
+  "url": "https://www.firecrawl.dev/"
 }
 ```
 

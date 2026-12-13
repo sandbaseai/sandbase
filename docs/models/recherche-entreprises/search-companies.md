@@ -128,139 +128,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "next_page": null,
-  "notice": "Source: API Recherche d'entreprises (DINUM, annuaire-entreprises.data.gouv.fr), compiled from INSEE Sirene, INPI RNE and other French public registers; Licen...",
-  "observed_at_ms": 1791536460000,
-  "page": 1,
-  "per_page": 10,
-  "results": [
+  "alexandria": [
     {
-      "acronym": null,
-      "activity": {
-        "naf25_code": "70.10Y",
-        "naf_code": "70.10Z",
-        "naf_label": "Activités des sièges sociaux",
-        "section": "M",
-        "section_label": "Activités spécialisées, scientifiques et techniques"
+      "alexandriaId": "f6115900e0d5a72bcc552ad7f368807dc90482e0285363d97c17457fda4d27cd",
+      "capability": "companies/search_companies",
+      "error": {
+        "code": "invalid_option",
+        "message": "The workflow rejected these input options: give `q` or at least one filter",
+        "status": 400
       },
-      "association_id": null,
-      "category": {
-        "code": "GE",
-        "label": "Large enterprise (GE)",
-        "year": 2024
-      },
-      "ceased_on": null,
-      "created_on": "1954-01-01",
-      "diffusion_status": "O",
-      "establishments_count": 16,
-      "executives": [
-        {
-          "birth_month": "1954-01",
-          "birth_year": 1954,
-          "first_names": "PRENOM1",
-          "kind": "person",
-          "last_name": "NOM1",
-          "name": null,
-          "nationality": null,
-          "role": "Administrateur",
-          "siren": null
-        }
-      ],
-      "finances": [
-        {
-          "net_income": 16031000000,
-          "revenue": 214550000000,
-          "year": 2024
-        }
-      ],
-      "head_office": {
-        "address": "LA DEFENSE 6 2 PLACE JEAN MILLIER 92400 COURBEVOIE",
-        "closed_on": null,
-        "commune": "COURBEVOIE",
-        "commune_code": "92026",
-        "created_on": "2000-03-22",
-        "department": "92",
-        "foreign_country": null,
-        "headcount": {
-          "band": "51",
-          "label": "2,000 to 4,999 employees",
-          "max": 4999,
-          "min": 2000,
-          "year": 2024
-        },
-        "is_head_office": true,
-        "latitude": 48.892593777,
-        "longitude": 2.2430590926,
-        "naf_code": "70.10Z",
-        "postal_code": "92400",
-        "region": "Île-de-France",
-        "region_code": "11",
-        "signs": [],
-        "siret": "54205118000066",
-        "status": "active",
-        "trade_name": "TOTALENERGIE SE"
-      },
-      "headcount": {
-        "band": "51",
-        "label": "2,000 to 4,999 employees",
-        "max": 4999,
-        "min": 2000,
-        "year": 2024
-      },
-      "labels": [
-        "finess"
-      ],
-      "legal_form": {
-        "code": "5800",
-        "label": "Société européenne"
-      },
-      "legal_name": "TOTALENERGIES SE",
-      "matching_establishments": [
-        {
-          "address": "LA DEFENSE 6 2 PLACE JEAN MILLIER 92400 COURBEVOIE",
-          "closed_on": null,
-          "commune": "COURBEVOIE",
-          "commune_code": "92026",
-          "created_on": "2000-03-22",
-          "department": "92",
-          "foreign_country": null,
-          "headcount": {
-            "band": "51",
-            "label": "2,000 to 4,999 employees",
-            "max": 4999,
-            "min": 2000,
-            "year": 2024
-          },
-          "is_head_office": true,
-          "latitude": 48.892593777,
-          "longitude": 2.2430590926,
-          "naf_code": "70.10Z",
-          "postal_code": "92400",
-          "region": "Île-de-France",
-          "region_code": "11",
-          "signs": [],
-          "siret": "54205118000066",
-          "status": "active",
-          "trade_name": "TOTALENERGIE SE"
-        }
-      ],
-      "name": "TOTALENERGIES SE (TOTALENERGIE SE)",
-      "open_establishments_count": 3,
-      "siren": "542051180",
-      "status": "active",
-      "updated_at": "2026-10-08T09:05:45",
-      "vat_numbers": [
-        "FR59542051180"
-      ]
+      "feedbackRef": "a0sMb5xEl8-",
+      "feedbackToken": "v1.WyJmNjExNTkwMGUwZDVhNzJiY2M1NTJhZDdmMzY4ODA3ZGM5MDQ4MmUwMjg1MzYzZDk3YzE3NDU3ZmRhNGQyN2NkIiwicmVjaGVyY2hlLWVudHJlcHJpc2VzLWFwaS1nb3V2LWZyIiwiY29tcGFuaWVzL3...",
+      "provider": "recherche-entreprises-api-gouv-fr",
+      "providerRequestId": "251d395b-e78e-404c-8ab8-fac6eddce8ce",
+      "workflowRunId": "251d395b-e78e-404c-8ab8-fac6eddce8ce"
     }
   ],
-  "source_url": "https://recherche-entreprises.api.gouv.fr/search?q=totalenergies+se&nature_juridique=5800&etat_administratif=A&page=1&per_page=10",
-  "total_pages": 1,
-  "total_results": 1
+  "creditsCost": 0
 }
 ```
 

@@ -1,0 +1,48 @@
+{
+  "name": "espn/leagues",
+  "display_name": "ESPN Leagues",
+  "type": "api",
+  "vendor": "ESPN",
+  "vendor_slug": "espn",
+  "description": "Start here to discover `sport` and `league` slugs before calling scoreboard, teams, standings or search.",
+  "tags": [
+    "api",
+    "espn",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "espn",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/espn/leagues"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sport": {
+        "type": "string",
+        "description": "ESPN sport slug, e.g. football, soccer, basketball, baseball, hockey (from `leagues` without `sport`). Pattern: ^[a-z][a-z0-9-]*$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# ESPN Leagues API\n\nList the sports ESPN's core API exposes (no `sport`) or every league/competition slug within one sport (`sport`), from `sports.core.api.espn.com/v2/sports[/{sport}/leagues]`. Slugs are the stable identifiers every other function takes as `sport`/`league`. Football (soccer) lists ~219 competitions (eng.1, ger.1, ger.2, ger.dfb_pokal, aut.1, esp.1, ita.1, fra.1, ned.1, por.1, usa.1, mex.1, uefa.champions, uefa.europa, uefa.europa.conf, fifa.world, ...). One request; ESPN pages at 1000 so the list is complete for every sport observed. An unknown sport is `not_found`.\n\n## When to use\n\nStart here to discover `sport` and `league` slugs before calling scoreboard, teams, standings or search.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/espn/leagues\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `sport` | string | No | ESPN sport slug, e.g. football, soccer, basketball, baseball, hockey (from `leagues` without `sport`). Pattern: ^[a-z][a-z0-9-]*$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 17,\n  \"items\": [\n    {\n      \"api_url\": \"https://sports.core.api.espn.com/v2/sports/australian-football?lang=en&region=us\",\n      \"kind\": \"sport\",\n      \"slug\": \"australian-football\",\n      \"sport\": \"australian-football\"\n    }\n  ],\n  \"observed_at_ms\": 1797150543221,\n  \"page\": 1,\n  \"page_count\": 1,\n  \"sport\": null,\n  \"total\": 17\n}\n```\n\n## Notes\n\n- Data comes from ESPN through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/espn/leagues",
+  "created_at": "2026-12-13T08:26:21.875Z"
+}

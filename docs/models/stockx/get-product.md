@@ -86,98 +86,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "colorway": "Black/White/Game Royal",
-  "condition": "New & Verified",
-  "content_group": "sneakers",
-  "country": "US",
-  "currency": "USD",
-  "id": "019c8c79-5b21-75a2-adb2-591768ff9b7c",
-  "image_url": "https://images.stockx.com/images/Air-Jordan-1-Retro-High-OG-Royal-2026.jpg?fit=fill&bg=FFFFFF&w=700&h=500&fm=webp&auto=compress&q=90&dpr=2&trim=color&updated...",
-  "listing_type": "STANDARD",
-  "lock_buying": false,
-  "lock_selling": false,
-  "market": {
-    "annual": {
-      "average_price": 162,
-      "high": 331,
-      "low": 27,
-      "sales_count": 1427
-    },
-    "ask_levels": [
-      {
-        "count": 518,
-        "expected_delivery": null,
-        "inventory_type": null,
-        "latest_delivery": null,
-        "level": "standard",
-        "lowest_ask": 147,
-        "lowest_ask_with_fee": 155.82
-      }
-    ],
-    "highest_bid": 150,
-    "last_90_days": {
-      "average_price": 162,
-      "range_high": 0,
-      "range_low": 0,
-      "sales_count": 1427
-    },
-    "last_sale": 147,
-    "last_sale_change_percentage": -0.126653,
-    "last_sale_change_value": -21,
-    "lowest_ask": 147,
-    "number_of_asks": 518,
-    "number_of_bids": 669,
-    "price_premium": -0.205,
-    "sales_last_72_hours": 90,
-    "volatility": 0.048845
-  },
-  "minimum_bid": 1,
-  "observed_at_ms": 1792649210582,
-  "primary_title": "Jordan 1 Retro High OG",
-  "product_category": "sneakers",
-  "release_date": "2026-10-10",
-  "retail_price": 185,
-  "size_descriptor": "Size",
-  "style_id": "IQ5495-005",
-  "title": "Jordan 1 Retro High OG Royal (2026)",
-  "traits": [
+  "alexandria": [
     {
-      "format": null,
-      "name": "Style",
-      "value": "IQ5495-005"
+      "alexandriaId": "3747e2644ffcf2860ae9cbecfac9d4e4de6746a2bce0092ed65a20f02ddec965",
+      "capability": "products/get_product",
+      "error": {
+        "code": "invalid_option",
+        "message": "The workflow rejected these input options: provide `id` (urlKey or UUID) or `url`",
+        "status": 400
+      },
+      "feedbackRef": "ae96JQxU34O",
+      "feedbackToken": "v1.WyIzNzQ3ZTI2NDRmZmNmMjg2MGFlOWNiZWNmYWM5ZDRlNGRlNjc0NmEyYmNlMDA5MmVkNjVhMjBmMDJkZGVjOTY1Iiwic3RvY2t4LWNvbSIsInByb2R1Y3RzL2dldF9wcm9kdWN0IiwxNzk3MTUwNjE2XQ...",
+      "provider": "stockx-com",
+      "providerRequestId": "aea0691c-f0b6-4cc3-85fe-b2303f4eb8cb",
+      "workflowRunId": "aea0691c-f0b6-4cc3-85fe-b2303f4eb8cb"
     }
   ],
-  "url": "https://stockx.com/air-jordan-1-retro-high-og-royal-2026",
-  "url_key": "air-jordan-1-retro-high-og-royal-2026",
-  "variants": [
-    {
-      "ask_levels": [
-        {
-          "count": 19,
-          "expected_delivery": null,
-          "inventory_type": null,
-          "latest_delivery": null,
-          "level": "standard",
-          "lowest_ask": 166,
-          "lowest_ask_with_fee": 175.96
-        }
-      ],
-      "highest_bid": 131,
-      "id": "019c8c7c-359d-72de-95bb-069eea417659",
-      "last_90_days_average_price": 178,
-      "last_90_days_sales_count": 9,
-      "last_sale": 145,
-      "lowest_ask": 166,
-      "number_of_asks": 19,
-      "number_of_bids": 19,
-      "sales_last_72_hours": 0,
-      "size": "7"
-    }
-  ]
+  "creditsCost": 0
 }
 ```
 

@@ -1,0 +1,62 @@
+{
+  "name": "ballotpedia/districts-for-coordinate",
+  "display_name": "Ballotpedia Districts For Coordinate",
+  "type": "api",
+  "vendor": "Ballotpedia",
+  "vendor_slug": "ballotpedia",
+  "description": "Coordinate to district identifiers and date-specific boundaries.",
+  "tags": [
+    "api",
+    "ballotpedia",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "ballotpedia",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ballotpedia/districts-for-coordinate"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "lat",
+      "long"
+    ],
+    "properties": {
+      "lat": {
+        "type": "number",
+        "example": 10,
+        "description": "Latitude in decimal degrees (WGS84)."
+      },
+      "long": {
+        "type": "number",
+        "example": 10,
+        "description": "Longitude in decimal degrees (WGS84)."
+      },
+      "include_historical": {
+        "type": "boolean",
+        "example": false,
+        "description": "Also return past elections (since 2022) with the districts as drawn on each date. Larger response."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Ballotpedia Districts For Coordinate API\n\nEvery political district Ballotpedia places a coordinate in, per election date: federal, state, congressional, state legislative, county, county subdivision, city/town, city council ward, school district, judicial district and their subdivisions. Districts are listed per election (boundaries as they applied on that date) and as a deduplicated set with the election dates each district appears on. Upcoming elections only by default; include_historical adds every election since 2022.\n\n## When to use\n\nCoordinate to district identifiers and date-specific boundaries. Use the election dates returned here as input to ballot_for_date.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ballotpedia/districts-for-coordinate\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"lat\": 10, \"long\": 10}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `include_historical` | boolean | No | Also return past elections (since 2022) with the districts as drawn on each date. Larger response. |\n| `lat` | number | Yes | Latitude in decimal degrees (WGS84). |\n| `long` | number | Yes | Longitude in decimal degrees (WGS84). |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"district_count\": 11,\n  \"districts\": [\n    {\n      \"election_dates\": [\n        \"2022-11-08\"\n      ],\n      \"id\": 430,\n      \"name\": \"Wisconsin District 2\",\n      \"precise_boundary\": true,\n      \"type\": \"Congress\"\n    }\n  ],\n  \"election_count\": 14,\n  \"elections\": [\n    {\n      \"candidate_lists_complete\": true,\n      \"date\": \"2022-11-08\",\n      \"districts\": [\n        {\n          \"ballot_measure_count\": 3,\n          \"id\": 13889,\n          \"name\": \"Dane\",\n          \"precise_boundary\": true,\n          \"race_count\": 2,\n          \"type\": \"County\"\n        }\n      ]\n    }\n  ],\n  \"include_historical\": true,\n  \"lat\": 43.07545298388,\n  \"long\": -89.388080960786,\n  \"observed_at_ms\": 1790230413569,\n  \"polling_place_locator_url\": \"https://myvote.wi.gov/en-us/Find-My-Polling-Place\",\n  \"source_url\": \"https://api4.ballotpedia.org/myvote_redistricting_with_historical?long=-89.388080960786&lat=43.07545298388&include_volunteer=true&include_historical=true\",\n  \"state\": {\n    \"abbreviation\": \"WI\",\n    \"id\": 562,\n    \"name\": \"Wisconsin\"\n  }\n}\n```\n\n## Notes\n\n- Data comes from Ballotpedia through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ballotpedia/districts-for-coordinate",
+  "created_at": "2026-12-13T11:39:16.673Z"
+}

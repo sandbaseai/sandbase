@@ -1,0 +1,43 @@
+{
+  "name": "census/saipe-status",
+  "display_name": "US Census Saipe Status",
+  "type": "api",
+  "vendor": "US Census Bureau",
+  "vendor_slug": "census",
+  "description": "Before a collection run, to learn the current SAIPE year and whether the files changed.",
+  "tags": [
+    "api",
+    "census",
+    "economic-data"
+  ],
+  "capabilities": [
+    "api",
+    "census",
+    "economic-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/census/saipe-status"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# US Census Saipe Status API\n\nCheap version check of the Small Area Income and Poverty Estimates (SAIPE) state-and-county files on www2.census.gov: newest year directory, the file listing (est<yy>all.txt, est<yy>us.txt, est<yy>-<st>.txt and the .xls twins), and for the national files est<yy>all.txt and est<yy>us.txt the exact size, Last-Modified, SHA-256 and line count (they are fetched: the server sends them gzip-encoded without Content-Length). publication_id = saipe<year>:<file>:<Last-Modified>.\n\n## When to use\n\nBefore a collection run, to learn the current SAIPE year and whether the files changed.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/census/saipe-status\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"directory_url\": \"https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-state-and-county/\",\n  \"files\": [\n    {\n      \"content_hash\": null,\n      \"file_name\": \"est24-ak.txt\",\n      \"kind\": \"state\",\n      \"last_modified\": null,\n      \"listing_modified\": \"2026-01-27 10:47\",\n      \"listing_size\": \"8.0K\",\n      \"publication_id\": null,\n      \"record_count\": null,\n      \"size_bytes\": null,\n      \"state\": \"AK\",\n      \"url\": \"https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-state-and-county/est24-ak.txt\"\n    }\n  ],\n  \"layout_url\": \"https://www2.census.gov/programs-surveys/saipe/technical-documentation/file-layouts/state-county/2024-estimate-layout.txt\",\n  \"observed_at_ms\": 1792345692964,\n  \"publication_id\": \"saipe2024:est24all.txt:2026-01-27T15:47:47Z\",\n  \"published_at\": \"2026-01-27T15:47:47Z\",\n  \"retrieved_at\": \"2026-10-18T17:48:12Z\",\n  \"source_url\": \"https://www2.census.gov/programs-surveys/saipe/datasets/\",\n  \"year\": 2024,\n  \"years_available\": [\n    1989\n  ]\n}\n```\n\n## Notes\n\n- Data comes from US Census through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/census/saipe-status",
+  "created_at": "2026-12-13T12:00:19.103Z"
+}

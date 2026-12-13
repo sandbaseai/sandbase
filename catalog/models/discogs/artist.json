@@ -1,0 +1,51 @@
+{
+  "name": "discogs/artist",
+  "display_name": "Discogs Artist",
+  "type": "api",
+  "vendor": "Discogs",
+  "vendor_slug": "discogs",
+  "description": "One Discogs artist or group by artist ID: name, real name, profile text, name variations, aliases, members (for groups) or groups (for people), external URLs and images.",
+  "tags": [
+    "api",
+    "discogs",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "discogs",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/discogs/artist"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "artist_id"
+    ],
+    "properties": {
+      "artist_id": {
+        "type": "string",
+        "example": "3840",
+        "description": "Discogs artist ID from search or a release's artists list, or from a discogs.com/artist/<id> URL."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Discogs Artist API\n\nOne Discogs artist or group by artist ID: name, real name, profile text, name variations, aliases, members (for groups) or groups (for people), external URLs and images.\n\n## When to use\n\nOne Discogs artist or group by artist ID: name, real name, profile text, name variations, aliases, members (for groups) or groups (for people), external URLs and images.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/discogs/artist\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"artist_id\": \"3840\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `artist_id` | string | Yes | Discogs artist ID from search or a release's artists list, or from a discogs.com/artist/<id> URL. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"aliases\": [\n    {\n      \"id\": 840842,\n      \"name\": \"On A Friday\",\n      \"resource_url\": null\n    }\n  ],\n  \"data_quality\": null,\n  \"groups\": [],\n  \"id\": 3840,\n  \"images\": [\n    {\n      \"height\": 2418,\n      \"thumbnail_url\": \"https://i.discogs.com/CddzF4iIebRlkzKwQdygR9FsMN-fe8KGtOUFlu5wy7g/rs:fit/g:sm/q:40/h:300/w:300/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTM4NDAt/MTc2MTY5NDA...\",\n      \"type\": \"primary\",\n      \"url\": \"https://i.discogs.com/1rOFEc5UAgD22TTmUwBfBmyRCGM3vdM8ghTG-C2iQtU/rs:fit/g:sm/q:90/h:600/w:446/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTM4NDAt/MTc2MTY5NDA...\",\n      \"width\": 1800\n    }\n  ],\n  \"members\": [\n    {\n      \"active\": true,\n      \"id\": 365785,\n      \"name\": \"Colin Greenwood\",\n      \"resource_url\": null\n    }\n  ],\n  \"name\": \"Radiohead\",\n  \"name_variations\": [\n    \"Radio Head\"\n  ],\n  \"observed_at_ms\": 1796222400000,\n  \"profile\": \"Electronic and alternative rock (modern rock) band from Oxfordshire, England (United Kingdom).\\n\\nThe name Radiohead comes from the Talking Heads song, \\\"Radio ...\",\n  \"real_name\": null,\n  \"releases_url\": null,\n  \"resource_url\": null,\n  \"source_url\": \"https://www.discogs.com/service/catalog/api/graphql?operationName=ArtistData&variables=%7B%22discogsId%22%3A3840%7D&extensions=%7B%22persistedQuery%22%3A%7B%...\",\n  \"url\": \"https://www.discogs.com/artist/3840-Radiohead\",\n  \"urls\": [\n    \"https://www.radiohead.com/\"\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Discogs through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/discogs/artist",
+  "created_at": "2026-12-13T12:17:08.938Z"
+}

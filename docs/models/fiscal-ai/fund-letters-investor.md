@@ -86,15 +86,26 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "investor": {},
-  "profile": {},
-  "stats": {},
-  "funds": [],
-  "letters": []
+  "alexandria": [
+    {
+      "alexandriaId": "d714bf106a3c864aa8b3161820054d362016aed28efabf2e07bb4b78d825a882",
+      "capability": "fund-letters/investor",
+      "error": {
+        "code": "invalid_option",
+        "message": "Fiscal.ai rejected these options. Check the company identifiers and the event key.",
+        "status": 400
+      },
+      "feedbackRef": "aFsof4PPJy4",
+      "feedbackToken": "v1.WyJkNzE0YmYxMDZhM2M4NjRhYThiMzE2MTgyMDA1NGQzNjIwMTZhZWQyOGVmYWJmMmUwN2JiNGI3OGQ4MjVhODgyIiwiZmlzY2FsLWFpIiwiZnVuZC1sZXR0ZXJzL2ludmVzdG9yIiwxNzk3MTUwNTc4XQ...",
+      "provider": "fiscal-ai",
+      "providerRequestId": "8a1bb7cc-d8e5-4bb3-95c6-52ae51558651"
+    }
+  ],
+  "creditsCost": 0
 }
 ```
 

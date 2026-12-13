@@ -86,7 +86,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -95,7 +95,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "condition": "new",
   "country": "US",
   "model_number": "MD0W4LL/A",
-  "observed_at_ms": 1788825600000,
+  "observed_at_ms": 1797150526593,
   "photos": [
     {
       "alt": "Front. Apple - iPhone 16e 128GB - Apple Intelligence (Unlocked) - White.",
@@ -109,7 +109,7 @@ Example response published by the data provider, trimmed: lists keep their first
     "mobile_contracts": [
       {
         "carrierCode": "VEZ",
-        "customerPrice": 539.99,
+        "customerPrice": 439.99,
         "isDefaultContract": true,
         "numberOfPayments": 1,
         "purchaseType": "FULL_SRP",
@@ -123,7 +123,7 @@ Example response published by the data provider, trimmed: lists keep their first
   },
   "review_summary": {
     "rating": 4.7,
-    "review_count": 598,
+    "review_count": 554,
     "syndicated": []
   },
   "seller": {
@@ -134,25 +134,8 @@ Example response published by the data provider, trimmed: lists keep their first
   "title": "Apple - iPhone 16e 128GB - Apple Intelligence (Unlocked) - White",
   "url": "https://www.bestbuy.com/product/apple-iphone-16e-128gb-apple-intelligence-unlocked-white/JJGCQG2GTF",
   "variations": {
-    "dimensions": [
-      {
-        "key": "Communications:Color",
-        "label": "Color"
-      }
-    ],
-    "variants": [
-      {
-        "attributes": [
-          {
-            "image_url": "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/8415b7d0-1146-4d07-8389-ca359ca10f2b.jpg",
-            "key": "Communications:Color",
-            "value": "White"
-          }
-        ],
-        "bsin": "JJGCQG2GTF",
-        "sku": "6507524"
-      }
-    ]
+    "dimensions": [],
+    "variants": []
   }
 }
 ```

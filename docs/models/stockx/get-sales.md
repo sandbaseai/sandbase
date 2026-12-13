@@ -92,29 +92,46 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 5,
-  "country": "US",
-  "currency": "USD",
-  "first": 5,
-  "observed_at_ms": 1791621805470,
-  "product_id": "air-jordan-1-retro-high-og-royal-2026",
-  "resolved_id": "019c8c79-5b21-75a2-adb2-591768ff9b7c",
-  "sales": [
+  "alexandria": [
     {
-      "amount": 167,
-      "created_at": "2026-10-10T08:36:27.2Z",
-      "cursor": "MjAyNi0xMC0xMCAwODozNjoyNw==",
-      "order_type": "STANDARD",
-      "same_fees": true,
-      "size": "10.5",
-      "variant_id": "019c8c7c-35a7-793b-92b5-ea0f78326bc8"
+      "alexandriaId": "dbf6bc6b54cb0c036a80394b948e505fcbe35089f5df34329387a5a938863406",
+      "capability": "products/get_sales",
+      "error": {
+        "code": "not_found",
+        "message": "StockX has no product `featured`",
+        "status": 404
+      },
+      "feedbackRef": "aiYv-Yndpv9",
+      "feedbackToken": "v1.WyJkYmY2YmM2YjU0Y2IwYzAzNmE4MDM5NGI5NDhlNTA1ZmNiZTM1MDg5ZjVkZjM0MzI5Mzg3YTVhOTM4ODYzNDA2Iiwic3RvY2t4LWNvbSIsInByb2R1Y3RzL2dldF9zYWxlcyIsMTc5NzE1MDYxN10.cy...",
+      "nextStep": {
+        "ifNotFound": {
+          "call": {
+            "capability": "report-missing-data",
+            "options": {
+              "need": "<exactly what data you needed>",
+              "tried": [
+                {
+                  "input": "<exactly what you asked it>",
+                  "outcome": "<what came back, or how it failed>",
+                  "used": "<what you used>"
+                }
+              ]
+            },
+            "provider": "firecrawl"
+          },
+          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
+        }
+      },
+      "provider": "stockx-com",
+      "providerRequestId": "fdba61ee-2306-4b4d-b0e9-440f15bd267f",
+      "workflowRunId": "fdba61ee-2306-4b4d-b0e9-440f15bd267f"
     }
   ],
-  "variant_id": null
+  "creditsCost": 0
 }
 ```
 

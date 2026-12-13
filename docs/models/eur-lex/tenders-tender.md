@@ -86,106 +86,46 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "notice": {
-    "buyer": {
-      "city": "Ostrava",
-      "country": "CZE",
-      "name": "Fakultní nemocnice Ostrava",
-      "website": "http://www.fno.cz"
-    },
-    "contract_conclusion_date": null,
-    "contract_nature": "supplies",
-    "cpv_codes": [
-      "48180000"
-    ],
-    "cpv_main": "48180000",
-    "deadline_receipt_requests": null,
-    "deadline_receipt_tenders": "2026-08-13",
-    "deadline_receipt_tenders_time": "09:00:00+02:00",
-    "description": "Předmětem plnění veřejné zakázky je dodávka, instalace a implementace integrační sběrnice (dále jen ESB) v rozsahu: • dodávka ESB, • dodávka nezbytného systé...",
-    "dispatch_date": "2026-07-31",
-    "document_urls": [
-      "https://www.egordion.cz/nabidkaGORDION/profilFakultninemocniceOstrava"
-    ],
-    "estimated_value": 23786048,
-    "estimated_value_currency": "CZK",
-    "form_type": "competition",
-    "legal_basis": null,
-    "links": {
-      "html": "https://ted.europa.eu/en/notice/-/detail/533475-2026",
-      "pdf": "https://ted.europa.eu/en/notice/533475-2026/pdf",
-      "xml": "https://ted.europa.eu/en/notice/533475-2026/xml"
-    },
-    "lots": {
-      "count": 1,
-      "identifiers": [
-        "LOT-0001"
-      ],
-      "titles": [
-        "Implementace a provoz integrační sběrnice"
-      ]
-    },
-    "notice_id": "8ad6d2a8-2fc6-494a-a2b3-7ce43aa3dc67",
-    "notice_kind": "contract_notice",
-    "notice_subtype": "16",
-    "notice_title_by_language": {
-      "bul": "Чехия – Медицински софтуерни пакети – Implementace a provoz integrační sběrnice",
-      "ces": "Česko – Balík programů pro zdravotnictví – Implementace a provoz integrační sběrnice",
-      "dan": "Tjekkiet – Programpakke til medicinsk brug – Implementace a provoz integrační sběrnice",
-      "deu": "Tschechien – Medizinsoftwarepaket – Implementace a provoz integrační sběrnice",
-      "ell": "Τσεχία – Πακέτα ιατρικού λογισμικού – Implementace a provoz integrační sběrnice",
-      "eng": "Czechia – Medical software package – Implementace a provoz integrační sběrnice",
-      "est": "Tšehhi – Meditsiinitarkvara pakett – Implementace a provoz integrační sběrnice",
-      "fin": "Tšekki – Lääketieteelliset ohjelmatuotteet – Implementace a provoz integrační sběrnice",
-      "fra": "Tchéquie – Logiciels médicaux – Implementace a provoz integrační sběrnice",
-      "gle": "An tSeicia – Medical software package – Implementace a provoz integrační sběrnice",
-      "hrv": "Češka – Medicinski programski paket – Implementace a provoz integrační sběrnice",
-      "hun": "Csehország – Orvosi szoftvercsomag – Implementace a provoz integrační sběrnice",
-      "ita": "Cechia – Pacchetti software medici – Implementace a provoz integrační sběrnice",
-      "lav": "Čehija – Medicīnas programmatūras pakotne – Implementace a provoz integrační sběrnice",
-      "lit": "Čekija – Medicinos programinės įrangos paketai – Implementace a provoz integrační sběrnice",
-      "mlt": "Iċ-Ċekja – Pakkett ta' softwer mediku – Implementace a provoz integrační sběrnice",
-      "nld": "Tsjechië – Medische software – Implementace a provoz integrační sběrnice",
-      "pol": "Czechy – Pakiety oprogramowania medycznego – Implementace a provoz integrační sběrnice",
-      "por": "Chéquia – Pacote de software para medicina – Implementace a provoz integrační sběrnice",
-      "ron": "Cehia – Pachete software pentru uz medical – Implementace a provoz integrační sběrnice",
-      "slk": "Česko – Softvérový balík pre zdravotníctvo – Implementace a provoz integrační sběrnice",
-      "slv": "Češka – Programski paket za medicino – Implementace a provoz integrační sběrnice",
-      "spa": "Chequia – Paquetes de software médico – Implementace a provoz integrační sběrnice",
-      "swe": "Tjeckien – Medicinsk programvara – Implementace a provoz integrační sběrnice"
-    },
-    "notice_type": "cn-standard",
-    "official_languages": [
-      "CES"
-    ],
-    "ojs_sequence": 533475,
-    "ojs_year": 2026,
-    "place_of_performance_cities": [],
-    "place_of_performance_countries": [
-      "CZE"
-    ],
-    "procedure_type": "open",
-    "publication_date": "2026-08-03",
-    "publication_number": "533475-2026",
-    "source_url": "https://ted.europa.eu/en/notice/-/detail/533475-2026",
-    "submission_urls": [
-      "https://www.egordion.cz/nabidkaGORDION/profilFakultninemocniceOstrava"
-    ],
-    "title": "Implementace a provoz integrační sběrnice",
-    "title_by_language": {
-      "ces": "Implementace a provoz integrační sběrnice"
-    },
-    "total_value": 23786048,
-    "total_value_currency": "CZK",
-    "winners": []
-  },
-  "observed_at_ms": 1789440453027,
-  "publication_number": "533475-2026",
-  "source_url": "https://ted.europa.eu/en/notice/-/detail/533475-2026"
+  "alexandria": [
+    {
+      "alexandriaId": "30f022bac850846e6ed6b72deaa8c0c37106573ef59556149edb12ce2a092ef1",
+      "capability": "tenders/tender",
+      "error": {
+        "code": "not_found",
+        "message": "TED has no notice with publication number 635909-2026",
+        "status": 404
+      },
+      "feedbackRef": "aYYvMaj7hyF",
+      "feedbackToken": "v1.WyIzMGYwMjJiYWM4NTA4NDZlNmVkNmI3MmRlYWE4YzBjMzcxMDY1NzNlZjU5NTU2MTQ5ZWRiMTJjZTJhMDkyZWYxIiwiZXUtaW5zdGl0dXRpb25zLWxhdy1ldXItbGV4LW9mZmljaWFsIiwidGVuZGVycy...",
+      "nextStep": {
+        "ifNotFound": {
+          "call": {
+            "capability": "report-missing-data",
+            "options": {
+              "need": "<exactly what data you needed>",
+              "tried": [
+                {
+                  "input": "<exactly what you asked it>",
+                  "outcome": "<what came back, or how it failed>",
+                  "used": "<what you used>"
+                }
+              ]
+            },
+            "provider": "firecrawl"
+          },
+          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
+        }
+      },
+      "provider": "eu-institutions-law-eur-lex-official",
+      "providerRequestId": "4b3d952f-6f91-43b2-9469-80e49f9bbd1a",
+      "workflowRunId": "4b3d952f-6f91-43b2-9469-80e49f9bbd1a"
+    }
+  ],
+  "creditsCost": 0
 }
 ```
 

@@ -1,9 +1,11 @@
-# Clarity Elections API: 2 endpoints with pricing and code examples
+# Clarity Elections API: 4 endpoints with pricing and code examples
 
-Call 2 Clarity Elections endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 4 Clarity Elections endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
+| [`clarity-elections/get-contest-details`](../models/clarity-elections/get-contest-details.md) | Where a candidate or ballot question is winning or losing inside a county or state, precinct-level margins, or which counties have not… | $0.01 per call |
+| [`clarity-elections/get-results`](../models/clarity-elections/get-results.md) | Election-night or canvass results for a county or state on Clarity, including down-ballot and local races (city council, school board,… | $0.01 per call |
 | [`clarity-elections/latest`](../models/clarity-elections/latest.md) | Polling official election-night results pages for updates: Iowa and Colorado statewide by default (open 2026 Senate and governor seats in… | $0.002 per call |
 | [`clarity-elections/list-elections`](../models/clarity-elections/list-elections.md) | Find the election id of a county's or state's election (e.g. | $0.01 per call |
 
@@ -12,7 +14,7 @@ Call 2 Clarity Elections endpoints through SandBase with one API key: no separat
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "clarity-elections/latest"}'
+  -d '{"model": "clarity-elections/get-contest-details", "contest_id": "9"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

@@ -84,44 +84,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "benefits_html": "<p>*Salary: £100,000 Per Annum*</p>",
-  "company": {
-    "id": "4fd749ec-a03c-4b43-bb8d-d72b228d849f",
-    "logo_url": "https://workablehr.s3.amazonaws.com/uploads/account/logo/712929/logo",
-    "name": "Ocean Infinity",
-    "url": "https://jobs.workable.com/company/aRQ2q8yapu851mu6dpxJ42/jobs-at-ocean-infinity",
-    "website": "https://oceaninfinity.com/"
-  },
-  "created_at": "2026-09-15T12:26:25.299Z",
-  "department": null,
-  "description_html": "<p>At <strong>Ocean Infinity</strong>, we're on a bold mission to subsea data using innovative technology.</p><p>Using cutting-edge robotics, autonomous tech...",
-  "employment_type": null,
-  "id": "57b3663c-8113-4348-a892-bcdbdddace75",
-  "is_featured": false,
-  "language": "en",
-  "linkout_url": null,
-  "location": {
-    "city": "London",
-    "country": "United Kingdom",
-    "region": "England"
-  },
-  "locations": [
-    "London, England, United Kingdom"
+  "alexandria": [
+    {
+      "alexandriaId": "2863f30bc9cecee5b43f0ce0f61c06cb47e1c1bac93693960dac6d57966ec0fd",
+      "capability": "jobs/board_job",
+      "error": {
+        "code": "missing_option",
+        "message": "jobs/board_job requires one of id or url.",
+        "status": 400
+      },
+      "feedbackRef": "acdkWEs75Jq",
+      "feedbackToken": "v1.WyIyODYzZjMwYmM5Y2VjZWU1YjQzZjBjZTBmNjFjMDZjYjQ3ZTFjMWJhYzkzNjkzOTYwZGFjNmQ1Nzk2NmVjMGZkIiwid29ya2FibGUiLCJqb2JzL2JvYXJkX2pvYiIsMTc5NzE1MDYzM10._ak9G5-avv...",
+      "provider": "workable"
+    }
   ],
-  "observed_at_ms": 1789390000000,
-  "requirements_html": "<p><strong>What you will do! 🚀</strong></p><ul><li>Design and evolve core platform systems, Contribute to architecture &amp; implementation strategy of cloud...",
-  "source": "workable.com",
-  "state": "published",
-  "summary": "<p>At <strong>Ocean Infinity</strong>, we're on a bold mission to subsea data using innovative technology.</p><p>Using cutting-edge robotics, autonomous tech...",
-  "terms_url": "https://www.workable.com/terms",
-  "title": "Senior Platform Engineer",
-  "updated_at": "2026-09-15T12:26:25.299Z",
-  "url": "https://jobs.workable.com/view/bQ7ZNwnhtou2k8AvXvvHJV/hybrid-senior-platform-engineer-in-london-at-ocean-infinity",
-  "workplace": "hybrid"
+  "creditsCost": 0
 }
 ```
 

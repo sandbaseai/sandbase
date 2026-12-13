@@ -86,14 +86,14 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "content_negotiation_templates": [
     "https://api.crossref.org/v1/works/{hdl}/transform"
   ],
-  "observed_at_ms": 1790282620749,
+  "observed_at_ms": 1797150538162,
   "prefix": "10.1038",
   "registration_agency": "Crossref",
   "service_handle": "10.SERV/CROSSREF",

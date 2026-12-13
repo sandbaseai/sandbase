@@ -1,0 +1,66 @@
+{
+  "name": "espn/leaders",
+  "display_name": "ESPN Leaders",
+  "type": "api",
+  "vendor": "ESPN",
+  "vendor_slug": "espn",
+  "description": "Find a football (soccer) league's top scorers or assist leaders (Torjäger, Golden Boot race) for the current or a past season; feed athlete_id to `player_season_stats`.",
+  "tags": [
+    "api",
+    "espn",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "espn",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/espn/leaders"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "league"
+    ],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 20,
+        "description": "Leaders kept per category (default 20, max 50)."
+      },
+      "sport": {
+        "type": "string",
+        "example": "soccer",
+        "description": "Only `soccer` (football): ESPN's statistics feed this reads differs for other sports. Optional."
+      },
+      "league": {
+        "type": "string",
+        "example": "mens-college-basketball",
+        "description": "ESPN football (soccer) league slug: eng.1 Premier League, ger.1 Bundesliga, ger.2 2. Bundesliga, ger.dfb_pokal DFB-Pokal, aut.1 Austrian Bundesliga, esp.1 LALIGA, ita.1 Serie A, fra.1 Ligue 1, ned.1 Eredivisie, por.1, usa.1 MLS, mex.1, uefa.champions, uefa.europa, uefa.europa.conf (from `leagues` with sport soccer). Pattern: ^[a-z0-9][a-z0-9._-]*$."
+      },
+      "season": {
+        "type": "number",
+        "example": 1900,
+        "description": "Season start year (2025 = 2025-26). Default: ESPN's current season."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# ESPN Leaders API\n\nFootball (soccer) league leaders from `site.web.api.espn.com/apis/site/v2/sports/soccer/{league}/statistics[?season=]`: the top scorers (goals, Torschützenliste) and assist leaders ESPN ranks for one competition and season, up to 50 each. Every leader has a rank (1, 2, 2, 4 on ties), athlete_id, name, club (team_id, name, abbreviation), matches played, the value and ESPN's display text (\"Matches: 32, Goals: 36\"). Verified for eng.1, ger.1, ger.2, ger.dfb_pokal, aut.1, esp.1, ita.1, fra.1, ned.1, por.1, usa.1, uefa.champions, uefa.europa and sui.1 (2025-26). Without `season` ESPN returns the current season. ESPN always echoes its current season, so a requested season is reported as requested and `season.name` is set only for the current one. `limit` keeps the first N per category (default 20, max 50); the result is partial when ESPN lists more. A season or competition ESPN lists no leaders for (season 2030, aut.2) is `not_found`; a sport other than soccer is `invalid_input`.\n\n## When to use\n\nFind a football (soccer) league's top scorers or assist leaders (Torjäger, Golden Boot race) for the current or a past season; feed athlete_id to `player_season_stats`.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/espn/leaders\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"league\": \"mens-college-basketball\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `league` | string | Yes | ESPN football (soccer) league slug: eng.1 Premier League, ger.1 Bundesliga, ger.2 2. Bundesliga, ger.dfb_pokal DFB-Pokal, aut.1 Austrian Bundesliga, esp.1 LALIGA, ita.1 Serie A, fra.1 Ligue 1, ned.1 Eredivisie, por.1, usa.1 MLS, mex.1, uefa.champions, uefa.europa, uefa.europa.conf (from `leagues` with sport soccer). Pattern: ^[a-z0-9][a-z0-9._-]*$. |\n| `limit` | number | No | Leaders kept per category (default 20, max 50). |\n| `season` | number | No | Season start year (2025 = 2025-26). Default: ESPN's current season. |\n| `sport` | string | No | Only `soccer` (football): ESPN's statistics feed this reads differs for other sports. Optional. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"ebe09981c9b8c89a958df1e0ab14096350b73db22602c365cffb3be331a40e93\",\n      \"capability\": \"sports-data/leaders\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"The workflow could not find that resource.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"a8zpKBqT6y2\",\n      \"feedbackToken\": \"v1.WyJlYmUwOTk4MWM5YjhjODlhOTU4ZGYxZTBhYjE0MDk2MzUwYjczZGIyMjYwMmMzNjVjZmZiM2JlMzMxYTQwZTkzIiwiZXNwbi1jb20iLCJzcG9ydHMtZGF0YS9sZWFkZXJzIiwxNzk3MTUwNTQzXQ.2mC...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"espn-com\",\n      \"providerRequestId\": \"f59ccdaf-f55e-421e-baaa-438f6efbf013\",\n      \"workflowRunId\": \"f59ccdaf-f55e-421e-baaa-438f6efbf013\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from ESPN through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/espn/leaders",
+  "created_at": "2026-12-13T08:26:19.673Z"
+}

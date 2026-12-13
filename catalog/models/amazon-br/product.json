@@ -1,0 +1,52 @@
+{
+  "name": "amazon-br/product",
+  "display_name": "Amazon Brazil Product",
+  "type": "api",
+  "vendor": "Amazon Brazil",
+  "vendor_slug": "amazon-br",
+  "description": "Get public Amazon.com.br product details by ASIN or URL: title, brand, BRL price and list price, stock text, buy-box seller and shipper ('Vendido por' / 'Enviado por'), rating summary, images, feature bullets,…",
+  "tags": [
+    "api",
+    "amazon-br",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "amazon-br",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amazon-br/product"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "HTTPS amazon.com.br /dp/ASIN or /gp/product/ASIN URL. Supply this or asin. Pattern: ^https://(?:www\\.)?amazon\\.com\\.br/(?:[^?#]*/)?(?:dp|gp/product)/[A-Za-z0-9]{10}(?:[/?#]|$)."
+      },
+      "asin": {
+        "type": "string",
+        "description": "Amazon.com.br ASIN, or ISBN-10 for books. Pattern: ^[A-Za-z0-9]{10}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Amazon Brazil Product API\n\nGet public Amazon.com.br product details by ASIN or URL: title, brand, BRL price and list price, stock text, buy-box seller and shipper ('Vendido por' / 'Enviado por'), rating summary, images, feature bullets, specifications and variations.\n\n## When to use\n\nGet public Amazon.com.br product details by ASIN or URL: title, brand, BRL price and list price, stock text, buy-box seller and shipper ('Vendido por' / 'Enviado por'), rating summary, images, feature bullets, specifications and variations.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amazon-br/product\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `asin` | string | No | Amazon.com.br ASIN, or ISBN-10 for books. Pattern: ^[A-Za-z0-9]{10}$. |\n| `url` | string | No | HTTPS amazon.com.br /dp/ASIN or /gp/product/ASIN URL. Supply this or asin. Pattern: ^https://(?:www\\.)?amazon\\.com\\.br/(?:[^?#]*/)?(?:dp/gp/product)/[A-Za-z0-9]{10}(?:[/?#]/$). |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"asin\": \"B09B8VGCR8\",\n  \"availability_text\": \"Em estoque\",\n  \"brand\": \"Amazon\",\n  \"byline\": \"Marca: Amazon\",\n  \"country\": \"BR\",\n  \"features\": [\n    \"SOM VIBRANTE E POTENTE - Experimente um áudio aprimorado — vocais mais nítidos, graves mais potentes — para uma experiência Echo Dot ainda mais imersiva.\"\n  ],\n  \"fulfilled_by_amazon\": true,\n  \"in_stock\": true,\n  \"list_price\": {\n    \"amount\": null,\n    \"currency\": null,\n    \"display\": null\n  },\n  \"observed_at_ms\": 1792380341074,\n  \"photos\": [\n    {\n      \"thumbnail_url\": \"https://m.media-amazon.com/images/I/41FmyNu2sAL._AC_US40_.jpg\",\n      \"url\": \"https://m.media-amazon.com/images/I/61evEYmxBZL._AC_SL1000_.jpg\"\n    }\n  ],\n  \"price\": {\n    \"amount\": 584.09,\n    \"currency\": \"BRL\",\n    \"display\": \"R$ 584,09\"\n  },\n  \"review_summary\": {\n    \"count_text\": \"(95.186)\",\n    \"rating\": 4.8,\n    \"rating_count\": 95186,\n    \"rating_text\": \"4,8 de 5 estrelas\"\n  },\n  \"savings_percent\": null,\n  \"seller\": \"Amazon.com.br\",\n  \"seller_id\": null,\n  \"ships_from\": \"Amazon.com.br\",\n  \"sold_by_amazon\": true,\n  \"specifications\": [\n    {\n      \"name\": \"Tamanho\",\n      \"value\": \"100 mm x 100 mm x 89 mm\"\n    }\n  ],\n  \"title\": \"Echo Dot (Geração mais recente) | Smart speaker com Alexa, som vibrante e potente, Wi-Fi e Bluetooth | Cor Preta, com Acesso Antecipado à Alexa+\",\n  \"url\": \"https://www.amazon.com.br/dp/B09B8VGCR8\",\n  \"variations\": {\n    \"dimensions\": [\n      {\n        \"key\": \"color_name\",\n        \"label\": \"Cor\",\n        \"values\": [\n          \"Azul\"\n        ]\n      }\n    ],\n    \"variants\": [\n      {\n        \"asin\": \"B09B8VGCR8\",\n        \"attributes\": {\n          \"color_name\": \"Preto\",\n          \"configuration\": \"Echo Dot\"\n        },\n        \"selected\": true,\n        \"url\": \"https://www.amazon.com.br/dp/B09B8VGCR8\"\n      }\n    ]\n  }\n}\n```\n\n## Notes\n\n- Data comes from Amazon Brazil through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amazon-br/product",
+  "created_at": "2026-12-13T11:35:26.961Z"
+}

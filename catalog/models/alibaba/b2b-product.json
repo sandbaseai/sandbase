@@ -1,0 +1,51 @@
+{
+  "name": "alibaba/b2b-product",
+  "display_name": "Alibaba B2b Product",
+  "type": "api",
+  "vendor": "Alibaba",
+  "vendor_slug": "alibaba",
+  "description": "Read an Alibaba wholesale product title, MOQ, quantity unit, supplier identity and ordered original-resolution gallery image URLs.",
+  "tags": [
+    "api",
+    "alibaba",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "alibaba",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/alibaba/b2b-product"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.alibaba.com/product-detail/Custom-Logo-Dishwasher-Microwave-Safe-Ceramic_1601651021684.html",
+        "description": "Exact https://www.alibaba.com/product-detail/<slug>_<numeric-id>.html URL without query or fragment. Pattern: ^https://www\\.alibaba\\.com/product-detail/[A-Za-z0-9-]+_[0-9]{1,20}\\.html$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Alibaba B2b Product API\n\nRead an Alibaba wholesale product title, MOQ, quantity unit, supplier identity and ordered original-resolution gallery image URLs. Source-advertised facts; availability remains unknown. Any product id works as https://www.alibaba.com/product-detail/_<id>.html.\n\n## When to use\n\nRead an Alibaba wholesale product title, MOQ, quantity unit, supplier identity and ordered original-resolution gallery image URLs. Source-advertised facts; availability remains unknown. Any product id works as https://www.alibaba.com/product-detail/_<id>.html.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/alibaba/b2b-product\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.alibaba.com/product-detail/Custom-Logo-Dishwasher-Microwave-Safe-Ceramic_1601651021684.html\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Exact https://www.alibaba.com/product-detail/<slug>_<numeric-id>.html URL without query or fragment. Pattern: ^https://www\\.alibaba\\.com/product-detail/[A-Za-z0-9-]+_[0-9]{1,20}\\.html$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"complete\": false,\n  \"observed_at_ms\": 1797150518857,\n  \"records\": [\n    {\n      \"availability\": null,\n      \"id\": \"1601651021684\",\n      \"images\": [\n        \"https://sc04.alicdn.com/kf/Haaa86eb7313b4c88bb81be0c6597fdd7o.png\"\n      ],\n      \"minimum_order\": 100,\n      \"quantity_unit\": \"piece\",\n      \"source_country\": \"CN\",\n      \"supplier_name\": \"Ningbo Purly Imp. & Exp. Co., Ltd.\",\n      \"title\": \"Custom Logo Dishwasher Microwave Safe Ceramic Sublimation Mugs 11 Oz Blank Bulk Coffee Mug With Large Handle\",\n      \"url\": \"https://www.alibaba.com/product-detail/Custom-Logo-Dishwasher-Microwave-Safe-Ceramic_1601651021684.html\"\n    }\n  ],\n  \"source_url\": \"https://www.alibaba.com/product-detail/Custom-Logo-Dishwasher-Microwave-Safe-Ceramic_1601651021684.html\"\n}\n```\n\n## Notes\n\n- Data comes from Alibaba through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/alibaba/b2b-product",
+  "created_at": "2026-12-13T08:22:10.031Z"
+}

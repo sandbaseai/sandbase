@@ -88,32 +88,32 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 16,
+  "count": 17,
   "country": "US",
   "has_more": true,
   "next_page": 2,
-  "observed_at_ms": 1791240304561,
+  "observed_at_ms": 1797150530160,
   "page": 1,
   "query": "iphone 16",
   "results": [
     {
       "brand": "Apple",
-      "image_url": "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/20da9f11-6aaa-4740-9f6c-32c8c6c4b5f8.jpg",
+      "image_url": "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/f572179b-1779-4618-8eed-605a8b700e72.jpg",
       "price": {
         "currency": "USD",
-        "current": 519.99,
-        "regular": 599.99,
+        "current": 1299.99,
+        "regular": 1299.99,
         "restricted_message": null
       },
-      "rating": 4.7,
-      "review_count": 669,
-      "sku": "6507524",
-      "title": "Apple - iPhone 16e 128GB - Apple Intelligence (Unlocked) - White",
-      "url": "https://www.bestbuy.com/product/apple-iphone-16e-128gb-apple-intelligence-unlocked-white/JJGCQG2GTF"
+      "rating": 4.8,
+      "review_count": 76,
+      "sku": "6473191",
+      "title": "Apple - iPhone 18 Pro Max 256GB - Burgundy (Verizon)",
+      "url": "https://www.bestbuy.com/product/apple-iphone-18-pro-max-256gb-burgundy-verizon/JCQ6HQT4JT"
     }
   ],
   "unavailable_skus": []

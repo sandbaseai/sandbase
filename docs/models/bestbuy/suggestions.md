@@ -88,21 +88,21 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "corrected_query": null,
-  "count": 5,
+  "count": 10,
   "country": "US",
-  "observed_at_ms": 1788825600000,
-  "query": "iphone",
+  "observed_at_ms": 1797150528125,
+  "query": "iphone 16",
   "suggestions": [
     {
       "skus": [
-        "11978553"
+        "6507522"
       ],
-      "text": "iphone 17"
+      "text": "iphone 16"
     }
   ]
 }

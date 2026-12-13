@@ -90,20 +90,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "reviews": [
+  "alexandria": [
     {
-      "id": "<id>",
-      "star_rating": 0,
-      "display_name": "<display_name>",
-      "date": "<date>",
-      "text": "<text>",
-      "responses": []
+      "alexandriaId": "83c6d66d2526b6893ffad52c890d23da92495598c18b885684c6a55df100fa01",
+      "capability": "businesses/reviews",
+      "error": {
+        "code": "missing_option",
+        "message": "businesses/reviews requires one of url or bbb_id.",
+        "status": 400
+      },
+      "feedbackRef": "agwHvfFeueq",
+      "feedbackToken": "v1.WyI4M2M2ZDY2ZDI1MjZiNjg5M2ZmYWQ1MmM4OTBkMjNkYTkyNDk1NTk4YzE4Yjg4NTY4NGM2YTU1ZGYxMDBmYTAxIiwiYmJiLWJ1c2luZXNzLXByb2ZpbGVzLXJhdGluZ3MtY29tcGxhaW50IiwiYnVzaW...",
+      "provider": "bbb-business-profiles-ratings-complaint"
     }
-  ]
+  ],
+  "creditsCost": 0
 }
 ```
 

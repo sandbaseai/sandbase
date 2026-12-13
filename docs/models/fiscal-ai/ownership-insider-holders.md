@@ -102,25 +102,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "data": [
+  "alexandria": [
     {
-      "holderId": "<holderId>",
-      "holderName": "<holderName>",
-      "cik": "<cik>",
-      "title": "<title>",
-      "relationship": [],
-      "isActive": false,
-      "sharesHeldTotal": 0,
-      "valueTotal": 0,
-      "percentOfSharesOutstanding": 0,
-      "currency": "<currency>",
-      "holdings": []
+      "alexandriaId": "dbc64350dd56ba94b4b75a1b17857ef39a4df29e7fccfb3daff13dc48d07a2b3",
+      "capability": "ownership/insider-holders",
+      "error": {
+        "code": "missing_option",
+        "message": "ownership/insider-holders requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
+        "status": 400
+      },
+      "feedbackRef": "aRdRgFDJfVR",
+      "feedbackToken": "v1.WyJkYmM2NDM1MGRkNTZiYTk0YjRiNzVhMWIxNzg1N2VmMzlhNGRmMjllN2ZjY2ZiM2RhZmYxM2RjNDhkMDdhMmIzIiwiZmlzY2FsLWFpIiwib3duZXJzaGlwL2luc2lkZXItaG9sZGVycyIsMTc5NzE1MD...",
+      "provider": "fiscal-ai"
     }
-  ]
+  ],
+  "creditsCost": 0
 }
 ```
 

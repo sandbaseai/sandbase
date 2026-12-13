@@ -98,79 +98,65 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "id": "firecrawl:series_b:2026-09-22",
-      "url": "https://fireround.dev/companies/firecrawl.dev",
-      "company": {
-        "name": "Firecrawl",
-        "domain": "firecrawl.dev",
-        "website": "http://www.firecrawl.dev/",
-        "description": "Web Data API for AI Agents",
-        "sector": "ai",
-        "headquarters": "San Francisco, CA"
-      },
-      "stage": "series_b",
-      "stage_as_written": "Series B",
       "amount": {
-        "usd_millions": 75,
-        "as_written": "$75M",
-        "currency": "USD"
+        "as_written": "$1.23 million",
+        "currency": "USD",
+        "usd_millions": 1.23
       },
-      "valuation": null,
-      "valuation_disclosed": false,
-      "total_as_written": "approximately $90 million",
-      "announced_on": "2026-09-22",
-      "date_precision": "day",
+      "announced_on": "2026-12-12",
       "certainty": "announced",
-      "verified": true,
-      "provisional": false,
-      "earlier_round": false,
-      "is_extension": false,
-      "lead_investors": [
-        "Smash Capital"
-      ],
-      "other_investors": [
-        "Altos Ventures"
-      ],
-      "evidence": "Firecrawl raised a $75M Series B and launched Alexandria, a curated data library built for AI agents to search instead of the open web.",
-      "primary_source": {
-        "url": "https://www.firecrawl.dev/blog/introducing-alexandria-series-b",
-        "kind": "company"
+      "company": {
+        "description": "a consumer brand",
+        "domain": null,
+        "headquarters": "Charleston, SC, United States",
+        "name": "Proud Mary Coffee",
+        "sector": "consumer",
+        "website": null
       },
+      "date_precision": "week",
+      "earlier_round": false,
+      "evidence": "...including Proud Mary Coffee, which raised $1.23 million, filling its full offering...",
+      "id": "proud-mary-coffee:other:2026-12-12",
+      "is_extension": false,
+      "lead_investors": [],
+      "other_investors": [],
+      "previous_rounds": [],
+      "primary_source": {
+        "kind": "wire",
+        "url": "https://www.einpresswire.com/article/962160310/maverick-brands-launches-maverick-ai-the-first-demand-engine-for-consumer-brands-poised-to-scale-in-2027"
+      },
+      "provisional": true,
+      "source_count": 4,
       "sources": [
         {
-          "url": "https://www.firecrawl.dev/blog/introducing-alexandria-series-b",
-          "title": "Introducing Alexandria and our $75M Series B",
-          "publisher": "firecrawl.dev",
-          "published": null
+          "published": "2026-12-12",
+          "publisher": "einpresswire.com",
+          "title": "Maverick Brands Launches Maverick AI, the First Demand Engine for Consumer Brands, Poised to Scale in 2027",
+          "url": "https://www.einpresswire.com/article/962160310/maverick-brands-launches-maverick-ai-the-first-demand-engine-for-consumer-brands-poised-to-scale-in-2027"
         }
       ],
-      "source_count": 23,
-      "trending": null,
-      "previous_rounds": [
-        {
-          "id": "firecrawl:series_a:2025-08-19",
-          "stage": "series_a",
-          "stage_as_written": "Series A",
-          "amount": {
-            "usd_millions": 14.5,
-            "as_written": "$14.5 million"
-          },
-          "announced_on": "2025-08-19",
-          "lead_investors": [
-            "Nexus Venture Partners"
-          ],
-          "url": "https://www.firecrawl.dev/blog/firecrawl-v2-series-a-announcement"
-        }
-      ]
+      "stage": "other",
+      "stage_as_written": "Regulation Crowdfunding raise",
+      "total_as_written": null,
+      "trending": {
+        "hn_points": 0,
+        "outlets": 4,
+        "people_on_x": 0,
+        "rank": 7
+      },
+      "url": "https://fireround.dev/companies/proud-mary-coffee",
+      "valuation": null,
+      "valuation_disclosed": null,
+      "verified": false
     }
   ],
-  "next_cursor": null
+  "next_cursor": "2026-12-10|logicorigin:pre_seed:2026-12-10"
 }
 ```
 

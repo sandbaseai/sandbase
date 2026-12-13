@@ -86,26 +86,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 25,
-  "county": "Cumberland",
-  "elections": [
+  "alexandria": [
     {
-      "county": "Cumberland",
-      "date": "2026-11-03",
-      "election_id": "127562",
-      "name": "2026 GENERAL ELECTION",
-      "results_url": "https://results.enr.clarityelections.com/NJ/Cumberland/127562/",
-      "state": "NJ"
+      "alexandriaId": "de555fe3cb5ec7125a9e56ac3ba83de84378a56e58efa5bdbaa975f1f37c2f79",
+      "capability": "elections/list_elections",
+      "error": {
+        "code": "invalid_option",
+        "message": "The workflow rejected these input options: state: pass state (two letters) or url",
+        "status": 400
+      },
+      "feedbackRef": "aiWI5bhXKK6",
+      "feedbackToken": "v1.WyJkZTU1NWZlM2NiNWVjNzEyNWE5ZTU2YWMzYmE4M2RlODQzNzhhNTZlNThlZmE1YmRiYWE5NzVmMWYzN2MyZjc5IiwicmVzdWx0cy1lbnItY2xhcml0eWVsZWN0aW9ucy1jb20iLCJlbGVjdGlvbnMvbG...",
+      "provider": "results-enr-clarityelections-com",
+      "providerRequestId": "25b95bfe-26bb-47c9-9a6c-3af0d051ceea",
+      "workflowRunId": "25b95bfe-26bb-47c9-9a6c-3af0d051ceea"
     }
   ],
-  "observed_at_ms": 1793104503731,
-  "site_level": "county",
-  "source_url": "https://results.enr.clarityelections.com/NJ/Cumberland/elections.json",
-  "state": "NJ"
+  "creditsCost": 0
 }
 ```
 

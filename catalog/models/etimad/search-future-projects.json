@@ -1,0 +1,62 @@
+{
+  "name": "etimad/search-future-projects",
+  "display_name": "Etimad Tenders Search Future Projects",
+  "type": "api",
+  "vendor": "Etimad",
+  "vendor_slug": "etimad",
+  "description": "To see procurement an agency plans to tender, before a tender is published.",
+  "tags": [
+    "api",
+    "etimad",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "etimad",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/etimad/search-future-projects"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "1-based page number. The response reports the total and the runner's `next_cursor` carries the next page number."
+      },
+      "query": {
+        "type": "string",
+        "description": "searchText keyword."
+      },
+      "page_size": {
+        "type": "number",
+        "example": 12,
+        "description": "Rows per page, 1-24 (the server caps every page at 24 rows)."
+      },
+      "agency_code": {
+        "type": "string",
+        "description": "Pattern: ^[0-9]{12}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Etimad Tenders Search Future Projects API\n\nFuture tender projects (pre-planning) that agencies post for visitors (PreplaningPagingForVisitorAsync): free-text and agency filters with paging. Rows carry the project name, nature, description, agency, status, planning year/quarter, duration and project types. No public detail page exists.\n\n## When to use\n\nTo see procurement an agency plans to tender, before a tender is published.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/etimad/search-future-projects\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `agency_code` | string | No | Pattern: ^[0-9]{12}$. |\n| `page` | number | No | 1-based page number. The response reports the total and the runner's `next_cursor` carries the next page number. |\n| `page_size` | number | No | Rows per page, 1-24 (the server caps every page at 24 rows). |\n| `query` | string | No | searchText keyword. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 6,\n  \"observed_at_ms\": 1791131893273,\n  \"page\": 1,\n  \"page_size\": 6,\n  \"projects\": [\n    {\n      \"agency_code\": \"018014000000\",\n      \"agency_name\": \"أمارة منطقة المدينة المنورة\",\n      \"duration_days\": 31,\n      \"duration_months\": 1,\n      \"duration_years\": 0,\n      \"encrypted_preplanning_id\": \"6qPa1DWumsGG0KjPQhbCXA==\",\n      \"inside_ksa\": true,\n      \"inside_ksa_text\": \"داخل المملكة\",\n      \"project_description\": \"توريد أدهزة حاسب آلي وطابعات\",\n      \"project_name\": \"تأمين أجهزة حاسب آلي وطابعات\",\n      \"project_nature\": \"توريد أدهزة حاسب آلي وطابعات\",\n      \"project_types\": [\n        {\n          \"id\": \"902\",\n          \"name\": \"تقنية المعلومات\"\n        }\n      ],\n      \"status\": \"معتمد\",\n      \"status_id\": 3,\n      \"year\": \"2020\",\n      \"year_quarter\": \"الربع الأول\",\n      \"year_quarter_id\": 1\n    }\n  ],\n  \"request_url\": \"https://tenders.etimad.sa/PrePlanning/PreplaningPagingForVisitorAsync?searchText=%D8%AD%D8%A7%D8%B3%D8%A8&AgencyCode=018014000000&pageSize=6&pageNumber=1\",\n  \"source_url\": \"https://tenders.etimad.sa/Preplanning/PrePlaningForVisitor\",\n  \"total_count\": 81\n}\n```\n\n## Notes\n\n- Data comes from Etimad Tenders through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/etimad/search-future-projects",
+  "created_at": "2026-12-13T12:17:46.381Z"
+}

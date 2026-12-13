@@ -92,57 +92,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "board_name": "Discord",
-  "board_token": "discord",
-  "board_url": "https://job-boards.greenhouse.io/discord",
-  "count": 29,
-  "department_id": null,
-  "departments": [
+  "alexandria": [
     {
-      "id": 4074069002,
-      "name": "Accounting"
-    }
-  ],
-  "items": [
-    {
-      "absolute_url": "https://job-boards.greenhouse.io/discord/jobs/8694476002",
-      "department": {
-        "id": 4074059002,
-        "name": "Core Tech Engineering",
-        "path": [
-          "D3"
-        ]
+      "alexandriaId": "d290398349c6048b30becb1a4f766a0be4a0bd703d4d630b568bfce0f430f080",
+      "capability": "jobs/search",
+      "error": {
+        "code": "missing_option",
+        "message": "jobs/search requires one of board_token or url.",
+        "status": 400
       },
-      "id": 8694476002,
-      "internal_job_id": 6473939002,
-      "is_featured": false,
-      "location": "San Francisco Bay Area",
-      "published_at": "2026-08-12T16:01:52-04:00",
-      "requisition_id": "R-107369",
-      "title": "Senior Software Engineer, Data Platform",
-      "updated_at": "2026-09-19T18:28:09-04:00"
+      "feedbackRef": "afR9VTy_h0L",
+      "feedbackToken": "v1.WyJkMjkwMzk4MzQ5YzYwNDhiMzBiZWNiMWE0Zjc2NmEwYmU0YTBiZDcwM2Q0ZDYzMGI1NjhiZmNlMGY0MzBmMDgwIiwiZ3JlZW5ob3VzZS1pbyIsImpvYnMvc2VhcmNoIiwxNzk3MTUwNTkwXQ.JqW2i_l...",
+      "provider": "greenhouse-io"
     }
   ],
-  "keyword": "engineer",
-  "next_page": null,
-  "observed_at_ms": 1789866020188,
-  "office_id": null,
-  "offices": [
-    {
-      "id": 4105189002,
-      "name": "Los Angeles Metro Area",
-      "parent_id": null
-    }
-  ],
-  "page": 1,
-  "source": "greenhouse.io",
-  "source_url": "https://job-boards.greenhouse.io/discord?keyword=engineer&_data=routes%2F%24url_token",
-  "total": 29,
-  "total_pages": 1
+  "creditsCost": 0
 }
 ```
 

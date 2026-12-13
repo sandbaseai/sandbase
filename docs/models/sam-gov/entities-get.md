@@ -84,121 +84,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "by": "uei_sam",
-  "count": 1,
-  "not_found": [],
-  "publication_id": "entity-information/v4:2026-10-18",
-  "records": [
+  "alexandria": [
     {
-      "activation_date": "2026-01-09",
-      "business_types": [
-        {
-          "code": "27",
-          "description": "Self Certified Small Disadvantaged Business"
-        }
-      ],
-      "cage_code": "115S3",
-      "congressional_district": "07",
-      "country_of_incorporation_code": "USA",
-      "dba_name": null,
-      "electronic_business_poc": {
-        "address_line1": "10921 36TH AVE NE",
-        "address_line2": null,
-        "city": "SEATTLE",
-        "country_code": "USA",
-        "first_name": "Mary",
-        "last_name": "Moser",
-        "middle_initial": null,
-        "state_or_province_code": "WA",
-        "title": null,
-        "zip_code": "98125",
-        "zip_code_plus4": null
+      "alexandriaId": "b5acaf7015e4b9684759fbf9e74d556d9b4cf5ab3e4ede881237d3bba1e9394f",
+      "capability": "opportunities/entities_get",
+      "error": {
+        "code": "invalid_option",
+        "message": "The workflow rejected these input options: give uei_sam or cage_code",
+        "status": 400
       },
-      "entity_division_name": null,
-      "entity_start_date": "2021-04-01",
-      "entity_structure_code": "2J",
-      "entity_structure_desc": "Sole Proprietorship",
-      "entity_type_desc": "Business or Organization",
-      "entity_url": null,
-      "exclusion_status_flag": "N",
-      "exclusion_url": null,
-      "fiscal_year_end_close_date": "12/31",
-      "government_business_poc": {
-        "address_line1": "10921 36TH AVE NE",
-        "address_line2": null,
-        "city": "SEATTLE",
-        "country_code": "USA",
-        "first_name": "Mary",
-        "last_name": "Moser",
-        "middle_initial": null,
-        "state_or_province_code": "WA",
-        "title": null,
-        "zip_code": "98125",
-        "zip_code_plus4": null
-      },
-      "last_update_date": "2026-01-09",
-      "legal_business_name": "MOSERWORKS LLC",
-      "mailing_address": {
-        "address_line1": "10921 36TH AVE NE",
-        "address_line2": null,
-        "city": "SEATTLE",
-        "country_code": "USA",
-        "state_or_province_code": "WA",
-        "zip_code": "98125",
-        "zip_code_plus4": "7905"
-      },
-      "naics_list": [
-        {
-          "code": "541990",
-          "description": "All Other Professional, Scientific, and Technical Services",
-          "naics_exception": null,
-          "sba_small_business": "Y"
-        }
-      ],
-      "organization_structure_desc": null,
-      "physical_address": {
-        "address_line1": "10921 36TH AVE NE",
-        "address_line2": null,
-        "city": "SEATTLE",
-        "country_code": "USA",
-        "state_or_province_code": "WA",
-        "zip_code": "98125",
-        "zip_code_plus4": "7905"
-      },
-      "primary_naics": "541990",
-      "profit_structure_desc": "For Profit Organization",
-      "psc_list": [],
-      "publication_id": "entity-information/v4:2026-10-18",
-      "purpose_of_registration_code": "Z2",
-      "purpose_of_registration_desc": "All Awards",
-      "registration_date": "2025-01-20",
-      "registration_expiration_date": "2027-01-07",
-      "registration_status": "Active",
-      "retrieved_at": "2026-10-18T22:34:45Z",
-      "sba_business_types": [],
-      "sections_present": {
-        "assertions": true,
-        "core_data": true,
-        "points_of_contact": true
-      },
-      "source_record_id": "WM1KQNQGV7M9",
-      "source_url": "https://sam.gov/api/prod/entity-information/v4/entities?ueiSAM=WM1KQNQGV7M9",
-      "state_of_incorporation_code": "WA",
-      "submission_date": "2026-01-07",
-      "uei_sam": "WM1KQNQGV7M9",
-      "uei_status": "Active"
+      "feedbackRef": "aL78vE5zmaY",
+      "feedbackToken": "v1.WyJiNWFjYWY3MDE1ZTRiOTY4NDc1OWZiZjllNzRkNTU2ZDliNGNmNWFiM2U0ZWRlODgxMjM3ZDNiYmExZTkzOTRmIiwic2FtLWdvdiIsIm9wcG9ydHVuaXRpZXMvZW50aXRpZXNfZ2V0IiwxNzk3MTUwNj...",
+      "provider": "sam-gov",
+      "providerRequestId": "9876fdb0-b2ab-4b0f-af74-807be932306e",
+      "workflowRunId": "9876fdb0-b2ab-4b0f-af74-807be932306e"
     }
   ],
-  "requested": [
-    "WM1KQNQGV7M9"
-  ],
-  "retrieved_at": "2026-10-18T22:34:45Z",
-  "source_url": "https://sam.gov/api/prod/entity-information/v4/entities?ueiSAM=WM1KQNQGV7M9&includeSections=entityRegistration,coreData,assertions,pointsOfContact&page=0&siz...",
-  "total_records": 1
+  "creditsCost": 0
 }
 ```
 

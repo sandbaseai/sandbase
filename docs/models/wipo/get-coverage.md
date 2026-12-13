@@ -70,22 +70,22 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "observed_at_ms": 1791012761749,
-  "office_count": 89,
+  "observed_at_ms": 1797150531986,
+  "office_count": 90,
   "offices": [
     {
       "earliest": "1993-02-06",
-      "latest": "2026-09-25",
+      "latest": "2026-12-01",
       "office": "AE",
-      "records": 328532,
-      "updated": "2026-10-01"
+      "records": 331924,
+      "updated": "2026-12-01"
     }
   ],
-  "total_records": 76891139
+  "total_records": 78293078
 }
 ```
 

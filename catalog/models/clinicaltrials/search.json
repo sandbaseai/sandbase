@@ -1,0 +1,103 @@
+{
+  "name": "clinicaltrials/search",
+  "display_name": "ClinicalTrials.gov Search",
+  "type": "api",
+  "vendor": "ClinicalTrials.gov",
+  "vendor_slug": "clinicaltrials",
+  "description": "Discover NCT numbers for a topic before calling study or study_dates; list trials by sponsor, status or location.",
+  "tags": [
+    "api",
+    "clinicaltrials",
+    "research"
+  ],
+  "capabilities": [
+    "api",
+    "clinicaltrials",
+    "research"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/clinicaltrials/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "near": {
+        "type": "object",
+        "description": "Only studies with a site within the radius of the coordinate (filter.geo=distance(lat,lon,radius))."
+      },
+      "sort": {
+        "type": "string",
+        "description": "Sort by a field piece with optional direction, e.g. \"LastUpdatePostDate:desc\", or \"@relevance\" (default when a query is given). Pattern: ^(@relevance|[A-Za-z][A-Za-z0-9]*(:(asc|desc))?)$."
+      },
+      "term": {
+        "type": "string",
+        "description": "Other terms searched across the record (query.term). Accepts Essie expressions such as AREA[StartDate]RANGE[2025-01-01,MAX]."
+      },
+      "title": {
+        "type": "string",
+        "description": "Words in the brief or official title, or acronym (query.titles)."
+      },
+      "status": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"ACTIVE_NOT_RECRUITING\"]"
+        ],
+        "description": "Overall status filter (filter.overallStatus); any of the listed values matches."
+      },
+      "sponsor": {
+        "type": "string",
+        "description": "Sponsor or collaborator name (query.spons), e.g. \"Merck\"."
+      },
+      "location": {
+        "type": "string",
+        "description": "Location terms: city, state, country or facility (query.locn), e.g. \"Boston\"."
+      },
+      "condition": {
+        "type": "string",
+        "description": "Condition or disease (query.cond), e.g. \"Breast Cancer\". Essie syntax allowed."
+      },
+      "page_size": {
+        "type": "number",
+        "example": 10,
+        "description": "Studies per page (the API accepts up to 1000; capped at 100 here)."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "next_page_token from the previous page. return the same query parameters again. Pattern: ^[A-Za-z0-9_-]+$."
+      },
+      "agg_filters": {
+        "type": "string",
+        "description": "Facet filters as the site encodes them (aggFilters), e.g. \"phase:3,status:rec\". Pattern: ^[a-zA-Z]+:[a-zA-Z0-9_ ]+(,[a-zA-Z]+:[a-zA-Z0-9_ ]+)*$."
+      },
+      "intervention": {
+        "type": "string",
+        "description": "Intervention or treatment (query.intr), e.g. \"Pembrolizumab\"."
+      },
+      "advanced_filter": {
+        "type": "string",
+        "description": "Essie filter expression applied after the query (filter.advanced), e.g. AREA[StartDateType]ESTIMATED."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# ClinicalTrials.gov Search API\n\nSearch the registry (GET /api/v2/studies). Filter by condition, intervention, sponsor, location, title, free-text Essie expression, overall status, distance from a coordinate or an advanced Essie filter. Returns one page of study summaries with raw date structs (date + ACTUAL/ESTIMATED type) and a page token for the next page. Repeat every query parameter with page_token to continue.\n\n## When to use\n\nDiscover NCT numbers for a topic before calling study or study_dates; list trials by sponsor, status or location.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/clinicaltrials/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `advanced_filter` | string | No | Essie filter expression applied after the query (filter.advanced), e.g. AREA[StartDateType]ESTIMATED. |\n| `agg_filters` | string | No | Facet filters as the site encodes them (aggFilters), e.g. \"phase:3,status:rec\". Pattern: ^[a-zA-Z]+:[a-zA-Z0-9_ ]+(,[a-zA-Z]+:[a-zA-Z0-9_ ]+)*$. |\n| `condition` | string | No | Condition or disease (query.cond), e.g. \"Breast Cancer\". Essie syntax allowed. |\n| `intervention` | string | No | Intervention or treatment (query.intr), e.g. \"Pembrolizumab\". |\n| `location` | string | No | Location terms: city, state, country or facility (query.locn), e.g. \"Boston\". |\n| `near` | object | No | Only studies with a site within the radius of the coordinate (filter.geo=distance(lat,lon,radius)). |\n| `page_size` | number | No | Studies per page (the API accepts up to 1000; capped at 100 here). |\n| `page_token` | string | No | next_page_token from the previous page. return the same query parameters again. Pattern: ^[A-Za-z0-9_-]+$. |\n| `sort` | string | No | Sort by a field piece with optional direction, e.g. \"LastUpdatePostDate:desc\", or \"@relevance\" (default when a query is given). Pattern: ^(@relevance/[A-Za-z][A-Za-z0-9]*(:(asc/desc))?)$. |\n| `sponsor` | string | No | Sponsor or collaborator name (query.spons), e.g. \"Merck\". |\n| `status` | array<string> | No | Overall status filter (filter.overallStatus); any of the listed values matches. |\n| `term` | string | No | Other terms searched across the record (query.term). Accepts Essie expressions such as AREA[StartDate]RANGE[2025-01-01,MAX]. |\n| `title` | string | No | Words in the brief or official title, or acronym (query.titles). |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"api_url\": \"https://clinicaltrials.gov/api/v2/studies?query.cond=Breast%20Cancer&query.intr=Pembrolizumab&fields=NCTId,BriefTitle,OfficialTitle,Acronym,OverallStatus,Why...\",\n  \"next_page_token\": \"ZVNj7o2Elu8o3lpwUd7_5bbumpOQJJxsY_Cl1Pg\",\n  \"observed_at_ms\": 1790705160120,\n  \"source_url\": \"https://clinicaltrials.gov/search?cond=Breast%20Cancer&intr=Pembrolizumab\",\n  \"studies\": [\n    {\n      \"acronym\": null,\n      \"brief_title\": \"Safety and Efficacy of p53 Gene Therapy Combined With Immune Checkpoint Inhibitors in Solid Tumors.\",\n      \"completion_date\": {\n        \"date\": \"2022-12-31\",\n        \"type\": \"ESTIMATED\"\n      },\n      \"conditions\": [\n        \"Solid Tumor\"\n      ],\n      \"countries\": [\n        \"United States\"\n      ],\n      \"enrollment\": {\n        \"count\": 40,\n        \"type\": \"ESTIMATED\"\n      },\n      \"has_results\": false,\n      \"interventions\": [\n        {\n          \"name\": \"Ad-p53\",\n          \"type\": \"DRUG\"\n        }\n      ],\n      \"last_update_post_date\": {\n        \"date\": \"2020-06-09\",\n        \"type\": \"ACTUAL\"\n      },\n      \"lead_sponsor\": {\n        \"class\": \"INDUSTRY\",\n        \"name\": \"MultiVir, Inc.\"\n      },\n      \"nct_id\": \"NCT03544723\",\n      \"official_title\": \"A Phase 2, Multi-Center, Open Label Study to Evaluate Adenoviral p53 (Ad-p53) in Combination With Immune Checkpoint Inhibitor Therapy in Patients With Recurr...\",\n      \"overall_status\": \"UNKNOWN\",\n      \"phases\": [\n        \"PHASE2\"\n      ],\n      \"primary_completion_date\": {\n        \"date\": \"2022-06-30\",\n        \"type\": \"ESTIMATED\"\n      },\n      \"source_url\": \"https://clinicaltrials.gov/study/NCT03544723\",\n      \"start_date\": {\n        \"date\": \"2018-10-01\",\n        \"type\": \"ACTUAL\"\n      },\n      \"study_first_post_date\": {\n        \"date\": \"2018-06-04\",\n        \"type\": \"ACTUAL\"\n      },\n      \"study_type\": \"INTERVENTIONAL\",\n      \"why_stopped\": null\n    }\n  ],\n  \"total_count\": 339\n}\n```\n\n## Notes\n\n- Data comes from ClinicalTrials.gov through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/clinicaltrials/search",
+  "created_at": "2026-12-13T12:12:29.702Z"
+}

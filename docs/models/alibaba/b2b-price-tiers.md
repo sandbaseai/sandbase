@@ -86,16 +86,16 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "complete": false,
-  "observed_at_ms": 1789508227088,
+  "observed_at_ms": 1797150518413,
   "records": [
     {
       "currency": "USD",
-      "display_price": "$0.5338",
+      "display_price": "$0.38",
       "id": "1601651021684",
       "maximum_quantity": 4999,
       "minimum_quantity": 100,

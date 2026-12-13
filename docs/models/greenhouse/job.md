@@ -86,68 +86,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "absolute_url": "https://job-boards.greenhouse.io/discord/jobs/8815116002",
-  "application_deadline": null,
-  "apply_url": "https://job-boards.greenhouse.io/discord/jobs/8815116002",
-  "board_token": "discord",
-  "board_url": "https://job-boards.greenhouse.io/discord",
-  "company_name": "Discord",
-  "content_html": "<div class=\"content-intro\"><p>Discord has a highly engaged community of millions of daily active users who use the platform for many different reasons, but t...",
-  "content_text": "Discord has a highly engaged community of millions of daily active users who use the platform for many different reasons, but there’s one thing that nearly e...",
-  "departments": [
+  "alexandria": [
     {
-      "child_ids": [],
-      "id": 4074067002,
-      "name": "Business Marketing",
-      "parent_id": 4094266002
+      "alexandriaId": "ffb7a327b0fc28c8344e998f79b58d41eb6e7ffe3652f8bef8e5ce4eb1902f36",
+      "capability": "jobs/job",
+      "error": {
+        "code": "missing_option",
+        "message": "jobs/job requires one of board_token or job_id or url.",
+        "status": 400
+      },
+      "feedbackRef": "a8ZVZdE2XNa",
+      "feedbackToken": "v1.WyJmZmI3YTMyN2IwZmMyOGM4MzQ0ZTk5OGY3OWI1OGQ0MWViNmU3ZmZlMzY1MmY4YmVmOGU1Y2U0ZWIxOTAyZjM2IiwiZ3JlZW5ob3VzZS1pbyIsImpvYnMvam9iIiwxNzk3MTUwNTg5XQ.VchKjTCRFlk...",
+      "provider": "greenhouse-io"
     }
   ],
-  "first_published": "2026-09-19T16:07:00-04:00",
-  "id": 8815116002,
-  "internal_job_id": 6527918002,
-  "language": "en",
-  "location": "San Francisco Bay Area",
-  "metadata": [
-    {
-      "id": 4105571002,
-      "name": "Featured on Website",
-      "value": "",
-      "value_type": "multi_select"
-    }
-  ],
-  "observed_at_ms": 1789866024526,
-  "offices": [
-    {
-      "child_ids": [],
-      "id": 4000383002,
-      "location": "San Francisco, California, United States",
-      "name": "San Francisco, CA",
-      "parent_id": null
-    }
-  ],
-  "pay_ranges": [],
-  "questions": [
-    {
-      "description": null,
-      "fields": [
-        {
-          "name": "first_name",
-          "type": "input_text",
-          "values": []
-        }
-      ],
-      "label": "First Name",
-      "required": true
-    }
-  ],
-  "requisition_id": "R-107415",
-  "source": "greenhouse.io",
-  "title": "Senior Staff Program Manager, Creator Partnerships",
-  "updated_at": "2026-09-19T18:04:56-04:00"
+  "creditsCost": 0
 }
 ```
 

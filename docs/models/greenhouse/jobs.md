@@ -90,46 +90,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "board_token": "discord",
-  "board_url": "https://job-boards.greenhouse.io/discord",
-  "count": 5,
-  "items": [
+  "alexandria": [
     {
-      "absolute_url": "https://job-boards.greenhouse.io/discord/jobs/8806482002",
-      "application_deadline": null,
-      "company_name": "Discord",
-      "first_published": "2026-09-15T12:52:11-04:00",
-      "id": 8806482002,
-      "internal_job_id": 6524134002,
-      "language": "en",
-      "location": "San Francisco Bay Area",
-      "metadata": [
-        {
-          "id": 4105571002,
-          "name": "Featured on Website",
-          "value": "",
-          "value_type": "multi_select"
-        }
-      ],
-      "requisition_id": "R-107406",
-      "title": "Commercial Policy Lead",
-      "updated_at": "2026-09-15T12:52:11-04:00"
+      "alexandriaId": "d46b49a12cfd203ced44a31128a32091d3a016fdbf5810cb454a79b9ac0177a2",
+      "capability": "jobs/jobs",
+      "error": {
+        "code": "missing_option",
+        "message": "jobs/jobs requires one of board_token or url.",
+        "status": 400
+      },
+      "feedbackRef": "ahMGnVRW5GC",
+      "feedbackToken": "v1.WyJkNDZiNDlhMTJjZmQyMDNjZWQ0NGEzMTEyOGEzMjA5MWQzYTAxNmZkYmY1ODEwY2I0NTRhNzliOWFjMDE3N2EyIiwiZ3JlZW5ob3VzZS1pbyIsImpvYnMvam9icyIsMTc5NzE1MDU4OV0._QBRHYy-qS...",
+      "provider": "greenhouse-io"
     }
   ],
-  "keyword": null,
-  "matched": 47,
-  "next_page": 2,
-  "observed_at_ms": 1789866015936,
-  "page": 1,
-  "per_page": 5,
-  "source": "greenhouse.io",
-  "source_url": "https://boards-api.greenhouse.io/v1/boards/discord/jobs",
-  "total": 47,
-  "total_pages": 10
+  "creditsCost": 0
 }
 ```
 

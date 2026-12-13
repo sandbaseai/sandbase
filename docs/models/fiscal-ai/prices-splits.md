@@ -96,19 +96,26 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
-[
-  {
-    "announceDate": "<announceDate>",
-    "recordDate": "<recordDate>",
-    "exDate": "<exDate>",
-    "payDate": "<payDate>",
-    "splitType": "<splitType>",
-    "rate": 0
-  }
-]
+{
+  "alexandria": [
+    {
+      "alexandriaId": "b7640df52ee789f506d9c85d66f3df9669b483322bb40f3a5a32314fa4af6daa",
+      "capability": "prices/splits",
+      "error": {
+        "code": "missing_option",
+        "message": "prices/splits requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
+        "status": 400
+      },
+      "feedbackRef": "a4R9ct9owSS",
+      "feedbackToken": "v1.WyJiNzY0MGRmNTJlZTc4OWY1MDZkOWM4NWQ2NmYzZGY5NjY5YjQ4MzMyMmJiNDBmM2E1YTMyMzE0ZmE0YWY2ZGFhIiwiZmlzY2FsLWFpIiwicHJpY2VzL3NwbGl0cyIsMTc5NzE1MDU3NF0.9YrbgmR88y...",
+      "provider": "fiscal-ai"
+    }
+  ],
+  "creditsCost": 0
+}
 ```
 
 ### Notes

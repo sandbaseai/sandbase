@@ -1,0 +1,63 @@
+{
+  "name": "espn/team",
+  "display_name": "ESPN Team",
+  "type": "api",
+  "vendor": "ESPN",
+  "vendor_slug": "espn",
+  "description": "Read a team's record, standing and next fixture by team_id.",
+  "tags": [
+    "api",
+    "espn",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "espn",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/espn/team"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "league",
+      "sport",
+      "team_id"
+    ],
+    "properties": {
+      "sport": {
+        "type": "string",
+        "example": "hockey",
+        "description": "ESPN sport slug, e.g. football, soccer, basketball, baseball, hockey (from `leagues` without `sport`). Pattern: ^[a-z][a-z0-9-]*$."
+      },
+      "league": {
+        "type": "string",
+        "example": "mens-college-basketball",
+        "description": "ESPN league slug within the sport, e.g. nfl, college-football, nba, mlb, nhl; football (soccer): eng.1 Premier League, ger.1 Bundesliga, ger.2 2. Bundesliga, ger.dfb_pokal DFB-Pokal, aut.1 Austrian Bundesliga, esp.1 LALIGA, ita.1 Serie A, fra.1 Ligue 1, ned.1 Eredivisie, por.1 Primeira Liga, usa.1 MLS, mex.1 Liga MX, uefa.champions, uefa.europa, uefa.europa.conf, fifa.world (from `leagues`). Pattern: ^[a-z0-9][a-z0-9._-]*$."
+      },
+      "team_id": {
+        "type": "string",
+        "example": "30",
+        "description": "ESPN team id (from teams / scoreboard competitors / search). Pattern: ^[0-9]+$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# ESPN Team API\n\nOne team from `site.api.espn.com/apis/site/v2/sports/{sport}/{league}/teams/{team_id}`: identity, current record items with ESPN's stat names, standing summary (e.g. \"1st in AFC East\"), group/division ids, home venue and the next scheduled event(s). An unknown team_id is `not_found`.\n\n## When to use\n\nRead a team's record, standing and next fixture by team_id.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/espn/team\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"league\": \"mens-college-basketball\", \"sport\": \"hockey\", \"team_id\": \"30\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `league` | string | Yes | ESPN league slug within the sport, e.g. nfl, college-football, nba, mlb, nhl; football (soccer): eng.1 Premier League, ger.1 Bundesliga, ger.2 2. Bundesliga, ger.dfb_pokal DFB-Pokal, aut.1 Austrian Bundesliga, esp.1 LALIGA, ita.1 Serie A, fra.1 Ligue 1, ned.1 Eredivisie, por.1 Primeira Liga, usa.1 MLS, mex.1 Liga MX, uefa.champions, uefa.europa, uefa.europa.conf, fifa.world (from `leagues`). Pattern: ^[a-z0-9][a-z0-9._-]*$. |\n| `sport` | string | Yes | ESPN sport slug, e.g. football, soccer, basketball, baseball, hockey (from `leagues` without `sport`). Pattern: ^[a-z][a-z0-9-]*$. |\n| `team_id` | string | Yes | ESPN team id (from teams / scoreboard competitors / search). Pattern: ^[0-9]+$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"914d3b6cb56c094da058d6506e30aa3517f6d3ac6ae78e37d78ea737225559b9\",\n      \"capability\": \"sports-data/team\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"ESPN has no team 30 in hockey/mens-college-basketball\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"apHL_-3OMOC\",\n      \"feedbackToken\": \"v1.WyI5MTRkM2I2Y2I1NmMwOTRkYTA1OGQ2NTA2ZTMwYWEzNTE3ZjZkM2FjNmFlNzhlMzdkNzhlYTczNzIyNTU1OWI5IiwiZXNwbi1jb20iLCJzcG9ydHMtZGF0YS90ZWFtIiwxNzk3MTUwNTQ0XQ.5DtWh_C...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"espn-com\",\n      \"providerRequestId\": \"cedcbdc6-3eaa-43b3-8d46-666d0ffd7155\",\n      \"workflowRunId\": \"cedcbdc6-3eaa-43b3-8d46-666d0ffd7155\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from ESPN through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/espn/team",
+  "created_at": "2026-12-13T08:26:32.575Z"
+}

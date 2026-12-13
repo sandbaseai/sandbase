@@ -86,38 +86,38 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "company": "ServiceNow",
-  "count": 96,
+  "company": null,
+  "count": 100,
   "items": [
     {
       "company": {
-        "identifier": "ServiceNow",
-        "logo_url": "https://c.smartrecruiters.com/sr-company-logo-prod-aws-dc5/5f6266c32112e54beb9e47fe?r=s3-eu-central-1&_1644279754850",
-        "name": "ServiceNow"
+        "identifier": "HeTongHuiSheYUMJAM",
+        "logo_url": "https://www.smartrecruiters.com/backoffice/static/images/company/1x1.png",
+        "name": "合同会社YUM JAM"
       },
-      "id": "744000157212959",
+      "id": "744000166821019",
       "location": {
-        "city": "Santa Clara",
-        "country": "US",
+        "city": "葛飾区",
+        "country": "JP",
         "hybrid": true,
-        "label": "Santa Clara, California",
-        "region": "California",
+        "label": "葛飾区, Japan",
+        "region": "東京都",
         "remote": false
       },
-      "released_at": "2026-10-22T19:03:31.214Z",
-      "title": "Director of Engineering - AI Control Tower",
-      "url": "https://jobs.smartrecruiters.com/ServiceNow/744000157212959-director-of-engineering-ai-control-tower"
+      "released_at": "2026-12-13T08:11:44.412Z",
+      "title": "駐禁リスクなし！Amazon委託配送の軽貨物宅配ドライバー/最大報酬30,050円〜！メディア多数出演の話題の会社！",
+      "url": "https://jobs.smartrecruiters.com/HeTongHuiSheYUMJAM/744000166821019--amazon-30-050-"
     }
   ],
   "location_type": null,
-  "observed_at_ms": 1792696292947,
-  "query": "engineer",
+  "observed_at_ms": 1797150613928,
+  "query": null,
   "source": "smartrecruiters.com",
-  "total_found": 291,
+  "total_found": 344643,
   "truncated": true
 }
 ```

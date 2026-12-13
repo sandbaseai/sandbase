@@ -86,29 +86,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "average_rating": null,
-  "count": 5,
-  "entity_id": "d292",
-  "observed_at_ms": 1794096000000,
-  "rating_counts": null,
-  "ratings_by_year": [],
-  "reviews": [
+  "alexandria": [
     {
-      "author": "Jaime M",
-      "content": "I absolutely love my 2021 Toyota Camry. From the moment I got it, I honestly fell in love with it. The car looks sporty and modern, but at the same time it’s...",
-      "posted_at_ms": 1775192895000,
-      "rating": 5,
-      "review_id": 370050,
-      "title": "Review",
-      "vehicle": "2021 Toyota SE FWD"
+      "alexandriaId": "3f5dfeaa96df883708b4c90aa5f0c0c644ee95ddc3693e05cc0c750cfe7c4705",
+      "capability": "vehicles/model_owner_reviews",
+      "error": {
+        "code": "invalid_option",
+        "message": "cargurus-com/model_owner_reviews: data/entity_id must match pattern \"^d[0-9]{1,9}$\".",
+        "status": 400
+      },
+      "feedbackRef": "aVoZsAhaHF5",
+      "feedbackToken": "v1.WyIzZjVkZmVhYTk2ZGY4ODM3MDhiNGM5MGFhNWYwYzBjNjQ0ZWU5NWRkYzM2OTNlMDVjYzBjNzUwY2ZlN2M0NzA1IiwiY2FyZ3VydXMtY29tIiwidmVoaWNsZXMvbW9kZWxfb3duZXJfcmV2aWV3cyIsMT...",
+      "provider": "cargurus-com"
     }
   ],
-  "source_url": "https://www.cargurus.com/search/resource/auto-show/user-reviews?entityId=d292",
-  "total_ratings": null
+  "creditsCost": 0
 }
 ```
 

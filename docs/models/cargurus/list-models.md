@@ -88,11 +88,11 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 68,
+  "count": 71,
   "make_id": "m7",
   "models": [
     {
@@ -105,7 +105,7 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   ],
   "new_or_used": "USED",
-  "observed_at_ms": 1791172149138,
+  "observed_at_ms": 1797150534871,
   "source_url": "https://www.cargurus.com/api/vehicle-discovery-service/v2/makes/7/models?locale=en_US&newOrUsed=USED&origin=SRP&devicePlatform=DESKTOP"
 }
 ```

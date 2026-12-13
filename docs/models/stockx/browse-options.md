@@ -82,12 +82,12 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "country": "US",
-  "observed_at_ms": 1791621760288,
+  "observed_at_ms": 1797150616692,
   "sorts": [
     {
       "id": "featured",
@@ -98,14 +98,14 @@ Example response published by the data provider, trimmed: lists keep their first
   ],
   "top_brands": [
     {
-      "alias": "nike",
-      "name": "Nike"
+      "alias": "jordan",
+      "name": "Jordan"
     }
   ],
   "trending_brands": [
     {
-      "alias": "supreme",
-      "name": "Supreme"
+      "alias": "nike",
+      "name": "Nike"
     }
   ]
 }

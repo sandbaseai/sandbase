@@ -1,0 +1,66 @@
+{
+  "name": "claude-help/search-articles",
+  "display_name": "Claude Help Center Search Articles",
+  "type": "api",
+  "vendor": "Claude Help Center",
+  "vendor_slug": "claude-help",
+  "description": "To find the Claude Help Center article that answers a question about Claude plans and what they include, billing, seats, promotional or API credits, usage and length limits, rate limits, SSO and SCIM, privacy, Claude…",
+  "tags": [
+    "api",
+    "claude-help",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "claude-help",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/claude-help/search-articles"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Maximum hits, 1-10. Defaults to 10."
+      },
+      "query": {
+        "type": "string",
+        "example": "usage limits",
+        "description": "Search text, e.g. `usage limits`."
+      },
+      "locale": {
+        "type": "string",
+        "example": "en",
+        "description": "Help center locale as it appears in URLs. Defaults to `en`."
+      },
+      "collection_id": {
+        "type": "string",
+        "example": "5370014",
+        "description": "Only hits inside this collection (and its subcollections), e.g. `5370014` for Claude API and Console. Pattern: ^[0-9]{1,20}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Claude Help Center Search Articles API\n\nSearch Claude Help Center articles about Claude plans (Free, Pro, Max, Team, Enterprise), pricing and billing, usage limits and usage credits, accounts, connectors, Claude Code, Cowork and the API Console, through the help center's own search endpoint (GET /{locale}/search.json, the call the search page makes). Returns the top hits in Intercom's order with article id, title, a summary built from the matched passages, URL and last-updated time, plus per-collection hit counts. Intercom answers at most 10 hits per query and offers no further pages; narrow with `collection_id` (from list_collections or `collection_facets`).\n\n## When to use\n\nTo find the Claude Help Center article that answers a question about Claude plans and what they include, billing, seats, promotional or API credits, usage and length limits, rate limits, SSO and SCIM, privacy, Claude Code, Cowork, connectors or the API Console. Pass a hit's `url` or `article_id` to get_article.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/claude-help/search-articles\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"usage limits\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `collection_id` | string | No | Only hits inside this collection (and its subcollections), e.g. `5370014` for Claude API and Console. Pattern: ^[0-9]{1,20}$. |\n| `limit` | number | No | Maximum hits, 1-10. Defaults to 10. |\n| `locale` | string | No | Help center locale as it appears in URLs. Defaults to `en`. |\n| `query` | string | Yes | Search text, e.g. `usage limits`. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"collection_facets\": [\n    {\n      \"collection_id\": \"9387370\",\n      \"count\": 55\n    }\n  ],\n  \"collection_id\": null,\n  \"count\": 10,\n  \"locale\": \"en\",\n  \"observed_at_ms\": 1792694082327,\n  \"query\": \"usage limits\",\n  \"results\": [\n    {\n      \"article_id\": \"14552983\",\n      \"path\": \"/en/articles/14552983-models-usage-and-limits-in-claude-code\",\n      \"rank\": 1,\n      \"summary\": \"their context and usage limits… How usage is metered… Five habits that stretch your usage furthest\",\n      \"title\": \"Models, usage, and limits in Claude Code\",\n      \"updated_at\": \"2026-09-22T16:28:40Z\",\n      \"url\": \"https://support.claude.com/en/articles/14552983-models-usage-and-limits-in-claude-code\"\n    }\n  ],\n  \"source_url\": \"https://support.claude.com/en/search.json?q=usage+limits\"\n}\n```\n\n## Notes\n\n- Data comes from Claude Help Center through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/claude-help/search-articles",
+  "created_at": "2026-12-13T12:13:12.547Z"
+}

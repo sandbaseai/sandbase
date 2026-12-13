@@ -1,0 +1,63 @@
+{
+  "name": "espn/boxscore",
+  "display_name": "ESPN Boxscore",
+  "type": "api",
+  "vendor": "ESPN",
+  "vendor_slug": "espn",
+  "description": "Get player-level box score stats for a game (shots on goal, passing/rushing/receiving yards, points, rebounds, strikeouts, saves) to audit props or bets, plus per-period scoring; find the event_id with scoreboard or…",
+  "tags": [
+    "api",
+    "espn",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "espn",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/espn/boxscore"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "event_id",
+      "league",
+      "sport"
+    ],
+    "properties": {
+      "sport": {
+        "type": "string",
+        "example": "hockey",
+        "description": "ESPN sport slug, e.g. football, hockey, basketball, baseball, soccer (from `leagues` without `sport`). Pattern: ^[a-z][a-z0-9-]*$."
+      },
+      "league": {
+        "type": "string",
+        "example": "mens-college-basketball",
+        "description": "ESPN league slug within the sport, e.g. nfl, nhl, nba, mlb, wnba, college-football; football (soccer): eng.1, ger.1, ger.2, ger.dfb_pokal, aut.1, esp.1, ita.1, fra.1, ned.1, usa.1, usa.nwsl, uefa.champions (from `leagues`). Pattern: ^[a-z0-9][a-z0-9._-]*$."
+      },
+      "event_id": {
+        "type": "string",
+        "example": "401892533",
+        "description": "ESPN event id (from scoreboard / team_schedule / search). Pattern: ^[0-9]+$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# ESPN Boxscore API\n\nPlayer box score (player stats, props auditing) for one game from ESPN's `site.api.espn.com/apis/site/v2/sports/{sport}/{league}/summary?event=`: the event card (status, final score), per-team per-period linescores, and every player's stat line grouped by ESPN's categories with ESPN's stat keys, labels and descriptions preserved: NFL passing/rushing/receiving/defensive/kicking/punting/returns, NHL forwards/defense and goalies (shots on goal = key `shotsTotal`, time on ice, saves, save percentage), NBA points/rebounds/assists/minutes, MLB batting and pitching, football (soccer) match rosters including goalkeepers (saves, goals conceded), each team with ESPN's `formation` (e.g. 4-2-3-1) when it sends one. Categories are read generically, so any league ESPN gives a box score for works. Since 1.3.1 a category with no `name` or `type` is kept and named from `label`, `displayName`, or its first stat key (an NBA or college basketball table has none of those and is named `minutes`). A player row whose `stats` length differs from `keys` is kept: missing cells are null, extra cells are dropped, and `note` names the rows. `upstream_schema_changed` is reserved for a payload that cannot be read. Also the per-team game leaders (e.g. passing/rushing/receiving yards, goals/assists/points). A scheduled game has no player lines (`teams: []` with a `note`); when ESPN reports every player stat as 0 for a match with a non-zero score (some women's soccer competitions) the lines are null with a `note` rather than zeros. An unknown event, or an event of another league, is `not_found`.\n\n## When to use\n\nGet player-level box score stats for a game (shots on goal, passing/rushing/receiving yards, points, rebounds, strikeouts, saves) to audit props or bets, plus per-period scoring; find the event_id with scoreboard or team_schedule.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/espn/boxscore\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"event_id\": \"401892533\", \"league\": \"mens-college-basketball\", \"sport\": \"hockey\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `event_id` | string | Yes | ESPN event id (from scoreboard / team_schedule / search). Pattern: ^[0-9]+$. |\n| `league` | string | Yes | ESPN league slug within the sport, e.g. nfl, nhl, nba, mlb, wnba, college-football; football (soccer): eng.1, ger.1, ger.2, ger.dfb_pokal, aut.1, esp.1, ita.1, fra.1, ned.1, usa.1, usa.nwsl, uefa.champions (from `leagues`). Pattern: ^[a-z0-9][a-z0-9._-]*$. |\n| `sport` | string | Yes | ESPN sport slug, e.g. football, hockey, basketball, baseball, soccer (from `leagues` without `sport`). Pattern: ^[a-z][a-z0-9-]*$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"c2ff450ba5dbfa16ddd9c7012fa8501008a5c6241a1b81ba5abe37e1fa306cdf\",\n      \"capability\": \"sports-data/boxscore\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"The workflow could not find that resource.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"amlpKy64-W9\",\n      \"feedbackToken\": \"v1.WyJjMmZmNDUwYmE1ZGJmYTE2ZGRkOWM3MDEyZmE4NTAxMDA4YTVjNjI0MWExYjgxYmE1YWJlMzdlMWZhMzA2Y2RmIiwiZXNwbi1jb20iLCJzcG9ydHMtZGF0YS9ib3hzY29yZSIsMTc5NzE1MDU0MV0.__...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"espn-com\",\n      \"providerRequestId\": \"4279d23b-3a62-478b-86b6-a48f085fb8b6\",\n      \"workflowRunId\": \"4279d23b-3a62-478b-86b6-a48f085fb8b6\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from ESPN through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/espn/boxscore",
+  "created_at": "2026-12-13T08:25:18.227Z"
+}

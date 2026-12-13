@@ -82,7 +82,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -90,31 +90,31 @@ Example response published by the data provider, trimmed: lists keep their first
     "bucket_count": 371,
     "buckets": [
       {
-        "count": 14313740,
+        "count": 14418935,
         "value": "US"
       }
     ]
   },
   "designation": {
-    "bucket_count": 142,
+    "bucket_count": 143,
     "buckets": [
       {
-        "count": 13315713,
+        "count": 13400709,
         "value": "US"
       }
     ]
   },
-  "observed_at_ms": 1791012775390,
+  "observed_at_ms": 1797150532047,
   "office": {
-    "bucket_count": 89,
+    "bucket_count": 90,
     "buckets": [
       {
-        "count": 12909599,
+        "count": 12990498,
         "value": "US"
       }
     ]
   },
-  "total_records": 76891139
+  "total_records": 78293078
 }
 ```
 

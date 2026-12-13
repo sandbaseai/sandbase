@@ -86,61 +86,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "by": "sam_number",
-  "count": 1,
-  "records": [
+  "alexandria": [
     {
-      "active_date": "1991-04-09",
-      "additional_comments": null,
-      "address": {
-        "address_line1": "712 Camelot Dr.",
-        "address_line2": null,
-        "address_line3": null,
-        "address_line4": null,
-        "city": "College Park",
-        "country_code": "USA",
-        "state_or_province_code": "GA",
-        "zip_code": "30349"
+      "alexandriaId": "157c628f371714d4aaaf9fb80950ec4ba894af56b27a9e01ee1a2621e9edb42c",
+      "capability": "opportunities/exclusions_get",
+      "error": {
+        "code": "invalid_option",
+        "message": "The workflow rejected these input options: give exactly one of sam_number, uei_sam or cage_code",
+        "status": 400
       },
-      "cage_code": null,
-      "classification": "Firm",
-      "creation_date": "2012-07-27",
-      "cross_reference": null,
-      "ct_code": "R",
-      "excluding_agency_code": null,
-      "excluding_agency_name": "Department of Housing and Urban Development",
-      "excluding_agency_org_id": "100000391",
-      "exclusion_program": "Reciprocal",
-      "exclusion_type": "Ineligible (Proceedings Complete)",
-      "first_name": null,
-      "is_fascsa_order": false,
-      "last_name": null,
-      "middle_name": null,
-      "name": "Martin and Martin",
-      "npi": "NA",
-      "open_data_flag": null,
-      "prefix": null,
-      "publication_id": "view-exclusion-details/v3:2026-10-18",
-      "record_status": "Active",
-      "retrieved_at": "2026-10-18T22:35:02Z",
-      "row_number": null,
-      "sam_number": "bf32fd84-e837-4758-a315-4457e3ff5a15",
-      "source": "view_exclusion_details_v3",
-      "source_record_id": "bf32fd84-e837-4758-a315-4457e3ff5a15",
-      "source_url": "https://sam.gov/api/prod/view-exclusion-details/v3/api/exclusion/bf32fd84-e837-4758-a315-4457e3ff5a15",
-      "suffix": null,
-      "termination_date": "Indefinite",
-      "uei_sam": "S9AGLMTJ5LN1",
-      "update_date": "2012-07-27"
+      "feedbackRef": "aOr0seTrJv9",
+      "feedbackToken": "v1.WyIxNTdjNjI4ZjM3MTcxNGQ0YWFhZjlmYjgwOTUwZWM0YmE4OTRhZjU2YjI3YTllMDFlZTFhMjYyMWU5ZWRiNDJjIiwic2FtLWdvdiIsIm9wcG9ydHVuaXRpZXMvZXhjbHVzaW9uc19nZXQiLDE3OTcxNT...",
+      "provider": "sam-gov",
+      "providerRequestId": "dfb79fbc-7449-4fdf-ba30-f116672b4fa3",
+      "workflowRunId": "dfb79fbc-7449-4fdf-ba30-f116672b4fa3"
     }
   ],
-  "requested": "bf32fd84-e837-4758-a315-4457e3ff5a15",
-  "retrieved_at": "2026-10-18T22:35:02Z",
-  "source_url": "https://sam.gov/api/prod/view-exclusion-details/v3/api/exclusion/bf32fd84-e837-4758-a315-4457e3ff5a15"
+  "creditsCost": 0
 }
 ```
 

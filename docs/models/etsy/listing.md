@@ -86,76 +86,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "category": {
-    "full_path_taxonomy_ids": [
-      891
-    ],
-    "level": 3,
-    "name": "Drinkware",
-    "path": "home_and_living.kitchen_and_dining.drink_and_barware.drinkware",
-    "taxonomy_id": 1862
-  },
-  "created_at": 1782096093,
-  "currency": "USD",
-  "description": "Perfect glass for iced coffees, iced teas, sodas or any beverage.  \n20 oz Beer Can Glass",
-  "discount_percent": null,
-  "favorites": 0,
-  "has_variation_pricing": false,
-  "image_count": 1,
-  "images": [
+  "alexandria": [
     {
-      "height": 3000,
-      "image_id": 4798486416,
-      "url": "https://i.etsystatic.com/38814377/r/il/4ec0bd/4798486416/il_fullxfull.4798486416_gd73.jpg",
-      "width": 2250
+      "alexandriaId": "759c74c4caa5ce37debbee489d119cde36fd9247ebd3019cbb0898fc86420917",
+      "capability": "listings/listing",
+      "error": {
+        "code": "missing_option",
+        "message": "listings/listing requires one of listing_id or url.",
+        "status": 400
+      },
+      "feedbackRef": "a-4rO6NDRw6",
+      "feedbackToken": "v1.WyI3NTljNzRjNGNhYTVjZTM3ZGViYmVlNDg5ZDExOWNkZTM2ZmQ5MjQ3ZWJkMzAxOWNiYjA4OThmYzg2NDIwOTE3IiwiZXRzeS1jb20iLCJsaXN0aW5ncy9saXN0aW5nIiwxNzk3MTUwNTQ2XQ.dqPwOGs...",
+      "provider": "etsy-com"
     }
   ],
-  "is_available": true,
-  "is_bestseller": false,
-  "is_customizable": false,
-  "is_digital": false,
-  "is_made_to_order": false,
-  "is_on_vacation": false,
-  "is_sold_out": false,
-  "language": "en-US",
-  "listing_id": 1442569696,
-  "materials": [
-    "Glass"
-  ],
-  "observed_at_ms": 1789767406278,
-  "price": {
-    "amount": "15.00",
-    "amount_minor": 1500,
-    "currency": "USD",
-    "formatted": "$15.00"
-  },
-  "price_usd_minor": 1500,
-  "quantity": 1,
-  "sale_price": null,
-  "sale_price_usd_minor": null,
-  "ships_from_country": "US",
-  "shop": {
-    "avatar_url": "https://i.etsystatic.com/iusa/664aed/96706734/iusa_75x75.96706734_oe94.jpg?version=0",
-    "section_id": null,
-    "section_name": null,
-    "shop_id": 38814377,
-    "shop_name": "AMGDesignsNC",
-    "user_id": 703590372
-  },
-  "shop_subdomain_url": "https://amgdesignsnc.etsy.com/listing/1442569696",
-  "state": "active",
-  "tags": [
-    "Bride To Be"
-  ],
-  "title": "Bride To Be, Iced Coffee Glass, Beer Can Glass, Coffee Glass,",
-  "updated_at": 1782096093,
-  "url": "https://www.etsy.com/listing/1442569696/bride-to-be-iced-coffee-glass-beer-can",
-  "views": null,
-  "when_made": "2020,2023"
+  "creditsCost": 0
 }
 ```
 

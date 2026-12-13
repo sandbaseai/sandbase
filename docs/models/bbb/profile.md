@@ -88,55 +88,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "id": "<id>",
-  "bbb_id": "<bbb_id>",
-  "business_id": "<business_id>",
-  "name": "<name>",
-  "alternate_names": [],
-  "profile_url": "<profile_url>",
-  "complaints_url": "<complaints_url>",
-  "reviews_url": "<reviews_url>",
-  "website": "<website>",
-  "additional_websites": [],
-  "phone": "<phone>",
-  "additional_phones": [],
-  "email": "<email>",
-  "rating": {},
-  "accreditation": {},
-  "dates": {},
-  "years_in_business": 0,
-  "entity_type": "<entity_type>",
-  "number_of_employees": 0,
-  "is_out_of_business": false,
-  "is_hq": false,
-  "is_multi_location": false,
-  "hq_information": {},
-  "business_description": "<business_description>",
-  "products_and_services": "<products_and_services>",
-  "primary_category": "<primary_category>",
-  "primary_category_id": "<primary_category_id>",
-  "categories": [],
-  "has_high_risk_category": false,
-  "address": {},
-  "latitude": 0,
-  "longitude": 0,
-  "service_area_descriptions": [],
-  "service_area_postal_codes": [],
-  "contacts": [],
-  "social_media": [],
-  "local_bbb": {},
-  "reviews_summary": {},
-  "complaints_summary": {},
-  "alerts": [],
-  "latest_reviews": [],
-  "payment_methods": [],
-  "license": {},
-  "source_url": "<source_url>",
-  "observed_at_ms": 0
+  "alexandria": [
+    {
+      "alexandriaId": "befc1e5bacfffa1b3157dc7b377d24839ed2c9b7fff1eaaa840ccfffee94da14",
+      "capability": "businesses/profile",
+      "error": {
+        "code": "missing_option",
+        "message": "businesses/profile requires one of url or bbb_id.",
+        "status": 400
+      },
+      "feedbackRef": "aPD-DemcExF",
+      "feedbackToken": "v1.WyJiZWZjMWU1YmFjZmZmYTFiMzE1N2RjN2IzNzdkMjQ4MzllZDJjOWI3ZmZmMWVhYWE4NDBjY2ZmZmVlOTRkYTE0IiwiYmJiLWJ1c2luZXNzLXByb2ZpbGVzLXJhdGluZ3MtY29tcGxhaW50IiwiYnVzaW...",
+      "provider": "bbb-business-profiles-ratings-complaint"
+    }
+  ],
+  "creditsCost": 0
 }
 ```
 

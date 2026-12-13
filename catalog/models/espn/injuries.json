@@ -1,0 +1,65 @@
+{
+  "name": "espn/injuries",
+  "display_name": "ESPN Injuries",
+  "type": "api",
+  "vendor": "ESPN",
+  "vendor_slug": "espn",
+  "description": "Check NHL, NFL, NBA, MLB or WNBA injuries (Out, IR, day-to-day, questionable) before a game, for tonight's clubs, fantasy lineups or betting/props research; feed athlete_id to `player`.",
+  "tags": [
+    "api",
+    "espn",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "espn",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/espn/injuries"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "league",
+      "sport"
+    ],
+    "properties": {
+      "team": {
+        "type": "string",
+        "description": "Only these teams: one or more ESPN team ids (e.g. 29) or abbreviations (e.g. CBJ, LAL), comma-separated, from `teams`. Common abbreviations ESPN does not use also resolve: NBA WAS to WSH, NYK to NY, GSW to GS, UTA to UTAH, SAS to SA, NOP to NO; NFL WAS to WSH and JAC to JAX. Every named team is returned, with an empty list when ESPN lists no injuries for it. Pattern: ^[A-Za-z0-9]{1,10}(\\s*,\\s*[A-Za-z0-9]{1,10}){0,39}$."
+      },
+      "sport": {
+        "type": "string",
+        "example": "hockey",
+        "description": "ESPN sport slug, e.g. football, soccer, basketball, baseball, hockey (from `leagues` without `sport`). Pattern: ^[a-z][a-z0-9-]*$."
+      },
+      "league": {
+        "type": "string",
+        "example": "mens-college-basketball",
+        "description": "ESPN league slug within the sport: nba, wnba, nfl, mlb, nhl, college-football (from `leagues`). Pattern: ^[a-z0-9][a-z0-9._-]*$."
+      },
+      "status": {
+        "type": "string",
+        "description": "Only players with this status, matched case- and punctuation-insensitively against the status, its abbreviation and its code: e.g. Out, day-to-day, DD, Questionable, IR."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# ESPN Injuries API\n\nNFL, NBA, WNBA, MLB, NHL and college football injury report (who is out, injured reserve, day-to-day, questionable) from `site.api.espn.com/apis/site/v2/sports/{sport}/{league}/injuries` (one keyless request): every team ESPN lists with its injured players, each with athlete_id, name, position, status (Out, Day-To-Day, Questionable, Injured Reserve, IL...), note date, short and long comment, injury type and details when ESPN gives them, and the ESPN player URL, plus the feed timestamp. ESPN omits teams with no injuries from the report (e.g. NHL: 31 of 32 clubs listed), so pass `team` (one or more ESPN team ids or abbreviations, comma-separated, e.g. `MIN,CAR,CBJ` for tonight's clubs): each named team is always returned, a healthy one with an empty list, `count: 0` and a note (one extra request resolves the names against the league's team list; an unknown team is `not_found`). Common abbreviations ESPN does not use resolve for the NBA (WAS, NYK, GSW, UTA, SAS, NOP) and the NFL (WAS, JAC). `status` filters players. Verified for basketball/nba, basketball/wnba, football/nfl, baseball/mlb, hockey/nhl and football/college-football; a league with no listed injuries (offseason, or one ESPN does not report, e.g. soccer) is an empty `teams` list with a `note`. An unknown sport/league, or a league ESPN keeps no injury report for (racing, golf, MMA), is `not_found`.\n\n## When to use\n\nCheck NHL, NFL, NBA, MLB or WNBA injuries (Out, IR, day-to-day, questionable) before a game, for tonight's clubs, fantasy lineups or betting/props research; feed athlete_id to `player`.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/espn/injuries\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"league\": \"mens-college-basketball\", \"sport\": \"hockey\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `league` | string | Yes | ESPN league slug within the sport: nba, wnba, nfl, mlb, nhl, college-football (from `leagues`). Pattern: ^[a-z0-9][a-z0-9._-]*$. |\n| `sport` | string | Yes | ESPN sport slug, e.g. football, soccer, basketball, baseball, hockey (from `leagues` without `sport`). Pattern: ^[a-z][a-z0-9-]*$. |\n| `status` | string | No | Only players with this status, matched case- and punctuation-insensitively against the status, its abbreviation and its code: e.g. Out, day-to-day, DD, Questionable, IR. |\n| `team` | string | No | Only these teams: one or more ESPN team ids (e.g. 29) or abbreviations (e.g. CBJ, LAL), comma-separated, from `teams`. Common abbreviations ESPN does not use also resolve: NBA WAS to WSH, NYK to NY, GSW to GS, UTA to UTAH, SAS to SA, NOP to NO; NFL WAS to WSH and JAC to JAX. Every named team is returned, with an empty list when ESPN lists no injuries for it. Pattern: ^[A-Za-z0-9]{1,10}(\\s*,\\s*[A-Za-z0-9]{1,10}){0,39}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"7a2b8680c6886ac6e4702bfc5fad8d0a011633b785b3f610b128182503930087\",\n      \"capability\": \"sports-data/injuries\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"The workflow could not find that resource.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"abhNomMVAuH\",\n      \"feedbackToken\": \"v1.WyI3YTJiODY4MGM2ODg2YWM2ZTQ3MDJiZmM1ZmFkOGQwYTAxMTYzM2I3ODViM2Y2MTBiMTI4MTgyNTAzOTMwMDg3IiwiZXNwbi1jb20iLCJzcG9ydHMtZGF0YS9pbmp1cmllcyIsMTc5NzE1MDU0Ml0.3C...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"espn-com\",\n      \"providerRequestId\": \"6e84d080-6273-44ab-91a8-5d92e4662aa4\",\n      \"workflowRunId\": \"6e84d080-6273-44ab-91a8-5d92e4662aa4\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from ESPN through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/espn/injuries",
+  "created_at": "2026-12-13T08:26:17.95Z"
+}

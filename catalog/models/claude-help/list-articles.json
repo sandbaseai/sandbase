@@ -1,0 +1,68 @@
+{
+  "name": "claude-help/list-articles",
+  "display_name": "Claude Help Center List Articles",
+  "type": "api",
+  "vendor": "Claude Help Center",
+  "vendor_slug": "claude-help",
+  "description": "To browse one area of the Claude Help Center, for example all Team and Enterprise plan articles or all Claude Code articles, before reading them with get_article.",
+  "tags": [
+    "api",
+    "claude-help",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "claude-help",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/claude-help/list-articles"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "Alternatively a pasted collection URL, e.g. https://support.claude.com/en/collections/4078531-claude. Pattern: ^https?://."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Defaults to 100."
+      },
+      "locale": {
+        "type": "string",
+        "example": "en",
+        "description": "Locale to list. Defaults to the locale in the path or URL, else `en`."
+      },
+      "offset": {
+        "type": "number",
+        "example": 10,
+        "description": "Defaults to 0."
+      },
+      "collection": {
+        "type": "string",
+        "example": "4078531",
+        "description": "Collection id or path, e.g. `4078531`, `9387370-team-and-enterprise-plans` or `/en/collections/4078531-claude`."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Claude Help Center List Articles API\n\nEvery article in one Claude Help Center collection (GET /{locale}/collections/{id}.json, the collection page's JSON twin), subcollections flattened in page order with each article's section path, plus the collection's breadcrumb and subcollections. Paginated with `limit`/`offset`.\n\n## When to use\n\nTo browse one area of the Claude Help Center, for example all Team and Enterprise plan articles or all Claude Code articles, before reading them with get_article.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/claude-help/list-articles\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `collection` | string | No | Collection id or path, e.g. `4078531`, `9387370-team-and-enterprise-plans` or `/en/collections/4078531-claude`. |\n| `limit` | number | No | Defaults to 100. |\n| `locale` | string | No | Locale to list. Defaults to the locale in the path or URL, else `en`. |\n| `offset` | number | No | Defaults to 0. |\n| `url` | string | No | Alternatively a pasted collection URL, e.g. https://support.claude.com/en/collections/4078531-claude. Pattern: ^https?://. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"articles\": [\n    {\n      \"article_id\": \"12138966\",\n      \"collection_id\": \"4078531\",\n      \"section\": null,\n      \"section_path\": [],\n      \"summary\": null,\n      \"title\": \"Release notes\",\n      \"updated_at\": \"2026-10-21T19:10:59Z\",\n      \"url\": \"https://support.claude.com/en/articles/12138966-release-notes\"\n    }\n  ],\n  \"collection\": {\n    \"article_count\": 85,\n    \"breadcrumbs\": [],\n    \"collection_id\": \"4078531\",\n    \"description\": \"Get started with Claude across everyday conversations, projects, and files.\",\n    \"name\": \"Claude\",\n    \"slug\": \"claude\",\n    \"url\": \"https://support.claude.com/en/collections/4078531-claude\"\n  },\n  \"count\": 20,\n  \"locale\": \"en\",\n  \"next_offset\": 20,\n  \"observed_at_ms\": 1792694082328,\n  \"query\": {\n    \"limit\": 20,\n    \"offset\": 0\n  },\n  \"source_url\": \"https://support.claude.com/en/collections/4078531-claude.json\",\n  \"subcollections\": [\n    {\n      \"article_count\": 8,\n      \"collection_id\": \"9811058\",\n      \"description\": null,\n      \"name\": \"Get started with Claude\",\n      \"parent_collection_id\": \"4078531\",\n      \"slug\": \"get-started-with-claude\",\n      \"url\": \"https://support.claude.com/en/collections/9811058-get-started-with-claude\"\n    }\n  ],\n  \"total_count\": 85\n}\n```\n\n## Notes\n\n- Data comes from Claude Help Center through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/claude-help/list-articles",
+  "created_at": "2026-12-13T12:13:06.439Z"
+}

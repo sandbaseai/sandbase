@@ -94,30 +94,30 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "id": "immix.xyz",
-      "name": "IMMIX",
-      "domain": "immix.xyz",
-      "url": "https://fireround.dev/companies/immix.xyz",
-      "description": "a trading firm that helps payment companies exchange stablecoins between currencies",
-      "sector": "fintech",
-      "headquarters": "London",
-      "rounds_total": 1,
-      "total_raised_usd_millions": 3.5,
+      "description": "a consumer brand",
+      "domain": null,
+      "headquarters": "CHARLESTON, SC, UNITED STATES",
+      "id": "kreatures-of-habit",
       "latest_round": {
+        "announced_on": "2026-12-12",
         "stage": "other",
-        "stage_as_written": "funding round",
-        "announced_on": "2026-10-08"
-      }
+        "stage_as_written": "Regulation Crowdfunding raise"
+      },
+      "name": "Kreatures of Habit",
+      "rounds_total": 1,
+      "sector": null,
+      "total_raised_usd_millions": 0.938,
+      "url": "https://fireround.dev/companies/kreatures-of-habit"
     }
   ],
-  "total": 6,
-  "next_page": 2
+  "next_page": 2,
+  "total": 4323
 }
 ```
 

@@ -92,7 +92,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -102,27 +102,40 @@ Example response published by the data provider, trimmed: lists keep their first
   "records": [
     {
       "agency": {
-        "id": "500020367",
-        "name": "500020367"
+        "id": "100000000",
+        "name": "DEPT OF DEFENSE"
       },
       "archive": {
         "date": "2026-09-30",
         "type": "auto15"
       },
-      "attachments": [],
-      "attachments_retrieved": false,
+      "attachments": [
+        {
+          "access": "public",
+          "attachment_id": "3a581e3518864c06b73a568b2cf93b11",
+          "deleted": false,
+          "kind": "file",
+          "mime_type": ".docx",
+          "posted_at": "2026-09-02T16:47:56Z",
+          "resource_id": "1e976d5f6e5d4f3caec760acbdd91501",
+          "size_bytes": 209920,
+          "source_url": "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/1e976d5f6e5d4f3caec760acbdd91501/download?&token=",
+          "title": "PWS HVAC-2 SEP.docx"
+        }
+      ],
+      "attachments_retrieved": true,
       "award": null,
       "classification_code": "J041",
       "description": "Combined Synopsis/Solicitation\n\nAFLCMC/PZI Installation Contracting Support\n\nWright Patterson AFB, OH 45433\n\nDate: 2 SEP 2026\n\nTitle: AFIT HVAC CLEANING\n\nReq...",
       "description_is_excerpt": false,
       "detail_level": "full",
       "history": null,
-      "is_active": true,
+      "is_active": false,
       "is_amendment": false,
-      "is_archived": false,
+      "is_archived": true,
       "is_cancelled": false,
       "is_latest": false,
-      "latest_opportunity_id": "e4b01867044a4f0b9b56d506297ba84b",
+      "latest_opportunity_id": "e36970abe5304bca87efd974ec7bd6bf",
       "modification_count": null,
       "naics_codes": [
         "561790"
@@ -130,9 +143,20 @@ Example response published by the data provider, trimmed: lists keep their first
       "notice_type": "combined_synopsis_solicitation",
       "notice_type_code": "k",
       "notice_type_label": "Combined Synopsis/Solicitation",
-      "office": null,
+      "office": {
+        "id": "500020367",
+        "name": "FA8601  AFLCMC PZIO"
+      },
       "opportunity_id": "a9da8c51e84a4b72a9897a6f483845e3",
-      "organization_hierarchy": [],
+      "organization_hierarchy": [
+        {
+          "code": null,
+          "id": "100000000",
+          "level": 1,
+          "name": "DEPT OF DEFENSE",
+          "type": null
+        }
+      ],
       "parent_opportunity_id": null,
       "place_of_performance": {
         "city": {
@@ -152,7 +176,7 @@ Example response published by the data provider, trimmed: lists keep their first
       },
       "points_of_contact": [
         {
-          "email": "contact@example.gov",
+          "email": "adam.holden.1@us.af.mil",
           "name": "Adam Holden",
           "phone": null,
           "title": null,
@@ -168,20 +192,20 @@ Example response published by the data provider, trimmed: lists keep their first
       "set_aside": "SBA",
       "set_aside_label": "Total Small Business Set-Aside (FAR 19.5)",
       "solicitation_number": "FA860126Q0141",
-      "source_status": "published",
+      "source_status": "published,archived",
       "source_url": "https://sam.gov/opp/a9da8c51e84a4b72a9897a6f483845e3/view",
-      "status": "open",
+      "status": "closed",
       "title": "HVAC CLEANING",
-      "updated_at": "2026-09-03T14:54:09Z",
+      "updated_at": "2026-10-01T05:07:47Z",
       "version": "2"
     }
   ],
-  "retrieved_at": "2026-09-09T00:00:00Z",
+  "retrieved_at": "2026-12-13T08:30:05Z",
   "schema_version": "1.0.0",
-  "source_updated_at": "2026-09-03T14:54:09Z",
-  "upstream_requests": 1,
+  "source_updated_at": "2026-10-01T05:07:47Z",
+  "upstream_requests": 3,
   "warnings": [
-    "notice a9da8c51e84a4b72a9897a6f483845e3: organization lookup unavailable; agency name falls back to the organization id"
+    "this notice version has been superseded; the current version is e36970abe5304bca87efd974ec7bd6bf"
   ]
 }
 ```

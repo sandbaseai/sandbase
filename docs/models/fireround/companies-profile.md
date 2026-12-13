@@ -86,66 +86,109 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "id": "supabase",
-  "name": "Supabase",
-  "domain": "supabase.com",
-  "url": "https://fireround.dev/companies/supabase",
   "description": "a leader in agentic infrastructure and open source Postgres development platform",
-  "sector": "ai infrastructure",
+  "domain": "supabase.com",
   "headquarters": "San Francisco",
-  "total_raised_usd_millions": 916,
+  "id": "supabase",
+  "investors": [
+    {
+      "domain": "coatue.com",
+      "id": "coatue",
+      "name": "Coatue",
+      "rounds_led": 2,
+      "rounds_participated": 5,
+      "url": "https://fireround.dev/investors/coatue"
+    }
+  ],
   "latest_round": {
-    "stage": "growth",
-    "stage_as_written": "growth equity",
     "amount": {
-      "usd_millions": 150,
-      "as_written": "US$150 million"
+      "as_written": "US$150 million",
+      "usd_millions": 150
     },
     "announced_on": "2026-10-02",
     "certainty": "announced",
+    "earlier_round": false,
     "lead_investors": [
       "GIC"
     ],
     "other_investors": [
-      "IronArc"
+      "CapitalG"
     ],
     "primary_source": "https://www.prnewswire.com/news-releases/supabase-announces-150m-in-new-funding-and-turso-acquisition-302896752.html",
-    "earlier_round": false
+    "stage": "growth",
+    "stage_as_written": "growth equity",
+    "valuation": {
+      "as_written": "US$10.65 billion",
+      "basis": "unknown",
+      "usd_millions": 10650
+    }
   },
+  "name": "Supabase",
   "rounds": [
     {
-      "stage": "growth",
-      "stage_as_written": "growth equity",
       "amount": {
-        "usd_millions": 150,
-        "as_written": "US$150 million"
+        "as_written": "US$150 million",
+        "usd_millions": 150
       },
       "announced_on": "2026-10-02",
       "certainty": "announced",
+      "earlier_round": false,
       "lead_investors": [
         "GIC"
       ],
       "other_investors": [
-        "IronArc"
+        "CapitalG"
       ],
       "primary_source": "https://www.prnewswire.com/news-releases/supabase-announces-150m-in-new-funding-and-turso-acquisition-302896752.html",
-      "earlier_round": false
+      "stage": "growth",
+      "stage_as_written": "growth equity",
+      "valuation": {
+        "as_written": "US$10.65 billion",
+        "basis": "unknown",
+        "usd_millions": 10650
+      }
     }
   ],
-  "investors": [
-    {
-      "id": "peak-xv",
-      "name": "Peak XV Partners",
-      "domain": "peakxv.com",
-      "url": "https://fireround.dev/investors/peak-xv",
-      "rounds_led": 2,
-      "rounds_participated": 1
-    }
-  ]
+  "sector": "ai infrastructure",
+  "stated_total_raised": {
+    "as_written": "over $1 billion",
+    "exceeds_rounds_sum": false,
+    "quote": "bringing total capital raised to over $1 billion",
+    "rounds_sum_usd_millions": 996,
+    "source": "https://supabase.com/blog/supabase-series-f",
+    "stage": "series_d_plus",
+    "stage_as_written": "Series F",
+    "stated_on": "2026-06-04",
+    "usd_millions": 1000
+  },
+  "total_raised_usd_millions": 1146,
+  "url": "https://fireround.dev/companies/supabase",
+  "valuation_history": {
+    "latest": {
+      "announced_on": "2026-10-02",
+      "as_written": "US$10.65 billion",
+      "basis": "unknown",
+      "certainty": "announced",
+      "stage": "growth",
+      "stage_as_written": "growth equity",
+      "usd_millions": 10650
+    },
+    "stated": [
+      {
+        "announced_on": "2026-10-02",
+        "as_written": "US$10.65 billion",
+        "basis": "unknown",
+        "certainty": "announced",
+        "stage": "growth",
+        "stage_as_written": "growth equity",
+        "usd_millions": 10650
+      }
+    ]
+  }
 }
 ```
 

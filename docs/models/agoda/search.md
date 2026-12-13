@@ -104,83 +104,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "adults": 2,
-  "check_in": "2026-11-19",
-  "check_out": "2026-11-21",
-  "children": 0,
-  "city_id": 13170,
-  "city_name": "Ho Chi Minh City",
-  "count": 11,
-  "currency": "USD",
-  "is_complete": true,
-  "landmark_id": 1518284,
-  "next_page": 2,
-  "nights": 2,
-  "observed_at_ms": 1792518164746,
-  "page": 1,
-  "page_size": 10,
-  "properties": [
+  "alexandria": [
     {
-      "accommodation_type_id": 29,
-      "agoda_review_count": 658,
-      "agoda_review_score": 7.5,
-      "area": "Bình Thạnh",
-      "area_id": 61314,
-      "bathrooms": 1,
-      "bedrooms": null,
-      "beds": 1,
-      "cancellation_type": "FreeCancellation",
-      "city": "Ho Chi Minh City",
-      "city_id": 13170,
-      "country": "Vietnam",
-      "country_code": "VN",
-      "default_name": "Landmark 81 & Vinhomes - ZEN Saigon Citypoint",
-      "free_cancellation_until": "2026-11-17T00:00:00.000+07:00",
-      "image_url": "https://pix8.agoda.net/hotelImages/66755965/0/e637908a96ebf4117bb7e0022bf89318.jpeg?ce=3",
-      "is_available": true,
-      "is_ready": true,
-      "is_sponsored": false,
-      "latitude": 10.795099258422852,
-      "longitude": 106.72203063964844,
-      "name": "Landmark 81 & Vinhomes - ZEN Saigon Citypoint",
-      "nearest_landmark": {
-        "distance_m": 2924.76,
-        "name": "Saigon Opera House (Ho Chi Minh Municipal Theater)"
+      "alexandriaId": "544e38f41b99e56f9d05c166c2ce384dc6934d5a163ac6080d61630f1fc7a44e",
+      "capability": "hotels/search",
+      "error": {
+        "code": "invalid_option",
+        "message": "The workflow rejected these input options: landmark_id: one of `landmark_id` or `city_id` is required",
+        "status": 400
       },
-      "pay_at_hotel": false,
-      "pay_later": true,
-      "price": {
-        "currency": "USD",
-        "per_night_exclusive": 50.44,
-        "per_night_exclusive_original": 50.44,
-        "per_night_inclusive": 54.48,
-        "per_night_inclusive_original": 54.48,
-        "total_exclusive": 100.88,
-        "total_inclusive": 108.96,
-        "total_inclusive_crossed_out": null
-      },
-      "property_id": 66755965,
-      "property_type": "NonHotel",
-      "result_type": "NormalProperty",
-      "review_count": 658,
-      "review_score": 7.5,
-      "room_size_sqm": 59,
-      "rooms_left": 1,
-      "star_rating": 5,
-      "supplier_id": 332,
-      "url": "https://www.agoda.com/celavie-serviced-apartment-the-landmark-81/hotel/ho-chi-minh-city-vn.html"
+      "feedbackRef": "atKvEAyXScy",
+      "feedbackToken": "v1.WyI1NDRlMzhmNDFiOTllNTZmOWQwNWMxNjZjMmNlMzg0ZGM2OTM0ZDVhMTYzYWM2MDgwZDYxNjMwZjFmYzdhNDRlIiwiYWdvZGEtY29tIiwiaG90ZWxzL3NlYXJjaCIsMTc5NzE1MDUxNF0.sSnXjS5qrt...",
+      "provider": "agoda-com",
+      "providerRequestId": "248fa22d-a682-4355-8556-954b272ce21e",
+      "workflowRunId": "248fa22d-a682-4355-8556-954b272ce21e"
     }
   ],
-  "rooms": 1,
-  "scope": "landmark",
-  "scope_name": "Landmark 81 SkyView",
-  "sort": "recommended",
-  "source_url": "https://www.agoda.com/search?poi=1518284&city=13170&checkIn=2026-11-19&los=2&rooms=1&adults=2&children=0&currency=USD",
-  "total_properties": 395
+  "creditsCost": 0
 }
 ```
 

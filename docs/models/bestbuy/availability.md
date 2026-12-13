@@ -94,19 +94,19 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "buttons": [
     {
-      "buttonState": "SEE_DETAILS",
+      "buttonState": "SOLD_OUT",
       "condition": "NEW",
-      "displayText": "See Details",
+      "displayText": "Unavailable Nearby",
       "fulfillmentOption": null,
       "hyperlinkUrl": null,
-      "planButtonState": null,
-      "planDisplayText": null,
+      "planButtonState": "SOLD_OUT",
+      "planDisplayText": "Sold Out",
       "secondaryButtonState": null,
       "secondaryDisplayText": null,
       "skuId": "6507524"
@@ -140,7 +140,7 @@ Example response published by the data provider, trimmed: lists keep their first
       "sku": "6507524"
     }
   ],
-  "observed_at_ms": 1795084663439,
+  "observed_at_ms": 1797150526539,
   "pickup": [
     {
       "installationEligible": null,
@@ -159,7 +159,7 @@ Example response published by the data provider, trimmed: lists keep their first
           "maxDate": null,
           "minDate": null,
           "minPickupInHours": null,
-          "pickupEligible": true,
+          "pickupEligible": false,
           "preorderable": null,
           "promiseByStreetDate": null,
           "quantity": null,
@@ -167,50 +167,16 @@ Example response published by the data provider, trimmed: lists keep their first
           "whenAvailableFlag": null
         }
       ],
-      "maximumDistanceChecked": 218.6,
+      "maximumDistanceChecked": null,
       "nearbyLocation": null,
-      "nearbyLocations": [
-        {
-          "availability": [
-            {
-              "backordered": null,
-              "condition": "NEW",
-              "displayDateType": null,
-              "downloadEligible": null,
-              "emailEligible": null,
-              "fulfillDate": null,
-              "fulfillmentType": null,
-              "inStoreOnly": false,
-              "inStoreServices": null,
-              "instoreInventoryAvailable": false,
-              "maxDate": null,
-              "minDate": null,
-              "minPickupInHours": null,
-              "pickupEligible": true,
-              "preorderable": null,
-              "promiseByStreetDate": null,
-              "quantity": null,
-              "restrictions": null,
-              "whenAvailableFlag": null
-            }
-          ],
-          "distance": 6.2,
-          "installationEligible": null,
-          "store": {
-            "city": "Maplewood",
-            "name": "Maplewood",
-            "storeId": "10",
-            "zip": "55109"
-          }
-        }
-      ],
-      "numberOfStoresChecked": 25,
+      "nearbyLocations": null,
+      "numberOfStoresChecked": null,
       "sku": "6507524",
       "store": {
-        "city": "Roseville",
-        "name": "Roseville",
+        "city": null,
+        "name": null,
         "storeId": "7",
-        "zip": "55113"
+        "zip": null
       }
     }
   ],
@@ -222,12 +188,12 @@ Example response published by the data provider, trimmed: lists keep their first
       "in_store_inventory": false,
       "latest_date": null,
       "min_pickup_in_hours": null,
-      "pickup_eligible": true,
-      "promise": "Pickup eligibility reported without a pickup date; not confirmed by Best Buy",
+      "pickup_eligible": false,
+      "promise": "Not available for store pickup",
       "quantity_indicator": null,
-      "status": "unconfirmed",
+      "status": "unavailable",
       "store_id": "7",
-      "store_name": "Roseville"
+      "store_name": null
     }
   ],
   "shipping": [
@@ -247,7 +213,7 @@ Example response published by the data provider, trimmed: lists keep their first
           "inStoreOnly": false,
           "installationEligible": false,
           "levelOfServices": null,
-          "preorderable": null,
+          "preorderable": false,
           "promiseByStreetDate": null,
           "restrictions": null,
           "shippingEligible": false,

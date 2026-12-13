@@ -98,7 +98,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -107,59 +107,52 @@ Example response published by the data provider, trimmed: lists keep their first
   "country": "US",
   "currency": "USD",
   "filters": null,
-  "filters_applied": [
-    {
-      "id": "brand",
-      "values": [
-        "Jordan"
-      ]
-    }
-  ],
-  "limit": 5,
+  "filters_applied": [],
+  "limit": 20,
   "next_page": 2,
-  "observed_at_ms": 1791622319476,
+  "observed_at_ms": 1797150616450,
   "page": 1,
-  "page_count": 200,
+  "page_count": 50,
   "products": [
     {
       "ask_levels": [
         {
-          "count": 649,
+          "count": 2566,
           "expected_delivery": null,
-          "inventory_type": "DFS",
+          "inventory_type": "STANDARD",
           "latest_delivery": null,
           "level": "standard",
-          "lowest_ask": 322,
-          "lowest_ask_with_fee": 337.55
+          "lowest_ask": 256,
+          "lowest_ask_with_fee": 270.95
         }
       ],
       "brand": "Jordan",
       "categories": [
         "sneakers"
       ],
-      "description": "The Jordan 4 Retro London gives the AJ4 a look shaped by the city in its name. Dark Smoke Grey suede and textured overlays create a worn, concrete inspired a...",
+      "description": "The Jordan 11 Retro Space Jam (2026) brings back a colorway tied to Michael Jordan’s on-screen footwear in the 1996 film Space Jam. Black, Varsity Royal, and...",
       "gender": "men",
-      "highest_bid": 735,
-      "highest_bid_updated_at": "2026-10-06T02:23:27Z",
-      "id": "01a03f66-f332-702b-803f-c3141b318ae5",
-      "image_url": "https://images.stockx.com/images/Air-Jordan-4-Retro-London.jpg?fit=fill&bg=FFFFFF&w=140&h=100&fm=webp&auto=compress&q=90&dpr=2&trim=color&updated_at=1790958883",
+      "highest_bid": 353,
+      "highest_bid_updated_at": "2026-12-13T03:22:40Z",
+      "id": "019f14f1-e446-70d3-b6e6-ab3eda37e02e",
+      "image_url": "https://images.stockx.com/images/Air-Jordan-11-Retro-Space-Jam-2026.jpg?fit=fill&bg=FFFFFF&w=140&h=100&fm=webp&auto=compress&q=90&dpr=2&trim=color&updated_at...",
       "listing_type": "STANDARD",
-      "lowest_ask": 322,
-      "lowest_ask_updated_at": "2026-10-09T04:24:22Z",
-      "model": "Jordan 4 Retro",
+      "lowest_ask": 256,
+      "lowest_ask_updated_at": "2026-12-13T07:13:02Z",
+      "model": "Jordan 11 Retro",
       "primary_title": null,
       "product_category": "sneakers",
-      "release_date": "2026-09-12",
+      "release_date": "2026-12-12",
       "secondary_title": null,
-      "title": "Jordan 4 Retro London",
-      "url": "https://stockx.com/air-jordan-4-retro-london",
-      "url_key": "air-jordan-4-retro-london",
+      "title": "Jordan 11 Retro Space Jam (2026)",
+      "url": "https://stockx.com/air-jordan-11-retro-space-jam-2026",
+      "url_key": "air-jordan-11-retro-space-jam-2026",
       "variant_count": 25,
       "variant_id": null,
       "variant_size": null
     }
   ],
-  "result_count": 5,
+  "result_count": 20,
   "seo": {
     "blurb": "Buy and Sell Sneakers on StockX. Every item is Verified by StockX or sent directly from a StockX Verified Seller.",
     "title": "Sneakers"

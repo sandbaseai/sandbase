@@ -94,28 +94,26 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "data": [
+  "alexandria": [
     {
-      "holderId": "<holderId>",
-      "holdingType": "<holdingType>",
-      "company": {},
-      "fund": {},
-      "reportDate": "<reportDate>",
-      "filingDate": "<filingDate>",
-      "shares": 0,
-      "currency": "<currency>",
-      "value": 0,
-      "sharesChange": 0,
-      "sharesChangePercent": 0,
-      "valueChange": 0,
-      "percentOfPortfolio": 0,
-      "sources": []
+      "alexandriaId": "d63f658cd639e42c769977f51f391bb2500ea600ddf4f93f383de4866772b6de",
+      "capability": "ownership/holder-holdings",
+      "error": {
+        "code": "invalid_option",
+        "message": "Fiscal.ai rejected these options. Check the company identifiers and the event key.",
+        "status": 400
+      },
+      "feedbackRef": "ax1R6pKfaOf",
+      "feedbackToken": "v1.WyJkNjNmNjU4Y2Q2MzllNDJjNzY5OTc3ZjUxZjM5MWJiMjUwMGVhNjAwZGRmNGY5M2YzODNkZTQ4NjY3NzJiNmRlIiwiZmlzY2FsLWFpIiwib3duZXJzaGlwL2hvbGRlci1ob2xkaW5ncyIsMTc5NzE1MD...",
+      "provider": "fiscal-ai",
+      "providerRequestId": "8f803616-3e41-47a6-b1ba-72ab768d74c1"
     }
-  ]
+  ],
+  "creditsCost": 0
 }
 ```
 

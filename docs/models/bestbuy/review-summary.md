@@ -86,16 +86,16 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "country": "US",
-  "observed_at_ms": 1788825600000,
+  "observed_at_ms": 1797150526459,
   "sku": "6507524",
   "summary": {
     "rating": 4.7,
-    "review_count": 598,
+    "review_count": 554,
     "syndicated": []
   }
 }

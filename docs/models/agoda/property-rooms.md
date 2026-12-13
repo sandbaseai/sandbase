@@ -98,97 +98,89 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "accommodation_type": "Entire House",
+  "accommodation_type": "Hotel",
   "address": {
-    "area": "Bình Thạnh",
-    "city": "Ho Chi Minh City",
-    "city_id": 13170,
-    "country": "Vietnam",
-    "country_id": 38,
-    "full": "Bình Thạnh, Ho Chi Minh City, Vietnam",
-    "postal_code": null,
-    "street": "720A Điện Biên Phủ, Khu phố 5, Thạnh Mỹ Tây, Hồ Chí Minh, Việt Nam"
+    "area": "Malaga City Center",
+    "city": "Málaga",
+    "city_id": 12521,
+    "country": "Spain",
+    "country_id": 167,
+    "full": "Av. de la Aurora, 31, Distrito Centro, Malaga City Center, Málaga, Spain, 29002",
+    "postal_code": "29002",
+    "street": "Av. de la Aurora, 31, Distrito Centro"
   },
   "adults": 2,
-  "check_in": "2026-11-19",
-  "check_out": "2026-11-21",
-  "child_policies": [
-    {
-      "description": "Stay for free if using existing bedding. Note, if you need a cot, it may incur an extra charge and is subject to availability.",
-      "is_infant": true,
-      "policy": "Infant 0-2 year(s)"
-    }
-  ],
+  "check_in": "2027-01-12",
+  "check_out": "2027-01-13",
+  "child_policies": [],
   "children": 0,
   "currency": "USD",
-  "english_name": "Landmark Plus 1BR - w/ Bathtub",
+  "english_name": "Hotel Málaga Alameda Centro, Affiliated by Melia",
   "is_data_ready": true,
-  "is_nha": true,
-  "latitude": 10.79514915563495,
-  "longitude": 106.72241646964196,
-  "name": "Landmark Plus 1BR - w/ Bathtub",
-  "nights": 2,
-  "observed_at_ms": 1792518170815,
-  "offer_count": 1,
-  "property_id": 96461587,
-  "room_type_count": 1,
+  "is_nha": false,
+  "latitude": 36.7160568237305,
+  "longitude": -4.43283319473267,
+  "name": "Hotel Málaga Alameda Centro, Affiliated by Melia",
+  "nights": 1,
+  "observed_at_ms": 1797150514906,
+  "offer_count": 52,
+  "property_id": 10,
+  "room_type_count": 6,
   "room_types": [
     {
       "amenities": [
         "Air conditioning"
       ],
       "bed_summary": "1 queen bed",
-      "cheapest_price": 30.57,
-      "image_url": "https://pix8.agoda.net/hotelImages/96461587/0/5cdf898d21f0979fd42164229a9b6267.jpg?ce=3&s=208x117&ar=16x9",
+      "cheapest_price": 132.36,
+      "image_url": "https://q-xx.bstatic.com/xdata/images/hotel/max300/940365991.jpg?k=6cde26a3ef0520245088c3c23aafb37a3e32df90e14702dcb962d79a4b61b3b2&o=",
       "is_dormitory": false,
       "max_extra_beds": 0,
       "max_occupancy": 2,
-      "name": "home",
+      "name": "Standard Room",
       "number_of_beds": "1 bed",
       "offers": [
         {
-          "benefits": [
-            "Free WiFi"
-          ],
-          "book_on_request": true,
-          "booking_key": "1599678667|False|False|False|2|30.57",
+          "benefits": [],
+          "book_on_request": false,
+          "booking_key": "351704775|True|False|False|2|132.36",
           "breakfast_included": false,
-          "cancellation_code": "5D100P_100P",
-          "cancellation_description": "Stay flexible! Cancel for free before November 14, 2026 Any cancellation received within 5 days prior to the arrival date will be charged for the entire stay...",
-          "cancellation_title": "Cancel for free before November 14, 2026",
+          "cancellation_code": "365D100P_100P",
+          "cancellation_description": "This special offer includes an extra-low price, but cannot be amended or cancelled. In case of a no-show, the property will not refund the booking. If you're...",
+          "cancellation_title": "Non-refundable (Low price!)",
           "currency": "USD",
-          "free_cancellation": true,
+          "free_cancellation": false,
           "max_occupancy": 2,
-          "name": "home",
+          "name": "Standard Room",
           "occupancy": 2,
-          "offer_uid": "981efa0b-529e-2191-7e68-70994ae3e637",
-          "per_night_exclusive": 30.57,
-          "per_night_inclusive": 33.02,
-          "rate_plan_id": 24412185,
-          "rooms_left": 1,
+          "offer_uid": "8b28f95b-4131-1b4d-2536-d211bd0e7cf1",
+          "per_night_exclusive": 132.36,
+          "per_night_inclusive": 145.6,
+          "rate_plan_id": 1197547,
+          "rooms_left": 21,
           "supplier_id": 332,
           "supplier_name": "Agoda.com",
-          "taxes_and_fees": 4.9,
+          "taxes_and_fees": 13.24,
           "taxes_and_surcharges": [
-            "Service charge 5%"
+            "Tax 10%"
           ],
-          "total_exclusive": 61.14,
-          "total_inclusive": 66.04,
+          "total_exclusive": 132.36,
+          "total_inclusive": 145.6,
           "total_pay_at_property": null,
-          "urgency_message": "Our last room!"
+          "urgency_message": "Limited availability"
         }
       ],
-      "room_type_id": 1599678667
+      "room_type_id": 351704775
     }
   ],
   "rooms": 1,
-  "source_url": "https://www.agoda.com/search?hotel=96461587&selectedproperty=96461587&checkIn=2026-11-19&los=2&rooms=1&adults=2&children=0&currency=USD",
-  "star_rating": 1.5,
-  "taxes_and_surcharges": "Service charge 5%, Tax 8%"
+  "source_url": "https://www.agoda.com/search?hotel=10&selectedproperty=10&checkIn=2027-01-12&los=1&rooms=1&adults=2&children=0&currency=USD",
+  "star_rating": 4,
+  "taxes_and_surcharges": "Tax 10%"
 }
 ```
 

@@ -1,0 +1,56 @@
+{
+  "name": "workable/company-jobs",
+  "display_name": "Workable Company Jobs",
+  "type": "api",
+  "vendor": "Workable",
+  "vendor_slug": "workable",
+  "description": "List every board posting of an employer found through search (pass its company.id) or from a pasted jobs.workable.com/company/ URL.",
+  "tags": [
+    "api",
+    "workable",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "workable",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/workable/company-jobs"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Short company id from jobs.workable.com/company/<id>/, or the account UUID search returns as company.id. Pattern: ^[A-Za-z0-9-]{8,64}$."
+      },
+      "url": {
+        "type": "string",
+        "description": "Pasted company page URL instead of id."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "next_cursor from the previous page; send the same id or url with it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Workable Company Jobs API\n\nOne employer's profile on the public Workable job board and its published postings, by company id (the short id in jobs.workable.com/company/<id>/, or the account UUID search returns as company.id) or a pasted company URL: name, website, logo, about text, total posting count and 20 postings per page in the same shape as search items.\n\n## When to use\n\nList every board posting of an employer found through search (pass its company.id) or from a pasted jobs.workable.com/company/ URL. Pass next_cursor back as cursor for the next page; use board_job for one posting's full text. For an employer's own careers page use employer_jobs.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/workable/company-jobs\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cursor` | string | No | next_cursor from the previous page; send the same id or url with it. |\n| `id` | string | No | Short company id from jobs.workable.com/company/<id>/, or the account UUID search returns as company.id. Pattern: ^[A-Za-z0-9-]{8,64}$. |\n| `url` | string | No | Pasted company page URL instead of id. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"46d687510dcc0c422a4b02cef52b8ecc6eac9612f173251447edffa53a3fcc5a\",\n      \"capability\": \"jobs/company_jobs\",\n      \"error\": {\n        \"code\": \"missing_option\",\n        \"message\": \"jobs/company_jobs requires one of id or url.\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"azOClyb29WP\",\n      \"feedbackToken\": \"v1.WyI0NmQ2ODc1MTBkY2MwYzQyMmE0YjAyY2VmNTJiOGVjYzZlYWM5NjEyZjE3MzI1MTQ0N2VkZmZhNTNhM2ZjYzVhIiwid29ya2FibGUiLCJqb2JzL2NvbXBhbnlfam9icyIsMTc5NzE1MDYzM10.IkfM9e...\",\n      \"provider\": \"workable\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from Workable through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/workable/company-jobs",
+  "created_at": "2026-12-13T08:11:38.552Z"
+}

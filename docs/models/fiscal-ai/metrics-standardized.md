@@ -70,20 +70,22 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "metrics": [
     {
-      "standardizedMetricId": "<standardizedMetricId>",
-      "metricName": "<metricName>",
-      "metricFormat": "<metricFormat>",
-      "statementType": "<statementType>",
-      "isPointInTime": false,
-      "isCurrency": false,
       "headers": [],
-      "reportingTemplates": []
+      "isCurrency": true,
+      "isPointInTime": false,
+      "metricFormat": "number",
+      "metricName": "Total Revenues",
+      "reportingTemplates": [
+        "Standard"
+      ],
+      "standardizedMetricId": "income_statement_total_revenues",
+      "statementType": "Income Statement"
     }
   ]
 }

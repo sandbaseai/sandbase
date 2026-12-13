@@ -94,57 +94,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "by_country": [
+  "alexandria": [
     {
-      "country": "AT",
-      "country_iso3": "AUT",
-      "country_name": "Austria",
-      "first_measure_date": "1975-12-30",
-      "last_measure_date": "2025-08-04",
-      "last_notified": "2025-08-06",
-      "measures": 32
-    }
-  ],
-  "celex": "32019L1937",
-  "count": 17,
-  "country_filter": "DE",
-  "limit": 50,
-  "member_states_with_measures": 27,
-  "next_offset": null,
-  "observed_at_ms": 1789440331466,
-  "offset": 0,
-  "records": [
-    {
-      "act_type": "Gesetz",
-      "celex": "72019L1937DEU_202305414",
-      "cellar_uri": "http://publications.europa.eu/resource/cellar/35d63afa-6e63-4055-9312-99bab0808635",
-      "commission_reference": "MNE(2023)05414",
-      "country": "DE",
-      "country_iso3": "DEU",
-      "country_name": "Germany",
-      "date_document": "2023-06-02",
-      "date_entry_into_force": "2023-07-02",
-      "date_notified": "2023-10-24",
-      "declaration_of_transposition": null,
-      "member_state_reference": null,
-      "national_official_journal": {
-        "date": "2023-06-02",
-        "name": null,
-        "number": "140",
-        "page": "00001-00019"
+      "alexandriaId": "52de0851952da6fb4fc2e45043f8e2947fccad49fa01f7278bb57a5e674bb223",
+      "capability": "law/transposition",
+      "error": {
+        "code": "invalid_option",
+        "message": "The workflow rejected these input options: invalid input: give `celex` (e.g. 32016R0679), all of `type`, `year` and `number` (e.g. directive 2019/1937), or a...",
+        "status": 400
       },
-      "national_url": null,
-      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:72019L1937DEU_202305414",
-      "title": "Gesetz für einen besseren Schutz hinweisgebender Personen sowie zur Umsetzung der Richtlinie zum Schutz von Personen, die Verstöße gegen das Unionsrecht melden"
+      "feedbackRef": "aLUBYiWHXQI",
+      "feedbackToken": "v1.WyI1MmRlMDg1MTk1MmRhNmZiNGZjMmU0NTA0M2Y4ZTI5NDdmY2NhZDQ5ZmEwMWY3Mjc4YmI1N2E1ZTY3NGJiMjIzIiwiZXUtaW5zdGl0dXRpb25zLWxhdy1ldXItbGV4LW9mZmljaWFsIiwibGF3L3RyYW...",
+      "provider": "eu-institutions-law-eur-lex-official",
+      "providerRequestId": "eb030964-0937-4193-b8d0-2190e183df87",
+      "workflowRunId": "eb030964-0937-4193-b8d0-2190e183df87"
     }
   ],
-  "source_url": "https://eur-lex.europa.eu/EN/NIM/?uri=CELEX:32019L1937",
-  "total_measures": 517,
-  "warnings": []
+  "creditsCost": 0
 }
 ```
 

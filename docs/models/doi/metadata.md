@@ -92,63 +92,172 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "accept": "application/vnd.citationstyles.csl+json",
-  "content_type": "application/vnd.citationstyles.csl+json; charset=utf-8",
+  "content_type": "application/vnd.citationstyles.csl+json",
   "document": {
-    "DOI": "10.5438/0012",
-    "URL": "https://schema.datacite.org/meta/kernel-4.0/index.html",
-    "abstract": "1 Introduction\n1.1 The DataCite Consortium\n1.2 DataCite Community Participation\n1.3 The Metadata Schema\n1.4 Version 4.0 Update\n2 DataCite Metadata Properties...",
+    "DOI": "10.1038/nature12373",
+    "ISSN": [
+      "0028-0836"
+    ],
+    "URL": "http://dx.doi.org/10.1038/nature12373",
+    "alternative-id": [
+      "BFnature12373"
+    ],
     "author": [
       {
-        "literal": "DataCite Metadata Working Group"
+        "affiliation": [],
+        "family": "Kucsko",
+        "given": "G.",
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ],
+        "sequence": "first"
       }
     ],
-    "container-title": "DataCite e.V.",
-    "contributor": [
-      {
-        "family": "Starr",
-        "given": "Joan"
-      }
-    ],
-    "editor": [
-      {
-        "family": "Ashton",
-        "given": "Jan"
-      }
-    ],
-    "id": "https://doi.org/10.5438/0012",
+    "container-title": "Nature",
+    "container-title-short": "Nature",
+    "content-domain": {
+      "crossmark-restriction": false,
+      "domain": []
+    },
+    "created": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ],
+      "date-time": "2013-07-30T08:59:50Z",
+      "timestamp": 1375174790000
+    },
+    "deposited": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ],
+      "date-time": "2023-05-18T14:13:47Z",
+      "timestamp": 1684419227000
+    },
+    "indexed": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ],
+      "date-time": "2026-12-13T03:28:54Z",
+      "timestamp": 1797132534341,
+      "version": "4.11.3"
+    },
+    "is-referenced-by-count": 1887,
+    "issue": "7460",
     "issued": {
       "date-parts": [
         [
-          2016
+          2013
         ]
       ]
     },
+    "journal-issue": {
+      "issue": "7460",
+      "published-print": {
+        "date-parts": [
+          [
+            2013
+          ]
+        ]
+      }
+    },
     "language": "en",
-    "publisher": "DataCite e.V.",
-    "title": "DataCite Metadata Schema Documentation for the Publication and Citation of Research Data v4.0",
-    "type": "article-journal"
+    "license": [
+      {
+        "URL": "http://www.springer.com/tdm",
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "start": {
+          "date-parts": [
+            [
+              2013
+            ]
+          ],
+          "date-time": "2013-07-31T00:00:00Z",
+          "timestamp": 1375228800000
+        }
+      }
+    ],
+    "link": [
+      {
+        "URL": "http://www.nature.com/articles/nature12373.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      }
+    ],
+    "member": "297",
+    "original-title": [],
+    "page": "54-58",
+    "prefix": "10.1038",
+    "published": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "published-online": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "publisher": "Springer Science and Business Media LLC",
+    "reference-count": 30,
+    "references-count": 30,
+    "relation": {},
+    "resource": {
+      "primary": {
+        "URL": "https://www.nature.com/articles/nature12373"
+      }
+    },
+    "score": 1,
+    "short-title": [],
+    "source": "Crossref",
+    "subject": [],
+    "subtitle": [],
+    "title": "Nanometre-scale thermometry in a living cell",
+    "type": "journal-article",
+    "volume": "500"
   },
-  "doi": "10.5438/0012",
+  "doi": "10.1038/nature12373",
   "format": "csl_json",
-  "observed_at_ms": 1790282612633,
-  "reference_count": null,
-  "registration_agency": "DataCite",
-  "source_url": "https://data.crosscite.org/10.5438%2F0012",
+  "observed_at_ms": 1797150537966,
+  "reference_count": 30,
+  "registration_agency": "Crossref",
+  "source_url": "https://api.crossref.org/v1/works/10.1038%2Fnature12373/transform",
   "summary": {
     "authors": [
-      "DataCite Metadata Working Group"
+      "G. Kucsko"
     ],
-    "container_title": "DataCite e.V.",
-    "publisher": "DataCite e.V.",
-    "title": "DataCite Metadata Schema Documentation for the Publication and Citation of Research Data v4.0",
-    "type": "article-journal",
-    "url": "https://schema.datacite.org/meta/kernel-4.0/index.html",
-    "year": 2016
+    "container_title": "Nature",
+    "publisher": "Springer Science and Business Media LLC",
+    "title": "Nanometre-scale thermometry in a living cell",
+    "type": "journal-article",
+    "url": "http://dx.doi.org/10.1038/nature12373",
+    "year": 2013
   },
   "text": null
 }

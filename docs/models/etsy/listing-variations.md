@@ -88,45 +88,46 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "currency": "USD",
-  "has_variation_pricing": true,
-  "listing_id": 1582028184,
-  "observed_at_ms": 1789767410794,
-  "prices_exact": true,
-  "properties": [
+  "alexandria": [
     {
-      "name": "Lid type finish",
-      "property_id": 513,
-      "type": "ListingMetadata_Variation_Custom1",
-      "values": [
-        {
-          "image_id": null,
-          "is_available": true,
-          "listing_variation_id": 3986098762,
-          "price": {
-            "amount": "27.00",
-            "amount_minor": 2700,
-            "currency": "USD",
-            "formatted": "$27.00"
+      "alexandriaId": "b2ab000b29c629a58310cd93ba0604e950d17d426e15ca65cc47f05f19846dae",
+      "capability": "listings/listing_variations",
+      "error": {
+        "code": "not_found",
+        "message": "The workflow could not find that resource.",
+        "status": 404
+      },
+      "feedbackRef": "ayXWaW49uqE",
+      "feedbackToken": "v1.WyJiMmFiMDAwYjI5YzYyOWE1ODMxMGNkOTNiYTA2MDRlOTUwZDE3ZDQyNmUxNWNhNjVjYzQ3ZjA1ZjE5ODQ2ZGFlIiwiZXRzeS1jb20iLCJsaXN0aW5ncy9saXN0aW5nX3ZhcmlhdGlvbnMiLDE3OTcxNT...",
+      "nextStep": {
+        "ifNotFound": {
+          "call": {
+            "capability": "report-missing-data",
+            "options": {
+              "need": "<exactly what data you needed>",
+              "tried": [
+                {
+                  "input": "<exactly what you asked it>",
+                  "outcome": "<what came back, or how it failed>",
+                  "used": "<what you used>"
+                }
+              ]
+            },
+            "provider": "firecrawl"
           },
-          "price_diff": {
-            "amount": "4.00",
-            "amount_minor": 400,
-            "currency": "USD",
-            "formatted": "$4.00"
-          },
-          "value": "W/rhinestones",
-          "value_id": 117815404815
+          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
         }
-      ]
+      },
+      "provider": "etsy-com",
+      "providerRequestId": "503b1ad1-a441-4aa0-9649-38ee5cdad985",
+      "workflowRunId": "503b1ad1-a441-4aa0-9649-38ee5cdad985"
     }
   ],
-  "property_count": 1,
-  "url": "https://www.etsy.com/listing/1582028184/"
+  "creditsCost": 0
 }
 ```
 

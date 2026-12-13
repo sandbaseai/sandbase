@@ -84,27 +84,44 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "investorId": "<investorId>",
-      "investorName": "<investorName>",
-      "investorType": "<investorType>",
-      "fundCount": 0,
-      "letterCount": 0,
-      "companyCount": 0,
-      "thesisCount": 0,
-      "firstPeriod": "<firstPeriod>",
-      "latestPeriod": "<latestPeriod>",
-      "styleTags": [],
-      "sectorFocus": [],
-      "geographicFocus": [],
-      "principalNames": []
+      "companyCount": 1011,
+      "firstPeriod": "2021Q3",
+      "fundCount": 171,
+      "geographicFocus": [
+        "global"
+      ],
+      "investorId": "fscl_investor_5JDV8VCF722",
+      "investorName": "Liontrust Asset Management",
+      "investorType": "asset_manager",
+      "investorTypeDisplayName": "Asset Manager",
+      "latestPeriod": "2026Q4",
+      "letterCount": 1619,
+      "principalNames": [
+        "Global Fixed Income Team"
+      ],
+      "sectorFocus": [
+        "generalist"
+      ],
+      "styleTags": [
+        "active_management"
+      ],
+      "thesisCount": 8117
     }
-  ]
+  ],
+  "pagination": {
+    "hasNextPage": true,
+    "hasPreviousPage": false,
+    "page": 1,
+    "pageSize": 250,
+    "totalCount": 1208,
+    "totalPages": 5
+  }
 }
 ```
 

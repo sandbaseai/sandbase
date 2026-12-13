@@ -88,94 +88,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "abstract": "In the past 20 years, sequencing technologies have led to easy access to genomic data from nonmodel organisms in all biological realms. Insect genetic manipu...",
-  "abstract_sections": [
+  "alexandria": [
     {
-      "label": null,
-      "text": "In the past 20 years, sequencing technologies have led to easy access to genomic data from nonmodel organisms in all biological realms. Insect genetic manipu..."
+      "alexandriaId": "378dc9b34955878b483a0006d8c26d50914dcbb5bd194b1d9ce4b7a56ccc1a9d",
+      "capability": "publications/article",
+      "error": {
+        "code": "invalid_option",
+        "message": "The workflow rejected these input options: one of `pmid` or `url` is required",
+        "status": 400
+      },
+      "feedbackRef": "axw0HIdXAbh",
+      "feedbackToken": "v1.WyIzNzhkYzliMzQ5NTU4NzhiNDgzYTAwMDZkOGMyNmQ1MDkxNGRjYmI1YmQxOTRiMWQ5Y2U0YjdhNTZjY2MxYTlkIiwicHVibWVkLW5jYmktbmxtLW5paC1nb3YiLCJwdWJsaWNhdGlvbnMvYXJ0aWNsZS...",
+      "provider": "pubmed-ncbi-nlm-nih-gov",
+      "providerRequestId": "298c1628-651d-4a1b-a9bf-33b31c2b08d2",
+      "workflowRunId": "298c1628-651d-4a1b-a9bf-33b31c2b08d2"
     }
   ],
-  "authors": [
-    {
-      "affiliations": [
-        "Department of Entomology, Center for Infectious Disease Dynamics, and the Huck Institutes of the Life Sciences, Pennsylvania State University, University Par..."
-      ],
-      "collective_name": null,
-      "fore_name": "Gerard",
-      "initials": "G",
-      "last_name": "Terradas",
-      "orcid": null
-    }
-  ],
-  "chemicals": [],
-  "citation_status": "MEDLINE",
-  "coi_statement": "J.L.R. has applied for patent protection on the ReMOT Control technology.",
-  "copyright": "© The Author(s) 2023. Published by Oxford University Press on behalf of the Society for Integrative and Comparative Biology.",
-  "grants": [
-    {
-      "acronym": "AI",
-      "agency": "NIAID NIH HHS",
-      "country": "United States",
-      "grant_id": "R21 AI111175"
-    }
-  ],
-  "history": [
-    {
-      "date": "2023-02-28",
-      "status": "received"
-    }
-  ],
-  "identifiers": {
-    "doi": "10.1093/icb/icad123",
-    "mid": null,
-    "pii": "7281718",
-    "pmcid": "PMC10755176",
-    "pmid": "37742320"
-  },
-  "journal": {
-    "country": "England",
-    "iso_abbreviation": "Integr Comp Biol",
-    "issn": "1557-7023",
-    "issn_linking": "1540-7063",
-    "issue": "6",
-    "nlm_unique_id": "101152341",
-    "pages": "1550-1563",
-    "title": "Integrative and comparative biology",
-    "volume": "63"
-  },
-  "keywords": [],
-  "languages": [
-    "eng"
-  ],
-  "mesh_headings": [
-    {
-      "descriptor": "Female",
-      "major_topic": false,
-      "qualifiers": [],
-      "ui": "D005260"
-    }
-  ],
-  "observed_at_ms": 1790282887946,
-  "pmid": "37742320",
-  "pub_date": {
-    "day": 29,
-    "display": "2023 Dec 29",
-    "medline_date": null,
-    "month": "Dec",
-    "year": 2023
-  },
-  "publication_status": "ppublish",
-  "publication_types": [
-    "Review"
-  ],
-  "reference_count": 103,
-  "references": [],
-  "title": "The Development and Expansion of in vivo Germline Editing Technologies in Arthropods: Receptor-Mediated Ovary Transduction of Cargo (ReMOT Control) and Beyond.",
-  "url": "https://pubmed.ncbi.nlm.nih.gov/37742320/"
+  "creditsCost": 0
 }
 ```
 

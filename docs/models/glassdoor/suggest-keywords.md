@@ -86,21 +86,21 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "observed_at_ms": 1791944814578,
-  "source_url": "https://www.glassdoor.com/nav/suggestions?features=STRUCTURES&input=software",
+  "observed_at_ms": 1797150586862,
+  "source_url": "https://www.glassdoor.com/nav/suggestions?features=STRUCTURES&input=google",
   "suggestions": [
     {
-      "category": "jobtitle",
+      "category": "company",
       "confidence": 1,
-      "job_title": "Software Engineer",
-      "text": "Software Engineer"
+      "job_title": null,
+      "text": "Google"
     }
   ],
-  "term": "software"
+  "term": "google"
 }
 ```
 

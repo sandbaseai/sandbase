@@ -96,21 +96,26 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
-[
-  {
-    "eventType": "<eventType>",
-    "eventDate": "<eventDate>",
-    "fiscalYear": 0,
-    "fiscalQuarter": 0,
-    "resourceType": "<resourceType>",
-    "role": "<role>",
-    "resourceId": "<resourceId>",
-    "url": "<url>"
-  }
-]
+{
+  "alexandria": [
+    {
+      "alexandriaId": "9919b0fb63e64bde5e1dc67ac6a1b525c24c2f3ad28cd86d2fa375e9f80b027f",
+      "capability": "events/ir-events",
+      "error": {
+        "code": "missing_option",
+        "message": "events/ir-events requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
+        "status": 400
+      },
+      "feedbackRef": "amTrTVXL7TD",
+      "feedbackToken": "v1.WyI5OTE5YjBmYjYzZTY0YmRlNWUxZGM2N2FjNmExYjUyNWMyNGMyZjNhZDI4Y2Q4NmQyZmEzNzVlOWY4MGIwMjdmIiwiZmlzY2FsLWFpIiwiZXZlbnRzL2lyLWV2ZW50cyIsMTc5NzE1MDU3NV0.6j998M...",
+      "provider": "fiscal-ai"
+    }
+  ],
+  "creditsCost": 0
+}
 ```
 
 ### Notes

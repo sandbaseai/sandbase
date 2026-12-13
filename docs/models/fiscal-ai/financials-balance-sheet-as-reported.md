@@ -100,12 +100,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "metrics": [],
-  "data": []
+  "alexandria": [
+    {
+      "alexandriaId": "87ebb692abd9fe0bd13fefbb9d74cf7eac791e0fd8bb4d878de90209125c2e92",
+      "capability": "financials/balance-sheet-as-reported",
+      "error": {
+        "code": "missing_option",
+        "message": "financials/balance-sheet-as-reported requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
+        "status": 400
+      },
+      "feedbackRef": "apnjFU8_o20",
+      "feedbackToken": "v1.WyI4N2ViYjY5MmFiZDlmZTBiZDEzZmVmYmI5ZDc0Y2Y3ZWFjNzkxZTBmZDhiYjRkODc4ZGU5MDIwOTEyNWMyZTkyIiwiZmlzY2FsLWFpIiwiZmluYW5jaWFscy9iYWxhbmNlLXNoZWV0LWFzLXJlcG9ydG...",
+      "provider": "fiscal-ai"
+    }
+  ],
+  "creditsCost": 0
 }
 ```
 

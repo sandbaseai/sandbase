@@ -1,0 +1,68 @@
+{
+  "name": "claude-code-docs/list-pages",
+  "display_name": "Claude Code Docs List Pages",
+  "type": "api",
+  "vendor": "Claude Code Docs",
+  "vendor_slug": "claude-code-docs",
+  "description": "To discover every Claude Code docs page, or the pages of one area such as Agent SDK, Plugins or Configuration, before reading them with get_page.",
+  "tags": [
+    "api",
+    "claude-code-docs",
+    "developer"
+  ],
+  "capabilities": [
+    "api",
+    "claude-code-docs",
+    "developer"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/claude-code-docs/list-pages"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "q": {
+        "type": "string",
+        "description": "Case-insensitive substring matched against title, path and description."
+      },
+      "group": {
+        "type": "string",
+        "example": "Agent SDK",
+        "description": "Case-insensitive substring matched against navigation group names, e.g. `Agent SDK`."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Defaults to 100."
+      },
+      "offset": {
+        "type": "number",
+        "example": 10,
+        "description": "Defaults to 0."
+      },
+      "language": {
+        "type": "string",
+        "example": "en",
+        "description": "Docs language as it appears in page paths. Defaults to `en`."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Claude Code Docs List Pages API\n\nThe Claude Code docs page index (llms.txt) as records: title, page path, URL, Markdown URL, description and navigation group. Filter by `q` (title, path or description) and `group`; paginated with `limit`/`offset`.\n\n## When to use\n\nTo discover every Claude Code docs page, or the pages of one area such as Agent SDK, Plugins or Configuration, before reading them with get_page.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/claude-code-docs/list-pages\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `group` | string | No | Case-insensitive substring matched against navigation group names, e.g. `Agent SDK`. |\n| `language` | string | No | Docs language as it appears in page paths. Defaults to `en`. |\n| `limit` | number | No | Defaults to 100. |\n| `offset` | number | No | Defaults to 0. |\n| `q` | string | No | Case-insensitive substring matched against title, path and description. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 20,\n  \"language\": \"en\",\n  \"next_offset\": null,\n  \"observed_at_ms\": 1792515875893,\n  \"pages\": [\n    {\n      \"description\": \"Understand when to use CLAUDE.md, Skills, subagents, hooks, MCP, and plugins.\",\n      \"group\": \"Getting started > Overview > Core concepts\",\n      \"group_path\": [\n        \"Getting started\"\n      ],\n      \"markdown_url\": \"https://code.claude.com/docs/en/features-overview.md\",\n      \"slug\": \"features-overview\",\n      \"title\": \"Extend Claude Code\",\n      \"url\": \"https://code.claude.com/docs/en/features-overview\"\n    }\n  ],\n  \"query\": {\n    \"group\": null,\n    \"limit\": 50,\n    \"offset\": 0,\n    \"q\": \"hook\"\n  },\n  \"source_url\": \"https://code.claude.com/docs/llms.txt\",\n  \"total_count\": 20\n}\n```\n\n## Notes\n\n- Data comes from Claude Code Docs through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/claude-code-docs/list-pages",
+  "created_at": "2026-12-13T12:06:39.443Z"
+}

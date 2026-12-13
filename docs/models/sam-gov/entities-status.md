@@ -82,51 +82,51 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "bof_file_date": "2026-10-05",
-  "bof_line": "BOF PUBLIC V2 00000000 20261005 0905712 0008359",
+  "bof_file_date": "2026-12-06",
+  "bof_line": "BOF PUBLIC V2 00000000 20261206 0918786 0008423",
   "cadence": "monthly (public daily entity files do not exist; the folder holds the monthly V2 file and its UTF-8 twin only)",
-  "content_hash": "7e4d95ff69b33afc8d04556c55b3f1ca-18",
-  "date_modified_label": "Oct 04,2026",
+  "content_hash": "5dd8841a4dbf5065a284a5afe1577336-18",
+  "date_modified_label": "Dec 07,2026",
   "description": "This data package contains the entity registration data publicly available under the Freedom of Information Act (FOIA) for those registered in SAM to do busi...",
-  "etag": "7e4d95ff69b33afc8d04556c55b3f1ca-18",
-  "file_date": "2026-10-05",
+  "etag": "5dd8841a4dbf5065a284a5afe1577336-18",
+  "file_date": "2026-12-06",
   "file_format": "ZIP, Pipe-Delimited",
-  "file_name": "SAM_PUBLIC_MONTHLY_V2_20261005.ZIP",
-  "file_url": "https://sam.gov/api/prod/fileextractservices/v1/api/download/Entity%20Registration/Public%20V2/SAM_PUBLIC_MONTHLY_V2_20261005.ZIP?privacy=Public",
+  "file_name": "SAM_PUBLIC_MONTHLY_V2_20261206.ZIP",
+  "file_url": "https://sam.gov/api/prod/fileextractservices/v1/api/download/Entity%20Registration/Public%20V2/SAM_PUBLIC_MONTHLY_V2_20261206.ZIP?privacy=Public",
   "files_listed": [
     {
-      "date_modified": "Oct 04,2026",
-      "display_key": "SAM_PUBLIC_MONTHLY_V2_20261005.ZIP",
+      "date_modified": "Dec 07,2026",
+      "display_key": "SAM_PUBLIC_MONTHLY_V2_20261206.ZIP",
       "file_format": "ZIP, Pipe-Delimited",
-      "key": "Entity Registration/Public V2/SAM_PUBLIC_MONTHLY_V2_20261005.ZIP"
+      "key": "Entity Registration/Public V2/SAM_PUBLIC_MONTHLY_V2_20261206.ZIP"
     }
   ],
   "hand_off": true,
-  "hand_off_reason": "the monthly extract (149228825 bytes) exceeds the runner's 33554432-byte response cap; download file_url (it answers 303 to a presigned S3 URL valid for 2700...",
+  "hand_off_reason": "the monthly extract (149737930 bytes) exceeds the runner's 33554432-byte response cap; download file_url (it answers 303 to a presigned S3 URL valid for 2700...",
   "hash_source": "s3_etag",
   "inner_entry": {
-    "compressed_size": 149210042,
+    "compressed_size": 149718696,
     "method": 8,
-    "name": "SAM_PUBLIC_MONTHLY_V2_20261005_c7d262ab2b63483dbe2bf892f1d18432.dat",
-    "uncompressed_size": 553044161
+    "name": "SAM_PUBLIC_MONTHLY_V2_20261206.dat",
+    "uncompressed_size": 562253355
   },
-  "last_modified_header": "Mon, 05 Oct 2026 02:35:59 GMT",
+  "last_modified_header": "Mon, 07 Dec 2026 16:03:11 GMT",
   "listing_url": "https://sam.gov/api/prod/fileextractservices/v1/api/listfiles?domain=Entity%20Registration/Public%20V2&privacy=Public",
   "outer_entry": {
-    "compressed_size": 149228659,
+    "compressed_size": 149737764,
     "method": 8,
-    "name": "SAM_PUBLIC_MONTHLY_V2_20261005.ZIP",
-    "uncompressed_size": 149210274
+    "name": "SAM_PUBLIC_MONTHLY_V2_20261206.ZIP",
+    "uncompressed_size": 149718862
   },
-  "publication_id": "SAM_PUBLIC_MONTHLY_V2_20261005.ZIP",
-  "published_at": "2026-10-05T02:35:59Z",
-  "record_count": 905712,
-  "retrieved_at": "2026-10-18T22:35:33Z",
-  "size_bytes": 149228825
+  "publication_id": "SAM_PUBLIC_MONTHLY_V2_20261206.ZIP",
+  "published_at": "2026-12-07T16:03:11Z",
+  "record_count": 918786,
+  "retrieved_at": "2026-12-13T08:30:06Z",
+  "size_bytes": 149737930
 }
 ```
 

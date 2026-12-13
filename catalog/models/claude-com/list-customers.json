@@ -1,0 +1,81 @@
+{
+  "name": "claude-com/list-customers",
+  "display_name": "Claude.com List Customers",
+  "type": "api",
+  "vendor": "Claude",
+  "vendor_slug": "claude-com",
+  "description": "To find which companies use Claude for an industry, product or region (case studies), then read a story with get_page.",
+  "tags": [
+    "api",
+    "claude-com",
+    "reference-data"
+  ],
+  "capabilities": [
+    "api",
+    "claude-com",
+    "reference-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/claude-com/list-customers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "q": {
+        "type": "string",
+        "description": "Case-insensitive text in the customer name, headline or slug."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Rows to return, 1-300. Defaults to 25."
+      },
+      "offset": {
+        "type": "number",
+        "example": 10,
+        "description": "Rows to skip. Defaults to 0."
+      },
+      "region": {
+        "type": "string",
+        "description": "Region slug or name, e.g. `europe`, `north-america`, `asia-pacific`."
+      },
+      "partner": {
+        "type": "string",
+        "example": "amazon-web-service",
+        "description": "Partner slug or name, e.g. `amazon-web-service` or `AWS`."
+      },
+      "product": {
+        "type": "string",
+        "example": "claude-code",
+        "description": "Product slug or name, e.g. `claude-code` or `Claude Platform`."
+      },
+      "industry": {
+        "type": "string",
+        "example": "financial-services",
+        "description": "Industry slug or name, e.g. `financial-services`."
+      },
+      "company_size": {
+        "type": "string",
+        "description": "`startup`, `small`, `medium` or `large`."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Claude.com List Customers API\n\nClaude customer stories from claude.com/customers, newest first, read from the story list the page embeds (every story, not just the featured ones): customer name, headline, story URL, publication date, industries, company size, Claude products, partner and region. Filter by `q` (name, headline or slug), `industry`, `product`, `company_size`, `region` and `partner` (slug or name, case-insensitive); `facets` lists the accepted values. Window with `limit`/`offset` or the continuation.\n\n## When to use\n\nTo find which companies use Claude for an industry, product or region (case studies), then read a story with get_page.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/claude-com/list-customers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company_size` | string | No | `startup`, `small`, `medium` or `large`. |\n| `industry` | string | No | Industry slug or name, e.g. `financial-services`. |\n| `limit` | number | No | Rows to return, 1-300. Defaults to 25. |\n| `offset` | number | No | Rows to skip. Defaults to 0. |\n| `partner` | string | No | Partner slug or name, e.g. `amazon-web-service` or `AWS`. |\n| `product` | string | No | Product slug or name, e.g. `claude-code` or `Claude Platform`. |\n| `q` | string | No | Case-insensitive text in the customer name, headline or slug. |\n| `region` | string | No | Region slug or name, e.g. `europe`, `north-america`, `asia-pacific`. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"company_size\": null,\n  \"count\": 1,\n  \"facets\": {\n    \"company_size\": [\n      {\n        \"name\": \"Large\",\n        \"slug\": \"large\"\n      }\n    ],\n    \"industry\": [\n      {\n        \"name\": \"Automotive\",\n        \"slug\": \"automotive\"\n      }\n    ],\n    \"partner\": [\n      {\n        \"name\": \"AWS\",\n        \"slug\": \"amazon-web-service\"\n      }\n    ],\n    \"product\": [\n      {\n        \"name\": \"Claude Agent SDK\",\n        \"slug\": \"claude-agent-sdk\"\n      }\n    ],\n    \"region\": [\n      {\n        \"name\": \"Africa\",\n        \"slug\": \"africa\"\n      }\n    ]\n  },\n  \"industry\": null,\n  \"observed_at_ms\": 1792694709673,\n  \"offset\": 0,\n  \"partner\": null,\n  \"product\": null,\n  \"q\": \"stripe\",\n  \"region\": null,\n  \"results\": [\n    {\n      \"company_size\": {\n        \"name\": \"Large\",\n        \"slug\": \"large\"\n      },\n      \"date\": \"2026-03-06\",\n      \"industries\": [\n        {\n          \"name\": \"Software\",\n          \"slug\": \"software\"\n        }\n      ],\n      \"name\": \"Stripe\",\n      \"partner\": null,\n      \"products\": [\n        {\n          \"name\": \"Claude Code\",\n          \"slug\": \"claude-code\"\n        }\n      ],\n      \"region\": {\n        \"name\": \"North America\",\n        \"slug\": \"north-america\"\n      },\n      \"slug\": \"stripe\",\n      \"title\": \"Stripe deploys Claude Code to 1,370 engineers with zero-configuration enterprise rollout\",\n      \"url\": \"https://claude.com/customers/stripe\"\n    }\n  ],\n  \"source_url\": \"https://claude.com/customers\",\n  \"total\": 1,\n  \"total_stories\": 284\n}\n```\n\n## Notes\n\n- Data comes from Claude.com through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/claude-com/list-customers",
+  "created_at": "2026-12-13T12:06:43.79Z"
+}

@@ -82,45 +82,45 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "cadence": "daily full snapshot (Julian YYDDD stamp); no delta feed, diff consecutive snapshots",
-  "content_hash": "a3236cae8121651415a56828f72dc690-2",
-  "date_modified_label": "Oct 18,2026",
+  "content_hash": "f5729fe0cb60ea7c9ac114652aa1a983-2",
+  "date_modified_label": "Dec 12,2026",
   "description": "This data package is refreshed daily and contains the publicly available data for all active exclusion records entered by the Federal government identifying ...",
-  "etag": "a3236cae8121651415a56828f72dc690-2",
-  "file_date": "2026-10-18",
+  "etag": "f5729fe0cb60ea7c9ac114652aa1a983-2",
+  "file_date": "2026-12-12",
   "file_format": "ZIP, CSV",
-  "file_name": "SAM_Exclusions_Public_Extract_V2_26291.ZIP",
-  "file_url": "https://sam.gov/api/prod/fileextractservices/v1/api/download/Exclusions/Public%20V2/SAM_Exclusions_Public_Extract_V2_26291.ZIP?privacy=Public",
+  "file_name": "SAM_Exclusions_Public_Extract_V2_26346.ZIP",
+  "file_url": "https://sam.gov/api/prod/fileextractservices/v1/api/download/Exclusions/Public%20V2/SAM_Exclusions_Public_Extract_V2_26346.ZIP?privacy=Public",
   "files_listed": [
     {
-      "date_modified": "Oct 18,2026",
-      "display_key": "SAM_Exclusions_Public_Extract_V2_26291.ZIP",
+      "date_modified": "Dec 12,2026",
+      "display_key": "SAM_Exclusions_Public_Extract_V2_26346.ZIP",
       "file_format": "ZIP, CSV",
-      "key": "Exclusions/Public V2/SAM_Exclusions_Public_Extract_V2_26291.ZIP"
+      "key": "Exclusions/Public V2/SAM_Exclusions_Public_Extract_V2_26346.ZIP"
     }
   ],
   "hand_off": false,
   "hand_off_reason": null,
   "hash_source": "s3_etag",
   "inner_entry": {
-    "compressed_size": 11878288,
+    "compressed_size": 11906636,
     "method": 8,
-    "name": "SAM_Exclusions_Public_Extract_V2_26291.CSV",
-    "uncompressed_size": 78631673
+    "name": "SAM_Exclusions_Public_Extract_V2_26346.CSV",
+    "uncompressed_size": 78757298
   },
-  "julian_stamp": "26291",
-  "last_modified_header": "Sun, 18 Oct 2026 09:39:26 GMT",
+  "julian_stamp": "26346",
+  "last_modified_header": "Sat, 12 Dec 2026 10:39:02 GMT",
   "listing_url": "https://sam.gov/api/prod/fileextractservices/v1/api/listfiles?domain=Exclusions/Public%20V2&privacy=Public",
-  "publication_id": "SAM_Exclusions_Public_Extract_V2_26291.ZIP",
-  "published_at": "2026-10-18T09:39:26Z",
+  "publication_id": "SAM_Exclusions_Public_Extract_V2_26346.ZIP",
+  "published_at": "2026-12-12T10:39:02Z",
   "record_count": null,
   "record_count_note": "known only after a full read; exclusions_list reports total_rows",
-  "retrieved_at": "2026-10-18T22:35:42Z",
-  "size_bytes": 11878470
+  "retrieved_at": "2026-12-13T08:30:07Z",
+  "size_bytes": 11906818
 }
 ```
 

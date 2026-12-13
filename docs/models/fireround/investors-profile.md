@@ -86,63 +86,45 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "id": "khosla",
-  "name": "Khosla Ventures",
-  "domain": "khoslaventures.com",
-  "url": "https://fireround.dev/investors/khosla",
-  "kind": "Venture capital",
-  "description": null,
-  "headquarters": null,
-  "totals": {
-    "rounds_led": 15,
-    "rounds_co_led": 8,
-    "rounds_participated": 13,
-    "lead_share_usd_millions": 693.167
-  },
-  "sectors": [
+  "alexandria": [
     {
-      "sector": "ai",
-      "count": 7
-    }
-  ],
-  "stages": [
-    {
-      "stage": "series_a",
-      "count": 9
-    }
-  ],
-  "co_investors": [
-    {
-      "id": "sequoia",
-      "name": "Sequoia Capital",
-      "shared_rounds": 5
-    }
-  ],
-  "recent_rounds": [
-    {
-      "company": "Oratomic",
-      "company_domain": "oratomic.com",
-      "company_url": "https://fireround.dev/companies/oratomic",
-      "stage": "series_b",
-      "stage_as_written": "Series B",
-      "amount": {
-        "usd_millions": 475,
-        "as_written": "475 million dollars"
+      "alexandriaId": "0c96ffade746793d5fd301662bbc028c0245beefc916d504dbd04df3080d868d",
+      "capability": "investors/profile",
+      "error": {
+        "code": "not_found",
+        "message": "fireround: No investor matches that name or site; try the site, or the id from investors/search.",
+        "status": 404
       },
-      "announced_on": "2026-10-08",
-      "role": "lead",
-      "certainty": "announced",
-      "lead_investors": [
-        "Spark Capital"
-      ],
-      "sector": "quantum",
-      "earlier_round": false
+      "feedbackRef": "aBwKhstQSPA",
+      "feedbackToken": "v1.WyIwYzk2ZmZhZGU3NDY3OTNkNWZkMzAxNjYyYmJjMDI4YzAyNDViZWVmYzkxNmQ1MDRkYmQwNGRmMzA4MGQ4NjhkIiwiZmlyZXJvdW5kIiwiaW52ZXN0b3JzL3Byb2ZpbGUiLDE3OTcxNTA1NTZd.NsSrH...",
+      "nextStep": {
+        "ifNotFound": {
+          "call": {
+            "capability": "report-missing-data",
+            "options": {
+              "need": "<exactly what data you needed>",
+              "tried": [
+                {
+                  "input": "<exactly what you asked it>",
+                  "outcome": "<what came back, or how it failed>",
+                  "used": "<what you used>"
+                }
+              ]
+            },
+            "provider": "firecrawl"
+          },
+          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
+        }
+      },
+      "provider": "fireround",
+      "providerRequestId": "40ea52f1-31f4-4f41-8cad-499cacca3d87"
     }
-  ]
+  ],
+  "creditsCost": 0
 }
 ```
 

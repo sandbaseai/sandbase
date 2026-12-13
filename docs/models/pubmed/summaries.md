@@ -90,43 +90,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "db": "pubmed",
-  "missing": [],
-  "observed_at_ms": 1790282883199,
-  "records": [
+  "alexandria": [
     {
-      "authors": [
-        "Nejat N"
-      ],
-      "cited_by_count_pmc": null,
-      "db": "pubmed",
-      "doi": "10.64898/2026.09.14.751565",
-      "epub_date": "2026 Sep 17",
-      "id": "42779897",
-      "issue": null,
-      "journal": "bioRxiv",
-      "journal_full": "bioRxiv : the preprint server for biology",
-      "languages": [
-        "eng"
-      ],
-      "last_author": "Rasgon JL",
-      "pages": null,
-      "pmcid": "PMC13596310",
-      "pmid": "42779897",
-      "pub_date": "2026 Sep 17",
-      "publication_types": [
-        "Journal Article"
-      ],
-      "record_status": "PubMed",
-      "title": "Infectious transgenesis in arthropods.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42779897/",
-      "volume": null
+      "alexandriaId": "c28988c76ae00411913b47eb9e8f56fa63b144cdaa7b32ce2a794810830019a9",
+      "capability": "publications/summaries",
+      "error": {
+        "code": "invalid_option",
+        "message": "pubmed-ncbi-nlm-nih-gov/summaries: data/ids/0 must match pattern \"^(PMC|pmc)?[0-9]{1,9}$\".",
+        "status": 400
+      },
+      "feedbackRef": "aYXkU_JGhvy",
+      "feedbackToken": "v1.WyJjMjg5ODhjNzZhZTAwNDExOTEzYjQ3ZWI5ZThmNTZmYTYzYjE0NGNkYWE3YjMyY2UyYTc5NDgxMDgzMDAxOWE5IiwicHVibWVkLW5jYmktbmxtLW5paC1nb3YiLCJwdWJsaWNhdGlvbnMvc3VtbWFyaW...",
+      "provider": "pubmed-ncbi-nlm-nih-gov"
     }
-  ]
+  ],
+  "creditsCost": 0
 }
 ```
 

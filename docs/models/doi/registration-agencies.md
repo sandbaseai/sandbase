@@ -70,7 +70,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -82,7 +82,7 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   ],
   "count": 12,
-  "observed_at_ms": 1790282681112,
+  "observed_at_ms": 1797150538315,
   "source_url": "https://www.doi.org/the-community/existing-registration-agencies/"
 }
 ```

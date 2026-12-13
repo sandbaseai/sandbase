@@ -1,0 +1,62 @@
+{
+  "name": "census/datasets",
+  "display_name": "US Census Datasets",
+  "type": "api",
+  "vendor": "US Census Bureau",
+  "vendor_slug": "census",
+  "description": "Search the Census Data API catalog.",
+  "tags": [
+    "api",
+    "census",
+    "economic-data"
+  ],
+  "capabilities": [
+    "api",
+    "census",
+    "economic-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/census/datasets"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "Case-insensitive tokens all of which must appear in the dataset path, title or description. Required (>= 2 characters) when vintage is null."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "next_cursor from the previous page."
+      },
+      "vintage": {
+        "type": "number",
+        "example": 2000,
+        "description": "Restrict to one vintage year (reads api.census.gov/data/{vintage}.json, ~0.5 s). Null searches the whole catalog (~5 MB, 5-10 s)."
+      },
+      "page_size": {
+        "type": "number",
+        "example": 20,
+        "description": "Page size."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# US Census Datasets API\n\nSearch the Census Data API catalog. Input: free-text query over dataset path, title and description plus an optional vintage (year). Returns one record per dataset/vintage with its API endpoint, metadata links, publication date and supported geography levels.\n\n## When to use\n\nSearch the Census Data API catalog. Input: free-text query over dataset path, title and description plus an optional vintage (year). Returns one record per dataset/vintage with its API endpoint, metadata links, publication date and supported geography levels.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/census/datasets\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cursor` | string | No | next_cursor from the previous page. |\n| `page_size` | number | No | Page size. |\n| `query` | string | No | Case-insensitive tokens all of which must appear in the dataset path, title or description. Required (>= 2 characters) when vintage is null. |\n| `vintage` | number | No | Restrict to one vintage year (reads api.census.gov/data/{vintage}.json, ~0.5 s). Null searches the whole catalog (~5 MB, 5-10 s). |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"complete\": true,\n  \"count\": 1,\n  \"next_cursor\": null,\n  \"observed_at_ms\": 1789084800000,\n  \"query\": \"acs5\",\n  \"records\": [\n    {\n      \"dataset\": \"acs/acs5\",\n      \"description\": \"The American Community Survey (ACS) is an ongoing survey that provides data every year -- giving communities the current information they need to plan invest...\",\n      \"examples_url\": \"https://api.census.gov/data/2023/acs/acs5/examples.json\",\n      \"geography_levels\": [\n        \"us\"\n      ],\n      \"geography_url\": \"https://api.census.gov/data/2023/acs/acs5/geography.json\",\n      \"groups_url\": \"https://api.census.gov/data/2023/acs/acs5/groups.json\",\n      \"identifier\": \"https://api.census.gov/data/id/ACSDT5Y2023\",\n      \"is_aggregate\": true,\n      \"is_available\": true,\n      \"is_microdata\": false,\n      \"is_timeseries\": false,\n      \"license\": \"https://creativecommons.org/publicdomain/zero/1.0/\",\n      \"modified\": \"2024-09-06T17:27:47Z\",\n      \"source_url\": \"https://api.census.gov/data/2023/acs/acs5\",\n      \"supported_by_data\": true,\n      \"title\": \"ACS 5-Year Detailed Tables\",\n      \"variables_url\": \"https://api.census.gov/data/2023/acs/acs5/variables.json\",\n      \"vintage\": 2023\n    }\n  ],\n  \"retrieved_at\": \"2026-09-11T00:00:00Z\",\n  \"schema_version\": \"1.0.0\",\n  \"source_updated_at\": null,\n  \"source_url\": \"https://api.census.gov/data/2023.json\",\n  \"total\": 1,\n  \"vintage\": 2023,\n  \"warnings\": []\n}\n```\n\n## Notes\n\n- Data comes from US Census through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/census/datasets",
+  "created_at": "2026-12-13T11:59:57.352Z"
+}

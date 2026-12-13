@@ -1,0 +1,66 @@
+{
+  "name": "claude-code-docs/changelog",
+  "display_name": "Claude Code Docs Changelog",
+  "type": "api",
+  "vendor": "Claude Code Docs",
+  "vendor_slug": "claude-code-docs",
+  "description": "To check when a Claude Code feature, flag or fix shipped, or what changed since a given version.",
+  "tags": [
+    "api",
+    "claude-code-docs",
+    "developer"
+  ],
+  "capabilities": [
+    "api",
+    "claude-code-docs",
+    "developer"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/claude-code-docs/changelog"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "q": {
+        "type": "string",
+        "description": "Keep only items containing this text (case-insensitive) and the releases that have one."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Releases per page. Defaults to 10."
+      },
+      "offset": {
+        "type": "number",
+        "example": 10,
+        "description": "Defaults to 0."
+      },
+      "version": {
+        "type": "string",
+        "description": "Exact version, e.g. `2.1.300`. Pattern: ^v?[0-9]+(\\.[0-9]+)*$."
+      },
+      "since_version": {
+        "type": "string",
+        "description": "Only releases newer than this version. Pattern: ^v?[0-9]+(\\.[0-9]+)*$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Claude Code Docs Changelog API\n\nClaude Code release notes from the official changelog page (GET /docs/en/changelog.md), newest first: version, date and each change item with its category. Filter by exact `version`, `since_version` (strictly newer) or `q` (items containing the text); paginated with `limit`/`offset`. An unknown `version` is `not_found`.\n\n## When to use\n\nTo check when a Claude Code feature, flag or fix shipped, or what changed since a given version.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/claude-code-docs/changelog\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | number | No | Releases per page. Defaults to 10. |\n| `offset` | number | No | Defaults to 0. |\n| `q` | string | No | Keep only items containing this text (case-insensitive) and the releases that have one. |\n| `since_version` | string | No | Only releases newer than this version. Pattern: ^v?[0-9]+(\\.[0-9]+)*$. |\n| `version` | string | No | Exact version, e.g. `2.1.300`. Pattern: ^v?[0-9]+(\\.[0-9]+)*$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 1,\n  \"entries\": [\n    {\n      \"date\": \"2026-10-14\",\n      \"date_text\": \"October 14, 2026\",\n      \"item_count\": 88,\n      \"items\": [\n        {\n          \"category\": \"Added\",\n          \"text\": \"Added `virtualText` to a mod's prompt decorations: text drawn in the prompt box that never enters the draft or the submitted prompt\"\n        }\n      ],\n      \"url\": \"https://code.claude.com/docs/en/changelog#2-1-300\",\n      \"version\": \"2.1.300\"\n    }\n  ],\n  \"latest_version\": \"2.1.319\",\n  \"next_offset\": null,\n  \"observed_at_ms\": 1794248534731,\n  \"query\": {\n    \"limit\": 10,\n    \"offset\": 0,\n    \"q\": null,\n    \"since_version\": null,\n    \"version\": \"2.1.300\"\n  },\n  \"source_url\": \"https://code.claude.com/docs/en/changelog.md\",\n  \"total_count\": 1\n}\n```\n\n## Notes\n\n- Data comes from Claude Code Docs through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/claude-code-docs/changelog",
+  "created_at": "2026-12-13T12:05:25.365Z"
+}

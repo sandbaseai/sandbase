@@ -1,10 +1,14 @@
-# Alibaba models API: 101 endpoints with pricing and code examples
+# Alibaba models API: 105 endpoints with pricing and code examples
 
-Call 101 Alibaba models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 105 Alibaba models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`alibaba/b2b-price-tiers`](../models/alibaba/b2b-price-tiers.md) | Read advertised unit prices in USD from source dollarPrice fields: quantity tiers when the product publishes a ladder, otherwise one… | $0.01 per call |
+| [`alibaba/b2b-product`](../models/alibaba/b2b-product.md) | Read an Alibaba wholesale product title, MOQ, quantity unit, supplier identity and ordered original-resolution gallery image URLs. | $0.01 per call |
+| [`alibaba/b2b-search`](../models/alibaba/b2b-search.md) | Find wholesale products and suppliers in Alibaba's public keyword search (/trade/search, relevance-ranked, up to 48 offers per page with a… | $0.01 per call |
+| [`alibaba/b2b-specifications`](../models/alibaba/b2b-specifications.md) | Read supplier-advertised product specifications as name/value pairs. | $0.01 per call |
+| [`alibaba/b2b-supplier`](../models/alibaba/b2b-supplier.md) | Read the supplier summary attached to an Alibaba product: identity, country, business type, platform tenure and source-reported… | $0.01 per call |
 | [`alibaba/flashvsr`](../models/alibaba/flashvsr.md) | FlashVSR is a video super-resolution model that upscales videos to higher resolutions (720p / 1080p / 2K / 4K) with fast inference. | about $0.155 per call |
 | [`alibaba/happy-horse/1.1/image-to-video`](../models/alibaba/happy-horse/1.1/image-to-video.md) | Happy Horse 1.1 by Alibaba - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion,… | from $0.21 to $1.44 per run, depending on parameters |
 | [`alibaba/happy-horse/1.1/reference-to-video`](../models/alibaba/happy-horse/1.1/reference-to-video.md) | Happy Horse 1.1 by Alibaba - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion,… | from $0.21 to $1.44 per run, depending on parameters |

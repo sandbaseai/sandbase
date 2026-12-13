@@ -84,18 +84,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "board_token": "discord",
-  "board_url": "https://job-boards.greenhouse.io/discord",
-  "description_html": "<p><a href=\"https://discord.com/\">Discord</a> is a voice, video and text platform that helps friends come together to hang out, play games and have fun. When...",
-  "description_text": "Discord is a voice, video and text platform that helps friends come together to hang out, play games and have fun. When Jason Citron and Stanislav Vishnevski...",
-  "name": "Discord",
-  "observed_at_ms": 1789866009866,
-  "source": "greenhouse.io",
-  "source_url": "https://boards-api.greenhouse.io/v1/boards/discord"
+  "alexandria": [
+    {
+      "alexandriaId": "fb4513b33f67ef9e75efe5a65d8c0a24639e735435d811c513481d709f6dcdce",
+      "capability": "jobs/board",
+      "error": {
+        "code": "missing_option",
+        "message": "jobs/board requires one of board_token or url.",
+        "status": 400
+      },
+      "feedbackRef": "aBhbVA2wi-4",
+      "feedbackToken": "v1.WyJmYjQ1MTNiMzNmNjdlZjllNzVlZmU1YTY1ZDhjMGEyNDYzOWU3MzU0MzVkODExYzUxMzQ4MWQ3MDlmNmRjZGNlIiwiZ3JlZW5ob3VzZS1pbyIsImpvYnMvYm9hcmQiLDE3OTcxNTA1ODld.G8HxN9RSM...",
+      "provider": "greenhouse-io"
+    }
+  ],
+  "creditsCost": 0
 }
 ```
 

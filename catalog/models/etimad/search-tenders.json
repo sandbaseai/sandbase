@@ -1,0 +1,117 @@
+{
+  "name": "etimad/search-tenders",
+  "display_name": "Etimad Tenders Search Tenders",
+  "type": "api",
+  "vendor": "Etimad",
+  "vendor_slug": "etimad",
+  "description": "To find tenders by keyword/filters or to resolve a 12-digit reference number to its tender_id_string before calling get_tender.",
+  "tags": [
+    "api",
+    "etimad",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "etimad",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/etimad/search-tenders"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "1-based page number. The response reports the total and the runner's `next_cursor` carries the next page number."
+      },
+      "sort": {
+        "type": "string",
+        "example": "submission_date",
+        "description": "Sort key."
+      },
+      "query": {
+        "type": "string",
+        "description": "Free-text keyword (MultipleSearch): matched against tender name, number, agency."
+      },
+      "area_ids": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "description": "Region ids from list_lookups kind=regions (TenderAreasIdString)."
+      },
+      "category": {
+        "type": "number",
+        "example": 0,
+        "description": "TenderCategory: 0 all, 2 active/open, 3 enquiries stage, 4 offers stage, 5 opening stage, 6 awarded, 8 finished. Omitted = the site's default (all)."
+      },
+      "page_size": {
+        "type": "number",
+        "example": 12,
+        "description": "Rows per page, 1-24 (the server caps every page at 24 rows)."
+      },
+      "activity_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Main activity id from list_lookups kind=activities."
+      },
+      "agency_code": {
+        "type": "string",
+        "description": "12-digit agency code from list_lookups kind=agencies. Pattern: ^[0-9]{12}$."
+      },
+      "tender_number": {
+        "type": "string",
+        "description": "Agency tender number (TenderNumber)."
+      },
+      "sort_direction": {
+        "type": "string",
+        "example": "desc",
+        "description": "Sort direction."
+      },
+      "tender_type_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Tender type id from list_lookups kind=tender_types (1 = منافسة عامة / public tender)."
+      },
+      "sub_activity_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Sub-activity id from list_lookups kind=sub_activities."
+      },
+      "published_within": {
+        "type": "number",
+        "example": 1,
+        "description": "PublishDateId: 1 any time (default here), 2 last two days, 3 last week, 4 last month, 5 last three months (the site's own UI default)."
+      },
+      "reference_number": {
+        "type": "string",
+        "description": "Exact 10-12 digit reference number. Pattern: ^[0-9]{10,12}$."
+      },
+      "booklet_price_range": {
+        "type": "number",
+        "example": 6,
+        "description": "ConditionaBookletRange band 0-6 as offered by the site's price filter."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Etimad Tenders Search Tenders API\n\nSearch the public (visitor) tender list of Etimad, Saudi Arabia's government procurement portal: keyword, reference number, tender number, type, activity/sub-activity, agency, regions, status category, post window, document-price band, sort and page. Returns the listing rows (ids, names, agency, type, status, fees in SAR, Gregorian and Hijri deadlines, remaining time, server clock) with the tender_id_string that get_tender needs. Data is Arabic-only as the site posts it.\n\n## When to use\n\nTo find tenders by keyword/filters or to resolve a 12-digit reference number to its tender_id_string before calling get_tender.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/etimad/search-tenders\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `activity_id` | number | No | Main activity id from list_lookups kind=activities. |\n| `agency_code` | string | No | 12-digit agency code from list_lookups kind=agencies. Pattern: ^[0-9]{12}$. |\n| `area_ids` | array<number> | No | Region ids from list_lookups kind=regions (TenderAreasIdString). |\n| `booklet_price_range` | number | No | ConditionaBookletRange band 0-6 as offered by the site's price filter. |\n| `category` | number | No | TenderCategory: 0 all, 2 active/open, 3 enquiries stage, 4 offers stage, 5 opening stage, 6 awarded, 8 finished. Omitted = the site's default (all). |\n| `page` | number | No | 1-based page number. The response reports the total and the runner's `next_cursor` carries the next page number. |\n| `page_size` | number | No | Rows per page, 1-24 (the server caps every page at 24 rows). |\n| `published_within` | number | No | PublishDateId: 1 any time (default here), 2 last two days, 3 last week, 4 last month, 5 last three months (the site's own UI default). |\n| `query` | string | No | Free-text keyword (MultipleSearch): matched against tender name, number, agency. |\n| `reference_number` | string | No | Exact 10-12 digit reference number. Pattern: ^[0-9]{10,12}$. |\n| `sort` | string | No | Sort key. |\n| `sort_direction` | string | No | Sort direction. |\n| `sub_activity_id` | number | No | Sub-activity id from list_lookups kind=sub_activities. |\n| `tender_number` | string | No | Agency tender number (TenderNumber). |\n| `tender_type_id` | number | No | Tender type id from list_lookups kind=tender_types (1 = منافسة عامة / public tender). |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 1,\n  \"observed_at_ms\": 1791131839500,\n  \"page\": 1,\n  \"page_size\": 6,\n  \"request_url\": \"https://tenders.etimad.sa/Tender/AllSupplierTendersForVisitorAsync?ReferenceNumber=260639010130&SortDirection=DESC&Sort=SubmitionDate&PageSize=6&IsSearch=tru...\",\n  \"source_url\": \"https://tenders.etimad.sa/Tender/AllTendersForVisitor\",\n  \"tenders\": [\n    {\n      \"agency_name\": \"جامعة الملك سعود بن عبد العزیز للعلوم الصحیة\",\n      \"booklet_price\": 1000,\n      \"branch_name\": \"ادارة التموين والعقود بجامعة الملك سعود بن عبدالعزيز للعلوم الصحية بالرياض\",\n      \"buying_cost\": 500,\n      \"currency\": \"SAR\",\n      \"financial_fees\": 500,\n      \"has_invitations\": false,\n      \"invitation_cost\": 200,\n      \"is_ugrp\": false,\n      \"last_enquiries_date\": \"2026-11-03T16:50:22.2690837\",\n      \"last_enquiries_date_hijri\": \"1448-05-23\",\n      \"last_offer_presentation_date\": \"2026-11-08T09:59:00\",\n      \"last_offer_presentation_date_hijri\": \"1448-05-28\",\n      \"offers_opening_date\": \"2026-11-09T10:00:00\",\n      \"offers_opening_date_hijri\": \"1448-05-29\",\n      \"reference_number\": \"260639010130\",\n      \"remaining\": {\n        \"days\": 34,\n        \"hours\": 14,\n        \"minutes\": 21\n      },\n      \"server_time\": \"2026-10-04T19:37:19.392702+03:00\",\n      \"source_url\": \"https://tenders.etimad.sa/Tender/DetailsForVisitor?STenderId=yCXTwlfa9SRZE2o67WnycQ%3D%3D\",\n      \"submission_date\": \"2026-10-04T16:50:22.2693158\",\n      \"tender_activity_id\": 208,\n      \"tender_activity_name\": \"التشغيل والصيانة والنظافة للمنشآت - التشغيل والصيانة\",\n      \"tender_id\": 1085706,\n      \"tender_id_string\": \"yCXTwlfa9SRZE2o67WnycQ==\",\n      \"tender_name\": \"عقد تشغيل وصيانة محطة معالجة مياه الصرف الصحي لمدة 5 سنوات لجامعة الملك سعود بن عبدالعزيز للعلوم الصحية التابعة لوزراة الحرس الوطني بالمنطقة الوسطى والغربية ...\",\n      \"tender_number\": \"كاساو/2026/009\",\n      \"tender_status_id\": 4,\n      \"tender_type_id\": 1,\n      \"tender_type_name\": \"منافسة عامة\"\n    }\n  ],\n  \"total_count\": 1\n}\n```\n\n## Notes\n\n- Data comes from Etimad Tenders through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/etimad/search-tenders",
+  "created_at": "2026-12-13T12:17:49.712Z"
+}

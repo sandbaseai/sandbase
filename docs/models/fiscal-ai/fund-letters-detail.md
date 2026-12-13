@@ -86,27 +86,26 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "letterId": "<letterId>",
-  "investor": {},
-  "fund": {},
-  "reportPeriod": "<reportPeriod>",
-  "publicationDate": "<publicationDate>",
-  "letterType": "<letterType>",
-  "marketBackdrop": "<marketBackdrop>",
-  "portfolioPositioning": "<portfolioPositioning>",
-  "performanceSummary": "<performanceSummary>",
-  "performanceFigures": [],
-  "theses": [],
-  "keyTopics": [],
-  "reportPeriodYear": 0,
-  "reportPeriodQuarter": 0,
-  "reportPeriodType": "<reportPeriodType>",
-  "periodLabel": "<periodLabel>",
-  "title": "<title>"
+  "alexandria": [
+    {
+      "alexandriaId": "8d58f08ca1a0dcac973b21fc95bc3bd1b6bc9419f8571ed274a6fd55728c8326",
+      "capability": "fund-letters/detail",
+      "error": {
+        "code": "invalid_option",
+        "message": "Fiscal.ai rejected these options. Check the company identifiers and the event key.",
+        "status": 400
+      },
+      "feedbackRef": "aX-hC_X6OW3",
+      "feedbackToken": "v1.WyI4ZDU4ZjA4Y2ExYTBkY2FjOTczYjIxZmM5NWJjM2JkMWI2YmM5NDE5Zjg1NzFlZDI3NGE2ZmQ1NTcyOGM4MzI2IiwiZmlzY2FsLWFpIiwiZnVuZC1sZXR0ZXJzL2RldGFpbCIsMTc5NzE1MDU3Nl0.p1...",
+      "provider": "fiscal-ai",
+      "providerRequestId": "8561073a-e42f-488f-8d34-baf53cbd6efb"
+    }
+  ],
+  "creditsCost": 0
 }
 ```
 

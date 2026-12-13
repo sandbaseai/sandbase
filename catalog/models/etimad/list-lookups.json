@@ -1,0 +1,65 @@
+{
+  "name": "etimad/list-lookups",
+  "display_name": "Etimad Tenders List Lookups",
+  "type": "api",
+  "vendor": "Etimad",
+  "vendor_slug": "etimad",
+  "description": "To get valid ids for search_tenders, search_announcements, search_prequalifications and search_future_projects filters, or to map an id back to its label.",
+  "tags": [
+    "api",
+    "etimad",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "etimad",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/etimad/list-lookups"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "kind"
+    ],
+    "properties": {
+      "kind": {
+        "type": "string",
+        "example": "regions",
+        "description": "Kind."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Maximum items to return (default: all; agencies default 200)."
+      },
+      "query": {
+        "type": "string",
+        "description": "Case-insensitive substring filter on the label (applied locally)."
+      },
+      "activity_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Required for kind=sub_activities: the main activity id."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Etimad Tenders List Lookups API\n\nFilter vocabularies behind the Etimad visitor search: regions (13 Saudi regions), activities (main activities), sub_activities (needs activity_id), agencies (about 1,800 government agencies with their 12-digit codes; use `query` to narrow), tender_types (13 types) and announcement_types (direct buy, limited tender). Ids are returned as strings exactly as the site uses them. Arabic labels only (the site has no English names).\n\n## When to use\n\nTo get valid ids for search_tenders, search_announcements, search_prequalifications and search_future_projects filters, or to map an id back to its label.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/etimad/list-lookups\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"kind\": \"regions\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `activity_id` | number | No | Required for kind=sub_activities: the main activity id. |\n| `kind` | string | Yes | Kind. |\n| `limit` | number | No | Maximum items to return (default: all; agencies default 200). |\n| `query` | string | No | Case-insensitive substring filter on the label (applied locally). |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 13,\n  \"items\": [\n    {\n      \"group\": null,\n      \"id\": \"1\",\n      \"name\": \"منطقة الرياض\"\n    }\n  ],\n  \"kind\": \"regions\",\n  \"observed_at_ms\": 1791131852072,\n  \"source_url\": \"https://tenders.etimad.sa/Tender/GetAreasAsync\",\n  \"total\": 13\n}\n```\n\n## Notes\n\n- Data comes from Etimad Tenders through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/etimad/list-lookups",
+  "created_at": "2026-12-13T12:17:42.557Z"
+}

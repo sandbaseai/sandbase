@@ -90,42 +90,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "careers_url": "https://jobs.smartrecruiters.com/ServiceNow",
-  "company": "ServiceNow",
-  "count": 128,
-  "cursor": null,
-  "items": [
+  "alexandria": [
     {
-      "employment_type": null,
-      "group": "Addison, Texas",
-      "group_size": 6,
-      "id": "744000156841854",
-      "location": {
-        "city": null,
-        "country": null,
-        "hybrid": null,
-        "label": "Addison, Texas",
-        "region": null,
-        "remote": null
+      "alexandriaId": "fa6771310c66cf485d236a352705ceec7713a73b07a8a7394909bad45fc31c91",
+      "capability": "jobs/list_company_jobs",
+      "error": {
+        "code": "missing_option",
+        "message": "jobs/list_company_jobs requires one of company or url.",
+        "status": 400
       },
-      "reference": "JB0076403",
-      "released_at": null,
-      "tags": [],
-      "title": "Director, Regional Product Management",
-      "url": "https://jobs.smartrecruiters.com/ServiceNow/744000156841854-director-regional-product-management"
+      "feedbackRef": "aFss8EgWPEZ",
+      "feedbackToken": "v1.WyJmYTY3NzEzMTBjNjZjZjQ4NWQyMzZhMzUyNzA1Y2VlYzc3MTNhNzNiMDdhOGE3Mzk0OTA5YmFkNDVmYzMxYzkxIiwic21hcnRyZWNydWl0ZXJzLWNvbSIsImpvYnMvbGlzdF9jb21wYW55X2pvYnMiLD...",
+      "provider": "smartrecruiters-com"
     }
   ],
-  "listing": "career_site",
-  "location": null,
-  "next_cursor": "5",
-  "observed_at_ms": 1792696298457,
-  "query": null,
-  "source": "smartrecruiters.com",
-  "total_found": 700
+  "creditsCost": 0
 }
 ```
 

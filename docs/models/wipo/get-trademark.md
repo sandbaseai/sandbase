@@ -88,7 +88,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -157,7 +157,7 @@ Example response published by the data provider, trimmed: lists keep their first
     "BD34011"
   ],
   "mark_feature": "Combined",
-  "observed_at_ms": 1791012824410,
+  "observed_at_ms": 1797150531932,
   "office": "QA",
   "office_status": "Registered",
   "publication_date": "2023-06-08",

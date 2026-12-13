@@ -86,22 +86,46 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "active_listing_total": 69,
-  "count": 4,
-  "observed_at_ms": 1789767418287,
-  "sections": [
+  "alexandria": [
     {
-      "active_listing_count": 38,
-      "rank": 2,
-      "section_id": 39995785,
-      "title": "Earrings"
+      "alexandriaId": "7a4f42860e0892ecf5e79d2e05fc576963e8cf43077302a5905c43c04bfef93f",
+      "capability": "listings/shop_sections",
+      "error": {
+        "code": "not_found",
+        "message": "The workflow could not find that resource.",
+        "status": 404
+      },
+      "feedbackRef": "a4LN0fSyi5G",
+      "feedbackToken": "v1.WyI3YTRmNDI4NjBlMDg5MmVjZjVlNzlkMmUwNWZjNTc2OTYzZThjZjQzMDc3MzAyYTU5MDVjNDNjMDRiZmVmOTNmIiwiZXRzeS1jb20iLCJsaXN0aW5ncy9zaG9wX3NlY3Rpb25zIiwxNzk3MTUwNTQ2XQ...",
+      "nextStep": {
+        "ifNotFound": {
+          "call": {
+            "capability": "report-missing-data",
+            "options": {
+              "need": "<exactly what data you needed>",
+              "tried": [
+                {
+                  "input": "<exactly what you asked it>",
+                  "outcome": "<what came back, or how it failed>",
+                  "used": "<what you used>"
+                }
+              ]
+            },
+            "provider": "firecrawl"
+          },
+          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
+        }
+      },
+      "provider": "etsy-com",
+      "providerRequestId": "d1449778-342a-4af6-975f-09ae4bff961c",
+      "workflowRunId": "d1449778-342a-4af6-975f-09ae4bff961c"
     }
   ],
-  "shop_id": 24992764
+  "creditsCost": 0
 }
 ```
 

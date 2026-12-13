@@ -100,117 +100,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 5,
-  "limit": 5,
-  "next_page": 2,
-  "observed_at_ms": 1789440452718,
-  "page": 1,
-  "query": "buyer-country=DEU",
-  "records": [
+  "alexandria": [
     {
-      "buyer": {
-        "city": "Chemnitz",
-        "country": "DEU",
-        "name": "Justizvollzugsanstalt Chemnitz",
-        "website": "https://www.justiz.sachsen.de/jvac"
+      "alexandriaId": "a412dc0e085a954e2df47e2bd8dfd11ac23fdf40e2786e55393c646aaaee01f3",
+      "capability": "tenders/tenders",
+      "error": {
+        "code": "invalid_option",
+        "message": "The workflow rejected these input options: invalid input: give at least one filter: `text`, `query`, `country`, `cpv`, `published_after`, `published_before` ...",
+        "status": 400
       },
-      "contract_conclusion_date": null,
-      "contract_nature": "services",
-      "cpv_codes": [
-        "72500000"
-      ],
-      "cpv_main": "72500000",
-      "deadline_receipt_requests": null,
-      "deadline_receipt_tenders": "2026-10-22",
-      "deadline_receipt_tenders_time": "12:00:00+02:00",
-      "description": "Rahmenvertrag zur Erbringung von videogestützten Dolmetscherleistungen für die Justizvollzugseinrichtungen des Freistaates Sachsen",
-      "dispatch_date": "2026-09-14",
-      "document_urls": [
-        "https://www.evergabe.sachsen.de/NetServer/TenderingProcedureDetails?function=_Details&TenderOID=54321-Tender-1a08f274348-502d9c4a293120e6"
-      ],
-      "estimated_value": null,
-      "estimated_value_currency": null,
-      "form_type": "competition",
-      "legal_basis": "vgv",
-      "links": {
-        "html": "https://ted.europa.eu/en/notice/-/detail/635909-2026",
-        "pdf": "https://ted.europa.eu/en/notice/635909-2026/pdf",
-        "xml": "https://ted.europa.eu/en/notice/635909-2026/xml"
-      },
-      "lots": {
-        "count": 1,
-        "identifiers": [
-          "LOT-0000"
-        ],
-        "titles": [
-          "Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen"
-        ]
-      },
-      "notice_id": "8a8f7230-eba1-4499-95f9-4ec91ab62f5f",
-      "notice_kind": "contract_notice",
-      "notice_subtype": "16",
-      "notice_title_by_language": {
-        "bul": "Гepмaния – Услуги, свързани с използване на компютри – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-        "ces": "Německo – Výpočetní služby – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-        "dan": "Tyskland – Servicevirksomhed i forbindelse med datamater – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-        "deu": "Deutschland – Datenverarbeitungsdienste – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-        "ell": "Γερμανία – Υπηρεσίες πληροφορικής – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-        "eng": "Germany – Computer-related services – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-        "est": "Saksamaa – Arvutiga seotud teenused – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-        "fin": "Saksa – Tietokonepalvelut – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-        "fra": "Allemagne – Services informatiques – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-        "gle": "An Ghearmáin – Computer-related services – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-        "hrv": "Njemačka – Usluge povezane s računalom – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-        "hun": "Németország – Számítógépekkel kapcsolatos szolgáltatások – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-        "ita": "Germania – Servizi informatici – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-        "lav": "Vācija – Datorsaistītie pakalpojumi – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-        "lit": "Vokietija – Su kompiuteriais susijusios paslaugos – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-        "mlt": "Il-Ġermanja – Servizzi relatati mal-kompjuter – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-        "nld": "Duitsland – Informaticadiensten – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-        "pol": "Niemcy – Komputerowe usługi pokrewne – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-        "por": "Alemanha – Serviços relacionados com a informática – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-        "ron": "Germania – Servicii informatice – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-        "slk": "Nemecko – Služby súvisiace s počítačmi – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-        "slv": "Nemčija – Z računalniki povezane storitve – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-        "spa": "Alemania – Servicios informáticos – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-        "swe": "Tyskland – Datortjänster – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen"
-      },
-      "notice_type": "cn-standard",
-      "official_languages": [
-        "DEU"
-      ],
-      "ojs_sequence": 635909,
-      "ojs_year": 2026,
-      "place_of_performance_cities": [
-        "Chemnitz"
-      ],
-      "place_of_performance_countries": [
-        "DEU"
-      ],
-      "procedure_type": "open",
-      "publication_date": "2026-09-15",
-      "publication_number": "635909-2026",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/635909-2026",
-      "submission_urls": [
-        "https://evergabe.sachsen.de"
-      ],
-      "title": "Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
-      "title_by_language": {
-        "deu": "Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen"
-      },
-      "total_value": null,
-      "total_value_currency": null,
-      "winners": []
+      "feedbackRef": "a2v-iXLyJpL",
+      "feedbackToken": "v1.WyJhNDEyZGMwZTA4NWE5NTRlMmRmNDdlMmJkOGRmZDExYWMyM2ZkZjQwZTI3ODZlNTUzOTNjNjQ2YWFhZWUwMWYzIiwiZXUtaW5zdGl0dXRpb25zLWxhdy1ldXItbGV4LW9mZmljaWFsIiwidGVuZGVycy...",
+      "provider": "eu-institutions-law-eur-lex-official",
+      "providerRequestId": "849e7a49-420c-4a05-a34a-e158505b7628",
+      "workflowRunId": "849e7a49-420c-4a05-a34a-e158505b7628"
     }
   ],
-  "scope": "all",
-  "source_url": "https://ted.europa.eu/en/search/result?q=buyer-country%3DDEU",
-  "timed_out": false,
-  "total": 1250251
+  "creditsCost": 0
 }
 ```
 

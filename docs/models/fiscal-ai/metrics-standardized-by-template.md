@@ -90,23 +90,24 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "metrics": [
     {
-      "standardizedMetricId": "<standardizedMetricId>",
-      "metricName": "<metricName>",
-      "metricFormat": "<metricFormat>",
-      "isPointInTime": false,
-      "isCurrency": false,
-      "isTotal": false,
+      "definition": "Total income earned from a company’s core business activities, including the sale of goods or the rendering of services. Excludes income from financing, inve...",
       "headers": [],
-      "definition": "<definition>",
+      "isCurrency": true,
+      "isPointInTime": false,
+      "isTotal": false,
+      "metricFormat": "number",
+      "metricName": "Total Revenues",
+      "standardizedMetricId": "income_statement_total_revenues",
       "subComponents": []
     }
-  ]
+  ],
+  "reportingTemplate": "Standard"
 }
 ```
 

@@ -106,28 +106,18 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "products": [
+  "messages": [
     {
-      "id": "<id>",
-      "title": "<title>",
-      "description": {},
-      "price_range": {},
-      "variants": [],
-      "media": [],
-      "options": [],
-      "url": "<url>",
-      "handle": "<handle>",
-      "list_price_range": {},
-      "categories": [],
-      "tags": [],
-      "gift_card": false,
-      "collections": []
+      "code": "not_found",
+      "content": "[]",
+      "type": "info"
     }
-  ]
+  ],
+  "products": []
 }
 ```
 

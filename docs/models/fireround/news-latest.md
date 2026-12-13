@@ -92,39 +92,40 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "title": "(Weekly funding roundup Oct 3-9) Steep decline in VC inflow",
-      "url": "https://yourstory.com/2026/10/weekly-funding-roundup-oct-3-9-steep-decline-in-vc-inflow",
-      "publisher": "yourstory.com",
-      "published_on": "2026-10-11",
       "excerpt": null,
+      "published_on": "2026-12-13",
+      "publisher": "sesamers.com",
       "rounds": [
         {
-          "company": "myTVS",
-          "company_domain": "mytvs.com",
-          "company_url": "https://fireround.dev/companies/mytvs",
-          "stage": "series_d_plus",
-          "stage_as_written": "Series D",
           "amount": {
-            "usd_millions": 43.937,
-            "as_written": "Rs 425 crore"
+            "as_written": "$90M",
+            "usd_millions": 90
           },
-          "announced_on": "2026-10-05",
+          "announced_on": "2026-12-11",
           "certainty": "announced",
-          "sector": "mobility",
+          "company": "Priothera",
+          "company_domain": "priothera.com",
+          "company_url": "https://fireround.dev/companies/priothera",
+          "evidence": "Priothera raises $90M Series B to take leukemia drug through Phase 3",
           "lead_investors": [
-            "CE-Invests"
-          ]
+            "Bioqube Ventures"
+          ],
+          "sector": "biotech",
+          "stage": "series_b",
+          "stage_as_written": "Series B"
         }
-      ]
+      ],
+      "title": "Priothera raises $90M Series B for its AML drug trial",
+      "url": "https://www.sesamers.com/funding/priothera-raises-90m-series-b-leukemia-transplant-drug"
     }
   ],
-  "next_cursor": "2026-10-11|https://www.whalesbook.com/news/Hinglish/technology/Hero-Electronix-Backed-Tessolve-Raises-dollar75-Million-for-Expansion/6acb5f0579a16deaeaed467c"
+  "next_cursor": "2026-12-12|https://www.google.com/goto?url=CAESsQEBxCJF17xyMUvz7MjxL3LCsFyVJGiyvdCCce-HRs_MXb8BAXB0yx0zshR2c7i3WaScVaY-Fia-UoV7Nj3CJQDItCBROCz8D-S9v4-DF26QqQ..."
 }
 ```
 

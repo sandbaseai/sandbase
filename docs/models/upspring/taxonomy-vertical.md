@@ -86,15 +86,57 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": {
-    "id": "<id>",
-    "label": "<label>",
-    "categories": [],
-    "dimensions": {}
+    "categories": [
+      {
+        "id": "coffee",
+        "label": "Coffee"
+      }
+    ],
+    "dimensions": {
+      "archetype": [
+        {
+          "id": "the_refreshment_pour",
+          "label": "The Refreshment Pour"
+        }
+      ],
+      "funnel_stage": [
+        {
+          "id": "awareness",
+          "label": "Awareness"
+        }
+      ],
+      "hook_archetype": [
+        {
+          "id": "myth_correction",
+          "label": "Myth correction"
+        }
+      ],
+      "mechanism": [
+        {
+          "id": "reframe_trusted_as_not",
+          "label": "Reframe trusted as not-trusted"
+        }
+      ],
+      "persona": [
+        {
+          "id": "the_health_sipper",
+          "label": "The Health Sipper"
+        }
+      ],
+      "persuasion_technique": [
+        {
+          "id": "reciprocity",
+          "label": "Reciprocity"
+        }
+      ]
+    },
+    "id": "beverages",
+    "label": "Beverages"
   }
 }
 ```

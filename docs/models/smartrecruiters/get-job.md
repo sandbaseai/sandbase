@@ -86,45 +86,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "apply_url": "https://jobs.smartrecruiters.com/oneclick-ui/company/FeldcoFactoryDirect/publication/691933bb-f655-450b-8c5e-a1e282798944?dcr_ci=FeldcoFactoryDirect",
-  "company": "FeldcoFactoryDirect",
-  "company_name": "Feldco Factory Direct",
-  "date_posted": "2016-02-18T16:41:51.000Z",
-  "details": [],
-  "employment_type": "Full-time",
-  "id": "89581892",
-  "industry": "Construction",
-  "job_ad_id": "cb49a325-5451-4fff-9866-b90b20ba99d5",
-  "location": {
-    "country": "United States",
-    "formatted_address": "Evergreen Park, IL",
-    "locality": "Evergreen Park",
-    "postal_code": null,
-    "region": "Illinois",
-    "street_address": null,
-    "workplace_type": "on_site"
-  },
-  "logo_url": "https://c.smartrecruiters.com/sr-company-logo-prod-aws-dc5/531737f1e4b072ac11a2859d/huge?r=s3-eu-central-1&_1408021629187",
-  "observed_at_ms": 1792696302966,
-  "publication_id": "691933bb-f655-450b-8c5e-a1e282798944",
-  "reference": null,
-  "salary": null,
-  "sections": [
+  "alexandria": [
     {
-      "heading": "Company Description",
-      "html": "<p>Feldco is a leading home renewal company specializing in delighting our customers through our products: windows, siding, and doors.</p>",
-      "key": "companyDescription",
-      "text": "Feldco is a leading home renewal company specializing in delighting our customers through our products: windows, siding, and doors."
+      "alexandriaId": "9748ed8470b34d249e41ec058e914407d693822c6415d58fd98e1461b737c04a",
+      "capability": "jobs/get_job",
+      "error": {
+        "code": "missing_option",
+        "message": "jobs/get_job requires one of company or job_id or url.",
+        "status": 400
+      },
+      "feedbackRef": "aweKNJAPa-0",
+      "feedbackToken": "v1.WyI5NzQ4ZWQ4NDcwYjM0ZDI0OWU0MWVjMDU4ZTkxNDQwN2Q2OTM4MjJjNjQxNWQ1OGZkOThlMTQ2MWI3MzdjMDRhIiwic21hcnRyZWNydWl0ZXJzLWNvbSIsImpvYnMvZ2V0X2pvYiIsMTc5NzE1MDYxNF...",
+      "provider": "smartrecruiters-com"
     }
   ],
-  "source": "smartrecruiters.com",
-  "title": "Outside Sales Representative - No Cold Calling",
-  "updated_at": "2016-02-18T16:41:51.000Z",
-  "url": "https://jobs.smartrecruiters.com/FeldcoFactoryDirect/89581892-outside-sales-representative-no-cold-calling"
+  "creditsCost": 0
 }
 ```
 

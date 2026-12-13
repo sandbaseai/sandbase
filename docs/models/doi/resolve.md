@@ -84,28 +84,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "doi": "10.5334/dsj-2017-040",
-  "doi_url": "https://doi.org/10.5334/dsj-2017-040",
-  "handle": "10.5334/dsj-2017-040",
-  "observed_at_ms": 1790282594130,
-  "registration_agency": "Crossref",
-  "source_url": "https://doi.org/api/handles/10.5334/dsj-2017-040",
-  "url": "http://datascience.codata.org/articles/10.5334/dsj-2017-040/",
-  "value_count": 3,
-  "values": [
+  "alexandria": [
     {
-      "format": "string",
-      "index": 1,
-      "timestamp": "2017-08-18T13:49:50Z",
-      "ttl": 86400,
-      "type": "URL",
-      "value": "http://datascience.codata.org/articles/10.5334/dsj-2017-040/"
+      "alexandriaId": "6a546656d2c215558550f184763bfd3cf120ec274218c8543aef3e2429cb0f01",
+      "capability": "identifiers/resolve",
+      "error": {
+        "code": "invalid_option",
+        "message": "doi-org/resolve: data must NOT have fewer than 1 properties.",
+        "status": 400
+      },
+      "feedbackRef": "aY7ONX5LxPh",
+      "feedbackToken": "v1.WyI2YTU0NjY1NmQyYzIxNTU1ODU1MGYxODQ3NjNiZmQzY2YxMjBlYzI3NDIxOGM4NTQzYWVmM2UyNDI5Y2IwZjAxIiwiZG9pLW9yZyIsImlkZW50aWZpZXJzL3Jlc29sdmUiLDE3OTcxNTA1Mzld.SdcKx...",
+      "provider": "doi-org"
     }
-  ]
+  ],
+  "creditsCost": 0
 }
 ```
 

@@ -1,0 +1,68 @@
+{
+  "name": "espn/player",
+  "display_name": "ESPN Player",
+  "type": "api",
+  "vendor": "ESPN",
+  "vendor_slug": "espn",
+  "description": "Read a player's bio and season-by-season statistics after finding the athlete_id in roster or search.",
+  "tags": [
+    "api",
+    "espn",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "espn",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/espn/player"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "athlete_id",
+      "league",
+      "sport"
+    ],
+    "properties": {
+      "sport": {
+        "type": "string",
+        "example": "hockey",
+        "description": "ESPN sport slug, e.g. football, soccer, basketball, baseball, hockey (from `leagues` without `sport`). Pattern: ^[a-z][a-z0-9-]*$."
+      },
+      "league": {
+        "type": "string",
+        "example": "mens-college-basketball",
+        "description": "ESPN league slug within the sport, e.g. nfl, college-football, nba, mlb, nhl; football (soccer): eng.1 Premier League, ger.1 Bundesliga, ger.2 2. Bundesliga, ger.dfb_pokal DFB-Pokal, aut.1 Austrian Bundesliga, esp.1 LALIGA, ita.1 Serie A, fra.1 Ligue 1, ned.1 Eredivisie, por.1 Primeira Liga, usa.1 MLS, mex.1 Liga MX, uefa.champions, uefa.europa, uefa.europa.conf, fifa.world (from `leagues`). Pattern: ^[a-z0-9][a-z0-9._-]*$."
+      },
+      "athlete_id": {
+        "type": "string",
+        "example": "5080172",
+        "description": "ESPN athlete id (from roster / search / boxscore / event key plays; the number in an espn.com player URL). Not an MLB.com/MLBAM, Baseball-Reference or other site's id. Pattern: ^[0-9]+$."
+      },
+      "include_statistics": {
+        "type": "boolean",
+        "example": false,
+        "description": "Include statistics."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# ESPN Player API\n\nOne athlete's public profile from `site.web.api.espn.com/apis/common/v3/sports/{sport}/{league}/athletes/{athlete_id}` (identity, position, current team, status, age, birth date/place, height, weight, experience, draft, college, headshot) and, unless `include_statistics` is false, career statistics by season from `.../athletes/{athlete_id}/stats`: ESPN's categories with labels, stat names, display names, per-season rows (team, position, values as ESPN prints them) and career totals. Stat names and units are sport-specific and kept verbatim; a player without a statistics page keeps `statistics: null` with a warning. `athlete_id` is ESPN's own athlete id (the number in an espn.com player URL, or from `search`, `roster`, `boxscore`), not MLB.com/MLBAM, Baseball-Reference or another site's id: an id ESPN does not know is `not_found` with a message that says so; resolve a name with `search` first. A football (soccer) player's full line for one competition and season (appearances, minutes, goals, assists, shots, cards, saves) is `player_season_stats`. ESPN's career statistics endpoint answers 404 for many soccer players (goalkeepers included); then `statistics` is null with `statistics_unavailable_reason`, and `season_summary` carries the bio's current-season headline stats (saves, clean sheets, goals against for a goalkeeper).\n\n## When to use\n\nRead a player's bio and season-by-season statistics after finding the athlete_id in roster or search.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/espn/player\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"athlete_id\": \"5080172\", \"league\": \"mens-college-basketball\", \"sport\": \"hockey\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `athlete_id` | string | Yes | ESPN athlete id (from roster / search / boxscore / event key plays; the number in an espn.com player URL). Not an MLB.com/MLBAM, Baseball-Reference or other site's id. Pattern: ^[0-9]+$. |\n| `include_statistics` | boolean | No | Include statistics. |\n| `league` | string | Yes | ESPN league slug within the sport, e.g. nfl, college-football, nba, mlb, nhl; football (soccer): eng.1 Premier League, ger.1 Bundesliga, ger.2 2. Bundesliga, ger.dfb_pokal DFB-Pokal, aut.1 Austrian Bundesliga, esp.1 LALIGA, ita.1 Serie A, fra.1 Ligue 1, ned.1 Eredivisie, por.1 Primeira Liga, usa.1 MLS, mex.1 Liga MX, uefa.champions, uefa.europa, uefa.europa.conf, fifa.world (from `leagues`). Pattern: ^[a-z0-9][a-z0-9._-]*$. |\n| `sport` | string | Yes | ESPN sport slug, e.g. football, soccer, basketball, baseball, hockey (from `leagues` without `sport`). Pattern: ^[a-z][a-z0-9-]*$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"b27e1526516448d3e7854bd05e14cdca518a4173451517317a2009748fd77f97\",\n      \"capability\": \"sports-data/player\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"The workflow could not find that resource.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"ahACW5wBvM0\",\n      \"feedbackToken\": \"v1.WyJiMjdlMTUyNjUxNjQ0OGQzZTc4NTRiZDA1ZTE0Y2RjYTUxOGE0MTczNDUxNTE3MzE3YTIwMDk3NDhmZDc3Zjk3IiwiZXNwbi1jb20iLCJzcG9ydHMtZGF0YS9wbGF5ZXIiLDE3OTcxNTA1NDNd.hcbi8...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"espn-com\",\n      \"providerRequestId\": \"fab459ea-cf74-4559-a2b5-51c384422594\",\n      \"workflowRunId\": \"fab459ea-cf74-4559-a2b5-51c384422594\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from ESPN through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/espn/player",
+  "created_at": "2026-12-13T08:26:23.522Z"
+}

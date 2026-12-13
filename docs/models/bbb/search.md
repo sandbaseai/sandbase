@@ -94,38 +94,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "results": [
+  "alexandria": [
     {
-      "id": "<id>",
-      "business_id": "<business_id>",
-      "bbb_id": "<bbb_id>",
-      "bbb_name": "<bbb_name>",
-      "name": "<name>",
-      "primary_category": "<primary_category>",
-      "categories": [],
-      "rating": "<rating>",
-      "rating_score": 0,
-      "accredited": false,
-      "is_charity": false,
-      "address": "<address>",
-      "city": "<city>",
-      "state": "<state>",
-      "postal_code": "<postal_code>",
-      "phones": [],
-      "latitude": 0,
-      "longitude": 0,
-      "distance": 0,
-      "profile_url": "<profile_url>",
-      "local_report_url": "<local_report_url>",
-      "logo_url": "<logo_url>",
-      "out_of_business_status": "<out_of_business_status>",
-      "service_areas_summary": []
+      "alexandriaId": "e8143e89fc5fbbe8e0bd196228ea26ff5a5f9ec176e93823e51f51e95e41b65c",
+      "capability": "businesses/search",
+      "error": {
+        "code": "provider_error",
+        "message": "The data source failed in a way that retrying will not fix. Nothing was charged.",
+        "status": 502
+      },
+      "feedbackRef": "aOOpIUOKjb2",
+      "feedbackToken": "v1.WyJlODE0M2U4OWZjNWZiYmU4ZTBiZDE5NjIyOGVhMjZmZjVhNWY5ZWMxNzZlOTM4MjNlNTFmNTFlOTVlNDFiNjVjIiwiYmJiLWJ1c2luZXNzLXByb2ZpbGVzLXJhdGluZ3MtY29tcGxhaW50IiwiYnVzaW...",
+      "provider": "bbb-business-profiles-ratings-complaint",
+      "providerRequestId": "1020cb7b-113c-44ea-8f0c-a6cc371d9c09",
+      "workflowRunId": "1020cb7b-113c-44ea-8f0c-a6cc371d9c09"
     }
-  ]
+  ],
+  "creditsCost": 0
 }
 ```
 

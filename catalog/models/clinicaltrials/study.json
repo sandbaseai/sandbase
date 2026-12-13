@@ -1,0 +1,67 @@
+{
+  "name": "clinicaltrials/study",
+  "display_name": "ClinicalTrials.gov Study",
+  "type": "api",
+  "vendor": "ClinicalTrials.gov",
+  "vendor_slug": "clinicaltrials",
+  "description": "You have an NCT number (from search, a pasted clinicaltrials.gov/study URL or elsewhere) and need the full protocol, eligibility, locations, outcomes or posted results.",
+  "tags": [
+    "api",
+    "clinicaltrials",
+    "research"
+  ],
+  "capabilities": [
+    "api",
+    "clinicaltrials",
+    "research"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/clinicaltrials/study"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A clinicaltrials.gov/study/NCT... or classic ct2/show/NCT... URL. Mutually exclusive with nct_id. Pattern: ^https?://."
+      },
+      "fields": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Field pieces to return (names from /api/v2/studies/metadata, e.g. StatusModule, IdentificationModule, EligibilityModule, ResultsSection). Default: every section except results."
+      },
+      "nct_id": {
+        "type": "string",
+        "description": "NCT number, e.g. NCT05159778. Mutually exclusive with url. Pattern: ^[Nn][Cc][Tt][0-9]{8}$."
+      },
+      "include_results": {
+        "type": "boolean",
+        "example": false,
+        "description": "Include resultsSection (posted results; can be megabytes) when fields is not given."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# ClinicalTrials.gov Study API\n\nOne study record by NCT number (GET /api/v2/studies/{nctId}). Returns the raw registry record (protocolSection, derivedSection, documentSection, annotationSection; resultsSection only when include_results is true) plus the status dates lifted out. Use fields to request a subset of module or field pieces (e.g. [\"StatusModule\"]) and keep the response small.\n\n## When to use\n\nYou have an NCT number (from search, a pasted clinicaltrials.gov/study URL or elsewhere) and need the full protocol, eligibility, locations, outcomes or posted results.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/clinicaltrials/study\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `fields` | array<string> | No | Field pieces to return (names from /api/v2/studies/metadata, e.g. StatusModule, IdentificationModule, EligibilityModule, ResultsSection). Default: every section except results. |\n| `include_results` | boolean | No | Include resultsSection (posted results; can be megabytes) when fields is not given. |\n| `nct_id` | string | No | NCT number, e.g. NCT05159778. Mutually exclusive with url. Pattern: ^[Nn][Cc][Tt][0-9]{8}$. |\n| `url` | string | No | A clinicaltrials.gov/study/NCT... or classic ct2/show/NCT... URL. Mutually exclusive with nct_id. Pattern: ^https?://. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"api_url\": \"https://clinicaltrials.gov/api/v2/studies/NCT05159778?fields=IdentificationModule,StatusModule,HasResults,NCTId\",\n  \"brief_title\": \"Phase 2 Study of Imprime PGG and Pembrolizumab in Patients With HR+/HER2- Metastatic Breast Cancer (mBCA)\",\n  \"completion_date\": {\n    \"date\": \"2023-04-12\",\n    \"type\": \"ACTUAL\"\n  },\n  \"has_results\": false,\n  \"nct_id\": \"NCT05159778\",\n  \"observed_at_ms\": 1790705145940,\n  \"overall_status\": \"COMPLETED\",\n  \"primary_completion_date\": {\n    \"date\": \"2023-03-22\",\n    \"type\": \"ACTUAL\"\n  },\n  \"record\": {\n    \"hasResults\": false,\n    \"protocolSection\": {\n      \"identificationModule\": {\n        \"briefTitle\": \"Phase 2 Study of Imprime PGG and Pembrolizumab in Patients With HR+/HER2- Metastatic Breast Cancer (mBCA)\",\n        \"nctId\": \"NCT05159778\",\n        \"officialTitle\": \"A Multicenter, Open-label, Phase 2 Study of Imprime PGG and Pembrolizumab in Patients With Metastatic Breast Cancer (mBCA) Who Have Progressed Through Prior ...\",\n        \"orgStudyIdInfo\": {\n          \"id\": \"PGG-BCA2121 / MK-3475-C99\"\n        },\n        \"organization\": {\n          \"class\": \"INDUSTRY\",\n          \"fullName\": \"HiberCell, Inc.\"\n        }\n      },\n      \"statusModule\": {\n        \"completionDateStruct\": {\n          \"date\": \"2023-04-12\",\n          \"type\": \"ACTUAL\"\n        },\n        \"expandedAccessInfo\": {\n          \"hasExpandedAccess\": false\n        },\n        \"lastUpdatePostDateStruct\": {\n          \"date\": \"2023-06-22\",\n          \"type\": \"ACTUAL\"\n        },\n        \"lastUpdateSubmitDate\": \"2023-06-19\",\n        \"overallStatus\": \"COMPLETED\",\n        \"primaryCompletionDateStruct\": {\n          \"date\": \"2023-03-22\",\n          \"type\": \"ACTUAL\"\n        },\n        \"startDateStruct\": {\n          \"date\": \"2021-11-09\",\n          \"type\": \"ACTUAL\"\n        },\n        \"statusVerifiedDate\": \"2022-07\",\n        \"studyFirstPostDateStruct\": {\n          \"date\": \"2021-12-16\",\n          \"type\": \"ACTUAL\"\n        },\n        \"studyFirstSubmitDate\": \"2021-11-10\",\n        \"studyFirstSubmitQcDate\": \"2021-12-02\"\n      }\n    }\n  },\n  \"source_url\": \"https://clinicaltrials.gov/study/NCT05159778\",\n  \"start_date\": {\n    \"date\": \"2021-11-09\",\n    \"type\": \"ACTUAL\"\n  }\n}\n```\n\n## Notes\n\n- Data comes from ClinicalTrials.gov through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/clinicaltrials/study",
+  "created_at": "2026-12-13T12:12:31.085Z"
+}

@@ -88,13 +88,13 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "count": 50,
   "new_or_used": "USED",
-  "observed_at_ms": 1791172139154,
+  "observed_at_ms": 1797150536113,
   "query": "toyota cam",
   "source_url": "https://www.cargurus.com/api/vehicle-discovery-service/v2/search/suggestions?query=toyota+cam&countryCode=UNITED_STATES&locale=en_US&newOrUsed=USED&origin=SR...",
   "suggestions": [

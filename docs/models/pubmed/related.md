@@ -92,7 +92,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -101,7 +101,7 @@ Example response published by the data provider, trimmed: lists keep their first
   ],
   "kind": "similar",
   "linkname": "pubmed_pubmed",
-  "observed_at_ms": 1790282928697,
+  "observed_at_ms": 1797150599354,
   "pmid": "37742320",
   "results": [
     {

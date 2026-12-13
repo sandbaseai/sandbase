@@ -94,35 +94,35 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "categories": [
     {
-      "count": 77666,
+      "count": 78860,
       "id": "sneakers",
       "name": null
     }
   ],
   "country": "US",
   "currency": "USD",
-  "limit": 5,
+  "limit": 20,
   "next_page": 2,
-  "observed_at_ms": 1791622309081,
+  "observed_at_ms": 1797150618281,
   "page": 1,
-  "page_count": 200,
+  "page_count": 50,
   "products": [
     {
       "ask_levels": [
         {
-          "count": 495,
+          "count": 809,
           "expected_delivery": null,
-          "inventory_type": "CUSTODIAL",
+          "inventory_type": "DFS",
           "latest_delivery": null,
           "level": "expressStandard",
-          "lowest_ask": 251,
-          "lowest_ask_with_fee": 272.39
+          "lowest_ask": 217,
+          "lowest_ask_with_fee": 234.36
         }
       ],
       "brand": "Jordan",
@@ -150,7 +150,7 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   ],
   "query": "jordan 1",
-  "result_count": 5,
+  "result_count": 20,
   "sort": "featured",
   "total": 1000
 }

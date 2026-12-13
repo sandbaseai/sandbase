@@ -86,25 +86,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "board_token": "discord",
-  "board_url": "https://job-boards.greenhouse.io/discord",
-  "count": 58,
-  "departments": [
+  "alexandria": [
     {
-      "child_ids": [],
-      "id": 4074069002,
-      "job_count": 1,
-      "name": "Accounting",
-      "parent_id": 4094262002
+      "alexandriaId": "6ba67833f3bdf6d97de8e7f5cd5d7e168108d569bad2fbdc175e0cd99b9072da",
+      "capability": "jobs/departments",
+      "error": {
+        "code": "missing_option",
+        "message": "jobs/departments requires one of board_token or url.",
+        "status": 400
+      },
+      "feedbackRef": "atXRQQnz3cU",
+      "feedbackToken": "v1.WyI2YmE2NzgzM2YzYmRmNmQ5N2RlOGU3ZjVjZDVkN2UxNjgxMDhkNTY5YmFkMmZiZGMxNzVlMGNkOTliOTA3MmRhIiwiZ3JlZW5ob3VzZS1pbyIsImpvYnMvZGVwYXJ0bWVudHMiLDE3OTcxNTA1ODld.3...",
+      "provider": "greenhouse-io"
     }
   ],
-  "observed_at_ms": 1789866028708,
-  "source": "greenhouse.io",
-  "source_url": "https://boards-api.greenhouse.io/v1/boards/discord/departments"
+  "creditsCost": 0
 }
 ```
 

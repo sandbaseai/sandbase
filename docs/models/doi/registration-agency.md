@@ -88,22 +88,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "observed_at_ms": 1790282603266,
-  "registered_count": 2,
-  "requested_count": 3,
-  "results": [
+  "alexandria": [
     {
-      "doi": "10.1038/nature12373",
-      "registration_agency": "Crossref",
-      "state": "registered",
-      "upstream_status": null
+      "alexandriaId": "dccea4bb10caa104705728a6ccae2ca4556a48fb91b61adf993f2543db63aef5",
+      "capability": "identifiers/registration_agency",
+      "error": {
+        "code": "invalid_option",
+        "message": "doi-org/registration_agency: data/dois/0 must NOT have fewer than 7 characters.",
+        "status": 400
+      },
+      "feedbackRef": "ad3kShWTcKh",
+      "feedbackToken": "v1.WyJkY2NlYTRiYjEwY2FhMTA0NzA1NzI4YTZjY2FlMmNhNDU1NmE0OGZiOTFiNjFhZGY5OTNmMjU0M2RiNjNhZWY1IiwiZG9pLW9yZyIsImlkZW50aWZpZXJzL3JlZ2lzdHJhdGlvbl9hZ2VuY3kiLDE3OT...",
+      "provider": "doi-org"
     }
   ],
-  "source_url": "https://doi.org/doiRA/10.1038/nature12373,10.5438/0012,10.9999/does-not-exist-xyz"
+  "creditsCost": 0
 }
 ```
 

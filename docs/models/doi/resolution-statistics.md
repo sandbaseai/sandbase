@@ -70,39 +70,39 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "all_time": 154862803930,
-  "as_of": "2026-09-24T00:00:00Z",
+  "all_time": 168592077242,
+  "as_of": "2026-12-11T00:00:00Z",
   "bot_share": {
-    "bot_count": 599149174,
-    "bot_percent": 15.25,
-    "month": "2026-08",
-    "not_bot_count": 3330021755,
-    "total": 3929170929
+    "bot_count": 799534334,
+    "bot_percent": 13.45,
+    "month": "2026-11",
+    "not_bot_count": 5145081545,
+    "total": 5944615879
   },
   "by_country_last_month": [
     {
       "country_code": "US",
-      "resolutions": 1558854291
+      "resolutions": 2355965367
     }
   ],
   "content_negotiation_share": {
-    "conneg_percent": 3.83,
-    "month": "2026-08",
-    "not_conneg": 3778656822,
-    "total": 3929170929
+    "conneg_percent": 2.01,
+    "month": "2026-11",
+    "not_conneg": 5825417233,
+    "total": 5944615879
   },
-  "country_count": 247,
-  "last_24_hours": 122706457,
-  "observed_at_ms": 1790282646586,
-  "per_second_last_24_hours": 1420,
-  "per_second_last_complete_month": 1466,
-  "record_timestamp": "2026-09-24T07:48:27Z",
+  "country_count": 243,
+  "last_24_hours": 182221866,
+  "observed_at_ms": 1797150539452,
+  "per_second_last_24_hours": 2109,
+  "per_second_last_complete_month": 2293,
+  "record_timestamp": "2026-12-11T10:16:30Z",
   "source_url": "https://doi.org/api/handles/10.1000/1000?type=DOI_RESOLUTIONS",
-  "uptime_percentage": 100
+  "uptime_percentage": 99.97
 }
 ```
 

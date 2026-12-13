@@ -102,53 +102,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "db": "pubmed",
-  "ids": [
-    "42779897"
-  ],
-  "limit": 20,
-  "messages": [],
-  "next_offset": 20,
-  "observed_at_ms": 1790282876532,
-  "offset": 0,
-  "query": "crispr gene editing",
-  "query_translation": "(\"clustered regularly interspaced short palindromic repeats\"[MeSH Terms] OR (\"clustered\"[All Fields] AND \"regularly\"[All Fields] AND \"interspaced\"[All Fields...",
-  "results": [
+  "alexandria": [
     {
-      "authors": [
-        "Nejat N"
-      ],
-      "cited_by_count_pmc": null,
-      "db": "pubmed",
-      "doi": "10.64898/2026.09.14.751565",
-      "epub_date": "2026 Sep 17",
-      "id": "42779897",
-      "issue": null,
-      "journal": "bioRxiv",
-      "journal_full": "bioRxiv : the preprint server for biology",
-      "languages": [
-        "eng"
-      ],
-      "last_author": "Rasgon JL",
-      "pages": null,
-      "pmcid": "PMC13596310",
-      "pmid": "42779897",
-      "pub_date": "2026 Sep 17",
-      "publication_types": [
-        "Journal Article"
-      ],
-      "record_status": "PubMed",
-      "title": "Infectious transgenesis in arthropods.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42779897/",
-      "volume": null
+      "alexandriaId": "99078e45af6ba5a18be64e5047520f114763293451d994a4921d6c2b534b3f1d",
+      "capability": "publications/search",
+      "error": {
+        "code": "invalid_option",
+        "message": "The workflow rejected these input options: query: `search` requires `query` (also accepted as `term` or `q`)",
+        "status": 400
+      },
+      "feedbackRef": "aQdoi9UuWxl",
+      "feedbackToken": "v1.WyI5OTA3OGU0NWFmNmJhNWExOGJlNjRlNTA0NzUyMGYxMTQ3NjMyOTM0NTFkOTk0YTQ5MjFkNmMyYjUzNGIzZjFkIiwicHVibWVkLW5jYmktbmxtLW5paC1nb3YiLCJwdWJsaWNhdGlvbnMvc2VhcmNoIi...",
+      "provider": "pubmed-ncbi-nlm-nih-gov",
+      "providerRequestId": "26119ee6-4c8f-4c0d-8421-9a4d4b7997d8",
+      "workflowRunId": "26119ee6-4c8f-4c0d-8421-9a4d4b7997d8"
     }
   ],
-  "source_url": "https://pubmed.ncbi.nlm.nih.gov/?term=crispr+gene+editing",
-  "total_count": 25455
+  "creditsCost": 0
 }
 ```
 

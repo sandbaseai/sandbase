@@ -1,0 +1,71 @@
+{
+  "name": "clarity-elections/get-contest-details",
+  "display_name": "Clarity Elections Get Contest Details",
+  "type": "api",
+  "vendor": "Clarity Elections",
+  "vendor_slug": "clarity-elections",
+  "description": "Where a candidate or ballot question is winning or losing inside a county or state, precinct-level margins, or which counties have not finished reporting.",
+  "tags": [
+    "api",
+    "clarity-elections",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "clarity-elections",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/clarity-elections/get-contest-details"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "contest_id"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A pasted results.enr.clarityelections.com URL such as https://results.enr.clarityelections.com/NJ/Cumberland/127562/web.345435/#/summary; state, county and election id are read from its path. Takes precedence over state and county."
+      },
+      "state": {
+        "type": "string",
+        "description": "Two-letter US state code of the Clarity site, e.g. IA (a state site) or NJ with county Cumberland (a county site). Case-insensitive. Pattern: ^[A-Za-z]{2}$."
+      },
+      "county": {
+        "type": "string",
+        "description": "County path segment exactly as the site writes it after the state (case-sensitive), e.g. Cumberland, Black_Hawk; spaces become underscores. Omit for a state-level site."
+      },
+      "version": {
+        "type": "string",
+        "description": "Pin one published upload (the number current_ver.txt returns, echoed as election.version). Omit for the newest upload. Pattern: ^[0-9]{1,12}$."
+      },
+      "contest_id": {
+        "type": "string",
+        "example": "9",
+        "description": "contest_id from get_results, e.g. 1. Pattern: ^[0-9]{1,12}$."
+      },
+      "election_id": {
+        "type": "string",
+        "description": "Clarity election id (EID) from list_elections or from the site URL, e.g. 127562. Pattern: ^[0-9]{1,12}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Clarity Elections Get Contest Details API\n\nOne contest broken down by reporting area: per-precinct votes on county sites, per-county votes with precincts reporting on state sites, each with every choice's votes and the area total, plus the contest's summary totals. Four GETs (version, summary, settings, details.json).\n\n## When to use\n\nWhere a candidate or ballot question is winning or losing inside a county or state, precinct-level margins, or which counties have not finished reporting.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/clarity-elections/get-contest-details\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"contest_id\": \"9\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `contest_id` | string | Yes | contest_id from get_results, e.g. 1. Pattern: ^[0-9]{1,12}$. |\n| `county` | string | No | County path segment exactly as the site writes it after the state (case-sensitive), e.g. Cumberland, Black_Hawk; spaces become underscores. Omit for a state-level site. |\n| `election_id` | string | No | Clarity election id (EID) from list_elections or from the site URL, e.g. 127562. Pattern: ^[0-9]{1,12}$. |\n| `state` | string | No | Two-letter US state code of the Clarity site, e.g. IA (a state site) or NJ with county Cumberland (a county site). Case-insensitive. Pattern: ^[A-Za-z]{2}$. |\n| `url` | string | No | A pasted results.enr.clarityelections.com URL such as https://results.enr.clarityelections.com/NJ/Cumberland/127562/web.345435/#/summary; state, county and election id are read from its path. Takes precedence over state and county. |\n| `version` | string | No | Pin one published upload (the number current_ver.txt returns, echoed as election.version). Omit for the newest upload. Pattern: ^[0-9]{1,12}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"9f5d877838ed56353068322d44b7117eb4677e7bc29b298429c3ceb7e35d949e\",\n      \"capability\": \"elections/get_contest_details\",\n      \"error\": {\n        \"code\": \"invalid_option\",\n        \"message\": \"The workflow rejected these input options: state: pass state (two letters) or url\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"auHMz511Hz6\",\n      \"feedbackToken\": \"v1.WyI5ZjVkODc3ODM4ZWQ1NjM1MzA2ODMyMmQ0NGI3MTE3ZWI0Njc3ZTdiYzI5YjI5ODQyOWMzY2ViN2UzNWQ5NDllIiwicmVzdWx0cy1lbnItY2xhcml0eWVsZWN0aW9ucy1jb20iLCJlbGVjdGlvbnMvZ2...\",\n      \"provider\": \"results-enr-clarityelections-com\",\n      \"providerRequestId\": \"a05a6517-37dc-4dd6-8959-ea29145ae68b\",\n      \"workflowRunId\": \"a05a6517-37dc-4dd6-8959-ea29145ae68b\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from Clarity Elections through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/clarity-elections/get-contest-details",
+  "created_at": "2026-12-13T06:36:00.332Z"
+}

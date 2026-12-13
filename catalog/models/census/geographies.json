@@ -1,0 +1,60 @@
+{
+  "name": "census/geographies",
+  "display_name": "US Census Geographies",
+  "type": "api",
+  "vendor": "US Census Bureau",
+  "vendor_slug": "census",
+  "description": "Geography resolver.",
+  "tags": [
+    "api",
+    "census",
+    "economic-data"
+  ],
+  "capabilities": [
+    "api",
+    "census",
+    "economic-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/census/geographies"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "level": {
+        "type": "string",
+        "description": "Keep only this summary level: us, region, division, state, county, county subdivision, tract, block group, place, metropolitan statistical area/micropolitan statistical area, combined statistical area, urban area, public use microdata area, zip code tabulation area, school district (unified), american indian area/alaska native area/hawaiian home land."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Limit."
+      },
+      "query": {
+        "type": "string",
+        "example": "acs5",
+        "description": "Query."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# US Census Geographies API\n\nGeography resolver. Input: a place, county, state, tract or other geography name (e.g. 'Travis County, Texas'). Returns matching Census geographies with summary level, GEO_ID, FIPS parts and the exact `for`/`in` predicates to pass to `data`.\n\n## When to use\n\nGeography resolver. Input: a place, county, state, tract or other geography name (e.g. 'Travis County, Texas'). Returns matching Census geographies with summary level, GEO_ID, FIPS parts and the exact `for`/`in` predicates to pass to `data`.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/census/geographies\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"acs5\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `level` | string | No | Keep only this summary level: us, region, division, state, county, county subdivision, tract, block group, place, metropolitan statistical area/micropolitan statistical area, combined statistical area, urban area, public use microdata area, zip code tabulation area, school district (unified), american indian area/alaska native area/hawaiian home land. |\n| `limit` | number | No | Limit. |\n| `query` | string | Yes | Query. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"complete\": false,\n  \"count\": 4,\n  \"level\": null,\n  \"next_cursor\": null,\n  \"observed_at_ms\": 1789084800000,\n  \"query\": \"San Francisco\",\n  \"records\": [\n    {\n      \"fips\": {\n        \"county\": \"075\",\n        \"state\": \"06\"\n      },\n      \"for\": \"county:075\",\n      \"geo_id\": \"0500000US06075\",\n      \"in\": [\n        \"state:06\"\n      ],\n      \"level\": \"county\",\n      \"record_id\": \"0500000US06075\",\n      \"selected\": true,\n      \"source_url\": \"https://data.census.gov/api/search?q=San%20Francisco&services=geos&size=10\",\n      \"sumlevel\": \"050\",\n      \"title\": \"San Francisco County, California\",\n      \"ucgid\": \"050XX00US06075\"\n    }\n  ],\n  \"retrieved_at\": \"2026-09-11T00:00:00Z\",\n  \"schema_version\": \"1.0.0\",\n  \"source_updated_at\": null,\n  \"source_url\": \"https://data.census.gov/api/search?q=San%20Francisco&services=geos&size=10\",\n  \"warnings\": [\n    \"skipped `San Francisco city, California` (E600000US0607567000): summary level not supported by `data`\"\n  ]\n}\n```\n\n## Notes\n\n- Data comes from US Census through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/census/geographies",
+  "created_at": "2026-12-13T11:59:58.722Z"
+}

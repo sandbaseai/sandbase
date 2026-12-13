@@ -84,23 +84,23 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "from": "2025-01",
-  "month_count": 12,
+  "from": null,
+  "month_count": 336,
   "months": [
     {
-      "doi_count": 391646425,
-      "month": "2025-01",
-      "prefix_count": 171339,
-      "resolutions": 1747429801
+      "doi_count": null,
+      "month": "1999-01",
+      "prefix_count": null,
+      "resolutions": 28558
     }
   ],
-  "observed_at_ms": 1790282668578,
+  "observed_at_ms": 1797150538140,
   "source_url": "https://doi.org/api/handles/10.1000/1000?type=DOI_RESOLUTIONS&type=DOI_COUNTS",
-  "to": "2025-12"
+  "to": null
 }
 ```
 

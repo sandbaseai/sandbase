@@ -86,38 +86,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "authors": [
-    "Dennis A. Benson"
-  ],
-  "availability": "full_text",
-  "doi": "10.1093/nar/gks1195",
-  "first_page": "D36",
-  "issue": "Database issue",
-  "last_page": "D42",
-  "license": "CC BY-NC",
-  "license_statement": "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by-nc/3.0/), whic...",
-  "observed_at_ms": 1790282901575,
-  "pmcid": "PMC3531190",
-  "pmid": "23193287",
-  "section_count": 7,
-  "sections": [
+  "alexandria": [
     {
-      "offset": 0,
-      "section_type": "TITLE",
-      "text": "GenBank",
-      "type": "front"
+      "alexandriaId": "cb0765b7d0076534000f5370ae4a63190d14e8e39ee69bd4092f05647f9c88e2",
+      "capability": "publications/full_text",
+      "error": {
+        "code": "invalid_option",
+        "message": "The workflow rejected these input options: one of `pmcid` or `url` is required",
+        "status": 400
+      },
+      "feedbackRef": "a2RXUgDPABm",
+      "feedbackToken": "v1.WyJjYjA3NjViN2QwMDc2NTM0MDAwZjUzNzBhZTRhNjMxOTBkMTRlOGUzOWVlNjliZDQwOTJmMDU2NDdmOWM4OGUyIiwicHVibWVkLW5jYmktbmxtLW5paC1nb3YiLCJwdWJsaWNhdGlvbnMvZnVsbF90ZX...",
+      "provider": "pubmed-ncbi-nlm-nih-gov",
+      "providerRequestId": "974594b1-70cb-4316-ac5b-0af4ffbb762d",
+      "workflowRunId": "974594b1-70cb-4316-ac5b-0af4ffbb762d"
     }
   ],
-  "title": "GenBank",
-  "total_chars": 2547,
-  "truncated": true,
-  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3531190/",
-  "volume": "41",
-  "year": "2012"
+  "creditsCost": 0
 }
 ```
 

@@ -88,32 +88,32 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "count": 6,
-  "observed_at_ms": 1792518149844,
+  "observed_at_ms": 1797150516442,
   "origin": "US",
   "query": "Landmark 81",
   "results": [
     {
-      "category": "Landmark",
+      "category": "Property",
       "city_id": 13170,
       "city_name": "Ho Chi Minh City",
       "country_code": "VN",
       "country_id": 38,
-      "geo_hierarchy": "Ho Chi Minh City",
-      "image_url": null,
-      "is_property": false,
-      "kind": "landmark",
-      "name": "Landmark 81 SkyView",
-      "object_id": 1518284,
-      "object_type_id": 16,
-      "page_type_id": 12,
-      "property_count": 1667,
-      "search_type": 3,
-      "search_url": "https://www.agoda.com/search?city=13170&poi=1518284"
+      "geo_hierarchy": "Ho Chi Minh City, Vietnam",
+      "image_url": "https://pix6.agoda.net/hotelImages/66755965/0/6faabac7d309bb42890b75c0015dde02.jpg?ce=0",
+      "is_property": true,
+      "kind": "property",
+      "name": "Landmark 81 & Vinhomes - ZEN Saigon Citypoint",
+      "object_id": 66755965,
+      "object_type_id": 32,
+      "page_type_id": 103,
+      "property_count": null,
+      "search_type": 4,
+      "search_url": "https://www.agoda.com/search?city=13170&hotel=66755965&selectedproperty=66755965"
     }
   ],
   "source_url": "https://www.agoda.com/api/cronos/search/GetUnifiedSuggestResult/3/1/1/0/en-us/?searchText=Landmark%2081&origin=US&cid=-1&pageTypeId=1&logTypeId=1&isHotelLand..."

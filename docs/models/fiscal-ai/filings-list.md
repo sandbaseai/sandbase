@@ -96,23 +96,26 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
-[
-  {
-    "filingId": "<filingId>",
-    "documentType": "<documentType>",
-    "secFormType": "<secFormType>",
-    "secExhibitType": "<secExhibitType>",
-    "filingDate": "<filingDate>",
-    "reportDate": "<reportDate>",
-    "fiscalYear": 0,
-    "fiscalQuarter": 0,
-    "pdfUrl": "<pdfUrl>",
-    "sourceUrl": "<sourceUrl>"
-  }
-]
+{
+  "alexandria": [
+    {
+      "alexandriaId": "e0ff0335bb021d64077681ec4599fd8e2055b6a9e1e94622017e824851b8c2a6",
+      "capability": "filings/list",
+      "error": {
+        "code": "missing_option",
+        "message": "filings/list requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
+        "status": 400
+      },
+      "feedbackRef": "aoZzRQP8edA",
+      "feedbackToken": "v1.WyJlMGZmMDMzNWJiMDIxZDY0MDc3NjgxZWM0NTk5ZmQ4ZTIwNTViNmE5ZTFlOTQ2MjIwMTdlODI0ODUxYjhjMmE2IiwiZmlzY2FsLWFpIiwiZmlsaW5ncy9saXN0IiwxNzk3MTUwNTc0XQ.qQnT4PypEnA...",
+      "provider": "fiscal-ai"
+    }
+  ],
+  "creditsCost": 0
+}
 ```
 
 ### Notes

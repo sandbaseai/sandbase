@@ -102,30 +102,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "data": [
+  "alexandria": [
     {
-      "holderId": "<holderId>",
-      "holderName": "<holderName>",
-      "filingDate": "<filingDate>",
-      "relationship": [],
-      "title": "<title>",
-      "transactionDate": "<transactionDate>",
-      "transactionType": "<transactionType>",
-      "acquiredDisposed": "<acquiredDisposed>",
-      "shares": 0,
-      "priceLow": 0,
-      "priceHigh": 0,
-      "transactionValue": 0,
-      "currency": "<currency>",
-      "sharesAfter": 0,
-      "securityName": "<securityName>",
-      "sources": []
+      "alexandriaId": "0c92d3165cf9655023867fa99519f04b504a9d197f2175fef34a540bd84a665f",
+      "capability": "ownership/insider-transactions",
+      "error": {
+        "code": "missing_option",
+        "message": "ownership/insider-transactions requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
+        "status": 400
+      },
+      "feedbackRef": "ajJLTpbD6fz",
+      "feedbackToken": "v1.WyIwYzkyZDMxNjVjZjk2NTUwMjM4NjdmYTk5NTE5ZjA0YjUwNGE5ZDE5N2YyMTc1ZmVmMzRhNTQwYmQ4NGE2NjVmIiwiZmlzY2FsLWFpIiwib3duZXJzaGlwL2luc2lkZXItdHJhbnNhY3Rpb25zIiwxNz...",
+      "provider": "fiscal-ai"
     }
-  ]
+  ],
+  "creditsCost": 0
 }
 ```
 

@@ -98,15 +98,15 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 2,
+  "count": 10,
   "has_more": true,
   "next_page": 1,
   "page": 0,
-  "publication_id": "entity-information/v4:2026-10-18",
+  "publication_id": "entity-information/v4:2026-12-13",
   "query": {
     "registration_status": null,
     "state": null,
@@ -198,13 +198,13 @@ Example response published by the data provider, trimmed: lists keep their first
           "description": "VENDING AND COIN OPERATED MACHINES"
         }
       ],
-      "publication_id": "entity-information/v4:2026-10-18",
+      "publication_id": "entity-information/v4:2026-12-13",
       "purpose_of_registration_code": "Z2",
       "purpose_of_registration_desc": "All Awards",
       "registration_date": "2023-02-17",
       "registration_expiration_date": "2025-08-26",
       "registration_status": "Inactive",
-      "retrieved_at": "2026-10-18T22:35:24Z",
+      "retrieved_at": "2026-12-13T08:30:05Z",
       "sba_business_types": [],
       "sections_present": {
         "assertions": true,
@@ -220,10 +220,10 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   ],
   "result_cap": 10000,
-  "retrieved_at": "2026-10-18T22:35:24Z",
-  "size": 2,
+  "retrieved_at": "2026-12-13T08:30:05Z",
+  "size": 10,
   "source_url": "https://sam.gov/api/prod/entity-information/v4/entities?updateDate=%5B10/15/2026,10/16/2026%5D&includeSections=entityRegistration,coreData,assertions,pointsO...",
-  "total_records": 9743
+  "total_records": 8246
 }
 ```
 

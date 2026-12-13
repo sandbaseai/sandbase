@@ -70,15 +70,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
-[
-  {
-    "topic_details": "<topic_details>",
-    "sub_topic_details": []
-  }
-]
+{
+  "alexandria": [
+    {
+      "alexandriaId": "3e43d3e934f1493dc809c1de40fed7e3be2ec4f28edf8be355c0793629463432",
+      "capability": "dictionary/games",
+      "error": {
+        "code": "provider_error",
+        "message": "We couldn’t complete this request. Please try again later.",
+        "status": 502
+      },
+      "feedbackRef": "auKHh2papbv",
+      "feedbackToken": "v1.WyIzZTQzZDNlOTM0ZjE0OTNkYzgwOWMxZGU0MGZlZDdlM2JlMmVjNGYyOGVkZjhiZTM1NWMwNzkzNjI5NDYzNDMyIiwiaW5mbHVlbmNlcnMtY2x1YiIsImRpY3Rpb25hcnkvZ2FtZXMiLDE3OTcxNTA1OT...",
+      "provider": "influencers-club",
+      "providerRequestId": "106ce429-fd13-48f9-93a9-b14bf49c2fce"
+    }
+  ],
+  "creditsCost": 0
+}
 ```
 
 ### Notes

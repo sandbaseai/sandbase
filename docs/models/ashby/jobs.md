@@ -102,100 +102,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "api_version": "1",
-  "board": "ashby",
-  "board_url": "https://jobs.ashbyhq.com/ashby",
-  "count": 3,
-  "filters": {
-    "department": null,
-    "employment_type": null,
-    "keyword": null,
-    "location": null,
-    "remote": null,
-    "team": null,
-    "workplace_type": null
-  },
-  "items": [
+  "alexandria": [
     {
-      "address": {
-        "country": "European Union",
-        "locality": null,
-        "postal_code": null,
-        "region": null
+      "alexandriaId": "9768cbe36ca6e65e9d2ecc25b91f404f437be83ec0fdc171fec8d5ca3d106947",
+      "capability": "jobs/jobs",
+      "error": {
+        "code": "missing_option",
+        "message": "jobs/jobs requires one of board or url.",
+        "status": 400
       },
-      "apply_url": "https://jobs.ashbyhq.com/ashby/7458d4e9-da2e-47bd-98cb-adfda43d42b2/application",
-      "compensation": {
-        "salary_summary": "€110K - €185K",
-        "summary_components": [
-          {
-            "currency": "EUR",
-            "id": null,
-            "interval": "1 YEAR",
-            "max_value": null,
-            "min_value": null,
-            "summary": null,
-            "type": "Bonus"
-          }
-        ],
-        "tier_summary": "€110K – €185K • Offers Equity • Offers Bonus",
-        "tiers": [
-          {
-            "additional_information": null,
-            "components": [
-              {
-                "currency": "EUR",
-                "id": "04679796-e0e4-4d9b-a5c0-0cad3ff8ae95",
-                "interval": "1 YEAR",
-                "max_value": null,
-                "min_value": null,
-                "summary": "Offers Bonus",
-                "type": "Bonus"
-              }
-            ],
-            "id": "f1284fac-20e9-4ed0-9a10-776d526a636c",
-            "tier_summary": "€110K – €185K • Offers Equity • Offers Bonus",
-            "title": "EU"
-          }
-        ]
-      },
-      "department": "Engineering",
-      "employment_type": "FullTime",
-      "id": "7458d4e9-da2e-47bd-98cb-adfda43d42b2",
-      "is_listed": true,
-      "is_remote": true,
-      "job_url": "https://jobs.ashbyhq.com/ashby/7458d4e9-da2e-47bd-98cb-adfda43d42b2",
-      "location": "Remote - European Union",
-      "published_at": "2024-03-04T14:29:08.532+00:00",
-      "secondary_locations": [
-        {
-          "address": {
-            "country": "Spain",
-            "locality": "Spain",
-            "postal_code": null,
-            "region": "Spain"
-          },
-          "location": "Spain"
-        }
-      ],
-      "show_compensation": true,
-      "team": "EMEA Engineering",
-      "title": "Engineering Manager - EU",
-      "workplace_type": "Remote"
+      "feedbackRef": "aPyUjd6pHPT",
+      "feedbackToken": "v1.WyI5NzY4Y2JlMzZjYTZlNjVlOWQyZWNjMjViOTFmNDA0ZjQzN2JlODNlYzBmZGMxNzFmZWM4ZDVjYTNkMTA2OTQ3IiwiYXNoYnlocS1jb20iLCJqb2JzL2pvYnMiLDE3OTcxNTA1MjNd.pDIrRNqc1sYr-...",
+      "provider": "ashbyhq-com"
     }
   ],
-  "matched": 66,
-  "next_page": 2,
-  "observed_at_ms": 1790495438635,
-  "page": 1,
-  "per_page": 3,
-  "source": "ashbyhq.com",
-  "source_url": "https://api.ashbyhq.com/posting-api/job-board/ashby?includeCompensation=true",
-  "total": 66,
-  "total_pages": 22
+  "creditsCost": 0
 }
 ```
 

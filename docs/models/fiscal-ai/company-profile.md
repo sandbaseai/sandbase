@@ -96,45 +96,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "companyFiscalIdentifier": "<companyFiscalIdentifier>",
-  "companyKey": "<companyKey>",
-  "displayNameEnglish": "<displayNameEnglish>",
-  "legalNameEnglish": "<legalNameEnglish>",
-  "tradeNameEnglish": "<tradeNameEnglish>",
-  "legalNameNative": {},
-  "tradeNameNative": {},
-  "companyType": "<companyType>",
-  "companyStatus": "<companyStatus>",
-  "headquartersCountryCode": "<headquartersCountryCode>",
-  "headquartersCountryName": "<headquartersCountryName>",
-  "headquartersRegion": "<headquartersRegion>",
-  "legalDomicileCountryCode": "<legalDomicileCountryCode>",
-  "legalDomicileCountryName": "<legalDomicileCountryName>",
-  "descriptionShort": "<descriptionShort>",
-  "descriptionLong": "<descriptionLong>",
-  "chiefExecutiveOfficer": "<chiefExecutiveOfficer>",
-  "foundingYear": 0,
-  "ipoYear": 0,
-  "sector": "<sector>",
-  "industryGroup": "<industryGroup>",
-  "industry": "<industry>",
-  "subIndustry": "<subIndustry>",
-  "reportingTemplate": "<reportingTemplate>",
-  "cik": "<cik>",
-  "marketCapUsd": 0,
-  "primaryListing": {},
-  "secondaryListings": [],
-  "peers": [],
-  "companyId": 0,
-  "reportingCurrency": "<reportingCurrency>",
-  "updatedAt": 0,
-  "earningsFilingDate": "<earningsFilingDate>",
-  "availableDatasets": [],
-  "financialPeriodsAvailable": []
+  "alexandria": [
+    {
+      "alexandriaId": "a4d707772b79bedddaf98d05d3fb63dca2bc01b7f9f945ae6607858c2b300ea3",
+      "capability": "company/profile",
+      "error": {
+        "code": "missing_option",
+        "message": "company/profile requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
+        "status": 400
+      },
+      "feedbackRef": "aeAxDMFsCAA",
+      "feedbackToken": "v1.WyJhNGQ3MDc3NzJiNzliZWRkZGFmOThkMDVkM2ZiNjNkY2EyYmMwMWI3ZjlmOTQ1YWU2NjA3ODU4YzJiMzAwZWEzIiwiZmlzY2FsLWFpIiwiY29tcGFueS9wcm9maWxlIiwxNzk3MTUwNTY0XQ.BEj-t53...",
+      "provider": "fiscal-ai"
+    }
+  ],
+  "creditsCost": 0
 }
 ```
 

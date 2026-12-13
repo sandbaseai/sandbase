@@ -1,0 +1,62 @@
+{
+  "name": "ballotpedia/latest",
+  "display_name": "Ballotpedia Latest",
+  "type": "api",
+  "vendor": "Ballotpedia",
+  "vendor_slug": "ballotpedia",
+  "description": "Polling Ballotpedia for new election coverage around the 2026 midterms: results reports, battleground and race analysis, ballot measure news.",
+  "tags": [
+    "api",
+    "ballotpedia",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "ballotpedia",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ballotpedia/latest"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 50,
+        "description": "Maximum items (1-100)."
+      },
+      "since": {
+        "type": "string",
+        "description": "RFC 3339 date-time; return only items with publishedAt at or after it."
+      },
+      "filter": {
+        "type": "string",
+        "example": "2026-elections",
+        "description": "One Ballotpedia News section (WordPress category). Omit for every section with the per-section cap. \"2026-elections\": 2026 election coverage; \"ballot-measures\": ballot measure news; \"breaking-news\"; \"on-the-ballot\": the On the Ballot series; \"federal\", \"state\", \"local\": government and politics by level; \"newsletters\": the Daily Brew and other newsletters. A filtered call has no per-section cap."
+      },
+      "publishedSince": {
+        "type": "string",
+        "description": "Alias of since. When both are given the later instant applies."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.002
+  },
+  "readme": "# Ballotpedia Latest API\n\nThe newest Ballotpedia News posts (news.ballotpedia.org: election coverage, 2026 election analysis, ballot measures, federal, state and local politics, the Daily Brew newsletter) in the shared latest-feed shape: canonical url, publishedAt (RFC 3339 UTC, from the post's WordPress date_gmt post instant, to the second), title and source \"ballotpedia\", plus category, the post's Ballotpedia News section. Newest first and de-duplicated by url. Reads the 100 newest posts of the site or of one section, so at most 100 items come back. Without a filter no section contributes more than a third of limit (at least 5), so the daily newsletter cannot crowd out election coverage. since (or its alias publishedSince) keeps only items published at or after that instant; nothing new since then is an empty list, not an error. The ballotpedia.org wiki itself (results pages such as Election_results,_2026) sits behind an AWS WAF JavaScript challenge and is not read.\n\n## When to use\n\nPolling Ballotpedia for new election coverage around the 2026 midterms: results reports, battleground and race analysis, ballot measure news. filter narrows to one section, e.g. \"2026-elections\" or \"ballot-measures\". The url opens the full article.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ballotpedia/latest\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `filter` | string | No | One Ballotpedia News section (WordPress category). Omit for every section with the per-section cap. \"2026-elections\": 2026 election coverage; \"ballot-measures\": ballot measure news; \"breaking-news\"; \"on-the-ballot\": the On the Ballot series; \"federal\", \"state\", \"local\": government and politics by level; \"newsletters\": the Daily Brew and other newsletters. A filtered call has no per-section cap. |\n| `limit` | number | No | Maximum items (1-100). |\n| `publishedSince` | string | No | Alias of since. When both are given the later instant applies. |\n| `since` | string | No | RFC 3339 date-time; return only items with publishedAt at or after it. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"items\": [\n    {\n      \"category\": \"newsletters\",\n      \"publishedAt\": \"2026-10-28T09:30:00Z\",\n      \"source\": \"ballotpedia\",\n      \"title\": \"Fifteen of the 100 most populous U.S. cities are holding elections for mayor on Nov. 3\",\n      \"url\": \"https://news.ballotpedia.org/2026/10/28/fifteen-of-the-100-most-populous-u-s-cities-are-holding-elections-for-mayor-on-nov-3/\"\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Ballotpedia through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ballotpedia/latest",
+  "created_at": "2026-12-13T11:39:20.441Z"
+}

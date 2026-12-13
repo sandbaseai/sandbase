@@ -100,15 +100,26 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
-[
-  {
-    "datetime": "<datetime>",
-    "price": 0
-  }
-]
+{
+  "alexandria": [
+    {
+      "alexandriaId": "4f736e8145b88e9dc4da7c55b80ef01e01d39726c8783f8ae6c9c1da2590edb7",
+      "capability": "prices/intraday",
+      "error": {
+        "code": "missing_option",
+        "message": "prices/intraday requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
+        "status": 400
+      },
+      "feedbackRef": "aFWIwQQ-TQs",
+      "feedbackToken": "v1.WyI0ZjczNmU4MTQ1Yjg4ZTlkYzRkYTdjNTViODBlZjAxZTAxZDM5NzI2Yzg3ODNmOGFlNmM5YzFkYTI1OTBlZGI3IiwiZmlzY2FsLWFpIiwicHJpY2VzL2ludHJhZGF5IiwxNzk3MTUwNTc1XQ.qLSScTl...",
+      "provider": "fiscal-ai"
+    }
+  ],
+  "creditsCost": 0
+}
 ```
 
 ### Notes

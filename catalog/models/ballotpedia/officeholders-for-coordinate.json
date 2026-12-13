@@ -1,0 +1,57 @@
+{
+  "name": "ballotpedia/officeholders-for-coordinate",
+  "display_name": "Ballotpedia Officeholders For Coordinate",
+  "type": "api",
+  "vendor": "Ballotpedia",
+  "vendor_slug": "ballotpedia",
+  "description": "Who represents this location right now.",
+  "tags": [
+    "api",
+    "ballotpedia",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "ballotpedia",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ballotpedia/officeholders-for-coordinate"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "lat",
+      "long"
+    ],
+    "properties": {
+      "lat": {
+        "type": "number",
+        "example": 10,
+        "description": "Lat."
+      },
+      "long": {
+        "type": "number",
+        "example": 10,
+        "description": "Long."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Ballotpedia Officeholders For Coordinate API\n\nCurrent officeholders for a coordinate from Ballotpedia's Who Represents Me: districts (congressional, state legislative, state, and local where Ballotpedia covers it) with their offices and the people currently holding them, with party, Ballotpedia article URL and photo. Returns not_found for a coordinate outside Ballotpedia's US coverage.\n\n## When to use\n\nWho represents this location right now. For districts and elections use districts_for_coordinate.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ballotpedia/officeholders-for-coordinate\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"lat\": 10, \"long\": 10}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `lat` | number | Yes | Lat. |\n| `long` | number | Yes | Long. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"district_count\": 4,\n  \"districts\": [\n    {\n      \"id\": 430,\n      \"name\": \"Wisconsin District 2\",\n      \"offices\": [\n        {\n          \"branch\": \"Legislative\",\n          \"id\": 10859,\n          \"level\": \"Federal\",\n          \"name\": \"U.S. House Wisconsin District 2\",\n          \"officeholders\": [\n            {\n              \"last_name\": \"Pocan\",\n              \"name\": \"Mark Pocan\",\n              \"partisan_affiliation_code\": 2,\n              \"party\": \"Democratic Party\",\n              \"person_id\": 37193,\n              \"photo_url\": \"https://s3.amazonaws.com/ballotpedia-api4/files/thumbs/200/300/400px-Mark_Pocan_official_photo.jpg\",\n              \"status\": \"Current\",\n              \"url\": \"https://ballotpedia.org/Mark_Pocan\"\n            }\n          ]\n        }\n      ],\n      \"precise_boundary\": true,\n      \"state\": \"WI\",\n      \"type\": \"Congress\"\n    }\n  ],\n  \"lat\": 43.07545298388,\n  \"long\": -89.388080960786,\n  \"observed_at_ms\": 1790230423973,\n  \"office_count\": 11,\n  \"officeholder_count\": 18,\n  \"source_url\": \"https://api4.ballotpedia.org/wrm_redistricting?long=-89.388080960786&lat=43.07545298388\"\n}\n```\n\n## Notes\n\n- Data comes from Ballotpedia through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ballotpedia/officeholders-for-coordinate",
+  "created_at": "2026-12-13T11:39:21.591Z"
+}

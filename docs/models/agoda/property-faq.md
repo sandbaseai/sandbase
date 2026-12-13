@@ -86,22 +86,22 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 24,
+  "count": 20,
   "faqs": [
     {
-      "answer": "Yes, Wi-Fi is free for guests in all rooms.",
+      "answer": "Yes, [hotel_name] provides a ticket service.",
       "category": "faq_property_ai",
-      "question": "Is Wi-Fi free for guests staying at [hotel_name]?",
-      "question_id": "2693424182018824730"
+      "question": "Can [hotel_name] help with booking local tours or excursions?",
+      "question_id": "6004315396737469505"
     }
   ],
-  "observed_at_ms": 1792518182554,
-  "property_id": 6428322,
-  "source_url": "https://www.agoda.com/search?hotel=6428322&selectedproperty=6428322"
+  "observed_at_ms": 1797150514521,
+  "property_id": 10,
+  "source_url": "https://www.agoda.com/search?hotel=10&selectedproperty=10"
 }
 ```
 

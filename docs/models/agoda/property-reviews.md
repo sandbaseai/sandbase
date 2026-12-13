@@ -94,71 +94,67 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "combined_score": null,
-  "count": 5,
-  "name": "Vinpearl Landmark 81, Autograph Collection",
+  "count": 20,
+  "name": "Hotel Málaga Alameda Centro, Affiliated by Melia",
   "next_page": 2,
-  "observed_at_ms": 1792518176797,
+  "observed_at_ms": 1797150515460,
   "page": 1,
-  "page_size": 5,
-  "property_id": 6428322,
-  "provider_id": 332,
+  "page_size": 10,
+  "property_id": 10,
+  "provider_id": null,
   "providers": [
     {
       "is_default": true,
       "name": "Agoda",
       "provider_id": 332,
-      "review_count": 514
+      "review_count": 54
     }
   ],
-  "review_page_url": "https://www.agoda.com/vinpearl-landmark-81-autograph-collection/reviews/ho-chi-minh-city-vn.html",
+  "review_page_url": "https://www.agoda.com/malaga-alameda-centro-affiliated-by-melia/reviews/malaga-es.html",
   "reviews": [
     {
-      "check_in_date": "2026-09-11T00:00:00+07:00",
+      "check_in_date": "2026-11-03T00:00:00+07:00",
       "helpful_votes": 0,
-      "length_of_stay": 3,
+      "length_of_stay": 5,
       "negatives": null,
       "positives": null,
       "provider_id": 332,
       "provider_name": "Agoda",
-      "rating": 10,
+      "rating": 9.6,
       "rating_text": "Exceptional",
-      "response": {
-        "date": "2026-09-28T10:14:06.648+07:00",
-        "responder": "Vinpearl Landmark 81, Autograph Collection",
-        "text": "Dear Guest,\nThank you for your wonderful review and for choosing Vinpearl Landmark 81, Autograph Collection.\n\nWe are truly honored to hear that, among the ma..."
-      },
-      "review_date": "2026-09-15T03:07:21+07:00",
-      "review_id": 1180094955,
-      "reviewer_country": "Australia",
-      "reviewer_group": "Family with teens",
-      "room_type": "Premier room, Sky view, Guest room, 2 Twin",
-      "text": "I've stayed at many different 5 star hotels in Ho Chi  Minh City, this has to be the best that I've experienced. The service is amazing, and is the highlight...",
-      "title": "Exceptional",
-      "translated_from": "en"
+      "response": null,
+      "review_date": "2026-11-08T03:13:00+07:00",
+      "review_id": 1204933803,
+      "reviewer_country": "South Korea",
+      "reviewer_group": "Solo traveler",
+      "room_type": "Premium",
+      "text": "When I looked at the hotel photos on Agoda, it was hard to get a sense of what made the hotel special, and I was worried about whether it would be any good. ...",
+      "title": "It was convenient and comfortable.",
+      "translated_from": "ko"
     }
   ],
   "score": {
     "grades": [
       {
-        "city_average": 8.4,
+        "city_average": null,
         "id": "cleanliness",
         "name": "Cleanliness",
-        "score": 9.5
+        "score": 9.2
       }
     ],
     "max_score": 10,
     "provider_id": 332,
-    "review_count": 1915,
-    "score": 8.9,
+    "review_count": 168,
+    "score": 8.7,
     "text": "Excellent"
   },
   "sort": "most_recent",
-  "source_url": "https://www.agoda.com/search?hotel=6428322&selectedproperty=6428322&tab=reviews"
+  "source_url": "https://www.agoda.com/search?hotel=10&selectedproperty=10&tab=reviews"
 }
 ```
 

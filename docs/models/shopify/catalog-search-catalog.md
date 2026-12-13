@@ -106,23 +106,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "products": [
+  "alexandria": [
     {
-      "id": "<id>",
-      "title": "<title>",
-      "description": {},
-      "price_range": {},
-      "variants": [],
-      "media": [],
-      "rating": {},
-      "options": [],
-      "metadata": {}
+      "alexandriaId": "4c9a7cc18f7720e1949e6087aa197f7113aca0c7cb8b0e0b937f107aca2f9923",
+      "capability": "catalog/search_catalog",
+      "error": {
+        "code": "missing_option",
+        "message": "catalog/search_catalog requires one of query or like.",
+        "status": 400
+      },
+      "feedbackRef": "adTdz_FHuhH",
+      "feedbackToken": "v1.WyI0YzlhN2NjMThmNzcyMGUxOTQ5ZTYwODdhYTE5N2Y3MTEzYWNhMGM3Y2I4YjBlMGI5MzdmMTA3YWNhMmY5OTIzIiwic2hvcGlmeSIsImNhdGFsb2cvc2VhcmNoX2NhdGFsb2ciLDE3OTcxNTA2MTBd.E...",
+      "provider": "shopify"
     }
-  ]
+  ],
+  "creditsCost": 0
 }
 ```
 

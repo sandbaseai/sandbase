@@ -1,0 +1,59 @@
+{
+  "name": "courtlistener/courts-courts",
+  "display_name": "CourtListener Courts Courts",
+  "type": "api",
+  "vendor": "CourtListener",
+  "vendor_slug": "courtlistener",
+  "description": "List the courts CourtListener indexes, with their ids for the court filter of the search functions.",
+  "tags": [
+    "api",
+    "courtlistener",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "courtlistener",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/courtlistener/courts-courts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "Page."
+      },
+      "in_use": {
+        "type": "boolean",
+        "example": false,
+        "description": "Only courts CourtListener currently collects; set false to include historical courts."
+      },
+      "jurisdiction": {
+        "type": "string",
+        "example": "F",
+        "description": "Jurisdiction."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# CourtListener Courts Courts API\n\nList the courts CourtListener indexes, with their ids for the court filter of the search functions. Filter by jurisdiction code (S = state supreme, SA = state appellate, ST = state trial, F = federal appellate, FD = federal district, FB = federal bankruptcy) and page through 20 courts at a time.\n\n## When to use\n\nList the courts CourtListener indexes, with their ids for the court filter of the search functions. Filter by jurisdiction code (S = state supreme, SA = state appellate, ST = state trial, F = federal appellate, FD = federal district, FB = federal bankruptcy) and page through 20 courts at a time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/courtlistener/courts-courts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `in_use` | boolean | No | Only courts CourtListener currently collects; set false to include historical courts. |\n| `jurisdiction` | string | No | Jurisdiction. |\n| `page` | number | No | Page. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 53,\n  \"courts\": [\n    {\n      \"appeals_to\": [],\n      \"citation_string\": \"Ala.\",\n      \"court_id\": \"ala\",\n      \"end_date\": null,\n      \"full_name\": \"Supreme Court of Alabama\",\n      \"has_opinion_scraper\": true,\n      \"has_oral_argument_scraper\": false,\n      \"in_use\": true,\n      \"jurisdiction\": \"S\",\n      \"pacer_court_id\": null,\n      \"parent_court\": null,\n      \"short_name\": \"Supreme Court of Alabama\",\n      \"source_url\": \"https://www.courtlistener.com/api/rest/v4/courts/ala/\",\n      \"start_date\": \"1819-01-01\",\n      \"website\": \"http://judicial.alabama.gov/supreme.cfm\"\n    }\n  ],\n  \"next_page\": 2,\n  \"observed_at_ms\": 1789439918549,\n  \"previous_page\": null,\n  \"returned\": 20,\n  \"source_url\": \"https://www.courtlistener.com/api/rest/v4/courts/?jurisdiction=S&in_use=true&format=json\"\n}\n```\n\n## Notes\n\n- Data comes from CourtListener through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/courtlistener/courts-courts",
+  "created_at": "2026-12-13T12:11:19.634Z"
+}

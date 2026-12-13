@@ -86,32 +86,15 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "country": "US",
-  "dimensions": [
-    {
-      "key": "Communications:Color",
-      "label": "Color"
-    }
-  ],
-  "observed_at_ms": 1788825600000,
+  "dimensions": [],
+  "observed_at_ms": 1797150529348,
   "sku": "6507524",
-  "variants": [
-    {
-      "attributes": [
-        {
-          "image_url": "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/8415b7d0-1146-4d07-8389-ca359ca10f2b.jpg",
-          "key": "Communications:Color",
-          "value": "White"
-        }
-      ],
-      "bsin": "JJGCQG2GTF",
-      "sku": "6507524"
-    }
-  ]
+  "variants": []
 }
 ```
 

@@ -86,20 +86,20 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "condition": "new",
   "country": "US",
-  "observed_at_ms": 1788825600000,
+  "observed_at_ms": 1797150526592,
   "price": {
     "currency": "USD",
     "current": 539.99,
     "mobile_contracts": [
       {
         "carrierCode": "VEZ",
-        "customerPrice": 539.99,
+        "customerPrice": 439.99,
         "isDefaultContract": true,
         "numberOfPayments": 1,
         "purchaseType": "FULL_SRP",

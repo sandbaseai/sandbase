@@ -96,39 +96,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 3,
-  "limit": 20,
-  "next_offset": null,
-  "observed_at_ms": 1789440332310,
-  "offset": 0,
-  "query": {
-    "sector": "legislation",
-    "terms": [
-      "artificial"
-    ],
-    "type": "regulation",
-    "year_from": null,
-    "year_to": null
-  },
-  "records": [
+  "alexandria": [
     {
-      "celex": "32026R1744",
-      "cellar_uri": "http://publications.europa.eu/resource/cellar/b459c07f-86fb-11f1-bf5e-01aa75ed71a1",
-      "date_document": "2026-07-08",
-      "date_end_of_validity": null,
-      "eli": "http://data.europa.eu/eli/reg/2026/1744/oj",
-      "in_force": true,
-      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1744",
-      "title": "Regulation (EU) 2026/1744 of the European Parliament and of the Council of 8 July 2026 amending Regulations (EU) 2024/1689, (EU) 2018/1139 and (EU) 2023/1230...",
-      "type": "regulation",
-      "type_code": "REG"
+      "alexandriaId": "4a5890a057af8ea2875eefec87054e6c7a8c120615744c471afd300ddb4bcdf1",
+      "capability": "law/search",
+      "error": {
+        "code": "invalid_option",
+        "message": "The workflow rejected these input options: invalid input: give `query` (title words) or a EUR-Lex search `url`",
+        "status": 400
+      },
+      "feedbackRef": "axqFikjqR-L",
+      "feedbackToken": "v1.WyI0YTU4OTBhMDU3YWY4ZWEyODc1ZWVmZWM4NzA1NGU2YzdhOGMxMjA2MTU3NDRjNDcxYWZkMzAwZGRiNGJjZGYxIiwiZXUtaW5zdGl0dXRpb25zLWxhdy1ldXItbGV4LW9mZmljaWFsIiwibGF3L3NlYX...",
+      "provider": "eu-institutions-law-eur-lex-official",
+      "providerRequestId": "3aa9a0db-91db-425b-8f36-1f3222af1075",
+      "workflowRunId": "3aa9a0db-91db-425b-8f36-1f3222af1075"
     }
   ],
-  "source_url": "https://eur-lex.europa.eu/search.html?scope=EURLEX&type=quick&lang=en&text=artificial+intelligence"
+  "creditsCost": 0
 }
 ```
 

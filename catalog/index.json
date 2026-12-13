@@ -1,10 +1,10 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-13T08:28:28Z",
+ "generated_at": "2026-12-13T12:30:54Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3277,
+ "count": 3371,
  "counts_by_type": {
-  "api": 2484,
+  "api": 2578,
   "image": 253,
   "video": 236,
   "audio": 165,
@@ -1803,6 +1803,90 @@
    "record": "catalog/models/alibaba/b2b-price-tiers.json"
   },
   {
+   "name": "alibaba/b2b-product",
+   "display_name": "Alibaba B2b Product",
+   "type": "api",
+   "vendor": "Alibaba",
+   "description": "Read an Alibaba wholesale product title, MOQ, quantity unit, supplier identity and ordered original-resolution gallery image URLs.",
+   "tags": [
+    "api",
+    "alibaba",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/alibaba/b2b-product.json"
+  },
+  {
+   "name": "alibaba/b2b-search",
+   "display_name": "Alibaba B2b Search",
+   "type": "api",
+   "vendor": "Alibaba",
+   "description": "Find wholesale products and suppliers in Alibaba's public keyword search (/trade/search, relevance-ranked, up to 48 offers per page with a few sponsored placements first).",
+   "tags": [
+    "api",
+    "alibaba",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/alibaba/b2b-search.json"
+  },
+  {
+   "name": "alibaba/b2b-specifications",
+   "display_name": "Alibaba B2b Specifications",
+   "type": "api",
+   "vendor": "Alibaba",
+   "description": "Read supplier-advertised product specifications as name/value pairs.",
+   "tags": [
+    "api",
+    "alibaba",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/alibaba/b2b-specifications.json"
+  },
+  {
+   "name": "alibaba/b2b-supplier",
+   "display_name": "Alibaba B2b Supplier",
+   "type": "api",
+   "vendor": "Alibaba",
+   "description": "Read the supplier summary attached to an Alibaba product: identity, country, business type, platform tenure and source-reported response/delivery metrics.",
+   "tags": [
+    "api",
+    "alibaba",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/alibaba/b2b-supplier.json"
+  },
+  {
    "name": "alibaba/search",
    "display_name": "Alibaba.com Search",
    "type": "api",
@@ -1866,6 +1950,90 @@
     "usd_per_call": 0.014286
    },
    "record": "catalog/models/aliexpress/search/products.json"
+  },
+  {
+   "name": "amazon-br/offer",
+   "display_name": "Amazon Brazil Offer",
+   "type": "api",
+   "vendor": "Amazon Brazil",
+   "description": "Get the featured buy-box offer for one Amazon.com.br ASIN or product URL: BRL price, list price and discount, stock state and text, seller and shipper, delivery promise and the other-offers summary.",
+   "tags": [
+    "api",
+    "amazon-br",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/amazon-br/offer.json"
+  },
+  {
+   "name": "amazon-br/product",
+   "display_name": "Amazon Brazil Product",
+   "type": "api",
+   "vendor": "Amazon Brazil",
+   "description": "Get public Amazon.com.br product details by ASIN or URL: title, brand, BRL price and list price, stock text, buy-box seller and shipper ('Vendido por' / 'Enviado por'), rating summary, images, feature bullets,…",
+   "tags": [
+    "api",
+    "amazon-br",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/amazon-br/product.json"
+  },
+  {
+   "name": "amazon-br/review-summary",
+   "display_name": "Amazon Brazil Review Summary",
+   "type": "api",
+   "vendor": "Amazon Brazil",
+   "description": "Get the review summary the public Amazon.com.br product page shows: average rating, rating count, the 5-to-1 star histogram and the top reviews on the page (text, stars, date, verified buy).",
+   "tags": [
+    "api",
+    "amazon-br",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/amazon-br/review-summary.json"
+  },
+  {
+   "name": "amazon-br/search",
+   "display_name": "Amazon Brazil Search",
+   "type": "api",
+   "vendor": "Amazon Brazil",
+   "description": "Search Amazon.com.br by keyword and return one result page: ASIN, title, BRL price and list price, rating and rating count, Prime badge, sponsored flag and product URL.",
+   "tags": [
+    "api",
+    "amazon-br",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/amazon-br/search.json"
   },
   {
    "name": "amazon/asins",
@@ -3077,6 +3245,132 @@
    "record": "catalog/models/baidu/tv-drama-rankings.json"
   },
   {
+   "name": "ballotpedia/ballot-measure-details",
+   "display_name": "Ballotpedia Ballot Measure Details",
+   "type": "api",
+   "vendor": "Ballotpedia",
+   "description": "After ballot_for_date or districts_for_coordinate, with a ballot measure id.",
+   "tags": [
+    "api",
+    "ballotpedia",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ballotpedia/ballot-measure-details.json"
+  },
+  {
+   "name": "ballotpedia/districts-for-coordinate",
+   "display_name": "Ballotpedia Districts For Coordinate",
+   "type": "api",
+   "vendor": "Ballotpedia",
+   "description": "Coordinate to district identifiers and date-specific boundaries.",
+   "tags": [
+    "api",
+    "ballotpedia",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ballotpedia/districts-for-coordinate.json"
+  },
+  {
+   "name": "ballotpedia/geocode-address",
+   "display_name": "Ballotpedia Geocode Address",
+   "type": "api",
+   "vendor": "Ballotpedia",
+   "description": "Start here when you have an address; every other function takes a coordinate or an id.",
+   "tags": [
+    "api",
+    "ballotpedia",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ballotpedia/geocode-address.json"
+  },
+  {
+   "name": "ballotpedia/latest",
+   "display_name": "Ballotpedia Latest",
+   "type": "api",
+   "vendor": "Ballotpedia",
+   "description": "Polling Ballotpedia for new election coverage around the 2026 midterms: results reports, battleground and race analysis, ballot measure news.",
+   "tags": [
+    "api",
+    "ballotpedia",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/ballotpedia/latest.json"
+  },
+  {
+   "name": "ballotpedia/officeholders-for-coordinate",
+   "display_name": "Ballotpedia Officeholders For Coordinate",
+   "type": "api",
+   "vendor": "Ballotpedia",
+   "description": "Who represents this location right now.",
+   "tags": [
+    "api",
+    "ballotpedia",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ballotpedia/officeholders-for-coordinate.json"
+  },
+  {
+   "name": "ballotpedia/statewide-races",
+   "display_name": "Ballotpedia Statewide Races",
+   "type": "api",
+   "vendor": "Ballotpedia",
+   "description": "Questions like 'who is running for governor of New Hampshire', 'who is the Democratic nominee for NH governor', 'which candidates are on the 2026 U.S.",
+   "tags": [
+    "api",
+    "ballotpedia",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ballotpedia/statewide-races.json"
+  },
+  {
    "name": "bbb/complaints",
    "display_name": "BBB Complaints",
    "type": "api",
@@ -3414,6 +3708,111 @@
     "usd_per_call": 0.01
    },
    "record": "catalog/models/bestbuy/variations.json"
+  },
+  {
+   "name": "bidnet/get-solicitation",
+   "display_name": "BidNet Get Solicitation",
+   "type": "api",
+   "vendor": "BidNet Direct",
+   "description": "Read the detail of a solicitation found through `search_solicitations`, or of a pasted bidnetdirect.com solicitation URL.",
+   "tags": [
+    "api",
+    "bidnet",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/bidnet/get-solicitation.json"
+  },
+  {
+   "name": "bidnet/list-agencies",
+   "display_name": "BidNet List Agencies",
+   "type": "api",
+   "vendor": "BidNet Direct",
+   "description": "Enumerate the buyers (school districts, cities, counties, utilities) that post through a state purchasing group.",
+   "tags": [
+    "api",
+    "bidnet",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/bidnet/list-agencies.json"
+  },
+  {
+   "name": "bidnet/list-categories",
+   "display_name": "BidNet List Categories",
+   "type": "api",
+   "vendor": "BidNet Direct",
+   "description": "Look up a sector's `category_id` or compare open-bid volume across sectors.",
+   "tags": [
+    "api",
+    "bidnet",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/bidnet/list-categories.json"
+  },
+  {
+   "name": "bidnet/list-locations",
+   "display_name": "BidNet List Locations",
+   "type": "api",
+   "vendor": "BidNet Direct",
+   "description": "Look up a state's `location_id` or compare open-bid volume across states.",
+   "tags": [
+    "api",
+    "bidnet",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/bidnet/list-locations.json"
+  },
+  {
+   "name": "bidnet/search-solicitations",
+   "display_name": "BidNet Search Solicitations",
+   "type": "api",
+   "vendor": "BidNet Direct",
+   "description": "Find solicitations by keyword, state or category; pass a row's `id` and `kind` (or `detail_url`) to `get_solicitation`.",
+   "tags": [
+    "api",
+    "bidnet",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/bidnet/search-solicitations.json"
   },
   {
    "name": "bilibili/app/bangumi-tab",
@@ -4612,6 +5011,48 @@
    "record": "catalog/models/bluesky/user-posts.json"
   },
   {
+   "name": "bol/product",
+   "display_name": "bol.com Product",
+   "type": "api",
+   "vendor": "bol.com",
+   "description": "Get public bol.com product details by product id or URL: title, brand, EAN, buy-box EUR price and reference price, seller, delivery promise and shipping cost, availability, rating and review count, category path,…",
+   "tags": [
+    "api",
+    "bol",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/bol/product.json"
+  },
+  {
+   "name": "bol/search",
+   "display_name": "bol.com Search",
+   "type": "api",
+   "vendor": "bol.com",
+   "description": "Search bol.com (Dutch storefront) by keyword and return one result page (about 24 products): product id, title, brand, EUR price and reference price, buy-box seller, rating and review count, delivery text and date,…",
+   "tags": [
+    "api",
+    "bol",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/bol/search.json"
+  },
+  {
    "name": "booking/search",
    "display_name": "Booking.com Search",
    "type": "api",
@@ -5099,6 +5540,258 @@
    "record": "catalog/models/cargurus/suggest-vehicles.json"
   },
   {
+   "name": "census/cbp",
+   "display_name": "US Census Cbp",
+   "type": "api",
+   "vendor": "US Census Bureau",
+   "description": "Count employers and jobs in an industry for an area: 'How many plastics manufacturers (NAICS 326) are in Ohio and what is their payroll?', 'employment in semiconductor manufacturing (334413) by state', 'manufacturing…",
+   "tags": [
+    "api",
+    "census",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/census/cbp.json"
+  },
+  {
+   "name": "census/datasets",
+   "display_name": "US Census Datasets",
+   "type": "api",
+   "vendor": "US Census Bureau",
+   "description": "Search the Census Data API catalog.",
+   "tags": [
+    "api",
+    "census",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/census/datasets.json"
+  },
+  {
+   "name": "census/geographies",
+   "display_name": "US Census Geographies",
+   "type": "api",
+   "vendor": "US Census Bureau",
+   "description": "Geography resolver.",
+   "tags": [
+    "api",
+    "census",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/census/geographies.json"
+  },
+  {
+   "name": "census/m3",
+   "display_name": "US Census M3",
+   "type": "api",
+   "vendor": "US Census Bureau",
+   "description": "Latest factory orders or durable goods numbers and their trend: 'latest durable goods new orders and the monthly change' (category MDM), 'core capital goods orders' (NXA), 'total manufacturing inventories to shipments…",
+   "tags": [
+    "api",
+    "census",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/census/m3.json"
+  },
+  {
+   "name": "census/manufacturing",
+   "display_name": "US Census Manufacturing",
+   "type": "api",
+   "vendor": "US Census Bureau",
+   "description": "Size a manufacturing industry by output: 'value of shipments and value added of plastics product manufacturing in Ohio', 'US semiconductor (334413) shipments 2024', 'manufacturing value added by county in Michigan…",
+   "tags": [
+    "api",
+    "census",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/census/manufacturing.json"
+  },
+  {
+   "name": "census/popest-get",
+   "display_name": "US Census Popest Get",
+   "type": "api",
+   "vendor": "US Census Bureau",
+   "description": "Fetch one county (Gallatin County 30 031) or one place (Billings city, place 06550) with every estimate year.",
+   "tags": [
+    "api",
+    "census",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/census/popest-get.json"
+  },
+  {
+   "name": "census/popest-list",
+   "display_name": "US Census Popest List",
+   "type": "api",
+   "vendor": "US Census Bureau",
+   "description": "Full collection of county or sub-county population estimates (annual population, births, deaths, migration) for a vintage, optionally for one state.",
+   "tags": [
+    "api",
+    "census",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/census/popest-list.json"
+  },
+  {
+   "name": "census/popest-status",
+   "display_name": "US Census Popest Status",
+   "type": "api",
+   "vendor": "US Census Bureau",
+   "description": "Before a collection run, to learn the current vintage and whether a PEP file changed since the last run.",
+   "tags": [
+    "api",
+    "census",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/census/popest-status.json"
+  },
+  {
+   "name": "census/saipe-get",
+   "display_name": "US Census Saipe Get",
+   "type": "api",
+   "vendor": "US Census Bureau",
+   "description": "Fetch one county's poverty and median household income estimates (Gallatin County: state 30, county 031).",
+   "tags": [
+    "api",
+    "census",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/census/saipe-get.json"
+  },
+  {
+   "name": "census/saipe-list",
+   "display_name": "US Census Saipe List",
+   "type": "api",
+   "vendor": "US Census Bureau",
+   "description": "Full collection of county poverty counts/rates and median household income for a year, optionally for one state.",
+   "tags": [
+    "api",
+    "census",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/census/saipe-list.json"
+  },
+  {
+   "name": "census/saipe-status",
+   "display_name": "US Census Saipe Status",
+   "type": "api",
+   "vendor": "US Census Bureau",
+   "description": "Before a collection run, to learn the current SAIPE year and whether the files changed.",
+   "tags": [
+    "api",
+    "census",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/census/saipe-status.json"
+  },
+  {
+   "name": "census/variables",
+   "display_name": "US Census Variables",
+   "type": "api",
+   "vendor": "US Census Bureau",
+   "description": "List variables of one dataset vintage.",
+   "tags": [
+    "api",
+    "census",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/census/variables.json"
+  },
+  {
    "name": "censusdata-xyz/explore-variables",
    "display_name": "US Census Explore Variables",
    "type": "api",
@@ -5389,6 +6082,48 @@
    "record": "catalog/models/chatgpt/search.json"
   },
   {
+   "name": "clarity-elections/get-contest-details",
+   "display_name": "Clarity Elections Get Contest Details",
+   "type": "api",
+   "vendor": "Clarity Elections",
+   "description": "Where a candidate or ballot question is winning or losing inside a county or state, precinct-level margins, or which counties have not finished reporting.",
+   "tags": [
+    "api",
+    "clarity-elections",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/clarity-elections/get-contest-details.json"
+  },
+  {
+   "name": "clarity-elections/get-results",
+   "display_name": "Clarity Elections Get Results",
+   "type": "api",
+   "vendor": "Clarity Elections",
+   "description": "Election-night or canvass results for a county or state on Clarity, including down-ballot and local races (city council, school board, ballot questions) national outlets skip.",
+   "tags": [
+    "api",
+    "clarity-elections",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/clarity-elections/get-results.json"
+  },
+  {
    "name": "clarity-elections/latest",
    "display_name": "Clarity Elections Latest",
    "type": "api",
@@ -5429,6 +6164,447 @@
     "usd_per_call": 0.01
    },
    "record": "catalog/models/clarity-elections/list-elections.json"
+  },
+  {
+   "name": "claude-code-docs/changelog",
+   "display_name": "Claude Code Docs Changelog",
+   "type": "api",
+   "vendor": "Claude Code Docs",
+   "description": "To check when a Claude Code feature, flag or fix shipped, or what changed since a given version.",
+   "tags": [
+    "api",
+    "claude-code-docs",
+    "developer"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/claude-code-docs/changelog.json"
+  },
+  {
+   "name": "claude-code-docs/config-reference",
+   "display_name": "Claude Code Docs Config Reference",
+   "type": "api",
+   "vendor": "Claude Code Docs",
+   "description": "To enumerate settings keys, hook events, environment variables or SKILL.md / subagent frontmatter fields, then read details with get_page.",
+   "tags": [
+    "api",
+    "claude-code-docs",
+    "developer"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/claude-code-docs/config-reference.json"
+  },
+  {
+   "name": "claude-code-docs/get-page",
+   "display_name": "Claude Code Docs Get Page",
+   "type": "api",
+   "vendor": "Claude Code Docs",
+   "description": "To read primary Claude Code documentation such as hooks, memory (CLAUDE.md), skills, settings, permissions, headless mode and authentication.",
+   "tags": [
+    "api",
+    "claude-code-docs",
+    "developer"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/claude-code-docs/get-page.json"
+  },
+  {
+   "name": "claude-code-docs/list-pages",
+   "display_name": "Claude Code Docs List Pages",
+   "type": "api",
+   "vendor": "Claude Code Docs",
+   "description": "To discover every Claude Code docs page, or the pages of one area such as Agent SDK, Plugins or Configuration, before reading them with get_page.",
+   "tags": [
+    "api",
+    "claude-code-docs",
+    "developer"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/claude-code-docs/list-pages.json"
+  },
+  {
+   "name": "claude-code-docs/search-docs",
+   "display_name": "Claude Code Docs Search Docs",
+   "type": "api",
+   "vendor": "Claude Code Docs",
+   "description": "To find which Claude Code docs page and section covers a topic (hooks, permissions, settings, headless mode, authentication, the Agent SDK).",
+   "tags": [
+    "api",
+    "claude-code-docs",
+    "developer"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/claude-code-docs/search-docs.json"
+  },
+  {
+   "name": "claude-com/get-page",
+   "display_name": "Claude.com Get Page",
+   "type": "api",
+   "vendor": "Claude",
+   "description": "To read a claude.com page an agent was given or found: a customer story, an announcement article, a product page such as /product/claude-code, a solutions page, or a claude.com help docs page (connectors, plugins,…",
+   "tags": [
+    "api",
+    "claude-com",
+    "reference-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/claude-com/get-page.json"
+  },
+  {
+   "name": "claude-com/get-pricing",
+   "display_name": "Claude.com Get Pricing",
+   "type": "api",
+   "vendor": "Claude",
+   "description": "To answer what a Claude plan costs, what each plan includes, how Team seats are priced, or what a Claude model costs per token as claude.com shows it.",
+   "tags": [
+    "api",
+    "claude-com",
+    "reference-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/claude-com/get-pricing.json"
+  },
+  {
+   "name": "claude-com/list-customers",
+   "display_name": "Claude.com List Customers",
+   "type": "api",
+   "vendor": "Claude",
+   "description": "To find which companies use Claude for an industry, product or region (case studies), then read a story with get_page.",
+   "tags": [
+    "api",
+    "claude-com",
+    "reference-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/claude-com/list-customers.json"
+  },
+  {
+   "name": "claude-com/list-marketplace",
+   "display_name": "Claude.com List Marketplace",
+   "type": "api",
+   "vendor": "Claude",
+   "description": "To find which connectors or plugins exist for a tool or task (for example a CRM, Google Drive or code review), who posts them, which Claude surfaces they work with and their MCP server URLs, or to look up one entry…",
+   "tags": [
+    "api",
+    "claude-com",
+    "reference-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/claude-com/list-marketplace.json"
+  },
+  {
+   "name": "claude-com/search-docs",
+   "display_name": "Claude.com Search Docs",
+   "type": "api",
+   "vendor": "Claude",
+   "description": "To find which claude.com help page covers a claude.ai feature or admin task, then read it with get_page using the hit's `path` and `anchor` as `path` and `section`.",
+   "tags": [
+    "api",
+    "claude-com",
+    "reference-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/claude-com/search-docs.json"
+  },
+  {
+   "name": "claude-com/search-resources",
+   "display_name": "Claude.com Search Resources",
+   "type": "api",
+   "vendor": "Claude",
+   "description": "To find Claude announcements, best-practice articles, guides, webinars or videos about a topic or product, with dates, then read one with get_page (claude.com URLs).",
+   "tags": [
+    "api",
+    "claude-com",
+    "reference-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/claude-com/search-resources.json"
+  },
+  {
+   "name": "claude-help/get-article",
+   "display_name": "Claude Help Center Get Article",
+   "type": "api",
+   "vendor": "Claude Help Center",
+   "description": "To read a Claude Help Center article: plan and billing rules, usage and length limits, account and data controls, Team and Enterprise administration, SSO and SCIM, Claude Code and connectors setup, release notes.",
+   "tags": [
+    "api",
+    "claude-help",
+    "knowledge-base"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/claude-help/get-article.json"
+  },
+  {
+   "name": "claude-help/list-articles",
+   "display_name": "Claude Help Center List Articles",
+   "type": "api",
+   "vendor": "Claude Help Center",
+   "description": "To browse one area of the Claude Help Center, for example all Team and Enterprise plan articles or all Claude Code articles, before reading them with get_article.",
+   "tags": [
+    "api",
+    "claude-help",
+    "knowledge-base"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/claude-help/list-articles.json"
+  },
+  {
+   "name": "claude-help/list-collections",
+   "display_name": "Claude Help Center List Collections",
+   "type": "api",
+   "vendor": "Claude Help Center",
+   "description": "To see how the Claude Help Center is organized (Claude, Pro and Max plans, Team and Enterprise, Claude Code, API and Console, privacy and legal, and so on) and to get a `collection_id` for list_articles or…",
+   "tags": [
+    "api",
+    "claude-help",
+    "knowledge-base"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/claude-help/list-collections.json"
+  },
+  {
+   "name": "claude-help/release-notes",
+   "display_name": "Claude Help Center Release Notes",
+   "type": "api",
+   "vendor": "Claude Help Center",
+   "description": "To answer what changed in Claude and when: new features, model launches and plan changes since a date, or the latest release notes.",
+   "tags": [
+    "api",
+    "claude-help",
+    "knowledge-base"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/claude-help/release-notes.json"
+  },
+  {
+   "name": "claude-help/search-articles",
+   "display_name": "Claude Help Center Search Articles",
+   "type": "api",
+   "vendor": "Claude Help Center",
+   "description": "To find the Claude Help Center article that answers a question about Claude plans and what they include, billing, seats, promotional or API credits, usage and length limits, rate limits, SSO and SCIM, privacy, Claude…",
+   "tags": [
+    "api",
+    "claude-help",
+    "knowledge-base"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/claude-help/search-articles.json"
+  },
+  {
+   "name": "clinicaltrials/field-values",
+   "display_name": "ClinicalTrials.gov Field Values",
+   "type": "api",
+   "vendor": "ClinicalTrials.gov",
+   "description": "You need the valid values of a registry field or the distribution of a field across all studies.",
+   "tags": [
+    "api",
+    "clinicaltrials",
+    "research"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/clinicaltrials/field-values.json"
+  },
+  {
+   "name": "clinicaltrials/search",
+   "display_name": "ClinicalTrials.gov Search",
+   "type": "api",
+   "vendor": "ClinicalTrials.gov",
+   "description": "Discover NCT numbers for a topic before calling study or study_dates; list trials by sponsor, status or location.",
+   "tags": [
+    "api",
+    "clinicaltrials",
+    "research"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/clinicaltrials/search.json"
+  },
+  {
+   "name": "clinicaltrials/study",
+   "display_name": "ClinicalTrials.gov Study",
+   "type": "api",
+   "vendor": "ClinicalTrials.gov",
+   "description": "You have an NCT number (from search, a pasted clinicaltrials.gov/study URL or elsewhere) and need the full protocol, eligibility, locations, outcomes or posted results.",
+   "tags": [
+    "api",
+    "clinicaltrials",
+    "research"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/clinicaltrials/study.json"
+  },
+  {
+   "name": "clinicaltrials/study-dates",
+   "display_name": "ClinicalTrials.gov Study Dates",
+   "type": "api",
+   "vendor": "ClinicalTrials.gov",
+   "description": "You already have NCT numbers and need to know whether their start and primary completion dates are actual or estimated, or their current status.",
+   "tags": [
+    "api",
+    "clinicaltrials",
+    "research"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/clinicaltrials/study-dates.json"
+  },
+  {
+   "name": "clinicaltrials/suggest",
+   "display_name": "ClinicalTrials.gov Suggest",
+   "type": "api",
+   "vendor": "ClinicalTrials.gov",
+   "description": "Normalize a drug, condition, sponsor or facility name to the spelling the registry uses before searching.",
+   "tags": [
+    "api",
+    "clinicaltrials",
+    "research"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/clinicaltrials/suggest.json"
   },
   {
    "name": "cloudsway/search",
@@ -6415,6 +7591,90 @@
     "usd_reference": 0.00905
    },
    "record": "catalog/models/congress/trades.json"
+  },
+  {
+   "name": "courtlistener/courts-courts",
+   "display_name": "CourtListener Courts Courts",
+   "type": "api",
+   "vendor": "CourtListener",
+   "description": "List the courts CourtListener indexes, with their ids for the court filter of the search functions.",
+   "tags": [
+    "api",
+    "courtlistener",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/courtlistener/courts-courts.json"
+  },
+  {
+   "name": "courtlistener/dockets-docket-entries",
+   "display_name": "CourtListener Dockets Docket Entries",
+   "type": "api",
+   "vendor": "CourtListener",
+   "description": "List the most recent docket entries of one federal PACER docket identified by its CourtListener docket_id (from search_dockets), oldest first by default.",
+   "tags": [
+    "api",
+    "courtlistener",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/courtlistener/dockets-docket-entries.json"
+  },
+  {
+   "name": "courtlistener/dockets-search-dockets",
+   "display_name": "CourtListener Dockets Search Dockets",
+   "type": "api",
+   "vendor": "CourtListener",
+   "description": "Search federal PACER dockets (RECAP archive) on CourtListener by party name, attorney, case name, docket number, judge, nature of suit, cause, court and filing dates, or look one docket up by docket_id.",
+   "tags": [
+    "api",
+    "courtlistener",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/courtlistener/dockets-search-dockets.json"
+  },
+  {
+   "name": "courtlistener/opinions-search-opinions",
+   "display_name": "CourtListener Opinions Search Opinions",
+   "type": "api",
+   "vendor": "CourtListener",
+   "description": "Search published case law (opinions) from federal and state courts on CourtListener by full text, citation, case name, judge, docket number, court and filing date.",
+   "tags": [
+    "api",
+    "courtlistener",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/courtlistener/opinions-search-opinions.json"
   },
   {
    "name": "crunchbase/investor-profile",
@@ -9616,6 +10876,132 @@
     "usd_per_call": 0.006
    },
    "record": "catalog/models/dataforseo/v3/serp/youtube/video_subtitles/live/advanced.json"
+  },
+  {
+   "name": "discogs/artist",
+   "display_name": "Discogs Artist",
+   "type": "api",
+   "vendor": "Discogs",
+   "description": "One Discogs artist or group by artist ID: name, real name, profile text, name variations, aliases, members (for groups) or groups (for people), external URLs and images.",
+   "tags": [
+    "api",
+    "discogs",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/discogs/artist.json"
+  },
+  {
+   "name": "discogs/artist-releases",
+   "display_name": "Discogs Artist Releases",
+   "type": "api",
+   "vendor": "Discogs",
+   "description": "Releases by an artist (their discography as Discogs credits it), one page at a time: masters and standalone releases as discogs.com groups them, with year, format and label, ordered by year.",
+   "tags": [
+    "api",
+    "discogs",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/discogs/artist-releases.json"
+  },
+  {
+   "name": "discogs/label",
+   "display_name": "Discogs Label",
+   "type": "api",
+   "vendor": "Discogs",
+   "description": "One Discogs label by label ID: name, profile, contact info, parent label, sublabels, external URLs and images.",
+   "tags": [
+    "api",
+    "discogs",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/discogs/label.json"
+  },
+  {
+   "name": "discogs/label-releases",
+   "display_name": "Discogs Label Releases",
+   "type": "api",
+   "vendor": "Discogs",
+   "description": "A label's catalog, one page at a time: one row per catalog number, shown by its first release, with artist, title, format and year, in catalog-number order.",
+   "tags": [
+    "api",
+    "discogs",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/discogs/label-releases.json"
+  },
+  {
+   "name": "discogs/master",
+   "display_name": "Discogs Master",
+   "type": "api",
+   "vendor": "Discogs",
+   "description": "One Discogs master release (the grouping of all pressings of the same album or single) by master ID: title, artists, original year, main release ID, genres, styles, canonical tracklist, images, videos and marketplace…",
+   "tags": [
+    "api",
+    "discogs",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/discogs/master.json"
+  },
+  {
+   "name": "discogs/release",
+   "display_name": "Discogs Release",
+   "type": "api",
+   "vendor": "Discogs",
+   "description": "One Discogs release (a specific pressing or edition) by release ID: artists, labels with catalog numbers, companies and pressing plants, formats and their descriptions, identifiers (barcodes, matrix/runout etchings,…",
+   "tags": [
+    "api",
+    "discogs",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/discogs/release.json"
   },
   {
    "name": "doi/metadata",
@@ -17160,6 +18546,132 @@
    "record": "catalog/models/espn/athlete-profile.json"
   },
   {
+   "name": "espn/boxscore",
+   "display_name": "ESPN Boxscore",
+   "type": "api",
+   "vendor": "ESPN",
+   "description": "Get player-level box score stats for a game (shots on goal, passing/rushing/receiving yards, points, rebounds, strikeouts, saves) to audit props or bets, plus per-period scoring; find the event_id with scoreboard or…",
+   "tags": [
+    "api",
+    "espn",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/espn/boxscore.json"
+  },
+  {
+   "name": "espn/event",
+   "display_name": "ESPN Event",
+   "type": "api",
+   "vendor": "ESPN",
+   "description": "Read a specific game/match (status, score, team statistics, goals with scorers and assists, cards, substitutions, recent form, head-to-head) after finding its event_id in scoreboard or team_schedule; use `boxscore` for…",
+   "tags": [
+    "api",
+    "espn",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/espn/event.json"
+  },
+  {
+   "name": "espn/futures",
+   "display_name": "ESPN Futures",
+   "type": "api",
+   "vendor": "ESPN",
+   "description": "Read current betting odds (American format) for a team or player to win a title, make the Final Four or playoffs, win a conference or an award, or list every futures market ESPN prices for a league season.",
+   "tags": [
+    "api",
+    "espn",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/espn/futures.json"
+  },
+  {
+   "name": "espn/injuries",
+   "display_name": "ESPN Injuries",
+   "type": "api",
+   "vendor": "ESPN",
+   "description": "Check NHL, NFL, NBA, MLB or WNBA injuries (Out, IR, day-to-day, questionable) before a game, for tonight's clubs, fantasy lineups or betting/props research; feed athlete_id to `player`.",
+   "tags": [
+    "api",
+    "espn",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/espn/injuries.json"
+  },
+  {
+   "name": "espn/leaders",
+   "display_name": "ESPN Leaders",
+   "type": "api",
+   "vendor": "ESPN",
+   "description": "Find a football (soccer) league's top scorers or assist leaders (Torjäger, Golden Boot race) for the current or a past season; feed athlete_id to `player_season_stats`.",
+   "tags": [
+    "api",
+    "espn",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/espn/leaders.json"
+  },
+  {
+   "name": "espn/leagues",
+   "display_name": "ESPN Leagues",
+   "type": "api",
+   "vendor": "ESPN",
+   "description": "Start here to discover `sport` and `league` slugs before calling scoreboard, teams, standings or search.",
+   "tags": [
+    "api",
+    "espn",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/espn/leagues.json"
+  },
+  {
    "name": "espn/news",
    "display_name": "ESPN News",
    "type": "api",
@@ -17179,6 +18691,90 @@
     "usd_per_call": 0.03
    },
    "record": "catalog/models/espn/news.json"
+  },
+  {
+   "name": "espn/player",
+   "display_name": "ESPN Player",
+   "type": "api",
+   "vendor": "ESPN",
+   "description": "Read a player's bio and season-by-season statistics after finding the athlete_id in roster or search.",
+   "tags": [
+    "api",
+    "espn",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/espn/player.json"
+  },
+  {
+   "name": "espn/player-season-stats",
+   "display_name": "ESPN Player Season Stats",
+   "type": "api",
+   "vendor": "ESPN",
+   "description": "Read a football (soccer) player's season line in one competition (appearances, minutes, goals, assists, shots, cards, saves), e.g.",
+   "tags": [
+    "api",
+    "espn",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/espn/player-season-stats.json"
+  },
+  {
+   "name": "espn/power-index",
+   "display_name": "ESPN Power Index",
+   "type": "api",
+   "vendor": "ESPN",
+   "description": "Read ESPN's BPI/FPI rating, projected record, projected tournament seed/S-curve position, playoff and title probabilities for a league or one team; the quantitative 'how good / how likely' question `team` and…",
+   "tags": [
+    "api",
+    "espn",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/espn/power-index.json"
+  },
+  {
+   "name": "espn/roster",
+   "display_name": "ESPN Roster",
+   "type": "api",
+   "vendor": "ESPN",
+   "description": "Get athlete_id values and roster details for a team; feed athlete_id to `player`.",
+   "tags": [
+    "api",
+    "espn",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/espn/roster.json"
   },
   {
    "name": "espn/scoreboard",
@@ -17265,6 +18861,27 @@
    "record": "catalog/models/espn/standings.json"
   },
   {
+   "name": "espn/team",
+   "display_name": "ESPN Team",
+   "type": "api",
+   "vendor": "ESPN",
+   "description": "Read a team's record, standing and next fixture by team_id.",
+   "tags": [
+    "api",
+    "espn",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/espn/team.json"
+  },
+  {
    "name": "espn/team-roster",
    "display_name": "ESPN Team Roster",
    "type": "api",
@@ -17286,6 +18903,27 @@
    "record": "catalog/models/espn/team-roster.json"
   },
   {
+   "name": "espn/team-schedule",
+   "display_name": "ESPN Team Schedule",
+   "type": "api",
+   "vendor": "ESPN",
+   "description": "List a team's fixtures and results with event_ids for `event`.",
+   "tags": [
+    "api",
+    "espn",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/espn/team-schedule.json"
+  },
+  {
    "name": "espn/teams",
    "display_name": "ESPN Teams",
    "type": "api",
@@ -17305,6 +18943,132 @@
     "usd_per_call": 0.03
    },
    "record": "catalog/models/espn/teams.json"
+  },
+  {
+   "name": "etimad/get-tender",
+   "display_name": "Etimad Tenders Get Tender",
+   "type": "api",
+   "vendor": "Etimad",
+   "description": "After search_tenders, to read one tender's full public notice.",
+   "tags": [
+    "api",
+    "etimad",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/etimad/get-tender.json"
+  },
+  {
+   "name": "etimad/list-lookups",
+   "display_name": "Etimad Tenders List Lookups",
+   "type": "api",
+   "vendor": "Etimad",
+   "description": "To get valid ids for search_tenders, search_announcements, search_prequalifications and search_future_projects filters, or to map an id back to its label.",
+   "tags": [
+    "api",
+    "etimad",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/etimad/list-lookups.json"
+  },
+  {
+   "name": "etimad/search-announcements",
+   "display_name": "Etimad Tenders Search Announcements",
+   "type": "api",
+   "vendor": "Etimad",
+   "description": "To list direct-buy / limited-tender notices, which are not in search_tenders.",
+   "tags": [
+    "api",
+    "etimad",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/etimad/search-announcements.json"
+  },
+  {
+   "name": "etimad/search-future-projects",
+   "display_name": "Etimad Tenders Search Future Projects",
+   "type": "api",
+   "vendor": "Etimad",
+   "description": "To see procurement an agency plans to tender, before a tender is published.",
+   "tags": [
+    "api",
+    "etimad",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/etimad/search-future-projects.json"
+  },
+  {
+   "name": "etimad/search-prequalifications",
+   "display_name": "Etimad Tenders Search Prequalifications",
+   "type": "api",
+   "vendor": "Etimad",
+   "description": "To list pre-qualification invitations (a separate surface from tenders and announcements).",
+   "tags": [
+    "api",
+    "etimad",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/etimad/search-prequalifications.json"
+  },
+  {
+   "name": "etimad/search-tenders",
+   "display_name": "Etimad Tenders Search Tenders",
+   "type": "api",
+   "vendor": "Etimad",
+   "description": "To find tenders by keyword/filters or to resolve a 12-digit reference number to its tender_id_string before calling get_tender.",
+   "tags": [
+    "api",
+    "etimad",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/etimad/search-tenders.json"
   },
   {
    "name": "etsy/listing",
@@ -17645,6 +19409,90 @@
     "usd_per_call": 0.01
    },
    "record": "catalog/models/eur-lex/tenders-tenders.json"
+  },
+  {
+   "name": "europepmc/annotations",
+   "display_name": "Europe PMC Annotations",
+   "type": "api",
+   "vendor": "Europe PMC",
+   "description": "After `search` or `get`, to list the genes, diseases, chemicals, organisms or accessions an article discusses with machine-readable IDs, e.g.",
+   "tags": [
+    "api",
+    "europepmc",
+    "research"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/europepmc/annotations.json"
+  },
+  {
+   "name": "europepmc/full-text",
+   "display_name": "Europe PMC Full Text",
+   "type": "api",
+   "vendor": "Europe PMC",
+   "description": "Read an article's methods, results or data-availability statement when `search` or `get` shows `full_text: available`.",
+   "tags": [
+    "api",
+    "europepmc",
+    "research"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/europepmc/full-text.json"
+  },
+  {
+   "name": "europepmc/get",
+   "display_name": "Europe PMC Get",
+   "type": "api",
+   "vendor": "Europe PMC",
+   "description": "Read one paper's abstract and metadata, check whether it was retracted or has a published version, or find which grants funded it.",
+   "tags": [
+    "api",
+    "europepmc",
+    "research"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/europepmc/get.json"
+  },
+  {
+   "name": "europepmc/search",
+   "display_name": "Europe PMC Search",
+   "type": "api",
+   "vendor": "Europe PMC",
+   "description": "Start here to find papers or preprints on a topic, method, gene, dataset or grant, then call `get` for the abstract and full record, `annotations` for the genes, diseases, chemicals and accessions text-mined from an…",
+   "tags": [
+    "api",
+    "europepmc",
+    "research"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/europepmc/search.json"
   },
   {
    "name": "eventbrite/search",
@@ -46594,6 +48442,132 @@
     "usd_per_call": 0.01
    },
    "record": "catalog/models/workable/board-job.json"
+  },
+  {
+   "name": "workable/company-jobs",
+   "display_name": "Workable Company Jobs",
+   "type": "api",
+   "vendor": "Workable",
+   "description": "List every board posting of an employer found through search (pass its company.id) or from a pasted jobs.workable.com/company/ URL.",
+   "tags": [
+    "api",
+    "workable",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/workable/company-jobs.json"
+  },
+  {
+   "name": "workable/employer",
+   "display_name": "Workable Employer",
+   "type": "api",
+   "vendor": "Workable",
+   "description": "Resolve a careers URL or slug to the employer and learn which country/city, worktype and workplace values employer_jobs can filter on.",
+   "tags": [
+    "api",
+    "workable",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/workable/employer.json"
+  },
+  {
+   "name": "workable/employer-job",
+   "display_name": "Workable Employer Job",
+   "type": "api",
+   "vendor": "Workable",
+   "description": "Full text, application link and application questions for a job listed by employer_jobs.",
+   "tags": [
+    "api",
+    "workable",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/workable/employer-job.json"
+  },
+  {
+   "name": "workable/employer-jobs",
+   "display_name": "Workable Employer Jobs",
+   "type": "api",
+   "vendor": "Workable",
+   "description": "List an employer's open roles when you know its Workable account slug or careers URL.",
+   "tags": [
+    "api",
+    "workable",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/workable/employer-jobs.json"
+  },
+  {
+   "name": "workable/search",
+   "display_name": "Workable Search",
+   "type": "api",
+   "vendor": "Workable",
+   "description": "Discovery across employers.",
+   "tags": [
+    "api",
+    "workable",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/workable/search.json"
+  },
+  {
+   "name": "workday-jobs/get-job",
+   "display_name": "Workday Jobs Get Job",
+   "type": "api",
+   "vendor": "Workday",
+   "description": "With a pasted Workday posting URL, or career_site plus an external_path from search_jobs.",
+   "tags": [
+    "api",
+    "workday-jobs",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/workday-jobs/get-job.json"
   },
   {
    "name": "x-rates/24h-percent-changes",

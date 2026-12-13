@@ -84,40 +84,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "allow_job_post_indexing": true,
-  "board": "ashby",
-  "board_url": "https://jobs.ashbyhq.com/ashby",
-  "custom_jobs_page_url": "https://www.ashbyhq.com/careers",
-  "description_bottom_html": "<h1>Don't See a Fitting Open Role? Join our <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://jobs.ashbyhq.com/Ashby/form/ashby-talent-comm...",
-  "description_top_html": "<h1>Where we're coming from</h1><p style=\"min-height:1.5em\"><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.linkedin.com/in/abhikpram...",
-  "hosted_jobs_page_slug": "Ashby",
-  "is_demo_org": false,
-  "job_count": 66,
-  "logo_url": "https://app.ashbyhq.com/api/images/org-theme-logo/4ea5f68e-c33e-4ac9-831a-e732bee4a303/64810b5d-c23a-403d-8681-24bc4e8a77a2/a1d9b646-5e96-4366-b094-059d21b23...",
-  "name": "Ashby",
-  "observed_at_ms": 1790495433388,
-  "organization_id": "4ea5f68e-c33e-4ac9-831a-e732bee4a303",
-  "public_website": "https://www.ashbyhq.com",
-  "show_job_filters": true,
-  "show_location_address": false,
-  "show_teams": true,
-  "source": "ashbyhq.com",
-  "source_url": "https://jobs.ashbyhq.com/api/non-user-graphql?op=ApiOrganizationFromHostedJobsPageName",
-  "teams": [
+  "alexandria": [
     {
-      "external_name": null,
-      "id": "b67880f0-4e2f-4352-8f74-9e49582a0dbf",
-      "job_count": 0,
-      "name": "Marketing",
-      "parent_id": null
+      "alexandriaId": "4a29bfc49e17f41793eadf4a4e316df48a9460a435c166512268b12ade1c55c1",
+      "capability": "jobs/board",
+      "error": {
+        "code": "missing_option",
+        "message": "jobs/board requires one of board or url.",
+        "status": 400
+      },
+      "feedbackRef": "aNzLeI3dbTC",
+      "feedbackToken": "v1.WyI0YTI5YmZjNDllMTdmNDE3OTNlYWRmNGE0ZTMxNmRmNDhhOTQ2MGE0MzVjMTY2NTEyMjY4YjEyYWRlMWM1NWMxIiwiYXNoYnlocS1jb20iLCJqb2JzL2JvYXJkIiwxNzk3MTUwNTIzXQ.5-d3x55xfus...",
+      "provider": "ashbyhq-com"
     }
   ],
-  "timezone": "America/Los_Angeles",
-  "wordmark_url": "https://app.ashbyhq.com/api/images/org-theme-wordmark/4ea5f68e-c33e-4ac9-831a-e732bee4a303/64810b5d-c23a-403d-8681-24bc4e8a77a2/89073957-f9a9-466c-9ff3-e2b48..."
+  "creditsCost": 0
 }
 ```
 

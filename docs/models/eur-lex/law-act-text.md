@@ -94,22 +94,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "article_count": 42,
-  "articles": [],
-  "celex": "32004L0038",
-  "char_count": 58592,
-  "first_line": "Official Journal of the European Communities",
-  "format": "xhtml",
-  "language": "en",
-  "manifestation_url": "http://publications.europa.eu/resource/cellar/a1435737-300a-4760-8462-03db75b27caa.0004.04/DOC_1",
-  "observed_at_ms": 1789440330657,
-  "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004L0038",
-  "text": "30.4.2004\n\nEN\n\nOfficial Journal of the European Communities\n\nL 158/77\n\nDIRECTIVE 2004/38/EC OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL\n\nof 29 April 2004\n\n...",
-  "truncated": true
+  "alexandria": [
+    {
+      "alexandriaId": "3d70b6052eeb2757c39848a42e1dc61ed60daf2f2feadc375026a0743b1ea00e",
+      "capability": "law/act_text",
+      "error": {
+        "code": "invalid_option",
+        "message": "The workflow rejected these input options: invalid input: give `celex` (e.g. 32016R0679), all of `type`, `year` and `number` (e.g. directive 2019/1937), or a...",
+        "status": 400
+      },
+      "feedbackRef": "aR8fxXqAByD",
+      "feedbackToken": "v1.WyIzZDcwYjYwNTJlZWIyNzU3YzM5ODQ4YTQyZTFkYzYxZWQ2MGRhZjJmMmZlYWRjMzc1MDI2YTA3NDNiMWVhMDBlIiwiZXUtaW5zdGl0dXRpb25zLWxhdy1ldXItbGV4LW9mZmljaWFsIiwibGF3L2FjdF...",
+      "provider": "eu-institutions-law-eur-lex-official",
+      "providerRequestId": "4f262279-e845-4ef1-93f7-43ced90099f0",
+      "workflowRunId": "4f262279-e845-4ef1-93f7-43ced90099f0"
+    }
+  ],
+  "creditsCost": 0
 }
 ```
 

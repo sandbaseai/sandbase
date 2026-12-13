@@ -1,0 +1,75 @@
+{
+  "name": "espn/futures",
+  "display_name": "ESPN Futures",
+  "type": "api",
+  "vendor": "ESPN",
+  "vendor_slug": "espn",
+  "description": "Read current betting odds (American format) for a team or player to win a title, make the Final Four or playoffs, win a conference or an award, or list every futures market ESPN prices for a league season.",
+  "tags": [
+    "api",
+    "espn",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "espn",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/espn/futures"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "league",
+      "sport"
+    ],
+    "properties": {
+      "sport": {
+        "type": "string",
+        "example": "hockey",
+        "description": "ESPN sport slug: basketball, football (from `leagues`). Pattern: ^[a-z][a-z0-9-]*$."
+      },
+      "league": {
+        "type": "string",
+        "example": "mens-college-basketball",
+        "description": "ESPN league slug, e.g. mens-college-basketball, nba, nfl, college-football (from `leagues`). Pattern: ^[a-z0-9][a-z0-9._-]*$."
+      },
+      "season": {
+        "type": "number",
+        "example": 2000,
+        "description": "ESPN season year: the year the season ends for basketball (2026-27 = 2027), the calendar year for football (2026). Default: ESPN's current season for the league (one extra request to `sports.core.api.espn.com/v2/sports/{sport}/leagues/{league}`)."
+      },
+      "team_id": {
+        "type": "string",
+        "description": "Keep only books for this ESPN team id (e.g. USC 30) and the markets that have one. Pattern: ^[0-9]+$."
+      },
+      "market_id": {
+        "type": "string",
+        "example": "markets[].market_id",
+        "description": "Read one market by its id (from `markets[].market_id`, e.g. 232692 National Championship Winner). Unknown id: `not_found`. Pattern: ^[0-9]+$."
+      },
+      "athlete_id": {
+        "type": "string",
+        "description": "Keep only books for this ESPN athlete id (award markets) and the markets that have one. Pattern: ^[0-9]+$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# ESPN Futures API\n\nESPN's futures (bookmaker odds) markets for a league season from `sports.core.api.espn.com/v2/sports/{sport}/leagues/{league}/seasons/{season}/futures` (list) and `.../futures/{market_id}` (one market): championship winner, Final Four / playoff qualification, conference winners, player awards, each with the provider (DraftKings in every market observed) and one American-odds book per team or athlete. `season` defaults to ESPN's current season for the league. Optional `team_id` / `athlete_id` filters keep only that side's books and the markets that carry one (`not_found` when none does); `market_id` reads one market. The market set is the bookmaker's and changes through the season; ESPN lists no 'make the NCAA tournament' market, so title / Final Four / conference odds are the closest priced signals for men's college basketball.\n\n## When to use\n\nRead current betting odds (American format) for a team or player to win a title, make the Final Four or playoffs, win a conference or an award, or list every futures market ESPN prices for a league season.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/espn/futures\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"league\": \"mens-college-basketball\", \"sport\": \"hockey\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `athlete_id` | string | No | Keep only books for this ESPN athlete id (award markets) and the markets that have one. Pattern: ^[0-9]+$. |\n| `league` | string | Yes | ESPN league slug, e.g. mens-college-basketball, nba, nfl, college-football (from `leagues`). Pattern: ^[a-z0-9][a-z0-9._-]*$. |\n| `market_id` | string | No | Read one market by its id (from `markets[].market_id`, e.g. 232692 National Championship Winner). Unknown id: `not_found`. Pattern: ^[0-9]+$. |\n| `season` | number | No | ESPN season year: the year the season ends for basketball (2026-27 = 2027), the calendar year for football (2026). Default: ESPN's current season for the league (one extra request to `sports.core.api.espn.com/v2/sports/{sport}/leagues/{league}`). |\n| `sport` | string | Yes | ESPN sport slug: basketball, football (from `leagues`). Pattern: ^[a-z][a-z0-9-]*$. |\n| `team_id` | string | No | Keep only books for this ESPN team id (e.g. USC 30) and the markets that have one. Pattern: ^[0-9]+$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"a7aa2c8a622a9f5a29c04379ce889c4b1428ab7d09da0b49410f553776b08d10\",\n      \"capability\": \"sports-data/futures\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"The workflow could not find that resource.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"aKg176hk1Hr\",\n      \"feedbackToken\": \"v1.WyJhN2FhMmM4YTYyMmE5ZjVhMjljMDQzNzljZTg4OWM0YjE0MjhhYjdkMDlkYTBiNDk0MTBmNTUzNzc2YjA4ZDEwIiwiZXNwbi1jb20iLCJzcG9ydHMtZGF0YS9mdXR1cmVzIiwxNzk3MTUwNTQxXQ.Vz8...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"espn-com\",\n      \"providerRequestId\": \"8e783c8a-21cb-4dc8-94b9-f536d116f84f\",\n      \"workflowRunId\": \"8e783c8a-21cb-4dc8-94b9-f536d116f84f\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from ESPN through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/espn/futures",
+  "created_at": "2026-12-13T08:26:16.489Z"
+}

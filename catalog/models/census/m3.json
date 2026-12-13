@@ -1,0 +1,73 @@
+{
+  "name": "census/m3",
+  "display_name": "US Census M3",
+  "type": "api",
+  "vendor": "US Census Bureau",
+  "vendor_slug": "census",
+  "description": "Latest factory orders or durable goods numbers and their trend: 'latest durable goods new orders and the monthly change' (category MDM), 'core capital goods orders' (NXA), 'total manufacturing inventories to shipments…",
+  "tags": [
+    "api",
+    "census",
+    "economic-data"
+  ],
+  "capabilities": [
+    "api",
+    "census",
+    "economic-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/census/m3"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "months": {
+        "type": "number",
+        "example": 10,
+        "description": "Observations returned per series, newest first. Default 13."
+      },
+      "report": {
+        "type": "string",
+        "example": "latest",
+        "description": "latest (default) reads both reports and keeps, per series, the one reaching the newer month (the full report on a tie); full or advance reads one."
+      },
+      "category": {
+        "type": "string",
+        "description": "M3 category code. MTM total manufacturing (default), MDM durable goods, MNM nondurable goods, MXT manufacturing excluding transportation, DXT durable goods excluding transportation, TCG capital goods, NXA nondefense capital goods excluding aircraft (core capital goods), DEF defense capital goods, COG consumer goods, CDG consumer durable goods, ITI information technology, MVP motor vehicles and parts, CMS construction materials, 26S plastics and rubber, 25S chemicals, 31S primary metals, 32S fabricated metals, 33S machinery, 34S computers and electronics, 34G semiconductors, 35S electrical equipment, 36S transportation equipment, NAP nondefense aircraft, 11S food. An unknown code fails with the full list. Pattern: ^[0-9A-Za-z]{3}$."
+      },
+      "data_types": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"VS\"]"
+        ],
+        "description": "VS value of shipments, NO new orders, UO unfilled orders, TI total inventories, MI materials and supplies, WI work in process, FI finished goods, IS inventories/shipments ratio, US unfilled orders/shipments ratio. Default NO, VS, UO, TI. The advance report carries VS, NO, UO and TI only."
+      },
+      "seasonally_adjusted": {
+        "type": "boolean",
+        "example": false,
+        "description": "Default true."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# US Census M3 API\n\nManufacturers' Shipments, Inventories and Orders (M3), the monthly factory orders and durable goods survey: value of shipments, new orders, unfilled orders and inventories (total and by stage) plus inventory/shipment and unfilled-orders/shipment ratios for total manufacturing, durable and nondurable goods, core capital goods and 80+ industry categories, US, millions of dollars, from 1992. Reads the full report (programCode M3) and the advance durable goods report (M3ADV, about a week earlier) from www.census.gov; report latest takes each series from whichever reaches the newer month.\n\n## When to use\n\nLatest factory orders or durable goods numbers and their trend: 'latest durable goods new orders and the monthly change' (category MDM), 'core capital goods orders' (NXA), 'total manufacturing inventories to shipments ratio' (MTM, IS), 'semiconductor shipments last 24 months' (34G).\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/census/m3\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | M3 category code. MTM total manufacturing (default), MDM durable goods, MNM nondurable goods, MXT manufacturing excluding transportation, DXT durable goods excluding transportation, TCG capital goods, NXA nondefense capital goods excluding aircraft (core capital goods), DEF defense capital goods, COG consumer goods, CDG consumer durable goods, ITI information technology, MVP motor vehicles and parts, CMS construction materials, 26S plastics and rubber, 25S chemicals, 31S primary metals, 32S fabricated metals, 33S machinery, 34S computers and electronics, 34G semiconductors, 35S electrical equipment, 36S transportation equipment, NAP nondefense aircraft, 11S food. An unknown code fails with the full list. Pattern: ^[0-9A-Za-z]{3}$. |\n| `data_types` | array<string> | No | VS value of shipments, NO new orders, UO unfilled orders, TI total inventories, MI materials and supplies, WI work in process, FI finished goods, IS inventories/shipments ratio, US unfilled orders/shipments ratio. Default NO, VS, UO, TI. The advance report carries VS, NO, UO and TI only. |\n| `months` | number | No | Observations returned per series, newest first. Default 13. |\n| `report` | string | No | latest (default) reads both reports and keeps, per series, the one reaching the newer month (the full report on a tie); full or advance reads one. |\n| `seasonally_adjusted` | boolean | No | Default true. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"category\": {\n    \"code\": \"MDM\",\n    \"label\": \"Durable Goods\"\n  },\n  \"observed_at_ms\": 1795303401723,\n  \"retrieved_at\": \"2026-11-21T23:23:21Z\",\n  \"seasonally_adjusted\": true,\n  \"series\": [\n    {\n      \"change\": 6487,\n      \"change_percent\": 1.9,\n      \"data_type\": \"NO\",\n      \"label\": \"New Orders\",\n      \"latest\": {\n        \"period\": \"2026-09\",\n        \"value\": 345672\n      },\n      \"observations\": [\n        {\n          \"period\": \"2026-09\",\n          \"value\": 345672\n        }\n      ],\n      \"previous\": {\n        \"period\": \"2026-08\",\n        \"value\": 339185\n      },\n      \"published\": \"2026-11-03T09:05:43-05:00\",\n      \"report\": \"full\",\n      \"unit\": \"millions of dollars\"\n    }\n  ],\n  \"sources\": [\n    {\n      \"published\": \"2026-11-03T09:05:43-05:00\",\n      \"report\": \"full\",\n      \"url\": \"https://www.census.gov/econ_getzippedfile/?programCode=M3\"\n    }\n  ],\n  \"warnings\": []\n}\n```\n\n## Notes\n\n- Data comes from US Census through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/census/m3",
+  "created_at": "2026-12-13T12:00:00.249Z"
+}

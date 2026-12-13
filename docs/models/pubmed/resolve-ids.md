@@ -90,26 +90,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "idtype": "pmid",
-  "matched_count": 2,
-  "observed_at_ms": 1790282923846,
-  "records": [
+  "alexandria": [
     {
-      "doi": "10.64898/2026.09.14.751565",
-      "error": null,
-      "pmc_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13596310/",
-      "pmcid": "PMC13596310",
-      "pmid": "42779897",
-      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42779897/",
-      "requested_id": "42779897",
-      "status": "ok"
+      "alexandriaId": "e4a1b6c73cce78b5cbd12d4919be7326af51fa6ddd3774fe2f9fc3bf54affa16",
+      "capability": "publications/resolve_ids",
+      "error": {
+        "code": "invalid_option",
+        "message": "The workflow rejected these input options: ids/0: cannot tell whether `[\"37742320\"]` is a PMID, PMCID, DOI or manuscript id; pass `idtype`",
+        "status": 400
+      },
+      "feedbackRef": "ajrqPS59Hnn",
+      "feedbackToken": "v1.WyJlNGExYjZjNzNjY2U3OGI1Y2JkMTJkNDkxOWJlNzMyNmFmNTFmYTZkZGQzNzc0ZmUyZjlmYzNiZjU0YWZmYTE2IiwicHVibWVkLW5jYmktbmxtLW5paC1nb3YiLCJwdWJsaWNhdGlvbnMvcmVzb2x2ZV...",
+      "provider": "pubmed-ncbi-nlm-nih-gov",
+      "providerRequestId": "69a7c137-7612-4415-b2f3-9d8064ba3789",
+      "workflowRunId": "69a7c137-7612-4415-b2f3-9d8064ba3789"
     }
   ],
-  "unmatched": []
+  "creditsCost": 0
 }
 ```
 

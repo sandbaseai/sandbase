@@ -1,0 +1,68 @@
+{
+  "name": "europepmc/full-text",
+  "display_name": "Europe PMC Full Text",
+  "type": "api",
+  "vendor": "Europe PMC",
+  "vendor_slug": "europepmc",
+  "description": "Read an article's methods, results or data-availability statement when `search` or `get` shows `full_text: available`.",
+  "tags": [
+    "api",
+    "europepmc",
+    "research"
+  ],
+  "capabilities": [
+    "api",
+    "europepmc",
+    "research"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/europepmc/full-text"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "9500320",
+        "description": "PMID (`9500320`), PMCID (`PMC3257301`), Europe PMC preprint ID (`PPR1105504`), DOI (`10.1371/journal.ppat.1002485`, also `doi:...`) or a SOURCE:ID from `search`. Give `id` or `url`."
+      },
+      "url": {
+        "type": "string",
+        "description": "An article URL instead of `id`: europepmc.org (`/article/MED/9500320`, `/abstract/MED/...`, `/articles/PMC3257301`), pubmed.ncbi.nlm.nih.gov, pmc.ncbi.nlm.nih.gov, doi.org, biorxiv.org or medrxiv.org."
+      },
+      "sections": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Parts to return: `abstract`, `introduction`, `methods`, `results`, `discussion`, `conclusions`, `data_availability`, `acknowledgements`, `supplementary`, `other`, `figures`, `tables` (common spellings and headings such as `Materials and Methods` are accepted). Omit for the whole article (abstract, every section, figures and tables). When the article has no section of a requested kind, `message` names its parts and the output carries a `section_absent` warning."
+      },
+      "max_chars": {
+        "type": "number",
+        "example": 40000,
+        "description": "Most characters of text returned across the abstract, sections, captions and tables, in that order; `truncated` says when the cap was hit."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Europe PMC Full Text API\n\nFull text of one open-access article or preprint from Europe PMC's JATS XML, as plain-text sections (introduction, methods, results, discussion, conclusions, data availability, acknowledgements, supplementary, other) with their headings, plus the abstract, figure captions and tables as rows of cells. Text is returned only when Europe PMC lists the article as open access under CC0, CC BY, CC BY-SA or CC BY-ND and the article's own licence statement agrees; otherwise `availability` is `license_restricted` (CC BY-NC variants, free-to-read only) or `not_available` (no open full text) with a message and the europepmc.org link, and no text. This covers PMC articles and the preprints whose full text only Europe PMC holds (bioRxiv, medRxiv, Research Square). `sections` picks parts (`abstract`, `introduction`, `methods`, `results`, `discussion`, `conclusions`, `data_availability`, `acknowledgements`, `supplementary`, `other`, `figures`, `tables`, in any common spelling) and `max_chars` caps the total; when the article has no part of a requested kind, `message` says so and lists the parts it has. `attribution` is the credit line the licence requires. Unknown identifiers are `not_found`.\n\n## When to use\n\nRead an article's methods, results or data-availability statement when `search` or `get` shows `full_text: available`. For anything else, `get` returns the abstract and links.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/europepmc/full-text\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | No | PMID (`9500320`), PMCID (`PMC3257301`), Europe PMC preprint ID (`PPR1105504`), DOI (`10.1371/journal.ppat.1002485`, also `doi:...`) or a SOURCE:ID from `search`. Give `id` or `url`. |\n| `max_chars` | number | No | Most characters of text returned across the abstract, sections, captions and tables, in that order; `truncated` says when the cap was hit. |\n| `sections` | array<string> | No | Parts to return: `abstract`, `introduction`, `methods`, `results`, `discussion`, `conclusions`, `data_availability`, `acknowledgements`, `supplementary`, `other`, `figures`, `tables` (common spellings and headings such as `Materials and Methods` are accepted). Omit for the whole article (abstract, every section, figures and tables). When the article has no section of a requested kind, `message` names its parts and the output carries a `section_absent` warning. |\n| `url` | string | No | An article URL instead of `id`: europepmc.org (`/article/MED/9500320`, `/abstract/MED/...`, `/articles/PMC3257301`), pubmed.ncbi.nlm.nih.gov, pmc.ncbi.nlm.nih.gov, doi.org, biorxiv.org or medrxiv.org. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"abstract\": \"Introduction\\n\\nThe role of population-wide smoking cessation campaigns is uncertain as smoking prevalence reaches historically low levels. We examined whether...\",\n  \"attribution\": {\n    \"terms_url\": \"https://www.ebi.ac.uk/about/terms-of-use\",\n    \"text\": \"Jackson SE, Brown J. Are population-wide mass media campaigns still relevant in an era of low smoking prevalence? Insights from the Power to Quit campaign in...\"\n  },\n  \"availability\": \"available\",\n  \"characters\": 3000,\n  \"doi\": \"10.64898/2026.09.14.26362985\",\n  \"europepmc_url\": \"https://europepmc.org/article/PPR/PPR1319985\",\n  \"figures\": [],\n  \"id\": \"PPR:PPR1319985\",\n  \"license\": {\n    \"commercial_reuse\": true,\n    \"name\": \"CC BY\",\n    \"statement\": \"https://creativecommons.org/licenses/by/4.0/This work is licensed under a CC BY 4.0 International license.\",\n    \"url\": \"https://creativecommons.org/licenses/by/4.0/\"\n  },\n  \"max_chars\": 3000,\n  \"message\": null,\n  \"observed_at_ms\": 1792530593088,\n  \"pmcid\": null,\n  \"pmid\": null,\n  \"sections\": [\n    {\n      \"kind\": \"introduction\",\n      \"text\": \"Mass media tobacco control campaigns are an effective population-level intervention for increasing smoking cessation activity.1 However, in a context where s...\",\n      \"title\": \"Introduction\"\n    }\n  ],\n  \"source\": \"preprint\",\n  \"tables\": [],\n  \"title\": \"Are population-wide mass media campaigns still relevant in an era of low smoking prevalence? Insights from the Power to Quit campaign in England\",\n  \"truncated\": true\n}\n```\n\n## Notes\n\n- Data comes from Europe PMC through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/europepmc/full-text",
+  "created_at": "2026-12-13T12:17:44.951Z"
+}

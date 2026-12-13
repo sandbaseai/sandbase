@@ -92,28 +92,19 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 12,
-  "date": "2026-10-20",
+  "count": 0,
+  "date": "2026-12-13",
   "limit": 100,
   "next_offset": null,
-  "observed_at_ms": 1792713600000,
+  "observed_at_ms": 1797150552122,
   "offset": 0,
-  "records": [
-    {
-      "celex": "22026A02323",
-      "eli": "http://data.europa.eu/eli/agree_internation/2026/2323/oj",
-      "eur_lex_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:22026A02323",
-      "oj_reference": "2026/2323",
-      "series": "L",
-      "title": "Agreement between the European Union and the Kingdom of Norway laying down the rules for participation of the Kingdom of Norway in the GOVSATCOM component of..."
-    }
-  ],
-  "series": "L",
-  "source_url": "https://eur-lex.europa.eu/oj/daily-view/L-series/default.html?ojDate=20102026",
+  "records": [],
+  "series": "all",
+  "source_url": "https://eur-lex.europa.eu/oj/daily-view/L-series/default.html?ojDate=13122026",
   "title_language": "en"
 }
 ```

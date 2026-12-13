@@ -1,0 +1,56 @@
+{
+  "name": "amazon-br/search",
+  "display_name": "Amazon Brazil Search",
+  "type": "api",
+  "vendor": "Amazon Brazil",
+  "vendor_slug": "amazon-br",
+  "description": "Search Amazon.com.br by keyword and return one result page: ASIN, title, BRL price and list price, rating and rating count, Prime badge, sponsored flag and product URL.",
+  "tags": [
+    "api",
+    "amazon-br",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "amazon-br",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amazon-br/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "Page."
+      },
+      "query": {
+        "type": "string",
+        "example": "echo dot",
+        "description": "Search keywords, as typed in the Amazon.com.br search box."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Amazon Brazil Search API\n\nSearch Amazon.com.br by keyword and return one result page: ASIN, title, BRL price and list price, rating and rating count, Prime badge, sponsored flag and product URL. Pages 1-20; blocked pages raise an error.\n\n## When to use\n\nSearch Amazon.com.br by keyword and return one result page: ASIN, title, BRL price and list price, rating and rating count, Prime badge, sponsored flag and product URL. Pages 1-20; blocked pages raise an error.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amazon-br/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"echo dot\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page` | number | No | Page. |\n| `query` | string | Yes | Search keywords, as typed in the Amazon.com.br search box. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 5,\n  \"country\": \"BR\",\n  \"has_more\": true,\n  \"next_page\": 2,\n  \"observed_at_ms\": 1792380339360,\n  \"page\": 1,\n  \"query\": \"echo dot\",\n  \"results\": [\n    {\n      \"asin\": \"B09B8VGCR8\",\n      \"badge\": \"Escolha da Amazon\",\n      \"delivery_text\": \"Entrega GRÁTIS: Hoje no seu primeiro pedido\",\n      \"image_url\": \"https://m.media-amazon.com/images/I/71xoR4A6q-L._AC_UL320_.jpg\",\n      \"list_price\": {\n        \"amount\": 649,\n        \"currency\": \"BRL\",\n        \"display\": \"R$ 649,00\"\n      },\n      \"price\": {\n        \"amount\": 584.09,\n        \"currency\": \"BRL\",\n        \"display\": \"R$ 584,09\"\n      },\n      \"prime\": false,\n      \"rating\": 4.8,\n      \"rating_count\": 95186,\n      \"sponsored\": false,\n      \"title\": \"Echo Dot (Geração mais recente) | Smart speaker com Alexa, som vibrante e potente, Wi-Fi e Bluetooth | Cor Preta, com Acesso Antecipado à Alexa+\",\n      \"url\": \"https://www.amazon.com.br/dp/B09B8VGCR8\"\n    }\n  ],\n  \"url\": \"https://www.amazon.com.br/s?k=echo+dot&page=1\"\n}\n```\n\n## Notes\n\n- Data comes from Amazon Brazil through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amazon-br/search",
+  "created_at": "2026-12-13T11:35:30.287Z"
+}

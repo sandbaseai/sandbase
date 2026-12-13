@@ -90,55 +90,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "average_rating": 4.7,
-  "country": "US",
-  "next_cursor": "bb1.6507524.newest.2",
-  "observed_at_ms": 1791504000000,
-  "page": 1,
-  "page_size": 20,
-  "pages_fetched": 1,
-  "rating_distribution": [
+  "alexandria": [
     {
-      "count": 560,
-      "stars": 5
+      "alexandriaId": "0f1ee2e4141daed5f265eb391d1f932b1e9af1f88869d7febc57939f0a105b23",
+      "capability": "products/reviews",
+      "error": {
+        "code": "missing_option",
+        "message": "products/reviews requires one of sku or url.",
+        "status": 400
+      },
+      "feedbackRef": "aPp8fnRXezT",
+      "feedbackToken": "v1.WyIwZjFlZTJlNDE0MWRhZWQ1ZjI2NWViMzkxZDFmOTMyYjFlOWFmMWY4ODg2OWQ3ZmViYzU3OTM5ZjBhMTA1YjIzIiwiYmVzdGJ1eS1jb20iLCJwcm9kdWN0cy9yZXZpZXdzIiwxNzk3MTUwNTI4XQ.gVG...",
+      "provider": "bestbuy-com"
     }
   ],
-  "recommended_percent": 96,
-  "reviews": [
-    {
-      "author": "Joe7",
-      "brand_response_count": 0,
-      "comment_count": 0,
-      "cons": [],
-      "days_of_ownership": 47,
-      "helpful_votes": 0,
-      "incentivized": true,
-      "photo_count": 0,
-      "photo_urls": [],
-      "pros": [],
-      "rating": 5,
-      "recommended": true,
-      "review_id": "749a2e5b-9d50-38e1-a2ad-81f324dfba46",
-      "secondary_ratings": [],
-      "submitted_at": "2026-10-07T11:44:26.000-05:00",
-      "text": "Will recommend cheap options compare with other models",
-      "title": "Better than i thought",
-      "unhelpful_votes": 0,
-      "variant_name": null,
-      "variant_sku": null,
-      "verified_purchase": true
-    }
-  ],
-  "sku": "6507524",
-  "sort": "newest",
-  "source_url": "https://www.bestbuy.com/ugc/v2/reviews?page=1&pageSize=20&sku=6507524&sort=MOST_RECENT",
-  "total_pages": 34,
-  "total_reviews": 670,
-  "verified_purchase_count": 659
+  "creditsCost": 0
 }
 ```
 

@@ -116,11 +116,11 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 8,
+  "count": 22,
   "country": "US",
   "currency": "USD",
   "facets": [
@@ -130,72 +130,78 @@ Example response published by the data provider, trimmed: lists keep their first
       "name": "BODY_TYPE_GROUP",
       "options": [
         {
-          "count": 664,
-          "label": "Sedan",
-          "name": "6",
-          "value": 6
+          "count": 1092,
+          "label": "Coupe",
+          "name": "0",
+          "value": 0
         }
       ]
     }
   ],
   "listings": [
     {
-      "base_price": 23498,
+      "base_price": 7918,
       "body_type": "Sedan",
       "body_type_group_id": "bg6",
       "condition": null,
-      "days_on_market": 23,
-      "deal_rating": "GREAT_PRICE",
-      "deal_score": 0.87492126,
-      "distance_miles": 15.050436,
+      "days_on_market": 107,
+      "deal_rating": "GOOD_PRICE",
+      "deal_score": 1.8882978,
+      "distance_miles": 6.4019566,
       "doors": "4 doors",
       "drivetrain": "All-Wheel Drive",
-      "engine": "202 hp 2.5L I4",
-      "entity_id": "t95568",
-      "expected_price": 26205,
-      "exterior_color": "Supersonic Red",
+      "engine": "248 hp 3.5L V6",
+      "entity_id": "t74038",
+      "expected_price": 8919,
+      "exterior_color": "Black",
       "features": [
-        "Sunroof/Moonroof"
+        "Sport Package"
       ],
       "fuel_type": "Gasoline",
-      "interior_color": "Ash",
+      "interior_color": "Black",
       "is_cpo": false,
       "is_new": false,
-      "listing_id": 461691165,
-      "make": "Toyota",
-      "make_id": "m7",
-      "mileage": 28635,
-      "model": "Camry",
-      "model_id": "d292",
-      "mpg_city": 25,
-      "mpg_combined": 29.05,
-      "mpg_highway": 34,
-      "picture_count": 23,
-      "picture_url": "https://static.cargurus.com/images/forsale/2026/11/07/18/13/2021_toyota_camry-pic-1701030009584031714-1024x768.jpeg",
-      "price": 23498,
-      "price_differential": 2707,
-      "price_drop": null,
-      "price_plus_fees": 23997,
+      "listing_id": 457326789,
+      "make": "Mercedes-Benz",
+      "make_id": "m43",
+      "mileage": 105185,
+      "model": "C-Class",
+      "model_id": "d66",
+      "mpg_city": null,
+      "mpg_combined": null,
+      "mpg_highway": null,
+      "picture_count": 36,
+      "picture_url": "https://static.cargurus.com/images/forsale/2026/09/29/00/38/2013_mercedes-benz_c-class-pic-590518758828085131-1024x768.jpeg",
+      "price": 7918,
+      "price_differential": 389,
+      "price_drop": {
+        "current_price": 7918,
+        "difference": 482,
+        "last_drop_at_ms": 1797099462000,
+        "original_price": 10995,
+        "previous_price": 8400
+      },
+      "price_plus_fees": 8530,
       "safety_rating": "5",
       "seller": {
-        "city": "Sudbury",
-        "display_location": "Sudbury, MA",
-        "name": "Mercedes-Benz of Sudbury",
-        "phone": "+1 000-000-0000",
-        "postal_code": "01776",
+        "city": "Malden",
+        "display_location": "Malden, MA",
+        "name": "Prestige Motor Sales",
+        "phone": "+1 781-488-5521",
+        "postal_code": "02148",
         "region": "MA",
         "sales_status": "PAYING",
-        "service_provider_id": 152311
+        "service_provider_id": 279960
       },
       "sponsored": true,
-      "stock_number": "MU042144P",
-      "tile_type": "LISTING_USED_FEATURED",
-      "title": "2021 Toyota Camry",
-      "transmission": "Automatic",
-      "trim": "SE AWD",
-      "url": "https://www.cargurus.com/details/461691165",
-      "vin": "4T1G11BK9MU042144",
-      "year": 2021
+      "stock_number": "284371",
+      "tile_type": "LISTING_USED_PRIORITY",
+      "title": "2013 Mercedes-Benz C-Class",
+      "transmission": "7-Speed Automatic",
+      "trim": "C 300 Sport Sedan 4MATIC",
+      "url": "https://www.cargurus.com/details/457326789",
+      "vin": "WDDGF8AB1DR284371",
+      "year": 2013
     }
   ],
   "location": {
@@ -205,21 +211,19 @@ Example response published by the data provider, trimmed: lists keep their first
     "region": "MA"
   },
   "next_page": 2,
-  "observed_at_ms": 1794096000000,
-  "page_count": 32,
-  "page_listings": 20,
+  "observed_at_ms": 1797150536062,
+  "page_count": 2536,
+  "page_listings": 22,
   "page_number": 1,
   "query": {
     "body_type_group_ids": [],
     "distance_miles": 50,
     "end_year": null,
-    "entity_id": "d292",
-    "make_model_trim_paths": [
-      "m7"
-    ],
+    "entity_id": null,
+    "make_model_trim_paths": [],
     "max_mileage": null,
     "max_price": null,
-    "max_results": 8,
+    "max_results": null,
     "min_mileage": null,
     "min_price": null,
     "page": 1,
@@ -229,8 +233,8 @@ Example response published by the data provider, trimmed: lists keep their first
     "transmission_types": [],
     "zip": "02139"
   },
-  "source_url": "https://www.cargurus.com/search?zip=02139&distance=50&entityId=d292&isDeliveryEnabled=false&sortType=BEST_MATCH&sortDir=ASC",
-  "total_listings": 664
+  "source_url": "https://www.cargurus.com/search?zip=02139&distance=50&isDeliveryEnabled=false&sortType=BEST_MATCH&sortDir=ASC",
+  "total_listings": 53242
 }
 ```
 

@@ -84,17 +84,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "holderId": "<holderId>",
-      "holderName": "<holderName>",
-      "cik": "<cik>"
+      "cik": "1543151",
+      "holderId": "a15339b7-a74d-4af6-a902-0783cc229184",
+      "holderName": "Uber Technologies, Inc"
     }
-  ]
+  ],
+  "pagination": {
+    "hasNextPage": true,
+    "hasPreviousPage": false,
+    "page": 1,
+    "pageSize": 250,
+    "totalCount": 15052,
+    "totalPages": 61
+  }
 }
 ```
 

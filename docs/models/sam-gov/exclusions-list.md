@@ -86,81 +86,81 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "columns": [
     "Classification"
   ],
-  "content_hash": "a3236cae8121651415a56828f72dc690-2",
-  "count": 2,
-  "etag": "a3236cae8121651415a56828f72dc690-2",
-  "file_date": "2026-10-18",
-  "file_name": "SAM_Exclusions_Public_Extract_V2_26291.ZIP",
+  "content_hash": "f5729fe0cb60ea7c9ac114652aa1a983-2",
+  "count": 100,
+  "etag": "f5729fe0cb60ea7c9ac114652aa1a983-2",
+  "file_date": "2026-12-12",
+  "file_name": "SAM_Exclusions_Public_Extract_V2_26346.ZIP",
   "has_more": true,
   "hash_source": "s3_etag",
-  "inner_file_name": "SAM_Exclusions_Public_Extract_V2_26291.CSV",
-  "next_offset": 2,
+  "inner_file_name": "SAM_Exclusions_Public_Extract_V2_26346.CSV",
+  "next_offset": 100,
   "offset": 0,
-  "publication_id": "SAM_Exclusions_Public_Extract_V2_26291.ZIP",
-  "published_at": "2026-10-18T09:39:26Z",
+  "publication_id": "SAM_Exclusions_Public_Extract_V2_26346.ZIP",
+  "published_at": "2026-12-12T10:39:02Z",
   "query": {
-    "classification": "Firm",
-    "page_size": 2
+    "classification": null,
+    "page_size": 100
   },
   "records": [
     {
-      "active_date": "2024-12-04",
-      "additional_comments": null,
+      "active_date": "2024-10-09",
+      "additional_comments": "All Exclusions Must be Verified by Agency POC",
       "address": {
-        "address_line1": "3231 W Thunderbird Rd",
+        "address_line1": null,
         "address_line2": null,
         "address_line3": null,
         "address_line4": null,
-        "city": "Phoenix",
+        "city": "San Pedro",
         "country_code": "USA",
-        "state_or_province_code": "AZ",
-        "zip_code": "85053-5605"
+        "state_or_province_code": "CA",
+        "zip_code": "90733"
       },
       "cage_code": null,
-      "classification": "Firm",
-      "creation_date": "2024-12-04",
-      "cross_reference": "(also Jason Junior Coleman, Kimberly Djai Coleman)",
+      "classification": "Individual",
+      "creation_date": "2024-10-09",
+      "cross_reference": null,
       "ct_code": null,
-      "excluding_agency_code": "ICE",
+      "excluding_agency_code": "FEMA",
       "excluding_agency_name": null,
       "excluding_agency_org_id": null,
       "exclusion_program": "Reciprocal",
       "exclusion_type": "Ineligible (Proceedings Completed)",
-      "first_name": null,
+      "first_name": "Simone",
       "is_fascsa_order": null,
-      "last_name": null,
-      "middle_name": null,
-      "name": "106 Coronado, LLC",
+      "last_name": "Gueringer",
+      "middle_name": "Courtney",
+      "name": null,
       "npi": null,
       "open_data_flag": null,
-      "prefix": null,
-      "publication_id": "SAM_Exclusions_Public_Extract_V2_26291.ZIP",
+      "prefix": "#09594-510",
+      "publication_id": "SAM_Exclusions_Public_Extract_V2_26346.ZIP",
       "record_status": "Active",
-      "retrieved_at": "2026-10-18T22:35:51Z",
-      "row_number": 133797,
-      "sam_number": "39e5ebc7-5766-41a9-9d6b-6956376b34ca",
+      "retrieved_at": "2026-12-13T08:30:07Z",
+      "row_number": 1,
+      "sam_number": "9e881fc8-aec1-455f-a5c5-4a0b4b3a8d8c",
       "source": "public_extract_csv",
-      "source_record_id": "39e5ebc7-5766-41a9-9d6b-6956376b34ca",
-      "source_url": "https://sam.gov/api/prod/fileextractservices/v1/api/download/Exclusions/Public%20V2/SAM_Exclusions_Public_Extract_V2_26291.ZIP?privacy=Public",
+      "source_record_id": "9e881fc8-aec1-455f-a5c5-4a0b4b3a8d8c",
+      "source_url": "https://sam.gov/api/prod/fileextractservices/v1/api/download/Exclusions/Public%20V2/SAM_Exclusions_Public_Extract_V2_26346.ZIP?privacy=Public",
       "suffix": null,
-      "termination_date": "2029-12-03",
-      "uei_sam": "Y8CHG5Y7Z488",
+      "termination_date": "2028-10-23",
+      "uei_sam": null,
       "update_date": null
     }
   ],
-  "retrieved_at": "2026-10-18T22:35:51Z",
-  "size_bytes": 11878470,
-  "source_url": "https://sam.gov/api/prod/fileextractservices/v1/api/download/Exclusions/Public%20V2/SAM_Exclusions_Public_Extract_V2_26291.ZIP?privacy=Public",
-  "total_matching": 8365,
-  "total_rows": 169040,
-  "uncompressed_size_bytes": 78631673
+  "retrieved_at": "2026-12-13T08:30:07Z",
+  "size_bytes": 11906818,
+  "source_url": "https://sam.gov/api/prod/fileextractservices/v1/api/download/Exclusions/Public%20V2/SAM_Exclusions_Public_Extract_V2_26346.ZIP?privacy=Public",
+  "total_matching": 169237,
+  "total_rows": 169237,
+  "uncompressed_size_bytes": 78757298
 }
 ```
 

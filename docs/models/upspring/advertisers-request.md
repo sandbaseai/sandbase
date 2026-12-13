@@ -86,15 +86,45 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "data": {
-    "id": "<id>",
-    "status": "<status>",
-    "refetch_after": 0
-  }
+  "alexandria": [
+    {
+      "alexandriaId": "6e967a367be85fb941a8d35c5fba7d01b13d823366c2128490e68d5c0fa6c88c",
+      "capability": "advertisers/request",
+      "error": {
+        "code": "not_found",
+        "message": "Upspring: no advertiser <id>",
+        "status": 404
+      },
+      "feedbackRef": "aitqEzVyErY",
+      "feedbackToken": "v1.WyI2ZTk2N2EzNjdiZTg1ZmI5NDFhOGQzNWM1ZmJhN2QwMWIxM2Q4MjMzNjZjMjEyODQ5MGU2OGQ1YzBmYTZjODhjIiwidXBzcHJpbmciLCJhZHZlcnRpc2Vycy9yZXF1ZXN0IiwxNzk3MTUwNjIwXQ.k-S...",
+      "nextStep": {
+        "ifNotFound": {
+          "call": {
+            "capability": "report-missing-data",
+            "options": {
+              "need": "<exactly what data you needed>",
+              "tried": [
+                {
+                  "input": "<exactly what you asked it>",
+                  "outcome": "<what came back, or how it failed>",
+                  "used": "<what you used>"
+                }
+              ]
+            },
+            "provider": "firecrawl"
+          },
+          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
+        }
+      },
+      "provider": "upspring",
+      "providerRequestId": "c53fe752-8473-4ffd-b8f2-daa07c34fc31"
+    }
+  ],
+  "creditsCost": 0
 }
 ```
 

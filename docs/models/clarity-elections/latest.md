@@ -88,17 +88,17 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "items": [
     {
       "category": "state",
-      "publishedAt": "2026-11-03T16:51:43Z",
+      "publishedAt": "2026-12-02T16:28:41Z",
       "source": "clarityelections",
-      "title": "Iowa: 2026 General Election results",
-      "url": "https://results.enr.clarityelections.com/IA/127077/"
+      "title": "Colorado: 2026 General results",
+      "url": "https://results.enr.clarityelections.com/CO/127407/"
     }
   ]
 }

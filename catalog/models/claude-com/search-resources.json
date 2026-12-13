@@ -1,0 +1,71 @@
+{
+  "name": "claude-com/search-resources",
+  "display_name": "Claude.com Search Resources",
+  "type": "api",
+  "vendor": "Claude",
+  "vendor_slug": "claude-com",
+  "description": "To find Claude announcements, best-practice articles, guides, webinars or videos about a topic or product, with dates, then read one with get_page (claude.com URLs).",
+  "tags": [
+    "api",
+    "claude-com",
+    "reference-data"
+  ],
+  "capabilities": [
+    "api",
+    "claude-com",
+    "reference-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/claude-com/search-resources"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 10,
+        "description": "1-based page of 12 rows. Defaults to 1."
+      },
+      "type": {
+        "type": "string",
+        "example": "article",
+        "description": "Resource type."
+      },
+      "query": {
+        "type": "string",
+        "description": "Full-text search, e.g. `subagents` or `prompt caching`."
+      },
+      "product": {
+        "type": "string",
+        "description": "Product slug: claude-code, claude-cowork, claude-design, claude-enterprise, claude-managed-agents, claude-developer-platform, claude-security, claude-tag, claude-apps, claude-for-small-business. Pattern: ^[A-Za-z0-9-]+$."
+      },
+      "category": {
+        "type": "string",
+        "example": "product-announcements",
+        "description": "Category slug."
+      },
+      "use_case": {
+        "type": "string",
+        "description": "Use-case slug, e.g. agents, coding, financial-services, legal, sales, security-and-admin. Pattern: ^[A-Za-z0-9-]+$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Claude.com Search Resources API\n\nSearch and list the claude.com resources library (articles and announcements, guides, webinars, videos) newest first, through the same JSON search the site's resources pages call. Filter by full-text `query`, `type`, `category`, `product` and `use_case`; each row has the type, title, URL, date, excerpt, category, products and reading time (webinars add session time, time zone and recording flags). Pages hold 12 rows; pass `page` or follow the continuation. The site serves at most 20 pages (240 rows) per search, so a `result_cap` warning tells you to narrow the filter when `total` exceeds that.\n\n## When to use\n\nTo find Claude announcements, best-practice articles, guides, webinars or videos about a topic or product, with dates, then read one with get_page (claude.com URLs).\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/claude-com/search-resources\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Category slug. |\n| `page` | number | No | 1-based page of 12 rows. Defaults to 1. |\n| `product` | string | No | Product slug: claude-code, claude-cowork, claude-design, claude-enterprise, claude-managed-agents, claude-developer-platform, claude-security, claude-tag, claude-apps, claude-for-small-business. Pattern: ^[A-Za-z0-9-]+$. |\n| `query` | string | No | Full-text search, e.g. `subagents` or `prompt caching`. |\n| `type` | string | No | Resource type. |\n| `use_case` | string | No | Use-case slug, e.g. agents, coding, financial-services, legal, sales, security-and-admin. Pattern: ^[A-Za-z0-9-]+$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"category\": null,\n  \"count\": 4,\n  \"has_more\": false,\n  \"observed_at_ms\": 1792694709475,\n  \"page\": 1,\n  \"page_size\": 12,\n  \"product\": null,\n  \"query\": \"subagents\",\n  \"reachable_total\": 4,\n  \"results\": [\n    {\n      \"categories\": [\n        \"best-practices\"\n      ],\n      \"category\": {\n        \"name\": \"Best practices\",\n        \"slug\": \"best-practices\"\n      },\n      \"date\": \"2026-10-22\",\n      \"duration\": null,\n      \"event_date\": null,\n      \"excerpt\": \"When building agents in Claude Platform, using fewer subagents in favor of progressively disclosed context and tools can improve quality while reducing cost ...\",\n      \"external_url\": null,\n      \"has_recording\": null,\n      \"products\": [\n        {\n          \"name\": \"Claude Platform\",\n          \"slug\": \"claude-developer-platform\"\n        }\n      ],\n      \"read_time_minutes\": 18,\n      \"recurring\": null,\n      \"slug\": \"building-agents-when-to-fold-subagents-into-your-main-agent-loop\",\n      \"time_zone\": null,\n      \"title\": \"Building agents: When to fold subagents into your main agent loop\",\n      \"type\": \"article\",\n      \"url\": \"https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop\",\n      \"youtube_id\": null\n    }\n  ],\n  \"source_url\": \"https://claude.com/api/resources/search?query=subagents&types=article&language=en\",\n  \"total\": 4,\n  \"type\": \"article\",\n  \"use_case\": null\n}\n```\n\n## Notes\n\n- Data comes from Claude.com through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/claude-com/search-resources",
+  "created_at": "2026-12-13T12:06:51.53Z"
+}

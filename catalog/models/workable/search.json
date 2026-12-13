@@ -1,0 +1,91 @@
+{
+  "name": "workable/search",
+  "display_name": "Workable Search",
+  "type": "api",
+  "vendor": "Workable",
+  "vendor_slug": "workable",
+  "description": "Discovery across employers.",
+  "tags": [
+    "api",
+    "workable",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "workable",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/workable/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "Keywords matched against title and description."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "next_cursor from the previous page; send the same filters with it."
+      },
+      "location": {
+        "type": "string",
+        "description": "City, region or country as typed on the board."
+      },
+      "day_range": {
+        "type": "number",
+        "example": 1,
+        "description": "Only postings from the last 1, 7 or 30 days."
+      },
+      "workplace": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"on_site\"]"
+        ],
+        "description": "Workplace."
+      },
+      "experience": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"internship\"]"
+        ],
+        "description": "Experience."
+      },
+      "employment_type": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"full_time\"]"
+        ],
+        "description": "Employment type."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.002
+  },
+  "readme": "# Workable Search API\n\nSearch the public Workable job board across every employer by keyword, location, workplace, employment type, experience level and posting age; 20 postings per page with company, location, timestamps and the jobs.workable.com URL.\n\n## When to use\n\nDiscovery across employers. Pass next_cursor back as cursor with the same filters for the next page; use board_job for one posting's full text.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/workable/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cursor` | string | No | next_cursor from the previous page; send the same filters with it. |\n| `day_range` | number | No | Only postings from the last 1, 7 or 30 days. |\n| `employment_type` | array<string> | No | Employment type. |\n| `experience` | array<string> | No | Experience. |\n| `location` | string | No | City, region or country as typed on the board. |\n| `query` | string | No | Keywords matched against title and description. |\n| `workplace` | array<string> | No | Workplace. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"items\": [\n    {\n      \"company\": {\n        \"id\": \"02b8ecbf-46d5-4891-b7d9-cf0860a24171\",\n        \"logo_url\": \"https://workablehr.s3.amazonaws.com/uploads/account/logo/509281/logo\",\n        \"name\": \"Dawn Aerospace\",\n        \"url\": \"https://jobs.workable.com/company/1kuSAhMjBptxb5WVbg9dBB/jobs-at-dawn-aerospace\",\n        \"website\": \"http://www.dawnaerospace.com\"\n      },\n      \"created_at\": \"2026-12-12T22:22:18.979Z\",\n      \"employment_type\": \"Full-time\",\n      \"id\": \"7ebead69-4c03-4994-9946-e8d193dda267\",\n      \"is_featured\": true,\n      \"language\": \"en\",\n      \"location\": {\n        \"city\": \"Christchurch\",\n        \"country\": \"New Zealand\",\n        \"region\": \"Canterbury Region\"\n      },\n      \"locations\": [\n        \"Christchurch, Canterbury Region, New Zealand\"\n      ],\n      \"state\": \"published\",\n      \"title\": \"Talent Acquisition Specialist\",\n      \"updated_at\": \"2026-12-12T22:22:18.979Z\",\n      \"url\": \"https://jobs.workable.com/view/gDKWqLabkK73jaBGhxweHH/talent-acquisition-specialist-in-christchurch-at-dawn-aerospace\",\n      \"workplace\": \"on_site\"\n    }\n  ],\n  \"next_cursor\": \"eyJzZWFyY2hBdCI6IjIwMjYtMTItMTNUMDg6NTk6NTkuOTk5WiIsIm9mZnNldCI6WzEuNSwxNzk5Mjc5MTMxMjkwLDE3NzEzNTE1MDM3NjgsImQ3MTJjNzg4LTVmYWQtNGE0Zi1iN2U3LWM4YmE2ZjJiYmU2O...\",\n  \"observed_at_ms\": 1797150633544,\n  \"source\": \"workable.com\",\n  \"terms_url\": \"https://www.workable.com/terms\",\n  \"total\": 174603\n}\n```\n\n## Notes\n\n- Data comes from Workable through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/workable/search",
+  "created_at": "2026-12-13T08:11:45.913Z"
+}

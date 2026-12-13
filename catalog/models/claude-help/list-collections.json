@@ -1,0 +1,49 @@
+{
+  "name": "claude-help/list-collections",
+  "display_name": "Claude Help Center List Collections",
+  "type": "api",
+  "vendor": "Claude Help Center",
+  "vendor_slug": "claude-help",
+  "description": "To see how the Claude Help Center is organized (Claude, Pro and Max plans, Team and Enterprise, Claude Code, API and Console, privacy and legal, and so on) and to get a `collection_id` for list_articles or…",
+  "tags": [
+    "api",
+    "claude-help",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "claude-help",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/claude-help/list-collections"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "locale": {
+        "type": "string",
+        "example": "en",
+        "description": "Help center locale as it appears in URLs. Defaults to `en`."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Claude Help Center List Collections API\n\nThe Claude Help Center's top-level collections (GET /{locale}/home.json, the home page's JSON twin) with id, name, description, article count and URL.\n\n## When to use\n\nTo see how the Claude Help Center is organized (Claude, Pro and Max plans, Team and Enterprise, Claude Code, API and Console, privacy and legal, and so on) and to get a `collection_id` for list_articles or search_articles.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/claude-help/list-collections\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `locale` | string | No | Help center locale as it appears in URLs. Defaults to `en`. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"collections\": [\n    {\n      \"article_count\": 85,\n      \"collection_id\": \"4078531\",\n      \"description\": \"Get started with Claude across everyday conversations, projects, and files.\",\n      \"name\": \"Claude\",\n      \"slug\": \"claude\",\n      \"url\": \"https://support.claude.com/en/collections/4078531-claude\"\n    }\n  ],\n  \"count\": 15,\n  \"locale\": \"en\",\n  \"observed_at_ms\": 1792694082328,\n  \"source_url\": \"https://support.claude.com/en/home.json\"\n}\n```\n\n## Notes\n\n- Data comes from Claude Help Center through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/claude-help/list-collections",
+  "created_at": "2026-12-13T12:13:08.316Z"
+}

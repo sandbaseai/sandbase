@@ -86,14 +86,14 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "count": 10,
   "country": "US",
   "distance_unit": "miles",
-  "observed_at_ms": 1790183070195,
+  "observed_at_ms": 1797150528242,
   "stores": [
     {
       "address": {
@@ -107,9 +107,9 @@ Example response published by the data provider, trimmed: lists keep their first
       "has_pickup": true,
       "hours": [
         {
-          "close": "20:00",
-          "date": "2026-09-20",
-          "open": "10:00"
+          "close": "21:00",
+          "date": "2026-12-13",
+          "open": "09:00"
         }
       ],
       "latitude": 44.86321,

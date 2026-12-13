@@ -84,41 +84,68 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "companyFiscalIdentifier": "<companyFiscalIdentifier>",
-      "companyKey": "<companyKey>",
-      "displayNameEnglish": "<displayNameEnglish>",
-      "legalNameEnglish": "<legalNameEnglish>",
-      "tradeNameEnglish": "<tradeNameEnglish>",
-      "legalNameNative": {},
-      "tradeNameNative": {},
-      "companyType": "<companyType>",
-      "companyStatus": "<companyStatus>",
-      "headquartersCountryCode": "<headquartersCountryCode>",
-      "headquartersCountryName": "<headquartersCountryName>",
-      "headquartersRegion": "<headquartersRegion>",
-      "legalDomicileCountryCode": "<legalDomicileCountryCode>",
-      "legalDomicileCountryName": "<legalDomicileCountryName>",
-      "sector": "<sector>",
-      "industryGroup": "<industryGroup>",
-      "industry": "<industry>",
-      "subIndustry": "<subIndustry>",
-      "reportingTemplate": "<reportingTemplate>",
-      "cik": "<cik>",
-      "marketCapUsd": 0,
-      "primaryListing": {},
-      "companyId": 0,
-      "reportingCurrency": "<reportingCurrency>",
-      "updatedAt": 0,
-      "earningsFilingDate": "<earningsFilingDate>",
-      "availableDatasets": []
+      "availableDatasets": [
+        "adjusted_numbers"
+      ],
+      "cik": "320193",
+      "companyFiscalIdentifier": "FSCLC4VNY8NEQ478",
+      "companyId": 1,
+      "companyKey": "NASDAQ_AAPL",
+      "companyStatus": "active",
+      "companyType": "operating_company",
+      "displayNameEnglish": "Apple Inc.",
+      "earningsFilingDate": "2026-11-03T13:05:15Z",
+      "headquartersCountryCode": "US",
+      "headquartersCountryName": "United States",
+      "headquartersRegion": "North America",
+      "industry": "Technology Hardware, Storage & Peripherals",
+      "industryGroup": "Technology Hardware & Equipment",
+      "legalDomicileCountryCode": "US",
+      "legalDomicileCountryName": "United States",
+      "legalNameEnglish": "Apple Inc.",
+      "legalNameNative": null,
+      "marketCapUsd": 4921323434300,
+      "primaryListing": {
+        "exchangeCode": "NASDAQ",
+        "exchangeCountryCode": "US",
+        "exchangeCountryName": "United States",
+        "exchangeName": "Nasdaq Stock Market",
+        "figi": "BBG000B9Y5X2",
+        "figiComposite": "BBG000B9XRY4",
+        "figiShareClass": "BBG001S5N8V8",
+        "listingFiscalIdentifier": "FSCLL2EQZ5FXT551",
+        "operatingMic": "XNAS",
+        "securityFiscalIdentifier": "FSCLS2ETZ3TCY588",
+        "securityType": "common_stock",
+        "segmentMic": "XNGS",
+        "segmentName": "Nasdaq Global Select Market",
+        "ticker": "AAPL",
+        "tradingCurrency": "USD",
+        "tradingStatus": "active"
+      },
+      "reportingCurrency": "USD",
+      "reportingTemplate": "Standard",
+      "sector": "Information Technology",
+      "subIndustry": "Technology Hardware, Storage & Peripherals",
+      "tradeNameEnglish": "Apple",
+      "tradeNameNative": null,
+      "updatedAt": 1797127325
     }
-  ]
+  ],
+  "pagination": {
+    "hasNextPage": true,
+    "hasPreviousPage": false,
+    "page": 1,
+    "pageSize": 1000,
+    "totalCount": 13368,
+    "totalPages": 14
+  }
 }
 ```
 

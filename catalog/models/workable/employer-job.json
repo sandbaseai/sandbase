@@ -1,0 +1,56 @@
+{
+  "name": "workable/employer-job",
+  "display_name": "Workable Employer Job",
+  "type": "api",
+  "vendor": "Workable",
+  "vendor_slug": "workable",
+  "description": "Full text, application link and application questions for a job listed by employer_jobs.",
+  "tags": [
+    "api",
+    "workable",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "workable",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/workable/employer-job"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "Url."
+      },
+      "account": {
+        "type": "string",
+        "description": "Pattern: ^[a-z0-9][a-z0-9-]{0,63}$."
+      },
+      "shortcode": {
+        "type": "string",
+        "description": "Ten-character shortcode from employer_jobs. Pattern: ^[A-Fa-f0-9]{10}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Workable Employer Job API\n\nOne posting on an employer's Workable careers page by account and shortcode, or a pasted apply.workable.com/<account>/j/<SHORTCODE>/ URL (application page included), apply.workable.com/j/<SHORTCODE> short link, or legacy <account>.workable.com/jobs/<id> link: full HTML description, requirements and benefits, locations, department, work type, publish date, posting and application URLs, and the application form's questions.\n\n## When to use\n\nFull text, application link and application questions for a job listed by employer_jobs. Read only: it never submits an application.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/workable/employer-job\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `account` | string | No | Pattern: ^[a-z0-9][a-z0-9-]{0,63}$. |\n| `shortcode` | string | No | Ten-character shortcode from employer_jobs. Pattern: ^[A-Fa-f0-9]{10}$. |\n| `url` | string | No | Url. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"4287d1fd96f8ec16522fc8b898ec7b396aa55ac9fb5ed574079973bce035b598\",\n      \"capability\": \"jobs/employer_job\",\n      \"error\": {\n        \"code\": \"missing_option\",\n        \"message\": \"jobs/employer_job requires one of account or shortcode or url.\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"ajlfSmAF6Ve\",\n      \"feedbackToken\": \"v1.WyI0Mjg3ZDFmZDk2ZjhlYzE2NTIyZmM4Yjg5OGVjN2IzOTZhYTU1YWM5ZmI1ZWQ1NzQwNzk5NzNiY2UwMzViNTk4Iiwid29ya2FibGUiLCJqb2JzL2VtcGxveWVyX2pvYiIsMTc5NzE1MDYzNF0.mQ67y7...\",\n      \"provider\": \"workable\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from Workable through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/workable/employer-job",
+  "created_at": "2026-12-13T08:11:42.873Z"
+}

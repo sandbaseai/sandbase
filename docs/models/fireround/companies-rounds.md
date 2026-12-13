@@ -92,79 +92,79 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "id": "supabase:other:2026-10-05",
-      "url": "https://fireround.dev/companies/supabase",
-      "company": {
-        "name": "Supabase",
-        "domain": "supabase.com",
-        "website": "https://supabase.com",
-        "description": "a leader in agentic infrastructure and open source Postgres development platform",
-        "sector": "ai infrastructure",
-        "headquarters": "San Francisco"
-      },
-      "stage": "growth",
-      "stage_as_written": "growth equity",
       "amount": {
-        "usd_millions": 150,
-        "as_written": "$150 million",
-        "currency": "USD"
+        "as_written": "US$150 million",
+        "currency": "USD",
+        "usd_millions": 150
       },
-      "valuation": null,
-      "valuation_disclosed": null,
-      "total_as_written": null,
       "announced_on": "2026-10-02",
-      "date_precision": "day",
       "certainty": "announced",
-      "verified": true,
-      "provisional": false,
+      "company": {
+        "description": "a leader in agentic infrastructure and open source Postgres development platform",
+        "domain": "supabase.com",
+        "headquarters": "San Francisco",
+        "name": "Supabase",
+        "sector": "ai infrastructure",
+        "website": "https://supabase.com"
+      },
+      "date_precision": "day",
       "earlier_round": false,
+      "evidence": "Supabase, a San Francisco, CA-based provider of an agentic infrastructure and open source Postgres development platform, raised $150M in funding.",
+      "id": "supabase:other:2026-10-05",
       "is_extension": false,
       "lead_investors": [
         "GIC"
       ],
       "other_investors": [
-        "Alphabet's CapitalG"
+        "CapitalG"
       ],
-      "evidence": "Supabase, a San Francisco, CA-based provider of an agentic infrastructure and open source Postgres development platform, raised $150M in funding.",
-      "primary_source": {
-        "url": "https://www.prnewswire.com/news-releases/supabase-announces-150m-in-new-funding-and-turso-acquisition-302896752.html",
-        "kind": "wire"
-      },
-      "sources": [
-        {
-          "url": "https://www.prnewswire.com/news-releases/supabase-announces-150m-in-new-funding-and-turso-acquisition-302896752.html",
-          "title": "Supabase Announces $150M in New Funding and Turso Acquisition",
-          "publisher": "prnewswire.com",
-          "published": "2026-10-02"
-        }
-      ],
-      "source_count": 16,
-      "trending": null,
       "previous_rounds": [
         {
-          "id": "supabase:series_d_plus:2026-06-04",
-          "stage": "series_d_plus",
-          "stage_as_written": "Series F",
           "amount": {
-            "usd_millions": 500,
-            "as_written": "$500 million"
+            "as_written": "$500 million",
+            "usd_millions": 500
           },
           "announced_on": "2026-06-04",
+          "id": "supabase:series_d_plus:2026-06-04",
           "lead_investors": [
             "GIC"
           ],
+          "stage": "series_d_plus",
+          "stage_as_written": "Series F",
           "url": "https://supabase.com/blog/supabase-series-f"
         }
-      ]
+      ],
+      "primary_source": {
+        "kind": "wire",
+        "url": "https://www.prnewswire.com/news-releases/supabase-announces-150m-in-new-funding-and-turso-acquisition-302896752.html"
+      },
+      "provisional": false,
+      "source_count": 20,
+      "sources": [
+        {
+          "published": "2026-10-02",
+          "publisher": "prnewswire.com",
+          "title": "Supabase Announces $150M in New Funding and Turso Acquisition",
+          "url": "https://www.prnewswire.com/news-releases/supabase-announces-150m-in-new-funding-and-turso-acquisition-302896752.html"
+        }
+      ],
+      "stage": "growth",
+      "stage_as_written": "growth equity",
+      "total_as_written": null,
+      "trending": null,
+      "url": "https://fireround.dev/companies/supabase",
+      "valuation": "US$10.65 billion",
+      "valuation_disclosed": true,
+      "verified": true
     }
   ],
-  "next_cursor": "2025-10-03|supabase:series_d_plus:2025-10-03"
+  "next_cursor": null
 }
 ```
 

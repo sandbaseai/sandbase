@@ -96,17 +96,26 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
-[
-  {
-    "date": "<date>",
-    "totalSharesOutstanding": 0,
-    "ordinaryTotalSharesOutstanding": 0,
-    "shareClasses": []
-  }
-]
+{
+  "alexandria": [
+    {
+      "alexandriaId": "4a8a5b388b8693d3f16a64ce02437d84c65600d0cd665a37e75719b621473111",
+      "capability": "company/shares-outstanding",
+      "error": {
+        "code": "missing_option",
+        "message": "company/shares-outstanding requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
+        "status": 400
+      },
+      "feedbackRef": "avnlzVQMmwS",
+      "feedbackToken": "v1.WyI0YThhNWIzODhiODY5M2QzZjE2YTY0Y2UwMjQzN2Q4NGM2NTYwMGQwY2Q2NjVhMzdlNzU3MTliNjIxNDczMTExIiwiZmlzY2FsLWFpIiwiY29tcGFueS9zaGFyZXMtb3V0c3RhbmRpbmciLDE3OTcxNT...",
+      "provider": "fiscal-ai"
+    }
+  ],
+  "creditsCost": 0
+}
 ```
 
 ### Notes

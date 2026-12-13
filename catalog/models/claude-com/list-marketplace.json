@@ -1,0 +1,86 @@
+{
+  "name": "claude-com/list-marketplace",
+  "display_name": "Claude.com List Marketplace",
+  "type": "api",
+  "vendor": "Claude",
+  "vendor_slug": "claude-com",
+  "description": "To find which connectors or plugins exist for a tool or task (for example a CRM, Google Drive or code review), who posts them, which Claude surfaces they work with and their MCP server URLs, or to look up one entry…",
+  "tags": [
+    "api",
+    "claude-com",
+    "reference-data"
+  ],
+  "capabilities": [
+    "api",
+    "claude-com",
+    "reference-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/claude-com/list-marketplace"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "kind": {
+        "type": "string",
+        "example": "connectors",
+        "description": "Which directory to read. Defaults to `connectors`."
+      },
+      "slug": {
+        "type": "string",
+        "example": "google-drive",
+        "description": "One entry by slug, e.g. `google-drive` or `frontend-design`."
+      },
+      "sort": {
+        "type": "string",
+        "example": "popular",
+        "description": "Defaults to `popular`."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Rows to return, 1-200. Defaults to 25."
+      },
+      "query": {
+        "type": "string",
+        "description": "Case-insensitive text in the name, slug, description or publisher."
+      },
+      "offset": {
+        "type": "number",
+        "example": 10,
+        "description": "Rows to skip. Defaults to 0."
+      },
+      "category": {
+        "type": "string",
+        "description": "Connector category slug, e.g. `productivity`, `data-analytics`, `developer-tools` (see `facets.category`). Connectors only."
+      },
+      "works_with": {
+        "type": "string",
+        "description": "Claude surface: `claude`, `claude-code`, `claude-desktop` or `claude-api`."
+      },
+      "connector_type": {
+        "type": "string",
+        "example": "remote",
+        "description": "Connectors only: hosted MCP servers or desktop extensions."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Claude.com List Marketplace API\n\nEntries of the Claude connectors and plugins marketplace (claude.com/marketplace), read from the directory list the marketplace pages embed: every connector (about 1,000 remote MCP servers and desktop extensions) or every plugin (about 340). Each entry has its stable id, name, slug, claude.com URL, one-line description, publisher, categories, the Claude surfaces it works with, connector type, MCP server URL, verification, install or popularity numbers and the date added. Filter by `query` (name, slug, description or publisher), `category`, `works_with` and `connector_type`; `slug` returns one entry (`not_found` when absent). Sort like the site: `popular` (default), `trending`, `new` or `alphabetical`. `facets` counts every category and surface. Window with `limit`/`offset` or the continuation.\n\n## When to use\n\nTo find which connectors or plugins exist for a tool or task (for example a CRM, Google Drive or code review), who posts them, which Claude surfaces they work with and their MCP server URLs, or to look up one entry by slug. Read an entry's full page with get_page on its URL.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/claude-com/list-marketplace\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Connector category slug, e.g. `productivity`, `data-analytics`, `developer-tools` (see `facets.category`). Connectors only. |\n| `connector_type` | string | No | Connectors only: hosted MCP servers or desktop extensions. |\n| `kind` | string | No | Which directory to read. Defaults to `connectors`. |\n| `limit` | number | No | Rows to return, 1-200. Defaults to 25. |\n| `offset` | number | No | Rows to skip. Defaults to 0. |\n| `query` | string | No | Case-insensitive text in the name, slug, description or publisher. |\n| `slug` | string | No | One entry by slug, e.g. `google-drive` or `frontend-design`. |\n| `sort` | string | No | Defaults to `popular`. |\n| `works_with` | string | No | Claude surface: `claude`, `claude-code`, `claude-desktop` or `claude-api`. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"category\": null,\n  \"connector_type\": null,\n  \"count\": 1,\n  \"facets\": {\n    \"category\": [\n      {\n        \"count\": 427,\n        \"value\": \"productivity\"\n      }\n    ],\n    \"works_with\": [\n      {\n        \"count\": 869,\n        \"value\": \"claude\"\n      }\n    ]\n  },\n  \"kind\": \"connectors\",\n  \"observed_at_ms\": 1792694709673,\n  \"offset\": 0,\n  \"query\": null,\n  \"results\": [\n    {\n      \"added_at\": \"2025-11-12T00:00:00.000Z\",\n      \"categories\": [\n        \"productivity\"\n      ],\n      \"connector_type\": \"remote\",\n      \"description\": \"Connect your Notion workspace to search, update, and power workflows across tools\",\n      \"id\": \"wf.68b0619053b61cf2e850aa90\",\n      \"installs\": null,\n      \"is_new\": false,\n      \"kind\": \"connector\",\n      \"name\": \"Notion\",\n      \"popularity_score\": 22369,\n      \"publisher\": \"Notion\",\n      \"publisher_url\": \"https://notion.com/\",\n      \"server_url\": \"https://mcp.notion.com/mcp\",\n      \"slug\": \"notion\",\n      \"trending\": false,\n      \"trending_score\": 49362,\n      \"url\": \"https://claude.com/marketplace/connectors/notion\",\n      \"verified\": \"partner\",\n      \"works_with\": [\n        \"claude\"\n      ]\n    }\n  ],\n  \"slug\": \"notion\",\n  \"sort\": \"popular\",\n  \"source_url\": \"https://claude.com/marketplace/connectors-plugins\",\n  \"total\": 1,\n  \"total_entries\": 1004,\n  \"works_with\": null\n}\n```\n\n## Notes\n\n- Data comes from Claude.com through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/claude-com/list-marketplace",
+  "created_at": "2026-12-13T12:06:47.254Z"
+}

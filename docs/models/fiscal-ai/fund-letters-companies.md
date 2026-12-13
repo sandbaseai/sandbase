@@ -84,30 +84,43 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "companyFiscalIdentifier": "<companyFiscalIdentifier>",
-      "companyKey": "<companyKey>",
-      "displayNameEnglish": "<displayNameEnglish>",
-      "sector": "<sector>",
-      "industryGroup": "<industryGroup>",
-      "industry": "<industry>",
-      "subIndustry": "<subIndustry>",
-      "headquartersCountryCode": "<headquartersCountryCode>",
-      "headquartersCountryName": "<headquartersCountryName>",
-      "marketCapUsd": 0,
-      "primaryListing": {},
-      "letterCount": 0,
-      "investorCount": 0,
-      "fundCount": 0,
-      "firstPeriod": "<firstPeriod>",
-      "latestPeriod": "<latestPeriod>"
+      "companyFiscalIdentifier": "FSCLC9GRT8AJP994",
+      "companyKey": "NASDAQ_GOOG",
+      "displayNameEnglish": "Alphabet Inc.",
+      "firstPeriod": "2020Q1",
+      "fundCount": 805,
+      "headquartersCountryCode": "US",
+      "headquartersCountryName": "United States",
+      "industry": "Interactive Media & Services",
+      "industryGroup": "Media & Entertainment",
+      "investorCount": 383,
+      "latestPeriod": "2026Q4",
+      "letterCount": 2397,
+      "marketCapUsd": 3255451200000,
+      "primaryListing": {
+        "exchangeCode": "NASDAQ",
+        "exchangeName": "Nasdaq Stock Market",
+        "operatingMic": "XNAS",
+        "ticker": "GOOG"
+      },
+      "sector": "Communication Services",
+      "subIndustry": "Interactive Media & Services"
     }
-  ]
+  ],
+  "pagination": {
+    "hasNextPage": true,
+    "hasPreviousPage": false,
+    "page": 1,
+    "pageSize": 250,
+    "totalCount": 9100,
+    "totalPages": 37
+  }
 }
 ```
 

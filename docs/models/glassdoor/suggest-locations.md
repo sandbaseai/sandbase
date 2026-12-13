@@ -86,29 +86,14 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "locations": [
-    {
-      "city": "New York",
-      "country": "United States",
-      "country_code": "US",
-      "country_id": 1,
-      "location_id": 1132348,
-      "location_type": "C",
-      "long_name": "New York, NY (US)",
-      "metro_id": 615,
-      "name": "New York, NY",
-      "state": "New York State",
-      "state_abbreviation": "NY",
-      "state_id": 428
-    }
-  ],
-  "observed_at_ms": 1791944804445,
-  "source_url": "https://www.glassdoor.com/autocomplete/location?term=new%20york&locationTypeFilters=CITY,STATE,COUNTRY&caller=site-header",
-  "term": "new york"
+  "locations": [],
+  "observed_at_ms": 1797150586897,
+  "source_url": "https://www.glassdoor.com/autocomplete/location?term=google&locationTypeFilters=CITY,STATE,COUNTRY&caller=site-header",
+  "term": "google"
 }
 ```
 

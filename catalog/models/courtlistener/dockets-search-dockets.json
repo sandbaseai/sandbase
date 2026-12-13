@@ -1,0 +1,113 @@
+{
+  "name": "courtlistener/dockets-search-dockets",
+  "display_name": "CourtListener Dockets Search Dockets",
+  "type": "api",
+  "vendor": "CourtListener",
+  "vendor_slug": "courtlistener",
+  "description": "Search federal PACER dockets (RECAP archive) on CourtListener by party name, attorney, case name, docket number, judge, nature of suit, cause, court and filing dates, or look one docket up by docket_id.",
+  "tags": [
+    "api",
+    "courtlistener",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "courtlistener",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/courtlistener/dockets-search-dockets"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "cause": {
+        "type": "string",
+        "description": "Cause."
+      },
+      "court": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "CourtListener court ids (not jurisdiction or state names) to restrict the search to, e.g. scotus, ca9, nysd, cal, calctapp, ny, nyappdiv, tex, texapp, fla. An unknown id such as texas, tx or ca matches nothing and returns zero results. List every court you need: ny does not include nyappdiv. Use the courts function to find ids (jurisdiction S / SA are state supreme and appellate courts)."
+      },
+      "judge": {
+        "type": "string",
+        "description": "Assigned judge name."
+      },
+      "query": {
+        "type": "string",
+        "description": "Full-text query over docket metadata; supports fielded clauses such as party:(Google) or docketNumber:\"1:20-cv-03010\"."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Not served keyless: the feeds have no further pages, so any cursor fails with a non-retryable upstream_blocked error."
+      },
+      "order_by": {
+        "type": "string",
+        "example": "score desc",
+        "description": "Keyless feeds always return the newest matches first. score desc (default) and dateFiled desc are accepted; other orders need a CourtListener API token and fail with a non-retryable upstream_blocked error."
+      },
+      "case_name": {
+        "type": "string",
+        "description": "Case name."
+      },
+      "docket_id": {
+        "type": "number",
+        "example": 10,
+        "description": "CourtListener docket id for a single-docket lookup."
+      },
+      "party_name": {
+        "type": "string",
+        "description": "Party name. CourtListener stems and tokenizes it, so Bakers also matches Baker; set party_name_exact for an exact phrase."
+      },
+      "filed_after": {
+        "type": "string",
+        "description": "Earliest filing date, inclusive (YYYY-MM-DD). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "filed_before": {
+        "type": "string",
+        "description": "Latest filing date, inclusive (YYYY-MM-DD). Use the same date as filed_after for a single day. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "attorney_name": {
+        "type": "string",
+        "description": "Attorney name."
+      },
+      "docket_number": {
+        "type": "string",
+        "description": "PACER docket number, e.g. 1:20-cv-03010. Combine with court for an exact match."
+      },
+      "nature_of_suit": {
+        "type": "string",
+        "description": "Nature of suit."
+      },
+      "party_name_exact": {
+        "type": "boolean",
+        "example": false,
+        "description": "Match party_name as an exact quoted phrase without stemming, so Bakers no longer matches Baker or Bake. Requires party_name."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# CourtListener Dockets Search Dockets API\n\nSearch federal PACER dockets (RECAP archive) on CourtListener by party name, attorney, case name, docket number, judge, nature of suit, cause, court and filing dates, or look one docket up by docket_id. Keyless: returns the dockets behind the newest 20 matching RECAP documents, each with its docket_id (for docket_entries), case name and court; parties, judges, dates and further pages need a CourtListener API token.\n\n## When to use\n\nSearch federal PACER dockets (RECAP archive) on CourtListener by party name, attorney, case name, docket number, judge, nature of suit, cause, court and filing dates, or look one docket up by docket_id. Keyless: returns the dockets behind the newest 20 matching RECAP documents, each with its docket_id (for docket_entries), case name and court; parties, judges, dates and further pages need a CourtListener API token.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/courtlistener/dockets-search-dockets\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `attorney_name` | string | No | Attorney name. |\n| `case_name` | string | No | Case name. |\n| `cause` | string | No | Cause. |\n| `court` | array<string> | No | CourtListener court ids (not jurisdiction or state names) to restrict the search to, e.g. scotus, ca9, nysd, cal, calctapp, ny, nyappdiv, tex, texapp, fla. An unknown id such as texas, tx or ca matches nothing and returns zero results. List every court you need: ny does not include nyappdiv. Use the courts function to find ids (jurisdiction S / SA are state supreme and appellate courts). |\n| `cursor` | string | No | Not served keyless: the feeds have no further pages, so any cursor fails with a non-retryable upstream_blocked error. |\n| `docket_id` | number | No | CourtListener docket id for a single-docket lookup. |\n| `docket_number` | string | No | PACER docket number, e.g. 1:20-cv-03010. Combine with court for an exact match. |\n| `filed_after` | string | No | Earliest filing date, inclusive (YYYY-MM-DD). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `filed_before` | string | No | Latest filing date, inclusive (YYYY-MM-DD). Use the same date as filed_after for a single day. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `judge` | string | No | Assigned judge name. |\n| `nature_of_suit` | string | No | Nature of suit. |\n| `order_by` | string | No | Keyless feeds always return the newest matches first. score desc (default) and dateFiled desc are accepted; other orders need a CourtListener API token and fail with a non-retryable upstream_blocked error. |\n| `party_name` | string | No | Party name. CourtListener stems and tokenizes it, so Bakers also matches Baker; set party_name_exact for an exact phrase. |\n| `party_name_exact` | boolean | No | Match party_name as an exact quoted phrase without stemming, so Bakers no longer matches Baker or Bake. Requires party_name. |\n| `query` | string | No | Full-text query over docket metadata; supports fielded clauses such as party:(Google) or docketNumber:\"1:20-cv-03010\". |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 1,\n  \"count_approximate\": true,\n  \"next_cursor\": null,\n  \"observed_at_ms\": 1793628589000,\n  \"previous_cursor\": null,\n  \"results\": [\n    {\n      \"assigned_to\": null,\n      \"assigned_to_id\": null,\n      \"attorneys\": [],\n      \"case_name\": \"Pierre-Louis v. United States\",\n      \"case_name_full\": null,\n      \"cause\": null,\n      \"chapter\": null,\n      \"court\": \"District Court, S.D. New York\",\n      \"court_citation_string\": null,\n      \"court_id\": null,\n      \"date_argued\": null,\n      \"date_filed\": null,\n      \"date_terminated\": null,\n      \"docket_id\": 17068597,\n      \"docket_number\": null,\n      \"firms\": [],\n      \"jurisdiction_type\": null,\n      \"jury_demand\": null,\n      \"nature_of_suit\": null,\n      \"pacer_case_id\": null,\n      \"parties\": [],\n      \"party_ids\": [],\n      \"referred_to\": null,\n      \"source_url\": \"https://www.courtlistener.com/docket/17068597/\",\n      \"trustee\": null\n    }\n  ],\n  \"returned\": 1,\n  \"source_url\": \"https://www.courtlistener.com/feed/search/?type=r&docket_number=1%3A20-cv-03010&court=nysd\"\n}\n```\n\n## Notes\n\n- Data comes from CourtListener through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/courtlistener/dockets-search-dockets",
+  "created_at": "2026-12-13T12:12:25.76Z"
+}

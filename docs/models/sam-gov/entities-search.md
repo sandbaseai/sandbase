@@ -100,131 +100,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 1,
-  "has_more": false,
-  "next_page": null,
-  "page": 0,
-  "publication_id": "entity-information/v4:2026-10-18",
-  "query": {
-    "cage_code": null,
-    "city": null,
-    "legal_business_name": "moserworks",
-    "naics_code": null,
-    "primary_naics": null,
-    "registration_status": "A",
-    "state": null,
-    "uei_sam": null
-  },
-  "records": [
+  "alexandria": [
     {
-      "activation_date": "2026-01-09",
-      "business_types": [
-        {
-          "code": "27",
-          "description": "Self Certified Small Disadvantaged Business"
-        }
-      ],
-      "cage_code": "115S3",
-      "congressional_district": "07",
-      "country_of_incorporation_code": "USA",
-      "dba_name": null,
-      "electronic_business_poc": {
-        "address_line1": "10921 36TH AVE NE",
-        "address_line2": null,
-        "city": "SEATTLE",
-        "country_code": "USA",
-        "first_name": "Mary",
-        "last_name": "Moser",
-        "middle_initial": null,
-        "state_or_province_code": "WA",
-        "title": null,
-        "zip_code": "98125",
-        "zip_code_plus4": null
+      "alexandriaId": "decb3e057a1bdad7814cb4a6dfd24762e2ad372dd9500ba6e17f87c5552b713d",
+      "capability": "opportunities/entities_search",
+      "error": {
+        "code": "invalid_option",
+        "message": "The workflow rejected these input options: give at least one filter: legal_business_name, primary_naics, naics_code, state, city, cage_code or uei_sam",
+        "status": 400
       },
-      "entity_division_name": null,
-      "entity_start_date": "2021-04-01",
-      "entity_structure_code": "2J",
-      "entity_structure_desc": "Sole Proprietorship",
-      "entity_type_desc": "Business or Organization",
-      "entity_url": null,
-      "exclusion_status_flag": "N",
-      "exclusion_url": null,
-      "fiscal_year_end_close_date": "12/31",
-      "government_business_poc": {
-        "address_line1": "10921 36TH AVE NE",
-        "address_line2": null,
-        "city": "SEATTLE",
-        "country_code": "USA",
-        "first_name": "Mary",
-        "last_name": "Moser",
-        "middle_initial": null,
-        "state_or_province_code": "WA",
-        "title": null,
-        "zip_code": "98125",
-        "zip_code_plus4": null
-      },
-      "last_update_date": "2026-01-09",
-      "legal_business_name": "MOSERWORKS LLC",
-      "mailing_address": {
-        "address_line1": "10921 36TH AVE NE",
-        "address_line2": null,
-        "city": "SEATTLE",
-        "country_code": "USA",
-        "state_or_province_code": "WA",
-        "zip_code": "98125",
-        "zip_code_plus4": "7905"
-      },
-      "naics_list": [
-        {
-          "code": "541990",
-          "description": "All Other Professional, Scientific, and Technical Services",
-          "naics_exception": null,
-          "sba_small_business": "Y"
-        }
-      ],
-      "organization_structure_desc": null,
-      "physical_address": {
-        "address_line1": "10921 36TH AVE NE",
-        "address_line2": null,
-        "city": "SEATTLE",
-        "country_code": "USA",
-        "state_or_province_code": "WA",
-        "zip_code": "98125",
-        "zip_code_plus4": "7905"
-      },
-      "primary_naics": "541990",
-      "profit_structure_desc": "For Profit Organization",
-      "psc_list": [],
-      "publication_id": "entity-information/v4:2026-10-18",
-      "purpose_of_registration_code": "Z2",
-      "purpose_of_registration_desc": "All Awards",
-      "registration_date": "2025-01-20",
-      "registration_expiration_date": "2027-01-07",
-      "registration_status": "Active",
-      "retrieved_at": "2026-10-18T22:34:54Z",
-      "sba_business_types": [],
-      "sections_present": {
-        "assertions": true,
-        "core_data": true,
-        "points_of_contact": true
-      },
-      "source_record_id": "WM1KQNQGV7M9",
-      "source_url": "https://sam.gov/api/prod/entity-information/v4/entities?ueiSAM=WM1KQNQGV7M9",
-      "state_of_incorporation_code": "WA",
-      "submission_date": "2026-01-07",
-      "uei_sam": "WM1KQNQGV7M9",
-      "uei_status": "Active"
+      "feedbackRef": "aa2puOHBLD1",
+      "feedbackToken": "v1.WyJkZWNiM2UwNTdhMWJkYWQ3ODE0Y2I0YTZkZmQyNDc2MmUyYWQzNzJkZDk1MDBiYTZlMTdmODdjNTU1MmI3MTNkIiwic2FtLWdvdiIsIm9wcG9ydHVuaXRpZXMvZW50aXRpZXNfc2VhcmNoIiwxNzk3MT...",
+      "provider": "sam-gov",
+      "providerRequestId": "9b2719a1-65a7-4651-99d2-2f32520bffa2",
+      "workflowRunId": "9b2719a1-65a7-4651-99d2-2f32520bffa2"
     }
   ],
-  "result_cap": 10000,
-  "retrieved_at": "2026-10-18T22:34:54Z",
-  "size": 10,
-  "source_url": "https://sam.gov/api/prod/entity-information/v4/entities?legalBusinessName=moserworks&registrationStatus=A&includeSections=entityRegistration,coreData,asserti...",
-  "total_records": 1
+  "creditsCost": 0
 }
 ```
 

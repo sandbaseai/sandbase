@@ -112,17 +112,17 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "complete": true,
-  "next_cursor": "s1:1:2:c88f395baad286d7:1788986400",
+  "next_cursor": "s1:1:20:f2a336a24d2d0d80:1797237007",
   "page": {
     "max_records": 10000,
     "number": 0,
-    "size": 2,
-    "total_pages": 458
+    "size": 20,
+    "total_pages": 2281
   },
   "records": [
     {
@@ -130,31 +130,36 @@ Example response published by the data provider, trimmed: lists keep their first
         "id": "100000000",
         "name": "DEPT OF DEFENSE"
       },
-      "archive": null,
+      "archive": {
+        "date": "2027-01-23",
+        "type": "autocustom"
+      },
       "attachments": [],
       "attachments_retrieved": false,
       "award": null,
-      "classification_code": null,
-      "description": "The Naval Air Warfare Center Aircraft Division (NAWC-AD) is officially releasing a Request for Quote (RFQ) for a Firm Fixed Price (FFP) contract on a competi...",
-      "description_is_excerpt": true,
-      "detail_level": "summary",
+      "classification_code": "58",
+      "description": "Proposed procurement for NSN 5805005211320 TELEPHONE SET:\nLine 0001 Qty 150 UI EA Deliver To: W1A8 DLA DISTRIBUTION By: 0224 DAYS ADO\nLine 0002 Qty 1 UI EA D...",
+      "description_is_excerpt": false,
+      "detail_level": "full",
       "history": null,
       "is_active": true,
       "is_amendment": false,
-      "is_archived": null,
+      "is_archived": false,
       "is_cancelled": false,
-      "is_latest": null,
-      "latest_opportunity_id": null,
+      "is_latest": true,
+      "latest_opportunity_id": "7f882b515f7d4cb6b73ffa7ca1b08bfe",
       "modification_count": 0,
-      "naics_codes": [],
-      "notice_type": "solicitation",
-      "notice_type_code": "o",
-      "notice_type_label": "Solicitation",
+      "naics_codes": [
+        "334210"
+      ],
+      "notice_type": "combined_synopsis_solicitation",
+      "notice_type_code": "k",
+      "notice_type_label": "Combined Synopsis/Solicitation",
       "office": {
-        "id": "100255266",
-        "name": "NAVAIR WARFARE CTR AIRCRAFT DIV"
+        "id": "500042098",
+        "name": "DLA TROOP SUPPORT"
       },
-      "opportunity_id": "d4b105e622e348b8ad8af095acaa7648",
+      "opportunity_id": "7f882b515f7d4cb6b73ffa7ca1b08bfe",
       "organization_hierarchy": [
         {
           "code": "9700",
@@ -166,33 +171,39 @@ Example response published by the data provider, trimmed: lists keep their first
       ],
       "parent_opportunity_id": null,
       "place_of_performance": null,
-      "points_of_contact": [],
+      "points_of_contact": [
+        {
+          "email": "DibbsBSM@dla.mil",
+          "name": "Questions regarding this solicitation should be emailed to the buyer listed in block 5 of the solicitation document which can be found under the Additional I...",
+          "phone": null,
+          "title": null,
+          "type": "primary"
+        }
+      ],
       "previous_opportunity_id": null,
-      "published_at": "2026-09-09T19:14:30Z",
-      "response_deadline": "2026-10-01T19:00:00Z",
-      "response_deadline_date": "2026-10-01",
-      "response_deadline_local": "2026-10-01T15:00:00-04:00",
-      "response_timezone": "America/New_York",
-      "set_aside": null,
-      "set_aside_label": null,
-      "solicitation_number": "N6833526Q1069",
-      "source_status": "active",
-      "source_url": "https://sam.gov/opp/d4b105e622e348b8ad8af095acaa7648/view",
+      "published_at": "2026-12-13T08:21:13Z",
+      "response_deadline": null,
+      "response_deadline_date": "2026-12-24",
+      "response_deadline_local": "2026-12-24",
+      "response_timezone": null,
+      "set_aside": "SBA",
+      "set_aside_label": "Total Small Business Set-Aside (FAR 19.5)",
+      "solicitation_number": "SPE8EN27T0657",
+      "source_status": "published",
+      "source_url": "https://sam.gov/opp/7f882b515f7d4cb6b73ffa7ca1b08bfe/view",
       "status": "open",
-      "title": "Cart Adapter",
-      "updated_at": "2026-09-09T19:14:30Z",
+      "title": "58--TELEPHONE SET",
+      "updated_at": "2026-12-13T08:21:13Z",
       "version": null
     }
   ],
-  "retrieved_at": "2026-09-09T00:00:00Z",
+  "retrieved_at": "2026-12-13T08:30:08Z",
   "schema_version": "1.0.0",
   "source_updated_at": null,
-  "source_url": "https://sam.gov/api/prod/sgs/v1/search/?index=opp&mode=search&q=cybersecurity&page=0&size=2&sort=-modifiedDate&is_active=true",
-  "total_count": 916,
-  "upstream_requests": 1,
-  "warnings": [
-    "include_details=false: naics_codes, set_aside, place_of_performance and attachments are not populated on summary records"
-  ]
+  "source_url": "https://sam.gov/api/prod/sgs/v1/search/?index=opp&mode=search&q=&qMode=ALL&page=0&size=20&sort=-modifiedDate&is_active=true",
+  "total_count": 45613,
+  "upstream_requests": 21,
+  "warnings": []
 }
 ```
 

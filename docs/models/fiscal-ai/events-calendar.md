@@ -110,39 +110,56 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "companyFiscalIdentifier": "<companyFiscalIdentifier>",
-      "companyKey": "<companyKey>",
-      "displayNameEnglish": "<displayNameEnglish>",
-      "sector": "<sector>",
-      "headquartersCountryCode": "<headquartersCountryCode>",
-      "marketCapUsd": 0,
-      "primaryListing": {},
-      "eventType": "<eventType>",
-      "eventRole": "<eventRole>",
-      "title": "<title>",
-      "fiscalYear": 0,
-      "fiscalQuarter": 0,
-      "periodLabel": "<periodLabel>",
-      "periodType": "<periodType>",
-      "periodDuration": {},
-      "reportDate": "<reportDate>",
-      "eventStatus": "<eventStatus>",
-      "eventDate": "<eventDate>",
-      "dateWindow": {},
-      "eventSession": "<eventSession>",
-      "eventTime": "<eventTime>",
-      "eventTimezone": "<eventTimezone>",
-      "eventDatetimeUtc": "<eventDatetimeUtc>",
-      "eventId": "<eventId>",
-      "eventGroupId": "<eventGroupId>"
+      "companyFiscalIdentifier": "FSCLC4GKS6VBK851",
+      "companyKey": "NASDAQ_RICK",
+      "dateWindow": null,
+      "displayNameEnglish": "RCI Hospitality Holdings, Inc.",
+      "eventDate": "2026-12-14",
+      "eventDatetimeUtc": null,
+      "eventGroupId": "7b9debe130d3586f",
+      "eventId": "d552d805d4d0f4ac",
+      "eventRole": "earnings_call_for_results",
+      "eventSession": "after_close",
+      "eventStatus": "estimated",
+      "eventTime": null,
+      "eventTimezone": null,
+      "eventType": "earnings",
+      "fiscalQuarter": 4,
+      "fiscalYear": 2026,
+      "headquartersCountryCode": "US",
+      "marketCapUsd": 207701065,
+      "periodDuration": {
+        "amount": 12,
+        "unit": "month"
+      },
+      "periodLabel": "FY 2026",
+      "periodType": "annual",
+      "primaryListing": {
+        "exchangeCode": "NASDAQ",
+        "exchangeName": "Nasdaq Stock Market",
+        "operatingMic": "XNAS",
+        "ticker": "RICK"
+      },
+      "reportDate": "2026-09-30",
+      "sector": "Consumer Discretionary",
+      "title": "FY 2026 Earnings Call"
     }
-  ]
+  ],
+  "meta": {
+    "hasMore": true,
+    "nextPage": 2,
+    "page": 1,
+    "pageSize": 250,
+    "publicationVersion": "1797149918~20261213T081508943919Z~not-read~1797100024",
+    "returnedCount": 250,
+    "totalCount": 89760
+  }
 }
 ```
 

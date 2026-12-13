@@ -88,38 +88,38 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "rank": 1,
-      "id": "insight",
-      "name": "Insight Partners",
-      "domain": "insightpartners.com",
-      "url": "https://fireround.dev/investors/insight",
-      "rounds_led": 4,
-      "lead_share_usd_millions": 164.4,
+      "domain": "accel.com",
+      "id": "accel",
+      "lead_share_usd_millions": 390.417,
       "led_rounds": [
         {
-          "company": "Hestus",
-          "company_domain": "hestus.co",
-          "company_url": "https://fireround.dev/companies/hestus.co",
-          "stage": "seed",
-          "stage_as_written": "Seed",
           "amount": {
-            "usd_millions": 7.4,
-            "as_written": "$7.4M"
+            "as_written": "$100 million",
+            "usd_millions": 100
           },
-          "announced_on": "2026-10-02"
+          "announced_on": "2026-12-01",
+          "company": "Viktor AI Employee",
+          "company_domain": "viktor.com",
+          "company_url": "https://fireround.dev/companies/viktor",
+          "stage": "series_b",
+          "stage_as_written": "Series B"
         }
-      ]
+      ],
+      "name": "Accel",
+      "rank": 1,
+      "rounds_led": 8,
+      "url": "https://fireround.dev/investors/accel"
     }
   ],
-  "window": "30d",
-  "since": "2026-09-11",
-  "sector": "ai"
+  "sector": null,
+  "since": "2026-11-13",
+  "window": "30d"
 }
 ```
 

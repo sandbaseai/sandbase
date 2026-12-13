@@ -86,7 +86,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -99,7 +99,7 @@ Example response published by the data provider, trimmed: lists keep their first
       "website": "www.google.com"
     }
   ],
-  "observed_at_ms": 1791944809715,
+  "observed_at_ms": 1797150586756,
   "source_url": "https://www.glassdoor.com/autocomplete/employers?term=google",
   "term": "google"
 }

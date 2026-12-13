@@ -96,30 +96,46 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 10,
-  "country": "US",
-  "currency": "USD",
-  "levels": [
+  "alexandria": [
     {
-      "amount": 160,
-      "available_for_flex": false,
-      "count": 4,
-      "size": "10",
-      "variant_id": "019c8c7c-35a4-7d52-80ee-9c35603d6300"
+      "alexandriaId": "0bea8db32c0f541eb144ecfb22dc216381af9ee42b52c46144dd602397621102",
+      "capability": "products/get_price_levels",
+      "error": {
+        "code": "not_found",
+        "message": "StockX has no product `featured`",
+        "status": 404
+      },
+      "feedbackRef": "a46UR3Arx3u",
+      "feedbackToken": "v1.WyIwYmVhOGRiMzJjMGY1NDFlYjE0NGVjZmIyMmRjMjE2MzgxYWY5ZWU0MmI1MmM0NjE0NGRkNjAyMzk3NjIxMTAyIiwic3RvY2t4LWNvbSIsInByb2R1Y3RzL2dldF9wcmljZV9sZXZlbHMiLDE3OTcxNT...",
+      "nextStep": {
+        "ifNotFound": {
+          "call": {
+            "capability": "report-missing-data",
+            "options": {
+              "need": "<exactly what data you needed>",
+              "tried": [
+                {
+                  "input": "<exactly what you asked it>",
+                  "outcome": "<what came back, or how it failed>",
+                  "used": "<what you used>"
+                }
+              ]
+            },
+            "provider": "firecrawl"
+          },
+          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
+        }
+      },
+      "provider": "stockx-com",
+      "providerRequestId": "7bda2c37-3cba-4e4f-9997-9042af4e5548",
+      "workflowRunId": "7bda2c37-3cba-4e4f-9997-9042af4e5548"
     }
   ],
-  "limit": 10,
-  "next_page": 2,
-  "observed_at_ms": 1791621816352,
-  "page": 1,
-  "product_id": "air-jordan-1-retro-high-og-royal-2026",
-  "resolved_id": "019c8c79-5b21-75a2-adb2-591768ff9b7c",
-  "transaction_type": "ASK",
-  "variant_id": null
+  "creditsCost": 0
 }
 ```
 

@@ -88,30 +88,30 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "id": "sequoia",
-      "name": "Sequoia Capital",
-      "domain": "sequoiacap.com",
-      "url": "https://fireround.dev/investors/sequoia",
-      "rounds_led": 16,
-      "rounds_participated": 36,
-      "rounds_total": 52,
+      "domain": "a16z.com",
+      "id": "andreessen-horowitz",
       "latest_round": {
-        "company": "Gardens Interactive",
-        "company_url": "https://fireround.dev/companies/gardens.dev",
-        "stage": "series_b",
-        "stage_as_written": "Series B",
-        "announced_on": "2026-10-07"
-      }
+        "announced_on": "2026-12-11",
+        "company": "Delightful AI",
+        "company_url": "https://fireround.dev/companies/delightful",
+        "stage": "seed",
+        "stage_as_written": "seed"
+      },
+      "name": "Andreessen Horowitz",
+      "rounds_led": 169,
+      "rounds_participated": 184,
+      "rounds_total": 353,
+      "url": "https://fireround.dev/investors/andreessen-horowitz"
     }
   ],
-  "total": 5,
-  "next_page": 2
+  "next_page": 2,
+  "total": 14197
 }
 ```
 

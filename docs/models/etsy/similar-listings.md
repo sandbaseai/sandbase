@@ -90,45 +90,46 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 3,
-  "currency": "USD",
-  "listings": [
+  "alexandria": [
     {
-      "category_path": "home_and_living.kitchen_and_dining.drink_and_barware.drinkware",
-      "discount_percent": null,
-      "favorites": 0,
-      "has_variation_pricing": false,
-      "image_url": "https://i.etsystatic.com/38814377/r/il/4d7354/4846729565/il_fullxfull.4846729565_4mbl.jpg",
-      "is_available": true,
-      "is_bestseller": false,
-      "is_digital": false,
-      "is_on_vacation": false,
-      "is_sold_out": false,
-      "listing_id": 1442564560,
-      "price": {
-        "amount": "15.00",
-        "amount_minor": 1500,
-        "currency": "USD",
-        "formatted": "$15.00"
+      "alexandriaId": "d7217c35e38f3f8ad568e29e7bd750ac836b037c636ffe2f8c0754ab33128f4c",
+      "capability": "listings/similar_listings",
+      "error": {
+        "code": "not_found",
+        "message": "The workflow could not find that resource.",
+        "status": 404
       },
-      "price_usd_minor": 1500,
-      "sale_price": null,
-      "sale_price_usd_minor": null,
-      "shop": {
-        "shop_id": 38814377,
-        "shop_name": "AMGDesignsNC"
+      "feedbackRef": "aGB4s5_KeWx",
+      "feedbackToken": "v1.WyJkNzIxN2MzNWUzOGYzZjhhZDU2OGUyOWU3YmQ3NTBhYzgzNmIwMzdjNjM2ZmZlMmY4YzA3NTRhYjMzMTI4ZjRjIiwiZXRzeS1jb20iLCJsaXN0aW5ncy9zaW1pbGFyX2xpc3RpbmdzIiwxNzk3MTUwNT...",
+      "nextStep": {
+        "ifNotFound": {
+          "call": {
+            "capability": "report-missing-data",
+            "options": {
+              "need": "<exactly what data you needed>",
+              "tried": [
+                {
+                  "input": "<exactly what you asked it>",
+                  "outcome": "<what came back, or how it failed>",
+                  "used": "<what you used>"
+                }
+              ]
+            },
+            "provider": "firecrawl"
+          },
+          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
+        }
       },
-      "state": "active",
-      "title": "Coffee Glass, Iced Coffee Glass, Beer Can Glass, Coffee Coffee Coffee, Coffee Glass Can",
-      "url": "https://www.etsy.com/listing/1442564560/coffee-glass-iced-coffee-glass-beer-can"
+      "provider": "etsy-com",
+      "providerRequestId": "bfd13518-e576-4c17-a1ba-3e273f0308ea",
+      "workflowRunId": "bfd13518-e576-4c17-a1ba-3e273f0308ea"
     }
   ],
-  "observed_at_ms": 1789767414592,
-  "seed_listing_id": 1442569696
+  "creditsCost": 0
 }
 ```
 
