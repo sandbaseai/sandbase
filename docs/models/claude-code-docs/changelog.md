@@ -90,38 +90,38 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 1,
+  "count": 10,
   "entries": [
     {
-      "date": "2026-10-14",
-      "date_text": "October 14, 2026",
-      "item_count": 88,
+      "date": "2026-12-11",
+      "date_text": "December 11, 2026",
+      "item_count": 83,
       "items": [
         {
           "category": "Added",
-          "text": "Added `virtualText` to a mod's prompt decorations: text drawn in the prompt box that never enters the draft or the submitted prompt"
+          "text": "Added `sandbox.allowNewRepositories` for macOS: with it on, sandboxed commands can clone or create git repositories inside your project"
         }
       ],
-      "url": "https://code.claude.com/docs/en/changelog#2-1-300",
-      "version": "2.1.300"
+      "url": "https://code.claude.com/docs/en/changelog#2-1-346",
+      "version": "2.1.346"
     }
   ],
-  "latest_version": "2.1.319",
-  "next_offset": null,
-  "observed_at_ms": 1794248534731,
+  "latest_version": "2.1.346",
+  "next_offset": 10,
+  "observed_at_ms": 1797167772717,
   "query": {
     "limit": 10,
     "offset": 0,
     "q": null,
     "since_version": null,
-    "version": "2.1.300"
+    "version": null
   },
   "source_url": "https://code.claude.com/docs/en/changelog.md",
-  "total_count": 1
+  "total_count": 458
 }
 ```
 

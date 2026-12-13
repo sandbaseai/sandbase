@@ -1,0 +1,49 @@
+{
+  "name": "namecheap/market-overview",
+  "display_name": "Namecheap Market Overview",
+  "type": "api",
+  "vendor": "Namecheap",
+  "vendor_slug": "namecheap",
+  "description": "Get per-collection match counts and a preview for a keyword, or the Market home without a keyword.",
+  "tags": [
+    "api",
+    "namecheap",
+    "dns"
+  ],
+  "capabilities": [
+    "api",
+    "namecheap",
+    "dns"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/namecheap/market-overview"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "keywords": {
+        "type": "string",
+        "example": "gun,rifle,shooting",
+        "description": "Search terms matched against the domain name (prefix/substring, as the Market search box does). Comma-separated terms are OR-combined: `gun,rifle,shooting`. Pattern: ^[A-Za-z0-9,. -]+$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Namecheap Market Overview API\n\nThe Namecheap Market home view for a keyword: every public collection (Popular auctions, Closeouts, AI, SEO Friendly, Buy Now, Completed Listings) with its match count and up to 15 top rows. One call to see where a keyword has inventory before paging with search_auctions.\n\n## When to use\n\nGet per-collection match counts and a preview for a keyword, or the Market home without a keyword.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/namecheap/market-overview\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keywords` | string | No | Search terms matched against the domain name (prefix/substring, as the Market search box does). Comma-separated terms are OR-combined: `gun,rifle,shooting`. Pattern: ^[A-Za-z0-9,. -]+$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"collections\": [\n    {\n      \"count\": 15,\n      \"heading\": \"Popular\",\n      \"id\": \"dYsn8hEq5HbUdPNtShU3xC\",\n      \"sales\": [\n        {\n          \"bid_count\": 47,\n          \"domain\": \"tryagents.com\",\n          \"end_date\": \"2026-12-17T15:00:00.000Z\",\n          \"id\": \"6SQZgwVWBi4m7xVLXvJqVm\",\n          \"inventory\": null,\n          \"min_bid\": 1161,\n          \"price\": 1136,\n          \"sale_type\": \"auction\",\n          \"status\": \"active\",\n          \"tld\": \"com\",\n          \"url\": \"https://www.namecheap.com/market/tryagents.com/\"\n        }\n      ],\n      \"slug\": \"auctions\",\n      \"subheading\": \"Explore our most active auctions\",\n      \"total_count\": 1324358,\n      \"url\": \"https://www.namecheap.com/market/auctions/\"\n    }\n  ],\n  \"observed_at_ms\": 1797167839976,\n  \"query\": null,\n  \"source_url\": \"https://www.namecheap.com/market/\"\n}\n```\n\n## Notes\n\n- Data comes from Namecheap through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/namecheap/market-overview",
+  "created_at": "2026-12-13T12:35:02.56Z"
+}

@@ -94,19 +94,19 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "artist_id": 3840,
-  "count": 5,
-  "observed_at_ms": 1796222400000,
+  "count": 25,
+  "observed_at_ms": 1797167792188,
   "pagination": {
     "next_page": 2,
     "page": 1,
-    "pages": 51,
-    "per_page": 5,
-    "total": 253
+    "pages": 11,
+    "per_page": 25,
+    "total": 252
   },
   "releases": [
     {

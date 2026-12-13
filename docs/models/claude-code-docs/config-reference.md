@@ -92,39 +92,39 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 33,
+  "count": 260,
   "entries": [
     {
-      "anchor": "sessionstart",
-      "description": "When a session begins or resumes",
-      "name": "SessionStart",
+      "anchor": "advisormodel",
+      "description": "Pick which model answers when Claude asks the [advisor tool](https://code.claude.com/docs/en/advisor.md)",
+      "name": "advisorModel",
       "required": null,
-      "scope": null,
-      "topic": null,
-      "url": "https://code.claude.com/docs/en/hooks#sessionstart"
+      "scope": "Any file",
+      "topic": "Model and responses",
+      "url": "https://code.claude.com/docs/en/settings-reference#advisormodel"
     }
   ],
-  "kind": "hook_events",
-  "listed_count": 33,
+  "kind": "settings",
+  "listed_count": 260,
   "next_offset": null,
-  "observed_at_ms": 1792515875863,
+  "observed_at_ms": 1797167772486,
   "page": {
-    "markdown_url": "https://code.claude.com/docs/en/hooks.md",
-    "path": "hooks",
-    "title": "Hooks reference",
-    "url": "https://code.claude.com/docs/en/hooks"
+    "markdown_url": "https://code.claude.com/docs/en/settings-reference.md",
+    "path": "settings-reference",
+    "title": "All settings",
+    "url": "https://code.claude.com/docs/en/settings-reference"
   },
   "query": {
-    "limit": 60,
+    "limit": 500,
     "offset": 0,
     "q": null
   },
-  "source_url": "https://code.claude.com/docs/en/hooks.md",
-  "total_count": 33
+  "source_url": "https://code.claude.com/docs/en/settings-reference.md",
+  "total_count": 260
 }
 ```
 

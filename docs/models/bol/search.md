@@ -88,11 +88,11 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 5,
+  "count": 24,
   "country": "NL",
   "has_more": true,
   "max_page": 7,
@@ -100,32 +100,32 @@ Example response published by the data provider, trimmed: lists keep their first
     "page": 2,
     "query": "catan"
   },
-  "observed_at_ms": 1792807200000,
+  "observed_at_ms": 1797167742941,
   "page": 1,
   "query": "catan",
   "results": [
     {
-      "availability_text": "Op voorraad. Voor 23:59 uur besteld, maandag in huis",
+      "availability_text": "Op voorraad. Voor 23:59 uur besteld, morgen in huis",
       "available": true,
       "brand": "999 Games",
       "currency": "EUR",
-      "delivery_date": "2026-10-26",
+      "delivery_date": "2026-12-14",
       "ean": null,
-      "id": "1004004012362052",
-      "image_url": "https://media.s-bol.com/3n2QVp1KOz2n/mZmwlAR/550x582.jpg",
-      "list_price": 44.99,
-      "list_price_label": "Adviesprijs",
-      "price": 34.99,
+      "id": "9300000407574438",
+      "image_url": "https://media.s-bol.com/YOlE02vVqW50/pZ1KlRX/550x582.jpg",
+      "list_price": null,
+      "list_price_label": null,
+      "price": 44.99,
       "rating": 4.7,
-      "review_count": 1300,
+      "review_count": 1369,
       "seller": "bol",
       "seller_id": "0",
       "sponsored": false,
-      "title": "999 Games - Catan - Basisspel - Bordspel - Het populaire handelsspel - 15+ spellenprijzen wereldwijd - Gezelschapsspel - Familiespel",
-      "url": "https://www.bol.com/nl/nl/p/999games-catan-basisspel/1004004012362052/"
+      "title": "999 Games - CATAN: Basisspel - Bordspel - Het populaire handelsspel - 15+ spellenprijzen wereldwijd - Gezelschapsspel - Familiespel",
+      "url": "https://www.bol.com/nl/nl/p/999-games-catan-basisspel-bordspel-vernieuwde-versie/9300000407574438/"
     }
   ],
-  "total": 165,
+  "total": 162,
   "url": "https://www.bol.com/nl/nl/s/?searchtext=catan"
 }
 ```

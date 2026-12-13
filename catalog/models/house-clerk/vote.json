@@ -1,0 +1,77 @@
+{
+  "name": "house-clerk/vote",
+  "display_name": "House Clerk Vote",
+  "type": "api",
+  "vendor": "U.S. House Clerk",
+  "vendor_slug": "house-clerk",
+  "description": "You know the congress, session and roll call number (for example from `votes` or from a clerk.house.gov/Votes/{year}{roll} URL) and want the full result with member positions.",
+  "tags": [
+    "api",
+    "house-clerk",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "house-clerk",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/house-clerk/vote"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "Alternative to congress/session/roll: a clerk.house.gov vote URL such as https://clerk.house.gov/Votes/2025145 or https://clerk.house.gov/evs/2025/roll145.xml ({year}{roll} or {year}/roll{roll})."
+      },
+      "roll": {
+        "type": "number",
+        "example": 10,
+        "description": "Roll call number within the session. Required unless `url` is given."
+      },
+      "party": {
+        "type": "string",
+        "example": "D",
+        "description": "Keep only members of this party as coded by the Clerk (D, R, I)."
+      },
+      "state": {
+        "type": "string",
+        "description": "Keep only members from this two-letter state or territory postal code (e.g. NY). Pattern: ^[A-Za-z]{2}$."
+      },
+      "congress": {
+        "type": "number",
+        "example": 101,
+        "description": "Congress number (101 = 1989-1990, 119 = 2025-2026). Required unless `url` is given."
+      },
+      "position": {
+        "type": "string",
+        "example": "Yea",
+        "description": "Keep only members who voted this way. Yea-and-nay votes use Yea/Nay; recorded votes use Aye/No; the value is matched exactly as the Clerk records it."
+      },
+      "session_param": {
+        "type": "number",
+        "example": 2,
+        "description": "Session of the congress: 1 (odd year) or 2 (even year). Required unless `url` is given."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# House Clerk Vote API\n\nOne House roll call vote by congress, session and roll call number: question, legislation, type, result, date and time, totals by party and overall, and each member's recorded position keyed by Bioguide ID (optionally filtered by state, party or position). Read from the Clerk's roll call XML at /evs/{year}/roll{nnn}.xml; the year is derived from congress and session and cross-checked against the document.\n\n## When to use\n\nYou know the congress, session and roll call number (for example from `votes` or from a clerk.house.gov/Votes/{year}{roll} URL) and want the full result with member positions. Use `member_vote` for a single member.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/house-clerk/vote\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `congress` | number | No | Congress number (101 = 1989-1990, 119 = 2025-2026). Required unless `url` is given. |\n| `party` | string | No | Keep only members of this party as coded by the Clerk (D, R, I). |\n| `position` | string | No | Keep only members who voted this way. Yea-and-nay votes use Yea/Nay; recorded votes use Aye/No; the value is matched exactly as the Clerk records it. |\n| `roll` | number | No | Roll call number within the session. Required unless `url` is given. |\n| `session_param` | number | No | Session of the congress: 1 (odd year) or 2 (even year). Required unless `url` is given. |\n| `state` | string | No | Keep only members from this two-letter state or territory postal code (e.g. NY). Pattern: ^[A-Za-z]{2}$. |\n| `url` | string | No | Alternative to congress/session/roll: a clerk.house.gov vote URL such as https://clerk.house.gov/Votes/2025145 or https://clerk.house.gov/evs/2025/roll145.xml ({year}{roll} or {year}/roll{roll}). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"79234b098113196049600df32a060e00977e244613323368e2658947e834e0ce\",\n      \"capability\": \"legislative-votes/vote\",\n      \"error\": {\n        \"code\": \"invalid_option\",\n        \"message\": \"The workflow rejected these input options: `congress`, `session` and `roll` are required unless `url` is given\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"aznlwa3ey4m\",\n      \"feedbackToken\": \"v1.WyI3OTIzNGIwOTgxMTMxOTYwNDk2MDBkZjMyYTA2MGUwMDk3N2UyNDQ2MTMzMjMzNjhlMjY1ODk0N2U4MzRlMGNlIiwiY2xlcmstaG91c2UtZ292IiwibGVnaXNsYXRpdmUtdm90ZXMvdm90ZSIsMTc5Nz...\",\n      \"provider\": \"clerk-house-gov\",\n      \"providerRequestId\": \"4446dac1-05c4-4656-91fe-e5c50d07d467\",\n      \"workflowRunId\": \"4446dac1-05c4-4656-91fe-e5c50d07d467\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from House Clerk through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/house-clerk/vote",
+  "created_at": "2026-12-13T12:23:18.94Z"
+}

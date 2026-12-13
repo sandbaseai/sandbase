@@ -1,0 +1,56 @@
+{
+  "name": "georgia-sos/get-filing-history",
+  "display_name": "Georgia Corporations Get Filing History",
+  "type": "api",
+  "vendor": "Georgia Secretary of State",
+  "vendor_slug": "georgia-sos",
+  "description": "With a business_id from search_businesses, to list an entity's filings and annual registrations.",
+  "tags": [
+    "api",
+    "georgia-sos",
+    "business-registry"
+  ],
+  "capabilities": [
+    "api",
+    "georgia-sos",
+    "business-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/georgia-sos/get-filing-history"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "business_id"
+    ],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "1-based page of 25 filings."
+      },
+      "business_id": {
+        "type": "string",
+        "example": "567669",
+        "description": "The site's internal numeric business id from search_businesses. Pattern: ^[0-9]{1,12}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Georgia Corporations Get Filing History API\n\nFiling history of one entity (POST /BusinessSearch/BusinessFilings for page 1, the /BusinessSearch/BusinessFiling pager for later pages), 25 filings per page, oldest first as the site orders them: display filing number, filing date and time, effective date, filing type (e.g. Business Formation, Annual Registration (2020), Survivor) and whether the site offers a document link. The documents themselves (FilingDocuments / DownloadFile) are gated behind the site's search session and are not retrieved. An unknown business_id is reported as not_found (the site renders an empty grid for it, so an empty page 1 is re-checked against the entity record).\n\n## When to use\n\nWith a business_id from search_businesses, to list an entity's filings and annual registrations.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/georgia-sos/get-filing-history\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"business_id\": \"567669\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `business_id` | string | Yes | The site's internal numeric business id from search_businesses. Pattern: ^[0-9]{1,12}$. |\n| `page` | number | No | 1-based page of 25 filings. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"business_id\": \"567669\",\n  \"filings\": [\n    {\n      \"effective_date\": null,\n      \"filed_at\": \"1967-05-10T00:00:00\",\n      \"filing_no\": \"769727\",\n      \"filing_number\": \"00769727\",\n      \"filing_type\": \"Business Formation\",\n      \"has_document_link\": true\n    }\n  ],\n  \"observed_at_ms\": 1797167796156,\n  \"page\": 1,\n  \"source_url\": \"https://ecorp.sos.ga.gov/BusinessSearch/BusinessFilings\",\n  \"total_pages\": 2,\n  \"total_records\": 33\n}\n```\n\n## Notes\n\n- Data comes from Georgia Corporations through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/georgia-sos/get-filing-history",
+  "created_at": "2026-12-13T12:23:17.513Z"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "georgia-sos/get-name-history",
+  "display_name": "Georgia Corporations Get Name History",
+  "type": "api",
+  "vendor": "Georgia Secretary of State",
+  "vendor_slug": "georgia-sos",
+  "description": "With a business_id from search_businesses, to see the entity's former names.",
+  "tags": [
+    "api",
+    "georgia-sos",
+    "business-registry"
+  ],
+  "capabilities": [
+    "api",
+    "georgia-sos",
+    "business-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/georgia-sos/get-name-history"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "business_id"
+    ],
+    "properties": {
+      "business_id": {
+        "type": "string",
+        "example": "567669",
+        "description": "The site's internal numeric business id from search_businesses. Pattern: ^[0-9]{1,12}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Georgia Corporations Get Name History API\n\nName change history of one entity (POST /BusinessSearch/NameChangeHistory): filing number, old name, new name, filing date and effective date per change. Most entities have none, which is a valid empty list; an unknown business_id is reported as not_found (the site renders the same empty grid for it, so an empty grid is re-checked against the entity record).\n\n## When to use\n\nWith a business_id from search_businesses, to see the entity's former names.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/georgia-sos/get-name-history\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"business_id\": \"567669\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `business_id` | string | Yes | The site's internal numeric business id from search_businesses. Pattern: ^[0-9]{1,12}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"business_id\": \"567669\",\n  \"name_changes\": [],\n  \"observed_at_ms\": 1797167795885,\n  \"source_url\": \"https://ecorp.sos.ga.gov/BusinessSearch/NameChangeHistory\"\n}\n```\n\n## Notes\n\n- Data comes from Georgia Corporations through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/georgia-sos/get-name-history",
+  "created_at": "2026-12-13T12:23:18.723Z"
+}

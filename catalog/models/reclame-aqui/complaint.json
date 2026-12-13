@@ -1,0 +1,56 @@
+{
+  "name": "reclame-aqui/complaint",
+  "display_name": "Reclame Aqui Complaint",
+  "type": "api",
+  "vendor": "Reclame Aqui",
+  "vendor_slug": "reclame-aqui",
+  "description": "Read one complaint's text, the company reply and the consumer's evaluation.",
+  "tags": [
+    "api",
+    "reclame-aqui",
+    "company-reviews"
+  ],
+  "capabilities": [
+    "api",
+    "reclame-aqui",
+    "company-reviews"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/reclame-aqui/complaint"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "Complaint page URL https://www.reclameaqui.com.br/<company-shortname>/<slug>_<complaintId>/. Either url, or company_shortname and complaint_id, is required."
+      },
+      "complaint_id": {
+        "type": "string",
+        "description": "16-character complaint id (the suffix after the last underscore in the page URL). Pattern: ^[A-Za-z0-9_-]{16}$."
+      },
+      "company_shortname": {
+        "type": "string",
+        "description": "Company shortname."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Reclame Aqui Complaint API\n\nOne public complaint by page URL or by company shortname plus complaint id (SSR complaint page, ComplaintReadingClient island props): title, full public text, status, solved/evaluated flags, consumer score and 'would deal again' answer, location, problem/product/category, every public interaction (company ANSWER, consumer FINAL_ANSWER and others) with its text and date, and a company summary with its current reputation. Unknown ids are not_found.\n\n## When to use\n\nRead one complaint's text, the company reply and the consumer's evaluation. Ids and URLs come from company_complaints or search_complaints.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/reclame-aqui/complaint\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company_shortname` | string | No | Company shortname. |\n| `complaint_id` | string | No | 16-character complaint id (the suffix after the last underscore in the page URL). Pattern: ^[A-Za-z0-9_-]{16}$. |\n| `url` | string | No | Complaint page URL https://www.reclameaqui.com.br/<company-shortname>/<slug>_<complaintId>/. Either url, or company_shortname and complaint_id, is required. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"1ce61e0f1b35f36c40172f2c33c3ebb4fd577834c38403c57a6b504eeb594e56\",\n      \"capability\": \"complaints/complaint\",\n      \"error\": {\n        \"code\": \"invalid_option\",\n        \"message\": \"The workflow rejected these input options: give `url`, or both `company_shortname` and `complaint_id`\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"a28C8rSeVsl\",\n      \"feedbackToken\": \"v1.WyIxY2U2MWUwZjFiMzVmMzZjNDAxNzJmMmMzM2MzZWJiNGZkNTc3ODM0YzM4NDAzYzU3YTZiNTA0ZWViNTk0ZTU2IiwicmVjbGFtZWFxdWktY29tLWJyIiwiY29tcGxhaW50cy9jb21wbGFpbnQiLDE3OT...\",\n      \"provider\": \"reclameaqui-com-br\",\n      \"providerRequestId\": \"d135d9e8-fdd6-4d00-808d-0101f146380d\",\n      \"workflowRunId\": \"d135d9e8-fdd6-4d00-808d-0101f146380d\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from Reclame Aqui through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/reclame-aqui/complaint",
+  "created_at": "2026-12-13T12:47:06.613Z"
+}

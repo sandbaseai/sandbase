@@ -82,7 +82,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -99,8 +99,8 @@ Example response published by the data provider, trimmed: lists keep their first
       "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv"
     }
   ],
-  "observed_at_ms": 1792345676966,
-  "retrieved_at": "2026-10-18T17:47:56Z",
+  "observed_at_ms": 1797167747177,
+  "retrieved_at": "2026-12-13T13:15:47Z",
   "source_url": "https://www2.census.gov/programs-surveys/popest/datasets/",
   "subcounty_state_files": [
     {

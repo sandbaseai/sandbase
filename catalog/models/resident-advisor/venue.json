@@ -1,0 +1,59 @@
+{
+  "name": "resident-advisor/venue",
+  "display_name": "Resident Advisor Venue",
+  "type": "api",
+  "vendor": "Resident Advisor",
+  "vendor_slug": "resident-advisor",
+  "description": "You have a venue id (from `search`, `events[].venue.id`, or a pasted `https://ra.co/clubs/{id}` URL) and need the venue's details or its upcoming events.",
+  "tags": [
+    "api",
+    "resident-advisor",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "resident-advisor",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/resident-advisor/venue"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://ra.co/clubs/{id}",
+        "description": "A pasted `https://ra.co/clubs/{id}` URL. Exactly one of `venue_id` or `url`."
+      },
+      "venue_id": {
+        "type": "string",
+        "example": "71292",
+        "description": "RA venue id, e.g. `71292`. Pattern: ^[0-9]{1,12}$."
+      },
+      "events_limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Upcoming events to include, default 20."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Resident Advisor Venue API\n\nA Resident Advisor venue (club) profile: name, address, coordinates, website, capacity, closed flag, follower and event counts, area with IANA time zone and currency, and up to 20 upcoming events listed at the venue.\n\n## When to use\n\nYou have a venue id (from `search`, `events[].venue.id`, or a pasted `https://ra.co/clubs/{id}` URL) and need the venue's details or its upcoming events.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/resident-advisor/venue\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `events_limit` | number | No | Upcoming events to include, default 20. |\n| `url` | string | No | A pasted `https://ra.co/clubs/{id}` URL. Exactly one of `venue_id` or `url`. |\n| `venue_id` | string | No | RA venue id, e.g. `71292`. Pattern: ^[0-9]{1,12}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"59de82d5a2a29867822e00189a94d2b14ce3bcece149ce7b23b209ab4948fb3b\",\n      \"capability\": \"events/venue\",\n      \"error\": {\n        \"code\": \"missing_option\",\n        \"message\": \"events/venue requires one of venue_id or url.\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"aG4BFlk1VkU\",\n      \"feedbackToken\": \"v1.WyI1OWRlODJkNWEyYTI5ODY3ODIyZTAwMTg5YTk0ZDJiMTRjZTNiY2VjZTE0OWNlN2IyM2IyMDlhYjQ5NDhmYjNiIiwicmEtY28iLCJldmVudHMvdmVudWUiLDE3OTcxNjgxOTFd.QuTum5GXTQZaV5L7y...\",\n      \"provider\": \"ra-co\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from Resident Advisor through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/resident-advisor/venue",
+  "created_at": "2026-12-13T12:55:55.92Z"
+}

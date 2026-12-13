@@ -94,39 +94,39 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "api_query": "https://api.census.gov/data/2023/cbp?get=group(CB2300CBP)&NAICS2017=326&ucgid=0400000US39",
+  "api_query": "https://api.census.gov/data/2023/cbp?get=group(CB2300CBP)&NAICS2017=326&ucgid=0100000US",
   "count": 1,
   "naics": {
     "code": "326",
     "label": "Plastics and rubber products manufacturing"
   },
-  "observed_at_ms": 1795303400635,
+  "observed_at_ms": 1797167745191,
   "records": [
     {
-      "annual_payroll_usd_thousands": 4096291,
+      "annual_payroll_usd_thousands": 49857914,
       "county_fips": null,
-      "employees": 67100,
-      "establishments": 827,
-      "first_quarter_payroll_usd_thousands": 1036089,
+      "employees": 815991,
+      "establishments": 11392,
+      "first_quarter_payroll_usd_thousands": 12547388,
       "flags": {
         "annual_payroll_usd_thousands": "G: low noise: value changed by less than 2 percent",
         "employees": "G: low noise: value changed by less than 2 percent",
         "first_quarter_payroll_usd_thousands": "G: low noise: value changed by less than 2 percent"
       },
-      "geo_id": "0400000US39",
-      "level": "state",
+      "geo_id": "0100000US",
+      "level": "us",
       "naics": "326",
       "naics_label": "Plastics and rubber products manufacturing",
-      "name": "Ohio",
-      "state_fips": "39"
+      "name": "United States",
+      "state_fips": null
     }
   ],
-  "retrieved_at": "2026-11-21T23:23:20Z",
-  "source_url": "https://data.census.gov/api/access/data/table?id=CBP2023.CB2300CBP&g=0400000US39&naics=326",
+  "retrieved_at": "2026-12-13T13:15:45Z",
+  "source_url": "https://data.census.gov/api/access/data/table?id=CBP2023.CB2300CBP&g=0100000US&naics=326",
   "table_id": "CBP2023.CB2300CBP",
   "year": 2023
 }

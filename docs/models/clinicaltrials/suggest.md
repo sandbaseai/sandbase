@@ -88,15 +88,15 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "api_url": "https://clinicaltrials.gov/api/int/suggest?input=pembro&dictionary=InterventionName",
-  "count": 5,
-  "dictionary": "InterventionName",
+  "api_url": "https://clinicaltrials.gov/api/int/suggest?input=pembro&dictionary=Condition",
+  "count": 1,
+  "dictionary": "Condition",
   "input": "pembro",
-  "observed_at_ms": 1790705152983,
+  "observed_at_ms": 1797167771065,
   "suggestions": [
     "Pembrolizumab"
   ]

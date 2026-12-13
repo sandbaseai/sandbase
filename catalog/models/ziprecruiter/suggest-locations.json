@@ -1,0 +1,51 @@
+{
+  "name": "ziprecruiter/suggest-locations",
+  "display_name": "ZipRecruiter Suggest Locations",
+  "type": "api",
+  "vendor": "ZipRecruiter",
+  "vendor_slug": "ziprecruiter",
+  "description": "Resolve a place name to the \"City, ST\" form that search_jobs, company_jobs and salary take.",
+  "tags": [
+    "api",
+    "ziprecruiter",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "ziprecruiter",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ziprecruiter/suggest-locations"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prefix"
+    ],
+    "properties": {
+      "prefix": {
+        "type": "string",
+        "example": "Austin, T",
+        "description": "Prefix."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# ZipRecruiter Suggest Locations API\n\nZipRecruiter US/Canada location autocomplete (svc/geoac): cities and places matching a prefix with GeoNames id, state/province code, country, coordinates and population.\n\n## When to use\n\nResolve a place name to the \"City, ST\" form that search_jobs, company_jobs and salary take. An unknown prefix returns an empty list.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ziprecruiter/suggest-locations\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"prefix\": \"Austin, T\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `prefix` | string | Yes | Prefix. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"locations\": [\n    {\n      \"admin1_code\": \"OK\",\n      \"city\": \"Austin Township\",\n      \"country_code\": \"US\",\n      \"geoname_id\": \"4529637\",\n      \"lat\": 36.20282,\n      \"lng\": -99.65873,\n      \"loc_id\": \"4529637\",\n      \"loc_type\": \"admin3\",\n      \"name\": \"Austin Township, OK USA\",\n      \"population\": 0,\n      \"postal_code\": null\n    }\n  ],\n  \"observed_at_ms\": 1797168237802,\n  \"prefix\": \"Austin, T\"\n}\n```\n\n## Notes\n\n- Data comes from ZipRecruiter through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ziprecruiter/suggest-locations",
+  "created_at": "2026-12-13T13:12:40.726Z"
+}

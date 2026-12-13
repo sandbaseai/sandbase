@@ -90,65 +90,72 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "content_hash": "4860700c04e5b081bccdf8447b3239da65fbf3574404d3421f701ccd5021aff6",
-  "file_name": "est24-mt.txt",
-  "file_url": "https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-state-and-county/est24-mt.txt",
+  "content_hash": "b21fb3a393fcd9ec431b0bf591d21ca857f9f6d15834f7ca9795496bdebe68fa",
+  "file_name": "est25-ca.txt",
+  "file_url": "https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-state-and-county/est25-ca.txt",
   "hash_source": "sha256:file_bytes",
-  "last_modified": "2026-01-27T15:47:47Z",
-  "observed_at_ms": 1792345612128,
-  "publication_id": "saipe2024:est24-mt.txt:2026-01-27T15:47:47Z",
+  "last_modified": "2026-12-10T13:16:23Z",
+  "observed_at_ms": 1797167748671,
+  "publication_id": "saipe2025:est25-ca.txt:2026-12-10T13:16:23Z",
   "record": {
-    "county_fips": "031",
-    "file_tag": "est24-mt.txt 07JAN2026",
-    "geo_id": "30031",
-    "level": "county",
+    "county_fips": "000",
+    "file_tag": "est25-ca.txt 19NOV2026",
+    "geo_id": "06000",
+    "level": "state",
     "median_household_income": {
-      "ci_lower": 93786,
-      "ci_upper": 108120,
-      "estimate": 100953
+      "ci_lower": 101761,
+      "ci_upper": 102539,
+      "estimate": 102150
     },
-    "name": "Gallatin County",
-    "postal": "MT",
+    "name": "California",
+    "postal": "CA",
     "poverty_age_0_17": {
-      "ci_lower": 767,
-      "ci_upper": 1725,
-      "estimate": 1246,
-      "percent": 5.5,
-      "percent_ci_lower": 3.4,
-      "percent_ci_upper": 7.6
+      "ci_lower": 1082384,
+      "ci_upper": 1137374,
+      "estimate": 1109879,
+      "percent": 13.8,
+      "percent_ci_lower": 13.5,
+      "percent_ci_upper": 14.1
     },
-    "poverty_age_0_4": null,
+    "poverty_age_0_4": {
+      "ci_lower": 254782,
+      "ci_upper": 280266,
+      "estimate": 267524,
+      "percent": 13.5,
+      "percent_ci_lower": 12.9,
+      "percent_ci_upper": 14.1
+    },
     "poverty_all_ages": {
-      "ci_lower": 6981,
-      "ci_upper": 10459,
-      "estimate": 8720,
-      "percent": 7.1,
-      "percent_ci_lower": 5.7,
-      "percent_ci_upper": 8.5
+      "ci_lower": 4355890,
+      "ci_upper": 4460264,
+      "estimate": 4408077,
+      "percent": 11.4,
+      "percent_ci_lower": 11.3,
+      "percent_ci_upper": 11.5
     },
     "poverty_related_children_5_17": {
-      "ci_lower": 486,
-      "ci_upper": 1218,
-      "estimate": 852,
-      "percent": 5,
-      "percent_ci_lower": 2.9,
-      "percent_ci_upper": 7.1
+      "ci_lower": 786094,
+      "ci_upper": 835192,
+      "estimate": 810643,
+      "percent": 13.5,
+      "percent_ci_lower": 13.1,
+      "percent_ci_upper": 13.9
     },
-    "publication_id": "saipe2024:est24-mt.txt:2026-01-27T15:47:47Z",
-    "retrieved_at": "2026-10-18T17:46:52Z",
-    "source_record_id": "saipe2024:30031",
-    "source_url": "https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-state-and-county/est24-mt.txt",
-    "state_fips": "30",
-    "year": 2024
+    "publication_id": "saipe2025:est25-ca.txt:2026-12-10T13:16:23Z",
+    "retrieved_at": "2026-12-13T13:15:48Z",
+    "source_record_id": "saipe2025:06000",
+    "source_url": "https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-state-and-county/est25-ca.txt",
+    "state_fips": "06",
+    "year": 2025
   },
-  "retrieved_at": "2026-10-18T17:46:52Z",
-  "size_bytes": 15105,
-  "source_url": "https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-state-and-county/est24-mt.txt",
-  "year": 2024
+  "retrieved_at": "2026-12-13T13:15:48Z",
+  "size_bytes": 15635,
+  "source_url": "https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-state-and-county/est25-ca.txt",
+  "year": 2025
 }
 ```
 

@@ -1,0 +1,51 @@
+{
+  "name": "forexfactory/event-detail",
+  "display_name": "Forex Factory Event Detail",
+  "type": "api",
+  "vendor": "Forex Factory",
+  "vendor_slug": "forexfactory",
+  "description": "After list_events gave an event_id; for the full history use event_history (paged) or event_graph (numeric series).",
+  "tags": [
+    "api",
+    "forexfactory",
+    "economic-data"
+  ],
+  "capabilities": [
+    "api",
+    "forexfactory",
+    "economic-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/forexfactory/event-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "event_id"
+    ],
+    "properties": {
+      "event_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Per-release event id from list_events (e.g. 148235)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Forex Factory Event Detail API\n\nDetails of one calendar release: the site's spec rows (Source, Measures, Usual Effect, Frequency, Next Release, FF Notes, Why Traders Care, Acro Expand) and the first page of the indicator's release history with actual, forecast, previous and revision values.\n\n## When to use\n\nAfter list_events gave an event_id; for the full history use event_history (paged) or event_graph (numeric series).\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/forexfactory/event-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"event_id\": 10}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `event_id` | number | Yes | Per-release event id from list_events (e.g. 148235). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"a4631e0eb65427ae731f134e072afd18e4c2e8949a848e66bbc39bf6ee65181f\",\n      \"capability\": \"economic-calendar/event_detail\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"The workflow could not find that resource.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"a0A3bDLHi42\",\n      \"feedbackToken\": \"v1.WyJhNDYzMWUwZWI2NTQyN2FlNzMxZjEzNGUwNzJhZmQxOGU0YzJlODk0OWE4NDhlNjZiYmMzOWJmNmVlNjUxODFmIiwiZm9yZXhmYWN0b3J5LWNvbSIsImVjb25vbWljLWNhbGVuZGFyL2V2ZW50X2RldG...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"forexfactory-com\",\n      \"providerRequestId\": \"bb6c34b0-bae7-4526-b855-12503ef178dc\",\n      \"workflowRunId\": \"bb6c34b0-bae7-4526-b855-12503ef178dc\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from Forex Factory through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/forexfactory/event-detail",
+  "created_at": "2026-12-13T12:23:01.638Z"
+}

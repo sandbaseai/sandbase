@@ -92,14 +92,14 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 3,
+  "count": 10,
   "language": "en",
-  "observed_at_ms": 1792515875897,
-  "query": "PreToolUse hook permission decision",
+  "observed_at_ms": 1797167774088,
+  "query": "PreToolUse permission decision",
   "results": [
     {
       "anchor": "pretooluse-decision-control",
@@ -109,7 +109,7 @@ Example response published by the data provider, trimmed: lists keep their first
       "path": "hooks",
       "rank": 1,
       "snippet": "#### PreToolUse decision control\n\n`PreToolUse` hooks can control whether a tool call proceeds. Unlike other hooks that use a top-level `decision` field, PreT...",
-      "snippet_chars": 5987,
+      "snippet_chars": 8190,
       "snippet_truncated": true,
       "title": "PreToolUse decision control",
       "url": "https://code.claude.com/docs/en/hooks#pretooluse-decision-control"

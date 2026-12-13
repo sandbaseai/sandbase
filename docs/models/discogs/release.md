@@ -86,7 +86,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -103,10 +103,10 @@ Example response published by the data provider, trimmed: lists keep their first
   ],
   "artists_sort": "Rick Astley",
   "community": {
-    "have": 4193,
+    "have": null,
     "rating_average": 3.88,
     "rating_count": 252,
-    "want": 599
+    "want": null
   },
   "companies": [
     {
@@ -175,17 +175,17 @@ Example response published by the data provider, trimmed: lists keep their first
       "resource_url": null
     }
   ],
-  "lowest_price": 0.657895,
+  "lowest_price": null,
   "master_id": 96559,
   "master_url": "https://www.discogs.com/master/96559-Rick-Astley-Never-Gonna-Give-You-Up",
   "notes": "UK Release has a black label with the text \"Manufactured In England\" printed on it.\n\nSleeve:\n℗ 1987 • BMG Records (UK) Ltd. © 1987 • BMG Records (UK) Ltd.\nDi...",
-  "num_for_sale": 124,
-  "observed_at_ms": 1796222400000,
+  "num_for_sale": 119,
+  "observed_at_ms": 1797167794094,
   "released": "1987-07-00",
   "released_formatted": null,
   "resource_url": null,
   "series": [],
-  "source_url": "https://www.discogs.com/release/249504",
+  "source_url": "https://www.discogs.com/service/catalog/api/graphql?operationName=AllReleaseData&variables=%7B%22discogsId%22%3A249504%7D&extensions=%7B%22persistedQuery%22%...",
   "status": null,
   "styles": [
     "Euro-Disco"
@@ -203,7 +203,15 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   ],
   "url": "https://www.discogs.com/release/249504-Rick-Astley-Never-Gonna-Give-You-Up",
-  "videos": [],
+  "videos": [
+    {
+      "description": null,
+      "duration_seconds": 213,
+      "embeddable": null,
+      "title": "Rick Astley - Never Gonna Give You Up (Official Video)",
+      "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    }
+  ],
   "year": 1987
 }
 ```

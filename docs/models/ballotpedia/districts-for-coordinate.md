@@ -92,50 +92,46 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "district_count": 11,
-  "districts": [
+  "alexandria": [
     {
-      "election_dates": [
-        "2022-11-08"
-      ],
-      "id": 430,
-      "name": "Wisconsin District 2",
-      "precise_boundary": true,
-      "type": "Congress"
-    }
-  ],
-  "election_count": 14,
-  "elections": [
-    {
-      "candidate_lists_complete": true,
-      "date": "2022-11-08",
-      "districts": [
-        {
-          "ballot_measure_count": 3,
-          "id": 13889,
-          "name": "Dane",
-          "precise_boundary": true,
-          "race_count": 2,
-          "type": "County"
+      "alexandriaId": "a70e54feb0beb0257472cfaff88585f7519e80b93780b4597a265da378e646ed",
+      "capability": "districts/districts_for_coordinate",
+      "error": {
+        "code": "not_found",
+        "message": "Ballotpedia has no district coverage at lat 10, long 10 (outside the US or unmapped)",
+        "status": 404
+      },
+      "feedbackRef": "a_5ZK4B5-T7",
+      "feedbackToken": "v1.WyJhNzBlNTRmZWIwYmViMDI1NzQ3MmNmYWZmODg1ODVmNzUxOWU4MGI5Mzc4MGI0NTk3YTI2NWRhMzc4ZTY0NmVkIiwiYmFsbG90cGVkaWEtb3JnIiwiZGlzdHJpY3RzL2Rpc3RyaWN0c19mb3JfY29vcm...",
+      "nextStep": {
+        "ifNotFound": {
+          "call": {
+            "capability": "report-missing-data",
+            "options": {
+              "need": "<exactly what data you needed>",
+              "tried": [
+                {
+                  "input": "<exactly what you asked it>",
+                  "outcome": "<what came back, or how it failed>",
+                  "used": "<what you used>"
+                }
+              ]
+            },
+            "provider": "firecrawl"
+          },
+          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
         }
-      ]
+      },
+      "provider": "ballotpedia-org",
+      "providerRequestId": "c4bcbc26-f584-4297-b770-cc24d0bdad2e",
+      "workflowRunId": "c4bcbc26-f584-4297-b770-cc24d0bdad2e"
     }
   ],
-  "include_historical": true,
-  "lat": 43.07545298388,
-  "long": -89.388080960786,
-  "observed_at_ms": 1790230413569,
-  "polling_place_locator_url": "https://myvote.wi.gov/en-us/Find-My-Polling-Place",
-  "source_url": "https://api4.ballotpedia.org/myvote_redistricting_with_historical?long=-89.388080960786&lat=43.07545298388&include_volunteer=true&include_historical=true",
-  "state": {
-    "abbreviation": "WI",
-    "id": 562,
-    "name": "Wisconsin"
-  }
+  "creditsCost": 0
 }
 ```
 

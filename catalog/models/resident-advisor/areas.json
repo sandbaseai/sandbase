@@ -1,0 +1,56 @@
+{
+  "name": "resident-advisor/areas",
+  "display_name": "Resident Advisor Areas",
+  "type": "api",
+  "vendor": "Resident Advisor",
+  "vendor_slug": "resident-advisor",
+  "description": "First step of event discovery: you need the numeric `area_id` for `events`, or the time zone and currency of a city.",
+  "tags": [
+    "api",
+    "resident-advisor",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "resident-advisor",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/resident-advisor/areas"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "City or region name to search, e.g. `berlin`, `new york`, `london`."
+      },
+      "url_name": {
+        "type": "string",
+        "description": "RA area url name, e.g. `newyorkcity`, `berlin`. Requires `country_code`. Pattern: ^[a-z0-9-]{1,60}$."
+      },
+      "country_code": {
+        "type": "string",
+        "description": "RA country url code, e.g. `us`, `de`, `uk`. Pattern: ^[A-Za-z]{2}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Resident Advisor Areas API\n\nResolve a city or region to Resident Advisor areas: free-text search (`query`) or exact lookup by the area's url name and country code as they appear in `https://ra.co/events/{country}/{area}`. Returns each area's RA id, IANA time zone, country and currency, and the counts of listed events and venues.\n\n## When to use\n\nFirst step of event discovery: you need the numeric `area_id` for `events`, or the time zone and currency of a city.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/resident-advisor/areas\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country_code` | string | No | RA country url code, e.g. `us`, `de`, `uk`. Pattern: ^[A-Za-z]{2}$. |\n| `query` | string | No | City or region name to search, e.g. `berlin`, `new york`, `london`. |\n| `url_name` | string | No | RA area url name, e.g. `newyorkcity`, `berlin`. Requires `country_code`. Pattern: ^[a-z0-9-]{1,60}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"b6b76af4070ad06e1defd57ae0d85943b1bad69ebb398d3a955da583b9eef588\",\n      \"capability\": \"events/areas\",\n      \"error\": {\n        \"code\": \"missing_option\",\n        \"message\": \"events/areas requires one of query or url_name or country_code.\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"abGIwhJmqTT\",\n      \"feedbackToken\": \"v1.WyJiNmI3NmFmNDA3MGFkMDZlMWRlZmQ1N2FlMGQ4NTk0M2IxYmFkNjllYmIzOThkM2E5NTVkYTU4M2I5ZWVmNTg4IiwicmEtY28iLCJldmVudHMvYXJlYXMiLDE3OTcxNjgxOTBd.fxKXjSy0Cy4PY4hEJ...\",\n      \"provider\": \"ra-co\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from Resident Advisor through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/resident-advisor/areas",
+  "created_at": "2026-12-13T12:54:20.866Z"
+}

@@ -86,7 +86,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -103,7 +103,7 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   ],
   "name": "Planet E",
-  "observed_at_ms": 1796222400000,
+  "observed_at_ms": 1797167792022,
   "parent_label": null,
   "profile": "Carl Craig's classic techno label founded in 1991.\n\nOn at least 1 release, Planet E is listed as publisher.",
   "releases_url": null,

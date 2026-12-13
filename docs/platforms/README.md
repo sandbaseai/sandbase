@@ -1,6 +1,6 @@
 # Platforms
 
-280 platforms and model makers, each reachable with one SandBase API key.
+302 platforms and model makers, each reachable with one SandBase API key.
 
 | Platform | Capabilities | Types |
 |---|---|---|
@@ -84,21 +84,32 @@
 | [Taobao](taobao.md) | 9 | data API |
 | [Threads](threads.md) | 9 | data API |
 | [Web3.career](web3-career.md) | 9 | data API |
+| [Yahoo! Auctions Japan](yahoo-auctions-japan.md) | 9 | data API |
 | [Akta](akta.md) | 8 | data API |
 | [Apollo](apollo.md) | 8 | data API |
 | [Google Maps](google-maps.md) | 8 | data API |
+| [IKEA](ikea.md) | 8 | data API |
 | [Levels.fyi](levels-fyi.md) | 8 | data API |
+| [Namecheap](namecheap.md) | 8 | data API |
+| [PyPI](pypi.md) | 8 | data API |
 | [Shop](shop.md) | 8 | data API |
 | [Shopify](shopify.md) | 8 | data API |
 | [TikTok Shop](tiktok-shop.md) | 8 | data API |
 | [Toutiao](toutiao.md) | 8 | data API |
+| [UN Comtrade](un-comtrade.md) | 8 | data API |
+| [Discogs](discogs.md) | 7 | data API |
 | [DOI](doi.md) | 7 | data API |
 | [EUR-Lex](eur-lex.md) | 7 | data API |
 | [FEC](fec.md) | 7 | data API |
 | [Glassdoor](glassdoor.md) | 7 | data API |
 | [Hitem3D](hitem3d.md) | 7 | image generation model |
+| [INPI](inpi.md) | 7 | data API |
+| [JustWatch](justwatch.md) | 7 | data API |
+| [OpenStreetMap](openstreetmap.md) | 7 | data API |
+| [Reclame Aqui](reclame-aqui.md) | 7 | data API |
 | [Spotify](spotify.md) | 7 | data API |
 | [Telegram](telegram.md) | 7 | data API |
+| [USAspending](usaspending.md) | 7 | data API |
 | [Vidu](vidu.md) | 7 | video generation model |
 | [X-Rates](x-rates.md) | 7 | data API |
 | [XE](xe.md) | 7 | data API |
@@ -111,36 +122,45 @@
 | [CarGurus](cargurus.md) | 6 | data API |
 | [Claude](claude.md) | 6 | data API |
 | [Clutch](clutch.md) | 6 | data API |
-| [Discogs](discogs.md) | 6 | data API |
 | [Douban](douban.md) | 6 | data API |
 | [DuckDuckGo](duckduckgo.md) | 6 | data API |
 | [Etimad](etimad.md) | 6 | data API |
+| [Florida Sunbiz](florida-sunbiz.md) | 6 | data API |
+| [Georgia Secretary of State](georgia-secretary-of-state.md) | 6 | data API |
 | [Google Play](google-play.md) | 6 | data API |
 | [Greenhouse](greenhouse.md) | 6 | data API |
 | [Ideogram](ideogram.md) | 6 | image generation model |
 | [JD.com](jd-com.md) | 6 | data API |
+| [Nike](nike.md) | 6 | data API |
 | [PubMed](pubmed.md) | 6 | data API |
+| [Resident Advisor](resident-advisor.md) | 6 | data API |
 | [StockAnalysis](stockanalysis.md) | 6 | data API |
 | [StockX](stockx.md) | 6 | data API |
 | [Trustpilot](trustpilot.md) | 6 | data API |
+| [U.S. House Clerk](u-s-house-clerk.md) | 6 | data API |
 | [Workable](workable.md) | 6 | data API |
 | [Xigua](xigua.md) | 6 | data API |
 | [Y Combinator](y-combinator.md) | 6 | data API |
 | [Yahoo Finance](yahoo-finance.md) | 6 | data API |
 | [Zillow](zillow.md) | 6 | data API |
+| [ZipRecruiter](ziprecruiter.md) | 6 | data API |
 | [ACE Studio](ace-studio.md) | 5 | audio model |
 | [BidNet Direct](bidnet-direct.md) | 5 | data API |
 | [Claude Code Docs](claude-code-docs.md) | 5 | data API |
 | [Claude Help Center](claude-help-center.md) | 5 | data API |
 | [ClinicalTrials.gov](clinicaltrials-gov.md) | 5 | data API |
 | [Finviz](finviz.md) | 5 | data API |
+| [Forex Factory](forex-factory.md) | 5 | data API |
 | [G2](g2.md) | 5 | data API |
 | [Google Hotels](google-hotels.md) | 5 | data API |
+| [Hugging Face](hugging-face.md) | 5 | data API |
 | [hyper3d](hyper3d.md) | 5 | image generation model |
 | [Minimax](minimax.md) | 5 | LLM |
 | [Naver](naver.md) | 5 | data API |
 | [Opoint](opoint.md) | 5 | data API |
 | [Resemble AI](resemble-ai.md) | 5 | audio model |
+| [UN Global Marketplace](un-global-marketplace.md) | 5 | data API |
+| [USDA FoodData Central](usda-fooddata-central.md) | 5 | data API |
 | [USPTO](uspto.md) | 5 | data API |
 | [Vela Breakout](vela-breakout.md) | 5 | data API |
 | [Walmart](walmart.md) | 5 | data API |
@@ -161,8 +181,10 @@
 | [Google Flights](google-flights.md) | 4 | data API |
 | [Hacker News](hacker-news.md) | 4 | data API |
 | [IQAir](iqair.md) | 4 | data API |
+| [JLCPCB](jlcpcb.md) | 4 | data API |
 | [Kalshi](kalshi.md) | 4 | data API |
 | [Moonshotai](moonshotai.md) | 4 | LLM |
+| [Newegg](newegg.md) | 4 | data API |
 | [Pinterest](pinterest.md) | 4 | data API |
 | [Sand AI](sand-ai.md) | 4 | video generation model |
 | [SmartRecruiters](smartrecruiters.md) | 4 | data API |
@@ -172,7 +194,6 @@
 | [trellis](trellis.md) | 4 | image generation model |
 | [Vaquill](vaquill.md) | 4 | data API |
 | [Yahoo](yahoo.md) | 4 | data API |
-| [Yahoo! Auctions Japan](yahoo-auctions-japan.md) | 4 | data API |
 | [AccuWeather](accuweather.md) | 3 | data API |
 | [App Store](app-store.md) | 3 | data API |
 | [Ashby](ashby.md) | 3 | data API |
@@ -212,7 +233,6 @@
 | [CassetteAI](cassetteai.md) | 2 | audio model |
 | [ClarityAI](clarityai.md) | 2 | image generation model, video generation model |
 | [Hunter](hunter.md) | 2 | data API |
-| [IKEA](ikea.md) | 2 | data API |
 | [Indeed](indeed.md) | 2 | data API |
 | [Kroger](kroger.md) | 2 | data API |
 | [Luma](luma.md) | 2 | video generation model |
@@ -222,6 +242,7 @@
 | [Redfin](redfin.md) | 2 | data API |
 | [Sam's Club](sam-s-club.md) | 2 | data API |
 | [SandBase](sandbase.md) | 2 | data API |
+| [SAP SuccessFactors](sap-successfactors.md) | 2 | data API |
 | [Slickdeals](slickdeals.md) | 2 | data API |
 | [Sprouts Farmers Market](sprouts-farmers-market.md) | 2 | data API |
 | [stability-ai](stability-ai.md) | 2 | audio model |
@@ -275,6 +296,7 @@
 | [Snapchat](snapchat.md) | 1 | data API |
 | [SoundCloud](soundcloud.md) | 1 | data API |
 | [speridlabs](speridlabs.md) | 1 | image generation model |
+| [StubHub](stubhub.md) | 1 | data API |
 | [Substack](substack.md) | 1 | data API |
 | [Unsplash](unsplash.md) | 1 | data API |
 | [Upwork](upwork.md) | 1 | data API |

@@ -90,55 +90,54 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "api_query": "https://api.census.gov/data/2024/aiesbasic?get=group(AIES31BASIC01)&SECTOR=31&NAICS2017=326&ucgid=0400000US39",
+  "api_query": "https://api.census.gov/data/2024/aiesbasic?get=group(AIES31BASIC01)&NAICS2017=31-33&SECTOR=31&ucgid=0100000US",
   "count": 1,
   "naics": {
-    "code": "326",
-    "label": "Plastics and rubber products manufacturing"
+    "code": "31-33",
+    "label": "Manufacturing"
   },
-  "observed_at_ms": 1795303400926,
+  "observed_at_ms": 1797167746850,
   "records": [
     {
-      "annual_payroll_usd_thousands": 3721632,
+      "annual_payroll_usd_thousands": 890774936,
       "capital_expenditures_usd_thousands": null,
       "coefficients_of_variation_percent": {
-        "annual_payroll_usd_thousands": 3.1,
-        "cost_of_materials_usd_thousands": 3.3,
-        "employees": 3.2,
-        "production_worker_hours_thousands": 3.3,
-        "production_worker_wages_usd_thousands": 3.1,
-        "production_workers": 3.3,
-        "shipments_usd_thousands": 2.7,
-        "value_added_usd_thousands": 2.7
+        "annual_payroll_usd_thousands": 0.2,
+        "cost_of_materials_usd_thousands": 0.1,
+        "employees": 0.2,
+        "end_of_year_inventories_usd_thousands": 0.2,
+        "production_worker_hours_thousands": 0.2,
+        "production_worker_wages_usd_thousands": 0.2,
+        "production_workers": 0.2,
+        "shipments_usd_thousands": 0.1,
+        "value_added_usd_thousands": 0.1
       },
-      "cost_of_materials_usd_thousands": 10628564,
+      "cost_of_materials_usd_thousands": 3809599065,
       "county_fips": null,
-      "employees": 60474,
-      "end_of_year_inventories_usd_thousands": null,
+      "employees": 12010198,
+      "end_of_year_inventories_usd_thousands": 957454646,
       "establishments": null,
-      "flags": {
-        "end_of_year_inventories_usd_thousands": "N: not available or not comparable"
-      },
-      "geo_id": "0400000US39",
-      "level": "state",
-      "naics": "326",
-      "naics_label": "Plastics and rubber products manufacturing",
-      "name": "Ohio",
-      "production_worker_hours_thousands": 90554,
-      "production_worker_wages_usd_thousands": 2368227,
-      "production_workers": 44900,
-      "shipments_usd_thousands": 21152238,
-      "state_fips": "39",
-      "value_added_usd_thousands": 10681034
+      "flags": {},
+      "geo_id": "0100000US",
+      "level": "us",
+      "naics": "31-33",
+      "naics_label": "Manufacturing",
+      "name": "United States",
+      "production_worker_hours_thousands": 16664672,
+      "production_worker_wages_usd_thousands": 526456901,
+      "production_workers": 8428570,
+      "shipments_usd_thousands": 6980505677,
+      "state_fips": null,
+      "value_added_usd_thousands": 3195429600
     }
   ],
-  "retrieved_at": "2026-11-21T23:23:20Z",
+  "retrieved_at": "2026-12-13T13:15:46Z",
   "source": "aies",
-  "source_url": "https://data.census.gov/api/access/data/table?id=AIESBASIC2024.AIES31BASIC01&g=0400000US39&naics=326",
+  "source_url": "https://data.census.gov/api/access/data/table?id=AIESBASIC2024.AIES31BASIC01&g=0100000US&naics=31-33",
   "table_id": "AIESBASIC2024.AIES31BASIC01",
   "year": 2024
 }

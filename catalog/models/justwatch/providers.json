@@ -1,0 +1,64 @@
+{
+  "name": "justwatch/providers",
+  "display_name": "JustWatch Providers",
+  "type": "api",
+  "vendor": "JustWatch",
+  "vendor_slug": "justwatch",
+  "description": "To pick provider short names for browse_titles and new_titles, or to list a country's streaming services.",
+  "tags": [
+    "api",
+    "justwatch",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "justwatch",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/justwatch/providers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "country": {
+        "type": "string",
+        "example": "US",
+        "description": "ISO 3166-1 alpha-2 country whose catalog and offers are returned (US, DE, GB, BR, ...). A GraphQL argument on JustWatch, not a proxy property. Pattern: ^[A-Z]{2}$."
+      },
+      "has_titles": {
+        "type": "boolean",
+        "example": false,
+        "description": "true keeps only providers that currently carry titles in the country."
+      },
+      "include_addons": {
+        "type": "boolean",
+        "example": false,
+        "description": "true also lists add-on channels (Amazon/Apple channels) as top-level providers."
+      },
+      "monetization_type": {
+        "type": "string",
+        "example": "FLATRATE",
+        "description": "Keep only providers offering this monetization type."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# JustWatch Providers API\n\nEvery streaming provider (package) JustWatch tracks in a country, with the short name used as a filter key, monetization types, icon and bundled add-on channels.\n\n## When to use\n\nTo pick provider short names for browse_titles and new_titles, or to list a country's streaming services.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/justwatch/providers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country` | string | No | ISO 3166-1 alpha-2 country whose catalog and offers are returned (US, DE, GB, BR, ...). A GraphQL argument on JustWatch, not a proxy property. Pattern: ^[A-Z]{2}$. |\n| `has_titles` | boolean | No | true keeps only providers that currently carry titles in the country. |\n| `include_addons` | boolean | No | true also lists add-on channels (Amazon/Apple channels) as top-level providers. |\n| `monetization_type` | string | No | Keep only providers offering this monetization type. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 353,\n  \"country\": \"US\",\n  \"observed_at_ms\": 1797167835279,\n  \"providers\": [\n    {\n      \"addons\": [],\n      \"clear_name\": \"Netflix\",\n      \"has_titles\": true,\n      \"icon_url\": \"https://images.justwatch.com/icon/207360008/s100/netflix.jpeg\",\n      \"monetization_types\": [\n        \"FLATRATE\"\n      ],\n      \"package_id\": 8,\n      \"short_name\": \"nfx\",\n      \"slug\": \"netflix\",\n      \"technical_name\": \"netflix\"\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from JustWatch through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/justwatch/providers",
+  "created_at": "2026-12-13T12:35:31.232Z"
+}

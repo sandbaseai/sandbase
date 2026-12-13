@@ -88,28 +88,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "api_url": "https://clinicaltrials.gov/api/v2/stats/field/values?fields=OverallStatus,Phase,StudyType",
-  "fields": [
+  "alexandria": [
     {
-      "field": "protocolSection.statusModule.overallStatus",
-      "missing_studies_count": 0,
-      "piece": "OverallStatus",
-      "stats": {},
-      "top_values": [
-        {
-          "studies_count": 330531,
-          "value": "COMPLETED"
-        }
-      ],
-      "type": "ENUM",
-      "unique_values_count": 14
+      "alexandriaId": "9194b114eac4cf63404d3e5441a0654a0a8ded05ecad660f41ebbfdfab5a2f54",
+      "capability": "clinical-trials/field_values",
+      "error": {
+        "code": "invalid_option",
+        "message": "clinicaltrials-gov/field_values: data/fields/0 must match pattern \"^[A-Za-z][A-Za-z0-9]*$\".",
+        "status": 400
+      },
+      "feedbackRef": "aJlGleE6tr2",
+      "feedbackToken": "v1.WyI5MTk0YjExNGVhYzRjZjYzNDA0ZDNlNTQ0MWEwNjU0YTBhOGRlZDA1ZWNhZDY2MGY0MWViYmZkZmFiNWEyZjU0IiwiY2xpbmljYWx0cmlhbHMtZ292IiwiY2xpbmljYWwtdHJpYWxzL2ZpZWxkX3ZhbH...",
+      "provider": "clinicaltrials-gov"
     }
   ],
-  "observed_at_ms": 1790705156544
+  "creditsCost": 0
 }
 ```
 

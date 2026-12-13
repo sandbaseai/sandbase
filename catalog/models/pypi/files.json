@@ -1,0 +1,60 @@
+{
+  "name": "pypi/files",
+  "display_name": "PyPI Files",
+  "type": "api",
+  "vendor": "PyPI",
+  "vendor_slug": "pypi",
+  "description": "Enumerate all files across all versions of a package (for mirroring, hash pinning or compatibility scans), or get the complete version list cheaply.",
+  "tags": [
+    "api",
+    "pypi",
+    "package-registry"
+  ],
+  "capabilities": [
+    "api",
+    "pypi",
+    "package-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pypi/files"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "project"
+    ],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 100,
+        "description": "Files per page."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "`next_cursor` from the previous page; omit for the first page."
+      },
+      "project": {
+        "type": "string",
+        "example": "-",
+        "description": "Project name as on PyPI, any spelling: PEP 503 normalization (case-insensitive, `-`/`_`/`.` equivalent) is applied before the request. Pattern: ^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# PyPI Files API\n\nEvery distribution file of a project from the Simple repository API (PEP 691 JSON, `/simple/{project}/`): filename, download URL, sha256, size, upload time, `requires_python`, yanked state and provenance URL, plus the full version list and project status. The index has no server pages; `cursor`/`limit` window the file list.\n\n## When to use\n\nEnumerate all files across all versions of a package (for mirroring, hash pinning or compatibility scans), or get the complete version list cheaply.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pypi/files\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"project\": \"-\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cursor` | string | No | `next_cursor` from the previous page; omit for the first page. |\n| `limit` | number | No | Files per page. |\n| `project` | string | Yes | Project name as on PyPI, any spelling: PEP 503 normalization (case-insensitive, `-`/`_`/`.` equivalent) is applied before the request. Pattern: ^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"3a1626dee97a24f65cb21caf586017d4999726a05d66ebf88e1b93d97c7cf0cb\",\n      \"capability\": \"packages/files\",\n      \"error\": {\n        \"code\": \"invalid_option\",\n        \"message\": \"pypi-org/files: data/project must match pattern \\\"^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$\\\".\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"a7CN-GtwgJh\",\n      \"feedbackToken\": \"v1.WyIzYTE2MjZkZWU5N2EyNGY2NWNiMjFjYWY1ODYwMTdkNDk5OTcyNmEwNWQ2NmViZjg4ZTFiOTNkOTdjN2NmMGNiIiwicHlwaS1vcmciLCJwYWNrYWdlcy9maWxlcyIsMTc5NzE2ODE4Nl0.N-mgs3NQhD...\",\n      \"provider\": \"pypi-org\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from PyPI through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pypi/files",
+  "created_at": "2026-12-13T12:50:38.822Z"
+}

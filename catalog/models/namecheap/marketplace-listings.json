@@ -1,0 +1,66 @@
+{
+  "name": "namecheap/marketplace-listings",
+  "display_name": "Namecheap Marketplace Listings",
+  "type": "api",
+  "vendor": "Namecheap",
+  "vendor_slug": "namecheap",
+  "description": "See which registered names on a keyword are for sale and at what asking price.",
+  "tags": [
+    "api",
+    "namecheap",
+    "dns"
+  ],
+  "capabilities": [
+    "api",
+    "namecheap",
+    "dns"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/namecheap/marketplace-listings"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "sld"
+    ],
+    "properties": {
+      "sld": {
+        "type": "string",
+        "example": "coffee",
+        "description": "Second-level label, e.g. \"coffee\"; a full domain is accepted and reduced to its first label. Pattern: ^[A-Za-z0-9](?:[A-Za-z0-9-]{0,62})(?:\\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,62}))*$."
+      },
+      "limit": {
+        "type": "number",
+        "example": 50,
+        "description": "Limit."
+      },
+      "sources": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"sellerhub\"]"
+        ],
+        "description": "Sources."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Namecheap Marketplace Listings API\n\nAftermarket marketplace listings (Spaceship seller hub and BrandStore) for a second-level label as shown in namecheap.com's domain search: buy-it-now, minimum offer and lease-to-own prices with their marketplace entry URLs.\n\n## When to use\n\nSee which registered names on a keyword are for sale and at what asking price. An empty list is a valid answer.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/namecheap/marketplace-listings\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"sld\": \"coffee\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | number | No | Limit. |\n| `sld` | string | Yes | Second-level label, e.g. \"coffee\"; a full domain is accepted and reduced to its first label. Pattern: ^[A-Za-z0-9](?:[A-Za-z0-9-]{0,62})(?:\\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,62}))*$. |\n| `sources` | array<string> | No | Sources. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 46,\n  \"listings\": [\n    {\n      \"brand_store\": null,\n      \"display_name\": \"Coffee.Show\",\n      \"domain\": \"coffee.show\",\n      \"entry_points\": {\n        \"buy_it_now\": \"https://www.spaceship.com/marketplace/add-to-cart/marketplacedomainid/ab657234-203d-45ae-a0bf-60c132f65f05\",\n        \"lease_to_own\": \"https://www.spaceship.com/marketplace/add-to-cart-lto/marketplacedomainid/ab657234-203d-45ae-a0bf-60c132f65f05/\",\n        \"make_an_offer\": \"https://www.spaceship.com/domain-search/?query=coffee.show&beast=false&offer=true\",\n        \"view\": \"https://www.spaceship.com/domain-search/?query=coffee.show&tab=domains\"\n      },\n      \"response_status\": \"Complete\",\n      \"sale_page_enabled\": true,\n      \"seller_hub\": {\n        \"buy_it_now\": null,\n        \"description\": null,\n        \"display_name\": \"Coffee.Show\",\n        \"entry_points\": {\n          \"buy_it_now\": \"https://www.spaceship.com/marketplace/add-to-cart/marketplacedomainid/ab657234-203d-45ae-a0bf-60c132f65f05\",\n          \"lease_to_own\": \"https://www.spaceship.com/marketplace/add-to-cart-lto/marketplacedomainid/ab657234-203d-45ae-a0bf-60c132f65f05/\",\n          \"make_an_offer\": \"https://www.spaceship.com/domain-search/?query=coffee.show&beast=false&offer=true\",\n          \"view\": \"https://www.spaceship.com/domain-search/?query=coffee.show&tab=domains\"\n        },\n        \"keywords\": null,\n        \"lease_to_own\": null,\n        \"logo_url\": null,\n        \"min_offer\": {\n          \"amount\": 100,\n          \"currency\": \"USD\",\n          \"original_amount\": 100\n        }\n      },\n      \"sld\": \"coffee\",\n      \"tld\": \"show\"\n    }\n  ],\n  \"observed_at_ms\": 1797167841813,\n  \"sld\": \"coffee\",\n  \"total_count\": 46,\n  \"truncated\": false\n}\n```\n\n## Notes\n\n- Data comes from Namecheap through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/namecheap/marketplace-listings",
+  "created_at": "2026-12-13T12:35:04.603Z"
+}

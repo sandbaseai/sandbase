@@ -96,12 +96,12 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "company_size": null,
-  "count": 1,
+  "count": 25,
   "facets": {
     "company_size": [
       {
@@ -135,45 +135,45 @@ Example response published by the data provider, trimmed: lists keep their first
     ]
   },
   "industry": null,
-  "observed_at_ms": 1792694709673,
+  "observed_at_ms": 1797167760690,
   "offset": 0,
   "partner": null,
   "product": null,
-  "q": "stripe",
+  "q": null,
   "region": null,
   "results": [
     {
       "company_size": {
-        "name": "Large",
-        "slug": "large"
+        "name": "Medium",
+        "slug": "medium"
       },
-      "date": "2026-03-06",
+      "date": "2026-12-10",
       "industries": [
         {
           "name": "Software",
           "slug": "software"
         }
       ],
-      "name": "Stripe",
+      "name": "Netomi",
       "partner": null,
       "products": [
         {
-          "name": "Claude Code",
-          "slug": "claude-code"
+          "name": "Claude Platform",
+          "slug": "claude-developer-platform"
         }
       ],
       "region": {
         "name": "North America",
         "slug": "north-america"
       },
-      "slug": "stripe",
-      "title": "Stripe deploys Claude Code to 1,370 engineers with zero-configuration enterprise rollout",
-      "url": "https://claude.com/customers/stripe"
+      "slug": "netomi",
+      "title": "A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude",
+      "url": "https://claude.com/customers/netomi"
     }
   ],
   "source_url": "https://claude.com/customers",
-  "total": 1,
-  "total_stories": 284
+  "total": 301,
+  "total_stories": 301
 }
 ```
 

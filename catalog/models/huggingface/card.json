@@ -1,0 +1,83 @@
+{
+  "name": "huggingface/card",
+  "display_name": "Hugging Face Card",
+  "type": "api",
+  "vendor": "Hugging Face",
+  "vendor_slug": "huggingface",
+  "description": "The README model or dataset card of one repository at a revision: raw YAML front matter, markdown body, section headings, word count and the Hub's parsed card data, plus license and gating.",
+  "tags": [
+    "api",
+    "huggingface",
+    "developer"
+  ],
+  "capabilities": [
+    "api",
+    "huggingface",
+    "developer"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/huggingface/card"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Alias of repo_id."
+      },
+      "url": {
+        "type": "string",
+        "description": "Alias of repo_id. A huggingface.co or hf.co model or dataset URL. A /tree, /blob or /resolve revision is used when revision is omitted."
+      },
+      "name": {
+        "type": "string",
+        "description": "Alias of repo_id."
+      },
+      "repo": {
+        "type": "string",
+        "description": "Alias of repo_id."
+      },
+      "model": {
+        "type": "string",
+        "description": "Alias of repo_id: a model id or a huggingface.co model URL."
+      },
+      "repo_id": {
+        "type": "string",
+        "example": "owner/name",
+        "description": "Hub repository id `owner/name` (e.g. `meta-llama/Llama-3.1-8B-Instruct`), a legacy top-level name (e.g. `bert-base-uncased`), or a huggingface.co / hf.co URL. model, model_id, url, id, name and repo are aliases. Pass any one; when several are set they must name the same repository. A /datasets/ URL selects repo_type dataset when repo_type is omitted."
+      },
+      "model_id": {
+        "type": "string",
+        "description": "Alias of repo_id."
+      },
+      "revision": {
+        "type": "string",
+        "example": "main",
+        "description": "Branch, tag or commit sha. When omitted, a revision in a pasted repository URL is used."
+      },
+      "repo_type": {
+        "type": "string",
+        "example": "model",
+        "description": "Repo type."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Hugging Face Card API\n\nThe README model or dataset card of one repository at a revision: raw YAML front matter, markdown body, section headings, word count and the Hub's parsed card data, plus license and gating. Works for gated repositories; `has_card` is false when the repository has no README.\n\n## When to use\n\nThe README model or dataset card of one repository at a revision: raw YAML front matter, markdown body, section headings, word count and the Hub's parsed card data, plus license and gating. Works for gated repositories; `has_card` is false when the repository has no README.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/huggingface/card\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | No | Alias of repo_id. |\n| `model` | string | No | Alias of repo_id: a model id or a huggingface.co model URL. |\n| `model_id` | string | No | Alias of repo_id. |\n| `name` | string | No | Alias of repo_id. |\n| `repo` | string | No | Alias of repo_id. |\n| `repo_id` | string | No | Hub repository id `owner/name` (e.g. `meta-llama/Llama-3.1-8B-Instruct`), a legacy top-level name (e.g. `bert-base-uncased`), or a huggingface.co / hf.co URL. model, model_id, url, id, name and repo are aliases. Pass any one; when several are set they must name the same repository. A /datasets/ URL selects repo_type dataset when repo_type is omitted. |\n| `repo_type` | string | No | Repo type. |\n| `revision` | string | No | Branch, tag or commit sha. When omitted, a revision in a pasted repository URL is used. |\n| `url` | string | No | Alias of repo_id. A huggingface.co or hf.co model or dataset URL. A /tree, /blob or /resolve revision is used when revision is omitted. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"f09dda9fde6fcdacabb083b197c6b787efe1eaa00adc799518c43a46f3c548f7\",\n      \"capability\": \"hub/card\",\n      \"error\": {\n        \"code\": \"missing_option\",\n        \"message\": \"hub/card requires one of repo_id or model or model_id or url or id or name or repo.\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"aV-z4nRaoSP\",\n      \"feedbackToken\": \"v1.WyJmMDlkZGE5ZmRlNmZjZGFjYWJiMDgzYjE5N2M2Yjc4N2VmZTFlYWEwMGFkYzc5OTUxOGM0M2E0NmYzYzU0OGY3IiwiaHVnZ2luZ2ZhY2UtY28iLCJodWIvY2FyZCIsMTc5NzE2NzgyN10.enqDCLOEub...\",\n      \"provider\": \"huggingface-co\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from Hugging Face through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/huggingface/card",
+  "created_at": "2026-12-13T12:28:12.392Z"
+}

@@ -98,63 +98,63 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "category": null,
   "connector_type": null,
-  "count": 1,
+  "count": 25,
   "facets": {
     "category": [
       {
-        "count": 427,
+        "count": 600,
         "value": "productivity"
       }
     ],
     "works_with": [
       {
-        "count": 869,
+        "count": 1165,
         "value": "claude"
       }
     ]
   },
   "kind": "connectors",
-  "observed_at_ms": 1792694709673,
+  "observed_at_ms": 1797167760442,
   "offset": 0,
   "query": null,
   "results": [
     {
-      "added_at": "2025-11-12T00:00:00.000Z",
+      "added_at": "2026-03-18T00:00:00.000Z",
       "categories": [
-        "productivity"
+        "data-analytics"
       ],
       "connector_type": "remote",
-      "description": "Connect your Notion workspace to search, update, and power workflows across tools",
-      "id": "wf.68b0619053b61cf2e850aa90",
+      "description": "Search, read, and upload files instantly",
+      "id": "wf.699d18f8c21222a208e0364c",
       "installs": null,
       "is_new": false,
       "kind": "connector",
-      "name": "Notion",
-      "popularity_score": 22369,
-      "publisher": "Notion",
-      "publisher_url": "https://notion.com/",
-      "server_url": "https://mcp.notion.com/mcp",
-      "slug": "notion",
+      "name": "Google Drive",
+      "popularity_score": 25171,
+      "publisher": "Google",
+      "publisher_url": "https://cloud.google.com/",
+      "server_url": "https://drivemcp.googleapis.com/mcp/v1",
+      "slug": "google-drive",
       "trending": false,
-      "trending_score": 49362,
-      "url": "https://claude.com/marketplace/connectors/notion",
+      "trending_score": 63337,
+      "url": "https://claude.com/marketplace/connectors/google-drive",
       "verified": "partner",
       "works_with": [
         "claude"
       ]
     }
   ],
-  "slug": "notion",
+  "slug": null,
   "sort": "popular",
   "source_url": "https://claude.com/marketplace/connectors-plugins",
-  "total": 1,
-  "total_entries": 1004,
+  "total": 1302,
+  "total_entries": 1302,
   "works_with": null
 }
 ```

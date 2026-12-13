@@ -88,45 +88,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "api_url": "https://clinicaltrials.gov/api/v2/studies?filter.ids=NCT05159778,NCT03544723,NCT05681728&fields=NCTId,OverallStatus,LastKnownStatus,WhyStopped,StatusVerified...",
-  "found_count": 3,
-  "not_found_ids": [],
-  "observed_at_ms": 1790705149522,
-  "requested_count": 3,
-  "studies": [
+  "alexandria": [
     {
-      "completion_date": {
-        "date": "2023-04-12",
-        "type": "ACTUAL"
+      "alexandriaId": "790d06284a030af4ece6a31e14270b9c1263b48da9cdffb8fd770de3576c9491",
+      "capability": "clinical-trials/study_dates",
+      "error": {
+        "code": "invalid_option",
+        "message": "clinicaltrials-gov/study_dates: data/nct_ids/0 must match pattern \"^[Nn][Cc][Tt][0-9]{8}$\".",
+        "status": 400
       },
-      "last_known_status": null,
-      "last_update_post_date": {
-        "date": "2023-06-22",
-        "type": "ACTUAL"
-      },
-      "nct_id": "NCT05159778",
-      "overall_status": "COMPLETED",
-      "primary_completion_date": {
-        "date": "2023-03-22",
-        "type": "ACTUAL"
-      },
-      "source_url": "https://clinicaltrials.gov/study/NCT05159778",
-      "start_date": {
-        "date": "2021-11-09",
-        "type": "ACTUAL"
-      },
-      "status_verified_date": "2022-07",
-      "study_first_post_date": {
-        "date": "2021-12-16",
-        "type": "ACTUAL"
-      },
-      "why_stopped": null
+      "feedbackRef": "aD8eXpJKbyY",
+      "feedbackToken": "v1.WyI3OTBkMDYyODRhMDMwYWY0ZWNlNmEzMWUxNDI3MGI5YzEyNjNiNDhkYTljZGZmYjhmZDc3MGRlMzU3NmM5NDkxIiwiY2xpbmljYWx0cmlhbHMtZ292IiwiY2xpbmljYWwtdHJpYWxzL3N0dWR5X2RhdG...",
+      "provider": "clinicaltrials-gov"
     }
-  ]
+  ],
+  "creditsCost": 0
 }
 ```
 

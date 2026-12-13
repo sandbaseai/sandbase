@@ -1,0 +1,71 @@
+{
+  "name": "namecheap/search-domains",
+  "display_name": "Namecheap Search Domains",
+  "type": "api",
+  "vendor": "Namecheap",
+  "vendor_slug": "namecheap",
+  "description": "Start here with a brand or keyword to see which extensions are free and what Namecheap displays for them.",
+  "tags": [
+    "api",
+    "namecheap",
+    "dns"
+  ],
+  "capabilities": [
+    "api",
+    "namecheap",
+    "dns"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/namecheap/search-domains"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "tlds": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Extensions to try (without the leading dot). Defaults to a fixed set of 20 popular extensions."
+      },
+      "query": {
+        "type": "string",
+        "example": "ammo",
+        "description": "Keyword (\"coffee\"), a full domain (\"coffee.shop\") or a pasted namecheap.com results URL with ?domain=."
+      },
+      "include_pricing": {
+        "type": "boolean",
+        "example": false,
+        "description": "Also attach Namecheap's displayed standard register/renew/transfer pricing per TLD (one extra request)."
+      },
+      "include_aftermarket": {
+        "type": "boolean",
+        "example": false,
+        "description": "Also query the Namecheap aftermarket listing status for each name (one extra request)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Namecheap Search Domains API\n\nSearch a keyword or domain across Namecheap-supported extensions: the exact name (when a TLD is given) plus a default or caller-supplied set of up to 28 TLDs, each resolved through the availability service with premium fees, aftermarket status and Namecheap's displayed pricing.\n\n## When to use\n\nStart here with a brand or keyword to see which extensions are free and what Namecheap displays for them.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/namecheap/search-domains\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"ammo\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `include_aftermarket` | boolean | No | Also query the Namecheap aftermarket listing status for each name (one extra request). |\n| `include_pricing` | boolean | No | Also attach Namecheap's displayed standard register/renew/transfer pricing per TLD (one extra request). |\n| `query` | string | Yes | Keyword (\"coffee\"), a full domain (\"coffee.shop\") or a pasted namecheap.com results URL with ?domain=. |\n| `tlds` | array<string> | No | Extensions to try (without the leading dot). Defaults to a fixed set of 20 popular extensions. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"available_count\": 3,\n  \"candidate_tlds\": [\n    \"com\"\n  ],\n  \"count\": 20,\n  \"observed_at_ms\": 1797167842691,\n  \"query\": \"ammo\",\n  \"results\": [\n    {\n      \"aftermarket\": {\n        \"fast_transfer\": null,\n        \"listing_type\": null,\n        \"price\": null,\n        \"retail_price\": null,\n        \"status\": \"notfound\"\n      },\n      \"available\": false,\n      \"created_year\": 1997,\n      \"domain\": \"ammo.com\",\n      \"error\": null,\n      \"extensions_taken\": 192,\n      \"last_sale\": null,\n      \"lookup_type\": \"EPP\",\n      \"nameservers\": [\n        \"mckenzie.ns.cloudflare.com\"\n      ],\n      \"premium\": false,\n      \"premium_fee\": null,\n      \"premium_renewal_fee\": null,\n      \"pricing\": {\n        \"currency\": \"USD\",\n        \"duration_years\": 1,\n        \"register_hint\": \"24% off 1st year\",\n        \"register_price\": 12.08,\n        \"register_regular_price\": 15.98,\n        \"renewal_price\": 19.98,\n        \"renewal_regular_price\": 19.98,\n        \"tld\": \"com\",\n        \"tld_type\": \"GTLD\",\n        \"transfer_price\": 12.28,\n        \"transfer_regular_price\": 15.98\n      },\n      \"reason\": \"Domain exists\",\n      \"registrar\": \"DomainSpot LLC\",\n      \"source_url\": \"https://www.namecheap.com/domains/registration/results/?domain=ammo.com\",\n      \"status\": \"unavailable\"\n    }\n  ],\n  \"sld\": \"ammo\",\n  \"tld\": null\n}\n```\n\n## Notes\n\n- Data comes from Namecheap through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/namecheap/search-domains",
+  "created_at": "2026-12-13T12:35:07.996Z"
+}

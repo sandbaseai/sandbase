@@ -1,0 +1,63 @@
+{
+  "name": "openstreetmap/changesets",
+  "display_name": "OpenStreetMap Changesets",
+  "type": "api",
+  "vendor": "OpenStreetMap",
+  "vendor_slug": "openstreetmap",
+  "description": "See who edited an area recently and with which tools; auditing a local copy.",
+  "tags": [
+    "api",
+    "openstreetmap",
+    "geocoding"
+  ],
+  "capabilities": [
+    "api",
+    "openstreetmap",
+    "geocoding"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/openstreetmap/changesets"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "bbox": {
+        "type": "string",
+        "example": "min_lon,min_lat,max_lon,max_lat",
+        "description": "Bounding box `min_lon,min_lat,max_lon,max_lat` (left,bottom,right,top) in WGS84 decimal degrees, the OSM API convention. Pattern: ^\\s*-?\\d+(\\.\\d+)?\\s*,\\s*-?\\d+(\\.\\d+)?\\s*,\\s*-?\\d+(\\.\\d+)?\\s*,\\s*-?\\d+(\\.\\d+)?\\s*$."
+      },
+      "limit": {
+        "type": "number",
+        "example": 20,
+        "description": "Limit."
+      },
+      "closed_only": {
+        "type": "boolean",
+        "example": false,
+        "description": "Closed only."
+      },
+      "display_name": {
+        "type": "string",
+        "description": "Only changesets by this OSM user."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# OpenStreetMap Changesets API\n\nRecent changesets from the OSM API v0.6 (`GET /api/0.6/changesets.json`), newest first, filtered by bounding box and/or editor display name, optionally closed ones only. Each changeset carries its counts, bbox and tags (comment, created_by, source).\n\n## When to use\n\nSee who edited an area recently and with which tools; auditing a local copy.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/openstreetmap/changesets\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `bbox` | string | No | Bounding box `min_lon,min_lat,max_lon,max_lat` (left,bottom,right,top) in WGS84 decimal degrees, the OSM API convention. Pattern: ^\\s*-?\\d+(\\.\\d+)?\\s*,\\s*-?\\d+(\\.\\d+)?\\s*,\\s*-?\\d+(\\.\\d+)?\\s*,\\s*-?\\d+(\\.\\d+)?\\s*$. |\n| `closed_only` | boolean | No | Closed only. |\n| `display_name` | string | No | Only changesets by this OSM user. |\n| `limit` | number | No | Limit. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"87506e1cc17309bc1c473489c8855f7a9d6e6209bd6b23b909a0a2248daa8251\",\n      \"capability\": \"places/changesets\",\n      \"error\": {\n        \"code\": \"invalid_option\",\n        \"message\": \"The workflow rejected these input options: provide `bbox` and/or `display_name`\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"aseIcLUBaY6\",\n      \"feedbackToken\": \"v1.WyI4NzUwNmUxY2MxNzMwOWJjMWM0NzM0ODljODg1NWY3YTlkNmU2MjA5YmQ2YjIzYjkwOWEwYTIyNDhkYWE4MjUxIiwib3BlbnN0cmVldG1hcC1vcmciLCJwbGFjZXMvY2hhbmdlc2V0cyIsMTc5NzE2Nz...\",\n      \"provider\": \"openstreetmap-org\",\n      \"providerRequestId\": \"d95fb4fa-802b-45f5-b4cd-02caf687a87a\",\n      \"workflowRunId\": \"d95fb4fa-802b-45f5-b4cd-02caf687a87a\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from OpenStreetMap through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/openstreetmap/changesets",
+  "created_at": "2026-12-13T12:39:44.852Z"
+}

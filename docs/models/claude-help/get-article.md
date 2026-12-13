@@ -90,41 +90,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "article_id": "7996845",
-  "available_locales": [
-    "en"
-  ],
-  "breadcrumbs": [
+  "alexandria": [
     {
-      "collection_id": "4078531",
-      "name": "Claude",
-      "url": "https://support.claude.com/en/collections/4078531-claude"
+      "alexandriaId": "8b0396edd4bfab7a201f00bf5ba2d7a3d044bbd20bdde43dfe4b1e31d50f088a",
+      "capability": "help-center/get_article",
+      "error": {
+        "code": "missing_option",
+        "message": "help-center/get_article requires one of path or url.",
+        "status": 400
+      },
+      "feedbackRef": "aTo0Ke-lGwt",
+      "feedbackToken": "v1.WyI4YjAzOTZlZGQ0YmZhYjdhMjAxZjAwYmY1YmEyZDdhM2QwNDRiYmQyMGJkZGU0M2RmZTRiMWUzMWQ1MGYwODhhIiwic3VwcG9ydC1jbGF1ZGUtY29tIiwiaGVscC1jZW50ZXIvZ2V0X2FydGljbGUiLD...",
+      "provider": "support-claude-com"
     }
   ],
-  "chars": 1323,
-  "collection_id": "9811058",
-  "content": "# What are some things I can use Claude for?\n\nYou can use Claude to:\n\n- **Write across different formats and styles.** Claude can help you draft everything f...",
-  "description": null,
-  "locale": "en",
-  "markdown_url": "https://support.claude.com/en/articles/7996845-what-are-some-things-i-can-use-claude-for.md",
-  "observed_at_ms": 1792694082321,
-  "outline": [],
-  "related_articles": [
-    {
-      "article_id": "10065434",
-      "title": "Use dictation on Claude Mobile",
-      "url": "https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile"
-    }
-  ],
-  "section": null,
-  "title": "What are some things I can use Claude for?",
-  "truncated": false,
-  "updated_at": "2026-03-16T21:18:04Z",
-  "url": "https://support.claude.com/en/articles/7996845-what-are-some-things-i-can-use-claude-for"
+  "creditsCost": 0
 }
 ```
 

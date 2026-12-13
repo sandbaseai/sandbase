@@ -1,0 +1,53 @@
+{
+  "name": "usda-fooddata/get-food",
+  "display_name": "USDA FoodData Get Food",
+  "type": "api",
+  "vendor": "USDA FoodData Central",
+  "vendor_slug": "usda-fooddata",
+  "description": "After `search_foods` or `search_foods_by_nutrient` returned an FDC id, or when the user pastes a food-details URL.",
+  "tags": [
+    "api",
+    "usda-fooddata",
+    "reference-data"
+  ],
+  "capabilities": [
+    "api",
+    "usda-fooddata",
+    "reference-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/usda-fooddata/get-food"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A food page URL such as https://fdc.nal.usda.gov/food-details/328637/nutrients."
+      },
+      "fdc_id": {
+        "type": "number",
+        "example": 10,
+        "description": "FoodData Central id (e.g. 328637 Cheese, cheddar; 2705709 Survey cheddar; 2672832 a Branded cracker). Give either fdc_id or url."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# USDA FoodData Get Food API\n\nThe complete FoodData Central record of one food by FDC id (GET /portal-data/external/{fdcId}, the web portal's own backend; also accepts a pasted fdc.nal.usda.gov/food-details/{fdcId}/... URL). Returns identity (data type, NDB number / FNDDS food code / GTIN-UPC, category, publication and change dates), every nutrient with its per-100 g value, unit, data points, min/max/median, derivation and source, portions with gram weights, nutrient conversion factors, ontology attributes (FoodOn, NCBI taxon), the Survey input foods, and for Branded foods the brand, ingredients, serving size and label nutrients. Section-header rows without a value (e.g. 'Proximates') and the per-sample laboratory analysis details of Foundation foods are not returned; `analyses` counts them. Missing optional fields are null. An unknown id is `not_found`.\n\n## When to use\n\nAfter `search_foods` or `search_foods_by_nutrient` returned an FDC id, or when the user pastes a food-details URL.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/usda-fooddata/get-food\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `fdc_id` | number | No | FoodData Central id (e.g. 328637 Cheese, cheddar; 2705709 Survey cheddar; 2672832 a Branded cracker). Give either fdc_id or url. |\n| `url` | string | No | A food page URL such as https://fdc.nal.usda.gov/food-details/328637/nutrients. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"ef3d1ae674e648a89207d5f08d3f7a83a76f0481caa1fbff38fa3d9291a20056\",\n      \"capability\": \"foods/get_food\",\n      \"error\": {\n        \"code\": \"invalid_option\",\n        \"message\": \"The workflow rejected these input options: fdc_id: give `fdc_id` or `url`\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"a9uG-dP-XLP\",\n      \"feedbackToken\": \"v1.WyJlZjNkMWFlNjc0ZTY0OGE4OTIwN2Q1ZjA4ZDNmN2E4M2E3NmYwNDgxY2FhMWZiZmYzOGZhM2Q5MjkxYTIwMDU2IiwiZmRjLW5hbC11c2RhLWdvdiIsImZvb2RzL2dldF9mb29kIiwxNzk3MTY3ODIwXQ...\",\n      \"provider\": \"fdc-nal-usda-gov\",\n      \"providerRequestId\": \"57804ed3-796a-4f71-8e54-59645078dfb6\",\n      \"workflowRunId\": \"57804ed3-796a-4f71-8e54-59645078dfb6\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from USDA FoodData through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/usda-fooddata/get-food",
+  "created_at": "2026-12-13T13:06:10.637Z"
+}

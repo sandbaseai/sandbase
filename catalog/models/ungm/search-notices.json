@@ -1,0 +1,129 @@
+{
+  "name": "ungm/search-notices",
+  "display_name": "UNGM Search Notices",
+  "type": "api",
+  "vendor": "UN Global Marketplace",
+  "vendor_slug": "ungm",
+  "description": "Start here to find open UN tenders by keyword, agency (e.g.",
+  "tags": [
+    "api",
+    "ungm",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "ungm",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ungm/search-notices"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "1-based page of 15 rows; `next_page` in the output gives the next one."
+      },
+      "sort": {
+        "type": "string",
+        "example": "deadline_asc",
+        "description": "Sort order. Default: soonest deadline first, as on the site."
+      },
+      "title": {
+        "type": "string",
+        "description": "Text the notice title must contain (the site's Title filter)."
+      },
+      "agencies": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Publishing UN organizations: an abbreviation as shown on UNGM (`UNDP`, `UNICEF`, `WFP`, case-insensitive) or a numeric UNGM agency id (`1` = UNDP). Resolved against the search page's organization list; an unknown value is invalid_input."
+      },
+      "countries": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Beneficiary countries or territories: the English name as listed on UNGM (`Kenya`, `Lao People's Democratic Republic`, case-insensitive) or a numeric UNGM country id (`2403`). An unknown value is invalid_input."
+      },
+      "reference": {
+        "type": "string",
+        "example": "UNDP-LAO-00748",
+        "description": "Agency reference text, e.g. `UNDP-LAO-00748`."
+      },
+      "unspsc_ids": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "description": "UNSPSC node ids (`node_id` from search_unspsc, not the 8-digit UNSPSC code)."
+      },
+      "deadline_to": {
+        "type": "string",
+        "example": "YYYY-MM-DD",
+        "description": "Latest deadline date, ISO `YYYY-MM-DD`. Pattern: ^\\d{4}-\\d{2}-\\d{2}$."
+      },
+      "description": {
+        "type": "string",
+        "description": "Text the notice description must contain."
+      },
+      "notice_types": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"NotSet\"]"
+        ],
+        "description": "Types of opportunity, the site's enum values."
+      },
+      "published_to": {
+        "type": "string",
+        "example": "YYYY-MM-DD",
+        "description": "Latest publication date, ISO `YYYY-MM-DD` (inclusive). Pattern: ^\\d{4}-\\d{2}-\\d{2}$."
+      },
+      "deadline_from": {
+        "type": "string",
+        "example": "YYYY-MM-DD",
+        "description": "Earliest deadline date, ISO `YYYY-MM-DD`. The site's own default search uses today's date here; when omitted, no lower bound is sent. Pattern: ^\\d{4}-\\d{2}-\\d{2}$."
+      },
+      "published_from": {
+        "type": "string",
+        "example": "YYYY-MM-DD",
+        "description": "Earliest publication date, ISO `YYYY-MM-DD` (inclusive). Pattern: ^\\d{4}-\\d{2}-\\d{2}$."
+      },
+      "include_expired": {
+        "type": "boolean",
+        "example": false,
+        "description": "`true` also returns notices whose deadline has passed (the site's IsActive=false). Default: active notices only."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# UNGM Search Notices API\n\nSearch UN procurement notices (procurement opportunities) on UNGM, 15 per page, with the site's filters: title, description and reference text, published and deadline date ranges, publishing agencies (abbreviation or id), beneficiary countries (name or id), UNSPSC node ids and notice types; active notices only by default. Each row carries the notice id, title, agency abbreviation, notice type, reference, beneficiary country, publication date and the deadline as shown (agency local time with its GMT offset) plus a derived UTC instant.\n\n## When to use\n\nStart here to find open UN tenders by keyword, agency (e.g. `UNDP`), country or deadline window; pass a row's `notice_id` to get_notice for the full notice with description, contacts, links and UNSPSC codes. Use search_unspsc to find UNSPSC node ids for the `unspsc_ids` filter.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ungm/search-notices\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `agencies` | array<string> | No | Publishing UN organizations: an abbreviation as shown on UNGM (`UNDP`, `UNICEF`, `WFP`, case-insensitive) or a numeric UNGM agency id (`1` = UNDP). Resolved against the search page's organization list; an unknown value is invalid_input. |\n| `countries` | array<string> | No | Beneficiary countries or territories: the English name as listed on UNGM (`Kenya`, `Lao People's Democratic Republic`, case-insensitive) or a numeric UNGM country id (`2403`). An unknown value is invalid_input. |\n| `deadline_from` | string | No | Earliest deadline date, ISO `YYYY-MM-DD`. The site's own default search uses today's date here; when omitted, no lower bound is sent. Pattern: ^\\d{4}-\\d{2}-\\d{2}$. |\n| `deadline_to` | string | No | Latest deadline date, ISO `YYYY-MM-DD`. Pattern: ^\\d{4}-\\d{2}-\\d{2}$. |\n| `description` | string | No | Text the notice description must contain. |\n| `include_expired` | boolean | No | `true` also returns notices whose deadline has passed (the site's IsActive=false). Default: active notices only. |\n| `notice_types` | array<string> | No | Types of opportunity, the site's enum values. |\n| `page` | number | No | 1-based page of 15 rows; `next_page` in the output gives the next one. |\n| `published_from` | string | No | Earliest publication date, ISO `YYYY-MM-DD` (inclusive). Pattern: ^\\d{4}-\\d{2}-\\d{2}$. |\n| `published_to` | string | No | Latest publication date, ISO `YYYY-MM-DD` (inclusive). Pattern: ^\\d{4}-\\d{2}-\\d{2}$. |\n| `reference` | string | No | Agency reference text, e.g. `UNDP-LAO-00748`. |\n| `sort` | string | No | Sort order. Default: soonest deadline first, as on the site. |\n| `title` | string | No | Text the notice title must contain (the site's Title filter). |\n| `unspsc_ids` | array<number> | No | UNSPSC node ids (`node_id` from search_unspsc, not the 8-digit UNSPSC code). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 15,\n  \"has_next\": false,\n  \"next_page\": null,\n  \"observed_at_ms\": 1797168228670,\n  \"page\": 1,\n  \"page_size\": 15,\n  \"query\": {\n    \"agency_ids\": [],\n    \"country_ids\": [],\n    \"deadline_from\": null,\n    \"deadline_to\": null,\n    \"description\": null,\n    \"include_expired\": false,\n    \"notice_types\": [],\n    \"page\": 1,\n    \"published_from\": null,\n    \"published_to\": null,\n    \"reference\": null,\n    \"sort\": \"deadline_asc\",\n    \"title\": null,\n    \"unspsc_ids\": []\n  },\n  \"records\": [\n    {\n      \"agency\": \"UNDP\",\n      \"beneficiary_country\": \"Sudan\",\n      \"deadline_local\": \"2026-12-13T11:00:00\",\n      \"deadline_text\": \"13-Dec-2026 11:00 (GMT -4.00)\",\n      \"deadline_utc\": \"2026-12-13T15:00:00Z\",\n      \"deadline_utc_offset\": \"-04:00\",\n      \"notice_id\": 324880,\n      \"notice_type\": \"Request for quotation\",\n      \"published_on\": \"2026-12-06\",\n      \"reference\": \"UNDP-SDN-00552,1\",\n      \"remaining_days\": 0.0667986589803241,\n      \"source_url\": \"https://www.ungm.org/Public/Notice/324880\",\n      \"title\": \"Re-advertisement - Construction of two new Water Yards in - White Nile State\"\n    }\n  ],\n  \"source_url\": \"https://www.ungm.org/Public/Notice\",\n  \"total_count\": 0\n}\n```\n\n## Notes\n\n- Data comes from UNGM through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ungm/search-notices",
+  "created_at": "2026-12-13T12:58:34.225Z"
+}

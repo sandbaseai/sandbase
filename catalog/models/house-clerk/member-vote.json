@@ -1,0 +1,69 @@
+{
+  "name": "house-clerk/member-vote",
+  "display_name": "House Clerk Member Vote",
+  "type": "api",
+  "vendor": "U.S. House Clerk",
+  "vendor_slug": "house-clerk",
+  "description": "Answering 'how did member X vote on roll call N of session S of the Cth Congress'.",
+  "tags": [
+    "api",
+    "house-clerk",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "house-clerk",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/house-clerk/member-vote"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "bioguide_id",
+      "congress",
+      "roll",
+      "session_param"
+    ],
+    "properties": {
+      "roll": {
+        "type": "number",
+        "example": 10,
+        "description": "Roll."
+      },
+      "congress": {
+        "type": "number",
+        "example": 101,
+        "description": "Congress."
+      },
+      "bioguide_id": {
+        "type": "string",
+        "example": "O000172",
+        "description": "Biographical Directory of Congress ID, e.g. O000172 (case-insensitive). Pattern: ^[A-Za-z][0-9]{6}$."
+      },
+      "session_param": {
+        "type": "number",
+        "example": 2,
+        "description": "Session."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# House Clerk Member Vote API\n\nHow one House member, identified by Bioguide ID, voted on a given roll call (congress, session, roll call number), with the vote's question, legislation, type, result, date and totals. Read from the same roll call XML as `vote`.\n\n## When to use\n\nAnswering 'how did member X vote on roll call N of session S of the Cth Congress'.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/house-clerk/member-vote\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"bioguide_id\": \"O000172\", \"congress\": 101, \"roll\": 10, \"session_param\": 2}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `bioguide_id` | string | Yes | Biographical Directory of Congress ID, e.g. O000172 (case-insensitive). Pattern: ^[A-Za-z][0-9]{6}$. |\n| `congress` | number | Yes | Congress. |\n| `roll` | number | Yes | Roll. |\n| `session_param` | number | Yes | Session. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"c79753e1c594a42ebe48f705894dde2d27e32c2911435ec84e03db68e09a0082\",\n      \"capability\": \"legislative-votes/member_vote\",\n      \"error\": {\n        \"code\": \"provider_error\",\n        \"message\": \"The data source changed what it returns, and this provider can no longer read it. Retrying will not help until the provider is updated. Nothing was charged.\",\n        \"status\": 502\n      },\n      \"feedbackRef\": \"agk57uaWQNR\",\n      \"feedbackToken\": \"v1.WyJjNzk3NTNlMWM1OTRhNDJlYmU0OGY3MDU4OTRkZGUyZDI3ZTMyYzI5MTE0MzVlYzg0ZTAzZGI2OGUwOWEwMDgyIiwiY2xlcmstaG91c2UtZ292IiwibGVnaXNsYXRpdmUtdm90ZXMvbWVtYmVyX3ZvdG...\",\n      \"provider\": \"clerk-house-gov\",\n      \"providerRequestId\": \"bcb7edd6-3cec-4b9b-863d-bad2f6e3d433\",\n      \"workflowRunId\": \"bcb7edd6-3cec-4b9b-863d-bad2f6e3d433\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from House Clerk through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/house-clerk/member-vote",
+  "created_at": "2026-12-13T12:23:12.018Z"
+}

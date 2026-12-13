@@ -1,0 +1,56 @@
+{
+  "name": "namecheap/auction-detail",
+  "display_name": "Namecheap Auction Detail",
+  "type": "api",
+  "vendor": "Namecheap",
+  "vendor_slug": "namecheap",
+  "description": "Inspect one auction or buy-now sale returned by search_auctions or auctions, or a pasted https://www.namecheap.com/market/{domain}/ URL; `registered_date` tells whether a Market name was previously registered.",
+  "tags": [
+    "api",
+    "namecheap",
+    "dns"
+  ],
+  "capabilities": [
+    "api",
+    "namecheap",
+    "dns"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/namecheap/auction-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "cthy.com",
+        "description": "A domain in Market inventory (`cthy.com`), a Market sale id (`sTUPBW8FT7crRv2tGTtzV6`) or a Market sale URL."
+      },
+      "bid_limit": {
+        "type": "number",
+        "example": 12,
+        "description": "How many of the most recent bids to return."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Namecheap Auction Detail API\n\nOne Namecheap Market sale by domain name, sale id or Market URL: price, minimum bid, bid and bidder counts, end date, renewal price, the domain's prior registration date and third-party metrics (Estibot and GoDaddy values, backlinks, Ahrefs/Semrush/Majestic scores), plus the recent bid history without bidder identities.\n\n## When to use\n\nInspect one auction or buy-now sale returned by search_auctions or auctions, or a pasted https://www.namecheap.com/market/{domain}/ URL; `registered_date` tells whether a Market name was previously registered.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/namecheap/auction-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"cthy.com\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `bid_limit` | number | No | How many of the most recent bids to return. |\n| `id` | string | Yes | A domain in Market inventory (`cthy.com`), a Market sale id (`sTUPBW8FT7crRv2tGTtzV6`) or a Market sale URL. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"ahrefs_domain_rating\": 43,\n  \"backlinks_count\": 933,\n  \"bid_count\": 113,\n  \"bidder_count\": 21,\n  \"bids\": [\n    {\n      \"amount\": 775.03,\n      \"bidder_level\": 200,\n      \"bidder_win_count\": 1,\n      \"created_date\": \"2026-11-05T16:14:49.000Z\",\n      \"index\": 113,\n      \"is_leading_bid\": true,\n      \"is_proxy\": true,\n      \"status\": \"processed\"\n    }\n  ],\n  \"bids_returned\": 12,\n  \"comment_count\": 0,\n  \"domain\": \"cthy.com\",\n  \"end_date\": \"2026-11-05T16:25:00.000Z\",\n  \"end_date_extended_seconds\": 1500,\n  \"estibot_value\": 14000,\n  \"extensions_taken\": 0,\n  \"godaddy_value\": 5727,\n  \"id\": \"sTUPBW8FT7crRv2tGTtzV6\",\n  \"inventory\": null,\n  \"is_partner_sale\": true,\n  \"is_premium_renewal\": false,\n  \"keyword_search_count\": 30,\n  \"keyword_search_query\": \"cthy\",\n  \"majestic_citation_flow\": null,\n  \"majestic_referring_domains\": null,\n  \"majestic_trust_flow\": null,\n  \"min_bid\": 785.03,\n  \"monthly_visitors\": null,\n  \"observed_at_ms\": 1797167839814,\n  \"price\": 775.03,\n  \"registered_date\": \"2003-09-28T00:00:00.000Z\",\n  \"renew_price\": 19.98,\n  \"sale_type\": \"auction\",\n  \"semrush_authority_score\": 5,\n  \"semrush_backlinks\": 8498,\n  \"sold_price\": 0,\n  \"sold_year\": null,\n  \"status\": \"sold\",\n  \"tld\": \"com\",\n  \"updated_date\": \"2026-11-05T19:47:55.000Z\",\n  \"url\": \"https://www.namecheap.com/market/cthy.com/\"\n}\n```\n\n## Notes\n\n- Data comes from Namecheap through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/namecheap/auction-detail",
+  "created_at": "2026-12-13T12:33:30.09Z"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "sunbiz/entity",
+  "display_name": "Florida Sunbiz Entity",
+  "type": "api",
+  "vendor": "Florida Sunbiz",
+  "vendor_slug": "sunbiz",
+  "description": "Look up a Florida corporate registration by document number.",
+  "tags": [
+    "api",
+    "sunbiz",
+    "business-registry"
+  ],
+  "capabilities": [
+    "api",
+    "sunbiz",
+    "business-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sunbiz/entity"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "document_number"
+    ],
+    "properties": {
+      "document_number": {
+        "type": "string",
+        "example": "P01000027088",
+        "description": "Pattern: ^[A-Z0-9]{1,12}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Florida Sunbiz Entity API\n\nLook up a Florida corporate registration by document number. Returns filing attributes, source-labelled officer and registered-agent sections, annual report history and PDF links. Unsupported registration layouts fail explicitly.\n\n## When to use\n\nLook up a Florida corporate registration by document number. Returns filing attributes, source-labelled officer and registered-agent sections, annual report history and PDF links. Unsupported registration layouts fail explicitly.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sunbiz/entity\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"document_number\": \"P01000027088\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `document_number` | string | Yes | Pattern: ^[A-Z0-9]{1,12}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"document_number\": \"P01000027088\",\n  \"entity_type\": \"Florida Profit Corporation\",\n  \"filing_information\": {\n    \"Date Filed\": \"03/15/2001\",\n    \"Document Number\": \"P01000027088\",\n    \"FEI/EIN Number\": \"59-3703636\",\n    \"State\": \"FL\",\n    \"Status\": \"ACTIVE\"\n  },\n  \"filings\": [\n    {\n      \"label\": \"04/02/2026 -- ANNUAL REPORT\",\n      \"url\": \"https://search.sunbiz.org/Inquiry/CorporationSearch/GetDocument?aggregateId=domp-p01000027088-b82e65e9-e463-45df-afd3-6d9515197b20&transactionId=p01000027088...\"\n    }\n  ],\n  \"name\": \"PUBLIX ASSET MANAGEMENT COMPANY\",\n  \"observed_at_ms\": 1797168200031,\n  \"scope\": \"Florida registry source record. Sections retain source labels and text, including officers and registered agent when supplied. Filing links are references, n...\",\n  \"sections\": [\n    {\n      \"heading\": \"Principal Address\",\n      \"text\": \"Principal Address 3300 PUBLIX CORPORATE PKWY LAKELAND, FL 33811 Changed: 03/20/2023\"\n    }\n  ],\n  \"source_url\": \"https://search.sunbiz.org/Inquiry/CorporationSearch/SearchResultDetail?inquiryType=DocumentNumber&aggregateId=domp-p01000027088-b82e65e9-e463-45df-afd3-6d951...\"\n}\n```\n\n## Notes\n\n- Data comes from Florida Sunbiz through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sunbiz/entity",
+  "created_at": "2026-12-13T12:59:53.612Z"
+}

@@ -1,0 +1,80 @@
+{
+  "name": "justwatch/search-titles",
+  "display_name": "JustWatch Search Titles",
+  "type": "api",
+  "vendor": "JustWatch",
+  "vendor_slug": "justwatch",
+  "description": "Start here to find a title id (tm…/ts…) or to check IMDb/TMDB ids; use title_offers for several countries at once and title_detail for the full record.",
+  "tags": [
+    "api",
+    "justwatch",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "justwatch",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/justwatch/search-titles"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "first": {
+        "type": "number",
+        "example": 20,
+        "description": "Page size."
+      },
+      "query": {
+        "type": "string",
+        "example": "inception",
+        "description": "Free text; JustWatch does not resolve IMDb or TMDB ids as queries."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "`next_cursor` from the previous page. Pattern: ^[A-Za-z0-9+/=_-]{1,64}$."
+      },
+      "country": {
+        "type": "string",
+        "example": "US",
+        "description": "ISO 3166-1 alpha-2 country whose catalog and offers are returned (US, DE, GB, BR, ...). A GraphQL argument on JustWatch, not a proxy property. Pattern: ^[A-Z]{2}$."
+      },
+      "language": {
+        "type": "string",
+        "example": "en",
+        "description": "ISO 639-1 language for titles, descriptions and genre names (en, de, fr, ...). Pattern: ^[a-z]{2}$."
+      },
+      "object_types": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"MOVIE\"]"
+        ],
+        "description": "Restrict to movies or shows; default both."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# JustWatch Search Titles API\n\nSearch movies and TV shows by title text for one country; each hit carries its JustWatch id, IMDb/TMDB/Wikidata ids, ratings and the best offer per provider and monetization type in that country.\n\n## When to use\n\nStart here to find a title id (tm…/ts…) or to check IMDb/TMDB ids; use title_offers for several countries at once and title_detail for the full record.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/justwatch/search-titles\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"inception\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country` | string | No | ISO 3166-1 alpha-2 country whose catalog and offers are returned (US, DE, GB, BR, ...). A GraphQL argument on JustWatch, not a proxy property. Pattern: ^[A-Z]{2}$. |\n| `cursor` | string | No | `next_cursor` from the previous page. Pattern: ^[A-Za-z0-9+/=_-]{1,64}$. |\n| `first` | number | No | Page size. |\n| `language` | string | No | ISO 639-1 language for titles, descriptions and genre names (en, de, fr, ...). Pattern: ^[a-z]{2}$. |\n| `object_types` | array<string> | No | Restrict to movies or shows; default both. |\n| `query` | string | Yes | Free text; JustWatch does not resolve IMDb or TMDB ids as queries. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"country\": \"US\",\n  \"items\": [\n    {\n      \"external_ids\": {\n        \"imdb_id\": \"tt1375666\",\n        \"tmdb_id\": \"27205\",\n        \"wikidata_id\": \"Q25188\"\n      },\n      \"full_path\": \"/us/movie/inception\",\n      \"genres\": [\n        {\n          \"name\": \"Mystery & Thriller\",\n          \"short_name\": \"trl\"\n        }\n      ],\n      \"id\": \"tm92641\",\n      \"object_id\": 92641,\n      \"object_type\": \"MOVIE\",\n      \"offer_count\": 29,\n      \"offers\": [\n        {\n          \"available_from\": null,\n          \"available_to\": null,\n          \"country\": \"US\",\n          \"currency\": \"USD\",\n          \"date_created\": \"2026-12-01\",\n          \"element_count\": 0,\n          \"id\": \"b2Z8dG05MjY0MTpVUzp2aXg6YWRzOmhk\",\n          \"monetization_type\": \"ADS\",\n          \"presentation_type\": \"HD\",\n          \"provider\": {\n            \"clear_name\": \"VIX \",\n            \"icon_url\": \"https://images.justwatch.com/icon/306191612/s100/vixtv.jpeg\",\n            \"package_id\": 457,\n            \"short_name\": \"vix\",\n            \"slug\": \"vix\",\n            \"technical_name\": \"vixtv\"\n          },\n          \"retail_price\": null,\n          \"retail_price_value\": null,\n          \"url\": \"https://vix.com/es-es/detail/video-4943327\"\n        }\n      ],\n      \"original_release_year\": 2010,\n      \"poster_url\": \"https://images.justwatch.com/poster/302449148/s332/inception.jpg\",\n      \"runtime\": 148,\n      \"scoring\": {\n        \"imdb_score\": 8.8,\n        \"imdb_votes\": 2897397,\n        \"jw_rating\": 0.97048744334,\n        \"tmdb_popularity\": 58.7796,\n        \"tmdb_score\": 8.373,\n        \"tomato_meter\": 86\n      },\n      \"short_description\": \"A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a CEO, but hi...\",\n      \"title\": \"Inception\",\n      \"url\": \"https://www.justwatch.com/us/movie/inception\"\n    }\n  ],\n  \"language\": \"en\",\n  \"next_cursor\": \"MjA=\",\n  \"observed_at_ms\": 1797167835297,\n  \"query\": \"inception\",\n  \"total_count\": 52\n}\n```\n\n## Notes\n\n- Data comes from JustWatch through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/justwatch/search-titles",
+  "created_at": "2026-12-13T12:35:33.538Z"
+}

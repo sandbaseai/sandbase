@@ -1,0 +1,73 @@
+{
+  "name": "huggingface/model",
+  "display_name": "Hugging Face Model",
+  "type": "api",
+  "vendor": "Hugging Face",
+  "vendor_slug": "huggingface",
+  "description": "One model repository: canonical id, author, license(s), pipeline tag, library, 30-day and all-time downloads, likes, trending score, gating, tags, languages, base models, training datasets, file list, safetensors…",
+  "tags": [
+    "api",
+    "huggingface",
+    "developer"
+  ],
+  "capabilities": [
+    "api",
+    "huggingface",
+    "developer"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/huggingface/model"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Alias of repo_id."
+      },
+      "url": {
+        "type": "string",
+        "description": "Alias of repo_id. A huggingface.co or hf.co model or dataset URL. A /tree, /blob or /resolve suffix is ignored except as a card revision."
+      },
+      "name": {
+        "type": "string",
+        "description": "Alias of repo_id."
+      },
+      "repo": {
+        "type": "string",
+        "description": "Alias of repo_id."
+      },
+      "model": {
+        "type": "string",
+        "description": "Alias of repo_id: a model id or a huggingface.co model URL."
+      },
+      "repo_id": {
+        "type": "string",
+        "example": "owner/name",
+        "description": "Hub repository id `owner/name` (e.g. `meta-llama/Llama-3.1-8B-Instruct`), a legacy top-level name (e.g. `bert-base-uncased`), or a huggingface.co / hf.co URL. model, model_id, url, id, name and repo are aliases. Pass any one; when several are set they must name the same repository."
+      },
+      "model_id": {
+        "type": "string",
+        "description": "Alias of repo_id."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Hugging Face Model API\n\nOne model repository: canonical id, author, license(s), pipeline tag, library, 30-day and all-time downloads, likes, trending score, gating, tags, languages, base models, training datasets, file list, safetensors parameter counts, config architecture, inference providers and the parsed model-card front matter.\n\n## When to use\n\nOne model repository: canonical id, author, license(s), pipeline tag, library, 30-day and all-time downloads, likes, trending score, gating, tags, languages, base models, training datasets, file list, safetensors parameter counts, config architecture, inference providers and the parsed model-card front matter.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/huggingface/model\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | No | Alias of repo_id. |\n| `model` | string | No | Alias of repo_id: a model id or a huggingface.co model URL. |\n| `model_id` | string | No | Alias of repo_id. |\n| `name` | string | No | Alias of repo_id. |\n| `repo` | string | No | Alias of repo_id. |\n| `repo_id` | string | No | Hub repository id `owner/name` (e.g. `meta-llama/Llama-3.1-8B-Instruct`), a legacy top-level name (e.g. `bert-base-uncased`), or a huggingface.co / hf.co URL. model, model_id, url, id, name and repo are aliases. Pass any one; when several are set they must name the same repository. |\n| `url` | string | No | Alias of repo_id. A huggingface.co or hf.co model or dataset URL. A /tree, /blob or /resolve suffix is ignored except as a card revision. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"74ba28a5c6b936215683ec8cd61d3dd4bdac272e289454314f3718d6abf259a3\",\n      \"capability\": \"hub/model\",\n      \"error\": {\n        \"code\": \"missing_option\",\n        \"message\": \"hub/model requires one of repo_id or model or model_id or url or id or name or repo.\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"anxQlh113TQ\",\n      \"feedbackToken\": \"v1.WyI3NGJhMjhhNWM2YjkzNjIxNTY4M2VjOGNkNjFkM2RkNGJkYWMyNzJlMjg5NDU0MzE0ZjM3MThkNmFiZjI1OWEzIiwiaHVnZ2luZ2ZhY2UtY28iLCJodWIvbW9kZWwiLDE3OTcxNjc4Mjdd.X52jAqIFO...\",\n      \"provider\": \"huggingface-co\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from Hugging Face through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/huggingface/model",
+  "created_at": "2026-12-13T12:29:20.071Z"
+}

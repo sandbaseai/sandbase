@@ -100,39 +100,39 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 26,
+  "count": 10,
   "count_approximate": true,
-  "docket_id": 17068597,
+  "docket_id": 10,
   "entries": [
     {
       "attachment_number": null,
       "cited_opinion_ids": [],
-      "description": "MOTION to Vacate, Set Aside or Correct Sentence (28 U.S.C. 2255). NO FURTHER ENTRIES. PLEASE SEE CRIMINAL CASE: 16-cr-541 (CM).Document filed by Grevy Gerard...",
+      "description": "[10586172] Entry of appearance filed by Mr. Thomas M. Hnasko for Jolessa Wade, Leah Turner, Ruby Tsao, Araceli Gutierrez, Danya Granado, Markietta Ford, Bret...",
       "docket_entry_id": null,
-      "docket_id": 17068597,
+      "docket_id": 10,
       "document_id": null,
-      "document_number": 1,
+      "document_number": 10010046439,
       "document_type": null,
-      "entry_date_filed": "2020-04-13",
-      "entry_number": 1,
+      "entry_date_filed": "2018-08-31",
+      "entry_number": 10010046439,
       "is_available": false,
-      "pacer_doc_id": "127026729913",
+      "pacer_doc_id": null,
       "page_count": null,
       "pdf_url": null,
       "short_description": null,
       "snippet": null,
-      "source_url": "https://www.courtlistener.com/docket/17068597/pierre-louis-v-united-states/?order_by=desc#entry-1"
+      "source_url": "https://www.courtlistener.com/docket/10/turner-v-chipotle-mexican-grill/?order_by=desc#entry-10010046439"
     }
   ],
   "next_cursor": null,
-  "observed_at_ms": 1793628589000,
+  "observed_at_ms": 1797167786157,
   "previous_cursor": null,
-  "returned": 26,
-  "source_url": "https://www.courtlistener.com/docket/17068597/feed/"
+  "returned": 10,
+  "source_url": "https://www.courtlistener.com/docket/10/feed/"
 }
 ```
 

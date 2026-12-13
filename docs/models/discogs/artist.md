@@ -86,51 +86,45 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "aliases": [
+  "alexandria": [
     {
-      "id": 840842,
-      "name": "On A Friday",
-      "resource_url": null
+      "alexandriaId": "acb2879738595902454db31dcf0ea1f23c8d52411a0b197896d92085f3d04b46",
+      "capability": "releases/artist",
+      "error": {
+        "code": "upstream_blocked",
+        "message": "The data source blocked the request.",
+        "status": 403
+      },
+      "feedbackRef": "awNjxYWzRrm",
+      "feedbackToken": "v1.WyJhY2IyODc5NzM4NTk1OTAyNDU0ZGIzMWRjZjBlYTFmMjNjOGQ1MjQxMWEwYjE5Nzg5NmQ5MjA4NWYzZDA0YjQ2IiwiZGlzY29ncy1jb20iLCJyZWxlYXNlcy9hcnRpc3QiLDE3OTcxNjc3OTFd.s3yiZ...",
+      "nextStep": {
+        "ifNotFound": {
+          "call": {
+            "capability": "report-missing-data",
+            "options": {
+              "need": "<exactly what data you needed>",
+              "tried": [
+                {
+                  "input": "<exactly what you asked it>",
+                  "outcome": "<what came back, or how it failed>",
+                  "used": "<what you used>"
+                }
+              ]
+            },
+            "provider": "firecrawl"
+          },
+          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
+        }
+      },
+      "provider": "discogs-com",
+      "providerRequestId": "b425bafd-2496-44a7-829c-d89f11b395b7"
     }
   ],
-  "data_quality": null,
-  "groups": [],
-  "id": 3840,
-  "images": [
-    {
-      "height": 2418,
-      "thumbnail_url": "https://i.discogs.com/CddzF4iIebRlkzKwQdygR9FsMN-fe8KGtOUFlu5wy7g/rs:fit/g:sm/q:40/h:300/w:300/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTM4NDAt/MTc2MTY5NDA...",
-      "type": "primary",
-      "url": "https://i.discogs.com/1rOFEc5UAgD22TTmUwBfBmyRCGM3vdM8ghTG-C2iQtU/rs:fit/g:sm/q:90/h:600/w:446/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTM4NDAt/MTc2MTY5NDA...",
-      "width": 1800
-    }
-  ],
-  "members": [
-    {
-      "active": true,
-      "id": 365785,
-      "name": "Colin Greenwood",
-      "resource_url": null
-    }
-  ],
-  "name": "Radiohead",
-  "name_variations": [
-    "Radio Head"
-  ],
-  "observed_at_ms": 1796222400000,
-  "profile": "Electronic and alternative rock (modern rock) band from Oxfordshire, England (United Kingdom).\n\nThe name Radiohead comes from the Talking Heads song, \"Radio ...",
-  "real_name": null,
-  "releases_url": null,
-  "resource_url": null,
-  "source_url": "https://www.discogs.com/service/catalog/api/graphql?operationName=ArtistData&variables=%7B%22discogsId%22%3A3840%7D&extensions=%7B%22persistedQuery%22%3A%7B%...",
-  "url": "https://www.discogs.com/artist/3840-Radiohead",
-  "urls": [
-    "https://www.radiohead.com/"
-  ]
+  "creditsCost": 0
 }
 ```
 

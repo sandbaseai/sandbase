@@ -1,0 +1,81 @@
+{
+  "name": "inpi/search-patents",
+  "display_name": "INPI Search Patents",
+  "type": "api",
+  "vendor": "INPI",
+  "vendor_slug": "inpi",
+  "description": "Find patents by keyword, applicant or inventor; chain `items[].id` into get_patent.",
+  "tags": [
+    "api",
+    "inpi",
+    "intellectual-property"
+  ],
+  "capabilities": [
+    "api",
+    "inpi",
+    "intellectual-property"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/inpi/search-patents"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "q"
+    ],
+    "properties": {
+      "q": {
+        "type": "string",
+        "example": "batterie",
+        "description": "Q."
+      },
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "1-based page; page * per_page must stay within the source's 10000-hit window."
+      },
+      "sort": {
+        "type": "string",
+        "example": "relevance",
+        "description": "Sort."
+      },
+      "order": {
+        "type": "string",
+        "example": "asc",
+        "description": "Sort direction; defaults to desc for date sorts and asc otherwise."
+      },
+      "origins": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"FR\"]"
+        ],
+        "description": "Origins."
+      },
+      "per_page": {
+        "type": "number",
+        "example": 20,
+        "description": "Hits per page (the site's own choices are 20, 50, 100)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# INPI Search Patents API\n\nSearch patents published in France on data.inpi.fr: French national filings (FR), European patents designating France (EP), PCT applications (WO) and supplementary protection certificates (CCP). Full text over titles, abstracts, applicants and inventors; filter by origin; sort by relevance, publication date or title.\n\n## When to use\n\nFind patents by keyword, applicant or inventor; chain `items[].id` into get_patent.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/inpi/search-patents\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"q\": \"batterie\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `order` | string | No | Sort direction; defaults to desc for date sorts and asc otherwise. |\n| `origins` | array<string> | No | Origins. |\n| `page` | number | No | 1-based page; page * per_page must stay within the source's 10000-hit window. |\n| `per_page` | number | No | Hits per page (the site's own choices are 20, 50, 100). |\n| `q` | string | Yes | Q. |\n| `sort` | string | No | Sort. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 20,\n  \"items\": [\n    {\n      \"abstract\": \"Batterie.\\nElle comprend un boîtier, une borne pénétrant par une ouverture dans le boîtier, un joint d'étanchéité entourant la borne de manière à être en cont...\",\n      \"applicants\": [\n        {\n          \"city\": null,\n          \"country\": \"US\",\n          \"identifier\": null,\n          \"name\": \"HONEYWELL INC\"\n        }\n      ],\n      \"application\": {\n        \"country\": \"FR\",\n        \"date\": \"1977-12-09\",\n        \"kind\": \"A\",\n        \"number\": \"7737273\"\n      },\n      \"filing_language\": \"fr\",\n      \"id\": \"FR2373884\",\n      \"inventors\": [],\n      \"ipc_classes\": [\n        \"H01M 50/172\"\n      ],\n      \"origin\": \"FR\",\n      \"priority_claims\": [\n        {\n          \"country\": \"US\",\n          \"date\": \"1976-12-13\",\n          \"kind\": \"A\",\n          \"number\": \"74995076\"\n        }\n      ],\n      \"publication\": {\n        \"country\": \"FR\",\n        \"date\": \"1978-07-07\",\n        \"kind\": \"A1\",\n        \"number\": \"2373884\"\n      },\n      \"title\": \"BATTERIE\",\n      \"url\": \"https://data.inpi.fr/brevets/FR2373884\"\n    }\n  ],\n  \"kind\": \"patent\",\n  \"last_update\": {\n    \"ccp\": \"2026-12-11T04:23:58Z\",\n    \"eu\": \"2026-12-11T04:13:14Z\",\n    \"fr\": \"2026-12-11T04:01:02Z\",\n    \"wo\": \"2026-12-11T04:23:57Z\"\n  },\n  \"next_page\": 2,\n  \"observed_at_ms\": 1797167789617,\n  \"page\": 1,\n  \"per_page\": 20,\n  \"source\": \"data.inpi.fr\",\n  \"total\": 10000,\n  \"total_relation\": \"gte\"\n}\n```\n\n## Notes\n\n- Data comes from INPI through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/inpi/search-patents",
+  "created_at": "2026-12-13T12:29:09.516Z"
+}

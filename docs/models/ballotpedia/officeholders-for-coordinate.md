@@ -90,46 +90,46 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "district_count": 4,
-  "districts": [
+  "alexandria": [
     {
-      "id": 430,
-      "name": "Wisconsin District 2",
-      "offices": [
-        {
-          "branch": "Legislative",
-          "id": 10859,
-          "level": "Federal",
-          "name": "U.S. House Wisconsin District 2",
-          "officeholders": [
-            {
-              "last_name": "Pocan",
-              "name": "Mark Pocan",
-              "partisan_affiliation_code": 2,
-              "party": "Democratic Party",
-              "person_id": 37193,
-              "photo_url": "https://s3.amazonaws.com/ballotpedia-api4/files/thumbs/200/300/400px-Mark_Pocan_official_photo.jpg",
-              "status": "Current",
-              "url": "https://ballotpedia.org/Mark_Pocan"
-            }
-          ]
+      "alexandriaId": "56b00983bfb61aaa0ee15e00fc69e62c09627a395352f91550a641e1ef085b58",
+      "capability": "districts/officeholders_for_coordinate",
+      "error": {
+        "code": "not_found",
+        "message": "Ballotpedia's Who Represents Me has no districts at lat 10, long 10",
+        "status": 404
+      },
+      "feedbackRef": "a4zj4_c4Tgv",
+      "feedbackToken": "v1.WyI1NmIwMDk4M2JmYjYxYWFhMGVlMTVlMDBmYzY5ZTYyYzA5NjI3YTM5NTM1MmY5MTU1MGE2NDFlMWVmMDg1YjU4IiwiYmFsbG90cGVkaWEtb3JnIiwiZGlzdHJpY3RzL29mZmljZWhvbGRlcnNfZm9yX2...",
+      "nextStep": {
+        "ifNotFound": {
+          "call": {
+            "capability": "report-missing-data",
+            "options": {
+              "need": "<exactly what data you needed>",
+              "tried": [
+                {
+                  "input": "<exactly what you asked it>",
+                  "outcome": "<what came back, or how it failed>",
+                  "used": "<what you used>"
+                }
+              ]
+            },
+            "provider": "firecrawl"
+          },
+          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
         }
-      ],
-      "precise_boundary": true,
-      "state": "WI",
-      "type": "Congress"
+      },
+      "provider": "ballotpedia-org",
+      "providerRequestId": "56887163-ac97-4acb-b3f7-62546d0bef62",
+      "workflowRunId": "56887163-ac97-4acb-b3f7-62546d0bef62"
     }
   ],
-  "lat": 43.07545298388,
-  "long": -89.388080960786,
-  "observed_at_ms": 1790230423973,
-  "office_count": 11,
-  "officeholder_count": 18,
-  "source_url": "https://api4.ballotpedia.org/wrm_redistricting?long=-89.388080960786&lat=43.07545298388"
+  "creditsCost": 0
 }
 ```
 

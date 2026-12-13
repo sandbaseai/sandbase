@@ -1,0 +1,66 @@
+{
+  "name": "georgia-sos/search-service-of-process",
+  "display_name": "Georgia Corporations Search Service of Process",
+  "type": "api",
+  "vendor": "Georgia Secretary of State",
+  "vendor_slug": "georgia-sos",
+  "description": "To find lawsuits served on the Secretary of State as agent for a Georgia entity, by defendant or plaintiff name.",
+  "tags": [
+    "api",
+    "georgia-sos",
+    "business-registry"
+  ],
+  "capabilities": [
+    "api",
+    "georgia-sos",
+    "business-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/georgia-sos/search-service-of-process"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "1-based results page, 25 rows per page."
+      },
+      "match": {
+        "type": "string",
+        "example": "contains",
+        "description": "Match."
+      },
+      "query": {
+        "type": "string",
+        "example": "Delta Air Lines",
+        "description": "Query."
+      },
+      "search_type": {
+        "type": "string",
+        "example": "defendant_name",
+        "description": "Search type."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Georgia Corporations Search Service of Process API\n\nSearch the Georgia Secretary of State service-of-process register (POST /SOPSearch) by defendant name, plaintiff name, civil action number or SOP registration number, with Contains / StartsWith / ExactMatch. Returns the results grid: defendant name, SOP control number (e.g. SOP-23073862), filing type, date filed, plaintiff name, case caption, civil action number, court, statutory authority and the site's internal sop_id. 25 rows per page. The SOP detail page is session-gated upstream and not retrieved. No match is a valid empty result.\n\n## When to use\n\nTo find lawsuits served on the Secretary of State as agent for a Georgia entity, by defendant or plaintiff name.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/georgia-sos/search-service-of-process\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"Delta Air Lines\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `match` | string | No | Match. |\n| `page` | number | No | 1-based results page, 25 rows per page. |\n| `query` | string | Yes | Query. |\n| `search_type` | string | No | Search type. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"match\": \"contains\",\n  \"observed_at_ms\": 1797167798499,\n  \"page\": 1,\n  \"query\": \"Delta Air Lines\",\n  \"results\": [\n    {\n      \"case\": \"Abraham Genuth vs. Delta Air Lines\",\n      \"civil_action_number\": \"22MS171417\",\n      \"control_number\": \"SOP-23073862\",\n      \"court\": \"Magistrate Court Of Fulton County\",\n      \"date_filed\": \"2023-03-31\",\n      \"defendant_name\": \"Delta Air Lines\",\n      \"filing_type\": \"Service of Process\",\n      \"plaintiff_name\": \"Abraham Genuth\",\n      \"sop_id\": \"3915360\",\n      \"statutory_authority\": \"O.C.G.A. § 9-11-4(e)(1)\"\n    }\n  ],\n  \"search_type\": \"defendant_name\",\n  \"source_url\": \"https://ecorp.sos.ga.gov/SOPSearch\",\n  \"total_pages\": 1,\n  \"total_records\": 2\n}\n```\n\n## Notes\n\n- Data comes from Georgia Corporations through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/georgia-sos/search-service-of-process",
+  "created_at": "2026-12-13T12:23:22.754Z"
+}

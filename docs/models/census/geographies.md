@@ -90,43 +90,22 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "complete": false,
-  "count": 4,
+  "complete": true,
+  "count": 0,
   "level": null,
   "next_cursor": null,
-  "observed_at_ms": 1789084800000,
-  "query": "San Francisco",
-  "records": [
-    {
-      "fips": {
-        "county": "075",
-        "state": "06"
-      },
-      "for": "county:075",
-      "geo_id": "0500000US06075",
-      "in": [
-        "state:06"
-      ],
-      "level": "county",
-      "record_id": "0500000US06075",
-      "selected": true,
-      "source_url": "https://data.census.gov/api/search?q=San%20Francisco&services=geos&size=10",
-      "sumlevel": "050",
-      "title": "San Francisco County, California",
-      "ucgid": "050XX00US06075"
-    }
-  ],
-  "retrieved_at": "2026-09-11T00:00:00Z",
+  "observed_at_ms": 1797167745049,
+  "query": "acs5",
+  "records": [],
+  "retrieved_at": "2026-12-13T13:15:45Z",
   "schema_version": "1.0.0",
   "source_updated_at": null,
-  "source_url": "https://data.census.gov/api/search?q=San%20Francisco&services=geos&size=10",
-  "warnings": [
-    "skipped `San Francisco city, California` (E600000US0607567000): summary level not supported by `data`"
-  ]
+  "source_url": "https://data.census.gov/api/search?q=acs5&services=geos&size=10",
+  "warnings": []
 }
 ```
 

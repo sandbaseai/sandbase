@@ -1,0 +1,51 @@
+{
+  "name": "house-clerk/member",
+  "display_name": "House Clerk Member",
+  "type": "api",
+  "vendor": "U.S. House Clerk",
+  "vendor_slug": "house-clerk",
+  "description": "You have a Bioguide ID (from `vote`, `member_vote` or a congress.gov URL) and want the member's current profile.",
+  "tags": [
+    "api",
+    "house-clerk",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "house-clerk",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/house-clerk/member"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "bioguide_id"
+    ],
+    "properties": {
+      "bioguide_id": {
+        "type": "string",
+        "example": "O000172",
+        "description": "Bioguide ID (O000172) or a clerk.house.gov/Members/{id} URL."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# House Clerk Member API\n\nOne current House member by Bioguide ID from the Clerk's MemberData.xml roster: names, party, state, district, hometown, office, phone, elected and sworn dates, and committee assignments with rank and leadership.\n\n## When to use\n\nYou have a Bioguide ID (from `vote`, `member_vote` or a congress.gov URL) and want the member's current profile. Former members are not covered.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/house-clerk/member\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"bioguide_id\": \"O000172\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `bioguide_id` | string | Yes | Bioguide ID (O000172) or a clerk.house.gov/Members/{id} URL. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"congress\": 119,\n  \"member\": {\n    \"bioguide_id\": \"O000172\",\n    \"caucus\": \"D\",\n    \"committees\": [\n      {\n        \"code\": \"IF00\",\n        \"kind\": \"committee\",\n        \"leadership\": null,\n        \"name\": \"Committee on Energy and Commerce\",\n        \"rank\": 18\n      }\n    ],\n    \"district\": \"14th\",\n    \"district_number\": 14,\n    \"elected_date\": \"2024-11-05\",\n    \"first_name\": \"Alexandria\",\n    \"formal_name\": \"Ms. Ocasio-Cortez\",\n    \"hometown\": \"East Elmhurst\",\n    \"last_name\": \"Ocasio-Cortez\",\n    \"member_url\": \"https://clerk.house.gov/Members/O000172\",\n    \"middle_name\": null,\n    \"name\": \"Alexandria Ocasio-Cortez\",\n    \"office\": \"250 CHOB\",\n    \"party\": \"D\",\n    \"phone\": \"(202) 225-3965\",\n    \"prior_congress\": 118,\n    \"sort_name\": \"OCASIOCORTEZ,ALEXANDRIA\",\n    \"state\": \"NY\",\n    \"state_district\": \"NY14\",\n    \"state_name\": \"New York\",\n    \"suffix\": null,\n    \"sworn_date\": \"2025-01-03\"\n  },\n  \"observed_at_ms\": 1797167765513,\n  \"publish_date\": \"December 3, 2026\",\n  \"session\": 2,\n  \"source_url\": \"https://clerk.house.gov/xml/lists/MemberData.xml\"\n}\n```\n\n## Notes\n\n- Data comes from House Clerk through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/house-clerk/member",
+  "created_at": "2026-12-13T12:22:07.01Z"
+}

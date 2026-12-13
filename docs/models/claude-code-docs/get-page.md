@@ -90,33 +90,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "chars": 3750,
-  "content": "#### PreToolUse decision control\n\n`PreToolUse` hooks can control whether a tool call proceeds. Unlike other hooks that use a top-level `decision` field, PreT...",
-  "description": "Reference for Claude Code hook events, configuration schema, JSON input/output formats, exit codes, async hooks, HTTP hooks, prompt hooks, and MCP tool hooks.",
-  "language": "en",
-  "markdown_url": "https://code.claude.com/docs/en/hooks.md",
-  "observed_at_ms": 1792515875889,
-  "outline": [
+  "alexandria": [
     {
-      "anchor": "pretooluse-decision-control",
-      "level": 4,
-      "text": "PreToolUse decision control"
+      "alexandriaId": "cd2080b209ea5acbcaabb3e5fa1f5645792f3d75631fd8326af53d71b33c06b3",
+      "capability": "developer-documentation/get_page",
+      "error": {
+        "code": "missing_option",
+        "message": "developer-documentation/get_page requires one of path or url.",
+        "status": 400
+      },
+      "feedbackRef": "agv6dLcF9hR",
+      "feedbackToken": "v1.WyJjZDIwODBiMjA5ZWE1YWNiY2FhYmIzZTVmYTFmNTY0NTc5MmYzZDc1NjMxZmQ4MzI2YWY1M2Q3MWIzM2MwNmIzIiwiY29kZS1jbGF1ZGUtY29tIiwiZGV2ZWxvcGVyLWRvY3VtZW50YXRpb24vZ2V0X3...",
+      "provider": "code-claude-com"
     }
   ],
-  "path": "hooks",
-  "section": {
-    "anchor": "pretooluse-decision-control",
-    "level": 4,
-    "text": "PreToolUse decision control",
-    "url": "https://code.claude.com/docs/en/hooks#pretooluse-decision-control"
-  },
-  "title": "Hooks reference",
-  "truncated": true,
-  "url": "https://code.claude.com/docs/en/hooks"
+  "creditsCost": 0
 }
 ```
 

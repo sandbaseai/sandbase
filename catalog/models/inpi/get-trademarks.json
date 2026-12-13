@@ -1,0 +1,56 @@
+{
+  "name": "inpi/get-trademarks",
+  "display_name": "INPI Get Trademarks",
+  "type": "api",
+  "vendor": "INPI",
+  "vendor_slug": "inpi",
+  "description": "After search_trademarks, or when the office code + application number is known.",
+  "tags": [
+    "api",
+    "inpi",
+    "intellectual-property"
+  ],
+  "capabilities": [
+    "api",
+    "inpi",
+    "intellectual-property"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/inpi/get-trademarks"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "ids"
+    ],
+    "properties": {
+      "ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Trademark ids: office code (FR, EM, WO) followed by the application number."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# INPI Get Trademarks API\n\nFull trademark records for up to 20 site identifiers (FR5275249, EM019408702, WO1936936) from the JSON detail-by-id endpoint: status, dates, Nice classes with goods and services text, applicants, current holders (FR), representatives and the mark image URL.\n\n## When to use\n\nAfter search_trademarks, or when the office code + application number is known.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/inpi/get-trademarks\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"ids\": [\"[]\"]}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `ids` | array<string> | Yes | Trademark ids: office code (FR, EM, WO) followed by the application number. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"77fcf7230ee31c770d866c2df6fe0e81465e16d974453682be1c505cdcf8b5d2\",\n      \"capability\": \"intellectual-property-registers/get_trademarks\",\n      \"error\": {\n        \"code\": \"invalid_option\",\n        \"message\": \"data-inpi-fr/get_trademarks: data/ids/0 must NOT have fewer than 3 characters.\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"apvBg3MEXOD\",\n      \"feedbackToken\": \"v1.WyI3N2ZjZjcyMzBlZTMxYzc3MGQ4NjZjMmRmNmZlMGU4MTQ2NWUxNmQ5NzQ0NTM2ODJiZTFjNTA1Y2RjZjhiNWQyIiwiZGF0YS1pbnBpLWZyIiwiaW50ZWxsZWN0dWFsLXByb3BlcnR5LXJlZ2lzdGVycy...\",\n      \"provider\": \"data-inpi-fr\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from INPI through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/inpi/get-trademarks",
+  "created_at": "2026-12-13T12:29:03.837Z"
+}

@@ -1,0 +1,65 @@
+{
+  "name": "ziprecruiter/search-jobs",
+  "display_name": "ZipRecruiter Search Jobs",
+  "type": "api",
+  "vendor": "ZipRecruiter",
+  "vendor_slug": "ziprecruiter",
+  "description": "Start here to find job detail URLs and company slugs; pass page=next_page to continue.",
+  "tags": [
+    "api",
+    "ziprecruiter",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "ziprecruiter",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ziprecruiter/search-jobs"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "title"
+    ],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "1-based page number; 20 cards per page. Use next_page from the previous call."
+      },
+      "title": {
+        "type": "string",
+        "example": "Video Recorder - Remote",
+        "description": "Job title words, e.g. \"software engineer\" or \"Registered Nurse\". Slugified to ZipRecruiter's Title-Case-Hyphenated directory form."
+      },
+      "location": {
+        "type": "string",
+        "description": "US city and two-letter state, \"City, ST\" (e.g. \"Austin, TX\", \"Los Angeles, CA\"). Omit for the national title page."
+      },
+      "posted_within_days": {
+        "type": "number",
+        "example": 10,
+        "description": "Only postings from the last N days (the site's own date filter, days=; its UI offers 1, 5, 10 and 30). With this or min_annual_pay set, the call uses ZipRecruiter's interactive search (/jobs-search) instead of the directory page."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# ZipRecruiter Search Jobs API\n\nSearch ZipRecruiter US jobs by title, optionally in a city (\"Austin, TX\"), one page of 20 job cards: listing key, jid, title, company, location, salary range (min/max, interval, annualized), employment and location types, benefits, posting/change times, snippet and the job detail URL. Without filters the cards come from the public /Jobs/<Title>/-in-<City>,<ST>[/<page>] directory page; with posted_within_days and/or min_annual_pay they come from the site's interactive search (/jobs-search?days=&refine_by_salary=) with those filters applied server-side. Sponsored placements are mixed in and page composition can vary between fetches.\n\n## When to use\n\nStart here to find job detail URLs and company slugs; pass page=next_page to continue. Filter by posting date (posted_within_days) and annual salary floor (min_annual_pay); title and city/state select the page. Distance, employment-type and location-type filters are not exposed.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ziprecruiter/search-jobs\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"title\": \"Video Recorder - Remote\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `location` | string | No | US city and two-letter state, \"City, ST\" (e.g. \"Austin, TX\", \"Los Angeles, CA\"). Omit for the national title page. |\n| `page` | number | No | 1-based page number; 20 cards per page. Use next_page from the previous call. |\n| `posted_within_days` | number | No | Only postings from the last N days (the site's own date filter, days=; its UI offers 1, 5, 10 and 30). With this or min_annual_pay set, the call uses ZipRecruiter's interactive search (/jobs-search) instead of the directory page. |\n| `title` | string | Yes | Job title words, e.g. \"software engineer\" or \"Registered Nurse\". Slugified to ZipRecruiter's Title-Case-Hyphenated directory form. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"b0a25d5a5766bda351af8634cd8e3d7171fb636b403a06668319c706e75f7d81\",\n      \"capability\": \"jobs/search_jobs\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"The workflow could not find that resource.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"anubDVVtcpN\",\n      \"feedbackToken\": \"v1.WyJiMGEyNWQ1YTU3NjZiZGEzNTFhZjg2MzRjZDhlM2Q3MTcxZmI2MzZiNDAzYTA2NjY4MzE5YzcwNmU3NWY3ZDgxIiwiemlwcmVjcnVpdGVyLWNvbSIsImpvYnMvc2VhcmNoX2pvYnMiLDE3OTcxNjgyMz...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"ziprecruiter-com\",\n      \"providerRequestId\": \"cb3efdc2-571c-4098-85fb-032ef5898eca\",\n      \"workflowRunId\": \"cb3efdc2-571c-4098-85fb-032ef5898eca\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from ZipRecruiter through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ziprecruiter/search-jobs",
+  "created_at": "2026-12-13T13:12:38.529Z"
+}

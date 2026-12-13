@@ -86,7 +86,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -101,7 +101,7 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   ],
   "count": 2,
-  "observed_at_ms": 1791631975351,
+  "observed_at_ms": 1797168772524,
   "page_count": 1,
   "purchasing_group": "Participating Local Government Agencies",
   "purchasing_group_id": "845217101",

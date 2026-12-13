@@ -1,0 +1,51 @@
+{
+  "name": "newegg/product",
+  "display_name": "Newegg Product",
+  "type": "api",
+  "vendor": "Newegg",
+  "vendor_slug": "newegg",
+  "description": "Live price and stock for one Newegg US item number (N82E16814932771, 14-932-771, open-box variant 14-932-771R, or marketplace 9SIB0GJKJ60641): displayed price, list price, instant savings, shipping, 30-day low,…",
+  "tags": [
+    "api",
+    "newegg",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "newegg",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/newegg/product"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "item_number"
+    ],
+    "properties": {
+      "item_number": {
+        "type": "string",
+        "example": "14-932-771R",
+        "description": "Newegg item number as shown by search or open_box: N82E16814932771, 14-932-771, 14-932-771R (open-box unit), 9UC14-932-771 (combo) or 9SIB0GJKJ60641 (marketplace). Pattern: ^[A-Za-z0-9](?:[A-Za-z0-9-]{3,23})[A-Za-z0-9]$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Newegg Product API\n\nLive price and stock for one Newegg US item number (N82E16814932771, 14-932-771, open-box variant 14-932-771R, or marketplace 9SIB0GJKJ60641): displayed price, list price, instant savings, shipping, 30-day low, in-stock flag and quantity indicator, buy limit, condition, seller, warranty and rating. Item numbers come from search or open_box.\n\n## When to use\n\nLive price and stock for one Newegg US item number (N82E16814932771, 14-932-771, open-box variant 14-932-771R, or marketplace 9SIB0GJKJ60641): displayed price, list price, instant savings, shipping, 30-day low, in-stock flag and quantity indicator, buy limit, condition, seller, warranty and rating. Item numbers come from search or open_box.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/newegg/product\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"item_number\": \"14-932-771R\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `item_number` | string | Yes | Newegg item number as shown by search or open_box: N82E16814932771, 14-932-771, 14-932-771R (open-box unit), 9UC14-932-771 (combo) or 9SIB0GJKJ60641 (marketplace). Pattern: ^[A-Za-z0-9](?:[A-Za-z0-9-]{3,23})[A-Za-z0-9]$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"brand\": \"GIGABYTE\",\n  \"category\": {\n    \"category\": \"VGA\",\n    \"department\": \"VGA\",\n    \"group\": \"Components\",\n    \"subcategory\": \"GPUs / Video Graphics Cards\"\n  },\n  \"condition\": {\n    \"is_new\": false,\n    \"is_open_box\": true,\n    \"is_refurbished\": false,\n    \"label\": \"open_box\"\n  },\n  \"images\": [\n    \"https://c1.neweggimages.com/productimage/nb640/14-932-771-02.jpg\"\n  ],\n  \"in_stock\": false,\n  \"is_active\": false,\n  \"item_number\": \"14-932-771R\",\n  \"limit_quantity\": 1,\n  \"model_number\": \"GV-N507TWF3OC-16GD\",\n  \"observed_at_ms\": 1797167845956,\n  \"price\": {\n    \"currency\": \"USD\",\n    \"current\": 1399.99,\n    \"final_with_shipping\": 1399.99,\n    \"free_shipping\": true,\n    \"instant_savings\": 0,\n    \"is_lowest_price\": false,\n    \"list\": 1399.99,\n    \"lowest_30_days\": null,\n    \"map\": null,\n    \"original\": 1419.99,\n    \"price_range_max\": null,\n    \"price_range_min\": null,\n    \"shipping_charge\": 0\n  },\n  \"rating\": {\n    \"average\": 0,\n    \"count\": 0\n  },\n  \"requested_item_number\": \"14-932-771R\",\n  \"retailer\": \"newegg\",\n  \"seller\": {\n    \"name\": \"Newegg\",\n    \"rating\": null,\n    \"review_count\": null,\n    \"sold_by_retailer\": true\n  },\n  \"ships_from\": null,\n  \"source_url\": \"https://www.newegg.com/product/api/ProductRealtime?ItemNumber=14-932-771R\",\n  \"stock_indicator\": 0,\n  \"stock_message\": \"OUT OF STOCK\",\n  \"title\": \"GIGABYTE WindForce GeForce RTX 5070 Ti Graphics Card GV-N507TWF3OC-16GD\",\n  \"url\": \"https://www.newegg.com/gigabyte-windforce-gv-n507twf3oc-16gd-geforce-rtx-5070-ti-16gb-graphics-card-triple-fans/p/N82E16814932771R\",\n  \"warranty\": \"Final Sale Return Policy\"\n}\n```\n\n## Notes\n\n- Data comes from Newegg through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/newegg/product",
+  "created_at": "2026-12-13T12:40:28.754Z"
+}

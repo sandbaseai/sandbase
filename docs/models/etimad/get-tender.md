@@ -88,7 +88,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -131,9 +131,9 @@ Example response published by the data provider, trimmed: lists keep their first
     "entries": [
       {
         "gregorian": "03/11/2026",
-        "hijri": "23/05/1448",
+        "hijri": null,
         "label": "آخر موعد لإستلام الإستفسارات",
-        "text": "03/11/2026 23/05/1448",
+        "text": "03/11/2026 23‏/05‏/1448",
         "time": null
       }
     ],
@@ -151,11 +151,11 @@ Example response published by the data provider, trimmed: lists keep their first
   "initial_guarantee": "ضمان إبتدائى",
   "insurance_required": "نعم",
   "last_offer_presentation_date": "2026-11-08",
-  "observed_at_ms": 1791131846590,
+  "observed_at_ms": 1797168224370,
   "purpose": "تشغيل وصيانة محطة معالجة مياه الصرف الصحي لمدة 5 سنوات لجامعة الملك سعود بن عبدالعزيز للعلوم الصحية التابعة لوزراة الحرس الوطني بالمنطقة الوسطى والغربية",
   "reference_number": "260639010130",
   "source_url": "https://tenders.etimad.sa/Tender/DetailsForVisitor?STenderId=yCXTwlfa9SRZE2o67WnycQ%3D%3D",
-  "status": "معتمدة",
+  "status": "تم فتح العروض الفنية",
   "submission_method": "ملفين منفصلين ( فني ومالي)",
   "tender_id_string": "yCXTwlfa9SRZE2o67WnycQ==",
   "tender_name": "عقد تشغيل وصيانة محطة معالجة مياه الصرف الصحي لمدة 5 سنوات لجامعة الملك سعود بن عبدالعزيز للعلوم الصحية التابعة لوزراة الحرس الوطني بالمنطقة الوسطى والغربية ...",

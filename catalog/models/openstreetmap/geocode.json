@@ -1,0 +1,108 @@
+{
+  "name": "openstreetmap/geocode",
+  "display_name": "OpenStreetMap Geocode",
+  "type": "api",
+  "vendor": "OpenStreetMap",
+  "vendor_slug": "openstreetmap",
+  "description": "Start here to turn a place name (city, neighbourhood, street, POI) into OSM ids, coordinates, a bbox or a boundary polygon.",
+  "tags": [
+    "api",
+    "openstreetmap",
+    "geocoding"
+  ],
+  "capabilities": [
+    "api",
+    "openstreetmap",
+    "geocoding"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/openstreetmap/geocode"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://nominatim.openstreetmap.org/search?q=..",
+        "description": "A pasted Nominatim search URL (`https://nominatim.openstreetmap.org/search?q=..` or structured `street`/`city`/... parameters, `countrycodes`, `limit`, `polygon_geojson`, `accept-language`). Fills every field not given explicitly; explicit inputs win."
+      },
+      "city": {
+        "type": "string",
+        "description": "City."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Results per page (Nominatim caps at 40)."
+      },
+      "query": {
+        "type": "string",
+        "example": "Moinhos de Vento, Porto Alegre",
+        "description": "Free-text query, e.g. `Moinhos de Vento, Porto Alegre`. Mutually exclusive with the structured fields."
+      },
+      "state": {
+        "type": "string",
+        "description": "State."
+      },
+      "county": {
+        "type": "string",
+        "description": "County."
+      },
+      "street": {
+        "type": "string",
+        "example": "<housenumber> <streetname>",
+        "description": "`<housenumber> <streetname>` (structured query)."
+      },
+      "country": {
+        "type": "string",
+        "description": "Country."
+      },
+      "polygon": {
+        "type": "boolean",
+        "example": false,
+        "description": "Include the place geometry as GeoJSON (`polygon_geojson=1`)."
+      },
+      "language": {
+        "type": "string",
+        "example": "accept-language",
+        "description": "BCP-47 language for names (`accept-language`), e.g. `pt-BR`; the source default (English) when omitted."
+      },
+      "postalcode": {
+        "type": "string",
+        "description": "Postalcode."
+      },
+      "continuation": {
+        "type": "string",
+        "description": "Opaque continuation from a previous page (the excluded place ids)."
+      },
+      "country_codes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Restrict results to these ISO 3166-1 alpha-2 countries."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# OpenStreetMap Geocode API\n\nGeocode a free-text query (`query`) or a structured address (`street`, `city`, `county`, `state`, `country`, `postalcode`) with Nominatim (`GET nominatim.openstreetmap.org/search`, format jsonv2, addressdetails and extratags on). Returns places with their OSM type and id, coordinates, category/type, address breakdown and bounding box; with `polygon: true` also the boundary GeoJSON, so a city or neighbourhood polygon can feed `search_elements`. Continues with `continuation` (Nominatim `exclude_place_ids`). Accepts a pasted Nominatim search URL in `url`. One Nominatim request per call (usage policy: at most 1 request/s, identifying User-Agent, no autocomplete or bulk geocoding); every output carries the ODbL `attribution`.\n\n## When to use\n\nStart here to turn a place name (city, neighbourhood, street, POI) into OSM ids, coordinates, a bbox or a boundary polygon.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/openstreetmap/geocode\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `city` | string | No | City. |\n| `continuation` | string | No | Opaque continuation from a previous page (the excluded place ids). |\n| `country` | string | No | Country. |\n| `country_codes` | array<string> | No | Restrict results to these ISO 3166-1 alpha-2 countries. |\n| `county` | string | No | County. |\n| `language` | string | No | BCP-47 language for names (`accept-language`), e.g. `pt-BR`; the source default (English) when omitted. |\n| `limit` | number | No | Results per page (Nominatim caps at 40). |\n| `polygon` | boolean | No | Include the place geometry as GeoJSON (`polygon_geojson=1`). |\n| `postalcode` | string | No | Postalcode. |\n| `query` | string | No | Free-text query, e.g. `Moinhos de Vento, Porto Alegre`. Mutually exclusive with the structured fields. |\n| `state` | string | No | State. |\n| `street` | string | No | `<housenumber> <streetname>` (structured query). |\n| `url` | string | No | A pasted Nominatim search URL (`https://nominatim.openstreetmap.org/search?q=..` or structured `street`/`city`/... parameters, `countrycodes`, `limit`, `polygon_geojson`, `accept-language`). Fills every field not given explicitly; explicit inputs win. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"7ddb5ab65d5837c704a91832f7f3b97c49fc951c45014739d4dd55f618715936\",\n      \"capability\": \"places/geocode\",\n      \"error\": {\n        \"code\": \"invalid_option\",\n        \"message\": \"The workflow rejected these input options: provide a non-blank `query` or at least one structured field (street, city, county, state, country, postalcode)\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"angXuVjwxyy\",\n      \"feedbackToken\": \"v1.WyI3ZGRiNWFiNjVkNTgzN2M3MDRhOTE4MzJmN2YzYjk3YzQ5ZmM5NTFjNDUwMTQ3MzlkNGRkNTVmNjE4NzE1OTM2Iiwib3BlbnN0cmVldG1hcC1vcmciLCJwbGFjZXMvZ2VvY29kZSIsMTc5NzE2Nzg1MV...\",\n      \"provider\": \"openstreetmap-org\",\n      \"providerRequestId\": \"d32ff534-980a-4f4a-82ec-f9c207bb3863\",\n      \"workflowRunId\": \"d32ff534-980a-4f4a-82ec-f9c207bb3863\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from OpenStreetMap through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/openstreetmap/geocode",
+  "created_at": "2026-12-13T12:41:23.229Z"
+}

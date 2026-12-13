@@ -70,7 +70,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -80,12 +80,12 @@ Example response published by the data provider, trimmed: lists keep their first
       "id": "19",
       "listing_url": "https://www.bidnetdirect.com/public/solicitations/alabama-19",
       "name": "Alabama",
-      "open_count": 268,
+      "open_count": 250,
       "slug": "alabama",
       "slug_id": "alabama-19"
     }
   ],
-  "observed_at_ms": 1791631963435,
+  "observed_at_ms": 1797168772529,
   "source_url": "https://www.bidnetdirect.com/public/solicitations/categories/byLocations"
 }
 ```

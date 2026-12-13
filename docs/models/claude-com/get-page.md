@@ -88,35 +88,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "chars": 3627,
-  "content": "# Claude Sonnet 4 now supports 1M tokens of context\n\n***Update:** Now available on Google Cloud's Vertex AI (Aug 26, 2025)*\n\nClaude Sonnet 4 now supports up ...",
-  "description": "Claude Sonnet 4 now supports up to 1 million tokens of context—a 5x increase that lets you process entire codebases, synthesize extensive document sets, and ...",
-  "facts": [
+  "alexandria": [
     {
-      "label": "Category",
-      "value": "Announcements"
+      "alexandriaId": "dd41b3b06c0df3b633880147c3ef963a2ce8fb53819a43bf2181465636732319",
+      "capability": "product-website/get_page",
+      "error": {
+        "code": "missing_option",
+        "message": "product-website/get_page requires one of url or path.",
+        "status": 400
+      },
+      "feedbackRef": "aBcJngrDX2t",
+      "feedbackToken": "v1.WyJkZDQxYjNiMDZjMGRmM2I2MzM4ODAxNDdjM2VmOTYzYTJjZThmYjUzODE5YTQzYmYyMTgxNDY1NjM2NzMyMzE5IiwiY2xhdWRlLWNvbSIsInByb2R1Y3Qtd2Vic2l0ZS9nZXRfcGFnZSIsMTc5NzE2Nz...",
+      "provider": "claude-com"
     }
   ],
-  "kind": "article",
-  "markdown_url": null,
-  "observed_at_ms": 1792694709524,
-  "outline": [
-    {
-      "anchor": "longer-context-more-use-cases",
-      "level": 3,
-      "text": "Longer context, more use cases"
-    }
-  ],
-  "path": "resources/articles/1m-context",
-  "published_date": "2025-08-12",
-  "section": null,
-  "title": "Claude Sonnet 4 now supports 1M tokens of context",
-  "truncated": true,
-  "url": "https://claude.com/resources/articles/1m-context"
+  "creditsCost": 0
 }
 ```
 

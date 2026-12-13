@@ -1,0 +1,64 @@
+{
+  "name": "usaspending/recipients-recipient",
+  "display_name": "USAspending Recipients Recipient",
+  "type": "api",
+  "vendor": "USAspending",
+  "vendor_slug": "usaspending",
+  "description": "Recipient profile by USAspending recipient_id (hash with -C/-P/-R level) or 12-character UEI: names, identifiers, parent, business types, location and transaction obligations for the latest 12 months or a fiscal year,…",
+  "tags": [
+    "api",
+    "usaspending",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "usaspending",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/usaspending/recipients-recipient"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "uei": {
+        "type": "string",
+        "description": "Resolved through the recipient list endpoint (several seconds upstream); prefer recipient_id when known. Pattern: ^[A-Za-z0-9]{12}$."
+      },
+      "fiscal_year": {
+        "type": "number",
+        "example": 2008,
+        "description": "Period for the headline totals; omitted = latest trailing 12 months."
+      },
+      "fiscal_years": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "description": "Fiscal years to break obligations down by (one upstream request each)."
+      },
+      "recipient_id": {
+        "type": "string",
+        "description": "Pattern: ^[0-9a-fA-F-]{36}-[CPRcpr]$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# USAspending Recipients Recipient API\n\nRecipient profile by USAspending recipient_id (hash with -C/-P/-R level) or 12-character UEI: names, identifiers, parent, business types, location and transaction obligations for the latest 12 months or a fiscal year, plus per-fiscal-year obligations for the years requested.\n\n## When to use\n\nRecipient profile by USAspending recipient_id (hash with -C/-P/-R level) or 12-character UEI: names, identifiers, parent, business types, location and transaction obligations for the latest 12 months or a fiscal year, plus per-fiscal-year obligations for the years requested.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/usaspending/recipients-recipient\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `fiscal_year` | number | No | Period for the headline totals; omitted = latest trailing 12 months. |\n| `fiscal_years` | array<number> | No | Fiscal years to break obligations down by (one upstream request each). |\n| `recipient_id` | string | No | Pattern: ^[0-9a-fA-F-]{36}-[CPRcpr]$. |\n| `uei` | string | No | Resolved through the recipient list endpoint (several seconds upstream); prefer recipient_id when known. Pattern: ^[A-Za-z0-9]{12}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"14bf770c77d0337bcbd036878c0479d944bbb278ad70d7df7a5a2978608ab540\",\n      \"capability\": \"recipients/recipient\",\n      \"error\": {\n        \"code\": \"missing_option\",\n        \"message\": \"recipients/recipient requires one of recipient_id or uei.\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"alBe7w-F-WC\",\n      \"feedbackToken\": \"v1.WyIxNGJmNzcwYzc3ZDAzMzdiY2JkMDM2ODc4YzA0NzlkOTQ0YmJiMjc4YWQ3MGQ3ZGY3YTVhMjk3ODYwOGFiNTQwIiwidXNhc3BlbmRpbmctZ292IiwicmVjaXBpZW50cy9yZWNpcGllbnQiLDE3OTcxNj...\",\n      \"provider\": \"usaspending-gov\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from USAspending through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/usaspending/recipients-recipient",
+  "created_at": "2026-12-13T13:07:38.907Z"
+}

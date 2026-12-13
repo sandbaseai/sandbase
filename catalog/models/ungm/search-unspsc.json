@@ -1,0 +1,51 @@
+{
+  "name": "ungm/search-unspsc",
+  "display_name": "UNGM Search Unspsc",
+  "type": "api",
+  "vendor": "UN Global Marketplace",
+  "vendor_slug": "ungm",
+  "description": "To turn a product or service keyword (`solar`, `vaccines`, `consulting`) into UNSPSC node ids before filtering search_notices.",
+  "tags": [
+    "api",
+    "ungm",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "ungm",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ungm/search-unspsc"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "query": {
+        "type": "string",
+        "example": "solar",
+        "description": "Keyword matched against UNSPSC category titles and codes."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# UNGM Search Unspsc API\n\nSearch the UNSPSC category taxonomy UNGM uses to classify notices and awards, by keyword. Returns the matching categories with their UNGM node ids (the value search_notices takes in `unspsc_ids`), UNSPSC codes, titles, depth and whether each row is a match or an ancestor shown for context.\n\n## When to use\n\nTo turn a product or service keyword (`solar`, `vaccines`, `consulting`) into UNSPSC node ids before filtering search_notices. Only rows with `selectable: true` (family level and below) can be used as filters.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ungm/search-unspsc\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"solar\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query` | string | Yes | Keyword matched against UNSPSC category titles and codes. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 42,\n  \"match_count\": 12,\n  \"observed_at_ms\": 1797168230660,\n  \"query\": \"solar\",\n  \"records\": [\n    {\n      \"code\": \"B\",\n      \"depth\": 0,\n      \"is_match\": false,\n      \"node_id\": 101,\n      \"selectable\": false,\n      \"title\": \"Industrial Equipment & Tools\"\n    }\n  ],\n  \"source_url\": \"https://www.ungm.org/UNSPSC/Search\"\n}\n```\n\n## Notes\n\n- Data comes from UNGM through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ungm/search-unspsc",
+  "created_at": "2026-12-13T12:58:36.97Z"
+}

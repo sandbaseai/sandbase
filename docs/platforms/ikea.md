@@ -1,18 +1,24 @@
-# IKEA API: 2 endpoints with pricing and code examples
+# IKEA API: 8 endpoints with pricing and code examples
 
-Call 2 IKEA endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 8 IKEA endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
+| [`ikea/availability`](../models/ikea/availability.md) | Per-store stock and home-delivery or click-and-collect availability of an IKEA article in any IKEA market on www.ikea.com, with store… | $0.01 per call |
+| [`ikea/discover`](../models/ikea/discover.md) | Discover product cards on the first page of an IKEA category in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts such… | $0.01 per call |
+| [`ikea/materials-care`](../models/ikea/materials-care.md) | Read component materials and care instructions of an IKEA product in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts… | $0.01 per call |
 | [`ikea/product`](../models/ikea/product.md) | Get one IKEA product by URL with name, price, images, dimensions, materials, rating and store stock when a store ID is given. | $0.00015 per call |
+| [`ikea/reviews`](../models/ikea/reviews.md) | Read review excerpts embedded on an IKEA product page in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts such as… | $0.01 per call |
+| [`ikea/safety-documents`](../models/ikea/safety-documents.md) | Read IKEA product safety warnings and links to assembly or care PDFs in any IKEA market on www.ikea.com (/{country}/{language}/… | $0.01 per call |
 | [`ikea/search`](../models/ikea/search.md) | Search IKEA's US store by keyword and get title, price, rating, and image for each product in one normalized response. | about $0.00085 per call |
+| [`ikea/variants`](../models/ikea/variants.md) | Read source-linked color/style alternatives of an IKEA product in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts such… | $0.01 per call |
 
 ## Quick start
 
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "ikea/product", "url": "https://www.ikea.com/us/en/p/billy-bookcase-white-20522046/"}'
+  -d '{"model": "ikea/availability"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

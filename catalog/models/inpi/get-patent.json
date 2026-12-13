@@ -1,0 +1,51 @@
+{
+  "name": "inpi/get-patent",
+  "display_name": "INPI Get Patent",
+  "type": "api",
+  "vendor": "INPI",
+  "vendor_slug": "inpi",
+  "description": "When the publication number with its country prefix is known.",
+  "tags": [
+    "api",
+    "inpi",
+    "intellectual-property"
+  ],
+  "capabilities": [
+    "api",
+    "inpi",
+    "intellectual-property"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/inpi/get-patent"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "FR20242952-032",
+        "description": "Publication country code + number, e.g. EP1035843."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# INPI Get Patent API\n\nOne patent record by publication identifier (EP1035843, FR3145888, WO9918941): title, publication and application references, applicants, inventors, IPC classes, priority claims and abstract.\n\n## When to use\n\nWhen the publication number with its country prefix is known.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/inpi/get-patent\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"FR20242952-032\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Publication country code + number, e.g. EP1035843. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"b22e14ad1be658a821dec30edec201cc0c1600a131c8261e5cd02af61f1e38cb\",\n      \"capability\": \"intellectual-property-registers/get_patent\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"no patent record for FR20242952032\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"ayAqyaXzZQV\",\n      \"feedbackToken\": \"v1.WyJiMjJlMTRhZDFiZTY1OGE4MjFkZWMzMGVkZWMyMDFjYzBjMTYwMGExMzFjODI2MWU1Y2QwMmFmNjFmMWUzOGNiIiwiZGF0YS1pbnBpLWZyIiwiaW50ZWxsZWN0dWFsLXByb3BlcnR5LXJlZ2lzdGVycy...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"data-inpi-fr\",\n      \"providerRequestId\": \"4e274efc-aee1-4ad4-878b-d27079fffb45\",\n      \"workflowRunId\": \"4e274efc-aee1-4ad4-878b-d27079fffb45\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from INPI through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/inpi/get-patent",
+  "created_at": "2026-12-13T12:28:58.556Z"
+}

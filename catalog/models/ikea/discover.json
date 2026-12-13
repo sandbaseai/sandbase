@@ -1,0 +1,51 @@
+{
+  "name": "ikea/discover",
+  "display_name": "IKEA Discover",
+  "type": "api",
+  "vendor": "IKEA",
+  "vendor_slug": "ikea",
+  "description": "Discover product cards on the first page of an IKEA category in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts such as /us/en/, /gb/en/, /de/de/, /ae/ar/ or /jp/ja/), with prices in that market's…",
+  "tags": [
+    "api",
+    "ikea",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "ikea",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ikea/discover"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.ikea.com/us/en/p/billy-bookcase-white-20522046/",
+        "description": "Canonical IKEA category URL on www.ikea.com for a supported /{country}/{language}/ market, or the same path on a regional IKEA domain (ikea.nl/p/..., www.ikea.be/fr/p/..., ikea.de/de/de/p/...), which is normalized to www.ikea.com. No query or fragment. Pattern: ^(?:https://www\\.ikea\\.com/(?:ae/(?:ar|en)|at/(?:de|en)|au/en|be/(?:en|fr|nl)|bh/(?:ar|en)|ca/(?:en|fr)|ch/(?:de|en|fr|it)|cl/es|co/es|cz/(?:cs|en)|de/(?:de|en)|dk/da|ee/(?:en|et|ru)|eg/(?:ar|en)|es/(?:ca|en|es|eu|gl)|fi/(?:en|fi|sv)|fr/fr|gb/en|hr/hr|hu/hu|ie/en|il/he|in/en|it/it|jo/(?:ar|en)|jp/(?:en|ja)|kr/(?:en|ko)|kw/(?:ar|en)|lt/(?:en|lt|ru)|lv/(?:en|lv|ru)|ma/(?:ar|en|fr)|mx/(?:en|es)|my/(?:en|ms)|nl/(?:en|nl)|no/(?:en|no)|nz/en|om/(?:ar|en)|ph/en|pl/pl|pt/(?:en|pt)|qa/(?:ar|en)|ro/ro|rs/sr|sa/(?:ar|en)|se/(?:en|sv)|sg/en|si/sl|sk/sk|th/(?:en|th)|us/(?:en|es))/|https://(?:www\\.)?ikea\\.(?:ae|at|be|bh|ca|ch|cl|co\\.il|co\\.jp|co\\.nz|co\\.th|co\\.uk|com\\.au|com\\.co|com\\.eg|com\\.mx|com\\.my|com\\.sg|cz|de|dk|ee|eg|fi|fr|hr|hu|ie|in|it|jo|jp|kr|lt|lv|ma|mx|nl|no|om|ph|pl|pt|qa|ro|rs|sa|se|sg|si|sk|us)/(?:[a-z]{2}/){0,2})cat/[a-z0-9]+(?:-[a-z0-9]+)*/$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# IKEA Discover API\n\nDiscover product cards on the first page of an IKEA category in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts such as /us/en/, /gb/en/, /de/de/, /ae/ar/ or /jp/ja/), with prices in that market's currency. Partial collection only; no filtering or pagination. Follow a returned product URL for detail.\n\n## When to use\n\nDiscover product cards on the first page of an IKEA category in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts such as /us/en/, /gb/en/, /de/de/, /ae/ar/ or /jp/ja/), with prices in that market's currency. Partial collection only; no filtering or pagination. Follow a returned product URL for detail.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ikea/discover\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.ikea.com/us/en/p/billy-bookcase-white-20522046/\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Canonical IKEA category URL on www.ikea.com for a supported /{country}/{language}/ market, or the same path on a regional IKEA domain (ikea.nl/p/..., www.ikea.be/fr/p/..., ikea.de/de/de/p/...), which is normalized to www.ikea.com. No query or fragment. Pattern: ^(?:https://www\\.ikea\\.com/(?:ae/(?:ar/en)/at/(?:de/en)/au/en/be/(?:en/fr/nl)/bh/(?:ar/en)/ca/(?:en/fr)/ch/(?:de/en/fr/it)/cl/es/co/es/cz/(?:cs/en)/de/(?:de/en)/dk/da/ee/(?:en/et/ru)/eg/(?:ar/en)/es/(?:ca/en/es/eu/gl)/fi/(?:en/fi/sv)/fr/fr/gb/en/hr/hr/hu/hu/ie/en/il/he/in/en/it/it/jo/(?:ar/en)/jp/(?:en/ja)/kr/(?:en/ko)/kw/(?:ar/en)/lt/(?:en/lt/ru)/lv/(?:en/lv/ru)/ma/(?:ar/en/fr)/mx/(?:en/es)/my/(?:en/ms)/nl/(?:en/nl)/no/(?:en/no)/nz/en/om/(?:ar/en)/ph/en/pl/pl/pt/(?:en/pt)/qa/(?:ar/en)/ro/ro/rs/sr/sa/(?:ar/en)/se/(?:en/sv)/sg/en/si/sl/sk/sk/th/(?:en/th)/us/(?:en/es))//https://(?:www\\.)?ikea\\.(?:ae/at/be/bh/ca/ch/cl/co\\.il/co\\.jp/co\\.nz/co\\.th/co\\.uk/com\\.au/com\\.co/com\\.eg/com\\.mx/com\\.my/com\\.sg/cz/de/dk/ee/eg/fi/fr/hr/hu/ie/in/it/jo/jp/kr/lt/lv/ma/mx/nl/no/om/ph/pl/pt/qa/ro/rs/sa/se/sg/si/sk/us)/(?:[a-z]{2}/){0,2})cat/[a-z0-9]+(?:-[a-z0-9]+)*/$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"52e60a603f4a934622f0559fd51b0a75dd662f0f1b4bdb4909cc93f714e1f081\",\n      \"capability\": \"products/discover\",\n      \"error\": {\n        \"code\": \"invalid_option\",\n        \"message\": \"ikea-com/discover: data/url must match pattern \\\"^(?:https://www\\\\.ikea\\\\.com/(?:ae/(?:ar|en)|at/(?:de|en)|au/en|be/(?:en|fr|nl)|bh/(?:ar|en)|ca/(?:en|fr)|ch/(?...\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"a1e4bHsQgG9\",\n      \"feedbackToken\": \"v1.WyI1MmU2MGE2MDNmNGE5MzQ2MjJmMDU1OWZkNTFiMGE3NWRkNjYyZjBmMWI0YmRiNDkwOWNjOTNmNzE0ZTFmMDgxIiwiaWtlYS1jb20iLCJwcm9kdWN0cy9kaXNjb3ZlciIsMTc5NzE2NzgzMF0.aPqgEj...\",\n      \"provider\": \"ikea-com\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from IKEA through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ikea/discover",
+  "created_at": "2026-12-13T12:29:04.957Z"
+}

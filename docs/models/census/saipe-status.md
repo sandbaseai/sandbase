@@ -70,33 +70,33 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "directory_url": "https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-state-and-county/",
+  "directory_url": "https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-state-and-county/",
   "files": [
     {
       "content_hash": null,
-      "file_name": "est24-ak.txt",
+      "file_name": "est25-ak.txt",
       "kind": "state",
       "last_modified": null,
-      "listing_modified": "2026-01-27 10:47",
+      "listing_modified": "2026-12-10 08:16",
       "listing_size": "8.0K",
       "publication_id": null,
       "record_count": null,
       "size_bytes": null,
       "state": "AK",
-      "url": "https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-state-and-county/est24-ak.txt"
+      "url": "https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-state-and-county/est25-ak.txt"
     }
   ],
-  "layout_url": "https://www2.census.gov/programs-surveys/saipe/technical-documentation/file-layouts/state-county/2024-estimate-layout.txt",
-  "observed_at_ms": 1792345692964,
-  "publication_id": "saipe2024:est24all.txt:2026-01-27T15:47:47Z",
-  "published_at": "2026-01-27T15:47:47Z",
-  "retrieved_at": "2026-10-18T17:48:12Z",
+  "layout_url": "https://www2.census.gov/programs-surveys/saipe/technical-documentation/file-layouts/state-county/2025-estimate-layout.txt",
+  "observed_at_ms": 1797167748927,
+  "publication_id": "saipe2025:est25all.txt:2026-12-10T15:17:19Z",
+  "published_at": "2026-12-10T15:17:19Z",
+  "retrieved_at": "2026-12-13T13:15:48Z",
   "source_url": "https://www2.census.gov/programs-surveys/saipe/datasets/",
-  "year": 2024,
+  "year": 2025,
   "years_available": [
     1989
   ]

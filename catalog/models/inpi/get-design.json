@@ -1,0 +1,51 @@
+{
+  "name": "inpi/get-design",
+  "display_name": "INPI Get Design",
+  "type": "api",
+  "vendor": "INPI",
+  "vendor_slug": "inpi",
+  "description": "When a design id from search_designs is known.",
+  "tags": [
+    "api",
+    "inpi",
+    "intellectual-property"
+  ],
+  "capabilities": [
+    "api",
+    "inpi",
+    "intellectual-property"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/inpi/get-design"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "FR20242952-032",
+        "description": "FR{application number}-{design index} or WODM/{number}-{index}."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# INPI Get Design API\n\nOne design record by site identifier (FR20242952-032 or WODM/095896-002): title, status, dates, publication, Locarno classes, applicants, representatives and reproductions.\n\n## When to use\n\nWhen a design id from search_designs is known.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/inpi/get-design\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"FR20242952-032\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | FR{application number}-{design index} or WODM/{number}-{index}. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"applicants\": [\n    {\n      \"city\": \"Paris\",\n      \"country\": \"FR\",\n      \"identifier\": null,\n      \"name\": \"Audibet Marc\"\n    }\n  ],\n  \"application_date\": \"2024-07-02\",\n  \"application_number\": \"20242952\",\n  \"design_reference\": \"032\",\n  \"designs_in_application\": \"33\",\n  \"expiry_date\": \"2029-07-02\",\n  \"id\": \"FR20242952-032\",\n  \"last_update\": {\n    \"fr\": \"2026-12-04T04:49:19Z\",\n    \"wo\": \"2026-12-11T04:37:22Z\"\n  },\n  \"locarno_classes\": [\n    \"0301\"\n  ],\n  \"observed_at_ms\": 1797167787865,\n  \"office\": \"FR\",\n  \"publication_date\": \"2024-08-16\",\n  \"publication_identifier\": \"2024-17\",\n  \"registration_number\": \"20242952\",\n  \"representatives\": [\n    {\n      \"city\": \"Paris\",\n      \"country\": \"FR\",\n      \"identifier\": null,\n      \"name\": \"COHEN-SOLAL Lyne\"\n    }\n  ],\n  \"source\": \"data.inpi.fr\",\n  \"status\": \"Registered\",\n  \"title\": \"sac\",\n  \"url\": \"https://data.inpi.fr/dessins_modeles/FR20242952-032\",\n  \"views\": [\n    {\n      \"number\": \"1129923\",\n      \"title\": \"Reproduction 32.1 : sac noir anse obsidienne étiquette Chanel céramique synthétique.\"\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from INPI through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/inpi/get-design",
+  "created_at": "2026-12-13T12:28:54.97Z"
+}

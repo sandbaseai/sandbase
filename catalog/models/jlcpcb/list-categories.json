@@ -1,0 +1,49 @@
+{
+  "name": "jlcpcb/list-categories",
+  "display_name": "JLCPCB Parts List Categories",
+  "type": "api",
+  "vendor": "JLCPCB",
+  "vendor_slug": "jlcpcb",
+  "description": "Discover category names and ids before a category search.",
+  "tags": [
+    "api",
+    "jlcpcb",
+    "product-data"
+  ],
+  "capabilities": [
+    "api",
+    "jlcpcb",
+    "product-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/jlcpcb/list-categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "category_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Top-level category id (source componentSortKeyId) to expand."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# JLCPCB Parts List Categories API\n\nThe JLCPCB parts library taxonomy. Without input: every top-level category with its part count and subcategory count. With category_id: that category and its second-level subcategories. Names feed search_parts' category and subcategory filters; URLs point at the category browse pages.\n\n## When to use\n\nDiscover category names and ids before a category search.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/jlcpcb/list-categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | number | No | Top-level category id (source componentSortKeyId) to expand. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"categories\": [\n    {\n      \"component_count\": 1014400,\n      \"id\": 2,\n      \"name\": \"Capacitors\",\n      \"subcategory_count\": 21,\n      \"url\": \"https://jlcpcb.com/parts/1st/Capacitors_2\",\n      \"uuid\": \"385244332062031874\"\n    }\n  ],\n  \"count\": 58,\n  \"observed_at_ms\": 1797167833615\n}\n```\n\n## Notes\n\n- Data comes from JLCPCB Parts through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/jlcpcb/list-categories",
+  "created_at": "2026-12-13T12:35:14.927Z"
+}

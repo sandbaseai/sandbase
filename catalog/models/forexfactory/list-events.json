@@ -1,0 +1,91 @@
+{
+  "name": "forexfactory/list-events",
+  "display_name": "Forex Factory List Events",
+  "type": "api",
+  "vendor": "Forex Factory",
+  "vendor_slug": "forexfactory",
+  "description": "To see what is scheduled or was released in a date window, or to find an event_id to pass to event_detail, event_history or event_graph.",
+  "tags": [
+    "api",
+    "forexfactory",
+    "economic-data"
+  ],
+  "capabilities": [
+    "api",
+    "forexfactory",
+    "economic-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/forexfactory/list-events"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "end": {
+        "type": "string",
+        "description": "Custom range end, YYYY-MM-DD (requires `start`). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "date": {
+        "type": "string",
+        "description": "Anchor date, YYYY-MM-DD. Defaults to today (UTC). Mutually exclusive with `start`/`end`. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "view": {
+        "type": "string",
+        "example": "week",
+        "description": "Window around `date`: the day itself, the Sunday-to-Saturday week containing it, or its calendar month. Ignored when `start`/`end` are given."
+      },
+      "start": {
+        "type": "string",
+        "description": "Custom range start, YYYY-MM-DD (requires `end`; at most 62 days inclusive). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "impacts": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"high\"]"
+        ],
+        "description": "Keep only these impact levels (`holiday` is the site's Non-Economic grey level). Default: all."
+      },
+      "currencies": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"AUD\"]"
+        ],
+        "description": "Keep only events of these currencies (the nine the site filters on). Default: all."
+      },
+      "event_types": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"growth\"]"
+        ],
+        "description": "Keep only these site event-type categories. Default: all."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Forex Factory List Events API\n\nList the economic calendar events of one day, week, month or custom date range (at most 62 days), optionally filtered by impact, currency and event type. Returns each event's identifiers, scheduled time (epoch seconds and UTC), impact, actual, forecast, previous and revision values as the site states them (empty values are null). Parsed from the calendar page's inline state (same data the site's calendar app renders).\n\n## When to use\n\nTo see what is scheduled or was released in a date window, or to find an event_id to pass to event_detail, event_history or event_graph.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/forexfactory/list-events\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `currencies` | array<string> | No | Keep only events of these currencies (the nine the site filters on). Default: all. |\n| `date` | string | No | Anchor date, YYYY-MM-DD. Defaults to today (UTC). Mutually exclusive with `start`/`end`. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `end` | string | No | Custom range end, YYYY-MM-DD (requires `start`). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `event_types` | array<string> | No | Keep only these site event-type categories. Default: all. |\n| `impacts` | array<string> | No | Keep only these impact levels (`holiday` is the site's Non-Economic grey level). Default: all. |\n| `start` | string | No | Custom range start, YYYY-MM-DD (requires `end`; at most 62 days inclusive). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `view` | string | No | Window around `date`: the day itself, the Sunday-to-Saturday week containing it, or its calendar month. Ignored when `start`/`end` are given. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"end_date\": \"2026-12-19\",\n  \"event_count\": 132,\n  \"events\": [\n    {\n      \"actual\": null,\n      \"actual_better_worse\": null,\n      \"country\": \"NZ\",\n      \"currency\": \"NZD\",\n      \"date\": \"2026-12-13\",\n      \"dateline\": 1797197400,\n      \"datetime_utc\": \"2026-12-13T21:30:00Z\",\n      \"ebase_id\": 852,\n      \"event_id\": 149362,\n      \"forecast\": null,\n      \"has_data_values\": true,\n      \"has_graph\": true,\n      \"impact\": \"low\",\n      \"impact_title\": \"Low Impact Expected\",\n      \"leaked\": false,\n      \"name\": \"BusinessNZ Services Index\",\n      \"notice\": null,\n      \"prefixed_name\": \"NZ BusinessNZ Services Index\",\n      \"previous\": \"51.7\",\n      \"revision\": null,\n      \"revision_better_worse\": null,\n      \"solo_url\": \"https://www.forexfactory.com/calendar/852-nz-businessnz-services-index\",\n      \"time_label\": \"3:30pm\",\n      \"time_masked\": false,\n      \"url\": \"https://www.forexfactory.com/calendar?day=dec13.2026#detail=149362\"\n    }\n  ],\n  \"filters\": {\n    \"currencies\": [\n      \"AUD\"\n    ],\n    \"event_types\": [\n      \"growth\"\n    ],\n    \"impacts\": [\n      \"high\"\n    ]\n  },\n  \"navigation\": {\n    \"current_url\": \"https://www.forexfactory.com/calendar?week=dec13.2026\",\n    \"next_url\": \"https://www.forexfactory.com/calendar?week=dec20.2026\",\n    \"previous_url\": \"https://www.forexfactory.com/calendar?week=dec6.2026\"\n  },\n  \"observed_at_ms\": 1797167823737,\n  \"source_url\": \"https://www.forexfactory.com/calendar?week=dec13.2026&permalink=true&impacts=3,2,1,0&event_types=1,2,3,4,5,7,8,9,10,11&currencies=1,2,3,4,5,6,7,8,9\",\n  \"start_date\": \"2026-12-13\",\n  \"timezone\": \"America/Chicago\",\n  \"view\": \"week\"\n}\n```\n\n## Notes\n\n- Data comes from Forex Factory through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/forexfactory/list-events",
+  "created_at": "2026-12-13T12:24:20.368Z"
+}

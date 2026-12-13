@@ -88,15 +88,15 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 5,
+  "count": 48,
   "country": "BR",
   "has_more": true,
   "next_page": 2,
-  "observed_at_ms": 1792380339360,
+  "observed_at_ms": 1797167725985,
   "page": 1,
   "query": "echo dot",
   "results": [
@@ -111,15 +111,15 @@ Example response published by the data provider, trimmed: lists keep their first
         "display": "R$ 649,00"
       },
       "price": {
-        "amount": 584.09,
+        "amount": 389,
         "currency": "BRL",
-        "display": "R$ 584,09"
+        "display": "R$ 389,00"
       },
       "prime": false,
       "rating": 4.8,
-      "rating_count": 95186,
+      "rating_count": 99797,
       "sponsored": false,
-      "title": "Echo Dot (Geração mais recente) | Smart speaker com Alexa, som vibrante e potente, Wi-Fi e Bluetooth | Cor Preta, com Acesso Antecipado à Alexa+",
+      "title": "Echo Dot Smart speaker com Alexa, som vibrante e potente, Wi-Fi e Bluetooth | Cor Preta, com Acesso Antecipado à Alexa+",
       "url": "https://www.amazon.com.br/dp/B09B8VGCR8"
     }
   ],

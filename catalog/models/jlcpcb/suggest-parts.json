@@ -1,0 +1,51 @@
+{
+  "name": "jlcpcb/suggest-parts",
+  "display_name": "JLCPCB Parts Suggest Parts",
+  "type": "api",
+  "vendor": "JLCPCB",
+  "vendor_slug": "jlcpcb",
+  "description": "Expand a partial part number or keyword before a search.",
+  "tags": [
+    "api",
+    "jlcpcb",
+    "product-data"
+  ],
+  "capabilities": [
+    "api",
+    "jlcpcb",
+    "product-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/jlcpcb/suggest-parts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "STM32F1",
+        "description": "Keyword."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# JLCPCB Parts Suggest Parts API\n\nSearch-box autocomplete for a keyword prefix: the part-number and keyword completions JLCPCB's search suggests, with any category and manufacturer suggestions. Completions come back lower-cased, as the source sends them.\n\n## When to use\n\nExpand a partial part number or keyword before a search.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/jlcpcb/suggest-parts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"STM32F1\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Keyword. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"categories\": [],\n  \"count\": 10,\n  \"keyword\": \"STM32F1\",\n  \"manufacturers\": [],\n  \"observed_at_ms\": 1797167833799,\n  \"suggestions\": [\n    {\n      \"query\": \"stm32f103c8t6\",\n      \"text\": \"[jlcsmt]-stm32f103c8t6\"\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from JLCPCB Parts through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/jlcpcb/suggest-parts",
+  "created_at": "2026-12-13T12:35:17.936Z"
+}

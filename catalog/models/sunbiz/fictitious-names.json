@@ -1,0 +1,55 @@
+{
+  "name": "sunbiz/fictitious-names",
+  "display_name": "Florida Sunbiz Fictitious Names",
+  "type": "api",
+  "vendor": "Florida Sunbiz",
+  "vendor_slug": "sunbiz",
+  "description": "Find a Florida trade name / DBA and the registration number behind it; then call fictitious_name for the owner entity.",
+  "tags": [
+    "api",
+    "sunbiz",
+    "business-registry"
+  ],
+  "capabilities": [
+    "api",
+    "sunbiz",
+    "business-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sunbiz/fictitious-names"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "query": {
+        "type": "string",
+        "example": "Priority One Signs",
+        "description": "Fictitious name to start the alphabetical list at."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Unmodified next_cursor or previous_cursor from a preceding response; keep the same query."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Florida Sunbiz Fictitious Names API\n\nBrowse the official alphabetical Florida fictitious name (DBA) list from a query. The list starts at the nearest name and includes neighbours; it is not an exact-match filter and an unmatched query still returns rows. Each row carries the registration number for fictitious_name. Follow next_cursor for the next 20 rows.\n\n## When to use\n\nFind a Florida trade name / DBA and the registration number behind it; then call fictitious_name for the owner entity. Not for corporate entity names (use search).\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sunbiz/fictitious-names\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"Priority One Signs\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cursor` | string | No | Unmodified next_cursor or previous_cursor from a preceding response; keep the same query. |\n| `query` | string | Yes | Fictitious name to start the alphabetical list at. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"list_title\": \"Fictitious Name List\",\n  \"next_cursor\": \"https://dos.sunbiz.org/scripts/ficregl.exe?action=REGNXT&docnum=G16000061135\",\n  \"observed_at_ms\": 1797168210414,\n  \"previous_cursor\": \"https://dos.sunbiz.org/scripts/ficregl.exe?action=REGPRE&docnum=G20000029235\",\n  \"query\": \"Priority One Signs\",\n  \"records\": [\n    {\n      \"address\": \"174 GLADES RD\",\n      \"city\": \"BOCA RATON\",\n      \"county\": \"PALM BEACH\",\n      \"name\": \"PRIORITY ONE SIGNS\",\n      \"registration_number\": \"G20000029235\",\n      \"source_url\": \"https://dos.sunbiz.org/scripts/ficidet.exe?action=DETREG&docnum=G20000029235&rdocnum=G20000029235\",\n      \"state\": \"FL\",\n      \"status\": \"E\"\n    }\n  ],\n  \"scope\": \"One source-ordered page (20 rows) of the alphabetical Florida fictitious name list starting at the nearest name; neighbours are included and an unmatched que...\",\n  \"source_url\": \"https://dos.sunbiz.org/scripts/ficregl.exe\"\n}\n```\n\n## Notes\n\n- Data comes from Florida Sunbiz through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sunbiz/fictitious-names",
+  "created_at": "2026-12-13T13:01:31.68Z"
+}

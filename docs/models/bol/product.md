@@ -84,44 +84,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "availability": "InStock",
-  "availability_text": "Op voorraad. Voor 23:59 uur besteld, maandag in huis",
-  "available": true,
-  "brand": "999 Games",
-  "category_path": [
-    "Speelgoed"
-  ],
-  "country": "NL",
-  "currency": "EUR",
-  "delivery_date": "2026-10-26",
-  "ean": "8717249196235",
-  "id": "1004004012362052",
-  "images": [
-    "https://media.s-bol.com/3n2QVp1KOz2n/mZmwlAR/1133x1200.jpg"
-  ],
-  "list_price": 44.99,
-  "list_price_label": "Adviesprijs",
-  "observed_at_ms": 1792807200000,
-  "price": 34.99,
-  "rating": 4.7,
-  "review_count": 1300,
-  "seller": "bol",
-  "seller_id": "0",
-  "seller_rating": null,
-  "shipping_cost": 0,
-  "specifications": [
+  "alexandria": [
     {
-      "group": "Afmetingen & Maten",
-      "name": "Verpakkingsgewicht",
-      "value": "1.31 kg"
+      "alexandriaId": "f4e8cd35c4bef8bbaa265fc7efd24bf0b00f23c4252a2abd12f64247aabd208e",
+      "capability": "products/product",
+      "error": {
+        "code": "missing_option",
+        "message": "products/product requires one of product_id or url.",
+        "status": 400
+      },
+      "feedbackRef": "aXBo3REtMt8",
+      "feedbackToken": "v1.WyJmNGU4Y2QzNWM0YmVmOGJiYWEyNjVmYzdlZmQyNGJmMGIwMGYyM2M0MjUyYTJhYmQxMmY2NDI0N2FhYmQyMDhlIiwiYm9sLWNvbSIsInByb2R1Y3RzL3Byb2R1Y3QiLDE3OTcxNjc3NDFd.6zhuXwCLU...",
+      "provider": "bol-com"
     }
   ],
-  "title": "999 Games - Catan - Basisspel - Bordspel - Het populaire handelsspel - 15+ spellenprijzen wereldwijd - Gezelschapsspel - Familiespel",
-  "url": "https://www.bol.com/nl/nl/p/999games-catan-basisspel/1004004012362052/"
+  "creditsCost": 0
 }
 ```
 

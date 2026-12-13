@@ -1,0 +1,52 @@
+{
+  "name": "reclame-aqui/company",
+  "display_name": "Reclame Aqui Company",
+  "type": "api",
+  "vendor": "Reclame Aqui",
+  "vendor_slug": "reclame-aqui",
+  "description": "Look up a company's reputation and identity when you know its shortname (from search_companies or a pasted profile URL).",
+  "tags": [
+    "api",
+    "reclame-aqui",
+    "company-reviews"
+  ],
+  "capabilities": [
+    "api",
+    "reclame-aqui",
+    "company-reviews"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/reclame-aqui/company"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "Profile URL such as https://www.reclameaqui.com.br/empresa/magazine-luiza-loja-online/ (any sub-path of the profile is accepted)."
+      },
+      "shortname": {
+        "type": "string",
+        "description": "Profile slug, e.g. magazine-luiza-loja-online. Either shortname or url is required."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Reclame Aqui Company API\n\nOne company's reputation profile by shortname or profile URL (iosite company/shortname): identity (name, fantasy name, CNPJ, status), description, website, contact URL, phones, address, segments, the headline 6-month reputation index (score, status, totals, response/solution/deal-again rates) and every published reputation window. Unknown shortnames are not_found.\n\n## When to use\n\nLook up a company's reputation and identity when you know its shortname (from search_companies or a pasted profile URL).\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/reclame-aqui/company\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `shortname` | string | No | Profile slug, e.g. magazine-luiza-loja-online. Either shortname or url is required. |\n| `url` | string | No | Profile URL such as https://www.reclameaqui.com.br/empresa/magazine-luiza-loja-online/ (any sub-path of the profile is accepted). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"e16c8278a0b7a6ed94d4f1e35bcbaf0b4b7a280b2d5968044d990ac6a34f4225\",\n      \"capability\": \"complaints/company\",\n      \"error\": {\n        \"code\": \"invalid_option\",\n        \"message\": \"The workflow rejected these input options: one of `shortname` or `url` is required\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"a4w8aYKaYd1\",\n      \"feedbackToken\": \"v1.WyJlMTZjODI3OGEwYjdhNmVkOTRkNGYxZTM1YmNiYWYwYjRiN2EyODBiMmQ1OTY4MDQ0ZDk5MGFjNmEzNGY0MjI1IiwicmVjbGFtZWFxdWktY29tLWJyIiwiY29tcGxhaW50cy9jb21wYW55IiwxNzk3MT...\",\n      \"provider\": \"reclameaqui-com-br\",\n      \"providerRequestId\": \"a34684b5-ea6d-42dc-9db9-4a3214041562\",\n      \"workflowRunId\": \"a34684b5-ea6d-42dc-9db9-4a3214041562\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from Reclame Aqui through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/reclame-aqui/company",
+  "created_at": "2026-12-13T12:45:50.208Z"
+}

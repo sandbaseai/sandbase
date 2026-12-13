@@ -82,13 +82,13 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "collections": [
     {
-      "article_count": 85,
+      "article_count": 97,
       "collection_id": "4078531",
       "description": "Get started with Claude across everyday conversations, projects, and files.",
       "name": "Claude",
@@ -98,7 +98,7 @@ Example response published by the data provider, trimmed: lists keep their first
   ],
   "count": 15,
   "locale": "en",
-  "observed_at_ms": 1792694082328,
+  "observed_at_ms": 1797168218464,
   "source_url": "https://support.claude.com/en/home.json"
 }
 ```

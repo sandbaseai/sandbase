@@ -1,0 +1,95 @@
+{
+  "name": "huggingface/datasets",
+  "display_name": "Hugging Face Datasets",
+  "type": "api",
+  "vendor": "Hugging Face",
+  "vendor_slug": "huggingface",
+  "description": "Search and list datasets by free text, author, task category, language, license, size category and tags, sorted by downloads, likes, trending, last modified or created; up to 100 per page with an opaque cursor.",
+  "tags": [
+    "api",
+    "huggingface",
+    "developer"
+  ],
+  "capabilities": [
+    "api",
+    "huggingface",
+    "developer"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/huggingface/datasets"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "example": "downloads",
+        "description": "Sort key; always descending."
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"arxiv:2312.15503\"]"
+        ],
+        "description": "Additional Hub tag filters, e.g. `arxiv:2312.15503`."
+      },
+      "task": {
+        "type": "string",
+        "example": "question-answering",
+        "description": "Task category, e.g. `question-answering`, `text-classification`, `image-classification`."
+      },
+      "limit": {
+        "type": "number",
+        "example": 20,
+        "description": "Limit."
+      },
+      "author": {
+        "type": "string",
+        "description": "Owner user or organization, e.g. `openai`."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque `next_cursor` from the previous page."
+      },
+      "search": {
+        "type": "string",
+        "description": "Free-text match on the repository id."
+      },
+      "license": {
+        "type": "string",
+        "example": "apache-2.0",
+        "description": "License identifier, e.g. `apache-2.0`, `mit`, `llama3.1`."
+      },
+      "language": {
+        "type": "string",
+        "description": "Language code tag, e.g. `en`, `fr`."
+      },
+      "size_category": {
+        "type": "string",
+        "example": "10K<n<100K",
+        "description": "Size bucket, e.g. `10K<n<100K`, `1M<n<10M`."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Hugging Face Datasets API\n\nSearch and list datasets by free text, author, task category, language, license, size category and tags, sorted by downloads, likes, trending, last modified or created; up to 100 per page with an opaque cursor. Each result carries license, downloads, likes, task categories, size and gating.\n\n## When to use\n\nSearch and list datasets by free text, author, task category, language, license, size category and tags, sorted by downloads, likes, trending, last modified or created; up to 100 per page with an opaque cursor. Each result carries license, downloads, likes, task categories, size and gating.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/huggingface/datasets\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `author` | string | No | Owner user or organization, e.g. `openai`. |\n| `cursor` | string | No | Opaque `next_cursor` from the previous page. |\n| `language` | string | No | Language code tag, e.g. `en`, `fr`. |\n| `license` | string | No | License identifier, e.g. `apache-2.0`, `mit`, `llama3.1`. |\n| `limit` | number | No | Limit. |\n| `search` | string | No | Free-text match on the repository id. |\n| `size_category` | string | No | Size bucket, e.g. `10K<n<100K`, `1M<n<10M`. |\n| `sort` | string | No | Sort key; always descending. |\n| `tags` | array<string> | No | Additional Hub tag filters, e.g. `arxiv:2312.15503`. |\n| `task` | string | No | Task category, e.g. `question-answering`, `text-classification`, `image-classification`. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 20,\n  \"has_more\": true,\n  \"next_cursor\": \"eyIkb3IiOlt7ImRvd25sb2FkcyI6MTQ4MzA0MywiX2lkIjp7IiRndCI6IjY5ZTIyMDAzODQwOTVlODI1N2ZlNWJlMiJ9fSx7ImRvd25sb2FkcyI6eyIkbHQiOjE0ODMwNDN9fSx7ImRvd25sb2FkcyI6bnVsb...\",\n  \"observed_at_ms\": 1797167827105,\n  \"query\": {\n    \"author\": null,\n    \"cursor\": null,\n    \"language\": null,\n    \"library\": null,\n    \"license\": null,\n    \"limit\": 20,\n    \"search\": null,\n    \"size_category\": null,\n    \"sort\": \"downloads\",\n    \"tags\": null,\n    \"task\": null\n  },\n  \"results\": [\n    {\n      \"author\": \"agibot-world\",\n      \"created_at\": \"2026-03-11T02:40:06.000Z\",\n      \"description\": \"\\n\\n\\n\\t\\n\\t\\t\\n\\t\\n\\t\\n\\t\\tAgiBot World 2026\\n\\t\\n\\nReal-World Embodied Intelligence Dataset\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\t\\n\\t\\t\\n\\t\\n\\t\\n\\t\\tOverview\\n\\t\\n\\nAs robotics research advances into real-world ...\",\n      \"downloads_30d\": 5157160,\n      \"downloads_all_time\": 7740313,\n      \"formats\": [\n        \"imagefolder\"\n      ],\n      \"gated\": false,\n      \"gated_mode\": null,\n      \"id\": \"agibot-world/AgiBotWorld2026\",\n      \"languages\": [\n        \"en\"\n      ],\n      \"last_modified\": \"2026-10-24T13:41:37.000Z\",\n      \"license\": \"cc-by-nc-sa-4.0\",\n      \"license_link\": null,\n      \"license_name\": null,\n      \"licenses\": [\n        \"cc-by-nc-sa-4.0\"\n      ],\n      \"likes\": 113,\n      \"modalities\": [\n        \"image\"\n      ],\n      \"pretty_name\": \"AgiBot World 2026\",\n      \"private\": false,\n      \"size_categories\": [\n        \"1K<n<10K\"\n      ],\n      \"tags\": [\n        \"task_categories:robotics\"\n      ],\n      \"task_categories\": [\n        \"robotics\"\n      ],\n      \"task_ids\": [],\n      \"trending_score\": 4,\n      \"url\": \"https://huggingface.co/datasets/agibot-world/AgiBotWorld2026\"\n    }\n  ],\n  \"source_url\": \"https://huggingface.co/api/datasets?sort=downloads&direction=-1&limit=20&expand=downloads&expand=downloadsAllTime&expand=likes&expand=cardData&expand=tags&ex...\"\n}\n```\n\n## Notes\n\n- Data comes from Hugging Face through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/huggingface/datasets",
+  "created_at": "2026-12-13T12:29:18.127Z"
+}

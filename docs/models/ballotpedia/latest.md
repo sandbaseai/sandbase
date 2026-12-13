@@ -88,17 +88,17 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "items": [
     {
-      "category": "newsletters",
-      "publishedAt": "2026-10-28T09:30:00Z",
+      "category": "2026-elections",
+      "publishedAt": "2026-12-11T23:20:28Z",
       "source": "ballotpedia",
-      "title": "Fifteen of the 100 most populous U.S. cities are holding elections for mayor on Nov. 3",
-      "url": "https://news.ballotpedia.org/2026/10/28/fifteen-of-the-100-most-populous-u-s-cities-are-holding-elections-for-mayor-on-nov-3/"
+      "title": "An average of 90% of incumbents nationwide won re-election on Nov. 3",
+      "url": "https://news.ballotpedia.org/2026/12/11/an-average-of-90-of-incumbents-nationwide-won-re-election-on-nov-3/"
     }
   ]
 }

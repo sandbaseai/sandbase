@@ -1,0 +1,152 @@
+# UN Comtrade Dataset Metadata API: pricing, parameters and code examples
+
+`un-comtrade/dataset-metadata` · data API · UN Comtrade · callable with one SandBase API key from curl, Python, TypeScript and Go.
+
+**Price:** $0.01 per call · **Modes:** sync
+
+How a reporter's figures for a year were compiled (CIF vs FOB, general vs special trade system, source agency note, revision date) before comparing them with another reporter's.
+
+## Pricing
+
+- **$0.01 per call** (USD)
+
+## Call it
+
+Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
+
+**curl**
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "un-comtrade/dataset-metadata", "period": "2012", "reporter_code": "156"}'
+```
+
+**Python** ([sdk/python](../../../sdk/python))
+
+```python
+from sandbase import SandBase
+
+result = SandBase().run('un-comtrade/dataset-metadata', {'period': '2012', 'reporter_code': '156'})
+print(result["outputs"])
+```
+
+**TypeScript** ([sdk/typescript](../../../sdk/typescript))
+
+```ts
+import { SandBase } from "@sandbaseai/sdk";
+
+const result = await new SandBase().run("un-comtrade/dataset-metadata", {
+  "period": "2012",
+  "reporter_code": "156"
+});
+console.log(result.outputs);
+```
+
+**Go** ([sdk/go](../../../sdk/go))
+
+```go
+c, _ := sandbase.NewClient("")
+run, err := c.Run(ctx, "un-comtrade/dataset-metadata", sandbase.Params{
+	"period": "2012",
+	"reporter_code": "156",
+})
+```
+
+Same call via the path form: `POST /v1/api/un-comtrade/dataset-metadata` with the body above minus `model`.
+
+## Parameters
+
+| name | type | required | description |
+|---|---|---|---|
+| `period` | string | yes | Period(s) YYYY or YYYYMM, comma-separated. Pattern: ^\d{4}(\d{2})?(,\d{4}(\d{2})?)*$.  |
+| `freq_code` | string |  | Frequency: A annual (period YYYY), M monthly (period YYYYMM).  |
+| `type_code` | string |  | Type of trade: C commodities (goods), S services.  |
+| `reporter_code` | string | yes | UN M49 numeric reporter code(s), comma-separated (156 China, 842 USA, 276 Germany). Look codes up with reference_codes table=Reporters. Pattern: ^\d{1,4}(,\d{1,4})*$.  |
+| `classification` | string |  | Product classification in the URL path: HS (as reported, any HS edition), H0-H6 (a specific HS edition), S1-S4 (SITC), BE/BE5 (BEC), EB/EB10/EB02/EBS (EBOPS, services).  |
+
+## Details
+
+Publication notes and valuation metadata for a reporter's dataset(s) in a period: currency and conversion factors, trade system, import/export valuation (CIF/FOB), partner attribution and the publication note and date (GET /public/v1/getMetadata). No dataset for the selection is not_found.
+
+### When to use
+
+How a reporter's figures for a year were compiled (CIF vs FOB, general vs special trade system, source agency note, revision date) before comparing them with another reporter's.
+
+### Request
+
+```bash
+curl -X POST "https://api.sandbase.ai/v1/api/un-comtrade/dataset-metadata" \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"period": "2012", "reporter_code": "156"}'
+```
+
+The result is returned in `outputs[0].data`.
+
+### Parameters
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `classification` | string | No | Product classification in the URL path: HS (as reported, any HS edition), H0-H6 (a specific HS edition), S1-S4 (SITC), BE/BE5 (BEC), EB/EB10/EB02/EBS (EBOPS, services). |
+| `freq_code` | string | No | Frequency: A annual (period YYYY), M monthly (period YYYYMM). |
+| `period` | string | Yes | Period(s) YYYY or YYYYMM, comma-separated. Pattern: ^\d{4}(\d{2})?(,\d{4}(\d{2})?)*$. |
+| `reporter_code` | string | Yes | UN M49 numeric reporter code(s), comma-separated (156 China, 842 USA, 276 Germany). Look codes up with reference_codes table=Reporters. Pattern: ^\d{1,4}(,\d{1,4})*$. |
+| `type_code` | string | No | Type of trade: C commodities (goods), S services. |
+
+### Example response
+
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+
+```json
+{
+  "count": 1,
+  "datasets": [
+    {
+      "dataset_code": "20156201201092100",
+      "freq_code": "A",
+      "notes": [
+        {
+          "classification_code": "H4",
+          "currency": "USD",
+          "export_conv_factor": "1",
+          "export_partner2_country": "N/A",
+          "export_partner_country": "Last Known Destination",
+          "export_valuation": "FOB",
+          "import_conv_factor": "1",
+          "import_partner2_country": "N/A",
+          "import_partner_country": "Origin",
+          "import_valuation": "CIF",
+          "publication_date": "2013-05-23T00:02:51.357",
+          "publication_note": "New data: Data for this year is published for the first time; the data was received from/through the General Administration of Customs of China on 20 May 2013.",
+          "reporter_description": "China",
+          "trade_system": "General"
+        }
+      ],
+      "period": "2012",
+      "reporter_code": 156,
+      "type_code": "C"
+    }
+  ],
+  "observed_at_ms": 1797167776857,
+  "request": {
+    "classification": "HS",
+    "freq_code": "A",
+    "period": "2012",
+    "reporter_code": "156",
+    "type_code": "C"
+  },
+  "source_url": "https://comtradeapi.un.org/public/v1/getMetadata/C/A/HS?reporterCode=156&period=2012"
+}
+```
+
+### Notes
+
+- Data comes from UN Comtrade through Firecrawl Alexandria and is returned as the source publishes it.
+
+### Pricing
+
+$0.01 per successful call. Failed calls are not charged.
+
+---
+Machine-readable: [`catalog/models/un-comtrade/dataset-metadata.json`](../../../catalog/models/un-comtrade/dataset-metadata.json) · Store page: https://www.sandbase.ai/model/un-comtrade/dataset-metadata

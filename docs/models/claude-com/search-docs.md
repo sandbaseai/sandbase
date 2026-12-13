@@ -90,12 +90,12 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 3,
-  "observed_at_ms": 1792694709770,
+  "count": 10,
+  "observed_at_ms": 1797167762449,
   "query": "MCP tunnels",
   "results": [
     {
@@ -103,9 +103,9 @@ Example response published by the data provider, trimmed: lists keep their first
       "markdown_url": "https://claude.com/docs/connectors/mcp-tunnels/overview.md",
       "path": "docs/connectors/mcp-tunnels/overview",
       "rank": 1,
-      "snippet": "## Decide when to use an MCP tunnel\n\nUse a tunnel when the MCP server your organization wants to reach from Claude is only reachable inside your network, and...",
-      "snippet_chars": 561,
-      "snippet_truncated": true,
+      "snippet": "MCP tunnels\nMCP tunnels connect Claude to MCP servers inside your private network. The documentation has moved to the Claude Platform docs.",
+      "snippet_chars": 139,
+      "snippet_truncated": false,
       "title": "MCP tunnels",
       "url": "https://claude.com/docs/connectors/mcp-tunnels/overview"
     }

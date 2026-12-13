@@ -1,0 +1,56 @@
+{
+  "name": "reclame-aqui/search-companies",
+  "display_name": "Reclame Aqui Search Companies",
+  "type": "api",
+  "vendor": "Reclame Aqui",
+  "vendor_slug": "reclame-aqui",
+  "description": "Start here to resolve a company's shortname and numeric id from a name or CNPJ before calling company, company_complaints or search_complaints.",
+  "tags": [
+    "api",
+    "reclame-aqui",
+    "company-reviews"
+  ],
+  "capabilities": [
+    "api",
+    "reclame-aqui",
+    "company-reviews"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/reclame-aqui/search-companies"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "size": {
+        "type": "number",
+        "example": 10,
+        "description": "Maximum number of companies to return (default 10, at most 50)."
+      },
+      "query": {
+        "type": "string",
+        "example": "magazine luiza",
+        "description": "Company name, brand, previous name or CNPJ (digits only or formatted)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Reclame Aqui Search Companies API\n\nSearch Reclame Aqui company profiles by name, brand or CNPJ (search-service). Returns the profile shortname, numeric company id, CNPJ, reputation status and score, solution rate, 6-month complaint count, segment and location for each match; brands with several profiles (e.g. 'Magazine Luiza - Loja Online' vs 'Loja Fisica') come back as separate rows. An empty list is a legitimate no-match result.\n\n## When to use\n\nStart here to resolve a company's shortname and numeric id from a name or CNPJ before calling company, company_complaints or search_complaints.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/reclame-aqui/search-companies\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"magazine luiza\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query` | string | Yes | Company name, brand, previous name or CNPJ (digits only or formatted). |\n| `size` | number | No | Maximum number of companies to return (default 10, at most 50). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"companies\": [\n    {\n      \"city\": \"FRANCA\",\n      \"cnpj\": \"47960950000121\",\n      \"complaints_6m\": 53479,\n      \"created\": \"2008-07-28T00:01:00\",\n      \"id\": \"29266\",\n      \"logo\": \"https://raichu-uploads.s3.amazonaws.com/logo_magazine-luiza-loja-online_asIky4.png\",\n      \"main_segment\": {\n        \"shortname\": \"varejo\",\n        \"title\": \"Varejo\"\n      },\n      \"name\": \"Magazine Luiza - Loja Online\",\n      \"reputation\": \"GREAT\",\n      \"score\": 8.2,\n      \"segment\": {\n        \"shortname\": \"marketplaces\",\n        \"title\": \"Marketplaces\"\n      },\n      \"shortname\": \"magazine-luiza-loja-online\",\n      \"solved_rate\": 89.6,\n      \"state\": \"SP\",\n      \"url\": \"https://www.reclameaqui.com.br/empresa/magazine-luiza-loja-online/\",\n      \"verified\": false,\n      \"website\": \"http://www.magazineluiza.com.br\"\n    }\n  ],\n  \"count\": 10,\n  \"country\": \"BR\",\n  \"language\": \"pt-BR\",\n  \"observed_at_ms\": 1797168192749,\n  \"query\": \"magazine luiza\"\n}\n```\n\n## Notes\n\n- Data comes from Reclame Aqui through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/reclame-aqui/search-companies",
+  "created_at": "2026-12-13T12:47:09.271Z"
+}

@@ -88,80 +88,80 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "content_hash": "4860700c04e5b081bccdf8447b3239da65fbf3574404d3421f701ccd5021aff6",
-  "count": 3,
-  "file_name": "est24-mt.txt",
-  "file_url": "https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-state-and-county/est24-mt.txt",
+  "content_hash": "0a52f2bd461a08088b85f39cec698135e37920bd88f354a296e75df6128ffd79",
+  "count": 500,
+  "file_name": "est25all.txt",
+  "file_url": "https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-state-and-county/est25all.txt",
   "has_more": true,
   "hash_source": "sha256:file_bytes",
-  "last_modified": "2026-01-27T15:47:47Z",
-  "next_cursor": "saipe1|2024|MT|2026-01-27T15:47:47Z|15105|3",
-  "observed_at_ms": 1792345628577,
+  "last_modified": "2026-12-10T15:17:19Z",
+  "next_cursor": "saipe1|2025|-|2026-12-10T15:17:19Z|846940|500",
+  "observed_at_ms": 1797167748584,
   "offset": 0,
-  "publication_id": "saipe2024:est24-mt.txt:2026-01-27T15:47:47Z",
+  "publication_id": "saipe2025:est25all.txt:2026-12-10T15:17:19Z",
   "records": [
     {
       "county_fips": "000",
-      "file_tag": "est24-mt.txt 07JAN2026",
-      "geo_id": "30000",
-      "level": "state",
+      "file_tag": "est25all.txt 20NOV2026",
+      "geo_id": "00000",
+      "level": "us",
       "median_household_income": {
-        "ci_lower": 73980,
-        "ci_upper": 77060,
-        "estimate": 75520
+        "ci_lower": 84565,
+        "ci_upper": 84995,
+        "estimate": 84780
       },
-      "name": "Montana",
-      "postal": "MT",
+      "name": "United States",
+      "postal": "US",
       "poverty_age_0_17": {
-        "ci_lower": 24048,
-        "ci_upper": 29208,
-        "estimate": 26628,
-        "percent": 11.7,
-        "percent_ci_lower": 10.6,
-        "percent_ci_upper": 12.8
+        "ci_lower": 10331459,
+        "ci_upper": 10636823,
+        "estimate": 10484141,
+        "percent": 14.8,
+        "percent_ci_lower": 14.6,
+        "percent_ci_upper": 15
       },
       "poverty_age_0_4": {
-        "ci_lower": 5998,
-        "ci_upper": 7842,
-        "estimate": 6920,
-        "percent": 12.5,
-        "percent_ci_lower": 10.8,
-        "percent_ci_upper": 14.2
+        "ci_lower": 2713283,
+        "ci_upper": 2823245,
+        "estimate": 2768264,
+        "percent": 15.5,
+        "percent_ci_lower": 15.2,
+        "percent_ci_upper": 15.8
       },
       "poverty_all_ages": {
-        "ci_lower": 110419,
-        "ci_upper": 121789,
-        "estimate": 116104,
-        "percent": 10.4,
-        "percent_ci_lower": 9.9,
-        "percent_ci_upper": 10.9
+        "ci_lower": 38986818,
+        "ci_upper": 39541548,
+        "estimate": 39264183,
+        "percent": 11.8,
+        "percent_ci_lower": 11.7,
+        "percent_ci_upper": 11.9
       },
       "poverty_related_children_5_17": {
-        "ci_lower": 16265,
-        "ci_upper": 21001,
-        "estimate": 18633,
-        "percent": 10.9,
-        "percent_ci_lower": 9.5,
-        "percent_ci_upper": 12.3
+        "ci_lower": 7334286,
+        "ci_upper": 7562064,
+        "estimate": 7448175,
+        "percent": 14.2,
+        "percent_ci_lower": 14,
+        "percent_ci_upper": 14.4
       },
-      "publication_id": "saipe2024:est24-mt.txt:2026-01-27T15:47:47Z",
-      "retrieved_at": "2026-10-18T17:47:08Z",
-      "source_record_id": "saipe2024:30000",
-      "source_url": "https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-state-and-county/est24-mt.txt",
-      "state_fips": "30",
-      "year": 2024
+      "publication_id": "saipe2025:est25all.txt:2026-12-10T15:17:19Z",
+      "retrieved_at": "2026-12-13T13:15:48Z",
+      "source_record_id": "saipe2025:00000",
+      "source_url": "https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-state-and-county/est25all.txt",
+      "state_fips": "00",
+      "year": 2025
     }
   ],
-  "retrieved_at": "2026-10-18T17:47:08Z",
-  "size_bytes": 15105,
-  "source_url": "https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-state-and-county/est24-mt.txt",
-  "state": "MT",
-  "total_records": 57,
-  "year": 2024
+  "retrieved_at": "2026-12-13T13:15:48Z",
+  "size_bytes": 846940,
+  "source_url": "https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-state-and-county/est25all.txt",
+  "state": null,
+  "total_records": 3196,
+  "year": 2025
 }
 ```
 

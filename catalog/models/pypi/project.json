@@ -1,0 +1,58 @@
+{
+  "name": "pypi/project",
+  "display_name": "PyPI Project",
+  "type": "api",
+  "vendor": "PyPI",
+  "vendor_slug": "pypi",
+  "description": "Look up a Python package by name or pasted pypi.org URL: what it is, who posts it, which Python versions and dependencies it needs, which versions exist, and whether the current release has advisories.",
+  "tags": [
+    "api",
+    "pypi",
+    "package-registry"
+  ],
+  "capabilities": [
+    "api",
+    "pypi",
+    "package-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pypi/project"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A pasted https://pypi.org/project/{name}/ (or /pypi/{name}/json) URL; alternative to `project`."
+      },
+      "project": {
+        "type": "string",
+        "example": "-",
+        "description": "Project name as on PyPI, any spelling: PEP 503 normalization (case-insensitive, `-`/`_`/`.` equivalent) is applied before the request. Pattern: ^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$."
+      },
+      "include_description": {
+        "type": "boolean",
+        "example": false,
+        "description": "Also return the long description (README, often tens of KB)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# PyPI Project API\n\nOne project from the JSON API (`/pypi/{project}/json`): identity, latest-release metadata (summary, license, author, `requires_python`, `requires_dist` dependencies with extras markers, classifiers, project URLs), every release version with file count, first upload time and yanked state, the latest release's files with sizes and hashes, and known vulnerabilities for the latest release.\n\n## When to use\n\nLook up a Python package by name or pasted pypi.org URL: what it is, who posts it, which Python versions and dependencies it needs, which versions exist, and whether the current release has advisories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pypi/project\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `include_description` | boolean | No | Also return the long description (README, often tens of KB). |\n| `project` | string | No | Project name as on PyPI, any spelling: PEP 503 normalization (case-insensitive, `-`/`_`/`.` equivalent) is applied before the request. Pattern: ^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$. |\n| `url` | string | No | A pasted https://pypi.org/project/{name}/ (or /pypi/{name}/json) URL; alternative to `project`. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"7f1dbe5b8c3730dafea5fe3e5820f8274a89247ab04cc5f7d223563c2e4377a3\",\n      \"capability\": \"packages/project\",\n      \"error\": {\n        \"code\": \"invalid_option\",\n        \"message\": \"The workflow rejected these input options: provide exactly one of `project` or `url`\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"a36AhWvbI4N\",\n      \"feedbackToken\": \"v1.WyI3ZjFkYmU1YjhjMzczMGRhZmVhNWZlM2U1ODIwZjgyNzRhODkyNDdhYjA0Y2M1ZjdkMjIzNTYzYzJlNDM3N2EzIiwicHlwaS1vcmciLCJwYWNrYWdlcy9wcm9qZWN0IiwxNzk3MTY4MTg2XQ._NJAVkB...\",\n      \"provider\": \"pypi-org\",\n      \"providerRequestId\": \"1a589695-d20d-4704-ab74-9e9dde1ac5a7\",\n      \"workflowRunId\": \"1a589695-d20d-4704-ab74-9e9dde1ac5a7\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from PyPI through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pypi/project",
+  "created_at": "2026-12-13T12:50:40.421Z"
+}

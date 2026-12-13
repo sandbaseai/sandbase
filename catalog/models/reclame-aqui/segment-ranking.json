@@ -1,0 +1,72 @@
+{
+  "name": "reclame-aqui/segment-ranking",
+  "display_name": "Reclame Aqui Segment Ranking",
+  "type": "api",
+  "vendor": "Reclame Aqui",
+  "vendor_slug": "reclame-aqui",
+  "description": "Rank companies in a category, e.g.",
+  "tags": [
+    "api",
+    "reclame-aqui",
+    "company-reviews"
+  ],
+  "capabilities": [
+    "api",
+    "reclame-aqui",
+    "company-reviews"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/reclame-aqui/segment-ranking"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "main_segment",
+      "sub_segment"
+    ],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "1-based page number."
+      },
+      "type": {
+        "type": "string",
+        "example": "best",
+        "description": "Type."
+      },
+      "page_size": {
+        "type": "number",
+        "example": 10,
+        "description": "Page size."
+      },
+      "sub_segment": {
+        "type": "string",
+        "example": "marketplaces",
+        "description": "Sub-segment shortname, e.g. marketplaces. Pattern: ^[a-z0-9-]{1,120}$."
+      },
+      "main_segment": {
+        "type": "string",
+        "example": "varejo",
+        "description": "Main segment shortname, e.g. varejo. Pattern: ^[a-z0-9-]{1,120}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Reclame Aqui Segment Ranking API\n\nBest or worst companies of one segment (segments/api/ranking): ranked position, reputation status and score, solution and response rates, solved/unsolved complaint counts and the 6-month complaint count, with pagination. Segment shortnames come from segments. Unknown segments are not_found.\n\n## When to use\n\nRank companies in a category, e.g. the best marketplaces (varejo/marketplaces) or the worst online courses.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/reclame-aqui/segment-ranking\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"main_segment\": \"varejo\", \"sub_segment\": \"marketplaces\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `main_segment` | string | Yes | Main segment shortname, e.g. varejo. Pattern: ^[a-z0-9-]{1,120}$. |\n| `page` | number | No | 1-based page number. |\n| `page_size` | number | No | Page size. |\n| `sub_segment` | string | Yes | Sub-segment shortname, e.g. marketplaces. Pattern: ^[a-z0-9-]{1,120}$. |\n| `type` | string | No | Type. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"companies\": [\n    {\n      \"answered_rate\": 100,\n      \"complaints_6m\": 117,\n      \"logo\": \"https://raichu-uploads.s3.amazonaws.com/logo_fid_fhCRFm.png\",\n      \"main_segment\": \"varejo\",\n      \"name\": \"FID\",\n      \"position\": 1,\n      \"reputation\": \"RA1000\",\n      \"score\": 9.2,\n      \"shortname\": \"fid\",\n      \"solved_complaints\": 91,\n      \"solved_rate\": 98.9,\n      \"sub_segment\": \"marketplaces\",\n      \"unsolved_complaints\": 1,\n      \"url\": \"https://www.reclameaqui.com.br/empresa/fid/\",\n      \"verified\": true,\n      \"website\": \"https://www.fid.com.br\"\n    }\n  ],\n  \"count\": 10,\n  \"country\": \"BR\",\n  \"language\": \"pt-BR\",\n  \"main_segment\": \"varejo\",\n  \"next_page\": 2,\n  \"observed_at_ms\": 1797168194138,\n  \"page\": 1,\n  \"page_size\": 10,\n  \"pages\": 3,\n  \"sub_segment\": \"marketplaces\",\n  \"total\": 22,\n  \"type\": \"best\",\n  \"url\": \"https://www.reclameaqui.com.br/segmentos/varejo/marketplaces/\"\n}\n```\n\n## Notes\n\n- Data comes from Reclame Aqui through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/reclame-aqui/segment-ranking",
+  "created_at": "2026-12-13T12:47:14.961Z"
+}

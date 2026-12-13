@@ -88,84 +88,78 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "ballot_measure_count": 1,
-  "candidate_count": 6,
-  "candidate_lists_complete": true,
+  "ballot_measure_count": 0,
+  "candidate_count": 2,
+  "candidate_lists_complete": false,
   "district_count": 1,
   "districts": [
     {
-      "ballot_measures": [
-        {
-          "district_type": "State",
-          "id": 29252,
-          "name": "New Hampshire Eliminate Office of Register of Probate Amendment (2026)"
-        }
-      ],
-      "id": 541,
-      "name": "New Hampshire",
+      "ballot_measures": [],
+      "id": 562,
+      "name": "Wisconsin",
       "precise_boundary": true,
       "races": [
         {
           "candidates": [
             {
-              "id": 347484,
-              "image_url": "https://ballotpedia-api4.s3.amazonaws.com/files/CHRIS_PAPPAS.jpg",
+              "id": 441271,
+              "image_url": "https://ballotpedia-api4.s3.amazonaws.com/files/Colon_Pedro.jpg",
               "is_incumbent": false,
               "is_write_in": false,
-              "name": "Chris Pappas",
+              "name": "Pedro A. Colón",
               "parties": [
                 {
-                  "id": 2,
-                  "name": "Democratic Party",
-                  "url": "https://ballotpedia.org/Democratic_Party"
+                  "id": 7,
+                  "name": "Nonpartisan",
+                  "url": "https://ballotpedia.org/Nonpartisan"
                 }
               ],
-              "person_id": 95287,
+              "person_id": 84887,
               "running_mate": null,
-              "status": "On the Ballot",
+              "status": "Candidacy Declared",
               "survey_exists": false,
-              "url": "https://ballotpedia.org/Chris_Pappas",
+              "url": "https://ballotpedia.org/Pedro_Colón",
               "withdrew_still_on_ballot": false
             }
           ],
-          "id": 62972,
+          "id": 90746,
           "number_of_seats": 1,
           "office": {
-            "branch": "Legislative",
-            "chamber": "Upper",
-            "id": 3526,
-            "is_partisan": "Partisan all",
-            "level": "Federal",
-            "name": "U.S. Senate New Hampshire",
-            "type": "Senator",
-            "url": "https://ballotpedia.org/List_of_United_States_Senators_from_New_Hampshire"
+            "branch": "Judicial",
+            "chamber": null,
+            "id": 10347,
+            "is_partisan": "Nonpartisan all",
+            "level": "State",
+            "name": "Wisconsin Supreme Court",
+            "type": "Judge of court of last resort",
+            "url": "https://ballotpedia.org/Wisconsin_Supreme_Court"
           },
-          "office_position": null,
+          "office_position": "Annette Ziegler's seat",
           "race_type": "Regular",
-          "stage_type": "General",
-          "url": "https://ballotpedia.org/United_States_Senate_election_in_New_Hampshire,_2026"
+          "stage_type": "Primary",
+          "url": "https://ballotpedia.org/Wisconsin_Supreme_Court_elections,_2027"
         }
       ],
       "type": "State"
     }
   ],
-  "election_date": "2026-11-03",
-  "lat": 43.2067,
-  "long": -71.5381,
-  "observed_at_ms": 1793746791875,
-  "polling_place_locator_url": "https://app.sos.nh.gov/pollingplacesampleballot",
-  "race_count": 2,
-  "source_url": "https://api4.ballotpedia.org/test",
+  "election_date": "2027-02-16",
+  "lat": 43.0747,
+  "long": -89.3842,
+  "observed_at_ms": 1797167735651,
+  "polling_place_locator_url": "https://myvote.wi.gov/en-us/Find-My-Polling-Place",
+  "race_count": 1,
+  "source_url": "https://api4.ballotpedia.org/sample_ballot/get_ballot_by_date",
   "state": {
-    "abbreviation": "NH",
-    "id": 541,
-    "name": "New Hampshire"
+    "abbreviation": "WI",
+    "id": 562,
+    "name": "Wisconsin"
   },
-  "state_code": "NH"
+  "state_code": "WI"
 }
 ```
 

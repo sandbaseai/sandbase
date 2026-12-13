@@ -96,34 +96,34 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "count": 25,
-  "keywords": "water",
+  "keywords": null,
   "next_page": 2,
-  "observed_at_ms": 1791632029124,
+  "observed_at_ms": 1797168774554,
   "page": 1,
-  "page_count": 2,
+  "page_count": 400,
   "results": [
     {
-      "closing_date": "2026-10-13",
-      "detail_url": "https://www.bidnetdirect.com/colorado/solicitations/open-bids/Water-Treatment-Plant-Lab-Admin-Expansion/0000435555?origin=0",
+      "closing_date": "2026-12-30",
+      "detail_url": "https://www.bidnetdirect.com/new-york/solicitations/open-bids/Real-Estate-Agent/0000446401?origin=0",
       "group": "Member Agency Bids",
-      "id": "0000435555",
-      "internal_id": "9622249960",
+      "id": "0000446401",
+      "internal_id": "10399800251",
       "kind": "solicitation",
-      "location": "Colorado",
-      "publication_date": "2026-09-04",
-      "state_slug": "colorado",
-      "time_remaining": "3 day(s) left",
-      "title": "Water Treatment Plant: Lab & Admin Expansion"
+      "location": "New York",
+      "publication_date": "2026-12-12",
+      "state_slug": "new-york",
+      "time_remaining": "17 day(s) left",
+      "title": "Real Estate Agent"
     }
   ],
-  "source_url": "https://www.bidnetdirect.com/public/solicitations/open?keywords=water&location=49&category=320204&sortBy=closingDate&sortDirection=ASC&pageNumber=1",
+  "source_url": "https://www.bidnetdirect.com/public/solicitations/open?pageNumber=1",
   "status": "open",
-  "total_results": 37
+  "total_results": 27911
 }
 ```
 

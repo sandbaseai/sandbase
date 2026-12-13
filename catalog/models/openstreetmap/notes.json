@@ -1,0 +1,61 @@
+{
+  "name": "openstreetmap/notes",
+  "display_name": "OpenStreetMap Notes",
+  "type": "api",
+  "vendor": "OpenStreetMap",
+  "vendor_slug": "openstreetmap",
+  "description": "Find open data-quality reports in an area before or after importing it.",
+  "tags": [
+    "api",
+    "openstreetmap",
+    "geocoding"
+  ],
+  "capabilities": [
+    "api",
+    "openstreetmap",
+    "geocoding"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/openstreetmap/notes"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "bbox"
+    ],
+    "properties": {
+      "bbox": {
+        "type": "string",
+        "example": "min_lon,min_lat,max_lon,max_lat",
+        "description": "Bounding box `min_lon,min_lat,max_lon,max_lat` (left,bottom,right,top) in WGS84 decimal degrees, the OSM API convention. Pattern: ^\\s*-?\\d+(\\.\\d+)?\\s*,\\s*-?\\d+(\\.\\d+)?\\s*,\\s*-?\\d+(\\.\\d+)?\\s*,\\s*-?\\d+(\\.\\d+)?\\s*$."
+      },
+      "limit": {
+        "type": "number",
+        "example": 100,
+        "description": "Limit."
+      },
+      "closed_days": {
+        "type": "number",
+        "example": 7,
+        "description": "Days since closure for closed notes to be included; 0 only open notes, -1 all."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# OpenStreetMap Notes API\n\nMap notes (user-reported problems) in a bounding box from the OSM API v0.6 (`GET /api/0.6/notes.json?bbox=`): position, status, creation date and the comment thread. `closed_days` controls how long ago a closed note may have been closed to still appear (0 = open notes only, -1 = all). Source limit: bbox area at most 25 square degrees.\n\n## When to use\n\nFind open data-quality reports in an area before or after importing it.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/openstreetmap/notes\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"bbox\": \"min_lon,min_lat,max_lon,max_lat\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `bbox` | string | Yes | Bounding box `min_lon,min_lat,max_lon,max_lat` (left,bottom,right,top) in WGS84 decimal degrees, the OSM API convention. Pattern: ^\\s*-?\\d+(\\.\\d+)?\\s*,\\s*-?\\d+(\\.\\d+)?\\s*,\\s*-?\\d+(\\.\\d+)?\\s*,\\s*-?\\d+(\\.\\d+)?\\s*$. |\n| `closed_days` | number | No | Days since closure for closed notes to be included; 0 only open notes, -1 all. |\n| `limit` | number | No | Limit. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"205c3be2e3d2c69046475547d83c919476cd4203e16e244b947d53b9def9d4a0\",\n      \"capability\": \"places/notes\",\n      \"error\": {\n        \"code\": \"invalid_option\",\n        \"message\": \"openstreetmap-org/notes: data/bbox must match pattern \\\"^\\\\s*-?\\\\d+(\\\\.\\\\d+)?\\\\s*,\\\\s*-?\\\\d+(\\\\.\\\\d+)?\\\\s*,\\\\s*-?\\\\d+(\\\\.\\\\d+)?\\\\s*,\\\\s*-?\\\\d+(\\\\.\\\\d+)?\\\\s*$\\\".\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"aOdlMf6rNfH\",\n      \"feedbackToken\": \"v1.WyIyMDVjM2JlMmUzZDJjNjkwNDY0NzU1NDdkODNjOTE5NDc2Y2Q0MjAzZTE2ZTI0NGI5NDdkNTNiOWRlZjlkNGEwIiwib3BlbnN0cmVldG1hcC1vcmciLCJwbGFjZXMvbm90ZXMiLDE3OTcxNjc4NTNd.q...\",\n      \"provider\": \"openstreetmap-org\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from OpenStreetMap through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/openstreetmap/notes",
+  "created_at": "2026-12-13T12:41:31.034Z"
+}

@@ -86,7 +86,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -120,8 +120,8 @@ Example response published by the data provider, trimmed: lists keep their first
   "main_release_url": "https://www.discogs.com/release/173980-Radiohead-Amnesiac",
   "most_recent_release_id": null,
   "most_recent_release_url": null,
-  "num_for_sale": 979,
-  "observed_at_ms": 1796222400000,
+  "num_for_sale": 958,
+  "observed_at_ms": 1797167793127,
   "resource_url": null,
   "source_url": "https://www.discogs.com/master/2507",
   "styles": [

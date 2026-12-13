@@ -1,0 +1,95 @@
+{
+  "name": "justwatch/title-offers",
+  "display_name": "JustWatch Title Offers",
+  "type": "api",
+  "vendor": "JustWatch",
+  "vendor_slug": "justwatch",
+  "description": "The issue's core question: where can this movie or show be watched, per country.",
+  "tags": [
+    "api",
+    "justwatch",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "justwatch",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/justwatch/title-offers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A justwatch.com title page URL (https://www.justwatch.com/us/movie/inception, /de/Film/Inception, /us/tv-show/slow-horses/season-1) or its site-relative path. The country prefix selects the default country."
+      },
+      "query": {
+        "type": "string",
+        "example": "imdb_id",
+        "description": "Title text used to locate the title when `imdb_id` or `tmdb_id` is given."
+      },
+      "imdb_id": {
+        "type": "string",
+        "description": "With `query`: the search result whose IMDb id matches is used. JustWatch has no direct lookup by IMDb id. Pattern: ^tt[0-9]{5,10}$."
+      },
+      "tmdb_id": {
+        "type": "string",
+        "description": "With `query`: the search result whose TMDB id matches is used. Pattern: ^[0-9]{1,10}$."
+      },
+      "language": {
+        "type": "string",
+        "example": "en",
+        "description": "ISO 639-1 language for titles, descriptions and genre names (en, de, fr, ...). Pattern: ^[a-z]{2}$."
+      },
+      "title_id": {
+        "type": "string",
+        "description": "JustWatch node id: tm<n> movie, ts<n> show, tss<n> season, tse<n> episode. Returned as `id` by every function. Pattern: ^(tm|ts|tss|tse)[0-9]{1,12}$."
+      },
+      "countries": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Countries to return offers for; default the URL's country or US."
+      },
+      "all_variants": {
+        "type": "boolean",
+        "example": false,
+        "description": "true returns every offer variant (each quality per provider); false the best one per provider and monetization type."
+      },
+      "monetization_types": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"FLATRATE\"]"
+        ],
+        "description": "Keep only these offer types; default all."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# JustWatch Title Offers API\n\nStreaming, rental and buy offers for one title in one or several countries in a single call, with the title's IMDb/TMDB ids. Address the title by JustWatch id, justwatch.com URL, or by an IMDb/TMDB id confirmed against a title search.\n\n## When to use\n\nThe issue's core question: where can this movie or show be watched, per country. Pass `countries` for a multi-market comparison; one request serves every market.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/justwatch/title-offers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `all_variants` | boolean | No | true returns every offer variant (each quality per provider); false the best one per provider and monetization type. |\n| `countries` | array<string> | No | Countries to return offers for; default the URL's country or US. |\n| `imdb_id` | string | No | With `query`: the search result whose IMDb id matches is used. JustWatch has no direct lookup by IMDb id. Pattern: ^tt[0-9]{5,10}$. |\n| `language` | string | No | ISO 639-1 language for titles, descriptions and genre names (en, de, fr, ...). Pattern: ^[a-z]{2}$. |\n| `monetization_types` | array<string> | No | Keep only these offer types; default all. |\n| `query` | string | No | Title text used to locate the title when `imdb_id` or `tmdb_id` is given. |\n| `title_id` | string | No | JustWatch node id: tm<n> movie, ts<n> show, tss<n> season, tse<n> episode. Returned as `id` by every function. Pattern: ^(tm/ts/tss/tse)[0-9]{1,12}$. |\n| `tmdb_id` | string | No | With `query`: the search result whose TMDB id matches is used. Pattern: ^[0-9]{1,10}$. |\n| `url` | string | No | A justwatch.com title page URL (https://www.justwatch.com/us/movie/inception, /de/Film/Inception, /us/tv-show/slow-horses/season-1) or its site-relative path. The country prefix selects the default country. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"664223298bd82c5c5f1a41c9e6c822f5044869c9cdecfcf69c36e33113356bb7\",\n      \"capability\": \"streaming-availability/title_offers\",\n      \"error\": {\n        \"code\": \"missing_option\",\n        \"message\": \"streaming-availability/title_offers requires one of title_id or url or imdb_id or query or tmdb_id.\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"atK7d8d77x6\",\n      \"feedbackToken\": \"v1.WyI2NjQyMjMyOThiZDgyYzVjNWYxYTQxYzllNmM4MjJmNTA0NDg2OWM5Y2RlY2ZjZjY5YzM2ZTMzMTEzMzU2YmI3IiwianVzdHdhdGNoLWNvbSIsInN0cmVhbWluZy1hdmFpbGFiaWxpdHkvdGl0bGVfb2...\",\n      \"provider\": \"justwatch-com\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from JustWatch through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/justwatch/title-offers",
+  "created_at": "2026-12-13T12:35:41.5Z"
+}

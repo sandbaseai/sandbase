@@ -1,0 +1,112 @@
+{
+  "name": "inpi/search-trademarks",
+  "display_name": "INPI Search Trademarks",
+  "type": "api",
+  "vendor": "INPI",
+  "vendor_slug": "inpi",
+  "description": "Find trademarks by name, owner or Nice class, e.g.",
+  "tags": [
+    "api",
+    "inpi",
+    "intellectual-property"
+  ],
+  "capabilities": [
+    "api",
+    "inpi",
+    "intellectual-property"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/inpi/search-trademarks"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "q": {
+        "type": "string",
+        "description": "Full-text query over mark name, applicants and representatives (the site's search box). Give `q` or `mark_name`."
+      },
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "1-based page; page * per_page must stay within the source's 10000-hit window."
+      },
+      "sort": {
+        "type": "string",
+        "example": "relevance",
+        "description": "Sort."
+      },
+      "order": {
+        "type": "string",
+        "example": "asc",
+        "description": "Sort direction; defaults to desc for date sorts and asc otherwise."
+      },
+      "offices": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"FR\"]"
+        ],
+        "description": "Restrict to offices; default all three."
+      },
+      "per_page": {
+        "type": "number",
+        "example": 20,
+        "description": "Hits per page (the site's own choices are 20, 50, 100)."
+      },
+      "statuses": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "markCurrentStatusCode values exactly as the office labels them (e.g. 'Marque enregistrée', 'Registered')."
+      },
+      "mark_name": {
+        "type": "string",
+        "description": "Mark-name-only match (advanced search 'Nom de la marque'). Give `q` or `mark_name`."
+      },
+      "nice_classes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Nice classes 1-45; each is sent in every spelling the offices use (3, 03, 003)."
+      },
+      "mark_features": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "markFeature values (Word, Figurative, 3-D, Sound, ...)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# INPI Search Trademarks API\n\nSearch trademarks with effect in France: INPI national marks (FR), EU trade marks (EM/EUIPO) and international registrations (WO/Madrid) indexed by data.inpi.fr. Full-text `q` matches mark names, applicants and representatives; `mark_name` restricts the match to the mark's word element (the site's advanced-search field). Filter by Nice class, office, status and mark feature; sort by relevance, filing date or mark name; page through with `page`.\n\n## When to use\n\nFind trademarks by name, owner or Nice class, e.g. all FR/EM/WO marks named 'chanel' in class 3. Chain the returned `items[].id` into get_trademarks for the full record.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/inpi/search-trademarks\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `mark_features` | array<string> | No | markFeature values (Word, Figurative, 3-D, Sound, ...). |\n| `mark_name` | string | No | Mark-name-only match (advanced search 'Nom de la marque'). Give `q` or `mark_name`. |\n| `nice_classes` | array<string> | No | Nice classes 1-45; each is sent in every spelling the offices use (3, 03, 003). |\n| `offices` | array<string> | No | Restrict to offices; default all three. |\n| `order` | string | No | Sort direction; defaults to desc for date sorts and asc otherwise. |\n| `page` | number | No | 1-based page; page * per_page must stay within the source's 10000-hit window. |\n| `per_page` | number | No | Hits per page (the site's own choices are 20, 50, 100). |\n| `q` | string | No | Full-text query over mark name, applicants and representatives (the site's search box). Give `q` or `mark_name`. |\n| `sort` | string | No | Sort. |\n| `statuses` | array<string> | No | markCurrentStatusCode values exactly as the office labels them (e.g. 'Marque enregistrée', 'Registered'). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"c3bbb7f658a606ef431ab237f37ff054ca725ece90bc3e85d0b55dfee3f19a1e\",\n      \"capability\": \"intellectual-property-registers/search_trademarks\",\n      \"error\": {\n        \"code\": \"invalid_option\",\n        \"message\": \"The workflow rejected these input options: q: one of `q` or `mark_name` is required\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"aAJs0CIvadF\",\n      \"feedbackToken\": \"v1.WyJjM2JiYjdmNjU4YTYwNmVmNDMxYWIyMzdmMzdmZjA1NGNhNzI1ZWNlOTBiYzNlODVkMGI1NWRmZWUzZjE5YTFlIiwiZGF0YS1pbnBpLWZyIiwiaW50ZWxsZWN0dWFsLXByb3BlcnR5LXJlZ2lzdGVycy...\",\n      \"provider\": \"data-inpi-fr\",\n      \"providerRequestId\": \"1e77141d-ec96-448f-958c-2c9753eba59b\",\n      \"workflowRunId\": \"1e77141d-ec96-448f-958c-2c9753eba59b\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from INPI through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/inpi/search-trademarks",
+  "created_at": "2026-12-13T12:29:11.946Z"
+}

@@ -1,0 +1,53 @@
+{
+  "name": "house-clerk/members",
+  "display_name": "House Clerk Members",
+  "type": "api",
+  "vendor": "U.S. House Clerk",
+  "vendor_slug": "house-clerk",
+  "description": "Finding a member's Bioguide ID by state or party, or enumerating a delegation.",
+  "tags": [
+    "api",
+    "house-clerk",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "house-clerk",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/house-clerk/members"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "party": {
+        "type": "string",
+        "example": "D",
+        "description": "Party."
+      },
+      "state": {
+        "type": "string",
+        "description": "Two-letter state or territory postal code (NY, PR, DC). Pattern: ^[A-Za-z]{2}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# House Clerk Members API\n\nCurrent members of the U.S. House of Representatives (including delegates and the resident commissioner) from the Clerk's MemberData.xml roster, optionally filtered by state and party: Bioguide ID, names, party, state, district, hometown, office, phone, elected and sworn dates, committee and subcommittee assignments with rank. Also lists vacant seats.\n\n## When to use\n\nFinding a member's Bioguide ID by state or party, or enumerating a delegation. Use `member` for one known Bioguide ID.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/house-clerk/members\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `party` | string | No | Party. |\n| `state` | string | No | Two-letter state or territory postal code (NY, PR, DC). Pattern: ^[A-Za-z]{2}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"congress\": 119,\n  \"count\": 438,\n  \"filters\": {\n    \"party\": null,\n    \"state\": null\n  },\n  \"members\": [\n    {\n      \"bioguide_id\": \"B001323\",\n      \"caucus\": \"R\",\n      \"committees\": [\n        {\n          \"code\": \"II00\",\n          \"kind\": \"committee\",\n          \"leadership\": null,\n          \"name\": \"Committee on Natural Resources\",\n          \"rank\": 22\n        }\n      ],\n      \"district\": \"At Large\",\n      \"district_number\": 0,\n      \"elected_date\": \"2024-11-05\",\n      \"first_name\": \"Nicholas\",\n      \"formal_name\": \"Mr. Begich\",\n      \"hometown\": \"Chugiak\",\n      \"last_name\": \"Begich\",\n      \"member_url\": \"https://clerk.house.gov/Members/B001323\",\n      \"middle_name\": \"J.\",\n      \"name\": \"Nicholas J. Begich III\",\n      \"office\": \"153 CHOB\",\n      \"party\": \"R\",\n      \"phone\": \"(202) 225-5765\",\n      \"prior_congress\": 0,\n      \"sort_name\": \"BEGICH,NICHOLAS\",\n      \"state\": \"AK\",\n      \"state_district\": \"AK00\",\n      \"state_name\": \"Alaska\",\n      \"suffix\": \"III\",\n      \"sworn_date\": \"2025-01-03\"\n    }\n  ],\n  \"observed_at_ms\": 1797167765402,\n  \"publish_date\": \"December 3, 2026\",\n  \"session\": 2,\n  \"source_url\": \"https://clerk.house.gov/xml/lists/MemberData.xml\",\n  \"vacancies\": [\n    {\n      \"district\": \"34th\",\n      \"note\": \"Vacancy due to the resignation of Jimmy Gomez, December 3, 2026.\",\n      \"state\": \"CA\"\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from House Clerk through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/house-clerk/members",
+  "created_at": "2026-12-13T12:23:17.243Z"
+}

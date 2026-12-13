@@ -100,47 +100,47 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 6,
-  "observed_at_ms": 1791131884287,
+  "count": 12,
+  "observed_at_ms": 1797168225205,
   "page": 1,
-  "page_size": 6,
+  "page_size": 12,
   "prequalifications": [
     {
-      "activity_description": "توريد وتقديم خدمات الإعاشة لمنسوبي القوات البحرية بالمنطقة الوسطى",
-      "agency_code": "017001000000",
-      "agency_name": "وزارة الدفاع - الديوان العام",
-      "created_date": "2026-09-29T13:24:49.5146761",
+      "activity_description": "أنشطة مجال المساحة والمعلومات الجيومكانية",
+      "agency_code": "019005001000",
+      "agency_name": "أمانة محافظة جدة",
+      "created_date": "2026-12-08T09:29:36.5936643",
       "inside_ksa": true,
-      "last_enquiries_date": "2026-10-19T00:00:00",
-      "last_enquiries_date_hijri": "1448-05-08",
-      "last_offer_presentation_date": "2026-11-02T20:00:00",
-      "last_offer_presentation_date_hijri": "1448-05-22",
-      "offers_checking_date": "2026-11-03T08:00:00",
-      "offers_checking_date_hijri": "1448-05-23",
-      "qualification_name": "توريد وتقديم خدمات الإعاشة لمنسوبي القوات البحرية بالمنطقة الوسطى",
+      "last_enquiries_date": "2026-12-15T00:00:00",
+      "last_enquiries_date_hijri": "1448-07-06",
+      "last_offer_presentation_date": "2026-12-22T20:00:00",
+      "last_offer_presentation_date_hijri": "1448-07-13",
+      "offers_checking_date": "2026-12-23T09:20:00",
+      "offers_checking_date_hijri": "1448-07-14",
+      "qualification_name": "مقدمي خدمات الأعمال الجيومكانية",
       "qualification_type": "تأهيل مسبق",
-      "reference_number": "260940010410",
+      "reference_number": "261240002019",
       "remaining": {
-        "days": 29,
-        "hours": 0,
-        "minutes": 21
+        "days": 9,
+        "hours": 3,
+        "minutes": 36
       },
-      "source_url": "https://tenders.etimad.sa/Qualification/PrequalificationVisitorDetails/8b1vZ8Uh5wyT8Z9SpQ%2BdbA%3D%3D",
-      "submission_date": "2026-10-04T13:23:28.1410917",
-      "submission_date_hijri": "1448-04-23",
-      "tender_id": 1107590,
-      "tender_id_string": "8b1vZ8Uh5wyT8Z9SpQ dbA==",
+      "source_url": "https://tenders.etimad.sa/Qualification/PrequalificationVisitorDetails/8KFzI%2Bl%2BsgfIrFHO*%40%40**HctbQ%3D%3D",
+      "submission_date": "2026-12-13T13:40:13.4779288",
+      "submission_date_hijri": "1448-07-04",
+      "tender_id": 1127441,
+      "tender_id_string": "8KFzI l sgfIrFHO*@@**HctbQ==",
       "tender_status_id": 4,
       "tender_type_id": 3
     }
   ],
-  "request_url": "https://tenders.etimad.sa/Qualification/AllPreQualificationsAsync?TenderName=%D8%A5%D8%B9%D8%A7%D8%B4%D8%A9&PageSize=6&pageNumber=1",
+  "request_url": "https://tenders.etimad.sa/Qualification/AllPreQualificationsAsync?PageSize=12&pageNumber=1",
   "source_url": "https://tenders.etimad.sa/Qualification/QualificationsForVisitor",
-  "total_count": 46
+  "total_count": 7867
 }
 ```
 

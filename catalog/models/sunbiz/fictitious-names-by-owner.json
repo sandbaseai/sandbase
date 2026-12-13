@@ -1,0 +1,56 @@
+{
+  "name": "sunbiz/fictitious-names-by-owner",
+  "display_name": "Florida Sunbiz Fictitious Names by Owner",
+  "type": "api",
+  "vendor": "Florida Sunbiz",
+  "vendor_slug": "sunbiz",
+  "description": "Reverse lookup: from a Florida entity (document number or FEI/EIN) to the trade names it operates under.",
+  "tags": [
+    "api",
+    "sunbiz",
+    "business-registry"
+  ],
+  "capabilities": [
+    "api",
+    "sunbiz",
+    "business-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sunbiz/fictitious-names-by-owner"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "cursor": {
+        "type": "string",
+        "description": "Unmodified next_cursor from a preceding response, when the source split the list."
+      },
+      "fei_ein": {
+        "type": "string",
+        "description": "Owner's FEI/EIN, 9 digits with or without the hyphen. Pattern: ^[0-9]{2}-?[0-9]{7}$."
+      },
+      "document_number": {
+        "type": "string",
+        "description": "Owner's Florida entity document number, e.g. P18000024094. Pattern: ^[A-Za-z0-9]{1,12}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Florida Sunbiz Fictitious Names by Owner API\n\nList every Florida fictitious name (DBA) registered to an owner, by the owner's Florida entity document number (from search/entity) or by the owner's FEI/EIN. Exactly one identifier. Fails with not_found when the registry lists no fictitious names for it (the source does not distinguish an unknown identifier from an owner without DBAs).\n\n## When to use\n\nReverse lookup: from a Florida entity (document number or FEI/EIN) to the trade names it operates under.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sunbiz/fictitious-names-by-owner\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cursor` | string | No | Unmodified next_cursor from a preceding response, when the source split the list. |\n| `document_number` | string | No | Owner's Florida entity document number, e.g. P18000024094. Pattern: ^[A-Za-z0-9]{1,12}$. |\n| `fei_ein` | string | No | Owner's FEI/EIN, 9 digits with or without the hyphen. Pattern: ^[0-9]{2}-?[0-9]{7}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"a69dacea93a00dc5ca557f9c5c7621076608a267337ea307c007fef9caef22b7\",\n      \"capability\": \"entities/fictitious_names_by_owner\",\n      \"error\": {\n        \"code\": \"invalid_option\",\n        \"message\": \"The workflow rejected these input options: Supply exactly one of document_number or fei_ein\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"aug08Ipb9-K\",\n      \"feedbackToken\": \"v1.WyJhNjlkYWNlYTkzYTAwZGM1Y2E1NTdmOWM1Yzc2MjEwNzY2MDhhMjY3MzM3ZWEzMDdjMDA3ZmVmOWNhZWYyMmI3Iiwic2VhcmNoLXN1bmJpei1vcmciLCJlbnRpdGllcy9maWN0aXRpb3VzX25hbWVzX2...\",\n      \"provider\": \"search-sunbiz-org\",\n      \"providerRequestId\": \"381b9cac-ad70-4ede-9719-35e1bb1c9d51\",\n      \"workflowRunId\": \"381b9cac-ad70-4ede-9719-35e1bb1c9d51\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from Florida Sunbiz through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sunbiz/fictitious-names-by-owner",
+  "created_at": "2026-12-13T13:01:34.167Z"
+}

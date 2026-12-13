@@ -1,0 +1,58 @@
+{
+  "name": "yahoo-auctions-jp/category-facets",
+  "display_name": "Yahoo Auctions Japan Category Facets",
+  "type": "api",
+  "vendor": "Yahoo! Auctions Japan",
+  "vendor_slug": "yahoo-auctions-jp",
+  "description": "To discover category ids to pass to search, or to see brand and price distribution for a category or keyword.",
+  "tags": [
+    "api",
+    "yahoo-auctions-jp",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "yahoo-auctions-jp",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/yahoo-auctions-jp/category-facets"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "Query."
+      },
+      "status": {
+        "type": "string",
+        "example": "OPEN",
+        "description": "Status."
+      },
+      "category_id": {
+        "type": "number",
+        "example": 0,
+        "description": "Category id."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Yahoo Auctions Japan Category Facets API\n\nCategory tree position (parent, current, children with counts), top brands and price-range buckets for a Yahoo! Auctions category, optionally narrowed by a keyword. category_id 0 is the root (top-level categories; child counts are not computed at the root).\n\n## When to use\n\nTo discover category ids to pass to search, or to see brand and price distribution for a category or keyword.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/yahoo-auctions-jp/category-facets\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | number | No | Category id. |\n| `query` | string | No | Query. |\n| `status` | string | No | Status. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"brands\": [\n    {\n      \"count\": 3769997,\n      \"id\": 128479,\n      \"kana_name\": \"ディクセル\",\n      \"name\": \"DIXCEL\",\n      \"url\": \"https://auctions.yahoo.co.jp/brand/28479\"\n    }\n  ],\n  \"category_id\": 0,\n  \"children\": [\n    {\n      \"count\": 0,\n      \"id\": 23336,\n      \"is_leaf\": false,\n      \"name\": \"コンピュータ\"\n    }\n  ],\n  \"country\": \"JP\",\n  \"currency\": \"JPY\",\n  \"current\": {\n    \"count\": 122710216,\n    \"id\": 0,\n    \"is_leaf\": false,\n    \"name\": \"すべて\"\n  },\n  \"observed_at_ms\": 1797167731330,\n  \"parent\": null,\n  \"price_ranges\": [\n    {\n      \"count\": 122609253,\n      \"from\": 0,\n      \"to\": 1270999\n    }\n  ],\n  \"query\": null,\n  \"status\": \"OPEN\"\n}\n```\n\n## Notes\n\n- Data comes from Yahoo Auctions Japan through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/yahoo-auctions-jp/category-facets",
+  "created_at": "2026-12-13T13:05:01.346Z"
+}

@@ -723,6 +723,7 @@ discogs/label,api,Discogs,per_call,0.01,,,,,,sync,POST /v1/run
 discogs/label-releases,api,Discogs,per_call,0.01,,,,,,sync,POST /v1/run
 discogs/master,api,Discogs,per_call,0.01,,,,,,sync,POST /v1/run
 discogs/release,api,Discogs,per_call,0.01,,,,,,sync,POST /v1/run
+discogs/search,api,Discogs,per_call,0.01,,,,,,sync,POST /v1/run
 doi/metadata,api,DOI,per_call,0.01,,,,,,sync,POST /v1/run
 doi/monthly-statistics,api,DOI,per_call,0.01,,,,,,sync,POST /v1/run
 doi/prefix,api,DOI,per_call,0.01,,,,,,sync,POST /v1/run
@@ -1284,6 +1285,11 @@ foreplay/ad-search,api,Foreplay,usage_based,,,,0.0525,0.0525,,sync,POST /v1/run
 foreplay/brand-ads,api,Foreplay,usage_based,,,,0.0525,0.0525,,sync,POST /v1/run
 foreplay/brand-analytics,api,Foreplay,usage_based,,,,0.1225,0.1225,,sync,POST /v1/run
 foreplay/brands-by-domain,api,Foreplay,usage_based,,,,0.0175,0.0175,,sync,POST /v1/run
+forexfactory/event-detail,api,Forex Factory,per_call,0.01,,,,,,sync,POST /v1/run
+forexfactory/event-graph,api,Forex Factory,per_call,0.01,,,,,,sync,POST /v1/run
+forexfactory/event-history,api,Forex Factory,per_call,0.01,,,,,,sync,POST /v1/run
+forexfactory/list-events,api,Forex Factory,per_call,0.01,,,,,,sync,POST /v1/run
+forexfactory/search-events,api,Forex Factory,per_call,0.01,,,,,,sync,POST /v1/run
 fred/category,api,FRED,per_call,1e-05,,,,,,sync,POST /v1/run
 fred/category-children,api,FRED,per_call,1e-05,,,,,,sync,POST /v1/run
 fred/category-related,api,FRED,per_call,1e-05,,,,,,sync,POST /v1/run
@@ -1327,6 +1333,12 @@ g2/category-products,api,G2,per_call,0.05,,,,,,async,POST /v1/run
 g2/product-overview,api,G2,per_call,0.01,,,,,,async,POST /v1/run
 g2/product-reviews,api,G2,usage_based,,,,0.0025,0.0025,,sync,POST /v1/run
 g2/search-software,api,G2,per_call,0.02,,,,,,async,POST /v1/run
+georgia-sos/get-business,api,Georgia Secretary of State,per_call,0.01,,,,,,sync,POST /v1/run
+georgia-sos/get-filing-history,api,Georgia Secretary of State,per_call,0.01,,,,,,sync,POST /v1/run
+georgia-sos/get-name-history,api,Georgia Secretary of State,per_call,0.01,,,,,,sync,POST /v1/run
+georgia-sos/search-businesses,api,Georgia Secretary of State,per_call,0.01,,,,,,sync,POST /v1/run
+georgia-sos/search-service-of-process,api,Georgia Secretary of State,per_call,0.01,,,,,,sync,POST /v1/run
+georgia-sos/search-trademarks,api,Georgia Secretary of State,per_call,0.01,,,,,,sync,POST /v1/run
 getapp/blog-research,api,GetApp,per_call,0.01,,,,,,async,POST /v1/run
 getapp/category-leaders,api,GetApp,per_call,0.01,,,,,,async,POST /v1/run
 getapp/compare-software,api,GetApp,per_call,0.01,,,,,,async,POST /v1/run
@@ -1544,6 +1556,17 @@ home-depot/product,api,Home Depot,per_call,0.015,,,,,,async,POST /v1/run
 home-depot/product-reviews,api,Home Depot,per_call,0.015,,,,,,async,POST /v1/run
 home-depot/search,api,Home Depot,per_call,0.015,,,,,,async,POST /v1/run
 homes-com/search,api,Homes.com,per_call,0.00015,,,,,,async,POST /v1/run
+house-clerk/member,api,U.S. House Clerk,per_call,0.01,,,,,,sync,POST /v1/run
+house-clerk/member-vote,api,U.S. House Clerk,per_call,0.01,,,,,,sync,POST /v1/run
+house-clerk/member-votes,api,U.S. House Clerk,per_call,0.01,,,,,,sync,POST /v1/run
+house-clerk/members,api,U.S. House Clerk,per_call,0.01,,,,,,sync,POST /v1/run
+house-clerk/vote,api,U.S. House Clerk,per_call,0.01,,,,,,sync,POST /v1/run
+house-clerk/votes,api,U.S. House Clerk,per_call,0.01,,,,,,sync,POST /v1/run
+huggingface/card,api,Hugging Face,per_call,0.01,,,,,,sync,POST /v1/run
+huggingface/dataset,api,Hugging Face,per_call,0.01,,,,,,sync,POST /v1/run
+huggingface/datasets,api,Hugging Face,per_call,0.01,,,,,,sync,POST /v1/run
+huggingface/model,api,Hugging Face,per_call,0.01,,,,,,sync,POST /v1/run
+huggingface/models,api,Hugging Face,per_call,0.01,,,,,,sync,POST /v1/run
 hunter/companies-find,api,Hunter,per_call,0.0049,,,,,,async,POST /v1/run
 hunter/discover-ai,api,Hunter,per_call,0.1,,,,,,async,POST /v1/run
 hybrid/video-data,api,Hybrid,per_call,0.001,,,,,,sync,POST /v1/run
@@ -1558,8 +1581,14 @@ ideogram/4.5,image,Ideogram,formula,,,,0.03,0.22,,async,POST /v1/run
 ideogram/4.5/edit,image,Ideogram,formula,,,,0.008,0.22,,async,POST /v1/run
 ideogram/4.6,image,Ideogram,formula,,,,0.008,0.1,,async,POST /v1/run
 ideogram/4.6/edit,image,Ideogram,formula,,,,0.008,0.22,,async,POST /v1/run
+ikea/availability,api,IKEA,per_call,0.01,,,,,,sync,POST /v1/run
+ikea/discover,api,IKEA,per_call,0.01,,,,,,sync,POST /v1/run
+ikea/materials-care,api,IKEA,per_call,0.01,,,,,,sync,POST /v1/run
 ikea/product,api,IKEA,per_call,0.00015,,,,,,async,POST /v1/run
+ikea/reviews,api,IKEA,per_call,0.01,,,,,,sync,POST /v1/run
+ikea/safety-documents,api,IKEA,per_call,0.01,,,,,,sync,POST /v1/run
 ikea/search,api,IKEA,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
+ikea/variants,api,IKEA,per_call,0.01,,,,,,sync,POST /v1/run
 imdb/news-by-category-query,api,IMDb,per_call,0.007143,,,,,,sync,POST /v1/run
 imdb/streaming-picks-query,api,IMDb,per_call,0.007143,,,,,,sync,POST /v1/run
 imdb/title-awards-summary-query,api,IMDb,per_call,0.007143,,,,,,sync,POST /v1/run
@@ -1590,6 +1619,13 @@ influencers-club/dictionary-locations,api,Influencers.club,per_call,0.001,,,,,,s
 influencers-club/dictionary-niche,api,Influencers.club,per_call,0.001,,,,,,sync,POST /v1/run
 influencers-club/dictionary-sub-niche,api,Influencers.club,per_call,0.001,,,,,,sync,POST /v1/run
 influencers-club/dictionary-yt-topics,api,Influencers.club,per_call,0.001,,,,,,sync,POST /v1/run
+inpi/get-company,api,INPI,per_call,0.01,,,,,,sync,POST /v1/run
+inpi/get-design,api,INPI,per_call,0.01,,,,,,sync,POST /v1/run
+inpi/get-patent,api,INPI,per_call,0.01,,,,,,sync,POST /v1/run
+inpi/get-trademarks,api,INPI,per_call,0.01,,,,,,sync,POST /v1/run
+inpi/search-designs,api,INPI,per_call,0.01,,,,,,sync,POST /v1/run
+inpi/search-patents,api,INPI,per_call,0.01,,,,,,sync,POST /v1/run
+inpi/search-trademarks,api,INPI,per_call,0.01,,,,,,sync,POST /v1/run
 instagram/audio-reels,api,Instagram,usage_based,,,,0.0011,0.0011,,sync,POST /v1/run
 instagram/basic-profile,api,Instagram,usage_based,,,,0.001,0.001,,sync,POST /v1/run
 instagram/comment-replies,api,Instagram,usage_based,,,,0.0011,0.0011,,sync,POST /v1/run
@@ -1708,6 +1744,17 @@ jd/item/detail,api,JD.com,per_call,0.028571,,,,,,sync,POST /v1/run
 jd/item/price,api,JD.com,per_call,0.021429,,,,,,sync,POST /v1/run
 jd/search/items,api,JD.com,per_call,0.021429,,,,,,sync,POST /v1/run
 jd/shop/items,api,JD.com,per_call,0.028571,,,,,,sync,POST /v1/run
+jlcpcb/get-part,api,JLCPCB,per_call,0.01,,,,,,sync,POST /v1/run
+jlcpcb/list-categories,api,JLCPCB,per_call,0.01,,,,,,sync,POST /v1/run
+jlcpcb/search-parts,api,JLCPCB,per_call,0.01,,,,,,sync,POST /v1/run
+jlcpcb/suggest-parts,api,JLCPCB,per_call,0.01,,,,,,sync,POST /v1/run
+justwatch/browse-titles,api,JustWatch,per_call,0.01,,,,,,sync,POST /v1/run
+justwatch/new-titles,api,JustWatch,per_call,0.01,,,,,,sync,POST /v1/run
+justwatch/providers,api,JustWatch,per_call,0.01,,,,,,sync,POST /v1/run
+justwatch/search-titles,api,JustWatch,per_call,0.01,,,,,,sync,POST /v1/run
+justwatch/season-episodes,api,JustWatch,per_call,0.01,,,,,,sync,POST /v1/run
+justwatch/title-detail,api,JustWatch,per_call,0.01,,,,,,sync,POST /v1/run
+justwatch/title-offers,api,JustWatch,per_call,0.01,,,,,,sync,POST /v1/run
 kalshi/markets,api,Kalshi,per_call,0.02,,,,,,sync,POST /v1/run
 kalshi/markets-by-ticker,api,Kalshi,per_call,0.02,,,,,,sync,POST /v1/run
 kalshi/markets-orderbook,api,Kalshi,per_call,0.02,,,,,,sync,POST /v1/run
@@ -2069,6 +2116,14 @@ mureka/song/stem,audio,Mureka,formula,,,,0.06,0.7,,async,POST /v1/run
 mureka/song/transcribe,audio,Mureka,formula,,,,0.2,0.2,,async,POST /v1/run
 mureka/speech,audio,Mureka,formula,,,,0.04085,0.04085,,async,POST /v1/run
 mureka/voice/clone,audio,Mureka,formula,,,,5,5,,async,POST /v1/run
+namecheap/auction-detail,api,Namecheap,per_call,0.01,,,,,,sync,POST /v1/run
+namecheap/auctions,api,Namecheap,per_call,0.01,,,,,,sync,POST /v1/run
+namecheap/check-domains,api,Namecheap,per_call,0.01,,,,,,sync,POST /v1/run
+namecheap/market-overview,api,Namecheap,per_call,0.01,,,,,,sync,POST /v1/run
+namecheap/marketplace-listings,api,Namecheap,per_call,0.01,,,,,,sync,POST /v1/run
+namecheap/search-auctions,api,Namecheap,per_call,0.01,,,,,,sync,POST /v1/run
+namecheap/search-domains,api,Namecheap,per_call,0.01,,,,,,sync,POST /v1/run
+namecheap/tld-pricing,api,Namecheap,per_call,0.01,,,,,,sync,POST /v1/run
 napa/search,api,NAPA,per_call,0.01,,,,,,sync,POST /v1/run
 nasdaq/cryptocurrency-quote,api,Nasdaq,per_call,0.01,,,,,,async,POST /v1/run
 nasdaq/earnings-calendar,api,Nasdaq,per_call,0.01,,,,,,async,POST /v1/run
@@ -2092,7 +2147,17 @@ naver/ai-overview,api,Naver,per_call,0.015,,,,,,sync,POST /v1/run
 naver/blog-search,api,Naver,usage_based,,,,0.032,0.032,,sync,POST /v1/run
 naver/maps,api,Naver,per_call,0.01,,,,,,sync,POST /v1/run
 naver/search,api,Naver,per_call,0.01,,,,,,sync,POST /v1/run
+newegg/open-box,api,Newegg,per_call,0.01,,,,,,sync,POST /v1/run
+newegg/product,api,Newegg,per_call,0.01,,,,,,sync,POST /v1/run
+newegg/reviews,api,Newegg,per_call,0.01,,,,,,sync,POST /v1/run
+newegg/search,api,Newegg,per_call,0.01,,,,,,sync,POST /v1/run
 nextdoor/business,api,Nextdoor,usage_based,,,,0.00242,0.00242,,sync,POST /v1/run
+nike/availability,api,Nike,per_call,0.01,,,,,,sync,POST /v1/run
+nike/product,api,Nike,per_call,0.01,,,,,,sync,POST /v1/run
+nike/review-summary,api,Nike,per_call,0.01,,,,,,sync,POST /v1/run
+nike/reviews,api,Nike,per_call,0.01,,,,,,sync,POST /v1/run
+nike/search,api,Nike,per_call,0.01,,,,,,sync,POST /v1/run
+nike/suggestions,api,Nike,per_call,0.01,,,,,,sync,POST /v1/run
 nvidia/nemotron-3-nano-omni/audio,audio,NVIDIA,usage_based,,,,0.01,0.01,,async,POST /v1/run
 open-meteo/air-quality,api,Open-Meteo,per_call,0.0001,,,,,,sync,POST /v1/run
 open-meteo/archive,api,Open-Meteo,per_call,0.0001,,,,,,sync,POST /v1/run
@@ -2163,6 +2228,13 @@ openai/gpt-oss-120b,llm,OpenAI,per_token,,0.039,0.18,,,,sync,POST /v1/chat/compl
 openai/text-embedding-3-large,embedding,OpenAI,per_token,,0.13,0,,,,sync,POST /v1/embeddings
 openai/wizper,audio,OpenAI,per_call,0.006,,,,,,async,POST /v1/run
 openimaginglab/flashvsr-plus,video,openimaginglab,formula,,,,0.156,0.156,,async,POST /v1/run
+openstreetmap/changesets,api,OpenStreetMap,per_call,0.01,,,,,,sync,POST /v1/run
+openstreetmap/element-history,api,OpenStreetMap,per_call,0.01,,,,,,sync,POST /v1/run
+openstreetmap/geocode,api,OpenStreetMap,per_call,0.01,,,,,,sync,POST /v1/run
+openstreetmap/get-element,api,OpenStreetMap,per_call,0.01,,,,,,sync,POST /v1/run
+openstreetmap/map-bbox,api,OpenStreetMap,per_call,0.01,,,,,,sync,POST /v1/run
+openstreetmap/notes,api,OpenStreetMap,per_call,0.01,,,,,,sync,POST /v1/run
+openstreetmap/reverse-geocode,api,OpenStreetMap,per_call,0.01,,,,,,sync,POST /v1/run
 opentable/reviews,api,OpenTable,per_call,0.01,,,,,,sync,POST /v1/run
 opoint/search,api,Opoint,per_call,0.06,,,,,,async,POST /v1/run
 opoint/search-advanced,api,Opoint,per_call,0.06,,,,,,async,POST /v1/run
@@ -2261,12 +2333,27 @@ pubmed/related,api,PubMed,per_call,0.01,,,,,,sync,POST /v1/run
 pubmed/resolve-ids,api,PubMed,per_call,0.01,,,,,,sync,POST /v1/run
 pubmed/search,api,PubMed,per_call,0.01,,,,,,sync,POST /v1/run
 pubmed/summaries,api,PubMed,per_call,0.01,,,,,,sync,POST /v1/run
+pypi/changelog,api,PyPI,per_call,0.01,,,,,,sync,POST /v1/run
+pypi/files,api,PyPI,per_call,0.01,,,,,,sync,POST /v1/run
+pypi/project,api,PyPI,per_call,0.01,,,,,,sync,POST /v1/run
+pypi/provenance,api,PyPI,per_call,0.01,,,,,,sync,POST /v1/run
+pypi/recent-releases,api,PyPI,per_call,0.01,,,,,,sync,POST /v1/run
+pypi/release,api,PyPI,per_call,0.01,,,,,,sync,POST /v1/run
+pypi/stats,api,PyPI,per_call,0.01,,,,,,sync,POST /v1/run
+pypi/user-projects,api,PyPI,per_call,0.01,,,,,,sync,POST /v1/run
 querit/search,api,Querit,usage_based,,,,0.0048,0.0048,,sync,POST /v1/run
 realtor/property,api,Realtor.com,per_call,0.00015,,,,,,async,POST /v1/run
 realtor/search,api,Realtor.com,per_call,0.00015,,,,,,async,POST /v1/run
 recherche-entreprises/get-company,api,Recherche d'entreprises,per_call,0.01,,,,,,sync,POST /v1/run
 recherche-entreprises/search-companies,api,Recherche d'entreprises,per_call,0.01,,,,,,sync,POST /v1/run
 recherche-entreprises/search-near-point,api,Recherche d'entreprises,per_call,0.01,,,,,,sync,POST /v1/run
+reclame-aqui/company,api,Reclame Aqui,per_call,0.01,,,,,,sync,POST /v1/run
+reclame-aqui/company-complaints,api,Reclame Aqui,per_call,0.01,,,,,,sync,POST /v1/run
+reclame-aqui/complaint,api,Reclame Aqui,per_call,0.01,,,,,,sync,POST /v1/run
+reclame-aqui/search-companies,api,Reclame Aqui,per_call,0.01,,,,,,sync,POST /v1/run
+reclame-aqui/search-complaints,api,Reclame Aqui,per_call,0.01,,,,,,sync,POST /v1/run
+reclame-aqui/segment-ranking,api,Reclame Aqui,per_call,0.01,,,,,,sync,POST /v1/run
+reclame-aqui/segments,api,Reclame Aqui,per_call,0.01,,,,,,sync,POST /v1/run
 reconviagen/reconviagen-0.5,image,reconviagen,formula,,,,0.25,0.35,,async,POST /v1/run
 recraft/recraft/v4.1,image,Recraft,per_call,0.035,,,,,,async,POST /v1/run
 recraft/recraft/v4.1/utility,image,Recraft,formula,,,,0.04,0.04,,async,POST /v1/run
@@ -2312,6 +2399,12 @@ resemble-ai/chatterbox-hd/text-to-speech,audio,Resemble AI,formula,,,,0.00296,0.
 resemble-ai/chatterbox/speech-to-speech,audio,Resemble AI,formula,,,,0.015,0.015,,async,POST /v1/run
 resemble-ai/chatterbox/text-to-speech,audio,Resemble AI,formula,,,,0.001525,0.001525,,async,POST /v1/run
 resemble-ai/chatterbox/text-to-speech/multilingual,audio,Resemble AI,formula,,,,0.002125,0.002125,,async,POST /v1/run
+resident-advisor/areas,api,Resident Advisor,per_call,0.01,,,,,,sync,POST /v1/run
+resident-advisor/artist,api,Resident Advisor,per_call,0.01,,,,,,sync,POST /v1/run
+resident-advisor/event,api,Resident Advisor,per_call,0.01,,,,,,sync,POST /v1/run
+resident-advisor/events,api,Resident Advisor,per_call,0.01,,,,,,sync,POST /v1/run
+resident-advisor/search,api,Resident Advisor,per_call,0.01,,,,,,sync,POST /v1/run
+resident-advisor/venue,api,Resident Advisor,per_call,0.01,,,,,,sync,POST /v1/run
 sam-gov/detail,api,SAM.gov,per_call,0.01,,,,,,sync,POST /v1/run
 sam-gov/entities-changes,api,SAM.gov,per_call,0.01,,,,,,sync,POST /v1/run
 sam-gov/entities-get,api,SAM.gov,per_call,0.01,,,,,,sync,POST /v1/run
@@ -2520,7 +2613,16 @@ stockx/get-price-levels,api,StockX,per_call,0.01,,,,,,sync,POST /v1/run
 stockx/get-product,api,StockX,per_call,0.01,,,,,,sync,POST /v1/run
 stockx/get-sales,api,StockX,per_call,0.01,,,,,,sync,POST /v1/run
 stockx/search-products,api,StockX,per_call,0.01,,,,,,sync,POST /v1/run
+stubhub/search,api,StubHub,per_call,0.01,,,,,,sync,POST /v1/run
 substack/posts,api,Substack,usage_based,,,,0.0444,0.0444,,sync,POST /v1/run
+successfactors/get-job,api,SAP SuccessFactors,per_call,0.01,,,,,,sync,POST /v1/run
+successfactors/search-jobs,api,SAP SuccessFactors,per_call,0.01,,,,,,sync,POST /v1/run
+sunbiz/entity,api,Florida Sunbiz,per_call,0.01,,,,,,sync,POST /v1/run
+sunbiz/fictitious-name,api,Florida Sunbiz,per_call,0.01,,,,,,sync,POST /v1/run
+sunbiz/fictitious-name-events,api,Florida Sunbiz,per_call,0.01,,,,,,sync,POST /v1/run
+sunbiz/fictitious-names,api,Florida Sunbiz,per_call,0.01,,,,,,sync,POST /v1/run
+sunbiz/fictitious-names-by-owner,api,Florida Sunbiz,per_call,0.01,,,,,,sync,POST /v1/run
+sunbiz/search,api,Florida Sunbiz,per_call,0.01,,,,,,sync,POST /v1/run
 sync/lipsync/3.0/image-to-video,video,Sync Labs,formula,,,,0.675,0.675,,async,POST /v1/run
 sync/lipsync/3.0/video-to-video,video,Sync Labs,formula,,,,0.675,0.675,,async,POST /v1/run
 taobao/item/description-images,api,Taobao,per_call,0.021429,,,,,,sync,POST /v1/run
@@ -2904,11 +3006,36 @@ twitter/web/user-profiles-by-rest-ids,api,X (Twitter),per_call,0.001,,,,,,sync,P
 twitter/web/user-tweet-replies,api,Twitter,per_call,0.001,,,,,,sync,POST /v1/run
 typesafe/jev-1.13,llm,TypeSafe,per_token,,0.042,0,,,,sync,POST /v1/chat/completions
 typesafe/jev-1.14,llm,TypeSafe,per_token,,0.042,0,,,,sync,POST /v1/chat/completions
+un-comtrade/data-availability,api,UN Comtrade,per_call,0.01,,,,,,sync,POST /v1/run
+un-comtrade/dataset-metadata,api,UN Comtrade,per_call,0.01,,,,,,sync,POST /v1/run
+un-comtrade/mbs-series,api,UN Comtrade,per_call,0.01,,,,,,sync,POST /v1/run
+un-comtrade/recent-releases,api,UN Comtrade,per_call,0.01,,,,,,sync,POST /v1/run
+un-comtrade/reference-codes,api,UN Comtrade,per_call,0.01,,,,,,sync,POST /v1/run
+un-comtrade/tariffline-data,api,UN Comtrade,per_call,0.01,,,,,,sync,POST /v1/run
+un-comtrade/trade-data,api,UN Comtrade,per_call,0.01,,,,,,sync,POST /v1/run
+un-comtrade/world-share,api,UN Comtrade,per_call,0.01,,,,,,sync,POST /v1/run
+ungm/get-contract-award,api,UN Global Marketplace,per_call,0.01,,,,,,sync,POST /v1/run
+ungm/get-notice,api,UN Global Marketplace,per_call,0.01,,,,,,sync,POST /v1/run
+ungm/search-contract-awards,api,UN Global Marketplace,per_call,0.01,,,,,,sync,POST /v1/run
+ungm/search-notices,api,UN Global Marketplace,per_call,0.01,,,,,,sync,POST /v1/run
+ungm/search-unspsc,api,UN Global Marketplace,per_call,0.01,,,,,,sync,POST /v1/run
 unsplash/search-photos,api,Unsplash,usage_based,,,,0.0033,0.0033,,sync,POST /v1/run
 upspring/advertisers-request,api,Upspring,per_call,0.001,,,,,,sync,POST /v1/run
 upspring/taxonomy-vertical,api,Upspring,per_call,0.001,,,,,,sync,POST /v1/run
 upspring/taxonomy-verticals,api,Upspring,per_call,0.001,,,,,,sync,POST /v1/run
 upwork/jobs,api,Upwork,usage_based,,,,0.007,0.007,,sync,POST /v1/run
+usaspending/agencies-agency,api,USAspending,per_call,0.01,,,,,,sync,POST /v1/run
+usaspending/awards-award,api,USAspending,per_call,0.01,,,,,,sync,POST /v1/run
+usaspending/awards-award-search,api,USAspending,per_call,0.01,,,,,,sync,POST /v1/run
+usaspending/awards-idv-children,api,USAspending,per_call,0.01,,,,,,sync,POST /v1/run
+usaspending/awards-subawards,api,USAspending,per_call,0.01,,,,,,sync,POST /v1/run
+usaspending/awards-transactions,api,USAspending,per_call,0.01,,,,,,sync,POST /v1/run
+usaspending/recipients-recipient,api,USAspending,per_call,0.01,,,,,,sync,POST /v1/run
+usda-fooddata/get-food,api,USDA FoodData Central,per_call,0.01,,,,,,sync,POST /v1/run
+usda-fooddata/list-food-categories,api,USDA FoodData Central,per_call,0.01,,,,,,sync,POST /v1/run
+usda-fooddata/list-nutrients,api,USDA FoodData Central,per_call,0.01,,,,,,sync,POST /v1/run
+usda-fooddata/search-foods,api,USDA FoodData Central,per_call,0.01,,,,,,sync,POST /v1/run
+usda-fooddata/search-foods-by-nutrient,api,USDA FoodData Central,per_call,0.01,,,,,,sync,POST /v1/run
 uspto/assignments,api,USPTO,per_call,0.01,,,,,,sync,POST /v1/run
 uspto/patent-document,api,USPTO,per_call,0.01,,,,,,sync,POST /v1/run
 uspto/patent-search,api,USPTO,per_call,0.01,,,,,,sync,POST /v1/run
@@ -3209,10 +3336,15 @@ ximalaya/categories,api,Ximalaya,per_call,0.03,,,,,,sync,POST /v1/run
 ximalaya/category-albums,api,Ximalaya,per_call,0.03,,,,,,sync,POST /v1/run
 ximalaya/search-albums,api,Ximalaya,per_call,0.03,,,,,,sync,POST /v1/run
 ximalaya/user-info,api,Ximalaya,per_call,0.03,,,,,,sync,POST /v1/run
+yahoo-auctions-jp/category-facets,api,Yahoo! Auctions Japan,per_call,0.01,,,,,,sync,POST /v1/run
 yahoo-auctions-jp/compare-market-price,api,Yahoo! Auctions Japan,per_call,0.03,,,,,,sync,POST /v1/run
 yahoo-auctions-jp/completed-listing-evidence,api,Yahoo! Auctions Japan,per_call,0.03,,,,,,sync,POST /v1/run
+yahoo-auctions-jp/item,api,Yahoo! Auctions Japan,per_call,0.01,,,,,,sync,POST /v1/run
+yahoo-auctions-jp/search,api,Yahoo! Auctions Japan,per_call,0.01,,,,,,sync,POST /v1/run
 yahoo-auctions-jp/search-completed-listings,api,Yahoo! Auctions Japan,per_call,0.03,,,,,,sync,POST /v1/run
 yahoo-auctions-jp/search-listings,api,Yahoo! Auctions Japan,per_call,0.03,,,,,,sync,POST /v1/run
+yahoo-auctions-jp/seller,api,Yahoo! Auctions Japan,per_call,0.01,,,,,,sync,POST /v1/run
+yahoo-auctions-jp/suggest,api,Yahoo! Auctions Japan,per_call,0.01,,,,,,sync,POST /v1/run
 yahoo-finance/closing-price,api,Yahoo Finance,usage_based,,,,0.00099,0.00099,,sync,POST /v1/run
 yahoo-finance/company-profile,api,Yahoo Finance,per_call,0.05,,,,,,async,POST /v1/run
 yahoo-finance/historical-data,api,Yahoo Finance,per_call,0.05,,,,,,async,POST /v1/run
@@ -3363,6 +3495,12 @@ zillow/open-houses,api,Zillow,per_call,0.03,,,,,,async,POST /v1/run
 zillow/property-details,api,Zillow,per_call,0.0008,,,,,yes,sync,POST /v1/run
 zillow/search,api,Zillow,per_call,0.01,,,,,,sync,POST /v1/run
 zillow/zestimate,api,Zillow,usage_based,,,,0.0008,0.0008,,sync,POST /v1/run
+ziprecruiter/company-jobs,api,ZipRecruiter,per_call,0.01,,,,,,sync,POST /v1/run
+ziprecruiter/job,api,ZipRecruiter,per_call,0.01,,,,,,sync,POST /v1/run
+ziprecruiter/salary,api,ZipRecruiter,per_call,0.01,,,,,,sync,POST /v1/run
+ziprecruiter/search-jobs,api,ZipRecruiter,per_call,0.01,,,,,,sync,POST /v1/run
+ziprecruiter/suggest-locations,api,ZipRecruiter,per_call,0.01,,,,,,sync,POST /v1/run
+ziprecruiter/suggest-titles,api,ZipRecruiter,per_call,0.01,,,,,,sync,POST /v1/run
 zoopla/property-listing-details,api,Zoopla,per_call,0.09,,,,,,sync,POST /v1/run
 zoopla/search-estate-agents,api,Zoopla,per_call,0.03,,,,,,sync,POST /v1/run
 zoopla/search-properties-for-sale,api,Zoopla,per_call,0.09,,,,,,sync,POST /v1/run

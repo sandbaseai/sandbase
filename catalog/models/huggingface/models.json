@@ -1,0 +1,94 @@
+{
+  "name": "huggingface/models",
+  "display_name": "Hugging Face Models",
+  "type": "api",
+  "vendor": "Hugging Face",
+  "vendor_slug": "huggingface",
+  "description": "Search and list models by free text, author, task (pipeline tag), library, language, license and tags, sorted by downloads, likes, trending, last modified or created; up to 100 per page with an opaque cursor for the…",
+  "tags": [
+    "api",
+    "huggingface",
+    "developer"
+  ],
+  "capabilities": [
+    "api",
+    "huggingface",
+    "developer"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/huggingface/models"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "example": "downloads",
+        "description": "Sort key; always descending."
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"arxiv:2312.15503\"]"
+        ],
+        "description": "Additional Hub tag filters, e.g. `arxiv:2312.15503`."
+      },
+      "task": {
+        "type": "string",
+        "example": "text-generation",
+        "description": "Pipeline tag, e.g. `text-generation`, `text-classification`, `automatic-speech-recognition`."
+      },
+      "limit": {
+        "type": "number",
+        "example": 20,
+        "description": "Limit."
+      },
+      "author": {
+        "type": "string",
+        "description": "Owner user or organization, e.g. `openai`."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque `next_cursor` from the previous page."
+      },
+      "search": {
+        "type": "string",
+        "description": "Free-text match on the repository id."
+      },
+      "library": {
+        "type": "string",
+        "description": "Library tag, e.g. `transformers`, `diffusers`, `sentence-transformers`."
+      },
+      "license": {
+        "type": "string",
+        "example": "apache-2.0",
+        "description": "License identifier, e.g. `apache-2.0`, `mit`, `llama3.1`."
+      },
+      "language": {
+        "type": "string",
+        "description": "Language code tag, e.g. `en`, `fr`."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Hugging Face Models API\n\nSearch and list models by free text, author, task (pipeline tag), library, language, license and tags, sorted by downloads, likes, trending, last modified or created; up to 100 per page with an opaque cursor for the next page. Each result carries license, downloads, likes, gating and tags.\n\n## When to use\n\nSearch and list models by free text, author, task (pipeline tag), library, language, license and tags, sorted by downloads, likes, trending, last modified or created; up to 100 per page with an opaque cursor for the next page. Each result carries license, downloads, likes, gating and tags.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/huggingface/models\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `author` | string | No | Owner user or organization, e.g. `openai`. |\n| `cursor` | string | No | Opaque `next_cursor` from the previous page. |\n| `language` | string | No | Language code tag, e.g. `en`, `fr`. |\n| `library` | string | No | Library tag, e.g. `transformers`, `diffusers`, `sentence-transformers`. |\n| `license` | string | No | License identifier, e.g. `apache-2.0`, `mit`, `llama3.1`. |\n| `limit` | number | No | Limit. |\n| `search` | string | No | Free-text match on the repository id. |\n| `sort` | string | No | Sort key; always descending. |\n| `tags` | array<string> | No | Additional Hub tag filters, e.g. `arxiv:2312.15503`. |\n| `task` | string | No | Pipeline tag, e.g. `text-generation`, `text-classification`, `automatic-speech-recognition`. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 20,\n  \"has_more\": true,\n  \"next_cursor\": \"eyIkb3IiOlt7ImRvd25sb2FkcyI6MTQ1MDM4MDMsIl9pZCI6eyIkZ3QiOiI2OTI2NTE0NDJkMjhkY2Q2MGQ2NzViODUifX0seyJkb3dubG9hZHMiOnsiJGx0IjoxNDUwMzgwM319LHsiZG93bmxvYWRzIjpud...\",\n  \"observed_at_ms\": 1797167828378,\n  \"query\": {\n    \"author\": null,\n    \"cursor\": null,\n    \"language\": null,\n    \"library\": null,\n    \"license\": null,\n    \"limit\": 20,\n    \"search\": null,\n    \"size_category\": null,\n    \"sort\": \"downloads\",\n    \"tags\": null,\n    \"task\": null\n  },\n  \"results\": [\n    {\n      \"author\": \"sentence-transformers\",\n      \"base_models\": [\n        \"nreimers/MiniLM-L6-H384-uncased\"\n      ],\n      \"created_at\": \"2022-03-02T23:29:05.000Z\",\n      \"datasets\": [\n        \"s2orc\"\n      ],\n      \"downloads_30d\": 148364601,\n      \"downloads_all_time\": 4417287221,\n      \"gated\": false,\n      \"gated_mode\": null,\n      \"id\": \"sentence-transformers/all-MiniLM-L6-v2\",\n      \"languages\": [\n        \"en\"\n      ],\n      \"last_modified\": \"2026-06-01T06:29:13.000Z\",\n      \"library_name\": \"sentence-transformers\",\n      \"license\": \"apache-2.0\",\n      \"license_link\": null,\n      \"license_name\": null,\n      \"licenses\": [\n        \"apache-2.0\"\n      ],\n      \"likes\": 5914,\n      \"pipeline_tag\": \"sentence-similarity\",\n      \"private\": false,\n      \"tags\": [\n        \"sentence-transformers\"\n      ],\n      \"trending_score\": 34,\n      \"url\": \"https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2\"\n    }\n  ],\n  \"source_url\": \"https://huggingface.co/api/models?sort=downloads&direction=-1&limit=20&expand=downloads&expand=downloadsAllTime&expand=likes&expand=cardData&expand=tags&expa...\"\n}\n```\n\n## Notes\n\n- Data comes from Hugging Face through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/huggingface/models",
+  "created_at": "2026-12-13T12:29:22.474Z"
+}

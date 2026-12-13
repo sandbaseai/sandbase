@@ -86,58 +86,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "additional_instructions": "Submit by email to purchasing@asd20.org",
-  "ai_overview": null,
-  "award_requirements": [
-    "All or None Award"
-  ],
-  "bid_intent": "Not Available",
-  "bid_submission_type": "Physical Bid Submission",
-  "closing_date": "2026-03-03",
-  "closing_date_text": "03/03/2026 02:00 PM MST",
-  "contact": {
-    "email": "zoran.vidic@asd20.org",
-    "name": "Zoran Vidic",
-    "phone": "7192341275"
-  },
-  "delivery_point": "1110 Chapel Hills Drive, Colorado Springs, CO 80920",
-  "description": "The Academy District 20 IT Department is seeking proposals from experienced Internet Service Providers (ISPs) to provide internet connectivity to and from ou...",
-  "documents_count": 2,
-  "general_requirements": [
-    "Insurance Required"
-  ],
-  "id": "0000411581",
-  "issuing_organization": "Academy District 20",
-  "issuing_organization_url": "https://www.bidnetdirect.com/academy-school-district-twenty",
-  "kind": "solicitation",
-  "location": "United States, Colorado, El Paso County",
-  "locked_fields": [],
-  "nigp_categories": [
+  "alexandria": [
     {
-      "code": "208",
-      "depth": 1,
-      "name": "COMPUTER SOFTWARE FOR MICROCOMPUTERS, SYSTEMS, INCLUDING CLOUD-BASED (PREPROGRAMMED)"
+      "alexandriaId": "d3bbdb617354a4388aa369beb84a9bf767c79d3e82e309d8caadfd4affc9a532",
+      "capability": "public-tenders/get_solicitation",
+      "error": {
+        "code": "invalid_option",
+        "message": "The workflow rejected these input options: id: give `id` (a reference number such as 0000411581 or a notice id such as 444172273888) or the detail page `url`",
+        "status": 400
+      },
+      "feedbackRef": "aTe3-l30s2-",
+      "feedbackToken": "v1.WyJkM2JiZGI2MTczNTRhNDM4OGFhMzY5YmViODRhOWJmNzY3Yzc5ZDNlODJlMzA5ZDhjYWFkZmQ0YWZmYzlhNTMyIiwiYmlkbmV0ZGlyZWN0LWNvbSIsInB1YmxpYy10ZW5kZXJzL2dldF9zb2xpY2l0YX...",
+      "provider": "bidnetdirect-com",
+      "providerRequestId": "0a42472d-2a4a-4e51-9e3f-0585b5a50c79",
+      "workflowRunId": "0a42472d-2a4a-4e51-9e3f-0585b5a50c79"
     }
   ],
-  "observed_at_ms": 1791631956798,
-  "piggyback_contract": "No",
-  "publication_date": "2026-02-03",
-  "publication_date_text": "02/03/2026 02:50 PM MST",
-  "purchasing_group_id": "8409951",
-  "question_deadline_text": "02/11/2026 02:00 PM MST",
-  "questions_online": "No",
-  "reference_number": "0000411581",
-  "solicitation_number": "RFP 26-ZV-0202",
-  "solicitation_type": "RFP - Request for Proposal (Formal)",
-  "source_id": "PU.AG.USA.1987.C18115751",
-  "source_url": null,
-  "status": "closed",
-  "title": "RFP 26-ZV-0202 - Internet Service Provider for EAC Data Center",
-  "url": "https://www.bidnetdirect.com/colorado/academy-school-district-twenty/solicitations/Internet-Service-Provider-for-EAC-Data-Center/0000411581"
+  "creditsCost": 0
 }
 ```
 

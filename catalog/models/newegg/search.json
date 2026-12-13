@@ -1,0 +1,66 @@
+{
+  "name": "newegg/search",
+  "display_name": "Newegg Search",
+  "type": "api",
+  "vendor": "Newegg",
+  "vendor_slug": "newegg",
+  "description": "Search Newegg US by model number, SKU-like keyword or product name.",
+  "tags": [
+    "api",
+    "newegg",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "newegg",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/newegg/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "Page."
+      },
+      "query": {
+        "type": "string",
+        "example": "rtx 5070",
+        "description": "Model number, part number or product keywords, e.g. GV-N507TWF3OC-16GD or Sony WH-1000XM5."
+      },
+      "condition": {
+        "type": "string",
+        "example": "any",
+        "description": "Condition facet applied upstream."
+      },
+      "in_stock_only": {
+        "type": "boolean",
+        "example": false,
+        "description": "Apply the retailer's In Stock facet."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Newegg Search API\n\nSearch Newegg US by model number, SKU-like keyword or product name. Returns one page of listings with displayed price, in-stock flag, condition (new/open-box/refurbished), seller and model number. Filter by condition or in-stock, and follow next_page for more.\n\n## When to use\n\nSearch Newegg US by model number, SKU-like keyword or product name. Returns one page of listings with displayed price, in-stock flag, condition (new/open-box/refurbished), seller and model number. Filter by condition or in-stock, and follow next_page for more.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/newegg/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"rtx 5070\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `condition` | string | No | Condition facet applied upstream. |\n| `in_stock_only` | boolean | No | Apply the retailer's In Stock facet. |\n| `page` | number | No | Page. |\n| `query` | string | Yes | Model number, part number or product keywords, e.g. GV-N507TWF3OC-16GD or Sony WH-1000XM5. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"condition\": \"any\",\n  \"count\": 37,\n  \"has_more\": true,\n  \"in_stock_only\": false,\n  \"next_page\": 2,\n  \"observed_at_ms\": 1797167846484,\n  \"page\": 1,\n  \"query\": \"rtx 5070\",\n  \"results\": [\n    {\n      \"brand\": \"MSI\",\n      \"buying_options_count\": 74,\n      \"condition\": {\n        \"is_new\": false,\n        \"is_open_box\": false,\n        \"is_refurbished\": false,\n        \"label\": \"unknown\"\n      },\n      \"image_url\": null,\n      \"in_stock\": true,\n      \"is_sponsored\": false,\n      \"item_number\": \"14-137-931\",\n      \"model_number\": \"RTX 5070 TI 16G GAMING TRIO OC\",\n      \"price\": {\n        \"currency\": \"USD\",\n        \"current\": 1499.99,\n        \"final_with_shipping\": 1499.99,\n        \"free_shipping\": true,\n        \"instant_savings\": 132.5,\n        \"list\": 1632.49,\n        \"map\": null,\n        \"shipping_charge\": 0\n      },\n      \"promotion\": null,\n      \"rating\": {\n        \"average\": 4.6,\n        \"count\": 413\n      },\n      \"retailer\": \"newegg\",\n      \"seller\": {\n        \"name\": \"Newegg\",\n        \"rating\": null,\n        \"review_count\": null,\n        \"sold_by_retailer\": true\n      },\n      \"ships_from\": \"United States\",\n      \"title\": \"MSI Gaming GeForce RTX 5070 Ti Graphics Card RTX 5070 Ti 16G GAMING TRIO OC\",\n      \"url\": \"https://www.newegg.com/msi-rtx-5070-ti-16g-gaming-trio-oc-geforce-rtx-5070-ti-16gb-graphics-card-triple-fans/p/N82E16814137931\"\n    }\n  ],\n  \"retailer\": \"newegg\",\n  \"source_url\": \"https://www.newegg.com/p/pl?d=rtx+5070\",\n  \"total_item_count\": 2885\n}\n```\n\n## Notes\n\n- Data comes from Newegg through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/newegg/search",
+  "created_at": "2026-12-13T12:40:31.435Z"
+}

@@ -88,43 +88,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "abstract": "Introduction\n\nThe role of population-wide smoking cessation campaigns is uncertain as smoking prevalence reaches historically low levels. We examined whether...",
-  "attribution": {
-    "terms_url": "https://www.ebi.ac.uk/about/terms-of-use",
-    "text": "Jackson SE, Brown J. Are population-wide mass media campaigns still relevant in an era of low smoking prevalence? Insights from the Power to Quit campaign in..."
-  },
-  "availability": "available",
-  "characters": 3000,
-  "doi": "10.64898/2026.09.14.26362985",
-  "europepmc_url": "https://europepmc.org/article/PPR/PPR1319985",
-  "figures": [],
-  "id": "PPR:PPR1319985",
-  "license": {
-    "commercial_reuse": true,
-    "name": "CC BY",
-    "statement": "https://creativecommons.org/licenses/by/4.0/This work is licensed under a CC BY 4.0 International license.",
-    "url": "https://creativecommons.org/licenses/by/4.0/"
-  },
-  "max_chars": 3000,
-  "message": null,
-  "observed_at_ms": 1792530593088,
-  "pmcid": null,
-  "pmid": null,
-  "sections": [
+  "alexandria": [
     {
-      "kind": "introduction",
-      "text": "Mass media tobacco control campaigns are an effective population-level intervention for increasing smoking cessation activity.1 However, in a context where s...",
-      "title": "Introduction"
+      "alexandriaId": "9c92cc00086114bb84e75e7f199acc4742b5890bc535e5e6e19a9054d505ee3e",
+      "capability": "publications/full_text",
+      "error": {
+        "code": "invalid_option",
+        "message": "The workflow rejected these input options: id: give `id` (PMID, PMCID, PPR ID, DOI or SOURCE:ID) or `url`",
+        "status": 400
+      },
+      "feedbackRef": "aj-SaLcuS38",
+      "feedbackToken": "v1.WyI5YzkyY2MwMDA4NjExNGJiODRlNzVlN2YxOTlhY2M0NzQyYjU4OTBiYzUzNWU1ZTZlMTlhOTA1NGQ1MDVlZTNlIiwiZXVyb3BlcG1jLW9yZyIsInB1YmxpY2F0aW9ucy9mdWxsX3RleHQiLDE3OTcxNj...",
+      "provider": "europepmc-org",
+      "providerRequestId": "28c5a232-8621-4213-8346-5e982885b435",
+      "workflowRunId": "28c5a232-8621-4213-8346-5e982885b435"
     }
   ],
-  "source": "preprint",
-  "tables": [],
-  "title": "Are population-wide mass media campaigns still relevant in an era of low smoking prevalence? Insights from the Power to Quit campaign in England",
-  "truncated": true
+  "creditsCost": 0
 }
 ```
 

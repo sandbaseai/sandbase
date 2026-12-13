@@ -1,0 +1,66 @@
+{
+  "name": "resident-advisor/search",
+  "display_name": "Resident Advisor Search",
+  "type": "api",
+  "vendor": "Resident Advisor",
+  "vendor_slug": "resident-advisor",
+  "description": "You know a name (artist, club, party, promoter, city) and need its RA id to chain into `event`, `venue`, `artist` or `events`.",
+  "tags": [
+    "api",
+    "resident-advisor",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "resident-advisor",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/resident-advisor/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Maximum hits, default 16."
+      },
+      "query": {
+        "type": "string",
+        "example": "berlin",
+        "description": "Query."
+      },
+      "types": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"EVENT\"]"
+        ],
+        "description": "RA indices to search. Default: all six."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Resident Advisor Search API\n\nResident Advisor global search across upcoming events, venues (clubs), artists, promoters, labels and areas by name. Each hit carries its RA id and type, the RA page URL, the area and country, and for events the local date and venue.\n\n## When to use\n\nYou know a name (artist, club, party, promoter, city) and need its RA id to chain into `event`, `venue`, `artist` or `events`.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/resident-advisor/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"berlin\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | number | No | Maximum hits, default 16. |\n| `query` | string | Yes | Query. |\n| `types` | array<string> | No | RA indices to search. Default: all six. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 16,\n  \"observed_at_ms\": 1797168191372,\n  \"query\": \"berlin\",\n  \"results\": [\n    {\n      \"area_name\": null,\n      \"country_name\": \"Germany\",\n      \"date\": null,\n      \"id\": \"34\",\n      \"image_url\": null,\n      \"name\": \"Berlin\",\n      \"score\": 1332,\n      \"source_url\": \"https://ra.co/guide/de/berlin\",\n      \"type\": \"AREA\",\n      \"venue_name\": null,\n      \"venue_source_url\": null\n    }\n  ],\n  \"types\": [\n    \"EVENT\"\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Resident Advisor through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/resident-advisor/search",
+  "created_at": "2026-12-13T12:55:53.814Z"
+}

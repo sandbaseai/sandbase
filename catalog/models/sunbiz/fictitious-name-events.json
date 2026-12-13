@@ -1,0 +1,51 @@
+{
+  "name": "sunbiz/fictitious-name-events",
+  "display_name": "Florida Sunbiz Fictitious Name Events",
+  "type": "api",
+  "vendor": "Florida Sunbiz",
+  "vendor_slug": "sunbiz",
+  "description": "Inspect the amendments filed against a DBA registration; the detail function's events_filed says whether any exist.",
+  "tags": [
+    "api",
+    "sunbiz",
+    "business-registry"
+  ],
+  "capabilities": [
+    "api",
+    "sunbiz",
+    "business-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sunbiz/fictitious-name-events"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "registration_number"
+    ],
+    "properties": {
+      "registration_number": {
+        "type": "string",
+        "example": "G20000029235",
+        "description": "Pattern: ^[Gg][0-9]{11}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Florida Sunbiz Fictitious Name Events API\n\nFiling history (events such as address or name changes) for a Florida fictitious name registration number. Reads the registration first and only requests the history page the source links; a registration showing 'No Filing History' returns an empty events list. Unknown registration numbers fail with not_found.\n\n## When to use\n\nInspect the amendments filed against a DBA registration; the detail function's events_filed says whether any exist.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sunbiz/fictitious-name-events\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"registration_number\": \"G20000029235\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `registration_number` | string | Yes | Pattern: ^[Gg][0-9]{11}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"events\": [],\n  \"events_filed\": null,\n  \"name\": \"PRIORITY ONE SIGNS\",\n  \"observed_at_ms\": 1797168201664,\n  \"registration_number\": \"G20000029235\",\n  \"scope\": \"Filing history events for one Florida fictitious name registration, as the source lists them; an empty list means the registration shows 'No Filing History'.\",\n  \"source_url\": \"https://dos.sunbiz.org/scripts/ficidet.exe\"\n}\n```\n\n## Notes\n\n- Data comes from Florida Sunbiz through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sunbiz/fictitious-name-events",
+  "created_at": "2026-12-13T13:01:28.693Z"
+}

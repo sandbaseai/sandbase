@@ -108,7 +108,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -116,40 +116,40 @@ Example response published by the data provider, trimmed: lists keep their first
     "terms_url": "https://www.ebi.ac.uk/about/terms-of-use",
     "text": "Europe PMC (https://europepmc.org), EMBL-EBI. Cite: Europe PMC in 2023, Nucleic Acids Research 52(D1):D1668-D1676 (2024), https://doi.org/10.1093/nar/gkad1085"
   },
-  "europepmc_query": "AlphaFold protein structure prediction",
-  "limit": 3,
-  "next_cursor": "AoJdpQQoNDYxMTAwNTE=.3.e02ead8d1cb13b51",
-  "observed_at_ms": 1792530586466,
+  "europepmc_query": "furin cleavage site",
+  "limit": 10,
+  "next_cursor": "AoIIQZcbJSg1MzczNzgyMg==.10.fa8b73da4b9dade6",
+  "observed_at_ms": 1797167818573,
   "offset": 0,
-  "query": "AlphaFold protein structure prediction",
+  "query": "furin cleavage site",
   "results": [
     {
-      "authors": "Jumper J, Evans R, Pritzel A, Green T, Figurnov M, Ronneberger O, Tunyasuvunakool K, Bates R, Žídek A, Potapenko A, Bridgland A, Meyer C, Kohl SAA, Ballard A...",
-      "cited_by_count": 37040,
-      "doi": "10.1038/s41586-021-03819-2",
-      "europepmc_url": "https://europepmc.org/article/MED/34265844",
-      "full_text": "available",
-      "id": "MED:34265844",
-      "journal": "Nature",
+      "authors": "Takada K, Yamahoki N, Mifsud JCO, Anzai I, Maemura T, Costa FB, Mesquita ETKC, Mioni MSR, S Lopes TJ, Kawaoka Y, Megid J, Holmes EC, Watanabe T.",
+      "cited_by_count": 0,
+      "doi": "10.1038/s41467-026-77599-6",
+      "europepmc_url": "https://europepmc.org/article/MED/42838974",
+      "full_text": "license_restricted",
+      "id": "MED:42838974",
+      "journal": "Nature communications",
       "license": {
-        "commercial_reuse": true,
-        "name": "CC BY"
+        "commercial_reuse": false,
+        "name": "CC BY-NC-ND"
       },
       "open_access": true,
-      "pmcid": "PMC8371605",
-      "pmid": "34265844",
-      "publication_date": "2021-07-15",
+      "pmcid": "PMC13642304",
+      "pmid": "42838974",
+      "publication_date": "2026-09-05",
       "publication_types": [
         "Research Support, Non-U.S. Gov't"
       ],
       "retracted": false,
       "source": "pubmed",
-      "title": "Highly accurate protein structure prediction with AlphaFold.",
-      "year": 2021
+      "title": "A divergent betacoronavirus with a functional furin cleavage site in South American bats.",
+      "year": 2026
     }
   ],
-  "sort": "most_cited",
-  "total_count": 21189
+  "sort": "relevance",
+  "total_count": 18770
 }
 ```
 

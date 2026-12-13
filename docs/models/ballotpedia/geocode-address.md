@@ -86,7 +86,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -94,8 +94,8 @@ Example response published by the data provider, trimmed: lists keep their first
   "data_source": "Esri",
   "lat": 43.07545298388,
   "long": -89.388080960786,
-  "observed_at_ms": 1790230417265,
-  "query": "100 N Carroll St, Madison, WI 53703",
+  "observed_at_ms": 1797167733551,
+  "query": "100 N Carroll St, Madison, WI, 53703, USA",
   "suggestions": [
     "100 N Carroll St, Madison, WI, 53703, USA"
   ]

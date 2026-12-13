@@ -86,29 +86,17 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "arguments_against": [
-    {
-      "argument": "\"None of us want to be in a position to prevent large, meaningful gatherings of our neighbors from taking place, and thanks to virtual meeting technology, we...",
-      "author": "State Sen. Chris Larson (D-07)",
-      "source": "https://urbanmilwaukee.com/pressrelease/republican-backed-constitutional-amendments-take-us-backwards-deny-hard-truths/"
-    }
-  ],
-  "arguments_in_support": [
-    {
-      "argument": "\"Sadly, in 2020, we saw the government use emergency powers to abridge the people's right to assemble in places of worship. Religious liberty is not granted ...",
-      "author": "Daniel Degner, President of Wisconsin Family Action",
-      "source": "https://wifamilyaction.org/religious-freedom-constitutional-amendment-on-the-ballot/"
-    }
-  ],
-  "ballot_measure_id": 28844,
-  "ballot_question": "<p>Question 1: “Freedom to gather in places of worship during an emergency.&nbsp;</p><p>Shall section 18 of article I of the constitution, which deals with r...",
-  "name": "Wisconsin Prohibit Government Closure of Places of Worship During Emergencies Amendment (2026)",
-  "no_summary": "<p>A <span style=\"font-weight: 700;\">\"no\"</span>&nbsp;vote <u>opposes</u>&nbsp;this amendment to prohibit the state or any political subdivision from orderin...",
-  "observed_at_ms": 1790230430207,
+  "arguments_against": [],
+  "arguments_in_support": [],
+  "ballot_measure_id": 10,
+  "ballot_question": null,
+  "name": "Alameda, California, Rent Stabilization Ordinance Adoption, Measure L1 (November 2016)",
+  "no_summary": "A no vote was a vote against the city's proposed rent control ordinance that would (1) require mediation for any annual rent increases more than 5 percent, (...",
+  "observed_at_ms": 1797167734119,
   "overall_summary": null,
   "sections": {
     "committees_opposing": null,
@@ -122,9 +110,9 @@ Example response published by the data provider, trimmed: lists keep their first
       "support": null
     }
   },
-  "source_url": "https://api4.ballotpedia.org/myvote_ballot_measures?ballot_measure=28844",
-  "url": "https://ballotpedia.org/Wisconsin_Prohibit_Government_Closure_of_Places_of_Worship_During_Emergencies_Amendment_(2026)",
-  "yes_summary": "<p>A <strong>\"yes\"</strong>&nbsp;vote <u>supports</u>&nbsp;this amendment to prohibit the state or any political subdivision from ordering the closure of or ..."
+  "source_url": "https://api4.ballotpedia.org/myvote_ballot_measures?ballot_measure=10",
+  "url": "https://ballotpedia.org/Alameda,_California,_Rent_Stabilization_Ordinance_Adoption,_Measure_L1_(November_2016)",
+  "yes_summary": "A yes vote was a vote in favor of the city's proposed rent control ordinance that would (1) require mediation for any annual rent increases more than 5 perce..."
 }
 ```
 

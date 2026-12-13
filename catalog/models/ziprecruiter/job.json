@@ -1,0 +1,51 @@
+{
+  "name": "ziprecruiter/job",
+  "display_name": "ZipRecruiter Job",
+  "type": "api",
+  "vendor": "ZipRecruiter",
+  "vendor_slug": "ziprecruiter",
+  "description": "After search_jobs or company_jobs, with a card's url.",
+  "tags": [
+    "api",
+    "ziprecruiter",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "ziprecruiter",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ziprecruiter/job"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.ziprecruiter.com/c/YO-AI-Labs/Job/Video-Recorder-Remote/-in-Austin,TX?jid=d3beefb5d4f1b7ff",
+        "description": "ZipRecruiter job detail URL: https://www.ziprecruiter.com/c/<Company>/Job/<Title>/-in-<City>,<ST>?jid=<16 hex>."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# ZipRecruiter Job API\n\nOne ZipRecruiter job posting from its detail page (/c/<Company>/Job/<Title>/-in-<City>,<ST>?jid=...): title, employer (name, ids, website, size, HQ, industries), location, salary range, employment/location types, benefits, active flag, posting and expiry dates, O*NET occupational category, full HTML description and apply routing, combining the page's JobPosting JSON-LD with its job details payload.\n\n## When to use\n\nAfter search_jobs or company_jobs, with a card's url. Any pasted ziprecruiter.com /c/.../Job/... URL with a jid works.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ziprecruiter/job\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.ziprecruiter.com/c/YO-AI-Labs/Job/Video-Recorder-Remote/-in-Austin,TX?jid=d3beefb5d4f1b7ff\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | ZipRecruiter job detail URL: https://www.ziprecruiter.com/c/<Company>/Job/<Title>/-in-<City>,<ST>?jid=<16 hex>. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"f80053967bd6e71b2add7dd327b1578ea3bac053f1c628d936b51285aed7bdde\",\n      \"capability\": \"jobs/job\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"ziprecruiter: job d3beefb5d4f1b7ff has no posting data on its page, which the site marks noindex; the listing has closed or expired\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"a1NBB3R20xl\",\n      \"feedbackToken\": \"v1.WyJmODAwNTM5NjdiZDZlNzFiMmFkZDdkZDMyN2IxNTc4ZWEzYmFjMDUzZjFjNjI4ZDkzNmI1MTI4NWFlZDdiZGRlIiwiemlwcmVjcnVpdGVyLWNvbSIsImpvYnMvam9iIiwxNzk3MTY4MjM2XQ.OgI3pNo...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"ziprecruiter-com\",\n      \"providerRequestId\": \"d670363a-aac2-499a-9ae8-c820ce4c57e6\",\n      \"workflowRunId\": \"d670363a-aac2-499a-9ae8-c820ce4c57e6\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from ZipRecruiter through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ziprecruiter/job",
+  "created_at": "2026-12-13T13:12:34.72Z"
+}

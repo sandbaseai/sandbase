@@ -90,18 +90,18 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 5,
+  "count": 25,
   "label_id": 1,
-  "observed_at_ms": 1796222400000,
+  "observed_at_ms": 1797167792263,
   "pagination": {
     "next_page": 2,
     "page": 1,
-    "pages": 72,
-    "per_page": 5,
+    "pages": 15,
+    "per_page": 25,
     "total": 360
   },
   "releases": [

@@ -1,0 +1,54 @@
+{
+  "name": "pypi/changelog",
+  "display_name": "PyPI Changelog",
+  "type": "api",
+  "vendor": "PyPI",
+  "vendor_slug": "pypi",
+  "description": "Incrementally track everything that changes on PyPI: poll with the last seen serial.",
+  "tags": [
+    "api",
+    "pypi",
+    "package-registry"
+  ],
+  "capabilities": [
+    "api",
+    "pypi",
+    "package-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pypi/changelog"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 500,
+        "description": "Limit."
+      },
+      "since_serial": {
+        "type": "number",
+        "example": 10,
+        "description": "Return events with a serial greater than this (use `next_serial` or `head_serial` from a previous call)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# PyPI Changelog API\n\nPyPI's global change log over XML-RPC (`changelog_since_serial`): every event (new release, file added, project created, yanked, removed, ...) after a serial, with project, version, timestamp, action and serial, plus the current head serial. Without `since_serial` it returns only the head so a caller can start polling.\n\n## When to use\n\nIncrementally track everything that changes on PyPI: poll with the last seen serial. Upstream serves up to 50 000 events per call; `limit` windows them and `next_serial` resumes.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pypi/changelog\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | number | No | Limit. |\n| `since_serial` | number | No | Return events with a serial greater than this (use `next_serial` or `head_serial` from a previous call). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 0,\n  \"events\": [],\n  \"head_serial\": 45034299,\n  \"next_serial\": null,\n  \"observed_at_ms\": 1797168186233,\n  \"since_serial\": 45034299,\n  \"source_url\": \"https://pypi.org/pypi\",\n  \"upstream_count\": 0\n}\n```\n\n## Notes\n\n- Data comes from PyPI through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pypi/changelog",
+  "created_at": "2026-12-13T12:49:12.253Z"
+}

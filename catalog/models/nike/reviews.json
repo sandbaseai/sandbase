@@ -1,0 +1,77 @@
+{
+  "name": "nike/reviews",
+  "display_name": "Nike Reviews",
+  "type": "api",
+  "vendor": "Nike",
+  "vendor_slug": "nike",
+  "description": "One page of recent public reviews; use review_summary for the histogram, review_photos for images.",
+  "tags": [
+    "api",
+    "nike",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "nike",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/nike/reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "example": "RECENT",
+        "description": "Sort."
+      },
+      "count": {
+        "type": "number",
+        "example": 10,
+        "description": "Count."
+      },
+      "offset": {
+        "type": "number",
+        "example": 0,
+        "description": "Offset."
+      },
+      "country": {
+        "type": "string",
+        "example": "US",
+        "description": "Country."
+      },
+      "language": {
+        "type": "string",
+        "example": "en",
+        "description": "Language."
+      },
+      "style_code": {
+        "type": "string",
+        "description": "Pattern: ^[A-Z0-9]{6,12}$."
+      },
+      "style_color": {
+        "type": "string",
+        "description": "Pattern: ^[A-Z0-9]{6,12}-[0-9]{3}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Nike Reviews API\n\nOne page of recent public reviews, including related styles, fit/comfort feedback and media.\n\n## When to use\n\nOne page of recent public reviews; use review_summary for the histogram, review_photos for images.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/nike/reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `count` | number | No | Count. |\n| `country` | string | No | Country. |\n| `language` | string | No | Language. |\n| `offset` | number | No | Offset. |\n| `sort` | string | No | Sort. |\n| `style_code` | string | No | Pattern: ^[A-Z0-9]{6,12}$. |\n| `style_color` | string | No | Pattern: ^[A-Z0-9]{6,12}-[0-9]{3}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"641a6c89c2581f280e1cf2bb7a5348b2477f9d97b20d60087e13c9dff8359660\",\n      \"capability\": \"products/reviews\",\n      \"error\": {\n        \"code\": \"missing_option\",\n        \"message\": \"products/reviews requires one of style_code or style_color.\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"aOIaNaZqifa\",\n      \"feedbackToken\": \"v1.WyI2NDFhNmM4OWMyNTgxZjI4MGUxY2YyYmI3YTUzNDhiMjQ3N2Y5ZDk3YjIwZDYwMDg3ZTEzYzlkZmY4MzU5NjYwIiwibmlrZS1jb20iLCJwcm9kdWN0cy9yZXZpZXdzIiwxNzk3MTY3ODQ4XQ.-ZDf_nD...\",\n      \"provider\": \"nike-com\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from Nike through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/nike/reviews",
+  "created_at": "2026-12-13T12:44:17.152Z"
+}

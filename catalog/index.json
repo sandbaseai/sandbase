@@ -1,10 +1,10 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-13T12:30:54Z",
+ "generated_at": "2026-12-13T16:25:34Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3371,
+ "count": 3509,
  "counts_by_type": {
-  "api": 2578,
+  "api": 2716,
   "image": 253,
   "video": 236,
   "audio": 165,
@@ -11002,6 +11002,27 @@
     "usd_per_call": 0.01
    },
    "record": "catalog/models/discogs/release.json"
+  },
+  {
+   "name": "discogs/search",
+   "display_name": "Discogs Search",
+   "type": "api",
+   "vendor": "Discogs",
+   "description": "Search the Discogs database for releases, masters, artists or labels by free text, artist, release title, track, label, catalog number or barcode, optionally narrowed by year, format, country, genre and style.",
+   "tags": [
+    "api",
+    "discogs",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/discogs/search.json"
   },
   {
    "name": "doi/metadata",
@@ -22232,6 +22253,111 @@
    "record": "catalog/models/foreplay/brands-by-domain.json"
   },
   {
+   "name": "forexfactory/event-detail",
+   "display_name": "Forex Factory Event Detail",
+   "type": "api",
+   "vendor": "Forex Factory",
+   "description": "After list_events gave an event_id; for the full history use event_history (paged) or event_graph (numeric series).",
+   "tags": [
+    "api",
+    "forexfactory",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/forexfactory/event-detail.json"
+  },
+  {
+   "name": "forexfactory/event-graph",
+   "display_name": "Forex Factory Event Graph",
+   "type": "api",
+   "vendor": "Forex Factory",
+   "description": "For charting or computing over an indicator's history; event_history gives the same releases as paged strings with links.",
+   "tags": [
+    "api",
+    "forexfactory",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/forexfactory/event-graph.json"
+  },
+  {
+   "name": "forexfactory/event-history",
+   "display_name": "Forex Factory Event History",
+   "type": "api",
+   "vendor": "Forex Factory",
+   "description": "To read an indicator's release history further back than the five rows event_detail returns; event_graph gives the same values as numbers for charting.",
+   "tags": [
+    "api",
+    "forexfactory",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/forexfactory/event-history.json"
+  },
+  {
+   "name": "forexfactory/list-events",
+   "display_name": "Forex Factory List Events",
+   "type": "api",
+   "vendor": "Forex Factory",
+   "description": "To see what is scheduled or was released in a date window, or to find an event_id to pass to event_detail, event_history or event_graph.",
+   "tags": [
+    "api",
+    "forexfactory",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/forexfactory/list-events.json"
+  },
+  {
+   "name": "forexfactory/search-events",
+   "display_name": "Forex Factory Search Events",
+   "type": "api",
+   "vendor": "Forex Factory",
+   "description": "To find an indicator series (e.g.",
+   "tags": [
+    "api",
+    "forexfactory",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/forexfactory/search-events.json"
+  },
+  {
    "name": "fred/category",
    "display_name": "FRED category",
    "type": "api",
@@ -23140,6 +23266,132 @@
     "usd_per_call": 0.02
    },
    "record": "catalog/models/g2/search-software.json"
+  },
+  {
+   "name": "georgia-sos/get-business",
+   "display_name": "Georgia Corporations Get Business",
+   "type": "api",
+   "vendor": "Georgia Secretary of State",
+   "description": "After search_businesses, with the business_id of a row, for the full registry record of one entity.",
+   "tags": [
+    "api",
+    "georgia-sos",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/georgia-sos/get-business.json"
+  },
+  {
+   "name": "georgia-sos/get-filing-history",
+   "display_name": "Georgia Corporations Get Filing History",
+   "type": "api",
+   "vendor": "Georgia Secretary of State",
+   "description": "With a business_id from search_businesses, to list an entity's filings and annual registrations.",
+   "tags": [
+    "api",
+    "georgia-sos",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/georgia-sos/get-filing-history.json"
+  },
+  {
+   "name": "georgia-sos/get-name-history",
+   "display_name": "Georgia Corporations Get Name History",
+   "type": "api",
+   "vendor": "Georgia Secretary of State",
+   "description": "With a business_id from search_businesses, to see the entity's former names.",
+   "tags": [
+    "api",
+    "georgia-sos",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/georgia-sos/get-name-history.json"
+  },
+  {
+   "name": "georgia-sos/search-businesses",
+   "display_name": "Georgia Corporations Search Businesses",
+   "type": "api",
+   "vendor": "Georgia Secretary of State",
+   "description": "Start here to find an entity's business_id and control number; use `get_business` for the full record.",
+   "tags": [
+    "api",
+    "georgia-sos",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/georgia-sos/search-businesses.json"
+  },
+  {
+   "name": "georgia-sos/search-service-of-process",
+   "display_name": "Georgia Corporations Search Service of Process",
+   "type": "api",
+   "vendor": "Georgia Secretary of State",
+   "description": "To find lawsuits served on the Secretary of State as agent for a Georgia entity, by defendant or plaintiff name.",
+   "tags": [
+    "api",
+    "georgia-sos",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/georgia-sos/search-service-of-process.json"
+  },
+  {
+   "name": "georgia-sos/search-trademarks",
+   "display_name": "Georgia Corporations Search Trademarks",
+   "type": "api",
+   "vendor": "Georgia Secretary of State",
+   "description": "To find Georgia state (not federal USPTO) trademark registrations by mark text or registrant.",
+   "tags": [
+    "api",
+    "georgia-sos",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/georgia-sos/search-trademarks.json"
   },
   {
    "name": "getapp/blog-research",
@@ -25835,6 +26087,237 @@
    "record": "catalog/models/homes-com/search.json"
   },
   {
+   "name": "house-clerk/member",
+   "display_name": "House Clerk Member",
+   "type": "api",
+   "vendor": "U.S. House Clerk",
+   "description": "You have a Bioguide ID (from `vote`, `member_vote` or a congress.gov URL) and want the member's current profile.",
+   "tags": [
+    "api",
+    "house-clerk",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/house-clerk/member.json"
+  },
+  {
+   "name": "house-clerk/member-vote",
+   "display_name": "House Clerk Member Vote",
+   "type": "api",
+   "vendor": "U.S. House Clerk",
+   "description": "Answering 'how did member X vote on roll call N of session S of the Cth Congress'.",
+   "tags": [
+    "api",
+    "house-clerk",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/house-clerk/member-vote.json"
+  },
+  {
+   "name": "house-clerk/member-votes",
+   "display_name": "House Clerk Member Votes",
+   "type": "api",
+   "vendor": "U.S. House Clerk",
+   "description": "Listing how a current member has been voting recently.",
+   "tags": [
+    "api",
+    "house-clerk",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/house-clerk/member-votes.json"
+  },
+  {
+   "name": "house-clerk/members",
+   "display_name": "House Clerk Members",
+   "type": "api",
+   "vendor": "U.S. House Clerk",
+   "description": "Finding a member's Bioguide ID by state or party, or enumerating a delegation.",
+   "tags": [
+    "api",
+    "house-clerk",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/house-clerk/members.json"
+  },
+  {
+   "name": "house-clerk/vote",
+   "display_name": "House Clerk Vote",
+   "type": "api",
+   "vendor": "U.S. House Clerk",
+   "description": "You know the congress, session and roll call number (for example from `votes` or from a clerk.house.gov/Votes/{year}{roll} URL) and want the full result with member positions.",
+   "tags": [
+    "api",
+    "house-clerk",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/house-clerk/vote.json"
+  },
+  {
+   "name": "house-clerk/votes",
+   "display_name": "House Clerk Votes",
+   "type": "api",
+   "vendor": "U.S. House Clerk",
+   "description": "Finding roll call numbers (to pass to `vote` or `member_vote`) for a bill, a date range or a session; browsing what the House voted on.",
+   "tags": [
+    "api",
+    "house-clerk",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/house-clerk/votes.json"
+  },
+  {
+   "name": "huggingface/card",
+   "display_name": "Hugging Face Card",
+   "type": "api",
+   "vendor": "Hugging Face",
+   "description": "The README model or dataset card of one repository at a revision: raw YAML front matter, markdown body, section headings, word count and the Hub's parsed card data, plus license and gating.",
+   "tags": [
+    "api",
+    "huggingface",
+    "developer"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/huggingface/card.json"
+  },
+  {
+   "name": "huggingface/dataset",
+   "display_name": "Hugging Face Dataset",
+   "type": "api",
+   "vendor": "Hugging Face",
+   "description": "One dataset repository: canonical id, author, license(s), task categories, languages, size categories, 30-day and all-time downloads, likes, gating, tags, description, citation, file list, configs, dataset_info…",
+   "tags": [
+    "api",
+    "huggingface",
+    "developer"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/huggingface/dataset.json"
+  },
+  {
+   "name": "huggingface/datasets",
+   "display_name": "Hugging Face Datasets",
+   "type": "api",
+   "vendor": "Hugging Face",
+   "description": "Search and list datasets by free text, author, task category, language, license, size category and tags, sorted by downloads, likes, trending, last modified or created; up to 100 per page with an opaque cursor.",
+   "tags": [
+    "api",
+    "huggingface",
+    "developer"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/huggingface/datasets.json"
+  },
+  {
+   "name": "huggingface/model",
+   "display_name": "Hugging Face Model",
+   "type": "api",
+   "vendor": "Hugging Face",
+   "description": "One model repository: canonical id, author, license(s), pipeline tag, library, 30-day and all-time downloads, likes, trending score, gating, tags, languages, base models, training datasets, file list, safetensors…",
+   "tags": [
+    "api",
+    "huggingface",
+    "developer"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/huggingface/model.json"
+  },
+  {
+   "name": "huggingface/models",
+   "display_name": "Hugging Face Models",
+   "type": "api",
+   "vendor": "Hugging Face",
+   "description": "Search and list models by free text, author, task (pipeline tag), library, language, license and tags, sorted by downloads, likes, trending, last modified or created; up to 100 per page with an opaque cursor for the…",
+   "tags": [
+    "api",
+    "huggingface",
+    "developer"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/huggingface/models.json"
+  },
+  {
    "name": "hunter/companies-find",
    "display_name": "Hunter Companies Find",
    "type": "api",
@@ -25897,6 +26380,69 @@
    "record": "catalog/models/hybrid/video-data.json"
   },
   {
+   "name": "ikea/availability",
+   "display_name": "IKEA Availability",
+   "type": "api",
+   "vendor": "IKEA",
+   "description": "Per-store stock and home-delivery or click-and-collect availability of an IKEA article in any IKEA market on www.ikea.com, with store names, quantities and restock dates.",
+   "tags": [
+    "api",
+    "ikea",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ikea/availability.json"
+  },
+  {
+   "name": "ikea/discover",
+   "display_name": "IKEA Discover",
+   "type": "api",
+   "vendor": "IKEA",
+   "description": "Discover product cards on the first page of an IKEA category in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts such as /us/en/, /gb/en/, /de/de/, /ae/ar/ or /jp/ja/), with prices in that market's…",
+   "tags": [
+    "api",
+    "ikea",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ikea/discover.json"
+  },
+  {
+   "name": "ikea/materials-care",
+   "display_name": "IKEA Materials Care",
+   "type": "api",
+   "vendor": "IKEA",
+   "description": "Read component materials and care instructions of an IKEA product in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts such as /us/en/, /gb/en/, /de/de/, /ae/ar/ or /jp/ja/), in the storefront's…",
+   "tags": [
+    "api",
+    "ikea",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ikea/materials-care.json"
+  },
+  {
    "name": "ikea/product",
    "display_name": "IKEA Product",
    "type": "api",
@@ -25919,6 +26465,48 @@
    "record": "catalog/models/ikea/product.json"
   },
   {
+   "name": "ikea/reviews",
+   "display_name": "IKEA Reviews",
+   "type": "api",
+   "vendor": "IKEA",
+   "description": "Read review excerpts embedded on an IKEA product page in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts such as /us/en/, /gb/en/, /de/de/, /ae/ar/ or /jp/ja/).",
+   "tags": [
+    "api",
+    "ikea",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ikea/reviews.json"
+  },
+  {
+   "name": "ikea/safety-documents",
+   "display_name": "IKEA Safety Documents",
+   "type": "api",
+   "vendor": "IKEA",
+   "description": "Read IKEA product safety warnings and links to assembly or care PDFs in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts such as /us/en/, /gb/en/, /de/de/, /ae/ar/ or /jp/ja/).",
+   "tags": [
+    "api",
+    "ikea",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ikea/safety-documents.json"
+  },
+  {
    "name": "ikea/search",
    "display_name": "IKEA Search",
    "type": "api",
@@ -25939,6 +26527,27 @@
     "usd_reference": 0.00085
    },
    "record": "catalog/models/ikea/search.json"
+  },
+  {
+   "name": "ikea/variants",
+   "display_name": "IKEA Variants",
+   "type": "api",
+   "vendor": "IKEA",
+   "description": "Read source-linked color/style alternatives of an IKEA product in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts such as /us/en/, /gb/en/, /de/de/, /ae/ar/ or /jp/ja/).",
+   "tags": [
+    "api",
+    "ikea",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ikea/variants.json"
   },
   {
    "name": "imdb/news-by-category-query",
@@ -26569,6 +27178,153 @@
     "usd_per_call": 0.001
    },
    "record": "catalog/models/influencers-club/dictionary-yt-topics.json"
+  },
+  {
+   "name": "inpi/get-company",
+   "display_name": "INPI Get Company",
+   "type": "api",
+   "vendor": "INPI",
+   "description": "When the 9-digit SIREN is known (from search_companies or a trademark holder's identifier).",
+   "tags": [
+    "api",
+    "inpi",
+    "intellectual-property"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/inpi/get-company.json"
+  },
+  {
+   "name": "inpi/get-design",
+   "display_name": "INPI Get Design",
+   "type": "api",
+   "vendor": "INPI",
+   "description": "When a design id from search_designs is known.",
+   "tags": [
+    "api",
+    "inpi",
+    "intellectual-property"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/inpi/get-design.json"
+  },
+  {
+   "name": "inpi/get-patent",
+   "display_name": "INPI Get Patent",
+   "type": "api",
+   "vendor": "INPI",
+   "description": "When the publication number with its country prefix is known.",
+   "tags": [
+    "api",
+    "inpi",
+    "intellectual-property"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/inpi/get-patent.json"
+  },
+  {
+   "name": "inpi/get-trademarks",
+   "display_name": "INPI Get Trademarks",
+   "type": "api",
+   "vendor": "INPI",
+   "description": "After search_trademarks, or when the office code + application number is known.",
+   "tags": [
+    "api",
+    "inpi",
+    "intellectual-property"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/inpi/get-trademarks.json"
+  },
+  {
+   "name": "inpi/search-designs",
+   "display_name": "INPI Search Designs",
+   "type": "api",
+   "vendor": "INPI",
+   "description": "Find designs by product name or applicant; chain `items[].id` into get_design.",
+   "tags": [
+    "api",
+    "inpi",
+    "intellectual-property"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/inpi/search-designs.json"
+  },
+  {
+   "name": "inpi/search-patents",
+   "display_name": "INPI Search Patents",
+   "type": "api",
+   "vendor": "INPI",
+   "description": "Find patents by keyword, applicant or inventor; chain `items[].id` into get_patent.",
+   "tags": [
+    "api",
+    "inpi",
+    "intellectual-property"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/inpi/search-patents.json"
+  },
+  {
+   "name": "inpi/search-trademarks",
+   "display_name": "INPI Search Trademarks",
+   "type": "api",
+   "vendor": "INPI",
+   "description": "Find trademarks by name, owner or Nice class, e.g.",
+   "tags": [
+    "api",
+    "inpi",
+    "intellectual-property"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/inpi/search-trademarks.json"
   },
   {
    "name": "instagram/audio-reels",
@@ -28969,6 +29725,237 @@
     "usd_per_call": 0.028571
    },
    "record": "catalog/models/jd/shop/items.json"
+  },
+  {
+   "name": "jlcpcb/get-part",
+   "display_name": "JLCPCB Parts Get Part",
+   "type": "api",
+   "vendor": "JLCPCB",
+   "description": "After search_parts, or when the caller already has a C-number, MPN or a JLCPCB part URL.",
+   "tags": [
+    "api",
+    "jlcpcb",
+    "product-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/jlcpcb/get-part.json"
+  },
+  {
+   "name": "jlcpcb/list-categories",
+   "display_name": "JLCPCB Parts List Categories",
+   "type": "api",
+   "vendor": "JLCPCB",
+   "description": "Discover category names and ids before a category search.",
+   "tags": [
+    "api",
+    "jlcpcb",
+    "product-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/jlcpcb/list-categories.json"
+  },
+  {
+   "name": "jlcpcb/search-parts",
+   "display_name": "JLCPCB Parts Search Parts",
+   "type": "api",
+   "vendor": "JLCPCB",
+   "description": "Find candidate parts for a keyword, part number or category; page through a category; then call get_part with a returned component_code for the full detail.",
+   "tags": [
+    "api",
+    "jlcpcb",
+    "product-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/jlcpcb/search-parts.json"
+  },
+  {
+   "name": "jlcpcb/suggest-parts",
+   "display_name": "JLCPCB Parts Suggest Parts",
+   "type": "api",
+   "vendor": "JLCPCB",
+   "description": "Expand a partial part number or keyword before a search.",
+   "tags": [
+    "api",
+    "jlcpcb",
+    "product-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/jlcpcb/suggest-parts.json"
+  },
+  {
+   "name": "justwatch/browse-titles",
+   "display_name": "JustWatch Browse Titles",
+   "type": "api",
+   "vendor": "JustWatch",
+   "description": "Catalog questions such as 'top Netflix movies in Germany' or 'what is streaming free in the UK'.",
+   "tags": [
+    "api",
+    "justwatch",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/justwatch/browse-titles.json"
+  },
+  {
+   "name": "justwatch/new-titles",
+   "display_name": "JustWatch New Titles",
+   "type": "api",
+   "vendor": "JustWatch",
+   "description": "'What came to Netflix in the US today', 'what arrives on Apple TV next week'.",
+   "tags": [
+    "api",
+    "justwatch",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/justwatch/new-titles.json"
+  },
+  {
+   "name": "justwatch/providers",
+   "display_name": "JustWatch Providers",
+   "type": "api",
+   "vendor": "JustWatch",
+   "description": "To pick provider short names for browse_titles and new_titles, or to list a country's streaming services.",
+   "tags": [
+    "api",
+    "justwatch",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/justwatch/providers.json"
+  },
+  {
+   "name": "justwatch/search-titles",
+   "display_name": "JustWatch Search Titles",
+   "type": "api",
+   "vendor": "JustWatch",
+   "description": "Start here to find a title id (tm…/ts…) or to check IMDb/TMDB ids; use title_offers for several countries at once and title_detail for the full record.",
+   "tags": [
+    "api",
+    "justwatch",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/justwatch/search-titles.json"
+  },
+  {
+   "name": "justwatch/season-episodes",
+   "display_name": "JustWatch Season Episodes",
+   "type": "api",
+   "vendor": "JustWatch",
+   "description": "With a tss… season id from title_detail `seasons`.",
+   "tags": [
+    "api",
+    "justwatch",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/justwatch/season-episodes.json"
+  },
+  {
+   "name": "justwatch/title-detail",
+   "display_name": "JustWatch Title Detail",
+   "type": "api",
+   "vendor": "JustWatch",
+   "description": "After search_titles, or with a pasted justwatch.com URL.",
+   "tags": [
+    "api",
+    "justwatch",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/justwatch/title-detail.json"
+  },
+  {
+   "name": "justwatch/title-offers",
+   "display_name": "JustWatch Title Offers",
+   "type": "api",
+   "vendor": "JustWatch",
+   "description": "The issue's core question: where can this movie or show be watched, per country.",
+   "tags": [
+    "api",
+    "justwatch",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/justwatch/title-offers.json"
   },
   {
    "name": "kalshi/markets",
@@ -31679,6 +32666,174 @@
    "record": "catalog/models/mercari/sold-listings.json"
   },
   {
+   "name": "namecheap/auction-detail",
+   "display_name": "Namecheap Auction Detail",
+   "type": "api",
+   "vendor": "Namecheap",
+   "description": "Inspect one auction or buy-now sale returned by search_auctions or auctions, or a pasted https://www.namecheap.com/market/{domain}/ URL; `registered_date` tells whether a Market name was previously registered.",
+   "tags": [
+    "api",
+    "namecheap",
+    "dns"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/namecheap/auction-detail.json"
+  },
+  {
+   "name": "namecheap/auctions",
+   "display_name": "Namecheap Auctions",
+   "type": "api",
+   "vendor": "Namecheap",
+   "description": "List currently running Namecheap Market auctions; optionally filter by TLD.",
+   "tags": [
+    "api",
+    "namecheap",
+    "dns"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/namecheap/auctions.json"
+  },
+  {
+   "name": "namecheap/check-domains",
+   "display_name": "Namecheap Check Domains",
+   "type": "api",
+   "vendor": "Namecheap",
+   "description": "You already know the exact names to check.",
+   "tags": [
+    "api",
+    "namecheap",
+    "dns"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/namecheap/check-domains.json"
+  },
+  {
+   "name": "namecheap/market-overview",
+   "display_name": "Namecheap Market Overview",
+   "type": "api",
+   "vendor": "Namecheap",
+   "description": "Get per-collection match counts and a preview for a keyword, or the Market home without a keyword.",
+   "tags": [
+    "api",
+    "namecheap",
+    "dns"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/namecheap/market-overview.json"
+  },
+  {
+   "name": "namecheap/marketplace-listings",
+   "display_name": "Namecheap Marketplace Listings",
+   "type": "api",
+   "vendor": "Namecheap",
+   "description": "See which registered names on a keyword are for sale and at what asking price.",
+   "tags": [
+    "api",
+    "namecheap",
+    "dns"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/namecheap/marketplace-listings.json"
+  },
+  {
+   "name": "namecheap/search-auctions",
+   "display_name": "Namecheap Search Auctions",
+   "type": "api",
+   "vendor": "Namecheap",
+   "description": "Find current expired-domain auctions or buy-now domains matching keywords (e.g.",
+   "tags": [
+    "api",
+    "namecheap",
+    "dns"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/namecheap/search-auctions.json"
+  },
+  {
+   "name": "namecheap/search-domains",
+   "display_name": "Namecheap Search Domains",
+   "type": "api",
+   "vendor": "Namecheap",
+   "description": "Start here with a brand or keyword to see which extensions are free and what Namecheap displays for them.",
+   "tags": [
+    "api",
+    "namecheap",
+    "dns"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/namecheap/search-domains.json"
+  },
+  {
+   "name": "namecheap/tld-pricing",
+   "display_name": "Namecheap Tld Pricing",
+   "type": "api",
+   "vendor": "Namecheap",
+   "description": "Compare extension prices or look up renewal/transfer cost for a TLD.",
+   "tags": [
+    "api",
+    "namecheap",
+    "dns"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/namecheap/tld-pricing.json"
+  },
+  {
    "name": "napa/search",
    "display_name": "NAPA Auto Parts Search",
    "type": "api",
@@ -32167,6 +33322,90 @@
    "record": "catalog/models/naver/search.json"
   },
   {
+   "name": "newegg/open-box",
+   "display_name": "Newegg Open Box",
+   "type": "api",
+   "vendor": "Newegg",
+   "description": "Open-box availability on Newegg US for a model number or product keywords: the retailer's Open Box facet, only listings flagged open-box, each with price, in-stock flag and seller.",
+   "tags": [
+    "api",
+    "newegg",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/newegg/open-box.json"
+  },
+  {
+   "name": "newegg/product",
+   "display_name": "Newegg Product",
+   "type": "api",
+   "vendor": "Newegg",
+   "description": "Live price and stock for one Newegg US item number (N82E16814932771, 14-932-771, open-box variant 14-932-771R, or marketplace 9SIB0GJKJ60641): displayed price, list price, instant savings, shipping, 30-day low,…",
+   "tags": [
+    "api",
+    "newegg",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/newegg/product.json"
+  },
+  {
+   "name": "newegg/reviews",
+   "display_name": "Newegg Reviews",
+   "type": "api",
+   "vendor": "Newegg",
+   "description": "Every written customer review for a Newegg US item, 100 per page: rating, title, text, pros, cons, public display name, ISO submission time, purchased-from-Newegg flag, helpful votes and photo count, plus the item's…",
+   "tags": [
+    "api",
+    "newegg",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/newegg/reviews.json"
+  },
+  {
+   "name": "newegg/search",
+   "display_name": "Newegg Search",
+   "type": "api",
+   "vendor": "Newegg",
+   "description": "Search Newegg US by model number, SKU-like keyword or product name.",
+   "tags": [
+    "api",
+    "newegg",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/newegg/search.json"
+  },
+  {
    "name": "nextdoor/business",
    "display_name": "Nextdoor Business",
    "type": "api",
@@ -32187,6 +33426,132 @@
     "usd_reference": 0.00242
    },
    "record": "catalog/models/nextdoor/business.json"
+  },
+  {
+   "name": "nike/availability",
+   "display_name": "Nike Availability",
+   "type": "api",
+   "vendor": "Nike",
+   "description": "Stock bands per size for one style/color or a product family; no exact inventory counts.",
+   "tags": [
+    "api",
+    "nike",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/nike/availability.json"
+  },
+  {
+   "name": "nike/product",
+   "display_name": "Nike Product",
+   "type": "api",
+   "vendor": "Nike",
+   "description": "One known style/color or a nike.com/t/ product URL.",
+   "tags": [
+    "api",
+    "nike",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/nike/product.json"
+  },
+  {
+   "name": "nike/review-summary",
+   "display_name": "Nike Review Summary",
+   "type": "api",
+   "vendor": "Nike",
+   "description": "Rating histogram and fit/comfort summary for a style; cheaper than paging reviews.",
+   "tags": [
+    "api",
+    "nike",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/nike/review-summary.json"
+  },
+  {
+   "name": "nike/reviews",
+   "display_name": "Nike Reviews",
+   "type": "api",
+   "vendor": "Nike",
+   "description": "One page of recent public reviews; use review_summary for the histogram, review_photos for images.",
+   "tags": [
+    "api",
+    "nike",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/nike/reviews.json"
+  },
+  {
+   "name": "nike/search",
+   "display_name": "Nike Search",
+   "type": "api",
+   "vendor": "Nike",
+   "description": "Search Nike US products with query or browse path.",
+   "tags": [
+    "api",
+    "nike",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/nike/search.json"
+  },
+  {
+   "name": "nike/suggestions",
+   "display_name": "Nike Suggestions",
+   "type": "api",
+   "vendor": "Nike",
+   "description": "Autocomplete or popular searches; call before search when the query is uncertain.",
+   "tags": [
+    "api",
+    "nike",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/nike/suggestions.json"
   },
   {
    "name": "open-meteo/air-quality",
@@ -32439,6 +33804,153 @@
     "usd_per_call": 0.0001
    },
    "record": "catalog/models/open-meteo/seasonal.json"
+  },
+  {
+   "name": "openstreetmap/changesets",
+   "display_name": "OpenStreetMap Changesets",
+   "type": "api",
+   "vendor": "OpenStreetMap",
+   "description": "See who edited an area recently and with which tools; auditing a local copy.",
+   "tags": [
+    "api",
+    "openstreetmap",
+    "geocoding"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/openstreetmap/changesets.json"
+  },
+  {
+   "name": "openstreetmap/element-history",
+   "display_name": "OpenStreetMap Element History",
+   "type": "api",
+   "vendor": "OpenStreetMap",
+   "description": "Audit how an element changed over time, or find who last edited it.",
+   "tags": [
+    "api",
+    "openstreetmap",
+    "geocoding"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/openstreetmap/element-history.json"
+  },
+  {
+   "name": "openstreetmap/geocode",
+   "display_name": "OpenStreetMap Geocode",
+   "type": "api",
+   "vendor": "OpenStreetMap",
+   "description": "Start here to turn a place name (city, neighbourhood, street, POI) into OSM ids, coordinates, a bbox or a boundary polygon.",
+   "tags": [
+    "api",
+    "openstreetmap",
+    "geocoding"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/openstreetmap/geocode.json"
+  },
+  {
+   "name": "openstreetmap/get-element",
+   "display_name": "OpenStreetMap Get Element",
+   "type": "api",
+   "vendor": "OpenStreetMap",
+   "description": "Detail for an id returned by `search_elements`, `geocode` or `map_bbox`; `full` for a way or boundary geometry.",
+   "tags": [
+    "api",
+    "openstreetmap",
+    "geocoding"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/openstreetmap/get-element.json"
+  },
+  {
+   "name": "openstreetmap/map-bbox",
+   "display_name": "OpenStreetMap Map Bbox",
+   "type": "api",
+   "vendor": "OpenStreetMap",
+   "description": "A complete dump of a block or plaza for a local database; for category queries over a larger area use `search_elements`.",
+   "tags": [
+    "api",
+    "openstreetmap",
+    "geocoding"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/openstreetmap/map-bbox.json"
+  },
+  {
+   "name": "openstreetmap/notes",
+   "display_name": "OpenStreetMap Notes",
+   "type": "api",
+   "vendor": "OpenStreetMap",
+   "description": "Find open data-quality reports in an area before or after importing it.",
+   "tags": [
+    "api",
+    "openstreetmap",
+    "geocoding"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/openstreetmap/notes.json"
+  },
+  {
+   "name": "openstreetmap/reverse-geocode",
+   "display_name": "OpenStreetMap Reverse Geocode",
+   "type": "api",
+   "vendor": "OpenStreetMap",
+   "description": "You have a lat/lon and need the OSM object and address there.",
+   "tags": [
+    "api",
+    "openstreetmap",
+    "geocoding"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/openstreetmap/reverse-geocode.json"
   },
   {
    "name": "opentable/reviews",
@@ -34419,6 +35931,174 @@
    "record": "catalog/models/pubmed/summaries.json"
   },
   {
+   "name": "pypi/changelog",
+   "display_name": "PyPI Changelog",
+   "type": "api",
+   "vendor": "PyPI",
+   "description": "Incrementally track everything that changes on PyPI: poll with the last seen serial.",
+   "tags": [
+    "api",
+    "pypi",
+    "package-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/pypi/changelog.json"
+  },
+  {
+   "name": "pypi/files",
+   "display_name": "PyPI Files",
+   "type": "api",
+   "vendor": "PyPI",
+   "description": "Enumerate all files across all versions of a package (for mirroring, hash pinning or compatibility scans), or get the complete version list cheaply.",
+   "tags": [
+    "api",
+    "pypi",
+    "package-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/pypi/files.json"
+  },
+  {
+   "name": "pypi/project",
+   "display_name": "PyPI Project",
+   "type": "api",
+   "vendor": "PyPI",
+   "description": "Look up a Python package by name or pasted pypi.org URL: what it is, who posts it, which Python versions and dependencies it needs, which versions exist, and whether the current release has advisories.",
+   "tags": [
+    "api",
+    "pypi",
+    "package-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/pypi/project.json"
+  },
+  {
+   "name": "pypi/provenance",
+   "display_name": "PyPI Provenance",
+   "type": "api",
+   "vendor": "PyPI",
+   "description": "Verify where a specific wheel or sdist was built and published from (GitHub/GitLab Trusted Publishing) before trusting it.",
+   "tags": [
+    "api",
+    "pypi",
+    "package-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/pypi/provenance.json"
+  },
+  {
+   "name": "pypi/recent-releases",
+   "display_name": "PyPI Recent Releases",
+   "type": "api",
+   "vendor": "PyPI",
+   "description": "Watch for new versions of a package, or discover what was just released or created on PyPI.",
+   "tags": [
+    "api",
+    "pypi",
+    "package-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/pypi/recent-releases.json"
+  },
+  {
+   "name": "pypi/release",
+   "display_name": "PyPI Release",
+   "type": "api",
+   "vendor": "PyPI",
+   "description": "Check a specific version: dependency pins, Python compatibility, wheels/sdist available with hashes, whether it was yanked, and advisories for that exact version.",
+   "tags": [
+    "api",
+    "pypi",
+    "package-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/pypi/release.json"
+  },
+  {
+   "name": "pypi/stats",
+   "display_name": "PyPI Stats",
+   "type": "api",
+   "vendor": "PyPI",
+   "description": "Size PyPI as a whole or see which projects dominate its storage.",
+   "tags": [
+    "api",
+    "pypi",
+    "package-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/pypi/stats.json"
+  },
+  {
+   "name": "pypi/user-projects",
+   "display_name": "PyPI User Projects",
+   "type": "api",
+   "vendor": "PyPI",
+   "description": "Find every package published or maintained by a given PyPI username (from a project's ownership or maintainer links).",
+   "tags": [
+    "api",
+    "pypi",
+    "package-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/pypi/user-projects.json"
+  },
+  {
    "name": "querit/search",
    "display_name": "Querit Web Search",
    "type": "api",
@@ -34544,6 +36224,153 @@
     "usd_per_call": 0.01
    },
    "record": "catalog/models/recherche-entreprises/search-near-point.json"
+  },
+  {
+   "name": "reclame-aqui/company",
+   "display_name": "Reclame Aqui Company",
+   "type": "api",
+   "vendor": "Reclame Aqui",
+   "description": "Look up a company's reputation and identity when you know its shortname (from search_companies or a pasted profile URL).",
+   "tags": [
+    "api",
+    "reclame-aqui",
+    "company-reviews"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/reclame-aqui/company.json"
+  },
+  {
+   "name": "reclame-aqui/company-complaints",
+   "display_name": "Reclame Aqui Company Complaints",
+   "type": "api",
+   "vendor": "Reclame Aqui",
+   "description": "List or paginate a company's complaints.",
+   "tags": [
+    "api",
+    "reclame-aqui",
+    "company-reviews"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/reclame-aqui/company-complaints.json"
+  },
+  {
+   "name": "reclame-aqui/complaint",
+   "display_name": "Reclame Aqui Complaint",
+   "type": "api",
+   "vendor": "Reclame Aqui",
+   "description": "Read one complaint's text, the company reply and the consumer's evaluation.",
+   "tags": [
+    "api",
+    "reclame-aqui",
+    "company-reviews"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/reclame-aqui/complaint.json"
+  },
+  {
+   "name": "reclame-aqui/search-companies",
+   "display_name": "Reclame Aqui Search Companies",
+   "type": "api",
+   "vendor": "Reclame Aqui",
+   "description": "Start here to resolve a company's shortname and numeric id from a name or CNPJ before calling company, company_complaints or search_complaints.",
+   "tags": [
+    "api",
+    "reclame-aqui",
+    "company-reviews"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/reclame-aqui/search-companies.json"
+  },
+  {
+   "name": "reclame-aqui/search-complaints",
+   "display_name": "Reclame Aqui Search Complaints",
+   "type": "api",
+   "vendor": "Reclame Aqui",
+   "description": "Find complaints about a topic ('reembolso', a product name) across Reclame Aqui or within one company.",
+   "tags": [
+    "api",
+    "reclame-aqui",
+    "company-reviews"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/reclame-aqui/search-complaints.json"
+  },
+  {
+   "name": "reclame-aqui/segment-ranking",
+   "display_name": "Reclame Aqui Segment Ranking",
+   "type": "api",
+   "vendor": "Reclame Aqui",
+   "description": "Rank companies in a category, e.g.",
+   "tags": [
+    "api",
+    "reclame-aqui",
+    "company-reviews"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/reclame-aqui/segment-ranking.json"
+  },
+  {
+   "name": "reclame-aqui/segments",
+   "display_name": "Reclame Aqui Segments",
+   "type": "api",
+   "vendor": "Reclame Aqui",
+   "description": "Discover the main_segment/sub_segment pair for segment_ranking or browse Reclame Aqui's category taxonomy.",
+   "tags": [
+    "api",
+    "reclame-aqui",
+    "company-reviews"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/reclame-aqui/segments.json"
   },
   {
    "name": "reddit/app/check-subreddit-muted",
@@ -35299,6 +37126,132 @@
     "usd_per_call": 0.00015
    },
    "record": "catalog/models/redfin/search.json"
+  },
+  {
+   "name": "resident-advisor/areas",
+   "display_name": "Resident Advisor Areas",
+   "type": "api",
+   "vendor": "Resident Advisor",
+   "description": "First step of event discovery: you need the numeric `area_id` for `events`, or the time zone and currency of a city.",
+   "tags": [
+    "api",
+    "resident-advisor",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/resident-advisor/areas.json"
+  },
+  {
+   "name": "resident-advisor/artist",
+   "display_name": "Resident Advisor Artist",
+   "type": "api",
+   "vendor": "Resident Advisor",
+   "description": "You have an artist id (from `search` or an event's `artists[].id`), an RA slug, or a pasted `https://ra.co/dj/{slug}` URL and need the profile or upcoming dates.",
+   "tags": [
+    "api",
+    "resident-advisor",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/resident-advisor/artist.json"
+  },
+  {
+   "name": "resident-advisor/event",
+   "display_name": "Resident Advisor Event",
+   "type": "api",
+   "vendor": "Resident Advisor",
+   "description": "You have an RA event id (from `events`, `search`, `venue`, `artist`) or a pasted `https://ra.co/events/{id}` URL and need details or ticket prices and sale status.",
+   "tags": [
+    "api",
+    "resident-advisor",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/resident-advisor/event.json"
+  },
+  {
+   "name": "resident-advisor/events",
+   "display_name": "Resident Advisor Events",
+   "type": "api",
+   "vendor": "Resident Advisor",
+   "description": "Discover events by city and date; take `area_id` from `areas` and chain each `events[].id` into `event` for tickets.",
+   "tags": [
+    "api",
+    "resident-advisor",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/resident-advisor/events.json"
+  },
+  {
+   "name": "resident-advisor/search",
+   "display_name": "Resident Advisor Search",
+   "type": "api",
+   "vendor": "Resident Advisor",
+   "description": "You know a name (artist, club, party, promoter, city) and need its RA id to chain into `event`, `venue`, `artist` or `events`.",
+   "tags": [
+    "api",
+    "resident-advisor",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/resident-advisor/search.json"
+  },
+  {
+   "name": "resident-advisor/venue",
+   "display_name": "Resident Advisor Venue",
+   "type": "api",
+   "vendor": "Resident Advisor",
+   "description": "You have a venue id (from `search`, `events[].venue.id`, or a pasted `https://ra.co/clubs/{id}` URL) and need the venue's details or its upcoming events.",
+   "tags": [
+    "api",
+    "resident-advisor",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/resident-advisor/venue.json"
   },
   {
    "name": "sam-gov/detail",
@@ -38450,6 +40403,27 @@
    "record": "catalog/models/stockx/search-products.json"
   },
   {
+   "name": "stubhub/search",
+   "display_name": "StubHub Search",
+   "type": "api",
+   "vendor": "StubHub",
+   "description": "Search public StubHub events by keywords such as an artist, team, venue or city.",
+   "tags": [
+    "api",
+    "stubhub",
+    "ticketing"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/stubhub/search.json"
+  },
+  {
    "name": "substack/posts",
    "display_name": "Substack Posts",
    "type": "api",
@@ -38469,6 +40443,174 @@
     "usd_reference": 0.0444
    },
    "record": "catalog/models/substack/posts.json"
+  },
+  {
+   "name": "successfactors/get-job",
+   "display_name": "SuccessFactors Jobs Get Job",
+   "type": "api",
+   "vendor": "SAP SuccessFactors",
+   "description": "With a pasted SuccessFactors posting URL (https://{site}/[...]/job/{slug}/{id}/), or career_site plus a search_jobs job_id.",
+   "tags": [
+    "api",
+    "successfactors",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/successfactors/get-job.json"
+  },
+  {
+   "name": "successfactors/search-jobs",
+   "display_name": "SuccessFactors Jobs Search Jobs",
+   "type": "api",
+   "vendor": "SAP SuccessFactors",
+   "description": "Start here with any career-site URL running on SAP SuccessFactors / jobs2web (rmkcdn.successfactors.com assets, /job/{slug}/{id}/ posting URLs).",
+   "tags": [
+    "api",
+    "successfactors",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/successfactors/search-jobs.json"
+  },
+  {
+   "name": "sunbiz/entity",
+   "display_name": "Florida Sunbiz Entity",
+   "type": "api",
+   "vendor": "Florida Sunbiz",
+   "description": "Look up a Florida corporate registration by document number.",
+   "tags": [
+    "api",
+    "sunbiz",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sunbiz/entity.json"
+  },
+  {
+   "name": "sunbiz/fictitious-name",
+   "display_name": "Florida Sunbiz Fictitious Name",
+   "type": "api",
+   "vendor": "Florida Sunbiz",
+   "description": "Resolve a DBA registration number from fictitious_names or fictitious_names_by_owner to its owning entity or individual.",
+   "tags": [
+    "api",
+    "sunbiz",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sunbiz/fictitious-name.json"
+  },
+  {
+   "name": "sunbiz/fictitious-name-events",
+   "display_name": "Florida Sunbiz Fictitious Name Events",
+   "type": "api",
+   "vendor": "Florida Sunbiz",
+   "description": "Inspect the amendments filed against a DBA registration; the detail function's events_filed says whether any exist.",
+   "tags": [
+    "api",
+    "sunbiz",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sunbiz/fictitious-name-events.json"
+  },
+  {
+   "name": "sunbiz/fictitious-names",
+   "display_name": "Florida Sunbiz Fictitious Names",
+   "type": "api",
+   "vendor": "Florida Sunbiz",
+   "description": "Find a Florida trade name / DBA and the registration number behind it; then call fictitious_name for the owner entity.",
+   "tags": [
+    "api",
+    "sunbiz",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sunbiz/fictitious-names.json"
+  },
+  {
+   "name": "sunbiz/fictitious-names-by-owner",
+   "display_name": "Florida Sunbiz Fictitious Names by Owner",
+   "type": "api",
+   "vendor": "Florida Sunbiz",
+   "description": "Reverse lookup: from a Florida entity (document number or FEI/EIN) to the trade names it operates under.",
+   "tags": [
+    "api",
+    "sunbiz",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sunbiz/fictitious-names-by-owner.json"
+  },
+  {
+   "name": "sunbiz/search",
+   "display_name": "Florida Sunbiz Search",
+   "type": "api",
+   "vendor": "Florida Sunbiz",
+   "description": "Browse the official alphabetical entity name list from a query.",
+   "tags": [
+    "api",
+    "sunbiz",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sunbiz/search.json"
   },
   {
    "name": "taobao/item/description-images",
@@ -45023,6 +47165,279 @@
    "record": "catalog/models/twitter/web/user-tweet-replies.json"
   },
   {
+   "name": "un-comtrade/data-availability",
+   "display_name": "UN Comtrade Data Availability",
+   "type": "api",
+   "vendor": "UN Comtrade",
+   "description": "Before pulling data: which years/months exist for a reporter, how many records each dataset has, when it was first and last released, which HS edition it uses.",
+   "tags": [
+    "api",
+    "un-comtrade",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/un-comtrade/data-availability.json"
+  },
+  {
+   "name": "un-comtrade/dataset-metadata",
+   "display_name": "UN Comtrade Dataset Metadata",
+   "type": "api",
+   "vendor": "UN Comtrade",
+   "description": "How a reporter's figures for a year were compiled (CIF vs FOB, general vs special trade system, source agency note, revision date) before comparing them with another reporter's.",
+   "tags": [
+    "api",
+    "un-comtrade",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/un-comtrade/dataset-metadata.json"
+  },
+  {
+   "name": "un-comtrade/mbs-series",
+   "display_name": "UN Comtrade Mbs Series",
+   "type": "api",
+   "vendor": "UN Comtrade",
+   "description": "Headline total imports/exports of a country over time (back to 1946) in one call, rather than summing commodity rows; or the exchange-rate conversion factors behind them.",
+   "tags": [
+    "api",
+    "un-comtrade",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/un-comtrade/mbs-series.json"
+  },
+  {
+   "name": "un-comtrade/recent-releases",
+   "display_name": "UN Comtrade Recent Releases",
+   "type": "api",
+   "vendor": "UN Comtrade",
+   "description": "What was published or revised in the last days, or whether a given country's new annual or monthly data has landed.",
+   "tags": [
+    "api",
+    "un-comtrade",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/un-comtrade/recent-releases.json"
+  },
+  {
+   "name": "un-comtrade/reference-codes",
+   "display_name": "UN Comtrade Reference Codes",
+   "type": "api",
+   "vendor": "UN Comtrade",
+   "description": "Resolve a country or product name to the numeric/HS code the other functions need (China -> 156, 'static converters' -> 850440), or list the valid flow, customs or transport codes.",
+   "tags": [
+    "api",
+    "un-comtrade",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/un-comtrade/reference-codes.json"
+  },
+  {
+   "name": "un-comtrade/tariffline-data",
+   "display_name": "UN Comtrade Tariffline Data",
+   "type": "api",
+   "vendor": "UN Comtrade",
+   "description": "Which national tariff lines under an HS6 code a reporter traded with a partner in a period, with value, quantity and weight, e.g.",
+   "tags": [
+    "api",
+    "un-comtrade",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/un-comtrade/tariffline-data.json"
+  },
+  {
+   "name": "un-comtrade/trade-data",
+   "display_name": "UN Comtrade Trade Data",
+   "type": "api",
+   "vendor": "UN Comtrade",
+   "description": "Annual or monthly import/export value, net weight and quantity of one HS/SITC/BEC/EBOPS code (or TOTAL, AG2/AG4/AG6 aggregates) for a reporter, optionally broken down by partner, e.g.",
+   "tags": [
+    "api",
+    "un-comtrade",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/un-comtrade/trade-data.json"
+  },
+  {
+   "name": "un-comtrade/world-share",
+   "display_name": "UN Comtrade World Share",
+   "type": "api",
+   "vendor": "UN Comtrade",
+   "description": "How large a reporter is in world goods or services trade in a year or month, and whether its figures for that period are published or estimated.",
+   "tags": [
+    "api",
+    "un-comtrade",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/un-comtrade/world-share.json"
+  },
+  {
+   "name": "ungm/get-contract-award",
+   "display_name": "UNGM Get Contract Award",
+   "type": "api",
+   "vendor": "UN Global Marketplace",
+   "description": "After search_contract_awards, with a row's `contract_award_id`, or when given a `https://www.ungm.org/Public/ContractAward/<id>` URL.",
+   "tags": [
+    "api",
+    "ungm",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ungm/get-contract-award.json"
+  },
+  {
+   "name": "ungm/get-notice",
+   "display_name": "UNGM Get Notice",
+   "type": "api",
+   "vendor": "UN Global Marketplace",
+   "description": "After search_notices, with a row's `notice_id`, or when given a `https://www.ungm.org/Public/Notice/<id>` URL.",
+   "tags": [
+    "api",
+    "ungm",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ungm/get-notice.json"
+  },
+  {
+   "name": "ungm/search-contract-awards",
+   "display_name": "UNGM Search Contract Awards",
+   "type": "api",
+   "vendor": "UN Global Marketplace",
+   "description": "To find who won UN contracts, by supplier name, agency, country or award window; pass a row's `contract_award_id` to get_contract_award for the full award with contract value, description, suppliers, contacts and…",
+   "tags": [
+    "api",
+    "ungm",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ungm/search-contract-awards.json"
+  },
+  {
+   "name": "ungm/search-notices",
+   "display_name": "UNGM Search Notices",
+   "type": "api",
+   "vendor": "UN Global Marketplace",
+   "description": "Start here to find open UN tenders by keyword, agency (e.g.",
+   "tags": [
+    "api",
+    "ungm",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ungm/search-notices.json"
+  },
+  {
+   "name": "ungm/search-unspsc",
+   "display_name": "UNGM Search Unspsc",
+   "type": "api",
+   "vendor": "UN Global Marketplace",
+   "description": "To turn a product or service keyword (`solar`, `vaccines`, `consulting`) into UNSPSC node ids before filtering search_notices.",
+   "tags": [
+    "api",
+    "ungm",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ungm/search-unspsc.json"
+  },
+  {
    "name": "unsplash/search-photos",
    "display_name": "Unsplash Photo Search",
    "type": "api",
@@ -45128,6 +47543,258 @@
     "usd_reference": 0.007
    },
    "record": "catalog/models/upwork/jobs.json"
+  },
+  {
+   "name": "usaspending/agencies-agency",
+   "display_name": "USAspending Agencies Agency",
+   "type": "api",
+   "vendor": "USAspending",
+   "description": "Toptier agency overview for a fiscal year by CGAC/FREC code (097 Department of Defense, 075 Health and Human Services, 036 Veterans Affairs): name, mission, website, subtier count, DEF codes in use and the fiscal…",
+   "tags": [
+    "api",
+    "usaspending",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/usaspending/agencies-agency.json"
+  },
+  {
+   "name": "usaspending/awards-award",
+   "display_name": "USAspending Awards Award",
+   "type": "api",
+   "vendor": "USAspending",
+   "description": "One USAspending prime award by generated_unique_award_id (CONT_AWD_…, CONT_IDV_…, ASST_NON_…, ASST_AGG_…) or numeric internal id: identifiers, type, agencies, recipient with location, obligations and outlays, options,…",
+   "tags": [
+    "api",
+    "usaspending",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/usaspending/awards-award.json"
+  },
+  {
+   "name": "usaspending/awards-award-search",
+   "display_name": "USAspending Awards Award Search",
+   "type": "api",
+   "vendor": "USAspending",
+   "description": "Search US federal contract awards and other USAspending prime awards (who won a federal contract, tender or RFP, for how much and from which agency) by keyword, awarding or funding agency, recipient name or UEI,…",
+   "tags": [
+    "api",
+    "usaspending",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/usaspending/awards-award-search.json"
+  },
+  {
+   "name": "usaspending/awards-idv-children",
+   "display_name": "USAspending Awards Idv Children",
+   "type": "api",
+   "vendor": "USAspending",
+   "description": "Awards issued under an indefinite delivery vehicle: child awards (orders), child IDVs or grandchild awards, newest period start first, with obligated amount and period of performance.",
+   "tags": [
+    "api",
+    "usaspending",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/usaspending/awards-idv-children.json"
+  },
+  {
+   "name": "usaspending/awards-subawards",
+   "display_name": "USAspending Awards Subawards",
+   "type": "api",
+   "vendor": "USAspending",
+   "description": "Subawards reported under one prime award (FSRS data), newest first: subaward number, sub-recipient name, amount, action date and description.",
+   "tags": [
+    "api",
+    "usaspending",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/usaspending/awards-subawards.json"
+  },
+  {
+   "name": "usaspending/awards-transactions",
+   "display_name": "USAspending Awards Transactions",
+   "type": "api",
+   "vendor": "USAspending",
+   "description": "Transactions (individual actions and modifications) of one award, newest action first: obligation per action (negative for de-obligations), action type, modification number and description.",
+   "tags": [
+    "api",
+    "usaspending",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/usaspending/awards-transactions.json"
+  },
+  {
+   "name": "usaspending/recipients-recipient",
+   "display_name": "USAspending Recipients Recipient",
+   "type": "api",
+   "vendor": "USAspending",
+   "description": "Recipient profile by USAspending recipient_id (hash with -C/-P/-R level) or 12-character UEI: names, identifiers, parent, business types, location and transaction obligations for the latest 12 months or a fiscal year,…",
+   "tags": [
+    "api",
+    "usaspending",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/usaspending/recipients-recipient.json"
+  },
+  {
+   "name": "usda-fooddata/get-food",
+   "display_name": "USDA FoodData Get Food",
+   "type": "api",
+   "vendor": "USDA FoodData Central",
+   "description": "After `search_foods` or `search_foods_by_nutrient` returned an FDC id, or when the user pastes a food-details URL.",
+   "tags": [
+    "api",
+    "usda-fooddata",
+    "reference-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/usda-fooddata/get-food.json"
+  },
+  {
+   "name": "usda-fooddata/list-food-categories",
+   "display_name": "USDA FoodData List Food Categories",
+   "type": "api",
+   "vendor": "USDA FoodData Central",
+   "description": "To see how FoodData Central groups foods of a data type, or to resolve a category code.",
+   "tags": [
+    "api",
+    "usda-fooddata",
+    "reference-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/usda-fooddata/list-food-categories.json"
+  },
+  {
+   "name": "usda-fooddata/list-nutrients",
+   "display_name": "USDA FoodData List Nutrients",
+   "type": "api",
+   "vendor": "USDA FoodData Central",
+   "description": "To find a nutrient id or unit before `search_foods_by_nutrient`, or to see which nutrients the database tracks at all.",
+   "tags": [
+    "api",
+    "usda-fooddata",
+    "reference-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/usda-fooddata/list-nutrients.json"
+  },
+  {
+   "name": "usda-fooddata/search-foods",
+   "display_name": "USDA FoodData Search Foods",
+   "type": "api",
+   "vendor": "USDA FoodData Central",
+   "description": "Start here to find FDC ids by name, brand, UPC or to enumerate a data type; then call `get_food` for the full record.",
+   "tags": [
+    "api",
+    "usda-fooddata",
+    "reference-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/usda-fooddata/search-foods.json"
+  },
+  {
+   "name": "usda-fooddata/search-foods-by-nutrient",
+   "display_name": "USDA FoodData Search Foods by Nutrient",
+   "type": "api",
+   "vendor": "USDA FoodData Central",
+   "description": "To find which foods have data for a specific nutrient, or the richest sources of it; `get_food` then gives the full record.",
+   "tags": [
+    "api",
+    "usda-fooddata",
+    "reference-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/usda-fooddata/search-foods-by-nutrient.json"
   },
   {
    "name": "uspto/assignments",
@@ -50587,6 +53254,27 @@
    "record": "catalog/models/ximalaya/user-info.json"
   },
   {
+   "name": "yahoo-auctions-jp/category-facets",
+   "display_name": "Yahoo Auctions Japan Category Facets",
+   "type": "api",
+   "vendor": "Yahoo! Auctions Japan",
+   "description": "To discover category ids to pass to search, or to see brand and price distribution for a category or keyword.",
+   "tags": [
+    "api",
+    "yahoo-auctions-jp",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/yahoo-auctions-jp/category-facets.json"
+  },
+  {
    "name": "yahoo-auctions-jp/compare-market-price",
    "display_name": "Yahoo! Auctions Japan Compare Market Price",
    "type": "api",
@@ -50633,6 +53321,48 @@
    "record": "catalog/models/yahoo-auctions-jp/completed-listing-evidence.json"
   },
   {
+   "name": "yahoo-auctions-jp/item",
+   "display_name": "Yahoo Auctions Japan Item",
+   "type": "api",
+   "vendor": "Yahoo! Auctions Japan",
+   "description": "Full detail for an auction id from search or a pasted auctions.yahoo.co.jp / page.auctions.yahoo.co.jp listing URL.",
+   "tags": [
+    "api",
+    "yahoo-auctions-jp",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/yahoo-auctions-jp/item.json"
+  },
+  {
+   "name": "yahoo-auctions-jp/search",
+   "display_name": "Yahoo Auctions Japan Search",
+   "type": "api",
+   "vendor": "Yahoo! Auctions Japan",
+   "description": "Start here to find auction ids (then call item) or to get sold-price history for a keyword.",
+   "tags": [
+    "api",
+    "yahoo-auctions-jp",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/yahoo-auctions-jp/search.json"
+  },
+  {
    "name": "yahoo-auctions-jp/search-completed-listings",
    "display_name": "Yahoo! Auctions Japan Search Completed Listings",
    "type": "api",
@@ -50677,6 +53407,48 @@
     "usd_per_call": 0.03
    },
    "record": "catalog/models/yahoo-auctions-jp/search-listings.json"
+  },
+  {
+   "name": "yahoo-auctions-jp/seller",
+   "display_name": "Yahoo Auctions Japan Seller",
+   "type": "api",
+   "vendor": "Yahoo! Auctions Japan",
+   "description": "After search or item returned a seller user_id and you need the seller's rating or profile.",
+   "tags": [
+    "api",
+    "yahoo-auctions-jp",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/yahoo-auctions-jp/seller.json"
+  },
+  {
+   "name": "yahoo-auctions-jp/suggest",
+   "display_name": "Yahoo Auctions Japan Suggest",
+   "type": "api",
+   "vendor": "Yahoo! Auctions Japan",
+   "description": "Before search when the exact Japanese term is unknown; an unknown prefix legitimately returns no keywords.",
+   "tags": [
+    "api",
+    "yahoo-auctions-jp",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/yahoo-auctions-jp/suggest.json"
   },
   {
    "name": "yahoo-finance/closing-price",
@@ -53646,6 +56418,132 @@
     "usd_reference": 0.0008
    },
    "record": "catalog/models/zillow/zestimate.json"
+  },
+  {
+   "name": "ziprecruiter/company-jobs",
+   "display_name": "ZipRecruiter Company Jobs",
+   "type": "api",
+   "vendor": "ZipRecruiter",
+   "description": "After search_jobs, with the company slug from a card's company_url (e.g.",
+   "tags": [
+    "api",
+    "ziprecruiter",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ziprecruiter/company-jobs.json"
+  },
+  {
+   "name": "ziprecruiter/job",
+   "display_name": "ZipRecruiter Job",
+   "type": "api",
+   "vendor": "ZipRecruiter",
+   "description": "After search_jobs or company_jobs, with a card's url.",
+   "tags": [
+    "api",
+    "ziprecruiter",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ziprecruiter/job.json"
+  },
+  {
+   "name": "ziprecruiter/salary",
+   "display_name": "ZipRecruiter Salary",
+   "type": "api",
+   "vendor": "ZipRecruiter",
+   "description": "salary benchmark for a title and city; not a posting's salary (that is on the job card).",
+   "tags": [
+    "api",
+    "ziprecruiter",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ziprecruiter/salary.json"
+  },
+  {
+   "name": "ziprecruiter/search-jobs",
+   "display_name": "ZipRecruiter Search Jobs",
+   "type": "api",
+   "vendor": "ZipRecruiter",
+   "description": "Start here to find job detail URLs and company slugs; pass page=next_page to continue.",
+   "tags": [
+    "api",
+    "ziprecruiter",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ziprecruiter/search-jobs.json"
+  },
+  {
+   "name": "ziprecruiter/suggest-locations",
+   "display_name": "ZipRecruiter Suggest Locations",
+   "type": "api",
+   "vendor": "ZipRecruiter",
+   "description": "Resolve a place name to the \"City, ST\" form that search_jobs, company_jobs and salary take.",
+   "tags": [
+    "api",
+    "ziprecruiter",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ziprecruiter/suggest-locations.json"
+  },
+  {
+   "name": "ziprecruiter/suggest-titles",
+   "display_name": "ZipRecruiter Suggest Titles",
+   "type": "api",
+   "vendor": "ZipRecruiter",
+   "description": "Normalize free text into a title ZipRecruiter knows before search_jobs or salary.",
+   "tags": [
+    "api",
+    "ziprecruiter",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ziprecruiter/suggest-titles.json"
   },
   {
    "name": "zoopla/property-listing-details",

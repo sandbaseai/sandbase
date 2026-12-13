@@ -1,0 +1,51 @@
+{
+  "name": "usda-fooddata/list-food-categories",
+  "display_name": "USDA FoodData List Food Categories",
+  "type": "api",
+  "vendor": "USDA FoodData Central",
+  "vendor_slug": "usda-fooddata",
+  "description": "To see how FoodData Central groups foods of a data type, or to resolve a category code.",
+  "tags": [
+    "api",
+    "usda-fooddata",
+    "reference-data"
+  ],
+  "capabilities": [
+    "api",
+    "usda-fooddata",
+    "reference-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/usda-fooddata/list-food-categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "data_type"
+    ],
+    "properties": {
+      "data_type": {
+        "type": "string",
+        "example": "Foundation",
+        "description": "Branded foods have no portal category list (their GPC category is a free string on each record)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# USDA FoodData List Food Categories API\n\nThe food category list of one data type (GET /portal-data/external/foundationSRFoodCategoryList, sRLegacySRFoodCategoryList or surveyWWEIAFoodCategoryList): the Foundation and SR Legacy food groups with their 4-digit codes (Dairy and Egg Products 0100, ...) and the WWEIA food categories of Survey (FNDDS) foods (code is null there). Category descriptions are what `search_foods` reports as `food_category` and `get_food` as `food_category.description`.\n\n## When to use\n\nTo see how FoodData Central groups foods of a data type, or to resolve a category code.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/usda-fooddata/list-food-categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"data_type\": \"Foundation\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `data_type` | string | Yes | Branded foods have no portal category list (their GPC category is a free string on each record). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"categories\": [\n    {\n      \"code\": \"1800\",\n      \"description\": \"Baked Products\",\n      \"id\": 18\n    }\n  ],\n  \"count\": 19,\n  \"data_type\": \"Foundation\",\n  \"observed_at_ms\": 1797167819883,\n  \"source_url\": \"https://fdc.nal.usda.gov/portal-data/external/foundationSRFoodCategoryList\"\n}\n```\n\n## Notes\n\n- Data comes from USDA FoodData through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/usda-fooddata/list-food-categories",
+  "created_at": "2026-12-13T13:07:25.745Z"
+}

@@ -98,40 +98,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "complete": true,
-  "count": 1,
-  "dataset": "acs/acs5",
-  "group": "B01003",
-  "next_cursor": null,
-  "observed_at_ms": 1789084800000,
-  "records": [
+  "alexandria": [
     {
-      "attributes": [],
-      "concept": "Total Population",
-      "dataset": "acs/acs5",
-      "group": "B01003",
-      "label": "Estimate!!Total",
-      "limit": 0,
-      "name": "B01003_001E",
-      "predicate_only": true,
-      "predicate_type": "int",
-      "scale": null,
-      "source_url": "https://api.census.gov/data/2023/acs/acs5/groups/B01003.json",
-      "unit": null,
-      "vintage": 2023
+      "alexandriaId": "605c09d2ba8c2afce03e4ac3c78da8f8574f3eff90dd31bd27fe657599521e4c",
+      "capability": "census/variables",
+      "error": {
+        "code": "missing_option",
+        "message": "census/variables requires one of query or group.",
+        "status": 400
+      },
+      "feedbackRef": "aqW9TIpXOFQ",
+      "feedbackToken": "v1.WyI2MDVjMDlkMmJhOGMyYWZjZTAzZTRhYzNjNzhkYThmODU3NGYzZWZmOTBkZDMxYmQyN2ZlNjU3NTk5NTIxZTRjIiwiY2Vuc3VzLWdvdiIsImNlbnN1cy92YXJpYWJsZXMiLDE3OTcxNjc3NThd.dd8Cd...",
+      "provider": "census-gov"
     }
   ],
-  "retrieved_at": "2026-09-11T00:00:00Z",
-  "schema_version": "1.0.0",
-  "source_updated_at": null,
-  "source_url": "https://api.census.gov/data/2023/acs/acs5/groups/B01003.json",
-  "total": 6,
-  "vintage": 2023,
-  "warnings": []
+  "creditsCost": 0
 }
 ```
 

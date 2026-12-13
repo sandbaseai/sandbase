@@ -90,35 +90,35 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 20,
+  "count": 100,
   "language": "en",
-  "next_offset": null,
-  "observed_at_ms": 1792515875893,
+  "next_offset": 100,
+  "observed_at_ms": 1797167772461,
   "pages": [
     {
-      "description": "Understand when to use CLAUDE.md, Skills, subagents, hooks, MCP, and plugins.",
-      "group": "Getting started > Overview > Core concepts",
+      "description": "Claude Code is an agentic coding tool that reads your codebase, edits files, runs commands, and integrates with your development tools. Available in your ter...",
+      "group": "Getting started > Overview > Getting started",
       "group_path": [
         "Getting started"
       ],
-      "markdown_url": "https://code.claude.com/docs/en/features-overview.md",
-      "slug": "features-overview",
-      "title": "Extend Claude Code",
-      "url": "https://code.claude.com/docs/en/features-overview"
+      "markdown_url": "https://code.claude.com/docs/en/overview.md",
+      "slug": "overview",
+      "title": "Overview",
+      "url": "https://code.claude.com/docs/en/overview"
     }
   ],
   "query": {
     "group": null,
-    "limit": 50,
+    "limit": 100,
     "offset": 0,
-    "q": "hook"
+    "q": null
   },
   "source_url": "https://code.claude.com/docs/llms.txt",
-  "total_count": 20
+  "total_count": 228
 }
 ```
 

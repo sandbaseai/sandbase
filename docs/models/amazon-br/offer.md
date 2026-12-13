@@ -86,59 +86,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "asin": "8550801488",
-  "availability_text": "Em estoque",
-  "country": "BR",
-  "delivery_date_text": "Sexta-feira, 23 de Outubro",
-  "delivery_price_text": "GRÁTIS",
-  "delivery_text": "Entrega GRÁTIS Sexta-feira, 23 de Outubro no seu primeiro pedido",
-  "fulfilled_by_amazon": true,
-  "in_stock": true,
-  "list_price": {
-    "amount": 79.9,
-    "currency": "BRL",
-    "display": "R$ 79,90"
-  },
-  "observed_at_ms": 1792380346525,
-  "offer_state": "featured_offer",
-  "other_offers": {
-    "count": 10,
-    "offers": [
-      {
-        "condition": "Usado - Bom",
-        "delivery_text": "Entrega GRÁTIS Sexta-feira, 23 de Outubro. Se pedir dentro de 6 hrs 34 mins.",
-        "fulfilled_by_amazon": true,
-        "price": {
-          "amount": 39.5,
-          "currency": "BRL",
-          "display": "R$ 39,50"
-        },
-        "seller": "Estação Cultural Americana",
-        "seller_id": "A2PWREFGX3TU7P",
-        "ships_from": "Amazon",
-        "sold_by_amazon": false
-      }
-    ],
-    "total_count": 130
-  },
-  "other_offers_text": "Comparar outras 131 ofertas a partir de R$39,50 Entrega GRÁTIS.",
-  "price": {
-    "amount": 44.18,
-    "currency": "BRL",
-    "display": "R$ 44,18"
-  },
-  "savings_percent": null,
-  "secondary_delivery_text": null,
-  "seller": "Amazon.com.br",
-  "seller_id": null,
-  "ships_from": "Amazon.com.br",
-  "sold_by_amazon": true,
-  "title": "Pai rico, pai pobre: Edição de 20 anos atualizada e ampliada",
-  "url": "https://www.amazon.com.br/dp/8550801488"
+  "alexandria": [
+    {
+      "alexandriaId": "b399395ea65ad4056d2e1538c72bb13e9aefad565abe924b27a3d708db0edfda",
+      "capability": "products/offer",
+      "error": {
+        "code": "missing_option",
+        "message": "products/offer requires one of asin or url.",
+        "status": 400
+      },
+      "feedbackRef": "akZPZwsEoR7",
+      "feedbackToken": "v1.WyJiMzk5Mzk1ZWE2NWFkNDA1NmQyZTE1MzhjNzJiYjEzZTlhZWZhZDU2NWFiZTkyNGIyN2EzZDcwOGRiMGVkZmRhIiwiYW1hem9uLWNvbS1iciIsInByb2R1Y3RzL29mZmVyIiwxNzk3MTY3NzI1XQ.bOj...",
+      "provider": "amazon-com-br"
+    }
+  ],
+  "creditsCost": 0
 }
 ```
 

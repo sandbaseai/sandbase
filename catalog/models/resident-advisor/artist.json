@@ -1,0 +1,63 @@
+{
+  "name": "resident-advisor/artist",
+  "display_name": "Resident Advisor Artist",
+  "type": "api",
+  "vendor": "Resident Advisor",
+  "vendor_slug": "resident-advisor",
+  "description": "You have an artist id (from `search` or an event's `artists[].id`), an RA slug, or a pasted `https://ra.co/dj/{slug}` URL and need the profile or upcoming dates.",
+  "tags": [
+    "api",
+    "resident-advisor",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "resident-advisor",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/resident-advisor/artist"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://ra.co/dj/{slug}",
+        "description": "A pasted `https://ra.co/dj/{slug}` URL. Exactly one of `artist_id`, `slug` or `url`."
+      },
+      "slug": {
+        "type": "string",
+        "description": "RA artist url slug, e.g. `jamesaxon` (from `/dj/{slug}`). Pattern: ^[A-Za-z0-9_-]{1,80}$."
+      },
+      "artist_id": {
+        "type": "string",
+        "example": "107433",
+        "description": "RA artist id, e.g. `107433`. Pattern: ^[0-9]{1,12}$."
+      },
+      "events_limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Upcoming events to include, default 20."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Resident Advisor Artist API\n\nA Resident Advisor artist profile by numeric id or RA slug: name, image, status, follower and upcoming-event counts, links, country and home area, biography, and up to 20 upcoming events with venue and area time zone.\n\n## When to use\n\nYou have an artist id (from `search` or an event's `artists[].id`), an RA slug, or a pasted `https://ra.co/dj/{slug}` URL and need the profile or upcoming dates.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/resident-advisor/artist\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `artist_id` | string | No | RA artist id, e.g. `107433`. Pattern: ^[0-9]{1,12}$. |\n| `events_limit` | number | No | Upcoming events to include, default 20. |\n| `slug` | string | No | RA artist url slug, e.g. `jamesaxon` (from `/dj/{slug}`). Pattern: ^[A-Za-z0-9_-]{1,80}$. |\n| `url` | string | No | A pasted `https://ra.co/dj/{slug}` URL. Exactly one of `artist_id`, `slug` or `url`. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"98de763e2d887731882743e51f2b2ff9fed356bf698e2422b4307fe072562e7e\",\n      \"capability\": \"events/artist\",\n      \"error\": {\n        \"code\": \"missing_option\",\n        \"message\": \"events/artist requires one of artist_id or slug or url.\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"aBIFT2IeQ6x\",\n      \"feedbackToken\": \"v1.WyI5OGRlNzYzZTJkODg3NzMxODgyNzQzZTUxZjJiMmZmOWZlZDM1NmJmNjk4ZTI0MjJiNDMwN2ZlMDcyNTYyZTdlIiwicmEtY28iLCJldmVudHMvYXJ0aXN0IiwxNzk3MTY4MTg5XQ.IlJmcjnMybfRkg7...\",\n      \"provider\": \"ra-co\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from Resident Advisor through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/resident-advisor/artist",
+  "created_at": "2026-12-13T12:55:46.078Z"
+}

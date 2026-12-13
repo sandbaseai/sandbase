@@ -84,92 +84,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "abstract": "Like many organisms the fungal pathogen Candida albicans senses changes in the environmental CO(2) concentration. This response involves two major proteins: ...",
-  "attribution": {
-    "terms_url": "https://www.ebi.ac.uk/about/terms-of-use",
-    "text": "Europe PMC (https://europepmc.org), EMBL-EBI. Cite: Europe PMC in 2023, Nucleic Acids Research 52(D1):D1668-D1676 (2024), https://doi.org/10.1093/nar/gkad1085"
-  },
-  "author_count": 12,
-  "authors": [
+  "alexandria": [
     {
-      "affiliations": [
-        "School of Biosciences, University of Kent, Canterbury, United Kingdom."
-      ],
-      "name": "Cottier F",
-      "orcid": null
+      "alexandriaId": "5c4d7c44f70c4faaa12a115c01bace96f346bb8b38e5975a079f6c0125864f08",
+      "capability": "publications/get",
+      "error": {
+        "code": "invalid_option",
+        "message": "The workflow rejected these input options: id: give `id` (PMID, PMCID, PPR ID, DOI or SOURCE:ID) or `url`",
+        "status": 400
+      },
+      "feedbackRef": "aIE6lTNq6Lk",
+      "feedbackToken": "v1.WyI1YzRkN2M0NGY3MGM0ZmFhYTEyYTExNWMwMWJhY2U5NmYzNDZiYjhiMzhlNTk3NWEwNzlmNmMwMTI1ODY0ZjA4IiwiZXVyb3BlcG1jLW9yZyIsInB1YmxpY2F0aW9ucy9nZXQiLDE3OTcxNjc3OTld.D...",
+      "provider": "europepmc-org",
+      "providerRequestId": "9ad566d5-c21c-46c8-8f1c-ffa1bec303b1",
+      "workflowRunId": "9ad566d5-c21c-46c8-8f1c-ffa1bec303b1"
     }
   ],
-  "chemicals": [
-    {
-      "name": "YTA12 protein, S cerevisiae",
-      "registry_number": "EC 3.6.1.-"
-    }
-  ],
-  "cited_by_count": 47,
-  "database_links": [],
-  "doi": "10.1371/journal.ppat.1002485",
-  "europepmc_url": "https://europepmc.org/article/MED/22253597",
-  "full_text": "available",
-  "full_text_links": [
-    {
-      "availability": "Subscription required",
-      "format": "doi",
-      "site": "DOI",
-      "url": "https://doi.org/10.1371/journal.ppat.1002485"
-    }
-  ],
-  "grants": [
-    {
-      "agency": "NIAID NIH HHS",
-      "grant_id": "R21 AI071134"
-    }
-  ],
-  "has_references": true,
-  "id": "MED:22253597",
-  "journal": {
-    "abbreviation": "PLoS Pathog",
-    "essn": "1553-7374",
-    "issn": "1553-7366",
-    "issue": "1",
-    "pages": "e1002485",
-    "title": "PLoS pathogens",
-    "volume": "8"
-  },
-  "keywords": [],
-  "language": "eng",
-  "license": {
-    "commercial_reuse": true,
-    "name": "CC BY"
-  },
-  "mesh_terms": [
-    {
-      "descriptor": "Phagosomes",
-      "major_topic": false,
-      "qualifiers": [
-        "genetics"
-      ]
-    }
-  ],
-  "observed_at_ms": 1792530588071,
-  "open_access": true,
-  "pmcid": "PMC3257301",
-  "pmid": "22253597",
-  "publication_date": "2012-01-12",
-  "publication_types": [
-    "Research Support, Non-U.S. Gov't"
-  ],
-  "publisher": null,
-  "related": [],
-  "retracted": false,
-  "source": "pubmed",
-  "text_mined_accession_types": [],
-  "title": "The bZIP transcription factor Rca1p is a central regulator of a novel CO₂ sensing pathway in yeast.",
-  "version": null,
-  "year": 2012
+  "creditsCost": 0
 }
 ```
 

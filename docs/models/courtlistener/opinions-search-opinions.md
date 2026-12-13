@@ -104,46 +104,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 20,
-  "count_approximate": true,
-  "next_cursor": null,
-  "observed_at_ms": 1793628589000,
-  "previous_cursor": null,
-  "results": [
+  "alexandria": [
     {
-      "attorney": null,
-      "case_name": "1 Community Compact v. City of Fresno",
-      "case_name_full": null,
-      "citations": [],
-      "cite_count": null,
-      "cluster_id": 10954924,
-      "court": "California Court of Appeal",
-      "court_citation_string": null,
-      "court_id": null,
-      "date_argued": null,
-      "date_filed": "2026-08-21",
-      "docket_id": null,
-      "docket_number": null,
-      "judge": null,
-      "lexis_citation": null,
-      "nature_of_suit": null,
-      "neutral_citation": null,
-      "opinions": [],
-      "panel_names": [],
-      "posture": null,
-      "scdb_id": null,
-      "snippet": "Constitutions and City’s liability therefor (42 U.S.C. § 1983); (4) waste of public funds (Code Civ. Proc",
-      "source_url": "https://www.courtlistener.com/opinion/10954924/1-community-compact-v-city-of-fresno/",
-      "status": null,
-      "syllabus": null
+      "alexandriaId": "f534a196318d2dba4b9ced22a6d421115580f2d05bdfc9484aae5dfce97f7b5d",
+      "capability": "opinions/search_opinions",
+      "error": {
+        "code": "missing_option",
+        "message": "opinions/search_opinions requires one of query or court or case_name or judge or citation or docket_number.",
+        "status": 400
+      },
+      "feedbackRef": "aFhoQhuiHvX",
+      "feedbackToken": "v1.WyJmNTM0YTE5NjMxOGQyZGJhNGI5Y2VkMjJhNmQ0MjExMTU1ODBmMmQwNWJkZmM5NDg0YWFlNWRmY2U5N2Y3YjVkIiwiY291cnRsaXN0ZW5lci1jb20iLCJvcGluaW9ucy9zZWFyY2hfb3BpbmlvbnMiLD...",
+      "provider": "courtlistener-com"
     }
   ],
-  "returned": 20,
-  "source_url": "https://www.courtlistener.com/feed/search/?type=o&q=%2242+U.S.C.+%C2%A7+1983%22&court=cal+calctapp"
+  "creditsCost": 0
 }
 ```
 

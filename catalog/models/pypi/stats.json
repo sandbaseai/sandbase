@@ -1,0 +1,43 @@
+{
+  "name": "pypi/stats",
+  "display_name": "PyPI Stats",
+  "type": "api",
+  "vendor": "PyPI",
+  "vendor_slug": "pypi",
+  "description": "Size PyPI as a whole or see which projects dominate its storage.",
+  "tags": [
+    "api",
+    "pypi",
+    "package-registry"
+  ],
+  "capabilities": [
+    "api",
+    "pypi",
+    "package-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pypi/stats"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# PyPI Stats API\n\nPyPI-wide storage statistics (`/stats/` JSON): total size of all packages and the 100 largest projects by total file size.\n\n## When to use\n\nSize PyPI as a whole or see which projects dominate its storage.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pypi/stats\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"observed_at_ms\": 1797168187526,\n  \"source_url\": \"https://pypi.org/stats/\",\n  \"top_package_count\": 100,\n  \"top_packages\": [\n    {\n      \"name\": \"tf-nightly\",\n      \"normalized_name\": \"tf-nightly\",\n      \"project_url\": \"https://pypi.org/project/tf-nightly/\",\n      \"size\": 1073693583880\n    }\n  ],\n  \"total_packages_size\": 54335695562022\n}\n```\n\n## Notes\n\n- Data comes from PyPI through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pypi/stats",
+  "created_at": "2026-12-13T12:50:49.028Z"
+}

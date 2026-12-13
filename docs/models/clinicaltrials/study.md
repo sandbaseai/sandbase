@@ -88,76 +88,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "api_url": "https://clinicaltrials.gov/api/v2/studies/NCT05159778?fields=IdentificationModule,StatusModule,HasResults,NCTId",
-  "brief_title": "Phase 2 Study of Imprime PGG and Pembrolizumab in Patients With HR+/HER2- Metastatic Breast Cancer (mBCA)",
-  "completion_date": {
-    "date": "2023-04-12",
-    "type": "ACTUAL"
-  },
-  "has_results": false,
-  "nct_id": "NCT05159778",
-  "observed_at_ms": 1790705145940,
-  "overall_status": "COMPLETED",
-  "primary_completion_date": {
-    "date": "2023-03-22",
-    "type": "ACTUAL"
-  },
-  "record": {
-    "hasResults": false,
-    "protocolSection": {
-      "identificationModule": {
-        "briefTitle": "Phase 2 Study of Imprime PGG and Pembrolizumab in Patients With HR+/HER2- Metastatic Breast Cancer (mBCA)",
-        "nctId": "NCT05159778",
-        "officialTitle": "A Multicenter, Open-label, Phase 2 Study of Imprime PGG and Pembrolizumab in Patients With Metastatic Breast Cancer (mBCA) Who Have Progressed Through Prior ...",
-        "orgStudyIdInfo": {
-          "id": "PGG-BCA2121 / MK-3475-C99"
-        },
-        "organization": {
-          "class": "INDUSTRY",
-          "fullName": "HiberCell, Inc."
-        }
+  "alexandria": [
+    {
+      "alexandriaId": "89fb55eaf79da7ce0569cea003632e98b6b6b77afdd39e5cf225db668f213a62",
+      "capability": "clinical-trials/study",
+      "error": {
+        "code": "invalid_option",
+        "message": "The workflow rejected these input options: nct_id: give nct_id or url",
+        "status": 400
       },
-      "statusModule": {
-        "completionDateStruct": {
-          "date": "2023-04-12",
-          "type": "ACTUAL"
-        },
-        "expandedAccessInfo": {
-          "hasExpandedAccess": false
-        },
-        "lastUpdatePostDateStruct": {
-          "date": "2023-06-22",
-          "type": "ACTUAL"
-        },
-        "lastUpdateSubmitDate": "2023-06-19",
-        "overallStatus": "COMPLETED",
-        "primaryCompletionDateStruct": {
-          "date": "2023-03-22",
-          "type": "ACTUAL"
-        },
-        "startDateStruct": {
-          "date": "2021-11-09",
-          "type": "ACTUAL"
-        },
-        "statusVerifiedDate": "2022-07",
-        "studyFirstPostDateStruct": {
-          "date": "2021-12-16",
-          "type": "ACTUAL"
-        },
-        "studyFirstSubmitDate": "2021-11-10",
-        "studyFirstSubmitQcDate": "2021-12-02"
-      }
+      "feedbackRef": "aG2oDFAJECQ",
+      "feedbackToken": "v1.WyI4OWZiNTVlYWY3OWRhN2NlMDU2OWNlYTAwMzYzMmU5OGI2YjZiNzdhZmRkMzllNWNmMjI1ZGI2NjhmMjEzYTYyIiwiY2xpbmljYWx0cmlhbHMtZ292IiwiY2xpbmljYWwtdHJpYWxzL3N0dWR5IiwxNz...",
+      "provider": "clinicaltrials-gov",
+      "providerRequestId": "6b0085fb-e0e5-4de9-a5a2-9c89b8c388b7",
+      "workflowRunId": "6b0085fb-e0e5-4de9-a5a2-9c89b8c388b7"
     }
-  },
-  "source_url": "https://clinicaltrials.gov/study/NCT05159778",
-  "start_date": {
-    "date": "2021-11-09",
-    "type": "ACTUAL"
-  }
+  ],
+  "creditsCost": 0
 }
 ```
 

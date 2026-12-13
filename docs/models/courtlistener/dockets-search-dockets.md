@@ -110,46 +110,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 1,
-  "count_approximate": true,
-  "next_cursor": null,
-  "observed_at_ms": 1793628589000,
-  "previous_cursor": null,
-  "results": [
+  "alexandria": [
     {
-      "assigned_to": null,
-      "assigned_to_id": null,
-      "attorneys": [],
-      "case_name": "Pierre-Louis v. United States",
-      "case_name_full": null,
-      "cause": null,
-      "chapter": null,
-      "court": "District Court, S.D. New York",
-      "court_citation_string": null,
-      "court_id": null,
-      "date_argued": null,
-      "date_filed": null,
-      "date_terminated": null,
-      "docket_id": 17068597,
-      "docket_number": null,
-      "firms": [],
-      "jurisdiction_type": null,
-      "jury_demand": null,
-      "nature_of_suit": null,
-      "pacer_case_id": null,
-      "parties": [],
-      "party_ids": [],
-      "referred_to": null,
-      "source_url": "https://www.courtlistener.com/docket/17068597/",
-      "trustee": null
+      "alexandriaId": "2489c354fe2181ff9a7bdbc4a837dadb73296472856edad18de7c029a2173300",
+      "capability": "dockets/search_dockets",
+      "error": {
+        "code": "missing_option",
+        "message": "dockets/search_dockets requires one of query or docket_id or docket_number or case_name or party_name or attorney_name or judge or nature_of_suit or cause or...",
+        "status": 400
+      },
+      "feedbackRef": "aC1s_hXGSAz",
+      "feedbackToken": "v1.WyIyNDg5YzM1NGZlMjE4MWZmOWE3YmRiYzRhODM3ZGFkYjczMjk2NDcyODU2ZWRhZDE4ZGU3YzAyOWEyMTczMzAwIiwiY291cnRsaXN0ZW5lci1jb20iLCJkb2NrZXRzL3NlYXJjaF9kb2NrZXRzIiwxNz...",
+      "provider": "courtlistener-com"
     }
   ],
-  "returned": 1,
-  "source_url": "https://www.courtlistener.com/feed/search/?type=r&docket_number=1%3A20-cv-03010&court=nysd"
+  "creditsCost": 0
 }
 ```
 

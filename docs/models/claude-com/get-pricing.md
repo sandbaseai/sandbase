@@ -84,7 +84,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -95,7 +95,7 @@ Example response published by the data provider, trimmed: lists keep their first
       "question": "What do I get with Claude Pro?"
     }
   ],
-  "observed_at_ms": 1792694709302,
+  "observed_at_ms": 1797167760299,
   "segment": null,
   "segments": [
     {
@@ -103,12 +103,12 @@ Example response published by the data provider, trimmed: lists keep their first
       "comparison": null,
       "label": "Individual",
       "notes": [
-        "Usage limits apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion."
+        "*Usage limits apply. How fast you reach a limit depends on the model you use, how long your chats are, and how large your files are."
       ],
       "plans": [
         {
           "features": [
-            "Chat on web, desktop, and mobile"
+            "Limited usage every 5 hours and every week*"
           ],
           "features_title": null,
           "name": "Free",

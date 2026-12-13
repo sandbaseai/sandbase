@@ -1,0 +1,57 @@
+{
+  "name": "openstreetmap/element-history",
+  "display_name": "OpenStreetMap Element History",
+  "type": "api",
+  "vendor": "OpenStreetMap",
+  "vendor_slug": "openstreetmap",
+  "description": "Audit how an element changed over time, or find who last edited it.",
+  "tags": [
+    "api",
+    "openstreetmap",
+    "geocoding"
+  ],
+  "capabilities": [
+    "api",
+    "openstreetmap",
+    "geocoding"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/openstreetmap/element-history"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id",
+      "type"
+    ],
+    "properties": {
+      "id": {
+        "type": "number",
+        "example": 10,
+        "description": "Numeric OSM element id."
+      },
+      "type": {
+        "type": "string",
+        "example": "node",
+        "description": "OSM element type."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# OpenStreetMap Element History API\n\nEvery version of one OSM element from the OSM API v0.6 (`GET /api/0.6/{type}/{id}/history.json`), oldest first, with tags, coordinates, changeset and editor per version (deleted versions carry `visible: false`).\n\n## When to use\n\nAudit how an element changed over time, or find who last edited it.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/openstreetmap/element-history\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": 10, \"type\": \"node\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | number | Yes | Numeric OSM element id. |\n| `type` | string | Yes | OSM element type. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"id\": 10,\n  \"observed_at_ms\": 1797167851789,\n  \"source_url\": \"https://www.openstreetmap.org/api/0.6/node/10/history.json\",\n  \"type\": \"node\",\n  \"url\": \"https://www.openstreetmap.org/node/10\",\n  \"version_count\": 16,\n  \"versions\": [\n    {\n      \"changeset\": 4,\n      \"id\": 10,\n      \"lat\": null,\n      \"lon\": null,\n      \"members\": null,\n      \"nodes\": null,\n      \"tags\": {},\n      \"timestamp\": \"2005-04-18T15:12:33Z\",\n      \"type\": \"node\",\n      \"uid\": 143,\n      \"url\": \"https://www.openstreetmap.org/node/10\",\n      \"user\": \"sxpert\",\n      \"version\": 1,\n      \"visible\": false\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from OpenStreetMap through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/openstreetmap/element-history",
+  "created_at": "2026-12-13T12:41:21.178Z"
+}

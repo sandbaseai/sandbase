@@ -1,0 +1,64 @@
+{
+  "name": "newegg/reviews",
+  "display_name": "Newegg Reviews",
+  "type": "api",
+  "vendor": "Newegg",
+  "vendor_slug": "newegg",
+  "description": "Every written customer review for a Newegg US item, 100 per page: rating, title, text, pros, cons, public display name, ISO submission time, purchased-from-Newegg flag, helpful votes and photo count, plus the item's…",
+  "tags": [
+    "api",
+    "newegg",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "newegg",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/newegg/reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "item_number"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "example": "newest",
+        "description": "Review order. Use newest for incremental sync: submitted_at is non-increasing across pages."
+      },
+      "since": {
+        "type": "string",
+        "description": "Calendar date (YYYY-MM-DD). With sort newest, returns only reviews submitted on or after it and stops paging at the first older review. Reviews carry a stable review_id for de-duplicating the overlap. Pattern: ^\\d{4}-\\d{2}-\\d{2}$."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque `next_cursor` from the previous page. Omit for the first page and keep `sort` unchanged while paging."
+      },
+      "item_number": {
+        "type": "string",
+        "example": "14-932-771R",
+        "description": "Newegg item number as used by product: N82E16819113793, 19-113-793 or marketplace 9SIC3DRM4F6818. Marketplace listings return the review pool shared by their product group. Pattern: ^[A-Za-z0-9](?:[A-Za-z0-9-]{3,23})[A-Za-z0-9]$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Newegg Reviews API\n\nEvery written customer review for a Newegg US item, 100 per page: rating, title, text, pros, cons, public display name, ISO submission time, purchased-from-Newegg flag, helpful votes and photo count, plus the item's review total and star distribution. Sort newest, helpful, highest_rating or lowest_rating; page with next_cursor until it is null. For incremental sync use sort newest and stop at the first known review_id, or pass since.\n\n## When to use\n\nEvery written customer review for a Newegg US item, 100 per page: rating, title, text, pros, cons, public display name, ISO submission time, purchased-from-Newegg flag, helpful votes and photo count, plus the item's review total and star distribution. Sort newest, helpful, highest_rating or lowest_rating; page with next_cursor until it is null. For incremental sync use sort newest and stop at the first known review_id, or pass since.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/newegg/reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"item_number\": \"14-932-771R\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cursor` | string | No | Opaque `next_cursor` from the previous page. Omit for the first page and keep `sort` unchanged while paging. |\n| `item_number` | string | Yes | Newegg item number as used by product: N82E16819113793, 19-113-793 or marketplace 9SIC3DRM4F6818. Marketplace listings return the review pool shared by their product group. Pattern: ^[A-Za-z0-9](?:[A-Za-z0-9-]{3,23})[A-Za-z0-9]$. |\n| `since` | string | No | Calendar date (YYYY-MM-DD). With sort newest, returns only reviews submitted on or after it and stops paging at the first older review. Reviews carry a stable review_id for de-duplicating the overlap. Pattern: ^\\d{4}-\\d{2}-\\d{2}$. |\n| `sort` | string | No | Review order. Use newest for incremental sync: submitted_at is non-increasing across pages. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"average_rating\": null,\n  \"count\": 0,\n  \"has_more\": false,\n  \"item_number\": \"14-932-771R\",\n  \"next_cursor\": null,\n  \"observed_at_ms\": 1797167846066,\n  \"page\": 1,\n  \"rating_distribution\": {\n    \"1\": 0,\n    \"2\": 0,\n    \"3\": 0,\n    \"4\": 0,\n    \"5\": 0\n  },\n  \"rating_only_count\": 0,\n  \"retailer\": \"newegg\",\n  \"reviews\": [],\n  \"scope\": \"item\",\n  \"since\": null,\n  \"sort\": \"newest\",\n  \"source_url\": \"https://www.newegg.com/product/api/ProductReview\",\n  \"total_ratings\": 0,\n  \"total_reviews\": 0\n}\n```\n\n## Notes\n\n- Data comes from Newegg through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/newegg/reviews",
+  "created_at": "2026-12-13T12:40:30.316Z"
+}

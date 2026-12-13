@@ -96,7 +96,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -104,40 +104,40 @@ Example response published by the data provider, trimmed: lists keep their first
   "entries": [
     {
       "anchor": null,
-      "content": "Claude Sonnet 4.5 is deprecated and retires on the Claude API on November 30, 2026.",
-      "date": "2026-09-30",
-      "date_label": "September 30, 2026",
+      "content": "Dispatch in Claude Cowork is now retired, and you can still save your Dispatch data from the Claude Desktop app for a limited time.",
+      "date": "2026-12-11",
+      "date_label": "December 11, 2026",
       "features": [],
-      "models": [
-        "Claude Sonnet"
-      ],
+      "models": [],
       "plans": [
-        "API"
+        "Individual"
       ],
       "products": [
-        "Claude Platform"
+        "Claude"
       ],
       "stage": "Deprecated",
-      "surfaces": [],
-      "title": "Claude Sonnet 4.5 retires on November 30",
-      "url": "https://claude.com/changelog/claude-sonnet-4-5-deprecated"
+      "surfaces": [
+        "Desktop"
+      ],
+      "title": "Dispatch in Claude Cowork is now retired",
+      "url": "https://claude.com/changelog/dispatch-is-now-retired"
     }
   ],
   "locale": "en",
   "next_offset": 20,
-  "observed_at_ms": 1796393145111,
+  "observed_at_ms": 1797168218536,
   "query": {
     "limit": 20,
     "offset": 0,
     "product": null,
     "q": null,
-    "since": "2026-09-01",
-    "until": "2026-09-30"
+    "since": null,
+    "until": null
   },
   "source_url": "https://claude.com/changelog",
   "title": "Changelog",
-  "total_count": 40,
-  "updated_at": "2026-12-02",
+  "total_count": 318,
+  "updated_at": "2026-12-11",
   "url": "https://claude.com/changelog"
 }
 ```

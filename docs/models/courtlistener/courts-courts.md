@@ -86,35 +86,35 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 53,
+  "count": 482,
   "courts": [
     {
       "appeals_to": [],
-      "citation_string": "Ala.",
-      "court_id": "ala",
+      "citation_string": "SCOTUS",
+      "court_id": "scotus",
       "end_date": null,
-      "full_name": "Supreme Court of Alabama",
+      "full_name": "Supreme Court of the United States",
       "has_opinion_scraper": true,
-      "has_oral_argument_scraper": false,
+      "has_oral_argument_scraper": true,
       "in_use": true,
-      "jurisdiction": "S",
+      "jurisdiction": "F",
       "pacer_court_id": null,
       "parent_court": null,
-      "short_name": "Supreme Court of Alabama",
-      "source_url": "https://www.courtlistener.com/api/rest/v4/courts/ala/",
-      "start_date": "1819-01-01",
-      "website": "http://judicial.alabama.gov/supreme.cfm"
+      "short_name": "Supreme Court",
+      "source_url": "https://www.courtlistener.com/api/rest/v4/courts/scotus/",
+      "start_date": "1789-09-24",
+      "website": "http://supremecourt.gov/"
     }
   ],
   "next_page": 2,
-  "observed_at_ms": 1789439918549,
+  "observed_at_ms": 1797167786197,
   "previous_page": null,
   "returned": 20,
-  "source_url": "https://www.courtlistener.com/api/rest/v4/courts/?jurisdiction=S&in_use=true&format=json"
+  "source_url": "https://www.courtlistener.com/api/rest/v4/courts/?in_use=true&format=json"
 }
 ```
 

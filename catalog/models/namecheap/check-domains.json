@@ -1,0 +1,66 @@
+{
+  "name": "namecheap/check-domains",
+  "display_name": "Namecheap Check Domains",
+  "type": "api",
+  "vendor": "Namecheap",
+  "vendor_slug": "namecheap",
+  "description": "You already know the exact names to check.",
+  "tags": [
+    "api",
+    "namecheap",
+    "dns"
+  ],
+  "capabilities": [
+    "api",
+    "namecheap",
+    "dns"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/namecheap/check-domains"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "domains"
+    ],
+    "properties": {
+      "domains": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Exact domain names, ASCII, e.g. \"coffee.shop\". Duplicates are removed; names are lowercased."
+      },
+      "include_pricing": {
+        "type": "boolean",
+        "example": false,
+        "description": "Also attach Namecheap's displayed standard register/renew/transfer pricing per TLD (one extra request)."
+      },
+      "include_aftermarket": {
+        "type": "boolean",
+        "example": false,
+        "description": "Also query the Namecheap aftermarket listing status for each name (one extra request)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Namecheap Check Domains API\n\nCheck availability of up to 28 exact domain names (sld.tld) through the availability service behind namecheap.com's domain search, with premium fees, registrar/WHOIS hints, aftermarket listing status and Namecheap's displayed standard TLD pricing. Unknown and unavailable are reported separately; prices are observed quotes in USD.\n\n## When to use\n\nYou already know the exact names to check. For a keyword plus a set of extensions use search_domains.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/namecheap/check-domains\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"domains\": [\"[]\"]}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `domains` | array<string> | Yes | Exact domain names, ASCII, e.g. \"coffee.shop\". Duplicates are removed; names are lowercased. |\n| `include_aftermarket` | boolean | No | Also query the Namecheap aftermarket listing status for each name (one extra request). |\n| `include_pricing` | boolean | No | Also attach Namecheap's displayed standard register/renew/transfer pricing per TLD (one extra request). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"8453c8837452bad17b8ebc1efa34e0ffc53260a10ee95350728acca09b6ca8e0\",\n      \"capability\": \"domains/check_domains\",\n      \"error\": {\n        \"code\": \"invalid_option\",\n        \"message\": \"namecheap-com/check_domains: data/domains/0 must NOT have fewer than 3 characters, data/domains/0 must match pattern \\\"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,62})(?:\\\\....\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"a1N0SZgA8Ld\",\n      \"feedbackToken\": \"v1.WyI4NDUzYzg4Mzc0NTJiYWQxN2I4ZWJjMWVmYTM0ZTBmZmM1MzI2MGExMGVlOTUzNTA3MjhhY2NhMDliNmNhOGUwIiwibmFtZWNoZWFwLWNvbSIsImRvbWFpbnMvY2hlY2tfZG9tYWlucyIsMTc5NzE2Nz...\",\n      \"provider\": \"namecheap-com\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from Namecheap through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/namecheap/check-domains",
+  "created_at": "2026-12-13T12:34:56.206Z"
+}

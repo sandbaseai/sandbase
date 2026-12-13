@@ -106,71 +106,69 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "api_url": "https://clinicaltrials.gov/api/v2/studies?query.cond=Breast%20Cancer&query.intr=Pembrolizumab&fields=NCTId,BriefTitle,OfficialTitle,Acronym,OverallStatus,Why...",
-  "next_page_token": "ZVNj7o2Elu8o3lpwUd7_5bbumpOQJJxsY_Cl1Pg",
-  "observed_at_ms": 1790705160120,
-  "source_url": "https://clinicaltrials.gov/search?cond=Breast%20Cancer&intr=Pembrolizumab",
+  "api_url": "https://clinicaltrials.gov/api/v2/studies?fields=NCTId,BriefTitle,OfficialTitle,Acronym,OverallStatus,WhyStopped,StudyType,Phase,Condition,InterventionName,I...",
+  "next_page_token": "ZVNj7o2Elu8o3lp9Vc2uuLb-mo6Qe5JsYP0",
+  "observed_at_ms": 1797167769732,
+  "source_url": "https://clinicaltrials.gov/search",
   "studies": [
     {
       "acronym": null,
-      "brief_title": "Safety and Efficacy of p53 Gene Therapy Combined With Immune Checkpoint Inhibitors in Solid Tumors.",
+      "brief_title": "The Study on Optimal Treatment and Clinical Outcome of Chronic Hepatitis B Patients With Inactive Hypoviremia",
       "completion_date": {
-        "date": "2022-12-31",
+        "date": "2024-12",
         "type": "ESTIMATED"
       },
       "conditions": [
-        "Solid Tumor"
+        "Chronic Hepatitis B"
       ],
       "countries": [
-        "United States"
+        "China"
       ],
       "enrollment": {
-        "count": 40,
+        "count": 1200,
         "type": "ESTIMATED"
       },
       "has_results": false,
       "interventions": [
         {
-          "name": "Ad-p53",
+          "name": "PEG-IFN",
           "type": "DRUG"
         }
       ],
       "last_update_post_date": {
-        "date": "2020-06-09",
+        "date": "2022-05-12",
         "type": "ACTUAL"
       },
       "lead_sponsor": {
-        "class": "INDUSTRY",
-        "name": "MultiVir, Inc."
+        "class": "OTHER",
+        "name": "Beijing Ditan Hospital"
       },
-      "nct_id": "NCT03544723",
-      "official_title": "A Phase 2, Multi-Center, Open Label Study to Evaluate Adenoviral p53 (Ad-p53) in Combination With Immune Checkpoint Inhibitor Therapy in Patients With Recurr...",
+      "nct_id": "NCT05357235",
+      "official_title": "The Clinical Outcome of Inactive HBsAg Carrier Patients With Low HBV DNA Levels and Normal ALT by Antiviral Therapy",
       "overall_status": "UNKNOWN",
-      "phases": [
-        "PHASE2"
-      ],
+      "phases": [],
       "primary_completion_date": {
-        "date": "2022-06-30",
+        "date": "2024-12",
         "type": "ESTIMATED"
       },
-      "source_url": "https://clinicaltrials.gov/study/NCT03544723",
+      "source_url": "https://clinicaltrials.gov/study/NCT05357235",
       "start_date": {
-        "date": "2018-10-01",
+        "date": "2022-01-01",
         "type": "ACTUAL"
       },
       "study_first_post_date": {
-        "date": "2018-06-04",
+        "date": "2022-05-02",
         "type": "ACTUAL"
       },
-      "study_type": "INTERVENTIONAL",
+      "study_type": "OBSERVATIONAL",
       "why_stopped": null
     }
   ],
-  "total_count": 339
+  "total_count": 615845
 }
 ```
 

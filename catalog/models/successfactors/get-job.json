@@ -1,0 +1,60 @@
+{
+  "name": "successfactors/get-job",
+  "display_name": "SuccessFactors Jobs Get Job",
+  "type": "api",
+  "vendor": "SAP SuccessFactors",
+  "vendor_slug": "successfactors",
+  "description": "With a pasted SuccessFactors posting URL (https://{site}/[...]/job/{slug}/{id}/), or career_site plus a search_jobs job_id.",
+  "tags": [
+    "api",
+    "successfactors",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "successfactors",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/successfactors/get-job"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A posting URL: https://{career site}/[site path/]job/{slug}/{id}/, where id is numeric (1425737233) or requisition id plus locale (141923-en_US). Alternative to career_site + job_id."
+      },
+      "job_id": {
+        "type": "string",
+        "description": "A search_jobs job_id. Requires career_site. Pattern: ^[0-9]{1,15}(-[a-z]{2,3}_[A-Z]{2})?$."
+      },
+      "locale": {
+        "type": "string",
+        "description": "Language version to read, e.g. en_US; defaults to the posting's own. Pattern: ^[a-z]{2,3}_[A-Z]{2}$."
+      },
+      "career_site": {
+        "type": "string",
+        "description": "Any URL of an employer's SuccessFactors career site (custom domain such as https://jobs.fraunhofer.de/, https://careers.ey.com/ or https://basf.jobs/; a bare domain, a /search/ results URL with q, locationsearch and optionsFacetsDD_* parameters, or a posting URL are fine). Requires job_id."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# SuccessFactors Jobs Get Job API\n\nRead one posting from a SuccessFactors career site: title, posting and requisition ids, location, posted and valid-through dates (schema.org JobPosting microdata), employment type and every labelled field the posting page shows, hiring organization, job segments, apply URL and the full description as text and HTML.\n\n## When to use\n\nWith a pasted SuccessFactors posting URL (https://{site}/[...]/job/{slug}/{id}/), or career_site plus a search_jobs job_id.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/successfactors/get-job\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `career_site` | string | No | Any URL of an employer's SuccessFactors career site (custom domain such as https://jobs.fraunhofer.de/, https://careers.ey.com/ or https://basf.jobs/; a bare domain, a /search/ results URL with q, locationsearch and optionsFacetsDD_* parameters, or a posting URL are fine). Requires job_id. |\n| `job_id` | string | No | A search_jobs job_id. Requires career_site. Pattern: ^[0-9]{1,15}(-[a-z]{2,3}_[A-Z]{2})?$. |\n| `locale` | string | No | Language version to read, e.g. en_US; defaults to the posting's own. Pattern: ^[a-z]{2,3}_[A-Z]{2}$. |\n| `url` | string | No | A posting URL: https://{career site}/[site path/]job/{slug}/{id}/, where id is numeric (1425737233) or requisition id plus locale (141923-en_US). Alternative to career_site + job_id. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"8ba1c5dec1fadf1fce82d75f76b00e4be22046d10816ccea430b86d2e506a544\",\n      \"capability\": \"jobs/get_job\",\n      \"error\": {\n        \"code\": \"invalid_option\",\n        \"message\": \"The workflow rejected these input options: url: pass a posting url, or career_site plus job_id\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"aYKmDYPEmFe\",\n      \"feedbackToken\": \"v1.WyI4YmExYzVkZWMxZmFkZjFmY2U4MmQ3NWY3NmIwMGU0YmUyMjA0NmQxMDgxNmNjZWE0MzBiODZkMmU1MDZhNTQ0Iiwic3VjY2Vzc2ZhY3RvcnMtY29tIiwiam9icy9nZXRfam9iIiwxNzk3MTY4MjE2XQ...\",\n      \"provider\": \"successfactors-com\",\n      \"providerRequestId\": \"5cba15aa-0898-4698-a1f2-98e8774cbaf2\",\n      \"workflowRunId\": \"5cba15aa-0898-4698-a1f2-98e8774cbaf2\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from SuccessFactors Jobs through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/successfactors/get-job",
+  "created_at": "2026-12-13T12:51:15.704Z"
+}

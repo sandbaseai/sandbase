@@ -1,0 +1,51 @@
+{
+  "name": "ungm/get-notice",
+  "display_name": "UNGM Get Notice",
+  "type": "api",
+  "vendor": "UN Global Marketplace",
+  "vendor_slug": "ungm",
+  "description": "After search_notices, with a row's `notice_id`, or when given a `https://www.ungm.org/Public/Notice/<id>` URL.",
+  "tags": [
+    "api",
+    "ungm",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "ungm",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ungm/get-notice"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "notice"
+    ],
+    "properties": {
+      "notice": {
+        "type": "string",
+        "example": "315702",
+        "description": "UNGM notice id (`315702`) or notice URL (`https://www.ungm.org/Public/Notice/315702`)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# UNGM Get Notice API\n\nFull UN procurement notice by UNGM notice id or notice URL: agency, title, type, reference, beneficiary countries, registration level, publication date, deadline (shown local time, offset and UTC), description (text and HTML), contacts, links to the agency's tender documents, UNSPSC codes and revisions.\n\n## When to use\n\nAfter search_notices, with a row's `notice_id`, or when given a `https://www.ungm.org/Public/Notice/<id>` URL. An unknown id is not_found.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ungm/get-notice\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"notice\": \"315702\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `notice` | string | Yes | UNGM notice id (`315702`) or notice URL (`https://www.ungm.org/Public/Notice/315702`). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"agency\": \"UNDP\",\n  \"beneficiary_countries\": [\n    \"Lao People's Democratic Republic\"\n  ],\n  \"can_express_interest_on_ungm\": false,\n  \"contacts\": [\n    {\n      \"email\": \"kongthanou.khanthavixay@undp.org\",\n      \"fields\": {\n        \"Email address\": \"kongthanou.khanthavixay@undp.org\",\n        \"Surname\": \"Kongthanou Khanthavixay\"\n      },\n      \"name\": \"Kongthanou Khanthavixay\"\n    }\n  ],\n  \"deadline_local\": \"2026-10-08T12:59:00\",\n  \"deadline_text\": \"08-Oct-2026 12:59 (GMT -4.00)\",\n  \"deadline_utc\": \"2026-10-08T16:59:00Z\",\n  \"deadline_utc_offset\": \"-04:00\",\n  \"description_html\": \"<div>Interested suppliers must submit their offer directly in the system as instructed in the solicitation document, following the instructions in the availa...\",\n  \"description_text\": \"Interested suppliers must submit their offer directly in the system as instructed in the solicitation document, following the instructions in the available u...\",\n  \"links\": [\n    {\n      \"description\": \"Supplier Registration\",\n      \"url\": \"https://estm.fa.em2.oraclecloud.com/fscmUI/redwood/supplier-registration/register-supplier/register-supplier-verification?id=TUW16eK6qcXz5sBIxAPKMoYCOHny7Fmc...\"\n    }\n  ],\n  \"notice_id\": 315702,\n  \"notice_type\": \"Request for quotation\",\n  \"observed_at_ms\": 1797168228745,\n  \"published_on\": \"2026-09-24\",\n  \"reference\": \"UNDP-LAO-00748,1\",\n  \"registration_level\": \"Basic\",\n  \"revisions\": [\n    {\n      \"edited_by\": \"etendering.support@undp.org\",\n      \"edited_on\": \"24-Sep-2026 18:02\",\n      \"reason\": \"To update the delivery timeframe\"\n    }\n  ],\n  \"source_url\": \"https://www.ungm.org/Public/Notice/315702\",\n  \"title\": \"RFQ_012_2026_National Supplier to supply Solar Pumps & Drinking Water\",\n  \"unspsc_codes\": []\n}\n```\n\n## Notes\n\n- Data comes from UNGM through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ungm/get-notice",
+  "created_at": "2026-12-13T12:58:30.923Z"
+}

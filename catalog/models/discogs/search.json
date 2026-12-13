@@ -1,0 +1,108 @@
+{
+  "name": "discogs/search",
+  "display_name": "Discogs Search",
+  "type": "api",
+  "vendor": "Discogs",
+  "vendor_slug": "discogs",
+  "description": "Search the Discogs database for releases, masters, artists or labels by free text, artist, release title, track, label, catalog number or barcode, optionally narrowed by year, format, country, genre and style.",
+  "tags": [
+    "api",
+    "discogs",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "discogs",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/discogs/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "Result page, 1-based."
+      },
+      "type": {
+        "type": "string",
+        "example": "release",
+        "description": "Restrict results to one record type. Omit for all types."
+      },
+      "year": {
+        "type": "string",
+        "description": "Release year."
+      },
+      "catno": {
+        "type": "string",
+        "example": "PB 41447",
+        "description": "Catalog number as printed, e.g. `PB 41447` or `WARPLP92`."
+      },
+      "genre": {
+        "type": "string",
+        "description": "Genre, e.g. `Electronic`, `Rock`, `Jazz`."
+      },
+      "label": {
+        "type": "string",
+        "description": "Label name."
+      },
+      "query": {
+        "type": "string",
+        "description": "Free-text query matched against artist, title, label and catalog number."
+      },
+      "style": {
+        "type": "string",
+        "description": "Style, e.g. `Techno`, `Alternative Rock`."
+      },
+      "track": {
+        "type": "string",
+        "description": "Track title."
+      },
+      "artist": {
+        "type": "string",
+        "description": "Artist name."
+      },
+      "format": {
+        "type": "string",
+        "description": "Format name, e.g. `Vinyl`, `CD`, `Cassette`, `LP`, `7\"`."
+      },
+      "barcode": {
+        "type": "string",
+        "description": "Barcode digits, e.g. `724355295323`."
+      },
+      "country": {
+        "type": "string",
+        "description": "Country as Discogs spells it, e.g. `US`, `UK`, `Germany`, `Japan`."
+      },
+      "per_page": {
+        "type": "number",
+        "example": 25,
+        "description": "Results per page, 1 to 100."
+      },
+      "release_title": {
+        "type": "string",
+        "description": "Release title."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Discogs Search API\n\nSearch the Discogs database for releases, masters, artists or labels by free text, artist, release title, track, label, catalog number or barcode, optionally narrowed by year, format, country, genre and style. Returns one page of matches with type, title, year, country, formats, labels, catalog number, and IDs to pass to the detail functions.\n\n## When to use\n\nSearch the Discogs database for releases, masters, artists or labels by free text, artist, release title, track, label, catalog number or barcode, optionally narrowed by year, format, country, genre and style. Returns one page of matches with type, title, year, country, formats, labels, catalog number, and IDs to pass to the detail functions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/discogs/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `artist` | string | No | Artist name. |\n| `barcode` | string | No | Barcode digits, e.g. `724355295323`. |\n| `catno` | string | No | Catalog number as printed, e.g. `PB 41447` or `WARPLP92`. |\n| `country` | string | No | Country as Discogs spells it, e.g. `US`, `UK`, `Germany`, `Japan`. |\n| `format` | string | No | Format name, e.g. `Vinyl`, `CD`, `Cassette`, `LP`, `7\"`. |\n| `genre` | string | No | Genre, e.g. `Electronic`, `Rock`, `Jazz`. |\n| `label` | string | No | Label name. |\n| `page` | number | No | Result page, 1-based. |\n| `per_page` | number | No | Results per page, 1 to 100. |\n| `query` | string | No | Free-text query matched against artist, title, label and catalog number. |\n| `release_title` | string | No | Release title. |\n| `style` | string | No | Style, e.g. `Techno`, `Alternative Rock`. |\n| `track` | string | No | Track title. |\n| `type` | string | No | Restrict results to one record type. Omit for all types. |\n| `year` | string | No | Release year. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"4967261017b3c31d3af8e9acdb66e64a88a45fac07dee08e2bee933543f5decb\",\n      \"capability\": \"releases/search\",\n      \"error\": {\n        \"code\": \"invalid_option\",\n        \"message\": \"The workflow rejected these input options: invalid input: provide at least one of `query`, `artist`, `release_title`, `track`, `label`, `catno` or `barcode`\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"azslEeYkRBH\",\n      \"feedbackToken\": \"v1.WyI0OTY3MjYxMDE3YjNjMzFkM2FmOGU5YWNkYjY2ZTY0YTg4YTQ1ZmFjMDdkZWUwOGUyYmVlOTMzNTQzZjVkZWNiIiwiZGlzY29ncy1jb20iLCJyZWxlYXNlcy9zZWFyY2giLDE3OTcxNjc3OTNd.MbdD5...\",\n      \"provider\": \"discogs-com\",\n      \"providerRequestId\": \"4e933bd3-7d2a-46ba-8d7a-1f3bd21d31a2\",\n      \"workflowRunId\": \"4e933bd3-7d2a-46ba-8d7a-1f3bd21d31a2\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from Discogs through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/discogs/search",
+  "created_at": "2026-12-13T12:18:40.187Z"
+}

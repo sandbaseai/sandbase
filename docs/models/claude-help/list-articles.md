@@ -90,52 +90,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "articles": [
+  "alexandria": [
     {
-      "article_id": "12138966",
-      "collection_id": "4078531",
-      "section": null,
-      "section_path": [],
-      "summary": null,
-      "title": "Release notes",
-      "updated_at": "2026-10-21T19:10:59Z",
-      "url": "https://support.claude.com/en/articles/12138966-release-notes"
+      "alexandriaId": "2d527617c351a6c5ef353e9f0cb40f5927f804210c7898caa979bced9de56ea2",
+      "capability": "help-center/list_articles",
+      "error": {
+        "code": "missing_option",
+        "message": "help-center/list_articles requires one of collection or url.",
+        "status": 400
+      },
+      "feedbackRef": "a7QPiO7Y8MA",
+      "feedbackToken": "v1.WyIyZDUyNzYxN2MzNTFhNmM1ZWYzNTNlOWYwY2I0MGY1OTI3ZjgwNDIxMGM3ODk4Y2FhOTc5YmNlZDlkZTU2ZWEyIiwic3VwcG9ydC1jbGF1ZGUtY29tIiwiaGVscC1jZW50ZXIvbGlzdF9hcnRpY2xlcy...",
+      "provider": "support-claude-com"
     }
   ],
-  "collection": {
-    "article_count": 85,
-    "breadcrumbs": [],
-    "collection_id": "4078531",
-    "description": "Get started with Claude across everyday conversations, projects, and files.",
-    "name": "Claude",
-    "slug": "claude",
-    "url": "https://support.claude.com/en/collections/4078531-claude"
-  },
-  "count": 20,
-  "locale": "en",
-  "next_offset": 20,
-  "observed_at_ms": 1792694082328,
-  "query": {
-    "limit": 20,
-    "offset": 0
-  },
-  "source_url": "https://support.claude.com/en/collections/4078531-claude.json",
-  "subcollections": [
-    {
-      "article_count": 8,
-      "collection_id": "9811058",
-      "description": null,
-      "name": "Get started with Claude",
-      "parent_collection_id": "4078531",
-      "slug": "get-started-with-claude",
-      "url": "https://support.claude.com/en/collections/9811058-get-started-with-claude"
-    }
-  ],
-  "total_count": 85
+  "creditsCost": 0
 }
 ```
 

@@ -1,0 +1,63 @@
+{
+  "name": "nike/suggestions",
+  "display_name": "Nike Suggestions",
+  "type": "api",
+  "vendor": "Nike",
+  "vendor_slug": "nike",
+  "description": "Autocomplete or popular searches; call before search when the query is uncertain.",
+  "tags": [
+    "api",
+    "nike",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "nike",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/nike/suggestions"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "text": {
+        "type": "string",
+        "description": "Text."
+      },
+      "count": {
+        "type": "number",
+        "example": 8,
+        "description": "Count."
+      },
+      "country": {
+        "type": "string",
+        "example": "US",
+        "description": "Country."
+      },
+      "language": {
+        "type": "string",
+        "example": "en",
+        "description": "Language."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Nike Suggestions API\n\nPopular Nike US searches, or autocomplete suggestions for the supplied text.\n\n## When to use\n\nAutocomplete or popular searches; call before search when the query is uncertain.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/nike/suggestions\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `count` | number | No | Count. |\n| `country` | string | No | Country. |\n| `language` | string | No | Language. |\n| `text` | string | No | Text. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 8,\n  \"country\": \"US\",\n  \"language\": \"en\",\n  \"observed_at_ms\": 1797167849866,\n  \"suggestions\": [\n    {\n      \"display_text\": \"gifts\",\n      \"id\": \"1\",\n      \"search_text\": \"gifts\"\n    }\n  ],\n  \"text\": \"\"\n}\n```\n\n## Notes\n\n- Data comes from Nike through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/nike/suggestions",
+  "created_at": "2026-12-13T12:44:22.053Z"
+}

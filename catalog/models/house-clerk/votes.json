@@ -1,0 +1,76 @@
+{
+  "name": "house-clerk/votes",
+  "display_name": "House Clerk Votes",
+  "type": "api",
+  "vendor": "U.S. House Clerk",
+  "vendor_slug": "house-clerk",
+  "description": "Finding roll call numbers (to pass to `vote` or `member_vote`) for a bill, a date range or a session; browsing what the House voted on.",
+  "tags": [
+    "api",
+    "house-clerk",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "house-clerk",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/house-clerk/votes"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "congress",
+      "session_param"
+    ],
+    "properties": {
+      "bill": {
+        "type": "string",
+        "description": "Only votes on bills whose number starts with this: HR1, H.R. 1, HJRES25, S2403, HRES212, HCONRES14 (spaces and dots are ignored). Prefix match on the Clerk's side: HR1 also matches HR1366."
+      },
+      "page": {
+        "type": "number",
+        "example": 10,
+        "description": "Page of 10 results, 1 by default. The output's continuation cursor is the next page number."
+      },
+      "roll": {
+        "type": "number",
+        "example": 10,
+        "description": "Only this roll call number."
+      },
+      "congress": {
+        "type": "number",
+        "example": 101,
+        "description": "Congress number; the listing covers the 101st Congress onwards."
+      },
+      "vote_type": {
+        "type": "string",
+        "example": "Yea-And-Nay",
+        "description": "Vote type."
+      },
+      "session_param": {
+        "type": "number",
+        "example": 2,
+        "description": "Session."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# House Clerk Votes API\n\nList House roll call votes of a congress and session, newest first, 10 per page, optionally filtered by roll call number, bill number or vote type. The bill filter is the Clerk's own prefix match: HR1 also lists HR1366, HR1676 and every other bill whose number starts with 1; pair it with `roll` or filter the rows client-side for an exact bill. Each entry carries the roll call number, date and time, legislation, question, description, vote type, result and the yea/nay/present/not-voting tally. Read from the Clerk's /Votes/MemberVotes listing partial.\n\n## When to use\n\nFinding roll call numbers (to pass to `vote` or `member_vote`) for a bill, a date range or a session; browsing what the House voted on.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/house-clerk/votes\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"congress\": 101, \"session_param\": 2}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `bill` | string | No | Only votes on bills whose number starts with this: HR1, H.R. 1, HJRES25, S2403, HRES212, HCONRES14 (spaces and dots are ignored). Prefix match on the Clerk's side: HR1 also matches HR1366. |\n| `congress` | number | Yes | Congress number; the listing covers the 101st Congress onwards. |\n| `page` | number | No | Page of 10 results, 1 by default. The output's continuation cursor is the next page number. |\n| `roll` | number | No | Only this roll call number. |\n| `session_param` | number | Yes | Session. |\n| `vote_type` | string | No | Vote type. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"congress\": 101,\n  \"filters\": {\n    \"bill\": null,\n    \"roll\": null,\n    \"vote_type\": null\n  },\n  \"observed_at_ms\": 1797167767003,\n  \"page\": 1,\n  \"page_size\": 10,\n  \"session\": 2,\n  \"source_url\": \"https://clerk.house.gov/Votes/MemberVotes?Page=1&CongressNum=101&Session=2nd\",\n  \"total_results\": 536,\n  \"votes\": [\n    {\n      \"bill_number\": \"S. 280\",\n      \"bill_url\": \"https://www.congress.gov/bill/101/S/280\",\n      \"date\": \"1990-10-27\",\n      \"datetime_text\": \"Oct 27, 1990, 11:59 PM\",\n      \"description\": \"NIOBRARA RIVER DESIGNATION\",\n      \"question\": \"SUSPEND THE RULES AND CONCUR IN S. ADTS. TO H. ADT\",\n      \"result\": \"Failed\",\n      \"roll\": 536,\n      \"time\": \"11:59 PM\",\n      \"totals\": {\n        \"nay\": 95,\n        \"not_voting\": 181,\n        \"present\": 0,\n        \"yea\": 157\n      },\n      \"vote_id\": \"1990536\",\n      \"vote_type\": \"2/3 Recorded Vote\",\n      \"vote_url\": \"https://clerk.house.gov/Votes/1990536\",\n      \"xml_url\": \"https://clerk.house.gov/evs/1990/roll536.xml\"\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from House Clerk through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/house-clerk/votes",
+  "created_at": "2026-12-13T12:23:20.598Z"
+}

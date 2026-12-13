@@ -1,0 +1,51 @@
+{
+  "name": "yahoo-auctions-jp/seller",
+  "display_name": "Yahoo Auctions Japan Seller",
+  "type": "api",
+  "vendor": "Yahoo! Auctions Japan",
+  "vendor_slug": "yahoo-auctions-jp",
+  "description": "After search or item returned a seller user_id and you need the seller's rating or profile.",
+  "tags": [
+    "api",
+    "yahoo-auctions-jp",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "yahoo-auctions-jp",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/yahoo-auctions-jp/seller"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "user_id"
+    ],
+    "properties": {
+      "user_id": {
+        "type": "string",
+        "example": "9jcQUKebFGczJZLsPU7wMH4WLBWWZ",
+        "description": "Seller aucUserId, e.g. G1isDADHY6ku2b2KoEY39uTc6ELGv. Pattern: ^[A-Za-z0-9_-]{1,40}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Yahoo Auctions Japan Seller API\n\nPublic profile of a Yahoo! Auctions seller by aucUserId: display name, store/eKYC flags, rating total and positive ratio, profile message and the URL of the seller's listings. Use search with seller_id for the listings themselves.\n\n## When to use\n\nAfter search or item returned a seller user_id and you need the seller's rating or profile.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/yahoo-auctions-jp/seller\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"user_id\": \"9jcQUKebFGczJZLsPU7wMH4WLBWWZ\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `user_id` | string | Yes | Seller aucUserId, e.g. G1isDADHY6ku2b2KoEY39uTc6ELGv. Pattern: ^[A-Za-z0-9_-]{1,40}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"country\": \"JP\",\n  \"display_name\": \"ois********\",\n  \"icon_url\": \"https://s.yimg.jp/images/account/sp/img/display_name/user/128/00.png\",\n  \"is_ekyc_verified\": false,\n  \"is_speed_shipping\": true,\n  \"is_store\": false,\n  \"listings_url\": \"https://auctions.yahoo.co.jp/seller/9jcQUKebFGczJZLsPU7wMH4WLBWWZ?user_type=c\",\n  \"observed_at_ms\": 1797167728326,\n  \"profile_message\": \"\",\n  \"rating\": {\n    \"good_ratio\": 0.995,\n    \"status\": \"RATED\",\n    \"total\": 1975,\n    \"url\": \"https://auctions.yahoo.co.jp/jp/show/rating?auc_user_id=9jcQUKebFGczJZLsPU7wMH4WLBWWZ\"\n  },\n  \"user_id\": \"9jcQUKebFGczJZLsPU7wMH4WLBWWZ\"\n}\n```\n\n## Notes\n\n- Data comes from Yahoo Auctions Japan through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/yahoo-auctions-jp/seller",
+  "created_at": "2026-12-13T13:05:09.44Z"
+}

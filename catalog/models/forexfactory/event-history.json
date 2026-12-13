@@ -1,0 +1,56 @@
+{
+  "name": "forexfactory/event-history",
+  "display_name": "Forex Factory Event History",
+  "type": "api",
+  "vendor": "Forex Factory",
+  "vendor_slug": "forexfactory",
+  "description": "To read an indicator's release history further back than the five rows event_detail returns; event_graph gives the same values as numbers for charting.",
+  "tags": [
+    "api",
+    "forexfactory",
+    "economic-data"
+  ],
+  "capabilities": [
+    "api",
+    "forexfactory",
+    "economic-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/forexfactory/event-history"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "event_id"
+    ],
+    "properties": {
+      "depth": {
+        "type": "number",
+        "example": 1,
+        "description": "Show More step, cumulative: depth 1 is the first expansion (about 15 newest releases), each further step returns a longer prefix. Pass next_depth from the previous response to go deeper."
+      },
+      "event_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Any release event id of the indicator (from list_events)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Forex Factory Event History API\n\nAn indicator's release history (newest first) keyed by any of its release event ids: date, actual, forecast, previous, revision and the site's better/worse judgement. `depth` is the site's Show More step and is cumulative: each step returns a longer prefix of the same history (observed 15 rows at depth 1, 35 at 2, 65 at 3), so one call at the returned continuation depth supersedes the previous one; `has_more` says whether a deeper step exists.\n\n## When to use\n\nTo read an indicator's release history further back than the five rows event_detail returns; event_graph gives the same values as numbers for charting.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/forexfactory/event-history\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"event_id\": 10}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `depth` | number | No | Show More step, cumulative: depth 1 is the first expansion (about 15 newest releases), each further step returns a longer prefix. Pass next_depth from the previous response to go deeper. |\n| `event_id` | number | Yes | Any release event id of the indicator (from list_events). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"1de1ae057dfe1cea59cc999cafeb0bc9a90954d5e57e326500d58e0a16caff03\",\n      \"capability\": \"economic-calendar/event_history\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"The workflow could not find that resource.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"aDrQ8-ufWA5\",\n      \"feedbackToken\": \"v1.WyIxZGUxYWUwNTdkZmUxY2VhNTljYzk5OWNhZmViMGJjOWE5MDk1NGQ1ZTU3ZTMyNjUwMGQ1OGUwYTE2Y2FmZjAzIiwiZm9yZXhmYWN0b3J5LWNvbSIsImVjb25vbWljLWNhbGVuZGFyL2V2ZW50X2hpc3...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"forexfactory-com\",\n      \"providerRequestId\": \"febe027f-6ed9-4fb4-b4f3-c4bc9eb341a5\",\n      \"workflowRunId\": \"febe027f-6ed9-4fb4-b4f3-c4bc9eb341a5\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from Forex Factory through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/forexfactory/event-history",
+  "created_at": "2026-12-13T12:24:18.239Z"
+}

@@ -1,0 +1,75 @@
+{
+  "name": "un-comtrade/data-availability",
+  "display_name": "UN Comtrade Data Availability",
+  "type": "api",
+  "vendor": "UN Comtrade",
+  "vendor_slug": "un-comtrade",
+  "description": "Before pulling data: which years/months exist for a reporter, how many records each dataset has, when it was first and last released, which HS edition it uses.",
+  "tags": [
+    "api",
+    "un-comtrade",
+    "economic-data"
+  ],
+  "capabilities": [
+    "api",
+    "un-comtrade",
+    "economic-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/un-comtrade/data-availability"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "reporter_code"
+    ],
+    "properties": {
+      "period": {
+        "type": "string",
+        "description": "Period(s) YYYY or YYYYMM, comma-separated; omit for every period. Pattern: ^\\d{4}(\\d{2})?(,\\d{4}(\\d{2})?)*$."
+      },
+      "freq_code": {
+        "type": "string",
+        "example": "A",
+        "description": "Frequency: A annual (period YYYY), M monthly (period YYYYMM)."
+      },
+      "type_code": {
+        "type": "string",
+        "example": "C",
+        "description": "Type of trade: C commodities (goods), S services."
+      },
+      "tariffline": {
+        "type": "boolean",
+        "example": false,
+        "description": "Query the tariffline dataset catalogue instead of the standard one."
+      },
+      "reporter_code": {
+        "type": "string",
+        "example": "156",
+        "description": "UN M49 numeric reporter code(s), comma-separated (156 China, 842 USA, 276 Germany). Look codes up with reference_codes table=Reporters. Pattern: ^\\d{1,4}(,\\d{1,4})*$."
+      },
+      "classification": {
+        "type": "string",
+        "example": "HS",
+        "description": "Product classification in the URL path: HS (as reported, any HS edition), H0-H6 (a specific HS edition), S1-S4 (SITC), BE/BE5 (BEC), EB/EB10/EB02/EBS (EBOPS, services)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# UN Comtrade Data Availability API\n\nWhich datasets UN Comtrade holds for a reporter, frequency, classification and period(s), with record counts, the HS edition actually reported and release dates (GET /public/v1/getDA or, with tariffline=true, /public/v1/getDATariffline). An empty list is a legitimate answer: nothing published for that selection.\n\n## When to use\n\nBefore pulling data: which years/months exist for a reporter, how many records each dataset has, when it was first and last released, which HS edition it uses. Also to resolve dataset_code values for dataset_metadata.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/un-comtrade/data-availability\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"reporter_code\": \"156\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `classification` | string | No | Product classification in the URL path: HS (as reported, any HS edition), H0-H6 (a specific HS edition), S1-S4 (SITC), BE/BE5 (BEC), EB/EB10/EB02/EBS (EBOPS, services). |\n| `freq_code` | string | No | Frequency: A annual (period YYYY), M monthly (period YYYYMM). |\n| `period` | string | No | Period(s) YYYY or YYYYMM, comma-separated; omit for every period. Pattern: ^\\d{4}(\\d{2})?(,\\d{4}(\\d{2})?)*$. |\n| `reporter_code` | string | Yes | UN M49 numeric reporter code(s), comma-separated (156 China, 842 USA, 276 Germany). Look codes up with reference_codes table=Reporters. Pattern: ^\\d{1,4}(,\\d{1,4})*$. |\n| `tariffline` | boolean | No | Query the tariffline dataset catalogue instead of the standard one. |\n| `type_code` | string | No | Type of trade: C commodities (goods), S services. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 34,\n  \"datasets\": [\n    {\n      \"classification_code\": \"H0\",\n      \"dataset_code\": \"20156199201052100\",\n      \"first_released\": \"2005-12-30T10:28:08.3133333\",\n      \"freq_code\": \"A\",\n      \"is_original_classification\": true,\n      \"last_released\": \"2005-12-30T10:28:08.3133333\",\n      \"length_cmd_code\": null,\n      \"period\": \"1992\",\n      \"reporter_code\": 156,\n      \"reporter_desc\": \"China\",\n      \"reporter_iso\": \"CHN\",\n      \"total_records\": 226356,\n      \"type_code\": \"C\"\n    }\n  ],\n  \"observed_at_ms\": 1797167776738,\n  \"request\": {\n    \"classification\": \"HS\",\n    \"freq_code\": \"A\",\n    \"period\": null,\n    \"reporter_code\": \"156\",\n    \"type_code\": \"C\"\n  },\n  \"source_url\": \"https://comtradeapi.un.org/public/v1/getDA/C/A/HS?reporterCode=156\"\n}\n```\n\n## Notes\n\n- Data comes from UN Comtrade through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/un-comtrade/data-availability",
+  "created_at": "2026-12-13T12:59:49.31Z"
+}

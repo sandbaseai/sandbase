@@ -1,0 +1,56 @@
+{
+  "name": "stubhub/search",
+  "display_name": "StubHub Search",
+  "type": "api",
+  "vendor": "StubHub",
+  "vendor_slug": "stubhub",
+  "description": "Search public StubHub events by keywords such as an artist, team, venue or city.",
+  "tags": [
+    "api",
+    "stubhub",
+    "ticketing"
+  ],
+  "capabilities": [
+    "api",
+    "stubhub",
+    "ticketing"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/stubhub/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "Page."
+      },
+      "query": {
+        "type": "string",
+        "example": "Lakers",
+        "description": "Query."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# StubHub Search API\n\nSearch public StubHub events by keywords such as an artist, team, venue or city. Returns one relevance-ranked page; pass next_page as page. No structured date or location filters.\n\n## When to use\n\nSearch public StubHub events by keywords such as an artist, team, venue or city. Returns one relevance-ranked page; pass next_page as page. No structured date or location filters.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/stubhub/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"Lakers\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page` | number | No | Page. |\n| `query` | string | Yes | Query. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"events\": [\n    {\n      \"date_confirmed\": true,\n      \"event_id\": 161689735,\n      \"event_state\": 1,\n      \"formatted_date\": \"Dec 25\",\n      \"formatted_time\": \"2:00 PM\",\n      \"has_active_listings\": true,\n      \"name\": \"Philadelphia 76ers at Los Angeles Lakers\",\n      \"source_url\": \"https://www.stubhub.com/los-angeles-lakers-los-angeles-tickets-12-25-2026/event/161689735/\",\n      \"starts_at_ms\": 1798236000000,\n      \"time_confirmed\": true,\n      \"utc_offset_ms\": -28800000,\n      \"venue\": {\n        \"city\": \"Los Angeles\",\n        \"country_code\": \"US\",\n        \"name\": \"Crypto.com Arena\",\n        \"region\": \"CA\",\n        \"venue_id\": 1934\n      }\n    }\n  ],\n  \"next_page\": 2,\n  \"observed_at_ms\": 1797168215254,\n  \"page\": 1,\n  \"page_size\": 20,\n  \"query\": \"Lakers\",\n  \"source_url\": \"https://www.stubhub.com/secure/search/?q=Lakers&allowExplore=false\",\n  \"total_count\": 491\n}\n```\n\n## Notes\n\n- Data comes from StubHub through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/stubhub/search",
+  "created_at": "2026-12-13T12:54:51.761Z"
+}

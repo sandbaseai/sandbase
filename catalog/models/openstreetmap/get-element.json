@@ -1,0 +1,62 @@
+{
+  "name": "openstreetmap/get-element",
+  "display_name": "OpenStreetMap Get Element",
+  "type": "api",
+  "vendor": "OpenStreetMap",
+  "vendor_slug": "openstreetmap",
+  "description": "Detail for an id returned by `search_elements`, `geocode` or `map_bbox`; `full` for a way or boundary geometry.",
+  "tags": [
+    "api",
+    "openstreetmap",
+    "geocoding"
+  ],
+  "capabilities": [
+    "api",
+    "openstreetmap",
+    "geocoding"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/openstreetmap/get-element"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id",
+      "type"
+    ],
+    "properties": {
+      "id": {
+        "type": "number",
+        "example": 10,
+        "description": "Numeric OSM element id."
+      },
+      "full": {
+        "type": "boolean",
+        "example": false,
+        "description": "Also return the nodes of a way, or the nodes and ways of a relation. Not allowed for nodes."
+      },
+      "type": {
+        "type": "string",
+        "example": "node",
+        "description": "OSM element type."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# OpenStreetMap Get Element API\n\nFetch one OSM element by type and id from the OSM API v0.6 (`GET www.openstreetmap.org/api/0.6/{type}/{id}.json`): version, timestamp, changeset, editor, tags, node coordinates, way node ids or relation members. With `full: true` on a way or relation (`/full.json`) the referenced nodes (and member ways) come back in `related`, so the geometry can be rebuilt.\n\n## When to use\n\nDetail for an id returned by `search_elements`, `geocode` or `map_bbox`; `full` for a way or boundary geometry.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/openstreetmap/get-element\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": 10, \"type\": \"node\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `full` | boolean | No | Also return the nodes of a way, or the nodes and ways of a relation. Not allowed for nodes. |\n| `id` | number | Yes | Numeric OSM element id. |\n| `type` | string | Yes | OSM element type. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"element\": {\n    \"changeset\": 144332745,\n    \"id\": 10,\n    \"lat\": 14.2769353,\n    \"lon\": -11.0519163,\n    \"members\": null,\n    \"nodes\": null,\n    \"tags\": {\n      \"alt_name\": \"Mamacita\",\n      \"name\": \"Mamassita\",\n      \"source\": \"Info of imported schools by http://wiki.openstreetmap.org/wiki/Import_MALI_UNICEF_Education;Bing\"\n    },\n    \"timestamp\": \"2023-11-22T16:21:27Z\",\n    \"type\": \"node\",\n    \"uid\": 12333139,\n    \"url\": \"https://www.openstreetmap.org/node/10\",\n    \"user\": \"RiccardoC00\",\n    \"version\": 17,\n    \"visible\": true\n  },\n  \"observed_at_ms\": 1797167852116,\n  \"related\": [],\n  \"source_url\": \"https://www.openstreetmap.org/api/0.6/node/10.json\"\n}\n```\n\n## Notes\n\n- Data comes from OpenStreetMap through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/openstreetmap/get-element",
+  "created_at": "2026-12-13T12:41:25.152Z"
+}

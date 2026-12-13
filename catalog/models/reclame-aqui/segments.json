@@ -1,0 +1,48 @@
+{
+  "name": "reclame-aqui/segments",
+  "display_name": "Reclame Aqui Segments",
+  "type": "api",
+  "vendor": "Reclame Aqui",
+  "vendor_slug": "reclame-aqui",
+  "description": "Discover the main_segment/sub_segment pair for segment_ranking or browse Reclame Aqui's category taxonomy.",
+  "tags": [
+    "api",
+    "reclame-aqui",
+    "company-reviews"
+  ],
+  "capabilities": [
+    "api",
+    "reclame-aqui",
+    "company-reviews"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/reclame-aqui/segments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "main_segment": {
+        "type": "string",
+        "description": "Return only this main segment (shortname). Unknown shortnames are not_found. Pattern: ^[a-z0-9-]{1,120}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Reclame Aqui Segments API\n\nThe segment tree (iosearch segments/main): every main segment with its id, title and shortname and its sub-segments, optionally filtered to one main segment. Shortnames key segment_ranking and the /segmentos/ pages.\n\n## When to use\n\nDiscover the main_segment/sub_segment pair for segment_ranking or browse Reclame Aqui's category taxonomy.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/reclame-aqui/segments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `main_segment` | string | No | Return only this main segment (shortname). Unknown shortnames are not_found. Pattern: ^[a-z0-9-]{1,120}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 33,\n  \"country\": \"BR\",\n  \"language\": \"pt-BR\",\n  \"observed_at_ms\": 1797168194113,\n  \"segments\": [\n    {\n      \"children\": [\n        {\n          \"id\": \"mo5_N12cVs7TC11x\",\n          \"shortname\": \"agencias-de-modelo\",\n          \"title\": \"Agências de Modelo\",\n          \"url\": \"https://www.reclameaqui.com.br/segmentos/agencias-de-atendimento-e-recrutamento/agencias-de-modelo/\"\n        }\n      ],\n      \"id\": \"1\",\n      \"shortname\": \"agencias-de-atendimento-e-recrutamento\",\n      \"title\": \"Agências de Atendimento e Recrutamento\"\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Reclame Aqui through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/reclame-aqui/segments",
+  "created_at": "2026-12-13T12:47:16.775Z"
+}

@@ -88,14 +88,14 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 6,
-  "observed_at_ms": 1791131893273,
+  "count": 12,
+  "observed_at_ms": 1797168222437,
   "page": 1,
-  "page_size": 6,
+  "page_size": 12,
   "projects": [
     {
       "agency_code": "018014000000",
@@ -122,9 +122,9 @@ Example response published by the data provider, trimmed: lists keep their first
       "year_quarter_id": 1
     }
   ],
-  "request_url": "https://tenders.etimad.sa/PrePlanning/PreplaningPagingForVisitorAsync?searchText=%D8%AD%D8%A7%D8%B3%D8%A8&AgencyCode=018014000000&pageSize=6&pageNumber=1",
+  "request_url": "https://tenders.etimad.sa/PrePlanning/PreplaningPagingForVisitorAsync?pageSize=12&pageNumber=1",
   "source_url": "https://tenders.etimad.sa/Preplanning/PrePlaningForVisitor",
-  "total_count": 81
+  "total_count": 95779
 }
 ```
 

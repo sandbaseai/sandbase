@@ -1,0 +1,128 @@
+{
+  "name": "justwatch/browse-titles",
+  "display_name": "JustWatch Browse Titles",
+  "type": "api",
+  "vendor": "JustWatch",
+  "vendor_slug": "justwatch",
+  "description": "Catalog questions such as 'top Netflix movies in Germany' or 'what is streaming free in the UK'.",
+  "tags": [
+    "api",
+    "justwatch",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "justwatch",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/justwatch/browse-titles"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "example": "POPULAR",
+        "description": "Sort."
+      },
+      "first": {
+        "type": "number",
+        "example": 20,
+        "description": "Page size."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "`next_cursor` from the previous page. Pattern: ^[A-Za-z0-9+/=_-]{1,64}$."
+      },
+      "genres": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Genre short names as returned in `genres` (act, cmy, drm, hrr, scf, ...)."
+      },
+      "country": {
+        "type": "string",
+        "example": "US",
+        "description": "ISO 3166-1 alpha-2 country whose catalog and offers are returned (US, DE, GB, BR, ...). A GraphQL argument on JustWatch, not a proxy property. Pattern: ^[A-Z]{2}$."
+      },
+      "language": {
+        "type": "string",
+        "example": "en",
+        "description": "ISO 639-1 language for titles, descriptions and genre names (en, de, fr, ...). Pattern: ^[a-z]{2}$."
+      },
+      "providers": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Provider short names (nfx, amp, atp, ...) from `providers`."
+      },
+      "object_types": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"MOVIE\"]"
+        ],
+        "description": "Object types."
+      },
+      "release_year_max": {
+        "type": "number",
+        "example": 1870,
+        "description": "Release year max."
+      },
+      "release_year_min": {
+        "type": "number",
+        "example": 1870,
+        "description": "Release year min."
+      },
+      "age_certifications": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Age certifications."
+      },
+      "monetization_types": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"FLATRATE\"]"
+        ],
+        "description": "Monetization types."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# JustWatch Browse Titles API\n\nBrowse a country's catalog: popular, trending, newest or top-rated titles, filtered by provider, movie/show, monetization type, genre, release year and age certification; each hit carries ids, ratings and best offers.\n\n## When to use\n\nCatalog questions such as 'top Netflix movies in Germany' or 'what is streaming free in the UK'. Provider short names come from `providers`.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/justwatch/browse-titles\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `age_certifications` | array<string> | No | Age certifications. |\n| `country` | string | No | ISO 3166-1 alpha-2 country whose catalog and offers are returned (US, DE, GB, BR, ...). A GraphQL argument on JustWatch, not a proxy property. Pattern: ^[A-Z]{2}$. |\n| `cursor` | string | No | `next_cursor` from the previous page. Pattern: ^[A-Za-z0-9+/=_-]{1,64}$. |\n| `first` | number | No | Page size. |\n| `genres` | array<string> | No | Genre short names as returned in `genres` (act, cmy, drm, hrr, scf, ...). |\n| `language` | string | No | ISO 639-1 language for titles, descriptions and genre names (en, de, fr, ...). Pattern: ^[a-z]{2}$. |\n| `monetization_types` | array<string> | No | Monetization types. |\n| `object_types` | array<string> | No | Object types. |\n| `providers` | array<string> | No | Provider short names (nfx, amp, atp, ...) from `providers`. |\n| `release_year_max` | number | No | Release year max. |\n| `release_year_min` | number | No | Release year min. |\n| `sort` | string | No | Sort. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"country\": \"US\",\n  \"items\": [\n    {\n      \"external_ids\": {\n        \"imdb_id\": \"tt9813792\",\n        \"tmdb_id\": \"124364\",\n        \"wikidata_id\": \"Q107072432\"\n      },\n      \"full_path\": \"/us/tv-show/from\",\n      \"genres\": [\n        {\n          \"name\": \"Drama\",\n          \"short_name\": \"drm\"\n        }\n      ],\n      \"id\": \"ts287292\",\n      \"object_id\": 287292,\n      \"object_type\": \"SHOW\",\n      \"offer_count\": 24,\n      \"offers\": [\n        {\n          \"available_from\": \"2023-01-15T00:01:00Z\",\n          \"available_to\": null,\n          \"country\": \"US\",\n          \"currency\": \"USD\",\n          \"date_created\": \"2026-06-28\",\n          \"element_count\": 4,\n          \"id\": \"b2Z8dHMyODcyOTI6VVM6ZnV2OmZsYXRyYXRlOmhk\",\n          \"monetization_type\": \"FLATRATE\",\n          \"presentation_type\": \"HD\",\n          \"provider\": {\n            \"clear_name\": \"fuboTV\",\n            \"icon_url\": \"https://images.justwatch.com/icon/316727345/s100/fubotv.jpeg\",\n            \"package_id\": 257,\n            \"short_name\": \"fuv\",\n            \"slug\": \"fubotv\",\n            \"technical_name\": \"fubotv\"\n          },\n          \"retail_price\": null,\n          \"retail_price_value\": null,\n          \"url\": \"https://www.fubo.tv/welcome/series/124017319/from/?irmp=1206980&irad=599307&season=1\"\n        }\n      ],\n      \"original_release_year\": 2022,\n      \"poster_url\": \"https://images.justwatch.com/poster/344518661/s332/from.jpg\",\n      \"runtime\": 51,\n      \"scoring\": {\n        \"imdb_score\": 7.7,\n        \"imdb_votes\": 220475,\n        \"jw_rating\": 0.905273297363,\n        \"tmdb_popularity\": 171.0089,\n        \"tmdb_score\": 8.487,\n        \"tomato_meter\": 96\n      },\n      \"short_description\": \"Unravel the mystery of a nightmarish town in middle America that traps all those who enter. As the unwilling residents fight to keep a sense of normalcy and ...\",\n      \"title\": \"FROM\",\n      \"url\": \"https://www.justwatch.com/us/tv-show/from\",\n      \"watch_now_offer\": {\n        \"available_from\": null,\n        \"available_to\": null,\n        \"country\": \"US\",\n        \"currency\": \"USD\",\n        \"date_created\": \"2026-10-20\",\n        \"element_count\": 3,\n        \"id\": \"b2Z8dHMyODcyOTI6VVM6bmZ4OmZsYXRyYXRlOjRr\",\n        \"monetization_type\": \"FLATRATE\",\n        \"presentation_type\": \"_4K\",\n        \"provider\": {\n          \"clear_name\": \"Netflix\",\n          \"icon_url\": \"https://images.justwatch.com/icon/207360008/s100/netflix.jpeg\",\n          \"package_id\": 8,\n          \"short_name\": \"nfx\",\n          \"slug\": \"netflix\",\n          \"technical_name\": \"netflix\"\n        },\n        \"retail_price\": null,\n        \"retail_price_value\": null,\n        \"url\": \"https://www.netflix.com/title/81446288\"\n      }\n    }\n  ],\n  \"language\": \"en\",\n  \"next_cursor\": \"MjA=\",\n  \"observed_at_ms\": 1797167836293,\n  \"sort\": \"POPULAR\",\n  \"total_count\": 207109\n}\n```\n\n## Notes\n\n- Data comes from JustWatch through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/justwatch/browse-titles",
+  "created_at": "2026-12-13T12:33:40.016Z"
+}

@@ -84,45 +84,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "asin": "B09B8VGCR8",
-  "count": 8,
-  "count_text": "(95.186)",
-  "country": "BR",
-  "coverage": "product_page_sample",
-  "histogram": [
+  "alexandria": [
     {
-      "percent": 90,
-      "stars": 5
+      "alexandriaId": "bdab832091d5e5f8b91d6df1962f62fd06e9c531f1b79e91ea8621c96f84108a",
+      "capability": "products/review_summary",
+      "error": {
+        "code": "missing_option",
+        "message": "products/review_summary requires one of asin or url.",
+        "status": 400
+      },
+      "feedbackRef": "ag2YBaKXS_Q",
+      "feedbackToken": "v1.WyJiZGFiODMyMDkxZDVlNWY4YjkxZDZkZjE5NjJmNjJmZDA2ZTljNTMxZjFiNzllOTFlYTg2MjFjOTZmODQxMDhhIiwiYW1hem9uLWNvbS1iciIsInByb2R1Y3RzL3Jldmlld19zdW1tYXJ5IiwxNzk3MT...",
+      "provider": "amazon-com-br"
     }
   ],
-  "observed_at_ms": 1792380348130,
-  "rating": 4.8,
-  "rating_count": 95186,
-  "rating_text": "4,8 de 5 estrelas",
-  "title": "Echo Dot (Geração mais recente) | Smart speaker com Alexa, som vibrante e potente, Wi-Fi e Bluetooth | Cor Preta, com Acesso Antecipado à Alexa+",
-  "top_reviews": [
-    {
-      "author": "Diele",
-      "country": "Brasil",
-      "date": "2026-10-18",
-      "date_text": "Avaliado no Brasil em 18 de outubro de 2026",
-      "helpful_votes": null,
-      "id": "RY3CITMXG9A1L",
-      "rating": 5,
-      "text": "Estou gostando, entrega super rápida prevista para dia 29/10 chegou dia 17/10. Ela tem um som muito gostoso de ouvir to bem apaixonada até o momento, não con...",
-      "title": "Perfeitinha",
-      "url": "https://www.amazon.com.br/gp/customer-reviews/RY3CITMXG9A1L",
-      "variation": [
-        "Cor: Preto"
-      ],
-      "verified_purchase": true
-    }
-  ],
-  "url": "https://www.amazon.com.br/dp/B09B8VGCR8"
+  "creditsCost": 0
 }
 ```
 

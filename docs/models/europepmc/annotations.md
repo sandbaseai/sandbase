@@ -90,58 +90,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "article": {
-    "doi": "10.1371/journal.ppat.1002485",
-    "europepmc_url": "https://europepmc.org/article/MED/22253597",
-    "full_text": "available",
-    "id": "MED:22253597",
-    "license": {
-      "commercial_reuse": true,
-      "name": "CC BY"
-    },
-    "pmcid": "PMC3257301",
-    "pmid": "22253597",
-    "source": "pubmed",
-    "title": "The bZIP transcription factor Rca1p is a central regulator of a novel CO₂ sensing pathway in yeast."
-  },
-  "attribution": {
-    "terms_url": "https://europepmc.org/AnnotationsSubmission",
-    "text": "Text-mined annotations from the Europe PMC annotations platform (Europe PMC), published by Europe PMC as public domain. Cite: Europe PMC in 2023, Nucleic Aci..."
-  },
-  "entities": [
+  "alexandria": [
     {
-      "database": "uniprot",
-      "example": "YPD of strains RCA1/ rca1 Δ+",
-      "identifier": "P40341",
-      "matched_text": [
-        "RCA1"
-      ],
-      "mentions": 53,
-      "name": "YM9582.14C",
-      "sections": [
-        "methods"
-      ],
-      "type": "genes_proteins",
-      "uri": "https://www.uniprot.org/uniprotkb/P40341/entry"
+      "alexandriaId": "93925f832af0599cf586b827208dc89226e7148c1010809c5a2afb07b2a05c7b",
+      "capability": "publications/annotations",
+      "error": {
+        "code": "invalid_option",
+        "message": "The workflow rejected these input options: id: give `id` (PMID, PMCID, PPR ID, DOI or SOURCE:ID) or `url`",
+        "status": 400
+      },
+      "feedbackRef": "aZdASUYIJME",
+      "feedbackToken": "v1.WyI5MzkyNWY4MzJhZjA1OTljZjU4NmI4MjcyMDhkYzg5MjI2ZTcxNDhjMTAxMDgwOWM1YTJhZmIwN2IyYTA1YzdiIiwiZXVyb3BlcG1jLW9yZyIsInB1YmxpY2F0aW9ucy9hbm5vdGF0aW9ucyIsMTc5Nz...",
+      "provider": "europepmc-org",
+      "providerRequestId": "11f01c0c-cb12-42c1-8298-063e61f22a4e",
+      "workflowRunId": "11f01c0c-cb12-42c1-8298-063e61f22a4e"
     }
   ],
-  "limit": 5,
-  "observed_at_ms": 1792530591400,
-  "providers": [
-    "Europe PMC"
-  ],
-  "relations": [],
-  "sections": null,
-  "text_withheld": false,
-  "total_entities": 75,
-  "total_relations": 0,
-  "types": [
-    "genes_proteins"
-  ]
+  "creditsCost": 0
 }
 ```
 

@@ -92,19 +92,19 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "category": null,
-  "count": 4,
-  "has_more": false,
-  "observed_at_ms": 1792694709475,
+  "count": 12,
+  "has_more": true,
+  "observed_at_ms": 1797167763765,
   "page": 1,
   "page_size": 12,
   "product": null,
-  "query": "subagents",
-  "reachable_total": 4,
+  "query": null,
+  "reachable_total": 240,
   "results": [
     {
       "categories": [
@@ -114,31 +114,26 @@ Example response published by the data provider, trimmed: lists keep their first
         "name": "Best practices",
         "slug": "best-practices"
       },
-      "date": "2026-10-22",
+      "date": "2027-01-27T17:00:00.000Z",
       "duration": null,
-      "event_date": null,
-      "excerpt": "When building agents in Claude Platform, using fewer subagents in favor of progressively disclosed context and tools can improve quality while reducing cost ...",
+      "event_date": "2027-01-27T17:00:00.000Z",
+      "excerpt": "Cyber incidents are on the rise, and defenders need to move faster than ever.",
       "external_url": null,
-      "has_recording": null,
-      "products": [
-        {
-          "name": "Claude Platform",
-          "slug": "claude-developer-platform"
-        }
-      ],
-      "read_time_minutes": 18,
-      "recurring": null,
-      "slug": "building-agents-when-to-fold-subagents-into-your-main-agent-loop",
-      "time_zone": null,
-      "title": "Building agents: When to fold subagents into your main agent loop",
-      "type": "article",
-      "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+      "has_recording": false,
+      "products": [],
+      "read_time_minutes": null,
+      "recurring": false,
+      "slug": "best-practices-government-cyber-defense",
+      "time_zone": "America/Los_Angeles",
+      "title": "Best Practices for Government: Cyber Defense and Incident Response with Claude",
+      "type": "webinar",
+      "url": "https://claude.com/resources/webinars/best-practices-government-cyber-defense",
       "youtube_id": null
     }
   ],
-  "source_url": "https://claude.com/api/resources/search?query=subagents&types=article&language=en",
-  "total": 4,
-  "type": "article",
+  "source_url": "https://claude.com/api/resources/search?language=en",
+  "total": 559,
+  "type": null,
   "use_case": null
 }
 ```

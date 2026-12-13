@@ -88,46 +88,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "complete": true,
-  "count": 1,
-  "next_cursor": null,
-  "observed_at_ms": 1789084800000,
-  "query": "acs5",
-  "records": [
+  "alexandria": [
     {
-      "dataset": "acs/acs5",
-      "description": "The American Community Survey (ACS) is an ongoing survey that provides data every year -- giving communities the current information they need to plan invest...",
-      "examples_url": "https://api.census.gov/data/2023/acs/acs5/examples.json",
-      "geography_levels": [
-        "us"
-      ],
-      "geography_url": "https://api.census.gov/data/2023/acs/acs5/geography.json",
-      "groups_url": "https://api.census.gov/data/2023/acs/acs5/groups.json",
-      "identifier": "https://api.census.gov/data/id/ACSDT5Y2023",
-      "is_aggregate": true,
-      "is_available": true,
-      "is_microdata": false,
-      "is_timeseries": false,
-      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "modified": "2024-09-06T17:27:47Z",
-      "source_url": "https://api.census.gov/data/2023/acs/acs5",
-      "supported_by_data": true,
-      "title": "ACS 5-Year Detailed Tables",
-      "variables_url": "https://api.census.gov/data/2023/acs/acs5/variables.json",
-      "vintage": 2023
+      "alexandriaId": "2cda0ad607ae3b394c0e6b7d13a1686627b8e5c41744b00fdc1d1d203b2203fe",
+      "capability": "census/datasets",
+      "error": {
+        "code": "missing_option",
+        "message": "census/datasets requires one of vintage or query.",
+        "status": 400
+      },
+      "feedbackRef": "a10R_3QNF3L",
+      "feedbackToken": "v1.WyIyY2RhMGFkNjA3YWUzYjM5NGMwZTZiN2QxM2ExNjg2NjI3YjhlNWM0MTc0NGIwMGZkYzFkMWQyMDNiMjIwM2ZlIiwiY2Vuc3VzLWdvdiIsImNlbnN1cy9kYXRhc2V0cyIsMTc5NzE2Nzc0NF0.R-KkJ7...",
+      "provider": "census-gov"
     }
   ],
-  "retrieved_at": "2026-09-11T00:00:00Z",
-  "schema_version": "1.0.0",
-  "source_updated_at": null,
-  "source_url": "https://api.census.gov/data/2023.json",
-  "total": 1,
-  "vintage": 2023,
-  "warnings": []
+  "creditsCost": 0
 }
 ```
 

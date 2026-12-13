@@ -1,0 +1,69 @@
+{
+  "name": "openstreetmap/reverse-geocode",
+  "display_name": "OpenStreetMap Reverse Geocode",
+  "type": "api",
+  "vendor": "OpenStreetMap",
+  "vendor_slug": "openstreetmap",
+  "description": "You have a lat/lon and need the OSM object and address there.",
+  "tags": [
+    "api",
+    "openstreetmap",
+    "geocoding"
+  ],
+  "capabilities": [
+    "api",
+    "openstreetmap",
+    "geocoding"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/openstreetmap/reverse-geocode"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "lat": {
+        "type": "number",
+        "example": 10,
+        "description": "Lat."
+      },
+      "lon": {
+        "type": "number",
+        "example": 10,
+        "description": "Lon."
+      },
+      "url": {
+        "type": "string",
+        "example": "https://nominatim.openstreetmap.org/reverse?lat=..&lon=..&zoom=..",
+        "description": "A pasted Nominatim reverse URL (`https://nominatim.openstreetmap.org/reverse?lat=..&lon=..&zoom=..`). Fills `lat`, `lon`, `zoom` and `language` when not given explicitly."
+      },
+      "zoom": {
+        "type": "number",
+        "example": 18,
+        "description": "Level of detail, 0 (country) to 18 (building)."
+      },
+      "language": {
+        "type": "string",
+        "example": "accept-language",
+        "description": "BCP-47 language for names (`accept-language`), e.g. `pt-BR`; the source default (English) when omitted."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# OpenStreetMap Reverse Geocode API\n\nReverse-geocode a coordinate with Nominatim (`GET nominatim.openstreetmap.org/reverse`, jsonv2): the nearest place at the requested `zoom` (18 building, 16 street, 14 suburb, 10 city, 3 country) with its OSM type/id, address and bounding box. Give `lat` and `lon`, or a pasted Nominatim reverse URL in `url`. One Nominatim request per call; the output carries the ODbL `attribution`.\n\n## When to use\n\nYou have a lat/lon and need the OSM object and address there.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/openstreetmap/reverse-geocode\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `language` | string | No | BCP-47 language for names (`accept-language`), e.g. `pt-BR`; the source default (English) when omitted. |\n| `lat` | number | No | Lat. |\n| `lon` | number | No | Lon. |\n| `url` | string | No | A pasted Nominatim reverse URL (`https://nominatim.openstreetmap.org/reverse?lat=..&lon=..&zoom=..`). Fills `lat`, `lon`, `zoom` and `language` when not given explicitly. |\n| `zoom` | number | No | Level of detail, 0 (country) to 18 (building). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"bc4a6baf331418cc6c47abcf66c6000ac9b2abde3875ace13a2531b05cb8fa08\",\n      \"capability\": \"places/reverse_geocode\",\n      \"error\": {\n        \"code\": \"invalid_option\",\n        \"message\": \"The workflow rejected these input options: provide `lat` and `lon`, or a `url` like https://nominatim.openstreetmap.org/reverse?lat=..&lon=..\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"aUqutjftzff\",\n      \"feedbackToken\": \"v1.WyJiYzRhNmJhZjMzMTQxOGNjNmM0N2FiY2Y2NmM2MDAwYWM5YjJhYmRlMzg3NWFjZTEzYTI1MzFiMDVjYjhmYTA4Iiwib3BlbnN0cmVldG1hcC1vcmciLCJwbGFjZXMvcmV2ZXJzZV9nZW9jb2RlIiwxNz...\",\n      \"provider\": \"openstreetmap-org\",\n      \"providerRequestId\": \"5d402cc4-6634-4d49-afb2-598f9a052e04\",\n      \"workflowRunId\": \"5d402cc4-6634-4d49-afb2-598f9a052e04\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from OpenStreetMap through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/openstreetmap/reverse-geocode",
+  "created_at": "2026-12-13T12:41:32.937Z"
+}

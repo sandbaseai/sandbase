@@ -1,0 +1,76 @@
+{
+  "name": "georgia-sos/search-trademarks",
+  "display_name": "Georgia Corporations Search Trademarks",
+  "type": "api",
+  "vendor": "Georgia Secretary of State",
+  "vendor_slug": "georgia-sos",
+  "description": "To find Georgia state (not federal USPTO) trademark registrations by mark text or registrant.",
+  "tags": [
+    "api",
+    "georgia-sos",
+    "business-registry"
+  ],
+  "capabilities": [
+    "api",
+    "georgia-sos",
+    "business-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/georgia-sos/search-trademarks"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "Page."
+      },
+      "match": {
+        "type": "string",
+        "example": "contains",
+        "description": "SearchCriteria applied to mark_name."
+      },
+      "mark_name": {
+        "type": "string",
+        "description": "Mark text to search with `match`."
+      },
+      "goods_class": {
+        "type": "number",
+        "example": 10,
+        "description": "Georgia class of goods code (1-52)."
+      },
+      "services_class": {
+        "type": "number",
+        "example": 8,
+        "description": "Georgia class of services code (1-8)."
+      },
+      "registrant_name": {
+        "type": "string",
+        "description": "Registrant name."
+      },
+      "registration_number": {
+        "type": "string",
+        "description": "e.g. S-9878 or T-10224."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Georgia Corporations Search Trademarks API\n\nSearch Georgia state trademark and service mark registrations (POST /TrademarksSearch) by mark name (Contains / StartsWith / ExactMatch), registrant name, registration number and class of goods (1-52) or services (1-8). Returns the results grid: mark name, registration number (e.g. S-9878, T-10224), mark type (Trademark / Service Mark), class, registrant name, status and the site's internal mark_id. 25 rows per page; the pager is reliable on every page. The mark detail page is session-gated upstream and not retrieved. No match is a valid empty result.\n\n## When to use\n\nTo find Georgia state (not federal USPTO) trademark registrations by mark text or registrant.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/georgia-sos/search-trademarks\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `goods_class` | number | No | Georgia class of goods code (1-52). |\n| `mark_name` | string | No | Mark text to search with `match`. |\n| `match` | string | No | SearchCriteria applied to mark_name. |\n| `page` | number | No | Page. |\n| `registrant_name` | string | No | Registrant name. |\n| `registration_number` | string | No | e.g. S-9878 or T-10224. |\n| `services_class` | number | No | Georgia class of services code (1-8). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"8ab008b1af4b7a0e98d6501898d5fc67cd1d418a239b28d3990ac26aa33d99d7\",\n      \"capability\": \"entities/search_trademarks\",\n      \"error\": {\n        \"code\": \"missing_option\",\n        \"message\": \"entities/search_trademarks requires one of mark_name or registrant_name or registration_number.\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"apjKJOxqIRB\",\n      \"feedbackToken\": \"v1.WyI4YWIwMDhiMWFmNGI3YTBlOThkNjUwMTg5OGQ1ZmM2N2NkMWQ0MThhMjM5YjI4ZDM5OTBhYzI2YWEzM2Q5OWQ3IiwiZWNvcnAtc29zLWdhLWdvdiIsImVudGl0aWVzL3NlYXJjaF90cmFkZW1hcmtzIi...\",\n      \"provider\": \"ecorp-sos-ga-gov\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from Georgia Corporations through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/georgia-sos/search-trademarks",
+  "created_at": "2026-12-13T12:23:26.704Z"
+}

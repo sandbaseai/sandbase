@@ -84,78 +84,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "asin": "B09B8VGCR8",
-  "availability_text": "Em estoque",
-  "brand": "Amazon",
-  "byline": "Marca: Amazon",
-  "country": "BR",
-  "features": [
-    "SOM VIBRANTE E POTENTE - Experimente um áudio aprimorado — vocais mais nítidos, graves mais potentes — para uma experiência Echo Dot ainda mais imersiva."
-  ],
-  "fulfilled_by_amazon": true,
-  "in_stock": true,
-  "list_price": {
-    "amount": null,
-    "currency": null,
-    "display": null
-  },
-  "observed_at_ms": 1792380341074,
-  "photos": [
+  "alexandria": [
     {
-      "thumbnail_url": "https://m.media-amazon.com/images/I/41FmyNu2sAL._AC_US40_.jpg",
-      "url": "https://m.media-amazon.com/images/I/61evEYmxBZL._AC_SL1000_.jpg"
+      "alexandriaId": "8055f64f2e0a995617f37de0f1f3de6591e91e8a6de9d6089ebcc58bd62610f9",
+      "capability": "products/product",
+      "error": {
+        "code": "missing_option",
+        "message": "products/product requires one of asin or url.",
+        "status": 400
+      },
+      "feedbackRef": "ahIx3Qqk2wO",
+      "feedbackToken": "v1.WyI4MDU1ZjY0ZjJlMGE5OTU2MTdmMzdkZTBmMWYzZGU2NTkxZTkxZThhNmRlOWQ2MDg5ZWJjYzU4YmQ2MjYxMGY5IiwiYW1hem9uLWNvbS1iciIsInByb2R1Y3RzL3Byb2R1Y3QiLDE3OTcxNjc3MjVd.V...",
+      "provider": "amazon-com-br"
     }
   ],
-  "price": {
-    "amount": 584.09,
-    "currency": "BRL",
-    "display": "R$ 584,09"
-  },
-  "review_summary": {
-    "count_text": "(95.186)",
-    "rating": 4.8,
-    "rating_count": 95186,
-    "rating_text": "4,8 de 5 estrelas"
-  },
-  "savings_percent": null,
-  "seller": "Amazon.com.br",
-  "seller_id": null,
-  "ships_from": "Amazon.com.br",
-  "sold_by_amazon": true,
-  "specifications": [
-    {
-      "name": "Tamanho",
-      "value": "100 mm x 100 mm x 89 mm"
-    }
-  ],
-  "title": "Echo Dot (Geração mais recente) | Smart speaker com Alexa, som vibrante e potente, Wi-Fi e Bluetooth | Cor Preta, com Acesso Antecipado à Alexa+",
-  "url": "https://www.amazon.com.br/dp/B09B8VGCR8",
-  "variations": {
-    "dimensions": [
-      {
-        "key": "color_name",
-        "label": "Cor",
-        "values": [
-          "Azul"
-        ]
-      }
-    ],
-    "variants": [
-      {
-        "asin": "B09B8VGCR8",
-        "attributes": {
-          "color_name": "Preto",
-          "configuration": "Echo Dot"
-        },
-        "selected": true,
-        "url": "https://www.amazon.com.br/dp/B09B8VGCR8"
-      }
-    ]
-  }
+  "creditsCost": 0
 }
 ```
 

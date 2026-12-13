@@ -1,0 +1,60 @@
+{
+  "name": "un-comtrade/reference-codes",
+  "display_name": "UN Comtrade Reference Codes",
+  "type": "api",
+  "vendor": "UN Comtrade",
+  "vendor_slug": "un-comtrade",
+  "description": "Resolve a country or product name to the numeric/HS code the other functions need (China -> 156, 'static converters' -> 850440), or list the valid flow, customs or transport codes.",
+  "tags": [
+    "api",
+    "un-comtrade",
+    "economic-data"
+  ],
+  "capabilities": [
+    "api",
+    "un-comtrade",
+    "economic-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/un-comtrade/reference-codes"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "table"
+    ],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 200,
+        "description": "Maximum rows returned after filtering (HS has 8262 rows)."
+      },
+      "query": {
+        "type": "string",
+        "description": "Keep rows whose id or text contains this (case-insensitive)."
+      },
+      "table": {
+        "type": "string",
+        "example": "Reporters",
+        "description": "Table name as listed above (case-sensitive, as the file is named). Pattern: ^[A-Za-z0-9]{1,32}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# UN Comtrade Reference Codes API\n\nA UN Comtrade reference code table (GET /files/v1/app/reference/{table}.json): Reporters, partnerAreas, HS (all editions combined), H0-H6, S1-S4, SS, B4, B5, EB, EB02, EB10, EB10S, tradeRegimes (flows), ModeOfTransportCodes, CustomsCodes, QuantityUnits, ModeOfSupply, Frequency, TradeDataItems. Optional case-insensitive substring filter on code and text; rows pass through with the table's own columns. An unknown table name is not_found.\n\n## When to use\n\nResolve a country or product name to the numeric/HS code the other functions need (China -> 156, 'static converters' -> 850440), or list the valid flow, customs or transport codes.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/un-comtrade/reference-codes\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"table\": \"Reporters\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | number | No | Maximum rows returned after filtering (HS has 8262 rows). |\n| `query` | string | No | Keep rows whose id or text contains this (case-insensitive). |\n| `table` | string | Yes | Table name as listed above (case-sensitive, as the file is named). Pattern: ^[A-Za-z0-9]{1,32}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"codes\": [\n    {\n      \"entryEffectiveDate\": \"1900-01-01T00:00:00\",\n      \"id\": \"4\",\n      \"isGroup\": false,\n      \"reporterCode\": 4,\n      \"reporterCodeIsoAlpha2\": \"AF\",\n      \"reporterCodeIsoAlpha3\": \"AFG\",\n      \"reporterDesc\": \"Afghanistan\",\n      \"reporterNote\": \"Afghanistan\",\n      \"text\": \"Afghanistan\"\n    }\n  ],\n  \"count\": 200,\n  \"matched\": 256,\n  \"observed_at_ms\": 1797167779147,\n  \"query\": null,\n  \"source_url\": \"https://comtradeapi.un.org/files/v1/app/reference/Reporters.json\",\n  \"table\": \"Reporters\",\n  \"total\": 256\n}\n```\n\n## Notes\n\n- Data comes from UN Comtrade through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/un-comtrade/reference-codes",
+  "created_at": "2026-12-13T13:01:26.815Z"
+}

@@ -92,20 +92,20 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "collection_facets": [
     {
       "collection_id": "9387370",
-      "count": 55
+      "count": 70
     }
   ],
   "collection_id": null,
   "count": 10,
   "locale": "en",
-  "observed_at_ms": 1792694082327,
+  "observed_at_ms": 1797168219990,
   "query": "usage limits",
   "results": [
     {
@@ -114,7 +114,7 @@ Example response published by the data provider, trimmed: lists keep their first
       "rank": 1,
       "summary": "their context and usage limits… How usage is metered… Five habits that stretch your usage furthest",
       "title": "Models, usage, and limits in Claude Code",
-      "updated_at": "2026-09-22T16:28:40Z",
+      "updated_at": "2026-12-10T21:57:43Z",
       "url": "https://support.claude.com/en/articles/14552983-models-usage-and-limits-in-claude-code"
     }
   ],

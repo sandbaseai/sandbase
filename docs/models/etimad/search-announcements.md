@@ -104,37 +104,37 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "announcements": [
     {
-      "agency_code": "081000000000",
-      "agency_name": "الهيئة العامة للترفيه",
-      "announcement_details": "توفير رخصة التطبيق الموحد للتراسل الفوري - 261041000932",
-      "announcement_id_string": "dqv Tauz2XGNaaaWg9Fp4g==",
-      "announcement_name": "توفير رخصة التطبيق الموحد للتراسل الفوري",
+      "agency_code": "022001000392",
+      "agency_name": "تجمع جازان الصحي",
+      "announcement_details": "إصدار تراخيص الترميز الطبي للمراكز الصحية ومركز الأسنان التخصصي بتجمع جازان الصحي (المرحلة الثالثة) - 261241003346",
+      "announcement_id_string": "O1p wYernRmAxEu5xPLWuw==",
+      "announcement_name": "إصدار تراخيص الترميز الطبي للمراكز الصحية ومركز الأسنان التخصصي بتجمع جازان الصحي (المرحلة الثالثة)",
       "announcement_period_days": 10,
       "announcement_period_working_days": 10,
-      "last_applying_date_hijri": "03/05/1448",
-      "last_applying_date_text": "14/10/2026",
-      "published_date": "2026-10-04T13:34:51.4285144",
-      "published_date_hijri": "23/04/1448",
-      "published_date_text": "04/10/2026",
-      "reference_number": "261041000932",
+      "last_applying_date_hijri": "14‏/07‏/1448",
+      "last_applying_date_text": "23/12/2026",
+      "published_date": "2026-12-13T10:40:56.6565363",
+      "published_date_hijri": "04‏/07‏/1448",
+      "published_date_text": "13/12/2026",
+      "reference_number": "261241003346",
       "status": "معتمد",
       "status_id": 3,
       "tender_type": "شراء مباشر"
     }
   ],
-  "count": 6,
-  "observed_at_ms": 1791131873750,
+  "count": 12,
+  "observed_at_ms": 1797168222465,
   "page": 1,
-  "page_size": 6,
-  "request_url": "https://tenders.etimad.sa/Announcement/AllVisitorAnnouncementsPaging?AreasId=1&AnnouncementActiveStatusId=1&TenderTypeId=2&SortDirection=DESC&Sort=SubmitionD...",
+  "page_size": 12,
+  "request_url": "https://tenders.etimad.sa/Announcement/AllVisitorAnnouncementsPaging?SortDirection=DESC&Sort=SubmitionDate&PageSize=12&PageNumber=1",
   "source_url": "https://tenders.etimad.sa/Announcement/AllVisitorAnnouncements",
-  "total_count": 1617
+  "total_count": 1951
 }
 ```
 
