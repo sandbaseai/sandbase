@@ -1,0 +1,56 @@
+{
+  "name": "firecrawl/maps-rating-trend",
+  "display_name": "Firecrawl Maps Maps Rating Trend",
+  "type": "api",
+  "vendor": "Firecrawl",
+  "vendor_slug": "firecrawl",
+  "description": "Monthly rating trend for one business from its newest 60 reviews (one request): per calendar month the review count, average rating and owner responses, plus the same summary as reviews.",
+  "tags": [
+    "api",
+    "firecrawl",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "firecrawl",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/firecrawl/maps-rating-trend"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "feature_id"
+    ],
+    "properties": {
+      "language": {
+        "type": "string",
+        "example": "en",
+        "description": "Language for the fetched review sample (hl parameter), e.g. en, es, ru, pt-BR. Default en. Pattern: ^[a-z]{2,3}(-[A-Za-z]{2,4})?$."
+      },
+      "feature_id": {
+        "type": "string",
+        "example": "0x808580f112dc711d:0xbfb3fcde3487fb40",
+        "description": "Maps feature id from search or a Maps place URL. Pattern: ^0x[0-9a-fA-F]{1,16}:0x[0-9a-fA-F]{1,16}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Firecrawl Maps Maps Rating Trend API\n\nMonthly rating trend for one business from its newest 60 reviews (one request): per calendar month the review count, average rating and owner responses, plus the same summary as reviews. Months are UTC; the sample never goes beyond 60 reviews.\n\n## When to use\n\nMonthly rating trend for one business from its newest 60 reviews (one request): per calendar month the review count, average rating and owner responses, plus the same summary as reviews. Months are UTC; the sample never goes beyond 60 reviews.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/firecrawl/maps-rating-trend\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"feature_id\": \"0x808580f112dc711d:0xbfb3fcde3487fb40\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `feature_id` | string | Yes | Maps feature id from search or a Maps place URL. Pattern: ^0x[0-9a-fA-F]{1,16}:0x[0-9a-fA-F]{1,16}$. |\n| `language` | string | No | Language for the fetched review sample (hl parameter), e.g. en, es, ru, pt-BR. Default en. Pattern: ^[a-z]{2,3}(-[A-Za-z]{2,4})?$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"feature_id\": \"0x808580f112dc711d:0xbfb3fcde3487fb40\",\n  \"months\": [\n    {\n      \"average_rating\": 4.173913043478261,\n      \"month\": \"2026-12\",\n      \"owner_responses\": 44,\n      \"review_count\": 46\n    }\n  ],\n  \"observed_at_ms\": 1797128945119,\n  \"sample_oldest_published_at_ms\": 1795613018460,\n  \"sample_size\": 60,\n  \"source_url\": \"https://maps.firecrawl.dev/place/0x808580f112dc711d%3A0xbfb3fcde3487fb40\",\n  \"summary\": {\n    \"owner_response_rate\": 0.9666666666666667,\n    \"owner_responses\": 58,\n    \"sample_average_rating\": 4.15,\n    \"sample_histogram\": {\n      \"1\": 4,\n      \"2\": 3,\n      \"3\": 9,\n      \"4\": 8,\n      \"5\": 36\n    },\n    \"sample_size\": 60,\n    \"with_text\": 41\n  }\n}\n```\n\n## Notes\n\n- Data comes from Firecrawl Maps through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/firecrawl/maps-rating-trend",
+  "created_at": "2026-12-13T02:22:39.957Z"
+}

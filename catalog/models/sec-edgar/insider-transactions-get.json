@@ -1,0 +1,56 @@
+{
+  "name": "sec-edgar/insider-transactions-get",
+  "display_name": "SEC EDGAR Insider Transactions Get",
+  "type": "api",
+  "vendor": "SEC EDGAR",
+  "vendor_slug": "sec-edgar",
+  "description": "To read one filing's complete structured content, footnotes included, after insider_transactions_list.",
+  "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "capabilities": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sec-edgar/insider-transactions-get"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "accession_number",
+      "quarter"
+    ],
+    "properties": {
+      "quarter": {
+        "type": "string",
+        "example": "2026q3",
+        "description": "Quarter of the filing date (2026q3). Pattern: ^[0-9]{4}[qQ][1-4]$."
+      },
+      "accession_number": {
+        "type": "string",
+        "description": "EDGAR accession number with dashes (0001213900-26-105429). Pattern: ^[0-9]{10}-[0-9]{2}-[0-9]{6}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# SEC EDGAR Insider Transactions Get API\n\nOne insider filing (Form 3, 4 or 5) by accession number from a quarterly data set: its SUBMISSION row and every row of the other seven tables (REPORTINGOWNER, NONDERIV_TRANS, NONDERIV_HOLDING, DERIV_TRANS, DERIV_HOLDING, FOOTNOTES, OWNER_SIGNATURE) that carries the accession. The quarter is the one of the filing's FILING_DATE; an accession absent from that quarter's SUBMISSION table is not_found.\n\n## When to use\n\nTo read one filing's complete structured content, footnotes included, after insider_transactions_list.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sec-edgar/insider-transactions-get\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"accession_number\": \"0001213900-26-105429\", \"quarter\": \"2026q3\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `accession_number` | string | Yes | EDGAR accession number with dashes (0001213900-26-105429). Pattern: ^[0-9]{10}-[0-9]{2}-[0-9]{6}$. |\n| `quarter` | string | Yes | Quarter of the filing date (2026q3). Pattern: ^[0-9]{4}[qQ][1-4]$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"accession_number\": \"0001213900-26-105429\",\n  \"content_hash\": \"a4e6a681cfcfa43a3d9e4ca9cfec1fd26a59d0a01eac7e9f7b5a0122092c90f3\",\n  \"file_url\": \"https://www.sec.gov/files/datastandardsinnovation/data/insider-transactions-data-sets/2026q3_form345.zip\",\n  \"observed_at_ms\": 1797128956455,\n  \"publication_id\": \"2026q3/2026-10-07T15:48:02Z/8660776\",\n  \"published_at\": \"2026-10-07T15:48:02Z\",\n  \"quarter\": \"2026q3\",\n  \"record\": {\n    \"ACCESSION_NUMBER\": \"0001213900-26-105429\",\n    \"AFF10B5ONE\": \"1\",\n    \"DATE_OF_ORIG_SUB\": null,\n    \"DOCUMENT_TYPE\": \"4\",\n    \"FILING_DATE\": \"30-SEP-2026\",\n    \"FORM3_HOLDINGS_REPORTED\": null,\n    \"FORM4_TRANS_REPORTED\": null,\n    \"ISSUERCIK\": \"0002111846\",\n    \"ISSUERNAME\": \"Game Your Game Inc.\",\n    \"ISSUERTRADINGSYMBOL\": \"GYGY\",\n    \"NOT_SUBJECT_SEC16\": \"0\",\n    \"NO_SECURITIES_OWNED\": null,\n    \"PERIOD_OF_REPORT\": \"28-SEP-2026\",\n    \"REMARKS\": null,\n    \"filing_date_iso\": \"2026-09-30\",\n    \"period_of_report_iso\": \"2026-09-28\",\n    \"publication_id\": \"2026q3/2026-10-07T15:48:02Z/8660776\",\n    \"retrieved_at\": \"2026-12-13T02:29:16Z\",\n    \"source_record_id\": \"0001213900-26-105429\",\n    \"source_url\": \"https://www.sec.gov/Archives/edgar/data/2111846/000121390026105429/\"\n  },\n  \"row_count\": 9,\n  \"source_url\": \"https://www.sec.gov/Archives/edgar/data/2111846/000121390026105429/\",\n  \"tables\": {\n    \"DERIV_HOLDING\": [],\n    \"DERIV_TRANS\": [],\n    \"FOOTNOTES\": [\n      {\n        \"ACCESSION_NUMBER\": \"0001213900-26-105429\",\n        \"FOOTNOTE_ID\": \"F1\",\n        \"FOOTNOTE_TXT\": \"Represents shares of common stock sold pursuant to a 10b5-1 plan adopted by the reporting person on August 27, 2026.\"\n      }\n    ],\n    \"NONDERIV_HOLDING\": [],\n    \"NONDERIV_TRANS\": [\n      {\n        \"ACCESSION_NUMBER\": \"0001213900-26-105429\",\n        \"DEEMED_EXECUTION_DATE\": null,\n        \"DEEMED_EXECUTION_DATE_FN\": null,\n        \"DIRECT_INDIRECT_OWNERSHIP\": \"D\",\n        \"DIRECT_INDIRECT_OWNERSHIP_FN\": null,\n        \"EQUITY_SWAP_INVOLVED\": \"0\",\n        \"EQUITY_SWAP_TRANS_CD_FN\": \"F1\",\n        \"NATURE_OF_OWNERSHIP\": null,\n        \"NATURE_OF_OWNERSHIP_FN\": null,\n        \"NONDERIV_TRANS_SK\": \"9078292\",\n        \"SECURITY_TITLE\": \"Common Stock\",\n        \"SECURITY_TITLE_FN\": null,\n        \"SHRS_OWND_FOLWNG_TRANS\": \"4384095.0\",\n        \"SHRS_OWND_FOLWNG_TRANS_FN\": \"F3\",\n        \"TRANS_ACQUIRED_DISP_CD\": \"D\",\n        \"TRANS_ACQUIRED_DISP_CD_FN\": null,\n        \"TRANS_CODE\": \"S\",\n        \"TRANS_DATE\": \"28-SEP-2026\",\n        \"TRANS_DATE_FN\": null,\n        \"TRANS_FORM_TYPE\": \"4\",\n        \"TRANS_PRICEPERSHARE\": \"1.15\",\n        \"TRANS_PRICEPERSHARE_FN\": \"F2\",\n        \"TRANS_SHARES\": \"4012678.0\",\n        \"TRANS_SHARES_FN\": \"F1\",\n        \"TRANS_TIMELINESS\": null,\n        \"TRANS_TIMELINESS_FN\": null,\n        \"VALU_OWND_FOLWNG_TRANS\": null,\n        \"VALU_OWND_FOLWNG_TRANS_FN\": null\n      }\n    ],\n    \"OWNER_SIGNATURE\": [\n      {\n        \"ACCESSION_NUMBER\": \"0001213900-26-105429\",\n        \"OWNERSIGNATUREDATE\": \"30-SEP-2026\",\n        \"OWNERSIGNATURENAME\": \"/s/ Nadir Ali\"\n      }\n    ],\n    \"REPORTINGOWNER\": [\n      {\n        \"ACCESSION_NUMBER\": \"0001213900-26-105429\",\n        \"FILE_NUMBER\": \"001-43419\",\n        \"RPTOWNERCIK\": \"0001604405\",\n        \"RPTOWNERNAME\": \"ALI NADIR\",\n        \"RPTOWNER_CITY\": \"PALO ALTO\",\n        \"RPTOWNER_RELATIONSHIP\": \"TenPercentOwner\",\n        \"RPTOWNER_STATE\": \"CA\",\n        \"RPTOWNER_STATE_DESC\": null,\n        \"RPTOWNER_STREET1\": \"405 WAVERLEY STREET\",\n        \"RPTOWNER_STREET2\": null,\n        \"RPTOWNER_TITLE\": null,\n        \"RPTOWNER_TXT\": null,\n        \"RPTOWNER_ZIPCODE\": \"94301\"\n      }\n    ],\n    \"SUBMISSION\": [\n      {\n        \"ACCESSION_NUMBER\": \"0001213900-26-105429\",\n        \"AFF10B5ONE\": \"1\",\n        \"DATE_OF_ORIG_SUB\": null,\n        \"DOCUMENT_TYPE\": \"4\",\n        \"FILING_DATE\": \"30-SEP-2026\",\n        \"FORM3_HOLDINGS_REPORTED\": null,\n        \"FORM4_TRANS_REPORTED\": null,\n        \"ISSUERCIK\": \"0002111846\",\n        \"ISSUERNAME\": \"Game Your Game Inc.\",\n        \"ISSUERTRADINGSYMBOL\": \"GYGY\",\n        \"NOT_SUBJECT_SEC16\": \"0\",\n        \"NO_SECURITIES_OWNED\": null,\n        \"PERIOD_OF_REPORT\": \"28-SEP-2026\",\n        \"REMARKS\": null\n      }\n    ]\n  }\n}\n```\n\n## Notes\n\n- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sec-edgar/insider-transactions-get",
+  "created_at": "2026-12-13T02:27:21Z"
+}

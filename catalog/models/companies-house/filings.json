@@ -1,0 +1,61 @@
+{
+  "name": "companies-house/filings",
+  "display_name": "Companies House Filings",
+  "type": "api",
+  "vendor": "Companies House",
+  "vendor_slug": "companies-house",
+  "description": "Read one filing-history page, optionally filtered by category, with annotations and stable document links.",
+  "tags": [
+    "api",
+    "companies-house",
+    "business-registry"
+  ],
+  "capabilities": [
+    "api",
+    "companies-house",
+    "business-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/companies-house/filings"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "company_number"
+    ],
+    "properties": {
+      "page": {
+        "type": "number",
+        "description": "One page per call. 1000 is a tool request bound, not a guarantee of source coverage."
+      },
+      "categories": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Categories."
+      },
+      "company_number": {
+        "type": "string",
+        "description": "Eight-character company number, retaining prefixes and leading zeros. Pattern: ^[A-Z0-9]{8}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Companies House Filings API\n\nRead one filing-history page, optionally filtered by category, with annotations and stable document links.\n\n## When to use\n\nRead one filing-history page, optionally filtered by category, with annotations and stable document links.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/companies-house/filings\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"company_number\": \"00445790\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `categories` | array<string> | No | Categories. |\n| `company_number` | string | Yes | Eight-character company number, retaining prefixes and leading zeros. Pattern: ^[A-Z0-9]{8}$. |\n| `page` | number | No | One page per call. 1000 is a tool request bound, not a guarantee of source coverage. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"categories\": [],\n  \"company_name\": \"TESCO PLC\",\n  \"company_number\": \"00445790\",\n  \"observed_at_ms\": 1797128931210,\n  \"pagination\": {\n    \"end_reason\": null,\n    \"limited_by_source\": false,\n    \"next_cursor\": null,\n    \"next_page\": 2,\n    \"next_url\": \"https://find-and-update.company-information.service.gov.uk/company/00445790/filing-history?page=2\",\n    \"page\": 1,\n    \"previous_cursor\": null,\n    \"previous_page\": null,\n    \"previous_url\": null,\n    \"source_result_limit\": null,\n    \"total_reported\": null\n  },\n  \"records\": [\n    {\n      \"annotations\": [\n        \"GBP 394,736,734.71\"\n      ],\n      \"date\": \"24 Nov 2026\",\n      \"description\": \"Cancellation of shares. Statement of capital on 23 November 2026 GBP 394,736,734.71\",\n      \"documents\": [\n        {\n          \"format\": \"pdf\",\n          \"label\": \"View PDF\",\n          \"transaction_id\": \"MzU1NzY4MTAxM2FkaXF6a2N4\",\n          \"url\": \"https://find-and-update.company-information.service.gov.uk/company/00445790/filing-history/MzU1NzY4MTAxM2FkaXF6a2N4/document?format=pdf&download=0\"\n        }\n      ],\n      \"page_count\": 4,\n      \"type\": \"SH06\"\n    }\n  ],\n  \"returned\": 25,\n  \"source_url\": \"https://find-and-update.company-information.service.gov.uk/company/00445790/filing-history?page=1\",\n  \"state\": \"found\"\n}\n```\n\n## Notes\n\n- Data comes from Companies House through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/companies-house/filings",
+  "created_at": "2026-12-13T01:57:41.482Z"
+}

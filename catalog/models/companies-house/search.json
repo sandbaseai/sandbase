@@ -1,0 +1,58 @@
+{
+  "name": "companies-house/search",
+  "display_name": "Companies House Search",
+  "type": "api",
+  "vendor": "Companies House",
+  "vendor_slug": "companies-house",
+  "description": "Search one page of public company, officer or disqualification results.",
+  "tags": [
+    "api",
+    "companies-house",
+    "business-registry"
+  ],
+  "capabilities": [
+    "api",
+    "companies-house",
+    "business-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/companies-house/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "kind": {
+        "type": "string",
+        "description": "Kind."
+      },
+      "page": {
+        "type": "number",
+        "description": "One page per call. 1000 is a tool request bound, not a guarantee of source coverage."
+      },
+      "query": {
+        "type": "string",
+        "description": "Query."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Companies House Search API\n\nSearch one page of public company, officer or disqualification results. Defaults to companies.\n\n## When to use\n\nSearch one page of public company, officer or disqualification results. Defaults to companies.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/companies-house/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"tesco\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `kind` | string | No | Kind. |\n| `page` | number | No | One page per call. 1000 is a tool request bound, not a guarantee of source coverage. |\n| `query` | string | Yes | Query. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"kind\": \"companies\",\n  \"observed_at_ms\": 1797128935607,\n  \"pagination\": {\n    \"end_reason\": null,\n    \"limited_by_source\": false,\n    \"next_cursor\": null,\n    \"next_page\": 2,\n    \"next_url\": \"https://find-and-update.company-information.service.gov.uk/search/companies?q=tesco&page=2\",\n    \"page\": 1,\n    \"previous_cursor\": null,\n    \"previous_page\": null,\n    \"previous_url\": null,\n    \"source_result_limit\": null,\n    \"total_reported\": null\n  },\n  \"records\": [\n    {\n      \"address\": \"Tesco House, Shire Park, Kestrel Way, Welwyn Garden City, United Kingdom, AL7 1GA\",\n      \"company_number\": \"00445790\",\n      \"company_type\": null,\n      \"disqualification_id\": null,\n      \"disqualification_kind\": null,\n      \"dissolved_on\": null,\n      \"incorporated_on\": \"27 November 1947\",\n      \"kind\": \"company\",\n      \"matching_previous_names\": [\n        \"TESCO STORES (HOLDINGS) PUBLIC LIMITED COMPANY\"\n      ],\n      \"name\": \"TESCO PLC\",\n      \"officer_id\": null,\n      \"sic_codes\": [],\n      \"status\": null,\n      \"subtype\": null,\n      \"summary\": \"TESCO PLC Matching previous names: TESCO STORES (HOLDINGS) PUBLIC LIMITED COMPANY 00445790 - Incorporated on 27 November 1947 Tesco House, Shire Park, Kestre...\",\n      \"url\": \"https://find-and-update.company-information.service.gov.uk/company/00445790\"\n    }\n  ],\n  \"returned\": 20,\n  \"source_url\": \"https://find-and-update.company-information.service.gov.uk/search/companies?q=tesco&page=1\",\n  \"state\": \"found\"\n}\n```\n\n## Notes\n\n- Data comes from Companies House through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/companies-house/search",
+  "created_at": "2026-12-13T01:57:49.053Z"
+}

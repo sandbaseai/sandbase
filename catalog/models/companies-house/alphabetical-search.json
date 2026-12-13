@@ -1,0 +1,58 @@
+{
+  "name": "companies-house/alphabetical-search",
+  "display_name": "Companies House Alphabetical Search",
+  "type": "api",
+  "vendor": "Companies House",
+  "vendor_slug": "companies-house",
+  "description": "Read an alphabetical window of company names with opaque previous/next cursors.",
+  "tags": [
+    "api",
+    "companies-house",
+    "business-registry"
+  ],
+  "capabilities": [
+    "api",
+    "companies-house",
+    "business-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/companies-house/alphabetical-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "company_name"
+    ],
+    "properties": {
+      "company_name": {
+        "type": "string",
+        "description": "Company name."
+      },
+      "search_after": {
+        "type": "string",
+        "description": "Search after."
+      },
+      "search_before": {
+        "type": "string",
+        "description": "Search before."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Companies House Alphabetical Search API\n\nRead an alphabetical window of company names with opaque previous/next cursors. This is not a substring search.\n\n## When to use\n\nRead an alphabetical window of company names with opaque previous/next cursors. This is not a substring search.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/companies-house/alphabetical-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"company_name\": \"TESCO\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company_name` | string | Yes | Company name. |\n| `search_after` | string | No | Search after. |\n| `search_before` | string | No | Search before. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"match_mode\": \"alphabetical_window\",\n  \"observed_at_ms\": 1797128927746,\n  \"pagination\": {\n    \"end_reason\": null,\n    \"limited_by_source\": false,\n    \"next_cursor\": \"TESCOBARBERSWOOD:07137692\",\n    \"next_page\": null,\n    \"next_url\": \"https://find-and-update.company-information.service.gov.uk/alphabetical-search/get-results?companyName=TESCO&searchAfter=TESCOBARBERSWOOD%3A07137692\",\n    \"page\": null,\n    \"previous_cursor\": \"TESCFINANCE:14963284\",\n    \"previous_page\": null,\n    \"previous_url\": \"https://find-and-update.company-information.service.gov.uk/alphabetical-search/get-results?companyName=TESCO&searchBefore=TESCFINANCE%3A14963284\",\n    \"source_result_limit\": null,\n    \"total_reported\": null\n  },\n  \"records\": [\n    {\n      \"address\": null,\n      \"company_number\": \"14963284\",\n      \"company_type\": null,\n      \"disqualification_id\": null,\n      \"disqualification_kind\": null,\n      \"dissolved_on\": null,\n      \"incorporated_on\": null,\n      \"kind\": \"company\",\n      \"matching_previous_names\": [],\n      \"name\": \"TESC FINANCE LTD\",\n      \"officer_id\": null,\n      \"sic_codes\": [],\n      \"status\": \"Dissolved\",\n      \"subtype\": null,\n      \"summary\": \"TESC FINANCE LTD 14963284 Dissolved\",\n      \"url\": \"https://find-and-update.company-information.service.gov.uk/company/14963284\"\n    }\n  ],\n  \"returned\": 40,\n  \"source_url\": \"https://find-and-update.company-information.service.gov.uk/alphabetical-search/get-results?companyName=TESCO\",\n  \"state\": \"found\"\n}\n```\n\n## Notes\n\n- Data comes from Companies House through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/companies-house/alphabetical-search",
+  "created_at": "2026-12-13T01:57:36.771Z"
+}

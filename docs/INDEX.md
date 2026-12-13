@@ -1,8 +1,8 @@
 # SandBase capability index
 
-3044 capabilities · generated 2026-12-12T20:24:15Z
+3118 capabilities · generated 2026-12-13T04:27:33Z
 
-- [api](#api) (2252)
+- [api](#api) (2326)
 - [audio](#audio) (164)
 - [embedding](#embedding) (2)
 - [image](#image) (253)
@@ -269,6 +269,22 @@
 | [`coingecko/simple-price`](models/coingecko/simple-price.md) | 0.008 / call | sync | Get the prices of one or more coins by using their unique Coin API IDs, symbols, or names |
 | [`coingecko/simple-supported-vs-currencies`](models/coingecko/simple-supported-vs-currencies.md) | 0.008 / call | sync | Supported Currencies List from CoinGecko. Returns the official CoinGecko API response unchanged. |
 | [`coingecko/simple-token-price`](models/coingecko/simple-token-price.md) | 0.008 / call | sync | Get one or more token prices using their token contract addresses |
+| [`companies-house/advanced-search`](models/companies-house/advanced-search.md) | 0.01 / call | sync | Search companies by name, free-text registered-office address, dates, status, type and one SIC code. |
+| [`companies-house/alphabetical-search`](models/companies-house/alphabetical-search.md) | 0.01 / call | sync | Read an alphabetical window of company names with opaque previous/next cursors. |
+| [`companies-house/charge`](models/companies-house/charge.md) | 0.01 / call | sync | Read a returned charge identifier, dates, status, entitled parties, particulars and filing links. |
+| [`companies-house/charges`](models/companies-house/charges.md) | 0.01 / call | sync | Read one company-charge page, optionally outstanding charges only. |
+| [`companies-house/company`](models/companies-house/company.md) | 0.01 / call | sync | Read a company overview, deadlines, SICs, former names and available sections. |
+| [`companies-house/dissolved-search`](models/companies-house/dissolved-search.md) | 0.01 / call | sync | Search the historic 1989–2009 dissolved-company index by name, previous name or alphabetical window. |
+| [`companies-house/filing-document`](models/companies-house/filing-document.md) | 0.01 / call | sync | Return a stable public PDF filing link; optionally retrieve PDF bytes through validated redirects, capped at 5 MiB. |
+| [`companies-house/filings`](models/companies-house/filings.md) | 0.01 / call | sync | Read one filing-history page, optionally filtered by category, with annotations and stable document links. |
+| [`companies-house/insolvency`](models/companies-house/insolvency.md) | 0.01 / call | sync | Read published insolvency cases for a company with an available insolvency page. |
+| [`companies-house/name-availability`](models/companies-house/name-availability.md) | 0.01 / call | sync | Read the source name-conflict check. |
+| [`companies-house/officer-appointments`](models/companies-house/officer-appointments.md) | 0.01 / call | sync | Read one page of appointments for an officer identifier returned by the website, optionally current appointments only. |
+| [`companies-house/officers`](models/companies-house/officers.md) | 0.01 / call | sync | Read one company-officer page, including public appointment details; optionally current officers only. |
+| [`companies-house/persons-with-significant-control`](models/companies-house/persons-with-significant-control.md) | 0.01 / call | sync | Read public PSC records, statements or explicit exemption information for a company. |
+| [`companies-house/psc-latest-part`](models/companies-house/psc-latest-part.md) | 0.01 / call | sync | To collect the statements, exemptions and late PSC filings in the latest daily snapshot part. |
+| [`companies-house/psc-status`](models/companies-house/psc-status.md) | 0.01 / call | sync | Before loading or refreshing a copy of the whole PSC register, to learn which daily snapshot is current, fetch its… |
+| [`companies-house/search`](models/companies-house/search.md) | 0.01 / call | sync | Search one page of public company, officer or disqualification results. |
 | [`congress/trades`](models/congress/trades.md) | ~0.00905 | sync | Get US Congress members' financial disclosures and stock trades (member, ticker, transaction type, amount range, and… |
 | [`crunchbase/investor-profile`](models/crunchbase/investor-profile.md) | 0.01 / call | async | Fetch a comprehensive investor profile by permalink/slug. Makes two API calls: one to retrieve investor-specific data… |
 | [`crunchbase/organization-profile`](models/crunchbase/organization-profile.md) | 0.02 / call | async | Fetch a single organization's full profile by its slug (permalink). Returns the organization's properties including… |
@@ -827,6 +843,13 @@
 | [`facebook/search-pages`](models/facebook/search-pages.md) | ~0.123 | sync | Search Facebook Pages by keyword, optionally narrowed to a location, and get structured page profiles (name, category,… |
 | [`facebook/search-post`](models/facebook/search-post.md) | 0.028571 / call | sync | Search public Facebook posts by keyword with optional inclusive date-range filters and cursor pagination. Use it to… |
 | [`facebook/search-posts`](models/facebook/search-posts.md) | ~0.03 | sync | Search public Facebook posts by keyword, optionally filtered by location, and get structured post records (text,… |
+| [`fec/candidates`](models/fec/candidates.md) | 0.01 / call | sync | Find a federal candidate's FEC candidate ID and principal campaign committee before asking for totals, filings or… |
+| [`fec/committee-totals`](models/fec/committee-totals.md) | 0.01 / call | sync | How much a campaign, PAC or party committee raised, spent and has on hand in a cycle. |
+| [`fec/committees`](models/fec/committees.md) | 0.01 / call | sync | Resolve a campaign, PAC or party committee to its FEC committee ID, or list the committees linked to a candidate. |
+| [`fec/disbursements`](models/fec/disbursements.md) | 0.01 / call | sync | See what a campaign, PAC or party committee spent money on, or which committees paid a vendor or another committee. |
+| [`fec/filings`](models/fec/filings.md) | 0.01 / call | sync | List a committee's or candidate's FEC filings, find the latest quarterly report, or get links to the filed documents. |
+| [`fec/independent-expenditures`](models/fec/independent-expenditures.md) | 0.01 / call | sync | Who spent independently for or against a candidate and how much, or what a super PAC spent on which races. |
+| [`fec/receipt-aggregates`](models/fec/receipt-aggregates.md) | 0.01 / call | sync | Where a committee's individual money comes from: small versus large donors, top states or top employers. |
 | [`financial-datasets/analyst-estimates`](models/financial-datasets/analyst-estimates.md) | 0.02 / call | sync | Get Analyst Estimates from Financial Datasets. Returns the official Financial Datasets API response unchanged. |
 | [`financial-datasets/company-facts`](models/financial-datasets/company-facts.md) | 0.02 / call | sync | Get Company Facts from Financial Datasets. Returns the official Financial Datasets API response unchanged. |
 | [`financial-datasets/earnings`](models/financial-datasets/earnings.md) | 0.02 / call | sync | Get the most recent earnings snapshot for a ticker. Optional change fields are returned only when available. |
@@ -859,8 +882,17 @@
 | [`firecrawl/batch/scrape`](models/firecrawl/batch/scrape.md) | 0.0075 | async | Scrape multiple URLs in a single batch job. Submit a list of URLs and poll for results as each page completes. |
 | [`firecrawl/crawl`](models/firecrawl/crawl.md) | 0.0075 | async | Crawl an entire website starting from a URL. Discovers and scrapes all reachable pages, returning clean markdown for… |
 | [`firecrawl/map`](models/firecrawl/map.md) | 0.0075 / call | sync | Discovers and returns URLs found across a target website. Provide an HTTPS target address and define the maximum link… |
+| [`firecrawl/maps-directions`](models/firecrawl/maps-directions.md) | 0.01 / call | sync | Routes between two addresses, place names, or coordinate pairs. |
+| [`firecrawl/maps-rating-trend`](models/firecrawl/maps-rating-trend.md) | 0.01 / call | sync | Monthly rating trend for one business from its newest 60 reviews (one request): per calendar month the review count,… |
+| [`firecrawl/maps-reviews`](models/firecrawl/maps-reviews.md) | 0.02 / call | sync | Public reviews (e.g. |
+| [`firecrawl/maps-search`](models/firecrawl/maps-search.md) | 0.02 / call | sync | Find businesses such as restaurants, cafes, hotels and shops on Maps by free-text query (name and/or 'category in… |
 | [`firecrawl/scrape`](models/firecrawl/scrape.md) | 0.0075 / call | sync | Scrapes content from target web pages with automatic handling of JavaScript rendering. Returns extracted page data… |
 | [`firecrawl/search`](models/firecrawl/search.md) | 0.015 / call | sync | Searches the web using a text query and returns relevant pages with their titles, descriptions, and source URLs.… |
+| [`firecrawl/trends-interest-by-region`](models/firecrawl/trends-interest-by-region.md) | 0.01 / call | sync | Where a term is most popular: top states, countries, metros or cities. |
+| [`firecrawl/trends-interest-over-time`](models/firecrawl/trends-interest-over-time.md) | 0.01 / call | sync | Trend lines, seasonality, or comparing popularity of terms over a period. |
+| [`firecrawl/trends-related-queries`](models/firecrawl/trends-related-queries.md) | 0.01 / call | sync | Keyword research: what else people search alongside a term, and what is newly rising. |
+| [`firecrawl/trends-suggestions`](models/firecrawl/trends-suggestions.md) | 0.001 / call | sync | Disambiguate a term (Apple the company vs the fruit) before comparing interest. |
+| [`firecrawl/trends-trending-now`](models/firecrawl/trends-trending-now.md) | 0.01 / call | sync | What people are searching for right now in a country; news and breakout topics. |
 | [`flightradar24/flights`](models/flightradar24/flights.md) | 0.01 / call | sync | Get live flights from Flightradar24 by airport, flight number, airline, aircraft type or map bounds, with position,… |
 | [`foreplay/ad-search`](models/foreplay/ad-search.md) | ~0.0525 | sync | Search the Foreplay library of live and past social ads from Facebook, Instagram, TikTok, YouTube and more by keyword,… |
 | [`foreplay/brand-ads`](models/foreplay/brand-ads.md) | ~0.0525 | sync | List the social ads a brand has run by Foreplay brand ID, with creative, copy, platforms, run dates and landing page,… |
@@ -919,13 +951,24 @@
 | [`getapp/software-integrations`](models/getapp/software-integrations.md) | 0.01 / call | async | Retrieve integrations for a software product, including integration names, ratings, and review summaries. |
 | [`getapp/software-pricing`](models/getapp/software-pricing.md) | 0.01 / call | async | Retrieve detailed pricing plans for a software product, including plan names, starting prices, and feature lists per… |
 | [`getapp/software-reviews`](models/getapp/software-reviews.md) | 0.01 / call | async | Retrieve user reviews and rating breakdowns for a software product, including review snippets, individual reviews, and… |
+| [`github/advisory`](models/github/advisory.md) | 0.01 / call | sync | One GitHub Advisory Database record by GHSA id, CVE id or github.com/advisories URL: type (reviewed, unreviewed or… |
+| [`github/file`](models/github/file.md) | 0.002 / call | sync | The text of one file in a public GitHub repository at a branch, tag or commit, given as a raw.githubusercontent.com… |
 | [`github/issue-comments`](models/github/issue-comments.md) | ~0.0012 | sync | List the comments on a GitHub issue or pull request by its URL, oldest first, with each commenter's login, their… |
+| [`github/issue-counts`](models/github/issue-counts.md) | 0.01 / call | sync | Exact issue counts for a repository (pull requests excluded, unlike the repository's open_issues_count): the total for… |
+| [`github/labels`](models/github/labels.md) | 0.01 / call | sync | The labels defined in a repository (name, color, description, whether GitHub-default), one page of up to 100. |
+| [`github/latest-release`](models/github/latest-release.md) | 0.01 / call | sync | The latest published, non-prerelease, non-draft release of a repository with its release notes (Markdown body), tag,… |
+| [`github/malware-advisories`](models/github/malware-advisories.md) | 0.01 / call | sync | Malicious-package advisories from the GitHub Advisory Database (type malware), newest first by default: the package… |
+| [`github/releases`](models/github/releases.md) | 0.01 / call | sync | One page of a repository's releases, newest first, including pre-releases and drafts visible to the public, each with… |
+| [`github/repo-advisories`](models/github/repo-advisories.md) | 0.01 / call | sync | Published security advisories of one GitHub repository (its Security > Advisories tab) by owner/name or URL, or one of… |
 | [`github/repository`](models/github/repository.md) | ~0.0012 | sync | Fetch a GitHub repository's metadata by URL (stars, forks, language, topics, license, and timestamps). |
 | [`github/repository-contributors`](models/github/repository-contributors.md) | ~0.0012 | sync | List the people who have committed to a GitHub repository by repository URL, ordered by number of commits, with each… |
 | [`github/repository-forks`](models/github/repository-forks.md) | ~0.0012 | sync | List the forks of a GitHub repository by repository URL, with each fork's owner, description, stars, language and last… |
 | [`github/repository-issues`](models/github/repository-issues.md) | ~0.0012 | sync | List a GitHub repository's issues and pull requests by repository URL (GitHub lists pull requests as issues), with… |
 | [`github/repository-readme`](models/github/repository-readme.md) | ~0.0012 | sync | Get a GitHub repository's README by repository URL, as the Markdown text the maintainers wrote, with its file name,… |
+| [`github/search-advisories`](models/github/search-advisories.md) | 0.01 / call | sync | Browse and filter the GitHub Advisory Database: reviewed, unreviewed (NVD-imported) or malware advisories by… |
 | [`github/search-issues`](models/github/search-issues.md) | ~0.0024 | sync | Search issues and pull requests across GitHub with GitHub's own search syntax (repo:, is:pr, is:issue, author:,… |
+| [`github/search-repos`](models/github/search-repos.md) | 0.01 / call | sync | Search public GitHub repositories with GitHub's search syntax (free text plus qualifiers such as language:rust,… |
+| [`github/search-users`](models/github/search-users.md) | 0.01 / call | sync | Search public GitHub users and organizations by free text (matched against login and name only) and qualifiers:… |
 | [`github/trending-developers`](models/github/trending-developers.md) | ~0.0012 | sync | List trending GitHub developers (rank, username, name, avatar, and their most popular repository), optionally filtered… |
 | [`github/trending-repositories`](models/github/trending-repositories.md) | ~0.0012 | sync | List GitHub Trending repositories (rank, stars, stars gained today, language, and description), filterable by language… |
 | [`github/user`](models/github/user.md) | ~0.0012 | sync | Fetch a GitHub user's public profile by handle (name, bio, company, location, followers, and repo counts). |
@@ -1456,6 +1499,32 @@
 | [`scholar/search-mixed`](models/scholar/search-mixed.md) | 0.0036 / call | sync | Returns scholarly and academic search results matching a query. Supports filtering by publication year range and… |
 | [`scholar/search-scholar`](models/scholar/search-scholar.md) | 0.0036 / call | sync | Search academic papers on Google Scholar: titles, authors, links, citation counts and snippets, with publication-year… |
 | [`scholar/search-web`](models/scholar/search-web.md) | 0.0036 / call | sync | Returns web search results tailored to academic and research topics. Supports filtering by publication year ranges and… |
+| [`sec-edgar/companies-get`](models/sec-edgar/companies-get.md) | 0.01 / call | sync | A single filer's profile or its complete filing history page by page. |
+| [`sec-edgar/companies-list`](models/sec-edgar/companies-list.md) | 0.01 / call | sync | Bulk collection of every listed filer's profile. |
+| [`sec-edgar/companies-status`](models/sec-edgar/companies-status.md) | 0.01 / call | sync | Before a bulk run of companies_list, or to detect that the ticker index changed. |
+| [`sec-edgar/company`](models/sec-edgar/company.md) | 0.01 / call | sync | Resolve a ticker, CIK or company name to its EDGAR filer profile: CIK, name, tickers, exchanges, SIC, filer category,… |
+| [`sec-edgar/concept`](models/sec-edgar/concept.md) | 0.01 / call | sync | Every reported value of one XBRL concept for a filer (Revenues, NetIncomeLoss, Assets, EarningsPerShareDiluted ...)… |
+| [`sec-edgar/daily-index-changes`](models/sec-edgar/daily-index-changes.md) | 0.01 / call | sync | Incremental collection of new filings since a date; filter forms and 8-K items for M&A events. |
+| [`sec-edgar/daily-index-get`](models/sec-edgar/daily-index-get.md) | 0.01 / call | sync | Details of one accession seen in daily_index_list or daily_index_changes. |
+| [`sec-edgar/daily-index-list`](models/sec-edgar/daily-index-list.md) | 0.01 / call | sync | Collect every filing of a business day, or the day's 8-Ks with given items. |
+| [`sec-edgar/daily-index-status`](models/sec-edgar/daily-index-status.md) | 0.01 / call | sync | To learn which day's index exists before daily_index_list, or to pin a publication. |
+| [`sec-edgar/facts-list`](models/sec-edgar/facts-list.md) | 0.01 / call | sync | Bulk collection of a filer's financial facts. |
+| [`sec-edgar/facts-status`](models/sec-edgar/facts-status.md) | 0.01 / call | sync | Before paging facts_list for a CIK, or to detect that a filer's facts changed. |
+| [`sec-edgar/filing`](models/sec-edgar/filing.md) | 0.01 / call | sync | One filing by accession number: its submission metadata (form, dates, 8-K items) and every document in the filing… |
+| [`sec-edgar/filings`](models/sec-edgar/filings.md) | 0.01 / call | sync | List a filer's EDGAR filings newest first, filtered by form type (10-K, 10-Q, 8-K, S-1, 13F-HR, 4, DEF 14A ...) and… |
+| [`sec-edgar/form-d`](models/sec-edgar/form-d.md) | 0.01 / call | sync | After form_d_search, or with an accession number from a Form D link: how much a startup or fund raised or is raising,… |
+| [`sec-edgar/form-d-search`](models/sec-edgar/form-d-search.md) | 0.01 / call | sync | Private fundraising disclosed to the SEC: which startups or funds filed a Form D this week, a company's Form D history… |
+| [`sec-edgar/holdings-13f`](models/sec-edgar/holdings-13f.md) | 0.01 / call | sync | Form 13F-HR holdings of an institutional investment manager: every position from the XML information table (issuer,… |
+| [`sec-edgar/insider-transactions-get`](models/sec-edgar/insider-transactions-get.md) | 0.01 / call | sync | To read one filing's complete structured content, footnotes included, after insider_transactions_list. |
+| [`sec-edgar/insider-transactions-list`](models/sec-edgar/insider-transactions-list.md) | 0.01 / call | sync | To collect every insider transaction of a quarter in order, or to dump one raw table (DERIV_TRANS, NONDERIV_HOLDING,… |
+| [`sec-edgar/insider-transactions-status`](models/sec-edgar/insider-transactions-status.md) | 0.01 / call | sync | To learn which quarters exist and whether a quarter was re-posted before insider_transactions_list, or to hand the… |
+| [`sec-edgar/ownership-13d13g-changes`](models/sec-edgar/ownership-13d13g-changes.md) | 0.01 / call | sync | To catch up on every 13D/13G filed since a date without re-reading whole days. |
+| [`sec-edgar/ownership-13d13g-get`](models/sec-edgar/ownership-13d13g-get.md) | 0.01 / call | sync | To read one filing's reporting persons and ownership figures when its accession is known. |
+| [`sec-edgar/ownership-13d13g-list`](models/sec-edgar/ownership-13d13g-list.md) | 0.01 / call | sync | To collect every 13D/13G filed on a day; follow next_cursor until has_more is false. |
+| [`sec-edgar/ownership-13d13g-status`](models/sec-edgar/ownership-13d13g-status.md) | 0.01 / call | sync | To learn which day's index exists and how many 13D/13G filings it holds before ownership_13d13g_list, or to pin a… |
+| [`sec-edgar/product-revenue`](models/sec-edgar/product-revenue.md) | 0.01 / call | sync | Reported sales of a named drug or product (Keytruda, Opdivo, Enhertu, Trikafta) by quarter, half-year or year as the… |
+| [`sec-edgar/search`](models/sec-edgar/search.md) | 0.01 / call | sync | Primary-source deal terms across companies: licensing, collaboration, merger and acquisition agreements as filed, with… |
+| [`sec-edgar/sections`](models/sec-edgar/sections.md) | 0.01 / call | sync | Item sections of a 10-K or 10-Q as plain text: Item 1 Business, 1A Risk Factors, 7 MD&A, 8 Financial Statements and so… |
 | [`sec/filings`](models/sec/filings.md) | ~0.00132 | sync | List a public company's SEC EDGAR filings - form type, filing date, accession number, and document links - by ticker,… |
 | [`secform4/13d-filings`](models/secform4/13d-filings.md) | 0.01 / call | async | Returns recent Schedule 13D filings showing significant ownership positions (>5%) in public companies. 13D filers are… |
 | [`secform4/13g-filings`](models/secform4/13g-filings.md) | 0.01 / call | async | Returns recent Schedule 13G filings showing passive ownership positions (>5%) in public companies. 13G filers are… |
@@ -1870,6 +1939,11 @@
 | [`twitter/web/user-tweet-replies`](models/twitter/web/user-tweet-replies.md) | 0.001 / call | sync | Returns a timeline of replies posted by a specific Twitter user. Filter by username and paginate through responses… |
 | [`unsplash/search-photos`](models/unsplash/search-photos.md) | ~0.0033 | sync | Search Unsplash for free stock photos by keyword. Returns image URLs in several sizes, dimensions, alt text, the… |
 | [`upwork/jobs`](models/upwork/jobs.md) | ~0.007 | sync | Search Upwork job postings by keyword, with up to 25 fresh listings per request. |
+| [`uspto/assignments`](models/uspto/assignments.md) | 0.01 / call | sync | You need who owns or has a security interest in a patent or trademark, or the reel/frame of a recorded assignment. |
+| [`uspto/patent-document`](models/uspto/patent-document.md) | 0.01 / call | sync | You have a patent number, publication number or ppubs guid and need the record itself. |
+| [`uspto/patent-search`](models/uspto/patent-search.md) | 0.01 / call | sync | Start here to find patents or publications by title, number, assignee, inventor or classification; pass… |
+| [`uspto/trademark-search`](models/uspto/trademark-search.md) | 0.01 / call | sync | Find trademark serial numbers by mark text; for brand screening use `match: phrase` with `status` and `classes` to… |
+| [`uspto/trademark-status`](models/uspto/trademark-status.md) | 0.01 / call | sync | You have a serial or registration number and need the current status and parties of the mark. |
 | [`vaquill/count`](models/vaquill/count.md) | 0.01 / call | async | Count the law sections in a jurisdiction, corpus, code, title, chapter, or part. |
 | [`vaquill/coverage`](models/vaquill/coverage.md) | 0 | async | List which US law corpora are queryable in each jurisdiction, with live section counts. |
 | [`vaquill/divisions`](models/vaquill/divisions.md) | 0.01 / call | async | Walk a US legal code level by level: titles, chapters, parts, then sections. |

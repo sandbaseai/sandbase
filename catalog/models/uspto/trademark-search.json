@@ -1,0 +1,88 @@
+{
+  "name": "uspto/trademark-search",
+  "display_name": "USPTO Trademark Search",
+  "type": "api",
+  "vendor": "USPTO",
+  "vendor_slug": "uspto",
+  "description": "Find trademark serial numbers by mark text; for brand screening use `match: phrase` with `status` and `classes` to isolate live marks in the relevant classes.",
+  "tags": [
+    "api",
+    "uspto",
+    "company-data"
+  ],
+  "capabilities": [
+    "api",
+    "uspto",
+    "company-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/uspto/trademark-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "text"
+    ],
+    "properties": {
+      "from": {
+        "type": "number",
+        "example": 0,
+        "description": "Zero-based offset; pass the previous page's `next_from`."
+      },
+      "size": {
+        "type": "number",
+        "example": 25,
+        "description": "Size."
+      },
+      "text": {
+        "type": "string",
+        "example": "firecrawl",
+        "description": "Word mark text to search, e.g. `firecrawl`. Wrapping it in double quotes (`\"night hand\"`) defaults `match` to `phrase`; the quotes are not sent."
+      },
+      "alive": {
+        "type": "boolean",
+        "example": false,
+        "description": "Older live/dead filter: true is `status: live`, false is `status: dead`. Prefer `status`; when both are given they must agree."
+      },
+      "match": {
+        "type": "string",
+        "example": "basic",
+        "description": "`basic`: the site's basic word-mark search (phrase or any word in the mark, phrase in the pseudo mark). `phrase`: only marks whose word mark or pseudo mark contains the text as a phrase, e.g. `galaxy sports` finds GALAXY SPORTS but not SPORTS GALAXY. Default: `phrase` for a quoted text, else `basic`."
+      },
+      "owner": {
+        "type": "string",
+        "example": "samsung electronics",
+        "description": "Owner (applicant or registrant) name phrase, matched with up to two words between terms as the site's owner search does, e.g. `samsung electronics`."
+      },
+      "status": {
+        "type": "string",
+        "example": "live",
+        "description": "Status filter as the site defines it: `live` (registered or pending), `registered` (live with a registration number), `pending` (live application without one), `dead` (cancelled or abandoned), `cancelled` (dead with a cancellation date), `abandoned` (dead with an abandonment date). Omitted: all."
+      },
+      "classes": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "description": "Nice international classes; a mark matches when it lists any of them, e.g. `[41]` (education and entertainment) or `[9, 16, 41]` (books and publishing). Classes the registration has since deleted, shown as `(CANCELLED) IC 041`, still match, as on the site."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# USPTO Trademark Search API\n\nSearch US trademark applications and registrations by word mark through Trademark Search (tmsearch.uspto.gov). `match: basic` (default) is the site's basic search: the whole phrase or any of its words in the mark, plus the phrase in the pseudo mark, so a multiword text is broad. `match: phrase` (or a text in double quotes) matches only marks whose word mark or pseudo mark contains the words as one phrase. Optional filters narrow by status (live, registered, pending, dead, cancelled, abandoned), Nice class and owner name, the same filters the site offers. One page of hits with serial number, registration number, status, owner, dates, classes and goods/services.\n\n## When to use\n\nFind trademark serial numbers by mark text; for brand screening use `match: phrase` with `status` and `classes` to isolate live marks in the relevant classes. Pass `hits[].serial_number` to `trademark_status` or `assignments`.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/uspto/trademark-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"text\": \"firecrawl\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `alive` | boolean | No | Older live/dead filter: true is `status: live`, false is `status: dead`. Prefer `status`; when both are given they must agree. |\n| `classes` | array<number> | No | Nice international classes; a mark matches when it lists any of them, e.g. `[41]` (education and entertainment) or `[9, 16, 41]` (books and publishing). Classes the registration has since deleted, shown as `(CANCELLED) IC 041`, still match, as on the site. |\n| `from` | number | No | Zero-based offset; pass the previous page's `next_from`. |\n| `match` | string | No | `basic`: the site's basic word-mark search (phrase or any word in the mark, phrase in the pseudo mark). `phrase`: only marks whose word mark or pseudo mark contains the text as a phrase, e.g. `galaxy sports` finds GALAXY SPORTS but not SPORTS GALAXY. Default: `phrase` for a quoted text, else `basic`. |\n| `owner` | string | No | Owner (applicant or registrant) name phrase, matched with up to two words between terms as the site's owner search does, e.g. `samsung electronics`. |\n| `size` | number | No | Size. |\n| `status` | string | No | Status filter as the site defines it: `live` (registered or pending), `registered` (live with a registration number), `pending` (live application without one), `dead` (cancelled or abandoned), `cancelled` (dead with a cancellation date), `abandoned` (dead with an abandonment date). Omitted: all. |\n| `text` | string | Yes | Word mark text to search, e.g. `firecrawl`. Wrapping it in double quotes (`\"night hand\"`) defaults `match` to `phrase`; the quotes are not sent. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alive_counts\": {\n    \"dead\": 0,\n    \"live\": 1\n  },\n  \"count\": 1,\n  \"from\": 0,\n  \"hits\": [\n    {\n      \"abandon_date\": null,\n      \"alive\": true,\n      \"attorney\": \"Emiah Youman\",\n      \"cancel_date\": null,\n      \"current_basis\": [\n        \"1a\"\n      ],\n      \"drawing_code\": \"4\",\n      \"filed_date\": \"2025-08-28T00:00:00\",\n      \"goods_and_services\": [\n        \"IC 042: Application service provider featuring application programming interface (API) software; Application service provider featuring application programmi...\"\n      ],\n      \"international_classes\": [\n        \"IC 042\"\n      ],\n      \"mark_image_url\": \"https://tmcms-docs.uspto.gov/cases/99363167/mark/large.png\",\n      \"mark_types\": [\n        \"SERVICE MARK\"\n      ],\n      \"owner_names\": [\n        \"Sideguide Technologies, Inc. (CORPORATION; Delaware, USA)\"\n      ],\n      \"pseudo_marks\": [\n        \"FIRE CRAWL\"\n      ],\n      \"registered\": true,\n      \"registration_date\": \"2026-04-07\",\n      \"registration_number\": \"8203243\",\n      \"serial_number\": \"99363167\",\n      \"source_url\": \"https://tmsearch.uspto.gov/search/search-results/99363167\",\n      \"status_code\": 700,\n      \"status_description\": \"REGISTERED\",\n      \"us_classes\": [\n        \"100 101.\"\n      ],\n      \"wordmark\": \"FIRECRAWL\"\n    }\n  ],\n  \"match\": \"basic\",\n  \"next_from\": null,\n  \"observed_at_ms\": 1797128329398,\n  \"source_url\": \"https://tmsearch.uspto.gov/search/search-results?q=firecrawl\",\n  \"text\": \"firecrawl\",\n  \"total\": 1,\n  \"total_relation\": \"eq\"\n}\n```\n\n## Notes\n\n- Data comes from USPTO through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/uspto/trademark-search",
+  "created_at": "2026-12-13T02:03:56.405Z"
+}

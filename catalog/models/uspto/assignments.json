@@ -1,0 +1,73 @@
+{
+  "name": "uspto/assignments",
+  "display_name": "USPTO Assignments",
+  "type": "api",
+  "vendor": "USPTO",
+  "vendor_slug": "uspto",
+  "description": "You need who owns or has a security interest in a patent or trademark, or the reel/frame of a recorded assignment.",
+  "tags": [
+    "api",
+    "uspto",
+    "company-data"
+  ],
+  "capabilities": [
+    "api",
+    "uspto",
+    "company-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/uspto/assignments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "kind",
+      "property",
+      "search_by"
+    ],
+    "properties": {
+      "kind": {
+        "type": "string",
+        "example": "patent",
+        "description": "Kind."
+      },
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "Page."
+      },
+      "property": {
+        "type": "string",
+        "example": "11234567",
+        "description": "The identifier value, e.g. 11234567."
+      },
+      "search_by": {
+        "type": "string",
+        "example": "patentNumber",
+        "description": "Identifier type. patent: patentNumber, applicationNumber (digits, no slash), publicationNumber (US20190069740A1; bare digits get US and A1 added). trademark: serialNumber, registrationNumber."
+      },
+      "rows_per_page": {
+        "type": "number",
+        "example": 25,
+        "description": "Rows per page."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# USPTO Assignments API\n\nRecorded ownership transfers from the USPTO Assignment Center for one patent property (by patent, application or publication number) or one trademark property (by serial or registration number): each recorded assignment with reel/frame, conveyance type, execution and recordation dates, assignors, assignees and correspondent, plus the property's bibliographic summary.\n\n## When to use\n\nYou need who owns or has a security interest in a patent or trademark, or the reel/frame of a recorded assignment.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/uspto/assignments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"kind\": \"patent\", \"property\": \"11234567\", \"search_by\": \"patentNumber\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `kind` | string | Yes | Kind. |\n| `page` | number | No | Page. |\n| `property` | string | Yes | The identifier value, e.g. 11234567. |\n| `rows_per_page` | number | No | Rows per page. |\n| `search_by` | string | Yes | Identifier type. patent: patentNumber, applicationNumber (digits, no slash), publicationNumber (US20190069740A1; bare digits get US and A1 added). trademark: serialNumber, registrationNumber. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"assignments\": [\n    {\n      \"assignees\": [\n        {\n          \"address_lines\": [\n            \"89 A STREET\"\n          ],\n          \"city\": \"NEEDHAM\",\n          \"country\": \"UNITED STATES\",\n          \"name\": \"SHARKNINJA OPERATING LLC\",\n          \"postal_code\": \"02494\",\n          \"state\": \"MASSACHUSETTS\"\n        }\n      ],\n      \"assignors\": [\n        {\n          \"execution_date\": \"11/26/2018\",\n          \"name\": \"THORNE, JASON B.\"\n        }\n      ],\n      \"conveyance\": \"ASSIGNMENT OF ASSIGNOR'S INTEREST\",\n      \"conveyance_code\": 23,\n      \"correspondent\": {\n        \"address_lines\": [\n          \"55 SOUTH COMMERCIAL STREET\"\n        ],\n        \"name\": \"KEVIN J. CARROLL\"\n      },\n      \"execution_date\": \"11/28/2018\",\n      \"frame_number\": 718,\n      \"image_url\": \"https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/47902/718\",\n      \"mail_date\": \"01/07/2019\",\n      \"page_count\": 7,\n      \"recordation_date\": \"01/04/2019\",\n      \"reel_frame\": \"47902/0718\",\n      \"reel_number\": 47902\n    }\n  ],\n  \"kind\": \"patent\",\n  \"next_page\": null,\n  \"observed_at_ms\": 1797128329525,\n  \"page\": 1,\n  \"property\": \"11234567\",\n  \"property_summary\": {\n    \"applicationNumber\": \"16117894\",\n    \"fillingDate\": \"08/30/2018\",\n    \"internationalPublicationDate\": null,\n    \"internationalRegistrationNumber\": null,\n    \"inventionTitle\": \"VACUUM CLEANER TOOL HAVING A ROTATABLE DUCT FOR MOVING BETWEEN A USE POSITION AND STORAGE POSITION ON A VACUUM CLEANER\",\n    \"inventors\": \"THORNE, Jason B.; CALVINO, Alexander; SU, Mingshun; YANG, Robert; CAI, Charlie; HOWES, Gordon; BOND, Brian M.; CORNELIUS, Leanna\",\n    \"issueDate\": \"02/01/2022\",\n    \"patentNumber\": \"11234567\",\n    \"pctNumber\": null,\n    \"pctNumber17\": null,\n    \"propertySequenceNumber\": 0,\n    \"publicIndicator\": \"Y\",\n    \"publicationDate\": \"03/07/2019\",\n    \"publicationNumber\": \"US20190069740A1\"\n  },\n  \"search_by\": \"patentNumber\",\n  \"source_url\": \"https://assignmentcenter.uspto.gov/search/patent\",\n  \"total_rows\": 2\n}\n```\n\n## Notes\n\n- Data comes from USPTO through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/uspto/assignments",
+  "created_at": "2026-12-13T02:03:24.791Z"
+}

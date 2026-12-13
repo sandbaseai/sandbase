@@ -1,0 +1,64 @@
+{
+  "name": "sec-edgar/facts-list",
+  "display_name": "SEC EDGAR Facts List",
+  "type": "api",
+  "vendor": "SEC EDGAR",
+  "vendor_slug": "sec-edgar",
+  "description": "Bulk collection of a filer's financial facts.",
+  "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "capabilities": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sec-edgar/facts-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "cik"
+    ],
+    "properties": {
+      "cik": {
+        "type": "string",
+        "example": "320193",
+        "description": "SEC Central Index Key, with or without leading zeros."
+      },
+      "taxonomy": {
+        "type": "string",
+        "description": "Only this taxonomy (us-gaap, dei, ifrs-full, srt). Default: all. Pattern: ^[a-z][a-z0-9-]{1,30}$."
+      },
+      "page_size": {
+        "type": "number",
+        "example": 10,
+        "description": "Facts per page (default 2000)."
+      },
+      "continuation": {
+        "type": "string",
+        "description": "Opaque cursor from the previous page's meta.page.next_cursor. It pins the publication; when the source has moved on the call fails with invalid_input at /continuation (issue code publication_changed) instead of mixing versions."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# SEC EDGAR Facts List API\n\nEvery XBRL fact of one filer from companyfacts, paged by fact in a deterministic order (taxonomy, tag, unit, then array index): concept, unit, value, start, end, accn, form, filed, fy, fp, frame and is_frame_fact. Restatements are not resolved (the same period and unit can carry several values); fy and fp describe the filing, not the period. Each page re-downloads the document and pins its SHA-256.\n\n## When to use\n\nBulk collection of a filer's financial facts. Use concept for one tag.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sec-edgar/facts-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"cik\": \"320193\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cik` | string | Yes | SEC Central Index Key, with or without leading zeros. |\n| `continuation` | string | No | Opaque cursor from the previous page's meta.page.next_cursor. It pins the publication; when the source has moved on the call fails with invalid_input at /continuation (issue code publication_changed) instead of mixing versions. |\n| `page_size` | number | No | Facts per page (default 2000). |\n| `taxonomy` | string | No | Only this taxonomy (us-gaap, dei, ifrs-full, srt). Default: all. Pattern: ^[a-z][a-z0-9-]{1,30}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"cik\": \"0000320193\",\n  \"count\": 2000,\n  \"entity_name\": \"Apple Inc.\",\n  \"has_more\": true,\n  \"next_offset\": 2000,\n  \"observed_at_ms\": 1797128952204,\n  \"offset\": 0,\n  \"publication_id\": \"f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad\",\n  \"records\": [\n    {\n      \"accn\": \"0001193125-09-153165\",\n      \"concept\": \"dei:EntityCommonStockSharesOutstanding\",\n      \"end\": \"2009-06-27\",\n      \"filed\": \"2009-07-22\",\n      \"form\": \"10-Q\",\n      \"fp\": \"Q3\",\n      \"frame\": \"CY2009Q2I\",\n      \"fy\": 2009,\n      \"is_frame_fact\": true,\n      \"label\": \"Entity Common Stock, Shares Outstanding\",\n      \"publication_id\": \"f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad\",\n      \"retrieved_at\": \"2026-12-13T02:29:12Z\",\n      \"source_record_id\": \"0000320193:dei:EntityCommonStockSharesOutstanding:shares:0001193125-09-153165:-:2009-06-27:0\",\n      \"source_url\": \"https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json\",\n      \"start\": null,\n      \"tag\": \"EntityCommonStockSharesOutstanding\",\n      \"taxonomy\": \"dei\",\n      \"unit\": \"shares\",\n      \"value\": 895816758\n    }\n  ],\n  \"source_url\": \"https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json\",\n  \"taxonomy\": null,\n  \"total_records\": 25604\n}\n```\n\n## Notes\n\n- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sec-edgar/facts-list",
+  "created_at": "2026-12-13T02:01:50.257Z"
+}

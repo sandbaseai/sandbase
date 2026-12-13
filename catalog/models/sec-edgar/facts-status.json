@@ -1,0 +1,51 @@
+{
+  "name": "sec-edgar/facts-status",
+  "display_name": "SEC EDGAR Facts Status",
+  "type": "api",
+  "vendor": "SEC EDGAR",
+  "vendor_slug": "sec-edgar",
+  "description": "Before paging facts_list for a CIK, or to detect that a filer's facts changed.",
+  "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "capabilities": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sec-edgar/facts-status"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "cik"
+    ],
+    "properties": {
+      "cik": {
+        "type": "string",
+        "example": "320193",
+        "description": "SEC Central Index Key, with or without leading zeros."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# SEC EDGAR Facts Status API\n\nVersion check of one filer's XBRL companyfacts document (data.sec.gov sends no ETag or Last-Modified, so the SHA-256 of the body is the publication_id): size, fact, concept and frame-fact counts, per-taxonomy and per-unit counts, earliest and latest filing dates.\n\n## When to use\n\nBefore paging facts_list for a CIK, or to detect that a filer's facts changed.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sec-edgar/facts-status\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"cik\": \"320193\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cik` | string | Yes | SEC Central Index Key, with or without leading zeros. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"cik\": \"0000320193\",\n  \"concept_count\": 520,\n  \"content_hash\": \"f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad\",\n  \"earliest_filed\": \"2009-07-22\",\n  \"entity_name\": \"Apple Inc.\",\n  \"file_url\": \"https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json\",\n  \"frame_fact_count\": 10025,\n  \"hash_source\": \"sha256_of_body\",\n  \"latest_filed\": \"2026-11-06\",\n  \"observed_at_ms\": 1797128952557,\n  \"publication_id\": \"f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad\",\n  \"published_at\": null,\n  \"record_count\": 25604,\n  \"size_bytes\": 3859564,\n  \"source_url\": \"https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json\",\n  \"taxonomies\": [\n    {\n      \"concept_count\": 2,\n      \"fact_count\": 91,\n      \"taxonomy\": \"dei\"\n    }\n  ],\n  \"units\": [\n    {\n      \"fact_count\": 6,\n      \"unit\": \"Store\"\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sec-edgar/facts-status",
+  "created_at": "2026-12-13T02:01:51.662Z"
+}

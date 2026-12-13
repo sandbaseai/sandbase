@@ -1,10 +1,10 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-12T20:24:15Z",
+ "generated_at": "2026-12-13T04:27:33Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3044,
+ "count": 3118,
  "counts_by_type": {
-  "api": 2252,
+  "api": 2326,
   "image": 253,
   "video": 236,
   "audio": 164,
@@ -5406,6 +5406,342 @@
     "usd_per_call": 0.008
    },
    "record": "catalog/models/coingecko/simple-token-price.json"
+  },
+  {
+   "name": "companies-house/advanced-search",
+   "display_name": "Companies House Advanced Search",
+   "type": "api",
+   "vendor": "Companies House",
+   "description": "Search companies by name, free-text registered-office address, dates, status, type and one SIC code.",
+   "tags": [
+    "api",
+    "companies-house",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/companies-house/advanced-search.json"
+  },
+  {
+   "name": "companies-house/alphabetical-search",
+   "display_name": "Companies House Alphabetical Search",
+   "type": "api",
+   "vendor": "Companies House",
+   "description": "Read an alphabetical window of company names with opaque previous/next cursors.",
+   "tags": [
+    "api",
+    "companies-house",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/companies-house/alphabetical-search.json"
+  },
+  {
+   "name": "companies-house/charge",
+   "display_name": "Companies House Charge",
+   "type": "api",
+   "vendor": "Companies House",
+   "description": "Read a returned charge identifier, dates, status, entitled parties, particulars and filing links.",
+   "tags": [
+    "api",
+    "companies-house",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/companies-house/charge.json"
+  },
+  {
+   "name": "companies-house/charges",
+   "display_name": "Companies House Charges",
+   "type": "api",
+   "vendor": "Companies House",
+   "description": "Read one company-charge page, optionally outstanding charges only.",
+   "tags": [
+    "api",
+    "companies-house",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/companies-house/charges.json"
+  },
+  {
+   "name": "companies-house/company",
+   "display_name": "Companies House Company",
+   "type": "api",
+   "vendor": "Companies House",
+   "description": "Read a company overview, deadlines, SICs, former names and available sections.",
+   "tags": [
+    "api",
+    "companies-house",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/companies-house/company.json"
+  },
+  {
+   "name": "companies-house/dissolved-search",
+   "display_name": "Companies House Dissolved Search",
+   "type": "api",
+   "vendor": "Companies House",
+   "description": "Search the historic 1989–2009 dissolved-company index by name, previous name or alphabetical window.",
+   "tags": [
+    "api",
+    "companies-house",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/companies-house/dissolved-search.json"
+  },
+  {
+   "name": "companies-house/filing-document",
+   "display_name": "Companies House Filing Document",
+   "type": "api",
+   "vendor": "Companies House",
+   "description": "Return a stable public PDF filing link; optionally retrieve PDF bytes through validated redirects, capped at 5 MiB.",
+   "tags": [
+    "api",
+    "companies-house",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/companies-house/filing-document.json"
+  },
+  {
+   "name": "companies-house/filings",
+   "display_name": "Companies House Filings",
+   "type": "api",
+   "vendor": "Companies House",
+   "description": "Read one filing-history page, optionally filtered by category, with annotations and stable document links.",
+   "tags": [
+    "api",
+    "companies-house",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/companies-house/filings.json"
+  },
+  {
+   "name": "companies-house/insolvency",
+   "display_name": "Companies House Insolvency",
+   "type": "api",
+   "vendor": "Companies House",
+   "description": "Read published insolvency cases for a company with an available insolvency page.",
+   "tags": [
+    "api",
+    "companies-house",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/companies-house/insolvency.json"
+  },
+  {
+   "name": "companies-house/name-availability",
+   "display_name": "Companies House Name Availability",
+   "type": "api",
+   "vendor": "Companies House",
+   "description": "Read the source name-conflict check.",
+   "tags": [
+    "api",
+    "companies-house",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/companies-house/name-availability.json"
+  },
+  {
+   "name": "companies-house/officer-appointments",
+   "display_name": "Companies House Officer Appointments",
+   "type": "api",
+   "vendor": "Companies House",
+   "description": "Read one page of appointments for an officer identifier returned by the website, optionally current appointments only.",
+   "tags": [
+    "api",
+    "companies-house",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/companies-house/officer-appointments.json"
+  },
+  {
+   "name": "companies-house/officers",
+   "display_name": "Companies House Officers",
+   "type": "api",
+   "vendor": "Companies House",
+   "description": "Read one company-officer page, including public appointment details; optionally current officers only.",
+   "tags": [
+    "api",
+    "companies-house",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/companies-house/officers.json"
+  },
+  {
+   "name": "companies-house/persons-with-significant-control",
+   "display_name": "Companies House Persons With Significant Control",
+   "type": "api",
+   "vendor": "Companies House",
+   "description": "Read public PSC records, statements or explicit exemption information for a company.",
+   "tags": [
+    "api",
+    "companies-house",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/companies-house/persons-with-significant-control.json"
+  },
+  {
+   "name": "companies-house/psc-latest-part",
+   "display_name": "Companies House Psc Latest Part",
+   "type": "api",
+   "vendor": "Companies House",
+   "description": "To collect the statements, exemptions and late PSC filings in the latest daily snapshot part.",
+   "tags": [
+    "api",
+    "companies-house",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/companies-house/psc-latest-part.json"
+  },
+  {
+   "name": "companies-house/psc-status",
+   "display_name": "Companies House Psc Status",
+   "type": "api",
+   "vendor": "Companies House",
+   "description": "Before loading or refreshing a copy of the whole PSC register, to learn which daily snapshot is current, fetch its part files elsewhere and check the totals.",
+   "tags": [
+    "api",
+    "companies-house",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/companies-house/psc-status.json"
+  },
+  {
+   "name": "companies-house/search",
+   "display_name": "Companies House Search",
+   "type": "api",
+   "vendor": "Companies House",
+   "description": "Search one page of public company, officer or disqualification results.",
+   "tags": [
+    "api",
+    "companies-house",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/companies-house/search.json"
   },
   {
    "name": "congress/trades",
@@ -16929,6 +17265,153 @@
    "record": "catalog/models/facebook/search-posts.json"
   },
   {
+   "name": "fec/candidates",
+   "display_name": "FEC Candidates",
+   "type": "api",
+   "vendor": "FEC",
+   "description": "Find a federal candidate's FEC candidate ID and principal campaign committee before asking for totals, filings or independent expenditures.",
+   "tags": [
+    "api",
+    "fec",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fec/candidates.json"
+  },
+  {
+   "name": "fec/committee-totals",
+   "display_name": "FEC Committee Totals",
+   "type": "api",
+   "vendor": "FEC",
+   "description": "How much a campaign, PAC or party committee raised, spent and has on hand in a cycle.",
+   "tags": [
+    "api",
+    "fec",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fec/committee-totals.json"
+  },
+  {
+   "name": "fec/committees",
+   "display_name": "FEC Committees",
+   "type": "api",
+   "vendor": "FEC",
+   "description": "Resolve a campaign, PAC or party committee to its FEC committee ID, or list the committees linked to a candidate.",
+   "tags": [
+    "api",
+    "fec",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fec/committees.json"
+  },
+  {
+   "name": "fec/disbursements",
+   "display_name": "FEC Disbursements",
+   "type": "api",
+   "vendor": "FEC",
+   "description": "See what a campaign, PAC or party committee spent money on, or which committees paid a vendor or another committee.",
+   "tags": [
+    "api",
+    "fec",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fec/disbursements.json"
+  },
+  {
+   "name": "fec/filings",
+   "display_name": "FEC Filings",
+   "type": "api",
+   "vendor": "FEC",
+   "description": "List a committee's or candidate's FEC filings, find the latest quarterly report, or get links to the filed documents.",
+   "tags": [
+    "api",
+    "fec",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fec/filings.json"
+  },
+  {
+   "name": "fec/independent-expenditures",
+   "display_name": "FEC Independent Expenditures",
+   "type": "api",
+   "vendor": "FEC",
+   "description": "Who spent independently for or against a candidate and how much, or what a super PAC spent on which races.",
+   "tags": [
+    "api",
+    "fec",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fec/independent-expenditures.json"
+  },
+  {
+   "name": "fec/receipt-aggregates",
+   "display_name": "FEC Receipt Aggregates",
+   "type": "api",
+   "vendor": "FEC",
+   "description": "Where a committee's individual money comes from: small versus large donors, top states or top employers.",
+   "tags": [
+    "api",
+    "fec",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fec/receipt-aggregates.json"
+  },
+  {
    "name": "financial-datasets/analyst-estimates",
    "display_name": "Financial Datasets Get Analyst Estimates",
    "type": "api",
@@ -17608,6 +18091,90 @@
    "record": "catalog/models/firecrawl/map.json"
   },
   {
+   "name": "firecrawl/maps-directions",
+   "display_name": "Firecrawl Maps Maps Directions",
+   "type": "api",
+   "vendor": "Firecrawl",
+   "description": "Routes between two addresses, place names, or coordinate pairs.",
+   "tags": [
+    "api",
+    "firecrawl",
+    "places"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/firecrawl/maps-directions.json"
+  },
+  {
+   "name": "firecrawl/maps-rating-trend",
+   "display_name": "Firecrawl Maps Maps Rating Trend",
+   "type": "api",
+   "vendor": "Firecrawl",
+   "description": "Monthly rating trend for one business from its newest 60 reviews (one request): per calendar month the review count, average rating and owner responses, plus the same summary as reviews.",
+   "tags": [
+    "api",
+    "firecrawl",
+    "places"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/firecrawl/maps-rating-trend.json"
+  },
+  {
+   "name": "firecrawl/maps-reviews",
+   "display_name": "Firecrawl Maps Maps Reviews",
+   "type": "api",
+   "vendor": "Firecrawl",
+   "description": "Public reviews (e.g.",
+   "tags": [
+    "api",
+    "firecrawl",
+    "places"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.02
+   },
+   "record": "catalog/models/firecrawl/maps-reviews.json"
+  },
+  {
+   "name": "firecrawl/maps-search",
+   "display_name": "Firecrawl Maps Maps Search",
+   "type": "api",
+   "vendor": "Firecrawl",
+   "description": "Find businesses such as restaurants, cafes, hotels and shops on Maps by free-text query (name and/or 'category in city').",
+   "tags": [
+    "api",
+    "firecrawl",
+    "places"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.02
+   },
+   "record": "catalog/models/firecrawl/maps-search.json"
+  },
+  {
    "name": "firecrawl/scrape",
    "display_name": "Firecrawl Page Scraper",
    "type": "api",
@@ -17647,6 +18214,111 @@
     "usd_per_call": 0.015
    },
    "record": "catalog/models/firecrawl/search.json"
+  },
+  {
+   "name": "firecrawl/trends-interest-by-region",
+   "display_name": "Firecrawl Trends Trends Interest by Region",
+   "type": "api",
+   "vendor": "Firecrawl",
+   "description": "Where a term is most popular: top states, countries, metros or cities.",
+   "tags": [
+    "api",
+    "firecrawl",
+    "seo"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/firecrawl/trends-interest-by-region.json"
+  },
+  {
+   "name": "firecrawl/trends-interest-over-time",
+   "display_name": "Firecrawl Trends Trends Interest Over Time",
+   "type": "api",
+   "vendor": "Firecrawl",
+   "description": "Trend lines, seasonality, or comparing popularity of terms over a period.",
+   "tags": [
+    "api",
+    "firecrawl",
+    "seo"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/firecrawl/trends-interest-over-time.json"
+  },
+  {
+   "name": "firecrawl/trends-related-queries",
+   "display_name": "Firecrawl Trends Trends Related Queries",
+   "type": "api",
+   "vendor": "Firecrawl",
+   "description": "Keyword research: what else people search alongside a term, and what is newly rising.",
+   "tags": [
+    "api",
+    "firecrawl",
+    "seo"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/firecrawl/trends-related-queries.json"
+  },
+  {
+   "name": "firecrawl/trends-suggestions",
+   "display_name": "Firecrawl Trends Trends Suggestions",
+   "type": "api",
+   "vendor": "Firecrawl",
+   "description": "Disambiguate a term (Apple the company vs the fruit) before comparing interest.",
+   "tags": [
+    "api",
+    "firecrawl",
+    "seo"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/firecrawl/trends-suggestions.json"
+  },
+  {
+   "name": "firecrawl/trends-trending-now",
+   "display_name": "Firecrawl Trends Trends Trending Now",
+   "type": "api",
+   "vendor": "Firecrawl",
+   "description": "What people are searching for right now in a country; news and breakout topics.",
+   "tags": [
+    "api",
+    "firecrawl",
+    "seo"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/firecrawl/trends-trending-now.json"
   },
   {
    "name": "flightradar24/flights",
@@ -18879,6 +19551,48 @@
    "record": "catalog/models/getapp/software-reviews.json"
   },
   {
+   "name": "github/advisory",
+   "display_name": "GitHub Advisory",
+   "type": "api",
+   "vendor": "GitHub",
+   "description": "One GitHub Advisory Database record by GHSA id, CVE id or github.com/advisories URL: type (reviewed, unreviewed or malware), severity, CVSS v3 and v4, the EPSS exploit probability and percentile, CWE ids with names,…",
+   "tags": [
+    "api",
+    "github",
+    "developer"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/github/advisory.json"
+  },
+  {
+   "name": "github/file",
+   "display_name": "GitHub File",
+   "type": "api",
+   "vendor": "GitHub",
+   "description": "The text of one file in a public GitHub repository at a branch, tag or commit, given as a raw.githubusercontent.com URL, a github.com blob URL, or repo plus path (ref defaults to HEAD, the default branch).",
+   "tags": [
+    "api",
+    "github",
+    "developer"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/github/file.json"
+  },
+  {
    "name": "github/issue-comments",
    "display_name": "GitHub Issue Comments",
    "type": "api",
@@ -18899,6 +19613,132 @@
     "usd_reference": 0.0012
    },
    "record": "catalog/models/github/issue-comments.json"
+  },
+  {
+   "name": "github/issue-counts",
+   "display_name": "GitHub Issue Counts",
+   "type": "api",
+   "vendor": "GitHub",
+   "description": "Exact issue counts for a repository (pull requests excluded, unlike the repository's open_issues_count): the total for the given state plus one count per requested label, from GitHub's issue search.",
+   "tags": [
+    "api",
+    "github",
+    "developer"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/github/issue-counts.json"
+  },
+  {
+   "name": "github/labels",
+   "display_name": "GitHub Labels",
+   "type": "api",
+   "vendor": "GitHub",
+   "description": "The labels defined in a repository (name, color, description, whether GitHub-default), one page of up to 100.",
+   "tags": [
+    "api",
+    "github",
+    "developer"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/github/labels.json"
+  },
+  {
+   "name": "github/latest-release",
+   "display_name": "GitHub Latest Release",
+   "type": "api",
+   "vendor": "GitHub",
+   "description": "The latest published, non-prerelease, non-draft release of a repository with its release notes (Markdown body), tag, publish date, author and downloadable assets.",
+   "tags": [
+    "api",
+    "github",
+    "developer"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/github/latest-release.json"
+  },
+  {
+   "name": "github/malware-advisories",
+   "display_name": "GitHub Malware Advisories",
+   "type": "api",
+   "vendor": "GitHub",
+   "description": "Malicious-package advisories from the GitHub Advisory Database (type malware), newest first by default: the package and ecosystem, the malicious version range, CWE-506 style weaknesses, references (often the OpenSSF…",
+   "tags": [
+    "api",
+    "github",
+    "developer"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/github/malware-advisories.json"
+  },
+  {
+   "name": "github/releases",
+   "display_name": "GitHub Releases",
+   "type": "api",
+   "vendor": "GitHub",
+   "description": "One page of a repository's releases, newest first, including pre-releases and drafts visible to the public, each with tag, name, notes body, publish date and assets.",
+   "tags": [
+    "api",
+    "github",
+    "developer"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/github/releases.json"
+  },
+  {
+   "name": "github/repo-advisories",
+   "display_name": "GitHub Repo Advisories",
+   "type": "api",
+   "vendor": "GitHub",
+   "description": "Published security advisories of one GitHub repository (its Security > Advisories tab) by owner/name or URL, or one of them by GHSA id or github.com/{owner}/{name}/security/advisories/GHSA-...",
+   "tags": [
+    "api",
+    "github",
+    "developer"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/github/repo-advisories.json"
   },
   {
    "name": "github/repository",
@@ -19011,6 +19851,27 @@
    "record": "catalog/models/github/repository-readme.json"
   },
   {
+   "name": "github/search-advisories",
+   "display_name": "GitHub Search Advisories",
+   "type": "api",
+   "vendor": "GitHub",
+   "description": "Browse and filter the GitHub Advisory Database: reviewed, unreviewed (NVD-imported) or malware advisories by ecosystem, severity, CVE, CWE ids, affected packages (name or name@version, up to 100), withdrawal, and…",
+   "tags": [
+    "api",
+    "github",
+    "developer"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/github/search-advisories.json"
+  },
+  {
    "name": "github/search-issues",
    "display_name": "GitHub Issue and PR Search",
    "type": "api",
@@ -19031,6 +19892,48 @@
     "usd_reference": 0.0024
    },
    "record": "catalog/models/github/search-issues.json"
+  },
+  {
+   "name": "github/search-repos",
+   "display_name": "GitHub Search Repos",
+   "type": "api",
+   "vendor": "GitHub",
+   "description": "Search public GitHub repositories with GitHub's search syntax (free text plus qualifiers such as language:rust, stars:>1000, topic:llm, org:firecrawl, created:>2025-01-01), sorted by best match, stars, forks,…",
+   "tags": [
+    "api",
+    "github",
+    "developer"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/github/search-repos.json"
+  },
+  {
+   "name": "github/search-users",
+   "display_name": "GitHub Search Users",
+   "type": "api",
+   "vendor": "GitHub",
+   "description": "Search public GitHub users and organizations by free text (matched against login and name only) and qualifiers: location, primary language, follower count, repository count, account creation date and account type,…",
+   "tags": [
+    "api",
+    "github",
+    "developer"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/github/search-users.json"
   },
   {
    "name": "github/trending-developers",
@@ -30113,6 +31016,552 @@
    "record": "catalog/models/scholar/search-web.json"
   },
   {
+   "name": "sec-edgar/companies-get",
+   "display_name": "SEC EDGAR Companies Get",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "A single filer's profile or its complete filing history page by page.",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/companies-get.json"
+  },
+  {
+   "name": "sec-edgar/companies-list",
+   "display_name": "SEC EDGAR Companies List",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "Bulk collection of every listed filer's profile.",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/companies-list.json"
+  },
+  {
+   "name": "sec-edgar/companies-status",
+   "display_name": "SEC EDGAR Companies Status",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "Before a bulk run of companies_list, or to detect that the ticker index changed.",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/companies-status.json"
+  },
+  {
+   "name": "sec-edgar/company",
+   "display_name": "SEC EDGAR Company",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "Resolve a ticker, CIK or company name to its EDGAR filer profile: CIK, name, tickers, exchanges, SIC, filer category, state of incorporation, fiscal year end, addresses, former names and filing counts.",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/company.json"
+  },
+  {
+   "name": "sec-edgar/concept",
+   "display_name": "SEC EDGAR Concept",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "Every reported value of one XBRL concept for a filer (Revenues, NetIncomeLoss, Assets, EarningsPerShareDiluted ...) straight from the SEC's companyconcept API (or the same concept in companyfacts when companyconcept…",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/concept.json"
+  },
+  {
+   "name": "sec-edgar/daily-index-changes",
+   "display_name": "SEC EDGAR Daily Index Changes",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "Incremental collection of new filings since a date; filter forms and 8-K items for M&A events.",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/daily-index-changes.json"
+  },
+  {
+   "name": "sec-edgar/daily-index-get",
+   "display_name": "SEC EDGAR Daily Index Get",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "Details of one accession seen in daily_index_list or daily_index_changes.",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/daily-index-get.json"
+  },
+  {
+   "name": "sec-edgar/daily-index-list",
+   "display_name": "SEC EDGAR Daily Index List",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "Collect every filing of a business day, or the day's 8-Ks with given items.",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/daily-index-list.json"
+  },
+  {
+   "name": "sec-edgar/daily-index-status",
+   "display_name": "SEC EDGAR Daily Index Status",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "To learn which day's index exists before daily_index_list, or to pin a publication.",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/daily-index-status.json"
+  },
+  {
+   "name": "sec-edgar/facts-list",
+   "display_name": "SEC EDGAR Facts List",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "Bulk collection of a filer's financial facts.",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/facts-list.json"
+  },
+  {
+   "name": "sec-edgar/facts-status",
+   "display_name": "SEC EDGAR Facts Status",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "Before paging facts_list for a CIK, or to detect that a filer's facts changed.",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/facts-status.json"
+  },
+  {
+   "name": "sec-edgar/filing",
+   "display_name": "SEC EDGAR Filing",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "One filing by accession number: its submission metadata (form, dates, 8-K items) and every document in the filing folder with size and direct URL (primary document, exhibits, XBRL instance, full submission text).",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/filing.json"
+  },
+  {
+   "name": "sec-edgar/filings",
+   "display_name": "SEC EDGAR Filings",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "List a filer's EDGAR filings newest first, filtered by form type (10-K, 10-Q, 8-K, S-1, 13F-HR, 4, DEF 14A ...) and filing date.",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/filings.json"
+  },
+  {
+   "name": "sec-edgar/form-d",
+   "display_name": "SEC EDGAR Form D",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "After form_d_search, or with an accession number from a Form D link: how much a startup or fund raised or is raising, who runs it, which exemption it relies on and who sold the offering.",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/form-d.json"
+  },
+  {
+   "name": "sec-edgar/form-d-search",
+   "display_name": "SEC EDGAR Form D Search",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "Private fundraising disclosed to the SEC: which startups or funds filed a Form D this week, a company's Form D history (pass cik), recent Biotechnology raises in California, or new pooled investment funds.",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/form-d-search.json"
+  },
+  {
+   "name": "sec-edgar/holdings-13f",
+   "display_name": "SEC EDGAR Holdings 13F",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "Form 13F-HR holdings of an institutional investment manager: every position from the XML information table (issuer, class, CUSIP, value, shares or principal, put/call, discretion, voting authority).",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/holdings-13f.json"
+  },
+  {
+   "name": "sec-edgar/insider-transactions-get",
+   "display_name": "SEC EDGAR Insider Transactions Get",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "To read one filing's complete structured content, footnotes included, after insider_transactions_list.",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/insider-transactions-get.json"
+  },
+  {
+   "name": "sec-edgar/insider-transactions-list",
+   "display_name": "SEC EDGAR Insider Transactions List",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "To collect every insider transaction of a quarter in order, or to dump one raw table (DERIV_TRANS, NONDERIV_HOLDING, FOOTNOTES ...).",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/insider-transactions-list.json"
+  },
+  {
+   "name": "sec-edgar/insider-transactions-status",
+   "display_name": "SEC EDGAR Insider Transactions Status",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "To learn which quarters exist and whether a quarter was re-posted before insider_transactions_list, or to hand the file URL to a downstream that reads the ZIP itself.",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/insider-transactions-status.json"
+  },
+  {
+   "name": "sec-edgar/ownership-13d13g-changes",
+   "display_name": "SEC EDGAR Ownership 13D13G Changes",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "To catch up on every 13D/13G filed since a date without re-reading whole days.",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/ownership-13d13g-changes.json"
+  },
+  {
+   "name": "sec-edgar/ownership-13d13g-get",
+   "display_name": "SEC EDGAR Ownership 13D13G Get",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "To read one filing's reporting persons and ownership figures when its accession is known.",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/ownership-13d13g-get.json"
+  },
+  {
+   "name": "sec-edgar/ownership-13d13g-list",
+   "display_name": "SEC EDGAR Ownership 13D13G List",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "To collect every 13D/13G filed on a day; follow next_cursor until has_more is false.",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/ownership-13d13g-list.json"
+  },
+  {
+   "name": "sec-edgar/ownership-13d13g-status",
+   "display_name": "SEC EDGAR Ownership 13D13G Status",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "To learn which day's index exists and how many 13D/13G filings it holds before ownership_13d13g_list, or to pin a publication.",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/ownership-13d13g-status.json"
+  },
+  {
+   "name": "sec-edgar/product-revenue",
+   "display_name": "SEC EDGAR Product Revenue",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "Reported sales of a named drug or product (Keytruda, Opdivo, Enhertu, Trikafta) by quarter, half-year or year as the company filed them with the SEC, including alliance and collaboration revenue lines and the US or…",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/product-revenue.json"
+  },
+  {
+   "name": "sec-edgar/search",
+   "display_name": "SEC EDGAR Search",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "Primary-source deal terms across companies: licensing, collaboration, merger and acquisition agreements as filed, with upfront, milestone, royalty and per-share values.",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/search.json"
+  },
+  {
+   "name": "sec-edgar/sections",
+   "display_name": "SEC EDGAR Sections",
+   "type": "api",
+   "vendor": "SEC EDGAR",
+   "description": "Item sections of a 10-K or 10-Q as plain text: Item 1 Business, 1A Risk Factors, 7 MD&A, 8 Financial Statements and so on (10-Q items carry their Part).",
+   "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sec-edgar/sections.json"
+  },
+  {
    "name": "sec/filings",
    "display_name": "SEC EDGAR Filings",
    "type": "api",
@@ -38702,6 +40151,111 @@
     "usd_reference": 0.007
    },
    "record": "catalog/models/upwork/jobs.json"
+  },
+  {
+   "name": "uspto/assignments",
+   "display_name": "USPTO Assignments",
+   "type": "api",
+   "vendor": "USPTO",
+   "description": "You need who owns or has a security interest in a patent or trademark, or the reel/frame of a recorded assignment.",
+   "tags": [
+    "api",
+    "uspto",
+    "company-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/uspto/assignments.json"
+  },
+  {
+   "name": "uspto/patent-document",
+   "display_name": "USPTO Patent Document",
+   "type": "api",
+   "vendor": "USPTO",
+   "description": "You have a patent number, publication number or ppubs guid and need the record itself.",
+   "tags": [
+    "api",
+    "uspto",
+    "company-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/uspto/patent-document.json"
+  },
+  {
+   "name": "uspto/patent-search",
+   "display_name": "USPTO Patent Search",
+   "type": "api",
+   "vendor": "USPTO",
+   "description": "Start here to find patents or publications by title, number, assignee, inventor or classification; pass `patents[].guid` to `patent_document`.",
+   "tags": [
+    "api",
+    "uspto",
+    "company-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/uspto/patent-search.json"
+  },
+  {
+   "name": "uspto/trademark-search",
+   "display_name": "USPTO Trademark Search",
+   "type": "api",
+   "vendor": "USPTO",
+   "description": "Find trademark serial numbers by mark text; for brand screening use `match: phrase` with `status` and `classes` to isolate live marks in the relevant classes.",
+   "tags": [
+    "api",
+    "uspto",
+    "company-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/uspto/trademark-search.json"
+  },
+  {
+   "name": "uspto/trademark-status",
+   "display_name": "USPTO Trademark Status",
+   "type": "api",
+   "vendor": "USPTO",
+   "description": "You have a serial or registration number and need the current status and parties of the mark.",
+   "tags": [
+    "api",
+    "uspto",
+    "company-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/uspto/trademark-status.json"
   },
   {
    "name": "vaquill/count",

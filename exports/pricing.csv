@@ -447,6 +447,22 @@ coingecko/search-trending,api,CoinGecko,per_call,0.008,,,,,,sync,POST /v1/run
 coingecko/simple-price,api,CoinGecko,per_call,0.008,,,,,,sync,POST /v1/run
 coingecko/simple-supported-vs-currencies,api,CoinGecko,per_call,0.008,,,,,,sync,POST /v1/run
 coingecko/simple-token-price,api,CoinGecko,per_call,0.008,,,,,,sync,POST /v1/run
+companies-house/advanced-search,api,Companies House,per_call,0.01,,,,,,sync,POST /v1/run
+companies-house/alphabetical-search,api,Companies House,per_call,0.01,,,,,,sync,POST /v1/run
+companies-house/charge,api,Companies House,per_call,0.01,,,,,,sync,POST /v1/run
+companies-house/charges,api,Companies House,per_call,0.01,,,,,,sync,POST /v1/run
+companies-house/company,api,Companies House,per_call,0.01,,,,,,sync,POST /v1/run
+companies-house/dissolved-search,api,Companies House,per_call,0.01,,,,,,sync,POST /v1/run
+companies-house/filing-document,api,Companies House,per_call,0.01,,,,,,sync,POST /v1/run
+companies-house/filings,api,Companies House,per_call,0.01,,,,,,sync,POST /v1/run
+companies-house/insolvency,api,Companies House,per_call,0.01,,,,,,sync,POST /v1/run
+companies-house/name-availability,api,Companies House,per_call,0.01,,,,,,sync,POST /v1/run
+companies-house/officer-appointments,api,Companies House,per_call,0.01,,,,,,sync,POST /v1/run
+companies-house/officers,api,Companies House,per_call,0.01,,,,,,sync,POST /v1/run
+companies-house/persons-with-significant-control,api,Companies House,per_call,0.01,,,,,,sync,POST /v1/run
+companies-house/psc-latest-part,api,Companies House,per_call,0.01,,,,,,sync,POST /v1/run
+companies-house/psc-status,api,Companies House,per_call,0.01,,,,,,sync,POST /v1/run
+companies-house/search,api,Companies House,per_call,0.01,,,,,,sync,POST /v1/run
 congress/trades,api,US Congress,usage_based,,,,0.00905,0.00905,,sync,POST /v1/run
 crunchbase/investor-profile,api,Crunchbase,per_call,0.01,,,,,,async,POST /v1/run
 crunchbase/organization-profile,api,Crunchbase,per_call,0.02,,,,,,async,POST /v1/run
@@ -1032,6 +1048,13 @@ facebook/search-companies,api,Facebook,usage_based,,,,0.0011,0.0011,,sync,POST /
 facebook/search-pages,api,Facebook,usage_based,,,,0.123,0.123,,sync,POST /v1/run
 facebook/search-post,api,Facebook,per_call,0.028571,,,,,,sync,POST /v1/run
 facebook/search-posts,api,Facebook,usage_based,,,,0.03,0.03,,sync,POST /v1/run
+fec/candidates,api,FEC,per_call,0.01,,,,,,sync,POST /v1/run
+fec/committee-totals,api,FEC,per_call,0.01,,,,,,sync,POST /v1/run
+fec/committees,api,FEC,per_call,0.01,,,,,,sync,POST /v1/run
+fec/disbursements,api,FEC,per_call,0.01,,,,,,sync,POST /v1/run
+fec/filings,api,FEC,per_call,0.01,,,,,,sync,POST /v1/run
+fec/independent-expenditures,api,FEC,per_call,0.01,,,,,,sync,POST /v1/run
+fec/receipt-aggregates,api,FEC,per_call,0.01,,,,,,sync,POST /v1/run
 financial-datasets/analyst-estimates,api,Financial Datasets,per_call,0.02,,,,,,sync,POST /v1/run
 financial-datasets/company-facts,api,Financial Datasets,per_call,0.02,,,,,,sync,POST /v1/run
 financial-datasets/earnings,api,Financial Datasets,per_call,0.02,,,,,,sync,POST /v1/run
@@ -1064,8 +1087,17 @@ finviz/ticker-sectors,api,Finviz,per_call,0.01,,,,,,async,POST /v1/run
 firecrawl/batch/scrape,api,Firecrawl,formula,,,,0.0075,0.0075,,async,POST /v1/run
 firecrawl/crawl,api,Firecrawl,formula,,,,0.0075,0.0075,,async,POST /v1/run
 firecrawl/map,api,Firecrawl,per_call,0.0075,,,,,,sync,POST /v1/run
+firecrawl/maps-directions,api,Firecrawl,per_call,0.01,,,,,,sync,POST /v1/run
+firecrawl/maps-rating-trend,api,Firecrawl,per_call,0.01,,,,,,sync,POST /v1/run
+firecrawl/maps-reviews,api,Firecrawl,per_call,0.02,,,,,,sync,POST /v1/run
+firecrawl/maps-search,api,Firecrawl,per_call,0.02,,,,,,sync,POST /v1/run
 firecrawl/scrape,api,Firecrawl,per_call,0.0075,,,,,,sync,POST /v1/run
 firecrawl/search,api,Firecrawl,per_call,0.015,,,,,,sync,POST /v1/run
+firecrawl/trends-interest-by-region,api,Firecrawl,per_call,0.01,,,,,,sync,POST /v1/run
+firecrawl/trends-interest-over-time,api,Firecrawl,per_call,0.01,,,,,,sync,POST /v1/run
+firecrawl/trends-related-queries,api,Firecrawl,per_call,0.01,,,,,,sync,POST /v1/run
+firecrawl/trends-suggestions,api,Firecrawl,per_call,0.001,,,,,,sync,POST /v1/run
+firecrawl/trends-trending-now,api,Firecrawl,per_call,0.01,,,,,,sync,POST /v1/run
 flightradar24/flights,api,Flightradar24,per_call,0.01,,,,,,sync,POST /v1/run
 foreplay/ad-search,api,Foreplay,usage_based,,,,0.0525,0.0525,,sync,POST /v1/run
 foreplay/brand-ads,api,Foreplay,usage_based,,,,0.0525,0.0525,,sync,POST /v1/run
@@ -1124,13 +1156,24 @@ getapp/software-details,api,GetApp,per_call,0.01,,,,,,async,POST /v1/run
 getapp/software-integrations,api,GetApp,per_call,0.01,,,,,,async,POST /v1/run
 getapp/software-pricing,api,GetApp,per_call,0.01,,,,,,async,POST /v1/run
 getapp/software-reviews,api,GetApp,per_call,0.01,,,,,,async,POST /v1/run
+github/advisory,api,GitHub,per_call,0.01,,,,,,sync,POST /v1/run
+github/file,api,GitHub,per_call,0.002,,,,,,sync,POST /v1/run
 github/issue-comments,api,GitHub,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
+github/issue-counts,api,GitHub,per_call,0.01,,,,,,sync,POST /v1/run
+github/labels,api,GitHub,per_call,0.01,,,,,,sync,POST /v1/run
+github/latest-release,api,GitHub,per_call,0.01,,,,,,sync,POST /v1/run
+github/malware-advisories,api,GitHub,per_call,0.01,,,,,,sync,POST /v1/run
+github/releases,api,GitHub,per_call,0.01,,,,,,sync,POST /v1/run
+github/repo-advisories,api,GitHub,per_call,0.01,,,,,,sync,POST /v1/run
 github/repository,api,GitHub,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 github/repository-contributors,api,GitHub,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 github/repository-forks,api,GitHub,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 github/repository-issues,api,GitHub,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 github/repository-readme,api,GitHub,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
+github/search-advisories,api,GitHub,per_call,0.01,,,,,,sync,POST /v1/run
 github/search-issues,api,GitHub,usage_based,,,,0.0024,0.0024,,sync,POST /v1/run
+github/search-repos,api,GitHub,per_call,0.01,,,,,,sync,POST /v1/run
+github/search-users,api,GitHub,per_call,0.01,,,,,,sync,POST /v1/run
 github/trending-developers,api,GitHub,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 github/trending-repositories,api,GitHub,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 github/user,api,GitHub,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
@@ -2088,6 +2131,32 @@ sandbase/video-to-prompt,api,SandBase,formula,,,,0.01,0.01,,sync,POST /v1/run
 scholar/search-mixed,api,Scholar,per_call,0.0036,,,,,,sync,POST /v1/run
 scholar/search-scholar,api,Scholar,per_call,0.0036,,,,,,sync,POST /v1/run
 scholar/search-web,api,Scholar,per_call,0.0036,,,,,,sync,POST /v1/run
+sec-edgar/companies-get,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/companies-list,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/companies-status,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/company,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/concept,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/daily-index-changes,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/daily-index-get,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/daily-index-list,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/daily-index-status,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/facts-list,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/facts-status,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/filing,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/filings,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/form-d,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/form-d-search,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/holdings-13f,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/insider-transactions-get,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/insider-transactions-list,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/insider-transactions-status,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/ownership-13d13g-changes,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/ownership-13d13g-get,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/ownership-13d13g-list,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/ownership-13d13g-status,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/product-revenue,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/search,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
+sec-edgar/sections,api,SEC EDGAR,per_call,0.01,,,,,,sync,POST /v1/run
 sec/filings,api,SEC EDGAR,usage_based,,,,0.00132,0.00132,,sync,POST /v1/run
 secform4/13d-filings,api,SECForm4,per_call,0.01,,,,,,async,POST /v1/run
 secform4/13g-filings,api,SECForm4,per_call,0.01,,,,,,async,POST /v1/run
@@ -2602,6 +2671,11 @@ typesafe/jev-1.13,llm,TypeSafe,per_token,,0.042,0,,,,sync,POST /v1/chat/completi
 typesafe/jev-1.14,llm,TypeSafe,per_token,,0.042,0,,,,sync,POST /v1/chat/completions
 unsplash/search-photos,api,Unsplash,usage_based,,,,0.0033,0.0033,,sync,POST /v1/run
 upwork/jobs,api,Upwork,usage_based,,,,0.007,0.007,,sync,POST /v1/run
+uspto/assignments,api,USPTO,per_call,0.01,,,,,,sync,POST /v1/run
+uspto/patent-document,api,USPTO,per_call,0.01,,,,,,sync,POST /v1/run
+uspto/patent-search,api,USPTO,per_call,0.01,,,,,,sync,POST /v1/run
+uspto/trademark-search,api,USPTO,per_call,0.01,,,,,,sync,POST /v1/run
+uspto/trademark-status,api,USPTO,per_call,0.01,,,,,,sync,POST /v1/run
 vaquill/count,api,Vaquill,per_call,0.01,,,,,,async,POST /v1/run
 vaquill/coverage,api,Vaquill,formula,,,,0,0,,async,POST /v1/run
 vaquill/divisions,api,Vaquill,per_call,0.01,,,,,,async,POST /v1/run

@@ -1,6 +1,6 @@
 # Platforms
 
-243 platforms and model makers, each reachable with one SandBase API key.
+246 platforms and model makers, each reachable with one SandBase API key.
 
 | Platform | Capabilities | Types |
 |---|---|---|
@@ -29,6 +29,8 @@
 | [Tripo3D](tripo3d.md) | 29 | image generation model |
 | [X (Twitter)](x-twitter.md) | 29 | data API |
 | [Facebook](facebook.md) | 28 | data API |
+| [GitHub](github.md) | 27 | data API |
+| [SEC EDGAR](sec-edgar.md) | 27 | data API |
 | [Similarweb](similarweb.md) | 27 | data API |
 | [BFL](bfl.md) | 26 | image generation model, video generation model |
 | [Stability AI](stability-ai.md) | 26 | audio model |
@@ -49,10 +51,11 @@
 | [Pipixia](pipixia.md) | 17 | data API |
 | [SandBase AI](sandbase-ai.md) | 17 | audio model, video generation model |
 | [Anthropic](anthropic.md) | 16 | LLM |
-| [GitHub](github.md) | 16 | data API |
+| [Companies House](companies-house.md) | 16 | data API |
 | [Lemon8](lemon8.md) | 16 | data API |
 | [1688](1688.md) | 15 | data API |
 | [Amazon](amazon.md) | 14 | data API |
+| [Firecrawl](firecrawl.md) | 14 | data API |
 | [AAA](aaa.md) | 13 | data API |
 | [MarketBeat](marketbeat.md) | 13 | data API |
 | [Epic Games Store](epic-games-store.md) | 12 | data API |
@@ -81,6 +84,7 @@
 | [Shop](shop.md) | 8 | data API |
 | [TikTok Shop](tiktok-shop.md) | 8 | data API |
 | [Toutiao](toutiao.md) | 8 | data API |
+| [FEC](fec.md) | 7 | data API |
 | [Hitem3D](hitem3d.md) | 7 | image generation model |
 | [Spotify](spotify.md) | 7 | data API |
 | [Telegram](telegram.md) | 7 | data API |
@@ -105,7 +109,6 @@
 | [Zillow](zillow.md) | 6 | data API |
 | [ACE Studio](ace-studio.md) | 5 | audio model |
 | [Finviz](finviz.md) | 5 | data API |
-| [Firecrawl](firecrawl.md) | 5 | data API |
 | [G2](g2.md) | 5 | data API |
 | [Google Hotels](google-hotels.md) | 5 | data API |
 | [hyper3d](hyper3d.md) | 5 | image generation model |
@@ -113,6 +116,7 @@
 | [Naver](naver.md) | 5 | data API |
 | [Opoint](opoint.md) | 5 | data API |
 | [Resemble AI](resemble-ai.md) | 5 | audio model |
+| [USPTO](uspto.md) | 5 | data API |
 | [Vela Breakout](vela-breakout.md) | 5 | data API |
 | [Walmart](walmart.md) | 5 | data API |
 | [WeChat Search](wechat-search.md) | 5 | data API |
@@ -233,7 +237,6 @@
 | [pixal3d](pixal3d.md) | 1 | image generation model |
 | [Querit](querit.md) | 1 | data API |
 | [reconviagen](reconviagen.md) | 1 | image generation model |
-| [SEC EDGAR](sec-edgar.md) | 1 | data API |
 | [Segari](segari.md) | 1 | data API |
 | [Shopee](shopee.md) | 1 | data API |
 | [Snapchat](snapchat.md) | 1 | data API |

@@ -1,0 +1,43 @@
+{
+  "name": "companies-house/psc-status",
+  "display_name": "Companies House Psc Status",
+  "type": "api",
+  "vendor": "Companies House",
+  "vendor_slug": "companies-house",
+  "description": "Before loading or refreshing a copy of the whole PSC register, to learn which daily snapshot is current, fetch its part files elsewhere and check the totals.",
+  "tags": [
+    "api",
+    "companies-house",
+    "business-registry"
+  ],
+  "capabilities": [
+    "api",
+    "companies-house",
+    "business-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/companies-house/psc-status"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Companies House Psc Status API\n\nPSC bulk snapshot version check (source/status) from download.companieshouse.gov.uk/en_pscdata.html: the snapshot date, the single-file snapshot and the N numbered parts with Content-Length, ETag and Last-Modified (HEAD), and the register totals (persons_of_significant_control_count, statements_count, exemptions_count, generated_at) read from the last line of the last part, which is downloaded and inflated. Parts 1 to N-1 (31 to 80 MB compressed, hundreds of MB inflated) and the 2.5 GB single file are beyond what one call may fetch and hold, so their URLs and validators are the hand-off; they are never downloaded. publication_id is <snapshot_date>:<last part ETag>.\n\n## When to use\n\nBefore loading or refreshing a copy of the whole PSC register, to learn which daily snapshot is current, fetch its part files elsewhere and check the totals. Per-company PSC reads stay on persons_with_significant_control.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/companies-house/psc-status\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"full_snapshot\": {\n    \"etag\": \"c6bf84a64ba02ce3c71a7ea8c0778604-320\",\n    \"file_url\": \"https://download.companieshouse.gov.uk/persons-with-significant-control-snapshot-2026-12-12.zip\",\n    \"last_modified\": \"Sat, 12 Dec 2026 07:28:24 GMT\",\n    \"size_bytes\": 2682181219\n  },\n  \"generated_at\": \"2026-12-12T07:11:38Z\",\n  \"latest_part\": {\n    \"entry_name\": \"psc-snapshot-2026-12-12_33of33.txt\",\n    \"etag\": \"9e781370cf4a34e7ee092516a8996113-2\",\n    \"file_url\": \"https://download.companieshouse.gov.uk/psc-snapshot-2026-12-12_33of33.zip\",\n    \"index\": 33,\n    \"last_modified\": \"Sat, 12 Dec 2026 07:28:23 GMT\",\n    \"record_count\": 249152,\n    \"size_bytes\": 16395248,\n    \"uncompressed_bytes\": 86730063\n  },\n  \"observed_at_ms\": 1797128937035,\n  \"page_last_updated\": \"12/12/2026 07:28hrs\",\n  \"part_count\": 33,\n  \"parts\": [\n    {\n      \"etag\": \"b8f8b7065cb58c3bc8570f82ca86fdb3-11\",\n      \"file_url\": \"https://download.companieshouse.gov.uk/psc-snapshot-2026-12-12_1of33.zip\",\n      \"index\": 1,\n      \"last_modified\": \"Sat, 12 Dec 2026 07:21:09 GMT\",\n      \"size_bytes\": 86635945\n    }\n  ],\n  \"publication_id\": \"2026-12-12:9e781370cf4a34e7ee092516a8996113-2\",\n  \"retrieved_at\": \"2026-12-13T02:28:57Z\",\n  \"snapshot_date\": \"2026-12-12\",\n  \"source_url\": \"https://download.companieshouse.gov.uk/en_pscdata.html\",\n  \"totals\": {\n    \"exemptions_count\": 109,\n    \"generated_at\": \"2026-12-12T07:11:38Z\",\n    \"persons_of_significant_control_count\": 15306484,\n    \"statements_count\": 942559\n  }\n}\n```\n\n## Notes\n\n- Data comes from Companies House through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/companies-house/psc-status",
+  "created_at": "2026-12-13T01:57:47.959Z"
+}

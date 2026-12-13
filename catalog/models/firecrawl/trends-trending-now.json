@@ -1,0 +1,54 @@
+{
+  "name": "firecrawl/trends-trending-now",
+  "display_name": "Firecrawl Trends Trends Trending Now",
+  "type": "api",
+  "vendor": "Firecrawl",
+  "vendor_slug": "firecrawl",
+  "description": "What people are searching for right now in a country; news and breakout topics.",
+  "tags": [
+    "api",
+    "firecrawl",
+    "seo"
+  ],
+  "capabilities": [
+    "api",
+    "firecrawl",
+    "seo"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/firecrawl/trends-trending-now"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "geo": {
+        "type": "string",
+        "example": "US",
+        "description": "Two-letter country code. Pattern: ^[A-Z]{2}$."
+      },
+      "hours": {
+        "type": "number",
+        "example": 24,
+        "description": "Look-back window in hours (168 = 7 days)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Firecrawl Trends Trends Trending Now API\n\nTrends 'Trending now': searches surging in a country over the past 4, 24 or 48 hours or 7 days, in 's order. Each trend has approximate search volume, percent increase, UTC start (and end once it is no longer active), 's category names, the related searches grouped into it, and an Explore link.\n\n## When to use\n\nWhat people are searching for right now in a country; news and breakout topics.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/firecrawl/trends-trending-now\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `geo` | string | No | Two-letter country code. Pattern: ^[A-Z]{2}$. |\n| `hours` | number | No | Look-back window in hours (168 = 7 days). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"geo\": \"US\",\n  \"hours\": 24,\n  \"observed_at_ms\": 1797128263115,\n  \"source_url\": \"https://trends.firecrawl.dev/trending?geo=US&hours=24\",\n  \"trends\": [\n    {\n      \"active\": true,\n      \"categories\": [\n        \"Other\"\n      ],\n      \"ended_at\": null,\n      \"explore_url\": \"https://trends.firecrawl.dev/explore?q=army+navy+game&geo=US&date=now+1-d\",\n      \"increase_percent\": 1000,\n      \"related_queries\": [\n        \"army navy game\"\n      ],\n      \"search_volume\": 1000000,\n      \"started_at\": \"2026-12-12T10:40:00Z\",\n      \"term\": \"army navy game\"\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Firecrawl Trends through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/firecrawl/trends-trending-now",
+  "created_at": "2026-12-13T02:15:19.194Z"
+}

@@ -1,0 +1,75 @@
+{
+  "name": "firecrawl/maps-reviews",
+  "display_name": "Firecrawl Maps Maps Reviews",
+  "type": "api",
+  "vendor": "Firecrawl",
+  "vendor_slug": "firecrawl",
+  "description": "Public reviews (e.g.",
+  "tags": [
+    "api",
+    "firecrawl",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "firecrawl",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/firecrawl/maps-reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "feature_id"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "example": "newest",
+        "description": "Review order: relevance, newest, highest or lowest (case-insensitive aliases such as most_relevant, most_recent, highest_rating and lowest_rating are accepted). No oldest-first order is available: read the oldest reviews by paging newest until has_more is false."
+      },
+      "count": {
+        "type": "number",
+        "example": 10,
+        "description": "Reviews to return in this request (page size); the endpoint caps a page at 60. Use cursor for further pages."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Alias for count: reviews to return in this request (1 to 60). Omit when count is set."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "The next_cursor from a previous reviews call with the same feature_id and sort. Omit for the first page. Pattern: ^[1-4]\\.[A-Za-z0-9_=-]{1,512}$."
+      },
+      "language": {
+        "type": "string",
+        "example": "en",
+        "description": "Language translates review text into (hl), e.g. en, es, ru, pt-BR. Default en. Pattern: ^[a-z]{2,3}(-[A-Za-z]{2,4})?$."
+      },
+      "feature_id": {
+        "type": "string",
+        "example": "0x808580f112dc711d:0xbfb3fcde3487fb40",
+        "description": "Maps feature id, e.g. 0x808580f112dc711d:0xbfb3fcde3487fb40 (the !1s… segment of a Maps place URL). Pattern: ^0x[0-9a-fA-F]{1,16}:0x[0-9a-fA-F]{1,16}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.02
+  },
+  "readme": "# Firecrawl Maps Maps Reviews API\n\nPublic reviews (e.g. restaurant reviews) for one business identified by its Maps feature_id (0x..:0x.., from search or a Maps URL). One request returns 1 to 60 reviews in the chosen order with rating, timestamp, text, images and the owner's response, plus a summary with the owner response rate over the returned sample. Pass next_cursor as cursor, with the same feature_id and sort, to read older reviews page by page until has_more is false. language sets the language reviews are translated into (default en).\n\n## When to use\n\nPublic reviews (e.g. restaurant reviews) for one business identified by its Maps feature_id (0x..:0x.., from search or a Maps URL). One request returns 1 to 60 reviews in the chosen order with rating, timestamp, text, images and the owner's response, plus a summary with the owner response rate over the returned sample. Pass next_cursor as cursor, with the same feature_id and sort, to read older reviews page by page until has_more is false. language sets the language reviews are translated into (default en).\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/firecrawl/maps-reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"feature_id\": \"0x808580f112dc711d:0xbfb3fcde3487fb40\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `count` | number | No | Reviews to return in this request (page size); the endpoint caps a page at 60. Use cursor for further pages. |\n| `cursor` | string | No | The next_cursor from a previous reviews call with the same feature_id and sort. Omit for the first page. Pattern: ^[1-4]\\.[A-Za-z0-9_=-]{1,512}$. |\n| `feature_id` | string | Yes | Maps feature id, e.g. 0x808580f112dc711d:0xbfb3fcde3487fb40 (the !1s… segment of a Maps place URL). Pattern: ^0x[0-9a-fA-F]{1,16}:0x[0-9a-fA-F]{1,16}$. |\n| `language` | string | No | Language translates review text into (hl), e.g. en, es, ru, pt-BR. Default en. Pattern: ^[a-z]{2,3}(-[A-Za-z]{2,4})?$. |\n| `limit` | number | No | Alias for count: reviews to return in this request (1 to 60). Omit when count is set. |\n| `sort` | string | No | Review order: relevance, newest, highest or lowest (case-insensitive aliases such as most_relevant, most_recent, highest_rating and lowest_rating are accepted). No oldest-first order is available: read the oldest reviews by paging newest until has_more is false. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 10,\n  \"feature_id\": \"0x808580f112dc711d:0xbfb3fcde3487fb40\",\n  \"has_more\": true,\n  \"next_cursor\": \"2.Ci8IARInCgoAP72F2ccwRX__EhA38wAlMgJBDtD1QVUAAAAAGgf_Al2ccwRXGAAiAA\",\n  \"observed_at_ms\": 1797128945123,\n  \"reviews\": [\n    {\n      \"author_name\": \"Ed L.\",\n      \"author_photo\": \"https://maps.firecrawl.dev/photo/aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EtL0FMVi1ValVLOWJiZy1TSldwUmN1SFg4dzc1cGZ1QnE0QUF2TjJMUndTM0xCMUpFZ2tEMm1TLTUz...\",\n      \"author_url\": null,\n      \"images\": [],\n      \"language\": \"en\",\n      \"original_text\": null,\n      \"owner_response\": null,\n      \"published_at_ms\": 1797116416316,\n      \"rating\": 3,\n      \"relative_time\": \"3 hours ago\",\n      \"review_id\": \"Ci9DQUlRQUNvZENodHljRjlvT2tSTVNXTkhTMmgwVVV4T1JrUlhZME5SZEZCWlVVRRAB\",\n      \"review_url\": \"https://maps.firecrawl.dev/place/0x808580f112dc711d%3A0xbfb3fcde3487fb40#review-Ci9DQUlRQUNvZENodHljRjlvT2tSTVNXTkhTMmgwVVV4T1JrUlhZME5SZEZCWlVVRRAB\",\n      \"text\": \"Good pizza but extremely slow service. Just ordered a couple of slices from the ready made rack and still ended up waiting over half an hour. They could have...\"\n    }\n  ],\n  \"sort\": \"newest\",\n  \"source_url\": \"https://maps.firecrawl.dev/place/0x808580f112dc711d%3A0xbfb3fcde3487fb40\",\n  \"summary\": {\n    \"owner_response_rate\": 0.8,\n    \"owner_responses\": 8,\n    \"sample_average_rating\": 3.9,\n    \"sample_histogram\": {\n      \"1\": 1,\n      \"2\": 0,\n      \"3\": 3,\n      \"4\": 1,\n      \"5\": 5\n    },\n    \"sample_size\": 10,\n    \"with_text\": 8\n  }\n}\n```\n\n## Notes\n\n- Data comes from Firecrawl Maps through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.02 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/firecrawl/maps-reviews",
+  "created_at": "2026-12-13T02:24:24.304Z"
+}

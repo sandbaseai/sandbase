@@ -1,0 +1,51 @@
+{
+  "name": "firecrawl/trends-suggestions",
+  "display_name": "Firecrawl Trends Trends Suggestions",
+  "type": "api",
+  "vendor": "Firecrawl",
+  "vendor_slug": "firecrawl",
+  "description": "Disambiguate a term (Apple the company vs the fruit) before comparing interest.",
+  "tags": [
+    "api",
+    "firecrawl",
+    "seo"
+  ],
+  "capabilities": [
+    "api",
+    "firecrawl",
+    "seo"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/firecrawl/trends-suggestions"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "query": {
+        "type": "string",
+        "example": "pizz",
+        "description": "Partial or full term to look up."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.001
+  },
+  "readme": "# Firecrawl Trends Trends Suggestions API\n\nTrends topic suggestions for a partial term: Knowledge Graph topics with id, title and type (e.g. /m/0663v Pizza, Dish). Pass an id as a keyword to the other functions to measure the topic (all its names and languages) instead of the literal search term.\n\n## When to use\n\nDisambiguate a term (Apple the company vs the fruit) before comparing interest.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/firecrawl/trends-suggestions\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"pizz\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query` | string | Yes | Partial or full term to look up. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"observed_at_ms\": 1797128261589,\n  \"query\": \"pizz\",\n  \"suggestions\": []\n}\n```\n\n## Notes\n\n- Data comes from Firecrawl Trends through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/firecrawl/trends-suggestions",
+  "created_at": "2026-12-13T02:13:38.642Z"
+}

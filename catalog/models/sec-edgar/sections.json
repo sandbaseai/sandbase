@@ -1,0 +1,82 @@
+{
+  "name": "sec-edgar/sections",
+  "display_name": "SEC EDGAR Sections",
+  "type": "api",
+  "vendor": "SEC EDGAR",
+  "vendor_slug": "sec-edgar",
+  "description": "Item sections of a 10-K or 10-Q as plain text: Item 1 Business, 1A Risk Factors, 7 MD&A, 8 Financial Statements and so on (10-Q items carry their Part).",
+  "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "capabilities": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sec-edgar/sections"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "cik": {
+        "type": "string",
+        "example": "320193",
+        "description": "SEC Central Index Key, with or without leading zeros."
+      },
+      "form": {
+        "type": "string",
+        "example": "10-K",
+        "description": "Form."
+      },
+      "name": {
+        "type": "string",
+        "description": "Filer name; the best EDGAR typeahead match is used."
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Item ids to return, e.g. [\"1A\", \"7\"]. Default: all detected."
+      },
+      "ticker": {
+        "type": "string",
+        "example": "AAPL",
+        "description": "Exchange ticker as EDGAR lists it (BRK-B or BRK.B both work). Pattern: ^[A-Za-z0-9.\\-]{1,12}$."
+      },
+      "max_chars": {
+        "type": "number",
+        "example": 60000,
+        "description": "Per-section text cap."
+      },
+      "accession_number": {
+        "type": "string",
+        "description": "Pattern: ^[0-9]{10}-[0-9]{2}-[0-9]{6}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# SEC EDGAR Sections API\n\nItem sections of a 10-K or 10-Q as plain text: Item 1 Business, 1A Risk Factors, 7 MD&A, 8 Financial Statements and so on (10-Q items carry their Part). Defaults to the filer's latest 10-K; pass form=10-Q or an accession number for another report, and items to keep only some sections.\n\n## When to use\n\nItem sections of a 10-K or 10-Q as plain text: Item 1 Business, 1A Risk Factors, 7 MD&A, 8 Financial Statements and so on (10-Q items carry their Part). Defaults to the filer's latest 10-K; pass form=10-Q or an accession number for another report, and items to keep only some sections.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sec-edgar/sections\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"cik\": \"320193\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `accession_number` | string | No | Pattern: ^[0-9]{10}-[0-9]{2}-[0-9]{6}$. |\n| `cik` | string | No | SEC Central Index Key, with or without leading zeros. |\n| `form` | string | No | Form. |\n| `items` | array<string> | No | Item ids to return, e.g. [\"1A\", \"7\"]. Default: all detected. |\n| `max_chars` | number | No | Per-section text cap. |\n| `name` | string | No | Filer name; the best EDGAR typeahead match is used. |\n| `ticker` | string | No | Exchange ticker as EDGAR lists it (BRK-B or BRK.B both work). Pattern: ^[A-Za-z0-9.\\-]{1,12}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"company\": {\n    \"cik\": \"0000320193\",\n    \"name\": \"Apple Inc.\",\n    \"tickers\": [\n      \"AAPL\"\n    ]\n  },\n  \"count\": 23,\n  \"detected_items\": [\n    {\n      \"char_count\": 20723,\n      \"item\": \"1\",\n      \"part\": \"I\",\n      \"title\": \"Business\"\n    }\n  ],\n  \"document_chars\": 232477,\n  \"document_url\": \"https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\",\n  \"filing\": {\n    \"acceptance_datetime\": \"2026-11-03T13:05:15.000Z\",\n    \"accession_number\": \"0000320193-26-000026\",\n    \"act\": \"34\",\n    \"cik\": \"0000320193\",\n    \"file_number\": \"001-36743\",\n    \"filing_date\": \"2026-11-03\",\n    \"filing_index_url\": \"https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm\",\n    \"film_number\": \"261514222\",\n    \"form\": \"10-K\",\n    \"is_inline_xbrl\": true,\n    \"is_xbrl\": true,\n    \"items\": [],\n    \"primary_document\": \"aapl-20260926.htm\",\n    \"primary_document_description\": \"10-K\",\n    \"primary_document_url\": \"https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\",\n    \"report_date\": \"2026-09-26\",\n    \"size_bytes\": 10902198,\n    \"source_url\": \"https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm\"\n  },\n  \"observed_at_ms\": 1797128962327,\n  \"sections\": [\n    {\n      \"canonical_title\": \"Business\",\n      \"char_count\": 20723,\n      \"item\": \"1\",\n      \"part\": \"I\",\n      \"text\": \"Company Background\\nThe Company designs, manufactures and markets smartphones, personal computers, tablets, wearables and accessories, and sells a variety of ...\",\n      \"title\": \"Business\",\n      \"truncated\": false\n    }\n  ],\n  \"source_url\": \"https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm\"\n}\n```\n\n## Notes\n\n- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sec-edgar/sections",
+  "created_at": "2026-12-13T02:02:09.49Z"
+}

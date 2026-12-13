@@ -1,0 +1,80 @@
+{
+  "name": "github/repo-advisories",
+  "display_name": "GitHub Repo Advisories",
+  "type": "api",
+  "vendor": "GitHub",
+  "vendor_slug": "github",
+  "description": "Published security advisories of one GitHub repository (its Security > Advisories tab) by owner/name or URL, or one of them by GHSA id or github.com/{owner}/{name}/security/advisories/GHSA-...",
+  "tags": [
+    "api",
+    "github",
+    "developer"
+  ],
+  "capabilities": [
+    "api",
+    "github",
+    "developer"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/github/repo-advisories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "github.com repository URL, its /security/advisories page, or one advisory's URL (which selects that advisory). Pattern: ^(?:https?://)?(?:www\\.)?github\\.com/[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}(?:[/?#].*)?$."
+      },
+      "repo": {
+        "type": "string",
+        "example": "owner/name",
+        "description": "Repository as `owner/name` (for example `firecrawl/firecrawl`), or the repository name when paired with `owner`. Provide `repo` (optionally with `owner`) or `url`. Pattern: ^@?/?(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?/)?[A-Za-z0-9._-]{1,100}(?:\\.git)?/?$."
+      },
+      "sort": {
+        "type": "string",
+        "example": "published",
+        "description": "Sort."
+      },
+      "owner": {
+        "type": "string",
+        "description": "Repository owner (user or organization), paired with `repo` as the repository name, for example `owner: \"firecrawl\"`, `repo: \"firecrawl\"`. Pattern: ^@?[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "next_cursor from the previous page. Pattern: ^[A-Za-z0-9+/=%_-]+$."
+      },
+      "ghsa_id": {
+        "type": "string",
+        "description": "GHSA id, for example GHSA-jfh8-c2jp-5v3q. Pattern: ^[Gg][Hh][Ss][Aa](?:-[23456789cfghjmpqrvwxCFGHJMPQRVWX]{4}){3}$."
+      },
+      "per_page": {
+        "type": "number",
+        "example": 30,
+        "description": "Per page."
+      },
+      "direction": {
+        "type": "string",
+        "example": "desc",
+        "description": "Direction."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# GitHub Repo Advisories API\n\nPublished security advisories of one GitHub repository (its Security > Advisories tab) by owner/name or URL, or one of them by GHSA id or github.com/{owner}/{name}/security/advisories/GHSA-... URL: summary, markdown description, severity, CVSS v3/v4, CWEs, affected packages with vulnerable ranges and patched versions (including ecosystems the global database does not cover), credits, publisher and dates. Cursor-paged, newest published first by default. Covers maintainer-published advisories that never reach OSV.dev or the global database. An unknown repository or advisory is not_found.\n\n## When to use\n\nPublished security advisories of one GitHub repository (its Security > Advisories tab) by owner/name or URL, or one of them by GHSA id or github.com/{owner}/{name}/security/advisories/GHSA-... URL: summary, markdown description, severity, CVSS v3/v4, CWEs, affected packages with vulnerable ranges and patched versions (including ecosystems the global database does not cover), credits, publisher and dates. Cursor-paged, newest published first by default. Covers maintainer-published advisories that never reach OSV.dev or the global database. An unknown repository or advisory is not_found.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/github/repo-advisories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cursor` | string | No | next_cursor from the previous page. Pattern: ^[A-Za-z0-9+/=%_-]+$. |\n| `direction` | string | No | Direction. |\n| `ghsa_id` | string | No | GHSA id, for example GHSA-jfh8-c2jp-5v3q. Pattern: ^[Gg][Hh][Ss][Aa](?:-[23456789cfghjmpqrvwxCFGHJMPQRVWX]{4}){3}$. |\n| `owner` | string | No | Repository owner (user or organization), paired with `repo` as the repository name, for example `owner: \"firecrawl\"`, `repo: \"firecrawl\"`. Pattern: ^@?[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$. |\n| `per_page` | number | No | Per page. |\n| `repo` | string | No | Repository as `owner/name` (for example `firecrawl/firecrawl`), or the repository name when paired with `owner`. Provide `repo` (optionally with `owner`) or `url`. Pattern: ^@?/?(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?/)?[A-Za-z0-9._-]{1,100}(?:\\.git)?/?$. |\n| `sort` | string | No | Sort. |\n| `url` | string | No | github.com repository URL, its /security/advisories page, or one advisory's URL (which selects that advisory). Pattern: ^(?:https?://)?(?:www\\.)?github\\.com/[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}(?:[/?#].*)?$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"b2b9f727366dd5506c4bead425add0b0b3ce5714a47e0b688e4f321ffd0a45f8\",\n      \"capability\": \"repositories/repo_advisories\",\n      \"error\": {\n        \"code\": \"missing_option\",\n        \"message\": \"repositories/repo_advisories requires one of repo or url.\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"a5uzrcsnRxZ\",\n      \"feedbackToken\": \"v1.WyJiMmI5ZjcyNzM2NmRkNTUwNmM0YmVhZDQyNWFkZDBiMGIzY2U1NzE0YTQ3ZTBiNjg4ZTRmMzIxZmZkMGE0NWY4IiwiZ2l0aHViLWNvbSIsInJlcG9zaXRvcmllcy9yZXBvX2Fkdmlzb3JpZXMiLDE3OT...\",\n      \"provider\": \"github-com\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from GitHub through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/github/repo-advisories",
+  "created_at": "2026-12-13T01:59:45.026Z"
+}

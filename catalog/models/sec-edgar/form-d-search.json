@@ -1,0 +1,82 @@
+{
+  "name": "sec-edgar/form-d-search",
+  "display_name": "SEC EDGAR Form D Search",
+  "type": "api",
+  "vendor": "SEC EDGAR",
+  "vendor_slug": "sec-edgar",
+  "description": "Private fundraising disclosed to the SEC: which startups or funds filed a Form D this week, a company's Form D history (pass cik), recent Biotechnology raises in California, or new pooled investment funds.",
+  "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "capabilities": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sec-edgar/form-d-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "to": {
+        "type": "string",
+        "example": "2026-12-05",
+        "description": "Latest filing date. Alone, the range starts on 2001-01-01. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "cik": {
+        "type": "string",
+        "description": "Issuer CIK, with or without leading zeros, to list one issuer's notices."
+      },
+      "from": {
+        "type": "string",
+        "example": "2026-12-01",
+        "description": "Earliest filing date. Alone, the range runs to today. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "1-based page of 100 notices; EDGAR serves at most 100 pages."
+      },
+      "query": {
+        "type": "string",
+        "description": "Issuer name or free text matched against the notice; wrap phrases in double quotes."
+      },
+      "state": {
+        "type": "string",
+        "example": "CA",
+        "description": "EDGAR state or country code of the principal place of business, such as CA, NY or 2M (Germany). Pattern: ^[A-Za-z0-9]{2}$."
+      },
+      "industry_group": {
+        "type": "string",
+        "example": "Biotechnology",
+        "description": "Form D industry group as printed on the notice, matched as a phrase: Biotechnology, Pharmaceuticals, Other Health Care, Computers, Telecommunications, Other Technology, Pooled Investment Fund, Investing, Commercial Banking, Insurance, Residential, Commercial, REITS and Finance, Other Real Estate, Oil and Gas, Business Services, Manufacturing, Retailing, Restaurants, Agriculture, Other."
+      },
+      "include_amendments": {
+        "type": "boolean",
+        "example": false,
+        "description": "Also return D/A amendments. Off: amendments are dropped from each page of 100, so a page can hold fewer results."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# SEC EDGAR Form D Search API\n\nSearch SEC Form D notices of exempt offerings (Regulation D private placements: startup rounds, private funds, real estate syndications) by issuer name or free text, industry group, state of the principal place of business, issuer CIK and filing-date window, newest first, 100 notices per page. Each result has the issuer name and CIK, accession number, form D or D/A, filing date, business location, incorporation state, claimed exemptions (Rule 506(b), 506(c), 504, Investment Company Act 3(c)) and links to the notice. Original notices only unless include_amendments is true. Read the offering amount, amount sold, investors and related persons of one notice with form_d.\n\n## When to use\n\nPrivate fundraising disclosed to the SEC: which startups or funds filed a Form D this week, a company's Form D history (pass cik), recent Biotechnology raises in California, or new pooled investment funds. EDGAR full-text search matches query and industry_group against the notice text, so a notice that names the group elsewhere can also match; form_d returns the declared industry group.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sec-edgar/form-d-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"from\": \"2026-12-01\", \"industry_group\": \"Biotechnology\", \"state\": \"CA\", \"to\": \"2026-12-05\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cik` | string | No | Issuer CIK, with or without leading zeros, to list one issuer's notices. |\n| `from` | string | No | Earliest filing date. Alone, the range runs to today. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `include_amendments` | boolean | No | Also return D/A amendments. Off: amendments are dropped from each page of 100, so a page can hold fewer results. |\n| `industry_group` | string | No | Form D industry group as printed on the notice, matched as a phrase: Biotechnology, Pharmaceuticals, Other Health Care, Computers, Telecommunications, Other Technology, Pooled Investment Fund, Investing, Commercial Banking, Insurance, Residential, Commercial, REITS and Finance, Other Real Estate, Oil and Gas, Business Services, Manufacturing, Retailing, Restaurants, Agriculture, Other. |\n| `page` | number | No | 1-based page of 100 notices; EDGAR serves at most 100 pages. |\n| `query` | string | No | Issuer name or free text matched against the notice; wrap phrases in double quotes. |\n| `state` | string | No | EDGAR state or country code of the principal place of business, such as CA, NY or 2M (Germany). Pattern: ^[A-Za-z0-9]{2}$. |\n| `to` | string | No | Latest filing date. Alone, the range starts on 2001-01-01. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 2,\n  \"has_more\": false,\n  \"next_page\": null,\n  \"observed_at_ms\": 1797128954364,\n  \"page\": 1,\n  \"page_size\": 100,\n  \"query\": {\n    \"cik\": null,\n    \"from\": \"2026-12-01\",\n    \"include_amendments\": false,\n    \"industry_group\": \"Biotechnology\",\n    \"page\": 1,\n    \"query\": null,\n    \"state\": \"CA\",\n    \"to\": \"2026-12-05\"\n  },\n  \"results\": [\n    {\n      \"accession_number\": \"0001231919-26-001667\",\n      \"business_location\": \"San Carlos, CA\",\n      \"business_state\": \"CA\",\n      \"cik\": \"0002109704\",\n      \"federal_exemptions\": [\n        \"06b\"\n      ],\n      \"file_number\": \"021-606775\",\n      \"filing_date\": \"2026-12-03\",\n      \"filing_index_url\": \"https://www.sec.gov/Archives/edgar/data/2109704/000123191926001667/0001231919-26-001667-index.htm\",\n      \"form\": \"D\",\n      \"incorporation_state\": \"DE\",\n      \"is_amendment\": false,\n      \"issuer_name\": \"Ventaris Surgical, Inc.\",\n      \"issuers\": [\n        {\n          \"cik\": \"0002109704\",\n          \"name\": \"Ventaris Surgical, Inc.\"\n        }\n      ],\n      \"primary_doc_url\": \"https://www.sec.gov/Archives/edgar/data/2109704/000123191926001667/primary_doc.xml\"\n    }\n  ],\n  \"scanned\": 4,\n  \"source_url\": \"https://efts.sec.gov/LATEST/search-index?forms=D&sort=desc&from=0&q=%22Biotechnology%22&dateRange=custom&startdt=2026-12-01&enddt=2026-12-05&locationCodes=CA\",\n  \"total\": 4,\n  \"total_relation\": \"eq\"\n}\n```\n\n## Notes\n\n- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sec-edgar/form-d-search",
+  "created_at": "2026-12-13T02:01:54.402Z"
+}

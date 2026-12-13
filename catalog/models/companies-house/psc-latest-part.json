@@ -1,0 +1,52 @@
+{
+  "name": "companies-house/psc-latest-part",
+  "display_name": "Companies House Psc Latest Part",
+  "type": "api",
+  "vendor": "Companies House",
+  "vendor_slug": "companies-house",
+  "description": "To collect the statements, exemptions and late PSC filings in the latest daily snapshot part.",
+  "tags": [
+    "api",
+    "companies-house",
+    "business-registry"
+  ],
+  "capabilities": [
+    "api",
+    "companies-house",
+    "business-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/companies-house/psc-latest-part"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "description": "Records per page, default 250."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "next_cursor from a previous page (<offset>@<publication_id>). A cursor issued for an earlier publication fails with invalid_input, issue code publication_changed: restart without a cursor."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Companies House Psc Latest Part API\n\nRecords (records/list) of the last PSC snapshot part only, which carries PSC statements, exemptions and late filings: paged JSON-lines records with the totals line skipped. Each page re-downloads the part (about 5 MB) and checks its ETag against the cursor; a cursor issued for an earlier publication fails with invalid_input at /cursor, issue code publication_changed. PSC records follow persons_with_significant_control (name, kind, notified_on, ceased_on, registration_number, nature_of_control with a derived percentage band); dates of birth keep month and year only, and usual residential addresses and identity verification details are never returned.\n\n## When to use\n\nTo collect the statements, exemptions and late PSC filings in the latest daily snapshot part. The other parts are hand-offs listed by psc_status.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/companies-house/psc-latest-part\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cursor` | string | No | next_cursor from a previous page (<offset>@<publication_id>). A cursor issued for an earlier publication fails with invalid_input, issue code publication_changed: restart without a cursor. |\n| `limit` | number | No | Records per page, default 250. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"etag\": \"9e781370cf4a34e7ee092516a8996113-2\",\n  \"generated_at\": \"2026-12-12T07:11:38Z\",\n  \"last_modified\": \"Sat, 12 Dec 2026 07:28:23 GMT\",\n  \"next_cursor\": \"250@2026-12-12:9e781370cf4a34e7ee092516a8996113-2\",\n  \"observed_at_ms\": 1797128935637,\n  \"offset\": 0,\n  \"part_count\": 33,\n  \"part_index\": 33,\n  \"publication_id\": \"2026-12-12:9e781370cf4a34e7ee092516a8996113-2\",\n  \"records\": [\n    {\n      \"ceased_on\": \"2024-12-01\",\n      \"company_number\": \"OE008213\",\n      \"etag\": \"d2151bb2c39459c4f08a5acb75aee92d6bc5aa92\",\n      \"linked_psc_name\": null,\n      \"notified_on\": \"2023-12-01\",\n      \"publication_id\": \"2026-12-12:9e781370cf4a34e7ee092516a8996113-2\",\n      \"record_type\": \"statement\",\n      \"restrictions_notice_withdrawal_reason\": null,\n      \"retrieved_at\": \"2026-12-13T02:28:55Z\",\n      \"source_kind\": \"persons-with-significant-control-statement\",\n      \"source_record_id\": \"/company/OE008213/persons-with-significant-control-statements/o3z3WD-ON7dKZh6LzWMY__CTVDE\",\n      \"source_url\": \"https://download.companieshouse.gov.uk/psc-snapshot-2026-12-12_33of33.zip\",\n      \"statement\": \"all-beneficial-owners-identified\"\n    }\n  ],\n  \"retrieved_at\": \"2026-12-13T02:28:55Z\",\n  \"returned\": 250,\n  \"size_bytes\": 16395248,\n  \"snapshot_date\": \"2026-12-12\",\n  \"source_url\": \"https://download.companieshouse.gov.uk/psc-snapshot-2026-12-12_33of33.zip\",\n  \"total_records\": 249152\n}\n```\n\n## Notes\n\n- Data comes from Companies House through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/companies-house/psc-latest-part",
+  "created_at": "2026-12-13T01:57:46.921Z"
+}

@@ -1,0 +1,70 @@
+{
+  "name": "sec-edgar/ownership-13d13g-list",
+  "display_name": "SEC EDGAR Ownership 13D13G List",
+  "type": "api",
+  "vendor": "SEC EDGAR",
+  "vendor_slug": "sec-edgar",
+  "description": "To collect every 13D/13G filed on a day; follow next_cursor until has_more is false.",
+  "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "capabilities": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sec-edgar/ownership-13d13g-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "date"
+    ],
+    "properties": {
+      "date": {
+        "type": "string",
+        "example": "2026-12-10",
+        "description": "Business day (YYYY-MM-DD) whose index to read. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "forms": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"SCHEDULE 13D\"]"
+        ],
+        "description": "Subset of the eight Schedule 13D/13G form types as the index spells them. Default: all eight. SCHEDULE 13D|13G[/A] (since 2024-12-18) are structured XML; SC 13D|13G[/A] are legacy free text, returned as index metadata only."
+      },
+      "page_size": {
+        "type": "number",
+        "example": 10,
+        "description": "Filings per page (default 20); each structured filing costs one request."
+      },
+      "continuation": {
+        "type": "string",
+        "description": "Opaque cursor from the previous page's meta.page.next_cursor. It pins the publication; when the source has moved on the call fails with invalid_input at /continuation (issue code publication_changed) instead of mixing versions."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# SEC EDGAR Ownership 13D13G List API\n\nOne page of the Schedule 13D/13G filings of one business day, from the EDGAR daily index (publication pinned by ETag), one record per accession (each filing is indexed under the filer and the subject company; both CIKs are kept in index_entities). For SCHEDULE 13D/13G[/A] filings the primary_doc.xml is fetched and parsed: issuer CIK, name and CUSIPs, class of securities, event date, and every reporting person with voting and dispositive powers, aggregate amount owned and percent of class (13D and 13G spell these tags differently; the record does not). Legacy SC 13D/13G[/A] filings carry index metadata only (structured: false). One request per structured filing, so pages are small.\n\n## When to use\n\nTo collect every 13D/13G filed on a day; follow next_cursor until has_more is false.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sec-edgar/ownership-13d13g-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"date\": \"2026-12-10\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `continuation` | string | No | Opaque cursor from the previous page's meta.page.next_cursor. It pins the publication; when the source has moved on the call fails with invalid_input at /continuation (issue code publication_changed) instead of mixing versions. |\n| `date` | string | Yes | Business day (YYYY-MM-DD) whose index to read. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `forms` | array<string> | No | Subset of the eight Schedule 13D/13G form types as the index spells them. Default: all eight. SCHEDULE 13D/13G[/A] (since 2024-12-18) are structured XML; SC 13D/13G[/A] are legacy free text, returned as index metadata only. |\n| `page_size` | number | No | Filings per page (default 20); each structured filing costs one request. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 20,\n  \"date\": \"2026-12-10\",\n  \"file_url\": \"https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/index.20261210.json\",\n  \"has_more\": true,\n  \"next_offset\": 20,\n  \"observed_at_ms\": 1797128962383,\n  \"offset\": 0,\n  \"publication_id\": \"5445066e9f238b64d4630b6ce41cb6a5\",\n  \"published_at\": \"2026-12-11T03:08:34Z\",\n  \"query\": {\n    \"forms\": [\n      \"SCHEDULE 13D\"\n    ],\n    \"page_size\": 20\n  },\n  \"records\": [\n    {\n      \"accession\": \"0001437749-26-039419\",\n      \"amendment\": true,\n      \"complete_submission_url\": \"https://www.sec.gov/Archives/edgar/data/50471/0001437749-26-039419.txt\",\n      \"cusips\": [\n        \"784933103\"\n      ],\n      \"event_date\": \"2026-11-13\",\n      \"event_date_as_filed\": \"11/13/2026\",\n      \"filer_cik\": \"0000050471\",\n      \"filing_date\": \"2026-12-10\",\n      \"filing_folder_url\": \"https://www.sec.gov/Archives/edgar/data/50471/000143774926039419/\",\n      \"form_type\": \"SCHEDULE 13D/A\",\n      \"index_entities\": [\n        {\n          \"cik\": \"0000050471\",\n          \"name\": \"ReposiTrak, Inc.\"\n        }\n      ],\n      \"issuer_cik\": \"0001004989\",\n      \"issuer_name\": \"SPAR Group, Inc.\",\n      \"primary_doc_url\": \"https://www.sec.gov/Archives/edgar/data/50471/000143774926039419/primary_doc.xml\",\n      \"publication_id\": \"5445066e9f238b64d4630b6ce41cb6a5\",\n      \"reporting_person_count\": 1,\n      \"reporting_persons\": [\n        {\n          \"aggregate_amount_owned\": 19368421,\n          \"cik\": \"0000050471\",\n          \"citizenship_or_organization\": \"NV\",\n          \"comment\": null,\n          \"fund_type\": \"WC\",\n          \"member_group\": null,\n          \"name\": \"ReposiTrak, Inc.\",\n          \"percent_of_class\": 49.8,\n          \"shared_dispositive_power\": 0,\n          \"shared_voting_power\": 0,\n          \"sole_dispositive_power\": 19368421,\n          \"sole_voting_power\": 19368421,\n          \"type_of_reporting_person\": \"CO\"\n        }\n      ],\n      \"retrieved_at\": \"2026-12-13T02:29:18Z\",\n      \"rules\": [],\n      \"schedule\": \"13D\",\n      \"schema_version\": \"X0202\",\n      \"security_class_title\": \"Common Shares, par value $0.01 per share\",\n      \"source_record_id\": \"0001437749-26-039419\",\n      \"source_url\": \"https://www.sec.gov/Archives/edgar/data/50471/000143774926039419/primary_doc.xml\",\n      \"structured\": true,\n      \"structured_note\": null,\n      \"submission_type\": \"SCHEDULE 13D/A\"\n    }\n  ],\n  \"source_url\": \"https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/index.20261210.json\",\n  \"total_records\": 30\n}\n```\n\n## Notes\n\n- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sec-edgar/ownership-13d13g-list",
+  "created_at": "2026-12-13T02:02:03.671Z"
+}

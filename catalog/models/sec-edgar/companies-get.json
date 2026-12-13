@@ -1,0 +1,56 @@
+{
+  "name": "sec-edgar/companies-get",
+  "display_name": "SEC EDGAR Companies Get",
+  "type": "api",
+  "vendor": "SEC EDGAR",
+  "vendor_slug": "sec-edgar",
+  "description": "A single filer's profile or its complete filing history page by page.",
+  "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "capabilities": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sec-edgar/companies-get"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "cik"
+    ],
+    "properties": {
+      "cik": {
+        "type": "string",
+        "example": "320193",
+        "description": "SEC Central Index Key, with or without leading zeros."
+      },
+      "filings_page": {
+        "type": "number",
+        "example": 10,
+        "description": "Which filings page to include: 0 = recent, n = filings.files[n-1]. Omit for the profile only."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# SEC EDGAR Companies Get API\n\nOne company identity record by CIK from its submissions JSON (publication_id = SHA-256 of that document), optionally with one page of its filings: filings_page 0 is filings.recent (up to 1,000 rows), n is the n-th older overflow page filings.files[n-1]; the continuation walks the pages.\n\n## When to use\n\nA single filer's profile or its complete filing history page by page.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sec-edgar/companies-get\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"cik\": \"320193\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cik` | string | Yes | SEC Central Index Key, with or without leading zeros. |\n| `filings_page` | number | No | Which filings page to include: 0 = recent, n = filings.files[n-1]. Omit for the profile only. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"filings\": null,\n  \"filings_page\": null,\n  \"filings_page_count\": 2,\n  \"filings_page_url\": null,\n  \"has_more_filings\": false,\n  \"observed_at_ms\": 1797128946665,\n  \"publication_id\": \"303b9b9a5b32474c109f1760e5035185f7aee83f526b597d6ef276b89eed535a\",\n  \"record\": {\n    \"business_address\": {\n      \"city\": \"CUPERTINO\",\n      \"state_or_country\": \"CA\",\n      \"state_or_country_description\": \"CA\",\n      \"street1\": \"ONE APPLE PARK WAY\",\n      \"street2\": null,\n      \"zip_code\": \"95014\"\n    },\n    \"category\": \"Large accelerated filer\",\n    \"cik\": \"0000320193\",\n    \"content_hash\": \"303b9b9a5b32474c109f1760e5035185f7aee83f526b597d6ef276b89eed535a\",\n    \"ein\": \"942404110\",\n    \"entity_type\": \"operating\",\n    \"exchanges\": [\n      \"Nasdaq\"\n    ],\n    \"filing_count\": 2289,\n    \"filing_files\": [\n      {\n        \"filing_count\": 1287,\n        \"filing_from\": \"1994-01-26\",\n        \"filing_to\": \"2015-10-07\",\n        \"name\": \"CIK0000320193-submissions-001.json\",\n        \"url\": \"https://data.sec.gov/submissions/CIK0000320193-submissions-001.json\"\n      }\n    ],\n    \"fiscal_year_end\": \"0925\",\n    \"former_names\": [\n      {\n        \"from\": \"2007-01-10T05:00:00.000Z\",\n        \"name\": \"APPLE INC\",\n        \"to\": \"2019-08-05T04:00:00.000Z\"\n      }\n    ],\n    \"investor_website\": null,\n    \"latest_filing_date\": \"2026-12-10\",\n    \"lei\": null,\n    \"listings\": [],\n    \"mailing_address\": {\n      \"city\": \"CUPERTINO\",\n      \"state_or_country\": \"CA\",\n      \"state_or_country_description\": \"CA\",\n      \"street1\": \"ONE APPLE PARK WAY\",\n      \"street2\": null,\n      \"zip_code\": \"95014\"\n    },\n    \"name\": \"Apple Inc.\",\n    \"phone\": \"(408) 996-1010\",\n    \"publication_id\": \"303b9b9a5b32474c109f1760e5035185f7aee83f526b597d6ef276b89eed535a\",\n    \"recent_filing_count\": 1002,\n    \"retrieved_at\": \"2026-12-13T02:29:06Z\",\n    \"sic\": \"3571\",\n    \"sic_description\": \"Electronic Computers\",\n    \"source_record_id\": \"0000320193\",\n    \"source_url\": \"https://data.sec.gov/submissions/CIK0000320193.json\",\n    \"state_of_incorporation\": \"CA\",\n    \"submissions_url\": \"https://data.sec.gov/submissions/CIK0000320193.json\",\n    \"tickers\": [\n      \"AAPL\"\n    ],\n    \"website\": null\n  },\n  \"source_url\": \"https://data.sec.gov/submissions/CIK0000320193.json\"\n}\n```\n\n## Notes\n\n- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sec-edgar/companies-get",
+  "created_at": "2026-12-13T02:01:09.478Z"
+}

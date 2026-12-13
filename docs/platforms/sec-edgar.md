@@ -1,9 +1,35 @@
-# SEC EDGAR API: 1 endpoints with pricing and code examples
+# SEC EDGAR API: 27 endpoints with pricing and code examples
 
-Call 1 SEC EDGAR endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 27 SEC EDGAR endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
+| [`sec-edgar/companies-get`](../models/sec-edgar/companies-get.md) | A single filer's profile or its complete filing history page by page. | $0.01 per call |
+| [`sec-edgar/companies-list`](../models/sec-edgar/companies-list.md) | Bulk collection of every listed filer's profile. | $0.01 per call |
+| [`sec-edgar/companies-status`](../models/sec-edgar/companies-status.md) | Before a bulk run of companies_list, or to detect that the ticker index changed. | $0.01 per call |
+| [`sec-edgar/company`](../models/sec-edgar/company.md) | Resolve a ticker, CIK or company name to its EDGAR filer profile: CIK, name, tickers, exchanges, SIC, filer category, state of… | $0.01 per call |
+| [`sec-edgar/concept`](../models/sec-edgar/concept.md) | Every reported value of one XBRL concept for a filer (Revenues, NetIncomeLoss, Assets, EarningsPerShareDiluted ...) straight from the… | $0.01 per call |
+| [`sec-edgar/daily-index-changes`](../models/sec-edgar/daily-index-changes.md) | Incremental collection of new filings since a date; filter forms and 8-K items for M&A events. | $0.01 per call |
+| [`sec-edgar/daily-index-get`](../models/sec-edgar/daily-index-get.md) | Details of one accession seen in daily_index_list or daily_index_changes. | $0.01 per call |
+| [`sec-edgar/daily-index-list`](../models/sec-edgar/daily-index-list.md) | Collect every filing of a business day, or the day's 8-Ks with given items. | $0.01 per call |
+| [`sec-edgar/daily-index-status`](../models/sec-edgar/daily-index-status.md) | To learn which day's index exists before daily_index_list, or to pin a publication. | $0.01 per call |
+| [`sec-edgar/facts-list`](../models/sec-edgar/facts-list.md) | Bulk collection of a filer's financial facts. | $0.01 per call |
+| [`sec-edgar/facts-status`](../models/sec-edgar/facts-status.md) | Before paging facts_list for a CIK, or to detect that a filer's facts changed. | $0.01 per call |
+| [`sec-edgar/filing`](../models/sec-edgar/filing.md) | One filing by accession number: its submission metadata (form, dates, 8-K items) and every document in the filing folder with size and… | $0.01 per call |
+| [`sec-edgar/filings`](../models/sec-edgar/filings.md) | List a filer's EDGAR filings newest first, filtered by form type (10-K, 10-Q, 8-K, S-1, 13F-HR, 4, DEF 14A ...) and filing date. | $0.01 per call |
+| [`sec-edgar/form-d`](../models/sec-edgar/form-d.md) | After form_d_search, or with an accession number from a Form D link: how much a startup or fund raised or is raising, who runs it, which… | $0.01 per call |
+| [`sec-edgar/form-d-search`](../models/sec-edgar/form-d-search.md) | Private fundraising disclosed to the SEC: which startups or funds filed a Form D this week, a company's Form D history (pass cik), recent… | $0.01 per call |
+| [`sec-edgar/holdings-13f`](../models/sec-edgar/holdings-13f.md) | Form 13F-HR holdings of an institutional investment manager: every position from the XML information table (issuer, class, CUSIP, value,… | $0.01 per call |
+| [`sec-edgar/insider-transactions-get`](../models/sec-edgar/insider-transactions-get.md) | To read one filing's complete structured content, footnotes included, after insider_transactions_list. | $0.01 per call |
+| [`sec-edgar/insider-transactions-list`](../models/sec-edgar/insider-transactions-list.md) | To collect every insider transaction of a quarter in order, or to dump one raw table (DERIV_TRANS, NONDERIV_HOLDING, FOOTNOTES ...). | $0.01 per call |
+| [`sec-edgar/insider-transactions-status`](../models/sec-edgar/insider-transactions-status.md) | To learn which quarters exist and whether a quarter was re-posted before insider_transactions_list, or to hand the file URL to a… | $0.01 per call |
+| [`sec-edgar/ownership-13d13g-changes`](../models/sec-edgar/ownership-13d13g-changes.md) | To catch up on every 13D/13G filed since a date without re-reading whole days. | $0.01 per call |
+| [`sec-edgar/ownership-13d13g-get`](../models/sec-edgar/ownership-13d13g-get.md) | To read one filing's reporting persons and ownership figures when its accession is known. | $0.01 per call |
+| [`sec-edgar/ownership-13d13g-list`](../models/sec-edgar/ownership-13d13g-list.md) | To collect every 13D/13G filed on a day; follow next_cursor until has_more is false. | $0.01 per call |
+| [`sec-edgar/ownership-13d13g-status`](../models/sec-edgar/ownership-13d13g-status.md) | To learn which day's index exists and how many 13D/13G filings it holds before ownership_13d13g_list, or to pin a publication. | $0.01 per call |
+| [`sec-edgar/product-revenue`](../models/sec-edgar/product-revenue.md) | Reported sales of a named drug or product (Keytruda, Opdivo, Enhertu, Trikafta) by quarter, half-year or year as the company filed them… | $0.01 per call |
+| [`sec-edgar/search`](../models/sec-edgar/search.md) | Primary-source deal terms across companies: licensing, collaboration, merger and acquisition agreements as filed, with upfront, milestone,… | $0.01 per call |
+| [`sec-edgar/sections`](../models/sec-edgar/sections.md) | Item sections of a 10-K or 10-Q as plain text: Item 1 Business, 1A Risk Factors, 7 MD&A, 8 Financial Statements and so on (10-Q items… | $0.01 per call |
 | [`sec/filings`](../models/sec/filings.md) | List a public company's SEC EDGAR filings - form type, filing date, accession number, and document links - by ticker, company name, or… | about $0.00132 per call |
 
 ## Quick start
@@ -11,7 +37,7 @@ Call 1 SEC EDGAR endpoints through SandBase with one API key: no separate accoun
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "sec/filings"}'
+  -d '{"model": "sec-edgar/companies-get", "cik": "320193"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

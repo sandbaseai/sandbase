@@ -1,0 +1,53 @@
+{
+  "name": "sec-edgar/insider-transactions-status",
+  "display_name": "SEC EDGAR Insider Transactions Status",
+  "type": "api",
+  "vendor": "SEC EDGAR",
+  "vendor_slug": "sec-edgar",
+  "description": "To learn which quarters exist and whether a quarter was re-posted before insider_transactions_list, or to hand the file URL to a downstream that reads the ZIP itself.",
+  "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "capabilities": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sec-edgar/insider-transactions-status"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "quarter": {
+        "type": "string",
+        "description": "Quarter label as in the file name (2026q3). Default: the newest quarter linked on the page. Pattern: ^[0-9]{4}[qQ][1-4]$."
+      },
+      "include_hash": {
+        "type": "boolean",
+        "example": false,
+        "description": "Download the ZIP and report content_hash, tables and record_count (default false: HEAD only)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# SEC EDGAR Insider Transactions Status API\n\nVersion check of one quarterly insider transactions data set (Forms 3/4/5, YYYYqN_form345.zip): the ZIP URL as linked on the SEC's data-sets page (never templated; the path moved in 2026Q2), Last-Modified, Content-Length and the publication id derived from them, plus every quarter the page offers. With include_hash the ZIP (8 to 15 MB) is downloaded for its SHA-256, table list and SUBMISSION row count. Without a quarter, the newest.\n\n## When to use\n\nTo learn which quarters exist and whether a quarter was re-posted before insider_transactions_list, or to hand the file URL to a downstream that reads the ZIP itself.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sec-edgar/insider-transactions-status\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `include_hash` | boolean | No | Download the ZIP and report content_hash, tables and record_count (default false: HEAD only). |\n| `quarter` | string | No | Quarter label as in the file name (2026q3). Default: the newest quarter linked on the page. Pattern: ^[0-9]{4}[qQ][1-4]$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"available_quarters\": [\n    \"2026q3\"\n  ],\n  \"content_hash\": null,\n  \"discovery_url\": \"https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets\",\n  \"file_url\": \"https://www.sec.gov/files/datastandardsinnovation/data/insider-transactions-data-sets/2026q3_form345.zip\",\n  \"hash_source\": null,\n  \"latest_quarter\": \"2026q3\",\n  \"observed_at_ms\": 1797128956840,\n  \"publication_id\": \"2026q3/2026-10-07T15:48:02Z/8660776\",\n  \"published_at\": \"2026-10-07T15:48:02Z\",\n  \"quarter\": \"2026q3\",\n  \"readme_url\": \"https://www.sec.gov/files/insider_transactions_readme.pdf\",\n  \"record_count\": null,\n  \"record_count_table\": null,\n  \"size_bytes\": 8660776,\n  \"size_label\": \"8.26 MB\",\n  \"source_url\": \"https://www.sec.gov/files/datastandardsinnovation/data/insider-transactions-data-sets/2026q3_form345.zip\",\n  \"tables\": null\n}\n```\n\n## Notes\n\n- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sec-edgar/insider-transactions-status",
+  "created_at": "2026-12-13T02:02:00.767Z"
+}

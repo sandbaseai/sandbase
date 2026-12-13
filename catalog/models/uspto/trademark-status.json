@@ -1,0 +1,52 @@
+{
+  "name": "uspto/trademark-status",
+  "display_name": "USPTO Trademark Status",
+  "type": "api",
+  "vendor": "USPTO",
+  "vendor_slug": "uspto",
+  "description": "You have a serial or registration number and need the current status and parties of the mark.",
+  "tags": [
+    "api",
+    "uspto",
+    "company-data"
+  ],
+  "capabilities": [
+    "api",
+    "uspto",
+    "company-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/uspto/trademark-status"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "serial_number": {
+        "type": "string",
+        "description": "8-digit application serial number, e.g. 99363167. Exactly one of serial_number or registration_number. Pattern: ^[0-9]{8}$."
+      },
+      "registration_number": {
+        "type": "string",
+        "description": "US registration number, e.g. 8203243. Pattern: ^[0-9]{6,8}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# USPTO Trademark Status API\n\nTrademark Status and Document Retrieval (tsdr.uspto.gov) record for one application serial number or registration number: mark text, status code and description, key dates, owners, goods and services by class, and prosecution history.\n\n## When to use\n\nYou have a serial or registration number and need the current status and parties of the mark.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/uspto/trademark-status\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `registration_number` | string | No | US registration number, e.g. 8203243. Pattern: ^[0-9]{6,8}$. |\n| `serial_number` | string | No | 8-digit application serial number, e.g. 99363167. Exactly one of serial_number or registration_number. Pattern: ^[0-9]{8}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"066d1abf1bfed8211125d018f27822cd637961d7093d12028d4ee8cf876b5a17\",\n      \"capability\": \"intellectual-property/trademark_status\",\n      \"error\": {\n        \"code\": \"invalid_option\",\n        \"message\": \"The workflow rejected these input options: one of `serial_number` or `registration_number` is required\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"aUwdzYDtfHy\",\n      \"feedbackToken\": \"v1.WyIwNjZkMWFiZjFiZmVkODIxMTEyNWQwMThmMjc4MjJjZDYzNzk2MWQ3MDkzZDEyMDI4ZDRlZThjZjg3NmI1YTE3IiwidXNwdG8tZ292IiwiaW50ZWxsZWN0dWFsLXByb3BlcnR5L3RyYWRlbWFya19zdG...\",\n      \"provider\": \"uspto-gov\",\n      \"providerRequestId\": \"94319110-c833-40dc-8d24-8ff4c60796a8\",\n      \"workflowRunId\": \"94319110-c833-40dc-8d24-8ff4c60796a8\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from USPTO through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/uspto/trademark-status",
+  "created_at": "2026-12-13T02:03:57.497Z"
+}

@@ -1,0 +1,58 @@
+{
+  "name": "sec-edgar/company",
+  "display_name": "SEC EDGAR Company",
+  "type": "api",
+  "vendor": "SEC EDGAR",
+  "vendor_slug": "sec-edgar",
+  "description": "Resolve a ticker, CIK or company name to its EDGAR filer profile: CIK, name, tickers, exchanges, SIC, filer category, state of incorporation, fiscal year end, addresses, former names and filing counts.",
+  "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "capabilities": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sec-edgar/company"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "cik": {
+        "type": "string",
+        "example": "320193",
+        "description": "SEC Central Index Key, with or without leading zeros."
+      },
+      "name": {
+        "type": "string",
+        "description": "Filer name; the best EDGAR typeahead match is used."
+      },
+      "ticker": {
+        "type": "string",
+        "example": "AAPL",
+        "description": "Exchange ticker as EDGAR lists it (BRK-B or BRK.B both work). Pattern: ^[A-Za-z0-9.\\-]{1,12}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# SEC EDGAR Company API\n\nResolve a ticker, CIK or company name to its EDGAR filer profile: CIK, name, tickers, exchanges, SIC, filer category, state of incorporation, fiscal year end, addresses, former names and filing counts. Start here to get the CIK the other functions accept.\n\n## When to use\n\nResolve a ticker, CIK or company name to its EDGAR filer profile: CIK, name, tickers, exchanges, SIC, filer category, state of incorporation, fiscal year end, addresses, former names and filing counts. Start here to get the CIK the other functions accept.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sec-edgar/company\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"cik\": \"320193\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cik` | string | No | SEC Central Index Key, with or without leading zeros. |\n| `name` | string | No | Filer name; the best EDGAR typeahead match is used. |\n| `ticker` | string | No | Exchange ticker as EDGAR lists it (BRK-B or BRK.B both work). Pattern: ^[A-Za-z0-9.\\-]{1,12}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"business_address\": {\n    \"city\": \"CUPERTINO\",\n    \"state_or_country\": \"CA\",\n    \"state_or_country_description\": \"CA\",\n    \"street1\": \"ONE APPLE PARK WAY\",\n    \"street2\": null,\n    \"zip_code\": \"95014\"\n  },\n  \"category\": \"Large accelerated filer\",\n  \"cik\": \"0000320193\",\n  \"ein\": \"942404110\",\n  \"entity_type\": \"operating\",\n  \"exchanges\": [\n    \"Nasdaq\"\n  ],\n  \"filing_count\": 2289,\n  \"fiscal_year_end\": \"0925\",\n  \"former_names\": [\n    {\n      \"from\": \"2007-01-10T05:00:00.000Z\",\n      \"name\": \"APPLE INC\",\n      \"to\": \"2019-08-05T04:00:00.000Z\"\n    }\n  ],\n  \"investor_website\": null,\n  \"latest_filing_date\": \"2026-12-10\",\n  \"lei\": null,\n  \"mailing_address\": {\n    \"city\": \"CUPERTINO\",\n    \"state_or_country\": \"CA\",\n    \"state_or_country_description\": \"CA\",\n    \"street1\": \"ONE APPLE PARK WAY\",\n    \"street2\": null,\n    \"zip_code\": \"95014\"\n  },\n  \"name\": \"Apple Inc.\",\n  \"observed_at_ms\": 1797128946647,\n  \"phone\": \"(408) 996-1010\",\n  \"sic\": \"3571\",\n  \"sic_description\": \"Electronic Computers\",\n  \"source_url\": \"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000320193\",\n  \"state_of_incorporation\": \"CA\",\n  \"submissions_url\": \"https://data.sec.gov/submissions/CIK0000320193.json\",\n  \"tickers\": [\n    \"AAPL\"\n  ],\n  \"website\": null\n}\n```\n\n## Notes\n\n- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sec-edgar/company",
+  "created_at": "2026-12-13T02:01:44.11Z"
+}

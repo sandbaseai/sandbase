@@ -1,0 +1,74 @@
+{
+  "name": "sec-edgar/ownership-13d13g-changes",
+  "display_name": "SEC EDGAR Ownership 13D13G Changes",
+  "type": "api",
+  "vendor": "SEC EDGAR",
+  "vendor_slug": "sec-edgar",
+  "description": "To catch up on every 13D/13G filed since a date without re-reading whole days.",
+  "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "capabilities": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sec-edgar/ownership-13d13g-changes"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "since"
+    ],
+    "properties": {
+      "forms": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"SCHEDULE 13D\"]"
+        ],
+        "description": "Subset of the eight Schedule 13D/13G form types as the index spells them. Default: all eight. SCHEDULE 13D|13G[/A] (since 2024-12-18) are structured XML; SC 13D|13G[/A] are legacy free text, returned as index metadata only."
+      },
+      "since": {
+        "type": "string",
+        "example": "2026-12-08",
+        "description": "First day (YYYY-MM-DD), inclusive. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "until": {
+        "type": "string",
+        "description": "Last day, inclusive. Default: since. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "page_size": {
+        "type": "number",
+        "example": 10,
+        "description": "Filings per page (default 20); each structured filing costs one request."
+      },
+      "continuation": {
+        "type": "string",
+        "description": "Opaque cursor from the previous page's meta.page.next_cursor. It pins the publication; when the source has moved on the call fails with invalid_input at /continuation (issue code publication_changed) instead of mixing versions."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# SEC EDGAR Ownership 13D13G Changes API\n\nSchedule 13D/13G filings added day by day over since..until, from the EDGAR daily index: the same records as ownership_13d13g_list, each stamped change_type `added` and change_date, the cursor moving within a day and then to the next calendar day (days without an index are skipped). The daily index is additions-only; amendments arrive as new 13D/A and 13G/A accessions.\n\n## When to use\n\nTo catch up on every 13D/13G filed since a date without re-reading whole days.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sec-edgar/ownership-13d13g-changes\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"since\": \"2026-12-08\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `continuation` | string | No | Opaque cursor from the previous page's meta.page.next_cursor. It pins the publication; when the source has moved on the call fails with invalid_input at /continuation (issue code publication_changed) instead of mixing versions. |\n| `forms` | array<string> | No | Subset of the eight Schedule 13D/13G form types as the index spells them. Default: all eight. SCHEDULE 13D/13G[/A] (since 2024-12-18) are structured XML; SC 13D/13G[/A] are legacy free text, returned as index metadata only. |\n| `page_size` | number | No | Filings per page (default 20); each structured filing costs one request. |\n| `since` | string | Yes | First day (YYYY-MM-DD), inclusive. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `until` | string | No | Last day, inclusive. Default: since. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 20,\n  \"date\": \"2026-12-08\",\n  \"file_url\": \"https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/index.20261208.json\",\n  \"has_more\": true,\n  \"next_date\": \"2026-12-08\",\n  \"observed_at_ms\": 1797128963062,\n  \"offset\": 0,\n  \"publication_id\": \"5afc0396a76bfa3548aa24d067b969bf\",\n  \"published_at\": \"2026-12-09T03:07:13Z\",\n  \"query\": {\n    \"forms\": [\n      \"SCHEDULE 13D\"\n    ],\n    \"page_size\": 20\n  },\n  \"records\": [\n    {\n      \"accession\": \"0000012208-26-000069\",\n      \"amendment\": true,\n      \"change_date\": \"2026-12-08\",\n      \"change_type\": \"added\",\n      \"complete_submission_url\": \"https://www.sec.gov/Archives/edgar/data/12208/0000012208-26-000069.txt\",\n      \"cusips\": [\n        \"090572207\"\n      ],\n      \"event_date\": \"2026-12-04\",\n      \"event_date_as_filed\": \"12/04/2026\",\n      \"filer_cik\": \"0000940805\",\n      \"filing_date\": \"2026-12-08\",\n      \"filing_folder_url\": \"https://www.sec.gov/Archives/edgar/data/12208/000001220826000069/\",\n      \"form_type\": \"SCHEDULE 13D/A\",\n      \"index_entities\": [\n        {\n          \"cik\": \"0000012208\",\n          \"name\": \"BIO-RAD LABORATORIES, INC.\"\n        }\n      ],\n      \"issuer_cik\": \"0000012208\",\n      \"issuer_name\": \"Bio-Rad Laboratories, Inc.\",\n      \"primary_doc_url\": \"https://www.sec.gov/Archives/edgar/data/12208/000001220826000069/primary_doc.xml\",\n      \"publication_id\": \"5afc0396a76bfa3548aa24d067b969bf\",\n      \"reporting_person_count\": 2,\n      \"reporting_persons\": [\n        {\n          \"aggregate_amount_owned\": 3239498,\n          \"cik\": \"0000940805\",\n          \"citizenship_or_organization\": \"X1\",\n          \"comment\": \"EXPLANATORY NOTE:\\nThis Amendment No. 8 to Schedule 13D (this \\\"Amendment No. 8\\\") amends and supplements the Schedule 13D filed with the Securities and Exchang...\",\n          \"fund_type\": \"OO\",\n          \"member_group\": null,\n          \"name\": \"Norman D. Schwartz\",\n          \"percent_of_class\": 14.8,\n          \"shared_dispositive_power\": 15685,\n          \"shared_voting_power\": 15685,\n          \"sole_dispositive_power\": 3223813,\n          \"sole_voting_power\": 3223813,\n          \"type_of_reporting_person\": \"IN\"\n        }\n      ],\n      \"retrieved_at\": \"2026-12-13T02:29:18Z\",\n      \"rules\": [],\n      \"schedule\": \"13D\",\n      \"schema_version\": \"X0202\",\n      \"security_class_title\": \"Class A Common Stock\",\n      \"source_record_id\": \"0000012208-26-000069\",\n      \"source_url\": \"https://www.sec.gov/Archives/edgar/data/12208/000001220826000069/primary_doc.xml\",\n      \"structured\": true,\n      \"structured_note\": null,\n      \"submission_type\": \"SCHEDULE 13D/A\"\n    }\n  ],\n  \"removals_note\": \"Additions only: the daily index never lists deletions or corrections; amendments arrive as SCHEDULE 13D/A and 13G/A filings, each a new accession.\",\n  \"since\": \"2026-12-08\",\n  \"source_url\": \"https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/index.20261208.json\",\n  \"total_records\": 43,\n  \"until\": \"2026-12-08\"\n}\n```\n\n## Notes\n\n- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sec-edgar/ownership-13d13g-changes",
+  "created_at": "2026-12-13T02:02:02.114Z"
+}

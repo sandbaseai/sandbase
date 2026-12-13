@@ -1,0 +1,66 @@
+{
+  "name": "github/file",
+  "display_name": "GitHub File",
+  "type": "api",
+  "vendor": "GitHub",
+  "vendor_slug": "github",
+  "description": "The text of one file in a public GitHub repository at a branch, tag or commit, given as a raw.githubusercontent.com URL, a github.com blob URL, or repo plus path (ref defaults to HEAD, the default branch).",
+  "tags": [
+    "api",
+    "github",
+    "developer"
+  ],
+  "capabilities": [
+    "api",
+    "github",
+    "developer"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/github/file"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "ref": {
+        "type": "string",
+        "description": "Branch, tag or commit SHA, with repo and path. Defaults to HEAD, the default branch."
+      },
+      "url": {
+        "type": "string",
+        "description": "https://raw.githubusercontent.com/{owner}/{name}/{ref}/{path} or https://github.com/{owner}/{name}/blob/{ref}/{path}. The ref is one segment (branch, tag or SHA) or refs/heads/{branch}. Provide exactly one of url or repo with path. Pattern: ^(?:https?://)?(?:raw\\.githubusercontent\\.com/[^/?#\\s]+/[^/?#\\s]+/|(?:www\\.)?github\\.com/[^/?#\\s]+/[^/?#\\s]+/(?:blob|raw)/)[^?#\\s]+(?:[?#].*)?$."
+      },
+      "path": {
+        "type": "string",
+        "example": "skills/frontend-design/SKILL.md",
+        "description": "File path inside the repository, for example `skills/frontend-design/SKILL.md`."
+      },
+      "repo": {
+        "type": "string",
+        "example": "owner/name",
+        "description": "Repository as `owner/name` (for example `anthropics/skills`), or the repository name when paired with `owner`. Requires path. Pattern: ^@?/?(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?/)?[A-Za-z0-9._-]{1,100}(?:\\.git)?/?$."
+      },
+      "owner": {
+        "type": "string",
+        "description": "Repository owner (user or organization), paired with `repo` as the repository name, for example `owner: \"firecrawl\"`, `repo: \"firecrawl\"`. Pattern: ^@?[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.002
+  },
+  "readme": "# GitHub File API\n\nThe text of one file in a public GitHub repository at a branch, tag or commit, given as a raw.githubusercontent.com URL, a github.com blob URL, or repo plus path (ref defaults to HEAD, the default branch). One ranged GET to raw.githubusercontent.com, which does not use the REST API's 60/hour quota. Returns at most the first 1 MiB: size_bytes is the full size and truncated marks a cut file, reported as partial. A binary or non-UTF-8 file fails with invalid_input (not_text); a missing file, ref or repository is not_found.\n\n## When to use\n\nThe text of one file in a public GitHub repository at a branch, tag or commit, given as a raw.githubusercontent.com URL, a github.com blob URL, or repo plus path (ref defaults to HEAD, the default branch). One ranged GET to raw.githubusercontent.com, which does not use the REST API's 60/hour quota. Returns at most the first 1 MiB: size_bytes is the full size and truncated marks a cut file, reported as partial. A binary or non-UTF-8 file fails with invalid_input (not_text); a missing file, ref or repository is not_found.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/github/file\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `owner` | string | No | Repository owner (user or organization), paired with `repo` as the repository name, for example `owner: \"firecrawl\"`, `repo: \"firecrawl\"`. Pattern: ^@?[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$. |\n| `path` | string | No | File path inside the repository, for example `skills/frontend-design/SKILL.md`. |\n| `ref` | string | No | Branch, tag or commit SHA, with repo and path. Defaults to HEAD, the default branch. |\n| `repo` | string | No | Repository as `owner/name` (for example `anthropics/skills`), or the repository name when paired with `owner`. Requires path. Pattern: ^@?/?(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?/)?[A-Za-z0-9._-]{1,100}(?:\\.git)?/?$. |\n| `url` | string | No | https://raw.githubusercontent.com/{owner}/{name}/{ref}/{path} or https://github.com/{owner}/{name}/blob/{ref}/{path}. The ref is one segment (branch, tag or SHA) or refs/heads/{branch}. Provide exactly one of url or repo with path. Pattern: ^(?:https?://)?(?:raw\\.githubusercontent\\.com/[^/?#\\s]+/[^/?#\\s]+//(?:www\\.)?github\\.com/[^/?#\\s]+/[^/?#\\s]+/(?:blob/raw)/)[^?#\\s]+(?:[?#].*)?$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"7ba15c4a3c82d3abf67bc7c2b82a9adb8a77935b69c9883894e7d7ca7d34d9ce\",\n      \"capability\": \"repositories/file\",\n      \"error\": {\n        \"code\": \"missing_option\",\n        \"message\": \"repositories/file requires one of url or repo or path.\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"a3EV5zDAz4v\",\n      \"feedbackToken\": \"v1.WyI3YmExNWM0YTNjODJkM2FiZjY3YmM3YzJiODJhOWFkYjhhNzc5MzViNjljOTg4Mzg5NGU3ZDdjYTdkMzRkOWNlIiwiZ2l0aHViLWNvbSIsInJlcG9zaXRvcmllcy9maWxlIiwxNzk3MTI4MzA3XQ.2To...\",\n      \"provider\": \"github-com\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from GitHub through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/github/file",
+  "created_at": "2026-12-13T01:59:37.945Z"
+}

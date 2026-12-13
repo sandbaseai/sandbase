@@ -1,0 +1,55 @@
+{
+  "name": "sec-edgar/form-d",
+  "display_name": "SEC EDGAR Form D",
+  "type": "api",
+  "vendor": "SEC EDGAR",
+  "vendor_slug": "sec-edgar",
+  "description": "After form_d_search, or with an accession number from a Form D link: how much a startup or fund raised or is raising, who runs it, which exemption it relies on and who sold the offering.",
+  "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "capabilities": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sec-edgar/form-d"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "accession_number"
+    ],
+    "properties": {
+      "cik": {
+        "type": "string",
+        "example": "2076887",
+        "description": "Issuer CIK, with or without leading zeros. Optional: the accession's first ten digits are tried first (the issuer when it filed itself) and a notice filed by an agent is located through EDGAR full-text search."
+      },
+      "accession_number": {
+        "type": "string",
+        "description": "EDGAR accession number of the Form D or D/A with dashes (0002076887-26-000001), as form_d_search returns it. Pattern: ^[0-9]{10}-[0-9]{2}-[0-9]{6}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# SEC EDGAR Form D API\n\nRead one SEC Form D or D/A notice of an exempt offering by accession number from its primary_doc.xml: issuer identity, address and incorporation, co-issuers, industry group and fund type, revenue or net asset value range, federal exemptions claimed, date of first sale, security types, minimum investment, total offering amount, amount sold and remaining (Indefinite flagged), investor counts including non-accredited investors, sales commissions and finders' fees, sales compensation recipients (broker-dealers, CRD numbers, states solicited), proceeds paid to related persons, and the executive officers, directors and promoters listed as related persons. Amounts are US dollars as filed.\n\n## When to use\n\nAfter form_d_search, or with an accession number from a Form D link: how much a startup or fund raised or is raising, who runs it, which exemption it relies on and who sold the offering.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sec-edgar/form-d\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"accession_number\": \"0002080612-26-000070\", \"cik\": \"2076887\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `accession_number` | string | Yes | EDGAR accession number of the Form D or D/A with dashes (0002076887-26-000001), as form_d_search returns it. Pattern: ^[0-9]{10}-[0-9]{2}-[0-9]{6}$. |\n| `cik` | string | No | Issuer CIK, with or without leading zeros. Optional: the accession's first ten digits are tried first (the issuer when it filed itself) and a notice filed by an agent is located through EDGAR full-text search. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"accession_number\": \"0002080612-26-000070\",\n  \"additional_issuers\": [],\n  \"aggregate_net_asset_value_range\": null,\n  \"amounts_clarification\": null,\n  \"business_combination_clarification\": null,\n  \"date_of_first_sale\": \"2025-06-30\",\n  \"federal_exemptions\": [\n    {\n      \"code\": \"06b\",\n      \"label\": \"Rule 506(b)\"\n    }\n  ],\n  \"filing_index_url\": \"https://www.sec.gov/Archives/edgar/data/2076887/000208061226000070/0002080612-26-000070-index.htm\",\n  \"finders_fees\": {\n    \"amount\": 0,\n    \"is_estimate\": false\n  },\n  \"first_sale_yet_to_occur\": false,\n  \"form\": \"D/A\",\n  \"gross_proceeds_to_related_persons\": {\n    \"amount\": 0,\n    \"is_estimate\": false\n  },\n  \"has_non_accredited_investors\": false,\n  \"industry_group\": \"Pooled Investment Fund\",\n  \"investment_fund_type\": \"Venture Capital Fund\",\n  \"is_40_act_fund\": false,\n  \"is_amendment\": true,\n  \"is_business_combination\": false,\n  \"issuer\": {\n    \"address\": {\n      \"city\": \"AUSTIN\",\n      \"state_or_country\": \"TX\",\n      \"state_or_country_description\": \"TEXAS\",\n      \"street1\": \"117 SEBASTIANS RUN\",\n      \"street2\": null,\n      \"zip_code\": \"78738\"\n    },\n    \"cik\": \"0002076887\",\n    \"entity_type\": \"Limited Liability Company\",\n    \"entity_type_other\": null,\n    \"incorporation_age\": \"within_five_years\",\n    \"jurisdiction_of_incorporation\": \"DELAWARE\",\n    \"name\": \"JSTAR HORiZON FUND II LP\",\n    \"phone\": \"512-589-1061\",\n    \"previous_names\": [],\n    \"year_of_incorporation\": \"2025\"\n  },\n  \"minimum_investment_accepted\": 0,\n  \"number_non_accredited_investors\": null,\n  \"observed_at_ms\": 1797128954129,\n  \"offering_more_than_one_year\": true,\n  \"other_security_description\": null,\n  \"previous_accession_number\": \"0002076887-25-000001\",\n  \"primary_doc_url\": \"https://www.sec.gov/Archives/edgar/data/2076887/000208061226000070/primary_doc.xml\",\n  \"related_persons\": [\n    {\n      \"address\": {\n        \"city\": \"Austin\",\n        \"state_or_country\": \"TX\",\n        \"state_or_country_description\": \"TEXAS\",\n        \"street1\": \"117 Sebastians Run\",\n        \"street2\": null,\n        \"zip_code\": \"78738\"\n      },\n      \"first_name\": \"Jared\",\n      \"last_name\": \"Leger\",\n      \"middle_name\": null,\n      \"name\": \"Jared Leger\",\n      \"relationship_clarification\": null,\n      \"relationships\": [\n        \"Executive Officer\"\n      ]\n    }\n  ],\n  \"revenue_range\": \"Decline to Disclose\",\n  \"sales_commissions\": {\n    \"amount\": 0,\n    \"is_estimate\": false\n  },\n  \"sales_commissions_clarification\": null,\n  \"sales_compensation\": [],\n  \"schema_version\": \"X0708\",\n  \"security_types\": [\n    \"equity\"\n  ],\n  \"signatures\": [\n    {\n      \"date\": \"2026-12-04\",\n      \"issuer_name\": \"JSTAR HORiZON FUND II LP\",\n      \"name\": \"Jared Leger\",\n      \"signature\": \"/s/ Jared Leger\",\n      \"title\": \"Principal\"\n    }\n  ],\n  \"source_url\": \"https://www.sec.gov/Archives/edgar/data/2076887/000208061226000070/primary_doc.xml\",\n  \"total_amount_sold\": 61555320,\n  \"total_number_already_invested\": 92,\n  \"total_offering_amount\": 100000000,\n  \"total_offering_amount_indefinite\": false,\n  \"total_remaining\": 38444680,\n  \"total_remaining_indefinite\": false,\n  \"use_of_proceeds_clarification\": null\n}\n```\n\n## Notes\n\n- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sec-edgar/form-d",
+  "created_at": "2026-12-13T02:27:17.541Z"
+}

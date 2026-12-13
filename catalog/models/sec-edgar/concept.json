@@ -1,0 +1,83 @@
+{
+  "name": "sec-edgar/concept",
+  "display_name": "SEC EDGAR Concept",
+  "type": "api",
+  "vendor": "SEC EDGAR",
+  "vendor_slug": "sec-edgar",
+  "description": "Every reported value of one XBRL concept for a filer (Revenues, NetIncomeLoss, Assets, EarningsPerShareDiluted ...) straight from the SEC's companyconcept API (or the same concept in companyfacts when companyconcept…",
+  "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "capabilities": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sec-edgar/concept"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "concept"
+    ],
+    "properties": {
+      "cik": {
+        "type": "string",
+        "example": "320193",
+        "description": "SEC Central Index Key, with or without leading zeros."
+      },
+      "form": {
+        "type": "string",
+        "description": "Keep facts from one form, e.g. 10-K."
+      },
+      "name": {
+        "type": "string",
+        "description": "Filer name; the best EDGAR typeahead match is used."
+      },
+      "unit": {
+        "type": "string",
+        "description": "Keep one unit, e.g. USD, shares, USD/shares."
+      },
+      "limit": {
+        "type": "number",
+        "example": 200,
+        "description": "Limit."
+      },
+      "ticker": {
+        "type": "string",
+        "example": "AAPL",
+        "description": "Exchange ticker as EDGAR lists it (BRK-B or BRK.B both work). Pattern: ^[A-Za-z0-9.\\-]{1,12}$."
+      },
+      "concept": {
+        "type": "string",
+        "example": "AccountsPayableCurrent",
+        "description": "XBRL element name. Pattern: ^[A-Za-z0-9_]{1,200}$."
+      },
+      "taxonomy": {
+        "type": "string",
+        "example": "us-gaap",
+        "description": "Taxonomy."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# SEC EDGAR Concept API\n\nEvery reported value of one XBRL concept for a filer (Revenues, NetIncomeLoss, Assets, EarningsPerShareDiluted ...) straight from the SEC's companyconcept API (or the same concept in companyfacts when companyconcept serves an empty placeholder; `source_url` names which): value, period, unit, fiscal year and period, the form and accession it came from. Newest period first.\n\n## When to use\n\nEvery reported value of one XBRL concept for a filer (Revenues, NetIncomeLoss, Assets, EarningsPerShareDiluted ...) straight from the SEC's companyconcept API (or the same concept in companyfacts when companyconcept serves an empty placeholder; `source_url` names which): value, period, unit, fiscal year and period, the form and accession it came from. Newest period first.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sec-edgar/concept\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"cik\": \"320193\", \"concept\": \"AccountsPayableCurrent\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cik` | string | No | SEC Central Index Key, with or without leading zeros. |\n| `concept` | string | Yes | XBRL element name. Pattern: ^[A-Za-z0-9_]{1,200}$. |\n| `form` | string | No | Keep facts from one form, e.g. 10-K. |\n| `limit` | number | No | Limit. |\n| `name` | string | No | Filer name; the best EDGAR typeahead match is used. |\n| `taxonomy` | string | No | Taxonomy. |\n| `ticker` | string | No | Exchange ticker as EDGAR lists it (BRK-B or BRK.B both work). Pattern: ^[A-Za-z0-9.\\-]{1,12}$. |\n| `unit` | string | No | Keep one unit, e.g. USD, shares, USD/shares. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"cik\": \"0000320193\",\n  \"concept\": \"AccountsPayableCurrent\",\n  \"count\": 144,\n  \"description\": \"Carrying value as of the balance sheet date of liabilities incurred (and for which invoices have typically been received) and payable to vendors for goods an...\",\n  \"entity_name\": \"Apple Inc.\",\n  \"facts\": [\n    {\n      \"accession_number\": \"0000320193-26-000026\",\n      \"end\": \"2026-09-26\",\n      \"filed\": \"2026-11-03\",\n      \"fiscal_period\": \"FY\",\n      \"fiscal_year\": 2026,\n      \"form\": \"10-K\",\n      \"frame\": \"CY2026Q3I\",\n      \"start\": null,\n      \"unit\": \"USD\",\n      \"value\": 82252000000\n    }\n  ],\n  \"label\": \"Accounts Payable, Current\",\n  \"observed_at_ms\": 1797128948000,\n  \"query\": {\n    \"form\": null,\n    \"limit\": 200,\n    \"unit\": null\n  },\n  \"source_url\": \"https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/AccountsPayableCurrent.json\",\n  \"taxonomy\": \"us-gaap\",\n  \"total_facts\": 144\n}\n```\n\n## Notes\n\n- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sec-edgar/concept",
+  "created_at": "2026-12-13T02:01:45.379Z"
+}

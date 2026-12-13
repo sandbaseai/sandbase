@@ -1,0 +1,65 @@
+{
+  "name": "sec-edgar/insider-transactions-list",
+  "display_name": "SEC EDGAR Insider Transactions List",
+  "type": "api",
+  "vendor": "SEC EDGAR",
+  "vendor_slug": "sec-edgar",
+  "description": "To collect every insider transaction of a quarter in order, or to dump one raw table (DERIV_TRANS, NONDERIV_HOLDING, FOOTNOTES ...).",
+  "tags": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "capabilities": [
+    "api",
+    "sec-edgar",
+    "finance-crypto"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sec-edgar/insider-transactions-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "quarter"
+    ],
+    "properties": {
+      "table": {
+        "type": "string",
+        "example": "transactions",
+        "description": "Default `transactions` (the joined NONDERIV_TRANS view)."
+      },
+      "quarter": {
+        "type": "string",
+        "example": "2026q3",
+        "description": "Quarter label as in the file name (2026q3); see insider_transactions_status for the quarters available. Pattern: ^[0-9]{4}[qQ][1-4]$."
+      },
+      "page_size": {
+        "type": "number",
+        "example": 10,
+        "description": "Rows per page (default 100)."
+      },
+      "continuation": {
+        "type": "string",
+        "description": "Opaque cursor from the previous page's meta.page.next_cursor. It pins the publication; when the source has moved on the call fails with invalid_input at /continuation (issue code publication_changed) instead of mixing versions."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# SEC EDGAR Insider Transactions List API\n\nOne page of a quarterly insider transactions data set, pinned to the ZIP's publication (quarter/Last-Modified/Content-Length; each page re-downloads the ZIP and fails with publication_changed when it was re-posted). Default table `transactions`: every NONDERIV_TRANS row (open-market and other non-derivative transactions) joined on ACCESSION_NUMBER with its SUBMISSION (issuer CIK, name, ticker, filing date, document type) and REPORTINGOWNER rows (owner CIK, name, relationship, title). Any of the eight raw tables can be listed instead, columns as published. Dates stay DD-MON-YYYY with ISO companions; TRANS_SHARES, TRANS_PRICEPERSHARE and SHRS_OWND_FOLWNG_TRANS are numbers.\n\n## When to use\n\nTo collect every insider transaction of a quarter in order, or to dump one raw table (DERIV_TRANS, NONDERIV_HOLDING, FOOTNOTES ...).\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sec-edgar/insider-transactions-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"quarter\": \"2026q3\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `continuation` | string | No | Opaque cursor from the previous page's meta.page.next_cursor. It pins the publication; when the source has moved on the call fails with invalid_input at /continuation (issue code publication_changed) instead of mixing versions. |\n| `page_size` | number | No | Rows per page (default 100). |\n| `quarter` | string | Yes | Quarter label as in the file name (2026q3); see insider_transactions_status for the quarters available. Pattern: ^[0-9]{4}[qQ][1-4]$. |\n| `table` | string | No | Default `transactions` (the joined NONDERIV_TRANS view). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"content_hash\": \"a4e6a681cfcfa43a3d9e4ca9cfec1fd26a59d0a01eac7e9f7b5a0122092c90f3\",\n  \"count\": 100,\n  \"file_url\": \"https://www.sec.gov/files/datastandardsinnovation/data/insider-transactions-data-sets/2026q3_form345.zip\",\n  \"has_more\": true,\n  \"next_offset\": 100,\n  \"observed_at_ms\": 1797128956329,\n  \"offset\": 0,\n  \"publication_id\": \"2026q3/2026-10-07T15:48:02Z/8660776\",\n  \"published_at\": \"2026-10-07T15:48:02Z\",\n  \"quarter\": \"2026q3\",\n  \"records\": [\n    {\n      \"ACCESSION_NUMBER\": \"0001213900-26-105429\",\n      \"DEEMED_EXECUTION_DATE\": null,\n      \"DEEMED_EXECUTION_DATE_FN\": null,\n      \"DIRECT_INDIRECT_OWNERSHIP\": \"D\",\n      \"DIRECT_INDIRECT_OWNERSHIP_FN\": null,\n      \"DOCUMENT_TYPE\": \"4\",\n      \"EQUITY_SWAP_INVOLVED\": \"0\",\n      \"EQUITY_SWAP_TRANS_CD_FN\": \"F1\",\n      \"FILING_DATE\": \"30-SEP-2026\",\n      \"ISSUERCIK\": \"0002111846\",\n      \"ISSUERNAME\": \"Game Your Game Inc.\",\n      \"ISSUERTRADINGSYMBOL\": \"GYGY\",\n      \"NATURE_OF_OWNERSHIP\": null,\n      \"NATURE_OF_OWNERSHIP_FN\": null,\n      \"NONDERIV_TRANS_SK\": \"9078292\",\n      \"PERIOD_OF_REPORT\": \"28-SEP-2026\",\n      \"RPTOWNERCIK\": \"0001604405\",\n      \"RPTOWNERNAME\": \"ALI NADIR\",\n      \"RPTOWNER_RELATIONSHIP\": \"TenPercentOwner\",\n      \"RPTOWNER_TITLE\": null,\n      \"RPTOWNER_TXT\": null,\n      \"SECURITY_TITLE\": \"Common Stock\",\n      \"SECURITY_TITLE_FN\": null,\n      \"SHRS_OWND_FOLWNG_TRANS\": 4384095,\n      \"SHRS_OWND_FOLWNG_TRANS_FN\": \"F3\",\n      \"TRANS_ACQUIRED_DISP_CD\": \"D\",\n      \"TRANS_ACQUIRED_DISP_CD_FN\": null,\n      \"TRANS_CODE\": \"S\",\n      \"TRANS_DATE\": \"28-SEP-2026\",\n      \"TRANS_DATE_FN\": null,\n      \"TRANS_FORM_TYPE\": \"4\",\n      \"TRANS_PRICEPERSHARE\": 1.15,\n      \"TRANS_PRICEPERSHARE_FN\": \"F2\",\n      \"TRANS_SHARES\": 4012678,\n      \"TRANS_SHARES_FN\": \"F1\",\n      \"TRANS_TIMELINESS\": null,\n      \"TRANS_TIMELINESS_FN\": null,\n      \"VALU_OWND_FOLWNG_TRANS\": null,\n      \"VALU_OWND_FOLWNG_TRANS_FN\": null,\n      \"filing_date_iso\": \"2026-09-30\",\n      \"period_of_report_iso\": \"2026-09-28\",\n      \"publication_id\": \"2026q3/2026-10-07T15:48:02Z/8660776\",\n      \"reporting_owner_count\": 2,\n      \"reporting_owners\": [\n        {\n          \"RPTOWNERCIK\": \"0001604405\",\n          \"RPTOWNERNAME\": \"ALI NADIR\",\n          \"RPTOWNER_RELATIONSHIP\": \"TenPercentOwner\",\n          \"RPTOWNER_TITLE\": null,\n          \"RPTOWNER_TXT\": null\n        }\n      ],\n      \"retrieved_at\": \"2026-12-13T02:29:16Z\",\n      \"source_record_id\": \"0001213900-26-105429:9078292\",\n      \"source_url\": \"https://www.sec.gov/Archives/edgar/data/2111846/000121390026105429/\",\n      \"submission_found\": true,\n      \"trans_date_iso\": \"2026-09-28\"\n    }\n  ],\n  \"size_bytes\": 8660776,\n  \"skipped_malformed_rows\": 0,\n  \"source_url\": \"https://www.sec.gov/files/datastandardsinnovation/data/insider-transactions-data-sets/2026q3_form345.zip\",\n  \"table\": \"transactions\",\n  \"total_records\": 59885\n}\n```\n\n## Notes\n\n- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sec-edgar/insider-transactions-list",
+  "created_at": "2026-12-13T02:01:59.199Z"
+}

@@ -1,0 +1,67 @@
+{
+  "name": "github/labels",
+  "display_name": "GitHub Labels",
+  "type": "api",
+  "vendor": "GitHub",
+  "vendor_slug": "github",
+  "description": "The labels defined in a repository (name, color, description, whether GitHub-default), one page of up to 100.",
+  "tags": [
+    "api",
+    "github",
+    "developer"
+  ],
+  "capabilities": [
+    "api",
+    "github",
+    "developer"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/github/labels"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "HTTPS github.com/{owner}/{name} URL; deeper paths (issues, tree, ...) are accepted and reduced to the repository. Provide exactly one of repo or url. Pattern: ^(?:https?://)?(?:www\\.)?github\\.com/[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}(?:[/?#].*)?$."
+      },
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "1-based page; has_next in the response says whether page+1 exists."
+      },
+      "repo": {
+        "type": "string",
+        "example": "owner/name",
+        "description": "Repository as `owner/name` (for example `firecrawl/firecrawl`), or the repository name when paired with `owner`. Provide `repo` (optionally with `owner`) or `url`. Pattern: ^@?/?(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?/)?[A-Za-z0-9._-]{1,100}(?:\\.git)?/?$."
+      },
+      "owner": {
+        "type": "string",
+        "description": "Repository owner (user or organization), paired with `repo` as the repository name, for example `owner: \"firecrawl\"`, `repo: \"firecrawl\"`. Pattern: ^@?[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$."
+      },
+      "per_page": {
+        "type": "number",
+        "example": 100,
+        "description": "Records per page."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# GitHub Labels API\n\nThe labels defined in a repository (name, color, description, whether GitHub-default), one page of up to 100. Use the names with issues and issue_counts.\n\n## When to use\n\nThe labels defined in a repository (name, color, description, whether GitHub-default), one page of up to 100. Use the names with issues and issue_counts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/github/labels\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `owner` | string | No | Repository owner (user or organization), paired with `repo` as the repository name, for example `owner: \"firecrawl\"`, `repo: \"firecrawl\"`. Pattern: ^@?[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$. |\n| `page` | number | No | 1-based page; has_next in the response says whether page+1 exists. |\n| `per_page` | number | No | Records per page. |\n| `repo` | string | No | Repository as `owner/name` (for example `firecrawl/firecrawl`), or the repository name when paired with `owner`. Provide `repo` (optionally with `owner`) or `url`. Pattern: ^@?/?(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?/)?[A-Za-z0-9._-]{1,100}(?:\\.git)?/?$. |\n| `url` | string | No | HTTPS github.com/{owner}/{name} URL; deeper paths (issues, tree, ...) are accepted and reduced to the repository. Provide exactly one of repo or url. Pattern: ^(?:https?://)?(?:www\\.)?github\\.com/[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}(?:[/?#].*)?$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"fffabaccbca9af7c81789e6eeda0daeee53d471d51e293cdb2fc4ac9b205d73b\",\n      \"capability\": \"repositories/labels\",\n      \"error\": {\n        \"code\": \"missing_option\",\n        \"message\": \"repositories/labels requires one of repo or url.\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"a7LGCQ2_dd0\",\n      \"feedbackToken\": \"v1.WyJmZmZhYmFjY2JjYTlhZjdjODE3ODllNmVlZGEwZGFlZWU1M2Q0NzFkNTFlMjkzY2RiMmZjNGFjOWIyMDVkNzNiIiwiZ2l0aHViLWNvbSIsInJlcG9zaXRvcmllcy9sYWJlbHMiLDE3OTcxMjgzMDdd.a...\",\n      \"provider\": \"github-com\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Notes\n\n- Data comes from GitHub through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/github/labels",
+  "created_at": "2026-12-13T01:59:40.073Z"
+}
