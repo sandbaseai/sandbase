@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/ballotpedia/ballot-measure-details` w
 
 ## Details
 
-One ballot measure by Ballotpedia id: title, article URL, ballot question, yes/no vote summaries, arguments for and against with authors and sources, and the committee, donor and social-link sections as returned.
+This API returns detailed information about a specific ballot measure, including voting summaries, argument statements, and campaign finance or committee references. It requires a single numeric Ballotpedia ballot measure ID to retrieve the record.
 
-### When to use
+### Use cases
 
-After ballot_for_date or districts_for_coordinate, with a ballot measure id.
+- Displaying plain-language 'yes' and 'no' vote impact summaries inside voter education guides.
+- Presenting official support and opposition arguments for upcoming municipal referendums.
+- Linking voters to full Ballotpedia reference articles from a custom election portal.
+- Auditing committee involvement and donor structures associated with specific state ballot initiatives.
 
 ### Request
 
@@ -116,9 +119,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `ballot_measure_id` | The unique numeric identifier for the ballot measure in Ballotpedia. |
+| `name` | The full title of the ballot measure, including jurisdiction and election year. |
+| `yes_summary` | A summary describing the policy outcome if voters approve the measure. |
+| `no_summary` | A summary describing the policy outcome if voters reject the measure. |
+| `url` | The URL to the complete Ballotpedia article covering this ballot measure. |
+| `observed_at_ms` | The timestamp indicating when this record was captured, represented as a Unix epoch in milliseconds. |
+| `arguments_in_support` | An array of recorded arguments favoring the measure, along with their authors and sources. |
+| `arguments_against` | An array of recorded arguments opposing the measure, along with their authors and sources. |
+| `sections.top_donors` | An object detailing major financial contributors categorized by support and opposition stances. |
+
 ### Notes
 
-- Data comes from Ballotpedia through Firecrawl Alexandria and is returned as the source publishes it.
+- You can discover relevant measure IDs based on location using [ballotpedia/districts-for-coordinate](/apis/ballotpedia/districts-for-coordinate).
+- Fields such as ballot_question, overall_summary, and individual committee breakdowns will return null if data has not been cataloged for that measure.
+- The ballot_measure_id parameter must be supplied as a number in the request body.
+- Data comes from Ballotpedia and is returned as the source publishes it.
 
 ### Pricing
 

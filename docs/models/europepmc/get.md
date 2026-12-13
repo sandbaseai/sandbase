@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/europepmc/get` with the body above mi
 
 ## Details
 
-One Europe PMC record by PMID, PMCID, Europe PMC preprint ID, DOI or article URL (europepmc.org, PubMed, PMC, doi.org, bioRxiv, medRxiv): title, authors with ORCID iDs and affiliations, journal or preprint server with volume, issue and pages, publication date and types, the abstract, keywords, MeSH terms, chemicals, funding grants, the licence and whether `full_text` can return the text, full-text links (Europe PMC, publisher, DOI), citation count, retraction status, and linked records: a preprint's published version, an article's preprint, retraction notices, errata and comments. A DOI resolves to the Europe PMC record that carries it. Unknown identifiers are `not_found`.
+This API retrieves detailed metadata for a single Europe PMC publication, preprint, or article. It returns fields such as the title, abstract, authors with ORCID identifiers, citation count, funding grants, retraction status, and links to full text and related versions. Requests require either an identifier (`id`) like a PMID, PMCID, DOI, or preprint ID, or a supported article URL (`url`).
 
-### When to use
+### Use cases
 
-Read one paper's abstract and metadata, check whether it was retracted or has a published version, or find which grants funded it. Use the `id` from `search` or any PMID, PMCID, PPR ID or DOI the user gives.
+- Look up the abstract and author list of a research paper using its PMID or DOI.
+- Check whether a publication has been retracted, amended, or linked to an erratum notice.
+- Determine which grants and funding organizations supported a specific study.
+- Identify if an early preprint has an associated peer-reviewed published version.
 
 ### Request
 
@@ -108,9 +111,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | A list of execution status objects and provider results for the request. |
+| `alexandria[].alexandriaId` | A unique internal tracking hash for the executed request. |
+| `alexandria[].capability` | The specific capability invoked, here set to 'publications/get'. |
+| `alexandria[].error.code` | A machine-readable error code indicating why the request failed, such as 'invalid_option'. |
+| `alexandria[].error.message` | A human-readable explanation of the validation or processing failure. |
+| `alexandria[].error.status` | The HTTP status code associated with the error condition. |
+| `alexandria[].provider` | The backend data service providing the record, such as 'europepmc-org'. |
+| `alexandria[].providerRequestId` | The unique request identifier assigned by the provider execution. |
+
 ### Notes
 
-- Data comes from Europe PMC through Firecrawl Alexandria and is returned as the source publishes it.
+- You must supply either `id` (e.g., PMID, PMCID, PPR ID, DOI) or `url`; leaving both empty results in a 400 validation error.
+- Recognized `url` domains include europepmc.org, pubmed.ncbi.nlm.nih.gov, pmc.ncbi.nlm.nih.gov, doi.org, biorxiv.org, and medrxiv.org.
+- Identifiers can be discovered using [europepmc/search](/apis/europepmc/search), and if full-text availability is confirmed in the record, content can be retrieved via [europepmc/full-text](/apis/europepmc/full-text).
+- Data comes from Europe PMC and is returned as the source publishes it.
 
 ### Pricing
 

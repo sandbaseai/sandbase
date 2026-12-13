@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/doi/resolve` with the body above minu
 
 ## Details
 
-Resolve a DOI through the doi.org Handle proxy (`GET /api/handles/{doi}`): the URL it redirects to, every handle value and the registration agency (`GET /doiRA/{doi}`). Nothing is fetched from the publisher.
+This API resolves a Digital Object Identifier (DOI) or doi.org URL to its target landing URL, handle records, and registration agency. It requires exactly one input: either a `doi` string or a full `url` link. Resolution data is retrieved directly from the Handle proxy without querying the publisher's site.
 
-### When to use
+### Use cases
 
-You hold a DOI (or a doi.org link) and want its canonical landing URL, its registration agency and the raw handle record.
+- Discover the canonical destination landing URL for a DOI without following HTTP redirects.
+- Identify which registration agency manages a given DOI handle.
+- Retrieve raw Handle System metadata values associated with an identifier.
+- Normalize and inspect arbitrary `doi.org` or `dx.doi.org` links programmatically.
 
 ### Request
 
@@ -106,9 +109,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of provider-level execution details and resolution results. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the request execution. |
+| `alexandria[].capability` | Operation name associated with this request, such as `identifiers/resolve`. |
+| `alexandria[].error.code` | Machine-readable error code string indicating the failure category. |
+| `alexandria[].error.message` | Human-readable description of the error or validation failure. |
+| `alexandria[].error.status` | HTTP status code integer associated with the error. |
+| `alexandria[].feedbackRef` | Short tracking reference string used to report issues with this execution. |
+| `alexandria[].provider` | Identifier string for the source provider, such as `doi-org`. |
+
 ### Notes
 
-- Data comes from DOI through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests must contain exactly one property: either `doi` or `url`. Submitting an empty object results in an HTTP 400 error.
+- The `doi` field accepts plain DOIs (`10.1038/...`), `doi:` URIs, or full `https://doi.org/...` URLs.
+- To retrieve publication records instead of handle routing data, use [doi/metadata](/apis/doi/metadata), or inspect agency details via [doi/registration-agency](/apis/doi/registration-agency).
+- Data comes from DOI and is returned as the source publishes it.
 
 ### Pricing
 

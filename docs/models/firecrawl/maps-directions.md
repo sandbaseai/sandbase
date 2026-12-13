@@ -1,4 +1,4 @@
-# Firecrawl Maps Maps Directions API: pricing, parameters and code examples
+# Firecrawl Maps Directions API: pricing, parameters and code examples
 
 `firecrawl/maps-directions` · data API · Firecrawl · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/firecrawl/maps-directions` with the b
 
 ## Details
 
-Routes between two addresses, place names, or coordinate pairs. Modes: driving (default), walking, bicycling, transit. Returns route alternatives with distances, estimated durations and ordered instructions. Transit includes walking connections, line and stop details, transfers, service alerts, scheduled times and estimates when supplied. country (default us) sets the country names are resolved in and language the output language. Uses the current departure time unless departure_time or arrival_time (driving and transit only, mutually exclusive) selects another; driving routes add the traffic-aware duration and typical range for that time. No intermediate waypoints, fares, or live navigation. Availability depends on coverage. An explicit no-route response returns routes: []. An origin or destination cannot place or choose between fails with invalid_input (location_not_found or ambiguous_location), naming up to five candidates. A resolved place that contradicts the input also fails with ambiguous_location instead of returning a route from it: a postal code replaced by another, or a street address resolved outside the locality it names (192 Grand Street, New York NY resolving to Brooklyn). A named place that resolves to a place whose name shares no word with it (a station or town resolved to a different one) still returns routes, with an endpoint_name_mismatch warning.
+This API calculates routes between an origin and destination specified as addresses, place names, or latitude/longitude coordinates. It supports driving, walking, bicycling, and transit modes, returning alternative routes with distances, durations, turn-by-turn steps, and traffic-aware estimates. Optional parameters allow setting a specific departure or arrival time, region country code, and output language.
 
-### When to use
+### Use cases
 
-Routes between two addresses, place names, or coordinate pairs. Modes: driving (default), walking, bicycling, transit. Returns route alternatives with distances, estimated durations and ordered instructions. Transit includes walking connections, line and stop details, transfers, service alerts, scheduled times and estimates when supplied. country (default us) sets the country names are resolved in and language the output language. Uses the current departure time unless departure_time or arrival_time (driving and transit only, mutually exclusive) selects another; driving routes add the traffic-aware duration and typical range for that time. No intermediate waypoints, fares, or live navigation. Availability depends on coverage. An explicit no-route response returns routes: []. An origin or destination cannot place or choose between fails with invalid_input (location_not_found or ambiguous_location), naming up to five candidates. A resolved place that contradicts the input also fails with ambiguous_location instead of returning a route from it: a postal code replaced by another, or a street address resolved outside the locality it names (192 Grand Street, New York NY resolving to Brooklyn). A named place that resolves to a place whose name shares no word with it (a station or town resolved to a different one) still returns routes, with an endpoint_name_mismatch warning.
+- Calculating driving times and alternate paths across town for logistics dispatching.
+- Displaying step-by-step navigation instructions between two landmarks in a travel application.
+- Estimating transit departure schedules, connection details, and transfers for commuters.
+- Comparing typical traffic ranges against base driving durations for scheduled trips.
 
 ### Request
 
@@ -166,9 +169,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of route alternatives returned in the routes array. |
+| `resolved_origin.name` | The resolved full name and address for the requested origin location. |
+| `resolved_destination.latitude` | The resolved destination latitude as a floating-point coordinate. |
+| `routes[].distance_meters` | The total path distance for the route alternative, measured in meters. |
+| `routes[].duration_seconds` | The total estimated travel time for the route alternative, in seconds. |
+| `routes[].summary` | A brief text label naming the primary road or highway used in the route. |
+| `routes[].steps[].instruction` | The human-readable turn-by-turn navigation instruction for a specific route segment. |
+| `routes[].traffic.duration_seconds` | The driving duration adjusted for live or typical traffic conditions, expressed in seconds. |
+| `routes[].traffic.typical_text` | The expected duration range under typical traffic conditions as a formatted text string. |
+
 ### Notes
 
-- Data comes from Firecrawl Maps through Firecrawl Alexandria and is returned as the source publishes it.
+- Intermediate waypoints, toll or fare amounts, and live GPS turn tracking are not supported.
+- Parameters `departure_time` and `arrival_time` are mutually exclusive and apply only to driving and transit modes; arrival times cannot be combined with departure schedules.
+- If no path is found, the endpoint returns an empty `routes: []` array, while unresolvable or contradictory addresses fail with an `invalid_input` error.
+- Data comes from Firecrawl Maps and is returned as the source publishes it.
 
 ### Pricing
 

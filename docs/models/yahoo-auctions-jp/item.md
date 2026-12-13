@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/yahoo-auctions-jp/item` with the body
 
 ## Details
 
-One Yahoo! Auctions listing by auction id or listing URL: title, status (open|closed), current/final price, buy-now price, bids, times, condition, description, images, category and brand paths, seller profile and rating, shipping methods and payment options. Optionally adds the shipping fee table for a destination prefecture and related listings.
+This API retrieves detailed data for a single Yahoo! Auctions Japan listing, including pricing, bid counts, item condition, descriptions, media, seller information, and shipping options. Requests require either an auction ID or a full auction listing URL. It can also return destination-specific shipping fee calculations and recommended related listings.
 
-### When to use
+### Use cases
 
-Full detail for an auction id from search or a pasted auctions.yahoo.co.jp / page.auctions.yahoo.co.jp listing URL.
+- Retrieve complete product descriptions and high-resolution image URLs for a specific auction listing.
+- Check the real-time bid count, open/closed status, and current price of an item found via search.
+- Calculate shipping costs to a specific Japanese prefecture using a JIS prefecture code.
+- Inspect seller ratings and available payment methods before placing an automated bid or tracking a listing.
 
 ### Request
 
@@ -112,9 +115,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing the execution results and response details for the requested listing operation. |
+| `alexandria[].alexandriaId` | Unique internal identifier string assigned to the execution record. |
+| `alexandria[].capability` | The specific operation executed by the service, such as 'listings/item'. |
+| `alexandria[].error.code` | Error classification code, such as 'invalid_option' when parameters are missing or malformed. |
+| `alexandria[].error.message` | Text description explaining why the request failed or was rejected. |
+| `alexandria[].error.status` | HTTP status code integer representing the error, such as 400 for bad input. |
+| `alexandria[].provider` | Platform identifier string representing the target data source, such as 'auctions-yahoo-co-jp'. |
+| `creditsCost` | Integer cost in service credits deducted for executing this API call. |
+
 ### Notes
 
-- Data comes from Yahoo Auctions Japan through Firecrawl Alexandria and is returned as the source publishes it.
+- You must supply exactly one of 'auction_id' or 'url' in the request; passing neither or both results in a 400 error.
+- Auction IDs prefixed with 'z' belong to Yahoo! Flea Market items and will return an 'invalid_input' error instead of auction details; use IDs obtained from [yahoo-auctions-jp/search](/apis/yahoo-auctions-jp/search).
+- To calculate localized delivery fees, pass a JIS numerical prefecture code (e.g., 13 for Tokyo) in 'shipping_prefecture_code'.
+- Data comes from Yahoo Auctions Japan and is returned as the source publishes it.
 
 ### Pricing
 

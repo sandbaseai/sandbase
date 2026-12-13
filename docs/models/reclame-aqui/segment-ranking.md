@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/reclame-aqui/segment-ranking` with th
 
 ## Details
 
-Best or worst companies of one segment (segments/api/ranking): ranked position, reputation status and score, solution and response rates, solved/unsolved complaint counts and the 6-month complaint count, with pagination. Segment shortnames come from segments. Unknown segments are not_found.
+This API retrieves ranked lists of the best or worst companies within a specific industry segment on Reclame Aqui. It requires a main segment shortname and an optional sub-segment shortname, along with ranking type and pagination parameters. The returned data includes company ranks, reputation tiers, customer satisfaction scores, and complaint resolution metrics.
 
-### When to use
+### Use cases
 
-Rank companies in a category, e.g. the best marketplaces (varejo/marketplaces) or the worst online courses.
+- Identify top-rated marketplace platforms in retail to inform partner selection.
+- Track low-performing competitors within a specific industry category to identify customer service gaps.
+- Benchmark a company's resolution rate and response rate against category peers.
+- Build category leaderboard widgets showing the highest-rated customer service teams.
 
 ### Request
 
@@ -136,9 +139,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `companies[].position` | The numerical ranking position of the company within the selected segment, starting at 1. |
+| `companies[].reputation` | The Reclame Aqui reputation tier classification, such as RA1000 or GREAT. |
+| `companies[].score` | The company's customer service rating on a scale from 0 to 10. |
+| `companies[].answered_rate` | The percentage of complaints that the company has answered, represented as a number from 0 to 100. |
+| `companies[].solved_rate` | The percentage of answered complaints that were resolved, represented as a number from 0 to 100. |
+| `companies[].complaints_6m` | The total count of customer complaints registered against the company in the last 6 months. |
+| `companies[].verified` | Boolean flag indicating whether the company has been verified by the platform. |
+| `total` | The total number of companies ranked in this segment. |
+| `next_page` | The 1-based index of the next page of results, or null if on the last page. |
+
 ### Notes
 
-- Data comes from Reclame Aqui through Firecrawl Alexandria and is returned as the source publishes it.
+- Valid segment and sub-segment shortnames must be lowercase alphanumeric strings matching `^[a-z0-9-]{1,120}$`; discover available slugs using [reclame-aqui/segments](/apis/reclame-aqui/segments).
+- The ranking order is controlled by the `type` parameter (such as `best`), and pagination uses 1-based `page` and `page_size` parameters.
+- Unknown or invalid segment shortnames result in a `not_found` error response.
+- To inspect individual complaint histories for a ranked company, use the [reclame-aqui/company-complaints](/apis/reclame-aqui/company-complaints) API with the company's `shortname`.
+- Data comes from Reclame Aqui and is returned as the source publishes it.
 
 ### Pricing
 

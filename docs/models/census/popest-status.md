@@ -57,11 +57,14 @@ Same call via the path form: `POST /v1/api/census/popest-status` with the body a
 
 ## Details
 
-Cheap version check of the Population Estimates Program (PEP) file tree on www2.census.gov: newest 2020-YYYY vintage directory, then HEAD of counties/totals/co-est<YYYY>-alldata.csv and cities/totals/sub-est<YYYY>.csv (size, Last-Modified, publication_id = v<YYYY>:<file>:<Last-Modified>), plus the per-state sub-county files from the cities/totals listing. No publisher hash exists; popest_list reports the SHA-256 of the file it reads.
+The US Census Popest Status API checks the availability and update timestamps of Population Estimates Program (PEP) dataset files on the Census Bureau file server. It inspects directory listings and HTTP headers for the latest available vintage across county and sub-county estimate files. Requests accept an optional two-digit state FIPS code to include targeted state-level sub-county files.
 
-### When to use
+### Use cases
 
-Before a collection run, to learn the current vintage and whether a PEP file changed since the last run.
+- Check whether the Census Bureau has published a new PEP vintage before initiating ingestion pipelines.
+- Compare file modification dates and publication IDs against previously stored values to detect dataset updates.
+- Obtain direct URLs and file sizes for the national county and sub-county total CSV files.
+- Inspect the available per-state sub-county files and their file-listing timestamps for a given vintage.
 
 ### Request
 
@@ -120,9 +123,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `vintage` | The latest four-digit PEP vintage year detected in the directory tree. |
+| `vintage_directory` | The directory name corresponding to the latest vintage range, formatted as 2020-YYYY. |
+| `files[].file_name` | The exact name of the file checked on the server. |
+| `files[].publication_id` | A unique identifier string composed of the vintage tag, file name, and ISO-8601 modification timestamp. |
+| `files[].last_modified` | The ISO-8601 timestamp returned in the HTTP Last-Modified header for the file. |
+| `files[].size_bytes` | The file size in bytes reported by the server header. |
+| `files[].url` | The direct HTTPS download URL for the dataset file. |
+| `subcounty_state_files[].state` | The two-digit state FIPS code associated with the sub-county file. |
+| `vintages_available[]` | A list of past and present vintage directory names found on the server. |
+
 ### Notes
 
-- Data comes from US Census through Firecrawl Alexandria and is returned as the source publishes it.
+- Pass an optional two-digit FIPS code using the `state` parameter (such as `"06"` or `"36"`) to fetch HTTP metadata for that specific state's sub-county file.
+- The `content_hash` field in `files[]` is null because the Census server does not provide publication hashes; use [census/popest-list](/apis/census/popest-list) to obtain calculated SHA-256 hashes.
+- This endpoint issues metadata checks against upstream directory listings and HTTP HEAD requests, returning file details without transferring the complete CSV payloads.
+- Data comes from US Census and is returned as the source publishes it.
 
 ### Pricing
 

@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/usaspending/awards-award` with the bo
 
 ## Details
 
-One USAspending prime award by generated_unique_award_id (CONT_AWD_…, CONT_IDV_…, ASST_NON_…, ASST_AGG_…) or numeric internal id: identifiers, type, agencies, recipient with location, obligations and outlays, options, period of performance, place of performance, NAICS/PSC or CFDA, parent IDV, subaward totals and last modified date.
+This API retrieves detailed metadata for a single USAspending prime award record, including contracting agencies, recipient profile, financial totals, performance dates, and industry classifications. It requires an award identifier passed via the `award_id` parameter, accepting either a generated unique award ID or an internal numeric ID.
 
-### When to use
+### Use cases
 
-One USAspending prime award by generated_unique_award_id (CONT_AWD_…, CONT_IDV_…, ASST_NON_…, ASST_AGG_…) or numeric internal id: identifiers, type, agencies, recipient with location, obligations and outlays, options, period of performance, place of performance, NAICS/PSC or CFDA, parent IDV, subaward totals and last modified date.
+- Look up contract metadata and obligation totals for a known contract or IDV identifier.
+- Retrieve recipient identification details including Unique Entity Identifier (UEI) and address for compliance auditing.
+- Examine period of performance start and end dates alongside industry classification codes (NAICS and PSC).
+- Inspect subaward summary metrics before retrieving individual subawards.
 
 ### Request
 
@@ -199,9 +202,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].generated_unique_award_id` | The unique USAspending identifier string representing the prime award, such as 'CONT_IDV_W58RGZ23D0011_9700'. |
+| `records[].award_type` | The descriptive award type classification, such as 'INDEFINITE DELIVERY / INDEFINITE QUANTITY'. |
+| `records[].awarding_agency.toptier` | The top-level government department or agency responsible for issuing the award. |
+| `records[].recipient.name` | The legal name of the entity that received the prime award. |
+| `records[].recipient.uei` | The 12-character alphanumeric Unique Entity Identifier (SAM.gov) of the recipient. |
+| `records[].total_obligation` | The cumulative obligated dollar amount for the award formatted as a nominal USD numeric string. |
+| `records[].base_and_all_options` | The total potential award value including the base contract and all unexercised options, expressed in USD. |
+| `records[].period_of_performance.current_end` | The current scheduled completion date for the award in YYYY-MM-DD format. |
+| `records[].subaward_count` | The total number of reported subawards linked to this prime award. |
+| `records[].naics.code` | The 6-digit North American Industry Classification System code assigned to the award. |
+
 ### Notes
 
-- Data comes from USAspending through Firecrawl Alexandria and is returned as the source publishes it.
+- Accepts either a standard USAspending generated prefix ID (such as `CONT_AWD_...`, `CONT_IDV_...`, `ASST_NON_...`, or `ASST_AGG_...`) or an internal numeric ID in `award_id`.
+- Financial fields like `total_obligation` and `base_and_all_options` represent cumulative nominal US dollars represented as strings.
+- To retrieve the individual subcontracts or grants associated with the award, use the [usaspending/awards-subawards](/apis/usaspending/awards-subawards) API.
+- For parent Indefinite Delivery Vehicles (IDVs), child task orders can be retrieved through [usaspending/awards-idv-children](/apis/usaspending/awards-idv-children).
+- Data comes from USAspending and is returned as the source publishes it.
 
 ### Pricing
 

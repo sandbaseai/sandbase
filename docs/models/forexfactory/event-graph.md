@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/forexfactory/event-graph` with the bo
 
 ## Details
 
-Numeric history series of an indicator (the data behind the site's event chart): per release the actual, forecast and revision as numbers and as formatted strings, the period label and epoch time, oldest first.
+This API returns the numeric historical time series for an economic indicator, including actual, forecast, and revised values alongside epoch timestamps and period labels. It requires an event_id representing an indicator release and optionally accepts a limit to specify how many historical points to return. Output data points are structured for graphing and sorted chronologically, oldest first.
 
-### When to use
+### Use cases
 
-For charting or computing over an indicator's history; event_history gives the same releases as paged strings with links.
+- Plotting historical economic indicator trends against consensus forecasts on market charts.
+- Evaluating macroeconomic surprise metrics by calculating differences between actual values and prior forecasts.
+- Measuring the frequency and magnitude of data revisions across past reporting periods.
+- Backtesting algorithmic trading models using chronological numeric indicator releases.
 
 ### Request
 
@@ -131,9 +134,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing execution metadata, provider identifiers, and query status objects. |
+| `alexandria[].alexandriaId` | Unique tracking string identifying the individual execution record. |
+| `alexandria[].capability` | Name of the requested capability endpoint. |
+| `alexandria[].error.code` | Short machine-readable error token if the request fails or the record is missing. |
+| `alexandria[].error.message` | Text description explaining the cause of the failure or missing resource. |
+| `alexandria[].error.status` | Standard HTTP status code associated with the execution error. |
+| `alexandria[].provider` | Identifier of the data provider fulfilling the request. |
+| `alexandria[].providerRequestId` | Unique execution identifier generated for the provider-level query. |
+
 ### Notes
 
-- Data comes from Forex Factory through Firecrawl Alexandria and is returned as the source publishes it.
+- Valid event IDs can be located by querying [forexfactory/list-events](/apis/forexfactory/list-events).
+- The limit parameter controls the maximum number of recent data points to fetch, with 100 points matching standard chart views.
+- If an invalid or non-existent event_id is supplied, the API responds with a 404 status and a not_found error code.
+- To retrieve release notes, links, and formatted strings as paginated tables rather than chart points, use [forexfactory/event-history](/apis/forexfactory/event-history).
+- Data comes from Forex Factory and is returned as the source publishes it.
 
 ### Pricing
 

@@ -51,11 +51,14 @@ Same call via the path form: `POST /v1/api/influencers-club/dictionary-yt-topics
 
 ## Details
 
-Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
+The Influencers.club Dictionary Yt Topics API returns a standard taxonomy of YouTube topic classifications and their associated sub-topics. It does not require any request parameters or body to retrieve the full list. Use this endpoint to look up valid YouTube categories for filtering and discovery workflows.
 
-### When to use
+### Use cases
 
-Youtube Topics. One upstream call, 0 Firecrawl credits. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/dictionary/public_v1_discovery_classifier_yt_topics_list
+- Populate dropdown menus for YouTube creator search filters based on official topic categories.
+- Map internal content categories to recognized YouTube topic and sub-topic taxonomies.
+- Validate topic and sub-topic input values prior to querying creator search APIs.
+- Group creators into high-level content verticals such as Gaming, Lifestyle, or Entertainment.
 
 ### Request
 
@@ -83,9 +86,21 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[]` | An array of topic group objects containing primary categories and their nested sub-topics. |
+| `[].topic_details` | The primary high-level YouTube topic name, such as Gaming, Lifestyle, or Entertainment. |
+| `[].sub_topic_details` | A list of sub-topic names associated with the primary topic category. |
+| `[].sub_topic_details[]` | A specific sub-topic string classification, such as Action game or Fitness. |
+
 ### Notes
 
-- Data comes from Influencers.club through Firecrawl Alexandria and is returned as the source publishes it.
+- The request takes an empty JSON object `{}` and requires no parameters.
+- Returns a static array of topic groups; if no data matches or is available, an empty array is returned.
+- For related taxonomy lookups, see [influencers-club/dictionary-niche](/apis/influencers-club/dictionary-niche) and [influencers-club/dictionary-sub-niche](/apis/influencers-club/dictionary-sub-niche).
+- Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing
 

@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/discogs/release` with the body above 
 
 ## Details
 
-One Discogs release (a specific pressing or edition) by release ID: artists, labels with catalog numbers, companies and pressing plants, formats and their descriptions, identifiers (barcodes, matrix/runout etchings, label codes), tracklist, notes, images, videos, marketplace count and lowest price, community have/want and rating.
+The Discogs Release API retrieves detailed metadata for a specific physical or digital pressing identified by its Discogs release ID. It returns tracklists, format specifications, identifiers like barcodes and matrix numbers, involved artists, companies, and marketplace availability statistics. You can obtain the required release ID from search results, master version listings, or a Discogs URL.
 
-### When to use
+### Use cases
 
-One Discogs release (a specific pressing or edition) by release ID: artists, labels with catalog numbers, companies and pressing plants, formats and their descriptions, identifiers (barcodes, matrix/runout etchings, label codes), tracklist, notes, images, videos, marketplace count and lowest price, community have/want and rating.
+- Cataloging specific vinyl pressings using identifiers such as matrix etchings and barcode numbers.
+- Displaying complete album tracklists alongside track-level durations and positions.
+- Checking marketplace supply counts and user ratings for a specific edition of an album.
+- Retrieving packaging artwork dimensions, primary cover images, and promotional video links.
 
 ### Request
 
@@ -216,9 +219,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | The unique Discogs release identifier integer. |
+| `title` | The title of the release. |
+| `formats[].descriptions` | Array of descriptive attributes for the media format, such as dimensions (e.g., 7"), playback speed (e.g., 45 RPM), and release type. |
+| `identifiers[].value` | The raw identifier string, such as a UPC barcode, label code, or runout matrix. |
+| `tracklist[].duration` | The running time of the individual track formatted as minutes and seconds (mm:ss). |
+| `master_id` | The identifier of the parent master release grouping all variations of this work. |
+| `community.rating_average` | The average user rating score on a scale from 1.00 to 5.00. |
+| `num_for_sale` | The total number of copies currently listed for sale in the marketplace. |
+
 ### Notes
 
-- Data comes from Discogs through Firecrawl Alexandria and is returned as the source publishes it.
+- Requires a valid release ID string passed in the release_id request parameter, which can be discovered via [discogs/search](/apis/discogs/search).
+- Release dates may contain partial or approximate values, such as zeroed-out days or months (e.g., '1987-07-00').
+- To look up the overarching master release that links all pressing variants together, see [discogs/master](/apis/discogs/master).
+- Data comes from Discogs and is returned as the source publishes it.
 
 ### Pricing
 

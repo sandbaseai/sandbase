@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/resident-advisor/venue` with the body
 
 ## Details
 
-A Resident Advisor venue (club) profile: name, address, coordinates, website, capacity, closed flag, follower and event counts, area with IANA time zone and currency, and up to 20 upcoming events listed at the venue.
+This API retrieves profile details and upcoming event listings for a Resident Advisor club or venue. It provides venue metadata such as address, coordinates, capacity, operational status, and a list of upcoming shows. Requests require either a numeric venue ID or a full club page URL.
 
-### When to use
+### Use cases
 
-You have a venue id (from `search`, `events[].venue.id`, or a pasted `https://ra.co/clubs/{id}` URL) and need the venue's details or its upcoming events.
+- Display physical address, geographic coordinates, and capacity information for a specific club.
+- List upcoming events scheduled at a venue using a venue identifier.
+- Verify whether a club is marked as permanently or temporarily closed.
+- Resolve venue metadata and local time zone from a pasted Resident Advisor club URL.
 
 ### Request
 
@@ -108,9 +111,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing execution outputs or operational status records for the query. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier assigned to the request execution. |
+| `alexandria[].capability` | The specific API capability invoked, such as events/venue. |
+| `alexandria[].error.code` | Machine-readable error category, such as missing_option when required inputs are not provided. |
+| `alexandria[].error.message` | Human-readable description explaining why the operation failed. |
+| `alexandria[].error.status` | HTTP status code representing the error condition, such as 400. |
+| `alexandria[].feedbackRef` | Short alphanumeric reference code used to report issues with the response. |
+| `alexandria[].provider` | Target platform identifier for the data source, such as ra-co. |
+
 ### Notes
 
-- Data comes from Resident Advisor through Firecrawl Alexandria and is returned as the source publishes it.
+- You must provide exactly one lookup parameter: either venue_id (a string of 1 to 12 digits) or url (a full club profile URL).
+- Use events_limit to adjust the number of returned upcoming venue events, which defaults to 20.
+- To locate a venue ID by name, query [resident-advisor/search](/apis/resident-advisor/search) or extract it from event payloads in [resident-advisor/events](/apis/resident-advisor/events).
+- Data comes from Resident Advisor and is returned as the source publishes it.
 
 ### Pricing
 

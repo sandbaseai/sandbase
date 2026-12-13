@@ -54,7 +54,7 @@ Same call via the path form: `POST /v1/api/workable/search` with the body above 
 | name | type | required | description |
 |---|---|---|---|
 | `query` | string |  | Keywords matched against title and description.  |
-| `cursor` | string |  | next_cursor from the previous page; send the same filters with it.  |
+| `cursor` | string |  | next_cursor from the previous page; return the same filters with it.  |
 | `location` | string |  | City, region or country as typed on the board.  |
 | `day_range` | number |  | Only postings from the last 1, 7 or 30 days.  |
 | `workplace` | array |  | Workplace.  |
@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/workable/search` with the body above 
 
 ## Details
 
-Search the public Workable job board across every employer by keyword, location, workplace, employment type, experience level and posting age; 20 postings per page with company, location, timestamps and the jobs.workable.com URL.
+Returns a paginated list of public job postings across all employers listed on the Workable job board. It accepts filter parameters including keyword queries, location text, workplace arrangement, employment type, experience level, and posting recency.
 
-### When to use
+### Use cases
 
-Discovery across employers. Pass next_cursor back as cursor with the same filters for the next page; use board_job for one posting's full text.
+- Aggregating newly published job opportunities across multiple employers for a specialized job board.
+- Tracking regional hiring trends over 1, 7, or 30-day windows.
+- Finding on-site or remote roles filtered by specific employment types and experience levels.
+- Discovering job listing URLs to queue for full text and requirements extraction.
 
 ### Request
 
@@ -84,7 +87,7 @@ The result is returned in `outputs[0].data`.
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `cursor` | string | No | next_cursor from the previous page; send the same filters with it. |
+| `cursor` | string | No | next_cursor from the previous page; return the same filters with it. |
 | `day_range` | number | No | Only postings from the last 1, 7 or 30 days. |
 | `employment_type` | array<string> | No | Employment type. |
 | `experience` | array<string> | No | Experience. |
@@ -135,9 +138,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `items[].id` | Unique UUID identifying the job posting. |
+| `items[].title` | Job title as published on the board. |
+| `items[].company.name` | Name of the hiring company. |
+| `items[].location.city` | City name where the role is based. |
+| `items[].workplace` | Workplace arrangement setting, such as on_site. |
+| `items[].created_at` | ISO 8601 UTC timestamp indicating when the job was first posted. |
+| `items[].url` | Direct URL to view the job posting on jobs.workable.com. |
+| `next_cursor` | Opaque pagination token to supply in subsequent requests. |
+| `total` | Total count of job postings matching the query across all pages. |
+
 ### Notes
 
-- Data comes from Workable through Firecrawl Alexandria and is returned as the source publishes it.
+- Each page returns up to 20 postings; provide the returned next_cursor as cursor with identical query filters to retrieve the next page.
+- The day_range parameter restricts results to jobs posted within the last 1, 7, or 30 days.
+- To view full job descriptions and application details, query [workable/board-job](/apis/workable/board-job) with the specific job reference.
+- Data comes from Workable and is returned as the source publishes it.
 
 ### Pricing
 

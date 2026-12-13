@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/ballotpedia/officeholders-for-coordin
 
 ## Details
 
-Current officeholders for a coordinate from Ballotpedia's Who Represents Me: districts (congressional, state legislative, state, and local where Ballotpedia covers it) with their offices and the people currently holding them, with party, Ballotpedia article URL and photo. Returns not_found for a coordinate outside Ballotpedia's US coverage.
+This API returns the current elected officials representing a given location across US congressional, state legislative, state, and covered local districts. It accepts latitude and longitude coordinates and returns the sitting officeholders along with their party affiliations, Ballotpedia article URLs, and photos. Coordinates located outside of Ballotpedia's coverage area return a not_found response.
 
-### When to use
+### Use cases
 
-Who represents this location right now. For districts and elections use districts_for_coordinate.
+- Displaying the current federal, state, and local representatives for a user's GPS coordinates.
+- Targeting constituent messaging by identifying the sitting officials for a specific location.
+- Enriching civic portals with profile photos and Ballotpedia article links for active representatives.
+- Verifying the party affiliation and district offices of incumbents for geographic reporting.
 
 ### Request
 
@@ -133,9 +136,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing execution details and query results for the requested coordinates. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the request execution. |
+| `alexandria[].capability` | The specific capability executed, here 'districts/officeholders_for_coordinate'. |
+| `alexandria[].error.code` | Machine-readable error string, such as 'not_found' when no districts exist at the location. |
+| `alexandria[].error.message` | Text explanation of the error, specifying the coordinates queried. |
+| `alexandria[].error.status` | Numeric HTTP error code, such as 404 for missing district coverage. |
+| `alexandria[].provider` | Identifier string for the source provider, set to 'ballotpedia-org'. |
+| `alexandria[].providerRequestId` | UUID tracking the query execution with the upstream provider. |
+| `alexandria[].workflowRunId` | UUID identifying the specific workflow run. |
+
 ### Notes
 
-- Data comes from Ballotpedia through Firecrawl Alexandria and is returned as the source publishes it.
+- Coordinates must be supplied as decimal numbers in the `lat` and `long` request body parameters.
+- Coordinates outside of covered United States jurisdictions will return a 404 status with a 'not_found' error code.
+- If you only have a street address, resolve it to coordinates first using [ballotpedia/geocode-address](/apis/ballotpedia/geocode-address).
+- To view upcoming elections and district boundaries for coordinates instead of current officeholders, use [ballotpedia/districts-for-coordinate](/apis/ballotpedia/districts-for-coordinate).
+- Data comes from Ballotpedia and is returned as the source publishes it.
 
 ### Pricing
 

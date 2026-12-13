@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/georgia-sos/search-service-of-process
 
 ## Details
 
-Search the Georgia Secretary of State service-of-process register (POST /SOPSearch) by defendant name, plaintiff name, civil action number or SOP registration number, with Contains / StartsWith / ExactMatch. Returns the results grid: defendant name, SOP control number (e.g. SOP-23073862), filing type, date filed, plaintiff name, case caption, civil action number, court, statutory authority and the site's internal sop_id. 25 rows per page. The SOP detail page is session-gated upstream and not retrieved. No match is a valid empty result.
+This API queries the Georgia Secretary of State service-of-process register to return lawsuits served on the state as an agent for business entities. It accepts a search term along with options for match mode, search category, and page number, returning matching court filings and registry metadata.
 
-### When to use
+### Use cases
 
-To find lawsuits served on the Secretary of State as agent for a Georgia entity, by defendant or plaintiff name.
+- Check whether a Georgia corporation has been served with active litigation through the Secretary of State.
+- Look up case captions and civil action numbers filed by a specific plaintiff.
+- Verify the statutory authority cited when process was served on a corporate defendant.
+- Monitor legal filings against a company using its SOP control number or entity name.
 
 ### Request
 
@@ -121,9 +124,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `total_records` | The total number of service-of-process records matching the search query. |
+| `total_pages` | The total number of available pagination pages for the query. |
+| `results[].control_number` | The unique Service of Process tracking identifier assigned by the state, prefixed with SOP-. |
+| `results[].sop_id` | The internal numeric identifier assigned to the filing by the registry. |
+| `results[].date_filed` | The date the service of process was recorded, formatted as YYYY-MM-DD. |
+| `results[].case` | The standard case caption showing the parties involved in the action. |
+| `results[].civil_action_number` | The docket or civil action number assigned by the presiding court. |
+| `results[].court` | The name of the court where the civil action was filed. |
+| `results[].statutory_authority` | The Official Code of Georgia Annotated (O.C.G.A.) statute under which service was executed. |
+
 ### Notes
 
-- Data comes from Georgia Corporations through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination is 1-based and returns up to 25 records per page.
+- Search types support querying by defendant name, plaintiff name, civil action number, or SOP registration number.
+- Queries with no matching records return an empty `results` array with `total_records` set to 0.
+- To look up the registered entity directly rather than its court process history, use [georgia-sos/search-businesses](/apis/georgia-sos/search-businesses).
+- Data comes from Georgia Corporations and is returned as the source publishes it.
 
 ### Pricing
 

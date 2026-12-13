@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/financials-cash-flow-statem
 
 ## Details
 
-Cash flow statement line items exactly as the company disclosed them - operating, investing and financing cash flows - under its own labels. The dictionary and the periods arrive together as one body; a period's values are keyed by the metric ids in `metrics`, so neither half is readable alone.
+This API returns cash flow statement line items preserving the exact labels, structures, and groupings used in a company's regulatory filings. Requests require at least one valid company identifier such as fscl, companyKey, ticker, cik, cusip, isin, or figi. You can optionally filter periods using periodType or normalize monetary figures with the currency parameter.
 
-### When to use
+### Use cases
 
-Call when fidelity to the filing matters more than comparability: the labels and groupings are the company's own, so two companies cannot be lined up against each other. Use the standardized view for that. Each value carries a link back to the filing page it came from. Values are the latest on file, not point-in-time: there is no as-of or vintage option, so when a later filing restates a period, the response returns the restated figure. `isRestated` flags such a period and `lastSourceFilingDate` names the filing it was last sourced from.
+- Auditing reported operating, investing, and financing cash flows directly against original source filings.
+- Accessing company-specific custom line items that are collapsed in standardized financial statements.
+- Verifying restated figures and checking which subsequent filing introduced the revision.
+- Linking financial models directly to underlying filing document pages via source URLs.
 
 ### Request
 
@@ -122,9 +125,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | Array of capability execution results and metadata. |
+| `alexandria[].alexandriaId` | Unique hex-encoded string identifying the execution record. |
+| `alexandria[].capability` | Name of the requested capability, here financials/cash-flow-statement-as-reported. |
+| `alexandria[].error.code` | Machine-readable error category string, such as missing_option. |
+| `alexandria[].error.message` | Text description detailing why the request failed and which required parameters were omitted. |
+| `alexandria[].error.status` | Numeric HTTP status code representing the error state, such as 400. |
+| `alexandria[].feedbackRef` | Short tracking identifier used for reporting issues with the call. |
+| `alexandria[].feedbackToken` | Signed token encoding request metadata for diagnostic feedback. |
+| `alexandria[].provider` | Vendor identifier providing the underlying data service. |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- Calls require at least one company identifier; when using ticker, also pass exchange to avoid collisions across markets.
+- Data reflects the latest figures on file rather than point-in-time snapshots, meaning restatements overwrite earlier numbers while flagging isRestated and citing lastSourceFilingDate.
+- Because reported labels and line-item hierarchies differ between issuers, use [fiscal-ai/financials-cash-flow-statement](/apis/fiscal-ai/financials-cash-flow-statement) when cross-company metric standardization is required.
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 

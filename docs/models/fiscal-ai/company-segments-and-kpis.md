@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/company-segments-and-kpis` 
 
 ## Details
 
-The breakdowns beneath the statements: reported segments and the operating KPIs a company discloses.
+This API returns reported business segment breakdowns and operational KPIs, such as subscriber counts, unit volumes, or division revenue, that are not captured directly in core financial statements. Requests require at least one company identifier, such as `fscl`, `companyKey`, `ticker` (with `exchange`), `cik`, `cusip`, `isin`, or `figi`. Optional parameters allow filtering by period type and converting amounts to a target ISO 4217 currency.
 
-### When to use
+### Use cases
 
-Call for the numbers a business is actually run on - segment revenue, units, subscribers - which never reach the three statements. Coverage is narrower than for financials, and varies by company.
+- Extracting subscriber additions and active customer counts disclosed in quarterly filings.
+- Measuring revenue and operating profit contributions across distinct geographic or business segments.
+- Tracking physical operational units, such as store counts or product deliveries, over sequential reporting periods.
+- Modeling division-level performance to supplement top-line income statement analyses.
 
 ### Request
 
@@ -122,9 +125,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of provider responses and execution metadata for the request. |
+| `alexandria[].alexandriaId` | Unique hex-encoded tracking identifier for the execution record. |
+| `alexandria[].capability` | The endpoint capability name invoked, matching `company/segments-and-kpis`. |
+| `alexandria[].error.code` | Machine-readable error string, such as `missing_option` when required parameters are omitted. |
+| `alexandria[].error.message` | Plain-text explanation describing why the request failed and which required options were missing. |
+| `alexandria[].error.status` | HTTP status code associated with the error condition, such as 400. |
+| `alexandria[].feedbackRef` | Reference string used to track and report issues for this specific query. |
+| `alexandria[].provider` | Name of the upstream data provider handling the request. |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- At least one identifier must be passed in the request: `fscl`, `companyKey`, `ticker` (with `exchange`), `cik`, `cusip`, `isin`, or `figi`.
+- The `periodType` parameter defaults to `annual` and accepts comma-separated values including `quarterly`, `semi-annual`, `ltm`, `ytd`, and `latest`.
+- Disclosed segment and KPI coverage varies widely by company; for standard statutory line items, use [fiscal-ai/financials-income-statement](/apis/fiscal-ai/financials-income-statement).
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 

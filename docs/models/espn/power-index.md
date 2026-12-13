@@ -70,11 +70,14 @@ Same call via the path form: `POST /v1/api/espn/power-index` with the body above
 
 ## Details
 
-ESPN's power index (BPI for men's college basketball, FPI for college football and the NFL) from `site.web.api.espn.com/apis/fitt/v3/sports/{sport}/{league}/powerindex`: ratings, projected records, strength of schedule and ESPN's simulation probabilities, one row per team, columns driven by the response's own glossary (`categories[].columns`). Men's college basketball exposes `bpi` (rating, rank, projected W-L, chance to win the conference), `resume` (SOR rank, projected NCAA tournament seed and S-curve position once the season is under way) and `tournament` (seed, region, chance to reach each round and win the title; populated from Selection Sunday on, `null` before). Football exposes `probmakeplayoffs`, `probwinconf`, `probwintitle` etc. ESPN publishes no direct 'chance to make the NCAA tournament' column for basketball: `resume.projectedtournamentseed` / `projectedtournamentorder` (null = outside ESPN's projected field) is the closest signal. Supports page/limit, a `conference` group filter, ESPN sort keys and a one-team lookup by `team_id`. Unsupported leagues (womens-college-basketball, nba, ...) are `not_found`.
+The ESPN Power Index API returns quantitative team ratings, projected records, strength-of-schedule metrics, and simulation probabilities such as BPI for college basketball or FPI for football. Requests require a valid sport and league slug, with optional parameters for filtering by conference, selecting a specific team, specifying a season, or sorting results. Unsupported combinations or leagues return a 404 not_found error status.
 
-### When to use
+### Use cases
 
-Read ESPN's BPI/FPI rating, projected record, projected tournament seed/S-curve position, playoff and title probabilities for a league or one team; the quantitative 'how good / how likely' question `team` and `standings` cannot answer.
+- Retrieve men's college basketball BPI ratings and projected tournament seedings for all Division I teams.
+- Fetch college football FPI metrics to evaluate playoff and conference championship probabilities.
+- Look up projected regular-season win-loss totals and strength-of-schedule rankings for a single team using its team ID.
+- Rank NFL teams by their probability of making the playoffs or winning their division.
 
 ### Request
 
@@ -145,9 +148,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].capability` | The internal capability name executing the request, such as sports-data/power_index. |
+| `alexandria[].error.code` | Short machine-readable error string indicating the failure reason, such as not_found. |
+| `alexandria[].error.message` | Human-readable explanation of why the API request failed. |
+| `alexandria[].error.status` | HTTP status code corresponding to the error outcome, such as 404. |
+| `alexandria[].feedbackToken` | Token used for reporting feedback or errors related to the execution step. |
+| `alexandria[].provider` | The upstream provider name supplying the sports data (espn-com). |
+| `alexandria[].workflowRunId` | UUID tracking the execution run of the workflow. |
+| `creditsCost` | Integer balance cost deducted for running the query, typically 0 on failed lookups. |
+
 ### Notes
 
-- Data comes from ESPN through Firecrawl Alexandria and is returned as the source publishes it.
+- Only leagues with active power index systems are supported: 'mens-college-basketball' under 'basketball', and 'college-football' or 'nfl' under 'football'; others return a 404 error.
+- You can request specific single-team metrics by passing `team_id`, but it cannot be combined with the `page` or `limit` parameters.
+- Sort expressions must follow the format `category.stat:direction` (for example, `fpi.probmakeplayoffs:desc` or `resume.projectedtournamentorder:asc`).
+- For basic team metadata and traditional standings rather than predictive simulations, query [espn/team](/apis/espn/team).
+- Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing
 

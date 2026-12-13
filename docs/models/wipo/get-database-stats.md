@@ -57,11 +57,14 @@ Same call via the path form: `POST /v1/api/wipo/get-database-stats` with the bod
 
 ## Details
 
-Database-wide counts (GET /dbinfo): total records and the top buckets by designated territory, IP office and applicant country.
+The WIPO Brand Database Get Database Stats API returns aggregate metrics about the entire brand registry, including overall record counts and distributions across applicant countries, designated territories, and filing offices. It accepts an optional limit parameter to specify the number of top buckets returned for each facet. The endpoint requires no mandatory parameters and provides a snapshot of database volume.
 
-### When to use
+### Use cases
 
-For the size of the database and the distribution of records by office or country.
+- Assess overall trademark volume and coverage across global registries before executing bulk lookups.
+- Benchmark which national offices or applicant countries account for the highest filing volumes.
+- Display database size and territory statistics on internal dashboards or analytics reports.
+- Determine which jurisdictions to prioritize when querying trademark details via search endpoints.
 
 ### Request
 
@@ -118,9 +121,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `total_records` | The total number of brand and trademark records currently indexed in the database. |
+| `observed_at_ms` | The Unix timestamp in milliseconds indicating when the statistics snapshot was generated. |
+| `applicant_country_code.bucket_count` | The total number of distinct applicant countries represented across all records. |
+| `applicant_country_code.buckets[].value` | The two-letter ISO country code representing the applicant's country of origin. |
+| `applicant_country_code.buckets[].count` | The total number of trademark records associated with the corresponding applicant country code. |
+| `designation.bucket_count` | The total number of distinct designated territories represented in the database. |
+| `designation.buckets[].value` | The two-letter code for the territory or jurisdiction designated for trademark protection. |
+| `office.bucket_count` | The total number of distinct intellectual property offices providing data. |
+| `office.buckets[].value` | The identifier code of the specific intellectual property office that registered the record. |
+| `office.buckets[].count` | The total count of records registered through the specified intellectual property office. |
+
 ### Notes
 
-- Data comes from WIPO Brand Database through Firecrawl Alexandria and is returned as the source publishes it.
+- The optional `limit` parameter controls how many top-ranking buckets are returned in each facet, ordered descending by record count.
+- All bucket lists sort entries from highest record volume to lowest.
+- To search and retrieve individual trademark records identified within these offices, use [wipo/search-trademarks](/apis/wipo/search-trademarks).
+- Data comes from WIPO Brand Database and is returned as the source publishes it.
 
 ### Pricing
 

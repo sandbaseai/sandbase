@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/glassdoor/suggest-employers` with the
 
 ## Details
 
-Glassdoor employer autocomplete (the site header's company box): employers matching a term with their Glassdoor employer id, full and short names, square logo and website domain.
+This API provides employer autocomplete suggestions matching a search term from Glassdoor. It accepts a company name or prefix string and returns matching employers with their identifiers, full names, short names, logo URLs, and website domains.
 
-### When to use
+### Use cases
 
-Resolve an employer name to its Glassdoor employer id, e.g. to filter search_jobs by employer_id. Returns an empty list for an unknown term.
+- Resolve user-entered company text into a verified Glassdoor employer ID.
+- Obtain employer IDs to filter job listings in the [glassdoor/search-jobs](/apis/glassdoor/search-jobs) API.
+- Implement a company name autocomplete dropdown in search interfaces.
+- Fetch official company website domains and logo image URLs for company profile displays.
 
 ### Request
 
@@ -105,9 +108,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `employers[]` | List of employer objects matching the queried search term. |
+| `employers[].id` | The unique numerical identifier for the employer on Glassdoor. |
+| `employers[].logo_url` | URL pointing to the employer's square logo image. |
+| `employers[].name` | The full legal or registered name of the employer. |
+| `employers[].short_name` | The common or abbreviated brand name of the employer. |
+| `employers[].website` | The primary website domain or address for the employer. |
+| `observed_at_ms` | Unix timestamp in milliseconds when the autocomplete response was observed. |
+| `source_url` | The Glassdoor endpoint URL used to retrieve the suggestion results. |
+| `term` | The search term or prefix evaluated in the request. |
+
 ### Notes
 
-- Data comes from Glassdoor through Firecrawl Alexandria and is returned as the source publishes it.
+- The 'term' parameter requires at least one non-whitespace character.
+- If no matching companies are found for the search term, the 'employers' array returns empty.
+- Resolved employer IDs can be used to scope job queries in [glassdoor/search-jobs](/apis/glassdoor/search-jobs).
+- Data comes from Glassdoor and is returned as the source publishes it.
 
 ### Pricing
 

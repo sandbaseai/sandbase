@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/ownership-insider-transacti
 
 ## Details
 
-One insider transaction per row. Paginated: the body also carries a `pagination` block with page, pageSize, totalCount, totalPages, hasNextPage and hasPreviousPage.
+This endpoint returns historical insider transaction records for a specified company, delivering one transaction per row alongside pagination metadata. Requests require at least one valid company identifier, such as a Fiscal identifier (`fscl`), ticker with exchange, CIK, CUSIP, ISIN, or FIGI. It is used to track insider buying, selling, option exercises, and tax-related share disposals over time.
 
-### When to use
+### Use cases
 
-Call to see insider activity over time. Read `transactionType` before drawing conclusions: an option exercise or a tax withholding is not a market sale, and they sit in the same series.
+- Track open-market share purchases by company executives and board members.
+- Distinguish non-market events like option exercises and tax withholdings from direct market sales.
+- Monitor aggregate executive sentiment across multiple reporting quarters.
+- Audit individual insider transactions to verify statutory regulatory filing consistency.
 
 ### Request
 
@@ -124,9 +127,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria` | The list of response payloads returned by the provider wrapper for the requested operation. |
+| `alexandria[].alexandriaId` | Unique trace identifier generated for the specific API query execution. |
+| `alexandria[].capability` | The specific capability name executed, here `ownership/insider-transactions`. |
+| `alexandria[].error` | Error object populated when the request fails validation or processing. |
+| `alexandria[].error.code` | Machine-readable error identifier, such as `missing_option`. |
+| `alexandria[].error.message` | Plain text explanation of the validation or operational error. |
+| `alexandria[].error.status` | HTTP status code associated with the error response, formatted as an integer. |
+| `alexandria[].feedbackRef` | Short diagnostic reference identifier for tracking and reporting request issues. |
+| `alexandria[].provider` | Identifier of the data provider fulfilling the request (`fiscal-ai`). |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- You must provide at least one entity identifier: `fscl`, `companyKey`, `ticker` (with `exchange`), `cusip`, `isin`, `figi`, or `cik`.
+- Results are paginated up to 250 rows per request using `pageNumber` (1-indexed) and `pageSize`.
+- Examine the transaction type field on returned transactions before evaluating activity, as routine stock grants and tax withholdings are listed in the same series as open-market trades.
+- To review current position totals instead of transaction history, use [fiscal-ai/ownership-insider-holders](/apis/fiscal-ai/ownership-insider-holders).
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 

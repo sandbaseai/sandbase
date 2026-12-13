@@ -1,0 +1,65 @@
+{
+  "name": "particle/entities-search",
+  "display_name": "Particle Entities Search",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use to turn what someone typed into a specific person, company or entity and its slug, before asking what was said about it with podcasts/mentions or filtering episodes by it.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/entities-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "q"
+    ],
+    "properties": {
+      "q": {
+        "type": "string",
+        "example": "Lakers",
+        "description": "A name, partial name, nickname, stock ticker, @handle or website domain: sam altman, coca cola, AAPL, @sama, apple.com."
+      },
+      "type": {
+        "type": "string",
+        "example": "person",
+        "description": "Restrict to one kind. Omit to search people, companies and knowledge-graph entities together."
+      },
+      "limit": {
+        "type": "number",
+        "example": 25,
+        "description": "Maximum records to return."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque cursor from a previous page. Omit for the first page; return the same filters with it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Particle Entities Search API\n\nParticle Entities Search resolves text queries into structured records for people, companies, and knowledge graph entities. It requires a search query string such as a name, domain, or handle, and can optionally be restricted by entity type. Each match includes identification metadata, match confidence, and aggregate mention counts across news and podcasts.\n\n## Use cases\n\n- Resolve user input strings into standardized entity slugs before querying podcast episode mentions.\n- Disambiguate sports teams, organizations, or public figures that share similar names.\n- Retrieve media visibility counts for an organization across news articles and podcast episodes.\n- Look up canonical identifiers and Wikipedia links for named entities based on freeform text queries.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/entities-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"q\": \"Lakers\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `q` | string | Yes | A name, partial name, nickname, stock ticker, @handle or website domain: sam altman, coca cola, AAPL, @sama, apple.com. |\n| `type` | string | No | Restrict to one kind. Omit to search people, companies and knowledge-graph entities together. |\n| `limit` | number | No | Maximum records to return. |\n| `cursor` | string | No | Opaque cursor from a previous page. Omit for the first page; return the same filters with it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"cursor\": \"r.4gfFCT\",\n  \"data\": [\n    {\n      \"knowledge_graph_entity\": {\n        \"description\": \"Basketball team\",\n        \"id\": \"44RuOC7Jq8V\",\n        \"image_url\": \"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Los_Angeles_Lakers_logo.svg/960px-Los_Angeles_Lakers_logo.svg.png?utm_source=commons.wikimedia.org&u...\",\n        \"name\": \"Los Angeles Lakers\",\n        \"slug\": \"los-angeles-lakers\",\n        \"wikipedia_url\": \"https://en.wikipedia.org/wiki/Los_Angeles_Lakers\"\n      },\n      \"match_quality\": \"exact\",\n      \"mentions\": {\n        \"news_articles\": 171313,\n        \"podcast_episodes\": 77072\n      },\n      \"type\": \"knowledge_graph_entity\"\n    }\n  ],\n  \"has_more\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `cursor` | An opaque string used to retrieve the next page of results. |\n| `has_more` | A boolean indicating whether additional matching entities are available. |\n| `data[].type` | The classification of the entity, such as \"knowledge_graph_entity\", \"person\", or \"company\". |\n| `data[].match_quality` | The confidence level of the search match, such as \"exact\" or \"strong\". |\n| `data[].mentions.news_articles` | The total number of news articles mentioning this entity. |\n| `data[].mentions.podcast_episodes` | The total number of podcast episodes mentioning this entity. |\n| `data[].knowledge_graph_entity.id` | The unique identifier string assigned to the knowledge graph entity. |\n| `data[].knowledge_graph_entity.name` | The official or common display name of the entity. |\n| `data[].knowledge_graph_entity.slug` | A URL-friendly string identifier used in downstream queries for this entity. |\n| `data[].knowledge_graph_entity.wikipedia_url` | The full Wikipedia web address associated with the entity, if available. |\n\n## Notes\n\n- The search query `q` accepts plain names, nicknames, stock tickers, domain names, or social media handles like `@sama`.\n- Pagination uses the opaque `cursor` string; pass this token back while keeping identical search parameters to fetch the next page.\n- The entity details object appears under `knowledge_graph_entity`, `person`, or `company` depending on the returned `type`.\n- Once an entity slug is obtained, query [particle/entities-mentions](/apis/particle/entities-mentions) or [particle/podcasts-mentions](/apis/particle/podcasts-mentions) to inspect coverage.\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/entities-search",
+  "created_at": "2026-12-13T12:47:57.997Z"
+}

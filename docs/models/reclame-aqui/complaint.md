@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/reclame-aqui/complaint` with the body
 
 ## Details
 
-One public complaint by page URL or by company shortname plus complaint id (SSR complaint page, ComplaintReadingClient island props): title, full public text, status, solved/evaluated flags, consumer score and 'would deal again' answer, location, problem/product/category, every public interaction (company ANSWER, consumer FINAL_ANSWER and others) with its text and date, and a company summary with its current reputation. Unknown ids are not_found.
+This API retrieves detailed public data for a single complaint on Reclame Aqui, including its title, body, status, category, resolution metrics, public interactions, and company reputation snapshot. Requests require either the full complaint page URL or both the company shortname and the 16-character complaint ID. Missing or nonexistent complaint identifiers result in a not_found response.
 
-### When to use
+### Use cases
 
-Read one complaint's text, the company reply and the consumer's evaluation. Ids and URLs come from company_complaints or search_complaints.
+- Read the complete text and chronological reply history between a customer and a company.
+- Track whether a customer marked an issue as resolved and if they would do business again.
+- Verify consumer evaluation scores and timestamps on individual incident reports.
+- Fetch detailed complaint content using identifiers gathered from [reclame-aqui/company-complaints](/apis/reclame-aqui/company-complaints).
 
 ### Request
 
@@ -110,9 +113,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria` | List of execution result objects generated for the API request. |
+| `alexandria[].alexandriaId` | Internal unique hash identifying this specific execution job. |
+| `alexandria[].capability` | The capability or route executed, such as 'complaints/complaint'. |
+| `alexandria[].error.code` | Machine-readable error identifier indicating why the request could not be processed. |
+| `alexandria[].error.message` | Descriptive human-readable explanation of the validation or processing failure. |
+| `alexandria[].error.status` | Standard HTTP status code representing the error state, such as 400. |
+| `alexandria[].feedbackRef` | Reference identifier used for reporting issues or tracking feedback. |
+| `alexandria[].feedbackToken` | Cryptographic token string associated with the operation feedback session. |
+| `alexandria[].provider` | Target platform identifier for the service, set to 'reclameaqui-com-br'. |
+
 ### Notes
 
-- Data comes from Reclame Aqui through Firecrawl Alexandria and is returned as the source publishes it.
+- You must provide either the 'url' parameter or both 'company_shortname' and 'complaint_id'; sending an empty payload returns a 400 error.
+- The 'complaint_id' must be an exact 16-character alphanumeric string matching the regex pattern ^[A-Za-z0-9_-]{16}$.
+- Target complaint IDs and URLs can be retrieved via [reclame-aqui/company-complaints](/apis/reclame-aqui/company-complaints) or [reclame-aqui/search-complaints](/apis/reclame-aqui/search-complaints).
+- Data comes from Reclame Aqui and is returned as the source publishes it.
 
 ### Pricing
 

@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/georgia-sos/get-name-history` with th
 
 ## Details
 
-Name change history of one entity (POST /BusinessSearch/NameChangeHistory): filing number, old name, new name, filing date and effective date per change. Most entities have none, which is a valid empty list; an unknown business_id is reported as not_found (the site renders the same empty grid for it, so an empty grid is re-checked against the entity record).
+The Georgia Corporations Get Name History API returns the historical record of name changes for an entity registered with the Georgia Secretary of State. It accepts a single internal numeric business identifier obtained from search endpoints. The response details previous legal names, filing numbers, and relevant dates, or returns an empty list if the entity has never changed its name.
 
-### When to use
+### Use cases
 
-With a business_id from search_businesses, to see the entity's former names.
+- Verify whether a Georgia company previously operated under a different legal entity name.
+- Match legacy contracts or invoices referencing a prior business name to its current corporate entity.
+- Trace entity identity during corporate due diligence and anti-money laundering investigations.
+- Resolve entity naming discrepancies when cross-referencing external public records against Georgia state filings.
 
 ### Request
 
@@ -97,9 +100,22 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `business_id` | The internal numeric identifier of the Georgia business entity as a string. |
+| `name_changes` | A list of past name change records for the entity, which is empty if no name changes have occurred. |
+| `observed_at_ms` | The Unix timestamp in milliseconds indicating when the data was retrieved. |
+| `source_url` | The Georgia Secretary of State portal URL where the name change history record is published. |
+
 ### Notes
 
-- Data comes from Georgia Corporations through Firecrawl Alexandria and is returned as the source publishes it.
+- The required `business_id` is an internal numeric string of 1 to 12 digits obtained from [georgia-sos/search-businesses](/apis/georgia-sos/search-businesses).
+- Most entities have never changed their name, making an empty `name_changes` list a normal valid response rather than an error.
+- An invalid or non-existent `business_id` returns a not-found status rather than an empty list, after verifying against the core entity record.
+- For complete document filing records beyond name changes, query [georgia-sos/get-filing-history](/apis/georgia-sos/get-filing-history).
+- Data comes from Georgia Corporations and is returned as the source publishes it.
 
 ### Pricing
 

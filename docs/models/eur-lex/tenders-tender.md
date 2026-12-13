@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/eur-lex/tenders-tender` with the body
 
 ## Details
 
-One TED procurement notice by publication number (e.g. 533475-2026): title and description, buyer, dates, tender deadline, procedure, CPV codes, estimated/total value, lots, winners (for awards), document and submission URLs, and TED HTML/PDF/XML links.
+This API retrieves a single Tenders Electronic Daily (TED) public procurement notice using its publication number. It provides notice details such as titles, buyer information, deadlines, CPV codes, procedure values, lot structures, and links to full notice files. You can discover valid notice identifiers across European tenders using the related [eur-lex/tenders-tenders](/apis/eur-lex/tenders-tenders) search endpoint.
 
-### When to use
+### Use cases
 
-One TED procurement notice by publication number (e.g. 533475-2026): title and description, buyer, dates, tender deadline, procedure, CPV codes, estimated/total value, lots, winners (for awards), document and submission URLs, and TED HTML/PDF/XML links.
+- Fetch complete tender specifications and submission deadlines for a known TED notice ID.
+- Retrieve contract award details, lot splits, and winning suppliers for market intelligence.
+- Access direct links to procurement documentation, official PDFs, and XML source files.
+- Track estimated and total contract values across public sector opportunities.
 
 ### Request
 
@@ -129,9 +132,23 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | A list containing the execution result, metadata, and status for the requested capability. |
+| `alexandria[].alexandriaId` | A unique internal identifier string for this execution record. |
+| `alexandria[].capability` | The name of the API operation that was executed, such as 'tenders/tender'. |
+| `alexandria[].error.code` | The error category string, such as 'not_found' when the notice does not exist. |
+| `alexandria[].error.message` | A descriptive message explaining why the request failed or could not find the notice. |
+| `alexandria[].error.status` | The HTTP-style status code representing the outcome, such as 404 for a missing resource. |
+| `alexandria[].providerRequestId` | The unique request tracking identifier assigned to the external query. |
+
 ### Notes
 
-- Data comes from EUR-Lex through Firecrawl Alexandria and is returned as the source publishes it.
+- The publication_number parameter must match the regex pattern ^[0-9]{1,8}-[0-9]{4}$ (for example, '533475-2026').
+- To search and identify publication numbers for active notices before looking up details, use [eur-lex/tenders-tenders](/apis/eur-lex/tenders-tenders).
+- Data comes from EUR-Lex and is returned as the source publishes it.
 
 ### Pricing
 

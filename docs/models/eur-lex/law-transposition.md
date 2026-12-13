@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/eur-lex/law-transposition` with the b
 
 ## Details
 
-National transposition measures (NIM) that Member States notified for one EU directive (by CELEX or type/year/number): per-country totals with first/last measure dates, and a paginated list of the measures themselves (national title, act type, dates, national gazette reference, Commission MNE reference, national URL). Optional `country` filter (ISO alpha-2). Regulations have no transposition measures and return an explanatory warning.
+This API retrieves national execution measures (NIM) communicated by EU Member States to transpose a specific EU directive into domestic law. It provides per-country measure counts, date ranges, and a paginated list of national legal acts with gazette and Commission references. To query, you must supply either a CELEX document identifier or the combination of act type, year, and number.
 
-### When to use
+### Use cases
 
-National transposition measures (NIM) that Member States notified for one EU directive (by CELEX or type/year/number): per-country totals with first/last measure dates, and a paginated list of the measures themselves (national title, act type, dates, national gazette reference, Commission MNE reference, national URL). Optional `country` filter (ISO alpha-2). Regulations have no transposition measures and return an explanatory warning.
+- Track how individual EU Member States have implemented a specific European directive into domestic legislation.
+- Retrieve official national gazette citations and national URLs for local transposition acts.
+- Audit the timeline of implementation across countries by comparing first and last national measure notification dates.
+- Filter transposition records by ISO country code to analyze compliance for a single jurisdiction.
 
 ### Request
 
@@ -118,9 +121,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of response objects containing capability output, execution metadata, or error details. |
+| `alexandria[].alexandriaId` | A unique internal identifier string for the request execution. |
+| `alexandria[].capability` | The specific capability invoked, here set to 'law/transposition'. |
+| `alexandria[].error` | An error object containing diagnostic details when the request inputs are missing or invalid. |
+| `alexandria[].error.code` | A machine-readable string classifying the error type, such as 'invalid_option'. |
+| `alexandria[].error.message` | A human-readable explanation describing the validation failure and expected parameters. |
+| `alexandria[].error.status` | The HTTP status code associated with the error condition, such as 400. |
+| `alexandria[].provider` | The underlying service provider handling the query ('eu-institutions-law-eur-lex-official'). |
+
 ### Notes
 
-- Data comes from EUR-Lex through Firecrawl Alexandria and is returned as the source publishes it.
+- You must specify either a valid CELEX identifier (e.g., '32016R0679') or provide all three of 'type', 'year', and 'number' (e.g., 'directive', 2019, 1937) to target an act.
+- Results can be filtered by Member State using a two-letter ISO 3166-1 alpha-2 code in the 'country' parameter.
+- Transposition measures only apply to directives; querying regulations will return an explanatory warning since they are directly applicable without national transposition.
+- You can look up unknown CELEX identifiers or act metadata prior to requesting transposition data using [eur-lex/law-search](/apis/eur-lex/law-search) or [eur-lex/law-act](/apis/eur-lex/law-act).
+- Data comes from EUR-Lex and is returned as the source publishes it.
 
 ### Pricing
 

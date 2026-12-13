@@ -1,0 +1,83 @@
+{
+  "name": "particle/bias-publishers-leaderboard",
+  "display_name": "Particle Bias Publishers Leaderboard",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use for which networks lean furthest left or right, are most political, or most ideologically diverse.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/bias-publishers-leaderboard"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "metric"
+    ],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 25,
+        "description": "Maximum records to return."
+      },
+      "since": {
+        "type": "string",
+        "description": "Only analyses evaluated on or after this RFC 3339 timestamp."
+      },
+      "until": {
+        "type": "string",
+        "description": "Only analyses evaluated before this RFC 3339 timestamp."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque cursor from a previous page. Omit for the first page; return the same filters with it."
+      },
+      "metric": {
+        "type": "string",
+        "example": "most_left_leaning",
+        "description": "most_left_leaning and most_right_leaning rank by average lean; most_political by share of political shows; most_diverse and most_monolithic by spread of lean; most_analyzed by coverage."
+      },
+      "political_context": {
+        "type": "string",
+        "example": "US",
+        "description": "Restrict the corpus to one political framework before aggregating."
+      },
+      "min_analyzed_podcasts": {
+        "type": "number",
+        "example": 5,
+        "description": "Only publishers with at least this many analysed shows."
+      },
+      "min_political_podcasts": {
+        "type": "number",
+        "example": 5,
+        "description": "Only publishers with at least this many political shows; applies to score and diversity metrics."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.05
+  },
+  "readme": "# Particle Bias Publishers Leaderboard API\n\nThis API returns a ranked leaderboard of podcast publishers based on political bias metrics, catalog diversity, or political coverage share. Requests require a target metric such as most_left_leaning or most_political, and can optionally be filtered by political context, minimum analyzed show counts, and evaluation date ranges.\n\n## Use cases\n\n- Identify podcast publishers with the strongest average left- or right-leaning scores across their shows.\n- Rank podcast networks by the proportion of their catalog dedicated to political coverage.\n- Find publishers with high ideological diversity based on the standard deviation of their shows' lean scores.\n- Screen for publishers meeting minimum catalog size thresholds within a specific national political context.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/bias-publishers-leaderboard\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"metric\": \"most_left_leaning\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `metric` | string | Yes | most_left_leaning and most_right_leaning rank by average lean; most_political by share of political shows; most_diverse and most_monolithic by spread of lean; most_analyzed by coverage. |\n| `political_context` | string | No | Restrict the corpus to one political framework before aggregating. |\n| `min_analyzed_podcasts` | number | No | Only publishers with at least this many analysed shows. |\n| `min_political_podcasts` | number | No | Only publishers with at least this many political shows; applies to score and diversity metrics. |\n| `since` | string | No | Only analyses evaluated on or after this RFC 3339 timestamp. |\n| `until` | string | No | Only analyses evaluated before this RFC 3339 timestamp. |\n| `limit` | number | No | Maximum records to return. |\n| `cursor` | string | No | Opaque cursor from a previous page. Omit for the first page; return the same filters with it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"cursor\": \"r.4gfFCT\",\n  \"data\": [\n    {\n      \"coverage\": {\n        \"analyzed_coverage\": 1,\n        \"analyzed_podcasts\": 7,\n        \"total_podcasts\": 7\n      },\n      \"last_evaluated_at\": \"2026-11-25T10:34:45.391297Z\",\n      \"lean\": {\n        \"avg_score\": -2,\n        \"dominant_bias\": \"LEFT\",\n        \"stddev\": 0\n      },\n      \"political_content\": {\n        \"podcasts\": 5,\n        \"share\": 0.7142857142857143\n      },\n      \"publisher\": {\n        \"id\": \"8dFLJCj8xNsqWgTT6yfO4\",\n        \"name\": \"MSW Media\",\n        \"slug\": \"msw-media\"\n      },\n      \"rank\": 1\n    }\n  ],\n  \"has_more\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data[].rank` | Numerical rank of the publisher on the leaderboard according to the selected metric. |\n| `data[].publisher.name` | Display name of the podcast publisher or network. |\n| `data[].publisher.id` | Unique alphanumeric identifier for the publisher. |\n| `data[].lean.avg_score` | Average political lean score of the publisher's shows, where negative values reflect a left lean. |\n| `data[].lean.dominant_bias` | Categorical bias label assigned to the publisher, such as LEFT. |\n| `data[].lean.stddev` | Standard deviation of show lean scores, indicating the publisher's ideological spread. |\n| `data[].political_content.share` | Proportion of the publisher's analyzed shows categorized as political, expressed as a decimal between 0 and 1. |\n| `data[].coverage.analyzed_coverage` | Fraction of the publisher's total shows that have completed bias analysis, expressed as a float between 0 and 1. |\n| `data[].last_evaluated_at` | RFC 3339 timestamp indicating when the publisher's metrics were most recently calculated. |\n| `cursor` | Opaque pagination cursor string to pass into subsequent requests when has_more is true. |\n\n## Notes\n\n- Pagination is cursor-based; include the returned cursor value along with the original query parameters to fetch subsequent pages.\n- The since and until filters accept RFC 3339 timestamp strings to restrict analyses by evaluation date.\n- Detailed bias breakdowns for individual publishers can be retrieved using [particle/bias-publisher](/apis/particle/bias-publisher) and [particle/bias-publisher-shows](/apis/particle/bias-publisher-shows).\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.05 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/bias-publishers-leaderboard",
+  "created_at": "2026-12-13T12:47:30.544Z"
+}

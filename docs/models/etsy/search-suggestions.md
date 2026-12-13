@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/etsy/search-suggestions` with the bod
 
 ## Details
 
-Etsy's search-box query completions for a text prefix or phrase, with the simplified query terms Etsy derived. Returns query strings, not listings.
+The Etsy Search Suggestions API returns query completion suggestions and simplified keyword tokens based on an input search phrase. It requires a single `query` parameter containing at least one non-whitespace character. The response includes text recommendations and target search URLs rather than individual product listings.
 
-### When to use
+### Use cases
 
-Expand or normalize a shopping query before looking for listings elsewhere. Keyword search itself is not available from this program.
+- Populating real-time autocomplete suggestions in an e-commerce search bar.
+- Expanding single-keyword queries into high-intent multi-word search phrases.
+- Extracting simplified search tokens to normalize user input across search systems.
+- Constructing direct search links to Etsy for suggested product queries.
 
 ### Request
 
@@ -106,9 +109,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of suggestion items returned in the response array. |
+| `observed_at_ms` | The Unix timestamp in milliseconds indicating when the suggestion data was captured. |
+| `query` | The exact search string submitted in the request. |
+| `simplified_queries[]` | An individual normalized token or word derived by Etsy from the submitted query. |
+| `suggestions[]` | An entry containing a suggested query string and its corresponding search URL. |
+| `suggestions[].query` | The completed query string recommended for search. |
+| `suggestions[].search_url` | The full Etsy web URL to execute a search for the suggested query. |
+
 ### Notes
 
-- Data comes from Etsy through Firecrawl Alexandria and is returned as the source publishes it.
+- The request must include a `query` parameter with at least one non-whitespace character.
+- This endpoint does not provide listing details or catalog search results; use [etsy/listing](/apis/etsy/listing) or [etsy/similar-listings](/apis/etsy/similar-listings) to fetch item data.
+- Responses return a fixed list of suggestions without cursor or offset pagination.
+- Data comes from Etsy and is returned as the source publishes it.
 
 ### Pricing
 

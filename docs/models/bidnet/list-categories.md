@@ -51,11 +51,14 @@ Same call via the path form: `POST /v1/api/bidnet/list-categories` with the body
 
 ## Details
 
-The NAICS-sector categories BidNet Direct files solicitations under, with the live count of open bids in each and the `category_id` that `search_solicitations` takes (from `/public/solicitations/categories/byCategories`).
+Returns the complete list of NAICS-sector procurement categories from BidNet Direct along with the live count of open solicitations in each. It requires no request parameters or body. The returned category identifiers can be used to filter queries in search endpoints.
 
-### When to use
+### Use cases
 
-Look up a sector's `category_id` or compare open-bid volume across sectors.
+- Retrieve valid category identifiers to filter results in bidnet/search-solicitations.
+- Compare open solicitation volume across different industry sectors.
+- Populate category dropdowns or sector filters in procurement dashboards.
+- Monitor shifts in active bid counts across major NAICS procurement sectors over time.
 
 ### Request
 
@@ -90,9 +93,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `categories[]` | List of industry sector categories currently tracking solicitations. |
+| `categories[].id` | Unique numeric category identifier as a string, used for filtering searches. |
+| `categories[].name` | Display name of the category or industry sector. |
+| `categories[].open_count` | Total number of open, active solicitations currently listed in this category. |
+| `categories[].slug` | URL-friendly string representation of the category name. |
+| `categories[].slug_id` | Hyphenated combination of the category slug and numeric ID used in BidNet URLs. |
+| `categories[].listing_url` | BidNet public web page URL displaying bids filed under this category. |
+| `count` | Total number of category entries returned in the categories array. |
+| `observed_at_ms` | Timestamp when category counts were recorded, in milliseconds since the Unix epoch. |
+
 ### Notes
 
-- Data comes from BidNet through Firecrawl Alexandria and is returned as the source publishes it.
+- This endpoint takes an empty JSON object `{}` and does not accept any query parameters.
+- Use the returned `categories[].id` values to restrict queries in [bidnet/search-solicitations](/apis/bidnet/search-solicitations).
+- All available categories are returned in a single array without pagination.
+- Data comes from BidNet and is returned as the source publishes it.
 
 ### Pricing
 

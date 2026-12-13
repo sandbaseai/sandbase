@@ -59,8 +59,8 @@ Same call via the path form: `POST /v1/api/github/search-advisories` with the bo
 | `cursor` | string |  | next_cursor from the previous page. Pattern: ^[A-Za-z0-9+/=%_-]+$.  |
 | `cve_id` | string |  | CVE id, for example CVE-2021-44228. Pattern: ^[Cc][Vv][Ee]-\d{4}-\d{4,19}$.  |
 | `affects` | array |  | Package names or name@version (Maven as group:artifact, Go as module path); matches advisories affecting any of them.  |
-| `updated` | string |  | Last update date: YYYY-MM-DD, >=YYYY-MM-DD (also >, <, <=) or YYYY-MM-DD..YYYY-MM-DD. Pattern: ^(?:(?:[<>]=?)?\d{4}-\d{2}-\d{2}\|\d{4}-\d{2}-\d{2}\.\.\d{4}-\d{2}-\d{2})$.  |
-| `modified` | string |  | Publication or update date: YYYY-MM-DD, >=YYYY-MM-DD (also >, <, <=) or YYYY-MM-DD..YYYY-MM-DD. Pattern: ^(?:(?:[<>]=?)?\d{4}-\d{2}-\d{2}\|\d{4}-\d{2}-\d{2}\.\.\d{4}-\d{2}-\d{2})$.  |
+| `updated` | string |  | Last change date: YYYY-MM-DD, >=YYYY-MM-DD (also >, <, <=) or YYYY-MM-DD..YYYY-MM-DD. Pattern: ^(?:(?:[<>]=?)?\d{4}-\d{2}-\d{2}\|\d{4}-\d{2}-\d{2}\.\.\d{4}-\d{2}-\d{2})$.  |
+| `modified` | string |  | Publication or change date: YYYY-MM-DD, >=YYYY-MM-DD (also >, <, <=) or YYYY-MM-DD..YYYY-MM-DD. Pattern: ^(?:(?:[<>]=?)?\d{4}-\d{2}-\d{2}\|\d{4}-\d{2}-\d{2}\.\.\d{4}-\d{2}-\d{2})$.  |
 | `per_page` | number |  | Per page.  |
 | `severity` | string |  | Severity.  |
 | `direction` | string |  | Direction.  |
@@ -70,11 +70,14 @@ Same call via the path form: `POST /v1/api/github/search-advisories` with the bo
 
 ## Details
 
-Browse and filter the GitHub Advisory Database: reviewed, unreviewed (NVD-imported) or malware advisories by ecosystem, severity, CVE, CWE ids, affected packages (name or name@version, up to 100), withdrawal, and publication, update or modification date ranges, sorted by publication, update, EPSS percentage or EPSS percentile, ascending or descending. Returns one cursor page (up to 100) of advisories with severity, CVSS, EPSS, CWEs, affected package ranges, vulnerable functions and credits; descriptions come from advisory. Adds over osv-dev (package/version lookups) and nvd-nist-gov (CVE keyword search): ecosystem, severity, CWE and date browsing with EPSS sorting, and the unreviewed and malware corpora. GitHub's EPSS value filters match exact values only, so rank by EPSS with sort instead. CC BY 4.0, attribute GitHub.
+This API searches and filters the GitHub Advisory Database for reviewed, unreviewed, or malware security advisories. It accepts criteria including affected package names or versions, CVE identifiers, CWE IDs, ecosystems, severity levels, and publication or modification date ranges.
 
-### When to use
+### Use cases
 
-Browse and filter the GitHub Advisory Database: reviewed, unreviewed (NVD-imported) or malware advisories by ecosystem, severity, CVE, CWE ids, affected packages (name or name@version, up to 100), withdrawal, and publication, update or modification date ranges, sorted by publication, update, EPSS percentage or EPSS percentile, ascending or descending. Returns one cursor page (up to 100) of advisories with severity, CVSS, EPSS, CWEs, affected package ranges, vulnerable functions and credits; descriptions come from advisory. Adds over osv-dev (package/version lookups) and nvd-nist-gov (CVE keyword search): ecosystem, severity, CWE and date browsing with EPSS sorting, and the unreviewed and malware corpora. GitHub's EPSS value filters match exact values only, so rank by EPSS with sort instead. CC BY 4.0, attribute GitHub.
+- Audit project dependency manifests against known advisories for specific package ecosystems.
+- Monitor newly published high or critical severity advisories within a specific CWE classification.
+- Look up affected version ranges and initial patched releases for a specific compromised package.
+- Scan for active malware packages across ecosystems to block malicious dependencies in CI pipelines.
 
 ### Request
 
@@ -98,13 +101,13 @@ The result is returned in `outputs[0].data`.
 | `direction` | string | No | Direction. |
 | `ecosystem` | string | No | Package ecosystem. pip is PyPI, rust is crates.io, composer is Packagist, actions is GitHub Actions. |
 | `is_withdrawn` | boolean | No | true: only withdrawn advisories; false: only active ones. |
-| `modified` | string | No | Publication or update date: YYYY-MM-DD, >=YYYY-MM-DD (also >, <, <=) or YYYY-MM-DD..YYYY-MM-DD. Pattern: ^(?:(?:[<>]=?)?\d{4}-\d{2}-\d{2}/\d{4}-\d{2}-\d{2}\.\.\d{4}-\d{2}-\d{2})$. |
+| `modified` | string | No | Publication or change date: YYYY-MM-DD, >=YYYY-MM-DD (also >, <, <=) or YYYY-MM-DD..YYYY-MM-DD. Pattern: ^(?:(?:[<>]=?)?\d{4}-\d{2}-\d{2}/\d{4}-\d{2}-\d{2}\.\.\d{4}-\d{2}-\d{2})$. |
 | `per_page` | number | No | Per page. |
 | `published` | string | No | Publication date: YYYY-MM-DD, >=YYYY-MM-DD (also >, <, <=) or YYYY-MM-DD..YYYY-MM-DD. Pattern: ^(?:(?:[<>]=?)?\d{4}-\d{2}-\d{2}/\d{4}-\d{2}-\d{2}\.\.\d{4}-\d{2}-\d{2})$. |
 | `severity` | string | No | Severity. |
 | `sort` | string | No | Sort. |
 | `type` | string | No | reviewed (GitHub-curated, the default), unreviewed (imported from NVD, often without packages) or malware. |
-| `updated` | string | No | Last update date: YYYY-MM-DD, >=YYYY-MM-DD (also >, <, <=) or YYYY-MM-DD..YYYY-MM-DD. Pattern: ^(?:(?:[<>]=?)?\d{4}-\d{2}-\d{2}/\d{4}-\d{2}-\d{2}\.\.\d{4}-\d{2}-\d{2})$. |
+| `updated` | string | No | Last change date: YYYY-MM-DD, >=YYYY-MM-DD (also >, <, <=) or YYYY-MM-DD..YYYY-MM-DD. Pattern: ^(?:(?:[<>]=?)?\d{4}-\d{2}-\d{2}/\d{4}-\d{2}-\d{2}\.\.\d{4}-\d{2}-\d{2})$. |
 
 ### Example response
 
@@ -175,16 +178,32 @@ Real response for the request above, trimmed: lists keep their first item and lo
   },
   "license": "CC-BY-4.0",
   "next_cursor": "Y3Vyc29yOnYyOpK0MjAyNi0xMi0xMVQyMjoxOTozNFrOAAh3Tw%3D%3D",
-  "observed_at_ms": 1797128310413,
+  "observed_at_ms": 1797184403599,
   "per_page": 30,
   "source_url": "https://github.com/advisories?query=type%3Areviewed%20sort%3Apublished-desc",
   "upstream_requests": 1
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `advisories[].ghsa_id` | The unique GitHub Security Advisory identifier, such as GHSA-qw8j-4xj7-6f28. |
+| `advisories[].severity` | The qualitative severity level assigned to the advisory, such as low, medium, high, or critical. |
+| `advisories[].cvss_v4.score` | CVSS version 4.0 base score on a scale from 0.0 to 10.0, or null if not evaluated under CVSS v4. |
+| `advisories[].cwes[].cwe_id` | Common Weakness Enumeration identifier, such as CWE-346. |
+| `advisories[].packages[].name` | The name of the affected software package. |
+| `advisories[].packages[].vulnerable_version_range` | Text expression representing the affected version ranges, such as '>= 1.41.0, < 1.48.0'. |
+| `advisories[].packages[].first_patched_version` | The earliest version string that contains a fix, or null if no patched version exists. |
+| `next_cursor` | Opaque cursor string to pass into the cursor parameter to retrieve the next page of results. |
+
 ### Notes
 
-- Data comes from GitHub through Firecrawl Alexandria and is returned as the source publishes it.
+- Date parameters (published, updated, modified) accept YYYY-MM-DD, comparison operators like >=YYYY-MM-DD, or range intervals formatted as YYYY-MM-DD..YYYY-MM-DD.
+- Pagination uses cursor-based navigation; pass the returned next_cursor value into the cursor request field for consecutive pages.
+- To look up a single known vulnerability by identifier or investigate flagged packages directly, see [github/advisory](/apis/github/advisory) and [github/malware-advisories](/apis/github/malware-advisories).
+- Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing
 

@@ -64,11 +64,13 @@ Same call via the path form: `POST /v1/api/sec-edgar/insider-transactions-get` w
 
 ## Details
 
-One insider filing (Form 3, 4 or 5) by accession number from a quarterly data set: its SUBMISSION row and every row of the other seven tables (REPORTINGOWNER, NONDERIV_TRANS, NONDERIV_HOLDING, DERIV_TRANS, DERIV_HOLDING, FOOTNOTES, OWNER_SIGNATURE) that carries the accession. The quarter is the one of the filing's FILING_DATE; an accession absent from that quarter's SUBMISSION table is not_found.
+This endpoint retrieves the complete structured content of an insider filing (Form 3, 4, or 5) by accession number from a quarterly dataset. It returns the filing submission record alongside all related entries across reporting owners, derivative and non-derivative transactions, holdings, signatures, and footnotes. Callers must supply the accession number and the quarter corresponding to the filing date.
 
-### When to use
+### Use cases
 
-To read one filing's complete structured content, footnotes included, after insider_transactions_list.
+- Inspect the full details of non-derivative stock sales and acquisitions associated with an insider filing.
+- Map multiple reporting owners and their legal relationships to an issuer for a single submission.
+- Retrieve the raw signature names and execution dates confirming authorized insider filings.
 
 ### Request
 
@@ -214,9 +216,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `accession_number` | The unique SEC EDGAR accession number identifying the filing in 0000000000-00-000000 format. |
+| `quarter` | The calendar year and quarter corresponding to the filing date, formatted as YYYYqN. |
+| `record.ISSUERNAME` | The legal business name of the issuer whose securities are being reported. |
+| `record.ISSUERTRADINGSYMBOL` | The stock ticker symbol associated with the issuer. |
+| `row_count` | The total number of combined data rows extracted across all underlying filing tables. |
+| `tables.REPORTINGOWNER[].RPTOWNERNAME` | The full legal name of the reporting insider or institutional owner. |
+| `tables.NONDERIV_TRANS[].TRANS_SHARES` | The number of non-derivative securities involved in the reported transaction. |
+| `tables.FOOTNOTES[].FOOTNOTE_TXT` | The full text explanation corresponding to a footnote identifier on a transaction or holding field. |
+| `tables.OWNER_SIGNATURE[].OWNERSIGNATURENAME` | The signature string or power of attorney acknowledgment recorded on the submission. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- The accession_number must match the regex pattern ^[0-9]{10}-[0-9]{2}-[0-9]{6}$ and quarter must match ^[0-9]{4}[qQ][1-4]$.
+- The quarter parameter must match the filing's FILING_DATE quarter; if the accession number is absent from that quarter's submission dataset, a not found error is returned.
+- Footnote cross-references appear as footnote IDs (such as F1 or F2) in transaction column suffix keys like TRANS_SHARES_FN.
+- Use [sec-edgar/insider-transactions-list](/apis/sec-edgar/insider-transactions-list) to discover accession numbers and filing dates before fetching detailed records.
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

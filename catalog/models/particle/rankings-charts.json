@@ -1,0 +1,86 @@
+{
+  "name": "particle/rankings-charts",
+  "display_name": "Particle Rankings Charts",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use for today's chart: the US Apple overall top podcasts with no arguments, or a country and category.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/rankings-charts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 25,
+        "description": "Maximum records to return."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque cursor from a previous page. Omit for the first page; return the same filters with it."
+      },
+      "source": {
+        "type": "string",
+        "example": "apple",
+        "description": "Ranking source platform."
+      },
+      "country": {
+        "type": "string",
+        "example": "us",
+        "description": "ISO 3166-1 alpha-2 country code, for example us, gb, jp. Case-insensitive."
+      },
+      "max_rank": {
+        "type": "number",
+        "example": 10,
+        "description": "Highest-numbered rank to include."
+      },
+      "min_rank": {
+        "type": "number",
+        "example": 10,
+        "description": "Lowest-numbered rank to include."
+      },
+      "chart_type": {
+        "type": "string",
+        "example": "top_podcasts",
+        "description": "Chart variant within the source. Only top_podcasts exists today."
+      },
+      "podcast_id": {
+        "type": "string",
+        "description": "Only this show's current chart appearances across the matching slots."
+      },
+      "category_slug": {
+        "type": "string",
+        "description": "Category slug, for example comedy or business. Omit for the overall chart."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.05
+  },
+  "readme": "# Particle Rankings Charts API\n\nReturns current podcast chart rankings ordered ascending by rank up to position 200. It defaults to the US Apple overall top podcasts chart when called without parameters, but can filter by country, category, rank range, or specific podcast ID.\n\n## Use cases\n\n- Display the current top 25 podcasts in the United States overall chart.\n- Monitor where a specific podcast currently ranks across active chart categories using its ID.\n- Fetch the top 10 podcasts in a specific regional category like comedy in Great Britain.\n- Track current leaderboard changes by polling top-ranking positions periodically.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/rankings-charts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `source` | string | No | Ranking source platform. |\n| `chart_type` | string | No | Chart variant within the source. Only top_podcasts exists today. |\n| `country` | string | No | ISO 3166-1 alpha-2 country code, for example us, gb, jp. Case-insensitive. |\n| `category_slug` | string | No | Category slug, for example comedy or business. Omit for the overall chart. |\n| `podcast_id` | string | No | Only this show's current chart appearances across the matching slots. |\n| `min_rank` | number | No | Lowest-numbered rank to include. |\n| `max_rank` | number | No | Highest-numbered rank to include. |\n| `limit` | number | No | Maximum records to return. |\n| `cursor` | string | No | Opaque cursor from a previous page. Omit for the first page; return the same filters with it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"cursor\": \"r.4gfFCT\",\n  \"data\": [\n    {\n      \"captured_at\": \"2026-12-13T00:40:48.868358Z\",\n      \"chart_total\": 200,\n      \"chart_type\": \"top_podcasts\",\n      \"country\": \"us\",\n      \"external_id\": \"1200361736\",\n      \"external_url\": \"https://podcasts.apple.com/us/podcast/the-daily/id1200361736?uo=2\",\n      \"id\": \"727P81lIU24dG4Mcc0whvY\",\n      \"is_current\": true,\n      \"podcast\": {\n        \"id\": \"1T88vwYCcGD71j6IkLI3SQ\",\n        \"image_url\": \"https://image.simplecastcdn.com/images/7f2f4c05-9c2f-4deb-82b7-b538062bc22d/73549bf1-94b3-40ff-8aeb-b4054848ec1b/3000x3000/the-daily-album-art-original.jpg?a...\",\n        \"popularity\": 1,\n        \"slug\": \"the-daily\",\n        \"title\": \"The Daily\"\n      },\n      \"rank\": 1,\n      \"show\": {\n        \"content_advisory_rating\": \"Clean\",\n        \"description\": \"This is what the news should sound like. The biggest stories of our time, told by the best journalists in the world. Hosted by Michael Barbaro, Rachel Abrams...\",\n        \"feed_url\": \"https://feeds.simplecast.com/Sl5CSM3S\",\n        \"genres\": [\n          {\n            \"external_id\": \"1526\",\n            \"name\": \"Daily News\"\n          }\n        ],\n        \"image_url\": \"https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ab/64/66/ab6466a9-9a7d-e20e-7a3d-bc5be37d29ce/mza_15084852813176276273.jpg/600x600bb.png\",\n        \"latest_release_date\": \"2026-12-11T00:00:00Z\",\n        \"name\": \"The Daily\",\n        \"publisher\": \"The New York Times\",\n        \"total_episodes\": 2809\n      },\n      \"source\": \"apple\",\n      \"source_updated_at\": \"2026-12-12T23:40:46Z\"\n    }\n  ],\n  \"has_more\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `cursor` | An opaque pagination string used to retrieve the next page of chart results. |\n| `has_more` | A boolean indicating whether additional ranked entries exist beyond the current page. |\n| `data[].rank` | The podcast's integer position on the chart, starting at 1. |\n| `data[].chart_total` | The total number of tracked positions available in this chart, such as 200. |\n| `data[].country` | The two-letter ISO 3166-1 alpha-2 country code representing the chart's region. |\n| `data[].captured_at` | The ISO 8601 UTC timestamp recording when this snapshot entry was captured. |\n| `data[].podcast.id` | The internal platform identifier for the ranked podcast. |\n| `data[].podcast.popularity` | A normalized popularity score between 0 and 1. |\n| `data[].show.name` | The display title of the podcast show as provided by the chart source. |\n| `data[].show.genres[].name` | The category or genre label assigned to the podcast show by the source platform. |\n\n## Notes\n\n- To find valid slugs for the category_slug and country parameters, consult [particle/rankings-categories](/apis/particle/rankings-categories) and [particle/rankings-countries](/apis/particle/rankings-countries).\n- Pagination is handled using opaque cursor strings; supply the returned cursor alongside original filter values to fetch subsequent pages.\n- When filtering by podcast_id, the response only returns the active ranking slots where that specific show appears rather than the entire chart.\n- Rank limits can be bounded using min_rank and max_rank to fetch specific position bands within the 200 total chart slots.\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.05 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/rankings-charts",
+  "created_at": "2026-12-13T12:49:48.117Z"
+}

@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/bbb/profile` with the body above minu
 
 ## Details
 
-One BBB business profile identified by its bbb.org profile URL or by bbb_id + business_id (from search): BBB letter grade with reasons, accreditation status and dates, file-opened/start/incorporation dates, years in business, entity type, categories, address, coordinates, contacts, websites, social links, local BBB office, alerts, and complaint and customer-review totals.
+This API retrieves detailed Better Business Bureau (BBB) company profiles, including accreditation status, BBB letter grades, operational dates, contact information, and complaint and review summaries. Each lookup requires either a full bbb.org profile URL or a combination of a 4-digit BBB office ID and a numeric business ID. It is designed to verify company legitimacy and pull structured business reputation records.
 
-### When to use
+### Use cases
 
-One BBB business profile identified by its bbb.org profile URL or by bbb_id + business_id (from search): BBB letter grade with reasons, accreditation status and dates, file-opened/start/incorporation dates, years in business, entity type, categories, address, coordinates, contacts, websites, social links, local BBB office, alerts, and complaint and customer-review totals.
+- Verify merchant accreditation and BBB letter grades during supplier due diligence.
+- Extract incorporation dates and years in business to assess counterparty risk.
+- Monitor active consumer alerts and dispute volumes across vendor portfolios.
+- Enrich business records with verified headquarters addresses, phone numbers, and official websites.
 
 ### Request
 
@@ -110,9 +113,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal tracking hash for the request execution. |
+| `alexandria[].capability` | Name of the service capability invoked for the request, such as businesses/profile. |
+| `alexandria[].error.code` | Machine-readable error category string indicating the failure reason, such as missing_option. |
+| `alexandria[].error.message` | Human-readable explanation of why the request could not be processed. |
+| `alexandria[].error.status` | HTTP status code associated with the operation error. |
+| `alexandria[].feedbackRef` | Short alphanumeric reference code used for debugging and operational tracking. |
+| `alexandria[].provider` | Identifier of the internal data service handling the profile query. |
+
 ### Notes
 
-- Data comes from BBB through Firecrawl Alexandria and is returned as the source publishes it.
+- You must provide either a valid bbb.org profile URL in `url` or both `bbb_id` and `business_id` together; submitting an empty body returns a 400 error.
+- Target business IDs and office IDs can be located using [bbb/search](/apis/bbb/search).
+- To access individual customer feedback and dispute details, query [bbb/reviews](/apis/bbb/reviews) or [bbb/complaints](/apis/bbb/complaints).
+- Data comes from BBB and is returned as the source publishes it.
 
 ### Pricing
 

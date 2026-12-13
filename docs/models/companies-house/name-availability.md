@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/companies-house/name-availability` wi
 
 ## Details
 
-Read the source name-conflict check. No exact match does not guarantee registration.
+The Companies House Name Availability API checks whether a proposed company name has an exact match on the UK register. It accepts a single company name string as input and returns match counts, matching records, and conflict outcome flags. The check indicates whether an identical match exists, but an absence of matches does not guarantee successful incorporation.
 
-### When to use
+### Use cases
 
-Read the source name-conflict check. No exact match does not guarantee registration.
+- Screening candidate business names during pre-incorporation workflows.
+- Validating proposed entity names within automated company formation software.
+- Checking brand and subsidiary names for direct conflicts against existing registered entities.
+- Pre-filtering business registration requests in accounting and legal onboarding forms.
 
 ### Request
 
@@ -102,9 +105,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `message` | Human-readable summary of the name availability query result. |
+| `observed_at_ms` | Unix timestamp in milliseconds when the availability check was executed. |
+| `outcome` | Status string of the lookup result, such as 'no_exact_match'. |
+| `query` | The submitted company name string that was evaluated. |
+| `records` | Array of conflicting company records identified during the check. |
+| `registration_guaranteed` | Boolean indicating whether the name is guaranteed to be registerable. |
+| `returned` | Integer count of matched records returned in the records array. |
+| `source_url` | Direct URL to the Companies House web interface for this name search. |
+| `state` | Result status indicator, such as 'empty' when no conflicting records exist. |
+
 ### Notes
 
-- Data comes from Companies House through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require a JSON body containing the `name` string to check.
+- Even when `records` is empty and `outcome` is 'no_exact_match', `registration_guaranteed` remains false because broader rules like sensitive words or similarity checks may still prevent registration.
+- To look up details on registered entities or perform partial string queries, use [companies-house/search](/apis/companies-house/search) or [companies-house/advanced-search](/apis/companies-house/advanced-search).
+- Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing
 

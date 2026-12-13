@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/companies-house/charges` with the bod
 
 ## Details
 
-Read one company-charge page, optionally outstanding charges only.
+This API retrieves registered charges and mortgages filed against a UK company on Companies House. It requires an eight-character company number and supports optional parameters to filter for outstanding charges only and navigate result pages.
 
-### When to use
+### Use cases
 
-Read one company-charge page, optionally outstanding charges only.
+- Check whether a prospective borrower has active liens or encumbrances against its assets.
+- Audit a business's historical secured debt portfolio and satisfaction timelines.
+- Track security agreements executed in favor of specific pension trustees or lenders.
+- Verify if a particular charge has been marked as satisfied before completing an acquisition.
 
 ### Request
 
@@ -140,9 +143,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `company_number` | The eight-character alphanumeric identifier of the registered company, including leading zeros. |
+| `count_summary` | A text summary reporting the total count of registered charges on file. |
+| `outstanding_only` | A boolean indicating whether the returned list was filtered to show only active, unsatisfied charges. |
+| `pagination.page` | The current page number returned in the response. |
+| `records[].charge_id` | The unique identifier string assigned to the registered charge. |
+| `records[].created_on` | The creation date of the charge agreement as a formatted day, month, and year string. |
+| `records[].status` | The fulfillment status of the charge, such as 'Outstanding' or 'Satisfied' with an optional date. |
+| `records[].title` | The formal title or instrument type of the registered charge, such as 'Account security agreement'. |
+| `records[].persons_entitled[]` | The legal names of the individuals, lenders, or corporate entities entitled to the charge. |
+| `records[].particulars` | A textual description summarizing the assets, rights, or property secured by the charge. |
+
 ### Notes
 
-- Data comes from Companies House through Firecrawl Alexandria and is returned as the source publishes it.
+- The `company_number` must be exactly eight alphanumeric characters; include standard letter prefixes and leading zeros (e.g., '00445790').
+- Pagination is controlled using the `page` parameter, with `pagination.end_reason` indicating when the list has reached the end.
+- To inspect full details or documentation for an individual charge ID, use [companies-house/charge](/apis/companies-house/charge), or look up broader corporate context via [companies-house/company](/apis/companies-house/company).
+- Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing
 

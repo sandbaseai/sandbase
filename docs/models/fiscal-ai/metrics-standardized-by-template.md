@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/metrics-standardized-by-tem
 
 ## Details
 
-One metric per row, for one statement under one template. The body also carries the `reportingTemplate` it was asked for.
+This API returns the standardized metric definitions, calculation formulas, and formatting metadata for a specified financial statement under a given reporting template. It requires a reporting template identifier such as 'standard' and a target statement type such as 'income-statement'. Responses include the active template label and an array of individual line items with their sub-component breakdowns.
 
-### When to use
+### Use cases
 
-Call rather than the full list when the template is already known - it is the only place the prose definition and the sub-component breakdown of each metric are published, which is what settles what a line actually includes.
+- Verify the underlying components and arithmetic operations used to compute aggregate rows like Gross Profit or Operating Income.
+- Display detailed plain-language accounting definitions alongside standardized financial metrics in analytics interfaces.
+- Inspect formatting rules such as currency status and point-in-time classifications before rendering financial tables.
+- Map standardized metric IDs to human-readable names for custom financial statement layouts.
 
 ### Request
 
@@ -111,9 +114,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `reportingTemplate` | The label of the reporting template used to filter the metrics, such as 'Standard'. |
+| `metrics[]` | Array of standardized line items defined for the specified template and statement. |
+| `metrics[].standardizedMetricId` | Unique snake_case identifier for the standardized financial metric. |
+| `metrics[].metricName` | Display title of the standardized financial metric. |
+| `metrics[].definition` | Prose explanation detailing what financial items and operational activities the metric includes or excludes. |
+| `metrics[].isCurrency` | Boolean indicating whether the metric value represents a monetary currency amount. |
+| `metrics[].isTotal` | Boolean indicating whether the metric is a calculated subtotal derived from other line items. |
+| `metrics[].subComponents[]` | List of constituent metrics and arithmetic operators used to calculate the metric when isTotal is true. |
+| `metrics[].subComponents[].operation` | Arithmetic operator applied to the component metric, such as '+' for addition or '-' for subtraction. |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- The required `templateType` for a specific company can be determined by querying [fiscal-ai/company-profile](/apis/fiscal-ai/company-profile).
+- To retrieve the global catalog of standardized metric IDs without calculation formulas or definitions, use [fiscal-ai/metrics-standardized](/apis/fiscal-ai/metrics-standardized).
+- The `subComponents` array is empty for foundational metrics and is only populated when `isTotal` is true.
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 

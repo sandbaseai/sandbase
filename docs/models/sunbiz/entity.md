@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/sunbiz/entity` with the body above mi
 
 ## Details
 
-Look up a Florida corporate registration by document number. Returns filing attributes, source-labelled officer and registered-agent sections, annual report history and PDF links. Unsupported registration layouts fail explicitly.
+This API retrieves corporate registration details for a Florida entity using its official state document number. It returns the entity's legal name, filing status, FEI/EIN number, address and agent sections, and download links for historical filings. Requests require a single Florida document number as input.
 
-### When to use
+### Use cases
 
-Look up a Florida corporate registration by document number. Returns filing attributes, source-labelled officer and registered-agent sections, annual report history and PDF links. Unsupported registration layouts fail explicitly.
+- Verifying an entity's legal status and active standing in the state of Florida.
+- Extracting registered agent details and principal office addresses for process service or due diligence.
+- Retrieving direct URLs to historical annual report filings.
+- Looking up the Federal Employer Identification Number (FEI/EIN) tied to a Florida business registration.
 
 ### Request
 
@@ -118,9 +121,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `document_number` | The official Florida registration document number. |
+| `entity_type` | The legal structure of the business, such as 'Florida Profit Corporation'. |
+| `name` | The legal registered name of the business entity. |
+| `filing_information.Status` | The current corporate status with the state, such as 'ACTIVE'. |
+| `filings[].label` | The label identifying the filing submission date and document type. |
+| `filings[].url` | The direct URL to access the official document record or PDF. |
+| `sections[].heading` | The section header identifying the block of information, such as 'Principal Address' or 'Registered Agent Name & Address'. |
+| `sections[].text` | The raw text content within the section, including recorded addresses and change dates. |
+
 ### Notes
 
-- Data comes from Florida Sunbiz through Firecrawl Alexandria and is returned as the source publishes it.
+- The `document_number` parameter must be an alphanumeric string between 1 and 12 characters matching the pattern `^[A-Z0-9]{1,12}$`.
+- Unsupported registration layouts or unrecognized document numbers result in an explicit error.
+- If you only have a company name and need to find the document number, query [sunbiz/search](/apis/sunbiz/search) first.
+- Data comes from Florida Sunbiz and is returned as the source publishes it.
 
 ### Pricing
 

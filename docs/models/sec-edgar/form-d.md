@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/form-d` with the body above
 
 ## Details
 
-Read one SEC Form D or D/A notice of an exempt offering by accession number from its primary_doc.xml: issuer identity, address and incorporation, co-issuers, industry group and fund type, revenue or net asset value range, federal exemptions claimed, date of first sale, security types, minimum investment, total offering amount, amount sold and remaining (Indefinite flagged), investor counts including non-accredited investors, sales commissions and finders' fees, sales compensation recipients (broker-dealers, CRD numbers, states solicited), proceeds paid to related persons, and the executive officers, directors and promoters listed as related persons. Amounts are US dollars as filed.
+This API retrieves parsed details from an SEC Form D or D/A exempt offering filing directly from its primary XML document. It requires an EDGAR accession number and accepts an optional issuer Central Index Key (CIK). The returned data includes capital raised, target offering sizes, claiming exemptions, issuer profile, and listed related persons.
 
-### When to use
+### Use cases
 
-After form_d_search, or with an accession number from a Form D link: how much a startup or fund raised or is raising, who runs it, which exemption it relies on and who sold the offering.
+- Track capital raised and target amounts for venture funds or private startups.
+- Verify claimed federal securities exemptions like Rule 506(b) or 506(c) on private placements.
+- Map corporate leadership and related individuals associated with an exempt offering.
+- Check broker-dealer sales commissions, finders' fees, and non-accredited investor participation counts.
 
 ### Request
 
@@ -198,9 +201,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `accession_number` | The unique 20-character EDGAR accession number formatted as ten digits, hyphen, two-digit year, hyphen, and six sequence digits. |
+| `issuer.name` | The registered legal name of the entity issuing the securities. |
+| `federal_exemptions[].code` | The regulatory code corresponding to the federal securities exemption claimed for the offering, such as '06b' or '3C.1'. |
+| `total_offering_amount` | The total proposed size of the offering in US dollars, as reported on the form. |
+| `total_amount_sold` | The total amount of securities sold to date under this offering in US dollars. |
+| `total_remaining` | The remaining dollar amount available to be sold in the offering. |
+| `total_number_already_invested` | The count of investors who have already purchased securities in the offering. |
+| `related_persons[].name` | Full name of an executive officer, director, or promoter connected to the issuer. |
+| `date_of_first_sale` | The date of the first sale in ISO 8601 YYYY-MM-DD format, or null if the sale has not yet occurred. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- The accession_number parameter must match the hyphenated pattern ^[0-9]{10}-[0-9]{2}-[0-9]{6}$; accession numbers can be located using [sec-edgar/form-d-search](/apis/sec-edgar/form-d-search).
+- Providing the issuer CIK is optional, but it helps locate filings submitted through third-party filing agents when the accession prefix does not match the issuer CIK.
+- Boolean flags such as total_offering_amount_indefinite and total_remaining_indefinite indicate when offering amounts are uncapped rather than fixed numerical figures.
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

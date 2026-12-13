@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/usda-fooddata/search-foods` with the 
 
 ## Details
 
-Search FoodData Central foods (POST /portal-data/external/search, the web portal's own backend) by free text across one or more data types (Foundation, SR Legacy, Survey (FNDDS), Branded, Experimental). The text matches descriptions, brand owners, ingredients and GTIN/UPC codes; an empty query lists every food of the selected data types (e.g. all ~400 Foundation foods), sorted by description or published date. 50 results per page; `total_hits` and `counts_by_data_type` report how many foods match in every data type regardless of the filter. Each result carries the FDC id that `get_food` takes, the data-type specific identifier (NDB number, FNDDS food code or GTIN/UPC), brand and category fields where the data type has them (null otherwise) and, when `include_nutrients` is true, the per-100 g nutrient values the portal returns with every result (the full vector of 65-120 nutrients per reference food is ~700 KB per page; name the nutrients you need in `nutrients`, e.g. 203, 204, 205, 208, for a compact batch). Portions and gram weights are not in search results: `get_food` has them. A page past the last page is `not_found`; a query with no match is a valid empty result.
+Searches USDA FoodData Central foods by text query, brand owner, ingredient, or barcode across five data types. It returns a paginated list of matching foods with identifiers, descriptions, publication dates, and optional per-100 g nutrient values. Leaving the query empty returns all foods for the selected data types.
 
-### When to use
+### Use cases
 
-Start here to find FDC ids by name, brand, UPC or to enumerate a data type; then call `get_food` for the full record.
+- Look up a packaged product's FDC ID by searching its UPC or GTIN barcode.
+- Find raw ingredients and reference foods by keyword within the Foundation or SR Legacy datasets.
+- Filter foods by brand owner or ingredient text to collect matching catalog items.
+- Enumerate all items in a specific dataset to fetch detailed records using [usda-fooddata/get-food](/apis/usda-fooddata/get-food).
 
 ### Request
 
@@ -141,9 +144,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `total_hits` | Total number of foods matching the search query across all data types. |
+| `total_pages` | Total number of pages available at 50 results per page. |
+| `counts_by_data_type` | Map containing match counts broken down by data type regardless of applied filters. |
+| `foods[].fdc_id` | Unique FoodData Central identifier used to retrieve full details via [usda-fooddata/get-food](/apis/usda-fooddata/get-food). |
+| `foods[].data_type` | Data collection type the food belongs to, such as Experimental, Foundation, or Branded. |
+| `foods[].description` | Full text description or commercial name of the food item. |
+| `foods[].published_date` | Date the food record was published in the database, formatted as YYYY-MM-DD. |
+| `foods[].score` | Relevance search score calculated by the text search engine. |
+| `foods[].url` | Direct URL to view the food entry on the FoodData Central portal website. |
+
 ### Notes
 
-- Data comes from USDA FoodData through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination is 1-based with a fixed size of 50 items per page; requesting a page beyond total_pages returns a not_found error.
+- Setting include_nutrients to true returns full per-100 g nutrient vectors; pass specific nutrient numbers or IDs in nutrients to limit payload size.
+- Portion sizes and gram weights are omitted from search results and require calling [usda-fooddata/get-food](/apis/usda-fooddata/get-food).
+- Data comes from USDA FoodData and is returned as the source publishes it.
 
 ### Pricing
 

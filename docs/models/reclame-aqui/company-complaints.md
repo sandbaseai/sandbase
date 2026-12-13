@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/reclame-aqui/company-complaints` with
 
 ## Details
 
-One page of a company's public complaints (iosearch companyComplains), newest first, with the site's tabs: all, unanswered (nao respondidas), answered (respondidas), evaluated (avaliadas), solved (resolvidas) and unsolved (nao resolvidas), plus optional category, product type and problem type filters whose ids come from the facets in the response. Each complaint carries id, title, masked public text, status, solved/evaluated flags, consumer score, location, created date and its page URL. Takes the numeric company id or resolves a shortname first. When Cloudflare challenges the complaints API, the all, answered, evaluated, solved and unsolved tabs are served from the site's complaints list pages (same fields, a source_fallback warning). The answered tab is the page's respondidas list, `?status=ANSWERED` (answered and not yet evaluated). The unanswered tab has no list page; when companyComplains is challenged it is read from the site's search index for common words, merged newest first (index_fallback warning, partial coverage, total a lower bound). If the index is challenged too it fails upstream_blocked, retryable after 10 s. A remaining block on any other tab is upstream_blocked, retryable after 10 s. If the call deadline runs out between list pages, the rows read so far are returned with partial coverage and a deadline_partial warning. An unparseable complaint is skipped and named (skipped_complaint); the rest of the page is returned. A short list page is not the end of the list while more rows exist. companyComplains serves only the newest 255 complaints: offset >= 255 is an upstream_window warning, not no_results. created_from and created_to (YYYY-MM-DD or YYYY-MM-DDTHH:MM:SS, inclusive) are sent as createdFrom/createdTo and, if that 500s, applied to the rows returned. They do not move the 255-row window. A page reaching a complaint older than created_from has no next_page. Warnings are also returned in data.warnings.
+Returns a paginated list of public complaints filed against a company on Reclame Aqui, ordered newest first. It supports status tab filters (such as unanswered, answered, and solved) as well as category, product, and problem facets. Requests require either a numeric company ID or the company profile shortname.
 
-### When to use
+### Use cases
 
-List or paginate a company's complaints. Pass company_id from search_companies or company (or shortname). Use page for the next page while next_page is set.
+- Audit recent consumer complaints and monitor response statuses for a specific company profile.
+- Track unresolved or unanswered complaints to prioritize customer support escalations.
+- Categorize customer service issues by filtering against company-specific problem and product types.
+- Gather consumer feedback scores and resolution flags to benchmark brand reputation.
 
 ### Request
 
@@ -124,9 +127,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria` | Array of execution results and diagnostic metadata returned for the request. |
+| `alexandria[].alexandriaId` | Unique internal identifier for the platform operation. |
+| `alexandria[].capability` | Name of the capability executed, such as complaints/company_complaints. |
+| `alexandria[].error.code` | Machine-readable error string indicating the reason for failure. |
+| `alexandria[].error.message` | Human-readable description of why the request failed or was rejected. |
+| `alexandria[].error.status` | HTTP status code representing the error state, such as 400. |
+| `alexandria[].feedbackRef` | Reference token used for feedback and tracking upstream responses. |
+| `alexandria[].provider` | Origin platform identifier, reclameaqui-com-br. |
+| `alexandria[].workflowRunId` | UUID identifying the specific workflow execution run. |
+
 ### Notes
 
-- Data comes from Reclame Aqui through Firecrawl Alexandria and is returned as the source publishes it.
+- Either `company_id` (discoverable via [reclame-aqui/search-companies](/apis/reclame-aqui/search-companies) or [reclame-aqui/company](/apis/reclame-aqui/company)) or `shortname` must be provided in the request body.
+- The upstream complaint service only exposes the newest 255 complaints; setting an offset beyond 255 returns an upstream window warning rather than additional older complaints.
+- Date filters `created_from` and `created_to` accept `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS` formats and filter within the available 255-complaint window without extending into older history.
+- Paginate using the 1-based `page` parameter alongside `page_size`, continuing as long as `next_page` is present in the response.
+- Data comes from Reclame Aqui and is returned as the source publishes it.
 
 ### Pricing
 

@@ -1,0 +1,69 @@
+{
+  "name": "particle/advertising-sponsors",
+  "display_name": "Particle Advertising Sponsors",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use to find a sponsor by name or by company and pick up its id.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/advertising-sponsors"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "q": {
+        "type": "string",
+        "description": "Sponsor name, case-insensitive partial match."
+      },
+      "limit": {
+        "type": "number",
+        "example": 25,
+        "description": "Maximum records to return."
+      },
+      "since": {
+        "type": "string",
+        "description": "Scope each sponsor's counts to ads from episodes published on or after this date. Sponsors with no activity in the window are still listed."
+      },
+      "until": {
+        "type": "string",
+        "description": "Scope each sponsor's counts to ads from episodes published before this date."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque cursor from a previous page. Omit for the first page; return the same filters with it."
+      },
+      "company_id": {
+        "type": "string",
+        "description": "Only sponsors linked to this company, by id, domain or entity slug."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.05
+  },
+  "readme": "# Particle Advertising Sponsors API\n\nReturns a paginated list of podcast advertising sponsors alongside aggregate metrics such as total ad count, podcast reach, and episode reach. It accepts optional filters including text queries, company identifiers, date ranges, and page size limits. Use this endpoint to look up sponsor IDs and baseline reach metrics across podcast campaigns.\n\n## Use cases\n\n- Search for a sponsor by brand name to retrieve its unique sponsor ID.\n- List all advertising sponsor entities associated with a specific company domain or identifier.\n- Evaluate total ad volume and episode reach for specific sponsors within a given date window.\n- Identify sponsor IDs needed to query granular ad segments or show associations via sibling endpoints.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/advertising-sponsors\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `q` | string | No | Sponsor name, case-insensitive partial match. |\n| `company_id` | string | No | Only sponsors linked to this company, by id, domain or entity slug. |\n| `since` | string | No | Scope each sponsor's counts to ads from episodes published on or after this date. Sponsors with no activity in the window are still listed. |\n| `until` | string | No | Scope each sponsor's counts to ads from episodes published before this date. |\n| `limit` | number | No | Maximum records to return. |\n| `cursor` | string | No | Opaque cursor from a previous page. Omit for the first page; return the same filters with it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"cursor\": \"r.4gfFCT\",\n  \"data\": [\n    {\n      \"ad_count\": 18928,\n      \"company\": {\n        \"domain\": \"fredmeyer.com\",\n        \"id\": \"fredmeyer.com\",\n        \"name\": \"Fred Meyer\",\n        \"slug\": \"fred-meyer\"\n      },\n      \"episode_reach\": 11216,\n      \"first_seen_at\": \"2026-03-01T06:30:00Z\",\n      \"id\": \"2t78OdJOXZd8oj8vCymPzM\",\n      \"last_seen_at\": \"2026-12-13T16:47:00Z\",\n      \"name\": \"Fred Meyer\",\n      \"podcast_reach\": 3457\n    }\n  ],\n  \"has_more\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `cursor` | An opaque string token used to fetch the subsequent page of results. |\n| `has_more` | A boolean indicating whether additional pages of sponsors are available. |\n| `data[].id` | The unique identifier string for the sponsor entity. |\n| `data[].name` | The display name of the sponsor. |\n| `data[].episode_reach` | The total count of distinct podcast episodes containing ads from this sponsor. |\n| `data[].podcast_reach` | The total count of distinct podcast shows containing ads from this sponsor. |\n| `data[].first_seen_at` | The ISO 8601 UTC timestamp indicating when an ad from this sponsor was first detected. |\n| `data[].last_seen_at` | The ISO 8601 UTC timestamp indicating the most recent detection of an ad from this sponsor. |\n| `data[].company.id` | The identifier of the parent company linked to the sponsor, often matching its web domain. |\n\n## Notes\n\n- Pagination is handled via the `cursor` parameter; pass the string from a response into subsequent requests while retaining identical filter parameters.\n- Filtering with `since` and `until` scopes the ad metrics to episodes released within that window, but sponsors with zero activity in that frame will still appear in results.\n- For ranking top spenders by ad volume rather than searching for specific entities, consult [particle/advertising-leaderboard](/apis/particle/advertising-leaderboard).\n- Once you have a sponsor's `id`, query [particle/advertising-sponsor](/apis/particle/advertising-sponsor) for individual profile details or [particle/advertising-sponsor-shows](/apis/particle/advertising-sponsor-shows) to inspect specific podcast placements.\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.05 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/advertising-sponsors",
+  "created_at": "2026-12-13T12:47:15.3Z"
+}

@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/companies-house/officers` with the bo
 
 ## Details
 
-Read one company-officer page, including public appointment details; optionally current officers only.
+This API retrieves a page of public officer appointment records for a specified UK company, including roles such as directors and secretaries. It requires an eight-character company number, with optional parameters to filter for active officers only and paginate through results.
 
-### When to use
+### Use cases
 
-Read one company-officer page, including public appointment details; optionally current officers only.
+- Audit current board members and corporate secretaries for regulatory compliance.
+- Track historical officer resignations and appointment dates for corporate investigations.
+- Extract unique officer identifiers to cross-reference directorships across multiple companies.
+- Verify corporate leadership and registered correspondence addresses during customer onboarding.
 
 ### Request
 
@@ -135,9 +138,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `company_name` | The legal registered name of the company. |
+| `company_number` | The eight-character alphanumeric identifier of the company. |
+| `count_summary` | A summary string reporting the total count of officers and resignations. |
+| `pagination.next_page` | The page number for the next set of officer records, or null if on the last page. |
+| `records[].name` | The full name of the officer formatted as surname followed by given names. |
+| `records[].officer_id` | The unique identifier string assigned to the officer. |
+| `records[].role` | The corporate role held by the officer, such as Director or Secretary. |
+| `records[].status` | The operational status of the appointment, such as Active. |
+| `records[].appointed_on` | The date the appointment began, expressed as day, month, and year text. |
+| `records[].fields[].value` | The value for an appointment metadata field, such as a correspondence address or month and year of birth. |
+
 ### Notes
 
-- Data comes from Companies House through Firecrawl Alexandria and is returned as the source publishes it.
+- The company_number parameter must be an eight-character alphanumeric string preserving all leading zeros and standard prefixes.
+- Results can be restricted to currently appointed officers by setting current_only to true.
+- You can take the records[].officer_id value to look up an individual's full appointment history across all companies using [companies-house/officer-appointments](/apis/companies-house/officer-appointments).
+- Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing
 

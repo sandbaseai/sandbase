@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/claude-code-docs/config-reference` wi
 
 ## Details
 
-Claude Code configuration surfaces as records, parsed from the official reference tables: every settings key (settings-reference: key, description, topic, scope), hook event (hooks: event, when it fires), environment variable (env-vars: variable, purpose), skill frontmatter field (skills) and subagent frontmatter field (sub-agents). Each record links to its section when the page has one.
+This API returns structured configuration records parsed from official Claude Code reference tables, covering settings keys, hook events, environment variables, skill frontmatter, and subagent frontmatter fields. Requests accept a target reference table kind alongside optional search queries and pagination parameters.
 
-### When to use
+### Use cases
 
-To enumerate settings keys, hook events, environment variables or SKILL.md / subagent frontmatter fields, then read details with get_page.
+- Enumerate all valid settings keys to validate local Claude Code configuration files.
+- Look up supported environment variables and their purposes when setting up CI/CD environments.
+- Filter hook events to identify lifecycle triggers for custom developer tooling integrations.
+- Inspect frontmatter field requirements before authoring custom skills or subagents.
 
 ### Request
 
@@ -128,9 +131,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of configuration records matching the query parameters. |
+| `entries[].name` | The identifier of the configuration entry, such as a setting key name or environment variable. |
+| `entries[].description` | A text summary of what the configuration entry controls, often including Markdown links to deeper documentation. |
+| `entries[].topic` | The category or functional group the configuration entry belongs to. |
+| `entries[].scope` | The configuration context or file type where this entry can be applied. |
+| `entries[].url` | The absolute URL pointing directly to the specific anchor section in the Claude Code documentation. |
+| `kind` | The reference table type requested, such as settings. |
+| `next_offset` | The integer offset to pass in the next request for pagination, or null if there are no more records. |
+| `observed_at_ms` | The timestamp indicating when the reference data was parsed, in epoch milliseconds. |
+| `page.markdown_url` | The source documentation URL in raw Markdown format. |
+
 ### Notes
 
-- Data comes from Claude Code Docs through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination uses offset and limit parameters, with limit defaulting to 500 and offset defaulting to 0.
+- The q parameter performs a case-insensitive substring search across the name and description fields.
+- To read full documentation pages referenced in the entries, use [claude-code-docs/get-page](/apis/claude-code-docs/get-page).
+- Data comes from Claude Code Docs and is returned as the source publishes it.
 
 ### Pricing
 

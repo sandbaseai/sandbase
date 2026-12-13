@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/espn/roster` with the body above minu
 
 ## Details
 
-A team's current roster from `site.api.espn.com/apis/site/v2/sports/{sport}/{league}/teams/{team_id}/roster`, flattened to one player list (NFL unit groups such as offense/defense/practiceSquad become `group`) in a bounded window (`offset`/`limit`, default 100) with `next_offset`: athlete_id, names, jersey, position, age, date of birth, height/weight (raw inches/pounds and display), birthplace, citizenship (soccer), college and experience (NFL), status, injuries, headshot, player URL; plus coaches and season. An unknown team_id is `not_found`.
+This API retrieves a team's current roster, flattened into a single list of athletes along with team coaches and season metadata. It requires the sport slug, league slug, and numeric team ID, supporting pagination controls via offset and limit parameters.
 
-### When to use
+### Use cases
 
-Get athlete_id values and roster details for a team; feed athlete_id to `player`.
+- Look up active athlete IDs to query detailed player profiles using the player API.
+- Display current team depth charts, jersey numbers, and assigned positions.
+- Track injury designations and status updates across a team's active roster.
+- Retrieve physical measurements, colleges, and experience levels for team roster analysis.
 
 ### Request
 
@@ -141,9 +144,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing the execution results and response status for the roster request. |
+| `alexandria[].capability` | The capability name executed for this request, formatted as sports-data/roster. |
+| `alexandria[].error.code` | The error machine code, such as not_found when a team ID cannot be located. |
+| `alexandria[].error.message` | A human-readable explanation of why the request failed. |
+| `alexandria[].error.status` | The HTTP status code associated with the error condition, such as 404. |
+| `alexandria[].provider` | The data provider identifier handling the request, such as espn-com. |
+| `alexandria[].providerRequestId` | Unique UUID tracking the downstream provider execution. |
+
 ### Notes
 
-- Data comes from ESPN through Firecrawl Alexandria and is returned as the source publishes it.
+- Input requires matching `sport` and `league` slugs, which can be retrieved using [espn/leagues](/apis/espn/leagues).
+- Pagination uses zero-based `offset` and supports a `limit` between 1 and 200 (defaults to 100).
+- If an invalid or mismatched `team_id` is supplied, the API returns a 404 `not_found` error object.
+- Extracted player IDs from a successful response can be passed directly to [espn/player](/apis/espn/player) for comprehensive profile details.
+- Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing
 

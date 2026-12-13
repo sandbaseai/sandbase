@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/espn/team` with the body above minus 
 
 ## Details
 
-One team from `site.api.espn.com/apis/site/v2/sports/{sport}/{league}/teams/{team_id}`: identity, current record items with ESPN's stat names, standing summary (e.g. "1st in AFC East"), group/division ids, home venue and the next scheduled event(s). An unknown team_id is `not_found`.
+Returns profile and season metadata for a single sports team, including standing summaries, records, group IDs, venue information, and upcoming fixtures. It requires the sport slug, league slug, and numeric team ID. If the specified team ID does not exist in the requested sport and league combination, the endpoint returns a not-found error.
 
-### When to use
+### Use cases
 
-Read a team's record, standing and next fixture by team_id.
+- Displaying current league standings and divisional ranking summaries on a team profile page.
+- Checking a team's upcoming scheduled fixture to highlight next match details.
+- Retrieving home venue details and group affiliations for specific sports franchises.
+- Showing season win-loss records and stat lines for a selected team.
 
 ### Request
 
@@ -137,9 +140,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].capability` | The internal capability identifier assigned to this query, such as 'sports-data/team'. |
+| `alexandria[].error.code` | A machine-readable string code indicating the error state, such as 'not_found'. |
+| `alexandria[].error.message` | A human-readable description explaining why the request failed. |
+| `alexandria[].error.status` | The standard HTTP status code corresponding to the result, such as 404. |
+| `alexandria[].provider` | The origin data provider tag associated with the response. |
+| `alexandria[].providerRequestId` | The unique UUID generated to track this individual request. |
+
 ### Notes
 
-- Data comes from ESPN through Firecrawl Alexandria and is returned as the source publishes it.
+- The 'sport' and 'league' parameters require valid slug combinations, which can be verified using [espn/leagues](/apis/espn/leagues).
+- Team IDs must be purely numeric strings matching the pattern '^[0-9]+$'.
+- Invalid or mismatched team, league, and sport combinations return an error object with status 404 and code 'not_found'.
+- To view a team's full calendar of past and upcoming matchups, use [espn/team-schedule](/apis/espn/team-schedule).
+- Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing
 

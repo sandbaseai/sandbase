@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/influencers-club/dictionary-locations
 
 ## Details
 
-Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
+The Influencers.club Dictionary Locations API returns a list of supported geographical location names available for creator discovery and filtering on a given social platform. It requires the platform identifier as an input parameter and accepts optional text search and pagination arguments.
 
-### When to use
+### Use cases
 
-Platform Locations. One upstream call, 0 Firecrawl credits. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/dictionary/public_v1_discovery_classifier_locations_retrieve
+- Populating location selector menus and dropdowns in influencer discovery interfaces.
+- Validating country and territory names prior to submitting creator search requests.
+- Powering autocomplete suggestions for location-based search inputs.
+- Aligning creator location filters alongside audience demographic filters.
 
 ### Request
 
@@ -100,9 +103,18 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[]` | List of supported location strings available for creator filtering on the selected platform. |
+
 ### Notes
 
-- Data comes from Influencers.club through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require the platform parameter (for example, instagram) and accept optional search, offset, and limit parameters.
+- Pagination is explicit and must be controlled manually using offset and limit parameters.
+- To look up locations applicable to follower demographics rather than creator profiles, query [influencers-club/dictionary-audience-locations](/apis/influencers-club/dictionary-audience-locations).
+- Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing
 

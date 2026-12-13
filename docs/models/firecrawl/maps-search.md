@@ -1,4 +1,4 @@
-# Firecrawl Maps Maps Search API: pricing, parameters and code examples
+# Firecrawl Maps Search API: pricing, parameters and code examples
 
 `firecrawl/maps-search` · data API · Firecrawl · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
@@ -73,11 +73,14 @@ Same call via the path form: `POST /v1/api/firecrawl/maps-search` with the body 
 
 ## Details
 
-Find businesses such as restaurants, cafes, hotels and shops on Maps by free-text query (name and/or 'category in city'). Returns up to 20 places per page (default 20; optional limit caps returned places from 1 to 20 after area filtering and in-page sorting, while pagination still advances in 20-place pages) with feature_id (input for reviews/rating_trend), place_id, categories, address, coordinates, aggregate rating, review count, phone, website, operating status (business_status: operational, temporarily_closed or permanently_closed) and the coming week's opening hours. Pass next_cursor as cursor to fetch the next 20 places until has_more is false; a page can repeat a place that appeared on an earlier page, so de-duplicate by feature_id. language sets 's hl (default en). country sets 's gl (default us) and, when passed, is a hard filter: places located in another country are dropped. locality is an optional hard filter on the address (city, district, neighbourhood, region or postal code). latitude and longitude centre the search viewport; with radius_km, places farther than that great-circle distance from the point are also dropped. category keeps places whose categories name a given phrase (see dropped_by_category). dropped_outside_area counts the places these filters removed from the page, so a page can hold fewer than 20 places while has_more is true; keep paging with next_cursor. include_opening_hours false returns opening_hours as null to keep responses small. When 's first page has no place in the requested area the call fails with not_found (issue outside_requested_area) instead of returning places from elsewhere; places dropped from a page are listed in a results_outside_requested_area warning. Places whose name matches a venue the query names move to the top of the page (name_match). sort (review_count or rating) and min_reviews reorder each returned page, not results across pages.
+This API searches Google Maps for businesses and points of interest using a free-text search string, optional geographical coordinates, and location filters. It returns up to 20 places per page along with operational status, ratings, contact info, weekly opening hours, and unique place identifiers. The resulting identifiers can be used to query downstream endpoints for deep review and rating metrics.
 
-### When to use
+### Use cases
 
-Find businesses such as restaurants, cafes, hotels and shops on Maps by free-text query (name and/or 'category in city'). Returns up to 20 places per page (default 20; optional limit caps returned places from 1 to 20 after area filtering and in-page sorting, while pagination still advances in 20-place pages) with feature_id (input for reviews/rating_trend), place_id, categories, address, coordinates, aggregate rating, review count, phone, website, operating status (business_status: operational, temporarily_closed or permanently_closed) and the coming week's opening hours. Pass next_cursor as cursor to fetch the next 20 places until has_more is false; a page can repeat a place that appeared on an earlier page, so de-duplicate by feature_id. language sets 's hl (default en). country sets 's gl (default us) and, when passed, is a hard filter: places located in another country are dropped. locality is an optional hard filter on the address (city, district, neighbourhood, region or postal code). latitude and longitude centre the search viewport; with radius_km, places farther than that great-circle distance from the point are also dropped. category keeps places whose categories name a given phrase (see dropped_by_category). dropped_outside_area counts the places these filters removed from the page, so a page can hold fewer than 20 places while has_more is true; keep paging with next_cursor. include_opening_hours false returns opening_hours as null to keep responses small. When 's first page has no place in the requested area the call fails with not_found (issue outside_requested_area) instead of returning places from elsewhere; places dropped from a page are listed in a results_outside_requested_area warning. Places whose name matches a venue the query names move to the top of the page (name_match). sort (review_count or rating) and min_reviews reorder each returned page, not results across pages.
+- Locate specific local businesses and retrieve verified contact details, operational status, and official website URLs.
+- Compile lists of restaurants, shops, or services within a target city or geographic bounding radius.
+- Retrieve current operating hours and timezone data for brick-and-mortar storefronts.
+- Obtain stable feature and place IDs needed to fetch detailed reviews and historical rating trends.
 
 ### Request
 
@@ -160,9 +163,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of place records returned in the current page. |
+| `dropped_outside_area` | The number of candidate places filtered out by radius, locality, or country restrictions on this page. |
+| `has_more` | A boolean indicating whether additional pages of results are available. |
+| `next_cursor` | A string token used as the cursor parameter to retrieve the next page of results, or null when no further pages exist. |
+| `results[].feature_id` | The unique colon-delimited identifier used as input for place reviews and rating trends. |
+| `results[].place_id` | The unique Google Maps alphanumeric place identifier string. |
+| `results[].business_status` | Current operating status of the business, such as 'operational', 'temporarily_closed', or 'permanently_closed'. |
+| `results[].rating` | Aggregate user rating score on a scale from 1.0 to 5.0. |
+| `results[].review_count` | Total count of submitted user reviews. |
+| `results[].opening_hours[].hours` | Array of strings showing daily business operating hours formatted in localized 12-hour or 24-hour time ranges. |
+
 ### Notes
 
-- Data comes from Firecrawl Maps through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination advances in 20-place pages using the `next_cursor` value; duplicate places can occasionally appear across pages, so de-duplicate using `feature_id`.
+- If geographic constraints such as `locality`, `country`, or `radius_km` filter out all places on the first page, the request returns a `not_found` error instead of out-of-bounds results.
+- Data comes from Firecrawl Maps and is returned as the source publishes it.
 
 ### Pricing
 

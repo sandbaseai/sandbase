@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/nike/search` with the body above minu
 
 ## Details
 
-Search or browse Nike US products, preserving color groups, facets, and one page of results.
+The Nike Search API searches and browses Nike US products, returning item listings, color group groupings, and available facets. It requires either a search query, a browse path, or a pagination cursor to retrieve results.
 
-### When to use
+### Use cases
 
-Search Nike US products with query or browse path. For the first page, provide query or path and optionally count (24, 50 or 100; default 24). For the next page, return next_cursor as cursor without query, path or count. Use product for one known style.
+- Find Nike footwear and apparel matching keyword search terms like 'jordans'.
+- Browse catalog categories using structured Nike /w directory paths.
+- Retrieve product color variations and search facets for catalog navigation.
+- Paginate through complete sets of search results using pagination tokens.
 
 ### Request
 
@@ -114,9 +117,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of response payloads generated for the requested search operation. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the specific API execution record. |
+| `alexandria[].capability` | The specific internal operational capability invoked, such as products/search. |
+| `alexandria[].error.code` | Machine-readable error classification code when a query validation fails. |
+| `alexandria[].error.message` | Detailed textual explanation describing why the submitted input parameters were rejected. |
+| `alexandria[].error.status` | HTTP status code integer representing the error state, such as 400. |
+| `alexandria[].feedbackRef` | Short tracking identifier string used for referencing this request. |
+| `alexandria[].feedbackToken` | Signed token string associated with the request execution. |
+| `alexandria[].provider` | The underlying data provider key string for the request, such as nike-com. |
+
 ### Notes
 
-- Data comes from Nike through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests for the first page must include either 'query' or 'path', and can optionally set 'count' to 24, 50, or 100.
+- When paginating with 'cursor', do not send 'query', 'path', or 'count' parameters.
+- To look up details for a single specific style discovered in search results, use the [nike/product](/apis/nike/product) API.
+- Data comes from Nike and is returned as the source publishes it.
 
 ### Pricing
 

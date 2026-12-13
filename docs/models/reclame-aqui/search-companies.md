@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/reclame-aqui/search-companies` with t
 
 ## Details
 
-Search Reclame Aqui company profiles by name, brand or CNPJ (search-service). Returns the profile shortname, numeric company id, CNPJ, reputation status and score, solution rate, 6-month complaint count, segment and location for each match; brands with several profiles (e.g. 'Magazine Luiza - Loja Online' vs 'Loja Fisica') come back as separate rows. An empty list is a legitimate no-match result.
+The Reclame Aqui Search Companies API returns matching company profiles based on a text search query such as a brand name, company title, or Brazilian tax ID (CNPJ). It returns identifiers including the company shortname and numeric ID, as well as reputation badges, overall review scores, solution rates, and recent complaint volumes. Each distinct profile—such as physical versus online branches of the same brand—is returned as an individual record.
 
-### When to use
+### Use cases
 
-Start here to resolve a company's shortname and numeric id from a name or CNPJ before calling company, company_complaints or search_complaints.
+- Resolve a company name or CNPJ into an exact shortname and company ID before fetching detailed profiles or complaints.
+- Compare reputation ratings and customer resolution rates across different branches or storefronts of a single brand.
+- Screen vendors or merchant partners by looking up their 6-month complaint volume and overall Reclame Aqui reputation score.
+- Verify whether a business has an active Reclame Aqui listing using its standardized 14-digit CNPJ.
 
 ### Request
 
@@ -127,9 +130,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `companies[].id` | Unique identifier for the company profile on Reclame Aqui, returned as a string. |
+| `companies[].shortname` | URL slug and identifier used for the company profile in subsequent API calls. |
+| `companies[].name` | Display name of the company or specific brand channel. |
+| `companies[].cnpj` | Brazilian business tax identification number (CNPJ), unformatted or formatted. |
+| `companies[].reputation` | Reclame Aqui reputation tier (e.g., GREAT, RA1000, or NO_INDEX when unrated). |
+| `companies[].score` | Overall customer satisfaction score out of 10, or null if the profile lacks sufficient ratings. |
+| `companies[].solved_rate` | Percentage of reported customer complaints that have been resolved, or null if uncalculated. |
+| `companies[].complaints_6m` | Total count of complaints logged against this company profile in the last six months. |
+| `companies[].segment.title` | Specific industry category title assigned to the business profile. |
+| `count` | Total number of company results returned in the current response array. |
+
 ### Notes
 
-- Data comes from Reclame Aqui through Firecrawl Alexandria and is returned as the source publishes it.
+- The query parameter accepts brand names, historical company names, or CNPJs with or without punctuation.
+- Results can be constrained using the size parameter, which defaults to 10 and accepts a maximum value of 50.
+- If no matching profiles are found, the API returns a 200 response with an empty companies list.
+- Use the returned shortname or id to retrieve detailed profile data via [reclame-aqui/company](/apis/reclame-aqui/company) or query public feedback using [reclame-aqui/company-complaints](/apis/reclame-aqui/company-complaints).
+- Data comes from Reclame Aqui and is returned as the source publishes it.
 
 ### Pricing
 

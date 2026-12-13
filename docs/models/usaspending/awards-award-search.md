@@ -75,11 +75,14 @@ Same call via the path form: `POST /v1/api/usaspending/awards-award-search` with
 
 ## Details
 
-Search US federal contract awards and other USAspending prime awards (who won a federal contract, tender or RFP, for how much and from which agency) by keyword, awarding or funding agency, recipient name or UEI, recipient location, action-date window, place of performance, NAICS, PSC and award amount within one award family (contracts, IDVs, grants, loans, direct payments or other). One page (default 20, capped at 25, or at 10 when a time window is longer than 5 years) of summary award records with an opaque cursor for the next page. An omitted time_period is the current federal fiscal year. place_of_performance and recipient_location accept state, state_code, city, zip and county, and default country to USA when a US state, ZIP or city is given. Add `award` for the full record.
+This API searches US federal prime awards, including contracts, grants, loans, and IDVs, returning award summaries matching specific criteria. It requires an award type code from a single award family and accepts filters such as agencies, recipient identifiers, performance locations, NAICS codes, and date ranges. If a time period is omitted, queries default to the current federal fiscal year.
 
-### When to use
+### Use cases
 
-Search US federal contract awards and other USAspending prime awards (who won a federal contract, tender or RFP, for how much and from which agency) by keyword, awarding or funding agency, recipient name or UEI, recipient location, action-date window, place of performance, NAICS, PSC and award amount within one award family (contracts, IDVs, grants, loans, direct payments or other). One page (default 20, capped at 25, or at 10 when a time window is longer than 5 years) of summary award records with an opaque cursor for the next page. An omitted time_period is the current federal fiscal year. place_of_performance and recipient_location accept state, state_code, city, zip and county, and default country to USA when a US state, ZIP or city is given. Add `award` for the full record.
+- Find prime contracts awarded by the Department of Defense within a specific fiscal year and dollar range.
+- Identify federal grant recipients in a designated city or county matching specific research keywords.
+- Track task orders and delivery orders associated with specific North American Industry Classification System (NAICS) codes.
+- Monitor competitor win rates and federal contract award values using a recipient's Unique Entity Identifier (UEI).
 
 ### Request
 
@@ -134,9 +137,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria` | The list of execution results containing metadata or error responses for the requested capability. |
+| `alexandria[].alexandriaId` | A unique tracking string identifying this specific execution or request attempt. |
+| `alexandria[].capability` | The name of the targeted endpoint or action, in this case 'awards/award_search'. |
+| `alexandria[].error` | An object containing failure details when a query is invalid or cannot be processed. |
+| `alexandria[].error.code` | A machine-readable string classifying the failure type, such as 'invalid_option'. |
+| `alexandria[].error.message` | A human-readable explanation of why the request failed, including required values or formatting constraints. |
+| `alexandria[].error.status` | The HTTP status code corresponding to the error, such as 400 for bad input. |
+| `alexandria[].feedbackRef` | A short reference string associated with the execution feedback. |
+| `alexandria[].feedbackToken` | A signed token used to submit diagnostic feedback for this query execution. |
+| `alexandria[].provider` | The upstream data source providing the information, designated as 'usaspending-gov'. |
+
 ### Notes
 
-- Data comes from USAspending through Firecrawl Alexandria and is returned as the source publishes it.
+- All queries require `award_type_codes` containing codes from only a single family (contracts, IDVs, grants, direct payments, loans, or other).
+- Results return up to 20 records by default (capped at 25, or 10 for queries spanning more than 5 years); use the opaque `cursor` parameter to traverse up to 500 pages.
+- To retrieve the complete details for a discovered award identifier, call the [usaspending/awards-award](/apis/usaspending/awards-award) endpoint.
+- Data comes from USAspending and is returned as the source publishes it.
 
 ### Pricing
 

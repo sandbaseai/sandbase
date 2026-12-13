@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/pubmed/article` with the body above m
 
 ## Details
 
-One PubMed record in full from NCBI E-utilities efetch XML (ep-19): title, abstract (plain text plus labelled sections for structured abstracts), authors with affiliations and ORCID, journal and issue, publication date and history, language, publication types, MeSH headings with qualifiers and major-topic flags, keywords, chemicals, grants, conflict-of-interest statement, identifiers (PMID, DOI, PMCID, PII) and the reference list with PMIDs where PubMed has them. NCBI Bookshelf records (GeneReviews, StatPearls, LiverTox, LactMed chapters and whole books) return the same shape with the journal fields null plus a `book` object (book title, NBK accession, publisher, editors). Accepts a PMID (`id` is an alias, and a number is accepted) or a `pubmed.ncbi.nlm.nih.gov/{pmid}/` URL. An unknown PMID is `not_found`. Unknown options are rejected by name.
+The PubMed Article API retrieves full metadata for a single PubMed or NCBI Bookshelf record, including titles, abstracts, author affiliations, MeSH terms, identifiers, and references. It requires either a numeric PubMed ID (`pmid` or `id`) or a direct PubMed URL (`url`). An optional boolean flag allows users to include full reference lists or only return total reference counts.
 
-### When to use
+### Use cases
 
-After `search` or `resolve_ids`, to read the abstract, MeSH indexing, affiliations, funding or references of one article.
+- Extract structured abstracts and author affiliations following an initial query to [pubmed/search](/apis/pubmed/search).
+- Inspect MeSH headings, chemical tags, and grant details to categorize research topics and funding sources.
+- Retrieve citation lists and mapped PMIDs to trace bibliographies across related studies.
+- Parse chapter details and editor metadata for NCBI Bookshelf entries such as StatPearls or GeneReviews.
 
 ### Request
 
@@ -112,9 +115,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria` | An array containing execution records, error details, and status metadata for the article lookup request. |
+| `alexandria[].alexandriaId` | A unique hexadecimal identifier assigned to the specific execution instance. |
+| `alexandria[].capability` | The capability path invoked for this operation, returned as 'publications/article'. |
+| `alexandria[].error.code` | A machine-readable error code describing why the request failed, such as 'invalid_option'. |
+| `alexandria[].error.message` | A descriptive error message explaining missing or malformed query parameters. |
+| `alexandria[].error.status` | The HTTP status code associated with the error, such as 400. |
+| `alexandria[].provider` | The upstream data source provider identifier, formatted as 'pubmed-ncbi-nlm-nih-gov'. |
+| `creditsCost` | The integer transaction cost charged for executing the query, which is 0 for failed validation requests. |
+
 ### Notes
 
-- Data comes from PubMed through Firecrawl Alexandria and is returned as the source publishes it.
+- You must supply exactly one identifier: either `pmid` (or its alias `id`, which accepts digits as a string or number) or a standard `url` matching `https://pubmed.ncbi.nlm.nih.gov/{pmid}/`.
+- Setting `include_references` to `false` omits the full reference list array and only returns `reference_count`.
+- If an unrecognized identifier is provided, the API returns a `not_found` error, while unrecognized parameter keys are rejected by name.
+- To look up PMIDs from other persistent identifiers like DOIs or PMCIDs before calling this endpoint, use [pubmed/resolve-ids](/apis/pubmed/resolve-ids).
+- Data comes from PubMed and is returned as the source publishes it.
 
 ### Pricing
 

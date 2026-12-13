@@ -1,0 +1,51 @@
+{
+  "name": "particle/people-profile",
+  "display_name": "Particle People Profile",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use to go from a name on an episode to the person: who they are, where they work and worked, and their profile links.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/people-profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "<id>",
+        "description": "Person slug (recommended), the person's knowledge-graph entity slug, or the encoded person id."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Particle People Profile API\n\nThe Particle People Profile API retrieves structured biographical and professional information for an individual, including their name, bio, company role history ordered from most recent, external links, and linked knowledge-graph entities. It requires an identifier parameter such as a person slug, entity slug, or encoded ID.\n\n## Use cases\n\n- Look up the professional background and work history of a podcast host or guest.\n- Resolve a speaker's name or slug from an episode into their standard knowledge-graph entity.\n- Retrieve verified external social and professional profile links for an individual.\n- Identify current and past corporate affiliations for an individual appearing on audio programs.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/people-profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Person slug (recommended), the person's knowledge-graph entity slug, or the encoded person id. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"b8582d4a11c49e1f93d1015bbf2838fa5370f5a81213787de6de018c41b1c506\",\n      \"capability\": \"people/profile\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"Particle has no record with this id. Take ids and slugs from a search response.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"a6lTAKeDU2M\",\n      \"feedbackToken\": \"v1.WyJiODU4MmQ0YTExYzQ5ZTFmOTNkMTAxNWJiZjI4MzhmYTUzNzBmNWE4MTIxMzc4N2RlNmRlMDE4YzQxYjFjNTA2IiwicGFydGljbGUiLCJwZW9wbGUvcHJvZmlsZSIsMTc5NzE4MDkxOV0.s1UcUfS98S...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"particle\",\n      \"providerRequestId\": \"08e65141-40ab-4161-b3f1-461fe19f586a\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria[]` | A list of provider response objects containing execution results or error details for the requested identifier. |\n| `alexandria[].alexandriaId` | A unique hex identifier generated for the specific request execution. |\n| `alexandria[].capability` | The specific capability invoked, set to people/profile. |\n| `alexandria[].provider` | The underlying data provider servicing the request, such as particle. |\n| `alexandria[].providerRequestId` | A UUID assigned to the query execution by the data provider. |\n| `alexandria[].error.code` | A machine-readable error string indicating the outcome, such as not_found. |\n| `alexandria[].error.status` | The HTTP status code associated with the error condition, such as 404. |\n| `alexandria[].error.message` | A human-readable explanation of why the record was not located. |\n| `alexandria[].feedbackToken` | A signed security token used to submit feedback regarding this lookup response. |\n\n## Notes\n\n- The id field accepts a person slug (recommended), a knowledge-graph entity slug, or an encoded person identifier.\n- If an ID is invalid or cannot be found, the API returns a 404 not_found error inside the response object recommending that IDs or slugs be obtained from a search query.\n- To look up podcast appearances for a person rather than their profile metadata, use [particle/people-guest](/apis/particle/people-guest).\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/people-profile",
+  "created_at": "2026-12-13T12:48:20.109Z"
+}

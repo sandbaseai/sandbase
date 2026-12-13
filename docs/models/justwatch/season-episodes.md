@@ -65,11 +65,13 @@ Same call via the path form: `POST /v1/api/justwatch/season-episodes` with the b
 
 ## Details
 
-Episodes of one TV season with per-episode release state and the best offers per provider in one country.
+Returns the episode list for a single TV season along with per-episode release statuses and streaming offers for a target country. It requires a season identifier starting with 'tss' and optionally accepts ISO country and language codes, pagination limits, and offsets.
 
-### When to use
+### Use cases
 
-With a tss… season id from title_detail `seasons`. Paginate with `offset` when a season has more than `limit` episodes.
+- Check streaming availability and deep links for individual episodes in a season.
+- Display a TV show's episode guide including runtimes, numbers, and plot summaries.
+- Verify whether specific episodes have been released or remain unreleased.
 
 ### Request
 
@@ -155,9 +157,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `total_episode_count` | Total number of episodes in the season. |
+| `episodes[].episode_number` | Sequential number of the episode within the season. |
+| `episodes[].is_released` | Boolean flag indicating whether the episode has been officially released. |
+| `episodes[].runtime` | Running time of the episode in minutes. |
+| `episodes[].offers[].presentation_type` | Video quality standard of the offer, such as _4K. |
+| `episodes[].offers[].provider.clear_name` | Human-readable brand name of the streaming platform. |
+| `episodes[].offers[].url` | Direct URL to play or view the episode on the provider service. |
+| `show.title` | Title of the parent TV series. |
+
 ### Notes
 
-- Data comes from JustWatch through Firecrawl Alexandria and is returned as the source publishes it.
+- Obtain the required `season_id` (`tss...`) from the `seasons` array returned by [justwatch/title-detail](/apis/justwatch/title-detail).
+- Use `limit` and `offset` for pagination when a season has more episodes than the response limit; `next_offset` indicates if further pages exist.
+- `country` must be an uppercase ISO 3166-1 alpha-2 code, and `language` must be a two-letter lowercase ISO 639-1 code.
+- Data comes from JustWatch and is returned as the source publishes it.
 
 ### Pricing
 

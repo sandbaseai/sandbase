@@ -1,0 +1,61 @@
+{
+  "name": "particle/advertising-co-occurrence",
+  "display_name": "Particle Advertising Co Occurrence",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use for who a sponsor shares ad breaks with: the advertisers that buy the same inventory.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/advertising-co-occurrence"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 25,
+        "description": "Maximum records to return."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque cursor from a previous page. Omit for the first page; return the same filters with it."
+      },
+      "company_id": {
+        "type": "string",
+        "description": "Only pairs involving this company, by id, domain or entity slug."
+      },
+      "sponsor_id": {
+        "type": "string",
+        "description": "Only pairs involving this sponsor."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.05
+  },
+  "readme": "# Particle Advertising Co Occurrence API\n\nThe Particle Advertising Co Occurrence API returns pairs of sponsors and advertisers that frequently appear together across the same podcast episodes. It filters co-occurrence relationships based on an advertiser identifier or company identifier. When no filters are provided, the query can time out across the broader dataset.\n\n## Use cases\n\n- Identify which competing or complementary brands share ad breaks with a target sponsor.\n- Discover alternative advertisers that buy the same podcast inventory as a specific company.\n- Analyze media planning overlap between brands across episode-level ad placements.\n- Target prospect advertisers based on existing co-occurrence patterns with current show sponsors.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/advertising-co-occurrence\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `sponsor_id` | string | No | Only pairs involving this sponsor. |\n| `company_id` | string | No | Only pairs involving this company, by id, domain or entity slug. |\n| `limit` | number | No | Maximum records to return. |\n| `cursor` | string | No | Opaque cursor from a previous page. Omit for the first page; return the same filters with it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"85b05369cd0fb90b737daba5f050ccb41df6cb2e1caf4308ad1983d87c5ed384\",\n      \"capability\": \"advertising/co-occurrence\",\n      \"error\": {\n        \"code\": \"deadline_exceeded\",\n        \"message\": \"The request took too long. Please try again.\",\n        \"status\": 504\n      },\n      \"feedbackRef\": \"aqFzXD-dn8z\",\n      \"feedbackToken\": \"v1.WyI4NWIwNTM2OWNkMGZiOTBiNzM3ZGFiYTVmMDUwY2NiNDFkZjZjYjJlMWNhZjQzMDhhZDE5ODNkODdjNWVkMzg0IiwicGFydGljbGUiLCJhZHZlcnRpc2luZy9jby1vY2N1cnJlbmNlIiwxNzk3MTgxMD...\",\n      \"provider\": \"particle\",\n      \"providerRequestId\": \"a0740c74-1576-486f-8baf-90afd72a6ee9\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria[]` | List of response objects containing data or status reports for the co-occurrence query. |\n| `alexandria[].alexandriaId` | Hexadecimal unique identifier assigned to the query execution. |\n| `alexandria[].capability` | The specific service capability executed, which is advertising/co-occurrence. |\n| `alexandria[].error.code` | Machine-readable error string indicating why the request did not complete, such as deadline_exceeded. |\n| `alexandria[].error.message` | Human-readable description of the error encountered during execution. |\n| `alexandria[].error.status` | HTTP status code associated with the internal error state, such as 504. |\n| `alexandria[].feedbackRef` | Short tracking reference string for debugging and support requests. |\n| `alexandria[].feedbackToken` | Opaque encoded token associated with request telemetry and feedback. |\n| `alexandria[].provider` | Identifier of the upstream data engine providing the co-occurrence analysis. |\n| `alexandria[].providerRequestId` | UUID assigned to the provider request. |\n\n## Notes\n\n- Use `sponsor_id` or `company_id` to constrain searches to specific entities, as open-ended requests can trigger a 504 `deadline_exceeded` error.\n- Pagination is handled via an opaque `cursor` string and a numeric `limit` parameter, with previous filters required alongside the cursor on subsequent pages.\n- To look up detailed sponsor profiles before querying co-occurrence, use [particle/advertising-sponsor](/apis/particle/advertising-sponsor) or find company placements with [particle/advertising-company-placements](/apis/particle/advertising-company-placements).\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.05 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/advertising-co-occurrence",
+  "created_at": "2026-12-13T12:45:11.982Z"
+}

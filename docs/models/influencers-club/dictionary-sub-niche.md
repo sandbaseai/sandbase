@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/influencers-club/dictionary-sub-niche
 
 ## Details
 
-Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
+The Influencers.club Dictionary Sub Niche API returns a standardized list of creator sub-niche classification labels. It accepts optional parameters to filter results by search keyword, target platform, and pagination offset. Responses are delivered as a flat JSON array of strings.
 
-### When to use
+### Use cases
 
-Sub-Niche. One upstream call, 0 Firecrawl credits. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/dictionary/public_v1_discovery_classifier_sub_niche_list
+- Populate category filter dropdowns and multi-select menus in creator search dashboards.
+- Validate creator specialty tags against standardized taxonomy labels before indexing.
+- Power autocomplete suggestions as users type creator niche search terms.
+- Map granular creator categories to platform-specific taxonomy alongside top-level niches.
 
 ### Request
 
@@ -94,9 +97,18 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[]` | A creator sub-niche classification label returned as a plain text string. |
+
 ### Notes
 
-- Data comes from Influencers.club through Firecrawl Alexandria and is returned as the source publishes it.
+- Accepts optional JSON request parameters: string 'search' for keyword matching, string 'platform' for platform-specific taxonomies, and integer 'offset' for pagination.
+- Returns an empty array [] if no sub-niches match the provided search or platform criteria.
+- For top-level creator categories, query the related [influencers-club/dictionary-niche](/apis/influencers-club/dictionary-niche) endpoint.
+- Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing
 

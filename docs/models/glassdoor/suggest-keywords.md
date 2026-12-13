@@ -61,11 +61,13 @@ Same call via the path form: `POST /v1/api/glassdoor/suggest-keywords` with the 
 
 ## Details
 
-Glassdoor keyword typeahead (the site header's job box, /nav/suggestions): job-title suggestions for a prefix with the site's category and confidence.
+The Glassdoor Suggest Keywords API returns autocomplete suggestions for job search keywords and entities based on a provided text prefix. Each suggestion includes a display name, entity category, confidence rating, and optional job title mapping. The API requires a single input string parameter, `term`, containing the prefix to look up.
 
-### When to use
+### Use cases
 
-Normalize a free-text role to the job titles Glassdoor knows before search_jobs. Returns an empty list when the site has no suggestion.
+- Powering real-time typeahead dropdowns in job search interfaces.
+- Determining whether an ambiguous keyword resolves to an employer name or a job title.
+- Guiding job seekers toward standardized search queries with verified site matches.
 
 ### Request
 
@@ -104,9 +106,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `observed_at_ms` | Unix epoch timestamp in milliseconds recording when the suggestion data was retrieved. |
+| `source_url` | The internal upstream request URL used to fetch the keyword suggestions. |
+| `term` | The keyword or prefix string submitted in the request. |
+| `suggestions[]` | Array of autocomplete suggestion objects matching the query term. |
+| `suggestions[].category` | The entity type of the suggestion, such as "company". |
+| `suggestions[].confidence` | Numeric score indicating the relevance or match confidence for the suggestion. |
+| `suggestions[].job_title` | The specific job title string associated with the suggestion, or null when not a job title. |
+| `suggestions[].text` | The suggested label or entity name formatted for display. |
+
 ### Notes
 
-- Data comes from Glassdoor through Firecrawl Alexandria and is returned as the source publishes it.
+- The `term` request parameter must contain at least one non-whitespace character.
+- Returns an empty list in `suggestions` when no keyword or entity matches the prefix.
+- Suggested keywords can be used directly as search queries in [glassdoor/search-jobs](/apis/glassdoor/search-jobs).
+- For location autocompletion rather than job roles or employers, use [glassdoor/suggest-locations](/apis/glassdoor/suggest-locations).
+- Data comes from Glassdoor and is returned as the source publishes it.
 
 ### Pricing
 

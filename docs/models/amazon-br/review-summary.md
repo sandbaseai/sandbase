@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/amazon-br/review-summary` with the bo
 
 ## Details
 
-Get the review summary the public Amazon.com.br product page shows: average rating, rating count, the 5-to-1 star histogram and the top reviews on the page (text, stars, date, verified buy). Paginated review lists need sign-in and are not read.
+This API retrieves customer review summaries from Amazon.com.br product pages, including the overall rating, total review count, star distribution breakdown, and the top featured reviews. It requires either a 10-character ASIN or a canonical Amazon Brazil product URL. It extracts data only from the public product detail page and does not paginate full review listings.
 
-### When to use
+### Use cases
 
-Get the review summary the public Amazon.com.br product page shows: average rating, rating count, the 5-to-1 star histogram and the top reviews on the page (text, stars, date, verified buy). Paginated review lists need sign-in and are not read.
+- Displaying verified buyer feedback and star ratings on external product comparison pages.
+- Tracking shifts in customer satisfaction and star rating distributions for competitor products in Brazil.
+- Evaluating sentiment and recurring issues mentioned in top customer reviews for catalog optimization.
+- Auditing product rating counts before onboarding third-party items to a sales platform.
 
 ### Request
 
@@ -106,9 +109,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | A unique internal tracking hash for the request execution. |
+| `alexandria[].capability` | The specific operation executed, such as products/review_summary. |
+| `alexandria[].provider` | The target domain identifier, set to amazon-com-br. |
+| `alexandria[].error.code` | Machine-readable error identifier indicating failure causes, such as missing_option. |
+| `alexandria[].error.message` | Human-readable description explaining the error and parameter requirements. |
+| `alexandria[].error.status` | HTTP status code integer representing the error state, such as 400. |
+| `alexandria[].feedbackRef` | Short reference string used to report or track issues with this specific execution. |
+
 ### Notes
 
-- Data comes from Amazon Brazil through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require either 'asin' (a 10-character alphanumeric code or ISBN-10) or 'url' (a standard amazon.com.br product page URL).
+- Only the primary review summary and top featured reviews shown directly on the product detail page are returned; full paginated review lists are not accessible.
+- To retrieve core product details such as title, images, and category metadata, use [amazon-br/product](/apis/amazon-br/product).
+- Data comes from Amazon Brazil and is returned as the source publishes it.
 
 ### Pricing
 

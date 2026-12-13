@@ -65,11 +65,13 @@ Same call via the path form: `POST /v1/api/stockx/search-products` with the body
 
 ## Details
 
-Search StockX products by text (sneakers, apparel, collectibles, ...) for one market; returns product cards with ask counts per service level and per-category result counts.
+The StockX Search Products endpoint returns catalog listings matching a text search query for a designated market. Results include product titles, image links, category counts, and ask totals grouped by fulfillment service level. Requests require a search query and accept optional parameters for country, sorting, and pagination.
 
-### When to use
+### Use cases
 
-Find products and their url_key by keyword. Then call get_product for market data per size, get_sales for recent sales or get_price_levels for the order book. The site caps a query at 1000 results; use browse_products with filters to go deeper.
+- Find a product's url_key or ID from a user search query to use in downstream detail endpoints.
+- Inspect total result counts distributed across categories like sneakers, apparel, and accessories.
+- Track active ask counts across standard and expedited fulfillment tiers for popular search terms.
 
 ### Request
 
@@ -156,9 +158,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `products[].url_key` | Unique product slug used to route to the product page or request detailed product market data. |
+| `products[].id` | StockX unique UUID identifying the product catalog entry. |
+| `products[].title` | Complete display name of the item, combining primary and secondary product titles. |
+| `products[].ask_levels[].level` | Fulfillment delivery tier, such as expressStandard or expressExpedited. |
+| `products[].ask_levels[].count` | Number of available asks listed under this specific fulfillment tier. |
+| `categories[].count` | Total number of search matches falling within the specific category identifier. |
+| `total` | Total number of matched products available for the query, capped at 1000 by the search engine. |
+
 ### Notes
 
-- Data comes from StockX through Firecrawl Alexandria and is returned as the source publishes it.
+- Queries are capped at a maximum of 1,000 total results; use [stockx/browse-products](/apis/stockx/browse-products) with category filters to reach deeper inventory.
+- Pass the returned `url_key` to [stockx/get-product](/apis/stockx/get-product) for per-size market data or to [stockx/get-sales](/apis/stockx/get-sales) for recent completed transactions.
+- Pagination uses a 1-based page index, with standard limit values being 10, 20, or 40 items per page.
+- Market pricing and currency depend on the `country` parameter, with US (USD) and GB (GBP) supported.
+- Data comes from StockX and is returned as the source publishes it.
 
 ### Pricing
 

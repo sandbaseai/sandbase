@@ -1,0 +1,60 @@
+{
+  "name": "particle/podcasts-episode-topics",
+  "display_name": "Particle Podcasts Episode Topics",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use to classify an episode by subject area, or to pick up a topic_id for filtering shows and episodes.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/podcasts-episode-topics"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "<id>",
+        "description": "Episode slug or id: episode.id on a search match, or id on an episode list row. A podcast slug is not an episode id."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Maximum records to return. Omit for all of them."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque cursor from a previous page. Omit for the first page; return the same filters with it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.03
+  },
+  "readme": "# Particle Podcasts Episode Topics API\n\nThe Particle Podcasts Episode Topics endpoint returns the taxonomy topics associated with a podcast episode. It requires an episode slug or ID passed in the request body. Optional pagination parameters allow control over the result batch size.\n\n## Use cases\n\n- Classify a specific podcast episode under subject and content taxonomy categories.\n- Retrieve topic IDs from an episode to filter related shows and episodes.\n- Analyze content thematic distribution across an ongoing podcast catalog.\n- Enrich episode metadata cards with tagged taxonomy subjects in media applications.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/podcasts-episode-topics\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Episode slug or id: episode.id on a search match, or id on an episode list row. A podcast slug is not an episode id. |\n| `limit` | number | No | Maximum records to return. Omit for all of them. |\n| `cursor` | string | No | Opaque cursor from a previous page. Omit for the first page; return the same filters with it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"69d65351e3befffcee5b73b973eba9f44c0e3226bcfd8af53552b048f66d7a3d\",\n      \"capability\": \"podcasts/episode/topics\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"Particle has no record with this id. Take ids and slugs from a search response.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"a_2WpoK9UtI\",\n      \"feedbackToken\": \"v1.WyI2OWQ2NTM1MWUzYmVmZmZjZWU1YjczYjk3M2ViYTlmNDRjMGUzMjI2YmNmZDhhZjUzNTUyYjA0OGY2NmQ3YTNkIiwicGFydGljbGUiLCJwb2RjYXN0cy9lcGlzb2RlL3RvcGljcyIsMTc5NzE4MDkxM1...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"particle\",\n      \"providerRequestId\": \"586bca4c-105f-462e-9920-1657d26b43af\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria[]` | An array containing operational metadata, response payloads, or error states for the request. |\n| `alexandria[].capability` | The capability identifier indicating the executed API operation. |\n| `alexandria[].error.code` | A short machine-readable string describing the error type when a query fails. |\n| `alexandria[].error.message` | A human-readable message explaining the reason for the error and suggested correction. |\n| `alexandria[].error.status` | The HTTP status code associated with the error condition. |\n| `alexandria[].provider` | The underlying data provider providing the record execution. |\n| `alexandria[].providerRequestId` | The identifier assigned by the provider to track the specific upstream request. |\n\n## Notes\n\n- The 'id' parameter must be an episode slug or episode ID obtained from [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search) or episode lists; a podcast show slug will return a 404 not_found error.\n- When the 'limit' parameter is omitted, the endpoint returns all taxonomy topics associated with the episode.\n- Pagination uses an opaque 'cursor' string returned from prior requests, which must be submitted alongside the same initial filters.\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.03 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/podcasts-episode-topics",
+  "created_at": "2026-12-13T12:48:45.903Z"
+}

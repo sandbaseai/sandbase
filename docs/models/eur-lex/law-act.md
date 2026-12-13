@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/eur-lex/law-act` with the body above 
 
 ## Details
 
-Metadata record for one EU legal act identified by CELEX number or by type/year/number (e.g. directive 2019/1937): official title, ELI, in-force flag, dates (document, signature, entry into force, end of validity, transposition deadline), Official Journal reference, authors, subject matters, EuroVoc descriptors, legal bases, repeal/amendment relations, consolidated versions, available languages, count of notified national measures, and EUR-Lex links.
+This API retrieves metadata for a single European Union legal act, including its official title, European Legislation Identifier (ELI), validity status, key dates, EuroVoc descriptors, and amendment relationships. A query requires an identifier passed as a CELEX number, a complete set of `type`, `year`, and `number` parameters, or a direct EUR-Lex act URL.
 
-### When to use
+### Use cases
 
-Metadata record for one EU legal act identified by CELEX number or by type/year/number (e.g. directive 2019/1937): official title, ELI, in-force flag, dates (document, signature, entry into force, end of validity, transposition deadline), Official Journal reference, authors, subject matters, EuroVoc descriptors, legal bases, repeal/amendment relations, consolidated versions, available languages, count of notified national measures, and EUR-Lex links.
+- Verify whether a specific EU directive or regulation is currently in force or has expired.
+- Inspect the legal bases, amendments, and repeal relations associated with an EU legal act.
+- Extract EuroVoc descriptors and official titles across different EU languages for legal classification.
+- Check national transposition deadlines and counts of notified national execution measures for directives.
 
 ### Request
 
@@ -116,9 +119,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | A unique internal identifier assigned to the execution record. |
+| `alexandria[].capability` | The specific capability string executed by the platform, such as law/act. |
+| `alexandria[].error.code` | A machine-readable string code identifying the error encountered during execution. |
+| `alexandria[].error.message` | A plain-text description explaining why the input was rejected or failed. |
+| `alexandria[].error.status` | The numeric HTTP status code associated with the error. |
+| `alexandria[].provider` | The name identifier of the underlying service handling the request. |
+| `alexandria[].workflowRunId` | A unique identifier tracking the automated workflow execution run. |
+
 ### Notes
 
-- Data comes from EUR-Lex through Firecrawl Alexandria and is returned as the source publishes it.
+- You must provide either `celex` (e.g., 32016R0679), all three of `type`, `year`, and `number` (e.g., regulation 2016 679), or a valid EUR-Lex `url`.
+- The `language` parameter accepts two-letter ISO 639-1 language codes (such as 'en' or 'de') to control the language returned for titles and labels.
+- To access full act texts instead of metadata, refer to [eur-lex/law-act-text](/apis/eur-lex/law-act-text), or query [eur-lex/law-transposition](/apis/eur-lex/law-transposition) for national implementation details.
+- Data comes from EUR-Lex and is returned as the source publishes it.
 
 ### Pricing
 

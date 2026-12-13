@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/greenhouse/departments` with the body
 
 ## Details
 
-The departments of an employer's Greenhouse board from the public Job Board API (GET /v1/boards/<token>/departments): id, name, hierarchy and the number of open posts in each, optionally with the posts themselves.
+This API retrieves an employer's department hierarchy and open job post counts from their Greenhouse job board. It requires either a board token identifier or a full Greenhouse job board URL, with an optional flag to include full job postings under each department.
 
-### When to use
+### Use cases
 
-To discover department ids for search or to see how openings spread across departments.
+- Look up department IDs to use as filters in subsequent job searches.
+- Analyze the distribution of open job listings across an organization's departments.
+- Map an employer's internal organizational hierarchy and parent-child department relationships.
+- Retrieve open roles organized and grouped directly under their respective department names.
 
 ### Request
 
@@ -108,9 +111,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria` | The list of response payloads returned for the executed capability request. |
+| `alexandria[].alexandriaId` | A unique 64-character hexadecimal identifier assigned to the specific query execution. |
+| `alexandria[].capability` | The internal capability name associated with this endpoint, which is 'jobs/departments'. |
+| `alexandria[].provider` | The integration provider handling the request, here 'greenhouse-io'. |
+| `alexandria[].feedbackRef` | A short reference string used for logging and user feedback tracking. |
+| `alexandria[].feedbackToken` | A signed token string used to submit feedback or trace the request execution. |
+| `alexandria[].error.code` | A machine-readable error code string returned when a request fails validation, such as 'missing_option'. |
+| `alexandria[].error.message` | A human-readable explanation of why the request failed. |
+| `alexandria[].error.status` | The HTTP status code associated with the error condition, such as 400. |
+
 ### Notes
 
-- Data comes from Greenhouse through Firecrawl Alexandria and is returned as the source publishes it.
+- You must provide exactly one identifier parameter: either `board_token` or `url`.
+- `url` supports US and EU domains for job-boards.greenhouse.io, boards.greenhouse.io, and the direct boards-api endpoints.
+- Setting `include_jobs` to true expands the payload to include job IDs, titles, URLs, and locations for each department.
+- To browse location structures instead of functional divisions, use [greenhouse/offices](/apis/greenhouse/offices), or fetch flattened job listings with [greenhouse/jobs](/apis/greenhouse/jobs).
+- Data comes from Greenhouse and is returned as the source publishes it.
 
 ### Pricing
 

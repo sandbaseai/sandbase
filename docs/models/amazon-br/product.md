@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/amazon-br/product` with the body abov
 
 ## Details
 
-Get public Amazon.com.br product details by ASIN or URL: title, brand, BRL price and list price, stock text, buy-box seller and shipper ('Vendido por' / 'Enviado por'), rating summary, images, feature bullets, specifications and variations.
+The Amazon Brazil Product API retrieves detailed product data from Amazon.com.br, including titles, brands, BRL pricing, stock status, seller information, and specifications. Requests require either a 10-character ASIN or a valid Amazon Brazil product URL.
 
-### When to use
+### Use cases
 
-Get public Amazon.com.br product details by ASIN or URL: title, brand, BRL price and list price, stock text, buy-box seller and shipper ('Vendido por' / 'Enviado por'), rating summary, images, feature bullets, specifications and variations.
+- Tracking product pricing and stock availability in Brazilian Reais over time.
+- Checking whether the buy box is held by Amazon or a third-party merchant.
+- Importing product images, features, and technical specifications into a catalog.
+- Auditing product variation groupings and listing details on Amazon Brazil.
 
 ### Request
 
@@ -106,9 +109,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique identifier for the specific execution of the query. |
+| `alexandria[].capability` | The specific feature endpoint executed, such as products/product. |
+| `alexandria[].provider` | The source platform code targeted by the query, such as amazon-com-br. |
+| `alexandria[].feedbackRef` | A short reference string associated with the response execution. |
+| `alexandria[].feedbackToken` | An encoded token string used for tracking and feedback submissions. |
+| `alexandria[].error.code` | Machine-readable error classification string indicating why a request failed. |
+| `alexandria[].error.message` | Human-readable description explaining the cause of the request error. |
+| `alexandria[].error.status` | HTTP status code associated with the error condition. |
+
 ### Notes
 
-- Data comes from Amazon Brazil through Firecrawl Alexandria and is returned as the source publishes it.
+- You must provide either an `asin` (a 10-character alphanumeric string) or a valid Amazon Brazil product `url`; omitting both results in a 400 error.
+- To discover ASINs by keyword search before retrieving full details, use [amazon-br/search](/apis/amazon-br/search).
+- To inspect alternative marketplace sellers and non-buy-box offers for an ASIN, query [amazon-br/offer](/apis/amazon-br/offer).
+- Data comes from Amazon Brazil and is returned as the source publishes it.
 
 ### Pricing
 

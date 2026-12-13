@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/ashby/board` with the body above minu
 
 ## Details
 
-Describe an employer's Ashby job board: organization identity, public website, timezone, indexing policy, board intro/outro text, logo URLs, and its team tree with the number of listed postings per team, from jobs.ashbyhq.com's non-user GraphQL (ApiOrganizationFromHostedJobsPageName + ApiJobBoardWithTeams).
+The Ashby Board API retrieves metadata and organizational details for an employer's hosted Ashby job board. It returns organization identity, branding assets, board configuration, and the team structure with posting counts. Requests require providing either the board slug or the full Ashby job board URL.
 
-### When to use
+### Use cases
 
-To confirm a board slug exists on Ashby and read the employer's name, teams and posting count before listing openings with jobs. Team names here match the team/department filters of jobs.
+- Verify that an Ashby board slug or URL is valid and active before making job listing queries.
+- Retrieve an employer's official name, website, timezone, and branding logos.
+- Map out an organization's department and team hierarchy along with active posting counts per team.
+- Extract valid team names to use as filtering parameters when querying [ashby/jobs](/apis/ashby/jobs).
 
 ### Request
 
@@ -106,9 +109,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | A list containing the execution results and metadata for the requested capability. |
+| `alexandria[].alexandriaId` | A unique internal string identifier for the processed request. |
+| `alexandria[].capability` | The specific capability executed, represented as a string path such as jobs/board. |
+| `alexandria[].error.code` | A machine-readable error code string identifying the failure reason when a request is invalid. |
+| `alexandria[].error.message` | A human-readable explanation of why the request failed. |
+| `alexandria[].error.status` | The HTTP status code integer representing the error, such as 400. |
+| `alexandria[].provider` | The source platform identifier string, such as ashbyhq-com. |
+
 ### Notes
 
-- Data comes from Ashby through Firecrawl Alexandria and is returned as the source publishes it.
+- You must provide exactly one of `board` (the slug, e.g., 'openai') or `url` (e.g., 'https://jobs.ashbyhq.com/openai'); omitting both returns a 400 error.
+- The board slug is case-insensitive and can be URL-encoded for names containing spaces or special characters.
+- Team names returned by this endpoint can be used directly as department and team filters when querying [ashby/jobs](/apis/ashby/jobs).
+- Data comes from Ashby and is returned as the source publishes it.
 
 ### Pricing
 

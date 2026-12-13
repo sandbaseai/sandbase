@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/amazon-br/offer` with the body above 
 
 ## Details
 
-Get the featured buy-box offer for one Amazon.com.br ASIN or product URL: BRL price, list price and discount, stock state and text, seller and shipper, delivery promise and the other-offers summary. Set include_other_offers to also read the first page of other sellers' offers from the public all-offers drawer.
+This API retrieves featured buy-box offer details for an item on Amazon.com.br, including BRL pricing, list discounts, stock availability, seller and shipper identities, and delivery estimates. It requires either a 10-character `asin` or a direct Amazon.com.br product `url`. An optional boolean flag allows you to also retrieve the first page of secondary seller offers.
 
-### When to use
+### Use cases
 
-Get the featured buy-box offer for one Amazon.com.br ASIN or product URL: BRL price, list price and discount, stock state and text, seller and shipper, delivery promise and the other-offers summary. Set include_other_offers to also read the first page of other sellers' offers from the public all-offers drawer.
+- Track buy-box pricing adjustments, discounts, and winning merchant names on Amazon.com.br.
+- Monitor real-time inventory status and stock alert text for specified products.
+- Compare the featured buy-box offer against up to 10 secondary merchant listings.
+- Verify shipping fulfillment channels and estimated delivery dates across Amazon Brazil listings.
 
 ### Request
 
@@ -108,9 +111,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | Array containing execution results, metadata, and offer payloads or error objects. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier assigned to the execution call. |
+| `alexandria[].capability` | The specific capability endpoint executed, such as 'products/offer'. |
+| `alexandria[].error.code` | Machine-readable string identifying the error condition when a request fails. |
+| `alexandria[].error.message` | Human-readable explanation of why the query could not be completed. |
+| `alexandria[].error.status` | Numeric HTTP-style error code returned by the capability processor. |
+| `alexandria[].provider` | Identifier of the platform and regional marketplace queried, such as 'amazon-com-br'. |
+
 ### Notes
 
-- Data comes from Amazon Brazil through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require either a 10-character `asin` (or ISBN-10) or a standard HTTPS `url` pointing to an Amazon.com.br product page.
+- Setting `include_other_offers` to true retrieves up to 10 additional competitor offers from the public drawer in addition to the buy-box offer.
+- For static product attributes and specifications without live offer information, consider using [amazon-br/product](/apis/amazon-br/product).
+- Data comes from Amazon Brazil and is returned as the source publishes it.
 
 ### Pricing
 

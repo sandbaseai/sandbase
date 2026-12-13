@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/fireround/companies-rounds` with the 
 
 ## Details
 
-One page of rounds under `data`, with `next_cursor` beside it (null on the last page). When a name matched nothing, `did_you_mean` lists up to three near names (`id`, `name`) to retry with. Each round is what Fireround checked: the company, stage, money, valuation when stated, date, certainty, investors, the sentence that states it and the pages it was read from.
+Returns a paginated list of funding rounds recorded for a specific company, ordered newest first, including amounts, valuations, investors, and source citations. The endpoint requires a target company specified by domain name or company name, with optional filters for certainty and page size.
 
-### When to use
+### Use cases
 
-Every funding round Fireround holds for one recently funded startup, as full round records, newest first: each with amount, valuation, investors, certainty, the sentence that states it and its sources. Use when you need the evidence and sources behind a company's rounds; for an overview of its funding (total raised, investors) use companies/profile. Coverage limit: Fireround tracks rounds announced from 2026 onward. It holds a few thousand companies, most of them startups that raised in 2026, and earlier rounds only for some of those. Most companies, and most rounds before 2026, are not on record, so a lookup of an arbitrary company's full funding history, its pre-2026 rounds, an investor's whole portfolio or acquisitions usually returns nothing here; use a company-data provider with historical funding coverage for those.
+- Auditing the source articles and quotes that verify a startup's latest funding round.
+- Extracting lead and participating investors across recent funding events for a target company.
+- Tracking post-money valuation changes across consecutive funding stages.
+- Checking whether a recent round is officially announced or unconfirmed reporting.
 
 ### Request
 
@@ -168,9 +171,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].id` | Unique identifier for the funding round, formatted as company slug, stage, and announcement date. |
+| `data[].announced_on` | Date the funding round was announced, in ISO 8601 YYYY-MM-DD format. |
+| `data[].certainty` | Verification status of the event, such as announced, reported, expected, or unconfirmed. |
+| `data[].amount.usd_millions` | Round amount normalized to millions of US dollars. |
+| `data[].valuation` | Company valuation disclosed with the round, including amount and context such as post-money. |
+| `data[].lead_investors[]` | Names of institutional investors leading the financing round. |
+| `data[].evidence` | Verbatim sentence extracted from source reporting that documents the funding event. |
+| `data[].primary_source.url` | URL of the primary publication, press release, or company post reporting the round. |
+| `data[].sources[].publisher` | Domain or publication outlet that published a cited source article. |
+
 ### Notes
 
-- Data comes from Fireround through Firecrawl Alexandria and is returned as the source publishes it.
+- Identify companies using either an exact domain (e.g., `supabase.com`) or the company's common name; when no name matches, `did_you_mean` returns up to three suggested candidates.
+- Coverage focuses on rounds announced from 2026 onward, with earlier rounds tracked only for select companies; full historical archives are not provided.
+- Pagination is handled via cursor tokens; set `limit` between 1 and 50 (default is 20) and pass `next_cursor` into subsequent requests.
+- For high-level summaries including aggregate raised capital rather than per-round evidence, use [fireround/companies-profile](/apis/fireround/companies-profile).
+- Data comes from Fireround and is returned as the source publishes it.
 
 ### Pricing
 

@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/ikea/materials-care` with the body ab
 
 ## Details
 
-Read component materials and care instructions of an IKEA product in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts such as /us/en/, /gb/en/, /de/de/, /ae/ar/ or /jp/ja/), in the storefront's language.
+This API retrieves component material breakdowns and care instructions for products listed across global IKEA storefronts. It accepts a canonical IKEA product page URL covering supported country and language paths. Output data is returned in the language and market context of the provided URL.
 
-### When to use
+### Use cases
 
-Read component materials and care instructions of an IKEA product in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts such as /us/en/, /gb/en/, /de/de/, /ae/ar/ or /jp/ja/), in the storefront's language.
+- Displaying cleaning and maintenance guidelines inside home organization or interior design apps.
+- Auditing product composition to identify specific materials like particleboard, solid wood, or recycled plastic.
+- Populating product catalog material specifications across multi-region e-commerce comparisons.
+- Providing post-purchase assembly and care recommendations to retail customers.
 
 ### Request
 
@@ -116,9 +119,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].article_number` | The formatted IKEA article number identifying the product, such as '205.220.46'. |
+| `records[].care[]` | Text instructions describing how to clean and maintain the product. |
+| `records[].materials[].part` | The specific component or section of the product, such as 'Side panel:' or 'Back:'. |
+| `records[].materials[].material` | The composition or substances used to manufacture the designated part. |
+| `language` | Two-letter ISO language code corresponding to the requested IKEA storefront. |
+| `market` | Two-letter ISO country code corresponding to the requested IKEA storefront. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the product details were extracted. |
+| `source_url` | The canonical product URL on ikea.com that was processed for the request. |
+
 ### Notes
 
-- Data comes from IKEA through Firecrawl Alexandria and is returned as the source publishes it.
+- URLs must match standard IKEA product path patterns ending with an 8-digit article identifier, excluding query strings and URL fragments.
+- Regional storefront URLs (such as ikea.de or ikea.nl) are accepted and normalized to www.ikea.com paths.
+- To retrieve product stock and fulfillment options alongside material specs, query [ikea/availability](/apis/ikea/availability).
+- Data comes from IKEA and is returned as the source publishes it.
 
 ### Pricing
 

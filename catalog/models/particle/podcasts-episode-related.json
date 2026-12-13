@@ -1,0 +1,74 @@
+{
+  "name": "particle/podcasts-episode-related",
+  "display_name": "Particle Podcasts Episode Related",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use for who else covered this: the same story or subject on other shows, optionally within a week of the episode.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/podcasts-episode-related"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "<id>",
+        "description": "Episode slug or id: episode.id on a search match, or id on an episode list row. A podcast slug is not an episode id."
+      },
+      "limit": {
+        "type": "number",
+        "example": 25,
+        "description": "Maximum records to return."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque cursor from a previous page. Omit for the first page; return the same filters with it."
+      },
+      "include": {
+        "type": "string",
+        "description": "Pass basis to attach the signals behind each match: content similarity, shared entities, topics, news story, guests, and days apart."
+      },
+      "same_podcast": {
+        "type": "boolean",
+        "example": false,
+        "description": "Admit episodes of the same show. Off by default: a show's own episodes are its episode list."
+      },
+      "published_within_days": {
+        "type": "number",
+        "example": 10,
+        "description": "Only episodes published within this many days of the query episode, either side. A short window (7 to 30) answers who else covered this story."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.03
+  },
+  "readme": "# Particle Podcasts Episode Related API\n\nThis API returns podcast episodes from other shows that cover the same story or topic as a specified episode, ranked by relevance. It requires an episode identifier or slug and accepts optional parameters to filter by publication window, include episodes from the same show, and return scoring signals.\n\n## Use cases\n\n- Identify how different podcast shows covered the same news story within a few days of each other.\n- Power related-content recommendation widgets on episode detail pages.\n- Track alternative viewpoints or follow-ups across the podcast ecosystem on a specific subject.\n- Inspect the underlying matching signals, such as shared entities, topics, or guests, across related episodes.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/podcasts-episode-related\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Episode slug or id: episode.id on a search match, or id on an episode list row. A podcast slug is not an episode id. |\n| `same_podcast` | boolean | No | Admit episodes of the same show. Off by default: a show's own episodes are its episode list. |\n| `published_within_days` | number | No | Only episodes published within this many days of the query episode, either side. A short window (7 to 30) answers who else covered this story. |\n| `include` | string | No | Pass basis to attach the signals behind each match: content similarity, shared entities, topics, news story, guests, and days apart. |\n| `limit` | number | No | Maximum records to return. |\n| `cursor` | string | No | Opaque cursor from a previous page. Omit for the first page; return the same filters with it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"1aaa370e87741b46b596cb8831ecbb397ea8e10f591f5ff2aec546c42a9eef28\",\n      \"capability\": \"podcasts/episode/related\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"Particle has no record with this id. Take ids and slugs from a search response.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"acZ5ch8iRef\",\n      \"feedbackToken\": \"v1.WyIxYWFhMzcwZTg3NzQxYjQ2YjU5NmNiODgzMWVjYmIzOTdlYThlMTBmNTkxZjVmZjJhZWM1NDZjNDJhOWVlZjI4IiwicGFydGljbGUiLCJwb2RjYXN0cy9lcGlzb2RlL3JlbGF0ZWQiLDE3OTcxODA5MT...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"particle\",\n      \"providerRequestId\": \"89e1f6e9-20da-4fc2-b855-fb904eb368d5\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria[].alexandriaId` | Unique tracking identifier for the processed request. |\n| `alexandria[].capability` | The specific capability invoked for the request, such as podcasts/episode/related. |\n| `alexandria[].provider` | The name of the data provider executing the query. |\n| `alexandria[].providerRequestId` | Identifier generated by the provider for tracing this specific request. |\n| `alexandria[].error.code` | Machine-readable error string, such as not_found when an invalid episode identifier is passed. |\n| `alexandria[].error.message` | Plain text description of the error and instructions for resolving it. |\n| `alexandria[].error.status` | HTTP status code representing the error state (e.g., 404). |\n\n## Notes\n\n- Input IDs must be episode slugs or IDs retrieved from search endpoints like [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search); show slugs will return a not_found error.\n- By default, episodes from the same show are excluded; set same_podcast to true to include them.\n- Pass include set to basis to inspect match signals such as content similarity, shared entities, topics, and shared guests.\n- Results can be paginated using the opaque cursor string returned from previous pages alongside the limit parameter.\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.03 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/podcasts-episode-related",
+  "created_at": "2026-12-13T12:48:40.542Z"
+}

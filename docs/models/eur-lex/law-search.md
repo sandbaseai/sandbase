@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/eur-lex/law-search` with the body abo
 
 ## Details
 
-Find EU documents whose English title contains every word of `query` (Cellar full-text index over titles, not body text), optionally restricted to regulations/directives/decisions, a CELEX sector (legislation by default) and a document-date year range. Returns CELEX, title, type, dates, in-force flag, ELI and EUR-Lex URL per hit, newest first, with offset pagination.
+The EUR-Lex Law Search API searches European Union legal documents indexed in Cellar where all specified keywords appear in the English title. Requests require either a title keyword string via `query` or a standard EUR-Lex search `url`, with optional parameters for filtering by sector, act type, and document year. Returned records provide document metadata including CELEX numbers, titles, act types, dates, in-force flags, ELI identifiers, and EUR-Lex links.
 
-### When to use
+### Use cases
 
-Find EU documents whose English title contains every word of `query` (Cellar full-text index over titles, not body text), optionally restricted to regulations/directives/decisions, a CELEX sector (legislation by default) and a document-date year range. Returns CELEX, title, type, dates, in-force flag, ELI and EUR-Lex URL per hit, newest first, with offset pagination.
+- Locate EU regulations and directives covering specific keywords like artificial intelligence or data protection.
+- Filter European legislation enacted within a specific range of years using document date bounds.
+- Convert an interactive EUR-Lex search URL into structured document records and CELEX identifiers.
+- Find CELEX identifiers for legislation before retrieving full text or transposition status.
 
 ### Request
 
@@ -120,9 +123,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique internal identifier for the execution record. |
+| `alexandria[].capability` | The specific service capability invoked, here 'law/search'. |
+| `alexandria[].error.code` | Short machine-readable error string indicating the validation failure reason. |
+| `alexandria[].error.message` | Human-readable description of the validation error explaining missing or invalid inputs. |
+| `alexandria[].error.status` | HTTP status code associated with the error condition. |
+| `alexandria[].provider` | Identifier of the upstream data provider handling the request. |
+| `alexandria[].workflowRunId` | Unique transaction identifier assigned to the workflow execution. |
+
 ### Notes
 
-- Data comes from EUR-Lex through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require either `query` (words that must all appear in the title) or a EUR-Lex search `url`; omitting both results in an HTTP 400 validation error.
+- Searches match words against the Cellar index of English document titles only, not full document body texts.
+- Results support pagination using the `limit` and `offset` numeric parameters.
+- Once you retrieve a CELEX ID, you can fetch complete act metadata using [eur-lex/law-act](/apis/eur-lex/law-act) or fetch act contents using [eur-lex/law-act-text](/apis/eur-lex/law-act-text).
+- Data comes from EUR-Lex and is returned as the source publishes it.
 
 ### Pricing
 

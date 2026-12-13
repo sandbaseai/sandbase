@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/daily-index-list` with the 
 
 ## Details
 
-One day's filings from master.YYYYMMDD.idx (index.YYYYMMDD.json from 2026-12-07), one record per accession (co-filer rows merged), filtered by form types and 8-K item codes, paged with a cursor pinned to the file's ETag. 8-K and 8-K/A rows (or all rows with join=all) are joined with the filer's submissions JSON for items[], the primary document URL and acceptance time; the index itself carries no items. M&A event types: 2.01 completion, 1.01 agreement (noisy), 1.02 termination, 5.01 change in control.
+This API retrieves a full day's SEC EDGAR filings compiled from daily index files, with co-filer entries merged into a single record per accession number. It requires a calendar date formatted as YYYY-MM-DD and supports filtering by form types, 8-K item codes, and join strategies for filing metadata.
 
-### When to use
+### Use cases
 
-Collect every filing of a business day, or the day's 8-Ks with given items.
+- Download every public filing submitted to EDGAR on a designated business day.
+- Monitor daily 8-K filings filtered by specific event codes such as material agreements or control changes.
+- Collect complete daily submission URLs and accession numbers to populate downstream SEC archive storage.
+- Track daily proxy statements, annual reports, or tender offers by specifying target form types.
 
 ### Request
 
@@ -154,9 +157,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `date` | The business date represented by the index in YYYY-MM-DD format. |
+| `publication_id` | The unique identifier or ETag hash pinning the specific publication version of the index file. |
+| `total_records` | The total number of unique accession filing records available for the day after merging co-filers. |
+| `records[].accession` | The unique 20-character EDGAR accession number identifying the filing. |
+| `records[].cik` | The ten-digit Central Index Key of the primary entity filing the document. |
+| `records[].co_filer_ciks` | An array of CIK strings for any co-filers associated with the accession. |
+| `records[].form` | The exact SEC form designation, such as 4, 8-K, or DEF 14A. |
+| `records[].complete_submission_url` | The direct SEC archive URL pointing to the raw text submission file. |
+| `records[].items` | An array of 8-K item codes associated with the filing, populated when metadata joining is enabled. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- Date values must match the pattern YYYY-MM-DD; pagination uses an opaque cursor that pins the underlying index version to prevent inconsistencies.
+- Filtering by 8-K item codes applies after the filer submissions join, which can cause returned page sizes to be smaller than the requested limit.
+- The join parameter determines which records are enriched with submission details such as items and acceptance times, defaulting to 8-K filings.
+- To track revisions and new filings across days, refer to [sec-edgar/daily-index-changes](/apis/sec-edgar/daily-index-changes) or check daily file availability with [sec-edgar/daily-index-status](/apis/sec-edgar/daily-index-status).
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/influencers-club/dictionary-audience-
 
 ## Details
 
-Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
+The Audience Locations API returns a list of geographic entities used to filter creator audience demographics, such as countries and states. It accepts an optional text search term and an offset number for pagination. You can use it to map standardized location names and administrative types into creator search queries.
 
-### When to use
+### Use cases
 
-Audience Locations. One upstream call, 0 Firecrawl credits. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/dictionary/public_v1_discovery_classifier_audience_locations_list
+- Populate geographic autocomplete dropdowns for influencer audience targeting filters.
+- Validate audience location search terms against supported country and state taxonomies.
+- Map user-entered location queries to valid geographical boundaries before querying creator databases.
+- Audit available regional targeting options across countries and sub-national administrative divisions.
 
 ### Request
 
@@ -95,9 +98,21 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[]` | The root array containing matching audience location records. |
+| `[].name` | The name of the geographic location, such as a country or state. |
+| `[].type` | The administrative classification level of the location, such as 'country' or 'state'. |
+
 ### Notes
 
-- Data comes from Influencers.club through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination is handled manually via the numeric 'offset' query parameter.
+- The 'search' parameter accepts plain text strings to filter locations by name.
+- An empty JSON object can be submitted in the request to fetch the default initial list of audience locations.
+- For creator-specific geographic filters rather than audience demographics, see [influencers-club/dictionary-locations](/apis/influencers-club/dictionary-locations).
+- Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing
 

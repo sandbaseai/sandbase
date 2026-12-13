@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/fireround/investors-search` with the 
 
 ## Details
 
-One page of investors under `data`, with `total` and `next_page` beside it (null on the last page). When a name matched nothing, `did_you_mean` lists up to three near names (`id`, `name`) to retry with.
+Returns a paginated list of venture investors and funds matching a search term or sorted by round activity. It accepts an optional name or domain query along with pagination and sorting controls.
 
-### When to use
+### Use cases
 
-Find a venture investor or fund by name, or list the investors with the most rounds on record: how many rounds a firm led and joined and its newest round. Use the returned id with investors/profile for its portfolio and sectors. Coverage limit: Fireround tracks rounds announced from 2026 onward. It holds a few thousand companies, most of them startups that raised in 2026, and earlier rounds only for some of those. Most companies, and most rounds before 2026, are not on record, so a lookup of an arbitrary company's full funding history, its pre-2026 rounds, an investor's whole portfolio or acquisitions usually returns nothing here; use a company-data provider with historical funding coverage for those.
+- Search for a venture capital firm by name or website domain to find its identifier.
+- List the most active lead investors ranked by total deals led since 2026.
+- Retrieve the most recently announced funding round associated with an investor.
+- Obtain an investor ID to look up full portfolio details in the investor profile endpoint.
 
 ### Request
 
@@ -115,9 +118,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].id` | Unique slug identifier for the investor, used to query profile endpoints. |
+| `data[].name` | Display name of the investor or venture fund. |
+| `data[].domain` | Primary website domain for the investment firm. |
+| `data[].rounds_led` | Total count of funding rounds on record where this firm was the lead investor. |
+| `data[].rounds_participated` | Total count of recorded funding rounds where the firm participated without leading. |
+| `data[].rounds_total` | Combined count of all led and participated funding rounds on record. |
+| `data[].latest_round.announced_on` | Announcement date of the investor's newest recorded round in ISO 8601 (YYYY-MM-DD) format. |
+| `data[].latest_round.company` | Name of the portfolio company in the investor's most recent round. |
+| `data[].latest_round.stage` | Standardized funding stage of the most recent round, such as seed or series_a. |
+| `next_page` | Page number for the subsequent batch of results, or null when on the final page. |
+
 ### Notes
 
-- Data comes from Fireround through Firecrawl Alexandria and is returned as the source publishes it.
+- Coverage is limited to funding rounds announced from 2026 onward, so historical pre-2026 data and complete historical portfolios are not returned.
+- Pagination is handled via `page` (starting at 1) and `limit` (between 1 and 100, defaulting to 20), with `next_page` returning `null` on the last page.
+- When a search query yields no matches, the response includes a `did_you_mean` field containing up to three suggested name alternatives.
+- Pass the returned `data[].id` to [fireround/investors-profile](/apis/fireround/investors-profile) to fetch detailed sector breakdowns and full portfolio lists.
+- Data comes from Fireround and is returned as the source publishes it.
 
 ### Pricing
 

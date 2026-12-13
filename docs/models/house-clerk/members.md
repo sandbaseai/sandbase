@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/house-clerk/members` with the body ab
 
 ## Details
 
-Current members of the U.S. House of Representatives (including delegates and the resident commissioner) from the Clerk's MemberData.xml roster, optionally filtered by state and party: Bioguide ID, names, party, state, district, hometown, office, phone, elected and sworn dates, committee and subcommittee assignments with rank. Also lists vacant seats.
+This API returns the official roster of current U.S. House of Representatives members, delegates, resident commissioners, and vacant seats. It accepts optional filter parameters for political party and two-letter state or territory codes. Results include contact information, Capitol office locations, committee assignments, and Bioguide identifiers.
 
-### When to use
+### Use cases
 
-Finding a member's Bioguide ID by state or party, or enumerating a delegation. Use `member` for one known Bioguide ID.
+- Look up the Bioguide ID and contact details for all representatives in a specific state delegation.
+- Filter active members by political party affiliation across the entire House.
+- Monitor vacant House seats along with the recorded reasons and dates of departure.
+- Extract committee and subcommittee assignments and leadership roles for sitting representatives.
 
 ### Request
 
@@ -143,9 +146,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `congress` | The current numerical session number of the United States Congress. |
+| `count` | The total number of member records returned in the response array. |
+| `members[].bioguide_id` | The unique alphanumeric identifier assigned to the member in the Biographical Directory of the United States Congress. |
+| `members[].state_district` | The concatenated two-letter postal code and two-digit district number representing the member's seat. |
+| `members[].office` | The member's Capitol office room number and House Office Building code. |
+| `members[].sworn_date` | The date the representative was sworn into office, formatted as YYYY-MM-DD. |
+| `members[].committees[].code` | The House Clerk committee or subcommittee identifier code. |
+| `members[].committees[].rank` | The numerical seniority rank of the member within the assigned committee or subcommittee. |
+| `vacancies[].note` | A text explanation describing the cause and date of the vacant seat. |
+
 ### Notes
 
-- Data comes from House Clerk through Firecrawl Alexandria and is returned as the source publishes it.
+- The `state` parameter requires a two-letter case-insensitive postal code matching `^[A-Za-z]{2}$`.
+- When looking up detailed information for a single representative by Bioguide ID, use the [house-clerk/member](/apis/house-clerk/member) endpoint.
+- Vacant seats are reported separately in the `vacancies` list rather than within the `members` array.
+- Data comes from House Clerk and is returned as the source publishes it.
 
 ### Pricing
 

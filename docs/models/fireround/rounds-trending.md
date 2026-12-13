@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/fireround/rounds-trending` with the b
 
 ## Details
 
-One page of rounds under `data`, with `next_cursor` beside it (null on the last page). When a name matched nothing, `did_you_mean` lists up to three near names (`id`, `name`) to retry with. Each round is what Fireround checked: the company, stage, money, valuation when stated, date, certainty, investors, the sentence that states it and the pages it was read from.
+This endpoint returns startup funding rounds detected within the last three days, ranked by online attention across X, news outlets, and Hacker News. It accepts optional query parameters to filter by funding stage, verification certainty, industry sector, and page size. Each record includes round specifics, company data, investor names, source references, and engagement metrics.
 
-### When to use
+### Use cases
 
-The funding rounds first seen in the last three days that are being discussed most, ranked by distinct people posting about them on X, press outlets covering them, and Hacker News points. Each row's `trending` carries rank, people_on_x, outlets and hn_points.
+- Identifying breakout venture funding announcements receiving high community attention in real time.
+- Monitoring newly announced funding rounds within specific industry verticals like AI or biotech.
+- Curating daily venture capital deal summaries based on multi-source media coverage.
+- Analyzing investor syndicate participation and press coverage reach across recent seed and venture stages.
 
 ### Request
 
@@ -156,9 +159,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].trending.rank` | Integer popularity rank of the funding round based on aggregated social and news activity. |
+| `data[].trending.outlets` | Number of distinct press and news outlets that published coverage about the round. |
+| `data[].trending.people_on_x` | Number of distinct accounts discussing the funding round on X. |
+| `data[].amount.usd_millions` | Total capital raised normalized to millions of US dollars, or null if undisclosed. |
+| `data[].company.name` | Name of the startup or organization raising the capital. |
+| `data[].company.sector` | Industry classification assigned to the company, such as energy, biotech, or ai. |
+| `data[].stage` | Normalized funding round classification, such as seed, series_a, or series_b. |
+| `data[].evidence` | Extracted text snippet from source coverage confirming the funding terms and round details. |
+| `data[].sources[].url` | Web link to an article, press release, or filing reporting the transaction. |
+| `next_cursor` | Pagination token to pass into the cursor parameter for fetching the next page, or null on the final page. |
+
 ### Notes
 
-- Data comes from Fireround through Firecrawl Alexandria and is returned as the source publishes it.
+- The stage parameter accepts comma-separated values like 'series_a,series_b' or full names such as 'Series A'.
+- Sector matching is hierarchical; requesting broad sectors like 'ai', 'fintech', or 'climate' automatically returns narrower child sectors like 'ai infrastructure' or 'energy'.
+- Results support cursor-based pagination with page sizes from 1 to 50 records (default is 20).
+- To look up historical rounds beyond the three-day trending window, query [fireround/rounds-search](/apis/fireround/rounds-search).
+- Data comes from Fireround and is returned as the source publishes it.
 
 ### Pricing
 

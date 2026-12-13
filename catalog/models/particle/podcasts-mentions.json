@@ -1,0 +1,105 @@
+{
+  "name": "particle/podcasts-mentions",
+  "display_name": "Particle Podcasts Mentions",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use for every line of dialogue about one person or company across podcasts: the read-everything-about-X call.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/podcasts-mentions"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "role": {
+        "type": "string",
+        "example": "guest",
+        "description": "Constrain how the entity participates."
+      },
+      "sort": {
+        "type": "string",
+        "example": "recency",
+        "description": "recency (default), popularity of the parent show, or favorites."
+      },
+      "limit": {
+        "type": "number",
+        "example": 25,
+        "description": "Episodes per page; each episode's full set of windows arrives in one page."
+      },
+      "since": {
+        "type": "string",
+        "description": "Only episodes published after this date."
+      },
+      "until": {
+        "type": "string",
+        "description": "Only episodes published before this date."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque cursor from a previous page. Omit for the first page; return the same filters with it."
+      },
+      "language": {
+        "type": "string",
+        "description": "ISO 639-1 language code, for example en or fr. Matches the primary subtag, so fr covers fr-CA."
+      },
+      "entity_id": {
+        "type": "string",
+        "description": "Entity slug (sam-altman) or id. A person slug also resolves; a person without a linked entity falls back to name matching."
+      },
+      "company_id": {
+        "type": "string",
+        "description": "Company slug, domain or id; resolves to its linked entity or falls back to name matching."
+      },
+      "episode_id": {
+        "type": "string",
+        "description": "Only mentions inside one episode."
+      },
+      "podcast_id": {
+        "type": "string",
+        "description": "Only mentions inside one show."
+      },
+      "include_ads": {
+        "type": "boolean",
+        "example": false,
+        "description": "Include mentions inside ad reads, which are excluded by default."
+      },
+      "publisher_id": {
+        "type": "string",
+        "description": "Only mentions on one publisher's shows, by slug or id."
+      },
+      "context_lines": {
+        "type": "number",
+        "example": 2,
+        "description": "Surrounding dialogue lines around each mention."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.03
+  },
+  "readme": "# Particle Podcasts Mentions API\n\nThe Particle Podcasts Mentions API retrieves dialogue excerpts where a specified person or company is discussed across podcast episodes. Requests require either an entity identifier or a company identifier, with optional filters for shows, publishers, dates, and transcript context windows. The response returns transcript dialogue windows grouped by episode with matched entity metadata.\n\n## Use cases\n\n- Tracking spoken mentions and surrounding dialogue regarding a competitor company across podcasts.\n- Monitoring media commentary and dialogue about an executive or public figure.\n- Extracting specific quote segments referencing a target entity within a single episode.\n- Auditing brand appearances and coverage across an entire publisher's catalog of shows.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/podcasts-mentions\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `entity_id` | string | No | Entity slug (sam-altman) or id. A person slug also resolves; a person without a linked entity falls back to name matching. |\n| `company_id` | string | No | Company slug, domain or id; resolves to its linked entity or falls back to name matching. |\n| `podcast_id` | string | No | Only mentions inside one show. |\n| `publisher_id` | string | No | Only mentions on one publisher's shows, by slug or id. |\n| `episode_id` | string | No | Only mentions inside one episode. |\n| `role` | string | No | Constrain how the entity participates. |\n| `sort` | string | No | recency (default), popularity of the parent show, or favorites. |\n| `include_ads` | boolean | No | Include mentions inside ad reads, which are excluded by default. |\n| `language` | string | No | ISO 639-1 language code, for example en or fr. Matches the primary subtag, so fr covers fr-CA. |\n| `since` | string | No | Only episodes published after this date. |\n| `until` | string | No | Only episodes published before this date. |\n| `context_lines` | number | No | Surrounding dialogue lines around each mention. |\n| `limit` | number | No | Episodes per page; each episode's full set of windows arrives in one page. |\n| `cursor` | string | No | Opaque cursor from a previous page. Omit for the first page; return the same filters with it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"0587e521fedb5d7601f164136fb4bdedb1bfd75c25c0a5e2b4e0f1aaeaf607a1\",\n      \"capability\": \"podcasts/mentions\",\n      \"error\": {\n        \"code\": \"missing_option\",\n        \"message\": \"podcasts/mentions requires one of entity_id or company_id.\",\n        \"status\": 400\n      },\n      \"feedbackRef\": \"a2lDVHGIiqB\",\n      \"feedbackToken\": \"v1.WyIwNTg3ZTUyMWZlZGI1ZDc2MDFmMTY0MTM2ZmI0YmRlZGIxYmZkNzVjMjVjMGE1ZTJiNGUwZjFhYWVhZjYwN2ExIiwicGFydGljbGUiLCJwb2RjYXN0cy9tZW50aW9ucyIsMTc5NzE4MDkxNl0.9xwudJ...\",\n      \"provider\": \"particle\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria[].alexandriaId` | A unique hexadecimal identifier assigned to the request execution. |\n| `alexandria[].capability` | The name of the platform capability called, such as podcasts/mentions. |\n| `alexandria[].provider` | The provider namespace handling the execution, set to particle. |\n| `alexandria[].error.code` | A machine-readable error string indicating why the request was rejected. |\n| `alexandria[].error.message` | A human-readable explanation of the validation or processing failure. |\n| `alexandria[].error.status` | The HTTP status code associated with the error condition. |\n| `alexandria[].feedbackToken` | An opaque token string used to report feedback or debug request processing. |\n\n## Notes\n\n- Requests require either entity_id or company_id; resolve unknown subjects first using [particle/entities-search](/apis/particle/entities-search).\n- For keyword or topical phrase matching instead of entity tracking, use [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search).\n- Ad-read mentions are omitted by default; set include_ads to true to include them.\n- Pagination uses an opaque cursor parameter; pass the cursor with the identical filter parameters to fetch subsequent pages.\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.03 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/podcasts-mentions",
+  "created_at": "2026-12-13T12:48:58.581Z"
+}

@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/product-revenue` with the b
 
 ## Details
 
-Revenue by product as each company tagged it in the XBRL of its 10-K, 10-Q, 20-F, 40-F and XBRL-tagged 6-K filings, read from the filing's own XBRL archive: every revenue fact on a product axis (us-gaap ProductOrServiceAxis, IFRS ProductsAndServicesAxis) with the product as the company names it, the concept (revenues, net product sales, alliance or collaboration revenue ...), period start and end, months covered, the market when the fact is also split by geography, value and unit. Reads the newest `limit` reports, or one filing by `accession_number`. Results announcements filed after the newest report (8-K Item 2.02, or a 6-K without XBRL such as a foreign filer's quarterly results release) are listed with a note and no figures, since EDGAR holds no XBRL for them.
+This API extracts product-level revenue breakdowns directly from the XBRL archives of SEC filings such as 10-K, 10-Q, 20-F, 40-F, and tagged 6-K reports. It requires a company identifier such as cik, ticker, or name, or an exact accession_number for a single filing. Queries can be filtered by product name, filing forms, and report date ranges.
 
-### When to use
+### Use cases
 
-Reported sales of a named drug or product (Keytruda, Opdivo, Enhertu, Trikafta) by quarter, half-year or year as the company filed them with the SEC, including alliance and collaboration revenue lines and the US or international split. Pass `product` to keep one product; it matches the company's labels and member names, so `opdivo` also returns Opdivo Qvantig. Figures come only from filings that carry XBRL: a foreign filer's newest quarter is often an untagged 6-K results release, returned as a results_announcement without figures (read its text with `filing` or `search` snippets). Periods are as reported: a 10-Q gives the quarter and the year to date, so a fourth quarter is the year less nine months. Not for forecasts or estimates.
+- Track quarterly and annual sales for specific pharmaceutical drugs or hardware lines as reported in SEC filings.
+- Analyze historical segment revenue splits across products and geographic dimensions over multi-year periods.
+- Verify product-level revenue contributions against official XBRL concept definitions and taxonomies.
+- Monitor newly filed periodic reports for newly introduced product lines or updated revenue breakdowns.
 
 ### Request
 
@@ -171,9 +174,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `company.cik` | The 10-digit Central Index Key assigned to the company by the SEC, padded with leading zeros. |
+| `products_reported[]` | A list of unique product or service labels identified in the processed filings. |
+| `filings[].accession_number` | The unique SEC filing accession number formatted as ten digits, two digits, and six digits separated by hyphens. |
+| `filings[].revenue_rows` | The total count of product revenue facts extracted from the filing's XBRL archive. |
+| `revenue[].product` | The company-defined product name assigned to the XBRL product axis member. |
+| `revenue[].concept` | The full XBRL taxonomy concept tag under which the revenue fact was classified. |
+| `revenue[].value` | The raw numeric revenue amount reported for the period, stated in the currency given by the unit field. |
+| `revenue[].start` | The start date of the reporting period formatted as YYYY-MM-DD. |
+| `revenue[].end` | The end date of the reporting period formatted as YYYY-MM-DD. |
+| `revenue[].months` | The duration of the reporting period in months, such as 3, 6, 9, or 12. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- Filings lacking XBRL data—such as standard 8-K releases or foreign quarterly releases on Form 6-K—appear as results announcements without revenue figures; use [sec-edgar/filing](/apis/sec-edgar/filing) or [sec-edgar/search](/apis/sec-edgar/search) to inspect their raw document text.
+- When querying by accession_number, do not pass forms, from, to, or limit.
+- The product filter matches substring labels and member names case-insensitively, meaning a search for 'Mac' matches 'Mac' and 'MacBook'.
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

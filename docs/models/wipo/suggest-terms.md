@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/wipo/suggest-terms` with the body abo
 
 ## Details
 
-Autocomplete terms from the database's suggester (GET /suggest) for a prefix: goods and services class descriptions and Vienna figurative-element labels (`goodsServices`), or the brand-name / applicant indexes. In the capture only `goodsServices` returned suggestions; the other indexes answered zero results and are passed through as such.
+This API retrieves autocompleted term suggestions from the WIPO Brand Database based on a search prefix. It accepts a search prefix string and an optional index category to match against classification descriptors or entity names. It returns matching classification strings along with metadata about the query.
 
-### When to use
+### Use cases
 
-To expand a goods/services keyword before search_trademarks.
+- Look up standard Vienna figurative classification labels before executing trademark image searches.
+- Provide real-time autocomplete suggestions for goods and services descriptions in search interfaces.
+- Identify standard Nice classification terms related to specific product keywords.
+- Validate classification prefix strings prior to querying the main trademark database.
 
 ### Request
 
@@ -105,9 +108,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the response was observed. |
+| `suggestions[]` | List of matching term suggestion objects. |
+| `suggestions[].term` | The completed classification label or term string. |
+| `suggestions[].weight` | Internal relevance score or ranking weight assigned to the suggestion. |
+| `total` | Total count of matching suggestions available for the query. |
+| `what` | The target index searched, such as goodsServices. |
+| `word` | The input prefix string that was matched. |
+
 ### Notes
 
-- Data comes from WIPO Brand Database through Firecrawl Alexandria and is returned as the source publishes it.
+- Use the resulting terms to construct targeted queries in [wipo/search-trademarks](/apis/wipo/search-trademarks).
+- While the API supports index parameters like brand-name or applicant, only the `goodsServices` index consistently yields suggestions; others may return zero results.
+- Results default to goods and services terms if the `what` parameter is omitted from the request.
+- Data comes from WIPO Brand Database and is returned as the source publishes it.
 
 ### Pricing
 

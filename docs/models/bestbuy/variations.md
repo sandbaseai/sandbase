@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/bestbuy/variations` with the body abo
 
 ## Details
 
-List product variants and their attributes. Availability and prices require a separate lookup.
+The Best Buy Variations API returns variant options, variation dimensions, and related SKUs for a specified product. It requires a single Best Buy product SKU formatted as a 6 to 8-digit numeric string. This endpoint provides variant linkages but does not include inventory levels or active prices.
 
-### When to use
+### Use cases
 
-List product variants and their attributes. Availability and prices require a separate lookup.
+- Discover alternative colors, sizes, or storage configurations linked to a target product.
+- Map catalog relationships to organize individual SKUs into unified product families.
+- Populate variant selection menus and attribute dropdowns on product detail pages.
+- Collect child variant SKUs to batch query pricing and stock status.
 
 ### Request
 
@@ -98,9 +101,22 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `country` | Two-letter ISO country code for the storefront market. |
+| `dimensions` | List of variant attribute axes available for the product family, such as color or capacity. |
+| `observed_at_ms` | Unix timestamp in milliseconds indicating when the variation data was retrieved. |
+| `sku` | The queried Best Buy product SKU identifier as a numeric string. |
+| `variants` | List of individual product variant objects and their linked SKU identifiers. |
+
 ### Notes
 
-- Data comes from Best Buy through Firecrawl Alexandria and is returned as the source publishes it.
+- The `sku` input must match the pattern `^[0-9]{6,8}$`.
+- Standalone products without alternative configurations return empty arrays for `dimensions` and `variants`.
+- Live stock counts and costs must be fetched separately using [bestbuy/availability](/apis/bestbuy/availability) and [bestbuy/pricing](/apis/bestbuy/pricing).
+- Data comes from Best Buy and is returned as the source publishes it.
 
 ### Pricing
 

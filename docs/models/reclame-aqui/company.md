@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/reclame-aqui/company` with the body a
 
 ## Details
 
-One company's reputation profile by shortname or profile URL (iosite company/shortname): identity (name, fantasy name, CNPJ, status), description, website, contact URL, phones, address, segments, the headline 6-month reputation index (score, status, totals, response/solution/deal-again rates) and every published reputation window. Unknown shortnames are not_found.
+The Reclame Aqui Company API returns a company's complete profile and reputation data, including legal identity details, contact information, industry segments, and reputation metrics across multiple time windows. Requests require either the company's profile slug or a direct profile URL. If an unknown shortname is queried, the endpoint returns a not-found status.
 
-### When to use
+### Use cases
 
-Look up a company's reputation and identity when you know its shortname (from search_companies or a pasted profile URL).
+- Verify Brazilian business credentials including official company name, fantasy name, and CNPJ.
+- Evaluate customer service performance using response rates, solution rates, and the 6-month reputation score.
+- Extract verified customer service contact details such as official phone numbers and support URLs.
+- Track historical customer satisfaction trends across different published evaluation periods.
 
 ### Request
 
@@ -108,9 +111,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria` | An array containing execution status objects and response payloads for the request. |
+| `alexandria[].alexandriaId` | The unique internal execution identifier string generated for the run. |
+| `alexandria[].capability` | The specific platform capability invoked, in this case complaints/company. |
+| `alexandria[].error.code` | The machine-readable error string, such as invalid_option when inputs are missing. |
+| `alexandria[].error.message` | A plain English description explaining the cause of the failure. |
+| `alexandria[].error.status` | The HTTP-style status code for the error, such as 400 for bad requests. |
+| `alexandria[].feedbackToken` | A signed token string used to report feedback on this specific query execution. |
+| `alexandria[].providerRequestId` | The unique request UUID assigned to track the execution with the provider. |
+
 ### Notes
 
-- Data comes from Reclame Aqui through Firecrawl Alexandria and is returned as the source publishes it.
+- At least one of shortname (e.g., magazine-luiza-loja-online) or url (a full Reclame Aqui company URL) must be provided in the request body.
+- If you do not know a company's slug, look it up by name first using [reclame-aqui/search-companies](/apis/reclame-aqui/search-companies).
+- To retrieve user reviews and support tickets for a discovered company, pass the shortname to [reclame-aqui/company-complaints](/apis/reclame-aqui/company-complaints).
+- Data comes from Reclame Aqui and is returned as the source publishes it.
 
 ### Pricing
 

@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/daily-index-changes` with t
 
 ## Details
 
-Additions to the EDGAR filings index between two dates, one published day per page (the daily files are the publisher's own change feed): the same records as daily_index_list with change_type=added and change_date, walking the quarter listings for the days that exist. Removals and corrections never appear in daily files; they surface only in the weekly full-index rebuild (see daily_index_status.full_index), which the downstream must diff.
+This API retrieves daily additions to the SEC EDGAR filings index across a specified date range, returning one published day per page. Requests require at least a starting date (`since`) and accept optional parameters to filter by form types and 8-K item codes. Removals and corrections are not tracked in this daily feed and must be identified by diffing the weekly full index.
 
-### When to use
+### Use cases
 
-Incremental collection of new filings since a date; filter forms and 8-K items for M&A events.
+- Stream newly published EDGAR filings incrementally day by day starting from a specific date.
+- Track corporate mergers and acquisitions by filtering for Form 8-K filings with items 1.01 or 2.01.
+- Monitor executive changes and board appointments using 8-K item code 5.02.
+- Retrieve direct URLs to newly submitted primary documents and complete submission text files.
 
 ### Request
 
@@ -160,9 +163,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].accession` | The unique SEC accession number assigned to the filing, formatted as a 20-character string with hyphens. |
+| `records[].cik` | The Central Index Key identifying the primary filing entity, padded to 10 digits. |
+| `records[].form` | The specific form type submitted, such as 8-K, 144, or 10-Q. |
+| `records[].items[].code` | The numeric item code reported on a Form 8-K, such as 5.02 or 7.01. |
+| `records[].items[].title` | The descriptive title of the disclosure topic corresponding to the 8-K item code. |
+| `records[].primary_document_url` | The direct HTTPS link to the filing's primary disclosure document on the SEC website. |
+| `records[].size_bytes` | The file size of the submission in bytes. |
+| `records[].acceptance_datetime` | The ISO 8601 timestamp indicating when EDGAR accepted the filing. |
+| `total_records` | The total count of added filing records matching the query across the date window. |
+| `has_more` | A boolean indicating whether additional pages of index records remain to be fetched. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- Date parameters `since` and `until` must follow the `YYYY-MM-DD` format; `until` defaults to the value of `since` if omitted.
+- Pagination uses an opaque cursor string via `continuation` which pins the publication; calls fail with an `invalid_input` error at `/continuation` if the source publication updates between requests.
+- Filtering by 8-K `items` is applied after joining submissions, which can cause the returned `records` count on a page to be lower than `page_size`.
+- To discover deleted or modified filings not tracked in this daily additions feed, compare changes against the weekly index using [sec-edgar/daily-index-status](/apis/sec-edgar/daily-index-status).
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

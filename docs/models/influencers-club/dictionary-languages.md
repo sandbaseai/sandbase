@@ -51,11 +51,14 @@ Same call via the path form: `POST /v1/api/influencers-club/dictionary-languages
 
 ## Details
 
-Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
+This API returns a reference list of supported languages and their corresponding two-letter abbreviations. It requires no path parameters, query parameters, or request body payload. The returned dictionary is used to look up valid language codes for influencer discovery filters.
 
-### When to use
+### Use cases
 
-Languages. One upstream call, 0 Firecrawl credits. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/dictionary/public_v1_discovery_classifier_languages_list
+- Populate language selection dropdowns in influencer discovery interfaces.
+- Validate two-letter language codes before submitting creator search requests.
+- Map language abbreviations to full display names in campaign reporting dashboards.
+- Standardize language classification values across creator data pipelines.
 
 ### Request
 
@@ -81,9 +84,20 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[]` | Top-level array containing supported language dictionary entries. |
+| `[].abbreviation` | Two-letter language abbreviation code, such as 'en', 'es', or 'de'. |
+| `[].language` | Full English display name of the language, such as 'English', 'Spanish', or 'German'. |
+
 ### Notes
 
-- Data comes from Influencers.club through Firecrawl Alexandria and is returned as the source publishes it.
+- No parameters or request body are required; an empty JSON object `{}` can be passed.
+- The endpoint returns the full list in a single flat array without pagination wrappers or metadata.
+- For other taxonomy dictionaries, see [influencers-club/dictionary-locations](/apis/influencers-club/dictionary-locations) and [influencers-club/dictionary-yt-topics](/apis/influencers-club/dictionary-yt-topics).
+- Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing
 

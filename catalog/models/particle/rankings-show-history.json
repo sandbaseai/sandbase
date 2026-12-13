@@ -1,0 +1,86 @@
+{
+  "name": "particle/rankings-show-history",
+  "display_name": "Particle Rankings Show History",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use for a show's chart trajectory over time.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/rankings-show-history"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "<id>",
+        "description": "Podcast slug (for example all-in), Particle id, or numeric Apple collection id. Take slugs from responses; a constructed slug returns 404."
+      },
+      "limit": {
+        "type": "number",
+        "example": 25,
+        "description": "Maximum records to return."
+      },
+      "since": {
+        "type": "string",
+        "description": "Lower bound on captured_at, ISO 8601."
+      },
+      "until": {
+        "type": "string",
+        "description": "Upper bound on captured_at, ISO 8601."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque cursor from a previous page. Omit for the first page; return the same filters with it."
+      },
+      "source": {
+        "type": "string",
+        "example": "apple",
+        "description": "Ranking source platform."
+      },
+      "country": {
+        "type": "string",
+        "description": "ISO 3166-1 alpha-2 country code, for example us, gb, jp. Case-insensitive."
+      },
+      "chart_type": {
+        "type": "string",
+        "example": "top_podcasts",
+        "description": "Chart variant within the source. Only top_podcasts exists today."
+      },
+      "category_slug": {
+        "type": "string",
+        "description": "Category slug, for example comedy or business. Omit for the overall chart."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.05
+  },
+  "readme": "# Particle Rankings Show History API\n\nThis API retrieves historical chart ranking entries for a specified podcast show across various platforms and chart categories. It requires a valid show identifier such as a slug, Particle ID, or numeric Apple collection ID, and accepts optional filters for platform source, country, category, and date boundaries.\n\n## Use cases\n\n- Track historical podcast chart movements before and after key marketing campaigns or guest releases.\n- Compare ranking trends for a single show across different international markets over time.\n- Analyze how a show's performance within a specific category compares to its rank on overall charts.\n- Audit long-term chart rank durability when evaluating podcast sponsorship or acquisition targets.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/rankings-show-history\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Podcast slug (for example all-in), Particle id, or numeric Apple collection id. Take slugs from responses; a constructed slug returns 404. |\n| `source` | string | No | Ranking source platform. |\n| `chart_type` | string | No | Chart variant within the source. Only top_podcasts exists today. |\n| `country` | string | No | ISO 3166-1 alpha-2 country code, for example us, gb, jp. Case-insensitive. |\n| `category_slug` | string | No | Category slug, for example comedy or business. Omit for the overall chart. |\n| `since` | string | No | Lower bound on captured_at, ISO 8601. |\n| `until` | string | No | Upper bound on captured_at, ISO 8601. |\n| `limit` | number | No | Maximum records to return. |\n| `cursor` | string | No | Opaque cursor from a previous page. Omit for the first page; return the same filters with it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"ba48aabe3827652db6db215edff2cde00df37bf5ae36b3ca3910d5600568d0e3\",\n      \"capability\": \"rankings/show/history\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"Particle has no record with this id. Take ids and slugs from a search response.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"aEM_XOx5YSG\",\n      \"feedbackToken\": \"v1.WyJiYTQ4YWFiZTM4Mjc2NTJkYjZkYjIxNWVkZmYyY2RlMDBkZjM3YmY1YWUzNmIzY2EzOTEwZDU2MDA1NjhkMGUzIiwicGFydGljbGUiLCJyYW5raW5ncy9zaG93L2hpc3RvcnkiLDE3OTcxODA5Njld.3...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"particle\",\n      \"providerRequestId\": \"c62ae617-b43d-4337-810b-9a5b9f531d7d\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria[]` | List containing provider execution details and response metadata. |\n| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier for the request record. |\n| `alexandria[].capability` | The capability or endpoint invoked, represented as a string (such as rankings/show/history). |\n| `alexandria[].error.code` | Machine-readable error string indicating why the request could not be fulfilled. |\n| `alexandria[].error.message` | Human-readable explanation of the error. |\n| `alexandria[].error.status` | HTTP status code integer associated with the response error. |\n| `alexandria[].feedbackRef` | Reference identifier string used when submitting feedback about the query. |\n| `alexandria[].provider` | Name of the upstream service provider servicing the request. |\n| `alexandria[].providerRequestId` | Unique request UUID assigned by the underlying provider. |\n\n## Notes\n\n- Podcast identifiers must be taken directly from search endpoints like [particle/podcasts-search](/apis/particle/podcasts-search); constructed slugs will return a 404 error.\n- Country filtering expects a case-insensitive two-letter ISO 3166-1 alpha-2 code, and date bounds for 'since' and 'until' must be formatted as ISO 8601 strings.\n- Pagination is controlled using the 'limit' parameter and an opaque 'cursor' string; repeat the identical query filters on subsequent page requests.\n- To view current chart standings rather than full time series history, query [particle/rankings-show](/apis/particle/rankings-show).\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.05 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/rankings-show-history",
+  "created_at": "2026-12-13T12:49:57.879Z"
+}

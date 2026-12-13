@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/wipo/search-trademarks` with the body
 
 ## Details
 
-Search trademark records in the WIPO Global Brand Database (POST /search). Combine a brand name (embedded, fuzzy, phonetic, stemming or exact-phrase match), an owner name, an application or registration number, goods and services text, Nice classes, IP offices, designated territories and statuses; all given criteria are ANDed. Pages of up to 60 hits with offset pagination; `include_facets` adds the aggregate counts the site's Explore view shows (owner, country, class, status...).
+This API searches trademark records and identifier codes across the WIPO Global Brand Database. Requests require at least one filter, such as a brand name, owner, application or registration number, goods and services text, Nice classification, or territory. All provided search parameters are combined using logical AND operations.
 
-### When to use
+### Use cases
 
-Start here to find trademark records and their st13 identifiers; pass an st13 to get_trademark for the full record.
+- Find trademark records and obtain their st13 identifiers for detailed inspection.
+- Search for existing trademarks using exact, fuzzy, phonetic, or stemmed brand matching across specific Nice classes.
+- Monitor trademark filings and status changes associated with a specific company or applicant name.
+- Identify brand registrations designated within specific national or regional intellectual property offices.
 
 ### Request
 
@@ -130,9 +133,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique hex string identifying the query execution record. |
+| `alexandria[].capability` | The capability string executed for the query, such as intellectual-property/search_trademarks. |
+| `alexandria[].provider` | Identifier code of the data provider answering the search. |
+| `alexandria[].providerRequestId` | UUID assigned to the provider-level query execution. |
+| `alexandria[].workflowRunId` | UUID assigned to the overall workflow execution. |
+| `alexandria[].error.code` | Error code string returned when input parameters fail validation. |
+| `alexandria[].error.message` | Detailed explanation of why the input parameters were rejected. |
+| `alexandria[].error.status` | HTTP status code associated with the execution error. |
+
 ### Notes
 
-- Data comes from WIPO Brand Database through Firecrawl Alexandria and is returned as the source publishes it.
+- You must provide at least one search parameter among brand_name, owner, number, goods_services, nice_classes, offices, designations, or statuses.
+- Results support up to 60 hits per page using offset pagination; pass the returned next_cursor value into the cursor parameter for subsequent pages.
+- Valid office codes include ISO country codes as well as EM for EUIPO and WO for WIPO Madrid, all of which can be checked using [wipo/get-coverage](/apis/wipo/get-coverage).
+- Use the st13 identifier from search results to retrieve the full record with [wipo/get-trademark](/apis/wipo/get-trademark).
+- Data comes from WIPO Brand Database and is returned as the source publishes it.
 
 ### Pricing
 

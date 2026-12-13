@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/pypi/project` with the body above min
 
 ## Details
 
-One project from the JSON API (`/pypi/{project}/json`): identity, latest-release metadata (summary, license, author, `requires_python`, `requires_dist` dependencies with extras markers, classifiers, project URLs), every release version with file count, first upload time and yanked state, the latest release's files with sizes and hashes, and known vulnerabilities for the latest release.
+The PyPI Project API returns metadata for a Python package, including latest release details, dependency markers, Python version requirements, release history, and vulnerability advisories. It requires either a package name in `project` or a PyPI package URL in `url`. You can optionally fetch the full README description by enabling `include_description`.
 
-### When to use
+### Use cases
 
-Look up a Python package by name or pasted pypi.org URL: what it is, who posts it, which Python versions and dependencies it needs, which versions exist, and whether the current release has advisories.
+- Verify supported Python versions and dependency specifications before installing a package.
+- Check whether the latest release of a package has known security advisories or yanked files.
+- Inspect the full release history and file counts to audit package maintenance activity.
+- Retrieve package checksums and file sizes for the current release to validate distribution integrity.
 
 ### Request
 
@@ -110,9 +113,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | Array containing execution results or error details for the requested package operation. |
+| `alexandria[].alexandriaId` | Unique internal identifier for the platform operation execution. |
+| `alexandria[].capability` | The capability name of the executed operation, such as 'packages/project'. |
+| `alexandria[].error.code` | Machine-readable error code indicating why the request failed, such as 'invalid_option'. |
+| `alexandria[].error.message` | Detailed message describing why the input options were rejected. |
+| `alexandria[].error.status` | HTTP status code corresponding to the error, such as 400. |
+| `alexandria[].provider` | The data provider identifier handling the request, such as 'pypi-org'. |
+| `alexandria[].workflowRunId` | UUID identifying the specific execution workflow instance. |
+
 ### Notes
 
-- Data comes from PyPI through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests must provide exactly one target parameter: either `project` or `url`.
+- Package names in `project` follow PEP 503 normalization rules, treating hyphens, underscores, dots, and letter cases as equivalent.
+- Set `include_description` to true to include the complete README text, which may significantly increase the response size.
+- For details on a specific version rather than the latest release, refer to [pypi/release](/apis/pypi/release) or [pypi/files](/apis/pypi/files).
+- Data comes from PyPI and is returned as the source publishes it.
 
 ### Pricing
 

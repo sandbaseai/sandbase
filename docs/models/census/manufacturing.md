@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/census/manufacturing` with the body a
 
 ## Details
 
-Manufacturing statistics for one NAICS industry (31-33 or any code under it): employees, production workers and hours, payroll and wages, value of shipments, value added, cost of materials, capital expenditures and end-of-year inventories, in thousands of dollars as published. source aies reads the Annual Integrated Economic Survey (AIES31BASIC01; reference years 2023+, US down to 6-digit NAICS, states down to 4-digit, with coefficients of variation); source economic_census reads the Economic Census (EC<yy>31BASIC; 2017 and 2022, US, states and counties, with establishment counts). Withheld cells are null with the flag explained.
+This API retrieves US manufacturing industry statistics including shipments, value added, payroll, worker hours, and material costs for NAICS sector 31-33 and its sub-industries. Data is sourced from either the Annual Integrated Economic Survey (AIES) for recent annual estimates or the Economic Census for 5-year benchmark counts. Requests can be filtered by manufacturing NAICS code, reference year, state, and county.
 
-### When to use
+### Use cases
 
-Size a manufacturing industry by output: 'value of shipments and value added of plastics product manufacturing in Ohio', 'US semiconductor (334413) shipments 2024', 'manufacturing value added by county in Michigan (2022 Economic Census)'. Use cbp for establishment and job counts by area, m3 for monthly shipments, orders and inventories.
+- Calculate total shipments and value added for the US semiconductor manufacturing industry (NAICS 334413).
+- Compare production worker wages and total hours worked across different manufacturing sectors in Ohio.
+- Evaluate end-of-year inventory and material costs for national manufacturing supply chains.
+- Retrieve county-level value added figures across Michigan using the 2022 Economic Census dataset.
 
 ### Request
 
@@ -143,9 +146,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `source` | The query source program, either 'aies' for Annual Integrated Economic Survey or 'economic_census'. |
+| `year` | The four-digit reference year for the reported statistics. |
+| `naics.code` | The manufacturing NAICS code and label identifying the industry category. |
+| `records[].shipments_usd_thousands` | Total value of industry shipments, reported in thousands of USD. |
+| `records[].value_added_usd_thousands` | Total value added to materials in the manufacturing process, reported in thousands of USD. |
+| `records[].annual_payroll_usd_thousands` | Total annual payroll across all manufacturing employees, in thousands of USD. |
+| `records[].employees` | Total count of all employees in the specified industry and geography. |
+| `records[].production_worker_hours_thousands` | Total number of production workers and the hours they worked in thousands of hours. |
+| `records[].end_of_year_inventories_usd_thousands` | Value of all inventories on hand at the end of the reference year, reported in thousands of USD. |
+| `records[].coefficients_of_variation_percent` | Statistical relative standard error percentages for individual metric estimates in AIES records. |
+
 ### Notes
 
-- Data comes from US Census through Firecrawl Alexandria and is returned as the source publishes it.
+- The 'source' defaults to 'aies' for reference years 2023 and later, but must switch to 'economic_census' for 2017 and 2022 or whenever requesting county-level breakdowns.
+- Withheld data points or metrics not collected by a specific source (such as capital expenditures or establishment counts) return as null, with explanations provided in the 'flags' object.
+- For monthly shipments, orders, and inventory data, use [census/m3](/apis/census/m3), or use [census/cbp](/apis/census/cbp) for local establishment and job counts.
+- Data comes from US Census and is returned as the source publishes it.
 
 ### Pricing
 

@@ -51,11 +51,14 @@ Same call via the path form: `POST /v1/api/census/saipe-status` with the body ab
 
 ## Details
 
-Cheap version check of the Small Area Income and Poverty Estimates (SAIPE) state-and-county files on www2.census.gov: newest year directory, the file listing (est<yy>all.txt, est<yy>us.txt, est<yy>-<st>.txt and the .xls twins), and for the national files est<yy>all.txt and est<yy>us.txt the exact size, Last-Modified, SHA-256 and line count (they are fetched: the server sends them gzip-encoded without Content-Length). publication_id = saipe<year>:<file>:<Last-Modified>.
+This API returns version and file metadata for the latest Small Area Income and Poverty Estimates (SAIPE) state-and-county data release. It provides download URLs, layout documentation links, directory listings, and change-detection timestamps. The endpoint requires an empty JSON object as input.
 
-### When to use
+### Use cases
 
-Before a collection run, to learn the current SAIPE year and whether the files changed.
+- Checking if a new annual SAIPE dataset has been published before launching automated data pipelines.
+- Tracking file changes and re-releases using the publication identifier and modified timestamps.
+- Retrieving direct URLs to individual state and national text estimate files.
+- Auditing the full list of historical survey years available in the public archive.
 
 ### Request
 
@@ -103,9 +106,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `year` | The latest four-digit release year detected for the state-and-county estimates. |
+| `directory_url` | Full URL to the folder containing data files for the latest release year. |
+| `layout_url` | Full URL to the technical documentation text file describing the column layout. |
+| `publication_id` | Identifier combining the program year, primary file name, and ISO 8601 modification timestamp. |
+| `published_at` | ISO 8601 UTC timestamp indicating when the main national dataset file was last modified. |
+| `files[].file_name` | Name of the file located in the release directory. |
+| `files[].kind` | Category of the file, such as state-level breakdown. |
+| `files[].url` | Direct HTTP download link for the specific file. |
+| `years_available[]` | Four-digit integer representing an available survey year in the archive. |
+
 ### Notes
 
-- Data comes from US Census through Firecrawl Alexandria and is returned as the source publishes it.
+- The request body does not accept filtering parameters and must be submitted as an empty JSON object.
+- File metrics like line counts and SHA-256 hashes are calculated for primary national files; state-level files may leave content_hash, record_count, and size_bytes as null.
+- To query individual estimate rows rather than tracking raw file releases, use [census/saipe-get](/apis/census/saipe-get) or [census/saipe-list](/apis/census/saipe-list).
+- Data comes from US Census and is returned as the source publishes it.
 
 ### Pricing
 

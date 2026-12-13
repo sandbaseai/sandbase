@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/etimad/search-future-projects` with t
 
 ## Details
 
-Future tender projects (pre-planning) that agencies post for visitors (PreplaningPagingForVisitorAsync): free-text and agency filters with paging. Rows carry the project name, nature, description, agency, status, planning year/quarter, duration and project types. No public detail page exists.
+This API retrieves pre-planned procurement projects published by public entities before formal tender release. Requests accept pagination parameters alongside optional filters for a 12-digit agency code and free-text search keywords. It returns a paginated list of anticipated projects with their scheduled timeline, duration, descriptions, and classifying categories.
 
-### When to use
+### Use cases
 
-To see procurement an agency plans to tender, before a tender is published.
+- Tracking upcoming government procurement plans for specific agencies before tenders open for bidding.
+- Forecasting industry demand based on pre-planned project classifications and scheduled quarters.
+- Assessing anticipated contract durations and scopes to prepare supplier capabilities in advance.
+- Monitoring early-stage procurement status transitions across public sector initiatives.
 
 ### Request
 
@@ -128,9 +131,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `projects[].agency_code` | The 12-digit numeric code identifying the publishing government entity. |
+| `projects[].project_name` | Official title of the pre-planned procurement project. |
+| `projects[].project_description` | Summary text describing the project's scope, requirements, or goods needed. |
+| `projects[].duration_months` | Expected duration of the project expressed in whole months. |
+| `projects[].year` | Four-digit calendar year in which the agency plans to tender the project. |
+| `projects[].year_quarter_id` | Numeric identifier for the planned quarter of the year, such as 1 for the first quarter. |
+| `projects[].project_types[].name` | Industry classification or category name for the project. |
+| `total_count` | Total number of pre-planned projects matching the search criteria across all pages. |
+
 ### Notes
 
-- Data comes from Etimad Tenders through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination is 1-based, and the server enforces an upper limit of 24 items per page via `page_size`.
+- The `agency_code` filter requires an exact 12-digit numeric string.
+- Pre-planned projects do not have standalone detail pages; the search result rows contain all available project metadata.
+- To track procurements after they have been formally published, refer to [etimad/search-tenders](/apis/etimad/search-tenders).
+- Data comes from Etimad Tenders and is returned as the source publishes it.
 
 ### Pricing
 

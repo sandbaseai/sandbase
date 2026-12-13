@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/sunbiz/fictitious-name-events` with t
 
 ## Details
 
-Filing history (events such as address or name changes) for a Florida fictitious name registration number. Reads the registration first and only requests the history page the source links; a registration showing 'No Filing History' returns an empty events list. Unknown registration numbers fail with not_found.
+This API returns the filing history and amendment events recorded for a Florida fictitious name registration. It requires a 12-character registration number starting with 'G'. Registrations with no recorded history return an empty events array.
 
-### When to use
+### Use cases
 
-Inspect the amendments filed against a DBA registration; the detail function's events_filed says whether any exist.
+- Audit historical address or legal name amendments filed against a Florida DBA registration.
+- Verify whether a fictitious business name has any filed updates before completing background checks.
+- Track filing activity timelines for Florida commercial entities operating under fictitious names.
+- Inspect amendment records after checking filing flags on the primary fictitious name profile.
 
 ### Request
 
@@ -100,9 +103,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `events_filed` | Indicator noting whether filing history events exist for the registration. |
+| `name` | The registered fictitious business name. |
+| `observed_at_ms` | Unix timestamp in milliseconds representing when the data was retrieved. |
+| `registration_number` | The 12-character Florida fictitious name registration identifier. |
+| `scope` | A text summary of the coverage and conditions of the returned filing history. |
+| `source_url` | The official Florida Sunbiz URL associated with the fictitious name record. |
+
 ### Notes
 
-- Data comes from Florida Sunbiz through Firecrawl Alexandria and is returned as the source publishes it.
+- The registration_number parameter must match the 12-character regex pattern ^[Gg][0-9]{11}$.
+- If the registration lists 'No Filing History', the events array returns empty.
+- Invalid or nonexistent registration numbers result in a not_found response.
+- To view base registration details and check if events exist before querying this endpoint, use [sunbiz/fictitious-name](/apis/sunbiz/fictitious-name).
+- Data comes from Florida Sunbiz and is returned as the source publishes it.
 
 ### Pricing
 

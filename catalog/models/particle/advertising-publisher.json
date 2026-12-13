@@ -1,0 +1,51 @@
+{
+  "name": "particle/advertising-publisher",
+  "display_name": "Particle Advertising Publisher",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use for how a network is monetised and who buys across it.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/advertising-publisher"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "<id>",
+        "description": "Publisher slug (for example iheartpodcasts, bbc-radio-4) or id, as carried on a podcast record's publisher."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.05
+  },
+  "readme": "# Particle Advertising Publisher API\n\nThis API returns aggregate advertising metrics across a podcast publisher's entire catalogue, including total ad counts, catalogue coverage, read-type splits, and top network sponsors. It requires an `id` parameter specifying the publisher's slug or unique identifier.\n\n## Use cases\n\n- Evaluate how heavily a podcast network monetizes its inventory across host-read and programmatic slots.\n- Identify top brands and multi-show buyers purchasing ad inventory across a network.\n- Benchmark publisher-level ad load and coverage when planning media buying campaigns.\n- Assess sponsor concentration across competing podcast networks.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/advertising-publisher\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Publisher slug (for example iheartpodcasts, bbc-radio-4) or id, as carried on a podcast record's publisher. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"5a84b88a598dfa56ea4c1815d0c9a677f48eb35603e447102939141aad11df88\",\n      \"capability\": \"advertising/publisher\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"Particle has no record with this id. Take ids and slugs from a search response.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"aUBBfQh4vKT\",\n      \"feedbackToken\": \"v1.WyI1YTg0Yjg4YTU5OGRmYTU2ZWE0YzE4MTVkMGM5YTY3N2Y0OGViMzU2MDNlNDQ3MTAyOTM5MTQxYWFkMTFkZjg4IiwicGFydGljbGUiLCJhZHZlcnRpc2luZy9wdWJsaXNoZXIiLDE3OTcxODA5NDhd.B...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"particle\",\n      \"providerRequestId\": \"27cb0532-a273-4f1a-bcc2-f1156ee67d61\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria[].alexandriaId` | Unique internal identifier for the execution record. |\n| `alexandria[].capability` | The capability executed by the provider, matching the requested endpoint function. |\n| `alexandria[].provider` | The data provider that handled the request. |\n| `alexandria[].providerRequestId` | Unique transaction identifier assigned by the provider. |\n| `alexandria[].error.code` | Machine-readable error string, such as 'not_found' when a slug or identifier does not exist. |\n| `alexandria[].error.message` | Human-readable explanation of why the query failed. |\n| `alexandria[].error.status` | HTTP status code corresponding to the error condition. |\n| `alexandria[].feedbackRef` | Alphanumeric reference string used to log or track issues with this response. |\n\n## Notes\n\n- The `id` parameter accepts publisher slugs (such as `iheartpodcasts` or `bbc-radio-4`) or publisher IDs retrieved from show or search responses.\n- Invalid or missing identifiers return a 404 status code with an `error.code` of `not_found`.\n- To analyze a network's individual shows ranked by advertising volume rather than aggregate figures, use [particle/advertising-publisher-shows](/apis/particle/advertising-publisher-shows).\n- To locate publisher slugs or identifiers, query [particle/podcasts-publishers](/apis/particle/podcasts-publishers).\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.05 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/advertising-publisher",
+  "created_at": "2026-12-13T12:46:51.045Z"
+}

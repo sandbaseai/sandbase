@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/ownership-holders-list` wit
 
 ## Details
 
-One institution per row. Paginated: the body also carries a `pagination` block with page, pageSize, totalCount, totalPages, hasNextPage and hasPreviousPage.
+The Ownership Holders List endpoint provides a paginated directory of institutional holders, returning their names, unique holder identifiers, and SEC Central Index Key (CIK) values. It takes optional pagination parameters and does not require a company identifier.
 
-### When to use
+### Use cases
 
-Call to resolve an institution's name to the holder id that ownership/holder-holdings needs. Free, and takes no company.
+- Resolve an institutional investor name to a holder ID before querying portfolio holdings.
+- Map an institution's SEC CIK code to its internal API holder identifier.
+- Ingest and maintain a local reference directory of institutional investment entities.
+- Locate a specific institution's ID for follow-up ownership analytics and tracking.
 
 ### Request
 
@@ -106,9 +109,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].cik` | The SEC Central Index Key (CIK) string assigned to the institution. |
+| `data[].holderId` | The unique UUID identifier representing the institutional holder. |
+| `data[].holderName` | The legal or reported name of the institutional entity. |
+| `pagination.hasNextPage` | Boolean flag indicating whether another page of results exists. |
+| `pagination.hasPreviousPage` | Boolean flag indicating whether an earlier page of results exists. |
+| `pagination.page` | The current page number of results returned, using 1-based indexing. |
+| `pagination.pageSize` | The maximum number of institutional holders returned per page. |
+| `pagination.totalCount` | The total number of institutional holders matching the query across all pages. |
+| `pagination.totalPages` | The total number of pages available at the selected page size. |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination is 1-indexed via `pageNumber`, with `pageSize` supporting up to 250 records per page.
+- The retrieved `holderId` UUID can be supplied to [fiscal-ai/ownership-holder-holdings](/apis/fiscal-ai/ownership-holder-holdings) to inspect individual institutional portfolios.
+- You can pass an empty JSON body `{}` to retrieve the default first page of 250 records.
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 

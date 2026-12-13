@@ -58,11 +58,13 @@ Same call via the path form: `POST /v1/api/namecheap/auctions` with the body abo
 
 ## Details
 
-The expired-domain auction feed namecheap.com's domain search shows (Namecheap Market): current price, minimum bid, bid count, end date, renewal price and third-party value estimates.
+Returns currently running expired-domain auctions from the Namecheap Market domain search feed. It delivers auction status, bid amounts, schedule timestamps, and third-party valuation estimates. The endpoint accepts an optional result limit and an optional top-level domain filter.
 
-### When to use
+### Use cases
 
-List currently running Namecheap Market auctions; optionally filter by TLD.
+- Identify expiring domains with high backlink counts or established registration histories.
+- Filter running domain auctions by a target top-level domain such as com or net.
+- Track active bidding activity, current highest bids, and minimum next bid requirements.
 
 ### Request
 
@@ -123,9 +125,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `auctions[].domain` | The full domain name listed in the auction. |
+| `auctions[].price` | Current highest bid amount for the domain in USD. |
+| `auctions[].min_bid` | Minimum allowed bid amount for the next bid in USD. |
+| `auctions[].bid_count` | Total number of bids placed on this auction. |
+| `auctions[].end_date` | Scheduled closing date and time of the auction in ISO 8601 UTC format. |
+| `auctions[].renew_price` | Standard annual renewal fee for the domain in USD. |
+| `auctions[].backlinks_count` | Number of inbound links recorded for the domain. |
+| `auctions[].godaddy_value` | Third-party estimated valuation from GoDaddy in USD. |
+| `auctions[].estibot_value` | Third-party estimated valuation from EstiBot in USD. |
+| `total_count` | Total number of auctions matching the query criteria. |
+
 ### Notes
 
-- Data comes from Namecheap through Firecrawl Alexandria and is returned as the source publishes it.
+- The `tld` parameter accepts domain extensions without a leading dot (for example, `com` or `net`).
+- Results can be restricted using the `limit` parameter, with a default example of 50.
+- For detailed information on an individual domain auction, see [namecheap/auction-detail](/apis/namecheap/auction-detail).
+- Data comes from Namecheap and is returned as the source publishes it.
 
 ### Pricing
 

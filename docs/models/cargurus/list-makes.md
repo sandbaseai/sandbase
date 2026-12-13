@@ -57,11 +57,14 @@ Same call via the path form: `POST /v1/api/cargurus/list-makes` with the body ab
 
 ## Details
 
-List the vehicle makes CarGurus offers for used or new inventory, split into popular and other makes, with their ontology ids (m<n>) and logo URLs.
+This endpoint returns a catalog of vehicle manufacturers available on CarGurus, including manufacturer IDs, display names, and logo image URLs. It accepts an optional inventory type parameter to filter results by new or used stock. If no parameters are provided, it defaults to returning makes for used inventory.
 
-### When to use
+### Use cases
 
-To enumerate makes or find a make's id for list_models and search_listings.
+- Populating vehicle make dropdowns and filter menus in a search interface.
+- Retrieving make IDs to query downstream endpoints like model listings or inventory searches.
+- Rendering manufacturer logo badges on an automotive browsing page.
+- Auditing available brand coverage across new versus used vehicle inventories.
 
 ### Request
 
@@ -101,9 +104,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Total number of vehicle makes returned in the list. |
+| `makes[]` | Array of manufacturer objects matching the inventory filter. |
+| `makes[].make_id` | Unique make identifier formatted as the letter 'm' followed by digits (e.g., 'm4'). |
+| `makes[].name` | Display name of the vehicle manufacturer. |
+| `makes[].image_url` | Direct URL to the manufacturer's logo image file. |
+| `makes[].popular` | Boolean flag indicating whether the manufacturer is flagged as a high-volume or popular brand. |
+| `new_or_used` | Inventory category applied to the results, such as 'USED'. |
+| `observed_at_ms` | Unix timestamp in milliseconds indicating when the data was retrieved. |
+
 ### Notes
 
-- Data comes from CarGurus through Firecrawl Alexandria and is returned as the source publishes it.
+- The request body is optional; the `new_or_used` parameter defaults to `USED` if omitted.
+- The response returns the complete list of makes in a single payload without pagination.
+- Use the returned `make_id` to query specific models via [cargurus/list-models](/apis/cargurus/list-models) or search inventory via [cargurus/search-listings](/apis/cargurus/search-listings).
+- Data comes from CarGurus and is returned as the source publishes it.
 
 ### Pricing
 

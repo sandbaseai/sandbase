@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/glassdoor/suggest-locations` with the
 
 ## Details
 
-Glassdoor location autocomplete (the site header's location box): cities, states and countries matching a term, each with the location_id and location_type that search_jobs takes, plus city, state, state abbreviation, country and ISO country code.
+The Glassdoor Suggest Locations API returns autocomplete suggestions for cities, states, and countries matching a search query. It requires a string search term and outputs matching geographic entities with their respective identifiers and types. You can use these identifiers to configure location filters for job searches.
 
-### When to use
+### Use cases
 
-Resolve a place name to a Glassdoor location id before search_jobs. Returns an empty list for an unknown term.
+- Populating location autocomplete drop-downs as users type a place name into a search bar.
+- Resolving user-entered city or country names into Glassdoor location IDs before querying job listings.
+- Validating whether an entered location string matches a known geographic entity in Glassdoor.
+- Mapping place names to standardized state abbreviations and ISO country codes.
 
 ### Request
 
@@ -97,9 +100,22 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `locations` | List of geographic location matches for the search term. |
+| `term` | The search term supplied in the request. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the response was observed. |
+| `source_url` | The Glassdoor URL queried to produce the autocomplete results. |
+
 ### Notes
 
-- Data comes from Glassdoor through Firecrawl Alexandria and is returned as the source publishes it.
+- The `term` parameter must contain at least one non-whitespace character.
+- Terms that yield no matches return an empty array in `locations`.
+- Pass the resulting `location_id` and `location_type` directly to [glassdoor/search-jobs](/apis/glassdoor/search-jobs) to filter listings by place.
+- To retrieve search suggestions for job titles and skills instead of places, use [glassdoor/suggest-keywords](/apis/glassdoor/suggest-keywords).
+- Data comes from Glassdoor and is returned as the source publishes it.
 
 ### Pricing
 

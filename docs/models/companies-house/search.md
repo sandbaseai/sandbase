@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/companies-house/search` with the body
 
 ## Details
 
-Search one page of public company, officer or disqualification results. Defaults to companies.
+The Companies House Search API retrieves public records for UK companies, officers, or disqualification notices matching a query string. It accepts a search term, an optional record kind filter, and a page number. Responses return a paginated list of matching entities with registration numbers, names, addresses, and status details.
 
-### When to use
+### Use cases
 
-Search one page of public company, officer or disqualification results. Defaults to companies.
+- Locate a UK company registration number using an entity's current trading name.
+- Identify organizations that previously operated under a specific historical name.
+- Verify the registered office address and incorporation date of a business entity.
+- Search public registry records for director disqualifications or individual officers.
 
 ### Request
 
@@ -137,9 +140,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `kind` | The category of records returned by the query, such as 'companies'. |
+| `pagination.page` | Current page number for the search results. |
+| `pagination.next_page` | Next page number available in pagination, or null if on the last page. |
+| `returned` | Total count of record items contained in the current response page. |
+| `records[].company_number` | Official registration identifier assigned to the company by Companies House. |
+| `records[].name` | Registered legal entity name. |
+| `records[].address` | Full registered office address formatted as a single string. |
+| `records[].incorporated_on` | Entity incorporation date formatted as day, month, and year (for example, '27 November 1947'). |
+| `records[].matching_previous_names[]` | Historical company name that triggered the search query match. |
+
 ### Notes
 
-- Data comes from Companies House through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination is handled via the `page` parameter, which has a tool request bound of 1000.
+- Results default to companies when the `kind` parameter is omitted.
+- To retrieve comprehensive entity filings and details using a `company_number`, use [companies-house/company](/apis/companies-house/company).
+- For complex queries filtered by specific incorporation dates or company status, use [companies-house/advanced-search](/apis/companies-house/advanced-search).
+- Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing
 

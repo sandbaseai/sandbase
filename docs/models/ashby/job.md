@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/ashby/job` with the body above minus 
 
 ## Details
 
-One posting from its server-rendered page on jobs.ashbyhq.com (GET /<board>/<job_id>): title, department, teams, locations, employment and workplace type, the full description as HTML and plain text, compensation summary and tiers, compensation philosophy, application deadline and limits, plus the page's schema.org JobPosting data (date posted, structured base salary, applicant location requirements) and the application URL; with application_form (or a pasted /application URL) also the application form's sections and questions (title, type, required flag, options) from jobs.ashbyhq.com's non-user GraphQL (ApiJobPosting). Read only: nothing is ever submitted.
+This API retrieves detailed data for a specific Ashby job posting, including job descriptions in HTML and plain text, compensation tiers, schema.org metadata, and application deadlines. It can also fetch structured application form questions when configured. Requests require either a direct posting URL or a combination of the board slug and posting UUID.
 
-### When to use
+### Use cases
 
-When you have a posting id from jobs (items[].id) or a pasted jobs.ashbyhq.com posting or /application URL and need the description, compensation details or the questions the application form asks.
+- Extract full HTML job descriptions and structured compensation tiers for posting pages.
+- Retrieve the exact questions, question types, and required fields from an application form.
+- Parse structured schema.org JobPosting salary and location requirements for automated indexing.
+- Verify application deadlines and workplace policies directly from a pasted Ashby URL.
 
 ### Request
 
@@ -110,9 +113,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing the execution results or error details for the requested operation. |
+| `alexandria[].alexandriaId` | Unique internal identifier for the execution record. |
+| `alexandria[].capability` | The specific service capability executed, such as 'jobs/job'. |
+| `alexandria[].error.code` | Machine-readable error identifier indicating why the request failed. |
+| `alexandria[].error.message` | Human-readable explanation describing the parameter requirement or failure cause. |
+| `alexandria[].error.status` | HTTP status code representing the error state, such as 400 for bad requests. |
+| `alexandria[].provider` | Identifier of the platform target handled by the endpoint, such as 'ashbyhq-com'. |
+
 ### Notes
 
-- Data comes from Ashby through Firecrawl Alexandria and is returned as the source publishes it.
+- You must supply either `url` or both `board` and `job_id`; job IDs can be discovered using [ashby/jobs](/apis/ashby/jobs).
+- The `job_id` parameter must strictly match a standard 36-character UUID format.
+- Passing a URL ending in `/application` automatically sets `application_form` to true to return the form questions.
+- Company board slugs can be verified against [ashby/board](/apis/ashby/board).
+- Data comes from Ashby and is returned as the source publishes it.
 
 ### Pricing
 

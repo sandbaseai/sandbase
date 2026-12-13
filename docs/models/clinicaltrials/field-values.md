@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/clinicaltrials/field-values` with the
 
 ## Details
 
-Registry-wide value statistics for up to 20 field pieces (GET /api/v2/stats/field/values): for enums and strings the distinct values with study counts, for dates and integers min/max, for booleans true/false counts, plus how many studies lack the field. Use it to learn the exact enum values (OverallStatus, Phase, StudyType, DateType, ...) accepted by search filters and Essie expressions.
+This API returns registry-wide value statistics and accepted enum options for up to 20 field pieces across ClinicalTrials.gov records. It requires an array of alphanumeric field names, such as OverallStatus or Phase. Responses detail distinct value counts for string and enum fields, min/max ranges for dates and numbers, and the count of studies lacking the field.
 
-### When to use
+### Use cases
 
-You need the valid values of a registry field or the distribution of a field across all studies.
+- Look up valid enum values for fields like Phase and OverallStatus to construct valid query filters.
+- Evaluate the frequency distribution of categorical values across all registered studies.
+- Identify the minimum and maximum ranges for integer and date fields in the registry.
+- Check how many studies in the registry are missing specific data fields.
 
 ### Request
 
@@ -110,9 +113,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing execution results or error details for the requested operation. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the execution record. |
+| `alexandria[].capability` | Name of the specific capability that processed the request, such as clinical-trials/field_values. |
+| `alexandria[].error.code` | Error classification string, such as invalid_option. |
+| `alexandria[].error.message` | Detailed description of the validation or input failure. |
+| `alexandria[].error.status` | HTTP status code associated with the error, such as 400. |
+| `alexandria[].provider` | Service identifier responsible for generating the field data. |
+
 ### Notes
 
-- Data comes from ClinicalTrials.gov through Firecrawl Alexandria and is returned as the source publishes it.
+- Each entry in the fields array must match the regular expression ^[A-Za-z][A-Za-z0-9]*$ and requests accept up to 20 field pieces.
+- Passing an invalid, empty, or unknown field name returns an invalid_option error with an HTTP 400 status.
+- Valid field values obtained from this endpoint can be used as search filters in [clinicaltrials/search](/apis/clinicaltrials/search).
+- Data comes from ClinicalTrials.gov and is returned as the source publishes it.
 
 ### Pricing
 

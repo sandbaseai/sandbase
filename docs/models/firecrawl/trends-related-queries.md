@@ -1,4 +1,4 @@
-# Firecrawl Trends Trends Related Queries API: pricing, parameters and code examples
+# Firecrawl Trends Related Queries API: pricing, parameters and code examples
 
 `firecrawl/trends-related-queries` · data API · Firecrawl · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/firecrawl/trends-related-queries` wit
 
 ## Details
 
-Related searches for one term or topic (Trends Explore 'Related queries'): top queries ranked by relative popularity (0-100, not absolute search counts) and rising queries ranked by growth versus the previous period (percent, or Breakout above 5000%). Each has a Trends Explore link. Lists are 's, unfiltered and in 's order: they come from other searches by the same searchers, not from semantic similarity, and rising lists can be led by unrelated queries exactly as on 's Explore page; check relevance before relying on them. For low-volume terms returns empty lists: each empty list gets an insufficient_search_volume warning scoped to /top or /rising, and data_status is insufficient_volume when both are empty. That means too little search volume, not zero demand.
+This API returns top and rising search queries associated with a specified keyword or topic. It accepts a single search term alongside optional filters for geographical location, category, search property, and time range. Results reflect search behavior patterns from users who searched for the target term rather than pure semantic similarity.
 
-### When to use
+### Use cases
 
-Keyword research: what else people search alongside a term, and what is newly rising.
+- Identify high-growth keyword opportunities and trending subtopics to guide content creation.
+- Discover related brand names and competitor queries that searchers frequently look up alongside your term.
+- Track breakout search terms that have grown by more than 5,000% compared to the prior period.
+- Analyze geographical or property-specific search patterns across web, news, shopping, or YouTube.
 
 ### Request
 
@@ -127,9 +130,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data_status` | Indicates whether query data was successfully returned or flagged due to low search volume. |
+| `observed_at_ms` | Unix timestamp in milliseconds when the trend data was observed. |
+| `source_url` | URL pointing to the source exploration page for the primary query and parameters. |
+| `rising[].query` | The related search phrase identified from user search sessions. |
+| `rising[].value` | Growth rate compared to the prior period as a numeric percentage. |
+| `rising[].formatted_value` | Display string for query growth, indicating percentage increase or Breakout. |
+| `rising[].breakout` | Boolean flag indicating whether the query search growth exceeded 5,000%. |
+| `rising[].explore_url` | URL to inspect the specific related query on the Trends Explore page. |
+| `top[].value` | Relative popularity score scaled from 0 to 100 rather than an absolute search count. |
+| `warnings` | Array of warning objects scoped to endpoints when search volume is insufficient. |
+
 ### Notes
 
-- Data comes from Firecrawl Trends through Firecrawl Alexandria and is returned as the source publishes it.
+- The time parameter accepts preset windows (such as 'now 1-H', 'today 12-m', 'all') or custom date pairs formatted as 'YYYY-MM-DD YYYY-MM-DD' starting from 2004-01-01.
+- Low-volume queries return empty lists with scoped warnings, and data_status will indicate 'insufficient_volume' if both top and rising queries lack sufficient search demand.
+- Data comes from Firecrawl Trends and is returned as the source publishes it.
 
 ### Pricing
 

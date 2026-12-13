@@ -57,11 +57,14 @@ Same call via the path form: `POST /v1/api/reclame-aqui/segments` with the body 
 
 ## Details
 
-The segment tree (iosearch segments/main): every main segment with its id, title and shortname and its sub-segments, optionally filtered to one main segment. Shortnames key segment_ranking and the /segmentos/ pages.
+This API retrieves the complete category taxonomy tree used by Reclame Aqui, including main segments and their child sub-segments. It can return the entire hierarchy at once or filter by a specific main segment shortname.
 
-### When to use
+### Use cases
 
-Discover the main_segment/sub_segment pair for segment_ranking or browse Reclame Aqui's category taxonomy.
+- Look up valid main segment and sub-segment shortnames for querying segment rankings.
+- Construct category-based navigation menus matching Reclame Aqui's industry structure.
+- Map internal industry classifications to standard Reclame Aqui segment IDs and slugs.
+- Extract public directory URLs for specific business categories on Reclame Aqui.
 
 ### Request
 
@@ -108,9 +111,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Total number of main segments returned in the response array. |
+| `country` | Two-letter ISO country code associated with the taxonomy, such as BR. |
+| `language` | Language and locale code for the returned titles, formatted as pt-BR. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the segment data was captured. |
+| `segments[].id` | Unique numeric or alphanumeric identifier for the main segment. |
+| `segments[].shortname` | URL-friendly slug for the main segment, used as a key in category filters. |
+| `segments[].title` | Display title of the main segment in Portuguese. |
+| `segments[].children[].id` | Unique identifier for the child sub-segment. |
+| `segments[].children[].shortname` | URL-friendly slug for the sub-segment used to query specific segment rankings. |
+| `segments[].children[].url` | Full Reclame Aqui directory URL for the sub-segment page. |
+
 ### Notes
 
-- Data comes from Reclame Aqui through Firecrawl Alexandria and is returned as the source publishes it.
+- Use the optional `main_segment` parameter matching `^[a-z0-9-]{1,120}$` to filter the tree to a single top-level category.
+- Passing an invalid or nonexistent `main_segment` shortname returns a not_found response.
+- The returned shortname values serve as required category parameters for [reclame-aqui/segment-ranking](/apis/reclame-aqui/segment-ranking).
+- Data comes from Reclame Aqui and is returned as the source publishes it.
 
 ### Pricing
 

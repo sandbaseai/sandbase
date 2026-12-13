@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/census/saipe-list` with the body abov
 
 ## Details
 
-List SAIPE state-and-county poverty and median household income estimates for one year: est<yy>all.txt (US, 51 states, every county; 3,196 lines for 2024) or, with state, est<yy>-<st>.txt (state row first, then its counties). Fixed-width positions per the layout README: state 1-2, county 4-6, poverty all ages 8-48, age 0-17 50-90, related children 5-17 92-132, median household income 134-153, under 5 155-192 (US and states only), name 194-238, postal 240-241, file tag 243-264. Blanks and '.' become null; FIPS stay zero-padded strings. The file is fetched per call and paged from memory; the cursor pins year, file, Last-Modified and size. source_record_id = saipe<year>:<state_fips><county_fips>.
+This API returns U.S. Census Bureau Small Area Income and Poverty Estimates (SAIPE) for national, state, and county geographies for a specified year. Results provide median household income along with poverty counts and percentages across several age brackets. Requests accept optional filters for estimate year, target state, and pagination cursor controls.
 
-### When to use
+### Use cases
 
-Full collection of county poverty counts/rates and median household income for a year, optionally for one state.
+- Retrieve annual county-level poverty counts and median income across the entire United States.
+- Filter income and child poverty statistics for all counties within a single target state.
+- Track poverty distributions among school-age children (ages 5–17) for federal assistance qualification.
+- Extract confidence intervals for median household income to evaluate local economic variation.
 
 ### Request
 
@@ -165,9 +168,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].geo_id` | The five-digit geographic identifier combining the two-digit state FIPS and three-digit county FIPS codes. |
+| `records[].level` | The geographic hierarchy level of the record, such as us, state, or county. |
+| `records[].median_household_income.estimate` | Estimated median household income in whole U.S. dollars. |
+| `records[].median_household_income.ci_lower` | Lower bound of the 90-percent confidence interval for median household income in U.S. dollars. |
+| `records[].poverty_all_ages.estimate` | Estimated total number of people of all ages living in poverty. |
+| `records[].poverty_all_ages.percent` | Poverty rate for all ages expressed as a percentage. |
+| `records[].poverty_age_0_4` | Poverty estimates and percentages for children under age 5, populated for national and state levels but null for county rows. |
+| `records[].source_record_id` | Unique source identifier formatted as saipe<year>:<geo_id>. |
+| `next_cursor` | Opaque continuation token pinning the file vintage, size, and offset for retrieving the next page. |
+
 ### Notes
 
-- Data comes from US Census through Firecrawl Alexandria and is returned as the source publishes it.
+- The state parameter accepts either a two-digit FIPS code (like '30') or a two-letter postal code (like 'MT').
+- Pagination uses cursor-based tokens from next_cursor; if the underlying dataset updates between requests, passing a stale continuation cursor results in an invalid_input error.
+- To look up targeted individual records rather than paging through full files, query [census/saipe-get](/apis/census/saipe-get).
+- Data comes from US Census and is returned as the source publishes it.
 
 ### Pricing
 

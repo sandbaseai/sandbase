@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/inpi/get-design` with the body above 
 
 ## Details
 
-One design record by site identifier (FR20242952-032 or WODM/095896-002): title, status, dates, publication, Locarno classes, applicants, representatives and reproductions.
+The INPI Get Design endpoint returns comprehensive registration details for a single industrial design record registered in France or via WIPO. It requires a specific design identifier formatted with an application or WIPO number and design index. The returned record includes title, status, filing dates, Locarno classifications, applicant details, and reproduction descriptions.
 
-### When to use
+### Use cases
 
-When a design id from search_designs is known.
+- Retrieve complete ownership and legal status information for a specific design identifier.
+- Verify Locarno classifications and renewal expiry dates for registered French designs.
+- Examine descriptions of recorded design views and reproductions for intellectual property audits.
+- Inspect legal representative and applicant contacts associated with a design filing.
 
 ### Request
 
@@ -137,9 +140,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | Unique design identifier string combining the jurisdiction code, application number, and design index. |
+| `status` | Current legal status of the design registration, such as 'Registered'. |
+| `application_date` | Date the design application was filed, formatted as YYYY-MM-DD. |
+| `expiry_date` | Date the current registration term expires, formatted as YYYY-MM-DD. |
+| `locarno_classes[]` | Locarno classification code string designating the category of goods. |
+| `applicants[].name` | Full name or corporate entity name of the design applicant. |
+| `representatives[].city` | City where the legal representative or agent is located. |
+| `views[].title` | Descriptive title and detail of a specific visual reproduction or view associated with the design. |
+| `designs_in_application` | Total count of individual designs included within the parent application, represented as a string. |
+
 ### Notes
 
-- Data comes from INPI through Firecrawl Alexandria and is returned as the source publishes it.
+- The required `id` parameter must follow the pattern `FR{application number}-{design index}` (e.g., `FR20242952-032`) or `WODM/{number}-{index}`.
+- To obtain valid design identifiers, search by keyword or classification using [inpi/search-designs](/apis/inpi/search-designs).
+- Dates are returned as ISO 8601 calendar strings (`YYYY-MM-DD`), and update timestamps in `last_update` include full UTC time.
+- Data comes from INPI and is returned as the source publishes it.
 
 ### Pricing
 

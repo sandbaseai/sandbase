@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/companies-house/filing-document` with
 
 ## Details
 
-Return a stable public PDF filing link; optionally retrieve PDF bytes through validated redirects, capped at 5 MiB. Signed URLs are not returned.
+This API retrieves a public filing document for a UK company using its company number and transaction ID. It returns a stable public URL for the filing PDF or optionally fetches and encodes the PDF content directly as base64 bytes.
 
-### When to use
+### Use cases
 
-Return a stable public PDF filing link; optionally retrieve PDF bytes through validated redirects, capped at 5 MiB. Signed URLs are not returned.
+- Generate direct, shareable links to official statutory filings such as annual accounts or confirmation statements.
+- Download raw PDF document content into a data pipeline for automated text extraction and analysis.
+- Archive filing documents locally up to 5 MiB without handling redirect chains manually.
+- Integrate filing document links into internal company review or compliance portals.
 
 ### Request
 
@@ -108,9 +111,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `company_number` | The eight-character Companies House identifier for the entity associated with the filing. |
+| `transaction_id` | The unique filing transaction identifier corresponding to the requested document. |
+| `format` | The file format of the requested document, typically pdf. |
+| `source_url` | The stable public URL pointing directly to the filing document on the Companies House service. |
+| `state` | The current processing state of the request, such as link_only when the file is not downloaded. |
+| `downloaded` | Boolean flag indicating whether the binary document content was downloaded in this request. |
+| `bytes` | The size of the downloaded document in bytes, or null if download was not requested. |
+| `content_base64` | The base64-encoded binary content of the PDF document, or null when download is false. |
+| `observed_at_ms` | The Unix timestamp in milliseconds when the document information was checked or fetched. |
+
 ### Notes
 
-- Data comes from Companies House through Firecrawl Alexandria and is returned as the source publishes it.
+- The company_number parameter requires an exact eight-character string with leading zeros and prefixes preserved.
+- Transaction IDs can be retrieved by looking up a company's submission history using [companies-house/filings](/apis/companies-house/filings).
+- Setting download to true fetches the file as base64 but is strictly capped at a 5 MiB size limit.
+- Signed URLs are not generated; the API returns the permanent public document viewer link in source_url.
+- Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing
 

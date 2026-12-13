@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/inpi/search-patents` with the body ab
 
 ## Details
 
-Search patents published in France on data.inpi.fr: French national filings (FR), European patents designating France (EP), PCT applications (WO) and supplementary protection certificates (CCP). Full text over titles, abstracts, applicants and inventors; filter by origin; sort by relevance, publication date or title.
+This API searches patent records published in France from the INPI registry, covering French filings (FR), European patents designating France (EP), international PCT applications (WO), and supplementary protection certificates (CCP). It executes full-text queries over patent titles, abstracts, applicants, and inventors, with support for filtering by patent origin. The endpoint accepts text search queries alongside pagination, sorting, and origin filtering parameters.
 
-### When to use
+### Use cases
 
-Find patents by keyword, applicant or inventor; chain `items[].id` into get_patent.
+- Look up French and European patents by technical keyword to assess prior art.
+- Identify patent filings associated with a specific company or individual applicant.
+- Retrieve patent identifiers (`id`) to fetch detailed publication records via the patent lookup endpoint.
+- Filter and track intellectual property filings by jurisdictional origin such as national French or European filings.
 
 ### Request
 
@@ -160,9 +163,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of patent records returned in the current response page. |
+| `items[].id` | The unique document identifier for the patent filing, combining the origin code and document number. |
+| `items[].title` | The title of the patent invention as registered. |
+| `items[].abstract` | The descriptive summary of the patent invention. |
+| `items[].origin` | The filing origin of the patent, such as FR for French national filings or EP for European patents designating France. |
+| `items[].applicants[].name` | The legal name of the entity or individual holding or applying for the patent. |
+| `items[].ipc_classes[]` | International Patent Classification (IPC) codes assigned to the invention. |
+| `items[].publication.date` | The date when the patent document was published, formatted as YYYY-MM-DD. |
+| `total` | The total count of matching records, which caps at 10000 when total_relation indicates 'gte'. |
+| `next_page` | The page index for the subsequent page of search results, or null if on the last page. |
+
 ### Notes
 
-- Data comes from INPI through Firecrawl Alexandria and is returned as the source publishes it.
+- Use `items[].id` as the input parameter to retrieve full patent details via [inpi/get-patent](/apis/inpi/get-patent).
+- Pagination is 1-based, supported page sizes are 20, 50, or 100, and the maximum accessible search window is `page * per_page <= 10000`.
+- The `total_relation` field indicates whether `total` is an exact count (`eq`) or capped as a lower bound (`gte`).
+- Data comes from INPI and is returned as the source publishes it.
 
 ### Pricing
 

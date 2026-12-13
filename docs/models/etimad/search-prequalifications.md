@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/etimad/search-prequalifications` with
 
 ## Details
 
-Pre-qualification invitations open to visitors (AllPreQualificationsAsync): keyword, reference number, agency, type, status, activity and region filters with paging. Rows carry the invitation name, agency, type, Gregorian and Hijri deadlines, remaining time and the public detail URL.
+This API searches and returns public pre-qualification invitations published on the Saudi Etimad portal, which operate separately from standard tender listings. It accepts search filters including keyword queries, reference numbers, agency codes, region IDs, activity categories, and pagination parameters. Responses contain invitation metadata, contracting authority details, submission deadlines in both Gregorian and Hijri formats, and public portal URLs.
 
-### When to use
+### Use cases
 
-To list pre-qualification invitations (a separate surface from tenders and announcements).
+- Monitor upcoming pre-qualification opportunities published by specific Saudi government entities.
+- Track deadlines and remaining preparation time for active public pre-qualification stages.
+- Filter pre-qualification notices by industry sector activity IDs or regional locations.
+- Extract public portal links to download full pre-qualification documentation and requirements.
 
 ### Request
 
@@ -144,9 +147,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of pre-qualification items returned in the current page. |
+| `total_count` | The total number of pre-qualification records matching the search criteria across all pages. |
+| `prequalifications[].reference_number` | The official 10 to 12 digit reference number assigned to the pre-qualification invitation. |
+| `prequalifications[].qualification_name` | The title or subject name of the pre-qualification invitation in Arabic. |
+| `prequalifications[].agency_name` | The Arabic name of the issuing government ministry, municipality, or authority. |
+| `prequalifications[].last_offer_presentation_date` | The ISO 8601 Gregorian timestamp indicating the final deadline to submit pre-qualification responses. |
+| `prequalifications[].last_offer_presentation_date_hijri` | The final submission deadline expressed as a Hijri date string in YYYY-MM-DD format. |
+| `prequalifications[].remaining` | An object specifying the time remaining before the submission deadline in days, hours, and minutes, which can be negative if expired. |
+| `prequalifications[].source_url` | The direct public visitor web URL to view full pre-qualification details on the Etimad portal. |
+| `prequalifications[].tender_status_id` | The numeric identifier representing the current publication or review status of the invitation. |
+
 ### Notes
 
-- Data comes from Etimad Tenders through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination uses 1-based indexing via `page`, and `page_size` accepts values up to a hard cap of 24 rows per page.
+- Lookup identifiers such as `activity_id`, `tender_status_id`, and `tender_type_id` map to standard dictionary values available through [etimad/list-lookups](/apis/etimad/list-lookups).
+- To search standard competitive bidding opportunities rather than pre-qualifications, use [etimad/search-tenders](/apis/etimad/search-tenders).
+- Data comes from Etimad Tenders and is returned as the source publishes it.
 
 ### Pricing
 

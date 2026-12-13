@@ -71,11 +71,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/events-calendar` with the b
 
 ## Details
 
-One earnings event per row, past and upcoming, sorted by event date. Global unless a company or filter narrows it. Paginated, but not like the other lists here: the body carries a `meta` block rather than a `pagination` block, with page, pageSize, totalCount, returnedCount, hasMore, nextPage (absent on the last page) and publicationVersion.
+This API returns past and upcoming corporate earnings events sorted chronologically by event date. It requires no parameters by default to return a global calendar across all companies, but requests can be narrowed using company identifiers like `fscl` or `companyKey`, date ranges, country, sector, or status. Pagination parameters `page` and `pageSize` control list navigation.
 
-### When to use
+### Use cases
 
-Call to answer who reports when. Omit every company identifier for the whole calendar, which is what makes this the one capability here that answers a question not about a specific company. Read `eventStatus` before relying on a date - an estimated one moves.
+- Populating a forward-looking earnings calendar dashboard across global equity markets.
+- Monitoring upcoming report dates and trading session timing for a watch list of tickers.
+- Screening for confirmed earnings releases occurring within a specific date window.
+- Reviewing historical reporting schedules and associated fiscal periods for a company.
 
 ### Request
 
@@ -163,9 +166,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].eventDate` | The date of the scheduled or past earnings event in ISO 8601 YYYY-MM-DD format. |
+| `data[].eventStatus` | Status of the scheduled date, indicating whether it is confirmed, estimated, projected, or reported. |
+| `data[].eventSession` | Timing of the event relative to market trading hours, such as after_close. |
+| `data[].eventRole` | The specific nature of the event, such as earnings_call_for_results or financial_results_release. |
+| `data[].periodLabel` | Human-readable label for the financial period being reported, such as Q2 2027 or FY 2026. |
+| `data[].marketCapUsd` | Market capitalization of the issuing company expressed in US dollars. |
+| `data[].primaryListing.ticker` | Ticker symbol on the primary exchange listing. |
+| `meta.nextPage` | The 1-indexed page number for the subsequent batch of results, omitted when on the last page. |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination is configured via the `page` (1-indexed) and `pageSize` parameters (defaults to and capped at 250); pagination metadata is returned in `meta` rather than `pagination`.
+- Dates marked with an `eventStatus` of estimated or projected are subject to change as companies issue formal announcements.
+- For completed events, you can fetch spoken conference call text using [fiscal-ai/events-transcript](/apis/fiscal-ai/events-transcript).
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 

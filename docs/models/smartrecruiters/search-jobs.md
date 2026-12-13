@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/smartrecruiters/search-jobs` with the
 
 ## Details
 
-The newest postings (up to 100) matching a keyword, a company and a workplace type across every employer, from the public job search on jobs.smartrecruiters.com, with the total match count, newest first. Unquoted words are matched loosely (any term, fuzzily, in title or description); wrap a role title in double quotes for an exact phrase match. SmartRecruiters search returns no further pages and no date filter; truncated says when more matched.
+Returns up to 100 of the newest job postings matching a search query, company identifier, or workplace type across all employers on SmartRecruiters. Postings are sorted newest first and include basic role metadata, location details, and direct URLs. All request parameters are optional, allowing broad cross-company queries or filtered searches.
 
-### When to use
+### Use cases
 
-Start here for a keyword or cross-company search, or for a company's newest openings. Quote the role title ("Data Engineer") when you want postings of that role rather than every posting mentioning one of the words; results are newest first, so filter released_at for a time window. For every opening of one company use list_company_jobs; for the full text use get_job.
+- Monitor newly published job openings across multiple employers matching specific title phrases.
+- Track the latest roles posted by a specific company by filtering on its identifier.
+- Find newly published remote job opportunities across the platform.
+- Sample recent market hiring activity and track total matching job counts.
 
 ### Request
 
@@ -122,9 +125,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Number of job postings returned in the current response items array, up to 100. |
+| `total_found` | Total number of job postings matching the query criteria across the platform. |
+| `truncated` | Boolean indicating whether more postings matched the query than could be returned in the 100-item limit. |
+| `observed_at_ms` | Timestamp in milliseconds since Unix epoch when the search was executed. |
+| `items[].id` | Unique numeric string identifier for the job posting. |
+| `items[].title` | Job title as published by the employer. |
+| `items[].released_at` | Publication timestamp of the job posting in ISO 8601 UTC format. |
+| `items[].url` | Direct public web link to the job posting on jobs.smartrecruiters.com. |
+| `items[].company.identifier` | The company slug used in SmartRecruiters URLs. |
+| `items[].location.label` | Formatted human-readable location string, including city, region, or country. |
+
 ### Notes
 
-- Data comes from SmartRecruiters through Firecrawl Alexandria and is returned as the source publishes it.
+- Unquoted search words match loosely against posting titles and descriptions; enclose multi-word roles in double quotes (e.g., "Data Engineer") for exact phrase matching.
+- The endpoint does not support pagination beyond the first 100 newest results; check `truncated` to determine if additional matches exist.
+- To resolve a company name into a valid identifier, use [smartrecruiters/find-companies](/apis/smartrecruiters/find-companies).
+- For the complete opening history of a single employer, use [smartrecruiters/list-company-jobs](/apis/smartrecruiters/list-company-jobs), or retrieve full job descriptions via [smartrecruiters/get-job](/apis/smartrecruiters/get-job).
+- Data comes from SmartRecruiters and is returned as the source publishes it.
 
 ### Pricing
 

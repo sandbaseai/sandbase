@@ -64,11 +64,13 @@ Same call via the path form: `POST /v1/api/github/repo-advisories` with the body
 
 ## Details
 
-Published security advisories of one GitHub repository (its Security > Advisories tab) by owner/name or URL, or one of them by GHSA id or github.com/{owner}/{name}/security/advisories/GHSA-... URL: summary, markdown description, severity, CVSS v3/v4, CWEs, affected packages with vulnerable ranges and patched versions (including ecosystems the global database does not cover), credits, publisher and dates. Cursor-paged, newest published first by default. Covers maintainer-published advisories that never reach OSV.dev or the global database. An unknown repository or advisory is not_found.
+Returns security advisories published by maintainers for a specific GitHub repository, including summaries, CVSS scores, CWEs, vulnerable versions, and patch details. Requests require either a repository identifier via `repo` (optionally split with `owner`) or a direct repository `url`. A specific advisory can also be queried directly by providing a `ghsa_id` or an advisory URL.
 
-### When to use
+### Use cases
 
-Published security advisories of one GitHub repository (its Security > Advisories tab) by owner/name or URL, or one of them by GHSA id or github.com/{owner}/{name}/security/advisories/GHSA-... URL: summary, markdown description, severity, CVSS v3/v4, CWEs, affected packages with vulnerable ranges and patched versions (including ecosystems the global database does not cover), credits, publisher and dates. Cursor-paged, newest published first by default. Covers maintainer-published advisories that never reach OSV.dev or the global database. An unknown repository or advisory is not_found.
+- Audit a repository for repository-level maintainer security advisories that are not listed in global databases.
+- Retrieve CVSS severity scores and affected package ranges for a specific GHSA identifier.
+- Track newly published security patches and remediation versions across critical dependencies.
 
 ### Request
 
@@ -102,15 +104,15 @@ Real response for the request above, trimmed: lists keep their first item and lo
 {
   "alexandria": [
     {
-      "alexandriaId": "b2b9f727366dd5506c4bead425add0b0b3ce5714a47e0b688e4f321ffd0a45f8",
+      "alexandriaId": "91c14dbbcdd18ec9774469e47d8fc187324cb5007cf815c7aae48358c4b79233",
       "capability": "repositories/repo_advisories",
       "error": {
         "code": "missing_option",
         "message": "repositories/repo_advisories requires one of repo or url.",
         "status": 400
       },
-      "feedbackRef": "a5uzrcsnRxZ",
-      "feedbackToken": "v1.WyJiMmI5ZjcyNzM2NmRkNTUwNmM0YmVhZDQyNWFkZDBiMGIzY2U1NzE0YTQ3ZTBiNjg4ZTRmMzIxZmZkMGE0NWY4IiwiZ2l0aHViLWNvbSIsInJlcG9zaXRvcmllcy9yZXBvX2Fkdmlzb3JpZXMiLDE3OT...",
+      "feedbackRef": "ae-aqTGFJGP",
+      "feedbackToken": "v1.WyI5MWMxNGRiYmNkZDE4ZWM5Nzc0NDY5ZTQ3ZDhmYzE4NzMyNGNiNTAwN2NmODE1YzdhYWU0ODM1OGM0Yjc5MjMzIiwiZ2l0aHViLWNvbSIsInJlcG9zaXRvcmllcy9yZXBvX2Fkdmlzb3JpZXMiLDE3OT...",
       "provider": "github-com"
     }
   ],
@@ -118,9 +120,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing the capability execution results or error details for the repository advisory query. |
+| `alexandria[].alexandriaId` | A 64-character hexadecimal unique identifier assigned to this query execution. |
+| `alexandria[].capability` | The specific capability invoked, which is `repositories/repo_advisories`. |
+| `alexandria[].error` | Error container present when a request fails validation or processing. |
+| `alexandria[].error.code` | Machine-readable error identifier string, such as `missing_option`. |
+| `alexandria[].error.message` | Human-readable description explaining why the request failed. |
+| `alexandria[].error.status` | HTTP status code associated with the error, such as 400 for bad requests. |
+| `alexandria[].feedbackRef` | Short feedback reference string used to track the query result. |
+| `alexandria[].feedbackToken` | Opaque token string passed back to submit feedback on the specific result. |
+| `alexandria[].provider` | Identifier of the data source provider, which is `github-com`. |
+
 ### Notes
 
-- Data comes from GitHub through Firecrawl Alexandria and is returned as the source publishes it.
+- You must supply either `repo` (formatted as `owner/name` or paired with `owner`) or `url` pointing to the repository or specific advisory.
+- Pagination is handled using `cursor` tokens returned from previous pages, ordered newest first by default via `sort` and `direction`.
+- Unknown repositories or advisories return a `not_found` error status.
+- To search across all public advisories rather than a single repository, use [github/search-advisories](/apis/github/search-advisories) or inspect individual advisories via [github/advisory](/apis/github/advisory).
+- Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing
 

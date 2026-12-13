@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/resident-advisor/artist` with the bod
 
 ## Details
 
-A Resident Advisor artist profile by numeric id or RA slug: name, image, status, follower and upcoming-event counts, links, country and home area, biography, and up to 20 upcoming events with venue and area time zone.
+Returns profile details and up to 20 upcoming events for a Resident Advisor artist, including their name, biography, country, follower count, and external links. It requires exactly one identifier: an `artist_id`, an RA `slug`, or a full profile `url`. You can also configure the number of returned events using the `events_limit` parameter.
 
-### When to use
+### Use cases
 
-You have an artist id (from `search` or an event's `artists[].id`), an RA slug, or a pasted `https://ra.co/dj/{slug}` URL and need the profile or upcoming dates.
+- Display an artist's biography, country of origin, and follower counts on a booking profile.
+- Fetch an artist's tour schedule using an artist ID obtained from [resident-advisor/search](/apis/resident-advisor/search).
+- Resolve an artist's profile metadata directly from a pasted RA web URL.
+- Extract venue and timezone information for upcoming appearances from an event's artist lineup via [resident-advisor/event](/apis/resident-advisor/event).
 
 ### Request
 
@@ -110,9 +113,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria` | A list containing query execution results, status messages, and response metadata. |
+| `alexandria[].alexandriaId` | The unique internal tracking hash for the request execution. |
+| `alexandria[].capability` | The specific service endpoint that processed the request, such as `events/artist`. |
+| `alexandria[].error` | An object detailing error information if the query failed validation or execution. |
+| `alexandria[].error.code` | A machine-readable error classification string, such as `missing_option`. |
+| `alexandria[].error.message` | A human-readable explanation of why the query failed. |
+| `alexandria[].error.status` | The HTTP status code associated with the error result, such as 400. |
+| `alexandria[].provider` | The data source provider key corresponding to the requested endpoint, such as `ra-co`. |
+
 ### Notes
 
-- Data comes from Resident Advisor through Firecrawl Alexandria and is returned as the source publishes it.
+- Exactly one of `artist_id`, `slug`, or `url` must be provided in the request body; omitting all three will trigger a 400 error.
+- `artist_id` accepts numeric strings up to 12 digits, while `slug` must match `^[A-Za-z0-9_-]{1,80}$`.
+- The `events_limit` parameter controls how many upcoming dates are returned, defaulting to 20.
+- Artist IDs can be located through [resident-advisor/search](/apis/resident-advisor/search) or extracted from individual listings via [resident-advisor/event](/apis/resident-advisor/event).
+- Data comes from Resident Advisor and is returned as the source publishes it.
 
 ### Pricing
 

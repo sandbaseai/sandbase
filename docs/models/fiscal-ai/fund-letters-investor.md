@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/fund-letters-investor` with
 
 ## Details
 
-One firm's full fund-letters profile.
+This endpoint returns an investment firm's fund-letter profile based on analysis of its published letters. It requires an investor identifier string to retrieve the firm's strategic focus, commentary patterns, and investment history.
 
-### When to use
+### Use cases
 
-Call to understand how a firm invests before weighting what it says about a company. The profile is derived from its own letters rather than from marketing material.
+- Evaluate an investment firm's historical positioning and philosophy before reviewing its commentary on specific assets.
+- Cross-reference an investor's stated portfolio strategy against their reported institutional holdings.
+- Assess the credibility and past focus areas of fund managers authoring market commentary.
+- Build analytical profiles of fund managers based on primary letter disclosures rather than external marketing.
 
 ### Request
 
@@ -109,9 +112,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing the provider response objects and request metadata. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal tracking hash for the request execution. |
+| `alexandria[].capability` | The specific capability called within the service, returning 'fund-letters/investor'. |
+| `alexandria[].error` | Object containing error details if the request parameters failed validation or could not be processed. |
+| `alexandria[].error.code` | Error code identifier indicating the category of failure, such as 'invalid_option'. |
+| `alexandria[].error.message` | Descriptive text detailing why the request was rejected by the provider. |
+| `alexandria[].error.status` | HTTP status code associated with the provider error, such as 400. |
+| `alexandria[].provider` | Identifier string for the upstream data source, set to 'fiscal-ai'. |
+| `alexandria[].providerRequestId` | UUID assigned to the transaction by the upstream provider. |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- The required `investorId` parameter is permanent and can be obtained via the [fiscal-ai/fund-letters-investors](/apis/fiscal-ai/fund-letters-investors) endpoint.
+- Passing invalid or placeholder identifiers will result in a 400 status error with code `invalid_option`.
+- You can review specific letters referenced in the profile using [fiscal-ai/fund-letters-detail](/apis/fiscal-ai/fund-letters-detail).
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 

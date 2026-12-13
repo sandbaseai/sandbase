@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/huggingface/datasets` with the body a
 
 ## Details
 
-Search and list datasets by free text, author, task category, language, license, size category and tags, sorted by downloads, likes, trending, last modified or created; up to 100 per page with an opaque cursor. Each result carries license, downloads, likes, task categories, size and gating.
+This API searches and retrieves Hugging Face datasets based on criteria such as text query, author, language, task category, license, size category, and tags. It returns a paginated list of matching dataset repositories along with their download metrics, like counts, licensing details, and associated task metadata. All filter parameters are optional.
 
-### When to use
+### Use cases
 
-Search and list datasets by free text, author, task category, language, license, size category and tags, sorted by downloads, likes, trending, last modified or created; up to 100 per page with an opaque cursor. Each result carries license, downloads, likes, task categories, size and gating.
+- Find open-source text classification datasets under permissive licenses like Apache 2.0 or MIT.
+- Identify trending or heavily downloaded robotics datasets for machine learning research.
+- Track datasets created by a specific organization or author user.
+- Filter corpora by language code and dataset size tier for training language models.
 
 ### Request
 
@@ -168,9 +171,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of dataset records returned in the current response page. |
+| `has_more` | Boolean indicator showing whether additional pages of dataset results are available. |
+| `next_cursor` | Opaque cursor string to pass into the subsequent request to fetch the next page of results. |
+| `results[].id` | The unique Hugging Face repository identifier in author/dataset-name format. |
+| `results[].downloads_30d` | Total number of times the dataset was downloaded over the previous 30-day window. |
+| `results[].downloads_all_time` | Total lifetime download count for the dataset repository. |
+| `results[].likes` | Total number of likes the dataset repository has received from community users. |
+| `results[].license` | Primary license identifier applied to the dataset, such as cc-by-nc-sa-4.0 or apache-2.0. |
+| `results[].task_categories[]` | List of standardized machine learning task categories associated with the dataset, such as robotics or text-generation. |
+| `results[].size_categories[]` | Size range classification bucket representing the row or sample count, such as 1K<n<10K or n>1T. |
+
 ### Notes
 
-- Data comes from Hugging Face through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination relies on the opaque `next_cursor` string returned in the response, which should be passed into the `cursor` request parameter.
+- Sorting is always descending based on the selected `sort` key, defaulting to `downloads`.
+- Detailed repository file lists or metadata can be explored further using [huggingface/dataset](/apis/huggingface/dataset), and model equivalents are available via [huggingface/models](/apis/huggingface/models).
+- Data comes from Hugging Face and is returned as the source publishes it.
 
 ### Pricing
 

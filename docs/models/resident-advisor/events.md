@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/resident-advisor/events` with the bod
 
 ## Details
 
-Event listings for one RA area and a local date window (default: today and the next 7 days), page by page. Optional genre slug and title keyword filters, sort by date or by attendance. Each row carries the RA event id, local date and start/end times with the area's IANA time zone, venue, artists, genres, promoters, ticketed flag, promoter-entered display price and attendance counts; the response also carries genre and event-type facets for the window. Availability and structured ticket prices are in `event`.
+The Resident Advisor Events API returns paginated event listings, genre facets, and event-type aggregations for a specified Resident Advisor area and date range. It requires a valid `area_id` and accepts optional filters for dates, genre slugs, keywords, and sorting preferences. Successful responses provide venue details, lineups, promoter information, and attendance counts for matching events.
 
-### When to use
+### Use cases
 
-Discover events by city and date; take `area_id` from `areas` and chain each `events[].id` into `event` for tickets.
+- Discover upcoming electronic music events across a specific metropolitan area for a given week.
+- Filter nightlife events in a city by specific musical genre slugs like techno or house.
+- Rank local area events by attendee count to surface the most popular parties.
+- Collect event identifiers to query detailed ticket tiers and availability from the event endpoint.
 
 ### Request
 
@@ -143,9 +146,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria` | Array containing execution status, results, and provider responses for the requested operation. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the specific API transaction. |
+| `alexandria[].capability` | The specific capability invoked for the request, such as `events/events`. |
+| `alexandria[].error.code` | String code indicating the category of failure, such as `not_found`. |
+| `alexandria[].error.message` | Human-readable description of why the request failed, such as an invalid area identifier. |
+| `alexandria[].error.status` | HTTP status code integer representing the outcome of the downstream provider query. |
+| `alexandria[].provider` | The identifier of the underlying service provider, such as `ra-co`. |
+| `alexandria[].providerRequestId` | UUID tracking the specific request dispatched to the upstream provider. |
+
 ### Notes
 
-- Data comes from Resident Advisor through Firecrawl Alexandria and is returned as the source publishes it.
+- Retrieve valid 16-bit integer area identifiers using [resident-advisor/areas](/apis/resident-advisor/areas) before querying events.
+- Date parameters `date_from` and `date_to` must match the `YYYY-MM-DD` format, spanning a maximum window of 366 days.
+- Pagination is 1-based using `page` and `page_size`, defaulting to 20 events per page.
+- Individual event IDs returned by successful queries can be passed into [resident-advisor/event](/apis/resident-advisor/event) to retrieve structured ticket pricing and availability.
+- Data comes from Resident Advisor and is returned as the source publishes it.
 
 ### Pricing
 

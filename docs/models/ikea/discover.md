@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/ikea/discover` with the body above mi
 
 ## Details
 
-Discover product cards on the first page of an IKEA category in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts such as /us/en/, /gb/en/, /de/de/, /ae/ar/ or /jp/ja/), with prices in that market's currency. Partial collection only; no filtering or pagination. Follow a returned product URL for detail.
+The IKEA Discover API retrieves product cards and localized prices displayed on the first page of an IKEA category page. It requires a canonical category URL from a supported country and language storefront on www.ikea.com or regional IKEA domains. The returned data serves as an entry point for listing basic product items and their respective URLs for further querying.
 
-### When to use
+### Use cases
 
-Discover product cards on the first page of an IKEA category in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts such as /us/en/, /gb/en/, /de/de/, /ae/ar/ or /jp/ja/), with prices in that market's currency. Partial collection only; no filtering or pagination. Follow a returned product URL for detail.
+- Extract initial product listings and pricing across specific localized IKEA storefronts.
+- Identify top-level catalog items within a category to monitor catalog changes over time.
+- Collect localized product URLs from a category page to query detailed item information.
+- Audit localized currency and base pricing for introductory category items across international markets.
 
 ### Request
 
@@ -108,9 +111,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of response objects containing operation results or errors from the provider. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier generated for the execution request. |
+| `alexandria[].capability` | The capability executed by the provider, such as products/discover. |
+| `alexandria[].error.code` | Machine-readable error classification string indicating why the request failed. |
+| `alexandria[].error.message` | Detailed text describing the validation or processing failure, including pattern mismatch details. |
+| `alexandria[].error.status` | HTTP status code integer associated with the error condition. |
+| `alexandria[].feedbackRef` | Alphanumeric reference key used to trace feedback or report issues for this transaction. |
+| `alexandria[].feedbackToken` | Signed token string used to submit feedback or review request context. |
+| `alexandria[].provider` | Identifier string for the upstream data provider handling the request. |
+| `creditsCost` | Number of credits deducted for processing the API request. |
+
 ### Notes
 
-- Data comes from IKEA through Firecrawl Alexandria and is returned as the source publishes it.
+- URLs must strictly match the category path pattern (ending in `/cat/{id}/`) without query parameters or fragments; product page URLs (`/p/...`) will return a 400 validation error.
+- Only the first page of the category is returned, as filtering and pagination options are not supported.
+- To look up detailed product configurations discovered via category listings, use the [ikea/variants](/apis/ikea/variants) API.
+- Data comes from IKEA and is returned as the source publishes it.
 
 ### Pricing
 

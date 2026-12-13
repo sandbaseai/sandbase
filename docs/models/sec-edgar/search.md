@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/search` with the body above
 
 ## Details
 
-EDGAR full-text search across every filer since 2001, including the 8-Ks and press-release exhibits that disclose licensing, collaboration and acquisition deals: filter by phrase, form types, filing-date range and CIK. Returns 100 hits per page with accession number, form, filer names and CIKs, 8-K item codes, period and direct document URLs. Use it for cross-company questions such as 8-K Item 1.01 license agreements or Item 2.02 results this quarter. Pass `snippets` to also fetch the matched document of the first hits and return the sentences containing the query (EDGAR's index returns no highlights itself).
+This endpoint executes full-text searches across SEC EDGAR filings submitted since 2001. It accepts text queries, filer Central Index Keys (CIK), form types, and filing date ranges. Responses return metadata for up to 100 matching filings per page alongside links to source documents and filing directories.
 
-### When to use
+### Use cases
 
-Primary-source deal terms across companies: licensing, collaboration, merger and acquisition agreements as filed, with upfront, milestone, royalty and per-share values. Search forms ["8-K"] for a quoted phrase such as "license agreement" or "merger agreement" over a from/to date range, keep hits whose items include 1.01 (material definitive agreement) or 2.01 (completed acquisition), and pass snippets to get the sentences that state the terms; an EX-99.1 hit is usually the company's press release. sic_codes 2834 and 2836 mark pharmaceutical and biotech filers. Also any other cross-company full-text question, such as 8-K Item 2.02 filings this quarter.
+- Locate Item 1.01 material definitive agreements across 8-K filings to benchmark transaction terms and milestones.
+- Search Form 8-K exhibits for phrases like "merger agreement" or "license agreement" within specific filing date windows.
+- Filter filings for a single company using its CIK to track historical disclosures such as Form 4 insider reports.
+- Identify Form 8-K Item 2.02 earnings releases across companies within a quarterly window.
 
 ### Request
 
@@ -154,9 +157,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `total` | The total number of filings matching the search criteria across all pages. |
+| `count` | The number of filing hit objects returned in the current page, up to 100. |
+| `has_more` | Boolean indicator that is true if additional pages of search results exist. |
+| `hits[].accession_number` | The SEC-assigned unique identifier for the filing in '0000000000-00-000000' format. |
+| `hits[].form` | The submission form type of the filing, such as '4', '8-K', or '10-K'. |
+| `hits[].filing_date` | The date the filing was officially accepted by the SEC, formatted as YYYY-MM-DD. |
+| `hits[].filers[].cik` | The 10-digit Central Index Key identifier of an associated entity or individual filer. |
+| `hits[].document_url` | The direct HTTPS URL to the primary filed document on the SEC website. |
+| `hits[].items` | An array of 8-K disclosure item numbers reported in the filing, such as '1.01' or '2.02'. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- Dates passed to `from` and `to` must follow the `YYYY-MM-DD` pattern; `from` defaults to `2001-01-01` if omitted while setting `to`, and `to` defaults to the current date if omitted while setting `from`.
+- Exact phrase queries in `query` must be wrapped in double quotes.
+- Setting the `snippets` object triggers sentence-level query match extraction directly from the matched document, which the index does not return by default.
+- To look up company identification numbers or browse all recent filings for a specific filer, use [sec-edgar/company](/apis/sec-edgar/company) or [sec-edgar/filings](/apis/sec-edgar/filings).
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

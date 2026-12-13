@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/stockx/get-product` with the body abo
 
 ## Details
 
-One StockX product by url_key or UUID: identity, style code, colorway, retail price, release date, market state (lowest ask, highest bid, last sale, 90-day and annual statistics, volatility, price premium) and the same market state per size variant.
+Returns catalog details, market metrics, and size variant data for a single StockX product. It requires either an `id` (the product slug or UUID) or a full product `url`. An optional `country` parameter controls currency and localized market statistics.
 
-### When to use
+### Use cases
 
-Price and market check for one known product. Use search_products or browse_products to find the url_key; use the variant ids here for size-level get_sales / get_price_levels.
+- Checking current lowest ask, highest bid, and recent sale prices for a specific item.
+- Extracting variant identifiers to query size-specific trade logs or price depth.
+- Analyzing historical market metrics such as 90-day volatility and price premiums across sizes.
+- Retrieving item specifications including style code, colorway, and original retail price.
 
 ### Request
 
@@ -110,9 +113,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of provider execution outcomes and operation payloads. |
+| `alexandria[].alexandriaId` | Unique hex identifier for the specific operation result. |
+| `alexandria[].capability` | The capability invoked by the request, set to `products/get_product`. |
+| `alexandria[].error.code` | Error code string identifying why the request failed, such as `invalid_option`. |
+| `alexandria[].error.message` | Human-readable description explaining why the provided request parameters were rejected. |
+| `alexandria[].error.status` | Numeric HTTP status code corresponding to the error. |
+| `alexandria[].provider` | Identifier of the target service provider (`stockx-com`). |
+| `alexandria[].workflowRunId` | Unique UUID assigned to the execution workflow run. |
+| `creditsCost` | The number of billing credits consumed by the request. |
+
 ### Notes
 
-- Data comes from StockX through Firecrawl Alexandria and is returned as the source publishes it.
+- You must specify either `id` (urlKey slug or UUID matching pattern `^[a-z0-9][a-z0-9-]{1,199}$`) or `url`; omitting both results in an error.
+- Supported `country` values include `US` (pricing in USD) and `GB` (pricing in GBP).
+- To locate a product's `urlKey` or UUID, query [stockx/search-products](/apis/stockx/search-products) or [stockx/browse-products](/apis/stockx/browse-products).
+- Variant identifiers obtained from a successful product response can be passed into [stockx/get-sales](/apis/stockx/get-sales) or [stockx/get-price-levels](/apis/stockx/get-price-levels).
+- Data comes from StockX and is returned as the source publishes it.
 
 ### Pricing
 

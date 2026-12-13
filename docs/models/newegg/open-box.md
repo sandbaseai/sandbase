@@ -63,11 +63,13 @@ Same call via the path form: `POST /v1/api/newegg/open-box` with the body above 
 
 ## Details
 
-Open-box availability on Newegg US for a model number or product keywords: the retailer's Open Box facet, only listings flagged open-box, each with price, in-stock flag and seller. An empty results list means no open-box units are listed right now.
+This API retrieves open-box listings from Newegg US for a specified search query or model number. It requires a text query and supports optional parameters to paginate results and filter exclusively for in-stock items. Returned data includes current item pricing, stock status, product identifiers, and seller information.
 
-### When to use
+### Use cases
 
-Open-box availability on Newegg US for a model number or product keywords: the retailer's Open Box facet, only listings flagged open-box, each with price, in-stock flag and seller. An empty results list means no open-box units are listed right now.
+- Tracking discounted open-box inventory for high-demand computer components and electronics.
+- Alerting users when an open-box unit for a specific hardware model number becomes available.
+- Verifying whether open-box inventory is sold directly by Newegg or by third-party marketplace merchants.
 
 ### Request
 
@@ -150,9 +152,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `results[].item_number` | Unique inventory item identifier assigned by Newegg. |
+| `results[].model_number` | Manufacturer model number for the product. |
+| `results[].in_stock` | Boolean indicating whether the open-box unit is currently available to purchase. |
+| `results[].seller.sold_by_retailer` | Boolean indicating whether the listing is sold directly by Newegg rather than a third-party seller. |
+| `results[].condition.is_open_box` | Boolean confirming the product is listed under Newegg's open-box condition tier. |
+| `has_more` | Boolean indicating if additional pages of open-box results are available. |
+| `observed_at_ms` | Unix epoch timestamp in milliseconds when the listing data was recorded. |
+
 ### Notes
 
-- Data comes from Newegg through Firecrawl Alexandria and is returned as the source publishes it.
+- An empty results array indicates that there are currently no open-box units listed on Newegg matching the query.
+- Pagination is controlled using the page parameter, with next_page providing the subsequent page index when has_more is true.
+- Set in_stock_only to true to filter out open-box items that are out of stock.
+- To query standard retail inventory across all conditions, use [newegg/search](/apis/newegg/search), or retrieve item details by ID with [newegg/product](/apis/newegg/product).
+- Data comes from Newegg and is returned as the source publishes it.
 
 ### Pricing
 

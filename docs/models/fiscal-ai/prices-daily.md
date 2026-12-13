@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/prices-daily` with the body
 
 ## Details
 
-Daily bars for one listing, most recent first.
+Returns split-adjusted daily price bars for a specific security listing, ordered most recent first. Requests require at least one identifier such as fscl, companyKey, ticker, CUSIP, ISIN, FIGI, or CIK, and optionally accept a date range or latest flag. Results are tied directly to the specified listing rather than aggregated across multiple exchanges.
 
-### When to use
+### Use cases
 
-Call for a daily close series. Prices are split-adjusted already, so no correction against prices/splits is needed; the series is per listing, so a cross-listed company answers in whichever listing the identifier denoted.
+- Plotting historical split-adjusted closing price charts for a specific exchange listing.
+- Fetching the single most recent daily close bar for portfolio valuation by setting latest to true.
+- Backtesting equity trading strategies against daily high, low, and close time series.
+- Tracking multi-year stock performance across an inclusive ISO 8601 date window.
 
 ### Request
 
@@ -124,9 +127,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing the query execution results or error details for the requested listing. |
+| `alexandria[].alexandriaId` | Unique hex-encoded string identifier generated for this specific API request. |
+| `alexandria[].capability` | The specific capability name invoked for the query, such as prices/daily. |
+| `alexandria[].error.code` | Machine-readable error code string indicating why the request could not be processed. |
+| `alexandria[].error.message` | Human-readable description explaining the missing parameters or failure reason. |
+| `alexandria[].error.status` | HTTP status code integer associated with the response error. |
+| `alexandria[].feedbackRef` | Short tracking reference code used for support and tracing. |
+| `alexandria[].feedbackToken` | Cryptographic feedback token encoding query execution context. |
+| `alexandria[].provider` | Name of the upstream data provider handling the endpoint. |
+| `creditsCost` | Number of billing credits consumed by executing this query. |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests must include at least one valid identifier: fscl, companyKey, ticker (with exchange), cusip, isin, figi, or cik.
+- Prices are already split-adjusted; for raw corporate actions or unadjusted data, inspect [fiscal-ai/prices-splits](/apis/fiscal-ai/prices-splits).
+- Filter the historical series by supplying inclusive ISO 8601 strings in startDate and endDate, or set latest to true to return only the most recent bar.
+- For minute-by-minute pricing throughout the active market session, use [fiscal-ai/prices-intraday](/apis/fiscal-ai/prices-intraday).
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 

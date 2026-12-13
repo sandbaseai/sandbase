@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/influencers-club/dictionary-niche` wi
 
 ## Details
 
-Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
+The Influencers.club Dictionary Niche API returns a list of standardized niche and category names used to classify content creators. It accepts optional request parameters including a text search query, an offset integer for pagination, and a platform identifier. When called with an empty request body, it returns an array of all available top-level niche labels.
 
-### When to use
+### Use cases
 
-Niche. One upstream call, 0 Firecrawl credits. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/dictionary/public_v1_discovery_classifier_niche_list
+- Populate category dropdown menus and filter controls in creator discovery dashboards.
+- Validate niche filter values before submitting discovery and search API requests.
+- Provide typeahead search suggestions for industry verticals using the search query parameter.
+- Map internal product categories to standardized influencer niche classifications.
 
 ### Request
 
@@ -94,9 +97,23 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[]` | Standardized niche vertical name representing a broad creator domain. |
+| `[]` | Plain-text category label, such as Arts & Design or Automotive & Transportation. |
+| `[]` | Top-level classifier string used as an input filter for creator discovery endpoints. |
+| `[]` | Dictionary taxonomy term identifying an industry vertical. |
+| `[]` | Valid classifier value applicable to specific platforms via the platform query parameter. |
+
 ### Notes
 
-- Data comes from Influencers.club through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination is controlled manually using the numeric offset parameter.
+- Results can be filtered by keyword using the search parameter, or restricted to a specific network using the platform parameter.
+- An empty request payload returns the full list of top-level niche categories.
+- To access more granular categories under each vertical, query [influencers-club/dictionary-sub-niche](/apis/influencers-club/dictionary-sub-niche).
+- Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing
 

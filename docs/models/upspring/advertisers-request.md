@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/upspring/advertisers-request` with th
 
 ## Details
 
-{data: {id, status, refetch_after?, name?, category?, domain?, geo?}}. ready: already available, nothing happens. pending: being fulfilled; poll advertisers/brief.
+This API triggers data fulfillment for an advertiser that is missing or unavailable in the existing index. It accepts a brand's Facebook page ID as the target advertiser identifier. Once requested, the platform initiates data collection so the profile can later be fetched.
 
-### When to use
+### Use cases
 
-Use when advertisers/brief answers not found or status unavailable for an advertiser id you know exists: asks Upspring to source it, then poll advertisers/brief. Idempotent; each new advertiser counts against a daily limit.
+- Triggering data collection when an advertiser lookup returns an unavailable or not found status.
+- Queuing an advertiser for ingestion using a Facebook page ID discovered in an active ad.
+- Ensuring an advertiser profile is prepared before polling for brief summary details.
+- Submitting unindexed brand profiles identified during domain matching workflows.
 
 ### Request
 
@@ -128,9 +131,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing execution logs, provider feedback, and status results for the request. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier assigned to this request transaction. |
+| `alexandria[].capability` | The specific capability executed, here designated as advertisers/request. |
+| `alexandria[].provider` | Name of the service provider handling the request execution. |
+| `alexandria[].providerRequestId` | UUID assigned by the downstream provider for tracking the transaction. |
+| `alexandria[].error.code` | Short machine-readable error string indicating why the request was not fulfilled. |
+| `alexandria[].error.message` | Human-readable description explaining the error encountered during execution. |
+| `alexandria[].error.status` | HTTP status code representing the outcome of the downstream provider call. |
+
 ### Notes
 
-- Data comes from Upspring through Firecrawl Alexandria and is returned as the source publishes it.
+- The input id must be a valid Facebook page ID string obtained from ad metadata or domain search endpoints.
+- Requests are idempotent, though each uniquely requested advertiser counts toward daily account limits.
+- Advertisers can be classified into industry segments defined in [upspring/taxonomy-verticals](/apis/upspring/taxonomy-verticals).
+- Data comes from Upspring and is returned as the source publishes it.
 
 ### Pricing
 

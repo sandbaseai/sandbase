@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/yahoo-auctions-jp/category-facets` wi
 
 ## Details
 
-Category tree position (parent, current, children with counts), top brands and price-range buckets for a Yahoo! Auctions category, optionally narrowed by a keyword. category_id 0 is the root (top-level categories; child counts are not computed at the root).
+This API returns the category hierarchy, brand counts, and price-bracket distributions for Yahoo! Auctions Japan. It accepts an optional category ID, keyword search query, and auction status filter. Category ID 0 represents the root category level.
 
-### When to use
+### Use cases
 
-To discover category ids to pass to search, or to see brand and price distribution for a category or keyword.
+- Discover valid category IDs and child category hierarchies for query filtering.
+- Inspect price bracket distributions across specific auction categories.
+- Identify prominent brands and their listing counts within a product category.
+- Verify whether a category node is a terminal leaf before running item searches.
 
 ### Request
 
@@ -130,9 +133,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `current.id` | The unique numeric identifier of the currently inspected category. |
+| `current.count` | Total number of auction listings present in the current category. |
+| `children[].id` | The numeric identifier for a child subcategory. |
+| `children[].is_leaf` | Boolean flag indicating whether the child category has no further subcategories. |
+| `brands[].name` | Display name of a top brand found within the category. |
+| `brands[].count` | Total number of listings tagged with the specified brand. |
+| `price_ranges[].from` | Lower boundary of the price range bucket in JPY. |
+| `price_ranges[].to` | Upper boundary of the price range bucket in JPY. |
+| `observed_at_ms` | Timestamp in milliseconds when the facet data was captured. |
+
 ### Notes
 
-- Data comes from Yahoo Auctions Japan through Firecrawl Alexandria and is returned as the source publishes it.
+- When category_id is 0 (the root level), parent is null and children[].count returns 0 because top-level child counts are not precomputed.
+- Amounts in price_ranges are denominated in Japanese Yen (JPY).
+- Use discovered category IDs with [yahoo-auctions-jp/search](/apis/yahoo-auctions-jp/search) to retrieve matching item listings.
+- Data comes from Yahoo Auctions Japan and is returned as the source publishes it.
 
 ### Pricing
 

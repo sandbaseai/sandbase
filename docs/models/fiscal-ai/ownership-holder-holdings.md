@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/ownership-holder-holdings` 
 
 ## Details
 
-One position per row, from the holder's side. Paginated: the body also carries a `pagination` block with page, pageSize, totalCount, totalPages, hasNextPage and hasPreviousPage.
+This endpoint returns institutional portfolio holdings and position weights reported on Form 13F for a specific investment fund. It requires an institutional holder identifier (`holderId`), with optional parameters to filter by calendar year, quarter, and pagination bounds.
 
-### When to use
+### Use cases
 
-Call to read ownership from the investor's end rather than the company's - what a fund holds and how it is weighted. The counterpart to institutional-holders, over the same 13F data.
+- Analyze the equity portfolio breakdown and asset weightings of a specific hedge fund or mutual fund.
+- Track how an asset manager adjusts individual stock allocations across consecutive quarters.
+- Inspect an institution's total reported positions for risk exposure analysis.
+- Compare holdings across multiple fund managers using standardized 13F reporting periods.
 
 ### Request
 
@@ -117,9 +120,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique tracking identifier assigned to the request execution. |
+| `alexandria[].capability` | Identifier of the data capability invoked, here ownership/holder-holdings. |
+| `alexandria[].provider` | Name of the upstream data provider handling the request. |
+| `alexandria[].providerRequestId` | Upstream tracking identifier assigned to the transaction. |
+| `alexandria[].error.code` | Short machine-readable error code if parameter validation fails. |
+| `alexandria[].error.message` | Human-readable description of why the request could not be fulfilled. |
+| `alexandria[].error.status` | HTTP status code representing the outcome of the downstream query. |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- Obtain a valid `holderId` using [fiscal-ai/ownership-holders-list](/apis/fiscal-ai/ownership-holders-list) or [fiscal-ai/ownership-institutional-holders](/apis/fiscal-ai/ownership-institutional-holders).
+- Queries default to the latest available quarter unless specified with integer `year` and `quarter` (1 to 4) parameters.
+- Pagination is 1-indexed via `pageNumber`, with `pageSize` supporting up to 250 records per page.
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 

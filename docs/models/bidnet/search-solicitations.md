@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/bidnet/search-solicitations` with the
 
 ## Details
 
-Search BidNet Direct's open or closed solicitations through the public search controller (`/public/solicitations/{open|closed}`). Filters: `keywords`, `location_id` (state id from `list_locations`, e.g. 49 Colorado), `category_id` (NAICS-sector id from `list_categories`, e.g. 320204 Construction), `content_group` (member_agency | state_local | federal), `publish_date` (HOURS_24 | WEEK_1), `sort_by` and `sort_direction`. Pages hold 25 rows (the site ignores a page size); `page` selects one, `next_page` and the continuation say whether more follow. Each row carries the kind (`solicitation` = BidNet-hosted, 10-digit reference number; `notice` = aggregated statewide/federal notice, 12-digit id), title, state, content group, publication and closing dates and the detail URL `get_solicitation` accepts. A filter combination with no matches is a valid empty page with `total_results: 0`.
+This API searches BidNet Direct for open or closed public sector solicitations based on user-supplied criteria. It accepts filters such as keywords, location IDs, category IDs, content groups, and publication dates, returning pages of 25 bid summaries. Each result provides core bid metadata, status details, and references for fetching full solicitation documents.
 
-### When to use
+### Use cases
 
-Find solicitations by keyword, state or category; pass a row's `id` and `kind` (or `detail_url`) to `get_solicitation`.
+- Monitoring newly published government contract solicitations within a specific state or territory.
+- Searching for active construction or utility RFPs using standardized NAICS category IDs.
+- Retrieving closed solicitation records to analyze historical procurement and bidding patterns.
+- Gathering solicitation IDs and detail URLs to fetch complete bid specifications.
 
 ### Request
 
@@ -127,9 +130,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of solicitation items returned in the current response page. |
+| `next_page` | The page number for the next set of results, or null if on the last page. |
+| `total_results` | The total count of solicitations matching the search filters across all pages. |
+| `results[].id` | The unique reference identifier for the solicitation or notice. |
+| `results[].kind` | The bid record type, either 'solicitation' for BidNet-hosted postings or 'notice' for aggregated statewide and federal notices. |
+| `results[].title` | The title or subject line describing the procurement opportunity. |
+| `results[].closing_date` | The bid submission deadline in YYYY-MM-DD format. |
+| `results[].publication_date` | The date the solicitation was published in YYYY-MM-DD format. |
+| `results[].detail_url` | The full BidNet Direct web address for viewing the solicitation details. |
+
 ### Notes
 
-- Data comes from BidNet through Firecrawl Alexandria and is returned as the source publishes it.
+- Results are fixed at 25 items per page; custom page sizes are ignored.
+- The sort_direction parameter must be uppercase ('ASC' or 'DESC'); sending lowercase values returns an HTTP 400 error.
+- Retrieve valid input values for location_id and category_id using [bidnet/list-locations](/apis/bidnet/list-locations) and [bidnet/list-categories](/apis/bidnet/list-categories).
+- Pass a result's id and kind (or detail_url) to [bidnet/get-solicitation](/apis/bidnet/get-solicitation) to retrieve complete solicitation details.
+- Data comes from BidNet and is returned as the source publishes it.
 
 ### Pricing
 

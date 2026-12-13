@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/stockx/get-price-levels` with the bod
 
 ## Details
 
-Order book of a StockX product: open ask (or bid) price levels with the number of orders at each level and the size they belong to.
+This API retrieves the open order book for a StockX product, detailing active ask (sell) or bid (buy) price levels along with order counts and associated sizes. It requires a product slug or UUID, with optional parameters to filter by size variant, transaction type, and market region.
 
-### When to use
+### Use cases
 
-Market depth for a product or one size variant. transaction_type ASK lists sell offers, BID lists buy offers. Paginate with page while next_page is set.
+- Analyzing market depth to evaluate active supply and buyer demand across different price tiers.
+- Tracking the distribution of open asks and bids for a specific shoe size variant.
+- Estimating the market price impact when purchasing or offloading multiple units of an item.
+- Visualizing liquidity and spread between buyers and sellers for collectible goods.
 
 ### Request
 
@@ -139,9 +142,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing execution metadata, provider status, and response details for the request. |
+| `alexandria[].alexandriaId` | Hexadecimal identifier string generated for the execution record. |
+| `alexandria[].capability` | The specific capability executed, formatted as 'products/get_price_levels'. |
+| `alexandria[].error.code` | Error classification code, such as 'not_found' when the product cannot be located. |
+| `alexandria[].error.message` | Human-readable description explaining why the request failed. |
+| `alexandria[].error.status` | HTTP status code representing the error state, such as 404. |
+| `alexandria[].provider` | Identifier string for the upstream service provider. |
+| `alexandria[].providerRequestId` | UUID assigned to trace the request within the provider system. |
+| `creditsCost` | The number of platform credits consumed by running this operation. |
+
 ### Notes
 
-- Data comes from StockX through Firecrawl Alexandria and is returned as the source publishes it.
+- Specify 'ASK' in `transaction_type` to list open sell orders or 'BID' to list open buy orders.
+- To view levels for an individual shoe or apparel size, pass the UUID from [stockx/get-product](/apis/stockx/get-product) into `variant_id`.
+- Pagination is controlled using the 1-based `page` index and the `limit` parameter.
+- Setting `country` to 'US' returns values in USD, while 'GB' returns values in GBP.
+- Data comes from StockX and is returned as the source publishes it.
 
 ### Pricing
 

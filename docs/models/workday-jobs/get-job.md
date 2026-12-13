@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/workday-jobs/get-job` with the body a
 
 ## Details
 
-Read one Workday posting through the career site's CXS job API: title, requisition id, full description (text and HTML), primary and additional locations, country, time type, remote type, posting dates, apply URL and hiring entity.
+The Workday Jobs Get Job API extracts full details for a single job posting hosted on Workday, including titles, descriptions, locations, remote types, and requisition IDs. Requests require either a direct job posting URL or a base career site URL paired with an external job path.
 
-### When to use
+### Use cases
 
-With a pasted Workday posting URL, or career_site plus an external_path from search_jobs.
+- Extract full job descriptions and HTML formatting from a pasted Workday posting link.
+- Retrieve structured requisition IDs, hiring entities, and apply links for an automated job board ingestion pipeline.
+- Check location types, remote eligibility, and time commitments for specific Workday listings.
+- Fetch updated posting dates and job statuses using external paths discovered via search endpoints.
 
 ### Request
 
@@ -110,9 +113,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of response objects returned for the job extraction execution. |
+| `alexandria[].alexandriaId` | A unique 64-character hexadecimal identifier representing the platform transaction. |
+| `alexandria[].capability` | The specific operation executed by the API, such as jobs/get_job. |
+| `alexandria[].error.code` | Machine-readable string identifying the error category, such as invalid_option. |
+| `alexandria[].error.message` | Human-readable explanation of why the request failed and which input parameters were missing or invalid. |
+| `alexandria[].error.status` | HTTP status code integer associated with the execution error, such as 400. |
+| `alexandria[].provider` | The internal provider slug handling the request, such as myworkdayjobs-com. |
+| `alexandria[].workflowRunId` | UUID identifying the specific backend workflow execution run. |
+
 ### Notes
 
-- Data comes from Workday Jobs through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require either a full Workday posting URL in 'url' or both 'career_site' and 'external_path' together.
+- Acceptable URL formats include standard myworkdayjobs.com domain patterns as well as myworkdaysite.com recruiting URLs.
+- Sending an empty JSON request body results in an invalid_option error with an HTTP 400 status.
+- Data comes from Workday Jobs and is returned as the source publishes it.
 
 ### Pricing
 

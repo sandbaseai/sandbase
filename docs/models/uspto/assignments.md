@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/uspto/assignments` with the body abov
 
 ## Details
 
-Recorded ownership transfers from the USPTO Assignment Center for one patent property (by patent, application or publication number) or one trademark property (by serial or registration number): each recorded assignment with reel/frame, conveyance type, execution and recordation dates, assignors, assignees and correspondent, plus the property's bibliographic summary.
+This API retrieves recorded ownership transfers and security interest filings from the USPTO Assignment Center for a single patent or trademark. It requires specifying the intellectual property type (`kind`), the identifier string (`property`), and the identifier type (`search_by`).
 
-### When to use
+### Use cases
 
-You need who owns or has a security interest in a patent or trademark, or the reel/frame of a recorded assignment.
+- Verify the current recorded owner or assignee of an issued patent or registered trademark.
+- Check whether a patent or trademark has active security interests or liens recorded by lenders.
+- Retrieve recorded reel and frame numbers along with official assignment document download links.
+- Track chain-of-title history across sequential assignors, assignees, and execution dates.
 
 ### Request
 
@@ -142,7 +145,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
   ],
   "kind": "patent",
   "next_page": null,
-  "observed_at_ms": 1797128329525,
+  "observed_at_ms": 1797184396702,
   "page": 1,
   "property": "11234567",
   "property_summary": {
@@ -167,9 +170,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `assignments[].conveyance` | The legal nature of the transfer, such as an assignment of interest or grant of security interest. |
+| `assignments[].reel_frame` | The USPTO microfilm reel and frame number identifier formatted as reel/frame. |
+| `assignments[].recordation_date` | The date the assignment was recorded at the USPTO, in MM/DD/YYYY format. |
+| `assignments[].execution_date` | The date the assignment agreement was executed, in MM/DD/YYYY format. |
+| `assignments[].assignees[].name` | The full legal name of the entity or individual receiving the property interest. |
+| `assignments[].assignors[].name` | The full legal name of the entity or individual transferring the property interest. |
+| `assignments[].image_url` | A direct URL to download the recorded assignment document, or null if unavailable. |
+| `property_summary.inventionTitle` | The official title of the invention associated with the patent property. |
+| `total_rows` | The total count of recorded assignment records found for the queried property. |
+
 ### Notes
 
-- Data comes from USPTO through Firecrawl Alexandria and is returned as the source publishes it.
+- For patent searches, `search_by` accepts `patentNumber`, `applicationNumber` (digits only, no slashes), or `publicationNumber` (e.g., US20190069740A1; raw digits automatically receive US prefix and A1 suffix).
+- For trademark queries, set `kind` to trademark and `search_by` to either `serialNumber` or `registrationNumber`.
+- Results paginate via the `page` and `rows_per_page` query parameters, with next available page indicated by `next_page`.
+- To look up the underlying patent publication or full patent details, pair this with [uspto/patent-document](/apis/uspto/patent-document).
+- Data comes from USPTO and is returned as the source publishes it.
 
 ### Pricing
 

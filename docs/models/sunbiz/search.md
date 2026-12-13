@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/sunbiz/search` with the body above mi
 
 ## Details
 
-Browse the official alphabetical entity name list from a query. Results can include nearby names, historical registrations and trademarks, not exact matches. Follow next_cursor for the next source page.
+The Florida Sunbiz Search API retrieves a slice of the official Florida Division of Corporations alphabetical entity index based on a search term. It accepts an initial search query and an optional cursor token to step through alphabetical results, returning entity names, document numbers, and registration statuses. This endpoint returns nearby alphabetical entries, historical filings, and trademarks rather than strict exact matches.
 
-### When to use
+### Use cases
 
-Browse the official alphabetical entity name list from a query. Results can include nearby names, historical registrations and trademarks, not exact matches. Follow next_cursor for the next source page.
+- Locating Florida business document numbers when only an approximate legal name is known.
+- Checking the alphabetical proximity and name availability for proposed Florida business registrations.
+- Identifying inactive historical corporate registrations and trademarks sharing similar naming conventions.
+- Paginating through alphabetical registry listings to harvest related entity IDs for detailed retrieval via [sunbiz/entity](/apis/sunbiz/entity).
 
 ### Request
 
@@ -107,9 +110,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `next_cursor` | The pagination token URL used as the cursor parameter to request the subsequent page of alphabetical search results. |
+| `observed_at_ms` | The Unix epoch timestamp in milliseconds when the registry search results were fetched. |
+| `records[]` | A list of entity records located near the search query in Florida's alphabetical registry order. |
+| `records[].document_number` | The state-issued unique registration or document identifier assigned to the Florida entity. |
+| `records[].name` | The full legal name of the entity or registered mark as cataloged in the state index. |
+| `records[].source_url` | The direct URL to the entity detail page on Florida's official Sunbiz portal. |
+| `records[].status` | The operational filing status of the entity, such as 'Active' or 'INACT'. |
+| `scope` | A textual description clarifying that the returned data represents an alphabetical slice containing trademarks and historical names rather than an exact match list. |
+| `source_url` | The source portal URL representing the initial search execution page. |
+
 ### Notes
 
-- Data comes from Florida Sunbiz through Firecrawl Alexandria and is returned as the source publishes it.
+- Pass the value from `next_cursor` into the `cursor` request parameter along with the original `query` to paginate through subsequent alphabetical entries.
+- Results return items ordered alphabetically from the query point onward; queries do not restrict results to exact matches and may return nearby inactive names or trademarks.
+- To look up comprehensive filing information for a specific record found in the results, pass the `records[].document_number` to [sunbiz/entity](/apis/sunbiz/entity).
+- Data comes from Florida Sunbiz and is returned as the source publishes it.
 
 ### Pricing
 

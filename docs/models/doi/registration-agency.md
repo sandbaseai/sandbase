@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/doi/registration-agency` with the bod
 
 ## Details
 
-Which registration agency (Crossref, DataCite, mEDRA, JaLC, EIDR, KISTI, ...) registered each DOI, for up to 50 DOIs in one `GET /doiRA/{a},{b},...` request. Unregistered DOIs are reported per row; the call fails with `not_found` only when none of them is registered.
+The DOI Registration Agency API identifies which registration agency (such as Crossref, DataCite, or mEDRA) manages a given set of DOIs. It accepts an array of 1 to 50 DOIs and returns the registration details or status for each identifier. Use this endpoint to verify DOIs and determine where to direct subsequent metadata queries.
 
-### When to use
+### Use cases
 
-Triage a list of DOIs before fetching metadata: which are real, and which agency's metadata service will answer.
+- Verify whether submitted DOI strings are actively registered before running downstream ingestion pipelines.
+- Route metadata lookup jobs to the specific registration agency responsible for each DOI.
+- Filter out invalid or unregistered DOIs from bibliographic reference lists.
+- Categorize research outputs and datasets across Crossref, DataCite, and regional DOI agencies.
 
 ### Request
 
@@ -110,9 +113,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of response objects containing query results or error reports. |
+| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier for the request record. |
+| `alexandria[].capability` | The internal capability string describing the operation that was performed. |
+| `alexandria[].error.code` | Machine-readable error classification string if the request or parameter validation failed. |
+| `alexandria[].error.message` | Human-readable explanation of why the input or request was rejected. |
+| `alexandria[].error.status` | Standard HTTP error status integer returned for the failure. |
+| `alexandria[].feedbackRef` | Alphanumeric reference key used for support and query diagnostics. |
+| `alexandria[].provider` | Identifier of the provider system that handled the verification request. |
+
 ### Notes
 
-- Data comes from DOI through Firecrawl Alexandria and is returned as the source publishes it.
+- The request parameter `dois` accepts a minimum of 1 and a maximum of 50 DOI strings per call.
+- Each individual DOI string must be at least 7 characters in length.
+- After resolving which agency manages a DOI, retrieve its bibliographic records using [doi/metadata](/apis/doi/metadata).
+- Data comes from DOI and is returned as the source publishes it.
 
 ### Pricing
 

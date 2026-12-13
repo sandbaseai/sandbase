@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/discogs/artist-releases` with the bod
 
 ## Details
 
-Releases by an artist (their discography as Discogs credits it), one page at a time: masters and standalone releases as discogs.com groups them, with year, format and label, ordered by year.
+Returns a paginated discography for a given Discogs artist ID, grouping works into master releases and standalone releases ordered by year. Each entry provides metadata including format, record label, year, and thumbnail image links. The request requires an artist ID and optionally accepts pagination and sort parameters.
 
-### When to use
+### Use cases
 
-Releases by an artist (their discography as Discogs credits it), one page at a time: masters and standalone releases as discogs.com groups them, with year, format and label, ordered by year.
+- Displaying a chronological discography on an artist profile page.
+- Cataloging an artist's master albums and distinct standalone singles.
+- Locating Discogs release and master IDs to fetch full tracklists using detail endpoints.
+- Analyzing release year distributions and primary record labels across an artist's career.
 
 ### Request
 
@@ -133,9 +136,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `artist_id` | The numeric ID of the artist on Discogs. |
+| `count` | The number of release records returned in the current page. |
+| `pagination.page` | The current page number of the paginated results. |
+| `pagination.pages` | The total number of available pages for the artist's releases. |
+| `pagination.total` | The total number of releases associated with the artist. |
+| `releases[].id` | The Discogs ID for the item, representing either a master release ID or an individual release ID. |
+| `releases[].type` | The entry category, either 'master' for release groups or 'release' for standalone items. |
+| `releases[].title` | The title of the release or master entry. |
+| `releases[].main_release_id` | The ID of the primary release associated with a master entry, or null for standalone releases. |
+| `releases[].year` | The four-digit release year, or null if unrecorded. |
+
 ### Notes
 
-- Data comes from Discogs through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination is configured via 'page' (1-based) and 'per_page' (ranging from 1 to 100 items).
+- Sorting only supports the 'year' field; other fields such as title or format are rejected.
+- Data comes from Discogs and is returned as the source publishes it.
 
 ### Pricing
 

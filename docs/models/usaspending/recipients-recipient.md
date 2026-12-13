@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/usaspending/recipients-recipient` wit
 
 ## Details
 
-Recipient profile by USAspending recipient_id (hash with -C/-P/-R level) or 12-character UEI: names, identifiers, parent, business types, location and transaction obligations for the latest 12 months or a fiscal year, plus per-fiscal-year obligations for the years requested.
+This API retrieves profile and obligation data for a federal award recipient, including identifiers, business classifications, location details, and parent organization links. Requests require either a USAspending recipient ID or a 12-character Unique Entity Identifier (UEI). It can calculate obligations for the trailing 12 months or return breakdowns for specified fiscal years.
 
-### When to use
+### Use cases
 
-Recipient profile by USAspending recipient_id (hash with -C/-P/-R level) or 12-character UEI: names, identifiers, parent, business types, location and transaction obligations for the latest 12 months or a fiscal year, plus per-fiscal-year obligations for the years requested.
+- Analyzing an organization's annual federal obligation trends across specific fiscal years.
+- Validating recipient entity details and registered business types using their 12-character UEI.
+- Mapping parent-subsidiary corporate structures for federal contractors and grantees.
+- Auditing trailing 12-month federal funding received by a specific vendor.
 
 ### Request
 
@@ -110,9 +113,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique hex-encoded string identifying the execution transaction. |
+| `alexandria[].capability` | The API endpoint identifier handling the query, such as recipients/recipient. |
+| `alexandria[].error.code` | Machine-readable string code indicating the failure reason, such as missing_option. |
+| `alexandria[].error.message` | Text explanation detailing the parameter validation or execution issue. |
+| `alexandria[].error.status` | HTTP status code representing the error state, such as 400 for a bad request. |
+| `alexandria[].feedbackRef` | Alphanumeric reference token used for operational logging and request tracking. |
+| `alexandria[].provider` | Identifies the underlying data platform provider, such as usaspending-gov. |
+
 ### Notes
 
-- Data comes from USAspending through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require either recipient_id (a 36-character UUID followed by -C, -P, or -R) or a 12-character alphanumeric uei.
+- Using uei triggers an upstream search lookup that increases latency; use recipient_id directly when known.
+- Specify fiscal_year for a single period's headline totals, or pass an array of numbers in fiscal_years to break down historical obligations.
+- For individual contract or grant details associated with a recipient, query [usaspending/awards-award-search](/apis/usaspending/awards-award-search) or [usaspending/awards-transactions](/apis/usaspending/awards-transactions).
+- Data comes from USAspending and is returned as the source publishes it.
 
 ### Pricing
 

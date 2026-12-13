@@ -51,11 +51,14 @@ Same call via the path form: `POST /v1/api/bidnet/list-locations` with the body 
 
 ## Details
 
-The states and territories BidNet Direct files solicitations under, with the live count of open bids in each and the `location_id` that `search_solicitations` takes (from `/public/solicitations/categories/byLocations`).
+This API returns the full list of US states and territories covered by BidNet Direct, along with the current count of open bids in each. It requires no request parameters. The returned identifiers can be used to scope queries in other endpoints.
 
-### When to use
+### Use cases
 
-Look up a state's `location_id` or compare open-bid volume across states.
+- Retrieve a state or territory's ID to filter solicitation queries.
+- Compare open procurement bid volumes across different states.
+- Build state-level navigation menus linking to BidNet solicitation portals.
+- Track which jurisdictions currently have zero active solicitations.
 
 ### Request
 
@@ -90,9 +93,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of states and territories returned in the response. |
+| `locations[].id` | The unique numeric identifier string for the location, used as a filter parameter in solicitation searches. |
+| `locations[].name` | The display name of the state or territory. |
+| `locations[].open_count` | The number of active, open solicitations currently filed under this location. |
+| `locations[].listing_url` | The public BidNet URL displaying all solicitations for this location. |
+| `locations[].slug` | The URL-friendly lowercase name of the location. |
+| `locations[].slug_id` | The combined slug and ID string used in the listing page URL path. |
+| `observed_at_ms` | The timestamp when the location data was retrieved, formatted as milliseconds since the Unix epoch. |
+| `source_url` | The origin URL from which the location counts were collected. |
+
 ### Notes
 
-- Data comes from BidNet through Firecrawl Alexandria and is returned as the source publishes it.
+- The request body is empty; this endpoint takes no input arguments and does not paginate.
+- Pass the returned `locations[].id` values to [bidnet/search-solicitations](/apis/bidnet/search-solicitations) to search bids within a specific state or territory.
+- Locations with no active postings are included in the results with an `open_count` of 0.
+- Data comes from BidNet and is returned as the source publishes it.
 
 ### Pricing
 

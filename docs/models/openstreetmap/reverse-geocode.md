@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/openstreetmap/reverse-geocode` with t
 
 ## Details
 
-Reverse-geocode a coordinate with Nominatim (`GET nominatim.openstreetmap.org/reverse`, jsonv2): the nearest place at the requested `zoom` (18 building, 16 street, 14 suburb, 10 city, 3 country) with its OSM type/id, address and bounding box. Give `lat` and `lon`, or a pasted Nominatim reverse URL in `url`. One Nominatim request per call; the output carries the ODbL `attribution`.
+This API reverse-geocodes coordinate pairs to find the nearest OpenStreetMap place, address components, and bounding box. It requires either numeric `lat` and `lon` coordinates or a preformed Nominatim reverse `url`. You can optionally adjust the level of detail with `zoom` and request specific localization using the `language` parameter.
 
-### When to use
+### Use cases
 
-You have a lat/lon and need the OSM object and address there.
+- Resolving mobile device GPS coordinates to a physical street address.
+- Finding the administrative municipality or country boundary encompassing a specific point.
+- Retrieving the OpenStreetMap object type and ID for a building located at known coordinates.
+- Displaying localized address names in a designated language using BCP-47 codes.
 
 ### Request
 
@@ -114,9 +117,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing the execution results or error details for the geocoding operation. |
+| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier string. |
+| `alexandria[].capability` | The executed operation name, here `places/reverse_geocode`. |
+| `alexandria[].error.code` | Error classification code, such as `invalid_option` when required coordinates are missing. |
+| `alexandria[].error.message` | Human-readable description of the validation or processing failure. |
+| `alexandria[].error.status` | HTTP status code representing the error condition, such as 400. |
+| `alexandria[].provider` | Identifier string for the underlying data service, here `openstreetmap-org`. |
+| `alexandria[].workflowRunId` | UUID tracking the execution run of the request. |
+
 ### Notes
 
-- Data comes from OpenStreetMap through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests must include both `lat` and `lon` or a valid `url` containing those parameters; sending an empty request results in an `invalid_option` error.
+- The `zoom` parameter takes an integer from 0 (country level) to 18 (building level), controlling the geographic granularity of the matched place.
+- For forward geocoding from street addresses to coordinates, use [openstreetmap/geocode](/apis/openstreetmap/geocode).
+- Data comes from OpenStreetMap and is returned as the source publishes it.
 
 ### Pricing
 

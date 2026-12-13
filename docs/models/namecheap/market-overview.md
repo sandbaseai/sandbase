@@ -57,11 +57,13 @@ Same call via the path form: `POST /v1/api/namecheap/market-overview` with the b
 
 ## Details
 
-The Namecheap Market home view for a keyword: every public collection (Popular auctions, Closeouts, AI, SEO Friendly, Buy Now, Completed Listings) with its match count and up to 15 top rows. One call to see where a keyword has inventory before paging with search_auctions.
+This API retrieves an overview of public Namecheap Market collections, including Popular auctions, Closeouts, AI, and other categories. It returns total domain counts alongside a preview of up to 15 top listings per collection. An optional keyword parameter can be supplied to filter results across all collections before running detailed paginated searches.
 
-### When to use
+### Use cases
 
-Get per-collection match counts and a preview for a keyword, or the Market home without a keyword.
+- Checking which market collections contain domain inventory matching a target keyword.
+- Displaying a dashboard overview of trending and top-bidded auctions across Namecheap.
+- Monitoring overall listing volume across major TLD categories such as .ai or .com.
 
 ### Request
 
@@ -118,9 +120,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `collections[].heading` | Display name of the collection, such as 'Popular', 'Closeouts', or 'AI'. |
+| `collections[].slug` | URL segment identifier for the collection category. |
+| `collections[].total_count` | Total number of domain listings matching the query in this collection. |
+| `collections[].count` | Number of preview listings returned in the sales array, up to 15. |
+| `collections[].sales[].domain` | The fully qualified domain name listed for sale. |
+| `collections[].sales[].min_bid` | Minimum allowed amount for the next bid in whole currency units. |
+| `collections[].sales[].bid_count` | Total count of bids placed on the auction listing. |
+| `collections[].sales[].end_date` | ISO 8601 UTC timestamp indicating when the auction listing closes. |
+| `observed_at_ms` | Unix epoch timestamp in milliseconds when the market data was retrieved. |
+
 ### Notes
 
-- Data comes from Namecheap through Firecrawl Alexandria and is returned as the source publishes it.
+- The keywords parameter accepts comma-separated values (combining them as OR) matching the regex pattern ^[A-Za-z0-9,. -]+$.
+- Each collection returns a maximum preview of 15 listings; use [namecheap/search-auctions](/apis/namecheap/search-auctions) to retrieve paginated results for a specific search.
+- Sending an empty request body returns default market collections without keyword filtering.
+- Data comes from Namecheap and is returned as the source publishes it.
 
 ### Pricing
 

@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/bbb/complaints` with the body above m
 
 ## Details
 
-One page (10) of the public complaint history for a BBB business identified by profile URL or bbb_id + business_id: complaint type, status, date, redacted text and business/consumer responses, with per-type and per-status counts, optional type/status filters, and the profile's complaint totals (all, closed in 3 years, closed in 12 months).
+This API retrieves public complaint records, resolution histories, and category counts for a Better Business Bureau business profile. Each successful response provides up to 10 complaints alongside aggregate totals covering all-time, 3-year, and 12-month periods. Requests require either a direct BBB profile URL or both a BBB office ID and business ID.
 
-### When to use
+### Use cases
 
-One page (10) of the public complaint history for a BBB business identified by profile URL or bbb_id + business_id: complaint type, status, date, redacted text and business/consumer responses, with per-type and per-status counts, optional type/status filters, and the profile's complaint totals (all, closed in 3 years, closed in 12 months).
+- Analyzing consumer dispute trends and recurring product failure issues for target merchants.
+- Evaluating merchant dispute resolution rates and response consistency during vendor due diligence.
+- Benchmarking competitor complaint volumes and resolution statuses across 12-month and 3-year windows.
+- Verifying that customer issues were formally answered or resolved according to BBB tracking standards.
 
 ### Request
 
@@ -116,9 +119,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique alphanumeric execution identifier assigned to the request. |
+| `alexandria[].capability` | Downstream endpoint capability called, such as businesses/complaints. |
+| `alexandria[].error.code` | Short machine-readable error string returned when request parameters are invalid. |
+| `alexandria[].error.message` | Text explanation describing why the request could not be fulfilled. |
+| `alexandria[].error.status` | HTTP status code corresponding to the error, such as 400. |
+| `alexandria[].feedbackRef` | Short alphanumeric tracking token used to reference this specific query. |
+| `alexandria[].feedbackToken` | Encoded security and diagnostic string associated with the API call. |
+| `alexandria[].provider` | Identifier of the internal provider servicing the BBB complaint request. |
+
 ### Notes
 
-- Data comes from BBB through Firecrawl Alexandria and is returned as the source publishes it.
+- You must supply either a full BBB profile `url` or both `bbb_id` and `business_id`, which can be retrieved using [bbb/search](/apis/bbb/search).
+- Pagination is controlled via the `page` parameter from 1 to 100, returning 10 complaints per page sorted newest first.
+- Optional filters `complaint_type` and `status` accept slug strings to narrow results to specific issue categories or resolution states.
+- To access overall rating grades, accreditation status, or general profile metadata, use [bbb/profile](/apis/bbb/profile).
+- Data comes from BBB and is returned as the source publishes it.
 
 ### Pricing
 

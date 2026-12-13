@@ -1,0 +1,51 @@
+{
+  "name": "particle/rankings-show-summary",
+  "display_name": "Particle Rankings Show Summary",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use for how big a show is on the charts in one call: its best rank and how widely it charts.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/rankings-show-summary"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "<id>",
+        "description": "Podcast slug (for example all-in), Particle id, or numeric Apple collection id. Take slugs from responses; a constructed slug returns 404."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.05
+  },
+  "readme": "# Particle Rankings Show Summary API\n\nThe Particle Rankings Show Summary endpoint returns an aggregated summary of a podcast's chart presence across platforms, categories, and countries, including its best rank. It requires a show identifier passed in the request body, such as an official podcast slug, a Particle ID, or an Apple collection ID. When successful, it condenses broad charting metrics into a single record.\n\n## Use cases\n\n- Evaluate the overall chart reach and performance of a podcast across multiple ranking platforms in a single call.\n- Determine the highest chart position a podcast has reached across all tracked charts.\n- Measure how widely a show charts by comparing counts of distinct categories and countries.\n- Quickly qualify potential podcast advertising targets based on their peak chart placements.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/rankings-show-summary\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Podcast slug (for example all-in), Particle id, or numeric Apple collection id. Take slugs from responses; a constructed slug returns 404. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"dbfce4642a276979c89e6bdc90058df424f31cf5bf486225c9054c21b297061b\",\n      \"capability\": \"rankings/show/summary\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"Particle has no record with this id. Take ids and slugs from a search response.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"aR0I_cUoKi6\",\n      \"feedbackToken\": \"v1.WyJkYmZjZTQ2NDJhMjc2OTc5Yzg5ZTZiZGM5MDA1OGRmNDI0ZjMxY2Y1YmY0ODYyMjVjOTA1NGMyMWIyOTcwNjFiIiwicGFydGljbGUiLCJyYW5raW5ncy9zaG93L3N1bW1hcnkiLDE3OTcxODA5NzBd.V...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"particle\",\n      \"providerRequestId\": \"acfd77d7-dacf-45bc-85c3-ec4413d6f005\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria[].alexandriaId` | Unique internal identifier for the execution of this capability. |\n| `alexandria[].capability` | The capability name executed, such as rankings/show/summary. |\n| `alexandria[].error.code` | Machine-readable error classification string returned when a record cannot be found. |\n| `alexandria[].error.message` | Human-readable description explaining why the request failed. |\n| `alexandria[].error.status` | HTTP status code corresponding to the error, such as 404. |\n| `alexandria[].provider` | The data provider that handled the request, here set to particle. |\n| `alexandria[].providerRequestId` | Provider-specific request tracking UUID. |\n\n## Notes\n\n- The id field accepts an official podcast slug, a Particle ID, or a numeric Apple collection ID; manually constructed slugs return a 404 error.\n- Valid podcast identifiers and slugs can be discovered using [particle/podcasts-search](/apis/particle/podcasts-search).\n- To view historical ranking trajectories instead of an aggregated summary, use [particle/rankings-show-history](/apis/particle/rankings-show-history).\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.05 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/rankings-show-summary",
+  "created_at": "2026-12-13T12:49:59.881Z"
+}

@@ -61,11 +61,13 @@ Same call via the path form: `POST /v1/api/companies-house/insolvency` with the 
 
 ## Details
 
-Read published insolvency cases for a company with an available insolvency page. An unavailable route is not evidence of no cases.
+The Companies House Insolvency API retrieves published insolvency case records for a specified UK company. It accepts an 8-character company number to query filing histories and case proceedings. Note that an unavailable response or missing record route does not confirm the absence of insolvency proceedings.
 
-### When to use
+### Use cases
 
-Read published insolvency cases for a company with an available insolvency page. An unavailable route is not evidence of no cases.
+- Checking whether a prospective commercial partner or supplier has active insolvency cases filed against them.
+- Monitoring existing client portfolios for updates regarding liquidation, administration, or receivership.
+- Verifying published insolvency histories during corporate due diligence investigations.
 
 ### Request
 
@@ -111,9 +113,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | A list of execution records and provider dispatch details for the insolvency inquiry. |
+| `alexandria[].alexandriaId` | Unique internal identifier for the specific execution entry. |
+| `alexandria[].capability` | The capability route invoked for this request, such as 'companies/insolvency'. |
+| `alexandria[].error.code` | Error code string returned by the execution, such as 'provider_unavailable'. |
+| `alexandria[].error.message` | Human-readable description explaining why the insolvency data could not be retrieved. |
+| `alexandria[].error.retryAfterSeconds` | Recommended wait duration in seconds before attempting the request again. |
+| `alexandria[].error.status` | Standard HTTP status code representing the error state, such as 503. |
+| `alexandria[].providerRequestId` | Unique request identifier string assigned to trace the upstream call. |
+
 ### Notes
 
-- Data comes from Companies House through Firecrawl Alexandria and is returned as the source publishes it.
+- The 'company_number' input must be exactly 8 characters matching the pattern '^[A-Z0-9]{8}$', including any uppercase prefixes and leading zeros.
+- An unavailable response or endpoint does not verify that no insolvency cases exist; upstream provider errors may prompt a retry interval via 'retryAfterSeconds'.
+- To look up basic entity details and determine the current status before querying insolvency records, check [companies-house/company](/apis/companies-house/company).
+- Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing
 

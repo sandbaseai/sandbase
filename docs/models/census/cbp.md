@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/census/cbp` with the body above minus
 
 ## Details
 
-County Business Patterns for one NAICS industry: establishments, March employment and annual and first-quarter payroll for the nation, a state, every state, a county or every county in a state, as labeled records with disclosure and noise flags resolved (withheld cells are null with the flag explained). Reads the CBP table (CBP<year>.CB<yy>00CBP) from the keyless data.census.gov backend; NAICS levels from 2-digit sectors to 6-digit industries.
+Returns County Business Patterns (CBP) data covering establishment counts, March employment, and payroll for a specified NAICS industry. It accepts geographic filters down to the county level alongside reference years and employment size breakdowns. Withheld or noise-adjusted figures are parsed into structured values with explicit disclosure flags.
 
-### When to use
+### Use cases
 
-Count employers and jobs in an industry for an area: 'How many plastics manufacturers (NAICS 326) are in Ohio and what is their payroll?', 'employment in semiconductor manufacturing (334413) by state', 'manufacturing (31-33) establishments by county in Ohio'. For output measures (shipments, value added) use manufacturing; for any other CBP column use data.
+- Assess total manufacturing establishments and payroll across every county within a specific state.
+- Compare employment and employer counts for semiconductor manufacturing across all 50 states.
+- Analyze annual and first-quarter payroll changes in the plastics and rubber sector at the national level.
+- Examine small business density by filtering employment size classes within a single county.
 
 ### Request
 
@@ -132,9 +135,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Total number of geographic records returned in the response array. |
+| `naics.code` | The queried NAICS industry code, ranging from 2-digit sectors to 6-digit detailed industries. |
+| `naics.label` | The official descriptive title for the queried NAICS industry code. |
+| `records[].annual_payroll_usd_thousands` | Total annual payroll for the area and industry in thousands of US dollars, or null if withheld for disclosure. |
+| `records[].employees` | Total number of paid employees during the pay period including March 12, or null if withheld. |
+| `records[].establishments` | Number of physical business locations operating in the specified industry and area. |
+| `records[].first_quarter_payroll_usd_thousands` | Total payroll paid during the first quarter of the reference year in thousands of US dollars. |
+| `records[].flags` | Object mapping data fields to explanatory status notes regarding data noise adjustments or disclosure withholding. |
+| `records[].geo_id` | Census summary level geographic identifier (such as 0100000US for the entire nation). |
+| `year` | The reference calendar year of the reported business data. |
+
 ### Notes
 
-- Data comes from US Census through Firecrawl Alexandria and is returned as the source publishes it.
+- To retrieve county-level data using a 3-digit county FIPS or '*', you must also supply the parent 'state' parameter.
+- Data withheld to protect company confidentiality returns null values for numeric metrics alongside an explanation in 'records[].flags'.
+- For industry output measures like shipments and value-added rather than basic employer counts, use [census/manufacturing](/apis/census/manufacturing).
+- Data comes from US Census and is returned as the source publishes it.
 
 ### Pricing
 

@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/alibaba/b2b-product` with the body ab
 
 ## Details
 
-Read an Alibaba wholesale product title, MOQ, quantity unit, supplier identity and ordered original-resolution gallery image URLs. Source-advertised facts; availability remains unknown. Any product id works as https://www.alibaba.com/product-detail/_<id>.html.
+This API retrieves product metadata and ordered gallery image URLs from an Alibaba wholesale product listing. It requires a canonical product detail URL containing the product slug and numeric ID. The returned data includes core listing details such as product title, minimum order quantity, unit of measure, and supplier identity.
 
-### When to use
+### Use cases
 
-Read an Alibaba wholesale product title, MOQ, quantity unit, supplier identity and ordered original-resolution gallery image URLs. Source-advertised facts; availability remains unknown. Any product id works as https://www.alibaba.com/product-detail/_<id>.html.
+- Downloading original-resolution product gallery images for catalog syndication.
+- Auditing minimum order quantities and units across competitive wholesale listings.
+- Extracting seller names and origin countries for supplier vetting workflows.
+- Syncing Alibaba product titles and numeric IDs into internal inventory databases.
 
 ### Request
 
@@ -111,9 +114,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the product listing data was captured. |
+| `records[].id` | Numeric product identifier represented as a string. |
+| `records[].title` | Advertised product title as listed on Alibaba. |
+| `records[].minimum_order` | Minimum order quantity (MOQ) required to purchase the item. |
+| `records[].quantity_unit` | Unit of measurement associated with the minimum order, such as "piece". |
+| `records[].source_country` | Two-letter country code representing the location of the supplier. |
+| `records[].supplier_name` | Registered business name of the merchant offering the product. |
+| `records[].images[]` | Direct URL pointing to an original-resolution gallery image for the product. |
+| `records[].availability` | Stock availability status, returning null when stock levels are not explicitly advertised. |
+
 ### Notes
 
-- Data comes from Alibaba through Firecrawl Alexandria and is returned as the source publishes it.
+- The url parameter must match the pattern ^https://www\.alibaba\.com/product-detail/[A-Za-z0-9-]+_[0-9]{1,20}\.html$ without query parameters or URL fragments.
+- If you only have a numeric product ID, construct the URL using an empty slug prefix: https://www.alibaba.com/product-detail/_<id>.html.
+- Data comes from Alibaba and is returned as the source publishes it.
 
 ### Pricing
 

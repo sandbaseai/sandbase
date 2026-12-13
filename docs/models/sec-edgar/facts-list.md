@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/facts-list` with the body a
 
 ## Details
 
-Every XBRL fact of one filer from companyfacts, paged by fact in a deterministic order (taxonomy, tag, unit, then array index): concept, unit, value, start, end, accn, form, filed, fy, fp, frame and is_frame_fact. Restatements are not resolved (the same period and unit can carry several values); fy and fp describe the filing, not the period. Each page re-downloads the document and pins its SHA-256.
+This API retrieves all reported XBRL financial and disclosure facts for an individual filer, ordered deterministically by taxonomy, tag, unit, and array index. Requests require the filer's Central Index Key (CIK) and can optionally be filtered by taxonomy. It returns complete historical fact records, including accession numbers, forms, values, and reporting periods.
 
-### When to use
+### Use cases
 
-Bulk collection of a filer's financial facts. Use concept for one tag.
+- Extracting a company's complete historical financial reporting ledger for local storage or quantitative modeling.
+- Auditing restatements and amendments by comparing multiple values reported for the same period and unit across different filings.
+- Ingesting all DEI (Document and Entity Information) metadata such as shares outstanding across historical quarterly and annual reports.
+- Building full financial statement histories for a filer across us-gaap or ifrs-full taxonomies.
 
 ### Request
 
@@ -133,9 +136,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `cik` | The 10-digit zero-padded Central Index Key identifying the SEC filer. |
+| `publication_id` | The SHA-256 hash pinning the specific source publication version being paged. |
+| `records[].concept` | The XBRL concept identifier formatted as taxonomy prefix and tag name, such as dei:EntityCommonStockSharesOutstanding. |
+| `records[].unit` | The measurement unit for the fact value, such as shares or USD. |
+| `records[].value` | The raw numeric or textual value reported for the XBRL fact. |
+| `records[].accn` | The 20-character SEC accession number of the filing containing this fact. |
+| `records[].fy` | The fiscal year of the filing associated with the reported fact. |
+| `records[].fp` | The fiscal period code of the filing, such as Q1, Q2, Q3, or FY. |
+| `records[].frame` | The standardized CY or FY period frame code assigned to the fact, or null if unassigned. |
+| `records[].is_frame_fact` | Boolean indicating whether the fact serves as the primary data point for the specified frame. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- The `cik` parameter accepts strings with or without leading zeros, and `page_size` defaults to 2000 facts per page.
+- Pagination is pinned using the `continuation` cursor; if the underlying document updates between calls, the request returns an `invalid_input` error with code `publication_changed`.
+- Restatements and multiple amendments are preserved without resolution, meaning identical periods and units can appear multiple times with different values.
+- To retrieve data for a single XBRL tag rather than all company facts at once, use [sec-edgar/concept](/apis/sec-edgar/concept).
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

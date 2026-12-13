@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/georgia-sos/get-business` with the bo
 
 ## Details
 
-Entity detail (POST /BusinessSearch/BusinessInformation, fromSearch=false): business name, control number, business type, status, business purpose, principal office address, date of formation / registration, jurisdiction (the site labels it 'Jurisdiction' for foreign entities and 'State of Formation' for domestic ones), last annual registration year, registered agent (name, physical address, county) and the officer grid (name, title, business address). Any other labelled value the page shows (e.g. 'Dissolved Date') is kept verbatim under additional_details. The site's placeholder 'NONE' is reported as null. An unknown business_id renders the site's blank template and is reported as not_found.
+This API retrieves complete entity registration details for a single Georgia business using its internal numeric ID. It returns profile information including current status, jurisdiction, registered agent data, and the officer list. Use it after finding an entity with the search endpoint to fetch its full corporate record.
 
-### When to use
+### Use cases
 
-After search_businesses, with the business_id of a row, for the full registry record of one entity.
+- Retrieving the current registered agent and physical address for legal notice service.
+- Verifying a Georgia entity's active compliance status and formation date before entering a contract.
+- Extracting officer names, titles, and corporate business addresses for KYC onboarding.
+- Confirming foreign entity details, including original state of formation and registration currency.
 
 ### Request
 
@@ -118,9 +121,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `business_id` | The internal numeric identifier assigned to the entity by the state registry. |
+| `control_number` | The public alphanumeric corporate control number issued by the Georgia Secretary of State. |
+| `status` | The current legal standing of the business, such as 'Active/Compliance'. |
+| `formation_date` | The date the entity was formed or registered in Georgia, formatted as YYYY-MM-DD. |
+| `jurisdiction` | The home state or country of formation for foreign entities, or the domestic state label. |
+| `registered_agent.name` | The legal name of the entity's designated registered agent. |
+| `registered_agent.physical_address` | The full street address for service of process on the registered agent. |
+| `officers[].name` | The full name of an individual serving as a corporate officer or director. |
+| `officers[].title` | The corporate officer role or executive title, such as 'CEO' or 'Secretary'. |
+| `last_annual_registration_year` | The four-digit calendar year of the most recent annual registration filing. |
+
 ### Notes
 
-- Data comes from Georgia Corporations through Firecrawl Alexandria and is returned as the source publishes it.
+- Requires a numeric `business_id` (1 to 12 digits); if you only have a control number, look up the entity first using [georgia-sos/search-businesses](/apis/georgia-sos/search-businesses).
+- Submitting an unknown or nonexistent `business_id` produces a not found response rather than an entity record.
+- Registry fields that contain placeholder 'NONE' values on the state website are normalized to null in the response.
+- Data comes from Georgia Corporations and is returned as the source publishes it.
 
 ### Pricing
 

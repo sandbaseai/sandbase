@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/smartrecruiters/list-company-jobs` wi
 
 ## Details
 
-Every posting of one SmartRecruiters company, with keyword and location filters. A company whose openings all fit in SmartRecruiters search (100 or fewer) comes back in one call with posting dates and structured locations; larger ones are walked through the company's career site group by group (groups are usually locations), up to 8 site pages per call, with a resumable cursor until next_cursor is null.
+This API retrieves active job postings for a specific company hosted on SmartRecruiters, with optional keyword and location filters. Requests require either a company identifier or a SmartRecruiters careers URL, returning job postings along with pagination tokens for large organizations.
 
-### When to use
+### Use cases
 
-To enumerate a company's openings, e.g. from a pasted careers.smartrecruiters.com/<company> or api.smartrecruiters.com/v1/companies/<company>/postings URL. Pass next_cursor back as cursor until it is null; use get_job for a posting's full text and salary.
+- Enumerate all active job postings for an employer from a pasted SmartRecruiters career site URL.
+- Filter a target company's current job openings by specific city or job title keywords.
+- Collect posting IDs from an organization to retrieve full descriptions using [smartrecruiters/get-job](/apis/smartrecruiters/get-job).
+- Track hiring volume and location expansion for specific target employers over time.
 
 ### Request
 
@@ -112,9 +115,23 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier assigned to the capability execution. |
+| `alexandria[].capability` | The internal capability name executed for the query, such as 'jobs/list_company_jobs'. |
+| `alexandria[].provider` | The platform identifier targeted by the capability, e.g., 'smartrecruiters-com'. |
+| `alexandria[].error.code` | Machine-readable error identifier indicating why the request failed, such as 'missing_option'. |
+| `alexandria[].error.message` | Plain text description of the error and which parameters are missing or invalid. |
+| `alexandria[].error.status` | HTTP status code representing the error state, such as 400 for bad input parameters. |
+
 ### Notes
 
-- Data comes from SmartRecruiters through Firecrawl Alexandria and is returned as the source publishes it.
+- Exactly one of 'company' or 'url' must be provided; use [smartrecruiters/find-companies](/apis/smartrecruiters/find-companies) to look up company identifiers.
+- Companies with 100 or fewer postings return in a single call; larger catalogs paginate up to 8 site pages per request using 'cursor' until 'next_cursor' is null.
+- To access full role descriptions, structured requirements, and salary details for retrieved openings, pass the posting IDs to [smartrecruiters/get-job](/apis/smartrecruiters/get-job).
+- Data comes from SmartRecruiters and is returned as the source publishes it.
 
 ### Pricing
 

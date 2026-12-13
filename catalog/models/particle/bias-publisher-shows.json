@@ -1,0 +1,84 @@
+{
+  "name": "particle/bias-publisher-shows",
+  "display_name": "Particle Bias Publisher Shows",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use to list a network's shows by political lean, or only the ones in a bucket.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/bias-publisher-shows"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "<id>",
+        "description": "Publisher slug (for example iheartpodcasts, bbc-radio-4) or id, as carried on a podcast record's publisher."
+      },
+      "bias": {
+        "type": "string",
+        "description": "Only these buckets, comma-separated to match any, for example LEFT,LEANS_LEFT."
+      },
+      "sort": {
+        "type": "string",
+        "example": "lean_score",
+        "description": "lean_score on the -3 to +3 scale, evaluated_at by recency, or name."
+      },
+      "limit": {
+        "type": "number",
+        "example": 25,
+        "description": "Maximum records to return."
+      },
+      "order": {
+        "type": "string",
+        "example": "desc",
+        "description": "Sort direction."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque cursor from a previous page. Omit for the first page; return the same filters with it."
+      },
+      "political_context": {
+        "type": "string",
+        "example": "US",
+        "description": "Restrict the corpus to one political framework before aggregating."
+      },
+      "include_non_political": {
+        "type": "string",
+        "example": "true",
+        "description": "Include shows rated NOT_POLITICAL. Set false for political shows only."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.05
+  },
+  "readme": "# Particle Bias Publisher Shows API\n\nThis API retrieves a list of podcast shows belonging to a specified publisher along with their latest political bias evaluations. It requires a publisher identifier or slug and supports filtering by bias categories, sorting by lean score or evaluation date, and pagination.\n\n## Use cases\n\n- Filter a network's podcast roster to locate shows assigned to specific political lean buckets.\n- Order a publisher's catalog by numerical lean score to assess overall editorial balance.\n- Exclude non-political shows to audit only politically oriented programming across a network.\n- Review recently evaluated shows by sorting records against the evaluation date.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/bias-publisher-shows\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Publisher slug (for example iheartpodcasts, bbc-radio-4) or id, as carried on a podcast record's publisher. |\n| `bias` | string | No | Only these buckets, comma-separated to match any, for example LEFT,LEANS_LEFT. |\n| `political_context` | string | No | Restrict the corpus to one political framework before aggregating. |\n| `include_non_political` | string | No | Include shows rated NOT_POLITICAL. Set false for political shows only. |\n| `sort` | string | No | lean_score on the -3 to +3 scale, evaluated_at by recency, or name. |\n| `order` | string | No | Sort direction. |\n| `limit` | number | No | Maximum records to return. |\n| `cursor` | string | No | Opaque cursor from a previous page. Omit for the first page; return the same filters with it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"dfbebb5a4a92383b1ce90dc052f3d88b5dbb47dff26b8c7b776a8570b7d71eb1\",\n      \"capability\": \"bias/publisher/shows\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"Particle has no record with this id. Take ids and slugs from a search response.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"awa1W1fer0F\",\n      \"feedbackToken\": \"v1.WyJkZmJlYmI1YTRhOTIzODNiMWNlOTBkYzA1MmYzZDg4YjVkYmI0N2RmZjI2YjhjN2I3NzZhODU3MGI3ZDcxZWIxIiwicGFydGljbGUiLCJiaWFzL3B1Ymxpc2hlci9zaG93cyIsMTc5NzE4MDk3NV0.uZ...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"particle\",\n      \"providerRequestId\": \"6030c83d-35fe-4887-8784-fccbdbf31182\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria[].alexandriaId` | Unique request identifier generated by the platform. |\n| `alexandria[].capability` | The capability name corresponding to this endpoint. |\n| `alexandria[].provider` | Name of the upstream data service providing the show analysis. |\n| `alexandria[].providerRequestId` | Unique request identifier generated by the upstream provider. |\n| `alexandria[].error.code` | Error classification string, such as not_found when a publisher does not exist. |\n| `alexandria[].error.message` | Explanation of the error and guidance on resolving it. |\n| `alexandria[].error.status` | HTTP status code associated with the error condition. |\n| `alexandria[].feedbackRef` | Opaque reference token used when submitting feedback regarding the response. |\n\n## Notes\n\n- Publisher slugs (such as bbc-radio-4) or IDs can be discovered using [particle/podcasts-publishers](/apis/particle/podcasts-publishers) or [particle/bias-publisher](/apis/particle/bias-publisher).\n- Pagination is handled via limit and cursor; pass the cursor string from the previous page alongside unchanged filter values to request subsequent records.\n- The bias filter accepts comma-separated buckets (for example, LEFT,LEANS_LEFT), and lean_score values are rated on a continuous scale from -3 to +3.\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.05 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/bias-publisher-shows",
+  "created_at": "2026-12-13T12:47:23.659Z"
+}

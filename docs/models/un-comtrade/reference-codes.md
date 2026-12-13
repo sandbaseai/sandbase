@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/un-comtrade/reference-codes` with the
 
 ## Details
 
-A UN Comtrade reference code table (GET /files/v1/app/reference/{table}.json): Reporters, partnerAreas, HS (all editions combined), H0-H6, S1-S4, SS, B4, B5, EB, EB02, EB10, EB10S, tradeRegimes (flows), ModeOfTransportCodes, CustomsCodes, QuantityUnits, ModeOfSupply, Frequency, TradeDataItems. Optional case-insensitive substring filter on code and text; rows pass through with the table's own columns. An unknown table name is not_found.
+This API retrieves reference code tables from UN Comtrade, covering entities such as reporting countries, partner areas, Harmonized System (HS) product classifications, trade flows, and transport modes. It requires a specific table name and supports optional text filtering and row limits. The returned records provide the standardized numeric and string identifiers needed to query trade data endpoints.
 
-### When to use
+### Use cases
 
-Resolve a country or product name to the numeric/HS code the other functions need (China -> 156, 'static converters' -> 850440), or list the valid flow, customs or transport codes.
+- Look up standard UN country codes (such as mapping China to 156) before querying [Trade Data](/apis/un-comtrade/trade-data).
+- Search for specific commodity keywords to find corresponding 6-digit Harmonized System (HS) classification codes.
+- Retrieve the full list of valid trade flow and regime codes used in trade reporting.
+- Validate custom or mode-of-transport reference codes against official UN standards.
 
 ### Request
 
@@ -117,9 +120,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `codes[]` | An array of reference code objects matching the requested table and query filter. |
+| `codes[].id` | The unique reference identifier for the entry as a string. |
+| `codes[].text` | The standard label or descriptive name for the reference item. |
+| `codes[].reporterCode` | The numeric country or area identifier used by UN Comtrade. |
+| `codes[].reporterCodeIsoAlpha2` | The two-letter ISO 3166-1 alpha-2 country code. |
+| `codes[].reporterCodeIsoAlpha3` | The three-letter ISO 3166-1 alpha-3 country code. |
+| `count` | The number of records returned in the current response after applying limits. |
+| `matched` | The total number of records matching the query filter before applying the limit. |
+| `total` | The total number of entries available in the specified reference table. |
+
 ### Notes
 
-- Data comes from UN Comtrade through Firecrawl Alexandria and is returned as the source publishes it.
+- Table names are case-sensitive and must match standard table identifiers such as `Reporters`, `partnerAreas`, or `HS`.
+- The optional `query` parameter performs a case-insensitive substring search across the `id` and `text` fields.
+- Use the identifiers obtained from these tables to supply valid parameters to [Trade Data](/apis/un-comtrade/trade-data) and [Tariffline Data](/apis/un-comtrade/tariffline-data).
+- Data comes from UN Comtrade and is returned as the source publishes it.
 
 ### Pricing
 

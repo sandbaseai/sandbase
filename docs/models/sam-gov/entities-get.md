@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/sam-gov/entities-get` with the body a
 
 ## Details
 
-One to ten SAM.gov entity registrations by UEI or by CAGE code (the public Entity Management API, sections entityRegistration, coreData, assertions and pointsOfContact). Identifiers with no public registration are listed in not_found; when none is found the call fails with not_found.
+This API retrieves SAM.gov entity registration records, including core entity data, assertions, and points of contact. Requests require at least one input identifier list: either one to ten UEIs or one to ten CAGE codes. Identifiers without a matching public registration are listed separately in the response.
 
-### When to use
+### Use cases
 
-You have UEIs or CAGE codes and want the registration records.
+- Look up complete registration records and assertions for a known vendor using its Unique Entity Identifier (UEI).
+- Retrieve core data and points of contact for up to ten entities using their CAGE codes in a single request.
+- Validate business structure, NAICS classifications, and government registration data before issuing contracts.
+- Verify whether a list of partner or subcontractor CAGE codes have active public records on SAM.gov.
 
 ### Request
 
@@ -108,9 +111,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique internal identifier for the execution record. |
+| `alexandria[].capability` | The specific service capability executed, such as opportunities/entities_get. |
+| `alexandria[].error.code` | Standard error code string identifying the issue encountered during execution. |
+| `alexandria[].error.message` | Detailed message explaining why the query failed, such as missing required inputs. |
+| `alexandria[].error.status` | HTTP status code representing the outcome of the capability request. |
+| `alexandria[].provider` | The data provider identifier handling the request. |
+| `alexandria[].workflowRunId` | Unique tracking ID for the workflow run handling the query. |
+
 ### Notes
 
-- Data comes from SAM.gov through Firecrawl Alexandria and is returned as the source publishes it.
+- Every request requires either uei_sam or cage_code containing between 1 and 10 identifier strings; sending an empty object results in an invalid_option error.
+- If none of the supplied identifiers have public entity registrations, the API fails with a not_found error.
+- To find entity identifiers by name, location, or keyword instead of direct ID lookup, use [sam-gov/entities-search](/apis/sam-gov/entities-search).
+- Data comes from SAM.gov and is returned as the source publishes it.
 
 ### Pricing
 

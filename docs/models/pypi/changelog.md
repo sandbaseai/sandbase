@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/pypi/changelog` with the body above m
 
 ## Details
 
-PyPI's global change log over XML-RPC (`changelog_since_serial`): every event (new release, file added, project created, yanked, removed, ...) after a serial, with project, version, timestamp, action and serial, plus the current head serial. Without `since_serial` it returns only the head so a caller can start polling.
+This API returns an incremental stream of PyPI registry events, including project creation, file additions, new releases, and version yanking. It accepts an optional `since_serial` integer to fetch events after that position and an optional `limit` to constrain batch size. Calling the endpoint without `since_serial` returns the current registry head serial with an empty event list to establish a starting point for polling.
 
-### When to use
+### Use cases
 
-Incrementally track everything that changes on PyPI: poll with the last seen serial. Upstream serves up to 50 000 events per call; `limit` windows them and `next_serial` resumes.
+- Mirroring PyPI package updates and new releases into internal artifact repositories.
+- Triggering automated security scans whenever new packages or files are published.
+- Tracking package yank and removal events across the ecosystem to enforce dependency policies.
+- Building real-time event feeds and notifications for Python library maintainers.
 
 ### Request
 
@@ -99,9 +102,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Number of changelog events returned in the current response array. |
+| `events` | Array of changelog event entries describing package, release, and file changes. |
+| `head_serial` | Current highest serial number available on PyPI at the time of the query. |
+| `next_serial` | Serial number to pass as since_serial in the next request to continue pagination, or null if caught up to head. |
+| `observed_at_ms` | Epoch timestamp in milliseconds indicating when the changelog state was retrieved. |
+| `since_serial` | Serial number threshold applied to filter events in this request. |
+| `source_url` | Upstream PyPI registry endpoint URL queried for the change stream. |
+| `upstream_count` | Total count of events available upstream for the requested range before windowing. |
+
 ### Notes
 
-- Data comes from PyPI through Firecrawl Alexandria and is returned as the source publishes it.
+- To begin polling from the present moment, make an initial call without since_serial to capture head_serial, then pass that value as since_serial on the next request.
+- When new events are returned, use next_serial to advance the cursor sequentially across subsequent calls.
+- To fetch comprehensive metadata for projects or versions identified in the changelog events, use [pypi/project](/apis/pypi/project) or [pypi/release](/apis/pypi/release).
+- Data comes from PyPI and is returned as the source publishes it.
 
 ### Pricing
 

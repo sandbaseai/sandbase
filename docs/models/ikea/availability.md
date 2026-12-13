@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/ikea/availability` with the body abov
 
 ## Details
 
-Per-store stock and home-delivery or click-and-collect availability of an IKEA article in any IKEA market on www.ikea.com, with store names, quantities and restock dates. Pass a product URL (www.ikea.com or a regional domain), or country and article_number; an optional postcode adds the delivery price and delivery dates IKEA quotes for it.
+This API returns in-store inventory levels, restock dates, and home-delivery or click-and-collect availability for IKEA products across global markets. Queries require either an IKEA product URL or a two-letter country code paired with an article number. You can optionally provide a postal code to retrieve localized delivery estimates and fulfillment options.
 
-### When to use
+### Use cases
 
-Per-store stock and home-delivery or click-and-collect availability of an IKEA article in any IKEA market on www.ikea.com, with store names, quantities and restock dates. Pass a product URL (www.ikea.com or a regional domain), or country and article_number; an optional postcode adds the delivery price and delivery dates IKEA quotes for it.
+- Checking real-time stock counts and restock dates across all IKEA stores in a specific country.
+- Verifying home delivery and click-and-collect availability for a given customer postal code.
+- Monitoring stock levels across regional markets to detect product shortages.
+- Powering purchase planning tools by displaying local fulfillment options alongside product pages.
 
 ### Request
 
@@ -112,9 +115,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing execution responses and status payloads for the query. |
+| `alexandria[].alexandriaId` | Unique hex-encoded string identifying the execution record. |
+| `alexandria[].capability` | The specific capability invoked by the request, such as products/availability. |
+| `alexandria[].provider` | Target domain identifier for the request, such as ikea-com. |
+| `alexandria[].error.code` | Machine-readable error label indicating why a request failed, such as missing_option. |
+| `alexandria[].error.message` | Text description explaining the error condition and required parameters. |
+| `alexandria[].error.status` | HTTP status code integer representing the result of the capability call. |
+| `alexandria[].feedbackToken` | Token string generated to associate issue reporting with this specific request execution. |
+
 ### Notes
 
-- Data comes from IKEA through Firecrawl Alexandria and is returned as the source publishes it.
+- You must provide either the product `url` or both `country` and `article_number` to execute an availability check.
+- Article numbers accept 8-digit codes formatted with or without dots (for example, 00263850 or 002.638.50), as well as combination codes prefixed with 's'.
+- To look up other sizes, colors, or component product IDs before querying inventory, use [ikea/variants](/apis/ikea/variants).
+- Data comes from IKEA and is returned as the source publishes it.
 
 ### Pricing
 

@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/forexfactory/event-detail` with the b
 
 ## Details
 
-Details of one calendar release: the site's spec rows (Source, Measures, Usual Effect, Frequency, Next Release, FF Notes, Why Traders Care, Acro Expand) and the first page of the indicator's release history with actual, forecast, previous and revision values.
+This API retrieves detailed specification metadata and the initial release history for a single economic calendar event. It requires a specific numerical `event_id` typically obtained from a calendar listing endpoint. The response includes indicator definitions, trader impact notes, and historical actual, forecast, and revised values.
 
-### When to use
+### Use cases
 
-After list_events gave an event_id; for the full history use event_history (paged) or event_graph (numeric series).
+- Look up indicator specifications such as reporting agency, measurement units, and typical market impact for a given release.
+- Display the first page of historical release numbers alongside forecast and revision data on an event detail view.
+- Retrieve explanatory commentary and acronym breakdowns for a specific calendar indicator.
+- Check scheduled next release dates and reporting frequency for an economic metric.
 
 ### Request
 
@@ -129,9 +132,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | A list of workflow execution result objects for the requested event lookup. |
+| `alexandria[].alexandriaId` | Unique internal identifier for the processed request. |
+| `alexandria[].capability` | The specific operation or capability executed, such as economic-calendar/event_detail. |
+| `alexandria[].error` | An error object populated when the requested event identifier cannot be resolved or found. |
+| `alexandria[].error.code` | Machine-readable error classification string, such as 'not_found'. |
+| `alexandria[].error.status` | HTTP-style status code representing the outcome of the detail lookup, such as 404. |
+| `alexandria[].provider` | Identifier of the upstream data platform providing the calendar details. |
+| `alexandria[].workflowRunId` | Identifier tracking the specific workflow run execution for the request. |
+
 ### Notes
 
-- Data comes from Forex Factory through Firecrawl Alexandria and is returned as the source publishes it.
+- Provide a valid release identifier in the `event_id` parameter, which can be discovered using [forexfactory/list-events](/apis/forexfactory/list-events).
+- This endpoint returns only the first page of historical data; use [forexfactory/event-history](/apis/forexfactory/event-history) for full pagination or [forexfactory/event-graph](/apis/forexfactory/event-graph) for raw numeric time series.
+- Invalid or missing identifiers return a 404 status inside the `error` object.
+- Data comes from Forex Factory and is returned as the source publishes it.
 
 ### Pricing
 

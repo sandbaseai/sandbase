@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/nike/product` with the body above min
 
 ## Details
 
-Product details, prices, labeled sizes and stock by style/color or Nike URL; optionally include family variants.
+The Nike Product API returns comprehensive product specifications, pricing, labeled sizes, and stock availability for an individual Nike item. Queries require either a direct Nike product URL or a style/color identifier code. Setting the family flag optionally expands the response to include related variants in the product family.
 
-### When to use
+### Use cases
 
-One known style/color or a nike.com/t/ product URL. Use search for discovery, availability for stock only.
+- Retrieving localized pricing and labeled size options using a known style-color identifier.
+- Importing complete product descriptions and specifications from a direct nike.com product URL.
+- Fetching the entire variant family linked to a primary sneaker or apparel model.
+- Checking current item-level stock state alongside full catalog metadata.
 
 ### Request
 
@@ -112,9 +115,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of response payloads, status indicators, and execution records. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal execution tracking identifier. |
+| `alexandria[].capability` | Provider operation invoked, such as products/product. |
+| `alexandria[].provider` | Underlying data service identifier, represented as nike-com. |
+| `alexandria[].feedbackRef` | Short alphanumeric tracking reference string for query feedback. |
+| `alexandria[].feedbackToken` | Base64-encoded authentication token associated with the feedback reference. |
+| `alexandria[].error.code` | Machine-readable error identifier string, such as missing_option. |
+| `alexandria[].error.message` | Human-readable explanation describing why the request could not be completed. |
+| `alexandria[].error.status` | Standard HTTP error status integer returned by the processing service. |
+
 ### Notes
 
-- Data comes from Nike through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests must supply at least one target locator: either a style_color adhering to the pattern ^[A-Z0-9]{6,12}-[0-9]{3}$ or a valid product url.
+- Regional pricing and catalog translations can be targeted by supplying standard country (e.g., US) and language (e.g., en) codes.
+- For multi-item catalog discovery rather than single-product lookup, use [nike/search](/apis/nike/search), or use [nike/availability](/apis/nike/availability) when you only need size-level inventory status.
+- Data comes from Nike and is returned as the source publishes it.
 
 ### Pricing
 

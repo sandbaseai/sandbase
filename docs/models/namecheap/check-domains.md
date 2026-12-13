@@ -65,11 +65,13 @@ Same call via the path form: `POST /v1/api/namecheap/check-domains` with the bod
 
 ## Details
 
-Check availability of up to 28 exact domain names (sld.tld) through the availability service behind namecheap.com's domain search, with premium fees, registrar/WHOIS hints, aftermarket listing status and Namecheap's displayed standard TLD pricing. Unknown and unavailable are reported separately; prices are observed quotes in USD.
+The Namecheap Check Domains API checks registration availability for up to 28 specific domain names. It takes an array of exact domain names along with optional flags to fetch aftermarket listings and standard TLD pricing. The response provides availability states, premium rates, registrar hints, and pricing data.
 
-### When to use
+### Use cases
 
-You already know the exact names to check. For a keyword plus a set of extensions use search_domains.
+- Verify the availability of a specific batch of domain names before purchase.
+- Check if targeted domains are listed on Namecheap's aftermarket.
+- Retrieve current USD quotes and premium renewal fees for selected domains.
 
 ### Request
 
@@ -114,9 +116,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of responses or execution records for the requested operation. |
+| `alexandria[].alexandriaId` | Unique internal identifier for the execution record. |
+| `alexandria[].capability` | The specific API capability or endpoint that was executed. |
+| `alexandria[].error` | Error object containing failure details if the request failed validation or execution. |
+| `alexandria[].error.code` | Machine-readable error classification string, such as invalid_option. |
+| `alexandria[].error.message` | Human-readable description of why the request failed validation rules. |
+| `alexandria[].error.status` | HTTP status code associated with the error condition. |
+| `alexandria[].feedbackToken` | Encrypted or encoded token associated with this execution for debugging and feedback tracking. |
+| `alexandria[].provider` | The service provider executing the query, such as namecheap-com. |
+
 ### Notes
 
-- Data comes from Namecheap through Firecrawl Alexandria and is returned as the source publishes it.
+- Domain names must be provided as valid ASCII strings with at least 3 characters in the sld.tld format.
+- Input domains are automatically lowercased and deduplicated, accepting up to 28 domain names per call.
+- To generate names using a base keyword and multiple extensions instead of explicit names, use [namecheap/search-domains](/apis/namecheap/search-domains).
+- Data comes from Namecheap and is returned as the source publishes it.
 
 ### Pricing
 

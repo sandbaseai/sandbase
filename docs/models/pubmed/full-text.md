@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/pubmed/full-text` with the body above
 
 ## Details
 
-Full text of a PubMed Central article from the NCBI BioC RESTful service (ep-31, `pmcoa.cgi`), which serves the PMC Open Access subset: title, license, article ids, authors, year and every passage (abstract, section headings, paragraphs, table and figure captions) with its section type, in reading order. `availability` is `full_text` when body passages are present, `abstract_only` when the OA record has only front matter (typical for preprints), and `not_in_open_access_subset` when PMC knows the article but does not license its text for the service (then `sections` is empty and ids come from the PMC ID Converter, ep-25). Accepts a PMCID or a `pmc.ncbi.nlm.nih.gov/articles/PMC.../` URL; an unknown PMCID is `not_found`. `max_chars` truncates the concatenated text.
+This API retrieves the full structured text and passage metadata for open-access papers hosted in PubMed Central (PMC). It requires either a numeric PMCID or a PMC article URL to locate the paper. When available, it returns section headings, paragraphs, and captions organized in reading order.
 
-### When to use
+### Use cases
 
-Read the body of an open-access paper once you have its PMCID (from `search` with `db=pmc`, `summaries`, `article` identifiers or `resolve_ids`). Publisher-restricted articles only expose the abstract through `article`.
+- Extracting methods and results sections from PMC papers for automated literature reviews.
+- Parsing figure and table captions across open-access research to build domain-specific datasets.
+- Retrieving clean body text for PMC articles discovered via search APIs.
+- Truncating full paper contents to a strict character budget to feed into language model context windows.
 
 ### Request
 
@@ -110,9 +113,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of response objects corresponding to the API execution. |
+| `alexandria[].alexandriaId` | Unique internal identifier for the processed request. |
+| `alexandria[].capability` | The specific capability invoked, such as `publications/full_text`. |
+| `alexandria[].error.code` | Error code string returned when input parameters fail validation, such as `invalid_option`. |
+| `alexandria[].error.message` | Human-readable explanation of the validation or processing failure. |
+| `alexandria[].error.status` | HTTP status code integer representing the error, such as 400. |
+| `alexandria[].provider` | The upstream data provider service identifier. |
+| `alexandria[].workflowRunId` | Unique identifier for the underlying execution workflow. |
+
 ### Notes
 
-- Data comes from PubMed through Firecrawl Alexandria and is returned as the source publishes it.
+- Exactly one identifier parameter is required: either `pmcid` (with or without the `PMC` prefix, e.g., `PMC3531190`) or a full PMC article `url`.
+- Set `max_chars` to stop parsing passages and cap response length once the concatenated text reaches that character limit.
+- If an article is not part of the PMC Open Access subset, section body passages will not be available; retrieve basic citation metadata and abstracts using [pubmed/article](/apis/pubmed/article).
+- To look up a paper's PMCID from a PubMed ID or DOI before calling this endpoint, use [pubmed/resolve-ids](/apis/pubmed/resolve-ids).
+- Data comes from PubMed and is returned as the source publishes it.
 
 ### Pricing
 

@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/pubmed/resolve-ids` with the body abo
 
 ## Details
 
-Convert between PMIDs, PMCIDs, DOIs and NIHMS manuscript ids with the PMC ID Converter API (ep-25), up to 200 ids per call of one type. `idtype` is inferred when omitted (`PMC...` = pmcid, `10.x/...` = doi, digits = pmid). Each record carries every id PMC knows plus the PubMed and PMC page URLs; ids PMC does not know appear with `status: error` and in `unmatched`. When nothing resolves the result is `not_found`. Note the converter only knows articles that are in PMC: a valid PMID for an article without a PMC copy is reported as unmatched.
+This API converts article identifiers between PMIDs, PMCIDs, DOIs, and NIHMS manuscript IDs using the PMC ID Converter. It requires an array of up to 200 identifiers of a single type, with an optional identifier type parameter if the format cannot be automatically inferred.
 
-### When to use
+### Use cases
 
-Turn a DOI into a PMID before calling `article`, or a PMID into a PMCID before calling `full_text`.
+- Convert a list of DOIs into PMIDs before querying article metadata.
+- Translate a PMID into a PMCID to check for open-access availability before requesting full text.
+- Map NIHMS manuscript IDs to canonical PMCIDs and DOIs for institutional reporting.
+- Retrieve official PubMed and PMC article page URLs for a batch of known publication identifiers.
 
 ### Request
 
@@ -114,9 +117,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | A list containing execution results, status reports, and error information for the request. |
+| `alexandria[].alexandriaId` | A unique 64-character hexadecimal identifier for the specific operation result. |
+| `alexandria[].capability` | The capability name corresponding to this endpoint, such as publications/resolve_ids. |
+| `alexandria[].error` | An object containing details about why the resolution failed, present when input or execution errors occur. |
+| `alexandria[].error.code` | The error classification string, such as invalid_option. |
+| `alexandria[].error.message` | A text message describing why the request or specific identifier input failed validation. |
+| `alexandria[].error.status` | The HTTP status code associated with the error, such as 400. |
+| `alexandria[].provider` | The upstream data source provider identifier, formatted as a domain string. |
+| `alexandria[].workflowRunId` | The UUID assigned to track the execution run of the conversion request. |
+
 ### Notes
 
-- Data comes from PubMed through Firecrawl Alexandria and is returned as the source publishes it.
+- Accepts a maximum of 200 identifiers per call, all belonging to the same identifier type.
+- Identifier type is inferred automatically for standard patterns (PMC prefix, DOI prefix 10.x, or pure digits for PMID), but must be explicitly specified via idtype if inference fails.
+- Only articles cataloged in PubMed Central (PMC) resolve successfully; valid PMIDs without a corresponding PMC record are returned as unmatched.
+- Use converted PMIDs with [pubmed/article](/apis/pubmed/article) or PMCIDs with [pubmed/full-text](/apis/pubmed/full-text) to retrieve publication details.
+- Data comes from PubMed and is returned as the source publishes it.
 
 ### Pricing
 

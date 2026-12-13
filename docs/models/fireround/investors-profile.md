@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/fireround/investors-profile` with the
 
 ## Details
 
-One investor's profile.
+This endpoint returns an investor's profile and track record, including rounds led or joined, preferred sectors and stages, and frequent co-investors. It requires an investor identifier, name, or website domain to execute the lookup. Coverage is limited to funding activity recorded from 2026 onward.
 
-### When to use
+### Use cases
 
-One investor's track record on Fireround, which covers rounds from 2026 onward: the rounds it led and joined, the sectors and stages it backs, the investors it co-invests with, and its newest rounds with its role in each. Takes the id from investors/search or investors/top, or the investor's name. Coverage limit: Fireround tracks rounds announced from 2026 onward. It holds a few thousand companies, most of them startups that raised in 2026, and earlier rounds only for some of those. Most companies, and most rounds before 2026, are not on record, so a lookup of an arbitrary company's full funding history, its pre-2026 rounds, an investor's whole portfolio or acquisitions usually returns nothing here; use a company-data provider with historical funding coverage for those.
+- Look up whether an investor typically leads or follows in funding rounds.
+- Identify an investor's most frequent co-investors across recent deals.
+- Check the stage and sector preferences of an investor based on 2026 onward funding activity.
+- Review the most recent rounds joined by a specific venture firm.
 
 ### Request
 
@@ -128,9 +131,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | The list of response objects returned for the queried operation. |
+| `alexandria[].alexandriaId` | A unique internal identifier string for the execution record. |
+| `alexandria[].capability` | The capability name that executed the request, in this case 'investors/profile'. |
+| `alexandria[].error.code` | A short machine-readable error classification string, such as 'not_found'. |
+| `alexandria[].error.message` | A plain text explanation of the error along with suggested alternative inputs. |
+| `alexandria[].error.status` | The HTTP status code associated with the error condition, such as 404. |
+| `alexandria[].provider` | The data provider that handled the request, here 'fireround'. |
+| `alexandria[].providerRequestId` | A unique identifier string assigned by the provider to trace the specific request. |
+
 ### Notes
 
-- Data comes from Fireround through Firecrawl Alexandria and is returned as the source publishes it.
+- Accepts an investor slug (like `sequoia`), an investor name, or their website domain; you can locate valid slugs via [fireround/investors-search](/apis/fireround/investors-search) or [fireround/investors-top](/apis/fireround/investors-top).
+- Tracks rounds announced from 2026 onward; it will not return complete historical portfolios or pre-2026 deals.
+- If the provided identifier or domain does not match any tracked entity, the API returns a 404 status object in the `error` field.
+- Data comes from Fireround and is returned as the source publishes it.
 
 ### Pricing
 

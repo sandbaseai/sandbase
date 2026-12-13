@@ -68,11 +68,13 @@ Same call via the path form: `POST /v1/api/justwatch/browse-titles` with the bod
 
 ## Details
 
-Browse a country's catalog: popular, trending, newest or top-rated titles, filtered by provider, movie/show, monetization type, genre, release year and age certification; each hit carries ids, ratings and best offers.
+This API returns a list of movies and TV shows from a specified country's catalog based on filtering and sorting parameters. It accepts criteria including streaming providers, content type, genres, release years, monetization models, and sort orders. Each entry includes metadata, aggregate ratings, external database IDs, and active streaming offers.
 
-### When to use
+### Use cases
 
-Catalog questions such as 'top Netflix movies in Germany' or 'what is streaming free in the UK'. Provider short names come from `providers`.
+- Find the most popular movies currently streaming on Netflix in Germany.
+- Retrieve top-rated sci-fi titles available across select subscription services in the UK.
+- Filter and display 4K streaming releases by genre and age certification for a regional platform.
 
 ### Request
 
@@ -197,9 +199,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `country` | The two-letter ISO 3166-1 alpha-2 country code representing the catalog region. |
+| `items[].title` | The display title of the movie or television show. |
+| `items[].object_type` | The type of media item, such as SHOW or MOVIE. |
+| `items[].original_release_year` | The calendar year the title was first released. |
+| `items[].external_ids.imdb_id` | The IMDb identifier for the title, prefixed with 'tt'. |
+| `items[].scoring.imdb_score` | The aggregate IMDb rating score on a 10-point scale. |
+| `items[].offers[].monetization_type` | The access model for the offer, such as FLATRATE or ADS. |
+| `items[].offers[].presentation_type` | The video resolution quality of the offer, such as HD or _4K. |
+| `items[].offers[].provider.clear_name` | The human-readable name of the streaming platform providing the offer. |
+| `items[].watch_now_offer.url` | Direct deep link URL to watch the title on the selected provider's service. |
+
 ### Notes
 
-- Data comes from JustWatch through Firecrawl Alexandria and is returned as the source publishes it.
+- Provider short codes passed to the `providers` parameter can be resolved using [justwatch/providers](/apis/justwatch/providers).
+- Pagination uses cursor-based navigation; pass the returned cursor string into the `cursor` request parameter along with `first` to control page size.
+- The `country` parameter requires an uppercase two-letter ISO 3166-1 alpha-2 code, while `language` expects a lowercase two-letter ISO 639-1 code.
+- Data comes from JustWatch and is returned as the source publishes it.
 
 ### Pricing
 

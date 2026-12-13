@@ -1,0 +1,64 @@
+{
+  "name": "particle/podcasts-episode-speakers",
+  "display_name": "Particle Podcasts Episode Speakers",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use to find who was on an episode and in what role, with the person slug to follow into people/profile or people/guest.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/podcasts-episode-speakers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "<id>",
+        "description": "Episode slug or id: episode.id on a search match, or id on an episode list row. A podcast slug is not an episode id."
+      },
+      "role": {
+        "type": "string",
+        "description": "Speaker roles to include, comma-separated and case-insensitive. Defaults to host,guest,panelist,correspondent; add advertiser for sponsor reads, soundbite_speaker for played clips, narrator or announcer for scripted voices."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Maximum records to return. Omit for all of them."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque cursor from a previous page. Omit for the first page; return the same filters with it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.03
+  },
+  "readme": "# Particle Podcasts Episode Speakers API\n\nThis API retrieves identified speakers from a podcast episode along with their roles and speaking time. It requires a specific episode ID or slug, with optional parameters to filter by role, limit results, or page through records.\n\n## Use cases\n\n- List all hosts, guests, and panelists who appeared on a specific episode.\n- Identify which speakers read sponsor messages by requesting the advertiser role.\n- Measure the relative airtime distribution among participants in an episode.\n- Extract person identifiers to look up comprehensive speaker profiles in downstream APIs.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/podcasts-episode-speakers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Episode slug or id: episode.id on a search match, or id on an episode list row. A podcast slug is not an episode id. |\n| `role` | string | No | Speaker roles to include, comma-separated and case-insensitive. Defaults to host,guest,panelist,correspondent; add advertiser for sponsor reads, soundbite_speaker for played clips, narrator or announcer for scripted voices. |\n| `limit` | number | No | Maximum records to return. Omit for all of them. |\n| `cursor` | string | No | Opaque cursor from a previous page. Omit for the first page; return the same filters with it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"cc0aed0ad540efe00b69543ec74c95cb56d427caf7ede9654e27d115772eb11f\",\n      \"capability\": \"podcasts/episode/speakers\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"Particle has no record with this id. Take ids and slugs from a search response.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"alZu2szQ2zr\",\n      \"feedbackToken\": \"v1.WyJjYzBhZWQwYWQ1NDBlZmUwMGI2OTU0M2VjNzRjOTVjYjU2ZDQyN2NhZjdlZGU5NjU0ZTI3ZDExNTc3MmViMTFmIiwicGFydGljbGUiLCJwb2RjYXN0cy9lcGlzb2RlL3NwZWFrZXJzIiwxNzk3MTgwOT...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"particle\",\n      \"providerRequestId\": \"eacc584d-9801-41b8-9a09-66155932a342\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria[]` | List of response objects returned for the requested episode lookup. |\n| `alexandria[].alexandriaId` | Unique hex-encoded hash identifier for the query execution. |\n| `alexandria[].capability` | Name of the API operation that was executed, such as podcasts/episode/speakers. |\n| `alexandria[].error.code` | Short machine-readable error string, such as not_found when an ID does not exist. |\n| `alexandria[].error.message` | Plain text explanation of why the request failed and how to correct it. |\n| `alexandria[].error.status` | Standard HTTP status code corresponding to the error, such as 404. |\n| `alexandria[].feedbackRef` | Reference key used to track and submit issue feedback for this specific call. |\n| `alexandria[].feedbackToken` | Signed token required when submitting feedback or reporting missing data for this call. |\n| `alexandria[].provider` | Identifier of the data provider that serviced the request. |\n\n## Notes\n\n- Requires a valid episode identifier; a podcast show slug cannot be used as an episode ID. You can find episode IDs via [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search).\n- The role parameter defaults to host, guest, panelist, and correspondent; pass advertiser to see sponsor reads, or soundbite_speaker for played audio clips.\n- Speaker slugs returned in successful responses can be looked up directly in [particle/people-profile](/apis/particle/people-profile) or [particle/people-guest](/apis/particle/people-guest).\n- Omit the limit parameter to return all speakers at once, or use limit alongside cursor for paginated responses.\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.03 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/podcasts-episode-speakers",
+  "created_at": "2026-12-13T12:48:43.74Z"
+}

@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/ownership-13d13g-list` with
 
 ## Details
 
-One page of the Schedule 13D/13G filings of one business day, from the EDGAR daily index (publication pinned by ETag), one record per accession (each filing is indexed under the filer and the subject company; both CIKs are kept in index_entities). For SCHEDULE 13D/13G[/A] filings the primary_doc.xml is fetched and parsed: issuer CIK, name and CUSIPs, class of securities, event date, and every reporting person with voting and dispositive powers, aggregate amount owned and percent of class (13D and 13G spell these tags differently; the record does not). Legacy SC 13D/13G[/A] filings carry index metadata only (structured: false). One request per structured filing, so pages are small.
+This API retrieves a paginated list of SEC EDGAR Schedule 13D and 13G ownership filings submitted on a specific business day. Filings are indexed per accession number, and modern structured XML submissions are parsed to extract reporting persons, voting power, aggregate shares, and ownership percentages. It requires a calendar date (`YYYY-MM-DD`) and accepts optional filters for specific form types and page size.
 
-### When to use
+### Use cases
 
-To collect every 13D/13G filed on a day; follow next_cursor until has_more is false.
+- Audit all beneficial ownership filings disclosed to EDGAR on a target business date.
+- Track activist stake accumulation and amendments under Schedule 13D as they are indexed.
+- Extract institutional ownership percentages and voting rights from parsed Schedule 13G records.
+- Map filer and subject company Central Index Keys (CIKs) across multi-entity ownership submissions.
 
 ### Request
 
@@ -170,9 +173,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of filing records returned in the current response page. |
+| `has_more` | Boolean indicator showing whether additional pages of filings exist for the specified date. |
+| `records[].accession` | The unique SEC accession number identifying the filing submission in the format `##########-##-######`. |
+| `records[].form_type` | The specific filing form designation, such as `SCHEDULE 13D`, `SCHEDULE 13D/A`, or `SCHEDULE 13G`. |
+| `records[].issuer_cik` | The 10-digit Central Index Key of the company whose equity securities are being reported. |
+| `records[].cusips[]` | Array of 9-character CUSIP identifiers representing the security classes reported in the filing. |
+| `records[].structured` | Boolean flag indicating whether the filing contained parsed structured XML (`true`) or legacy index text (`false`). |
+| `records[].reporting_persons[].aggregate_amount_owned` | Total share count of the security class beneficially owned by the reporting person. |
+| `records[].reporting_persons[].percent_of_class` | The percentage of the outstanding security class owned by the reporting person, expressed as a number out of 100. |
+| `records[].reporting_persons[].sole_voting_power` | The number of shares for which the reporting person exercises sole voting authority. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- The `date` parameter requires a `YYYY-MM-DD` business day string; non-business days or dates without index publications will not yield filings.
+- To paginate, pass the opaque `continuation` cursor from the previous page's response until `has_more` is `false`; cursors pin the index version and will return a `publication_changed` error if the source updates between requests.
+- Modern filings starting December 18, 2024 (`SCHEDULE 13D/13G`) contain parsed entity and power data (`structured: true`), whereas legacy `SC 13D/13G` filings return only index metadata.
+- To retrieve an individual parsed filing directly, use [sec-edgar/ownership-13d13g-get](/apis/sec-edgar/ownership-13d13g-get), or track daily index revisions using [sec-edgar/ownership-13d13g-changes](/apis/sec-edgar/ownership-13d13g-changes).
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

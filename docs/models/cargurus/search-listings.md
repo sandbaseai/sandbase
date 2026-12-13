@@ -76,11 +76,14 @@ Same call via the path form: `POST /v1/api/cargurus/search-listings` with the bo
 
 ## Details
 
-Search CarGurus used-car listings within distance_miles of a US ZIP code. Narrow by ontology entity (make m<n>, model d<n>, trim t<n>) or make_model_trim_paths, price, model year, mileage, body style, transmission and sort order. Returns one page of up to 24 listings (18 on page 1) (id, VIN, title, year/make/model/trim, price in USD with CarGurus' expected price and deal rating, mileage, days on market, distance, colors, powertrain, photo, dealer summary), the total match count, the resolved search location, selected facets with counts (body style, condition, deal rating, transmission, fuel, drivetrain, seller type, color, trims) and the next page number. Sponsored tiles (priority, featured, highlight) are listings marked sponsored=true; a sponsored tile that repeats an organic row on the same page is dropped, as are merchandising cards. Only listings within distance_miles are returned (no nationwide delivery or store-transfer padding).
+Returns CarGurus used vehicle listings, aggregate facet counts, and resolved geolocation data within a radius of a US ZIP code. Searches require a five-digit US ZIP code and accept optional filters for ontology entity IDs, body style, price, model year, mileage, transmission, and sorting criteria. Each page contains up to 24 vehicle records, including pricing analysis, seller details, vehicle specifications, and deal ratings.
 
-### When to use
+### Use cases
 
-Finding used vehicles for sale near a US ZIP code, comparing prices against CarGurus' market value, or enumerating trims and counts for a model in an area. Chain listing_id into get_listing, entity_id into model_owner_reviews, and use suggest_vehicles or list_makes/list_models to obtain entity ids first.
+- Search for available used vehicles within a specific mileage radius of a local ZIP code.
+- Compare actual listing prices against CarGurus' expected market valuations and deal scores.
+- Enumerate regional inventory facet counts across body styles, conditions, and deal ratings.
+- Monitor recent vehicle price drops and days on market for competitive inventory tracking.
 
 ### Request
 
@@ -238,9 +241,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `listings[].listing_id` | CarGurus unique integer identifier for the vehicle listing. |
+| `listings[].vin` | 17-character standard vehicle identification number. |
+| `listings[].price` | Listing purchase price in US dollars before additional dealership fees. |
+| `listings[].expected_price` | CarGurus estimated baseline market value in US dollars for the vehicle. |
+| `listings[].deal_rating` | Price assessment tier, such as GREAT_PRICE, GOOD_PRICE, or FAIR_PRICE. |
+| `listings[].distance_miles` | Radial distance in miles from the queried ZIP code centroid to the vehicle location. |
+| `listings[].days_on_market` | Number of days the vehicle has been actively listed on the marketplace. |
+| `listings[].seller.name` | Business name of the dealership offering the vehicle for sale. |
+| `facets[].options[].count` | Total matching inventory count available under a specific facet option. |
+| `next_page` | 1-based integer index for retrieving the next page of search results, or null when on the final page. |
+
 ### Notes
 
-- Data comes from CarGurus through Firecrawl Alexandria and is returned as the source publishes it.
+- A valid 5-digit US ZIP code matching pattern `^[0-9]{5}$` is required; unresolvable ZIP codes return an invalid input error.
+- Search pagination is 1-based, returning 18 organic results on page 1 and up to 21 organic results on subsequent pages alongside sponsored listings.
+- Entity IDs for make, model, or trim filtering can be discovered using [cargurus/suggest-vehicles](/apis/cargurus/suggest-vehicles) or [cargurus/list-models](/apis/cargurus/list-models).
+- Full details for any individual vehicle can be retrieved by passing `listings[].listing_id` to [cargurus/get-listing](/apis/cargurus/get-listing).
+- Data comes from CarGurus and is returned as the source publishes it.
 
 ### Pricing
 

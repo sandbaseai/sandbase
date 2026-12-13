@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/fund-letters-companies` wit
 
 ## Details
 
-One company per row, most written-about first. Paginated: the body also carries a `pagination` block with page, pageSize, totalCount, totalPages, hasNextPage and hasPreviousPage.
+This endpoint returns a ranked directory of public companies mentioned across investor fund letters, sorted descending by total letter coverage. It accepts optional pagination parameters to cycle through the catalog.
 
-### When to use
+### Use cases
 
-Call to find which companies professional investors are actually writing about, and how heavily, before asking what they said.
+- Rank global companies by overall discussion volume across investment management letters.
+- Identify which stocks attract the broadest attention across unique fund managers and individual funds.
+- Determine the date range of historical fund letter coverage for a given corporate entity.
+- Retrieve persistent company keys and Fiscal identifiers before querying letter transcripts via [fund-letters-company](/apis/fiscal-ai/fund-letters-company).
 
 ### Request
 
@@ -124,9 +127,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].companyFiscalIdentifier` | The unique internal alphanumeric identifier assigned to the company by Fiscal.ai. |
+| `data[].companyKey` | Standardized listing identifier composed of the primary exchange and ticker, such as 'NASDAQ_GOOG'. |
+| `data[].letterCount` | Total count of fund letters in the database that mention or discuss this company. |
+| `data[].investorCount` | Number of unique investor entities or investment firms that have mentioned this company in their letters. |
+| `data[].fundCount` | Total count of distinct funds that have referenced the company across all recorded letters. |
+| `data[].firstPeriod` | Earliest fiscal period quarter (formatted as YYYYQQ) in which a fund letter reference appears. |
+| `data[].latestPeriod` | Most recent fiscal period quarter (formatted as YYYYQQ) associated with fund letter coverage for this company. |
+| `data[].marketCapUsd` | Total market capitalization of the company denominated in whole US dollars. |
+| `data[].primaryListing.ticker` | Trading symbol for the primary stock listing. |
+| `pagination.totalPages` | Total number of pages available given the current pageSize configuration. |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- Results are paginated with `pageNumber` (1-indexed) and `pageSize` (default and maximum of 250 rows).
+- The returned dataset is pre-sorted from highest to lowest `letterCount`.
+- Use `companyKey` with [fund-letters-company](/apis/fiscal-ai/fund-letters-company) to view specific letter extracts, or browse fund authors via [fund-letters-investors](/apis/fiscal-ai/fund-letters-investors).
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 

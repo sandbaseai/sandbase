@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/agoda/property-rooms` with the body a
 
 ## Details
 
-The dated room grid of one property from Agoda's GetSecondaryData: property identity and address, and every room type with its offers: per-night price excluding and including taxes and fees, the whole-stay total excluding and including taxes and fees, the tax and fee lines (e.g. 'Service charge 5%', 'Tax 8%'), cancellation title, policy text and deadline code, breakfast, book-on-request and rooms left, in the requested currency.
+The Agoda Property Rooms API returns room types, live rates, and booking offers for a specific accommodation over a chosen date range. It requires a target `property_id` alongside stay details including `check_in` date, duration in `nights`, occupancy counts, and preferred currency.
 
-### When to use
+### Use cases
 
-Exact-date, room-type-level, tax-inclusive totals with cancellation terms for a known property id.
+- Displaying available room tiers and bedding options for a specific hotel checkout flow.
+- Comparing tax-inclusive totals against pre-tax rates across multiple rate plans.
+- Evaluating cancellation terms and deadlines across competing room rates.
+- Checking breakfast inclusion and real-time room inventory availability before reservation.
 
 ### Request
 
@@ -184,9 +187,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `property_id` | The unique numerical identifier for the hotel or accommodation property. |
+| `address.full` | The complete street address, district, city, and postal code of the property. |
+| `room_types[].name` | The commercial name of the room tier, such as 'Standard Room' or 'STANDARD CITY VIEW'. |
+| `room_types[].bed_summary` | A text description of the bed configuration provided in the room type. |
+| `room_types[].offers[].per_night_exclusive` | The nightly room rate excluding taxes and surcharges, formatted as a decimal number in the requested currency. |
+| `room_types[].offers[].total_inclusive` | The aggregate cost for the entire stay duration including all taxes and fees. |
+| `room_types[].offers[].taxes_and_surcharges[]` | An array of strings listing individual tax rules and percentage fees applied to the rate. |
+| `room_types[].offers[].rooms_left` | The integer count of remaining rooms available to book under that specific rate plan. |
+
 ### Notes
 
-- Data comes from Agoda through Firecrawl Alexandria and is returned as the source publishes it.
+- `property_id` values can be retrieved using [agoda/search](/apis/agoda/search) or [agoda/suggest](/apis/agoda/suggest).
+- `check_in` must follow the `YYYY-MM-DD` date format and be set to today or a future date; defaults to 30 days ahead if omitted.
+- `currency` must be provided as a 3-letter ISO alphabetic code matching regex `^[A-Za-z]{3}$` (such as `USD`).
+- Data comes from Agoda and is returned as the source publishes it.
 
 ### Pricing
 

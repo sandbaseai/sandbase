@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/ownership-insider-holders` 
 
 ## Details
 
-One insider per row, with their positions. Paginated: the body also carries a `pagination` block with page, pageSize, totalCount, totalPages, hasNextPage and hasPreviousPage.
+Returns current insider ownership positions for a company, with one row per officer, director, or affiliated entity, including positions held via trusts. Requests require at least one company identifier, such as `fscl`, `companyKey`, `ticker`, `cik`, `isin`, `cusip`, or `figi`. Results are paginated and return up to 250 records per page.
 
-### When to use
+### Use cases
 
-Call for the current standing position of officers and directors, including holdings held through trusts and other vehicles. Use insider-transactions for what they have been doing rather than what they hold.
+- Audit total equity and indirect holdings owned by corporate officers and board members.
+- Assess insider alignment and ownership concentration ahead of an investment decision.
+- Verify indirect beneficial ownership held through family trusts or holding companies.
+- Track executive departures and dormant positions by filtering on inactive insider records.
 
 ### Request
 
@@ -124,9 +127,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of provider responses and operational payloads for the insider holders query. |
+| `alexandria[].alexandriaId` | Unique hex-encoded string identifying the execution trace for the request. |
+| `alexandria[].capability` | The endpoint action executed, returned here as `ownership/insider-holders`. |
+| `alexandria[].provider` | Source namespace providing the ownership data, set to `fiscal-ai`. |
+| `alexandria[].error.code` | Machine-readable error identifier returned when a request is invalid, such as `missing_option`. |
+| `alexandria[].error.message` | Human-readable explanation describing why the request failed and which required identifiers were missing. |
+| `alexandria[].error.status` | HTTP status code representing the error state, such as 400 for bad requests. |
+| `alexandria[].feedbackRef` | Alphanumeric tracking reference used for support and diagnostics. |
+| `alexandria[].feedbackToken` | Cryptographic authentication token tied to the specific request and feedback session. |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- You must pass at least one valid company identifier (`fscl`, `companyKey`, `ticker`, `cik`, `isin`, `cusip`, or `figi`); if you supply `ticker`, you must also supply `exchange`.
+- Results support pagination via `pageNumber` (1-indexed) and `pageSize` (defaults to and caps at 250 rows).
+- Inactive holders are hidden by default; pass `includeInactive: true` to include them in the results.
+- To view historical buy and sell trades rather than current standing balances, use [fiscal-ai/ownership-insider-transactions](/apis/fiscal-ai/ownership-insider-transactions).
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 

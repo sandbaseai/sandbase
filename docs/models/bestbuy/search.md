@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/bestbuy/search` with the body above m
 
 ## Details
 
-Fetch one search page. Next-page input is returned; blocked pages raise an error.
+The Best Buy Search API returns a paginated list of product search results matching a keyword query. It requires a search query string and accepts an optional page number for pagination. Each result includes basic product identifiers, pricing, review stats, and product URLs.
 
-### When to use
+### Use cases
 
-Fetch one search page. Next-page input is returned; blocked pages raise an error.
+- Search the Best Buy catalog to find product SKUs matching specific keyword queries.
+- Monitor competitor pricing and discount amounts across matching product categories.
+- Aggregate customer review scores and ratings for specific product lines.
+- Track product catalog additions and page-level inventory by iterating through search result pages.
 
 ### Request
 
@@ -120,9 +123,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of product items returned on the current results page. |
+| `has_more` | A boolean indicating whether additional pages of results are available for the query. |
+| `next_page` | The page index number to request for the next set of search results. |
+| `results[].sku` | The unique Best Buy stock keeping unit (SKU) identifier as a string. |
+| `results[].title` | The complete listing title and product description string. |
+| `results[].rating` | The average customer review rating score on a scale up to 5.0. |
+| `results[].review_count` | The total number of customer reviews submitted for the product. |
+| `results[].url` | The direct web URL to the product listing on Best Buy. |
+
 ### Notes
 
-- Data comes from Best Buy through Firecrawl Alexandria and is returned as the source publishes it.
+- Paginate sequentially through results by passing the integer from `next_page` into subsequent requests while `has_more` is true.
+- The `observed_at_ms` field provides an epoch millisecond timestamp indicating when the search result snapshot was taken.
+- To retrieve detailed specifications or store inventory for a returned SKU, use [bestbuy/product](/apis/bestbuy/product) or [bestbuy/availability](/apis/bestbuy/availability).
+- Data comes from Best Buy and is returned as the source publishes it.
 
 ### Pricing
 

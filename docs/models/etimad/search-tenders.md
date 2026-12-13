@@ -71,11 +71,13 @@ Same call via the path form: `POST /v1/api/etimad/search-tenders` with the body 
 
 ## Details
 
-Search the public (visitor) tender list of Etimad, Saudi Arabia's government procurement portal: keyword, reference number, tender number, type, activity/sub-activity, agency, regions, status category, post window, document-price band, sort and page. Returns the listing rows (ids, names, agency, type, status, fees in SAR, Gregorian and Hijri deadlines, remaining time, server clock) with the tender_id_string that get_tender needs. Data is Arabic-only as the site posts it.
+This API searches the public visitor tender listings from Saudi Arabia's Etimad government procurement portal. It accepts search parameters including keywords, agency codes, reference numbers, activity IDs, region IDs, status categories, and date filters. It returns paginated tender listings with pricing fees in SAR, Gregorian and Hijri deadline dates, remaining submission time, and unique identifiers.
 
-### When to use
+### Use cases
 
-To find tenders by keyword/filters or to resolve a 12-digit reference number to its tender_id_string before calling get_tender.
+- Search active government tenders by keyword, industry activity, or geographical region.
+- Resolve a 12-digit reference number into a tender_id_string to fetch full tender details.
+- Track upcoming tender deadlines and remaining submission windows for specific government agencies.
 
 ### Request
 
@@ -161,9 +163,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `total_count` | The total number of tenders matching the search query across all pages. |
+| `tenders[].tender_id_string` | The encoded unique tender identifier required to retrieve full tender details. |
+| `tenders[].reference_number` | The public 10- to 12-digit Etimad reference number for the tender. |
+| `tenders[].tender_name` | The official Arabic title and description of the procurement tender. |
+| `tenders[].agency_name` | The Arabic name of the government entity or agency issuing the tender. |
+| `tenders[].booklet_price` | The cost to purchase the tender conditions booklet, specified in SAR. |
+| `tenders[].last_offer_presentation_date` | The final deadline for submitting bids, formatted as an ISO 8601 Gregorian timestamp. |
+| `tenders[].last_offer_presentation_date_hijri` | The bid submission deadline represented in the Hijri calendar as YYYY-MM-DD. |
+| `tenders[].remaining.days` | The count of full days remaining before the bid submission window closes. |
+| `tenders[].tender_status_id` | The numeric status code indicating the current tender stage (such as 4 for offers stage). |
+
 ### Notes
 
-- Data comes from Etimad Tenders through Firecrawl Alexandria and is returned as the source publishes it.
+- Text search and metadata values are returned exclusively in Arabic as published on the source portal.
+- Use [etimad/list-lookups](/apis/etimad/list-lookups) to find valid IDs for `activity_id`, `sub_activity_id`, `agency_code`, `area_ids`, and `tender_type_id`.
+- The `tender_id_string` extracted from results can be passed directly to [etimad/get-tender](/apis/etimad/get-tender) to access comprehensive tender documentation.
+- Pagination is 1-based using `page`, with `page_size` capped at a maximum of 24 records per request.
+- Data comes from Etimad Tenders and is returned as the source publishes it.
 
 ### Pricing
 

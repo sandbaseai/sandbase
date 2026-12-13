@@ -1,0 +1,58 @@
+{
+  "name": "particle/rankings-categories",
+  "display_name": "Particle Rankings Categories",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use to find the category_slug the chart capabilities take.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/rankings-categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Maximum records to return. Omit for all of them."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque cursor from a previous page. Omit for the first page; return the same filters with it."
+      },
+      "source": {
+        "type": "string",
+        "example": "apple",
+        "description": "Ranking source platform."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.03
+  },
+  "readme": "# Particle Rankings Categories API\n\nThe Particle Rankings Categories API returns all podcast categories that currently have active chart data, including their external platform identifiers and supported sources. Requests accept optional parameters for filtering by source platform and controlling pagination via limit and cursor tokens. When no limit is specified, the endpoint retrieves the complete list of available categories.\n\n## Use cases\n\n- Look up valid category slugs to supply as filters when querying chart rankings in other endpoints.\n- Map category IDs from Apple Podcasts or Spotify to internal catalog classifications.\n- Verify which podcast categories currently have sufficient chart activity on specific platforms.\n- Build navigation menus for podcast directory browsers based on active ranking categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/rankings-categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `source` | string | No | Ranking source platform. |\n| `limit` | number | No | Maximum records to return. Omit for all of them. |\n| `cursor` | string | No | Opaque cursor from a previous page. Omit for the first page; return the same filters with it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": [\n    {\n      \"current_chart_count\": 179,\n      \"external_id\": \"1301\",\n      \"name\": \"Arts\",\n      \"slug\": \"arts\",\n      \"sources\": [\n        \"apple\"\n      ]\n    }\n  ],\n  \"has_more\": false\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data` | An array containing category records that currently have active ranking chart data. |\n| `data[].current_chart_count` | The total number of active charts currently tracking rankings within this category. |\n| `data[].external_id` | The external category identifier used by the source platform, represented as a string. |\n| `data[].name` | The display name of the podcast category, such as Arts or Business. |\n| `data[].slug` | The URL-friendly slug for the category, used as an input parameter for chart-related APIs. |\n| `data[].sources` | A list of platforms that provide ranking charts for this category, such as apple or spotify. |\n| `has_more` | A boolean indicating whether additional categories are available beyond the current page. |\n\n## Notes\n\n- To paginate through results when using limit, pass the cursor from the previous response along with the exact same filter parameters.\n- Category slugs retrieved from data[].slug can be passed directly to [particle/rankings-charts](/apis/particle/rankings-charts) to filter chart queries.\n- If limit is omitted from the request, the API returns the entire catalog of categories with active charts in a single response.\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.03 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/rankings-categories",
+  "created_at": "2026-12-13T12:49:44.39Z"
+}

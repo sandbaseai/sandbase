@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/fund-letters-detail` with t
 
 ## Details
 
-One fund letter, extracted.
+This endpoint returns the extracted content and structured analysis of a specific fund letter. It requires a single letterId obtained from the fund letters discovery endpoint. The response includes the original narrative text alongside extracted investment theses and source evidence.
 
-### When to use
+### Use cases
 
-Call for what one letter actually argued. The narrative sections are the investor's own words; the theses are the extraction, and each names what it was based on so a thin mention is not mistaken for a conviction.
+- Read the complete raw narrative written by an investment manager in a specific shareholder letter.
+- Inspect extracted investment theses to verify which company mentions represent high conviction versus passing references.
+- Audit the exact textual evidence used to substantiate a specific extracted thesis.
+- Build an internal database of historic fund commentary mapped to unique letter identifiers.
 
 ### Request
 
@@ -109,9 +112,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | A list containing the execution result, metadata, and data returned for this query. |
+| `alexandria[].alexandriaId` | A 64-character hexadecimal unique identifier assigned to this query response. |
+| `alexandria[].capability` | The capability or route name that handled this request, set to 'fund-letters/detail'. |
+| `alexandria[].provider` | The name of the upstream service provider, such as 'fiscal-ai'. |
+| `alexandria[].providerRequestId` | A UUID identifying this specific transaction within the upstream provider's systems. |
+| `alexandria[].feedbackToken` | A base64-encoded authentication token used to provide feedback on this query execution. |
+| `alexandria[].feedbackRef` | A short alphanumeric reference code associated with the feedback token. |
+| `alexandria[].error.code` | A machine-readable error code string returned when input parameters fail validation, such as 'invalid_option'. |
+| `alexandria[].error.message` | A descriptive error message explaining why the letter query was rejected. |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- You must supply a valid `letterId` string, which can be retrieved using [fiscal-ai/fund-letters-list](/apis/fiscal-ai/fund-letters-list).
+- If the provided `letterId` is malformed or invalid, the API returns a 400 error status inside the `error` object with the code `invalid_option`.
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 

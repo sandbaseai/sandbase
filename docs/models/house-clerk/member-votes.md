@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/house-clerk/member-votes` with the bo
 
 ## Details
 
-Recent roll call votes of one sitting House member by Bioguide ID, newest first, 10 per page: date, roll call number, bill number, bill title, the member's vote and the result. Read from the Clerk's /Members/ViewRecentVotes partial; covers the current Congress only.
+This API retrieves recent roll call voting records for a sitting member of the U.S. House of Representatives during the current Congress. Requests require a member's Bioguide ID or Clerk profile URL, along with an optional page number. Results are returned in reverse chronological order with up to 10 votes per page.
 
-### When to use
+### Use cases
 
-Listing how a current member has been voting recently. For a specific historical roll call use `member_vote`.
+- Displaying a representative's latest floor votes on a public accountability dashboard.
+- Tracking how a specific lawmaker voted on recently passed bills during the current session.
+- Generating alerts for advocacy groups when a monitored member casts a vote.
+- Auditing recent voting activity and attendance for sitting House members.
 
 ### Request
 
@@ -112,9 +115,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing execution metadata, output data, or service error responses. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the execution record. |
+| `alexandria[].capability` | The name of the internal capability executed, such as legislative-votes/member_votes. |
+| `alexandria[].error.code` | Machine-readable string categorizing the failure type, such as provider_error. |
+| `alexandria[].error.message` | Human-readable description detailing why the request failed. |
+| `alexandria[].error.status` | HTTP status code representing the upstream service failure, such as 502. |
+| `alexandria[].provider` | Identifier of the upstream data source provider, such as clerk-house-gov. |
+
 ### Notes
 
-- Data comes from House Clerk through Firecrawl Alexandria and is returned as the source publishes it.
+- The bioguide_id parameter accepts either an alphanumeric Bioguide ID (like O000172) or a full Clerk member URL.
+- Results paginate in batches of 10 rows; set page to the next integer to fetch subsequent records.
+- This endpoint only lists votes from the current Congress; for older records on a specific roll call, use [house-clerk/member-vote](/apis/house-clerk/member-vote).
+- Data comes from House Clerk and is returned as the source publishes it.
 
 ### Pricing
 

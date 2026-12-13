@@ -4,7 +4,7 @@
 
 **Price:** $0.01 per call · **Modes:** sync
 
-Read advertised unit prices in USD from source dollarPrice fields: quantity tiers when the product publishes a ladder, otherwise one record per SKU (colour or other variant, labeled in variant and sku_id) at the…
+Read advertised unit prices in USD from source dollarPrice fields: quantity tiers when the product posts a ladder, otherwise one record per SKU (colour or other variant, labeled in variant and sku_id) at the…
 
 ## Pricing
 
@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/alibaba/b2b-price-tiers` with the bod
 
 ## Details
 
-Read advertised unit prices in USD from source dollarPrice fields: quantity tiers when the product publishes a ladder, otherwise one record per SKU (colour or other variant, labeled in variant and sku_id) at the product MOQ. Excludes shipping, tax and customization; localized display strings are separate and not labeled USD.
+This API retrieves advertised B2B unit pricing ladders and minimum order quantity (MOQ) prices in USD for Alibaba products. It takes a canonical Alibaba product detail URL as input. When quantity discount ladders are available, it returns pricing per order volume tier; otherwise, it returns prices per SKU variant.
 
-### When to use
+### Use cases
 
-Read advertised unit prices in USD from source dollarPrice fields: quantity tiers when the product publishes a ladder, otherwise one record per SKU (colour or other variant, labeled in variant and sku_id) at the product MOQ. Excludes shipping, tax and customization; localized display strings are separate and not labeled USD.
+- Calculate estimated product purchasing costs across different order quantity thresholds.
+- Track wholesale pricing adjustments and volume discounts over time for specific listings.
+- Compare unit price discount curves between competing suppliers on Alibaba.
+- Evaluate supplier minimum order quantities (MOQ) against expected procurement budgets.
 
 ### Request
 
@@ -107,9 +110,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `complete` | Indicates whether all price records for the listing have been fully loaded. |
+| `observed_at_ms` | Unix timestamp in milliseconds marking when the pricing data was captured. |
+| `records[]` | List of price tier or SKU variant pricing objects for the listing. |
+| `records[].currency` | Three-letter ISO currency code for the price, such as USD. |
+| `records[].display_price` | Formatted price string including the currency symbol as displayed on the source listing. |
+| `records[].id` | Unique numeric product identifier extracted from the URL. |
+| `records[].maximum_quantity` | Upper bound of units in the tier required to qualify for this unit price. |
+| `records[].minimum_quantity` | Lower bound of units required to qualify for this unit price. |
+| `records[].unit` | Sales unit of measure for the item, such as piece. |
+| `records[].unit_price` | Numeric unit price in USD excluding shipping, taxes, and customization fees. |
+
 ### Notes
 
-- Data comes from Alibaba through Firecrawl Alexandria and is returned as the source publishes it.
+- The url parameter must match the exact Alibaba product detail format: https://www.alibaba.com/product-detail/<slug>_<numeric-id>.html without query strings or fragments.
+- Returned prices cover product baseline pricing only and do not include shipping costs, local taxes, or custom branding additions.
+- To extract complete catalog metadata, descriptions, or supplier details for a product, use [alibaba/b2b-product](/apis/alibaba/b2b-product) alongside this endpoint.
+- Data comes from Alibaba and is returned as the source publishes it.
 
 ### Pricing
 

@@ -71,11 +71,14 @@ Same call via the path form: `POST /v1/api/espn/team-schedule` with the body abo
 
 ## Details
 
-A team's season schedule from `site.api.espn.com/apis/site/v2/sports/{sport}/{league}/teams/{team_id}/schedule[?season=&seasontype=]`, as a bounded window (`offset`/`limit`, default 50) over the full list with `next_offset` continuation: every event with UTC start, status (including STATUS_POSTPONED), venue, competitors and final scores. Without `season` ESPN returns the current season. `season` is checked against ESPN's `requestedSeason` echo (the season the events belong to), not the top-level current season, so past seasons work (e.g. Manchester United 2024 = 2024-25); a season ESPN answers with a different season is `not_found`, and a non-current season carries a `not_current_season` warning naming ESPN's label (NHL/NBA seasons are labelled by their end year, so the 2026-27 NHL season is 2027). For soccer ESPN splits the season into completed results and upcoming fixtures (`fixture=true`); the program fetches both (fixtures only for the current or a future season, since ESPN's fixture list ignores `season`) and returns one chronological list, so a competition whose season has not started yet lists its fixtures instead of nothing. A soccer `league` is one competition; `league: "all"` (ESPN's All Competitions view) spans every competition the club or national team plays, with each event's competition in its `season.name`. An unknown team_id is `not_found`.
+Returns a team's chronological schedule of events, fixtures, and final results across a specific season. It requires a sport slug, a league slug, and a numerical team ID, with optional filtering for season year and season type. The response includes UTC event start times, venues, competitors, scores, and status updates.
 
-### When to use
+### Use cases
 
-List a team's fixtures and results with event_ids for `event`.
+- Retrieve all upcoming match fixtures and event IDs to feed into the [espn/event](/apis/espn/event) endpoint.
+- Display a club's completed match history and final scores for a past or current league season.
+- Show a multi-competition calendar for soccer clubs by querying with the league set to all.
+- Track schedule adjustments and postponed games for a specific team throughout the season.
 
 ### Request
 
@@ -145,9 +148,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria` | The list of execution response objects returned for the queried capability. |
+| `alexandria[].alexandriaId` | Unique hex-encoded tracking identifier for the execution record. |
+| `alexandria[].capability` | The specific capability name invoked, here set to sports-data/team_schedule. |
+| `alexandria[].error.code` | Standard error code string indicating the outcome, such as not_found. |
+| `alexandria[].error.message` | Human-readable description of why the schedule request failed or could not be located. |
+| `alexandria[].error.status` | HTTP status code representing the error state, such as 404. |
+| `alexandria[].provider` | The data provider slug that handled the upstream schedule request. |
+| `alexandria[].providerRequestId` | UUID identifier assigned by the provider to trace the external schedule query. |
+
 ### Notes
 
-- Data comes from ESPN through Firecrawl Alexandria and is returned as the source publishes it.
+- Season labeling depends on the sport: soccer and the NFL use the start year (e.g., 2025 for 2025-26), while the NBA and NHL use the ending year (e.g., 2027 for 2026-27).
+- Pagination is controlled using the zero-based offset and limit parameters, with a default page size of 50 and a maximum of 200.
+- Setting league to all for soccer aggregates matches across all domestic and continental tournaments for the team.
+- Use [espn/team](/apis/espn/team) to resolve valid team IDs, or [espn/leagues](/apis/espn/leagues) to look up valid sport and league slug pairings.
+- Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing
 

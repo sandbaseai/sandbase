@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/census/datasets` with the body above 
 
 ## Details
 
-Search the Census Data API catalog. Input: free-text query over dataset path, title and description plus an optional vintage (year). Returns one record per dataset/vintage with its API endpoint, metadata links, publication date and supported geography levels.
+The US Census Datasets API searches the Census Data API catalog and returns matching datasets by path, title, and description. Each record provides dataset endpoints, metadata URLs, publication dates, and supported geography levels. Requests require at least one parameter: a text search query or a specific vintage year.
 
-### When to use
+### Use cases
 
-Search the Census Data API catalog. Input: free-text query over dataset path, title and description plus an optional vintage (year). Returns one record per dataset/vintage with its API endpoint, metadata links, publication date and supported geography levels.
+- Find available Census API datasets and endpoints for a specific survey topic like housing or poverty.
+- List all Census datasets published for a specific vintage year.
+- Locate the base API endpoint and documentation links for a target dataset.
+- Identify supported geographic breakdown levels available within a specific dataset before querying data.
 
 ### Request
 
@@ -110,9 +113,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | The list of dataset catalog search results or status records. |
+| `alexandria[].alexandriaId` | A unique identifier string for the catalog operation or record. |
+| `alexandria[].capability` | The specific capability name executed, such as census/datasets. |
+| `alexandria[].provider` | The data source provider identifier, here census-gov. |
+| `alexandria[].error` | Error details returned when a required query parameter is missing or invalid. |
+| `alexandria[].error.code` | Machine-readable error classification string, such as missing_option. |
+| `alexandria[].error.message` | Human-readable explanation of why the catalog request failed. |
+| `alexandria[].error.status` | The numeric HTTP status code associated with the error. |
+
 ### Notes
 
-- Data comes from US Census through Firecrawl Alexandria and is returned as the source publishes it.
+- You must provide either a 'vintage' year or a 'query' string of at least 2 characters; sending an empty object triggers a 400 error.
+- Supplying 'vintage' restricts the search to that year and responds significantly faster (~0.5 s) than searching the entire multi-megabyte catalog (~5-10 s).
+- Results support cursor-based pagination using 'cursor' and 'page_size'.
+- To inspect available dimensions or spatial breakdowns for a found dataset, use [census/variables](/apis/census/variables) or [census/geographies](/apis/census/geographies).
+- Data comes from US Census and is returned as the source publishes it.
 
 ### Pricing
 

@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/forexfactory/event-history` with the 
 
 ## Details
 
-An indicator's release history (newest first) keyed by any of its release event ids: date, actual, forecast, previous, revision and the site's better/worse judgement. `depth` is the site's Show More step and is cumulative: each step returns a longer prefix of the same history (observed 15 rows at depth 1, 35 at 2, 65 at 3), so one call at the returned continuation depth supersedes the previous one; `has_more` says whether a deeper step exists.
+The Forex Factory Event History API returns the historical release log for a macroeconomic indicator, ordered newest first. It requires an `event_id` representing any release of the indicator and accepts an optional `depth` parameter to control pagination. Each row provides the release date, actual figure, forecast, previous value, revision notes, and better/worse evaluation.
 
-### When to use
+### Use cases
 
-To read an indicator's release history further back than the five rows event_detail returns; event_graph gives the same values as numbers for charting.
+- Retrieve historical releases beyond the five most recent entries provided by the standard detail endpoint.
+- Track macroeconomic forecasting accuracy by comparing historical forecasts against actual outcomes.
+- Analyze sequential revisions to past indicator readings over extended historical periods.
+- Evaluate historical economic performance trends categorized as better or worse than market expectations.
 
 ### Request
 
@@ -131,9 +134,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria` | List containing execution metadata, provider run status, and response details for the requested event history query. |
+| `alexandria[].alexandriaId` | Unique internal identifier for the execution record as a hexadecimal string. |
+| `alexandria[].capability` | The specific capability invoked for the request, such as 'economic-calendar/event_history'. |
+| `alexandria[].error` | Error object populated when the requested resource or event ID cannot be found or processed. |
+| `alexandria[].error.code` | Machine-readable error classification string, such as 'not_found'. |
+| `alexandria[].error.message` | Human-readable description explaining the cause of the query failure. |
+| `alexandria[].error.status` | HTTP-style status code representing the outcome of the underlying operation, such as 404. |
+| `alexandria[].provider` | The identifier of the underlying data source provider, such as 'forexfactory-com'. |
+| `alexandria[].providerRequestId` | Unique request identifier string assigned by the provider run. |
+
 ### Notes
 
-- Data comes from Forex Factory through Firecrawl Alexandria and is returned as the source publishes it.
+- Obtain an initial `event_id` from [forexfactory/list-events](/apis/forexfactory/list-events) or [forexfactory/event-detail](/apis/forexfactory/event-detail).
+- Pagination is cumulative via the `depth` parameter: depth 1 returns approximately 15 rows, depth 2 returns 35, and depth 3 returns 65, with each step returning a longer prefix that supersedes the previous response.
+- Check the `has_more` field in successful responses to verify if a deeper `next_depth` value is available.
+- To access these same historical values structured as numerical series for charting, use [forexfactory/event-graph](/apis/forexfactory/event-graph).
+- Data comes from Forex Factory and is returned as the source publishes it.
 
 ### Pricing
 

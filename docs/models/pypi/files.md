@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/pypi/files` with the body above minus
 
 ## Details
 
-Every distribution file of a project from the Simple repository API (PEP 691 JSON, `/simple/{project}/`): filename, download URL, sha256, size, upload time, `requires_python`, yanked state and provenance URL, plus the full version list and project status. The index has no server pages; `cursor`/`limit` window the file list.
+The PyPI Files API returns distribution file records and metadata for every release of a given PyPI package, including download URLs, hashes, file sizes, and Python version constraints. It requires a valid `project` name conforming to PEP 503 normalization rules, along with optional pagination parameters. Use this endpoint to inspect distribution assets and version histories without querying individual release pages.
 
-### When to use
+### Use cases
 
-Enumerate all files across all versions of a package (for mirroring, hash pinning or compatibility scans), or get the complete version list cheaply.
+- Pin exact sha256 hashes and download URLs for lockfiles across multiple package versions.
+- Mirror PyPI wheel and source distribution files locally for offline builds or private repositories.
+- Evaluate Python compatibility constraints (`requires_python`) across an entire project's release history.
+- Detect yanked releases and locate cryptographic provenance attestations for security auditing.
 
 ### Request
 
@@ -112,9 +115,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | A list containing response items or error details returned for the requested operation. |
+| `alexandria[].alexandriaId` | A unique hex identifier assigned to the internal processing execution of this request. |
+| `alexandria[].capability` | The specific capability or operation that handled the request, such as `packages/files`. |
+| `alexandria[].error.code` | A machine-readable error code string indicating why the request failed, such as `invalid_option`. |
+| `alexandria[].error.message` | A descriptive error message detailing validation failures or schema mismatch issues. |
+| `alexandria[].error.status` | The HTTP status code associated with the error condition, such as 400. |
+| `alexandria[].feedbackRef` | A short reference identifier useful for reporting or tracing this specific request. |
+| `alexandria[].provider` | The identifier of the upstream service handling the request, such as `pypi-org`. |
+
 ### Notes
 
-- Data comes from PyPI through Firecrawl Alexandria and is returned as the source publishes it.
+- The `project` parameter must match the regex `^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$`; invalid inputs result in a 400 error status.
+- Pagination is handled via `limit` (number of files per page) and `cursor` (pass the `next_cursor` from the previous page).
+- To retrieve release-level metadata or project-level summaries instead of raw distribution files, see [pypi/release](/apis/pypi/release) or [pypi/project](/apis/pypi/project).
+- Data comes from PyPI and is returned as the source publishes it.
 
 ### Pricing
 

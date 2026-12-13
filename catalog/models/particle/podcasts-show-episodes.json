@@ -1,0 +1,72 @@
+{
+  "name": "particle/podcasts-show-episodes",
+  "display_name": "Particle Podcasts Show Episodes",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use to get from a show to its episodes and their ids: the latest episode, an episode by title, or the run of episodes in a date range.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/podcasts-show-episodes"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "q": {
+        "type": "string",
+        "description": "Only episodes whose title contains this text, case-insensitively. Titles only; to search what was said use podcasts/episodes/search with podcast_id."
+      },
+      "id": {
+        "type": "string",
+        "example": "<id>",
+        "description": "Podcast slug (for example all-in), Particle id, or numeric Apple collection id. Take slugs from responses; a constructed slug returns 404."
+      },
+      "limit": {
+        "type": "number",
+        "example": 25,
+        "description": "Maximum records to return."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque cursor from a previous page. Omit for the first page; return the same filters with it."
+      },
+      "published_after": {
+        "type": "string",
+        "description": "Only episodes published after this ISO 8601 date or date-time."
+      },
+      "published_before": {
+        "type": "string",
+        "description": "Only episodes published before this ISO 8601 date or date-time."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.03
+  },
+  "readme": "# Particle Podcasts Show Episodes API\n\nThis API retrieves a podcast show's full episode records, ordered newest first. It requires a show identifier such as a Particle ID, an Apple collection ID, or a slug obtained from other API endpoints. Optional parameters allow filtering by title keywords, publication date windows, and page size.\n\n## Use cases\n\n- Retrieve the most recent episode release and ID for a specific podcast.\n- Find an episode within a known show by matching words in its title.\n- Fetch all episodes published by a podcast within a specific calendar range.\n- Obtain episode IDs from a show to query downstream episode-level data.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/podcasts-show-episodes\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Podcast slug (for example all-in), Particle id, or numeric Apple collection id. Take slugs from responses; a constructed slug returns 404. |\n| `q` | string | No | Only episodes whose title contains this text, case-insensitively. Titles only; to search what was said use podcasts/episodes/search with podcast_id. |\n| `published_after` | string | No | Only episodes published after this ISO 8601 date or date-time. |\n| `published_before` | string | No | Only episodes published before this ISO 8601 date or date-time. |\n| `limit` | number | No | Maximum records to return. |\n| `cursor` | string | No | Opaque cursor from a previous page. Omit for the first page; return the same filters with it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"468ba0f6e0022dd572cec0c4d161478d78623208c2d2672508a36e00857b596c\",\n      \"capability\": \"podcasts/show/episodes\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"Particle has no record with this id. Take ids and slugs from a search response.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"aD7fPz2GG8j\",\n      \"feedbackToken\": \"v1.WyI0NjhiYTBmNmUwMDIyZGQ1NzJjZWMwYzRkMTYxNDc4ZDc4NjIzMjA4YzJkMjY3MjUwOGEzNmUwMDg1N2I1OTZjIiwicGFydGljbGUiLCJwb2RjYXN0cy9zaG93L2VwaXNvZGVzIiwxNzk3MTgwOTA1XQ...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"particle\",\n      \"providerRequestId\": \"23b9e190-72c2-4eea-b2c7-72400704c04c\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria[]` | The list of response records returned for the requested operation. |\n| `alexandria[].alexandriaId` | A unique hex identifier for the request operation. |\n| `alexandria[].capability` | The capability name corresponding to this endpoint (podcasts/show/episodes). |\n| `alexandria[].error` | Error details returned when the request cannot be resolved, containing code, message, and status. |\n| `alexandria[].error.code` | A short machine-readable string indicating the failure reason, such as 'not_found'. |\n| `alexandria[].error.message` | A plain-text description explaining why the query failed. |\n| `alexandria[].error.status` | The HTTP status code associated with the error, such as 404. |\n| `alexandria[].provider` | The internal data provider namespace handling the request. |\n| `alexandria[].providerRequestId` | The UUID assigned to track the execution with the provider. |\n\n## Notes\n\n- Show slugs must be obtained directly from search or lookup endpoints like [particle/podcasts-search](/apis/particle/podcasts-search); constructed or guessed slugs return a 404 error.\n- The 'q' parameter searches only episode titles; to search spoken episode transcripts, use [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search).\n- Pagination uses an opaque cursor string; pass the same filter parameters alongside the cursor when requesting the next page.\n- Date filters ('published_after' and 'published_before') accept standard ISO 8601 date or date-time strings.\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.03 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/podcasts-show-episodes",
+  "created_at": "2026-12-13T12:49:20.028Z"
+}

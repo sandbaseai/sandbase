@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/georgia-sos/search-businesses` with t
 
 ## Details
 
-Search the Georgia business registry (POST /BusinessSearch) by business name, control number, registered agent name, officer (principal) name or designated agent name, with the site's Contains / StartsWith / ExactMatch criteria. Returns the results grid as displayed: business name, control number, business type, principal office address, registered or designated agent name, status, and the site's internal numeric business_id that `get_business`, `get_filing_history` and `get_name_history` take. A former name that matches the query is listed as its own row carrying the entity's business_id and control number with null business_type, address, agent and status; the current-name row with the same business_id carries them. 25 rows per page. The site's StartsWith is a normalised word match rather than a strict prefix (`Delta` also finds `Bold Delta Kappa Foundation`); Contains is the broadest. Page 1 carries the true totals; on later pages the site's pager is unreliable for a stateless request, so total_pages and total_records are null there and the continuation is derived from a full 25-row page. A search with no match is a valid empty result (the site's 'No data found.'), not an error. Broad searches (a common agent name) can take 30 s or more upstream.
+Searches the Georgia Secretary of State business registry by entity name, control number, officer name, or agent name. It returns a paginated list of matching business records with their control numbers, status, and internal business identifiers. The API requires a query string and supports configurable search fields and matching modes.
 
-### When to use
+### Use cases
 
-Start here to find an entity's business_id and control number; use `get_business` for the full record.
+- Locating an entity's internal business ID and control number to prepare for detailed record lookups.
+- Checking whether a Georgia company is active or dissolved prior to onboarding.
+- Finding all registered entities associated with a specific principal officer or registered agent.
+- Identifying companies by historic or former names returned in search results.
 
 ### Request
 
@@ -108,9 +111,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `match` | The matching rule applied to the query, such as contains, startswith, or exactmatch. |
+| `observed_at_ms` | Unix epoch timestamp in milliseconds recording when the registry lookup was completed. |
+| `page` | The current 1-based page number of the results. |
+| `query` | The search term submitted in the request. |
+| `results` | List of matching business records returned for the query. |
+| `search_type` | The registry field targeted by the search, such as business_name or control_no. |
+| `source_url` | The Georgia Secretary of State registry URL queried. |
+| `total_pages` | Total count of result pages available, populated on page 1 and null on subsequent pages. |
+| `total_records` | Total number of entities matching the search criteria, populated on page 1 and null on subsequent pages. |
+
 ### Notes
 
-- Data comes from Georgia Corporations through Firecrawl Alexandria and is returned as the source publishes it.
+- Pass the retrieved business_id to [georgia-sos/get-business](/apis/georgia-sos/get-business) or [georgia-sos/get-filing-history](/apis/georgia-sos/get-filing-history) for complete profile and document records.
+- Results return up to 25 rows per page; total_records and total_pages are calculated on page 1 only and return null on page 2 and higher.
+- When no entities match the criteria, the endpoint returns an empty results array with total_records set to 0 instead of an error.
+- The startswith match mode performs a normalized word-level match rather than a strict character-level prefix check.
+- Data comes from Georgia Corporations and is returned as the source publishes it.
 
 ### Pricing
 

@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/nike/reviews` with the body above min
 
 ## Details
 
-One page of recent public reviews, including related styles, fit/comfort feedback and media.
+This API retrieves a paginated list of public customer reviews for Nike merchandise, including fit and comfort ratings. Queries require either a valid style_code or style_color identifier to return results. It also supports optional parameters for pagination, sorting, language, and country targeting.
 
-### When to use
+### Use cases
 
-One page of recent public reviews; use review_summary for the histogram, review_photos for images.
+- Displaying recent customer reviews and sizing feedback on a product details page.
+- Analyzing buyer sentiment and common fit issues across different style codes.
+- Tracking new user reviews over time to monitor product satisfaction trends.
+- Auditing product feedback quality across different regional storefronts and languages.
 
 ### Request
 
@@ -116,9 +119,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of responses or execution status objects returned for the query. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier assigned to the execution request. |
+| `alexandria[].capability` | Name of the invoked endpoint capability, such as products/reviews. |
+| `alexandria[].error.code` | Short machine-readable error classification string. |
+| `alexandria[].error.message` | Detailed message explaining the parameter failure or execution error. |
+| `alexandria[].error.status` | HTTP status code integer associated with the response. |
+| `alexandria[].feedbackToken` | Base64-encoded token string used for telemetry and error tracking. |
+| `alexandria[].provider` | Identifier string for the source platform responding to the request. |
+
 ### Notes
 
-- Data comes from Nike through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require either style_code (6 to 12 alphanumeric characters) or style_color (style code followed by a hyphen and a 3-digit color code).
+- Pagination is controlled using count for the page size and offset for the item index, sorted via the sort parameter.
+- To obtain aggregate rating scores and review histograms instead of individual entries, query [nike/review-summary](/apis/nike/review-summary).
+- Data comes from Nike and is returned as the source publishes it.
 
 ### Pricing
 

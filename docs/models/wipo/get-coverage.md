@@ -51,11 +51,14 @@ Same call via the path form: `POST /v1/api/wipo/get-coverage` with the body abov
 
 ## Details
 
-Per-office coverage of the database (GET /coverage): record count, earliest record date, latest record date and last update date for each of the IP offices WIPO loads.
+This endpoint returns coverage statistics and data freshness metrics for every intellectual property office in the WIPO Brand Database. It reports total record counts, historical date spans, and the latest sync date for each office. The endpoint requires no request parameters.
 
-### When to use
+### Use cases
 
-To list the office codes accepted by search_trademarks and see how fresh each collection is.
+- Look up valid two-letter office codes before filtering queries in trademark search endpoints.
+- Inspect how recently data was synchronized for a specific country or regional office.
+- Determine the historical date range available for trademark records within a target jurisdiction.
+- Audit the total volume of trademark records maintained across all supported offices.
 
 ### Request
 
@@ -89,9 +92,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `observed_at_ms` | Unix timestamp in milliseconds representing when the coverage snapshot was generated. |
+| `office_count` | Total number of distinct national and regional intellectual property offices in the database. |
+| `total_records` | Total count of trademark records available across all covered offices. |
+| `offices[]` | List of coverage details for each participating intellectual property office. |
+| `offices[].office` | Two-letter regional or country code representing the intellectual property office (for example, AE or AL). |
+| `offices[].records` | Total number of trademark records present in the database for this specific office. |
+| `offices[].earliest` | Date of the earliest trademark filing or registration recorded for the office, formatted as YYYY-MM-DD. |
+| `offices[].latest` | Date of the latest trademark record loaded for the office, formatted as YYYY-MM-DD. |
+| `offices[].updated` | Date when the data collection for this office was last refreshed, formatted as YYYY-MM-DD. |
+
 ### Notes
 
-- Data comes from WIPO Brand Database through Firecrawl Alexandria and is returned as the source publishes it.
+- The request body and query string must be empty.
+- Dates are formatted as ISO 8601 calendar dates (YYYY-MM-DD).
+- The two-letter office codes returned in offices[].office can be used to restrict searches in [wipo/search-trademarks](/apis/wipo/search-trademarks).
+- Data comes from WIPO Brand Database and is returned as the source publishes it.
 
 ### Pricing
 

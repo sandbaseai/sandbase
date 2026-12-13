@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/clarity-elections/get-contest-details
 
 ## Details
 
-One contest broken down by reporting area: per-precinct votes on county sites, per-county votes with precincts reporting on state sites, each with every choice's votes and the area total, plus the contest's summary totals. Four GETs (version, summary, settings, details.json).
+This endpoint returns reporting area breakdowns and vote totals for a single election contest, providing precinct-level data for county sites and county-level breakdowns for state sites. It requires a contest ID alongside either a Clarity results page URL or a combination of state, election ID, and optional county name. You can also specify an optional version number to retrieve data from a specific published snapshot.
 
-### When to use
+### Use cases
 
-Where a candidate or ballot question is winning or losing inside a county or state, precinct-level margins, or which counties have not finished reporting.
+- Analyze precinct-level vote margins and candidate shares for a specific county commissioner race.
+- Monitor which counties have uncompleted precinct reporting in a statewide ballot measure.
+- Map vote distributions by precinct or district for legislative contests.
+- Compare contest vote shifts between different published upload versions during tabulation.
 
 ### Request
 
@@ -120,9 +123,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier assigned to the execution record. |
+| `alexandria[].capability` | The specific capability name invoked for the workflow, such as elections/get_contest_details. |
+| `alexandria[].error.code` | Machine-readable error category string returned when input validation fails. |
+| `alexandria[].error.message` | Human-readable explanation describing why the workflow rejected the input parameters. |
+| `alexandria[].error.status` | HTTP status code indicating the error outcome, such as 400 for bad parameters. |
+| `alexandria[].provider` | The system domain or provider handling the underlying election data retrieval. |
+| `alexandria[].workflowRunId` | UUID identifying the specific execution instance of the election workflow. |
+
 ### Notes
 
-- Data comes from Clarity Elections through Firecrawl Alexandria and is returned as the source publishes it.
+- You must provide either a results.enr.clarityelections.com url or a two-letter state code and election_id; county sites also require the county parameter.
+- The contest_id parameter must be a numeric string matching an ID discovered through [clarity-elections/get-results](/apis/clarity-elections/get-results).
+- To target a specific historical publication, pass the numeric version string; omitting version defaults to the most recent published upload.
+- Data comes from Clarity Elections and is returned as the source publishes it.
 
 ### Pricing
 

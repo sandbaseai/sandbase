@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/pubmed/summaries` with the body above
 
 ## Details
 
-Document summaries for up to 50 PMIDs (or PMCIDs with `db=pmc`) in one NCBI E-utilities esummary call (ep-18): title, authors, journal, publication and e-publication dates, volume/issue/pages, publication types, languages, PMID/PMCID/DOI, PMC cited-by count and record status. Ids PubMed does not know are listed in `missing`; when none resolve the result is `not_found`.
+This API retrieves bibliographic metadata summaries for up to 50 PubMed or PubMed Central records in a single request. It requires a list of numeric PMIDs or PMCIDs and accepts an optional database parameter specifying either pubmed or pmc. Returned data includes article titles, author names, publication dates, journal citations, DOIs, and citation counts.
 
-### When to use
+### Use cases
 
-Batch lookup of bibliographic metadata for known ids (from `search`, `related`, a reference list or a DOI resolved with `resolve_ids`). Use `article` when you need the abstract or MeSH headings.
+- Hydrating citation details for lists of IDs obtained from pubmed/search.
+- Formatting reference bibliographies using publication titles, authors, and page numbers.
+- Checking citation counts and record availability across batches of PMC identifiers.
+- Resolving journal issue, volume, and date metadata for academic document indexing.
 
 ### Request
 
@@ -112,9 +115,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing the processing results or status reports for the operation. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the operation execution. |
+| `alexandria[].capability` | Name of the service capability executed, such as publications/summaries. |
+| `alexandria[].error.code` | Machine-readable string categorizing the error, such as invalid_option. |
+| `alexandria[].error.message` | Text description of the error, including parameter validation failure details. |
+| `alexandria[].error.status` | HTTP status code representing the error state. |
+| `alexandria[].provider` | Identifier of the service provider handling the query. |
+
 ### Notes
 
-- Data comes from PubMed through Firecrawl Alexandria and is returned as the source publishes it.
+- The ids array accepts 1 to 50 identifiers, where each identifier must match the regex pattern ^(PMC|pmc)?[0-9]{1,9}$.
+- Identifiers not recognized by PubMed are listed under a missing array in successful responses, returning not_found if none resolve.
+- Use [pubmed/article](/apis/pubmed/article) instead when full abstract texts or MeSH headings are required.
+- Data comes from PubMed and is returned as the source publishes it.
 
 ### Pricing
 

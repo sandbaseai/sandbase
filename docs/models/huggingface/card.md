@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/huggingface/card` with the body above
 
 ## Details
 
-The README model or dataset card of one repository at a revision: raw YAML front matter, markdown body, section headings, word count and the Hub's parsed card data, plus license and gating. Works for gated repositories; `has_card` is false when the repository has no README.
+This API retrieves the README model or dataset card for a designated Hugging Face repository, including markdown body text, section headings, word counts, raw YAML front matter, parsed metadata, license terms, and gating status. It requires a repository identifier or URL, and optionally accepts a repository type and revision tag or commit hash.
 
-### When to use
+### Use cases
 
-The README model or dataset card of one repository at a revision: raw YAML front matter, markdown body, section headings, word count and the Hub's parsed card data, plus license and gating. Works for gated repositories; `has_card` is false when the repository has no README.
+- Extract YAML front matter and parsed tags to index model capabilities, architectures, and tasks.
+- Retrieve the raw markdown documentation and section headings to display model cards in an internal tool.
+- Verify licensing and gating access constraints before deploying or downloading a repository.
+- Audit documentation changes across specific git tags, branches, or commit hashes using the revision parameter.
 
 ### Request
 
@@ -120,9 +123,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of execution result objects returned for the query. |
+| `alexandria[].alexandriaId` | Unique hex-encoded identifier assigned to the specific API operation. |
+| `alexandria[].capability` | Name of the service capability invoked, such as hub/card. |
+| `alexandria[].error.code` | Machine-readable error string indicating the cause of a failure, such as missing_option. |
+| `alexandria[].error.message` | Human-readable description explaining the error and any missing required parameters. |
+| `alexandria[].error.status` | HTTP status code associated with the error response, such as 400. |
+| `alexandria[].provider` | The upstream platform identifier associated with the request, such as huggingface-co. |
+
 ### Notes
 
-- Data comes from Hugging Face through Firecrawl Alexandria and is returned as the source publishes it.
+- You must supply at least one identifier parameter from repo_id, model, model_id, url, id, name, or repo; if multiple are supplied, they must refer to the same repository.
+- A full huggingface.co or hf.co URL containing /datasets/ sets repo_type to dataset automatically unless explicitly overridden.
+- A specific branch, tag, or commit hash can be targeted via revision or directly within a /tree, /blob, or /resolve URL path.
+- For structured repository metadata instead of the documentation card, see [huggingface/model](/apis/huggingface/model) or [huggingface/dataset](/apis/huggingface/dataset).
+- Data comes from Hugging Face and is returned as the source publishes it.
 
 ### Pricing
 

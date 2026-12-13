@@ -1,0 +1,60 @@
+{
+  "name": "particle/podcasts-show",
+  "display_name": "Particle Podcasts Show",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use when a search or an episode record gave you a podcast id and the full show record is needed, including the publisher to go up to and the slug every other show capability takes.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/podcasts-show"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "<id>",
+        "description": "Podcast slug (for example all-in), Particle id, or numeric Apple collection id. Take slugs from responses; a constructed slug returns 404."
+      },
+      "include": {
+        "type": "string",
+        "description": "Optional sections, comma-separated: related (five most related shows), recommended_guests (five bookable guests), recommended_sponsors (five prospective advertisers; premium-grade)."
+      },
+      "topic_limit": {
+        "type": "number",
+        "example": 10,
+        "description": "How many aggregated topics to return; 0 for none."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Particle Podcasts Show API\n\nThe Particle Podcasts Show API returns detailed profile data for a single podcast, including metadata such as title, slug, publisher, language, episode count, popularity metrics, aggregated topics, format profiles, and bias or suitability tiers. It requires a valid podcast identifier, such as a Particle id, verified slug, or Apple collection ID, and supports optional flags to limit topics or append related shows, recommended guests, and sponsor data.\n\n## Use cases\n\n- Retrieve complete show metadata and canonical slugs after obtaining an ID from a search response.\n- Identify the publisher of a podcast to navigate to publisher-level analytics.\n- Evaluate brand safety and editorial positioning using the show's suitability and bias tiers.\n- Fetch prospective sponsors and bookable guest recommendations for a specific show profile.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/podcasts-show\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Podcast slug (for example all-in), Particle id, or numeric Apple collection id. Take slugs from responses; a constructed slug returns 404. |\n| `topic_limit` | number | No | How many aggregated topics to return; 0 for none. |\n| `include` | string | No | Optional sections, comma-separated: related (five most related shows), recommended_guests (five bookable guests), recommended_sponsors (five prospective advertisers; premium-grade). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"7a0c367ffe4c5c812ca93f905d9c03e1b40d96d0b3db08690daaaf4fb860266a\",\n      \"capability\": \"podcasts/show\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"Particle has no record with this id. Take ids and slugs from a search response.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"aS1oqn0O1Wb\",\n      \"feedbackToken\": \"v1.WyI3YTBjMzY3ZmZlNGM1YzgxMmNhOTNmOTA1ZDljMDNlMWI0MGQ5NmQwYjNkYjA4NjkwZGFhYWY0ZmI4NjAyNjZhIiwicGFydGljbGUiLCJwb2RjYXN0cy9zaG93IiwxNzk3MTgwOTA1XQ.e_JWez0cZgR...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"particle\",\n      \"providerRequestId\": \"bc2fdfcf-47ff-466a-b423-e4414d90c76f\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria[]` | An array containing the provider response execution status, records, or error objects. |\n| `alexandria[].alexandriaId` | The unique internal tracking identifier string assigned to this execution. |\n| `alexandria[].capability` | The name of the capability executed, represented as a string path such as 'podcasts/show'. |\n| `alexandria[].error.code` | A machine-readable string identifying the error category, such as 'not_found'. |\n| `alexandria[].error.message` | A descriptive plain-text explanation of the error and instructions for resolution. |\n| `alexandria[].error.status` | The HTTP-style numeric status code representing the error state, such as 404. |\n| `alexandria[].feedbackRef` | A short alphanumeric reference token used for query tracking and feedback submission. |\n| `alexandria[].providerRequestId` | The UUID string assigned to the request by the underlying data provider. |\n\n## Notes\n\n- Slugs must be retrieved directly from previous responses, such as from [particle/podcasts-search](/apis/particle/podcasts-search); manually constructing a slug returns a 404 not_found error.\n- The 'id' parameter accepts a verified slug, an internal Particle ID, or an Apple numeric collection ID.\n- The 'include' parameter accepts a comma-separated list of optional blocks: 'related', 'recommended_guests', and 'recommended_sponsors'.\n- Aggregated topics can be capped or excluded entirely by passing a numeric value to 'topic_limit' (set to 0 to omit topics).\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/podcasts-show",
+  "created_at": "2026-12-13T12:49:18.598Z"
+}

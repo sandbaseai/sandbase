@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/companies-house/company` with the bod
 
 ## Details
 
-Read a company overview, deadlines, SICs, former names and available sections. Preserve different date/address meanings and partial profiles for special company types.
+This API retrieves a comprehensive overview profile for a UK company using its official registration number. The response returns details including company status, incorporation date, registered address, filing deadlines, SIC codes, and previous names. It requires an eight-character company number with leading zeros and alphabetical prefixes preserved.
 
-### When to use
+### Use cases
 
-Read a company overview, deadlines, SICs, former names and available sections. Preserve different date/address meanings and partial profiles for special company types.
+- Verify the active legal status and registered address of a UK business during customer onboarding.
+- Track upcoming statutory filing deadlines for annual accounts and confirmation statements.
+- Audit a business's historical legal name changes and associated operational periods.
+- Identify a company's primary business activities using standardized Standard Industrial Classification (SIC) codes.
 
 ### Request
 
@@ -150,9 +153,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `company_number` | The unique eight-character identifier assigned to the company by Companies House. |
+| `status` | The current operational standing of the company, such as 'Active'. |
+| `accounts.due_by` | The deadline date by which the company's next set of statutory accounts must be submitted. |
+| `confirmation_statement.next_date` | The date when the next annual confirmation statement period ends. |
+| `address.value` | The full formatted string representing the company's official registered office address. |
+| `previous_names[].name` | A former legal name under which the company was previously registered. |
+| `previous_names[].period` | The date span during which the company operated under the former name. |
+| `sic_codes[].code` | The numeric Standard Industrial Classification (SIC) code indicating the company's trade activity. |
+| `observed_at_ms` | The Unix timestamp in milliseconds indicating when the company profile data was captured. |
+
 ### Notes
 
-- Data comes from Companies House through Firecrawl Alexandria and is returned as the source publishes it.
+- The company_number parameter requires an exact eight-character string matching the regex pattern ^[A-Z0-9]{8}$, meaning leading zeros and regional prefixes must not be stripped.
+- To discover valid registration numbers prior to lookup, use [companies-house/search](/apis/companies-house/search) or [companies-house/advanced-search](/apis/companies-house/advanced-search).
+- Dates across sections such as accounts and confirmation_statement are returned as formatted human-readable strings (e.g., '26 August 2027').
+- Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing
 

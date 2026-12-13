@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/claude-com/search-docs` with the body
 
 ## Details
 
-Search the claude.com help docs (Claude.ai Documentation: connectors and the Connectors Directory, MCP tunnels, plugins, skills, Claude Tag, Claude Science, Cowork, Office agents, government and third-party deployments) through Anthropic's public Mintlify docs MCP server. Returns ranked hits in the vendor's order with title, URL, page path, section anchor and a Markdown snippet. The search is semantic, so unusual queries can return loosely related hits. Claude Code docs (code.claude.com) and Claude Platform API docs (platform.claude.com) are separate sources.
+The Claude.com Search Docs API performs semantic searches across Claude.com help and product documentation, returning ranked page matches with relevant text snippets. It accepts a search query along with optional parameters to limit the result count and snippet character lengths.
 
-### When to use
+### Use cases
 
-To find which claude.com help page covers a claude.ai feature or admin task, then read it with get_page using the hit's `path` and `anchor` as `path` and `section`.
+- Locate documentation pages explaining how to configure MCP tunnels and custom connectors.
+- Find relevant section paths and anchors to fetch full document text using the Claude.com Get Page API.
+- Identify help articles covering enterprise administration tasks and organization plugin sharing.
+- Search Claude.ai feature guides for Claude Tag, Claude Science, Cowork, and Office agents.
 
 ### Request
 
@@ -114,9 +117,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of search results returned in the response array. |
+| `observed_at_ms` | The Unix epoch timestamp in milliseconds when the search query was executed. |
+| `query` | The search string submitted in the request. |
+| `source_url` | The base documentation URL where the search was directed. |
+| `results[].rank` | The 1-based relevance rank of the search result. |
+| `results[].title` | The title of the documentation page or matched section. |
+| `results[].path` | The relative path to the documentation page, usable directly as a page identifier. |
+| `results[].anchor` | The section fragment identifier on the page, or null if the hit matches the top level. |
+| `results[].snippet` | The Markdown snippet extracted from the matching section. |
+| `results[].snippet_truncated` | A boolean indicating whether the snippet was cut short by the character limit. |
+
 ### Notes
 
-- Data comes from Claude.com through Firecrawl Alexandria and is returned as the source publishes it.
+- The `limit` parameter is capped between 1 and 10 results per request, defaulting to 10.
+- Searches use semantic matching, meaning queries may return broadly relevant results rather than exact keyword matches.
+- Coverage is restricted to Claude.com help documentation; code.claude.com and platform.claude.com are separate sources.
+- Use the returned `results[].path` and `results[].anchor` values to fetch complete document contents via [claude-com/get-page](/apis/claude-com/get-page).
+- Data comes from Claude.com and is returned as the source publishes it.
 
 ### Pricing
 

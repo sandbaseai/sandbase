@@ -1,0 +1,68 @@
+{
+  "name": "particle/advertising-sponsor-shows",
+  "display_name": "Particle Advertising Sponsor Shows",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use for where an advertiser buys: the canonical footprint of one sponsor, or of a whole company across its brands.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/advertising-sponsor-shows"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "<id>",
+        "description": "Sponsor id, or a company slug, domain, or id: a company reference aggregates across every sponsor linked to it."
+      },
+      "limit": {
+        "type": "number",
+        "example": 25,
+        "description": "Maximum records to return."
+      },
+      "since": {
+        "type": "string",
+        "description": "Only episodes published on or after this ISO 8601 date or date-time."
+      },
+      "until": {
+        "type": "string",
+        "description": "Only episodes published before this ISO 8601 date or date-time. A bare date covers that whole UTC day."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque cursor from a previous page. Omit for the first page; return the same filters with it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.05
+  },
+  "readme": "# Particle Advertising Sponsor Shows API\n\nThe Particle Advertising Sponsor Shows API returns podcast shows that run ad placements for a specified sponsor or parent company, ordered by the number of sponsoring episodes. It requires an identifier corresponding to a sponsor ID, company slug, domain, or company ID. Optional parameters allow filtering by publication dates and paginating through results.\n\n## Use cases\n\n- Identify every podcast show where a specific sponsor brand buys ad placements.\n- Map the full podcast advertising footprint across all child brands of a parent company.\n- Analyze which podcast shows carry the highest volume of ad inventory for a competitor.\n- Track historical ad buys for a company within a specific date range.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/advertising-sponsor-shows\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Sponsor id, or a company slug, domain, or id: a company reference aggregates across every sponsor linked to it. |\n| `since` | string | No | Only episodes published on or after this ISO 8601 date or date-time. |\n| `until` | string | No | Only episodes published before this ISO 8601 date or date-time. A bare date covers that whole UTC day. |\n| `limit` | number | No | Maximum records to return. |\n| `cursor` | string | No | Opaque cursor from a previous page. Omit for the first page; return the same filters with it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"2bc51f7082688b29575cd1cb355508c7169786ec56ef49fc389afbee319b13ab\",\n      \"capability\": \"advertising/sponsor/shows\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"Particle has no record with this id. Take ids and slugs from a search response.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"a9PtdOLFZGU\",\n      \"feedbackToken\": \"v1.WyIyYmM1MWY3MDgyNjg4YjI5NTc1Y2QxY2IzNTU1MDhjNzE2OTc4NmVjNTZlZjQ5ZmMzODlhZmJlZTMxOWIxM2FiIiwicGFydGljbGUiLCJhZHZlcnRpc2luZy9zcG9uc29yL3Nob3dzIiwxNzk3MTgwOT...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"particle\",\n      \"providerRequestId\": \"f0babaab-09f8-4755-8c8f-0da624517938\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria[]` | List containing response metadata, execution details, or error results for the requested entity. |\n| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier representing this specific execution response. |\n| `alexandria[].capability` | The capability string denoting the endpoint invoked, in this case 'advertising/sponsor/shows'. |\n| `alexandria[].error.code` | Machine-readable status string returned when a lookup fails, such as 'not_found'. |\n| `alexandria[].error.message` | Human-readable explanation of why the request failed and how to locate a valid identifier. |\n| `alexandria[].error.status` | Standard HTTP error code associated with the failed request, such as 404. |\n| `alexandria[].provider` | Service handling the query, identified as 'particle'. |\n\n## Notes\n\n- Valid sponsor and company identifiers can be retrieved using [particle/companies-search](/apis/particle/companies-search) or [particle/advertising-sponsors](/apis/particle/advertising-sponsors).\n- Company references automatically aggregate advertising data across all associated child brands and sponsors.\n- The 'since' and 'until' filter parameters require ISO 8601 date or date-time strings.\n- Pagination is handled via an opaque 'cursor' string; repeat the original query filters alongside the cursor when fetching subsequent pages.\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.05 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/advertising-sponsor-shows",
+  "created_at": "2026-12-13T12:47:12.965Z"
+}

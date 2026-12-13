@@ -61,11 +61,13 @@ Same call via the path form: `POST /v1/api/newegg/product` with the body above m
 
 ## Details
 
-Live price and stock for one Newegg US item number (N82E16814932771, 14-932-771, open-box variant 14-932-771R, or marketplace 9SIB0GJKJ60641): displayed price, list price, instant savings, shipping, 30-day low, in-stock flag and quantity indicator, buy limit, condition, seller, warranty and rating. Item numbers come from search or open_box.
+The Newegg Product API returns current pricing, stock status, seller information, and item metadata for a specific Newegg US listing. It requires a valid Newegg item number, which can represent standard retail items, open-box units, bundles, or marketplace products. Output includes detailed cost breakdowns, stock availability indicators, condition flags, and return policies.
 
-### When to use
+### Use cases
 
-Live price and stock for one Newegg US item number (N82E16814932771, 14-932-771, open-box variant 14-932-771R, or marketplace 9SIB0GJKJ60641): displayed price, list price, instant savings, shipping, 30-day low, in-stock flag and quantity indicator, buy limit, condition, seller, warranty and rating. Item numbers come from search or open_box.
+- Monitor inventory availability and purchase limits for out-of-stock or open-box computer components.
+- Verify product condition flags to distinguish between new, refurbished, and open-box items.
+- Audit seller identity, shipping fees, and applicable return warranties for marketplace merchandise.
 
 ### Request
 
@@ -149,9 +151,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `item_number` | The resolved Newegg item identifier for the listing. |
+| `in_stock` | Boolean flag indicating whether the item is currently available for purchase. |
+| `stock_message` | Human-readable inventory status string, such as 'OUT OF STOCK'. |
+| `price.shipping_charge` | The shipping cost applied to the item, formatted as a number. |
+| `condition.label` | Standardized string indicating item condition, such as 'open_box'. |
+| `seller.name` | Name of the merchant or entity selling the product. |
+| `seller.sold_by_retailer` | Boolean indicating whether the item is sold directly by Newegg rather than a third-party seller. |
+| `limit_quantity` | Maximum number of units a customer can purchase in a single order. |
+| `observed_at_ms` | Unix epoch timestamp in milliseconds when the product data was captured. |
+
 ### Notes
 
-- Data comes from Newegg through Firecrawl Alexandria and is returned as the source publishes it.
+- Accepts multiple item number formats, including standard numbers (N82E16814932771 or 14-932-771), open-box variants (14-932-771R), combos (9UC14-932-771), and marketplace IDs (9SIB0GJKJ60641).
+- Valid item numbers can be discovered through [newegg/search](/apis/newegg/search) or filtered for discounted hardware using [newegg/open-box](/apis/newegg/open-box).
+- Data comes from Newegg and is returned as the source publishes it.
 
 ### Pricing
 

@@ -1,0 +1,63 @@
+{
+  "name": "particle/suitability-publishers-leaderboard",
+  "display_name": "Particle Suitability Publishers Leaderboard",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use for the safest or riskiest networks to buy, or the most broadly placeable.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/suitability-publishers-leaderboard"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 25,
+        "description": "Maximum records to return."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque cursor from a previous page. Omit for the first page; return the same filters with it."
+      },
+      "metric": {
+        "type": "string",
+        "example": "safest",
+        "description": "safest by SAFE share, riskiest by UNSAFE share, most_placeable by SAFE plus LIMITED share, most_analyzed by analysed count."
+      },
+      "min_analyzed_podcasts": {
+        "type": "number",
+        "example": 5,
+        "description": "Only publishers with at least this many analysed shows."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.05
+  },
+  "readme": "# Particle Suitability Publishers Leaderboard API\n\nThe Particle Suitability Publishers Leaderboard API returns ranked lists of podcast publishers based on content suitability metrics, such as safety tier breakdowns and placeability shares. It accepts ranking criteria, threshold filters for analyzed show counts, page limits, and pagination cursors. Each record includes publisher details, catalog analysis coverage, and specific tier percentages.\n\n## Use cases\n\n- Identify podcast publishers with the highest proportion of brand-safe inventory for advertising buys.\n- Screen and flag publishers with high shares of unsafe or sensitive content to maintain brand protection.\n- Benchmark network suitability breakdowns across publishers that meet a minimum analyzed catalog threshold.\n- Find broadly placeable networks that maximize ad reach across safe and limited suitability tiers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/suitability-publishers-leaderboard\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `metric` | string | No | safest by SAFE share, riskiest by UNSAFE share, most_placeable by SAFE plus LIMITED share, most_analyzed by analysed count. |\n| `min_analyzed_podcasts` | number | No | Only publishers with at least this many analysed shows. |\n| `limit` | number | No | Maximum records to return. |\n| `cursor` | string | No | Opaque cursor from a previous page. Omit for the first page; return the same filters with it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"cursor\": \"r.4gfFCT\",\n  \"data\": [\n    {\n      \"coverage\": {\n        \"analyzed_coverage\": 1,\n        \"analyzed_podcasts\": 6,\n        \"quality\": \"HIGH\",\n        \"total_podcasts\": 6\n      },\n      \"metric_value\": 1,\n      \"publisher\": {\n        \"id\": \"24RSebZm6XMaAhNMuLOug\",\n        \"name\": \"Mira Business FM\",\n        \"slug\": \"mira-business-fm\"\n      },\n      \"rank\": 1,\n      \"tier_breakdown\": {\n        \"limited\": 0,\n        \"limited_share\": 0,\n        \"placeable_share\": 1,\n        \"safe\": 6,\n        \"safe_share\": 1,\n        \"sensitive\": 0,\n        \"sensitive_share\": 0,\n        \"unsafe\": 0,\n        \"unsafe_share\": 0\n      }\n    }\n  ],\n  \"has_more\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `cursor` | An opaque string used to retrieve the next page of results. |\n| `has_more` | A boolean indicating whether additional pages of results are available. |\n| `data[].rank` | The numeric position of the publisher on the leaderboard for the selected metric, starting at 1. |\n| `data[].metric_value` | The quantitative value used to rank the publisher, typically expressed as a ratio between 0 and 1 or an absolute count. |\n| `data[].publisher.id` | The unique identifier of the podcast publisher. |\n| `data[].publisher.name` | The display name of the podcast publisher. |\n| `data[].coverage.analyzed_coverage` | The proportion of total podcasts analyzed for the publisher, expressed as a decimal ratio between 0 and 1. |\n| `data[].coverage.quality` | The qualitative assessment of analysis coverage reliability, such as 'HIGH'. |\n| `data[].tier_breakdown.safe_share` | The share of the publisher's analyzed podcasts categorized as safe, represented as a decimal fraction from 0 to 1. |\n| `data[].tier_breakdown.placeable_share` | The combined share of podcasts categorized as safe or limited, represented as a decimal fraction from 0 to 1. |\n\n## Notes\n\n- Supported ranking metrics for the `metric` parameter include `safest`, `riskiest`, `most_placeable`, and `most_analyzed`.\n- Pagination is handled via an opaque `cursor` string; pass the cursor back with the exact same filter parameters to fetch subsequent pages.\n- Use `min_analyzed_podcasts` to exclude publishers with small sample sizes that may skew leaderboard percentages.\n- To inspect catalog-level suitability details for a specific publisher found on the leaderboard, use the [particle/suitability-publisher](/apis/particle/suitability-publisher) endpoint.\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.05 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/suitability-publishers-leaderboard",
+  "created_at": "2026-12-13T12:50:20.889Z"
+}

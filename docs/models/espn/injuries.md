@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/espn/injuries` with the body above mi
 
 ## Details
 
-NFL, NBA, WNBA, MLB, NHL and college football injury report (who is out, injured reserve, day-to-day, questionable) from `site.api.espn.com/apis/site/v2/sports/{sport}/{league}/injuries` (one keyless request): every team ESPN lists with its injured players, each with athlete_id, name, position, status (Out, Day-To-Day, Questionable, Injured Reserve, IL...), note date, short and long comment, injury type and details when ESPN gives them, and the ESPN player URL, plus the feed timestamp. ESPN omits teams with no injuries from the report (e.g. NHL: 31 of 32 clubs listed), so pass `team` (one or more ESPN team ids or abbreviations, comma-separated, e.g. `MIN,CAR,CBJ` for tonight's clubs): each named team is always returned, a healthy one with an empty list, `count: 0` and a note (one extra request resolves the names against the league's team list; an unknown team is `not_found`). Common abbreviations ESPN does not use resolve for the NBA (WAS, NYK, GSW, UTA, SAS, NOP) and the NFL (WAS, JAC). `status` filters players. Verified for basketball/nba, basketball/wnba, football/nfl, baseball/mlb, hockey/nhl and football/college-football; a league with no listed injuries (offseason, or one ESPN does not report, e.g. soccer) is an empty `teams` list with a `note`. An unknown sport/league, or a league ESPN keeps no injury report for (racing, golf, MMA), is `not_found`.
+This API retrieves official injury reports across major sports leagues including the NFL, NBA, WNBA, MLB, NHL, and college football. It returns listed teams alongside injured player details, including injury status, comments, note dates, and athlete identifiers. Requests require the sport slug and corresponding league slug, with optional parameters to filter by team or injury status.
 
-### When to use
+### Use cases
 
-Check NHL, NFL, NBA, MLB or WNBA injuries (Out, IR, day-to-day, questionable) before a game, for tonight's clubs, fantasy lineups or betting/props research; feed athlete_id to `player`.
+- Check game-day player availability before finalizing fantasy sport lineups.
+- Monitor injury designations like Out, Questionable, or Day-to-Day to adjust sports betting models and prop lines.
+- Track injury status history and details for specific clubs ahead of scheduled matchups.
+- Extract injured player identifiers to query profile details via [espn/player](/apis/espn/player).
 
 ### Request
 
@@ -137,9 +140,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].capability` | The specific service capability executed for the request, such as sports-data/injuries. |
+| `alexandria[].error.code` | The standard string error code returned when the lookup fails, such as not_found. |
+| `alexandria[].error.message` | A human-readable explanation describing why the requested injury data could not be located. |
+| `alexandria[].error.status` | The HTTP status code associated with the error result, such as 404. |
+| `alexandria[].provider` | The data provider identifier handling the request, formatted as a string. |
+| `alexandria[].workflowRunId` | The unique UUID assigned to track the execution run of the workflow. |
+
 ### Notes
 
-- Data comes from ESPN through Firecrawl Alexandria and is returned as the source publishes it.
+- Supported leagues include `nfl` and `college-football` under `football`, `nba` and `wnba` under `basketball`, `mlb` under `baseball`, and `nhl` under `hockey`; invalid sport and league combinations return a `not_found` error.
+- The `team` parameter accepts up to 40 comma-separated team IDs or abbreviations and ensures every specified team is returned, showing an empty list and count of zero if no injuries are reported.
+- Status filtering via the `status` parameter is case- and punctuation-insensitive and matches against common status names, codes, or abbreviations such as Out, DD, Questionable, or IR.
+- Player IDs returned in active injury reports can be used directly to fetch biographical and statistical details from [espn/player](/apis/espn/player).
+- Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing
 

@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/ikea/safety-documents` with the body 
 
 ## Details
 
-Read IKEA product safety warnings and links to assembly or care PDFs in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts such as /us/en/, /gb/en/, /de/de/, /ae/ar/ or /jp/ja/). Document contents are not fetched.
+This API retrieves safety warning notices and direct URLs to product PDF documents, including assembly manuals and care guides, for products across international IKEA storefronts. It requires a canonical or regional IKEA product page URL as input. The API returns document metadata and text warnings without downloading the contents of the linked PDF files.
 
-### When to use
+### Use cases
 
-Read IKEA product safety warnings and links to assembly or care PDFs in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts such as /us/en/, /gb/en/, /de/de/, /ae/ar/ or /jp/ja/). Document contents are not fetched.
+- Attaching direct assembly manual PDF links to customer order confirmation emails.
+- Displaying mandatory tip-over and anchor safety warnings on furniture resale platforms.
+- Auditing product catalog items for required regional compliance disclosures.
+- Archiving official IKEA instruction manuals by product article number.
 
 ### Request
 
@@ -114,9 +117,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].article_number` | The standard 8-digit IKEA product identification number formatted with separating dots. |
+| `records[].safety` | The textual product safety advisory or hazard warning, such as anchoring requirements. |
+| `records[].documents[].label` | The display name of the linked document, typically including the product name and article number. |
+| `records[].documents[].url` | The direct HTTPS link to the hosted assembly or instruction PDF on the IKEA domain. |
+| `market` | The two-letter ISO country code representing the regional IKEA market parsed from the URL. |
+| `language` | The two-letter ISO language code of the localized product listing. |
+| `observed_at_ms` | The Unix timestamp in milliseconds indicating when the data was retrieved. |
+| `source_url` | The canonical product page URL that was evaluated. |
+
 ### Notes
 
-- Data comes from IKEA through Firecrawl Alexandria and is returned as the source publishes it.
+- The input URL must be a valid IKEA product link matching the regex format without URL parameters or fragments.
+- Document files are linked as external PDFs; document bodies and binary contents are not returned.
+- For product material compositions and fabric cleaning instructions, use the [ikea/materials-care](/apis/ikea/materials-care) API.
+- To look up other color, size, or style configurations for an item, refer to the [ikea/variants](/apis/ikea/variants) API.
+- Data comes from IKEA and is returned as the source publishes it.
 
 ### Pricing
 

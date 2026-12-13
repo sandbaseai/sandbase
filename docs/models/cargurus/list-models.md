@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/cargurus/list-models` with the body a
 
 ## Details
 
-List the models of one make on CarGurus (popular and other), with their ontology ids (d<n>) and make_model_trim_paths. An unknown make id is not_found.
+This API returns the vehicle models associated with a specific make on CarGurus, including their model ontology IDs and categorization. It requires a make identifier and accepts an optional inventory condition parameter. The output provides the necessary identifiers to filter vehicle listings and reviews.
 
-### When to use
+### Use cases
 
-After list_makes or suggest_vehicles, to pick the model entity_id for search_listings or model_owner_reviews.
+- Populating model selection dropdowns after a user selects a vehicle make.
+- Obtaining model ontology IDs to pass into [cargurus/search-listings](/apis/cargurus/search-listings).
+- Filtering and displaying vehicle models flagged as popular for a brand.
+- Resolving model identifiers required to query [cargurus/model-owner-reviews](/apis/cargurus/model-owner-reviews).
 
 ### Request
 
@@ -110,9 +113,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Total number of vehicle models returned for the make. |
+| `make_id` | The make ontology identifier, formatted as an 'm' prefix followed by digits. |
+| `models[]` | List of vehicle models matching the make and inventory condition. |
+| `models[].model_id` | Ontology identifier for the model, formatted as a 'd' prefix followed by digits. |
+| `models[].name` | Display name of the vehicle model. |
+| `models[].popular` | Boolean flag indicating whether the model is marked as popular. |
+| `models[].make_model_trim_paths[]` | Ontology hierarchy path strings containing make and model identifiers. |
+| `new_or_used` | The inventory filter applied to the request, defaulting to USED. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the data was retrieved. |
+
 ### Notes
 
-- Data comes from CarGurus through Firecrawl Alexandria and is returned as the source publishes it.
+- The make_id parameter accepts either the full ontology string (such as m7) or the numeric identifier alone (such as 7).
+- Passing an unmapped or nonexistent make_id returns a not found response.
+- Make identifiers can be obtained beforehand using [cargurus/list-makes](/apis/cargurus/list-makes) or [cargurus/suggest-vehicles](/apis/cargurus/suggest-vehicles).
+- Data comes from CarGurus and is returned as the source publishes it.
 
 ### Pricing
 

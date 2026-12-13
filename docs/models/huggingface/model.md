@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/huggingface/model` with the body abov
 
 ## Details
 
-One model repository: canonical id, author, license(s), pipeline tag, library, 30-day and all-time downloads, likes, trending score, gating, tags, languages, base models, training datasets, file list, safetensors parameter counts, config architecture, inference providers and the parsed model-card front matter.
+This API retrieves metadata for a single Hugging Face model repository, including licensing, architecture configurations, download stats, file listings, and front matter. It requires an identifier provided through `repo_id` or one of its aliases such as `model`, `model_id`, or `url`.
 
-### When to use
+### Use cases
 
-One model repository: canonical id, author, license(s), pipeline tag, library, 30-day and all-time downloads, likes, trending score, gating, tags, languages, base models, training datasets, file list, safetensors parameter counts, config architecture, inference providers and the parsed model-card front matter.
+- Check model licensing, gating status, and usage constraints before deploying an architecture.
+- Retrieve safetensors parameter counts and architecture configs to evaluate hardware requirements.
+- Track download counts, likes, and trending scores to measure community adoption.
+- Extract base models, supported languages, and training dataset references for auditing purposes.
 
 ### Request
 
@@ -116,9 +119,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | The list of execution responses returned by the provider wrapper. |
+| `alexandria[].alexandriaId` | A unique identifier string assigned to this execution request. |
+| `alexandria[].capability` | The specific feature endpoint that handled the query, such as 'hub/model'. |
+| `alexandria[].error` | An object containing failure details when a request is missing required options or cannot be processed. |
+| `alexandria[].error.code` | A machine-readable error classification string, such as 'missing_option'. |
+| `alexandria[].error.message` | A human-readable description of why the request failed. |
+| `alexandria[].error.status` | The HTTP-style numeric status code representing the error state. |
+| `alexandria[].feedbackRef` | An alphanumeric reference identifier used for feedback tracking. |
+| `alexandria[].feedbackToken` | A signed token string associated with the specific request trace. |
+| `alexandria[].provider` | The target platform identifier, formatted as 'huggingface-co'. |
+
 ### Notes
 
-- Data comes from Hugging Face through Firecrawl Alexandria and is returned as the source publishes it.
+- You must supply at least one repo identifier using `repo_id`, `model`, `model_id`, `url`, `id`, `name`, or `repo`; if multiple are passed, they must refer to the same repository.
+- The identifier accepts standard Hub paths like `owner/name`, legacy names, or direct huggingface.co URLs (suffixes like `/tree` or `/blob` are ignored).
+- To search or list multiple model repositories instead of inspecting a single model, use [Hugging Face Models](/apis/huggingface/models).
+- Data comes from Hugging Face and is returned as the source publishes it.
 
 ### Pricing
 

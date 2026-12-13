@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/claude-help/release-notes` with the b
 
 ## Details
 
-Claude's release notes as dated entries, newest first. support.claude.com's Release Notes article (12138966) now redirects to claude.com/changelog, so entries come from that changelog: ISO date, headline, summary as Markdown, the post URL, its stage (Beta, Generally available, Deprecated) and its product, model, feature, surface and plan tags. Filter by `since`/`until` (inclusive ISO dates), `q` (headline and summary) and `product` (headline or any tag, e.g. `Claude Code`, `Opus`, `Enterprise`); paginated with `limit`/`offset`. The changelog is English only and starts in April 2026; a `locale` or localized URL still returns the English entries.
+Returns chronological release notes and changelog entries for Claude products, models, and features starting from April 2026. It supports filtering by date ranges, keyword search, and product tag matching, with optional pagination parameters. All request parameters are optional, and the endpoint defaults to returning the latest entries in English.
 
-### When to use
+### Use cases
 
-To answer what changed in Claude and when: new features, model launches and plan changes since a date, or the latest release notes. Prefer this over reading the whole release notes page with get_article.
+- Track new model releases and feature launches added since a specific date.
+- Monitor deprecation notices and retirement timelines for specific Claude products.
+- Search release history for updates relevant to specific subscription tiers like Enterprise or Team.
+- Display a structured feed of recent Claude platform and desktop application changes.
 
 ### Request
 
@@ -142,9 +145,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of release note entries returned in the current response page. |
+| `total_count` | The total number of entries matching the query parameters. |
+| `next_offset` | The offset value to pass into the next request to retrieve the following page of results. |
+| `entries[].title` | The headline title of the changelog update. |
+| `entries[].date` | The publication date of the entry formatted as an ISO 8601 date string (YYYY-MM-DD). |
+| `entries[].content` | The Markdown-formatted text summary of the update. |
+| `entries[].stage` | The release stage of the feature, such as Beta, Generally available, or Deprecated, or null if unspecified. |
+| `entries[].products[]` | Claude products associated with the entry, such as Claude, Claude Platform, or Claude Code. |
+| `entries[].plans[]` | Subscription plan tiers applicable to the update, such as Individual, Team, or Enterprise. |
+| `entries[].url` | The direct web URL to the standalone changelog post on claude.com. |
+
 ### Notes
 
-- Data comes from Claude Help Center through Firecrawl Alexandria and is returned as the source publishes it.
+- Date filters `since` and `until` must be formatted as `YYYY-MM-DD` and filter inclusively.
+- Pagination is controlled using `limit` (defaulting to 20) and `offset` (defaulting to 0), with `next_offset` indicating the next cursor.
+- Changelog entries are exclusively in English; passing alternative `locale` values or localized URLs still returns English content.
+- For full Help Center documentation outside the product changelog, use [claude-help/get-article](/apis/claude-help/get-article) or [claude-help/search-articles](/apis/claude-help/search-articles).
+- Data comes from Claude Help Center and is returned as the source publishes it.
 
 ### Pricing
 

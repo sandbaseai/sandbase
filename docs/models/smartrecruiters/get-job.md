@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/smartrecruiters/get-job` with the bod
 
 ## Details
 
-One posting from its jobs.smartrecruiters.com page, given a numeric posting id or a publication UUID (from apply links and /ni/ URLs): title, employer, requisition reference, posting date, employment type, structured location with workplace type, salary when published, the extra details the employer lists, description sections as text and HTML, and the apply and canonical URLs.
+This API retrieves detailed information for a single job posting hosted on SmartRecruiters, including the title, requisition reference, structured location, salary data, description text, and apply links. Requests require either a direct posting or publication URL, or both a company identifier and a job ID or publication UUID. It accepts URLs from standard posting pages, career portals, and one-click application links.
 
-### When to use
+### Use cases
 
-For a pasted posting URL in any SmartRecruiters shape (jobs.smartrecruiters.com/<company>/<id>-<slug>, /ni/<company>/<uuid>, /oneclick-ui/company/<company>/publication/<uuid>, www.smartrecruiters.com/<company>/<id>, api.smartrecruiters.com/v1/companies/<company>/postings/<id>), or a company and id from list_company_jobs or search_jobs.
+- Extract structured descriptions and salary disclosures from a pasted SmartRecruiters candidate URL.
+- Fetch workplace details and requisition data using job IDs discovered via smartrecruiters/search-jobs.
+- Synchronize application links and posting dates into an internal hiring tracker.
+- Resolve publication UUIDs from one-click application pages to access full job specifications.
 
 ### Request
 
@@ -108,9 +111,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | A list of execution payloads and response objects returned for the query. |
+| `alexandria[].alexandriaId` | A unique hex identifier representing the specific execution record. |
+| `alexandria[].capability` | The specific internal capability executed, such as 'jobs/get_job'. |
+| `alexandria[].provider` | The platform identifier for the source system, returned as 'smartrecruiters-com'. |
+| `alexandria[].error.code` | A machine-readable error token describing the failure condition, such as 'missing_option'. |
+| `alexandria[].error.message` | A descriptive error message explaining missing or invalid request parameters. |
+| `alexandria[].error.status` | The numeric HTTP status code associated with the error condition, such as 400. |
+
 ### Notes
 
-- Data comes from SmartRecruiters through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require either a valid SmartRecruiters URL in `url` or both `company` and `job_id`; omitting both causes a 400 validation error.
+- The `job_id` parameter accepts both numeric IDs (6 to 20 digits) and 36-character publication UUIDs.
+- You can discover valid company slugs and job IDs by using [smartrecruiters/list-company-jobs](/apis/smartrecruiters/list-company-jobs) or [smartrecruiters/search-jobs](/apis/smartrecruiters/search-jobs).
+- Data comes from SmartRecruiters and is returned as the source publishes it.
 
 ### Pricing
 

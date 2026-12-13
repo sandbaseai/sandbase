@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/claude-com/get-page` with the body ab
 
 ## Details
 
-Any public claude.com page as clean Markdown: product, solution, feature and pricing pages, resources articles and guides, customer stories, marketplace connector and plugin pages, event and program pages (/code-with-claude, /programs/startups), localized copies (/de/..., /ja/...), and the claude.com help docs under /docs (read from their Markdown twins). Returns the title, meta description, publication date (articles), page facts (article category, product, date and reading time; customer industry, size, product and location; connector maker), an outline of headings (level, text, anchor) and the content. Pass `section` (heading text or anchor, case-insensitive) for one heading's subtree and `max_chars` to cap the content. Unknown pages, pages that redirect off claude.com (unknown paths redirect to claude.ai) and unknown sections are `not_found`.
+Retrieves the content of any public claude.com page formatted as clean Markdown along with page metadata and a heading outline. Requests require either a full claude.com URL or a relative site path, with optional parameters to target specific heading sections or truncate character counts.
 
-### When to use
+### Use cases
 
-To read a claude.com page an agent was given or found: a customer story, an announcement article, a product page such as /product/claude-code, a solutions page, or a claude.com help docs page (connectors, plugins, skills, Claude Tag, Claude Science, government). Also reads one marketplace entry's full page (/marketplace/connectors/{slug}). For structured prices use get_pricing; for lists use search_resources, list_customers and list_marketplace.
+- Read the full Markdown content and metadata of a specific customer case study.
+- Extract specific subheadings from documentation pages like connector guides or API overviews.
+- Inspect product announcements and resource guides discovered via [claude-com/search-resources](/apis/claude-com/search-resources).
+- Load complete profile details for a specific marketplace connector using its page slug.
 
 ### Request
 
@@ -110,9 +113,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of capability execution results and metadata records returned by the service. |
+| `alexandria[].alexandriaId` | A unique hex-encoded string identifying the execution trace for the request. |
+| `alexandria[].capability` | The specific internal provider operation executed, such as product-website/get_page. |
+| `alexandria[].provider` | The provider identifier for the source website, here claude-com. |
+| `alexandria[].error` | An error object present when the operation fails or required inputs are omitted. |
+| `alexandria[].error.code` | A machine-readable string code indicating the specific error type, such as missing_option. |
+| `alexandria[].error.message` | A human-readable description explaining why the request failed. |
+| `alexandria[].error.status` | The HTTP status code associated with the error condition, such as 400. |
+| `alexandria[].feedbackToken` | An encoded token string used to report feedback or reference execution state. |
+
 ### Notes
 
-- Data comes from Claude.com through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests must supply either `url` or `path`; sending an empty request results in a 400 `missing_option` error.
+- URLs must use the HTTP or HTTPS protocol and point strictly to claude.com; hosts like claude.ai are rejected.
+- Provide `section` using either plain heading text or an anchor slug to isolate a specific subtree, and use `max_chars` to truncate text output.
+- For structured pricing data instead of raw Markdown, use [claude-com/get-pricing](/apis/claude-com/get-pricing).
+- Data comes from Claude.com and is returned as the source publishes it.
 
 ### Pricing
 

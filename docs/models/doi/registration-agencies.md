@@ -51,11 +51,14 @@ Same call via the path form: `POST /v1/api/doi/registration-agencies` with the b
 
 ## Details
 
-The DOI Foundation's directory of registration agencies (www.doi.org/the-community/existing-registration-agencies/): name, website and description of each agency.
+This API returns the DOI Foundation's directory of official DOI Registration Agencies, including their names, websites, and descriptions. It requires no input parameters or request body to fetch the complete listing.
 
-### When to use
+### Use cases
 
-List the agencies that issue DOIs and where to find them.
+- Displaying a directory of authorized DOI Registration Agencies in an academic publishing dashboard.
+- Selecting appropriate registration services based on geographic focus or operational domain.
+- Auditing external links and profiles for authorized DOI assignment bodies.
+- Presenting users with official service websites when they need to register new DOIs.
 
 ### Request
 
@@ -87,9 +90,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `agencies` | List of official DOI registration agencies. |
+| `agencies[].name` | The official name of the DOI registration agency. |
+| `agencies[].description` | A summary of the agency's background, regional focus, and registration services. |
+| `agencies[].website` | The official web URL of the registration agency. |
+| `count` | The total number of registration agencies returned in the directory. |
+| `observed_at_ms` | The timestamp when the agency directory data was captured, measured in Unix epoch milliseconds. |
+| `source_url` | The webpage URL from which the registration agency list was extracted. |
+
 ### Notes
 
-- Data comes from DOI through Firecrawl Alexandria and is returned as the source publishes it.
+- This endpoint accepts an empty JSON object with no required query parameters or body payloads.
+- The full list of agencies is returned in a single response without pagination.
+- To resolve a specific DOI or find which agency manages a given DOI prefix, use [doi/resolve](/apis/doi/resolve) or [doi/registration-agency](/apis/doi/registration-agency).
+- Data comes from DOI and is returned as the source publishes it.
 
 ### Pricing
 

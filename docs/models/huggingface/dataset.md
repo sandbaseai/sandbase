@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/huggingface/dataset` with the body ab
 
 ## Details
 
-One dataset repository: canonical id, author, license(s), task categories, languages, size categories, 30-day and all-time downloads, likes, gating, tags, description, citation, file list, configs, dataset_info (features and splits) and the parsed dataset-card front matter.
+This API retrieves metadata for a single Hugging Face dataset repository, including its author, licensing, download metrics, file inventory, and dataset configurations. It requires specifying a dataset identifier or URL using parameters such as repo_id, url, or id.
 
-### When to use
+### Use cases
 
-One dataset repository: canonical id, author, license(s), task categories, languages, size categories, 30-day and all-time downloads, likes, gating, tags, description, citation, file list, configs, dataset_info (features and splits) and the parsed dataset-card front matter.
+- Inspect dataset schema features, configs, and splits before loading data into a pipeline.
+- Track usage and community adoption by monitoring 30-day and all-time download counts alongside likes.
+- Check licensing, gating, and task category compliance before incorporating a dataset into model training.
+- Retrieve the parsed dataset card front matter and file list for programmatic verification.
 
 ### Request
 
@@ -116,9 +119,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria` | A list containing the response metadata and execution status for the requested repository operation. |
+| `alexandria[].alexandriaId` | A unique hex-encoded identifier for the execution record. |
+| `alexandria[].capability` | The specific capability invoked, which is 'hub/dataset' for this endpoint. |
+| `alexandria[].error` | An object describing error details if the request failed or was missing required parameters. |
+| `alexandria[].error.code` | A string error code indicating the failure reason, such as 'missing_option'. |
+| `alexandria[].error.message` | A human-readable explanation of why the request failed. |
+| `alexandria[].error.status` | The HTTP status code associated with the error, such as 400 for bad input. |
+| `alexandria[].feedbackRef` | A short alphanumeric reference code for tracing the request. |
+| `alexandria[].provider` | The backend provider fulfilling the request, represented here as 'huggingface-co'. |
+
 ### Notes
 
-- Data comes from Hugging Face through Firecrawl Alexandria and is returned as the source publishes it.
+- You must provide at least one identifier parameter from repo_id, id, model, model_id, name, repo, or url; if multiple are passed, they must refer to the same repository.
+- Accepted identifier formats include owner/name (e.g., 'meta-llama/Llama-3.1-8B-Instruct'), legacy top-level names, or full huggingface.co URLs.
+- To discover and list repositories rather than querying a single target, see [huggingface/datasets](/apis/huggingface/datasets).
+- Data comes from Hugging Face and is returned as the source publishes it.
 
 ### Pricing
 

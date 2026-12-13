@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/daily-index-get` with the b
 
 ## Details
 
-One filing by accession number: located in the filer's submissions JSON (recent, then the older overflow pages), with items, primary document, acceptance time and the documents of its archive folder. The filer CIK defaults to the accession's first ten digits, which is right for self-filed filings; pass cik when a filing agent submitted it.
+This API retrieves metadata, filing items, primary document paths, acceptance timestamps, and directory documents for a specific SEC EDGAR filing. It requires a 20-character accession number and accepts an optional filer CIK. When a submission is processed by a third-party filing agent, passing the target company's CIK is required.
 
-### When to use
+### Use cases
 
-Details of one accession seen in daily_index_list or daily_index_changes.
+- Looking up primary document details for an accession number found in daily index feeds.
+- Accessing the full archive document list and acceptance time of a specific SEC submission.
+- Retrieving item codes and submission metadata for filings made through third-party filing agents.
+- Inspecting historical filings located in a company's submission overflow index.
 
 ### Request
 
@@ -131,9 +134,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing execution outputs and status reports for the filing query. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the internal execution record. |
+| `alexandria[].capability` | The specific capability name invoked, here filings/daily_index_get. |
+| `alexandria[].provider` | The upstream data source identifier, such as sec-gov. |
+| `alexandria[].providerRequestId` | UUID representing the unique upstream request transaction. |
+| `alexandria[].error.code` | Machine-readable error code string, such as not_found. |
+| `alexandria[].error.message` | Plain English explanation of why the accession could not be matched with the specified CIK. |
+| `alexandria[].error.status` | Standard HTTP-style integer status code representing the error state. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- The accession parameter requires an exact 20-character format matching the pattern ^[0-9]{10}-[0-9]{2}-[0-9]{6}$.
+- By default, the filer CIK is inferred from the first ten digits of the accession number; supply cik explicitly when the filing was submitted by an agent.
+- Typically used to expand accession identifiers retrieved from [SEC EDGAR Daily Index List](/apis/sec-edgar/daily-index-list) or [SEC EDGAR Daily Index Changes](/apis/sec-edgar/daily-index-changes).
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

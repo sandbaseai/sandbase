@@ -1,4 +1,4 @@
-# Firecrawl Trends Trends Interest Over Time API: pricing, parameters and code examples
+# Firecrawl Trends Interest Over Time API: pricing, parameters and code examples
 
 `firecrawl/trends-interest-over-time` · data API · Firecrawl · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/firecrawl/trends-interest-over-time` 
 
 ## Details
 
-Search interest over time for 1-5 terms or topics (Trends Explore 'Interest over time'). Each point has a UTC time, 's label and a 0-100 value per keyword, relative to the highest point across all keywords in the range; values are relative, not absolute search counts (does not publish absolute volume). Bucket size (resolution) follows the range: MINUTE/EIGHT_MINUTE for hours, HOUR for 1-7 days, DAY up to ~9 months, WEEK up to 5 years, MONTH beyond. `partial` marks the incomplete latest bucket. aligns buckets to whole days, weeks (Sunday start) or months, so with a custom date range the first or last bucket can cover days outside it; `extends_beyond_range` marks those buckets (values are 's, not clipped). Averages are given only when comparing several keywords. Low-volume queries (niche terms, small countries, short ranges) are not errors: when has too little data, points are empty or carry value 0 with has_data false; `data_status` is insufficient_volume when no keyword has any data, and `warnings` names each keyword without data (insufficient_search_volume) or with gaps (partial_search_volume). Such zeros mean too little data, not zero demand.
+This API retrieves search interest over time for 1 to 5 terms or topic IDs normalized on a relative 0 to 100 scale. It accepts search keywords alongside optional filters for geography, category, search property, and custom or preset time windows. Returned data breaks down relative trend lines into minute, hourly, daily, weekly, or monthly time buckets based on the requested duration.
 
-### When to use
+### Use cases
 
-Trend lines, seasonality, or comparing popularity of terms over a period.
+- Track multi-year seasonality trends and cyclical demand peaks for specific product categories.
+- Compare the historical search popularity of up to five competing brand names over time.
+- Evaluate short-term interest spikes for breaking events using hourly or minute-level resolutions.
+- Analyze historical adoption trajectories for technology terms starting from 2004 to present.
 
 ### Request
 
@@ -120,9 +123,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of execution result objects corresponding to the requested capability. |
+| `alexandria[].alexandriaId` | Unique hex-encoded identifier for the specific execution item. |
+| `alexandria[].capability` | Name of the capability executed, such as trends/interest_over_time. |
+| `alexandria[].error` | Details regarding any upstream failure encountered during execution. |
+| `alexandria[].error.code` | Short machine-readable error string indicating the failure category. |
+| `alexandria[].error.message` | Descriptive explanation of the error returned by the execution service. |
+| `alexandria[].error.status` | HTTP status code representing the error state, such as 502. |
+| `alexandria[].feedbackToken` | Opaque token string used to submit feedback or report issues for this run. |
+| `alexandria[].providerRequestId` | Unique UUID assigned to track the execution request with the provider. |
+| `creditsCost` | Total billing credits consumed by the API request. |
+
 ### Notes
 
-- Data comes from Firecrawl Trends through Firecrawl Alexandria and is returned as the source publishes it.
+- Accepts between 1 and 5 search terms or topic IDs in the `keywords` array, returning relative values rather than absolute search volume counts.
+- The `time` parameter accepts presets like `today 12-m`, `now 7-d`, `all`, or formatted date intervals `YYYY-MM-DD YYYY-MM-DD` starting as early as 2004-01-01.
+- Low search volumes do not raise system errors; terms with insufficient activity return zero values marked with missing data flags.
+- Data comes from Firecrawl Trends and is returned as the source publishes it.
 
 ### Pricing
 

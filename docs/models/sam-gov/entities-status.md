@@ -57,11 +57,14 @@ Same call via the path form: `POST /v1/api/sam-gov/entities-status` with the bod
 
 ## Details
 
-Version check and hand-off for the public monthly entity registration extract (SAM_PUBLIC_MONTHLY_V2_YYYYMMDD.ZIP in SAM.gov Data Services, about 149 MB): file name as publication_id, S3 Last-Modified, size and ETag from a 64 KB range read through the download route's 303 (the presigned URL is resolved per call and never stored), and the record count from the pipe file's BOF line decoded from the nested zip heads. hand_off is true because the file exceeds the runner's 32 MiB cap; file_url is the sam.gov download route. No daily public entity file exists.
+This API returns metadata and direct download links for the official monthly public entity registration extract published by SAM.gov. It provides file identifiers, publication timestamps, file sizes, ETag hashes, and internal record counts extracted from the archive header. Requests can be sent empty to target the latest monthly release or supply a specific file name.
 
-### When to use
+### Use cases
 
-Learn whether a new monthly entity extract was published and get its URL, size, hash and record count before downloading it elsewhere.
+- Check whether a new monthly SAM.gov entity extract is available before initiating a large download.
+- Validate the byte size, ETag hash, or record count of a downloaded entity extract archive.
+- Automate recurring ingestion pipelines by retrieving the latest presigned source download URL.
+- Retrieve file metadata for specific historical monthly public entity registration snapshots.
 
 ### Request
 
@@ -130,9 +133,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `publication_id` | The unique publication identifier matching the primary extract archive file name. |
+| `file_url` | Direct download URL for the target ZIP archive that returns an HTTP 303 redirect to a presigned S3 object. |
+| `size_bytes` | Total compressed size of the archive file in bytes. |
+| `record_count` | Total number of entity records contained in the data file, decoded from the file's BOF header. |
+| `published_at` | ISO 8601 UTC timestamp indicating when the extract file was uploaded or modified in storage. |
+| `etag` | S3 entity tag (ETag) string representing the content hash of the remote file. |
+| `files_listed[]` | List of available public entity extract archives discovered in the source directory. |
+| `files_listed[].display_key` | Display file name of an available entity extract archive. |
+| `inner_entry.uncompressed_size` | Uncompressed size in bytes of the inner pipe-delimited .dat entity data file. |
+| `hand_off` | Boolean flag indicating true when the file size exceeds the runner cap and must be downloaded via file_url. |
+
 ### Notes
 
-- Data comes from SAM.gov through Firecrawl Alexandria and is returned as the source publishes it.
+- Public SAM.gov entity extracts are generated on a monthly cadence; no daily public extract files exist.
+- Because the monthly archive (~149 MB) exceeds the runner's direct response cap, `hand_off` is set to true and callers must fetch the payload using `file_url`.
+- If no `file_name` parameter is provided, the endpoint automatically checks and returns the most recent monthly V2 archive.
+- For querying individual entity registrations via an API instead of bulk files, use [sam-gov/entities-get](/apis/sam-gov/entities-get) or [sam-gov/entities-search](/apis/sam-gov/entities-search).
+- Data comes from SAM.gov and is returned as the source publishes it.
 
 ### Pricing
 

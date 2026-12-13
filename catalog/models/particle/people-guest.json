@@ -1,0 +1,51 @@
+{
+  "name": "particle/people-guest",
+  "display_name": "Particle People Guest",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use when the question is about someone as a podcast guest: how often they appear, where, and since when.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/people-guest"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "<id>",
+        "description": "Person slug (recommended), the person's knowledge-graph entity slug, or the encoded person id."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.03
+  },
+  "readme": "# Particle People Guest API\n\nThis API retrieves lifetime podcast statistics and profile metrics for an individual guest, including total appearances, distinct shows, speaking duration, appearance date ranges, and primary shows. It requires a single identifier parameter, which accepts a person slug, entity slug, or encoded person ID.\n\n## Use cases\n\n- Evaluating an individual's historical podcast guest appearances and cumulative speaking time before booking an interview.\n- Identifying the specific shows and networks where a commentator or executive appears most frequently.\n- Analyzing a guest's historical exposure across different suitability and bias tiers.\n- Tracking when a guest made their first and most recent podcast appearances.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/people-guest\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Person slug (recommended), the person's knowledge-graph entity slug, or the encoded person id. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"681ae09d936bc8d3c9082ea7136c2d51ce3a996f73cd5f1b9e22bcb16d8d1935\",\n      \"capability\": \"people/guest\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"Particle has no record with this id. Take ids and slugs from a search response.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"aTyE7EnU8Vj\",\n      \"feedbackToken\": \"v1.WyI2ODFhZTA5ZDkzNmJjOGQzYzkwODJlYTcxMzZjMmQ1MWNlM2E5OTZmNzNjZDVmMWI5ZTIyYmNiMTZkOGQxOTM1IiwicGFydGljbGUiLCJwZW9wbGUvZ3Vlc3QiLDE3OTcxODA5MjBd.58zJAAwowvG_g...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"particle\",\n      \"providerRequestId\": \"fb6978ce-be30-4df5-aeee-194f9b070144\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the query transaction record. |\n| `alexandria[].capability` | The platform operation executed, set to people/guest. |\n| `alexandria[].error.code` | Machine-readable error identifier string, such as not_found when an ID does not match. |\n| `alexandria[].error.message` | Human-readable explanation of why the query failed and how to resolve it. |\n| `alexandria[].error.status` | Numeric HTTP status code representing the error state, such as 404. |\n| `alexandria[].feedbackRef` | Short reference string used to track and report issues with this specific query. |\n| `alexandria[].provider` | Name of the upstream data service that handled the request. |\n| `alexandria[].providerRequestId` | UUID assigned by the provider to trace the request execution. |\n\n## Notes\n\n- The id parameter accepts a person slug (recommended), a knowledge-graph entity slug, or an encoded person ID.\n- If an invalid or unrecognized ID is provided, the API returns an error object with status 404 instead of an empty record.\n- To retrieve the chronological list of individual episodes rather than aggregated statistics, use [particle/people-guest-appearances](/apis/particle/people-guest-appearances).\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.03 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/people-guest",
+  "created_at": "2026-12-13T12:48:07.613Z"
+}

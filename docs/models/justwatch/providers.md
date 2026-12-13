@@ -60,11 +60,13 @@ Same call via the path form: `POST /v1/api/justwatch/providers` with the body ab
 
 ## Details
 
-Every streaming provider (package) JustWatch tracks in a country, with the short name used as a filter key, monetization types, icon and bundled add-on channels.
+This API returns the streaming providers tracked by JustWatch for a given country, including their short codes, package IDs, branding icons, monetization types, and bundled add-on channels. It accepts optional filter parameters such as country code, active title presence, and monetization model.
 
-### When to use
+### Use cases
 
-To pick provider short names for browse_titles and new_titles, or to list a country's streaming services.
+- Retrieve provider short names and package IDs to filter catalog queries in related endpoints.
+- Display available streaming platforms for a specific country along with their official logos and names.
+- Identify third-party add-on channels bundled under umbrella services like Amazon Prime Video.
 
 ### Request
 
@@ -113,9 +115,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Total number of streaming providers returned in the response. |
+| `country` | The two-letter ISO 3166-1 alpha-2 country code applied to the catalog query. |
+| `observed_at_ms` | Unix timestamp in milliseconds indicating when the provider data was recorded. |
+| `providers[].package_id` | Unique integer identifier for the provider package. |
+| `providers[].clear_name` | Common human-readable display name of the streaming platform. |
+| `providers[].short_name` | Short alphanumeric code used to filter providers in title queries. |
+| `providers[].icon_url` | Direct URL to the provider's square icon image. |
+| `providers[].addons[].clear_name` | Display name of a channel or service available as an add-on within the parent provider. |
+
 ### Notes
 
-- Data comes from JustWatch through Firecrawl Alexandria and is returned as the source publishes it.
+- The country input parameter must be formatted as an uppercase two-letter ISO 3166-1 alpha-2 string, such as US or DE.
+- Provider short_name values obtained here are used to filter provider catalogs in [justwatch/browse-titles](/apis/justwatch/browse-titles) and [justwatch/new-titles](/apis/justwatch/new-titles).
+- Setting include_addons to true elevates bundled channel subscriptions into top-level items in the providers array.
+- Data comes from JustWatch and is returned as the source publishes it.
 
 ### Pricing
 

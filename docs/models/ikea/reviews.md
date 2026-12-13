@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/ikea/reviews` with the body above min
 
 ## Details
 
-Read review excerpts embedded on an IKEA product page in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts such as /us/en/, /gb/en/, /de/de/, /ae/ar/ or /jp/ja/). These may cover a product family rather than only the selected color; no pagination or exhaustive review history.
+This API retrieves customer review excerpts displayed on a specific IKEA product page across supported regional storefronts. It accepts a canonical or regional IKEA product page URL and returns the visible review details, including author names, ratings, submission dates, and text bodies. The returned reviews often span the broader product family rather than just the targeted item variation.
 
-### When to use
+### Use cases
 
-Read review excerpts embedded on an IKEA product page in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts such as /us/en/, /gb/en/, /de/de/, /ae/ar/ or /jp/ja/). These may cover a product family rather than only the selected color; no pagination or exhaustive review history.
+- Display recent customer sentiment and product feedback on an internal merchandise comparison dashboard.
+- Monitor average product ratings across different regional IKEA storefronts.
+- Extract customer comments regarding product assembly, durability, or design updates.
+- Analyze common satisfaction trends and complaints across specific IKEA furniture lines.
 
 ### Request
 
@@ -111,9 +114,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[]` | List of review records extracted from the product page. |
+| `records[].author` | Display name or nickname of the reviewer. |
+| `records[].title` | Headline or title text assigned to the review by the user. |
+| `records[].body` | Full written text content of the customer review excerpt. |
+| `records[].rating` | Numerical score awarded by the reviewer, expressed as an integer from 1 to 5. |
+| `records[].published` | Date the review was posted, formatted as an ISO 8601 calendar date (YYYY-MM-DD). |
+| `market` | Two-letter country code of the targeted storefront (such as US or DE). |
+| `language` | Two-letter language code associated with the localized product page. |
+| `observed_at_ms` | Unix timestamp in milliseconds representing when the data was retrieved. |
+| `complete` | Boolean indicating whether the full catalog of reviews is present; false denotes an excerpted list without pagination. |
+
 ### Notes
 
-- Data comes from IKEA through Firecrawl Alexandria and is returned as the source publishes it.
+- The input url must match a canonical IKEA product page URL format without query strings or hash fragments.
+- The API does not support pagination or historical lookups, returning only the review excerpts initially embedded on the page.
+- Reviews may encompass the entire product family rather than the specific item color or size selected in the URL; to check specific item options, use [ikea/variants](/apis/ikea/variants).
+- Fields like delivery_availability and store_stock return null in this endpoint; use [ikea/availability](/apis/ikea/availability) to check stock levels.
+- Data comes from IKEA and is returned as the source publishes it.
 
 ### Pricing
 

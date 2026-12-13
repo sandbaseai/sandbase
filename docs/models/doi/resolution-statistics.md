@@ -51,11 +51,14 @@ Same call via the path form: `POST /v1/api/doi/resolution-statistics` with the b
 
 ## Details
 
-DOI system resolution statistics published in handle `10.1000/1000` (`DOI_RESOLUTIONS` value, the home page's source): all-time and last-24-hour resolutions, rates per second, uptime, bot and content-negotiation shares, and resolutions per country in the last complete month.
+This endpoint returns aggregate usage, availability, and performance metrics for the global DOI resolution infrastructure. It provides all-time and recent resolution counts, processing throughput, bot activity proportions, and a geographic breakdown for the last complete month. The request requires no parameters.
 
-### When to use
+### Use cases
 
-Size the DOI system or see where resolutions come from.
+- Assess the overall scale and recent throughput of the DOI resolution system.
+- Evaluate the volume of resolution traffic originating from specific countries.
+- Measure the proportion of automated crawler activity versus human traffic across DOI links.
+- Monitor service reliability and performance via reported uptime and rates per second.
 
 ### Request
 
@@ -106,9 +109,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `all_time` | Total cumulative number of DOI resolutions recorded across the history of the DOI system. |
+| `last_24_hours` | Total number of resolutions processed during the preceding 24-hour window. |
+| `per_second_last_24_hours` | Average resolution throughput in requests per second over the last 24 hours. |
+| `uptime_percentage` | System availability rate expressed as a percentage. |
+| `bot_share.bot_percent` | Percentage of total resolutions attributed to automated bots and crawlers during the specified month. |
+| `content_negotiation_share.conneg_percent` | Percentage of resolutions that used HTTP content negotiation during the specified month. |
+| `by_country_last_month[].country_code` | Two-letter ISO country code identifying the resolution origin. |
+| `by_country_last_month[].resolutions` | Total count of successful resolutions initiated from the specified country during the last complete month. |
+| `as_of` | ISO 8601 timestamp indicating the date and time when the statistics snapshot was compiled. |
+
 ### Notes
 
-- Data comes from DOI through Firecrawl Alexandria and is returned as the source publishes it.
+- This endpoint takes no request parameters or body.
+- Metrics categorized by month (such as bot share, content negotiation, and country counts) represent the previous complete calendar month rather than real-time data.
+- For historical multi-month trends, refer to [doi/monthly-statistics](/apis/doi/monthly-statistics).
+- Data comes from DOI and is returned as the source publishes it.
 
 ### Pricing
 

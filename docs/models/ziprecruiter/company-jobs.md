@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/ziprecruiter/company-jobs` with the b
 
 ## Details
 
-Open jobs of one employer on ZipRecruiter near a US city, one page of up to 20 job cards from the public /co/<Company-Slug>/Jobs/-in-<City>,<ST> page (same card shape as search_jobs), with the site's total count for the company.
+The ZipRecruiter Company Jobs API returns up to 20 open job listings for a specific employer near a US city, along with the company's total job count. It requires the employer's company slug and a target location, with an optional search radius.
 
-### When to use
+### Use cases
 
-After search_jobs, with the company slug from a card's company_url (e.g. YO-AI-Labs from /co/YO-AI-Labs/Jobs) and a city.
+- List all localized job openings for a specific company identified through general job search results.
+- Track local hiring demand and active department vacancies for a competitor in a target city.
+- Verify whether an employer is currently hiring within a specific mileage radius of a metropolitan area.
+- Feed company-specific career board postings into a regional recruiting dashboard.
 
 ### Request
 
@@ -135,9 +138,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of capability execution objects containing response metadata, payload data, or error details. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the execution record. |
+| `alexandria[].capability` | Name of the invoked endpoint capability, formatted as 'jobs/company_jobs'. |
+| `alexandria[].error.code` | Machine-readable error string, such as 'not_found' when the company or location does not exist. |
+| `alexandria[].error.message` | Plain-language explanation of why the request could not be fulfilled. |
+| `alexandria[].error.status` | HTTP status code integer associated with the error condition, such as 404. |
+| `alexandria[].provider` | Platform identifier string indicating the source domain, 'ziprecruiter-com'. |
+| `alexandria[].workflowRunId` | UUID tracking the execution run of the request. |
+| `creditsCost` | Integer cost unit deducted for running the query. |
+
 ### Notes
 
-- Data comes from ZipRecruiter through Firecrawl Alexandria and is returned as the source publishes it.
+- The `company_slug` must follow the format found in ZipRecruiter URLs (e.g., 'YO-AI-Labs' from `/co/YO-AI-Labs/Jobs`), which can be obtained from [ziprecruiter/search-jobs](/apis/ziprecruiter/search-jobs).
+- `location` expects a US city and two-letter state abbreviation formatted strictly as 'City, ST'.
+- `radius_miles` accepts a numeric distance to search around the city, defaulting to 25 miles if omitted.
+- Data comes from ZipRecruiter and is returned as the source publishes it.
 
 ### Pricing
 

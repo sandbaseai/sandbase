@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/greenhouse/board` with the body above
 
 ## Details
 
-Describe an employer's Greenhouse job board: its name and the employer's introduction text, from the public Job Board API (GET /v1/boards/<token>).
+This API returns the employer name and introduction text configured on a Greenhouse job board. It requires exactly one input: either an employer's board token or a valid Greenhouse board URL. It allows callers to confirm a board exists before requesting its job listings.
 
-### When to use
+### Use cases
 
-To confirm a board token exists on Greenhouse and read the employer's name and blurb before listing its openings with jobs or search.
+- Verify that a Greenhouse board token exists before triggering automated job scrapers.
+- Retrieve an organization's public name and introduction blurb to display on an employer overview page.
+- Resolve a pasted Greenhouse board URL into an active board profile.
+- Confirm board accessibility prior to fetching openings with [greenhouse/jobs](/apis/greenhouse/jobs).
 
 ### Request
 
@@ -106,9 +109,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing the response payload or execution status objects for the request. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the specific API execution. |
+| `alexandria[].capability` | The specific job board capability that was executed, formatted as a string. |
+| `alexandria[].error.code` | Machine-readable error code explaining why the operation failed. |
+| `alexandria[].error.message` | Human-readable explanation of the error. |
+| `alexandria[].error.status` | Integer HTTP status code corresponding to the error. |
+| `alexandria[].feedbackRef` | Short reference string used to track and report issues with the request. |
+| `alexandria[].feedbackToken` | Cryptographic token used to authenticate diagnostic feedback submissions. |
+| `alexandria[].provider` | Identifier string representing the service platform, such as greenhouse-io. |
+
 ### Notes
 
-- Data comes from Greenhouse through Firecrawl Alexandria and is returned as the source publishes it.
+- Exactly one of `board_token` or `url` must be provided in the request body.
+- The `board_token` parameter accepts case-insensitive alphanumeric strings, hyphens, and underscores up to 100 characters.
+- Accepted URLs include `boards.greenhouse.io`, `job-boards.greenhouse.io`, `boards-api.greenhouse.io`, and their corresponding `.eu.greenhouse.io` variants.
+- Once verified, active job listings can be retrieved using [greenhouse/jobs](/apis/greenhouse/jobs) or filtered using [greenhouse/search](/apis/greenhouse/search).
+- Data comes from Greenhouse and is returned as the source publishes it.
 
 ### Pricing
 

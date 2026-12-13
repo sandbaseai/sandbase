@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/ballotpedia/statewide-races` with the
 
 ## Details
 
-Statewide races and candidates for a US state by two-letter code, no address needed: governor, U.S. Senate, lieutenant governor, attorney general, secretary of state and other statewide offices, plus statewide ballot measures, for one election date (default: the next upcoming election). Each race lists its candidates with party, incumbency and ballot status and links to Ballotpedia's election article, e.g. the 2026 New Hampshire gubernatorial election (Democratic nominee, Republican incumbent, Libertarian). Elections since 2022 work. Returns not_found when Ballotpedia lists no statewide race or measure in the state on that date.
+Returns statewide election races, candidates, and ballot measures for a specific US state without requiring a street address. It accepts a two-letter state postal code and an optional election date formatted as YYYY-MM-DD. When no date is provided, the API defaults to the state's next upcoming election.
 
-### When to use
+### Use cases
 
-Questions like 'who is running for governor of New Hampshire', 'who is the Democratic nominee for NH governor', 'which candidates are on the 2026 U.S. Senate ballot in Maine'. Candidate ids feed candidate_details (background, prior offices, endorsements, campaign website); ballot measure ids feed ballot_measure_details. For district, county and local races use geocode_address then ballot_for_date.
+- Identify declared candidates and incumbents running for governor or statewide judicial seats.
+- Retrieve the slate of statewide ballot measures scheduled for an upcoming state election.
+- Verify whether candidate lists for a statewide race are finalized or still being updated.
+- Collect candidate identifiers to query deeper profile, endorsement, and campaign website data.
 
 ### Request
 
@@ -163,9 +166,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `election_date` | The date of the election represented in YYYY-MM-DD format. |
+| `candidate_lists_complete` | Boolean flag indicating whether the candidate filing and qualification lists are finalized for the election. |
+| `districts[].races[].office.name` | The official title of the statewide office up for election, such as a state supreme court or governorship. |
+| `districts[].races[].stage_type` | The election stage, such as 'Primary' or 'General'. |
+| `districts[].races[].candidates[].id` | Unique integer identifier for the candidate's entry in this specific race. |
+| `districts[].races[].candidates[].is_incumbent` | Boolean flag indicating whether the candidate currently holds the office. |
+| `districts[].races[].candidates[].parties[].name` | The political party affiliation declared by the candidate, such as 'Nonpartisan' or a recognized party name. |
+| `polling_place_locator_url` | URL to the state's official polling place locator website. |
+
 ### Notes
 
-- Data comes from Ballotpedia through Firecrawl Alexandria and is returned as the source publishes it.
+- Historical data covers elections back to 2022; the API returns 'not_found' if no statewide races or measures exist on the queried date.
+- For district-level, county, or municipal races not covered by statewide queries, use [ballotpedia/geocode-address](/apis/ballotpedia/geocode-address) to resolve the voter's location first.
+- Identifiers returned in `districts[].ballot_measures` can be passed to [ballotpedia/ballot-measure-details](/apis/ballotpedia/ballot-measure-details) to retrieve full ballot summaries and text.
+- Data comes from Ballotpedia and is returned as the source publishes it.
 
 ### Pricing
 

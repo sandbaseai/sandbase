@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/claude-code-docs/search-docs` with th
 
 ## Details
 
-Search the official Claude Code docs through Anthropic's public Mintlify docs MCP server (`search_claude_code_docs`). Returns ranked hits in the vendor's order with title, URL, page path, section anchor and a Markdown snippet. The search is semantic, so it can return loosely related hits for unusual queries.
+This API searches the official Claude Code documentation and returns semantically ranked sections matching a search term. It accepts a required search query alongside optional parameters for language code, result limits, and snippet character caps. Each result includes the section title, web and markdown URLs, page path, anchor, and an excerpted text snippet.
 
-### When to use
+### Use cases
 
-To find which Claude Code docs page and section covers a topic (hooks, permissions, settings, headless mode, authentication, the Agent SDK). Pass a hit's `path` and `anchor` to get_page as `path` and `section` for the full section.
+- Find the exact documentation page and anchor describing a specific hook like PreToolUse.
+- Identify configuration guidelines and error explanations related to managed permission settings.
+- Retrieve text snippets and links explaining how to implement auto-approval in the Agent SDK.
+- Look up page paths and anchor tags to fetch full page sections using the get-page endpoint.
 
 ### Request
 
@@ -119,9 +122,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of search results returned in the response array. |
+| `language` | The language code applied to the search results, such as 'en'. |
+| `observed_at_ms` | The Unix timestamp in milliseconds when the search query was executed. |
+| `query` | The search query string submitted in the request. |
+| `results[].anchor` | The HTML anchor fragment for the specific heading within the page. |
+| `results[].path` | The relative file path of the documentation page, excluding the language prefix. |
+| `results[].rank` | The 1-based semantic relevance rank of the search result. |
+| `results[].snippet` | A Markdown excerpt extracted from the matching documentation section. |
+| `results[].snippet_truncated` | A boolean indicating whether the returned snippet was truncated to meet character length caps. |
+| `results[].url` | The full HTTP URL pointing directly to the anchored section in the live documentation. |
+
 ### Notes
 
-- Data comes from Claude Code Docs through Firecrawl Alexandria and is returned as the source publishes it.
+- The 'limit' parameter accepts values from 1 to 10; requests cannot return more than 10 results per query.
+- Search operates semantically and may return loosely related hits for unconventional or ambiguous queries.
+- To retrieve the complete text of a match, pass the returned 'path' and 'anchor' to [claude-code-docs/get-page](/apis/claude-code-docs/get-page).
+- Data comes from Claude Code Docs and is returned as the source publishes it.
 
 ### Pricing
 

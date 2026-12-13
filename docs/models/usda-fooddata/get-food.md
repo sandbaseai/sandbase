@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/usda-fooddata/get-food` with the body
 
 ## Details
 
-The complete FoodData Central record of one food by FDC id (GET /portal-data/external/{fdcId}, the web portal's own backend; also accepts a pasted fdc.nal.usda.gov/food-details/{fdcId}/... URL). Returns identity (data type, NDB number / FNDDS food code / GTIN-UPC, category, publication and change dates), every nutrient with its per-100 g value, unit, data points, min/max/median, derivation and source, portions with gram weights, nutrient conversion factors, ontology attributes (FoodOn, NCBI taxon), the Survey input foods, and for Branded foods the brand, ingredients, serving size and label nutrients. Section-header rows without a value (e.g. 'Proximates') and the per-sample laboratory analysis details of Foundation foods are not returned; `analyses` counts them. Missing optional fields are null. An unknown id is `not_found`.
+Retrieves the complete FoodData Central record for a single food item, including its per-100 g nutrient breakdown, portion measurements, and product details. The endpoint requires either a numeric FoodData Central ID (`fdc_id`) or a food-details URL (`url`). Missing optional attributes resolve to null, while invalid identifiers return a not found response.
 
-### When to use
+### Use cases
 
-After `search_foods` or `search_foods_by_nutrient` returned an FDC id, or when the user pastes a food-details URL.
+- Look up full nutrient breakdowns and portion gram weights for an item identified using search endpoints.
+- Retrieve package details, ingredient lists, and serving sizes for branded products using their FDC ID.
+- Fetch ontology mappings, such as FoodOn and NCBI taxon terms, for reference and foundation foods.
+- Extract nutrient conversion factors and derivation sources for research and dietary modeling.
 
 ### Request
 
@@ -108,9 +111,23 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique execution identifier assigned to the capability operation. |
+| `alexandria[].capability` | Identifier of the executed capability within the service. |
+| `alexandria[].error.code` | Error code string describing the failure type when a request cannot be fulfilled. |
+| `alexandria[].error.message` | Plain-text explanation describing why the request or input parameters failed validation. |
+| `alexandria[].error.status` | HTTP-style status code representing the result of the capability execution. |
+| `alexandria[].provider` | Identifier indicating the upstream service endpoint domain. |
+
 ### Notes
 
-- Data comes from USDA FoodData through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require either `fdc_id` or `url`; omitting both results in an `invalid_option` error.
+- FDC IDs can be discovered by querying [usda-fooddata/search-foods](/apis/usda-fooddata/search-foods) or [usda-fooddata/search-foods-by-nutrient](/apis/usda-fooddata/search-foods-by-nutrient).
+- Section-header rows without numeric values are excluded from nutrient lists, and foundation food sample records are summarized as an `analyses` count.
+- Data comes from USDA FoodData and is returned as the source publishes it.
 
 ### Pricing
 

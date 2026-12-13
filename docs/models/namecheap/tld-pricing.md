@@ -60,11 +60,13 @@ Same call via the path form: `POST /v1/api/namecheap/tld-pricing` with the body 
 
 ## Details
 
-Namecheap's displayed register, renew and transfer pricing per TLD (USD, promotional and regular price, promotion label) from the public pricing gateway: a chosen list of TLDs or the whole catalog in pages.
+This API retrieves registration, renewal, and transfer pricing in USD for top-level domains (TLDs) listed on Namecheap. It accepts an optional list of specific TLD extensions or pagination parameters to browse the full pricing catalog, along with an optional registration term duration in years.
 
-### When to use
+### Use cases
 
-Compare extension prices or look up renewal/transfer cost for a TLD.
+- Look up the current renewal or transfer cost for a specific domain extension.
+- Compare registration fees across the full catalog of supported TLDs.
+- Check feature compatibility like DNSSEC and IDN support for target extensions.
 
 ### Request
 
@@ -125,9 +127,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of TLD pricing objects returned in the current response page. |
+| `total_count` | The total number of TLDs available in the entire catalog matching the request. |
+| `next_offset` | The offset value to pass in the next request to fetch the subsequent page of results. |
+| `tlds[].tld` | The domain extension string without any leading dot. |
+| `tlds[].tld_type` | The classification category of the extension, such as 'Handshake'. |
+| `tlds[].dnssec_supported` | Boolean indicating whether the registry supports Domain Name System Security Extensions (DNSSEC). |
+| `tlds[].renew.price` | The active renewal cost for the specified duration in USD. |
+| `tlds[].renew.regular_price` | The standard non-promotional renewal cost in USD. |
+| `tlds[].duration_years` | The pricing duration in years evaluated for the extension. |
+
 ### Notes
 
-- Data comes from Namecheap through Firecrawl Alexandria and is returned as the source publishes it.
+- When querying specific extensions via 'tlds', supply names without leading dots (such as 'com' instead of '.com').
+- Omit the 'tlds' array to paginate through the full catalog using 'limit' and 'offset', and track progress using 'next_offset' and 'total_count'.
+- Domain action fields like 'register' or 'transfer' can return null if that action is not supported or currently offered for the extension.
+- To verify domain availability alongside extension pricing, consult the [namecheap/check-domains](/apis/namecheap/check-domains) API.
+- Data comes from Namecheap and is returned as the source publishes it.
 
 ### Pricing
 

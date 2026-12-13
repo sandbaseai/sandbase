@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/inpi/get-trademarks` with the body ab
 
 ## Details
 
-Full trademark records for up to 20 site identifiers (FR5275249, EM019408702, WO1936936) from the JSON detail-by-id endpoint: status, dates, Nice classes with goods and services text, applicants, current holders (FR), representatives and the mark image URL.
+The INPI Get Trademarks API retrieves comprehensive trademark records, including registration statuses, filing dates, Nice classifications, applicant information, and mark image URLs. It requires an array of up to 20 trademark identifiers, formatted as an office code followed by the application number. It is intended for batch lookups of known registrations or as a follow-up to trademark search queries.
 
-### When to use
+### Use cases
 
-After search_trademarks, or when the office code + application number is known.
+- Retrieve current legal status and renewal dates for specific French, European, or WIPO trademarks.
+- Extract registered Nice class numbers and associated goods and services text for trademark clearance checks.
+- Fetch trademark applicant and legal representative details for portfolio auditing.
+- Download mark image URLs to display registered logos in trademark management tools.
 
 ### Request
 
@@ -110,9 +113,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of response objects containing transaction metadata, registry results, or execution errors. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier assigned to the execution record. |
+| `alexandria[].capability` | Name of the registry capability executed for the request. |
+| `alexandria[].error.code` | Machine-readable error identifier indicating the reason for failure. |
+| `alexandria[].error.message` | Human-readable explanation of the validation or processing error. |
+| `alexandria[].error.status` | HTTP status code integer associated with the error condition. |
+| `alexandria[].feedbackRef` | Short tracking reference string associated with the execution feedback entry. |
+| `alexandria[].provider` | Identifier of the data provider source fulfilling the request. |
+
 ### Notes
 
-- Data comes from INPI through Firecrawl Alexandria and is returned as the source publishes it.
+- Each identifier string in `ids` must begin with a valid office code (FR, EM, or WO) followed by the application number and must be at least 3 characters long.
+- A single request accepts a maximum of 20 trademark identifiers in the `ids` array.
+- To look up trademark numbers by company name, mark text, or registration criteria, use [inpi/search-trademarks](/apis/inpi/search-trademarks).
+- Data comes from INPI and is returned as the source publishes it.
 
 ### Pricing
 

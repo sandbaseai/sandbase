@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/sam-gov/entities-changes` with the bo
 
 ## Details
 
-Entity registrations whose SAM.gov record changed in a date window (the Entity Management API's updateDate filter, the publisher's own modified-since feed), same record shape as entities_search, pages of at most 10. A one-day window holds about 9,700 updates against the 10,000-record query window; split larger windows by registration_status or state.
+This endpoint returns SAM.gov entity registrations that were modified within a specified date range. It requires start and end dates formatted as YYYY-MM-DD, with optional filters for registration status and physical state. Each response page contains up to 10 full entity records matching the output structure of [sam-gov/entities-search](/apis/sam-gov/entities-search).
 
-### When to use
+### Use cases
 
-Collect registrations updated since the last run.
+- Synchronize local vendor databases with updates made in SAM.gov since a previous sync run.
+- Track status changes and active renewals for federal contractor registrations over the previous day.
+- Monitor recently updated small business and socioeconomic certifications within a target state.
+- Detect newly deactivated or expired federal registrations across defined date intervals.
 
 ### Request
 
@@ -227,9 +230,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of entity records returned in the current response page. |
+| `has_more` | A boolean indicating whether additional records exist beyond the current page. |
+| `next_page` | The 0-based index of the subsequent page, or null if no further pages exist. |
+| `records[].uei_sam` | The 12-character alphanumeric Unique Entity Identifier assigned to the organization. |
+| `records[].last_update_date` | The date when the entity record was last modified, formatted as YYYY-MM-DD. |
+| `records[].registration_status` | The current SAM.gov registration status of the entity, such as Active or Inactive. |
+| `records[].cage_code` | The 5-character Commercial and Government Entity code assigned to the organization, or null if absent. |
+| `records[].legal_business_name` | The registered legal name of the business or entity. |
+| `records[].naics_list[].code` | The numeric North American Industry Classification System industry code for the entity. |
+| `records[].electronic_business_poc.city` | The city of the designated electronic business point of contact. |
+
 ### Notes
 
-- Data comes from SAM.gov through Firecrawl Alexandria and is returned as the source publishes it.
+- Date parameters `updated_from` and `updated_to` are inclusive and must use the YYYY-MM-DD format.
+- Pagination uses 0-based indexing with a maximum `size` of 10 records per page, and the offset (`page` * `size`) cannot exceed 10,000.
+- Queries spanning windows with more than 10,000 records must be narrowed using the two-letter `state` parameter or `registration_status` ('A' for active, 'E' for expired).
+- To retrieve a single organization's full record by its identifier instead of polling changes, use [sam-gov/entities-get](/apis/sam-gov/entities-get).
+- Data comes from SAM.gov and is returned as the source publishes it.
 
 ### Pricing
 

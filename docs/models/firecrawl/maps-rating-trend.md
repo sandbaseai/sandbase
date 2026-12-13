@@ -1,4 +1,4 @@
-# Firecrawl Maps Maps Rating Trend API: pricing, parameters and code examples
+# Firecrawl Maps Rating Trend API: pricing, parameters and code examples
 
 `firecrawl/maps-rating-trend` · data API · Firecrawl · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/firecrawl/maps-rating-trend` with the
 
 ## Details
 
-Monthly rating trend for one business from its newest 60 reviews (one request): per calendar month the review count, average rating and owner responses, plus the same summary as reviews. Months are UTC; the sample never goes beyond 60 reviews.
+This API returns monthly rating trends and review statistics for a single place based on a sample of its 60 most recent reviews. It requires a Maps feature ID and optionally accepts a language code for localized review sampling.
 
-### When to use
+### Use cases
 
-Monthly rating trend for one business from its newest 60 reviews (one request): per calendar month the review count, average rating and owner responses, plus the same summary as reviews. Months are UTC; the sample never goes beyond 60 reviews.
+- Track recent month-over-month customer satisfaction changes for a specific business location.
+- Monitor how consistently a business responds to customer reviews over time.
+- Analyze the recent star rating distribution and text review frequency for a competitor.
+- Detect sudden drops or spikes in monthly review volume and ratings.
 
 ### Request
 
@@ -122,9 +125,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `feature_id` | The unique Maps identifier string for the queried place in hexadecimal format. |
+| `months[].month` | The calendar month of the aggregated reviews formatted as YYYY-MM in UTC. |
+| `months[].average_rating` | The mean star rating for all reviews published within that calendar month. |
+| `months[].review_count` | The total number of reviews published during that calendar month in the sample. |
+| `months[].owner_responses` | The number of reviews from that month that received a merchant response. |
+| `sample_size` | The total count of reviews included in the analysis, capped at 60. |
+| `sample_oldest_published_at_ms` | The publication timestamp of the oldest review included in the sample, in Unix milliseconds. |
+| `summary.owner_response_rate` | The ratio of reviewed entries that received an owner reply across the full sample, from 0.0 to 1.0. |
+| `summary.sample_histogram` | An object containing the counts of reviews broken down by star rating from 1 to 5. |
+| `summary.with_text` | The count of reviews in the sample that included written text alongside the rating. |
+
 ### Notes
 
-- Data comes from Firecrawl Maps through Firecrawl Alexandria and is returned as the source publishes it.
+- Metrics are strictly computed from a fixed sample of up to 60 of the newest reviews; older historical data beyond this cutoff is not included.
+- Monthly buckets are aligned to UTC calendar months.
+- Data comes from Firecrawl Maps and is returned as the source publishes it.
 
 ### Pricing
 

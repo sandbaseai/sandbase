@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/workable/board-job` with the body abo
 
 ## Details
 
-One posting on the public Workable job board by job id (UUID or the short id in the URL) or a pasted jobs.workable.com/view/ URL: full HTML description, requirements and benefits, company, location, department, timestamps and the external application link when the employer uses one.
+The Workable Board Job API retrieves full details for a single posting published on the public Workable job board. It returns the job title, HTML description, requirements, benefits, location, department, timestamps, and application link. The endpoint requires either the job's identifier (`id`) or its full posting URL (`url`).
 
-### When to use
+### Use cases
 
-Full text of a posting found with search. For a posting on an employer's own careers page use employer_job.
+- Fetching the full job description and requirements for a posting found via workable/search.
+- Extracting external application links and submission URLs for individual Workable listings.
+- Parsing compensation, benefits, and location data from a specific Workable job board URL.
+- Tracking requirement or status updates for an active job posting using its short ID.
 
 ### Request
 
@@ -106,9 +109,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of provider execution outcomes and responses. |
+| `alexandria[].alexandriaId` | Hexadecimal string identifying the execution record. |
+| `alexandria[].capability` | Identifier for the executed capability, such as jobs/board_job. |
+| `alexandria[].provider` | Identifier for the service provider targeted by the request. |
+| `alexandria[].error.code` | Error code classification returned when a request fails validation or execution. |
+| `alexandria[].error.message` | Plain text description of the error. |
+| `alexandria[].error.status` | HTTP status code representing the error outcome, such as 400. |
+| `alexandria[].feedbackRef` | Reference string for tracking feedback or reporting errors on the execution. |
+
 ### Notes
 
-- Data comes from Workable through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require providing either `id` (an 8 to 64 character alphanumeric or UUID string) or `url`; omitting both returns a 400 `missing_option` error.
+- Use this endpoint for postings on the public `jobs.workable.com` domain discovered via [workable/search](/apis/workable/search).
+- For job postings published directly on an organization's custom careers subdomain, use [workable/employer-job](/apis/workable/employer-job) instead.
+- Data comes from Workable and is returned as the source publishes it.
 
 ### Pricing
 

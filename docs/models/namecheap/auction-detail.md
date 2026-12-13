@@ -62,11 +62,13 @@ Same call via the path form: `POST /v1/api/namecheap/auction-detail` with the bo
 
 ## Details
 
-One Namecheap Market sale by domain name, sale id or Market URL: price, minimum bid, bid and bidder counts, end date, renewal price, the domain's prior registration date and third-party metrics (Estibot and GoDaddy values, backlinks, Ahrefs/Semrush/Majestic scores), plus the recent bid history without bidder identities.
+This API retrieves details for a single Namecheap Market sale or auction, including current pricing, bid history, renewal costs, prior registration dates, and third-party SEO evaluation metrics. It accepts a domain name, a Namecheap Market sale identifier, or a full Market listing URL, along with an optional bid count limit.
 
-### When to use
+### Use cases
 
-Inspect one auction or buy-now sale returned by search_auctions or auctions, or a pasted https://www.namecheap.com/market/{domain}/ URL; `registered_date` tells whether a Market name was previously registered.
+- Inspect recent bidding patterns and minimum bid increments for an active auction found via [namecheap/search-auctions](/apis/namecheap/search-auctions).
+- Evaluate an expiring domain's backlink metrics and valuation estimates from Estibot and GoDaddy prior to bidding.
+- Check whether a listed domain has an established registration history using its initial registration timestamp.
 
 ### Request
 
@@ -143,9 +145,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `min_bid` | Minimum allowed dollar amount required for the next bid. |
+| `registered_date` | Original domain registration timestamp in ISO 8601 UTC format, indicating domain age. |
+| `end_date` | Closing date and time of the auction in ISO 8601 UTC format. |
+| `bids[].amount` | Monetary amount placed for this specific bid. |
+| `bids[].is_proxy` | Boolean flag indicating whether the bid was submitted automatically by a proxy system. |
+| `estibot_value` | Third-party automated domain appraisal value from Estibot in USD. |
+| `godaddy_value` | Third-party automated appraisal valuation from GoDaddy in USD. |
+| `ahrefs_domain_rating` | Third-party domain strength rating scored on a scale from 0 to 100 by Ahrefs. |
+| `renew_price` | Cost to renew the domain registration for one year in USD. |
+
 ### Notes
 
-- Data comes from Namecheap through Firecrawl Alexandria and is returned as the source publishes it.
+- The `id` parameter accepts a bare domain name (`cthy.com`), an internal sale ID (`sTUPBW8FT7crRv2tGTtzV6`), or a standard market URL.
+- Use `bid_limit` to cap the number of recent bids returned in the `bids` array.
+- Third-party evaluation fields such as `majestic_trust_flow` and `monthly_visitors` will return `null` if metric providers lack data for the domain.
+- To discover sale IDs or active domain listings in bulk, use [namecheap/auctions](/apis/namecheap/auctions) or [namecheap/search-auctions](/apis/namecheap/search-auctions).
+- Data comes from Namecheap and is returned as the source publishes it.
 
 ### Pricing
 

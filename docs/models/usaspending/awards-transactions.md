@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/usaspending/awards-transactions` with
 
 ## Details
 
-Transactions (individual actions and modifications) of one award, newest action first: obligation per action (negative for de-obligations), action type, modification number and description. Paged with a cursor.
+This API retrieves a chronological record of individual actions and contract modifications associated with a specific federal award, ordered with the newest action first. It requires an award identifier and supports optional cursor and page size parameters for pagination. For each action, it details the obligation amount, action type, modification number, and narrative description.
 
-### When to use
+### Use cases
 
-Transactions (individual actions and modifications) of one award, newest action first: obligation per action (negative for de-obligations), action type, modification number and description. Paged with a cursor.
+- Track contract modifications, scope changes, and administrative updates over the lifespan of an award.
+- Audit incremental funding obligations and de-obligations applied across individual transaction events.
+- Inspect detailed scope descriptions for specific contract actions to monitor requirement changes.
+- Verify modification numbers and action dates against internal procurement and contract compliance records.
 
 ### Request
 
@@ -140,9 +143,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `award_id` | The unique federal award identifier corresponding to the requested transaction history. |
+| `next_cursor` | The pagination token required to fetch the next set of records, or null when all records have been returned. |
+| `records[].transaction_id` | The unique identifier assigned to the specific transaction or modification action. |
+| `records[].action_date` | The date when the action or modification was executed, formatted as YYYY-MM-DD. |
+| `records[].action_type_description` | The plain-text description of the action type, such as a supplemental agreement or no-cost extension. |
+| `records[].modification_number` | The official procurement modification identifier assigned to the specific contract change. |
+| `records[].federal_action_obligation` | The nominal USD amount obligated or de-obligated (negative) by this specific transaction, expressed as a string. |
+| `records[].description` | Narrative summary detailing the work scope, clause inclusion, or purpose of the action. |
+| `records[].award_type` | The category classification of the parent award, such as INDEFINITE DELIVERY / INDEFINITE QUANTITY. |
+
 ### Notes
 
-- Data comes from USAspending through Firecrawl Alexandria and is returned as the source publishes it.
+- Award IDs must follow standard federal format (for example, CONT_IDV_W58RGZ23D0011_9700), which can be discovered via [usaspending/awards-award-search](/apis/usaspending/awards-award-search).
+- Pagination uses cursor-based navigation; pass the returned next_cursor value into the cursor parameter of the next request.
+- Funding values are reported in nominal USD as strings, where negative numbers represent de-obligations.
+- To retrieve parent award summary metadata rather than individual modification events, use [usaspending/awards-award](/apis/usaspending/awards-award).
+- Data comes from USAspending and is returned as the source publishes it.
 
 ### Pricing
 

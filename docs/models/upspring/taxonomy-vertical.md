@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/upspring/taxonomy-vertical` with the 
 
 ## Details
 
-{data: vertical}: its categories and the dimension vocabularies (hook archetypes, personas, mechanisms, funnel stages and more) used in that vertical.
+This API returns the taxonomy configuration for a specified vertical, including its available subcategories and creative dimension vocabularies. It requires a single `vertical` identifier string provided in the request body. The response provides the valid IDs and labels for dimensions like personas, hook archetypes, mechanisms, and funnel stages.
 
-### When to use
+### Use cases
 
-Use, free, before filtering ads by persona, hook or another dimension: lists the valid ids in one vertical.
+- Look up valid persona and hook archetype IDs before filtering ads in downstream queries.
+- Populate vertical-specific category and creative dimension filters in an advertising analytics UI.
+- Standardize internal ad creative tagging against defined mechanisms and persuasion techniques.
+- Map creative archetypes and funnel stages to beverage or industry-specific marketing campaigns.
 
 ### Request
 
@@ -141,9 +144,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data.id` | The unique identifier of the requested vertical, such as beverages. |
+| `data.label` | The human-readable display name of the vertical. |
+| `data.categories[].id` | The unique identifier for a subcategory within the vertical. |
+| `data.categories[].label` | The human-readable display name for the subcategory. |
+| `data.dimensions.archetype[].id` | The unique identifier for a visual or creative archetype. |
+| `data.dimensions.funnel_stage[].id` | The unique identifier for a marketing funnel stage, such as awareness or conversion. |
+| `data.dimensions.hook_archetype[].id` | The unique identifier for a creative hook strategy. |
+| `data.dimensions.mechanism[].id` | The unique identifier for an ad messaging or framing mechanism. |
+| `data.dimensions.persona[].id` | The unique identifier for an audience persona targeted in the vertical. |
+| `data.dimensions.persuasion_technique[].id` | The unique identifier for a psychological persuasion method. |
+
 ### Notes
 
-- Data comes from Upspring through Firecrawl Alexandria and is returned as the source publishes it.
+- Valid `vertical` identifiers can be retrieved from [upspring/taxonomy-verticals](/apis/upspring/taxonomy-verticals).
+- The request body must be a JSON object containing the `vertical` parameter as a string.
+- The response returns the entire taxonomy set for the requested vertical at once without pagination.
+- Data comes from Upspring and is returned as the source publishes it.
 
 ### Pricing
 

@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/georgia-sos/get-filing-history` with 
 
 ## Details
 
-Filing history of one entity (POST /BusinessSearch/BusinessFilings for page 1, the /BusinessSearch/BusinessFiling pager for later pages), 25 filings per page, oldest first as the site orders them: display filing number, filing date and time, effective date, filing type (e.g. Business Formation, Annual Registration (2020), Survivor) and whether the site offers a document link. The documents themselves (FilingDocuments / DownloadFile) are gated behind the site's search session and are not retrieved. An unknown business_id is reported as not_found (the site renders an empty grid for it, so an empty page 1 is re-checked against the entity record).
+The Georgia Corporations Get Filing History API returns the chronological list of public corporate filings and annual registrations for an entity registered in Georgia. It requires an internal numeric entity identifier (`business_id`) and accepts an optional page number. Results include filing numbers, filing types, effective dates, and flags indicating document availability.
 
-### When to use
+### Use cases
 
-With a business_id from search_businesses, to list an entity's filings and annual registrations.
+- Auditing an entity's corporate history from initial formation through subsequent amendments or mergers.
+- Verifying whether an organization has consistently filed its mandatory annual registrations across consecutive years.
+- Identifying state filing reference numbers needed to request certified copies of legal records.
+- Checking whether downloadable document files are associated with specific historical filings.
 
 ### Request
 
@@ -111,9 +114,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `business_id` | Internal numeric identifier for the business entity assigned by the Georgia Secretary of State. |
+| `filings[].filing_number` | Padded alphanumeric filing identification number assigned to the document. |
+| `filings[].filing_no` | Raw unpadded filing identifier. |
+| `filings[].filing_type` | Category or description of the filing, such as 'Business Formation' or 'Annual Registration (YYYY)'. |
+| `filings[].filed_at` | ISO 8601 timestamp recording when the filing was submitted. |
+| `filings[].effective_date` | Legal effective date of the filing formatted as YYYY-MM-DD, or null if none is specified. |
+| `filings[].has_document_link` | Boolean indicating whether the state portal associates a downloadable document with this filing. |
+| `page` | Current 1-based page number of the returned results. |
+| `total_records` | Total count of filing records available for the entity. |
+| `total_pages` | Total number of pages calculated at 25 filings per page. |
+
 ### Notes
 
-- Data comes from Georgia Corporations through Firecrawl Alexandria and is returned as the source publishes it.
+- Obtain the required `business_id` using [georgia-sos/search-businesses](/apis/georgia-sos/search-businesses) or [georgia-sos/get-business](/apis/georgia-sos/get-business).
+- Results return up to 25 records per page, sorted in ascending chronological order (oldest filings first).
+- The API reports whether a document link exists via `has_document_link`, but does not download or return the underlying file contents.
+- Providing an unknown or invalid `business_id` results in a not found response.
+- Data comes from Georgia Corporations and is returned as the source publishes it.
 
 ### Pricing
 

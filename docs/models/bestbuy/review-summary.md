@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/bestbuy/review-summary` with the body
 
 ## Details
 
-Get the displayed rating and count; individual review text is not included.
+This API retrieves aggregate review metrics, including the displayed average star rating and total review count, for a specific product. It requires a single Best Buy SKU as an input parameter. Individual review text and author comments are omitted from the response.
 
-### When to use
+### Use cases
 
-Get the displayed rating and count; individual review text is not included.
+- Displaying star ratings and review counts on product listing cards or category pages.
+- Tracking shifts in customer satisfaction and total feedback volume for a catalog over time.
+- Filtering inventory databases based on minimum rating thresholds and review volume.
+- Auditing product reputation quickly without retrieving large payloads of full review bodies.
 
 ### Request
 
@@ -101,9 +104,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `country` | Two-letter ISO country code representing the regional store location. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the review summary data was fetched. |
+| `sku` | The unique numerical product identifier provided in the request. |
+| `summary` | Object containing the aggregated review scores and counts. |
+| `summary.rating` | Average user rating score for the item, typically presented on a 1.0 to 5.0 scale. |
+| `summary.review_count` | Total count of reviews submitted for the product. |
+| `summary.syndicated` | List of syndicated review entries or source metadata contributing to the total count. |
+
 ### Notes
 
-- Data comes from Best Buy through Firecrawl Alexandria and is returned as the source publishes it.
+- The `sku` parameter must be a string consisting of 6 to 8 digits.
+- This endpoint returns only top-level summary counts; use [bestbuy/reviews](/apis/bestbuy/reviews) to retrieve full review bodies and individual user comments.
+- Combine this data with [bestbuy/product](/apis/bestbuy/product) to display ratings alongside full product specifications.
+- Data comes from Best Buy and is returned as the source publishes it.
 
 ### Pricing
 

@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/reclame-aqui/search-complaints` with 
 
 ## Details
 
-Full-text search over public complaints (iosearch query), site-wide or scoped to one company by numeric id, with an optional PENDING/ANSWERED status filter, the search page's category, product type and problem type filters (ids from the facets of a previous search) and pagination. The index matches any of the query words, so a broad query such as 'agência de marketing' also returns complaints that only mention 'marketing'; narrow it with the facets. Returns the matching complaints (same fields as company_complaints), the category/product/problem facets and, for a site-wide search, the top companies facet with each company's complaint count and current reputation. Zero matches is a legitimate empty result.
+This API performs full-text search across public Reclame Aqui complaints, supporting site-wide queries or queries scoped to a specific company ID. It accepts a search term in Portuguese alongside optional filters for complaint status, category, product type, and problem type. Responses return matching complaints, facet counts for categories and products, and aggregated statistics for the top companies matching the query.
 
-### When to use
+### Use cases
 
-Find complaints about a topic ('reembolso', a product name) across Reclame Aqui or within one company. The match is word-based: when a multi-word query returns unrelated complaints, pick the matching entry in facets.products / facets.categories / facets.problems and search again with product_type / category / problem_type. Use company_complaints to browse a company without a search term.
+- Find consumer complaints referencing specific keywords, such as refund issues or defective items, across the entire platform.
+- Track brand mentions or customer grievances regarding a competitor within their complaints history.
+- Drill down into a company's specific product line or issue types using faceted category and problem IDs.
+- Identify unanswered consumer complaints to monitor ongoing customer service friction.
 
 ### Request
 
@@ -178,9 +181,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `companies[].id` | The unique numeric ID string identifying a company associated with the search matches. |
+| `companies[].reputation` | The overall reputation tier of the matched company, such as 'GREAT' or 'RA1000'. |
+| `companies[].solved_rate` | The percentage of complaints resolved by the company, represented as a floating-point number out of 100. |
+| `complaints[].id` | The alphanumeric identifier for the individual complaint. |
+| `complaints[].status` | The processing status of the complaint, indicating whether it is pending an answer ('PENDING') or resolved. |
+| `complaints[].created` | The ISO 8601 timestamp indicating when the complaint was submitted. |
+| `complaints[].user_city` | The city of the user who filed the complaint. |
+| `facets.problems[].id` | The zero-padded numeric string ID representing a problem type facet to use in refined queries. |
+| `total` | The total count of complaints across the platform matching the search query. |
+
 ### Notes
 
-- Data comes from Reclame Aqui through Firecrawl Alexandria and is returned as the source publishes it.
+- The search query performs word-level matching; multi-word inputs match any included word, so narrowing results requires using the returned `facets` IDs in subsequent requests with `category`, `product_type`, or `problem_type`.
+- Pagination is managed via `page` and `page_size`, with the next target page indicated by `next_page` in the response.
+- To inspect a company's complaints without executing a keyword search, use [reclame-aqui/company-complaints](/apis/reclame-aqui/company-complaints).
+- Zero matching records is a valid response condition returning an empty list for `complaints` with a `total` of 0.
+- Data comes from Reclame Aqui and is returned as the source publishes it.
 
 ### Pricing
 

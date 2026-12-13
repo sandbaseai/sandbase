@@ -19,7 +19,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "uspto/trademark-search", "text": "firecrawl"}'
+  -d '{"model": "uspto/trademark-search", "text": "galaxy sports"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('uspto/trademark-search', {'text': 'firecrawl'})
+result = SandBase().run('uspto/trademark-search', {'text': 'galaxy sports'})
 print(result["outputs"])
 ```
 
@@ -37,7 +37,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("uspto/trademark-search", {
-  "text": "firecrawl"
+  "text": "galaxy sports"
 });
 console.log(result.outputs);
 ```
@@ -47,7 +47,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "uspto/trademark-search", sandbase.Params{
-	"text": "firecrawl",
+	"text": "galaxy sports",
 })
 ```
 
@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/uspto/trademark-search` with the body
 
 ## Details
 
-Search US trademark applications and registrations by word mark through Trademark Search (tmsearch.uspto.gov). `match: basic` (default) is the site's basic search: the whole phrase or any of its words in the mark, plus the phrase in the pseudo mark, so a multiword text is broad. `match: phrase` (or a text in double quotes) matches only marks whose word mark or pseudo mark contains the words as one phrase. Optional filters narrow by status (live, registered, pending, dead, cancelled, abandoned), Nice class and owner name, the same filters the site offers. One page of hits with serial number, registration number, status, owner, dates, classes and goods/services.
+This API queries the USPTO Trademark Search database for US trademark applications and registrations matching a target word mark. It requires a search string and accepts optional filters for registration status, international Nice classes, and owner name. Responses include aggregate counts alongside a paginated list of matching records with filing dates, owner details, goods/services descriptions, and serial numbers.
 
-### When to use
+### Use cases
 
-Find trademark serial numbers by mark text; for brand screening use `match: phrase` with `status` and `classes` to isolate live marks in the relevant classes. Pass `hits[].serial_number` to `trademark_status` or `assignments`.
+- Screening proposed brand and product names against active trademarks in specific Nice classes.
+- Retrieving trademark serial numbers to fetch detailed prosecution histories via the trademark status endpoint.
+- Monitoring new trademark applications filed by specific competitors or registrants.
+- Verifying whether a dead trademark was officially abandoned or cancelled.
 
 ### Request
 
@@ -80,7 +83,7 @@ Find trademark serial numbers by mark text; for brand screening use `match: phra
 curl -X POST "https://api.sandbase.ai/v1/api/uspto/trademark-search" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"text": "firecrawl"}'
+  -d '{"text": "galaxy sports"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -105,64 +108,80 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ```json
 {
   "alive_counts": {
-    "dead": 0,
-    "live": 1
+    "dead": 16966,
+    "live": 5536
   },
-  "count": 1,
+  "count": 25,
   "from": 0,
   "hits": [
     {
       "abandon_date": null,
       "alive": true,
-      "attorney": "Emiah Youman",
+      "attorney": "CAMERON H CALL",
       "cancel_date": null,
       "current_basis": [
         "1a"
       ],
       "drawing_code": "4",
-      "filed_date": "2025-08-28T00:00:00",
+      "filed_date": "2026-10-26T00:00:00",
       "goods_and_services": [
-        "IC 042: Application service provider featuring application programming interface (API) software; Application service provider featuring application programmi..."
+        "IC 041: Arranging and conducting youth sports programs; Arranging and conducting youth sports programs in the field of soccer; Arranging and conducting youth..."
       ],
       "international_classes": [
-        "IC 042"
+        "IC 041"
       ],
-      "mark_image_url": "https://tmcms-docs.uspto.gov/cases/99363167/mark/large.png",
+      "mark_image_url": "https://tmcms-docs.uspto.gov/cases/50181686/mark/large.png",
       "mark_types": [
         "SERVICE MARK"
       ],
       "owner_names": [
-        "Sideguide Technologies, Inc. (CORPORATION; Delaware, USA)"
+        "Galaxy Sports FLA, LLC (LIMITED LIABILITY COMPANY; Florida, USA)"
       ],
-      "pseudo_marks": [
-        "FIRE CRAWL"
-      ],
-      "registered": true,
-      "registration_date": "2026-04-07",
-      "registration_number": "8203243",
-      "serial_number": "99363167",
-      "source_url": "https://tmsearch.uspto.gov/search/search-results/99363167",
-      "status_code": 700,
-      "status_description": "REGISTERED",
+      "pseudo_marks": [],
+      "registered": false,
+      "registration_date": null,
+      "registration_number": null,
+      "serial_number": "50181686",
+      "source_url": "https://tmsearch.uspto.gov/search/search-results/50181686",
+      "status_code": 630,
+      "status_description": "NEW APPLICATION - RECORD INITIALIZED NOT ASSIGNED TO EXAMINER",
       "us_classes": [
-        "100 101."
+        "100 101 107."
       ],
-      "wordmark": "FIRECRAWL"
+      "wordmark": "GALAXY SPORTS"
     }
   ],
   "match": "basic",
-  "next_from": null,
-  "observed_at_ms": 1797128329398,
-  "source_url": "https://tmsearch.uspto.gov/search/search-results?q=firecrawl",
-  "text": "firecrawl",
-  "total": 1,
+  "next_from": 25,
+  "observed_at_ms": 1797184396720,
+  "source_url": "https://tmsearch.uspto.gov/search/search-results?q=galaxy%20sports",
+  "text": "galaxy sports",
+  "total": 22502,
   "total_relation": "eq"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `total` | The total number of trademark records matching the query parameters. |
+| `alive_counts.live` | The count of matching trademark records currently in live status (registered or pending). |
+| `alive_counts.dead` | The count of matching trademark records in dead status (abandoned or cancelled). |
+| `next_from` | The zero-based offset value to pass into the `from` parameter for the next page of results. |
+| `hits[].serial_number` | The unique eight-digit USPTO application serial number assigned to the mark. |
+| `hits[].wordmark` | The text of the word mark as filed or registered. |
+| `hits[].alive` | Whether the trademark application or registration is currently active (`true`) or inactive (`false`). |
+| `hits[].status_description` | The USPTO status description indicating the current administrative or legal stage of the record. |
+| `hits[].international_classes` | List of international Nice classification codes associated with the mark's goods or services. |
+| `hits[].goods_and_services` | Descriptions of the specific commercial goods and services covered by the trademark filing. |
+
 ### Notes
 
-- Data comes from USPTO through Firecrawl Alexandria and is returned as the source publishes it.
+- By default, `match: "basic"` searches for the entire phrase or any individual word; wrap the search string in quotes or set `match: "phrase"` to restrict results to the exact phrase sequence.
+- Pagination is controlled using the `from` and `size` parameters; pass the returned `next_from` value into `from` to retrieve the next page.
+- Obtain the `hits[].serial_number` from the results to look up complete prosecution milestones with [uspto/trademark-status](/apis/uspto/trademark-status) or record ownership transfers with [uspto/assignments](/apis/uspto/assignments).
+- Data comes from USPTO and is returned as the source publishes it.
 
 ### Pricing
 

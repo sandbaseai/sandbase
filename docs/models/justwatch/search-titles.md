@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/justwatch/search-titles` with the bod
 
 ## Details
 
-Search movies and TV shows by title text for one country; each hit carries its JustWatch id, IMDb/TMDB/Wikidata ids, ratings and the best offer per provider and monetization type in that country.
+The JustWatch Search Titles API searches movies and TV series using plain text queries for a specified country and language. It returns matching titles with their JustWatch identifiers, cross-referenced external IDs (IMDb, TMDB, and Wikidata), aggregate ratings, and current streaming, rental, or purchase offers. It requires a text query and accepts optional filters for country code, language, pagination cursor, and content type.
 
-### When to use
+### Use cases
 
-Start here to find a title id (tm…/ts…) or to check IMDb/TMDB ids; use title_offers for several countries at once and title_detail for the full record.
+- Resolve a title name into a JustWatch ID (`tm...` or `ts...`) to query detailed metadata or multi-country availability.
+- Map user-entered movie or TV show titles to canonical external database identifiers like IMDb and TMDB IDs.
+- Display streaming and purchase options available for a specific title within a single country.
+- Filter title searches strictly to movies or TV shows while sorting through paginated result sets.
 
 ### Request
 
@@ -167,9 +170,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `items[].id` | The unique JustWatch identifier for the title, prefixed with 'tm' for movies or 'ts' for TV shows. |
+| `items[].external_ids.imdb_id` | The IMDb identifier for the title, formatted with a 'tt' prefix, or null if unlinked. |
+| `items[].external_ids.tmdb_id` | The numeric identifier string corresponding to The Movie Database (TMDB) record. |
+| `items[].runtime` | The running time of the movie or episode in minutes. |
+| `items[].scoring.imdb_score` | The average IMDb user rating score on a 10-point scale. |
+| `items[].offers[].monetization_type` | The commercial model for the offer, such as 'RENT', 'BUY', 'FLATRATE', 'ADS', or 'CINEMA'. |
+| `items[].offers[].provider.clear_name` | The human-readable display name of the streaming or retail platform offering the content. |
+| `next_cursor` | An opaque string token passed into the `cursor` request parameter to fetch the next page of results. |
+| `total_count` | The total number of titles matching the query criteria across all pages. |
+
 ### Notes
 
-- Data comes from JustWatch through Firecrawl Alexandria and is returned as the source publishes it.
+- The `query` parameter accepts only plain text search strings; it does not resolve direct IMDb or TMDB identifiers.
+- Country codes must be provided as uppercase ISO 3166-1 alpha-2 strings (e.g., 'US', 'DE'), and language codes must be lowercase ISO 639-1 strings (e.g., 'en').
+- Pagination is cursor-based; supply the returned `next_cursor` value to the `cursor` parameter to retrieve subsequent pages.
+- For the complete title catalog record, use [justwatch/title-detail](/apis/justwatch/title-detail), or use [justwatch/title-offers](/apis/justwatch/title-offers) to retrieve viewing offers across multiple countries simultaneously.
+- Data comes from JustWatch and is returned as the source publishes it.
 
 ### Pricing
 

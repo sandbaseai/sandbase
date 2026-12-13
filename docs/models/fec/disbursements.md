@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/fec/disbursements` with the body abov
 
 ## Details
 
-Itemized disbursements (FEC Schedule B): who a committee paid, how much, when and for what (purpose, category, report line), newest first or by amount. Filter by spending committee, recipient name or committee, recipient state, purpose category, transaction period, date and amount ranges. Contribution refunds to individuals (lines 20a/28a) are withheld because they name individual contributors.
+This API retrieves itemized campaign spending records from FEC Schedule B filings, showing payments made by political committees to vendors, candidates, and other organizations. Requests can be filtered by spending committee ID, recipient details, purpose category, transaction period, date ranges, and dollar thresholds. Individual contribution refunds (lines 20a and 28a) are excluded to protect contributor privacy.
 
-### When to use
+### Use cases
 
-See what a campaign, PAC or party committee spent money on, or which committees paid a vendor or another committee.
+- Audit operating expenditures and administrative costs reported by a specific candidate campaign committee.
+- Track payments made by political action committees (PACs) to a designated media vendor or consulting firm.
+- Identify inter-committee financial transfers between leadership PACs and party committees.
+- Monitor high-dollar disbursements by filtering on minimum dollar amounts within a specific two-year election cycle.
 
 ### Request
 
@@ -203,9 +206,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].committee_id` | The 9-character alphanumeric identifier of the committee that made the disbursement. |
+| `records[].recipient_name` | The name of the individual, organization, or vendor receiving the payment. |
+| `records[].disbursement_amount` | The monetary value of the disbursement in US dollars. |
+| `records[].disbursement_date` | The date the disbursement occurred, formatted as YYYY-MM-DD. |
+| `records[].disbursement_purpose_category` | The standardized category for the expenditure, such as ADMINISTRATIVE or OTHER. |
+| `records[].pdf_url` | Direct link to the official scanned FEC filing image containing this transaction. |
+| `records[].two_year_transaction_period` | The even-numbered year defining the two-year FEC election cycle for the record. |
+| `next_cursor` | The cursor string to pass in the subsequent request to fetch the next page of records. |
+| `total_count` | The total number of disbursement records matching the applied filter criteria. |
+
 ### Notes
 
-- Data comes from FEC through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination uses cursor tokens passed via the `next_cursor` parameter; keep all query filters and sort settings identical across paginated calls.
+- Results default to the current two-year transaction period unless explicitly specified using the even election year in `two_year_transaction_period`.
+- Disbursement amounts accept float values, and page sizes can range from 1 to 100 records using `per_page`.
+- For summarized committee financial metrics rather than itemized transactions, use [fec/committee-totals](/apis/fec/committee-totals).
+- Data comes from FEC and is returned as the source publishes it.
 
 ### Pricing
 

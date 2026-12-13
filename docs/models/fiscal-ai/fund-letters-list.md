@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/fund-letters-list` with the
 
 ## Details
 
-One letter per row. Paginated: the body also carries a `pagination` block with page, pageSize, totalCount, totalPages, hasNextPage and hasPreviousPage.
+Returns a paginated index of published fund letters for a specified reporting period. The request requires a calendar year of 2020 or later, with optional filtering by quarter, fund, or investment manager. Individual letter IDs from this index can be used to retrieve full document contents from the detail endpoint.
 
-### When to use
+### Use cases
 
-Call to see what was published in a quarter. Returns the letter index rather than the letters - take a letterId to fund-letters/detail for the content.
+- Discovering newly released hedge fund letters published during a specific calendar quarter.
+- Auditing the quarterly letter publication history of a specific investment manager.
+- Collecting letter IDs to retrieve full commentary and portfolio holdings updates from the detail endpoint.
+- Building a structured repository of shareholder reports across asset managers for sentiment analysis.
 
 ### Request
 
@@ -119,9 +122,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of provider execution records and query outcomes. |
+| `alexandria[].alexandriaId` | Unique platform execution identifier for the request. |
+| `alexandria[].capability` | Name of the invoked endpoint capability, such as fund-letters/list. |
+| `alexandria[].provider` | Name of the upstream data provider handling the request. |
+| `alexandria[].providerRequestId` | Unique transaction identifier assigned by the upstream provider. |
+| `alexandria[].error.code` | Machine-readable error classification returned by the upstream service. |
+| `alexandria[].error.message` | Human-readable explanation of why the request parameters failed validation. |
+| `alexandria[].error.status` | HTTP status code representing the outcome of the upstream query. |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- The year parameter is required and must be set to 2020 or later; missing or invalid years result in an HTTP 400 error.
+- Results support pagination via pageNumber (1-indexed) and pageSize, which accepts up to 250 records per page.
+- Use [fiscal-ai/fund-letters-investors](/apis/fiscal-ai/fund-letters-investors) to discover valid investorId values before filtering.
+- This endpoint returns letter metadata and IDs only; pass the letterId to [fiscal-ai/fund-letters-detail](/apis/fiscal-ai/fund-letters-detail) to view the actual letter contents.
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 

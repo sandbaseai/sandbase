@@ -1,4 +1,4 @@
-# French Company Search Search Companies API: pricing, parameters and code examples
+# French Company Search Companies API: pricing, parameters and code examples
 
 `recherche-entreprises/search-companies` · data API · Recherche d'entreprises · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
@@ -80,11 +80,14 @@ Same call via the path form: `POST /v1/api/recherche-entreprises/search-companie
 
 ## Details
 
-Search French legal units (unités légales) in Sirene + RNE by name, address, executive name or SIREN/SIRET, and/or filter by NAF activity code or section, salaried headcount band, INSEE category (PME/ETI/GE), legal form, postal code, commune, department, region, active/ceased status, public labels (ESS, sole proprietorship, association, RGE, Qualiopi, mission company...), latest revenue and net-income ranges, and executive or elected-official name and birth-date range. Each result is the full company record (legal form, NAF code and label, headcount band decoded to a range, category, creation date, status, head office with address and coordinates, executives, latest published revenue and net income, establishment counts, VAT numbers, labels) plus the establishments that matched the query. 10 per page by default (25 max), `next_page` continues; the API serves at most 10,000 results per query.
+This API searches French legal units (unités légales) across the Sirene and RNE registries, returning full company profiles including NAF activity codes, headcount ranges, financial indicators, and registered establishments. Requests require at least a free-text search query or one structured filter such as location, legal form, activity code, or headcount band. It outputs matching company records with support for pagination up to 10,000 total results.
 
-### When to use
+### Use cases
 
-Screening and prospect lists of French companies: e.g. software publishers (58.29C) or IT consultancies (62.02A) in Île-de-France with 50-249 employees and over EUR 10M revenue, manufacturers whose executive is 60+ (succession targets), ESS structures in a department, or finding a company's SIREN from its name. Chain `results[].siren` into get_company.
+- Find a French company's SIREN identifier and registered head office from its commercial trade name.
+- Generate B2B prospecting lists of IT service providers (NAF 62.02A) in Île-de-France with over 50 employees.
+- Identify manufacturing firms whose primary executives are aged 60 or older for business succession targeting.
+- Screen for certified social and solidarity economy (ESS) entities or training providers holding Qualiopi certification within a target department.
 
 ### Request
 
@@ -105,7 +108,7 @@ The result is returned in `outputs[0].data`.
 | `company_categories` | array<string> | No | INSEE company category: PME (SME), ETI (mid-cap), GE (large enterprise). |
 | `departments` | array<string> | No | Department codes (01-95, 2A, 2B, 971-976); matches units with an establishment there. |
 | `headcount_bands` | array<string> | No | INSEE salaried headcount bands of the legal unit: NN none, 00 zero at year end, 01 1-2, 02 3-5, 03 6-9, 11 10-19, 12 20-49, 21 50-99, 22 100-199, 31 200-249, 32 250-499, 41 500-999, 42 1,000-1,999, 51 2,000-4,999, 52 5,000-9,999, 53 10,000+. For '50+ employees' pass 21 through 53. |
-| `labels` | array<string> | No | Only units carrying all these public labels: ess (social and solidarity economy), sole_proprietorship (entreprise individuelle), association, local_authority (collectivité territoriale), mission_company (société à mission), public_administration, rge (RGE environmental certification), qualiopi (training quality), organic (Agence Bio), training_organization, siae (work-integration structure), finess (health/social facility), living_heritage (Entreprise du Patrimoine Vivant), entertainment_contractor (licence d'entrepreneur de spectacles), responsible_purchasing (RFAR label), alim_confiance (food-safety inspection published), uai (education establishment), egapro (gender pay-equality index published), collective_agreement (collective agreement IDCC on file). |
+| `labels` | array<string> | No | Only units carrying all these public labels: ess (social and solidarity economy), sole_proprietorship (entreprise individuelle), association, local_authority (collectivité territoriale), mission_company (société à mission), public_administration, rge (RGE environmental certification), qualiopi (training quality), organic (Agence Bio), training_organization, siae (work-integration structure), finess (health/social facility), living_heritage (Entreprise du Patrimoine Vivant), entertainment_contractor (licence d'entrepreneur de spectacles), responsible_purchasing (RFAR label), alim_confiance (food-safety inspection published), uai (education establishment), egapro (gender salary-equality index published), collective_agreement (collective agreement IDCC on file). |
 | `legal_forms` | array<string> | No | INSEE legal categories (catégorie juridique, 4 digits): e.g. 5710 SAS, 5720 SASU, 5499 SARL, 5498 EURL, 5599/5699 SA, 5800 SE, 1000 sole proprietor, 9220 association. |
 | `naf_codes` | array<string> | No | Main activity of the legal unit, NAF rév. 2 / APE codes such as 62.01Z (6201Z accepted). Any of them matches. |
 | `naf_sections` | array<string> | No | NAF sections of the main activity: A agriculture, B mining, C manufacturing, D energy, E water/waste, F construction, G wholesale/retail trade, H transport, I accommodation/food, J information/communication, K finance/insurance, L real estate, M professional/scientific/technical (incl. head offices 70.10Z), N administrative support, O public administration, P education, Q health/social, R arts/recreation, S other services, T households, U extraterritorial. |
@@ -152,9 +155,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria` | Array containing processing metadata, execution status, and results or error details for the search request. |
+| `alexandria[].alexandriaId` | Unique internal identifier for the execution record. |
+| `alexandria[].capability` | The specific capability invoked, set to 'companies/search_companies'. |
+| `alexandria[].error.code` | Machine-readable error string, such as 'invalid_option' when required query parameters are missing. |
+| `alexandria[].error.message` | Human-readable explanation of why the query failed validation. |
+| `alexandria[].error.status` | HTTP status code associated with the error condition (e.g., 400). |
+| `alexandria[].provider` | Identifier of the upstream data source service handling the query. |
+| `alexandria[].workflowRunId` | Unique trace identifier generated for the specific workflow execution run. |
+| `creditsCost` | The balance of credits deducted for processing the API request. |
+
 ### Notes
 
-- Data comes from French Company Search through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests cannot be empty; you must provide either a text query `q` or at least one structured filter (such as `naf_codes`, `departments`, or `labels`).
+- Pagination is controlled using `page` (1-based) and `per_page` (1 to 25 items), with a hard query depth limit where `page * per_page` cannot exceed 10,000.
+- Executive birth date filters require the `YYYY-MM` format (for example, `1966-10`).
+- Extracted SIREN numbers from query results can be passed directly to [recherche-entreprises/get-company](/apis/recherche-entreprises/get-company) for detailed administrative histories.
+- Data comes from French Company Search and is returned as the source publishes it.
 
 ### Pricing
 

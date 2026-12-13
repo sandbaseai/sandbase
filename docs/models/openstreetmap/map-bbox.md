@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/openstreetmap/map-bbox` with the body
 
 ## Details
 
-Download every element in a small bounding box from the OSM API v0.6 (`GET /api/0.6/map.json?bbox=`): all nodes inside, the ways that reference them (with their nodes) and the relations that reference those. Source limits: area at most 0.25 square degrees and at most 50 000 nodes, otherwise the source rejects the request (`invalid_input`). `include_untagged: false` drops nodes without tags from the output (way geometry nodes) to keep it small. Give `bbox`, or a pasted map URL in `url`. The output carries the ODbL `attribution`.
+This API downloads all OpenStreetMap elements within a specified bounding box, including nodes, ways, and relations. It requires either a bounding box coordinate string (`bbox`) or a full OpenStreetMap map endpoint link (`url`). The response includes map elements alongside Open Database License (ODbL) attribution.
 
-### When to use
+### Use cases
 
-A complete dump of a block or plaza for a local database; for category queries over a larger area use `search_elements`.
+- Populate a local spatial database with full map data for a single city block or town square.
+- Extract complete geometry and relation structures for buildings and pathways in a small neighborhood.
+- Download raw feature data within a small defined perimeter to render custom local offline map tiles.
+- Inspect all active map features and relations across a specific intersection for urban planning analysis.
 
 ### Request
 
@@ -110,9 +113,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | A list containing operation result objects and service execution metadata. |
+| `alexandria[].alexandriaId` | A unique 64-character hexadecimal identifier assigned to this operation. |
+| `alexandria[].capability` | The name of the executed service operation, such as 'places/map_bbox'. |
+| `alexandria[].error.code` | A machine-readable error code indicating why the request could not be processed. |
+| `alexandria[].error.message` | A human-readable string explaining the validation or execution error. |
+| `alexandria[].error.status` | The HTTP status code associated with the error response, such as 400. |
+| `alexandria[].provider` | The underlying service source name, such as 'openstreetmap-org'. |
+| `alexandria[].workflowRunId` | A UUID string identifying the workflow execution run for the request. |
+
 ### Notes
 
-- Data comes from OpenStreetMap through Firecrawl Alexandria and is returned as the source publishes it.
+- Coordinates in the `bbox` parameter must follow the standard WGS84 decimal format `min_lon,min_lat,max_lon,max_lat`.
+- Requests are limited to a maximum bounding area of 0.25 square degrees and up to 50,000 nodes; exceeding these thresholds returns an invalid input error.
+- Setting `include_untagged` to `false` reduces response size by stripping out nodes that do not contain tags, such as interior way vertices.
+- To retrieve individual elements or version histories outside a bounding box, use [openstreetmap/get-element](/apis/openstreetmap/get-element) or [openstreetmap/element-history](/apis/openstreetmap/element-history).
+- Data comes from OpenStreetMap and is returned as the source publishes it.
 
 ### Pricing
 

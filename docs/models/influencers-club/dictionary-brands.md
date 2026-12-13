@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/influencers-club/dictionary-brands` w
 
 ## Details
 
-Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
+The Influencers.club Dictionary Brands API returns a list of standardized brand identifiers, including display names and social handles. It accepts optional search query strings, pagination parameters, and matching flags to filter brand records. Use this endpoint to map brand names to recognized platform entries.
 
-### When to use
+### Use cases
 
-Brands. One upstream call, 0 Firecrawl credits. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/dictionary/public_v1_discovery_classifier_brands_list
+- Populate brand autocomplete search inputs in marketing platforms.
+- Resolve raw brand names to standardized social media usernames.
+- Validate brand keywords before querying creator discovery endpoints.
+- Build reference lists for tracking brand sponsorship associations.
 
 ### Request
 
@@ -100,9 +103,21 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[]` | An array containing brand dictionary records. |
+| `[].cleaned` | A normalized, title-cased version of the brand name with stripped punctuation. |
+| `[].full_name` | The official or display name of the brand, including standard casing and punctuation. |
+| `[].username` | The primary social platform handle associated with the brand, formatted as a lowercase string. |
+
 ### Notes
 
-- Data comes from Influencers.club through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination is handled manually via the numeric `offset` and `limit` query parameters.
+- Set the `exact` boolean parameter to `true` to restrict results to strict matches against the `search` string.
+- To look up related marketing taxonomy values, reference [influencers-club/dictionary-audience-brand-names](/apis/influencers-club/dictionary-audience-brand-names) or [influencers-club/dictionary-audience-brand-categories](/apis/influencers-club/dictionary-audience-brand-categories).
+- Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing
 

@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/house-clerk/votes` with the body abov
 
 ## Details
 
-List House roll call votes of a congress and session, newest first, 10 per page, optionally filtered by roll call number, bill number or vote type. The bill filter is the Clerk's own prefix match: HR1 also lists HR1366, HR1676 and every other bill whose number starts with 1; pair it with `roll` or filter the rows client-side for an exact bill. Each entry carries the roll call number, date and time, legislation, question, description, vote type, result and the yea/nay/present/not-voting tally. Read from the Clerk's /Votes/MemberVotes listing partial.
+This API lists U.S. House of Representatives roll call votes for a specified Congress and session in reverse chronological order, 10 records per page. It requires the Congress number and session number, and it supports optional filtering by bill identifier, roll call number, or vote type. The response includes roll call metadata, the question considered, the final outcome, and overall vote tallies.
 
-### When to use
+### Use cases
 
-Finding roll call numbers (to pass to `vote` or `member_vote`) for a bill, a date range or a session; browsing what the House voted on.
+- Look up roll call numbers associated with a specific bill to fetch detailed breakdowns from [house-clerk/vote](/apis/house-clerk/vote).
+- Audit the voting history and floor activity for a specific Congress and session.
+- Track legislative passage rates by filtering votes by session and outcome result.
+- Retrieve vote counts and official XML source links for historic House roll call records.
 
 ### Request
 
@@ -140,9 +143,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `total_results` | The total number of roll call votes matching the query parameters for the session. |
+| `page` | The current page number of the paginated result set. |
+| `votes[].roll` | The sequential roll call vote number within the specified Congress and session. |
+| `votes[].bill_number` | The formatted bill or resolution identifier, such as 'S. 280' or 'H. R. 4793'. |
+| `votes[].question` | The procedural motion or legislative question being voted on by the House. |
+| `votes[].result` | The final outcome of the roll call vote, such as 'Passed' or 'Failed'. |
+| `votes[].totals.yea` | The total count of Representatives who voted in favor. |
+| `votes[].totals.nay` | The total count of Representatives who voted against. |
+| `votes[].vote_type` | The voting rule or procedure used, such as '2/3 Yea-And-Nay' or '2/3 Recorded Vote'. |
+| `votes[].xml_url` | The direct URL to the official raw XML record hosted by the House Clerk. |
+
 ### Notes
 
-- Data comes from House Clerk through Firecrawl Alexandria and is returned as the source publishes it.
+- Results are paginated at 10 items per page; increment the `page` parameter to navigate through the total results.
+- The `bill` parameter performs a prefix match on the bill number (e.g., 'HR1' will also return 'HR1366' and 'HR1676'), requiring client-side filtering or exact `roll` numbers for specific legislation.
+- Roll call numbers obtained from this endpoint can be passed to [house-clerk/vote](/apis/house-clerk/vote) or [house-clerk/member-vote](/apis/house-clerk/member-vote) to retrieve individual member voting records.
+- Data comes from House Clerk and is returned as the source publishes it.
 
 ### Pricing
 

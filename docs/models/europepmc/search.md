@@ -72,11 +72,14 @@ Same call via the path form: `POST /v1/api/europepmc/search` with the body above
 
 ## Details
 
-Search Europe PMC, EMBL-EBI's life-science literature database: PubMed/MEDLINE abstracts, PMC and Europe PMC open-access full text, preprints (bioRxiv, medRxiv, Research Square, SSRN and others), Agricola, patents, theses and NHS evidence. `query` takes free text or Europe PMC syntax (`TITLE:`, `AUTH:`, `ABSTRACT:`, `METHODS:`, `MESH:`, `GRANT_AGENCY:`, `JOURNAL:`, quoted phrases, AND/OR/NOT). Unlike PubMed, a query also matches the full text of open-access articles and preprints, and `section` confines it to one part such as methods, figures, tables or data availability. Filters: `accession` (articles citing a database accession such as a PDB, UniProt, GEO or clinical-trial ID), `source` (only preprints, say), `open_access`, `license`, `full_text_only` (articles `full_text` can return) and a first-publication date range. Each result has the Europe PMC ID, PMID, PMCID, DOI, title, authors, journal or preprint server, year, publication types, licence with a commercial-reuse flag, full-text availability, citation count and retraction flag. `total_count` is the full hit count and `next_cursor` pages onward. Europe PMC answers a malformed query with zero hits, not an error; `europepmc_query` shows exactly what was sent.
+The Europe PMC Search API queries life-science literature across PubMed/MEDLINE, full-text open-access papers, and preprints from servers like bioRxiv. It accepts free-text queries, fielded Europe PMC syntax, database accession numbers, and filters such as publication date ranges or section constraints. The endpoint returns matching article metadata including identifiers (PMID, PMCID, DOI), author lists, licensing terms, citation counts, and full-text availability.
 
-### When to use
+### Use cases
 
-Start here to find papers or preprints on a topic, method, gene, dataset or grant, then call `get` for the abstract and full record, `annotations` for the genes, diseases, chemicals and accessions text-mined from an article, or `full_text` when a result's `full_text` is `available`. Use `source: ["preprint"]` for preprints and `accession` for papers that use a given structure or dataset.
+- Find research papers and preprints mentioning specific biological accession codes like PDB IDs or UniProt accessions.
+- Filter life-science literature to open-access records available under commercial reuse licenses.
+- Restrict literature searches to specific article sections such as methods, results, or data availability.
+- Identify recent preprints and journal articles related to emerging molecular mechanisms or viral features.
 
 ### Request
 
@@ -153,9 +156,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `total_count` | The total number of articles matching the search criteria across Europe PMC. |
+| `next_cursor` | An opaque pagination cursor to provide in subsequent requests to retrieve the next page of results. |
+| `europepmc_query` | The raw query string evaluated by Europe PMC after resolving input parameters. |
+| `results[].id` | The Europe PMC record identifier, prefixed by source database (such as 'MED:' for PubMed or 'PPR:' for preprints). |
+| `results[].full_text` | The full-text status of the document, such as 'available', 'license_restricted', or 'not_available'. |
+| `results[].license.commercial_reuse` | Boolean flag indicating whether the document license permits commercial reuse (CC0, CC BY, CC BY-SA, or CC BY-ND). |
+| `results[].publication_date` | The primary publication date formatted as YYYY-MM-DD, YYYY-MM, or YYYY. |
+| `results[].publication_types[]` | An array of publication classifications, such as 'Journal Article', 'research-article', or 'Preprint'. |
+| `results[].cited_by_count` | The total number of citations the record has received within Europe PMC. |
+| `results[].retracted` | A boolean indicating whether the article has been formally retracted. |
+
 ### Notes
 
-- Data comes from Europe PMC through Firecrawl Alexandria and is returned as the source publishes it.
+- Malformed search queries do not return API error statuses; instead, Europe PMC returns zero hits, with the processed query reflected in `europepmc_query`.
+- To page through results, pass the string from `next_cursor` into the `cursor` request parameter alongside the original query parameters.
+- Articles flagged with `full_text: "available"` can be fetched in full text via [europepmc/full-text](/apis/europepmc/full-text), while detailed metadata and text-mined entities can be retrieved using [europepmc/get](/apis/europepmc/get) and [europepmc/annotations](/apis/europepmc/annotations).
+- Data comes from Europe PMC and is returned as the source publishes it.
 
 ### Pricing
 

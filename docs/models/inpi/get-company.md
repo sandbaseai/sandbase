@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/inpi/get-company` with the body above
 
 ## Details
 
-One RNE company record by SIREN: name, legal form, APE code, registration and activity start dates, deregistration flag, registered address, head-office SIRET, main activity, corporate purpose and share capital.
+This API retrieves a company's registration record from the French Registre National des Entreprises (RNE). It returns entity details including legal form, registered address, activity codes, registration dates, and share capital. The request requires a single 9-digit SIREN identifier.
 
-### When to use
+### Use cases
 
-When the 9-digit SIREN is known (from search_companies or a trademark holder's identifier).
+- Verifying whether a French business is actively registered or deregistered.
+- Fetching the official registered office address and head-office SIRET for customer onboarding.
+- Looking up the corporate purpose, APE classification code, and share capital of a commercial entity.
+- Resolving company identities found in intellectual property filings from trademark or patent searches.
 
 ### Request
 
@@ -122,9 +125,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `siren` | The 9-digit unique French company identification number. |
+| `name` | The legal name of the registered entity. |
+| `head_office_siret` | The 14-digit SIRET number identifying the company's primary establishment. |
+| `legal_form` | The legal organization type of the company in plain text. |
+| `ape_code` | The French principal activity code (Activité Principale Exercée) assigned to the business. |
+| `address.postal_code` | Five-digit French postal code for the registered office. |
+| `registration_date` | The initial registration date of the entity, formatted as YYYY-MM-DD. |
+| `deregistered` | Boolean flag indicating whether the company has been closed or removed from the registry. |
+| `share_capital` | The total amount of declared share capital as an integer or float. |
+
 ### Notes
 
-- Data comes from INPI through Firecrawl Alexandria and is returned as the source publishes it.
+- The siren parameter must be a 9-digit string; spaces within the input string are tolerated.
+- Dates such as registration_date and activity_start_date are formatted as ISO 8601 calendar dates (YYYY-MM-DD).
+- Company identifiers obtained here can be cross-referenced with intellectual property holdings using [inpi/search-trademarks](/apis/inpi/search-trademarks) or [inpi/get-trademarks](/apis/inpi/get-trademarks).
+- Data comes from INPI and is returned as the source publishes it.
 
 ### Pricing
 

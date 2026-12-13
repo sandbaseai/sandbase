@@ -57,11 +57,14 @@ Same call via the path form: `POST /v1/api/claude-help/list-collections` with th
 
 ## Details
 
-The Claude Help Center's top-level collections (GET /{locale}/home.json, the home page's JSON twin) with id, name, description, article count and URL.
+This endpoint returns the top-level categories and collections from the Claude Help Center, including their titles, descriptions, identifiers, and article counts. It requires an optional `locale` parameter to retrieve category metadata for a specific language, which defaults to `en`. You can use the returned identifiers to drill down into specific article sets.
 
-### When to use
+### Use cases
 
-To see how the Claude Help Center is organized (Claude, Pro and Max plans, Team and Enterprise, Claude Code, API and Console, privacy and legal, and so on) and to get a `collection_id` for list_articles or search_articles.
+- Discover valid `collection_id` values to fetch category articles using the list-articles endpoint.
+- Generate category-based navigation trees or directories for Claude support documentation.
+- Monitor help center scope and growth by tracking changes in category `article_count` metrics.
+- Identify category boundaries to scope search filters by subscription tier or administrative domain.
 
 ### Request
 
@@ -103,9 +106,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `collections[]` | List of top-level help center collection objects. |
+| `collections[].collection_id` | Unique numeric identifier for the collection, formatted as a string. |
+| `collections[].name` | Display title of the help collection. |
+| `collections[].description` | Plain text summary describing the topics covered within the collection. |
+| `collections[].article_count` | Total integer count of articles published inside the collection. |
+| `collections[].slug` | URL-safe text slug corresponding to the collection title. |
+| `collections[].url` | Direct HTTP URL to the collection page on the Claude Help Center. |
+| `count` | Total number of collections included in the response. |
+| `locale` | Locale code applied to the request and response. |
+| `observed_at_ms` | Unix epoch timestamp in milliseconds when the collection list was captured. |
+
 ### Notes
 
-- Data comes from Claude Help Center through Firecrawl Alexandria and is returned as the source publishes it.
+- Pass a valid language code in the `locale` parameter (defaults to `en`) to retrieve localized collection names and descriptions.
+- Collection IDs retrieved from `collections[].collection_id` can be used to filter or fetch article listings in [claude-help/list-articles](/apis/claude-help/list-articles) and [claude-help/search-articles](/apis/claude-help/search-articles).
+- All top-level collections are returned in a single array; the endpoint does not require pagination.
+- Data comes from Claude Help Center and is returned as the source publishes it.
 
 ### Pricing
 

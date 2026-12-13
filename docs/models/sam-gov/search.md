@@ -72,11 +72,14 @@ Same call via the path form: `POST /v1/api/sam-gov/search` with the body above m
 
 ## Details
 
-Search US federal procurement tenders on SAM.gov: open solicitations, RFPs, RFQs, sources sought, presolicitations, special notices and contract award notices from every federal agency, by keyword, agency, notice status, publication date, NAICS, set-aside, notice type and response deadline. Returns one page (default 20, max 100) with an opaque cursor for the next page. By default each hit is enriched with its full notice detail (NAICS, set-aside, place of performance, full description).
+This API searches active and archived US federal procurement notices published on SAM.gov, including solicitations, presolicitations, awards, and sources sought notices across all federal agencies. It accepts filtering parameters such as keywords, agency identifiers, NAICS codes, set-aside designations, notice types, and date ranges. Responses return a paginated list of procurement records enriched with descriptions, agency hierarchy, and deadline details.
 
-### When to use
+### Use cases
 
-Search US federal procurement tenders on SAM.gov: open solicitations, RFPs, RFQs, sources sought, presolicitations, special notices and contract award notices from every federal agency, by keyword, agency, notice status, publication date, NAICS, set-aside, notice type and response deadline. Returns one page (default 20, max 100) with an opaque cursor for the next page. By default each hit is enriched with its full notice detail (NAICS, set-aside, place of performance, full description).
+- Monitor newly published Department of Defense solicitations matching specific NAICS industry codes.
+- Track small business set-aside opportunities across federal agencies approaching their response deadlines.
+- Ingest historical contract award notices and justifications for market intelligence and competitor analysis.
+- Set up automated keyword alerts for specialized equipment or service requirements across active tenders.
 
 ### Request
 
@@ -207,9 +210,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `next_cursor` | An opaque string used to retrieve the subsequent page of search results, valid for 24 hours under the same search criteria. |
+| `total_count` | The total number of procurement records matching the provided filter criteria. |
+| `records[].opportunity_id` | The unique hex-encoded identifier for the notice record on SAM.gov. |
+| `records[].solicitation_number` | The official agency-assigned solicitation or tender identification number. |
+| `records[].notice_type` | The standardized procurement notice category, such as combined_synopsis_solicitation, presolicitation, or award_notice. |
+| `records[].agency.name` | The top-level federal department or agency issuing the procurement notice. |
+| `records[].naics_codes[]` | North American Industry Classification System numeric codes assigned to the procurement notice. |
+| `records[].set_aside` | The federal socioeconomic set-aside program code applied to the notice, such as SBA for Total Small Business. |
+| `records[].response_deadline_date` | The submission cutoff date for the notice in ISO 8601 calendar format (YYYY-MM-DD). |
+| `records[].organization_hierarchy[].level` | An integer representing the tier of the issuing office within the parent federal department hierarchy. |
+
 ### Notes
 
-- Data comes from SAM.gov through Firecrawl Alexandria and is returned as the source publishes it.
+- Date parameters like published_from, published_to, response_deadline_from, and response_deadline_to require YYYY-MM-DD formatting.
+- Pagination uses the opaque next_cursor string from previous responses; cursors expire after 24 hours.
+- Enabling include_attachments requires include_details to be true and limits page_size to a maximum of 50 records.
+- To retrieve a single opportunity's complete history or attachments directly by ID, use [sam-gov/detail](/apis/sam-gov/detail).
+- Data comes from SAM.gov and is returned as the source publishes it.
 
 ### Pricing
 

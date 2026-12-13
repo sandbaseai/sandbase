@@ -1,0 +1,51 @@
+{
+  "name": "particle/advertising-company",
+  "display_name": "Particle Advertising Company",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use for the company record behind a sponsor, an entity or a companies/search hit.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/advertising-company"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "<id>",
+        "description": "Company slug (for example nvidia), domain (nvidia.com), or id."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Particle Advertising Company API\n\nThe Particle Advertising Company API returns baseline company records including names, descriptions, profile links, and cross-reference identifiers like CIK, ticker, domain, and QID. It requires a single identifier such as a company slug, domain name, or internal ID. For advertising metrics and placement history for a company, see the related endpoint.\n\n## Use cases\n\n- Resolve a sponsor identifier retrieved from an ad read to its primary company profile.\n- Map a company domain or ticker to Particle internal identifiers and metadata.\n- Retrieve official profile and web links associated with a podcast advertiser.\n- Verify entity details discovered through company search results.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/advertising-company\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Company slug (for example nvidia), domain (nvidia.com), or id. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"8f2423c40b5970978de82f1353e955d54bd2a484d55afe0c9d6c4b8447572644\",\n      \"capability\": \"advertising/company\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"Particle has no record with this id. Take ids and slugs from a search response.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"abHSBu6U1Jk\",\n      \"feedbackToken\": \"v1.WyI4ZjI0MjNjNDBiNTk3MDk3OGRlODJmMTM1M2U5NTVkNTRiZDJhNDg0ZDU1YWZlMGM5ZDZjNGI4NDQ3NTcyNjQ0IiwicGFydGljbGUiLCJhZHZlcnRpc2luZy9jb21wYW55IiwxNzk3MTgwOTI4XQ.J35...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"particle\",\n      \"providerRequestId\": \"2829673b-07b9-480d-9a34-ee055c53cb92\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria[]` | Array containing provider execution results and metadata blocks. |\n| `alexandria[].alexandriaId` | Unique 64-character hex hash identifying this execution record. |\n| `alexandria[].capability` | Name of the capability executed, such as 'advertising/company'. |\n| `alexandria[].error.code` | Machine-readable error code string returned when a record cannot be located. |\n| `alexandria[].error.message` | Human-readable explanation of why the company lookup failed. |\n| `alexandria[].error.status` | HTTP status code representing the error state, such as 404. |\n| `alexandria[].provider` | Identifier string of the downstream data provider. |\n| `alexandria[].providerRequestId` | UUID tracking the specific query at the provider level. |\n\n## Notes\n\n- Accepts a company slug (such as 'nvidia'), a domain (such as 'nvidia.com'), or an internal ID via the 'id' parameter.\n- Valid identifiers and slugs can be discovered using [particle/companies-search](/apis/particle/companies-search).\n- To analyze a company's podcast ad placements and commercial footprint instead of base metadata, use [particle/advertising-company-overview](/apis/particle/advertising-company-overview).\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/advertising-company",
+  "created_at": "2026-12-13T12:46:32.145Z"
+}

@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/insider-transactions-list` 
 
 ## Details
 
-One page of a quarterly insider transactions data set, pinned to the ZIP's publication (quarter/Last-Modified/Content-Length; each page re-downloads the ZIP and fails with publication_changed when it was re-posted). Default table `transactions`: every NONDERIV_TRANS row (open-market and other non-derivative transactions) joined on ACCESSION_NUMBER with its SUBMISSION (issuer CIK, name, ticker, filing date, document type) and REPORTINGOWNER rows (owner CIK, name, relationship, title). Any of the eight raw tables can be listed instead, columns as published. Dates stay DD-MON-YYYY with ISO companions; TRANS_SHARES, TRANS_PRICEPERSHARE and SHRS_OWND_FOLWNG_TRANS are numbers.
+This API retrieves paginated records from quarterly SEC insider transaction data sets based on Forms 3, 4, and 5. It requires a calendar quarter parameter and can return either a joined view of non-derivative transactions or one of eight raw underlying tables. Pagination is pinned to a specific archive release to ensure consistency across requests.
 
-### When to use
+### Use cases
 
-To collect every insider transaction of a quarter in order, or to dump one raw table (DERIV_TRANS, NONDERIV_HOLDING, FOOTNOTES ...).
+- Extract all non-derivative open-market insider purchases and sales filed during a specific quarter.
+- Export raw supporting tables such as derivative transactions or transaction footnotes for external processing.
+- Track quarterly insider transaction volume and post-transaction share ownership across reporting owners.
+- Cross-reference Form 4 transaction records with issuer CIKs, tickers, and filing dates.
 
 ### Request
 
@@ -175,9 +178,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `publication_id` | Identifier combining the quarter label, archive publication timestamp, and file size in bytes to pin the dataset version. |
+| `total_records` | Total number of transaction records available in the requested quarterly table. |
+| `has_more` | Boolean indicator showing whether additional records remain to be fetched in subsequent pages. |
+| `records[].ACCESSION_NUMBER` | Unique 20-character SEC accession number assigned to the submission containing the transaction. |
+| `records[].ISSUERCIK` | Ten-digit Central Index Key identifying the company whose securities were transacted. |
+| `records[].ISSUERTRADINGSYMBOL` | Stock trading ticker symbol of the issuing company. |
+| `records[].TRANS_CODE` | Single-letter transaction code indicating the nature of the transaction, such as 'S' for open-market sale or 'J' for other. |
+| `records[].TRANS_SHARES` | Number of securities involved in the transaction as a numeric value. |
+| `records[].reporting_owners[].RPTOWNERNAME` | Full name of the reporting owner filing the insider transaction. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- The `quarter` parameter must match the format `^[0-9]{4}[qQ][1-4]$` (such as `2026q3`); available quarters can be checked using [sec-edgar/insider-transactions-status](/apis/sec-edgar/insider-transactions-status).
+- Pagination uses an opaque `continuation` cursor from the previous response; if the source archive file is republished during paging, calls fail with a `publication_changed` error code.
+- The default `table` parameter returns `transactions` (pre-joined `NONDERIV_TRANS`), but any raw table such as `DERIV_TRANS`, `NONDERIV_HOLDING`, or `FOOTNOTES` can be requested.
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

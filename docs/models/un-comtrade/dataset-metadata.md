@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/un-comtrade/dataset-metadata` with th
 
 ## Details
 
-Publication notes and valuation metadata for a reporter's dataset(s) in a period: currency and conversion factors, trade system, import/export valuation (CIF/FOB), partner attribution and the publication note and date (GET /public/v1/getMetadata). No dataset for the selection is not_found.
+This API retrieves methodology and valuation metadata for UN Comtrade datasets for specified reporting countries and time periods. It returns compiler details such as trade systems, valuation methods (CIF vs. FOB), partner attribution rules, currency conversion factors, and official publication notes. Requests require a reporter code and period, with optional parameters to specify trade type, frequency, and product classification.
 
-### When to use
+### Use cases
 
-How a reporter's figures for a year were compiled (CIF vs FOB, general vs special trade system, source agency note, revision date) before comparing them with another reporter's.
+- Verify whether a country's import and export figures use CIF or FOB valuation before running cross-country comparisons.
+- Check whether a dataset follows the General or Special trade system to properly interpret re-export statistics.
+- Retrieve the original currency conversion factor applied to trade flows for a specific reporting year.
+- Review the source agency's release notes and publication timestamps to confirm if a dataset has been revised.
 
 ### Request
 
@@ -140,9 +143,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of dataset metadata records returned for the query. |
+| `datasets[].dataset_code` | The unique internal identifier for the specific UN Comtrade dataset release. |
+| `datasets[].reporter_code` | The UN M49 numeric country code of the reporting entity (for example, 156 for China). |
+| `datasets[].notes[].trade_system` | The trade system methodology used by the reporter, such as 'General' or 'Special'. |
+| `datasets[].notes[].import_valuation` | The valuation standard applied to import records, typically 'CIF' (Cost, Insurance, and Freight). |
+| `datasets[].notes[].export_conv_factor` | The exchange rate conversion factor applied to transform export values into US dollars. |
+| `datasets[].notes[].publication_note` | Official release notes from the reporting agency describing data revisions, coverage notes, or source details. |
+| `datasets[].notes[].publication_date` | The ISO 8601 timestamp indicating when the dataset was published. |
+
 ### Notes
 
-- Data comes from UN Comtrade through Firecrawl Alexandria and is returned as the source publishes it.
+- Reporter codes must be numeric UN M49 identifiers, which can be retrieved using [un-comtrade/reference-codes](/apis/un-comtrade/reference-codes).
+- The period parameter accepts four-digit years (YYYY) for annual data or six-digit values (YYYYMM) for monthly data, and supports comma-separated lists.
+- If no published dataset matches the requested reporter, period, and classification parameters, the endpoint returns a not_found status.
+- Data comes from UN Comtrade and is returned as the source publishes it.
 
 ### Pricing
 

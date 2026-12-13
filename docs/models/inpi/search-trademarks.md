@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/inpi/search-trademarks` with the body
 
 ## Details
 
-Search trademarks with effect in France: INPI national marks (FR), EU trade marks (EM/EUIPO) and international registrations (WO/Madrid) indexed by data.inpi.fr. Full-text `q` matches mark names, applicants and representatives; `mark_name` restricts the match to the mark's word element (the site's advanced-search field). Filter by Nice class, office, status and mark feature; sort by relevance, filing date or mark name; page through with `page`.
+This API searches trademark records with legal effect in France, covering French national marks (INPI), European Union trademarks (EUIPO), and international registrations (WIPO). Searches require either the full-text search string `q` or the specific `mark_name` parameter. Results include matching mark summaries and identifiers that can be queried in full detail using the trademark retrieval endpoint.
 
-### When to use
+### Use cases
 
-Find trademarks by name, owner or Nice class, e.g. all FR/EM/WO marks named 'chanel' in class 3. Chain the returned `items[].id` into get_trademarks for the full record.
+- Screen brand names across French, EU, and international trademark registers within specific Nice classification classes.
+- Track trademark applications and registered portfolios associated with specific competitors or legal representatives.
+- Verify the current legal status and registration feature types for existing marks prior to filing.
+- Obtain mark identifiers to retrieve complete legal histories and status documents from inpi/get-trademarks.
 
 ### Request
 
@@ -124,9 +127,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique hex-encoded tracking identifier assigned to the specific execution item. |
+| `alexandria[].capability` | Name of the capability executed for the request. |
+| `alexandria[].error.code` | Machine-readable error classification string indicating why the request was rejected. |
+| `alexandria[].error.message` | Human-readable explanation of input validation failures or workflow rejections. |
+| `alexandria[].error.status` | HTTP status code integer associated with the error response. |
+| `alexandria[].provider` | Identifier code of the data system that handled the query. |
+| `alexandria[].workflowRunId` | UUID identifying the specific backend run sequence for the query. |
+
 ### Notes
 
-- Data comes from INPI through Firecrawl Alexandria and is returned as the source publishes it.
+- At least one of `q` or `mark_name` must be provided in the request body, or a 400 validation error will be returned.
+- Pagination is 1-based via `page` and `per_page` (accepted sizes are typically 20, 50, or 100), and `page * per_page` cannot exceed 10,000 total hits.
+- Returned mark identifiers can be passed to [inpi/get-trademarks](/apis/inpi/get-trademarks) to retrieve complete filing dossiers and representative details.
+- Data comes from INPI and is returned as the source publishes it.
 
 ### Pricing
 

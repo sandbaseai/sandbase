@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/ownership-13d13g-changes` w
 
 ## Details
 
-Schedule 13D/13G filings added day by day over since..until, from the EDGAR daily index: the same records as ownership_13d13g_list, each stamped change_type `added` and change_date, the cursor moving within a day and then to the next calendar day (days without an index are skipped). The daily index is additions-only; amendments arrive as new 13D/A and 13G/A accessions.
+This API retrieves newly added SEC Schedule 13D and 13G beneficial ownership filings sequentially across a date range. It takes a start date (`since`) and optional end date (`until`), with optional filters for specific form types and page size. Results advance day by day through the daily filing index without requiring callers to re-fetch entire days.
 
-### When to use
+### Use cases
 
-To catch up on every 13D/13G filed since a date without re-reading whole days.
+- Catch up on all newly published 5%+ beneficial ownership reports since a previous synchronization run.
+- Monitor Schedule 13D and 13D/A filings daily to detect emerging shareholder activism and stake acquisitions.
+- Stream new 13G passive institutional investor disclosures directly into downstream compliance pipelines.
+- Backfill historical ownership filings day by day across a designated date range using cursor-based pagination.
 
 ### Request
 
@@ -177,9 +180,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of filing records returned in the current response page. |
+| `has_more` | Indicates whether additional records remain to be fetched across the requested date window. |
+| `records[].accession` | The unique SEC accession number assigned to the filing submission, formatted as a hyphenated string. |
+| `records[].change_type` | The type of change recorded in the index, which is always "added" because the daily index is append-only. |
+| `records[].form_type` | The specific filing form submitted, such as "SCHEDULE 13D", "SCHEDULE 13D/A", or legacy "SC 13D". |
+| `records[].issuer_cik` | The 10-digit Central Index Key (CIK) identifying the company whose securities are being reported. |
+| `records[].reporting_persons[].aggregate_amount_owned` | The total number of securities beneficially owned by the named reporting person. |
+| `records[].reporting_persons[].percent_of_class` | The percentage of the total class of securities owned by the reporting person, expressed as a number from 0 to 100. |
+| `records[].structured` | Boolean flag indicating whether the filing payload contains structured XML data rather than legacy plain text. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- Both `since` and `until` require `YYYY-MM-DD` date formatting; if `until` is omitted, it defaults to the `since` date.
+- Pagination uses the opaque `continuation` cursor, which pins the index publication state; if publication updates mid-run, requests return an `invalid_input` error with code `publication_changed`.
+- Amendments arrive as new accession entries with form types like `SCHEDULE 13D/A` rather than updates to prior records.
+- For bulk queries covering a specific entity or issuer across time rather than an append feed, use [sec-edgar/ownership-13d13g-list](/apis/sec-edgar/ownership-13d13g-list).
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

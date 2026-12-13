@@ -1,4 +1,4 @@
-# Firecrawl Trends Trends Trending Now API: pricing, parameters and code examples
+# Firecrawl Trends Trending Now API: pricing, parameters and code examples
 
 `firecrawl/trends-trending-now` · data API · Firecrawl · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/firecrawl/trends-trending-now` with t
 
 ## Details
 
-Trends 'Trending now': searches surging in a country over the past 4, 24 or 48 hours or 7 days, in 's order. Each trend has approximate search volume, percent increase, UTC start (and end once it is no longer active), 's category names, the related searches grouped into it, and an Explore link.
+This API returns search queries that are surging in popularity within a specified country over a look-back window of up to 7 days. Requests accept an optional two-letter country code and duration in hours. Each entry details estimated search volume, percentage growth, associated categories, and related search queries.
 
-### When to use
+### Use cases
 
-What people are searching for right now in a country; news and breakout topics.
+- Detecting breaking news and sudden real-time events emerging within a country.
+- Identifying breakout search queries to inform timely content creation and social campaigns.
+- Tracking sudden spikes in interest around sports matches, entertainment, or industry topics.
+- Triggering automated alerts when high-velocity search queries match tracked keywords.
 
 ### Request
 
@@ -112,9 +115,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `geo` | The two-letter country code used to filter the trending search results. |
+| `hours` | The look-back duration in hours applied to the search trend query. |
+| `observed_at_ms` | The Unix timestamp in milliseconds when the trend data snapshot was recorded. |
+| `trends[].term` | The primary search term or topic identified as trending. |
+| `trends[].search_volume` | The approximate total search count for the topic over the look-back window. |
+| `trends[].increase_percent` | The percentage surge in search traffic relative to previous baseline activity. |
+| `trends[].active` | A boolean indicating whether the search term is currently surging. |
+| `trends[].started_at` | The ISO 8601 UTC timestamp marking when the search topic began surging. |
+| `trends[].ended_at` | The ISO 8601 UTC timestamp marking when the surge ended, or null if still active. |
+| `trends[].related_queries[]` | A list of related search phrases clustered under the primary trending term. |
+
 ### Notes
 
-- Data comes from Firecrawl Trends through Firecrawl Alexandria and is returned as the source publishes it.
+- The geo parameter requires a two-letter uppercase country code conforming to the pattern ^[A-Z]{2}$.
+- Supported hours look-back values typically include 4, 24, 48, or 168 (representing 7 days).
+- When a trend is ongoing, active will be true and ended_at will be null.
+- Data comes from Firecrawl Trends and is returned as the source publishes it.
 
 ### Pricing
 

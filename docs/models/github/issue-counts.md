@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/github/issue-counts` with the body ab
 
 ## Details
 
-Exact issue counts for a repository (pull requests excluded, unlike the repository's open_issues_count): the total for the given state plus one count per requested label, from GitHub's issue search. Makes 1 + labels.length search requests; at most 5 labels per call because GitHub allows 10 keyless searches per minute per IP.
+This API returns exact issue counts for a GitHub repository filtered by issue state, excluding pull requests. It provides a total count for the target state as well as distinct counts for up to five specified labels. Requests require identifying the repository using either a GitHub URL or a repository name with an optional owner.
 
-### When to use
+### Use cases
 
-Exact issue counts for a repository (pull requests excluded, unlike the repository's open_issues_count): the total for the given state plus one count per requested label, from GitHub's issue search. Makes 1 + labels.length search requests; at most 5 labels per call because GitHub allows 10 keyless searches per minute per IP.
+- Track open bug counts versus feature requests without including pull requests.
+- Display label-specific issue metrics on team engineering dashboards.
+- Monitor triaged versus untriaged issue backlogs across major milestones.
+- Audit active support ticket volumes using issue labels across open-source repositories.
 
 ### Request
 
@@ -96,15 +99,15 @@ Real response for the request above, trimmed: lists keep their first item and lo
 {
   "alexandria": [
     {
-      "alexandriaId": "ab711a8abf800b8c65088d3b0ca437ac809853c2ee6f50c4c5562a46e4177da6",
+      "alexandriaId": "0e283ee1761668a6b707a956ca375eceae0d1fd15aa064a43b8a03aeb159a12c",
       "capability": "repositories/issue_counts",
       "error": {
         "code": "missing_option",
         "message": "repositories/issue_counts requires one of repo or url.",
         "status": 400
       },
-      "feedbackRef": "aouoAEhjIqq",
-      "feedbackToken": "v1.WyJhYjcxMWE4YWJmODAwYjhjNjUwODhkM2IwY2E0MzdhYzgwOTg1M2MyZWU2ZjUwYzRjNTU2MmE0NmU0MTc3ZGE2IiwiZ2l0aHViLWNvbSIsInJlcG9zaXRvcmllcy9pc3N1ZV9jb3VudHMiLDE3OTcxMj...",
+      "feedbackRef": "aDguVu7ereT",
+      "feedbackToken": "v1.WyIwZTI4M2VlMTc2MTY2OGE2YjcwN2E5NTZjYTM3NWVjZWFlMGQxZmQxNWFhMDY0YTQzYjhhMDNhZWIxNTlhMTJjIiwiZ2l0aHViLWNvbSIsInJlcG9zaXRvcmllcy9pc3N1ZV9jb3VudHMiLDE3OTcxOD...",
       "provider": "github-com"
     }
   ],
@@ -112,9 +115,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing execution results, metadata, and status details for the request. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the request execution. |
+| `alexandria[].capability` | Identifier string representing the endpoint function that ran, such as repositories/issue_counts. |
+| `alexandria[].error.code` | Machine-readable error code string indicating the reason for failure. |
+| `alexandria[].error.message` | Human-readable description explaining the missing input or validation error. |
+| `alexandria[].error.status` | HTTP status code integer representing the outcome of the capability execution. |
+| `alexandria[].feedbackRef` | Short tracking reference string associated with the execution result. |
+| `alexandria[].feedbackToken` | Token string containing serialized and signed tracing metadata for the call. |
+| `alexandria[].provider` | Identifier string for the upstream service provider targeted by the request. |
+
 ### Notes
 
-- Data comes from GitHub through Firecrawl Alexandria and is returned as the source publishes it.
+- You must specify the target repository using either `repo` (as `owner/name` or paired with `owner`) or a full HTTPS `url`, but not both.
+- The `labels` array accepts a maximum of 5 labels per request.
+- Unlike the standard repository `open_issues_count` field on GitHub, this endpoint excludes pull requests from the issue counts.
+- To view existing labels on a repository prior to requesting counts, query [github/labels](/apis/github/labels).
+- Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing
 

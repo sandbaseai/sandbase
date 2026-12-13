@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/uspto/patent-document` with the body 
 
 ## Details
 
-Bibliographic record and full text of one US patent or pre-grant publication from Patent Public Search: parties with locations, examiners, classifications, cited references, continuity data, abstract, and on request the claims and description HTML. Resolves a plain number with a `.pn.` search first, then fetches the document (three upstream requests per call).
+The USPTO Patent Document API returns bibliographic metadata and document content for a single US patent or pre-grant publication from Patent Public Search. It takes a patent number, publication number, or internal GUID, and can optionally include full-text HTML for claims and descriptions. The returned record includes assignee and inventor details, examiners, classifications, continuity data, and cited references.
 
-### When to use
+### Use cases
 
-You have a patent number, publication number or ppubs guid and need the record itself.
+- Extract patent bibliographic metadata such as assignees, filing dates, and classifications for competitive intelligence tracking.
+- Fetch cited US and foreign references to reconstruct patent citation networks and prior art trails.
+- Retrieve the full HTML text of claims and descriptions to analyze patent scope and perform text mining.
+- Look up patent legal ownership and inventor locations following discoveries from a patent search.
 
 ### Request
 
@@ -148,7 +151,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
   "kind_code": "B2",
   "number_of_claims": 19,
   "number_of_drawing_sheets": 14,
-  "observed_at_ms": 1797128331914,
+  "observed_at_ms": 1797184398863,
   "other_references": [
     "PCT Search Report and Written Opinion dated Nov. 1, 2018, received in corresponding PCT Application No. PCT/US18/48858, 11 pgs. cited by applicant"
   ],
@@ -163,9 +166,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `publication_number` | The standard publication number of the patent or pre-grant application as a string. |
+| `document_id` | The full publication identifier including country code, number, and kind code (for example, 'US 11234567 B2'). |
+| `application_filing_date` | The date when the patent application was filed, formatted as an ISO 8601 UTC timestamp. |
+| `assignees[].name` | The legal name of the entity or individual to whom patent rights have been assigned. |
+| `inventors[].name` | The full name of an inventor listed on the patent document, typically formatted as 'Last; First M.'. |
+| `cpc_inventive[]` | Cooperative Patent Classification (CPC) codes representing the inventive aspects of the filing. |
+| `claims_html` | The complete HTML markup of the patent claims, returned only when 'include_full_text' is set to true; otherwise null. |
+| `us_references[]` | Cited US patent documents, including publication details, citation source (examiner or applicant), and classification codes. |
+| `source_url` | The direct web URL to the document record on the USPTO Patent Public Search portal. |
+
 ### Notes
 
-- Data comes from USPTO through Firecrawl Alexandria and is returned as the source publishes it.
+- The 'number' parameter accepts standard patent numbers (e.g., 11234567, RE48123, D912345), pre-grant publication numbers (with or without slashes), or internal GUIDs (e.g., US-11234567-B2).
+- Setting 'include_full_text' to true populates 'claims_html' and 'description_html', which substantially increases payload size.
+- To find relevant patent numbers before calling this endpoint, use [uspto/patent-search](/apis/uspto/patent-search), or check subsequent ownership changes via [uspto/assignments](/apis/uspto/assignments).
+- Data comes from USPTO and is returned as the source publishes it.
 
 ### Pricing
 

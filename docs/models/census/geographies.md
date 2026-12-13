@@ -63,11 +63,13 @@ Same call via the path form: `POST /v1/api/census/geographies` with the body abo
 
 ## Details
 
-Geography resolver. Input: a place, county, state, tract or other geography name (e.g. 'Travis County, Texas'). Returns matching Census geographies with summary level, GEO_ID, FIPS parts and the exact `for`/`in` predicates to pass to `data`.
+The US Census Geographies API resolves geographic text queries—such as states, counties, places, or tracts—into official Census boundaries and identifiers. It requires a text query string, with optional parameters to filter by geographic summary level and limit result counts. The response provides matching entities, FIPS codes, GEO_IDs, and the exact predicate parameters needed to query Census data endpoints.
 
-### When to use
+### Use cases
 
-Geography resolver. Input: a place, county, state, tract or other geography name (e.g. 'Travis County, Texas'). Returns matching Census geographies with summary level, GEO_ID, FIPS parts and the exact `for`/`in` predicates to pass to `data`.
+- Look up FIPS codes and GEO_IDs for a city or county to prepare demographic data requests.
+- Extract exact `for` and `in` query predicates needed to filter Census dataset endpoints.
+- Verify user-entered geographic names against official US Census geographic entities.
 
 ### Request
 
@@ -109,9 +111,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `complete` | Boolean indicator showing whether the geographic search query ran to completion. |
+| `count` | The number of geographic records returned in the response array. |
+| `level` | The summary level filter applied to the query, or null if unfiltered. |
+| `next_cursor` | Pagination cursor token for fetching the next page of matches, or null if no additional results exist. |
+| `observed_at_ms` | Unix epoch timestamp in milliseconds marking when the search was performed. |
+| `query` | The text string passed in the request to match against geographic names. |
+| `records` | Array of matching Census geography objects containing geographic names, summary levels, and FIPS predicates. |
+| `retrieved_at` | ISO 8601 UTC timestamp recording when the response payload was generated. |
+| `source_url` | The upstream Census search URL queried to generate the geographic results. |
+
 ### Notes
 
-- Data comes from US Census through Firecrawl Alexandria and is returned as the source publishes it.
+- Use the `level` parameter to restrict results to specific summary tiers like `state`, `county`, `tract`, `place`, or `zip code tabulation area`.
+- When a query produces no matches, `records` is an empty list and `count` is 0.
+- The resolved geography predicates and FIPS codes can be used to query dataset values in [census/popest-get](/apis/census/popest-get) and [census/saipe-get](/apis/census/saipe-get).
+- Data comes from US Census and is returned as the source publishes it.
 
 ### Pricing
 

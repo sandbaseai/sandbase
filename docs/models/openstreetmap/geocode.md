@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/openstreetmap/geocode` with the body 
 
 ## Details
 
-Geocode a free-text query (`query`) or a structured address (`street`, `city`, `county`, `state`, `country`, `postalcode`) with Nominatim (`GET nominatim.openstreetmap.org/search`, format jsonv2, addressdetails and extratags on). Returns places with their OSM type and id, coordinates, category/type, address breakdown and bounding box; with `polygon: true` also the boundary GeoJSON, so a city or neighbourhood polygon can feed `search_elements`. Continues with `continuation` (Nominatim `exclude_place_ids`). Accepts a pasted Nominatim search URL in `url`. One Nominatim request per call (usage policy: at most 1 request/s, identifying User-Agent, no autocomplete or bulk geocoding); every output carries the ODbL `attribution`.
+The OpenStreetMap Geocode API searches for locations and returns OpenStreetMap IDs, coordinates, bounding boxes, address details, and optional GeoJSON boundary polygons. It requires either a free-text `query` string or at least one structured address component such as `street`, `city`, `postalcode`, or `country`. You can also provide an existing Nominatim search URL directly via the `url` parameter.
 
-### When to use
+### Use cases
 
-Start here to turn a place name (city, neighbourhood, street, POI) into OSM ids, coordinates, a bbox or a boundary polygon.
+- Locate latitude and longitude coordinates and bounding boxes from user-submitted text addresses.
+- Retrieve OpenStreetMap element IDs and categories to inspect features with [openstreetmap/get-element](/apis/openstreetmap/get-element).
+- Extract administrative GeoJSON boundary polygons for cities or neighborhoods using the polygon toggle.
+- Restrict structured address searches to specific countries using ISO 3166-1 alpha-2 country codes.
 
 ### Request
 
@@ -130,9 +133,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `creditsCost` | The total credit cost deducted for executing this API call. |
+| `alexandria[].alexandriaId` | The unique internal identifier for this operation execution. |
+| `alexandria[].capability` | The execution capability invoked, set to places/geocode. |
+| `alexandria[].provider` | The external data provider name, set to openstreetmap-org. |
+| `alexandria[].providerRequestId` | The request identifier returned by or tracked for the provider call. |
+| `alexandria[].workflowRunId` | The unique execution identifier for the automated workflow run. |
+| `alexandria[].error.code` | The machine-readable error code if the request parameters fail validation. |
+| `alexandria[].error.message` | A human-readable explanation of why the geocoding request was rejected. |
+| `alexandria[].error.status` | The numeric HTTP status code associated with the execution error. |
+
 ### Notes
 
-- Data comes from OpenStreetMap through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests must include a non-empty `query` or at least one structured field (`street`, `city`, `county`, `state`, `country`, `postalcode`); passing an empty request object results in an invalid_option error with status 400.
+- Results per page can be adjusted using the `limit` parameter up to a maximum cap of 40.
+- Pagination is handled by passing the opaque `continuation` token returned from earlier result sets.
+- To convert coordinates back into place names and addresses, use [openstreetmap/reverse-geocode](/apis/openstreetmap/reverse-geocode).
+- Data comes from OpenStreetMap and is returned as the source publishes it.
 
 ### Pricing
 

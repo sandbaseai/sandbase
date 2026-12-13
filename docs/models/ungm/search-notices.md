@@ -70,11 +70,14 @@ Same call via the path form: `POST /v1/api/ungm/search-notices` with the body ab
 
 ## Details
 
-Search UN procurement notices (procurement opportunities) on UNGM, 15 per page, with the site's filters: title, description and reference text, published and deadline date ranges, publishing agencies (abbreviation or id), beneficiary countries (name or id), UNSPSC node ids and notice types; active notices only by default. Each row carries the notice id, title, agency abbreviation, notice type, reference, beneficiary country, publication date and the deadline as shown (agency local time with its GMT offset) plus a derived UTC instant.
+The UNGM Search Notices API retrieves active and expired United Nations procurement notices and tenders with pagination of 15 results per page. It accepts search parameters such as keywords in titles or descriptions, publishing agencies, beneficiary countries, date ranges, and UNSPSC category filters. The output provides high-level notice metadata, including identifiers, agency abbreviations, local deadline strings, and resolved UTC deadlines.
 
-### When to use
+### Use cases
 
-Start here to find open UN tenders by keyword, agency (e.g. `UNDP`), country or deadline window; pass a row's `notice_id` to get_notice for the full notice with description, contacts, links and UNSPSC codes. Use search_unspsc to find UNSPSC node ids for the `unspsc_ids` filter.
+- Monitor new United Nations tender opportunities matching specific keywords or UNSPSC classifications.
+- Track upcoming procurement deadlines for specific agencies like UNDP, FAO, or UNICEF.
+- Filter procurement notices targeted at specific beneficiary countries or territories.
+- Retrieve notice identifiers to look up full tender descriptions and contact information.
 
 ### Request
 
@@ -156,9 +159,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Number of procurement notice records returned in the current response page. |
+| `has_next` | Boolean indicator showing whether another page of search results is available. |
+| `records[].notice_id` | Unique integer identifier for the notice on the United Nations Global Marketplace. |
+| `records[].agency` | Short code or abbreviation for the publishing United Nations organization, such as UNDP or FAO. |
+| `records[].beneficiary_country` | Name of the country or territory where the procurement takes place or delivers aid. |
+| `records[].deadline_utc` | Submission deadline expressed as an ISO 8601 UTC timestamp. |
+| `records[].deadline_text` | Original deadline string as displayed on UNGM, specifying local time and GMT offset. |
+| `records[].remaining_days` | Decimal number of days left before the notice reaches its submission deadline. |
+| `records[].published_on` | Date the notice was published, formatted as an ISO YYYY-MM-DD string. |
+| `records[].source_url` | Direct URL to view the public procurement notice on the UNGM website. |
+
 ### Notes
 
-- Data comes from UNGM through Firecrawl Alexandria and is returned as the source publishes it.
+- Dates for `deadline_from`, `deadline_to`, `published_from`, and `published_to` must use the ISO `YYYY-MM-DD` format.
+- Results are paginated at 15 items per page; pass the incremented `page` number or check `has_next` and `next_page` to navigate.
+- To retrieve UNSPSC identifiers for the `unspsc_ids` array, use [ungm/search-unspsc](/apis/ungm/search-unspsc).
+- Pass a record's `notice_id` to [ungm/get-notice](/apis/ungm/get-notice) to fetch the full tender details, contact points, and documentation.
+- Data comes from UNGM and is returned as the source publishes it.
 
 ### Pricing
 

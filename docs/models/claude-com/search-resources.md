@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/claude-com/search-resources` with the
 
 ## Details
 
-Search and list the claude.com resources library (articles and announcements, guides, webinars, videos) newest first, through the same JSON search the site's resources pages call. Filter by full-text `query`, `type`, `category`, `product` and `use_case`; each row has the type, title, URL, date, excerpt, category, products and reading time (webinars add session time, time zone and recording flags). Pages hold 12 rows; pass `page` or follow the continuation. The site serves at most 20 pages (240 rows) per search, so a `result_cap` warning tells you to narrow the filter when `total` exceeds that.
+Searches and lists published resources from claude.com, including announcements, guides, articles, webinars, and videos, ordered newest first. It accepts optional filters for full-text search, resource type, category, product, use case, and page number. Results include metadata such as titles, URLs, publication or event dates, excerpts, and associated products.
 
-### When to use
+### Use cases
 
-To find Claude announcements, best-practice articles, guides, webinars or videos about a topic or product, with dates, then read one with get_page (claude.com URLs).
+- Find recent Claude product announcements and feature release articles.
+- Search for official best-practice guides focused on a specific product like Claude Code.
+- Retrieve upcoming or past webinar recordings filtered by use case or topic.
+- Collect resource URLs to fetch their full text content using [claude-com/get-page](/apis/claude-com/get-page).
 
 ### Request
 
@@ -138,9 +141,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of resource items returned in the current response page. |
+| `page` | The current 1-based page index. |
+| `total` | The total number of resources matching the search filters across all pages. |
+| `reachable_total` | The maximum number of rows accessible via pagination (capped at 240). |
+| `has_more` | Boolean flag indicating whether additional pages of results are available. |
+| `results[].title` | The title of the resource item. |
+| `results[].type` | The type of the resource, such as article or webinar. |
+| `results[].url` | The direct web URL to the published resource on claude.com. |
+| `results[].date` | The publication or scheduled timestamp in ISO 8601 UTC format. |
+| `results[].products[].slug` | The URL-friendly identifier for a Claude product associated with the resource. |
+
 ### Notes
 
-- Data comes from Claude.com through Firecrawl Alexandria and is returned as the source publishes it.
+- Results return up to 12 items per page; pass the `page` parameter to navigate sequentially.
+- A maximum of 20 pages (240 items) are accessible per query; narrow down searches with `category`, `product`, `type`, or `use_case` if `total` exceeds `reachable_total`.
+- Resource URLs returned in `results[].url` can be retrieved directly using [claude-com/get-page](/apis/claude-com/get-page).
+- Data comes from Claude.com and is returned as the source publishes it.
 
 ### Pricing
 

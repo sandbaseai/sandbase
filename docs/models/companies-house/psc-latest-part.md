@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/companies-house/psc-latest-part` with
 
 ## Details
 
-Records (records/list) of the last PSC snapshot part only, which carries PSC statements, exemptions and late filings: paged JSON-lines records with the totals line skipped. Each page re-downloads the part (about 5 MB) and checks its ETag against the cursor; a cursor issued for an earlier publication fails with invalid_input at /cursor, issue code publication_changed. PSC records follow persons_with_significant_control (name, kind, notified_on, ceased_on, registration_number, nature_of_control with a derived percentage band); dates of birth keep month and year only, and usual residential addresses and identity verification details are never returned.
+This API retrieves paginated records from the final partition of the latest Persons with Significant Control (PSC) snapshot, covering PSC statements, exemptions, and late filings. Requests accept an optional pagination cursor and an optional page limit. It provides access to bulk status changes without requiring a full archive download.
 
-### When to use
+### Use cases
 
-To collect the statements, exemptions and late PSC filings in the latest daily snapshot part. The other parts are hand-offs listed by psc_status.
+- Monitor newly filed PSC statements such as beneficial ownership declarations across registered entities.
+- Identify companies that have recently applied or reported statutory PSC exemptions.
+- Ingest late-filed control notifications and cessation updates into an internal compliance database.
+- Audit historical cessation dates on corporate control statements for overseas entities.
 
 ### Request
 
@@ -123,9 +126,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `next_cursor` | Pagination token formatted as <offset>@<publication_id> to pass into the subsequent request. |
+| `publication_id` | Identifier combining the snapshot date and publication ETag for the current release. |
+| `total_records` | Total count of records contained within this snapshot partition. |
+| `records[].company_number` | The registration number of the company associated with the PSC record. |
+| `records[].record_type` | Classification of the entry, such as statement or individual PSC entry. |
+| `records[].statement` | The standard PSC statement key describing the company's status, such as all-beneficial-owners-identified. |
+| `records[].notified_on` | The date the statement or PSC status came into effect, in YYYY-MM-DD format. |
+| `records[].ceased_on` | The date the statement or PSC status ceased, in YYYY-MM-DD format, or null if still active. |
+| `records[].source_record_id` | The Companies House registry URI path corresponding to this specific statement. |
+
 ### Notes
 
-- Data comes from Companies House through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination is controlled using the `cursor` parameter; if a new daily publication is issued during pagination, an existing cursor will fail with an `invalid_input` error and code `publication_changed`.
+- Results default to 250 records per page and can be adjusted using the `limit` query parameter.
+- For earlier snapshot parts, consult [companies-house/psc-status](/apis/companies-house/psc-status), or look up specific company entities directly using [companies-house/persons-with-significant-control](/apis/companies-house/persons-with-significant-control).
+- Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing
 

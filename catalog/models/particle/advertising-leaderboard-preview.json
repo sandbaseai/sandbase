@@ -1,0 +1,49 @@
+{
+  "name": "particle/advertising-leaderboard-preview",
+  "display_name": "Particle Advertising Leaderboard Preview",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use for a quick read of who is spending most on podcasts this week and who is climbing.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/advertising-leaderboard-preview"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "metric": {
+        "type": "string",
+        "example": "ad_count",
+        "description": "Metric to rank by."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.05
+  },
+  "readme": "# Particle Advertising Leaderboard Preview API\n\nThe Particle Advertising Leaderboard Preview API returns the top 10 podcast ad sponsors over the trailing seven days, alongside their rank changes compared to a baseline period 30 days prior. It accepts an optional ranking metric in the request body, defaulting to ad count if omitted. Every caller receives the same shared preview board.\n\n## Use cases\n\n- Displaying a widget of top weekly podcast advertisers on an industry intelligence dashboard.\n- Monitoring fast-moving brand spenders that are climbing rapidly in ad volume over the past month.\n- Auditing competitive advertising reach across podcast titles and individual episodes.\n- Identifying active corporate sponsors to target for upcoming podcast ad inventory sales.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/advertising-leaderboard-preview\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `metric` | string | No | Metric to rank by. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": [\n    {\n      \"movement\": \"up\",\n      \"previous_rank\": 4,\n      \"rank\": 1,\n      \"rank_change\": 3,\n      \"sponsor\": {\n        \"ad_count\": 11694,\n        \"company\": {\n          \"domain\": \"progressivecommercial.com\",\n          \"id\": \"progressivecommercial.com\",\n          \"name\": \"Progressive Fleet & Specialty Programs\"\n        },\n        \"episode_reach\": 3209,\n        \"first_seen_at\": \"2026-02-25T23:30:00Z\",\n        \"id\": \"6Smqn0RtD1uCxWDbm7h4mj\",\n        \"last_seen_at\": \"2026-12-13T16:00:00Z\",\n        \"name\": \"Progressive\",\n        \"podcast_reach\": 973\n      }\n    }\n  ],\n  \"has_more\": false\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data[].rank` | The current leaderboard position of the sponsor for the trailing seven-day period. |\n| `data[].previous_rank` | The rank position held by the sponsor during the seven-day comparison window ending 30 days ago. |\n| `data[].movement` | Directional change in ranking relative to the previous window, represented as 'up' or 'down'. |\n| `data[].rank_change` | The net integer difference between the previous rank and the current rank. |\n| `data[].sponsor.name` | The commercial brand or sponsor name associated with the ad placements. |\n| `data[].sponsor.ad_count` | Total count of detected ad placements attributed to this sponsor during the trailing seven days. |\n| `data[].sponsor.episode_reach` | Total count of distinct podcast episodes containing ads from this sponsor. |\n| `data[].sponsor.podcast_reach` | Total count of distinct podcast shows containing ads from this sponsor. |\n| `data[].sponsor.company.domain` | Primary web domain representing the sponsor's corporate parent organization. |\n| `has_more` | Boolean flag indicating whether additional pages exist; always false on this preview endpoint. |\n\n## Notes\n\n- This endpoint is restricted to a fixed preview of the top 10 sponsors and does not support pagination (`has_more` is false).\n- Request accepts an optional `metric` parameter (such as `ad_count`) to alter the ranking criterion.\n- For expanded results, custom date windows, or deeper filtering, use the full [particle/advertising-leaderboard](/apis/particle/advertising-leaderboard) endpoint.\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.05 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/advertising-leaderboard-preview",
+  "created_at": "2026-12-13T12:46:48.662Z"
+}

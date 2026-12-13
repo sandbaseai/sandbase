@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/companies-house/alphabetical-search` 
 
 ## Details
 
-Read an alphabetical window of company names with opaque previous/next cursors. This is not a substring search.
+This API retrieves an alphabetical window of registered company names centered around a specified target string. It returns matching records alongside cursor tokens that allow sequential navigation backward and forward through the register. The request accepts a target company name and optional cursor strings for pagination.
 
-### When to use
+### Use cases
 
-Read an alphabetical window of company names with opaque previous/next cursors. This is not a substring search.
+- Browsing neighboring company names in the register around a specific prefix.
+- Checking for potential naming conflicts or visually identical corporate entity names.
+- Sequentially traversing the company registry in strict alphabetical order.
+- Auditing company records that share similar leading alphabetic characters.
 
 ### Request
 
@@ -135,9 +138,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `match_mode` | The search mode used for the query, such as 'alphabetical_window'. |
+| `pagination.next_cursor` | The opaque token used in search_after to fetch the next alphabetical slice. |
+| `pagination.previous_cursor` | The opaque token used in search_before to fetch the preceding alphabetical slice. |
+| `records[].company_number` | The official registration number assigned to the company by Companies House. |
+| `records[].name` | The registered legal name of the entity. |
+| `records[].status` | The current operational status of the company, such as 'Dissolved' or 'Active'. |
+| `records[].url` | The Companies House web URL for the specific company profile. |
+| `returned` | The total number of company records returned in the current response window. |
+
 ### Notes
 
-- Data comes from Companies House through Firecrawl Alexandria and is returned as the source publishes it.
+- This endpoint performs an alphabetical index lookup rather than a substring or full-text query; for keyword queries, use [Companies House Search](/apis/companies-house/search).
+- Pagination uses opaque tokens via search_before and search_after, rather than integer page numbers.
+- For detailed company profiles or filings, look up the extracted company_number using [Companies House Company](/apis/companies-house/company).
+- Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing
 

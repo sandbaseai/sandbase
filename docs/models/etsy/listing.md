@@ -59,11 +59,13 @@ Same call via the path form: `POST /v1/api/etsy/listing` with the body above min
 
 ## Details
 
-One Etsy listing by id or listing URL: title, description, state and availability, price in the requested currency (USD, GBP, EUR or CAD) plus the USD price, quantity, tags, materials, images, category (taxonomy node), shop identity and ships-from country.
+The Etsy Listing API retrieves detailed metadata for a single item on Etsy, including its title, description, pricing, inventory count, tags, and images. Requests require either a numeric listing ID or a full Etsy listing URL, with an optional target currency. It also returns shop identity, shipping origin country, and taxonomy categorization.
 
-### When to use
+### Use cases
 
-You have a listing id or an etsy.com/listing/{id}/ URL. Use similar_listings for discovery, listing_variations for option prices, shop_sections for the seller's sections.
+- Extracting item descriptions, materials, and image URLs for product cataloging.
+- Identifying seller shop information and dispatch country for shipping calculations.
+- Auditing listing taxonomy nodes and tags for competitive marketplace analysis.
 
 ### Request
 
@@ -108,9 +110,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | A list of execution results and diagnostic records for the request. |
+| `alexandria[].alexandriaId` | A unique identifier string assigned to this specific execution run. |
+| `alexandria[].capability` | The internal capability or endpoint invoked, such as listings/listing. |
+| `alexandria[].error.code` | A short machine-readable error identifier indicating failure cause. |
+| `alexandria[].error.message` | A human-readable explanation of the validation failure or missing parameter. |
+| `alexandria[].error.status` | The HTTP status code associated with the operation error, such as 400. |
+| `alexandria[].feedbackRef` | A short reference code for tracking and troubleshooting the request. |
+| `alexandria[].feedbackToken` | An encoded verification token used to submit execution feedback. |
+| `alexandria[].provider` | The target platform identifier for the data request, such as etsy-com. |
+
 ### Notes
 
-- Data comes from Etsy through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests must include at least one of listing_id or url; omitting both results in a missing_option error.
+- To retrieve SKU-level pricing and option choices, call [etsy/listing-variations](/apis/etsy/listing-variations).
+- To discover related items based on a listing, use [etsy/similar-listings](/apis/etsy/similar-listings).
+- Data comes from Etsy and is returned as the source publishes it.
 
 ### Pricing
 

@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/espn/event` with the body above minus
 
 ## Details
 
-One event's summary from `site.api.espn.com/apis/site/v2/sports/{sport}/{league}/summary?event=`: header (status, start time, competitors, scores, records), venue, attendance, officials, team box-score statistics as ESPN labels them, scoring/key plays (NFL `scoringPlays`; football (soccer) `keyEvents`: goals and penalties with `scorer` then `assist`, cards, substitutions with `on` then `off`, half-time and full-time, ESPN's text kept; the untyped match details when ESPN sends no key events) and the recap headline. Per-player box scores and per-period linescores are the `boxscore` function. When ESPN publishes a final score but all-zero team statistics and no match details (some women's competitions, e.g. Liga MX Femenil), `team_statistics[].statistics` is null and `team_statistics_note`/`key_plays_note` say the data is unavailable rather than zero. ESPN does not validate the league path, so an event that belongs to another league is `not_found` rather than mislabeled. For football (soccer) `form` gives each club's last five matches (oldest first, any competition incl. cups, UEFA and friendlies, scored from that club's side) and `head_to_head` ESPN's previous meetings of the two clubs (newest first) with its series summary; both are omitted when ESPN sends none (seen for a DFB-Pokal tie). An unknown event_id is `not_found`.
+The ESPN Event API retrieves a detailed summary of a single sporting event, including scores, status, venue details, team box-score statistics, key scoring plays, and historical matchup records. It requires an `event_id`, the `sport` slug, and the associated `league` slug. For granular per-player stat lines and quarter-by-quarter linescores, use the [espn/boxscore](/apis/espn/boxscore) endpoint instead.
 
-### When to use
+### Use cases
 
-Read a specific game/match (status, score, team statistics, goals with scorers and assists, cards, substitutions, recent form, head-to-head) after finding its event_id in scoreboard or team_schedule; use `boxscore` for player stat lines.
+- Display real-time match scores and status updates on a live game summary page.
+- Show scoring summaries and timeline events such as soccer goals, cards, and substitutions.
+- Review team-level statistics and attendance figures following the conclusion of a game.
+- Evaluate recent five-match form and head-to-head records ahead of an upcoming fixture.
 
 ### Request
 
@@ -137,9 +140,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique execution identifier generated for the requested data retrieval operation. |
+| `alexandria[].capability` | The internal capability identifier handling the request, such as `sports-data/event`. |
+| `alexandria[].error.code` | Error classification string returned when the event lookup fails, such as `not_found`. |
+| `alexandria[].error.message` | Human-readable description explaining why the event request failed. |
+| `alexandria[].error.status` | HTTP status code corresponding to the error outcome, such as 404. |
+| `alexandria[].provider` | The upstream source providing the underlying data response, represented as `espn-com`. |
+| `alexandria[].providerRequestId` | Unique tracing ID assigned to the upstream provider lookup. |
+
 ### Notes
 
-- Data comes from ESPN through Firecrawl Alexandria and is returned as the source publishes it.
+- The `event_id` must consist solely of digits, and pairs must accurately match the target `sport` and `league`; mismatched combinations result in a 404 `not_found` response.
+- For events where detailed in-game tracking is unsupported, `team_statistics[].statistics` will return null rather than zero values, annotated by `team_statistics_note`.
+- Player-level statistical breakdowns and period linescores are not included in this endpoint; use [espn/boxscore](/apis/espn/boxscore) to retrieve them.
+- Football (soccer) `form` lists each team's last five matches in chronological order (oldest first), while `head_to_head` lists past encounters in reverse chronological order (newest first).
+- Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing
 

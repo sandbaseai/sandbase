@@ -72,11 +72,14 @@ Same call via the path form: `POST /v1/api/fec/independent-expenditures` with th
 
 ## Details
 
-Independent expenditures (FEC Schedule E): spending by super PACs, PACs, parties and others expressly for or against a federal candidate, with spender, candidate, support or oppose, amount, expenditure and dissemination dates, payee and purpose. Filter by spender, candidate, support/oppose, cycle, candidate office/state/party, payee, date and amount ranges; newest first or by amount.
+This API returns FEC Schedule E independent expenditure records detailing spending by super PACs, political committees, and party organizations that expressly support or oppose federal candidates. Queries accept filters including candidate ID, spending committee ID, office, cycle, support or oppose designation, and date or amount ranges.
 
-### When to use
+### Use cases
 
-Who spent independently for or against a candidate and how much, or what a super PAC spent on which races.
+- Track outside spending advocating for or against a specific federal candidate in an election cycle.
+- Audit all independent expenditures reported by a specific super PAC.
+- Identify media, mail, and advertising vendors paid through independent campaign expenditures.
+- Monitor spending amounts directed toward House, Senate, or presidential races across specified date windows.
 
 ### Request
 
@@ -126,9 +129,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count_is_exact` | True if the total record count is an exact figure; otherwise false. |
+| `next_cursor` | Pagination token to provide in the cursor parameter of the next request, or null if no further pages exist. |
+| `observed_at_ms` | Timestamp in milliseconds when the query result was captured. |
+| `per_page` | Maximum number of expenditure records requested and returned in the current page. |
+| `records` | List of independent expenditure items matching the filter parameters. |
+| `source_url` | Underlying FEC endpoint URL and query string used to retrieve the data. |
+| `total_count` | Total number of independent expenditure records matching the query across all pages. |
+
 ### Notes
 
-- Data comes from FEC through Firecrawl Alexandria and is returned as the source publishes it.
+- Paginate using the cursor parameter set to next_cursor while maintaining identical query filters and sorting.
+- Dates must be formatted as YYYY-MM-DD for min_date and max_date.
+- To resolve committee and candidate identifiers, refer to [fec/committees](/apis/fec/committees) and [fec/candidates](/apis/fec/candidates).
+- Data comes from FEC and is returned as the source publishes it.
 
 ### Pricing
 

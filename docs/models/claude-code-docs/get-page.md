@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/claude-code-docs/get-page` with the b
 
 ## Details
 
-One Claude Code docs page as clean Markdown (GET /docs/{language}/{path}.md, the docs' agent-facing rendering) with title, description, an outline of headings with anchors, and the content. `section` (heading text or anchor, case-insensitive) returns only that heading and its subsections. Accepts a page path or a docs URL; an anchor in the URL selects that section. Unknown pages and sections are `not_found`.
+This API retrieves a single Claude Code documentation page rendered as clean Markdown, including its title, description, content, and an outline of headings with anchors. It requires either a page path (such as `hooks` or `agent-sdk/overview`) or a full docs URL to specify the target document. You can also specify an optional section name or character limit to retrieve targeted portions of a page.
 
-### When to use
+### Use cases
 
-To read primary Claude Code documentation such as hooks, memory (CLAUDE.md), skills, settings, permissions, headless mode and authentication. Call without `section` (with a small `max_chars`) to see the outline, then fetch the section you need.
+- Fetch hook and lifecycle documentation to configure pre-tool execution rules in Claude Code.
+- Retrieve CLAUDE.md memory guidelines and format specifications to set up project-level assistant instructions.
+- Read the headless mode and authentication documentation to automate agent workflows in CI/CD environments.
+- Inspect page heading outlines using a small character limit before requesting specific section content.
 
 ### Request
 
@@ -112,9 +115,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria` | Array containing response objects or execution statuses for the documentation request. |
+| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier for the request operation. |
+| `alexandria[].capability` | The specific internal capability or tool invoked, such as `developer-documentation/get_page`. |
+| `alexandria[].error` | Object containing error details if the request failed or was missing required parameters. |
+| `alexandria[].error.code` | Short machine-readable error code describing the failure reason, such as `missing_option`. |
+| `alexandria[].error.message` | Human-readable explanation of the validation or execution error. |
+| `alexandria[].error.status` | HTTP status code representing the error state, such as 400. |
+| `alexandria[].feedbackRef` | Short alphanumeric reference string for the operation feedback log. |
+| `alexandria[].provider` | Identifier of the documentation domain or service provider, such as `code-claude-com`. |
+
 ### Notes
 
-- Data comes from Claude Code Docs through Firecrawl Alexandria and is returned as the source publishes it.
+- You must supply at least one of `path` or `url` in your request; omitting both returns a 400 `missing_option` error.
+- You can target a specific heading using the `section` parameter or by appending an anchor tag directly to the `path` or `url`.
+- To find valid paths and pages before calling this endpoint, inspect available documents with [claude-code-docs/list-pages](/apis/claude-code-docs/list-pages) or search text with [claude-code-docs/search-docs](/apis/claude-code-docs/search-docs).
+- Data comes from Claude Code Docs and is returned as the source publishes it.
 
 ### Pricing
 

@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/wayback-machine/oldest` with the body
 
 ## Details
 
-Find the earliest indexed Wayback Machine snapshot for a single URL. Returns at most one capture; replay may redirect.
+The Wayback Machine Oldest API returns the earliest indexed snapshot of a webpage stored in the Internet Archive. It accepts a single target URL and returns metadata alongside a direct link to the oldest recorded capture. If you need a comprehensive list of all captures across time instead of just the earliest, use the [wayback-machine/history](/apis/wayback-machine/history) API.
 
-### When to use
+### Use cases
 
-Find when a website first appeared in the Internet Archive, or get its oldest archived page.
+- Determine the earliest recorded date a domain or specific web page was indexed online.
+- Retrieve the original launch content and initial layout of a website.
+- Verify historical existence and branding of a business during legal or background investigations.
+- Establish chronological timelines for content publication or prior art research.
 
 ### Request
 
@@ -107,9 +110,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `url` | The normalized URL that was queried. |
+| `mode` | The search mode used for the query, returning 'oldest' for this endpoint. |
+| `available_years[]` | A four-digit integer representing a calendar year containing at least one snapshot for this URL. |
+| `captures[].archive_url` | The full Wayback Machine replay URL pointing directly to the archived capture. |
+| `captures[].status` | The HTTP status code recorded when the target URL was captured, such as 200. |
+| `captures[].timestamp` | The capture timestamp formatted as a 14-character string in YYYYMMDDhhmmss format. |
+| `exact_date_match` | Indicates if the capture matched a specific requested date, returning null for oldest queries. |
+| `requested_date` | The specific target date passed in the query, returning null when requesting the oldest capture. |
+
 ### Notes
 
-- Data comes from Wayback Machine through Firecrawl Alexandria and is returned as the source publishes it.
+- The 'url' parameter must be a valid, fully qualified web address including the protocol (e.g., https://).
+- The 'captures' array returns at most one snapshot representing the earliest available record.
+- Navigating to the 'archive_url' in a browser may trigger an HTTP redirect if the original page redirected at capture time.
+- To extract raw page text or HTML from a specific snapshot, use the [wayback-machine/content](/apis/wayback-machine/content) API.
+- Data comes from Wayback Machine and is returned as the source publishes it.
 
 ### Pricing
 

@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/etsy/similar-listings` with the body 
 
 ## Details
 
-Listings Etsy recommends as similar to a seed listing: up to `limit` listing cards with title, URL, price, state, shop and primary image. The only discovery surface reachable without a browser session; results are recommendation-driven and vary between calls. No pagination (the API ignores offsets).
+Returns product cards recommended by Etsy as similar to a target seed listing, including titles, shops, and prices. The request requires a numeric `listing_id` and accepts optional `limit` and `currency` parameters. Because results are driven by recommendation models, returned items vary over time.
 
-### When to use
+### Use cases
 
-Fan out from one known listing to related listings. Etsy keyword search is DataDome-gated and not available; use search_suggestions for query completions.
+- Discover alternative or competing products starting from a single known listing.
+- Traverse an item category by recursively crawling related product IDs.
+- Audit price distributions and seller overlap for recommended items within a niche.
+- Display related item carousels to shoppers viewing a specific product.
 
 ### Request
 
@@ -133,9 +136,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique identifier for the capability execution instance. |
+| `alexandria[].capability` | The API operation invoked, returned as listings/similar_listings. |
+| `alexandria[].error.code` | String code classifying the error, such as not_found. |
+| `alexandria[].error.message` | Human-readable description of why the request or resource resolution failed. |
+| `alexandria[].error.status` | Numeric HTTP-equivalent status code for the error, such as 404. |
+| `alexandria[].provider` | Name of the target platform provider, returned as etsy-com. |
+| `alexandria[].providerRequestId` | Unique execution request ID assigned to track the upstream query. |
+| `alexandria[].workflowRunId` | Identifier for the workflow execution run. |
+| `creditsCost` | Total platform request units consumed by this query. |
+
 ### Notes
 
-- Data comes from Etsy through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination is not supported; the endpoint accepts `limit` but ignores offsets.
+- Output varies between calls because results depend on Etsy recommendation algorithms rather than static search rankings.
+- If a listing does not exist or has no similar items, the endpoint returns an error object with status 404.
+- Free-form search is not available; use [etsy/search-suggestions](/apis/etsy/search-suggestions) for query terms or [etsy/listing](/apis/etsy/listing) to inspect details for individual seed IDs.
+- Data comes from Etsy and is returned as the source publishes it.
 
 ### Pricing
 

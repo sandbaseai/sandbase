@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/forexfactory/search-events` with the 
 
 ## Details
 
-Search calendar indicators by name (the calendar's autocomplete). Returns matching indicator series with their ebase_id, slug, impact and solo page URL.
+This API searches Forex Factory calendar indicators by name fragment and returns matching indicator series. Each result includes the series base identifier (`ebase_id`), slug, impact level, and solo page URL. It requires a single text search string passed in the `query` parameter.
 
-### When to use
+### Use cases
 
-To find an indicator series (e.g. `cpi`, `nonfarm`) before listing its releases; the result has no per-release event_id, use list_events for those.
+- Resolve an indicator name like 'cpi' or 'nonfarm' to its canonical indicator series ID.
+- Power autocomplete and search inputs in economic calendar interfaces.
+- Find an indicator's URL slug and baseline impact rating before querying its releases.
+- Map user-entered search terms to structured series parameters for downstream event filtering.
 
 ### Request
 
@@ -106,9 +109,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `observed_at_ms` | Unix timestamp in milliseconds when the search request was executed. |
+| `query` | The search string submitted in the request. |
+| `result_count` | Total number of indicator series matching the search query. |
+| `results[].ebase_id` | Unique integer identifier for the economic indicator series. |
+| `results[].impact` | Expected market volatility rating for the series, such as 'high'. |
+| `results[].name` | Full display name of the economic indicator. |
+| `results[].slug` | URL-safe slug representing the indicator series. |
+| `results[].solo_url` | Direct URL to the indicator's series page on Forex Factory. |
+| `source_url` | The Forex Factory search URL queried to generate the results. |
+
 ### Notes
 
-- Data comes from Forex Factory through Firecrawl Alexandria and is returned as the source publishes it.
+- Matches are performed against indicator names and return series-level metadata rather than individual scheduled releases.
+- Results do not include individual release `event_id` values; use [forexfactory/list-events](/apis/forexfactory/list-events) to find specific dates and release occurrences.
+- The returned `ebase_id` values can be used to pull past data for a specific indicator using [forexfactory/event-history](/apis/forexfactory/event-history).
+- Data comes from Forex Factory and is returned as the source publishes it.
 
 ### Pricing
 

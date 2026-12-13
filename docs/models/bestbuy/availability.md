@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/bestbuy/availability` with the body a
 
 ## Details
 
-Get shipping, delivery and pickup promises for a SKU, ZIP code and store. pickup_summary gives each pickup record an explicit available, unconfirmed (eligible but undated) or unavailable status and its fulfillment_type (PICKUP from store stock or SHIP_TO_LOCATION, shipped to the store for pickup). Quantities are upstream indicators, not verified stock counts.
+The Best Buy Availability API returns shipping, scheduled delivery, and store pickup options for a given product. It requires a SKU, a store identifier, and a five-digit US ZIP code to evaluate fulfillment feasibility. The response provides structured promises alongside consolidated pickup availability summaries.
 
-### When to use
+### Use cases
 
-Get shipping, delivery and pickup promises for a SKU, ZIP code and store. pickup_summary gives each pickup record an explicit available, unconfirmed (eligible but undated) or unavailable status and its fulfillment_type (PICKUP from store stock or SHIP_TO_LOCATION, shipped to the store for pickup). Quantities are upstream indicators, not verified stock counts.
+- Display real-time in-store pickup options and estimated ready times for a selected retail location.
+- Check standard shipping eligibility and scheduled home delivery options for a customer's postal code.
+- Determine store-level out-of-stock states to hide unavailable checkout actions on product pages.
+- Differentiate between immediate stock on hand (PICKUP) and items needing store transfer (SHIP_TO_LOCATION).
 
 ### Request
 
@@ -229,9 +232,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `buttons[].buttonState` | The commerce action state for the product UI, such as 'SOLD_OUT'. |
+| `delivery[].deliveryAvailability[].deliveryEligible` | A boolean indicating whether the item qualifies for scheduled home delivery to the specified ZIP code. |
+| `pickup_summary[].status` | Normalized pickup availability state, with values such as 'available', 'unconfirmed', or 'unavailable'. |
+| `pickup_summary[].fulfillment_type` | The pickup fulfillment method, either 'PICKUP' for store stock or 'SHIP_TO_LOCATION' for transit to the store. |
+| `pickup_summary[].in_store_inventory` | A boolean flag indicating if the product is physically on hand in the store's current stock. |
+| `pickup_summary[].promise` | Human-readable messaging explaining the pickup fulfillment timeline or restriction. |
+| `shipping[].shippingAvailability[].shippingEligible` | A boolean indicating whether the item can be shipped directly to the destination ZIP code. |
+| `observed_at_ms` | Unix timestamp in milliseconds when the availability snapshot was captured. |
+
 ### Notes
 
-- Data comes from Best Buy through Firecrawl Alexandria and is returned as the source publishes it.
+- Requires a 6-to-8 digit numeric `sku`, a 1-to-6 digit numeric `store_id`, and a 5-digit US `zip_code`.
+- Store quantities and indicators reflect upstream estimates rather than exact, verified stock counts.
+- To look up nearby store IDs before checking availability, use the [bestbuy/stores](/apis/bestbuy/stores) API.
+- Data comes from Best Buy and is returned as the source publishes it.
 
 ### Pricing
 

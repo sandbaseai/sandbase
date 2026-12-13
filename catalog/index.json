@@ -1,10 +1,10 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-13T16:25:34Z",
+ "generated_at": "2026-12-13T20:25:13Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3509,
+ "count": 3615,
  "counts_by_type": {
-  "api": 2716,
+  "api": 2822,
   "image": 253,
   "video": 236,
   "audio": 165,
@@ -1786,7 +1786,7 @@
    "display_name": "Alibaba B2b Price Tiers",
    "type": "api",
    "vendor": "Alibaba",
-   "description": "Read advertised unit prices in USD from source dollarPrice fields: quantity tiers when the product publishes a ladder, otherwise one record per SKU (colour or other variant, labeled in variant and sku_id) at the…",
+   "description": "Read advertised unit prices in USD from source dollarPrice fields: quantity tiers when the product posts a ladder, otherwise one record per SKU (colour or other variant, labeled in variant and sku_id) at the…",
    "tags": [
     "api",
     "alibaba",
@@ -7340,6 +7340,27 @@
    "record": "catalog/models/companies-house/company.json"
   },
   {
+   "name": "companies-house/disqualification",
+   "display_name": "Companies House Disqualification",
+   "type": "api",
+   "vendor": "Companies House",
+   "description": "Read a returned natural-person or corporate disqualification record, preserving the published sanction/order/undertaking classification.",
+   "tags": [
+    "api",
+    "companies-house",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/companies-house/disqualification.json"
+  },
+  {
    "name": "companies-house/dissolved-search",
    "display_name": "Companies House Dissolved Search",
    "type": "api",
@@ -7594,7 +7615,7 @@
   },
   {
    "name": "courtlistener/courts-courts",
-   "display_name": "CourtListener Courts Courts",
+   "display_name": "CourtListener Courts",
    "type": "api",
    "vendor": "CourtListener",
    "description": "List the courts CourtListener indexes, with their ids for the court filter of the search functions.",
@@ -19412,7 +19433,7 @@
   },
   {
    "name": "eur-lex/tenders-tenders",
-   "display_name": "EUR-Lex Tenders Tenders",
+   "display_name": "EUR-Lex Tenders",
    "type": "api",
    "vendor": "EUR-Lex",
    "description": "Search EU public procurement notices on TED (Tenders Electronic Daily) by full-text words, buyer country, CPV code, publication date range and notice kind (contract notice / award / prior information), or a raw TED…",
@@ -21011,7 +21032,7 @@
   },
   {
    "name": "firecrawl/maps-directions",
-   "display_name": "Firecrawl Maps Maps Directions",
+   "display_name": "Firecrawl Maps Directions",
    "type": "api",
    "vendor": "Firecrawl",
    "description": "Routes between two addresses, place names, or coordinate pairs.",
@@ -21032,7 +21053,7 @@
   },
   {
    "name": "firecrawl/maps-rating-trend",
-   "display_name": "Firecrawl Maps Maps Rating Trend",
+   "display_name": "Firecrawl Maps Rating Trend",
    "type": "api",
    "vendor": "Firecrawl",
    "description": "Monthly rating trend for one business from its newest 60 reviews (one request): per calendar month the review count, average rating and owner responses, plus the same summary as reviews.",
@@ -21053,7 +21074,7 @@
   },
   {
    "name": "firecrawl/maps-reviews",
-   "display_name": "Firecrawl Maps Maps Reviews",
+   "display_name": "Firecrawl Maps Reviews",
    "type": "api",
    "vendor": "Firecrawl",
    "description": "Public reviews (e.g.",
@@ -21074,7 +21095,7 @@
   },
   {
    "name": "firecrawl/maps-search",
-   "display_name": "Firecrawl Maps Maps Search",
+   "display_name": "Firecrawl Maps Search",
    "type": "api",
    "vendor": "Firecrawl",
    "description": "Find businesses such as restaurants, cafes, hotels and shops on Maps by free-text query (name and/or 'category in city').",
@@ -21136,7 +21157,7 @@
   },
   {
    "name": "firecrawl/trends-interest-by-region",
-   "display_name": "Firecrawl Trends Trends Interest by Region",
+   "display_name": "Firecrawl Trends Interest by Region",
    "type": "api",
    "vendor": "Firecrawl",
    "description": "Where a term is most popular: top states, countries, metros or cities.",
@@ -21157,7 +21178,7 @@
   },
   {
    "name": "firecrawl/trends-interest-over-time",
-   "display_name": "Firecrawl Trends Trends Interest Over Time",
+   "display_name": "Firecrawl Trends Interest Over Time",
    "type": "api",
    "vendor": "Firecrawl",
    "description": "Trend lines, seasonality, or comparing popularity of terms over a period.",
@@ -21178,7 +21199,7 @@
   },
   {
    "name": "firecrawl/trends-related-queries",
-   "display_name": "Firecrawl Trends Trends Related Queries",
+   "display_name": "Firecrawl Trends Related Queries",
    "type": "api",
    "vendor": "Firecrawl",
    "description": "Keyword research: what else people search alongside a term, and what is newly rising.",
@@ -21199,7 +21220,7 @@
   },
   {
    "name": "firecrawl/trends-suggestions",
-   "display_name": "Firecrawl Trends Trends Suggestions",
+   "display_name": "Firecrawl Trends Suggestions",
    "type": "api",
    "vendor": "Firecrawl",
    "description": "Disambiguate a term (Apple the company vs the fruit) before comparing interest.",
@@ -21220,7 +21241,7 @@
   },
   {
    "name": "firecrawl/trends-trending-now",
-   "display_name": "Firecrawl Trends Trends Trending Now",
+   "display_name": "Firecrawl Trends Trending Now",
    "type": "api",
    "vendor": "Firecrawl",
    "description": "What people are searching for right now in a country; news and breakout topics.",
@@ -23714,7 +23735,7 @@
    "display_name": "GitHub Latest Release",
    "type": "api",
    "vendor": "GitHub",
-   "description": "The latest published, non-prerelease, non-draft release of a repository with its release notes (Markdown body), tag, publish date, author and downloadable assets.",
+   "description": "The latest published, non-prerelease, non-draft release of a repository with its release notes (Markdown body), tag, post date, author and downloadable assets.",
    "tags": [
     "api",
     "github",
@@ -23756,7 +23777,7 @@
    "display_name": "GitHub Releases",
    "type": "api",
    "vendor": "GitHub",
-   "description": "One page of a repository's releases, newest first, including pre-releases and drafts visible to the public, each with tag, name, notes body, publish date and assets.",
+   "description": "One page of a repository's releases, newest first, including pre-releases and drafts visible to the public, each with tag, name, notes body, post date and assets.",
    "tags": [
     "api",
     "github",
@@ -34081,6 +34102,2211 @@
    "record": "catalog/models/opoint/suggest.json"
   },
   {
+   "name": "particle/advertising-co-occurrence",
+   "display_name": "Particle Advertising Co Occurrence",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for who a sponsor shares ad breaks with: the advertisers that buy the same inventory.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/advertising-co-occurrence.json"
+  },
+  {
+   "name": "particle/advertising-company",
+   "display_name": "Particle Advertising Company",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for the company record behind a sponsor, an entity or a companies/search hit.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/particle/advertising-company.json"
+  },
+  {
+   "name": "particle/advertising-company-overview",
+   "display_name": "Particle Advertising Company Overview",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for a company's podcast advertising footprint in one call, across all its brands.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/advertising-company-overview.json"
+  },
+  {
+   "name": "particle/advertising-company-placements",
+   "display_name": "Particle Advertising Company Placements",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for the feed of a company's actual ad reads, episode by episode, to read or audit them.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/advertising-company-placements.json"
+  },
+  {
+   "name": "particle/advertising-company-prospects",
+   "display_name": "Particle Advertising Company Prospects",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use as a buy-side prospect list: where an advertiser could go next, with the shows it already buys as the reason.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/advertising-company-prospects.json"
+  },
+  {
+   "name": "particle/advertising-company-shows",
+   "display_name": "Particle Advertising Company Shows",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for where a company advertises, ranked by volume, with the reads to sample.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/advertising-company-shows.json"
+  },
+  {
+   "name": "particle/advertising-episode",
+   "display_name": "Particle Advertising Episode",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for exactly who advertised in one episode, with the offer and where in the episode the read sits.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/advertising-episode.json"
+  },
+  {
+   "name": "particle/advertising-leaderboard",
+   "display_name": "Particle Advertising Leaderboard",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for the biggest podcast advertisers overall, in a period, or on one network.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/advertising-leaderboard.json"
+  },
+  {
+   "name": "particle/advertising-leaderboard-preview",
+   "display_name": "Particle Advertising Leaderboard Preview",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for a quick read of who is spending most on podcasts this week and who is climbing.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/advertising-leaderboard-preview.json"
+  },
+  {
+   "name": "particle/advertising-publisher",
+   "display_name": "Particle Advertising Publisher",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for how a network is monetised and who buys across it.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/advertising-publisher.json"
+  },
+  {
+   "name": "particle/advertising-publisher-shows",
+   "display_name": "Particle Advertising Publisher Shows",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for which of a network's shows carry the advertising.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/advertising-publisher-shows.json"
+  },
+  {
+   "name": "particle/advertising-publisher-sponsors",
+   "display_name": "Particle Advertising Publisher Sponsors",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for who buys a network, and which of them buy it as a bundle: sort by podcast_coverage with a minimum.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/advertising-publisher-sponsors.json"
+  },
+  {
+   "name": "particle/advertising-publishers-leaderboard",
+   "display_name": "Particle Advertising Publishers Leaderboard",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for which networks carry the most advertising, or monetise their catalogue most densely.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/advertising-publishers-leaderboard.json"
+  },
+  {
+   "name": "particle/advertising-show",
+   "display_name": "Particle Advertising Show",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for who sponsors a show and how heavily it is monetised.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/advertising-show.json"
+  },
+  {
+   "name": "particle/advertising-show-prospects",
+   "display_name": "Particle Advertising Show Prospects",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use as a prospecting list for a show selling its own inventory: who buys shows like mine and has not bought me.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/advertising-show-prospects.json"
+  },
+  {
+   "name": "particle/advertising-show-sponsors",
+   "display_name": "Particle Advertising Show Sponsors",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for every advertiser on one show with counts and recency, or one company's brands on it.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/advertising-show-sponsors.json"
+  },
+  {
+   "name": "particle/advertising-sponsor",
+   "display_name": "Particle Advertising Sponsor",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to find who is buying advertising, or to go from a sponsor back to the company paying for it.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/advertising-sponsor.json"
+  },
+  {
+   "name": "particle/advertising-sponsor-publishers",
+   "display_name": "Particle Advertising Sponsor Publishers",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to tell network buys from per-show buys: a sponsor at 60 to 100 percent coverage of several publishers is buying bundles.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/advertising-sponsor-publishers.json"
+  },
+  {
+   "name": "particle/advertising-sponsor-segments",
+   "display_name": "Particle Advertising Sponsor Segments",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to read the actual ad reads for a sponsor, then podcasts/segment/transcript for the words of one.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/advertising-sponsor-segments.json"
+  },
+  {
+   "name": "particle/advertising-sponsor-shows",
+   "display_name": "Particle Advertising Sponsor Shows",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for where an advertiser buys: the canonical footprint of one sponsor, or of a whole company across its brands.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/advertising-sponsor-shows.json"
+  },
+  {
+   "name": "particle/advertising-sponsors",
+   "display_name": "Particle Advertising Sponsors",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to find a sponsor by name or by company and pick up its id.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/advertising-sponsors.json"
+  },
+  {
+   "name": "particle/advertising-sponsors-trending",
+   "display_name": "Particle Advertising Sponsors Trending",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for which advertisers are ramping podcast spend right now, by airdate.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/advertising-sponsors-trending.json"
+  },
+  {
+   "name": "particle/advertising-timeseries",
+   "display_name": "Particle Advertising Timeseries",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for how an advertiser's podcast spend trends by week or month, optionally on one show or network, and its host-read mix.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/advertising-timeseries.json"
+  },
+  {
+   "name": "particle/bias-publisher",
+   "display_name": "Particle Bias Publisher",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for a network's political profile as a whole: how political its catalogue is and which way it leans.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/bias-publisher.json"
+  },
+  {
+   "name": "particle/bias-publisher-shows",
+   "display_name": "Particle Bias Publisher Shows",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to list a network's shows by political lean, or only the ones in a bucket.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/bias-publisher-shows.json"
+  },
+  {
+   "name": "particle/bias-publishers-by-bucket",
+   "display_name": "Particle Bias Publishers by Bucket",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for which publishers carry the most shows of one lean: the flip of a publisher's own bias profile.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/bias-publishers-by-bucket.json"
+  },
+  {
+   "name": "particle/bias-publishers-leaderboard",
+   "display_name": "Particle Bias Publishers Leaderboard",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for which networks lean furthest left or right, are most political, or most ideologically diverse.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/bias-publishers-leaderboard.json"
+  },
+  {
+   "name": "particle/bias-show",
+   "display_name": "Particle Bias Show",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for where a show sits politically and why, with the evidence to quote.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/bias-show.json"
+  },
+  {
+   "name": "particle/charts-chart",
+   "display_name": "Particle Charts Chart",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for what podcasts are talking about most this week in one domain: the most-mentioned shows, films, games, teams or players, or the most-booked guests, with movement since last edition.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.1
+   },
+   "record": "catalog/models/particle/charts-chart.json"
+  },
+  {
+   "name": "particle/charts-list",
+   "display_name": "Particle Charts List",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to see which charts exist (all, tv-series, movies, video-games, nfl, nba, guests and so on) and who leads each, before fetching one with charts/chart.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.1
+   },
+   "record": "catalog/models/particle/charts-list.json"
+  },
+  {
+   "name": "particle/companies-competitors",
+   "display_name": "Particle Companies Competitors",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for a company's competitive set with the reason each one is on it, before comparing their podcast presence or advertising.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/companies-competitors.json"
+  },
+  {
+   "name": "particle/companies-external-links",
+   "display_name": "Particle Companies External Links",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to get a company's handles, domain, CIK or ticker.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/companies-external-links.json"
+  },
+  {
+   "name": "particle/companies-people",
+   "display_name": "Particle Companies People",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to find executives and role holders at a company, or the marketing, brand and partnerships contacts a sponsorship conversation would go to.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/companies-people.json"
+  },
+  {
+   "name": "particle/companies-products",
+   "display_name": "Particle Companies Products",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to see what a company sells, structured by segment and product line, for example to match an ad read's offer to a product.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/companies-products.json"
+  },
+  {
+   "name": "particle/companies-search",
+   "display_name": "Particle Companies Search",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to resolve a company by name, ticker, domain, CIK or Wikidata QID to the slug every company capability takes.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/particle/companies-search.json"
+  },
+  {
+   "name": "particle/entities-list",
+   "display_name": "Particle Entities List",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for the most-discussed entities overall, in one show, or of one kind, or to fetch several entities by slug at once.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/particle/entities-list.json"
+  },
+  {
+   "name": "particle/entities-lookup",
+   "display_name": "Particle Entities Lookup",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use when you hold a LinkedIn slug, a handle, a domain, a ticker or a CIK and need the Particle person or company: the reverse of the external-links capabilities.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/particle/entities-lookup.json"
+  },
+  {
+   "name": "particle/entities-mentions",
+   "display_name": "Particle Entities Mentions",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to resolve an entity slug to its record and its linked company or person.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/particle/entities-mentions.json"
+  },
+  {
+   "name": "particle/entities-search",
+   "display_name": "Particle Entities Search",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to turn what someone typed into a specific person, company or entity and its slug, before asking what was said about it with podcasts/mentions or filtering episodes by it.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/particle/entities-search.json"
+  },
+  {
+   "name": "particle/entities-topic",
+   "display_name": "Particle Entities Topic",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to place a topic in the taxonomy and see its neighbours.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/particle/entities-topic.json"
+  },
+  {
+   "name": "particle/entities-topics",
+   "display_name": "Particle Entities Topics",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to find the topic_id that podcasts/search, podcasts/list and the guest capabilities filter on.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/entities-topics.json"
+  },
+  {
+   "name": "particle/entities-types",
+   "display_name": "Particle Entities Types",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to see what the type filter on entities/list can take.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/entities-types.json"
+  },
+  {
+   "name": "particle/people-external-links",
+   "display_name": "Particle People External Links",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to get a person's LinkedIn or social handles.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/people-external-links.json"
+  },
+  {
+   "name": "particle/people-guest",
+   "display_name": "Particle People Guest",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use when the question is about someone as a podcast guest: how often they appear, where, and since when.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/people-guest.json"
+  },
+  {
+   "name": "particle/people-guest-appearances",
+   "display_name": "Particle People Guest Appearances",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for where someone has appeared, episode by episode, to read what they said: take episode.id to podcasts/transcript with speaker set to their name.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/people-guest-appearances.json"
+  },
+  {
+   "name": "particle/people-guest-pitch-list",
+   "display_name": "Particle People Guest Pitch List",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to build a pitch list for a guest: the shows most like the ones that already booked them, with the venues to cite.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/people-guest-pitch-list.json"
+  },
+  {
+   "name": "particle/people-guest-shows",
+   "display_name": "Particle People Guest Shows",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for the set of shows behind a guest rather than the episodes: which shows book them and how often.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/people-guest-shows.json"
+  },
+  {
+   "name": "particle/people-guests",
+   "display_name": "Particle People Guests",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to find guests by name, by show, by topic or by how often they appear, and pick up the person slug.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/people-guests.json"
+  },
+  {
+   "name": "particle/people-guests-trending",
+   "display_name": "Particle People Guests Trending",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for who is doing the podcast circuit right now: a book launch, a product unveil, a news moment, or someone new.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/people-guests-trending.json"
+  },
+  {
+   "name": "particle/people-profile",
+   "display_name": "Particle People Profile",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to go from a name on an episode to the person: who they are, where they work and worked, and their profile links.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/particle/people-profile.json"
+  },
+  {
+   "name": "particle/people-show-guests",
+   "display_name": "Particle People Show Guests",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for who has been on a show and how often.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/people-show-guests.json"
+  },
+  {
+   "name": "particle/people-show-recommended-guests",
+   "display_name": "Particle People Show Recommended Guests",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use as a booking pipeline for a show: guests its peers chose that it has not had yet.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/people-show-recommended-guests.json"
+  },
+  {
+   "name": "particle/podcasts-clip",
+   "display_name": "Particle Podcasts Clip",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use when a segment needs to be cited as a playable range rather than as text.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-clip.json"
+  },
+  {
+   "name": "particle/podcasts-clip-transcript",
+   "display_name": "Particle Podcasts Clip Transcript",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to quote a clip verbatim with speaker labels, or export it as subtitles with format srt.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-clip-transcript.json"
+  },
+  {
+   "name": "particle/podcasts-clips",
+   "display_name": "Particle Podcasts Clips",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to browse quotable moments by show, speaker or kind.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-clips.json"
+  },
+  {
+   "name": "particle/podcasts-episode",
+   "display_name": "Particle Podcasts Episode",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use episode.id from a search match to get the full record and, when available, its web URL or direct audio stream.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/particle/podcasts-episode.json"
+  },
+  {
+   "name": "particle/podcasts-episode-clips",
+   "display_name": "Particle Podcasts Episode Clips",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for the quotable moments of an episode as bounded, playable ranges with a kind and a speaker.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/particle/podcasts-episode-clips.json"
+  },
+  {
+   "name": "particle/podcasts-episode-entities",
+   "display_name": "Particle Podcasts Episode Entities",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for what an episode was about in named things: the companies, people and products it discussed, ranked by salience.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-episode-entities.json"
+  },
+  {
+   "name": "particle/podcasts-episode-related",
+   "display_name": "Particle Podcasts Episode Related",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for who else covered this: the same story or subject on other shows, optionally within a week of the episode.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-episode-related.json"
+  },
+  {
+   "name": "particle/podcasts-episode-segments",
+   "display_name": "Particle Podcasts Episode Segments",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to see the structure of an episode and pick the section to read: which time ranges are ads to skip, where the interview starts, what each discussion covers.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-episode-segments.json"
+  },
+  {
+   "name": "particle/podcasts-episode-speakers",
+   "display_name": "Particle Podcasts Episode Speakers",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to find who was on an episode and in what role, with the person slug to follow into people/profile or people/guest.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-episode-speakers.json"
+  },
+  {
+   "name": "particle/podcasts-episode-topics",
+   "display_name": "Particle Podcasts Episode Topics",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to classify an episode by subject area, or to pick up a topic_id for filtering shows and episodes.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-episode-topics.json"
+  },
+  {
+   "name": "particle/podcasts-episodes-feed",
+   "display_name": "Particle Podcasts Episodes Feed",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to poll for new episodes of a set of shows or topics as they are transcribed: a resumable, strictly ordered pull.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/particle/podcasts-episodes-feed.json"
+  },
+  {
+   "name": "particle/podcasts-episodes-list",
+   "display_name": "Particle Podcasts Episodes List",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for episode-level filtering without dialogue: every episode a person spoke on, every episode featuring a company, a show's episodes in a date range, episodes in a language.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/particle/podcasts-episodes-list.json"
+  },
+  {
+   "name": "particle/podcasts-episodes-lookup",
+   "display_name": "Particle Podcasts Episodes Lookup",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use when you hold a Spotify or Apple Podcasts episode link, a platform episode id, or an RSS guid and need the Particle episode id to read its transcript.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/particle/podcasts-episodes-lookup.json"
+  },
+  {
+   "name": "particle/podcasts-episodes-search",
+   "display_name": "Particle Podcasts Episodes Search",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to find podcast episodes and conversations that discussed a topic, such as podcast conversations about AI agents, by searching what was said in the transcripts.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-episodes-search.json"
+  },
+  {
+   "name": "particle/podcasts-episodes-timeseries",
+   "display_name": "Particle Podcasts Episodes Timeseries",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for a trend rather than a list: how often a person appeared by month, how a show's output changed, how many episodes discussed a term each week.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/particle/podcasts-episodes-timeseries.json"
+  },
+  {
+   "name": "particle/podcasts-list",
+   "display_name": "Particle Podcasts List",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to browse shows by attribute rather than by name: a topic, a language, a brand-suitability tier, a length band, a cadence, an ad-free or interview format.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/particle/podcasts-list.json"
+  },
+  {
+   "name": "particle/podcasts-lookup",
+   "display_name": "Particle Podcasts Lookup",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use when you already hold an Apple collection id, Spotify show id, YouTube channel id or RSS feed URL and need the Particle podcast deterministically.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/particle/podcasts-lookup.json"
+  },
+  {
+   "name": "particle/podcasts-mentions",
+   "display_name": "Particle Podcasts Mentions",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for every line of dialogue about one person or company across podcasts: the read-everything-about-X call.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-mentions.json"
+  },
+  {
+   "name": "particle/podcasts-mentions-timeseries",
+   "display_name": "Particle Podcasts Mentions Timeseries",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for how mentions of a person or company trend by day, week or month, optionally within one show or network.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-mentions-timeseries.json"
+  },
+  {
+   "name": "particle/podcasts-publisher",
+   "display_name": "Particle Podcasts Publisher",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to go from a show's publisher reference to the network record.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-publisher.json"
+  },
+  {
+   "name": "particle/podcasts-publisher-shows",
+   "display_name": "Particle Podcasts Publisher Shows",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to walk a network's catalogue by audience.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-publisher-shows.json"
+  },
+  {
+   "name": "particle/podcasts-publishers",
+   "display_name": "Particle Podcasts Publishers",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to find a network's slug by name before asking about its shows, advertising, bias or suitability.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-publishers.json"
+  },
+  {
+   "name": "particle/podcasts-search",
+   "display_name": "Particle Podcasts Search",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to turn a show name into its slug and record.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/particle/podcasts-search.json"
+  },
+  {
+   "name": "particle/podcasts-segment",
+   "display_name": "Particle Podcasts Segment",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to see what a matched segment is (an interview, a topic discussion, an ad) and its time range.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/particle/podcasts-segment.json"
+  },
+  {
+   "name": "particle/podcasts-segment-transcript",
+   "display_name": "Particle Podcasts Segment Transcript",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to read the words of one segment in full and in order, at the price of a segment rather than an episode.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-segment-transcript.json"
+  },
+  {
+   "name": "particle/podcasts-segments",
+   "display_name": "Particle Podcasts Segments",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to pull one kind of section across a show: every interview, every ad read, every topic discussion in a date range.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/particle/podcasts-segments.json"
+  },
+  {
+   "name": "particle/podcasts-show",
+   "display_name": "Particle Podcasts Show",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use when a search or an episode record gave you a podcast id and the full show record is needed, including the publisher to go up to and the slug every other show capability takes.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/particle/podcasts-show.json"
+  },
+  {
+   "name": "particle/podcasts-show-episodes",
+   "display_name": "Particle Podcasts Show Episodes",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to get from a show to its episodes and their ids: the latest episode, an episode by title, or the run of episodes in a date range.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-show-episodes.json"
+  },
+  {
+   "name": "particle/podcasts-show-external-links",
+   "display_name": "Particle Podcasts Show External Links",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to get a show's Apple, Spotify or YouTube ids and links, its social handles, or its website.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-show-external-links.json"
+  },
+  {
+   "name": "particle/podcasts-show-format",
+   "display_name": "Particle Podcasts Show Format",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for the exact rates and distributions behind a show's format: how often it has guests, how long episodes run, how often it posts and on which days.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-show-format.json"
+  },
+  {
+   "name": "particle/podcasts-show-mentions",
+   "display_name": "Particle Podcasts Show Mentions",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for how much one show talks about a person or company: an episode-level roll-up inside one podcast.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-show-mentions.json"
+  },
+  {
+   "name": "particle/podcasts-show-ratings",
+   "display_name": "Particle Podcasts Show Ratings",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to read what listeners wrote about a show.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/particle/podcasts-show-ratings.json"
+  },
+  {
+   "name": "particle/podcasts-show-ratings-summary",
+   "display_name": "Particle Podcasts Show Ratings Summary",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for a show's average rating and count per storefront, plus the combined figure and what recent reviews say in aggregate.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-show-ratings-summary.json"
+  },
+  {
+   "name": "particle/podcasts-show-related",
+   "display_name": "Particle Podcasts Show Related",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for shows like this one: competitive sets, a listener's next show, or the peer set a sponsor or guest pitch cites.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-show-related.json"
+  },
+  {
+   "name": "particle/podcasts-topics",
+   "display_name": "Particle Podcasts Topics",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to see which subject areas have the most shows.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-topics.json"
+  },
+  {
+   "name": "particle/podcasts-transcript",
+   "display_name": "Particle Podcasts Transcript",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to read a whole episode rather than the excerpt a search returned.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-transcript.json"
+  },
+  {
+   "name": "particle/podcasts-transcript-mentions",
+   "display_name": "Particle Podcasts Transcript Mentions",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to see exactly where and how a company, person or product was discussed within one episode, with the dialogue around each mention.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-transcript-mentions.json"
+  },
+  {
+   "name": "particle/podcasts-transcript-preview",
+   "display_name": "Particle Podcasts Transcript Preview",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to read what was being said at a timestamp, or the opening of an episode, at a fifth of the full transcript's price.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/podcasts-transcript-preview.json"
+  },
+  {
+   "name": "particle/rankings-categories",
+   "display_name": "Particle Rankings Categories",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to find the category_slug the chart capabilities take.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/rankings-categories.json"
+  },
+  {
+   "name": "particle/rankings-charts",
+   "display_name": "Particle Rankings Charts",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for today's chart: the US Apple overall top podcasts with no arguments, or a country and category.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/rankings-charts.json"
+  },
+  {
+   "name": "particle/rankings-countries",
+   "display_name": "Particle Rankings Countries",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to find the country codes the chart capabilities take.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/rankings-countries.json"
+  },
+  {
+   "name": "particle/rankings-history",
+   "display_name": "Particle Rankings History",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for how a chart looked on past days, or how one show moved within it.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/rankings-history.json"
+  },
+  {
+   "name": "particle/rankings-movers",
+   "display_name": "Particle Rankings Movers",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for what debuted, climbed, fell or dropped off a chart since yesterday or over a window.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/rankings-movers.json"
+  },
+  {
+   "name": "particle/rankings-show",
+   "display_name": "Particle Rankings Show",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for where a show charts today, everywhere it charts.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/rankings-show.json"
+  },
+  {
+   "name": "particle/rankings-show-history",
+   "display_name": "Particle Rankings Show History",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for a show's chart trajectory over time.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/rankings-show-history.json"
+  },
+  {
+   "name": "particle/rankings-show-summary",
+   "display_name": "Particle Rankings Show Summary",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for how big a show is on the charts in one call: its best rank and how widely it charts.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/rankings-show-summary.json"
+  },
+  {
+   "name": "particle/rankings-sources",
+   "display_name": "Particle Rankings Sources",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to check which chart sources exist and how fresh the snapshot is.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/particle/rankings-sources.json"
+  },
+  {
+   "name": "particle/suitability-category-publishers",
+   "display_name": "Particle Suitability Category Publishers",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to pivot on one category for a regulated or family brand: which networks carry the most, or least, alcohol, weapons, adult or hate-speech exposure.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/suitability-category-publishers.json"
+  },
+  {
+   "name": "particle/suitability-guest",
+   "display_name": "Particle Suitability Guest",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for what kind of shows a guest tends to appear on, in brand-safety terms.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/suitability-guest.json"
+  },
+  {
+   "name": "particle/suitability-publisher",
+   "display_name": "Particle Suitability Publisher",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for how brand-safe a network's catalogue is as a whole and where its exposure sits.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/suitability-publisher.json"
+  },
+  {
+   "name": "particle/suitability-publisher-shows",
+   "display_name": "Particle Suitability Publisher Shows",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use to build an inclusion or exclusion list inside one network: its shows by tier, or the ones exposed in a category.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/suitability-publisher-shows.json"
+  },
+  {
+   "name": "particle/suitability-publishers-leaderboard",
+   "display_name": "Particle Suitability Publishers Leaderboard",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for the safest or riskiest networks to buy, or the most broadly placeable.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/suitability-publishers-leaderboard.json"
+  },
+  {
+   "name": "particle/suitability-show",
+   "display_name": "Particle Suitability Show",
+   "type": "api",
+   "vendor": "Particle",
+   "description": "Use for whether a show is safe to advertise on and in which categories it is exposed, with the evidence.",
+   "tags": [
+    "api",
+    "particle",
+    "sports"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/particle/suitability-show.json"
+  },
+  {
    "name": "perplexity/search",
    "display_name": "Perplexity Search",
    "type": "api",
@@ -36185,7 +38411,7 @@
   },
   {
    "name": "recherche-entreprises/search-companies",
-   "display_name": "French Company Search Search Companies",
+   "display_name": "French Company Search Companies",
    "type": "api",
    "vendor": "Recherche d'entreprises",
    "description": "Screening and prospect lists of French companies: e.g.",
@@ -36206,7 +38432,7 @@
   },
   {
    "name": "recherche-entreprises/search-near-point",
-   "display_name": "French Company Search Search Near Point",
+   "display_name": "French Company Search Near Point",
    "type": "api",
    "vendor": "Recherche d'entreprises",
    "description": "Local market mapping: which companies operate establishments around an address or coordinates, e.g.",

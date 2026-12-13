@@ -1,4 +1,4 @@
-# French Company Search Search Near Point API: pricing, parameters and code examples
+# French Company Search Near Point API: pricing, parameters and code examples
 
 `recherche-entreprises/search-near-point` · data API · Recherche d'entreprises · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
@@ -70,11 +70,14 @@ Same call via the path form: `POST /v1/api/recherche-entreprises/search-near-poi
 
 ## Details
 
-French legal units with at least one establishment within a radius (up to 50 km) of a point, optionally filtered by the unit's NAF activity code or section. Each result is the full company record plus the establishments that fall in the radius (address, coordinates, activity, headcount band, status). 10 per page by default (25 max), `next_page` continues; at most 10,000 results.
+Returns French legal units that operate at least one establishment within a designated radius of a geographic coordinate point, up to 50 km. Each result includes the full company record along with the specific establishments located inside the search radius. The query requires latitude and longitude coordinates and supports filtering by primary NAF activity codes or sections.
 
-### When to use
+### Use cases
 
-Local market mapping: which companies operate establishments around an address or coordinates, e.g. restaurant companies (56.10A) within 1 km of a site, or groups whose head-office activity (70.10Z) has offices in a business district.
+- Identify all restaurant companies operating physical branches within 1 km of a prospective business site.
+- Map corporate headquarters and management offices located within a specific commercial business district.
+- Analyze competitive density for retail and grocery chains around a target neighborhood.
+- Verify the presence of active commercial establishments near an infrastructure project.
 
 ### Request
 
@@ -118,9 +121,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `page` | The current page number returned in the response (1-based). |
+| `per_page` | The number of company records requested per page, up to a maximum of 25. |
+| `total_pages` | The total number of available result pages matching the search criteria. |
+| `total_results` | The total count of French legal units matching the coordinate and radius filters. |
+| `next_page` | The integer page number to retrieve in the next request, or null if no further pages exist. |
+| `observed_at_ms` | Unix timestamp in milliseconds marking when the query was executed. |
+| `source_url` | The underlying upstream query URL generated to fetch the result set. |
+
 ### Notes
 
-- Data comes from French Company Search through Firecrawl Alexandria and is returned as the source publishes it.
+- Coordinates must be provided as WGS84 decimal degrees using `lat` and `long`, with an optional `radius_km` capped at 50 km.
+- Activity filters (`naf_codes` and `naf_sections`) apply to the overall legal unit's primary activity, not necessarily the individual establishment inside the radius.
+- Pagination supports up to 25 items per page (`per_page`), and the product of `page` and `per_page` cannot exceed 10,000.
+- To look up an individual entity by its SIREN identifier instead of geographic proximity, use [recherche-entreprises/get-company](/apis/recherche-entreprises/get-company).
+- Data comes from French Company Search and is returned as the source publishes it.
 
 ### Pricing
 

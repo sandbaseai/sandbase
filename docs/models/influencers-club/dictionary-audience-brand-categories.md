@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/influencers-club/dictionary-audience-
 
 ## Details
 
-Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
+This API returns a dictionary list of audience brand category names used for influencer audience segmentation. It accepts an optional string parameter to filter categories by name and an offset parameter to paginate through results. When called without parameters, it returns the default list of available category objects.
 
-### When to use
+### Use cases
 
-Audience Brand Categories. One upstream call, 0 Firecrawl credits. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/dictionary/public_v1_discovery_classifier_audience_brand_categories_list
+- Populate category selection filters in influencer discovery platforms.
+- Map audience brand affinity classifications to internal marketing taxonomies.
+- Provide autocomplete suggestions for audience category search inputs.
+- Validate brand category parameters before submitting audience search queries.
 
 ### Request
 
@@ -94,9 +97,20 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[]` | The root JSON array containing audience brand category objects. |
+| `[].name` | The audience brand category label, returned as a string. |
+
 ### Notes
 
-- Data comes from Influencers.club through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination is controlled manually using the numeric `offset` parameter to skip a designated number of records.
+- Search filtering is supported via the `search` string parameter to match category names.
+- If no categories match the search criteria or the offset exceeds available results, the API returns an empty array.
+- For individual brand lookups rather than broad categories, refer to [influencers-club/dictionary-audience-brand-names](/apis/influencers-club/dictionary-audience-brand-names).
+- Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing
 

@@ -56,7 +56,7 @@ Same call via the path form: `POST /v1/api/workable/employer-jobs` with the body
 | `url` | string |  | Pasted careers page URL (apply.workable.com/<account>/, <account>.workable.com, a /j/<SHORTCODE> link or an /api/v1/widget/accounts/<account> URL) instead of account.  |
 | `city` | string |  | City name as the careers page spells it; needs country_code.  |
 | `query` | string |  | Query.  |
-| `cursor` | string |  | next_cursor from the previous page; send the same filters with it.  |
+| `cursor` | string |  | next_cursor from the previous page; return the same filters with it.  |
 | `region` | string |  | State or region name as the careers page spells it; needs country_code.  |
 | `account` | string |  | Employer slug as in apply.workable.com/<account>/. Pattern: ^[a-z0-9][a-z0-9-]{0,63}$.  |
 | `worktype` | array |  | Worktype.  |
@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/workable/employer-jobs` with the body
 
 ## Details
 
-Published jobs on one employer's Workable careers page (apply.workable.com/<account>/ or a legacy <account>.workable.com page), filtered by keyword, country/region/city, work type and workplace; 10 per page with shortcode, title, locations, department, publish date, posting URL and application URL. next_cursor walks the whole board (the careers page's load-more).
+This API retrieves active job listings from an employer's Workable careers page. Requests require either an employer account slug or a direct careers page URL, with optional filters for keyword, location, work type, and workplace setup. Results return up to 10 postings per page with pagination support.
 
-### When to use
+### Use cases
 
-List an employer's open roles when you know its Workable account slug or careers URL. Pass next_cursor back as cursor with the same filters. Use employer for the account's departments and locations, employer_job for one posting's text.
+- Sync an employer's active Workable job openings into an external job board or aggregator.
+- Monitor newly posted roles at specific target companies by department or city.
+- Filter an employer's catalog of roles to isolate remote or hybrid openings.
+- Verify whether a specific position is still open before redirecting job seekers to apply.
 
 ### Request
 
@@ -89,7 +92,7 @@ The result is returned in `outputs[0].data`.
 | `account` | string | No | Employer slug as in apply.workable.com/<account>/. Pattern: ^[a-z0-9][a-z0-9-]{0,63}$. |
 | `city` | string | No | City name as the careers page spells it; needs country_code. |
 | `country_code` | string | No | ISO 3166-1 alpha-2 country, e.g. US, GR. Pattern: ^[A-Z]{2}$. |
-| `cursor` | string | No | next_cursor from the previous page; send the same filters with it. |
+| `cursor` | string | No | next_cursor from the previous page; return the same filters with it. |
 | `query` | string | No | Query. |
 | `region` | string | No | State or region name as the careers page spells it; needs country_code. |
 | `url` | string | No | Pasted careers page URL (apply.workable.com/<account>/, <account>.workable.com, a /j/<SHORTCODE> link or an /api/v1/widget/accounts/<account> URL) instead of account. |
@@ -120,9 +123,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique request execution identifier. |
+| `alexandria[].capability` | The platform operation or capability executed, such as jobs/employer_jobs. |
+| `alexandria[].error.code` | Error identifier indicating why a request failed validation or execution. |
+| `alexandria[].error.message` | Human-readable explanation of the error condition. |
+| `alexandria[].error.status` | HTTP status code associated with the error response. |
+| `alexandria[].feedbackRef` | Short tracking reference string for logging and feedback. |
+| `alexandria[].feedbackToken` | Signed token encoding request metadata for debugging and feedback. |
+| `alexandria[].provider` | Name of the underlying service provider (workable). |
+
 ### Notes
 
-- Data comes from Workable through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests must include either account or url; passing neither returns a missing_option error.
+- Filters for city or region must be accompanied by a valid two-letter ISO 3166-1 country_code.
+- To paginate through results, pass the returned next_cursor back in cursor alongside the same filter parameters.
+- To fetch complete job description text or account-level metadata, use [workable/employer-job](/apis/workable/employer-job) or [workable/employer](/apis/workable/employer).
+- Data comes from Workable and is returned as the source publishes it.
 
 ### Pricing
 

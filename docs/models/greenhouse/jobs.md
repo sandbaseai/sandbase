@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/greenhouse/jobs` with the body above 
 
 ## Details
 
-All open job posts on an employer's Greenhouse board from the public Job Board API (GET /v1/boards/<token>/jobs, unpaginated upstream), served in pages of per_page with an optional case-insensitive keyword filter over title and location applied by this program.
+Returns all open job postings for a specified Greenhouse job board, including job titles, locations, requisition IDs, and public posting URLs. It requires either an employer board token or a valid Greenhouse board URL, with optional pagination and keyword filtering.
 
-### When to use
+### Use cases
 
-Start here with a board token to enumerate every opening with id, title, location, requisition id, dates and the public job URL. Pass next_page back as page. Use search for the board's own server-side keyword, department and office filters, and job for descriptions and application questions.
+- Scraping an entire company's active Greenhouse listings into an external job directory.
+- Monitoring new job postings and role availability for a specific employer over time.
+- Filtering openings by title or location substring before fetching full job details.
+- Collecting job IDs to query application requirements and full descriptions via the Greenhouse Job endpoint.
 
 ### Request
 
@@ -112,9 +115,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria` | A list of execution results and status objects returned for the request. |
+| `alexandria[].alexandriaId` | A unique hex-encoded transaction identifier for the request execution. |
+| `alexandria[].capability` | The specific capability invoked, matching the job listing service format 'jobs/jobs'. |
+| `alexandria[].error` | An object detailing any error encountered during processing, present on failure. |
+| `alexandria[].error.code` | A machine-readable string identifying the error type, such as 'missing_option'. |
+| `alexandria[].error.message` | A human-readable explanation of why the request failed. |
+| `alexandria[].error.status` | The HTTP status code associated with the error, such as 400. |
+| `alexandria[].feedbackRef` | A short reference string used for logging and tracking provider requests. |
+| `alexandria[].provider` | The service provider queried, set to 'greenhouse-io'. |
+
 ### Notes
 
-- Data comes from Greenhouse through Firecrawl Alexandria and is returned as the source publishes it.
+- You must supply either `board_token` or `url`; omitting both results in a 400 error.
+- Pagination is 1-based using `page` and `per_page`, where successful responses yield a `next_page` value to pass forward.
+- The `keyword` parameter applies a case-insensitive substring filter over job titles and locations.
+- To access full job descriptions and application forms, query [greenhouse/job](/apis/greenhouse/job) using the IDs returned here, or use [greenhouse/search](/apis/greenhouse/search) for department-level filtering.
+- Data comes from Greenhouse and is returned as the source publishes it.
 
 ### Pricing
 

@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/company` with the body abov
 
 ## Details
 
-Resolve a ticker, CIK or company name to its EDGAR filer profile: CIK, name, tickers, exchanges, SIC, filer category, state of incorporation, fiscal year end, addresses, former names and filing counts. Start here to get the CIK the other functions accept.
+This API resolves an SEC Central Index Key (CIK), ticker symbol, or company name to a full EDGAR filer profile. It returns identifiers, listed exchanges, Standard Industrial Classification (SIC) details, business and mailing addresses, filing statistics, and historical entity names. You can provide any one of the supported lookup parameters in the request body.
 
-### When to use
+### Use cases
 
-Resolve a ticker, CIK or company name to its EDGAR filer profile: CIK, name, tickers, exchanges, SIC, filer category, state of incorporation, fiscal year end, addresses, former names and filing counts. Start here to get the CIK the other functions accept.
+- Resolve a stock ticker or company name to its 10-digit CIK identifier before querying SEC filing endpoints.
+- Retrieve an entity's current Standard Industrial Classification (SIC) code and industry description for peer grouping.
+- Inspect past corporate name changes and their effective date ranges for historical tracking.
+- Extract verified corporate headquarters addresses, state of incorporation, and IRS employer identification numbers (EIN).
 
 ### Request
 
@@ -140,9 +143,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `cik` | The ten-digit zero-padded SEC Central Index Key identifier assigned to the filer. |
+| `name` | The primary legal entity name currently registered on EDGAR. |
+| `tickers[]` | Trading ticker symbols associated with the filer on public exchanges. |
+| `exchanges[]` | Stock exchanges where the company's securities are listed, such as Nasdaq. |
+| `sic` | The four-digit Standard Industrial Classification numerical code indicating the company's primary business activity. |
+| `category` | The SEC filer category classification, such as 'Large accelerated filer'. |
+| `fiscal_year_end` | The month and day the company's fiscal year ends, formatted as MMDD. |
+| `former_names[].name` | A previous legal or registered name used by the entity. |
+| `business_address.street1` | The primary street line for the company's physical business address. |
+| `filing_count` | The total number of SEC filings submitted by this entity on record. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require at least one identifier (`cik`, `ticker`, or `name`); when providing `cik`, leading zeros are optional.
+- The `ticker` parameter accepts standard punctuation formats, supporting both hyphenated and dotted variations like 'BRK-B' or 'BRK.B'.
+- Use the resolved `cik` from this endpoint to query downstream filing history via [sec-edgar/filings](/apis/sec-edgar/filings) or [sec-edgar/filing](/apis/sec-edgar/filing).
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

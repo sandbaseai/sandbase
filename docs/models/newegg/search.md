@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/newegg/search` with the body above mi
 
 ## Details
 
-Search Newegg US by model number, SKU-like keyword or product name. Returns one page of listings with displayed price, in-stock flag, condition (new/open-box/refurbished), seller and model number. Filter by condition or in-stock, and follow next_page for more.
+The Newegg Search API retrieves product search results from Newegg US, including pricing, availability, condition, ratings, and seller details. It requires a search query such as a product name, model number, or SKU keyword, and supports optional filtering by condition and stock availability.
 
-### When to use
+### Use cases
 
-Search Newegg US by model number, SKU-like keyword or product name. Returns one page of listings with displayed price, in-stock flag, condition (new/open-box/refurbished), seller and model number. Filter by condition or in-stock, and follow next_page for more.
+- Monitor competitive pricing and shipping charges across specific GPU or hardware models.
+- Track real-time in-stock status for fast-selling PC components and electronics.
+- Identify marketplace sellers versus direct Newegg retail listings for specific product lines.
+- Discover product URLs and internal item numbers to feed into downstream product detail scrapers.
 
 ### Request
 
@@ -152,9 +155,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of product results returned on the current page. |
+| `has_more` | A boolean indicating whether additional result pages exist for the current query. |
+| `next_page` | The page number to request next to continue iterating through results. |
+| `results[].item_number` | Newegg's internal product identifier formatted as a hyphenated code. |
+| `results[].model_number` | The manufacturer part or model number for the product. |
+| `results[].in_stock` | A boolean flag indicating if the listing is currently available to purchase. |
+| `results[].seller.sold_by_retailer` | A boolean indicating whether the item is sold directly by Newegg rather than a third-party marketplace seller. |
+| `total_item_count` | The estimated total number of matching listings across all pages for the query. |
+
 ### Notes
 
-- Data comes from Newegg through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination is driven by incrementing the page parameter, guided by next_page and has_more in the response.
+- Results can be narrowed upstream by passing in_stock_only as true or specifying a condition filter.
+- Individual items identified by item_number or url can be queried directly via [newegg/product](/apis/newegg/product) for full listing specifications, or [newegg/reviews](/apis/newegg/reviews) for customer feedback.
+- Data comes from Newegg and is returned as the source publishes it.
 
 ### Pricing
 

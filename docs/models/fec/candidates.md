@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/fec/candidates` with the body above m
 
 ## Details
 
-Search FEC candidates for federal office (House, Senate, President) by name, ID, office, state, party, district or election year. Each row is one FEC candidate ID with party, incumbency, status, the cycles it is active in and its principal campaign committees.
+This API retrieves records of candidates running for federal office—House, Senate, and President—registered with the Federal Election Commission (FEC). It accepts filters such as candidate name, FEC candidate ID, political party, office, election year, and state. Each result includes candidate identification, active election cycles, incumbency status, and linked principal campaign committees.
 
-### When to use
+### Use cases
 
-Find a federal candidate's FEC candidate ID and principal campaign committee before asking for totals, filings or independent expenditures.
+- Look up a politician's FEC candidate ID by name to query their campaign finance filings.
+- Identify the principal campaign committee IDs associated with a candidate running in a specific cycle.
+- List all registered federal candidates for a specific state, office, or congressional district.
+- Filter for active candidates who have reported receipts in the current election cycle.
 
 ### Request
 
@@ -195,9 +198,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].candidate_id` | Nine-character FEC candidate identifier starting with H for House, S for Senate, or P for President. |
+| `records[].name` | Full name of the candidate as recorded in their FEC registration. |
+| `records[].office_full` | Federal office sought by the candidate, such as President, Senate, or House. |
+| `records[].party` | Three-letter FEC political party code, such as DEM, REP, or IND. |
+| `records[].cycles` | Array of two-year election cycles during which the candidate was active, denoted by the even year. |
+| `records[].incumbent_challenge_full` | Candidate's incumbency status relative to the office sought, such as Incumbent, Challenger, or Open seat. |
+| `records[].principal_committees[].committee_id` | Nine-character FEC ID of the candidate's principal campaign committee, starting with C. |
+| `records[].has_raised_funds` | Boolean flag indicating whether the candidate's committees have reported any financial receipts. |
+| `next_page` | 1-based integer index for the next page of results, or null when on the last page. |
+| `total_count` | Total number of candidate records matching the query parameters. |
+
 ### Notes
 
-- Data comes from FEC through Firecrawl Alexandria and is returned as the source publishes it.
+- Use candidate_id or principal_committees[].committee_id to query financial data in [fec/filings](/apis/fec/filings) or [fec/committee-totals](/apis/fec/committee-totals).
+- Pagination is controlled using the page parameter alongside next_page, with per_page capped between 1 and 100.
+- Party codes must follow the three-letter uppercase FEC format (e.g., DEM, REP, LIB), and state codes must use two-letter postal abbreviations.
+- Data comes from FEC and is returned as the source publishes it.
 
 ### Pricing
 

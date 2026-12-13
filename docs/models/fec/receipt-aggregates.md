@@ -69,11 +69,13 @@ Same call via the path form: `POST /v1/api/fec/receipt-aggregates` with the body
 
 ## Details
 
-Aggregated individual contributions to one committee for a cycle, by contribution size (five buckets; the $200-and-under bucket includes unitemized money), by contributor state, or by contributor employer: total dollars and contribution count per bucket. Aggregates only; no contributor names.
+The FEC Receipt Aggregates API returns summarized individual campaign contributions for a specified political committee across two-year election cycles. Data can be aggregated into five contribution size buckets, by contributor state, or by contributor employer, showing aggregate dollar amounts and transaction counts. Requests require a committee ID and an aggregation dimension, with optional filters for election cycle, state, or employer.
 
-### When to use
+### Use cases
 
-Where a committee's individual money comes from: small versus large donors, top states or top employers.
+- Identify the top geographic states generating individual contributions for a candidate's committee.
+- Analyze which employer workforces contribute the most financial support to a targeted campaign.
+- Track shifts in small versus large donor funding patterns for a committee across multiple election cycles.
 
 ### Request
 
@@ -124,9 +126,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count_is_exact` | Indicates whether the returned total_count represents an exact number of matching records. |
+| `next_page` | The page number to pass in subsequent requests to retrieve the next set of results, or null if on the last page. |
+| `page` | The current 1-based page number of the returned result set. |
+| `per_page` | The number of records requested per page, ranging from 1 to 100. |
+| `records[].committee_id` | The nine-character FEC identifier of the committee receiving the contributions. |
+| `records[].cycle` | The two-year election cycle represented by its ending even year. |
+| `records[].total` | The aggregate sum of individual contributions in US dollars for the given bucket and cycle. |
+| `records[].count` | The total number of individual contributions in this bucket, which may be null for certain aggregate views such as unitemized sums. |
+| `total_pages` | The total number of available pages based on total_count and per_page. |
+
 ### Notes
 
-- Data comes from FEC through Firecrawl Alexandria and is returned as the source publishes it.
+- The 'by' parameter accepts 'size', 'state', or 'employer', with the 'state' parameter restricted to two-letter state codes and 'employer' supporting text search.
+- Pagination uses 1-based page numbering with a maximum of 100 records per page; pass the returned 'next_page' value to fetch the subsequent page.
+- For overall financial summaries of a committee rather than individual contribution breakdowns, use [fec/committee-totals](/apis/fec/committee-totals).
+- Data comes from FEC and is returned as the source publishes it.
 
 ### Pricing
 

@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/discogs/label` with the body above mi
 
 ## Details
 
-One Discogs label by label ID: name, profile, contact info, parent label, sublabels, external URLs and images.
+This API retrieves metadata for a single record label from Discogs using its numerical identifier. It returns the label name, biographical profile, contact details, related parent and sublabels, external web links, and logo images. You must provide a valid Discogs label ID string in the request.
 
-### When to use
+### Use cases
 
-One Discogs label by label ID: name, profile, contact info, parent label, sublabels, external URLs and images.
+- Displaying a record label's profile, contact details, and logo on music catalog pages.
+- Mapping label hierarchies by extracting affiliated sublabel names and IDs.
+- Linking a user to official external websites, Bandcamp pages, or social media for a label.
+- Validating label identity and metadata quality during catalog ingestion pipelines.
 
 ### Request
 
@@ -123,9 +126,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | The unique numeric Discogs identifier for the record label. |
+| `name` | The official display name of the record label. |
+| `contact_info` | Mailing address, telephone, fax, and email contact details formatted as a multi-line string. |
+| `parent_label` | The parent record company or owning entity, or null if the label is independent or top-level. |
+| `sublabels[].id` | The unique numeric Discogs identifier for an associated imprint or sublabel. |
+| `sublabels[].name` | The name of an associated imprint or sublabel. |
+| `urls[]` | An array of external URLs associated with the label, such as official websites and social profiles. |
+| `images[].url` | Direct URL to a full-size label image or logo. |
+| `observed_at_ms` | Unix timestamp in milliseconds indicating when the label data was observed. |
+
 ### Notes
 
-- Data comes from Discogs through Firecrawl Alexandria and is returned as the source publishes it.
+- Requires a `label_id` as a string, which can be acquired via the [discogs/search](/apis/discogs/search) endpoint or extracted from a release.
+- To retrieve the catalog of music releases issued by this entity, query [discogs/label-releases](/apis/discogs/label-releases) using the returned `id`.
+- Fields such as `parent_label`, `releases_url`, and `resource_url` return `null` when not populated in the underlying Discogs record.
+- Data comes from Discogs and is returned as the source publishes it.
 
 ### Pricing
 

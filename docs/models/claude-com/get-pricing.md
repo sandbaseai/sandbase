@@ -58,11 +58,13 @@ Same call via the path form: `POST /v1/api/claude-com/get-pricing` with the body
 
 ## Details
 
-Claude plans and prices from claude.com/pricing as structured data, per tab: Individual (Free, Pro, Max), Team and Enterprise (seat prices, annual and monthly), and API (current and legacy model prices per million tokens for input, output and prompt caching read and report, with long-prompt tiers, plus priced platform features such as Managed Agents, web search and code execution), with disclaimers and notes and the pricing FAQ. Set `include_comparison` for the full feature comparison tables, and `segment` for one tab. Prices are the US dollar prices the page server-renders.
+This API retrieves current pricing, subscription plans, and API token rates published on Claude.com. It returns structured data divided into Individual, Team, Enterprise, and API segments, along with billing notes and frequently asked questions. You can filter the response by tab segment and optionally include full feature comparison tables.
 
-### When to use
+### Use cases
 
-To answer what a Claude plan costs, what each plan includes, how Team seats are priced, or what a Claude model costs per token as claude.com shows it.
+- Look up per-seat billing tiers and minimums for Team and Enterprise subscriptions.
+- Retrieve token input, output, and prompt caching rates for Claude models.
+- Display the current pricing FAQ and operational footnotes directly inside internal dashboards.
 
 ### Request
 
@@ -136,9 +138,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the pricing data was extracted. |
+| `faq[].question` | List of frequently asked questions and answers displayed on the pricing page. |
+| `segments[].segment` | Identifier for the pricing section, such as individual, team_enterprise, or api. |
+| `segments[].plans[].seats[].name` | Seat configuration options available for team and enterprise plans, including unit rates and minimum requirements. |
+| `segments[].api_models[].name` | The model version name for developer inference endpoints, such as Sonnet 5.5. |
+| `segments[].api_models[].prices[].usd_per_mtok` | Cost in US dollars per million tokens for model input, output, or prompt caching operations. |
+| `segments[].platform_features[].cost_usd` | Hourly or unit cost in US dollars for supplementary platform tools such as Managed Agents or Code execution. |
+
 ### Notes
 
-- Data comes from Claude.com through Firecrawl Alexandria and is returned as the source publishes it.
+- Pass a specific tab name to `segment` (such as `individual`, `team_enterprise`, or `api`) to restrict results to a single pricing category.
+- Set `include_comparison` to true to populate the `comparison` field with detailed feature matrix tables.
+- Use [claude-com/get-page](/apis/claude-com/get-page) if you need raw page markup or text content beyond pricing data.
+- Data comes from Claude.com and is returned as the source publishes it.
 
 ### Pricing
 

@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/ballotpedia/latest` with the body abo
 
 ## Details
 
-The newest Ballotpedia News posts (news.ballotpedia.org: election coverage, 2026 election analysis, ballot measures, federal, state and local politics, the Daily Brew newsletter) in the shared latest-feed shape: canonical url, publishedAt (RFC 3339 UTC, from the post's WordPress date_gmt post instant, to the second), title and source "ballotpedia", plus category, the post's Ballotpedia News section. Newest first and de-duplicated by url. Reads the 100 newest posts of the site or of one section, so at most 100 items come back. Without a filter no section contributes more than a third of limit (at least 5), so the daily newsletter cannot crowd out election coverage. since (or its alias publishedSince) keeps only items published at or after that instant; nothing new since then is an empty list, not an error. The ballotpedia.org wiki itself (results pages such as Election_results,_2026) sits behind an AWS WAF JavaScript challenge and is not read.
+This API returns the newest articles published across Ballotpedia News, covering election updates, policy analysis, and political newsletters. Requests accept optional parameters to filter by news category, limit the return count up to 100 items, or restrict results to articles published after a specified timestamp. By default, unfiltered queries cap the share of articles from any single section to ensure diverse topic coverage.
 
-### When to use
+### Use cases
 
-Polling Ballotpedia for new election coverage around the 2026 midterms: results reports, battleground and race analysis, ballot measure news. filter narrows to one section, e.g. "2026-elections" or "ballot-measures". The url opens the full article.
+- Polling for newly published 2026 election race analysis and results coverage.
+- Monitoring updates and reporting on state and local ballot measures.
+- Aggregating Ballotpedia newsletters like the Daily Brew into an internal reading digest.
+- Tracking breaking government and political news filtered by federal, state, or local category.
 
 ### Request
 
@@ -104,9 +107,23 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `items` | List of the newest published articles matching the query parameters. |
+| `items[].category` | The Ballotpedia News section assigned to the post, such as 2026-elections, state, or newsletters. |
+| `items[].publishedAt` | The publication timestamp in RFC 3339 UTC format, precise to the second. |
+| `items[].source` | The publisher identifier, which is fixed to ballotpedia. |
+| `items[].title` | The headline of the article or newsletter issue. |
+| `items[].url` | The canonical URL pointing directly to the article on news.ballotpedia.org. |
+
 ### Notes
 
-- Data comes from Ballotpedia through Firecrawl Alexandria and is returned as the source publishes it.
+- The limit parameter accepts values from 1 to 100; in unfiltered requests, no single section contributes more than one-third of the limit (minimum 5).
+- Timestamps passed to since or publishedSince must be RFC 3339 strings; if no items exist after that instant, items returns an empty list.
+- For structured voter initiative and referendum data instead of news reports, use [ballotpedia/ballot-measure-details](/apis/ballotpedia/ballot-measure-details).
+- Data comes from Ballotpedia and is returned as the source publishes it.
 
 ### Pricing
 

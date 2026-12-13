@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/usaspending/agencies-agency` with the
 
 ## Details
 
-Toptier agency overview for a fiscal year by CGAC/FREC code (097 Department of Defense, 075 Health and Human Services, 036 Veterans Affairs): name, mission, website, subtier count, DEF codes in use and the fiscal year's award obligations and transaction count.
+This API retrieves a profile and high-level financial overview for a specific U.S. federal toptier agency for a designated fiscal year. Requests require a 3- to 4-digit CGAC or FREC toptier agency code, with an optional fiscal year parameter that defaults to the current year when omitted.
 
-### When to use
+### Use cases
 
-Toptier agency overview for a fiscal year by CGAC/FREC code (097 Department of Defense, 075 Health and Human Services, 036 Veterans Affairs): name, mission, website, subtier count, DEF codes in use and the fiscal year's award obligations and transaction count.
+- Look up an agency's mission statement, official website, and congressional justification links.
+- Check the total obligated award amounts and transaction counts for an agency within a given fiscal year.
+- Determine the number of operational subtier agencies managed by a toptier department.
+- Inspect active Disaster Emergency Fund (DEF) codes assigned to an agency for emergency spending tracking.
 
 ### Request
 
@@ -137,9 +140,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].toptier_code` | The 3- or 4-digit CGAC or FREC code identifying the toptier federal agency. |
+| `records[].name` | The official name of the federal agency. |
+| `records[].fiscal_year` | The federal fiscal year associated with the reported financial figures. |
+| `records[].subtier_agency_count` | The total count of subordinate or subtier agencies operating under this toptier department. |
+| `records[].awards_summary.obligations` | Total award obligations in nominal USD recorded for the agency during the fiscal year, expressed as a numeric string. |
+| `records[].awards_summary.transaction_count` | The integer count of award transactions executed by the agency during the fiscal year. |
+| `records[].awards_summary.latest_action_date` | The ISO 8601 timestamp representing the most recent award transaction action date recorded in the fiscal year. |
+| `records[].def_codes` | An array of Disaster Emergency Fund codes associated with the agency's spending. |
+| `records[].about_agency_data` | Notes or reporting caveats regarding the agency's submitted data, including public disclosure delays. |
+
 ### Notes
 
-- Data comes from USAspending through Firecrawl Alexandria and is returned as the source publishes it.
+- The required `toptier_code` parameter must match the regex pattern `^[0-9]{3,4}$`, such as `097` for the Department of Defense.
+- If `fiscal_year` is omitted from the request, the API defaults to the current federal fiscal year.
+- To review specific funding contracts or grants behind the aggregate figures, query [usaspending/awards-award-search](/apis/usaspending/awards-award-search) or examine individual award actions with [usaspending/awards-transactions](/apis/usaspending/awards-transactions).
+- Data comes from USAspending and is returned as the source publishes it.
 
 ### Pricing
 

@@ -1,4 +1,4 @@
-# Firecrawl Maps Maps Reviews API: pricing, parameters and code examples
+# Firecrawl Maps Reviews API: pricing, parameters and code examples
 
 `firecrawl/maps-reviews` · data API · Firecrawl · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/firecrawl/maps-reviews` with the body
 
 ## Details
 
-Public reviews (e.g. restaurant reviews) for one business identified by its Maps feature_id (0x..:0x.., from search or a Maps URL). One request returns 1 to 60 reviews in the chosen order with rating, timestamp, text, images and the owner's response, plus a summary with the owner response rate over the returned sample. Pass next_cursor as cursor, with the same feature_id and sort, to read older reviews page by page until has_more is false. language sets the language reviews are translated into (default en).
+This API retrieves public user reviews and owner responses for a specific business on Maps using its feature ID. It returns a paginated list of reviews with star ratings, published timestamps, review text, and image links, alongside a statistical summary of the returned batch. You can configure page size, review translation language, and sort order.
 
-### When to use
+### Use cases
 
-Public reviews (e.g. restaurant reviews) for one business identified by its Maps feature_id (0x..:0x.., from search or a Maps URL). One request returns 1 to 60 reviews in the chosen order with rating, timestamp, text, images and the owner's response, plus a summary with the owner response rate over the returned sample. Pass next_cursor as cursor, with the same feature_id and sort, to read older reviews page by page until has_more is false. language sets the language reviews are translated into (default en).
+- Monitor newly published customer feedback and ratings for a restaurant or storefront in real time.
+- Track business responsiveness by measuring owner response rates and reply timestamps.
+- Perform sentiment analysis on translated customer review text across international locations.
+- Display recent user reviews and photo attachments directly on local business landing pages.
 
 ### Request
 
@@ -141,9 +144,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of reviews returned in the current response page. |
+| `has_more` | A boolean indicating whether additional review pages are available to fetch. |
+| `next_cursor` | The pagination token to supply in subsequent requests to retrieve the next set of reviews. |
+| `reviews[].author_name` | The display name of the user who submitted the review. |
+| `reviews[].published_at_ms` | The Unix epoch timestamp in milliseconds when the review was posted. |
+| `reviews[].rating` | The numerical star rating given by the reviewer, on a scale from 1 to 5. |
+| `reviews[].text` | The written content of the review, or null if the review was submitted with only a star rating. |
+| `reviews[].owner_response.text` | The text of the business owner's reply to the review, or null if no reply was made. |
+| `summary.owner_response_rate` | The ratio of reviews with business owner replies within the returned sample, expressed from 0.0 to 1.0. |
+| `summary.sample_histogram` | A breakdown of review counts per star rating (keys '1' through '5') within the returned sample. |
+
 ### Notes
 
-- Data comes from Firecrawl Maps through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination uses `next_cursor` passed into the `cursor` parameter; keep the identical `feature_id` and `sort` values until `has_more` evaluates to false.
+- Review limits per page (`count` or alias `limit`) accept values up to 60.
+- Sorting options include `relevance`, `newest`, `highest`, and `lowest`; to read the oldest reviews, page through the `newest` sort to the end.
+- Data comes from Firecrawl Maps and is returned as the source publishes it.
 
 ### Pricing
 

@@ -1,4 +1,4 @@
-# CourtListener Courts Courts API: pricing, parameters and code examples
+# CourtListener Courts API: pricing, parameters and code examples
 
 `courtlistener/courts-courts` · data API · CourtListener · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/courtlistener/courts-courts` with the
 
 ## Details
 
-List the courts CourtListener indexes, with their ids for the court filter of the search functions. Filter by jurisdiction code (S = state supreme, SA = state appellate, ST = state trial, F = federal appellate, FD = federal district, FB = federal bankruptcy) and page through 20 courts at a time.
+This API returns court records indexed by CourtListener, including unique court identifiers, names, jurisdiction codes, and collection coverage details. It accepts optional filter parameters such as jurisdiction type, active collection status, and page number. All inputs are optional.
 
-### When to use
+### Use cases
 
-List the courts CourtListener indexes, with their ids for the court filter of the search functions. Filter by jurisdiction code (S = state supreme, SA = state appellate, ST = state trial, F = federal appellate, FD = federal district, FB = federal bankruptcy) and page through 20 courts at a time.
+- Look up court identifiers to filter queries in search endpoints like opinion or docket searches.
+- Filter court registries by specific jurisdiction codes such as federal appellate or state supreme courts.
+- Verify whether CourtListener currently maintains active scraping for opinions or oral arguments at a given court.
+- Retrieve historical court records and operational date ranges for legal system mapping.
 
 ### Request
 
@@ -118,9 +121,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of courts matching the requested filter criteria. |
+| `next_page` | The page number for the next page of results, or null if on the last page. |
+| `courts[].court_id` | The unique slug identifier for the court used as a filter parameter in CourtListener search APIs. |
+| `courts[].full_name` | The formal full name of the court. |
+| `courts[].short_name` | The commonly used short name or abbreviation for the court. |
+| `courts[].citation_string` | The standard legal citation abbreviation used to reference the court. |
+| `courts[].jurisdiction` | The jurisdiction code of the court, such as 'F' for federal appellate or 'FD' for federal district. |
+| `courts[].in_use` | Boolean flag indicating whether CourtListener currently indexes and collects records from this court. |
+| `courts[].start_date` | The founding date of the court formatted as YYYY-MM-DD, or null if unknown. |
+| `courts[].pacer_court_id` | The numeric PACER identifier assigned to the court, or null if not applicable. |
+
 ### Notes
 
-- Data comes from CourtListener through Firecrawl Alexandria and is returned as the source publishes it.
+- Results are paginated in batches of 20 courts, navigable using the 'page' parameter and tracked by 'next_page' and 'previous_page'.
+- Jurisdiction codes include 'S' (state supreme), 'SA' (state appellate), 'ST' (state trial), 'F' (federal appellate), 'FD' (federal district), and 'FB' (federal bankruptcy).
+- Set 'in_use' to false in requests to return inactive or historical courts that are no longer operational.
+- Court IDs found in 'courts[].court_id' can be passed to court filters in [courtlistener/opinions-search-opinions](/apis/courtlistener/opinions-search-opinions) and [courtlistener/dockets-search-dockets](/apis/courtlistener/dockets-search-dockets).
+- Data comes from CourtListener and is returned as the source publishes it.
 
 ### Pricing
 

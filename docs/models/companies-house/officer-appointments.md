@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/companies-house/officer-appointments`
 
 ## Details
 
-Read one page of appointments for an officer identifier returned by the website, optionally current appointments only.
+This API retrieves a paginated list of corporate appointments for a specific Companies House officer identifier. It requires an officer ID string and supports optional parameters to filter for active appointments only and to navigate across pages. Responses return appointment details including company numbers, appointment statuses, dates, and roles.
 
-### When to use
+### Use cases
 
-Read one page of appointments for an officer identifier returned by the website, optionally current appointments only.
+- Verify the current executive and secretarial directorships held by an individual across UK companies.
+- Check historical resignations and past corporate affiliations of a prospective officer.
+- Map corporate networks and cross-directorships between related entities for compliance reviews.
+- Cross-reference an officer identifier retrieved from company officer listings to audit all related businesses.
 
 ### Request
 
@@ -136,9 +139,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `officer_name` | The full legal name of the officer as registered with Companies House. |
+| `count_summary` | Text string summarizing the total count of appointments associated with the officer. |
+| `pagination.page` | The integer index of the current page returned in the response. |
+| `pagination.end_reason` | The reason pagination stopped, such as 'no_next_link' when there are no further pages. |
+| `records[].company_name` | The registered name of the company where the officer holds or held an appointment. |
+| `records[].company_number` | The eight-character registration number of the company. |
+| `records[].role` | The position held by the officer at the company, such as 'Secretary' or 'Director'. |
+| `records[].appointment_status` | The current state of the appointment, indicating whether it is 'Active' or terminated. |
+| `records[].appointed_on` | The date the appointment commenced, formatted as day, month name, and year. |
+| `records[].resigned_on` | The date the appointment ended, or null if the appointment remains active. |
+
 ### Notes
 
-- Data comes from Companies House through Firecrawl Alexandria and is returned as the source publishes it.
+- The 'officer_id' parameter must be between 1 and 200 characters matching the regex pattern ^[A-Za-z0-9_-]{1,200}$, which can be retrieved using [companies-house/officers](/apis/companies-house/officers).
+- Pagination is handled page by page using the 'page' parameter, which accepts a maximum requested page number of 1000.
+- Setting the 'current_only' boolean parameter to true filters out resigned appointments and returns only active roles.
+- Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing
 

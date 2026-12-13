@@ -1,6 +1,6 @@
-# Companies House API: 16 endpoints with pricing and code examples
+# Companies House API: 17 endpoints with pricing and code examples
 
-Call 16 Companies House endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 17 Companies House endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -9,6 +9,7 @@ Call 16 Companies House endpoints through SandBase with one API key: no separate
 | [`companies-house/charge`](../models/companies-house/charge.md) | Read a returned charge identifier, dates, status, entitled parties, particulars and filing links. | $0.01 per call |
 | [`companies-house/charges`](../models/companies-house/charges.md) | Read one company-charge page, optionally outstanding charges only. | $0.01 per call |
 | [`companies-house/company`](../models/companies-house/company.md) | Read a company overview, deadlines, SICs, former names and available sections. | $0.01 per call |
+| [`companies-house/disqualification`](../models/companies-house/disqualification.md) | Read a returned natural-person or corporate disqualification record, preserving the published sanction/order/undertaking classification. | $0.01 per call |
 | [`companies-house/dissolved-search`](../models/companies-house/dissolved-search.md) | Search the historic 1989–2009 dissolved-company index by name, previous name or alphabetical window. | $0.01 per call |
 | [`companies-house/filing-document`](../models/companies-house/filing-document.md) | Return a stable public PDF filing link; optionally retrieve PDF bytes through validated redirects, capped at 5 MiB. | $0.01 per call |
 | [`companies-house/filings`](../models/companies-house/filings.md) | Read one filing-history page, optionally filtered by category, with annotations and stable document links. | $0.01 per call |

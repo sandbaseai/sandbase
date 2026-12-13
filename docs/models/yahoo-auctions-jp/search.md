@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/yahoo-auctions-jp/search` with the bo
 
 ## Details
 
-Search Yahoo! Auctions Japan listings by keyword, category and/or seller. status OPEN lists live auctions; status CLOSED lists ended auctions with their final price and adds avg/min/max sold-price statistics for the whole result set. Like the site's own result page, rows include Yahoo! Flea Market (Yahoo!フリマ) cross-listings (is_fleamarket_item true, z-prefixed ids) unless seller_types narrows the seller kinds: pass ["AUC_STORE", "AUCTION"] for Yahoo! Auctions listings only, so total, items and statistics cover auctions only. When no listing matches the whole query the site answers listings matching only some of its keywords and rewritten_query is set (null for real matches); check it before trusting total or statistics. Prices are JPY integers, times are JST (+09:00) ISO strings, text is Japanese.
+This endpoint searches Yahoo! Auctions Japan for active listings or ended auction history using keywords, category IDs, or seller IDs. It returns matching listings, cross-listed flea market items, and aggregated sold-price statistics when querying ended auctions. Every request requires at least one primary filter: `query`, `category_id`, or `seller_id`.
 
-### When to use
+### Use cases
 
-Start here to find auction ids (then call item) or to get sold-price history for a keyword. Provide at least one of query, category_id or seller_id.
+- Find active auction IDs for a specific search term to inspect later with the item endpoint.
+- Track historical sold prices and average winning bids for a product using ended auctions.
+- Monitor all active items listed by a specific seller ID.
+- Filter product listings within a specific category to only show fixed-price items with free shipping.
 
 ### Request
 
@@ -130,9 +133,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | The list of execution result containers returned by the search workflow. |
+| `alexandria[].alexandriaId` | A unique internal identifier string for the executed request operation. |
+| `alexandria[].capability` | The capability name executed by the provider, such as listings/search. |
+| `alexandria[].error` | An object describing validation or processing failures when a query fails. |
+| `alexandria[].error.code` | The error code string identifying the rejection type, such as invalid_option. |
+| `alexandria[].error.message` | A human-readable explanation of why the parameters failed validation. |
+| `alexandria[].error.status` | The HTTP status code associated with the error condition, such as 400. |
+| `alexandria[].providerRequestId` | The UUID assigned to track the execution request on the provider service. |
+| `creditsCost` | The number of billing credits consumed to execute the request. |
+
 ### Notes
 
-- Data comes from Yahoo Auctions Japan through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require at least one of `query`, `category_id`, or `seller_id` to be populated; empty parameter bodies return a 400 validation error.
+- Category IDs can be discovered using [yahoo-auctions-jp/category-facets](/apis/yahoo-auctions-jp/category-facets), while auction IDs retrieved from search results can be inspected via [yahoo-auctions-jp/item](/apis/yahoo-auctions-jp/item).
+- Set `seller_types` to `["AUC_STORE", "AUCTION"]` to exclude cross-listed Yahoo! Flea Market items and keep aggregated statistics restricted to auctions.
+- Pagination uses `offset` and `limit`, with subsequent pages fetched by passing the `next_offset` value from previous responses.
+- Data comes from Yahoo Auctions Japan and is returned as the source publishes it.
 
 ### Pricing
 

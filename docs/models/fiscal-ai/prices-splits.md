@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/prices-splits` with the bod
 
 ## Details
 
-Every historical split and stock dividend.
+This endpoint provides historical stock splits and stock dividend records for a given company. Every request requires at least one valid security identifier, such as `fscl`, `companyKey`, `ticker`, `cusip`, `isin`, `figi`, or `cik`.
 
-### When to use
+### Use cases
 
-Call to explain a discontinuity, or to reconcile against a price series from elsewhere that is not split-adjusted. The series returned by prices/daily already is, so this is not needed to correct it.
+- Identify split dates and ratios to explain sudden price discontinuities in raw market data.
+- Adjust historical share volume and pricing retrieved from unadjusted third-party feeds.
+- Audit past corporate actions to reconcile portfolio holdings and cost basis records.
+- Verify whether a specific historical corporate event was classified as a stock dividend or a forward split.
 
 ### Request
 
@@ -118,9 +121,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of response objects containing query execution details or errors. |
+| `alexandria[].alexandriaId` | Unique hex-encoded tracking identifier assigned to the query execution. |
+| `alexandria[].capability` | The specific API capability executed, returned as `prices/splits`. |
+| `alexandria[].error.code` | Machine-readable error identifier string, such as `missing_option`. |
+| `alexandria[].error.message` | Human-readable explanation of why the query failed. |
+| `alexandria[].error.status` | HTTP status code integer representing the error, such as 400. |
+| `alexandria[].provider` | The identifier of the underlying data service, returned as `fiscal-ai`. |
+| `creditsCost` | The total number of credits deducted for performing the query. |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- You must pass at least one identifier among `fscl`, `companyKey`, `ticker`, `cusip`, `isin`, `figi`, or `cik`. If querying by `ticker`, provide `exchange` to disambiguate the listing.
+- Prefer `fscl` when tracking companies across renames, ticker updates, or relistings, as it persists across those events.
+- Price series in [fiscal-ai/prices-daily](/apis/fiscal-ai/prices-daily) are already split-adjusted, so this endpoint is primarily intended for unadjusted external datasets.
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 

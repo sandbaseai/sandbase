@@ -68,11 +68,13 @@ Same call via the path form: `POST /v1/api/courtlistener/dockets-docket-entries`
 
 ## Details
 
-List the most recent docket entries of one federal PACER docket identified by its CourtListener docket_id (from search_dockets), oldest first by default. Keyless: each entry carries its entry number, filing date, full description, a free RECAP PDF link when CourtListener holds the document, or the PACER document id otherwise. Older entries need a CourtListener API token.
+This endpoint returns docket entries for a specific federal PACER court docket identified by its CourtListener docket ID. Each entry includes filing dates, document numbers, descriptions, and direct URLs to RECAP documents or CourtListener entry pages. It requires a valid `docket_id`, which can be retrieved using [courtlistener/dockets-search-dockets](/apis/courtlistener/dockets-search-dockets).
 
-### When to use
+### Use cases
 
-List the most recent docket entries of one federal PACER docket identified by its CourtListener docket_id (from search_dockets), oldest first by default. Keyless: each entry carries its entry number, filing date, full description, a free RECAP PDF link when CourtListener holds the document, or the PACER document id otherwise. Older entries need a CourtListener API token.
+- Track newly filed motions, appearances, and orders on an active federal case.
+- Filter docket entries within a case by date range or keyword to locate specific filings.
+- Extract document entry numbers and PACER IDs to reference against primary court records.
 
 ### Request
 
@@ -136,9 +138,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total or approximate number of entries matching the request criteria. |
+| `docket_id` | The unique numerical identifier of the CourtListener docket. |
+| `entries[].entry_number` | The filing sequence or document number assigned to the docket entry, or null if unassigned. |
+| `entries[].entry_date_filed` | The date the entry was filed on the docket, formatted as YYYY-MM-DD. |
+| `entries[].description` | The full text description and summary of the docket entry filing. |
+| `entries[].is_available` | Boolean indicating whether a document file or RECAP PDF is available for this entry. |
+| `entries[].pdf_url` | The direct URL to download the document PDF from the RECAP archive, or null if unavailable. |
+| `entries[].source_url` | The web URL to the specific entry or minute on CourtListener. |
+| `observed_at_ms` | The Unix epoch timestamp in milliseconds when the docket feed was fetched. |
+
 ### Notes
 
-- Data comes from CourtListener through Firecrawl Alexandria and is returned as the source publishes it.
+- Date parameters `filed_after` and `filed_before` must strictly follow the `YYYY-MM-DD` format.
+- Pagination via the `cursor` parameter is not supported for keyless requests; providing a cursor will result in an upstream error.
+- You can discover case identifiers using [courtlistener/dockets-search-dockets](/apis/courtlistener/dockets-search-dockets) before querying docket entries.
+- Set `available_only` to `true` to restrict returned entries solely to those with accessible RECAP PDFs.
+- Data comes from CourtListener and is returned as the source publishes it.
 
 ### Pricing
 

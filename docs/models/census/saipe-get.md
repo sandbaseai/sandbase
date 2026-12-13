@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/census/saipe-get` with the body above
 
 ## Details
 
-One SAIPE record by state and county FIPS for a year: reads est<yy>-<st>.txt (county omitted or 000 = the state row) or, for state 00 / US, the national row of est<yy>us.txt. Same record shape as saipe_list.
+The US Census Saipe Get API returns Small Area Income and Poverty Estimates (SAIPE) for a specific US county, state, or the entire nation for a given year. Requests require a state identifier and accept an optional 3-digit county FIPS code and estimate year. When the county code is omitted or set to 000, the API returns the aggregate estimate for the state.
 
-### When to use
+### Use cases
 
-Fetch one county's poverty and median household income estimates (Gallatin County: state 30, county 031).
+- Look up median household income and poverty rates for a specific county.
+- Retrieve state-level child poverty estimates and associated confidence intervals.
+- Track national-level poverty counts by targeting state code 00 or US.
+- Evaluate economic indicators for school-age children in a target jurisdiction.
 
 ### Request
 
@@ -159,9 +162,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `year` | The calendar year of the SAIPE dataset estimate as an integer. |
+| `record.geo_id` | The composite 5-digit geographic identifier combining the 2-digit state and 3-digit county FIPS codes. |
+| `record.level` | The geographic level of the returned row, such as 'state' or 'county'. |
+| `record.median_household_income.estimate` | The estimated median household income in whole US dollars. |
+| `record.median_household_income.ci_lower` | The lower bound of the 90% confidence interval for median household income in whole US dollars. |
+| `record.poverty_all_ages.estimate` | The total number of people of all ages estimated to be living in poverty. |
+| `record.poverty_all_ages.percent` | The estimated percentage of people of all ages living in poverty. |
+| `record.poverty_age_0_17.percent` | The estimated poverty rate for children aged 0 through 17 as a percentage. |
+| `record.poverty_related_children_5_17.estimate` | The estimated count of related children aged 5 to 17 living in poverty. |
+| `file_url` | The URL to the raw Census data file from which the record was extracted. |
+
 ### Notes
 
-- Data comes from US Census through Firecrawl Alexandria and is returned as the source publishes it.
+- The `state` parameter accepts either a 2-digit FIPS code (such as '06') or a 2-letter postal abbreviation (such as 'CA'); use '00' or 'US' for national estimates.
+- The `county` parameter must be a 3-digit FIPS string; omitting it or passing '000' yields the state-level summary row.
+- If `year` is omitted, the API defaults to the latest available SAIPE dataset directory.
+- To retrieve multiple records across a state or the nation at once, use [census/saipe-list](/apis/census/saipe-list).
+- Data comes from US Census and is returned as the source publishes it.
 
 ### Pricing
 

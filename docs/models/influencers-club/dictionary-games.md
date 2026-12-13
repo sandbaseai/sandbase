@@ -51,11 +51,14 @@ Same call via the path form: `POST /v1/api/influencers-club/dictionary-games` wi
 
 ## Details
 
-Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
+This API retrieves a reference dictionary of Twitch game categories used for creator search and classification. It takes an empty JSON object with no required request parameters. Responses provide standardized game taxonomy records or upstream provider status metadata.
 
-### When to use
+### Use cases
 
-Twitch Games. One upstream call, 0 Firecrawl credits. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/dictionary/public_v1_discovery_classifier_games_list
+- Populate game category dropdown filters in influencer discovery platforms.
+- Validate Twitch category identifiers before executing gaming creator searches.
+- Map internal game catalogs against standard streaming platform classifications.
+- Cache supported gaming tags to cross-reference with YouTube topics from [influencers-club/dictionary-yt-topics](/apis/influencers-club/dictionary-yt-topics).
 
 ### Request
 
@@ -93,9 +96,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of provider response records and execution metadata. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the execution record. |
+| `alexandria[].capability` | Identifier string for the executed dictionary endpoint capability. |
+| `alexandria[].error.code` | Standard error code string returned by the provider if the request fails. |
+| `alexandria[].error.message` | Text description of the error encountered during execution. |
+| `alexandria[].error.status` | HTTP status code integer associated with the provider error. |
+| `alexandria[].feedbackRef` | Short alphanumeric identifier used for logging and tracking support requests. |
+| `alexandria[].provider` | Identifier string for the underlying data provider. |
+| `alexandria[].providerRequestId` | UUID assigned to the specific query by the provider. |
+
 ### Notes
 
-- Data comes from Influencers.club through Firecrawl Alexandria and is returned as the source publishes it.
+- The request payload requires an empty JSON object with no parameters.
+- Pagination is explicit on successful lists, and optional fields may be omitted or null.
+- To retrieve related classification taxonomies, see [influencers-club/dictionary-yt-topics](/apis/influencers-club/dictionary-yt-topics) and [influencers-club/dictionary-niche](/apis/influencers-club/dictionary-niche).
+- Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing
 

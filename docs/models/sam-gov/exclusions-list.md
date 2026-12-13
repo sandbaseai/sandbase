@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/sam-gov/exclusions-list` with the bod
 
 ## Details
 
-The full current list of SAM.gov exclusions from the daily public extract (SAM_Exclusions_Public_Extract_V2_YYDDD.ZIP: about 169,000 rows, individuals, firms, special entity designations and vessels), paged with a cursor pinned to the file name and its S3 ETag. Every page re-resolves the newest file through listfiles, downloads the 12 MB zip through the download route's 303, inflates and parses the quoted multi-line CSV in one pass and returns the rows of the requested window; when the publication moved on since the cursor was issued the call fails with invalid_input at /continuation (issue code publication_changed). source_record_id is the extract's SAM Number. Optional classification filter. Each daily file is a full snapshot: there is no exclusions changes feed, diff consecutive snapshots.
+This API retrieves records from the full daily SAM.gov exclusions snapshot, covering excluded individuals, firms, special entity designations, and vessels. Requests accept pagination controls and an optional filter by entity classification. It returns structured exclusion profiles alongside metadata about the underlying snapshot file.
 
-### When to use
+### Use cases
 
-Collect every active exclusion, or one classification, in pages.
+- Synchronize local compliance databases with the complete daily list of active federal exclusions.
+- Filter and export active debarments specifically targeting individuals or corporate entities.
+- Track exclusion effective dates, expected termination dates, and excluding agency codes for compliance audits.
+- Detect updates and removals by comparing consecutive daily snapshots against each other.
 
 ### Request
 
@@ -164,9 +167,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `file_name` | The name of the source snapshot ZIP archive processed for this response. |
+| `total_matching` | The total number of exclusion records matching the applied query filter. |
+| `next_offset` | The zero-based record index indicating where the subsequent page begins. |
+| `records[].sam_number` | The unique UUID identifier assigned to the exclusion record within SAM.gov. |
+| `records[].classification` | The entity type of the excluded party, such as Individual, Firm, Special Entity Designation, or Vessel. |
+| `records[].exclusion_type` | The legal category of the debarment, such as Ineligible (Proceedings Completed). |
+| `records[].excluding_agency_code` | The acronym or agency identifier of the federal department that issued the exclusion. |
+| `records[].active_date` | The date when the exclusion went into effect, formatted as YYYY-MM-DD. |
+| `records[].termination_date` | The date when the exclusion is scheduled to end, formatted as YYYY-MM-DD, or null if indefinite. |
+| `records[].address.city` | The city associated with the excluded party's recorded location. |
+
 ### Notes
 
-- Data comes from SAM.gov through Firecrawl Alexandria and is returned as the source publishes it.
+- Page sizes can range from 1 to 500 rows, with a default of 100.
+- Pagination uses the continuation parameter pinned to a specific snapshot; if a new daily extract is published during pagination, calls will return an invalid_input error with issue code publication_changed.
+- Because this endpoint produces full daily snapshots rather than incremental delta logs, diffing subsequent runs is required to track status changes, or you can check specific records using [sam-gov/exclusions-get](/apis/sam-gov/exclusions-get).
+- Data comes from SAM.gov and is returned as the source publishes it.
 
 ### Pricing
 

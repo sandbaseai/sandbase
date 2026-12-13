@@ -1,6 +1,6 @@
 # Platforms
 
-302 platforms and model makers, each reachable with one SandBase API key.
+303 platforms and model makers, each reachable with one SandBase API key.
 
 | Platform | Capabilities | Types |
 |---|---|---|
@@ -9,6 +9,7 @@
 | [DataForSEO](dataforseo.md) | 148 | data API |
 | [Instagram](instagram.md) | 107 | data API |
 | [Alibaba](alibaba.md) | 105 | LLM, audio model, data API, embedding model, image generation model, video generation model |
+| [Particle](particle.md) | 105 | data API |
 | [Google](google.md) | 95 | LLM, audio model, data API, image generation model, video generation model |
 | [Xiaohongshu](xiaohongshu.md) | 68 | data API |
 | [Weibo](weibo.md) | 63 | data API |
@@ -47,13 +48,13 @@
 | [HeyGen](heygen.md) | 18 | audio model, video generation model |
 | [Twitter](twitter.md) | 18 | data API |
 | [WeChat MP](wechat-mp.md) | 18 | data API |
+| [Companies House](companies-house.md) | 17 | data API |
 | [ElevenLabs](elevenlabs.md) | 17 | audio model, video generation model |
 | [IMDb](imdb.md) | 17 | data API |
 | [Nasdaq](nasdaq.md) | 17 | data API |
 | [Pipixia](pipixia.md) | 17 | data API |
 | [SandBase AI](sandbase-ai.md) | 17 | audio model, video generation model |
 | [Anthropic](anthropic.md) | 16 | LLM |
-| [Companies House](companies-house.md) | 16 | data API |
 | [Lemon8](lemon8.md) | 16 | data API |
 | [1688](1688.md) | 15 | data API |
 | [Amazon](amazon.md) | 14 | data API |

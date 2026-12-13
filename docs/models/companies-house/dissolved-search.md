@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/companies-house/dissolved-search` wit
 
 ## Details
 
-Search the historic 1989–2009 dissolved-company index by name, previous name or alphabetical window. Report downloads can be unavailable or require sign-in.
+This API queries the historical index of UK companies dissolved between 1989 and 2009. It takes a company name or search term alongside optional pagination and mode filters to return matching dissolved entity records. Each result includes basic company metadata such as company numbers, key dates, and dissolved report availability.
 
-### When to use
+### Use cases
 
-Search the historic 1989–2009 dissolved-company index by name, previous name or alphabetical window. Report downloads can be unavailable or require sign-in.
+- Verify the dissolution date and registration history of legacy UK businesses closed between 1989 and 2009.
+- Check historical company names to resolve legacy corporate lineage or predecessor entities.
+- Investigate historic company numbers to confirm former registered office addresses.
+- Determine whether formal dissolved company reports are available to download or require authentication.
 
 ### Request
 
@@ -133,9 +136,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `coverage_from` | The earliest dissolution date covered by this index in YYYY-MM-DD format (1989-01-01). |
+| `coverage_to` | The latest dissolution date covered by this index in YYYY-MM-DD format (2009-12-31). |
+| `mode` | The search mode used to match names, such as name_at_dissolution. |
+| `pagination.page` | The current page number of the search results. |
+| `pagination.next_page` | The next page number for subsequent results, or null if no further pages exist. |
+| `records[].company_number` | The unique official registration number assigned to the dissolved company. |
+| `records[].name` | The full registered name of the company at the time of dissolution. |
+| `records[].dissolved_on` | The date the company was dissolved, formatted as DD Mon YYYY. |
+| `records[].incorporated_on` | The date the company was incorporated, formatted as DD Mon YYYY. |
+| `records[].report_state` | The availability status of the dissolved company report, such as unavailable or authentication_required. |
+
 ### Notes
 
-- Data comes from Companies House through Firecrawl Alexandria and is returned as the source publishes it.
+- Coverage is strictly limited to companies dissolved between January 1, 1989, and December 31, 2009; use [companies-house/search](/apis/companies-house/search) for active entities or more recent dissolutions.
+- Pagination can be navigated using numerical page parameters or the cursor fields (search_before and search_after).
+- Report download links in `records[].report_url` may require an authenticated session on Companies House or may be completely unavailable for certain records.
+- Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing
 

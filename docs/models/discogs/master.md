@@ -61,11 +61,13 @@ Same call via the path form: `POST /v1/api/discogs/master` with the body above m
 
 ## Details
 
-One Discogs master release (the grouping of all pressings of the same album or single) by master ID: title, artists, original year, main release ID, genres, styles, canonical tracklist, images, videos and marketplace summary. Use master_versions to list its pressings.
+This API retrieves metadata for a single Discogs master release, which groups all pressings and editions of an album or single under a canonical entry. It requires a Discogs master ID, which can be extracted from Discogs URLs or search endpoints. The returned data includes artists, genre classifications, canonical tracklistings, imagery, linked videos, and high-level marketplace availability.
 
-### When to use
+### Use cases
 
-One Discogs master release (the grouping of all pressings of the same album or single) by master ID: title, artists, original year, main release ID, genres, styles, canonical tracklist, images, videos and marketplace summary. Use master_versions to list its pressings.
+- Displaying canonical album details, tracklists, and cover art in a digital music catalog.
+- Finding the original release year and canonical release ID for a specific album.
+- Embedding official or community-linked YouTube videos associated with an album's tracks.
 
 ### Request
 
@@ -154,9 +156,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | The unique numerical identifier for the Discogs master release. |
+| `title` | The canonical title of the master release. |
+| `year` | The original release year of the album or single as a four-digit integer. |
+| `main_release_id` | The unique numerical identifier of the primary individual release chosen to represent this master. |
+| `genres[]` | Broad musical genres associated with the release, such as Electronic or Rock. |
+| `tracklist[].title` | The title of a track in the canonical tracklist order. |
+| `num_for_sale` | The total number of physical copies currently listed for sale across all versions in the Discogs marketplace. |
+| `videos[].url` | The external URL linking to a related video, typically on YouTube. |
+
 ### Notes
 
-- Data comes from Discogs through Firecrawl Alexandria and is returned as the source publishes it.
+- The required input is `master_id` passed as a string representing the numeric ID (for example, "2507").
+- To browse specific physical pressings and vinyl variants under this master release, use the [discogs/master-versions](/apis/discogs/master-versions) endpoint.
+- Detailed packaging and track information for a specific pressing can be retrieved using [discogs/release](/apis/discogs/release) with the `main_release_id`.
+- Data comes from Discogs and is returned as the source publishes it.
 
 ### Pricing
 

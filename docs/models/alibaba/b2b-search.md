@@ -63,11 +63,13 @@ Same call via the path form: `POST /v1/api/alibaba/b2b-search` with the body abo
 
 ## Details
 
-Find wholesale products and suppliers in Alibaba's public keyword search (/trade/search, relevance-ranked, up to 48 offers per page with a few sponsored placements first). When Alibaba answers the search with a verification challenge or its client-rendered Deep Search page (no offers in the HTML), the first page falls back to the sponsored /premium/<keyword>.html listing (40 offers per page, loose keyword matching) with a sponsored_listing warning. Offers carry source price strings and MOQ, not normalized price or verified inventory. Pass the returned next_cursor as cursor for the next page; pages 1-50 are served, so has_more is false past page 50 even when source_total is larger. Narrow the query to reach offers beyond that. Each offer's model_match says whether its title contains the query's model tokens, and exact_model keeps only those offers.
+This API retrieves wholesale product listings and supplier details from Alibaba's public keyword search. It requires a search query string and supports optional pagination cursors and model-matching filters. Responses include product IDs, titles, raw pricing text, minimum order quantities, and supplier metadata.
 
-### When to use
+### Use cases
 
-Find wholesale products and suppliers in Alibaba's public keyword search (/trade/search, relevance-ranked, up to 48 offers per page with a few sponsored placements first). When Alibaba answers the search with a verification challenge or its client-rendered Deep Search page (no offers in the HTML), the first page falls back to the sponsored /premium/<keyword>.html listing (40 offers per page, loose keyword matching) with a sponsored_listing warning. Offers carry source price strings and MOQ, not normalized price or verified inventory. Pass the returned next_cursor as cursor for the next page; pages 1-50 are served, so has_more is false past page 50 even when source_total is larger. Narrow the query to reach offers beyond that.
+- Source potential wholesale suppliers and manufacturers by product keyword.
+- Track competitor product listings and verify supplier storefront locations.
+- Locate exact component or part numbers using title-based model token matching.
 
 ### Request
 
@@ -119,9 +121,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].id` | Unique product identifier string on Alibaba. |
+| `records[].title` | Listing title as displayed on Alibaba. |
+| `records[].minimum_order_text` | Minimum order quantity as raw text, such as '1 box' or '1,000 pieces'. |
+| `records[].supplier_name` | Business name of the supplier or manufacturer. |
+| `records[].supplier_country` | Two-letter ISO country code of the supplier's registered location. |
+| `records[].url` | Direct URL to the product listing page on Alibaba. |
+| `next_cursor` | Opaque cursor string to pass into subsequent requests to retrieve the next page of results. |
+| `has_more` | Boolean indicating whether additional result pages are available. |
+| `source_total` | Estimated total number of listings matching the search term across the marketplace. |
+
 ### Notes
 
-- Data comes from Alibaba through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination is cursor-based; pass `next_cursor` into the `cursor` parameter alongside the original `query` to fetch successive pages up to page 50.
+- Setting `exact_model` to true requires the query to contain model or part-number tokens and filters out non-matching listing titles; it returns an error if no model tokens exist or if the first page yields no matches.
+- When primary search encounters anti-bot challenges or client-rendered pages, results automatically fall back to the sponsored premium listing URL with looser keyword matching.
+- Data comes from Alibaba and is returned as the source publishes it.
 
 ### Pricing
 

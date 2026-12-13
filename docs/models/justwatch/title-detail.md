@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/justwatch/title-detail` with the body
 
 ## Details
 
-Full record for a movie, show or season: titles, description, release date, runtime, age certification, production countries, genres, IMDb/TMDB/Wikidata ids, ratings, cast and directors, poster, backdrops, trailers, seasons (for shows), upcoming releases, streaming-chart rank, and the best offers for one country.
+This API returns detailed metadata for a movie, TV show, or season, including overviews, ratings, external IDs (IMDb, TMDB, Wikidata), cast, crew, and regional streaming offers. Requests require either a JustWatch title ID or a JustWatch page URL. Optional parameters allow localizing text content and selecting the country for streaming availability.
 
-### When to use
+### Use cases
 
-After search_titles, or with a pasted justwatch.com URL. For offers in several countries use title_offers; for episodes use season_episodes with a season id from `seasons`.
+- Retrieve complete metadata, cast members, and external database IDs for a movie found via search.
+- Display available streaming, rental, and purchase platforms for a title within a specific country.
+- Extract season identifiers for a television show to prepare subsequent episode queries.
+- Resolve a pasted JustWatch title URL directly into structured media metadata.
 
 ### Request
 
@@ -110,9 +113,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique hex-encoded string identifying the execution attempt. |
+| `alexandria[].capability` | Identifier of the specific provider capability executed. |
+| `alexandria[].error.code` | Machine-readable error code explaining why the query could not be completed. |
+| `alexandria[].error.message` | Human-readable explanation of the validation or processing failure. |
+| `alexandria[].error.status` | HTTP status code representing the error state. |
+| `alexandria[].feedbackRef` | Reference identifier for debugging and tracing request logs. |
+| `alexandria[].provider` | Identifier of the upstream data source handling the request. |
+
 ### Notes
 
-- Data comes from JustWatch through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require either `title_id` (prefixed with `tm` for movies, `ts` for shows, or `tss` for seasons) or a valid JustWatch `url`.
+- `country` must be an ISO 3166-1 alpha-2 uppercase string (such as `US` or `DE`), and `language` must be an ISO 639-1 lowercase string (such as `en`).
+- To view streaming availability across multiple countries simultaneously, query [justwatch/title-offers](/apis/justwatch/title-offers).
+- To fetch individual episode breakdowns using a season ID from this response, use [justwatch/season-episodes](/apis/justwatch/season-episodes).
+- Data comes from JustWatch and is returned as the source publishes it.
 
 ### Pricing
 

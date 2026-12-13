@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/ballotpedia/districts-for-coordinate`
 
 ## Details
 
-Every political district Ballotpedia places a coordinate in, per election date: federal, state, congressional, state legislative, county, county subdivision, city/town, city council ward, school district, judicial district and their subdivisions. Districts are listed per election (boundaries as they applied on that date) and as a deduplicated set with the election dates each district appears on. Upcoming elections only by default; include_historical adds every election since 2022.
+This API returns all political districts covering a specific geographic coordinate across federal, state, municipal, judicial, and school levels. It takes a latitude and longitude pair in decimal degrees and can optionally return historical election districts dating back to 2022. The output provides boundaries aligned to election dates alongside a deduplicated list of districts.
 
-### When to use
+### Use cases
 
-Coordinate to district identifiers and date-specific boundaries. Use the election dates returned here as input to ballot_for_date.
+- Identify all voting districts—such as congressional, state legislative, and school board—that apply to a specific latitude and longitude.
+- Retrieve upcoming election dates associated with a coordinate to query subsequent ballot and candidate details.
+- Inspect redistricting changes by retrieving historical boundary assignments for elections since 2022.
+- Confirm municipal and judicial district jurisdictions for local voter turnout tools.
 
 ### Request
 
@@ -135,9 +138,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of response objects containing operation results, errors, and provider metadata. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the specific API execution record. |
+| `alexandria[].capability` | Name of the capability executed, such as districts/districts_for_coordinate. |
+| `alexandria[].error.code` | Short machine-readable error classification string, such as not_found. |
+| `alexandria[].error.message` | Human-readable description explaining why the district lookup failed. |
+| `alexandria[].error.status` | HTTP status code integer representing the error state, such as 404. |
+| `alexandria[].provider` | Slug identifier of the upstream data provider handling the query. |
+| `alexandria[].providerRequestId` | UUID tracking the query across the provider system. |
+
 ### Notes
 
-- Data comes from Ballotpedia through Firecrawl Alexandria and is returned as the source publishes it.
+- Coordinates must be supplied as decimal degrees (WGS84) in the `lat` and `long` parameters.
+- If starting with a physical street address, convert it to coordinates first using [ballotpedia/geocode-address](/apis/ballotpedia/geocode-address).
+- Setting `include_historical` to true expands the result to cover past district boundaries and election dates dating back to 2022.
+- Data comes from Ballotpedia and is returned as the source publishes it.
 
 ### Pricing
 

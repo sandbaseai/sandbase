@@ -73,11 +73,14 @@ Same call via the path form: `POST /v1/api/shopify/storefront-lookup-catalog` wi
 
 ## Details
 
-Product records, product metadata and optional messages. Search includes pagination.cursor/has_next_page; repeat the original query with the returned cursor.
+This API retrieves product details, metadata, and status notifications for specific items within a single Shopify storefront. It requires a canonical store domain and an array of 1 to 10 store-specific product IDs. Optional parameters allow buyers to localize results by currency, country, language, and regional location.
 
-### When to use
+### Use cases
 
-Look up 1–10 product_ids within store_domain. Use IDs returned by that store's search, not Global Catalog IDs. Inspect messages for unmatched identifiers.
+- Fetch current pricing and availability for items saved in a customer shopping cart.
+- Resolve store-specific product IDs obtained from a storefront search into full product details.
+- Check localized product variants and regional availability based on a user's postal code and country.
+- Verify whether previously stored product IDs remain active or return not-found notifications.
 
 ### Request
 
@@ -121,9 +124,22 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `messages` | A list of diagnostic, warning, or informational messages generated during the lookup. |
+| `messages[].code` | Machine-readable status code for the message, such as not_found. |
+| `messages[].content` | The specific query term, parameter, or product ID that triggered the message. |
+| `messages[].type` | The severity classification of the message, such as info. |
+| `products` | An array containing the matched product records. |
+
 ### Notes
 
-- Data comes from Shopify through Firecrawl Alexandria and is returned as the source publishes it.
+- You must query between 1 and 10 product IDs that originate from that specific store's search, such as [shopify/storefront-search-catalog](/apis/shopify/storefront-search-catalog), rather than Global Catalog IDs.
+- Enter the store_domain as a bare hostname (such as www.lemsshoes.com) without URL protocols, paths, or ports.
+- Unmatched product IDs are omitted from products and reported under messages with the code not_found.
+- Data comes from Shopify and is returned as the source publishes it.
 
 ### Pricing
 

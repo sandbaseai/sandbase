@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/resident-advisor/search` with the bod
 
 ## Details
 
-Resident Advisor global search across upcoming events, venues (clubs), artists, promoters, labels and areas by name. Each hit carries its RA id and type, the RA page URL, the area and country, and for events the local date and venue.
+This API searches Resident Advisor's global database for events, venues, artists, promoters, labels, and geographic areas matching a text query. It returns a ranked list of entities containing their RA identifier, entity type, name, country, and web URL. Requests require a search query string and accept optional filters for entity types and result counts.
 
-### When to use
+### Use cases
 
-You know a name (artist, club, party, promoter, city) and need its RA id to chain into `event`, `venue`, `artist` or `events`.
+- Resolving an artist's stage name to an RA artist ID for fetching profile details.
+- Finding the RA venue ID of a nightclub by its name to query upcoming club nights.
+- Locating a city's area ID to monitor regional event calendars.
+- Retrieving event URLs and dates for upcoming parties matching a specific title.
 
 ### Request
 
@@ -118,9 +121,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of search results returned in the response array. |
+| `observed_at_ms` | The Unix timestamp in milliseconds when the search query was executed. |
+| `query` | The raw search text string submitted in the request. |
+| `types[]` | The list of entity index categories included in the search query. |
+| `results[].id` | The unique Resident Advisor identifier for the entity, represented as a string. |
+| `results[].name` | The primary display name of the event, venue, artist, promoter, label, or area. |
+| `results[].type` | The entity classification, such as AREA, VENUE, PROMOTER, ARTIST, or EVENT. |
+| `results[].score` | The numeric relevance ranking score calculated for the search match. |
+| `results[].source_url` | The canonical web URL for the entity's page on Resident Advisor. |
+| `results[].country_name` | The country where the entity or event is located, or null if unassigned. |
+
 ### Notes
 
-- Data comes from Resident Advisor through Firecrawl Alexandria and is returned as the source publishes it.
+- Results return a default limit of 16 items unless overridden by the `limit` request parameter.
+- You can restrict search results using the `types` array parameter to target indices like `EVENT`, `CLUB`, or `ARTIST`.
+- Resolved IDs from results can be chained directly into [resident-advisor/artist](/apis/resident-advisor/artist), [resident-advisor/venue](/apis/resident-advisor/venue), or [resident-advisor/event](/apis/resident-advisor/event).
+- Data comes from Resident Advisor and is returned as the source publishes it.
 
 ### Pricing
 

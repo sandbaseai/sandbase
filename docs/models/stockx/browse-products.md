@@ -67,11 +67,13 @@ Same call via the path form: `POST /v1/api/stockx/browse-products` with the body
 
 ## Details
 
-Browse a StockX category (sneakers, shoes, apparel, accessories, collectibles, ...) with the site's filters and sorts; optionally returns the available filter definitions with counts.
+Returns paginated product listings and pricing metadata for specific StockX categories such as sneakers, apparel, or collectibles. It requires a category alias and accepts optional parameters for regional market, sorting preferences, pagination limits, and facet filters. It can also return available facet counts and filter schemas for the requested category slice.
 
-### When to use
+### Use cases
 
-Walk a catalogue slice by category, brand, size, price range or gender instead of free text. Filter ids and values come from the `filters` of a previous call made with include_filters true (for example brand -> 'Jordan', mens-shoe-size -> 'US M 10', lowest-ask-range -> 'range(100|300)').
+- Navigate top-selling inventory within a specific merchandise category like sneakers or streetwear.
+- Monitor live bid and ask spread levels across high-volume items in US or UK markets.
+- Collect product identifiers and URLs to feed downstream pricing and sales history pipelines.
 
 ### Request
 
@@ -165,9 +167,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `products[].id` | Unique UUID identifying the product listing on StockX. |
+| `products[].highest_bid` | Current highest active purchase bid in the currency specified by the top-level currency field. |
+| `products[].release_date` | Initial retail launch date formatted as YYYY-MM-DD. |
+| `products[].variant_count` | Total number of available product variations, such as different shoe sizes. |
+| `page_count` | Total number of result pages available for the given category and filter configuration. |
+| `observed_at_ms` | Unix timestamp in milliseconds representing when the data slice was captured. |
+
 ### Notes
 
-- Data comes from StockX through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination uses 1-based indexing via the page parameter, with result sizes controlled by limit (typically 10, 20, or 40).
+- Set include_filters to true to discover valid filter keys and values, or query [stockx/browse-options](/apis/stockx/browse-options) for available sort attributes.
+- For unstructured text queries instead of category navigation, use [stockx/search-products](/apis/stockx/search-products).
+- Supported country parameters are US (USD pricing) and GB (GBP pricing).
+- Data comes from StockX and is returned as the source publishes it.
 
 ### Pricing
 

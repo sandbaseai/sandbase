@@ -62,11 +62,13 @@ Same call via the path form: `POST /v1/api/bol/search` with the body above minus
 
 ## Details
 
-Search bol.com (Dutch storefront) by keyword and return one result page (about 24 products): product id, title, brand, EUR price and reference price, buy-box seller, rating and review count, delivery text and date, sponsored flag and URL, plus the input for the next page. Pages 1-20; bol.com itself serves at most max_page pages.
+This API searches the bol.com Dutch storefront using keyword queries and returns a paginated list of matching products. Each result includes details such as product identifiers, titles, pricing, seller details, delivery estimates, and review scores. Requests require a search query and accept an optional page number.
 
-### When to use
+### Use cases
 
-Search bol.com (Dutch storefront) by keyword and return one result page (about 24 products): product id, title, brand, EUR price and reference price, buy-box seller, rating and review count, delivery text and date, sponsored flag and URL, plus the input for the next page. Pages 1-20; bol.com itself serves at most max_page pages.
+- Track buy-box ownership and identify third-party sellers across search result pages.
+- Analyze product review ratings, counts, and delivery availability for category keywords.
+- Retrieve product IDs to fetch detailed item data via the bol.com product API.
 
 ### Request
 
@@ -130,9 +132,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of product results returned on the current page. |
+| `max_page` | The maximum number of accessible result pages available for this query. |
+| `next_input.page` | The page number to pass in subsequent requests to retrieve the next set of results. |
+| `results[].id` | The unique product identifier assigned by bol.com. |
+| `results[].rating` | The average customer review rating on a scale from 1 to 5. |
+| `results[].delivery_date` | The estimated delivery date formatted as YYYY-MM-DD. |
+| `results[].seller` | The name of the seller currently holding the buy box (for example, "bol"). |
+| `results[].sponsored` | A boolean indicating whether the search listing is a paid advertisement. |
+
 ### Notes
 
-- Data comes from bol.com through Firecrawl Alexandria and is returned as the source publishes it.
+- Search terms yield the most accurate results when provided in Dutch.
+- Results are capped by `max_page` (up to 20 pages maximum), and subsequent pages can be requested using the parameters provided in `next_input`.
+- To look up full item details using `results[].id`, use the [bol/product](/apis/bol/product) API.
+- Data comes from bol.com and is returned as the source publishes it.
 
 ### Pricing
 

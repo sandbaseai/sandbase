@@ -51,11 +51,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/metrics-ratios-list` with t
 
 ## Details
 
-One ratio per row.
+This API returns a master directory of available financial metrics and ratios alongside their metadata and calculation formulas. It requires no request parameters or request body. Use it to discover valid ratio identifiers and verify whether daily historical data is supported before requesting time-series values.
 
-### When to use
+### Use cases
 
-Call to find a ratio id before requesting a series, and to check `hasDailyData` before asking for a daily one - not every ratio has it.
+- Discover valid ratio identifiers to use when requesting periodic metric series.
+- Verify if a metric supports daily frequency before querying daily ratio endpoints.
+- Populate metric selection menus and category filters in financial analysis tools.
+- Retrieve formatting rules and human-readable formulas to display alongside calculated metrics.
 
 ### Request
 
@@ -86,9 +89,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[].category` | The high-level classification grouping for the metric, such as Valuation. |
+| `[].formulaHuman` | A plain-text description or calculation formula explaining how the metric is derived. |
+| `[].hasDailyData` | A boolean indicating whether daily time-series data is available for this metric. |
+| `[].isCurrency` | A boolean flag indicating whether the metric value represents a monetary currency amount. |
+| `[].metricFormat` | The display format type for the metric, such as 'ratio' or 'number'. |
+| `[].metricName` | The human-readable label or title of the metric. |
+| `[].ratioId` | The unique machine-readable string identifier used to request this metric in series endpoints. |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- This endpoint takes no request parameters and returns all metrics in a single JSON array without pagination.
+- Verify that `hasDailyData` is true before requesting metric records from [fiscal-ai/ratios-daily](/apis/fiscal-ai/ratios-daily).
+- Use the values found in `ratioId` to query historical interval metrics in [fiscal-ai/ratios-series](/apis/fiscal-ai/ratios-series).
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 

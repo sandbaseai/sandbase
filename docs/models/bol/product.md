@@ -58,11 +58,13 @@ Same call via the path form: `POST /v1/api/bol/product` with the body above minu
 
 ## Details
 
-Get public bol.com product details by product id or URL: title, brand, EAN, buy-box EUR price and reference price, seller, delivery promise and shipping cost, availability, rating and review count, category path, specifications and images.
+The bol.com Product API retrieves comprehensive listing details from bol.com, including product titles, brands, EANs, buy-box pricing, seller information, and specifications. Requests require either a valid numeric product ID or a direct bol.com product URL.
 
-### When to use
+### Use cases
 
-Get public bol.com product details by product id or URL: title, brand, EAN, buy-box EUR price and reference price, seller, delivery promise and shipping cost, availability, rating and review count, category path, specifications and images.
+- Monitor stock availability and shipping lead times for specific SKUs.
+- Extract technical specifications, brand names, and EAN barcodes for catalog enrichment.
+- Audit customer feedback metrics including average ratings and total review counts.
 
 ### Request
 
@@ -106,9 +108,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing execution responses and metadata for the requested query. |
+| `alexandria[].alexandriaId` | Unique alphanumeric identifier generated for the specific operation. |
+| `alexandria[].capability` | Identifier of the executed capability, such as products/product. |
+| `alexandria[].error.code` | Machine-readable error classification string indicating why the request failed. |
+| `alexandria[].error.message` | Plain text explanation of the error requirement or failure condition. |
+| `alexandria[].error.status` | HTTP status code representing the outcome of the operation, such as 400. |
+| `alexandria[].feedbackRef` | Reference key used to track the request in diagnostic and feedback systems. |
+| `alexandria[].provider` | Name of the target platform provider, returning bol-com. |
+
 ### Notes
 
-- Data comes from bol.com through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests must include at least one identifier: a 10-to-20 digit string for product_id or a full bol.com HTTPS product URL.
+- Accepted URLs must follow the bol.com path format containing regional codes nl or be and language codes nl or fr.
+- To find relevant product IDs or URLs from keyword queries, refer to the [bol/search](/apis/bol/search) API.
+- Data comes from bol.com and is returned as the source publishes it.
 
 ### Pricing
 

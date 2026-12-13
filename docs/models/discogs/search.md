@@ -71,11 +71,14 @@ Same call via the path form: `POST /v1/api/discogs/search` with the body above m
 
 ## Details
 
-Search the Discogs database for releases, masters, artists or labels by free text, artist, release title, track, label, catalog number or barcode, optionally narrowed by year, format, country, genre and style. Returns one page of matches with type, title, year, country, formats, labels, catalog number, and IDs to pass to the detail functions.
+This API searches the Discogs database for releases, masters, artists, or labels and returns matching catalog entries with their entity types, titles, and IDs. Requests require at least one primary search parameter such as query, artist, release_title, track, label, catno, or barcode. You can optionally narrow matches by year, format, country, genre, or style.
 
-### When to use
+### Use cases
 
-Search the Discogs database for releases, masters, artists or labels by free text, artist, release title, track, label, catalog number or barcode, optionally narrowed by year, format, country, genre and style. Returns one page of matches with type, title, year, country, formats, labels, catalog number, and IDs to pass to the detail functions.
+- Look up release IDs by barcode scanned from physical vinyl or CD packaging.
+- Locate a specific vinyl pressing by searching catalog number and country of release.
+- Find an artist or record label identifier to retrieve their complete catalog.
+- Search for master recordings by song title filtered by genre and musical style.
 
 ### Request
 
@@ -134,9 +137,23 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique alphanumeric identifier for the execution record. |
+| `alexandria[].capability` | Name of the invoked operation, such as releases/search. |
+| `alexandria[].error.code` | Machine-readable error identifier indicating the cause of failure. |
+| `alexandria[].error.message` | Text description explaining why the input was rejected and which fields are required. |
+| `alexandria[].error.status` | HTTP status code integer representing the error state. |
+| `alexandria[].provider` | Identifier string for the upstream data provider. |
+| `alexandria[].workflowRunId` | UUID tracking the specific workflow execution instance. |
+
 ### Notes
 
-- Data comes from Discogs through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests must supply at least one of query, artist, release_title, track, label, catno, or barcode; passing an empty request results in a 400 error.
+- Results are paginated using 1-based page numbers via page and page sizes between 1 and 100 via per_page.
+- Data comes from Discogs and is returned as the source publishes it.
 
 ### Pricing
 

@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/pypi/provenance` with the body above 
 
 ## Details
 
-PEP 740 provenance for one distribution file from the integrity API (`/integrity/{project}/{version}/{filename}/provenance`): Trusted Publisher identity (kind, repository, workflow, environment) and each attestation's in-toto subjects and predicate type. A file without attestations returns `has_provenance: false`.
+This API retrieves PEP 740 cryptographic provenance and attestation records for a single distribution file on PyPI. It requires the package name, release version, and exact archive filename. The output details Trusted Publisher identities—such as source repository, workflow, and build environment—as well as in-toto attestation subjects and predicate types.
 
-### When to use
+### Use cases
 
-Verify where a specific wheel or sdist was built and published from (GitHub/GitLab Trusted Publishing) before trusting it.
+- Verify that a downloaded wheel was built by an authorized GitHub Actions workflow before running it in a CI/CD pipeline.
+- Inspect supply chain integrity data for a source distribution to ensure it has not been tampered with post-build.
+- Check whether a third-party Python dependency uses PyPI Trusted Publishing or traditional API tokens.
+- Validate in-toto cryptographic subject hashes against locally downloaded archive artifacts.
 
 ### Request
 
@@ -116,9 +119,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique tracking identifier assigned to the provenance lookup execution. |
+| `alexandria[].capability` | Identifier of the executed operation, set to packages/provenance. |
+| `alexandria[].provider` | Upstream service provider responding to the query, typically pypi-org. |
+| `alexandria[].error.code` | Machine-readable error category string returned if the request fails validation. |
+| `alexandria[].error.message` | Description of the validation failure or reason the provenance record could not be fetched. |
+| `alexandria[].error.status` | HTTP status code representing the error state, such as 400. |
+| `alexandria[].feedbackRef` | Reference identifier for tracking, debugging, or submitting feedback about the query. |
+
 ### Notes
 
-- Data comes from PyPI through Firecrawl Alexandria and is returned as the source publishes it.
+- You can discover valid filenames for a given package and version by querying [pypi/files](/apis/pypi/files) or [pypi/release](/apis/pypi/release).
+- The project parameter supports PEP 503 normalization: hyphens, underscores, and periods are treated as interchangeable, and casing is ignored.
+- If a distribution archive was published without PEP 740 attestations, the endpoint returns with has_provenance set to false.
+- The project, version, and filename parameters are strictly validated against regex patterns requiring leading alphanumeric characters.
+- Data comes from PyPI and is returned as the source publishes it.
 
 ### Pricing
 

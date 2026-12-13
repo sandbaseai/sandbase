@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/house-clerk/member` with the body abo
 
 ## Details
 
-One current House member by Bioguide ID from the Clerk's MemberData.xml roster: names, party, state, district, hometown, office, phone, elected and sworn dates, and committee assignments with rank and leadership.
+This API retrieves profile details for an active member of the U.S. House of Representatives using their Bioguide ID. It returns contact details, office locations, state and district identifiers, party affiliations, and assigned committees or subcommittees. The endpoint requires a single Bioguide ID or Clerk member URL.
 
-### When to use
+### Use cases
 
-You have a Bioguide ID (from `vote`, `member_vote` or a congress.gov URL) and want the member's current profile. Former members are not covered.
+- Look up a representative's Washington, D.C. office address and phone number.
+- Retrieve committee and subcommittee assignments along with a member's rank.
+- Enrich vote records retrieved from vote endpoints with full biographical details.
+- Verify district identifiers and swearing-in dates for current House members.
 
 ### Request
 
@@ -131,9 +134,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `congress` | The number of the current Congress as an integer, such as 119. |
+| `member.bioguide_id` | The unique alphanumeric identifier assigned to the member by the Biographical Directory of the United States Congress. |
+| `member.office` | The member's Capitol Hill office building and room number, such as '250 CHOB'. |
+| `member.phone` | The member's official Capitol telephone number formatted with an area code. |
+| `member.state_district` | The concatenated two-letter postal state code and district number, such as 'NY14'. |
+| `member.sworn_date` | The date the member was sworn into office formatted as YYYY-MM-DD. |
+| `member.committees[].code` | The alphanumeric identifier for the committee or subcommittee. |
+| `member.committees[].kind` | The classification of the assignment, indicating either 'committee' or 'subcommittee'. |
+| `member.committees[].rank` | The member's seniority rank on the specified committee or subcommittee as an integer. |
+| `publish_date` | The date the House Clerk roster file was published, formatted as Month Day, Year. |
+
 ### Notes
 
-- Data comes from House Clerk through Firecrawl Alexandria and is returned as the source publishes it.
+- The 'bioguide_id' parameter accepts either an alphanumeric Bioguide ID (such as 'O000172') or a full Clerk profile URL.
+- This endpoint only returns records for current House members; former members are not available.
+- Use [house-clerk/members](/apis/house-clerk/members) to retrieve the complete roster or to look up unknown Bioguide IDs.
+- To review how this member voted on specific roll calls, query [house-clerk/member-votes](/apis/house-clerk/member-votes).
+- Data comes from House Clerk and is returned as the source publishes it.
 
 ### Pricing
 

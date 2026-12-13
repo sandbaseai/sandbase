@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/successfactors/get-job` with the body
 
 ## Details
 
-Read one posting from a SuccessFactors career site: title, posting and requisition ids, location, posted and valid-through dates (schema.org JobPosting microdata), employment type and every labelled field the posting page shows, hiring organization, job segments, apply URL and the full description as text and HTML.
+This API retrieves full job posting details from a SuccessFactors career site, including job titles, requisition IDs, schema.org microdata, employment types, apply links, and descriptions in text and HTML format. It requires either a direct posting URL or a combination of a career site domain and a job ID. You can also specify an optional locale code to retrieve translations of the job posting.
 
-### When to use
+### Use cases
 
-With a pasted SuccessFactors posting URL (https://{site}/[...]/job/{slug}/{id}/), or career_site plus a search_jobs job_id.
+- Extracting full job descriptions and application links using URLs found on SuccessFactors career portals.
+- Fetching structured posting attributes like valid-through dates and employment types using job IDs discovered via search.
+- Retrieving localized job posting content in specific languages using locale parameters.
+- Synchronizing internal recruitment databases with updated schema.org microdata from specific job postings.
 
 ### Request
 
@@ -112,9 +115,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria` | List of response objects returned by the execution engine for the requested capability. |
+| `alexandria[].alexandriaId` | Unique internal identifier string assigned to the execution record. |
+| `alexandria[].capability` | The specific operation executed, such as 'jobs/get_job'. |
+| `alexandria[].error.code` | Machine-readable error classification string indicating why the request failed, such as 'invalid_option'. |
+| `alexandria[].error.message` | Human-readable explanation describing the validation failure or rejected parameters. |
+| `alexandria[].error.status` | HTTP status code integer representing the error, such as 400. |
+| `alexandria[].provider` | Identifier string for the integration target, such as 'successfactors-com'. |
+| `alexandria[].workflowRunId` | UUID tracking the execution lifecycle of the workflow run. |
+
 ### Notes
 
-- Data comes from SuccessFactors Jobs through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require either a direct posting `url` (formatted as `https://{site}/[...]/job/{slug}/{id}/`) or both `career_site` and `job_id` together.
+- When providing a `job_id`, use numeric IDs or IDs with locale suffixes matching the `^[0-9]{1,15}(-[a-z]{2,3}_[A-Z]{2})?$` pattern, which can be found via [successfactors/search-jobs](/apis/successfactors/search-jobs).
+- Language variants can be selected by passing a standard locale code such as `en_US` matching the `^[a-z]{2,3}_[A-Z]{2}$` pattern.
+- Data comes from SuccessFactors Jobs and is returned as the source publishes it.
 
 ### Pricing
 

@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/greenhouse/job` with the body above m
 
 ## Details
 
-One job post from the public Job Board API (GET /v1/boards/<token>/jobs/<id>?questions=true&pay_transparency=true): title, location, departments, offices, custom fields, the full description as HTML and plain text, published pay ranges, and the application form's questions.
+This API retrieves full details for a single Greenhouse job post, including descriptions, office and department assignments, salary ranges, and application questions. Requests require either a direct job posting URL or both a board token and a numeric job ID.
 
-### When to use
+### Use cases
 
-When you have a job post id from jobs or search, or a pasted job page URL, and need the description, departments or application questions.
+- Fetch complete job descriptions and salary disclosures from a Greenhouse posting URL.
+- Retrieve application form questions to build custom job application workflows.
+- Inspect office and department metadata for a specific job ID obtained from greenhouse/jobs.
+- Parse structured job post content and custom fields for storage in an internal recruitment database.
 
 ### Request
 
@@ -108,9 +111,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique internal identifier for the execution record. |
+| `alexandria[].capability` | The capability invoked by the request, such as jobs/job. |
+| `alexandria[].provider` | The underlying provider identifier handling the query, such as greenhouse-io. |
+| `alexandria[].error.code` | Machine-readable error code explaining why the query failed. |
+| `alexandria[].error.message` | Plain-text explanation describing missing parameters or validation issues. |
+| `alexandria[].error.status` | Standard HTTP status code associated with the error condition. |
+| `alexandria[].feedbackRef` | An alphanumeric reference token for identifying this execution when reporting issues. |
+
 ### Notes
 
-- Data comes from Greenhouse through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require either a valid job page URL in `url`, or both `board_token` and `job_id`; leaving all of them empty triggers a 400 error.
+- `job_id` must be a numeric string of up to 20 digits, and `board_token` accepts slugs up to 100 characters containing letters, numbers, hyphens, and underscores.
+- To discover available job identifiers across an organization, query [greenhouse/jobs](/apis/greenhouse/jobs) or [greenhouse/search](/apis/greenhouse/search).
+- Data comes from Greenhouse and is returned as the source publishes it.
 
 ### Pricing
 

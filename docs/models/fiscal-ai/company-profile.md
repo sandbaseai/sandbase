@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/company-profile` with the b
 
 ## Details
 
-One company, with its listings and its peers.
+This endpoint returns comprehensive profile details for a single company, including its peer group and secondary listings across exchanges. It requires at least one valid company or security identifier, such as `fscl`, `companyKey`, `ticker`, `cusip`, `isin`, `figi`, or `cik`. Resolving a company here first yields the identifiers required to query downstream endpoints across this provider.
 
-### When to use
+### Use cases
 
-Call first when starting from a company name or ticker: it returns every other identifier, so one call here makes the rest of this provider addressable. Also the only place peers and secondary listings are published.
+- Resolve a common ticker symbol or exchange code into a stable `fscl` identifier to use across subsequent API requests.
+- Retrieve secondary listings and exchange mappings for cross-listed international securities.
+- Identify peer companies associated with a target entity for comparative benchmarking.
+- Map licensed identifiers like CUSIP, ISIN, or FIGI directly to an SEC Central Index Key (CIK) or ticker.
 
 ### Request
 
@@ -118,9 +121,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | The list of response items containing execution status, results, or error objects for the query. |
+| `alexandria[].alexandriaId` | Unique hex-encoded string identifier for the execution of the request. |
+| `alexandria[].capability` | The specific capability name invoked for the request, such as `company/profile`. |
+| `alexandria[].provider` | The upstream provider key handling the data request, here `fiscal-ai`. |
+| `alexandria[].error.code` | Machine-readable error slug indicating why the request failed, such as `missing_option`. |
+| `alexandria[].error.message` | Human-readable explanation of the validation or lookup failure. |
+| `alexandria[].error.status` | HTTP status code integer representing the error state, such as 400. |
+| `alexandria[].feedbackRef` | Short alphanumeric reference string used for logging and tracking issue reports. |
+| `alexandria[].feedbackToken` | Opaque signed string token used to report issues or track the execution context. |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require at least one identifier among `fscl`, `companyKey`, `ticker`, `cusip`, `isin`, `figi`, or `cik`; omitting all identifiers results in a 400 `missing_option` error.
+- When querying by `ticker`, supply the `exchange` parameter alongside it to disambiguate identical tickers across different exchanges.
+- Use the returned `fscl` identifier for persistent tracking across subsequent requests, such as pulling financial statements via [fiscal-ai/financials-income-statement](/apis/fiscal-ai/financials-income-statement) or [fiscal-ai/financials-balance-sheet](/apis/fiscal-ai/financials-balance-sheet).
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 

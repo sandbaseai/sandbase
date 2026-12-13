@@ -61,11 +61,13 @@ Same call via the path form: `POST /v1/api/europepmc/annotations` with the body 
 
 ## Details
 
-Text-mined annotations of one article from the Europe PMC annotations platform (SciLite): the genes and proteins, diseases, chemicals, organisms, GO terms, experimental methods and database accession numbers named in it, each grounded to a database identifier (UniProt, NCBI Taxonomy, ChEBI, GO, UMLS, EFO, PDB, ENA and others), plus gene-disease, gene-drug and disease-drug relationships (Open Targets) and gene-function statements (SIB). Entities are merged per identifier with a mention count, the matched spellings, the sections they occur in and one example in context, sorted by mentions; relationships keep the sentence that states them. Coverage is the abstract for every article and the body for open-access full text. For an article whose licence does not allow commercial reuse, sentences and context from outside the title and abstract are left out (`text_withheld`) while entities and identifiers stay. Europe PMC posts annotations as public domain.
+This API retrieves text-mined biomedical entities—such as genes, proteins, diseases, chemicals, and accession numbers—and relational statements extracted from Europe PMC articles and mapped to standard database identifiers. Requests require an article identifier like a PMID, PMCID, or DOI, or a direct article URL. Results can be filtered by specific manuscript sections and entity or relationship types.
 
-### When to use
+### Use cases
 
-After `search` or `get`, to list the genes, diseases, chemicals, organisms or accessions an article discusses with machine-readable IDs, e.g. to pass UniProt accessions to a protein database or PDB IDs to a structure database. Filter with `types` and `sections` (e.g. only `methods`).
+- Extract UniProt or PDB database accessions from an article's methods section to link literature directly to structural data.
+- Harvest gene-disease, gene-drug, and disease-drug relationships to enrich biomedical knowledge graphs.
+- Retrieve gene-function assertions to identify candidate protein mechanisms described in open-access literature.
 
 ### Request
 
@@ -114,9 +116,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing execution outputs, provider tracking details, and status information for the annotation request. |
+| `alexandria[].alexandriaId` | Unique internal identifier string assigned to the execution task. |
+| `alexandria[].capability` | Name of the requested capability, formatted as publications/annotations. |
+| `alexandria[].error.code` | Machine-readable error classification string indicating why the request was rejected. |
+| `alexandria[].error.message` | Plain-text explanation describing missing required parameters or invalid input options. |
+| `alexandria[].error.status` | HTTP status code associated with the error condition, represented as an integer. |
+| `alexandria[].provider` | Source provider identifier for the annotation service (europepmc-org). |
+| `alexandria[].workflowRunId` | UUID tracking the execution run of the backend workflow. |
+
 ### Notes
 
-- Data comes from Europe PMC through Firecrawl Alexandria and is returned as the source publishes it.
+- You must supply either `id` (PMID, PMCID, preprint ID, DOI, or SOURCE:ID) or `url`; omitting both results in an `invalid_option` error.
+- Use `sections` to restrict annotations to specific publication segments like `title`, `abstract`, or `methods`, and `types` to filter by categories like `genes_proteins` or `gene_disease`.
+- For articles with non-commercial licenses, full-text sentence snippets outside the title and abstract are set to `text_withheld`, but entity mappings and IDs are retained.
+- Article identifiers can be discovered via [europepmc/search](/apis/europepmc/search) or verified using [europepmc/get](/apis/europepmc/get).
+- Data comes from Europe PMC and is returned as the source publishes it.
 
 ### Pricing
 

@@ -1,0 +1,72 @@
+{
+  "name": "particle/advertising-sponsor-segments",
+  "display_name": "Particle Advertising Sponsor Segments",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use to read the actual ad reads for a sponsor, then podcasts/segment/transcript for the words of one.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/advertising-sponsor-segments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "<id>",
+        "description": "Sponsor id, or a company slug, domain, or id: a company reference aggregates across every sponsor linked to it."
+      },
+      "limit": {
+        "type": "number",
+        "example": 25,
+        "description": "Maximum records to return."
+      },
+      "since": {
+        "type": "string",
+        "description": "Only episodes published on or after this ISO 8601 date or date-time."
+      },
+      "until": {
+        "type": "string",
+        "description": "Only episodes published before this ISO 8601 date or date-time. A bare date covers that whole UTC day."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque cursor from a previous page. Omit for the first page; return the same filters with it."
+      },
+      "podcast_id": {
+        "type": "string",
+        "description": "Only ads on one show, by slug, id or Apple collection id."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.05
+  },
+  "readme": "# Particle Advertising Sponsor Segments API\n\nReturns individual podcast ad read segments attributed to a specific sponsor, ordered newest first with network promos excluded. It requires a sponsor identifier, company slug, domain, or company ID. Results can be filtered by specific podcast shows and episode publication date ranges.\n\n## Use cases\n\n- Track all recent ad placements run across podcast shows by a target sponsor.\n- Identify individual ad read segment IDs to retrieve their spoken text via [particle/podcasts-segment-transcript](/apis/particle/podcasts-segment-transcript).\n- Monitor a sponsor's campaign frequency and timeline on a specific podcast show.\n- Audit competitor advertising presence and placement timing across historical date ranges.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/advertising-sponsor-segments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Sponsor id, or a company slug, domain, or id: a company reference aggregates across every sponsor linked to it. |\n| `podcast_id` | string | No | Only ads on one show, by slug, id or Apple collection id. |\n| `since` | string | No | Only episodes published on or after this ISO 8601 date or date-time. |\n| `until` | string | No | Only episodes published before this ISO 8601 date or date-time. A bare date covers that whole UTC day. |\n| `limit` | number | No | Maximum records to return. |\n| `cursor` | string | No | Opaque cursor from a previous page. Omit for the first page; return the same filters with it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"50e5e7e5cfd47afc80597908d3eb2473f6fe62623ebba56458d1ea38a2ef83c5\",\n      \"capability\": \"advertising/sponsor/segments\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"Particle has no record with this id. Take ids and slugs from a search response.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"aU2yXeE-oXO\",\n      \"feedbackToken\": \"v1.WyI1MGU1ZTdlNWNmZDQ3YWZjODA1OTc5MDhkM2ViMjQ3M2Y2ZmU2MjYyM2ViYmE1NjQ1OGQxZWEzOGEyZWY4M2M1IiwicGFydGljbGUiLCJhZHZlcnRpc2luZy9zcG9uc29yL3NlZ21lbnRzIiwxNzk3MT...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"particle\",\n      \"providerRequestId\": \"867f85b5-4bf7-4325-80f3-6c086dc57053\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria` | The list of result objects or status envelopes returned for the query. |\n| `alexandria[].alexandriaId` | Unique hex-encoded tracking identifier for this specific request. |\n| `alexandria[].capability` | The API capability name that processed the request, such as 'advertising/sponsor/segments'. |\n| `alexandria[].error.code` | Error code string, such as 'not_found', indicating why the lookup did not return segment records. |\n| `alexandria[].error.message` | Human-readable explanation of the error and guidance on finding valid identifiers. |\n| `alexandria[].error.status` | HTTP status code integer associated with the error response, such as 404. |\n| `alexandria[].feedbackToken` | Cryptographic token string used to submit feedback or report issues for this query. |\n| `alexandria[].provider` | The downstream data engine or provider that handled the segment query. |\n\n## Notes\n\n- Accepts a sponsor ID, company slug, domain, or company ID via `id`; using a company reference aggregates segments across all associated sponsors.\n- Filter publication periods using ISO 8601 strings in `since` and `until`, where a bare date spans the entire UTC day.\n- Supports pagination via `cursor` and allows controlling page volume with `limit` (defaulting up to 25).\n- Pair segment IDs returned by this endpoint with [particle/podcasts-segment-transcript](/apis/particle/podcasts-segment-transcript) to read the full verbatim ad copy.\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.05 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/advertising-sponsor-segments",
+  "created_at": "2026-12-13T12:47:09.558Z"
+}

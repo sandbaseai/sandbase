@@ -57,11 +57,14 @@ Same call via the path form: `POST /v1/api/sam-gov/exclusions-status` with the b
 
 ## Details
 
-Version check of the daily public exclusions extract (SAM_Exclusions_Public_Extract_V2_YYDDD.ZIP, Julian-dated, about 12 MB zip holding a 79 MB CSV): file name as publication_id, S3 Last-Modified, size and ETag from a 1 KB range read through the download route's 303, and the inner CSV's name and sizes from the zip local header. The zip fits the runner cap, so hand_off is false; exclusions_list reads it. record_count is null until a full read.
+This API returns metadata and version details for SAM.gov daily public exclusion extracts, including archive sizes, publication timestamps, and inner CSV details. It optionally accepts a specific extract file name, defaulting to the newest available daily snapshot.
 
-### When to use
+### Use cases
 
-Check for a new daily exclusions snapshot before exclusions_list, or to pin a publication.
+- Check whether a new daily exclusions snapshot is available before running a full data sync.
+- Verify changes in exclusion data by comparing the archive ETag or content hash against stored values.
+- Inspect the list of recently published extract files to pin an earlier snapshot.
+- Determine the uncompressed CSV size to allocate appropriate memory before parsing the archive.
 
 ### Request
 
@@ -124,9 +127,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `publication_id` | The filename of the extract ZIP archive, used as the unique publication identifier. |
+| `etag` | The S3 entity tag of the ZIP archive, used to detect content updates. |
+| `published_at` | The ISO 8601 UTC timestamp indicating when the extract file was published. |
+| `size_bytes` | The total size of the compressed ZIP archive in bytes. |
+| `inner_entry.name` | The filename of the CSV payload contained inside the ZIP archive. |
+| `inner_entry.uncompressed_size` | The uncompressed size of the inner CSV file in bytes. |
+| `files_listed[].display_key` | The filename of an available extract snapshot in the archive index. |
+| `record_count` | The row count of the file, which remains null until an extraction endpoint processes the entire CSV. |
+
 ### Notes
 
-- Data comes from SAM.gov through Firecrawl Alexandria and is returned as the source publishes it.
+- Sending an empty request body automatically targets the most recent daily file.
+- The `record_count` is not evaluated during status checks; use [sam-gov/exclusions-list](/apis/sam-gov/exclusions-list) to read the full dataset and row counts.
+- The `julian_stamp` follows a YYDDD format representing the two-digit year and three-digit day of the year.
+- Data comes from SAM.gov and is returned as the source publishes it.
 
 ### Pricing
 

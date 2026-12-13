@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/clinicaltrials/study` with the body a
 
 ## Details
 
-One study record by NCT number (GET /api/v2/studies/{nctId}). Returns the raw registry record (protocolSection, derivedSection, documentSection, annotationSection; resultsSection only when include_results is true) plus the status dates lifted out. Use fields to request a subset of module or field pieces (e.g. ["StatusModule"]) and keep the response small.
+Returns the complete study record for a clinical trial from ClinicalTrials.gov, including protocol specifications, eligibility criteria, study locations, and optional posted results. It requires either an NCT identifier or a full study URL to locate the record. You can optionally restrict the output to specific modules or sections to minimize payload size.
 
-### When to use
+### Use cases
 
-You have an NCT number (from search, a pasted clinicaltrials.gov/study URL or elsewhere) and need the full protocol, eligibility, locations, outcomes or posted results.
+- Fetch detailed patient eligibility criteria and study site locations for a specific trial identifier.
+- Parse the full study protocol and design specifications discovered via [clinicaltrials/search](/apis/clinicaltrials/search).
+- Extract posted clinical trial outcome measures and statistical results by enabling the results section.
+- Resolve study data directly from user-submitted clinicaltrials.gov links.
 
 ### Request
 
@@ -112,9 +115,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing the execution results or error details for the requested study lookup. |
+| `alexandria[].alexandriaId` | Hexadecimal string identifying the specific platform execution record. |
+| `alexandria[].capability` | Name of the invoked endpoint capability, such as 'clinical-trials/study'. |
+| `alexandria[].error.code` | Machine-readable error category string, returned when input validation fails. |
+| `alexandria[].error.message` | Human-readable description explaining why the study query failed validation. |
+| `alexandria[].error.status` | HTTP status code representing the error response, formatted as an integer. |
+| `alexandria[].provider` | Identifier string representing the underlying data source service. |
+| `alexandria[].workflowRunId` | UUID tracking the execution run of the request. |
+| `creditsCost` | Total integer balance consumed by executing the request. |
+
 ### Notes
 
-- Data comes from ClinicalTrials.gov through Firecrawl Alexandria and is returned as the source publishes it.
+- You must supply exactly one target using either `nct_id` (matching format `^[Nn][Cc][Tt][0-9]{8}$`) or `url`; providing both or neither will result in a 400 error.
+- Posted results are omitted by default to reduce payload size; set `include_results` to `true` or specify `ResultsSection` in `fields` to include them.
+- To retrieve only timeline milestones instead of full protocols, use [clinicaltrials/study-dates](/apis/clinicaltrials/study-dates).
+- Data comes from ClinicalTrials.gov and is returned as the source publishes it.
 
 ### Pricing
 

@@ -61,11 +61,13 @@ Same call via the path form: `POST /v1/api/bestbuy/product` with the body above 
 
 ## Details
 
-Get public Bestbuy product details, displayed price, images, variants and review totals.
+This API retrieves public Best Buy product catalog data, including item names, model numbers, images, current pricing, carrier contracts, and review aggregates. Requests require a single numeric Best Buy SKU identifier passed as a string.
 
-### When to use
+### Use cases
 
-Get public Bestbuy product details, displayed price, images, variants and review totals.
+- Populating an e-commerce catalog with official product titles, model numbers, and high-resolution photo URLs.
+- Comparing upfront customer costs and carrier contract offers across mobile devices.
+- Displaying overall customer rating scores and total review counts on comparison pages.
 
 ### Request
 
@@ -140,9 +142,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `sku` | The unique 6 to 8 digit Best Buy product identifier. |
+| `title` | The full product title as displayed on the storefront. |
+| `observed_at_ms` | Unix epoch timestamp in milliseconds indicating when the product data was captured. |
+| `photos[].url` | Direct URL to a hosted product image asset. |
+| `price.mobile_contracts[].carrierCode` | Identifier code for the cellular carrier associated with a hardware contract option. |
+| `review_summary.rating` | The average customer review score on a 5-point scale. |
+| `seller.classification` | Fulfillment classification indicating whether the item is sold directly by Best Buy (1P) or a marketplace seller. |
+
 ### Notes
 
-- Data comes from Best Buy through Firecrawl Alexandria and is returned as the source publishes it.
+- The SKU must be formatted as a numeric string between 6 and 8 digits matching the regex pattern ^[0-9]{6,8}$.
+- Timestamps are provided as Unix epoch times in milliseconds.
+- To access individual written customer feedback and ratings, refer to [bestbuy/reviews](/apis/bestbuy/reviews).
+- To inspect local pickup and fulfillment stock for a product, use [bestbuy/availability](/apis/bestbuy/availability).
+- Data comes from Best Buy and is returned as the source publishes it.
 
 ### Pricing
 

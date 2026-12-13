@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/usda-fooddata/search-foods-by-nutrien
 
 ## Details
 
-Nutrient-centric search (POST /portal-data/external/nutrientList/search, the web portal's 'Nutrient search'): the foods that carry a value for one nutrient, ranked by amount per 100 g, optionally restricted to data types. Takes the nutrient id from `list_nutrients` (e.g. 1176 Biotin, 1096 Chromium, 1102 Molybdenum, 1100 Iodine, 1210 Tryptophan, 1051 Water), not the nutrient number. Returns the nutrient's reference identity and unit, the matching foods with their FDC id, data type, native identifier (NDB number, UPC/GTIN or food code), value and the portal's household measure, plus `counts_by_data_type` (matching foods per data type across all types). This is the tool for coverage questions: which Foundation or SR Legacy foods have biotin at all. An unknown nutrient id is `not_found`; a nutrient no food carries is a valid empty result. 25 results per page by default (1-100).
+Returns foods containing data for a specific nutrient, ordered by the amount present per 100 grams. It requires an internal FoodData Central nutrient ID and supports optional filtering by data type and pagination parameters.
 
-### When to use
+### Use cases
 
-To find which foods have data for a specific nutrient, or the richest sources of it; `get_food` then gives the full record.
+- Identify which foods contain the highest concentration of a specific micronutrient like biotin or iodine.
+- Verify whether any Foundation or SR Legacy food items carry reported measurements for a target nutrient.
+- Retrieve the FDC identifiers for rich nutrient sources to look up full nutritional profiles via [usda-fooddata/get-food](/apis/usda-fooddata/get-food).
+- Inspect the distribution of reported nutrient data across different FoodData Central data types.
 
 ### Request
 
@@ -137,9 +140,22 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].capability` | The name of the executed capability, in this case 'foods/search_foods_by_nutrient'. |
+| `alexandria[].error.code` | The machine-readable error string, such as 'not_found' when querying an unrecognized nutrient ID. |
+| `alexandria[].error.message` | A human-readable explanation of the error indicating why the lookup failed. |
+| `alexandria[].error.status` | The HTTP status code corresponding to the error, such as 404 for a missing resource. |
+| `alexandria[].providerRequestId` | The unique request tracking identifier assigned by the provider. |
+
 ### Notes
 
-- Data comes from USDA FoodData through Firecrawl Alexandria and is returned as the source publishes it.
+- The nutrient_id parameter requires the internal FoodData Central nutrient ID, which can be retrieved using [usda-fooddata/list-nutrients](/apis/usda-fooddata/list-nutrients), rather than the nutrient number.
+- Results default to 25 items per page sorted descending by nutrient value, with allowable page_size values between 1 and 100.
+- Querying an unknown nutrient ID results in a 404 not_found error, whereas a valid nutrient ID with no matching foods returns an empty result set.
+- Data comes from USDA FoodData and is returned as the source publishes it.
 
 ### Pricing
 

@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/ungm/search-unspsc` with the body abo
 
 ## Details
 
-Search the UNSPSC category taxonomy UNGM uses to classify notices and awards, by keyword. Returns the matching categories with their UNGM node ids (the value search_notices takes in `unspsc_ids`), UNSPSC codes, titles, depth and whether each row is a match or an ancestor shown for context.
+The UNGM Search Unspsc API searches the United Nations Global Marketplace UNSPSC taxonomy using keyword queries. It returns matching commodity and service categories along with their hierarchical context, UNSPSC codes, and UNGM node identifiers. A single string query parameter is required.
 
-### When to use
+### Use cases
 
-To turn a product or service keyword (`solar`, `vaccines`, `consulting`) into UNSPSC node ids before filtering search_notices. Only rows with `selectable: true` (family level and below) can be used as filters.
+- Translate product keywords like 'solar' or 'medical' into UNGM taxonomy node IDs.
+- Retrieve valid category filters to pass into the procurement notice search API.
+- Explore the parent-child hierarchy and depth of UNGM-supported UNSPSC classifications.
+- Verify whether a specific category node is selectable at the family level or below.
 
 ### Request
 
@@ -108,9 +111,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Total number of records returned, including both keyword matches and contextual ancestor categories. |
+| `match_count` | Number of categories in the results that directly matched the query string. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the search data was generated. |
+| `query` | The search keyword passed in the request. |
+| `records[].code` | The standard UNSPSC classification code or group letter identifier. |
+| `records[].depth` | The integer depth level in the taxonomy tree, starting at 0 for root or top-level segments. |
+| `records[].is_match` | True if the category directly matched the search query, or false if it is an ancestor included for hierarchy context. |
+| `records[].node_id` | Internal UNGM integer identifier used as an input filter in notice and award searches. |
+| `records[].selectable` | True if the node can be used as an active search filter; false for broad, non-selectable parent tiers. |
+| `records[].title` | The descriptive text name of the UNSPSC category. |
+
 ### Notes
 
-- Data comes from UNGM through Firecrawl Alexandria and is returned as the source publishes it.
+- Only records with `selectable: true` can be supplied to the `unspsc_ids` parameter in [ungm/search-notices](/apis/ungm/search-notices).
+- Results include ancestor nodes with `is_match: false` to retain the taxonomy hierarchy leading to the matched item.
+- If no category matches the search term, `match_count` is 0 and `records` will be empty.
+- Data comes from UNGM and is returned as the source publishes it.
 
 ### Pricing
 

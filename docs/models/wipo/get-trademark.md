@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/wipo/get-trademark` with the body abo
 
 ## Details
 
-One trademark record by its ST.13 identifier (GET /doc): mark text, office and designated territories, status with status date, application / registration / publication / expiry dates, goods and services per Nice class with terms in the record's languages, applicants and representatives with country and address (addresses the office publishes only as images are flagged, not transcribed), prosecution events, logo ids.
+Returns a complete trademark record retrieved by its ST.13 record identifier. It provides mark details, filing and registration dates, Nice classification terms, applicant and representative details, and prosecution history. Pass an ST.13 identifier and an optional two-letter language code to specify label localization.
 
-### When to use
+### Use cases
 
-After search_trademarks, with a result's st13.
+- Fetch detailed trademark information after identifying candidate records using search_trademarks.
+- Verify the legal status, registration date, and expiry date of a specific brand filing.
+- Inspect the designated Nice goods and services classifications and their localized term descriptions.
+- Extract applicant and legal representative names and country codes for IP portfolio audits.
 
 ### Request
 
@@ -197,9 +200,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `st13` | The standard ST.13 unique identifier assigned to the trademark record. |
+| `brand_names[].text` | The literal mark or brand name string in the specified language. |
+| `status` | The current legal status of the mark, such as Registered. |
+| `status_date` | The date when the current status took effect, formatted as YYYY-MM-DD. |
+| `goods_services.classes[].code` | The Nice classification numeric class code for the covered goods or services. |
+| `goods_services.classes[].terms[].text` | The localized description of goods and services covered under the associated class code. |
+| `applicants[].names[].text` | The legal name of the applicant entity or individual. |
+| `events[].gbd_kind` | The standardized lifecycle event category, such as Filed, Published, or Registered. |
+| `thumbnail_urls[]` | Direct URL string pointing to an image thumbnail of the trademark logo. |
+
 ### Notes
 
-- Data comes from WIPO Brand Database through Firecrawl Alexandria and is returned as the source publishes it.
+- Obtain ST.13 identifiers by querying [wipo/search-trademarks](/apis/wipo/search-trademarks).
+- The `st13` parameter requires an uppercase two-letter country or office code followed by 8 to 30 alphanumeric characters.
+- Addresses may return null values for text fields with `rasterized_only` set to true when the filing office stores them solely as images.
+- The `lang` parameter controls label localization, but original brand names and classification descriptions remain in their source languages.
+- Data comes from WIPO Brand Database and is returned as the source publishes it.
 
 ### Pricing
 

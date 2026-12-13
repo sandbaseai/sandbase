@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/influencers-club/dictionary-audience-
 
 ## Details
 
-Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
+This API returns a list of standardized audience interest categories available for creator and audience filtering. It accepts optional search and offset query parameters to find specific interest categories and handle pagination. Callers receive an array of interest objects without nested metadata.
 
-### When to use
+### Use cases
 
-Audience Interests. One upstream call, 0 Firecrawl credits. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/dictionary/public_v1_discovery_classifier_audience_interests_list
+- Populate audience interest filter dropdowns in influencer discovery platforms.
+- Validate user-entered interest keywords against standardized taxonomy terms before searching.
+- Search for specific interest niches like photography or fashion using keyword queries.
+- Map third-party audience interest categories to the platform's recognized interest definitions.
 
 ### Request
 
@@ -94,9 +97,19 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[].name` | The standardized display name of the audience interest category. |
+
 ### Notes
 
-- Data comes from Influencers.club through Firecrawl Alexandria and is returned as the source publishes it.
+- The search parameter performs text matching on interest names.
+- Pagination is controlled using the numeric offset parameter.
+- When no parameters are provided, the API returns the initial list of audience interest categories.
+- To look up brand-specific category classifications instead, see [influencers-club/dictionary-audience-brand-categories](/apis/influencers-club/dictionary-audience-brand-categories).
+- Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing
 

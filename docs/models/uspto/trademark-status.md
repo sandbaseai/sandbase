@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/uspto/trademark-status` with the body
 
 ## Details
 
-Trademark Status and Document Retrieval (tsdr.uspto.gov) record for one application serial number or registration number: mark text, status code and description, key dates, owners, goods and services by class, and prosecution history.
+This API retrieves USPTO Trademark Status and Document Retrieval (TSDR) data for a single trademark, including mark text, prosecution history, ownership details, and goods and services classifications. Requests require either an 8-digit application serial number or a 6- to 8-digit registration number. Exactly one of these two identification parameters must be supplied.
 
-### When to use
+### Use cases
 
-You have a serial or registration number and need the current status and parties of the mark.
+- Checking the current filing status and renewal deadlines for a registered trademark number.
+- Tracking office actions and prosecution events on a pending trademark application.
+- Verifying registered owner entity names and correspondence addresses for legal due diligence.
+- Inspecting goods and services descriptions across international classes for an active mark.
 
 ### Request
 
@@ -90,27 +93,43 @@ Real response for the request above, trimmed: lists keep their first item and lo
 {
   "alexandria": [
     {
-      "alexandriaId": "066d1abf1bfed8211125d018f27822cd637961d7093d12028d4ee8cf876b5a17",
+      "alexandriaId": "117ee6f39078e0d66277c86e02a5b559b3e7eac782dd9a0ddf1750ee912c3fee",
       "capability": "intellectual-property/trademark_status",
       "error": {
         "code": "invalid_option",
         "message": "The workflow rejected these input options: one of `serial_number` or `registration_number` is required",
         "status": 400
       },
-      "feedbackRef": "aUwdzYDtfHy",
-      "feedbackToken": "v1.WyIwNjZkMWFiZjFiZmVkODIxMTEyNWQwMThmMjc4MjJjZDYzNzk2MWQ3MDkzZDEyMDI4ZDRlZThjZjg3NmI1YTE3IiwidXNwdG8tZ292IiwiaW50ZWxsZWN0dWFsLXByb3BlcnR5L3RyYWRlbWFya19zdG...",
+      "feedbackRef": "aiK4B_f8CfW",
+      "feedbackToken": "v1.WyIxMTdlZTZmMzkwNzhlMGQ2NjI3N2M4NmUwMmE1YjU1OWIzZTdlYWM3ODJkZDlhMGRkZjE3NTBlZTkxMmMzZmVlIiwidXNwdG8tZ292IiwiaW50ZWxsZWN0dWFsLXByb3BlcnR5L3RyYWRlbWFya19zdG...",
       "provider": "uspto-gov",
-      "providerRequestId": "94319110-c833-40dc-8d24-8ff4c60796a8",
-      "workflowRunId": "94319110-c833-40dc-8d24-8ff4c60796a8"
+      "providerRequestId": "a20c77ba-6819-4ef6-a34c-8a584be7f6f0",
+      "workflowRunId": "a20c77ba-6819-4ef6-a34c-8a584be7f6f0"
     }
   ],
   "creditsCost": 0
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing execution outputs and processing metadata for the submitted trademark query. |
+| `alexandria[].alexandriaId` | Unique hex-encoded string identifier for the execution record. |
+| `alexandria[].capability` | Name of the service capability invoked, such as intellectual-property/trademark_status. |
+| `alexandria[].error.code` | Machine-readable string error code identifying validation or processing failures. |
+| `alexandria[].error.message` | Plain-text explanation describing why the request failed validation or execution. |
+| `alexandria[].error.status` | Numeric HTTP error code associated with the processing failure, such as 400. |
+| `alexandria[].provider` | Identifier string for the source provider system, such as uspto-gov. |
+| `alexandria[].workflowRunId` | UUID tracking the execution run of the request workflow. |
+
 ### Notes
 
-- Data comes from USPTO through Firecrawl Alexandria and is returned as the source publishes it.
+- You must provide exactly one parameter: either `serial_number` (an 8-digit string) or `registration_number` (a 6- to 8-digit string).
+- If you do not have a serial or registration number, search by text or owner using [uspto/trademark-search](/apis/uspto/trademark-search).
+- To view recorded assignments, conveyances, or changes of ownership for a mark, use [uspto/assignments](/apis/uspto/assignments).
+- Data comes from USPTO and is returned as the source publishes it.
 
 ### Pricing
 

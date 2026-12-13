@@ -1,0 +1,70 @@
+{
+  "name": "particle/podcasts-transcript",
+  "display_name": "Particle Podcasts Transcript",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use to read a whole episode rather than the excerpt a search returned.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/podcasts-transcript"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "<id>",
+        "description": "Episode slug or id: episode.id on a search match, or id on an episode list row. A podcast slug is not an episode id."
+      },
+      "end": {
+        "type": "number",
+        "example": 10,
+        "description": "Clip to lines ending by this offset in seconds."
+      },
+      "start": {
+        "type": "number",
+        "example": 10,
+        "description": "Clip to lines starting at this offset in seconds."
+      },
+      "format": {
+        "type": "string",
+        "example": "dialogue",
+        "description": "Output format: dialogue (speaker-attributed JSON lines, the shape described here), text (Speaker: text lines), or srt (SubRip). The text and srt bodies are not the lines shape."
+      },
+      "speaker": {
+        "type": "string",
+        "description": "Only lines from this speaker: a full or partial name, case-insensitive, or an entity id or slug."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.03
+  },
+  "readme": "# Particle Podcasts Transcript API\n\nThe Particle Podcasts Transcript API retrieves the full dialogue or raw transcript for a specific podcast episode. It requires an episode ID or slug and supports filtering by speaker name and time offsets. Depending on the requested format, it returns structured, speaker-labeled JSON lines, plain text, or SRT subtitle data.\n\n## Use cases\n\n- Reading the full spoken conversation of an episode identified via search.\n- Exporting timestamped SRT subtitle files for video or podcast playback synchronization.\n- Extracting dialogue spoken exclusively by a single guest or host using the speaker filter.\n- Analyzing specific episode segments by clipping transcripts to start and end second offsets.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/podcasts-transcript\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Episode slug or id: episode.id on a search match, or id on an episode list row. A podcast slug is not an episode id. |\n| `format` | string | No | Output format: dialogue (speaker-attributed JSON lines, the shape described here), text (Speaker: text lines), or srt (SubRip). The text and srt bodies are not the lines shape. |\n| `speaker` | string | No | Only lines from this speaker: a full or partial name, case-insensitive, or an entity id or slug. |\n| `start` | number | No | Clip to lines starting at this offset in seconds. |\n| `end` | number | No | Clip to lines ending by this offset in seconds. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"17e55bc90502c6a4b3443faba013bb3935680c2c648f7d54d2d92ef4d4314665\",\n      \"capability\": \"podcasts/transcript\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"Particle has no record with this id. Take ids and slugs from a search response.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"aNmFTxgPYjH\",\n      \"feedbackToken\": \"v1.WyIxN2U1NWJjOTA1MDJjNmE0YjM0NDNmYWJhMDEzYmIzOTM1NjgwYzJjNjQ4ZjdkNTRkMmQ5MmVmNGQ0MzE0NjY1IiwicGFydGljbGUiLCJwb2RjYXN0cy90cmFuc2NyaXB0IiwxNzk3MTgwOTA0XQ.pxN...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"particle\",\n      \"providerRequestId\": \"17e72456-9cb8-4df1-8d25-507b1635f6bd\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria[]` | List containing the response status, execution metadata, and payload details for the transcript query. |\n| `alexandria[].alexandriaId` | Unique internal identifier assigned to this query execution. |\n| `alexandria[].capability` | Name of the requested API capability, which is 'podcasts/transcript'. |\n| `alexandria[].error.code` | Machine-readable error string, such as 'not_found', returned when the requested episode is missing. |\n| `alexandria[].error.message` | Human-readable description explaining why the request failed. |\n| `alexandria[].error.status` | HTTP status code corresponding to the error, such as 404. |\n| `alexandria[].feedbackRef` | Alphanumeric reference key used to submit feedback about this specific request. |\n| `alexandria[].provider` | Identifier of the data provider fulfilling the request, such as 'particle'. |\n| `alexandria[].providerRequestId` | UUID assigned by the upstream provider for tracing the request. |\n\n## Notes\n\n- The 'id' parameter must be an episode ID or slug (often retrieved from [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search)), not a top-level podcast show slug.\n- The 'format' parameter accepts 'dialogue' for speaker-attributed JSON lines, 'text' for plain speaker lines, and 'srt' for SubRip subtitle format.\n- Time filters ('start' and 'end') accept offsets defined in seconds to clip the returned transcript to a specific window.\n- If you only need a brief preview rather than the entire episode, use [particle/podcasts-transcript-preview](/apis/particle/podcasts-transcript-preview).\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.03 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/podcasts-transcript",
+  "created_at": "2026-12-13T12:49:38.213Z"
+}

@@ -70,11 +70,14 @@ Same call via the path form: `POST /v1/api/house-clerk/member-vote` with the bod
 
 ## Details
 
-How one House member, identified by Bioguide ID, voted on a given roll call (congress, session, roll call number), with the vote's question, legislation, type, result, date and totals. Read from the same roll call XML as `vote`.
+The House Clerk Member Vote API returns a specific U.S. House representative's vote position on an individual roll call, alongside vote metadata such as the question, legislation, and vote totals. Requests require the member's Bioguide ID, Congress number, session number, and roll call number.
 
-### When to use
+### Use cases
 
-Answering 'how did member X vote on roll call N of session S of the Cth Congress'.
+- Checking how a specific representative voted on a landmark roll call vote.
+- Verifying a member's voting record against published roll call results for constituent scorecards.
+- Auditing attendance by confirming whether a representative was present, absent, or abstaining on a vote.
+- Displaying individual voting decisions alongside overall tally results in legislative tracking apps.
 
 ### Request
 
@@ -122,9 +125,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of provider responses and execution details returned for the query. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the query execution. |
+| `alexandria[].capability` | Identifier of the specific provider capability invoked, such as legislative-votes/member_vote. |
+| `alexandria[].error.code` | Machine-readable error classification string returned when an execution failure occurs. |
+| `alexandria[].error.message` | Plain-text explanation describing the failure cause. |
+| `alexandria[].error.status` | HTTP status code associated with the provider error. |
+| `alexandria[].provider` | Identifier string representing the upstream data source provider. |
+
 ### Notes
 
-- Data comes from House Clerk through Firecrawl Alexandria and is returned as the source publishes it.
+- The `bioguide_id` parameter must match the format of an initial letter followed by six digits (for example, O000172).
+- `congress`, `session_param`, and `roll` must be supplied as numbers.
+- To inspect all member positions for a roll call instead of a single representative, use [house-clerk/vote](/apis/house-clerk/vote).
+- To browse multiple votes cast across a session for a member, use [house-clerk/member-votes](/apis/house-clerk/member-votes).
+- Data comes from House Clerk and is returned as the source publishes it.
 
 ### Pricing
 

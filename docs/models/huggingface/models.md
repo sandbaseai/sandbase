@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/huggingface/models` with the body abo
 
 ## Details
 
-Search and list models by free text, author, task (pipeline tag), library, language, license and tags, sorted by downloads, likes, trending, last modified or created; up to 100 per page with an opaque cursor for the next page. Each result carries license, downloads, likes, gating and tags.
+This API searches and lists machine learning models hosted on the Hugging Face Hub. It accepts filters for author, task pipeline, library, language, license, free-text search, and tags, returning metadata including download counts, likes, and gating status. Results are sorted descending by metrics like downloads, likes, or update dates and paginated via a cursor.
 
-### When to use
+### Use cases
 
-Search and list models by free text, author, task (pipeline tag), library, language, license and tags, sorted by downloads, likes, trending, last modified or created; up to 100 per page with an opaque cursor for the next page. Each result carries license, downloads, likes, gating and tags.
+- Find the most popular open-source models for a specific pipeline task like text-generation or sentence-similarity.
+- Filter models compatible with a specific framework or library such as sentence-transformers or diffusers.
+- Audit models published by a specific organization to monitor their usage, licenses, and update activity.
+- Discover trending or newly released models that use permissive licenses like Apache 2.0 or MIT.
 
 ### Request
 
@@ -161,9 +164,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of model records returned in the current response page. |
+| `has_more` | Boolean flag indicating whether additional matching models are available on subsequent pages. |
+| `next_cursor` | Opaque cursor string to pass into the cursor parameter to retrieve the next page of results. |
+| `results[].id` | The unique repository identifier for the model, formatted as author/model-name. |
+| `results[].pipeline_tag` | The machine learning task category associated with the model, such as sentence-similarity or automatic-speech-recognition. |
+| `results[].downloads_30d` | Total count of model downloads recorded over the preceding 30 days. |
+| `results[].downloads_all_time` | Total cumulative model download count across all time. |
+| `results[].likes` | The total number of user likes received by the model repository. |
+| `results[].gated` | Boolean indicating whether access to the model repository requires user agreement or approval. |
+| `results[].last_modified` | ISO 8601 timestamp representing the last time the repository was updated. |
+
 ### Notes
 
-- Data comes from Hugging Face through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination uses the opaque `next_cursor` string passed into the `cursor` parameter; page size can be set up to 100 via `limit`.
+- Sort order is always descending based on the chosen `sort` key, such as downloads, likes, trending, or creation date.
+- To retrieve full details or README metadata for an individual model found here, use [huggingface/model](/apis/huggingface/model) or [huggingface/card](/apis/huggingface/card).
+- Data comes from Hugging Face and is returned as the source publishes it.
 
 ### Pricing
 

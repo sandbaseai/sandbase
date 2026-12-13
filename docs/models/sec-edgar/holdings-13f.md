@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/holdings-13f` with the body
 
 ## Details
 
-Form 13F-HR holdings of an institutional investment manager: every position from the XML information table (issuer, class, CUSIP, value, shares or principal, put/call, discretion, voting authority). Defaults to the latest 13F-HR; pick a quarter with report_date or a filing with accession_number. Values are whole USD for filings since 2023-01-03 and thousands before.
+This API retrieves Form 13F-HR institutional investment manager holdings from SEC EDGAR XML tables, providing position-level data including issuer name, share class, CUSIP, position value, share counts, and voting authority. Filers are identified using an SEC Central Index Key (CIK), exchange ticker, or entity name. By default, it returns positions from the manager's most recent 13F-HR filing, but specific quarters or filings can be targeted using a report date or accession number.
 
-### When to use
+### Use cases
 
-Form 13F-HR holdings of an institutional investment manager: every position from the XML information table (issuer, class, CUSIP, value, shares or principal, put/call, discretion, voting authority). Defaults to the latest 13F-HR; pick a quarter with report_date or a filing with accession_number. Values are whole USD for filings since 2023-01-03 and thousands before.
+- Track quarterly equity portfolio adjustments and position sizes of institutional investment managers.
+- Monitor institutional holdings and voting discretion for specific securities via their CUSIP.
+- Inspect disclosed put and call option holdings held by institutional funds.
+- Retrieve historical quarter-end portfolio snapshots using specific report dates or accession numbers.
 
 ### Request
 
@@ -139,9 +142,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing execution metadata, provider information, and query results or error details. |
+| `alexandria[].alexandriaId` | Unique tracking string identifying the individual execution record. |
+| `alexandria[].capability` | The specific capability executed, such as filings/holdings_13f. |
+| `alexandria[].error.code` | Machine-readable error identifier indicating why a request failed, such as not_found. |
+| `alexandria[].error.message` | Text explanation describing why data could not be returned for the specified identifier. |
+| `alexandria[].error.status` | Numeric HTTP-equivalent status code for the operation outcome. |
+| `alexandria[].provider` | Identifier of the underlying provider used to satisfy the query. |
+| `alexandria[].providerRequestId` | Identifier assigned to trace the request within the provider's system. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- Targets can be selected using `cik`, `ticker`, or `name`. Entities that do not file Form 13F-HR (such as non-institutional corporations) return a 404 error with the `not_found` error code.
+- Reported position values use whole US dollars for filings submitted on or after 2023-01-03, and thousands of US dollars for filings submitted prior to that date.
+- Results can be paginated using `limit` and `offset`, or isolated to a single filing using `accession_number` (formatted as `##########-##-######`) or `report_date` (formatted as `YYYY-MM-DD`).
+- To find accession numbers or inspect non-13F filings for an entity, query [sec-edgar/filings](/apis/sec-edgar/filings).
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

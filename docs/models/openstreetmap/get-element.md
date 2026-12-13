@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/openstreetmap/get-element` with the b
 
 ## Details
 
-Fetch one OSM element by type and id from the OSM API v0.6 (`GET www.openstreetmap.org/api/0.6/{type}/{id}.json`): version, timestamp, changeset, editor, tags, node coordinates, way node ids or relation members. With `full: true` on a way or relation (`/full.json`) the referenced nodes (and member ways) come back in `related`, so the geometry can be rebuilt.
+The OpenStreetMap Get Element API returns metadata, coordinates, tags, and member references for a specific OpenStreetMap element. It requires the numeric element ID and the element type (`node`, `way`, or `relation`). Setting the optional `full` parameter retrieves nested nodes and ways to reconstruct geometries.
 
-### When to use
+### Use cases
 
-Detail for an id returned by `search_elements`, `geocode` or `map_bbox`; `full` for a way or boundary geometry.
+- Retrieve complete metadata and coordinate details for an element ID found using [openstreetmap/geocode](/apis/openstreetmap/geocode).
+- Fetch all member nodes of a way using the `full` flag to reconstruct its polyline geometry.
+- Inspect current key-value tags and user attribution for a known landmark or boundary relation.
+- Check the latest changeset and edit timestamp for a specific element retrieved from [openstreetmap/map-bbox](/apis/openstreetmap/map-bbox).
 
 ### Request
 
@@ -122,9 +125,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `element.id` | The numeric OpenStreetMap identifier for the element. |
+| `element.type` | The element type, which is one of `node`, `way`, or `relation`. |
+| `element.lat` | The latitude of the node in decimal degrees. |
+| `element.lon` | The longitude of the node in decimal degrees. |
+| `element.version` | The current version number of the element. |
+| `element.changeset` | The ID of the changeset in which this version of the element was committed. |
+| `element.timestamp` | The ISO 8601 UTC timestamp recording when the element was last modified. |
+| `element.tags` | A key-value dictionary of descriptive OpenStreetMap tags assigned to the element. |
+| `related` | An array of referenced child elements, populated when querying a way or relation with `full` set to true. |
+| `observed_at_ms` | The Unix timestamp in milliseconds indicating when the element data was fetched. |
+
 ### Notes
 
-- Data comes from OpenStreetMap through Firecrawl Alexandria and is returned as the source publishes it.
+- The `full` parameter cannot be set to true when requesting `node` elements; it is only valid for `way` and `relation` types.
+- When `full` is set to true on a way or relation, member nodes and ways are returned in the `related` array instead of the main `element` object.
+- To inspect the complete edit log and previous versions of an element instead of just the latest state, use [openstreetmap/element-history](/apis/openstreetmap/element-history).
+- Data comes from OpenStreetMap and is returned as the source publishes it.
 
 ### Pricing
 

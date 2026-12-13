@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/fireround/companies-search` with the 
 
 ## Details
 
-One page of companies under `data`, one row per company, with `total` and `next_page` beside it (null on the last page). When a name matched nothing, `did_you_mean` lists up to three near names (`id`, `name`) to retry with.
+Fireround Companies Search returns a paginated list of venture-backed private companies matching filters like sector, stage, location, and recent funding dates. Each company record provides basic profile details, total funding raised in USD millions, and summary information on its most recent funding round. All search and filter parameters are optional.
 
-### When to use
+### Use cases
 
-Find startups and other venture-backed private companies by sector, stage, location (headquarters city or country), what the company does, or when they last raised, one row per company: which fintech startups in London raised this month, the most-funded AI infrastructure companies, seed-stage climate companies in Germany. Each carries its headquarters, sector, what it does, total raised, round count and newest round; use companies/profile for one company's valuation and full funding. Coverage limit: Fireround tracks rounds announced from 2026 onward. It holds a few thousand companies, most of them startups that raised in 2026, and earlier rounds only for some of those. Most companies, and most rounds before 2026, are not on record, so a lookup of an arbitrary company's full funding history, its pre-2026 rounds, an investor's whole portfolio or acquisitions usually returns nothing here; use a company-data provider with historical funding coverage for those.
+- Find seed-stage artificial intelligence companies based in Germany that raised funding recently.
+- List fintech startups in London that completed a funding round within the last 30 days.
+- Rank consumer-sector companies by total capital raised in descending order.
+- Search for companies matching specific keywords across their name, description, domain, and headquarters.
 
 ### Request
 
@@ -121,9 +124,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].id` | Unique slug identifier for the company. |
+| `data[].name` | Official registered name of the company. |
+| `data[].description` | Text summary explaining what the company does. |
+| `data[].domain` | Web domain of the company, or null if unlisted. |
+| `data[].headquarters` | City, state or region, and country where the company is headquartered. |
+| `data[].sector` | Industry classification assigned to the company, or null if unclassified. |
+| `data[].total_raised_usd_millions` | Cumulative funding raised across all recorded rounds, expressed in millions of USD. |
+| `data[].rounds_total` | Total count of funding rounds tracked for the company. |
+| `data[].latest_round.announced_on` | Announcement date of the company's most recent funding round in YYYY-MM-DD format. |
+| `data[].latest_round.stage` | Standardized category for the latest round, such as seed, series_a, or other. |
+
 ### Notes
 
-- Data comes from Fireround through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination is controlled using `page` (starting at 1) and `limit` (between 1 and 100, default 20), with `next_page` returning null on the last page.
+- When a company search matches no names, the response includes a `did_you_mean` array containing up to three suggested company IDs and names.
+- Coverage is restricted primarily to funding rounds announced from 2026 onward, so historical pre-2026 data is largely unavailable.
+- For valuation figures and comprehensive round-by-round histories, query [fireround/companies-profile](/apis/fireround/companies-profile) or [fireround/companies-rounds](/apis/fireround/companies-rounds).
+- Data comes from Fireround and is returned as the source publishes it.
 
 ### Pricing
 

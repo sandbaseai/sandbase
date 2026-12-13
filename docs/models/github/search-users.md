@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/github/search-users` with the body ab
 
 ## Details
 
-Search public GitHub users and organizations by free text (matched against login and name only) and qualifiers: location, primary language, follower count, repository count, account creation date and account type, sorted by best match, followers, repositories or join date. Returns one page of logins with profile URLs; call user for a profile. total_count is GitHub's overall match count, capped at 1000 reachable results (page * per_page <= 1000). Searching by email address (an @ in the query or in:email) is refused, following GitHub's Acceptable Use Policy. Keyless search is limited to 10 requests per minute per IP; a qualifier value GitHub rejects fails with invalid_input and GitHub's message.
+This API searches public GitHub user and organization accounts using keywords and qualification filters. Requests require at least one search criterion such as query, location, language, followers, repos, created, or type. The endpoint returns matching account identifiers and profile links paginated by match rank, follower count, repository count, or join date.
 
-### When to use
+### Use cases
 
-Search public GitHub users and organizations by free text (matched against login and name only) and qualifiers: location, primary language, follower count, repository count, account creation date and account type, sorted by best match, followers, repositories or join date. Returns one page of logins with profile URLs; call user for a profile. total_count is GitHub's overall match count, capped at 1000 reachable results (page * per_page <= 1000). Searching by email address (an @ in the query or in:email) is refused, following GitHub's Acceptable Use Policy. Keyless search is limited to 10 requests per minute per IP; a qualifier value GitHub rejects fails with invalid_input and GitHub's message.
+- Find developers located in a specific city who primarily publish repositories in a designated programming language.
+- Identify organizations that manage more than a target number of public repositories.
+- Discover high-influence contributors by setting a minimum follower count threshold.
+- Monitor newly registered accounts created within a specific calendar date range.
 
 ### Request
 
@@ -108,15 +111,15 @@ Real response for the request above, trimmed: lists keep their first item and lo
 {
   "alexandria": [
     {
-      "alexandriaId": "56ee91c3585c29f16e2fd596edeb79f1ee37baa009c86484a43a218863b0503d",
+      "alexandriaId": "68bda6353ddb1f7a2d06578fef48403761ba0fb200f2560d1c11a5257bbb0c36",
       "capability": "repositories/search_users",
       "error": {
         "code": "missing_option",
         "message": "repositories/search_users requires one of query or location or language or followers or repos or created or type.",
         "status": 400
       },
-      "feedbackRef": "apm6EB6o4P5",
-      "feedbackToken": "v1.WyI1NmVlOTFjMzU4NWMyOWYxNmUyZmQ1OTZlZGViNzlmMWVlMzdiYWEwMDljODY0ODRhNDNhMjE4ODYzYjA1MDNkIiwiZ2l0aHViLWNvbSIsInJlcG9zaXRvcmllcy9zZWFyY2hfdXNlcnMiLDE3OTcxMj...",
+      "feedbackRef": "aZEgiRmmtfr",
+      "feedbackToken": "v1.WyI2OGJkYTYzNTNkZGIxZjdhMmQwNjU3OGZlZjQ4NDAzNzYxYmEwZmIyMDBmMjU2MGQxYzExYTUyNTdiYmIwYzM2IiwiZ2l0aHViLWNvbSIsInJlcG9zaXRvcmllcy9zZWFyY2hfdXNlcnMiLDE3OTcxOD...",
       "provider": "github-com"
     }
   ],
@@ -124,9 +127,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of provider execution responses and query outcomes. |
+| `alexandria[].alexandriaId` | Unique hex identifier assigned to the specific query execution. |
+| `alexandria[].capability` | Name of the invoked operation capability, such as repositories/search_users. |
+| `alexandria[].error.code` | Machine-readable error category string returned when parameters are invalid or missing. |
+| `alexandria[].error.message` | Explanation of the failure, including any missing required query options. |
+| `alexandria[].error.status` | HTTP status code representing the result state, such as 400 for bad input. |
+| `alexandria[].feedbackRef` | Alphanumeric reference token for tracking and logging the execution. |
+| `alexandria[].feedbackToken` | Encoded security token associated with this query transaction. |
+| `alexandria[].provider` | Source provider identifier associated with the request, such as github-com. |
+
 ### Notes
 
-- Data comes from GitHub through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests must include at least one filter parameter among query, location, language, followers, repos, created, or type.
+- Pagination is limited to a maximum depth where page multiplied by per_page does not exceed 1,000 results.
+- Queries containing an '@' character or the 'in:email' qualifier are rejected.
+- To search for repositories rather than account profiles, use [github/search-repos](/apis/github/search-repos).
+- Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing
 

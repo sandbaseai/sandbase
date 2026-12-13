@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/etsy/listing-variations` with the bod
 
 ## Details
 
-Variation properties of a listing (for example size or finish) with each value's availability and its price and price difference in the requested currency. Values carry undiscounted list prices; during a sale apply the listing's discount. has_variation_pricing is derived from the prices themselves, and prices_exact is false when Etsy marks the listing variation-priced but publishes the same base price for every option. An empty properties list means the listing has no variations.
+This endpoint returns selectable variation options—such as sizes, materials, or finishes—for an Etsy listing, along with their availability and prices in a specified currency. It requires a numeric `listing_id` and accepts an optional `currency` code. It is used when an item indicates variation pricing or when full buyer configuration options are needed.
 
-### When to use
+### Use cases
 
-A listing shows has_variation_pricing or you need the option values a buyer can pick. Needs a listing id from listing or similar_listings.
+- Displaying selectable product attributes like size and color on an item detail page.
+- Calculating price adjustments across different listing configurations.
+- Checking item stock availability for specific option combinations.
+- Auditing list prices for each variation tier across a merchant's inventory.
 
 ### Request
 
@@ -131,9 +134,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `creditsCost` | The credit cost charged for this request. |
+| `alexandria[].alexandriaId` | A unique identifier for the execution record. |
+| `alexandria[].capability` | The capability executed for the request, identifying the specific operation. |
+| `alexandria[].provider` | The provider name associated with the listing data. |
+| `alexandria[].error.code` | A short error string indicating the failure reason, such as `not_found`. |
+| `alexandria[].error.message` | A human-readable explanation of why the resource could not be returned. |
+| `alexandria[].error.status` | The HTTP status code associated with the error condition. |
+| `alexandria[].workflowRunId` | The unique identifier tracking the automated run. |
+
 ### Notes
 
-- Data comes from Etsy through Firecrawl Alexandria and is returned as the source publishes it.
+- Obtain the required `listing_id` using [etsy/listing](/apis/etsy/listing) or [etsy/similar-listings](/apis/etsy/similar-listings).
+- Prices returned are undiscounted base list prices; active shop discounts must be applied manually from the primary listing details.
+- A listing without options will return an empty properties array, and `prices_exact` indicates whether variations have distinct pricing.
+- The `currency` parameter can be passed to convert returned variation prices into a specific currency code (e.g., USD).
+- Data comes from Etsy and is returned as the source publishes it.
 
 ### Pricing
 

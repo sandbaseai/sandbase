@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/jlcpcb/search-parts` with the body ab
 
 ## Details
 
-Search the JLCPCB parts library. Accepts a free-text keyword (description words, an LCSC C-number such as C5358, or a manufacturer part number such as STM32F103C8T6) and/or a category, with optional manufacturer, package, availability tab, basic/extended and sort filters. Returns one page of parts with stock, assembly and buy price breaks (USD), package, type, attributes, datasheet and canonical URLs. Keyword matching is fuzzy on the source: an unknown C-number still returns similar parts, so `exact_match` marks rows whose C-number or MPN equals the query.
+This API searches the JLCPCB parts catalog and returns matching components with stock counts, package formats, and pricing tiers. It requires at least one of `query`, `category`, or `subcategory` to be specified in the request. Callers can further refine searches using package types, manufacturer names, sorting rules, and assembly library classifications.
 
-### When to use
+### Use cases
 
-Find candidate parts for a keyword, part number or category; page through a category; then call get_part with a returned component_code for the full detail.
+- Look up candidate parts by manufacturer part number or JLCPCB C-number.
+- Browse components inside a specific category while filtering by package footprint.
+- Filter for basic library components to avoid extended library feeder setup fees.
+- Locate available stock alternatives when a target microcontroller or passive component is unavailable.
 
 ### Request
 
@@ -124,9 +127,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique execution identifier assigned to the search operation. |
+| `alexandria[].capability` | The capability name corresponding to this search routine, such as `electronic-components/search_parts`. |
+| `alexandria[].error.code` | Machine-readable error identifier indicating why a request failed validation, such as `invalid_option`. |
+| `alexandria[].error.message` | Human-readable explanation of input validation or workflow failures. |
+| `alexandria[].error.status` | HTTP status code associated with the operation error. |
+| `alexandria[].provider` | Identifier of the upstream catalog provider handling the request. |
+| `alexandria[].workflowRunId` | Unique run identifier representing the execution instance of the request pipeline. |
+
 ### Notes
 
-- Data comes from JLCPCB Parts through Firecrawl Alexandria and is returned as the source publishes it.
+- At least one of `query`, `category`, or `subcategory` is required; passing an empty request results in an `invalid_option` error.
+- Category and subcategory values must match the exact taxonomy names provided by [jlcpcb/list-categories](/apis/jlcpcb/list-categories).
+- Pagination is controlled using the `page` and `page_size` numeric parameters.
+- Keyword searches use fuzzy matching, so retrieve individual component codes and confirm specifications with [jlcpcb/get-part](/apis/jlcpcb/get-part).
+- Data comes from JLCPCB Parts and is returned as the source publishes it.
 
 ### Pricing
 

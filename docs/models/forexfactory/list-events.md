@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/forexfactory/list-events` with the bo
 
 ## Details
 
-List the economic calendar events of one day, week, month or custom date range (at most 62 days), optionally filtered by impact, currency and event type. Returns each event's identifiers, scheduled time (epoch seconds and UTC), impact, actual, forecast, previous and revision values as the site states them (empty values are null). Parsed from the calendar page's inline state (same data the site's calendar app renders).
+This API lists scheduled and past economic calendar events across a day, week, month, or custom date range up to 62 days. It accepts optional filter parameters for specific currencies, event types, impact levels, and date ranges. The response provides scheduled release timestamps, event names, impact ratings, and release metrics including actual, forecast, and previous values.
 
-### When to use
+### Use cases
 
-To see what is scheduled or was released in a date window, or to find an event_id to pass to event_detail, event_history or event_graph.
+- Retrieve all high-impact macroeconomic events scheduled for the upcoming week.
+- Collect event identifiers to query detailed metrics in the event detail endpoint.
+- Filter economic calendar releases to specific currencies such as USD, EUR, or JPY.
+- Track historical releases within a custom multi-day window to evaluate forecast accuracy.
 
 ### Request
 
@@ -153,9 +156,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `event_count` | Total number of economic events returned in the selected time window. |
+| `start_date` | Start date of the evaluated calendar window in YYYY-MM-DD format. |
+| `end_date` | End date of the evaluated calendar window in YYYY-MM-DD format. |
+| `events[].event_id` | Unique integer identifier for the specific event occurrence. |
+| `events[].ebase_id` | Base identifier shared across all recurring instances of this event. |
+| `events[].datetime_utc` | Scheduled event timestamp in ISO 8601 UTC format. |
+| `events[].dateline` | Scheduled release timestamp represented in Unix epoch seconds. |
+| `events[].impact` | Expected market impact level, such as low, medium, or high. |
+| `events[].forecast` | Consensus forecast figure as published on the calendar, or null if unavailable. |
+| `events[].actual` | Published actual figure once the data is released, or null if not yet announced. |
+
 ### Notes
 
-- Data comes from Forex Factory through Firecrawl Alexandria and is returned as the source publishes it.
+- When using custom ranges, both `start` and `end` must be provided in YYYY-MM-DD format and span at most 62 days inclusive.
+- The `date` parameter sets an anchor date for standard window presets specified in `view` (day, week, or month) and is ignored when custom start and end dates are provided.
+- Values that have not been published or estimated return as `null` rather than omitted keys.
+- Event identifiers (`event_id`) obtained from this endpoint can be passed to [forexfactory/event-detail](/apis/forexfactory/event-detail) or [forexfactory/event-history](/apis/forexfactory/event-history) for deeper data.
+- Data comes from Forex Factory and is returned as the source publishes it.
 
 ### Pricing
 

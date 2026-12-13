@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/agoda/property-faq` with the body abo
 
 ## Details
 
-Agoda's generated FAQ for one property (facilities, nearby places, average rates, policies). Questions keep Agoda's '[hotel_name]' placeholder; answers are rendered. An empty list for a known property is an empty success; an unknown id is not_found.
+This API retrieves property-specific frequently asked questions, answers, and policies such as check-in times, tour services, and extra bed rules. It requires a numeric property_id in the request body. Returned question texts contain a template token for the hotel name, while answers contain rendered details.
 
-### When to use
+### Use cases
 
-Quick facts and policy Q&A for a known property id.
+- Displaying hotel policies and check-in times on property details pages.
+- Powering customer support bots with instant answers regarding amenities and services.
+- Checking child policy and crib availability prior to guest checkout.
+- Verifying property services such as excursion assistance or airport shuttles.
 
 ### Request
 
@@ -105,9 +108,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Total number of FAQ items returned in the response. |
+| `faqs[]` | List of FAQ entries available for the property. |
+| `faqs[].question_id` | Unique numeric string identifying the question template. |
+| `faqs[].category` | Classification key for the FAQ entry, such as faq_property_ai. |
+| `faqs[].question` | Text of the question, containing the unreplaced [hotel_name] placeholder. |
+| `faqs[].answer` | Rendered answer text detailing the property's specific policy or amenity. |
+| `property_id` | Unique numeric identifier of the accommodation. |
+| `observed_at_ms` | Unix timestamp in milliseconds recorded when the property FAQ was retrieved. |
+| `source_url` | Direct URL to the Agoda property search page for this listing. |
+
 ### Notes
 
-- Data comes from Agoda through Firecrawl Alexandria and is returned as the source publishes it.
+- You can discover valid property identifiers using [agoda/search](/apis/agoda/search).
+- If a property ID exists but has no generated FAQs, the API returns a successful response with an empty faqs array; unknown IDs return a not found response.
+- The question field retains the literal placeholder [hotel_name], which client applications should replace with the property title before rendering.
+- Data comes from Agoda and is returned as the source publishes it.
 
 ### Pricing
 

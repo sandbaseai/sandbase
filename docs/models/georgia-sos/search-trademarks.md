@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/georgia-sos/search-trademarks` with t
 
 ## Details
 
-Search Georgia state trademark and service mark registrations (POST /TrademarksSearch) by mark name (Contains / StartsWith / ExactMatch), registrant name, registration number and class of goods (1-52) or services (1-8). Returns the results grid: mark name, registration number (e.g. S-9878, T-10224), mark type (Trademark / Service Mark), class, registrant name, status and the site's internal mark_id. 25 rows per page; the pager is reliable on every page. The mark detail page is session-gated upstream and not retrieved. No match is a valid empty result.
+Searches Georgia state-level trademark and service mark registrations maintained by the Georgia Secretary of State. It returns matching records containing the mark name, registration number, mark type, classification code, registrant name, registration status, and internal mark ID. Queries require at least one identifier: a mark name, registrant name, or registration number.
 
-### When to use
+### Use cases
 
-To find Georgia state (not federal USPTO) trademark registrations by mark text or registrant.
+- Checking if a proposed brand name or slogan conflicts with an existing Georgia state trademark registration.
+- Auditing all state-level trademarks and service marks held by a specific registrant name.
+- Looking up a registration record directly using its state registration number, such as S-9878 or T-10224.
+- Filtering state trademark search results by specific classes of goods (1-52) or services (1-8).
 
 ### Request
 
@@ -116,9 +119,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique hex-encoded identifier assigned to the query execution. |
+| `alexandria[].capability` | Identifier of the API operation executed, such as entities/search_trademarks. |
+| `alexandria[].error.code` | Machine-readable error code string returned when request criteria fail validation. |
+| `alexandria[].error.message` | Human-readable description explaining why the request failed. |
+| `alexandria[].error.status` | HTTP status code corresponding to the error, such as 400. |
+| `alexandria[].feedbackRef` | Short reference string used to track and report issues for this request. |
+| `alexandria[].provider` | System identifier for the upstream data provider domain. |
+
 ### Notes
 
-- Data comes from Georgia Corporations through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require at least one of mark_name, registrant_name, or registration_number.
+- Results return up to 25 items per page and can be navigated using the numeric page parameter.
+- Searches with no matching entries return a valid empty result set rather than an error.
+- To search registered Georgia business entities rather than state trademarks, use [georgia-sos/search-businesses](/apis/georgia-sos/search-businesses).
+- Data comes from Georgia Corporations and is returned as the source publishes it.
 
 ### Pricing
 

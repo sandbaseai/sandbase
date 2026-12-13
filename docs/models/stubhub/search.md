@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/stubhub/search` with the body above m
 
 ## Details
 
-Search public StubHub events by keywords such as an artist, team, venue or city. Returns one relevance-ranked page; pass next_page as page. No structured date or location filters.
+The StubHub Search API searches public StubHub events by keyword, returning relevance-ranked event listings alongside venue details. It requires a text query such as a team, artist, city, or venue name, with an optional page number for pagination.
 
-### When to use
+### Use cases
 
-Search public StubHub events by keywords such as an artist, team, venue or city. Returns one relevance-ranked page; pass next_page as page. No structured date or location filters.
+- Look up upcoming game schedules and venues for a specific sports team.
+- Find concert tour dates and event locations for a musical performer.
+- Check whether active ticket listings are available for events at a specific venue.
+- Retrieve direct StubHub event URLs and event IDs to monitor availability.
 
 ### Request
 
@@ -124,9 +127,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `events[].event_id` | The unique numeric identifier for the StubHub event. |
+| `events[].name` | The title or matchup name of the event. |
+| `events[].starts_at_ms` | The scheduled start time of the event expressed as a Unix epoch timestamp in milliseconds. |
+| `events[].has_active_listings` | Indicates whether tickets are actively listed for sale on StubHub for this event. |
+| `events[].source_url` | The canonical URL to the event page on StubHub. |
+| `events[].venue.name` | The name of the venue hosting the event. |
+| `events[].venue.city` | The city where the venue is located. |
+| `next_page` | The page number to pass in subsequent requests to retrieve the next set of results, or null when on the last page. |
+| `total_count` | The total number of events matching the search query across all pages. |
+
 ### Notes
 
-- Data comes from StubHub through Firecrawl Alexandria and is returned as the source publishes it.
+- Results are paginated with a default page size of 20 items; pass the integer from `next_page` into the `page` parameter to fetch subsequent results.
+- The search does not support dedicated date range or location filter parameters, relying instead on keywords included in the `query` string.
+- Event timestamps include both UTC epoch milliseconds (`starts_at_ms`) and a local offset in milliseconds (`utc_offset_ms`).
+- Data comes from StubHub and is returned as the source publishes it.
 
 ### Pricing
 

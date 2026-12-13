@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/doi/prefix` with the body above minus
 
 ## Details
 
-Who administers a DOI prefix: the registration agency (`GET /doiRA/{prefix}`), the prefix handle's `HS_SERV` service handle (`GET /api/handles/{prefix}`) and that service's display name and content-negotiation location template (`GET /api/handles/10.SERV/{ra}`).
+The DOI Prefix API returns administrative details for a specific DOI prefix, including the responsible registration agency and associated service handles. It accepts a prefix string or full DOI and provides the templates required to query metadata for items under that prefix.
 
-### When to use
+### Use cases
 
-Learn which agency and which metadata endpoint serve every DOI under a prefix.
+- Identify the registration agency administering a specific publisher's DOI prefix.
+- Retrieve the content negotiation URL template used to fetch metadata for DOIs under a prefix.
+- Verify whether a given DOI prefix is actively registered in the DOI handle system.
+- Route automated metadata collection jobs to the correct agency endpoint based on the prefix.
 
 ### Request
 
@@ -104,9 +107,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `content_negotiation_templates[]` | URL templates that describe how to request content negotiation endpoints for handles under this prefix, containing the placeholder `{hdl}`. |
+| `observed_at_ms` | Unix timestamp in milliseconds representing when the prefix administration data was retrieved. |
+| `prefix` | The normalized DOI prefix string, such as `10.1038`. |
+| `registration_agency` | The standard name of the registration agency that administers the prefix, such as Crossref. |
+| `service_handle` | The DOI handle identifier for the administrative service handling the prefix, formatted like `10.SERV/CROSSREF`. |
+| `service_name` | The display name of the administrative service tied to the prefix handle. |
+| `service_updated_at` | ISO 8601 UTC timestamp recording when the service handle record was last updated. |
+| `source_url` | The upstream DOI registration agency lookup URL queried for this prefix. |
+| `state` | The registration status of the prefix, such as `registered`. |
+
 ### Notes
 
-- Data comes from DOI through Firecrawl Alexandria and is returned as the source publishes it.
+- Inputs can be passed as a bare prefix (e.g., `10.1038`), an internal handle format (`0.NA/10.1038`), a complete DOI, or a full doi.org URL; all are normalized to the prefix.
+- If you only need to determine the governing agency without handle service templates, use [doi/registration-agency](/apis/doi/registration-agency).
+- To resolve metadata for a complete DOI rather than inspecting prefix routing, use [doi/metadata](/apis/doi/metadata).
+- Data comes from DOI and is returned as the source publishes it.
 
 ### Pricing
 

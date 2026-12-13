@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/financials-adjusted-metrics
 
 ## Details
 
-The adjusted, non-GAAP figures management presents alongside the statements. Dictionary and periods arrive together, as with the statements themselves.
+This endpoint returns non-GAAP, management-adjusted financial metrics and period data alongside corporate statements. Requests require at least one valid company identifier, such as a Fiscal identifier (`fscl`), ticker with exchange, `companyKey`, CIK, CUSIP, ISIN, or FIGI. Users can optionally filter reporting intervals and request currency conversions.
 
-### When to use
+### Use cases
 
-Call when comparing against analyst estimates or consensus, which are quoted on an adjusted basis rather than a GAAP one. Not a substitute for the statements: these are management's adjustments, and the exclusions are theirs.
+- Benchmark quarterly corporate performance directly against adjusted analyst consensus estimates.
+- Track custom non-GAAP management metrics and adjustments across multiple financial reporting periods.
+- Convert adjusted historical earnings and operating results into a target portfolio currency.
+- Isolate management exclusions from standard GAAP financial statements during earnings review.
 
 ### Request
 
@@ -122,9 +125,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | The list of response objects returned for the requested capability. |
+| `alexandria[].alexandriaId` | The unique hex-encoded tracking identifier assigned to this request execution. |
+| `alexandria[].capability` | The name of the endpoint capability executed, such as `financials/adjusted-metrics`. |
+| `alexandria[].error.code` | The programmatic machine-readable error string, such as `missing_option`. |
+| `alexandria[].error.message` | A human-readable explanation describing why the request failed and which parameters were missing. |
+| `alexandria[].error.status` | The HTTP status code associated with the error object, such as 400. |
+| `alexandria[].feedbackRef` | A short alphanumeric reference token used for query tracing and feedback. |
+| `alexandria[].feedbackToken` | An encoded verification token containing request context and timestamps. |
+| `alexandria[].provider` | The source platform providing the adjusted financial figures (`fiscal-ai`). |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require at least one identifier parameter: `fscl`, `companyKey`, `ticker` (alongside `exchange`), `cusip`, `isin`, `figi`, or `cik`.
+- The `periodType` parameter accepts comma-separated values (`annual`, `quarterly`, `semi-annual`, `ltm`, `ytd`, `latest`) and defaults to `annual`.
+- When GAAP metrics are required instead of management-adjusted values, use [fiscal-ai/financials-income-statement](/apis/fiscal-ai/financials-income-statement) or [fiscal-ai/metrics-standardized](/apis/fiscal-ai/metrics-standardized).
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 

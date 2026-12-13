@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/fireround/companies-profile` with the
 
 ## Details
 
-One company's profile and funding: where it is headquartered, its sector, what it does, its total raised, its valuations, every round and every investor.
+Returns profile details and venture funding records for a single company, including its location, sector, total capital raised, valuation history, funding rounds, and participating investors. It requires an identifier such as the company domain, Fireround company ID, name, or URL.
 
-### When to use
+### Use cases
 
-One recently funded startup's profile and venture funding, when Fireround holds it: its headquarters (location), its sector, what the company does, its total raised (announced and reported rounds), its valuation (latest and every stated one), every round newest first with its leads and official announcement, and every investor on them, leads first. Use for questions like "where is TypeSafe AI headquartered and what does it do", "tell me about Supabase's funding", "what is Ramp valued at" or "who has invested in Ramp". Takes the company's domain or its id from companies/search. Coverage limit: Fireround tracks rounds announced from 2026 onward. It holds a few thousand companies, most of them startups that raised in 2026, and earlier rounds only for some of those. Most companies, and most rounds before 2026, are not on record, so a lookup of an arbitrary company's full funding history, its pre-2026 rounds, an investor's whole portfolio or acquisitions usually returns nothing here; use a company-data provider with historical funding coverage for those.
+- Look up a startup's headquarters location, sector categorization, and primary business description.
+- Retrieve a company's total capital raised alongside its latest and historical valuations.
+- Inspect individual funding rounds ordered newest first, including amounts, lead investors, and primary announcement sources.
+- Identify which venture firms have invested in or led funding rounds for a specific company.
 
 ### Request
 
@@ -192,9 +195,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `headquarters` | The city or geographic location where the company is based. |
+| `total_raised_usd_millions` | The cumulative total capital raised across recorded funding rounds, expressed in millions of US dollars. |
+| `latest_round.amount.usd_millions` | The numeric funding amount for the company's most recent round, normalized in millions of US dollars. |
+| `latest_round.lead_investors[]` | Names of venture firms or organizations that led the company's most recent funding round. |
+| `rounds[].announced_on` | The date when the funding round was announced, in ISO 8601 YYYY-MM-DD format. |
+| `rounds[].primary_source` | The URL of the official announcement, press release, or company blog post for the round. |
+| `investors[].rounds_led` | The total number of recorded funding rounds for this company led by the investor. |
+| `valuation_history.latest.usd_millions` | The most recent company valuation on record, represented in millions of US dollars. |
+
 ### Notes
 
-- Data comes from Fireround through Firecrawl Alexandria and is returned as the source publishes it.
+- The target company can be passed via the `id` parameter as a domain (`supabase.com`), Fireround ID (`supabase`), display name, or URL; the parameter aliases `company`, `domain`, `name`, and `url` are also accepted.
+- Coverage is focused on rounds announced from 2026 onward, meaning pre-2026 rounds and older startups without 2026 activity will generally return empty results.
+- If you only have a company name and need its verified domain or ID, locate it first using [fireround/companies-search](/apis/fireround/companies-search).
+- Data comes from Fireround and is returned as the source publishes it.
 
 ### Pricing
 

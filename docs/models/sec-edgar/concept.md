@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/concept` with the body abov
 
 ## Details
 
-Every reported value of one XBRL concept for a filer (Revenues, NetIncomeLoss, Assets, EarningsPerShareDiluted ...) straight from the SEC's companyconcept API (or the same concept in companyfacts when companyconcept serves an empty placeholder; `source_url` names which): value, period, unit, fiscal year and period, the form and accession it came from. Newest period first.
+This endpoint returns historical reported values for a single XBRL concept reported by an SEC filer, ordered with the newest period first. It requires an entity identifier—such as a CIK, ticker, or company name—along with an XBRL concept name. Optional filters allow scoping the results by form type, taxonomy, and measurement unit.
 
-### When to use
+### Use cases
 
-Every reported value of one XBRL concept for a filer (Revenues, NetIncomeLoss, Assets, EarningsPerShareDiluted ...) straight from the SEC's companyconcept API (or the same concept in companyfacts when companyconcept serves an empty placeholder; `source_url` names which): value, period, unit, fiscal year and period, the form and accession it came from. Newest period first.
+- Tracking a company's historical accounts payable or working capital over consecutive quarters and fiscal years.
+- Extracting specific accounting line items like Revenues or NetIncomeLoss for valuation and financial modeling.
+- Retrieving the exact SEC accession numbers and filing forms tied to specific reported financial metrics.
+- Normalizing fundamental metrics across filings by filtering for a specific reporting unit such as USD or shares.
 
 ### Request
 
@@ -136,9 +139,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `cik` | The 10-digit Central Index Key identifier of the filer, padded with leading zeros. |
+| `concept` | The standard XBRL element name representing the reported financial metric. |
+| `entity_name` | The legal name of the reporting entity as registered with the SEC. |
+| `facts[].accession_number` | The unique SEC filing accession number where this fact was reported. |
+| `facts[].end` | The end date of the reporting period in YYYY-MM-DD format. |
+| `facts[].fiscal_period` | The fiscal period for the reported value, such as FY for full year or Q1-Q4 for quarters. |
+| `facts[].fiscal_year` | The 4-digit fiscal year corresponding to the reported fact. |
+| `facts[].form` | The SEC filing form type where the value was disclosed, such as 10-K or 10-Q. |
+| `facts[].unit` | The measurement unit of the reported value, such as USD or shares. |
+| `facts[].value` | The numeric value reported for the concept during the specified period. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- Companies can be identified using `cik` (with or without leading zeros), `ticker`, or company `name`.
+- The `taxonomy` parameter defaults to standard taxonomies like `us-gaap` if not specified.
+- Use the `limit`, `form`, and `unit` parameters to restrict the volume and scope of returned facts.
+- To access full company fact sets or broader filings, use [sec-edgar/facts-list](/apis/sec-edgar/facts-list) or [sec-edgar/filings](/apis/sec-edgar/filings).
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

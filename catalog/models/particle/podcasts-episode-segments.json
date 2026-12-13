@@ -1,0 +1,60 @@
+{
+  "name": "particle/podcasts-episode-segments",
+  "display_name": "Particle Podcasts Episode Segments",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use to see the structure of an episode and pick the section to read: which time ranges are ads to skip, where the interview starts, what each discussion covers.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/podcasts-episode-segments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "<id>",
+        "description": "Episode slug or id: episode.id on a search match, or id on an episode list row. A podcast slug is not an episode id."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Maximum records to return. Omit for all of them."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque cursor from a previous page. Omit for the first page; return the same filters with it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.03
+  },
+  "readme": "# Particle Podcasts Episode Segments API\n\nReturns ordered, AI-identified segments for a podcast episode, including intros, ad reads, topic discussions, interviews, and outros. It requires an episode identifier or slug, such as an ID obtained from an episode search or listing endpoint. Callers can optionally specify pagination parameters like limit and cursor.\n\n## Use cases\n\n- Identify ad break timestamps to allow listeners to skip sponsor reads.\n- Locate the exact starting timestamp of an interview segment within a full episode.\n- Index episode sections by topic to let users jump directly to specific discussions.\n- Map segment boundaries before calling segment-specific transcript endpoints.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/podcasts-episode-segments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Episode slug or id: episode.id on a search match, or id on an episode list row. A podcast slug is not an episode id. |\n| `limit` | number | No | Maximum records to return. Omit for all of them. |\n| `cursor` | string | No | Opaque cursor from a previous page. Omit for the first page; return the same filters with it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"c4084653f9160b67eb715ab4bcbb192f6590b9e9b029f619c39dbc1be31bc079\",\n      \"capability\": \"podcasts/episode/segments\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"Particle has no record with this id. Take ids and slugs from a search response.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"argRa22Zm1t\",\n      \"feedbackToken\": \"v1.WyJjNDA4NDY1M2Y5MTYwYjY3ZWI3MTVhYjRiY2JiMTkyZjY1OTBiOWU5YjAyOWY2MTljMzlkYmMxYmUzMWJjMDc5IiwicGFydGljbGUiLCJwb2RjYXN0cy9lcGlzb2RlL3NlZ21lbnRzIiwxNzk3MTgwOT...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"particle\",\n      \"providerRequestId\": \"aa380f8d-beae-417e-a367-fbcc7f72a6f6\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria[]` | List of provider execution wrappers containing response payloads or error details. |\n| `alexandria[].alexandriaId` | Internal tracking hash representing the unique request execution. |\n| `alexandria[].capability` | The specific capability string that was called, such as podcasts/episode/segments. |\n| `alexandria[].error.code` | Machine-readable status string returned when the request fails, such as not_found. |\n| `alexandria[].error.message` | Human-readable explanation of why the operation failed. |\n| `alexandria[].error.status` | Standard HTTP status code integer representing the error, such as 404. |\n| `alexandria[].provider` | Identifies the data provider fulfilling the request, such as particle. |\n| `alexandria[].providerRequestId` | UUID assigned by the upstream provider for request tracking. |\n\n## Notes\n\n- The id parameter requires an episode ID or episode slug; passing a podcast or show slug will return a 404 not_found error.\n- Omit the limit parameter to return all segments for the episode at once.\n- Use the cursor parameter alongside identical query parameters to retrieve subsequent pages.\n- Retrieve the actual text of a identified segment using [particle/podcasts-segment-transcript](/apis/particle/podcasts-segment-transcript) or search for episodes first using [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search).\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.03 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/podcasts-episode-segments",
+  "created_at": "2026-12-13T12:48:41.983Z"
+}

@@ -4,7 +4,7 @@ Call 105 Alibaba models through SandBase with one API key: no separate account, 
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`alibaba/b2b-price-tiers`](../models/alibaba/b2b-price-tiers.md) | Read advertised unit prices in USD from source dollarPrice fields: quantity tiers when the product publishes a ladder, otherwise one… | $0.01 per call |
+| [`alibaba/b2b-price-tiers`](../models/alibaba/b2b-price-tiers.md) | Read advertised unit prices in USD from source dollarPrice fields: quantity tiers when the product posts a ladder, otherwise one record… | $0.01 per call |
 | [`alibaba/b2b-product`](../models/alibaba/b2b-product.md) | Read an Alibaba wholesale product title, MOQ, quantity unit, supplier identity and ordered original-resolution gallery image URLs. | $0.01 per call |
 | [`alibaba/b2b-search`](../models/alibaba/b2b-search.md) | Find wholesale products and suppliers in Alibaba's public keyword search (/trade/search, relevance-ranked, up to 48 offers per page with a… | $0.01 per call |
 | [`alibaba/b2b-specifications`](../models/alibaba/b2b-specifications.md) | Read supplier-advertised product specifications as name/value pairs. | $0.01 per call |

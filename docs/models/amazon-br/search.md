@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/amazon-br/search` with the body above
 
 ## Details
 
-Search Amazon.com.br by keyword and return one result page: ASIN, title, BRL price and list price, rating and rating count, Prime badge, sponsored flag and product URL. Pages 1-20; blocked pages raise an error.
+This API queries Amazon.com.br search results by keyword and returns a single page of product listings. Each result includes the product ASIN, title, pricing in Brazilian Real (BRL), customer ratings, delivery messaging, and product page URLs.
 
-### When to use
+### Use cases
 
-Search Amazon.com.br by keyword and return one result page: ASIN, title, BRL price and list price, rating and rating count, Prime badge, sponsored flag and product URL. Pages 1-20; blocked pages raise an error.
+- Monitor competitor pricing and discount amounts on Amazon Brazil for target search queries.
+- Track search visibility and sponsored ad placements for specific product keywords.
+- Identify top-rated products and best-seller badges within targeted product categories in Brazil.
+- Collect ASINs from search queries to feed downstream product detail tracking pipelines.
 
 ### Request
 
@@ -127,9 +130,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of product results returned on the current search page. |
+| `has_more` | A boolean indicating whether additional result pages are available for the query. |
+| `next_page` | The page number for the subsequent page of search results, or null if no further pages exist. |
+| `results[].asin` | The standard Amazon 10-character unique product identifier. |
+| `results[].title` | The full product title text as listed on the Amazon.com.br search page. |
+| `results[].rating` | The average customer review rating on a scale from 1.0 to 5.0. |
+| `results[].sponsored` | A boolean flag indicating whether the listing is a paid sponsored ad placement. |
+| `results[].badge` | Promotional tag text assigned by Amazon, such as 'Mais vendido' or 'Escolha da Amazon'. |
+
 ### Notes
 
-- Data comes from Amazon Brazil through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination is controlled using the `page` parameter, supporting values from 1 to 20.
+- Pass keywords directly via the `query` field exactly as entered in the Amazon.com.br search bar.
+- Use the extracted `asin` to retrieve detailed item data using [amazon-br/product](/apis/amazon-br/product) or view seller listings via [amazon-br/offer](/apis/amazon-br/offer).
+- Data comes from Amazon Brazil and is returned as the source publishes it.
 
 ### Pricing
 

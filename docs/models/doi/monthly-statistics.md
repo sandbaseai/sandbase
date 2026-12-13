@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/doi/monthly-statistics` with the body
 
 ## Details
 
-Monthly time series from handle `10.1000/1000`: resolutions per month (`DOI_RESOLUTIONS.monthlyResolutions`, since 1999) merged with registered DOI and prefix counts (`DOI_COUNTS`, since 2003), one row per month, windowed to `from..=to`.
+This API returns monthly historical time-series data for global DOI resolutions, registered DOI totals, and prefix counts. Requests accept optional inclusive date parameters, `from` and `to`, formatted as `YYYY-MM`. When no parameters are provided, it returns all records from January 1999 to the latest available month.
 
-### When to use
+### Use cases
 
-Chart DOI system growth or resolution volume over time.
+- Plotting long-term growth and seasonal trends in global DOI resolution volumes.
+- Tracking cumulative DOI and prefix registrations over custom multi-year date ranges.
+- Benchmarking overall scholarly infrastructure usage for academic and industry reports.
+- Forecasting server capacity needs based on historical resolution volume growth.
 
 ### Request
 
@@ -104,9 +107,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `from` | Inclusive start month filter applied to the dataset in `YYYY-MM` format, or null if no lower bound was set. |
+| `to` | Inclusive end month filter applied to the dataset in `YYYY-MM` format, or null if no upper bound was set. |
+| `month_count` | Total number of monthly time-series entries returned in the `months` array. |
+| `months[]` | List of monthly records detailing resolution activity and registration counts. |
+| `months[].month` | The calendar month of the record formatted as `YYYY-MM`. |
+| `months[].resolutions` | Total count of handle resolution requests processed during that month. |
+| `months[].doi_count` | Cumulative count of registered DOIs as of that month, or null for months prior to tracking in 2003. |
+| `months[].prefix_count` | Cumulative count of registered DOI prefixes as of that month, or null for months prior to tracking in 2003. |
+| `observed_at_ms` | Timestamp indicating when the source data was captured, expressed in Unix epoch milliseconds. |
+| `source_url` | Target URL from the handle service used to assemble resolution and count data. |
+
 ### Notes
 
-- Data comes from DOI through Firecrawl Alexandria and is returned as the source publishes it.
+- The `from` and `to` query parameters must strictly follow the `YYYY-MM` format matching `^[0-9]{4}-[0-9]{2}$`.
+- Resolution tracking begins in `1999-01`, while `doi_count` and `prefix_count` return `null` for periods prior to 2003.
+- For other resolution metrics and breakdowns, refer to [doi/resolution-statistics](/apis/doi/resolution-statistics).
+- Data comes from DOI and is returned as the source publishes it.
 
 ### Pricing
 

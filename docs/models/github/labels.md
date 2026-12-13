@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/github/labels` with the body above mi
 
 ## Details
 
-The labels defined in a repository (name, color, description, whether GitHub-default), one page of up to 100. Use the names with issues and issue_counts.
+The GitHub Labels API returns the labels configured in a specific GitHub repository, including their names, hex colors, descriptions, and default status. It requires specifying the target repository using either a full repository URL or a repository name/slug, with optional parameters for pagination.
 
-### When to use
+### Use cases
 
-The labels defined in a repository (name, color, description, whether GitHub-default), one page of up to 100. Use the names with issues and issue_counts.
+- List all issue and pull request labels defined for a repository to mirror them across other projects.
+- Retrieve valid label names to query issue metrics using the github/issue-counts API.
+- Audit repository configuration to verify standard triage labels and color schemes are applied.
+- Export repository label metadata for documentation or reporting tools.
 
 ### Request
 
@@ -96,15 +99,15 @@ Real response for the request above, trimmed: lists keep their first item and lo
 {
   "alexandria": [
     {
-      "alexandriaId": "fffabaccbca9af7c81789e6eeda0daeee53d471d51e293cdb2fc4ac9b205d73b",
+      "alexandriaId": "19d84d18d6028f6fe1979b72830a7b0263db3571c85c7cccc1380e95e8f087fd",
       "capability": "repositories/labels",
       "error": {
         "code": "missing_option",
         "message": "repositories/labels requires one of repo or url.",
         "status": 400
       },
-      "feedbackRef": "a7LGCQ2_dd0",
-      "feedbackToken": "v1.WyJmZmZhYmFjY2JjYTlhZjdjODE3ODllNmVlZGEwZGFlZWU1M2Q0NzFkNTFlMjkzY2RiMmZjNGFjOWIyMDVkNzNiIiwiZ2l0aHViLWNvbSIsInJlcG9zaXRvcmllcy9sYWJlbHMiLDE3OTcxMjgzMDdd.a...",
+      "feedbackRef": "a9ufCqWOIr8",
+      "feedbackToken": "v1.WyIxOWQ4NGQxOGQ2MDI4ZjZmZTE5NzliNzI4MzBhN2IwMjYzZGIzNTcxYzg1YzdjY2NjMTM4MGU5NWU4ZjA4N2ZkIiwiZ2l0aHViLWNvbSIsInJlcG9zaXRvcmllcy9sYWJlbHMiLDE3OTcxODQ0MDBd.i...",
       "provider": "github-com"
     }
   ],
@@ -112,9 +115,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | A list of capability execution results and status objects returned for the request. |
+| `alexandria[].alexandriaId` | The unique internal identifier string for the execution call. |
+| `alexandria[].capability` | The name of the capability executed, such as 'repositories/labels'. |
+| `alexandria[].error` | An error object containing error details if the request failed validation or execution. |
+| `alexandria[].error.code` | A short error identifier code, such as 'missing_option'. |
+| `alexandria[].error.message` | A human-readable message describing why the request failed. |
+| `alexandria[].error.status` | The HTTP status code associated with the error, such as 400. |
+| `alexandria[].provider` | The backend service provider identifier, such as 'github-com'. |
+
 ### Notes
 
-- Data comes from GitHub through Firecrawl Alexandria and is returned as the source publishes it.
+- You must supply either `url` or `repo` (optionally split into `owner` and `repo`); omitting both produces a `missing_option` 400 error.
+- Pagination is controlled using `page` (1-based) and `per_page` (up to 100 items per page).
+- Retrieved label names can be combined with [github/issue-counts](/apis/github/issue-counts) to track issue volume across categories.
+- Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing
 

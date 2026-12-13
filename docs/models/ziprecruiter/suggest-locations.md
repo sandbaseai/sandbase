@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/ziprecruiter/suggest-locations` with 
 
 ## Details
 
-ZipRecruiter US/Canada location autocomplete (svc/geoac): cities and places matching a prefix with GeoNames id, state/province code, country, coordinates and population.
+This API provides location autocomplete suggestions for places across the United States and Canada based on a text query. It takes a partial location prefix string and returns matching geographic records with their administrative divisions, coordinates, and population data.
 
-### When to use
+### Use cases
 
-Resolve a place name to the "City, ST" form that search_jobs, company_jobs and salary take. An unknown prefix returns an empty list.
+- Power typeahead search fields that autocomplete city and state inputs as users type.
+- Format and standardize location strings before querying [ziprecruiter/search-jobs](/apis/ziprecruiter/search-jobs).
+- Resolve ambiguous place names to specific GeoNames IDs and administrative regions.
+- Obtain latitude and longitude coordinates for map-based radius searches.
 
 ### Request
 
@@ -110,9 +113,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `locations[]` | List of geographic places matching the input prefix. |
+| `locations[].admin1_code` | Two-letter state or province abbreviation, such as TX or OK. |
+| `locations[].city` | Name of the city, town, or administrative area. |
+| `locations[].country_code` | Two-letter ISO country code. |
+| `locations[].geoname_id` | Geographical identifier corresponding to the GeoNames database entry. |
+| `locations[].lat` | Latitude coordinate of the location in decimal degrees. |
+| `locations[].lng` | Longitude coordinate of the location in decimal degrees. |
+| `locations[].name` | Full display label including city name, state code, and country. |
+| `locations[].population` | Resident population count for the location, or 0 if unrecorded. |
+| `observed_at_ms` | Unix epoch timestamp in milliseconds when the query was processed. |
+
 ### Notes
 
-- Data comes from ZipRecruiter through Firecrawl Alexandria and is returned as the source publishes it.
+- Unrecognized or unmatched prefix values return an empty locations list.
+- Use the formatted place name to populate location filters in [ziprecruiter/search-jobs](/apis/ziprecruiter/search-jobs) or [ziprecruiter/salary](/apis/ziprecruiter/salary).
+- Postal codes can return null when matches correspond to municipal or regional boundaries rather than specific ZIP codes.
+- Data comes from ZipRecruiter and is returned as the source publishes it.
 
 ### Pricing
 

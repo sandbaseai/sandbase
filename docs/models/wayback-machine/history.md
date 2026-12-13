@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/wayback-machine/history` with the bod
 
 ## Details
 
-Oldest indexed snapshots (default 5, maximum 20), or the snapshot closest to midnight UTC on date YYYYMMDD; earlier wins ties. One page, not a domain crawl. Replay may redirect.
+This API retrieves historical Wayback Machine archive snapshots for a specific URL, returning replay links, HTTP status codes, and the years archive data is available. It requires a webpage URL and optionally accepts a specific date in YYYYMMDD format or a limit on the number of snapshots returned.
 
-### When to use
+### Use cases
 
-Oldest indexed snapshots (default 5, maximum 20), or the snapshot closest to midnight UTC on date YYYYMMDD; earlier wins ties. One page, not a domain crawl. Replay may redirect.
+- Retrieve the earliest indexed snapshots of a website to determine when a page first appeared online.
+- Find the archived snapshot of a webpage closest to midnight UTC on a specific target date.
+- Inspect historical HTTP status codes to see when a URL previously returned errors or redirects.
+- Check which calendar years contain archived snapshots for a given URL.
 
 ### Request
 
@@ -111,9 +114,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `available_years[]` | List of calendar years with indexed snapshots recorded for the URL. |
+| `captures[]` | Array of snapshot records matching the request criteria. |
+| `captures[].archive_url` | Direct URL on web.archive.org used to replay the captured snapshot. |
+| `captures[].status` | HTTP status code received by the crawler at the time of the capture. |
+| `captures[].timestamp` | Capture time formatted as a 14-digit string in YYYYMMDDhhmmss UTC format. |
+| `exact_date_match` | Match metadata for queries targeting a specific date, or null when retrieving oldest records. |
+| `mode` | Query execution mode, such as "oldest". |
+| `requested_date` | The target date passed in the request in YYYYMMDD format, or null if omitted. |
+| `url` | The target page URL that was evaluated. |
+
 ### Notes
 
-- Data comes from Wayback Machine through Firecrawl Alexandria and is returned as the source publishes it.
+- The `date` parameter must be an 8-digit string formatted as YYYYMMDD.
+- The `limit` parameter sets the number of snapshots returned, defaulting to 5 and capped at 20.
+- Queries only evaluate the exact single page URL provided and do not crawl across subdomains or directories.
+- To extract raw text or HTML from a specific snapshot, use [wayback-machine/content](/apis/wayback-machine/content).
+- Data comes from Wayback Machine and is returned as the source publishes it.
 
 ### Pricing
 

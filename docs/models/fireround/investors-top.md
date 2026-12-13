@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/fireround/investors-top` with the bod
 
 ## Details
 
-The ranking under `data`, with `window`, `since` (the first day counted) and `sector` beside it. Counts announced and reported rounds only, never expected ones or a company's earlier rounds.
+This API returns rankings of top venture investors based on the number of startup funding rounds they have led over a specified time window. It accepts optional filters for time window, company sector, funding stage, and result limit. Only announced and reported rounds are included in the calculations.
 
-### When to use
+### Use cases
 
-Rank the investors that led the most startup funding rounds this week, this month or this quarter, overall or in one sector or stage: which VCs led the most AI rounds this month, who is leading the most seed deals this week. Each carries the money it led and its latest led rounds.
+- Identify which venture capital firms are leading the most seed-stage rounds this week.
+- Track the most active lead investors backing AI startups over the last 30 days.
+- Compare total estimated lead capital deployed across top VC firms within the past quarter.
+- Build leaderboards highlighting leading investors across specific funding stages such as Series A and Series B.
 
 ### Request
 
@@ -123,9 +126,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `window` | The time period evaluated for the ranking, such as 7d, 30d, or 90d. |
+| `since` | The earliest round announcement date included in the ranking, formatted as YYYY-MM-DD. |
+| `sector` | The sector filter applied to the ranking, or null if all sectors are included. |
+| `data[].rank` | The investor's position on the leaderboard based on the number of led rounds. |
+| `data[].rounds_led` | The total count of funding rounds this investor led within the specified window. |
+| `data[].lead_share_usd_millions` | The estimated total capital led by this investor across the counted rounds, in millions of USD. |
+| `data[].led_rounds[].company` | The name of the company that raised the led funding round. |
+| `data[].led_rounds[].announced_on` | The announcement date of the led round, formatted as YYYY-MM-DD. |
+| `data[].led_rounds[].stage` | The normalized stage of the funding round, such as seed, series_a, or series_b. |
+| `data[].led_rounds[].amount.usd_millions` | The total round amount normalized to millions of USD. |
+
 ### Notes
 
-- Data comes from Fireround through Firecrawl Alexandria and is returned as the source publishes it.
+- The `window` parameter accepts `7d`, `30d` (the default), or `90d`.
+- The `stage` parameter accepts comma-separated values like `series_a,series_b` or plain text stage labels.
+- The `limit` parameter controls how many investors are returned, ranging from 1 to 50 with a default of 10.
+- To inspect an individual firm's historical activity or search for specific deals, use [fireround/investors-profile](/apis/fireround/investors-profile) or [fireround/rounds-search](/apis/fireround/rounds-search).
+- Data comes from Fireround and is returned as the source publishes it.
 
 ### Pricing
 

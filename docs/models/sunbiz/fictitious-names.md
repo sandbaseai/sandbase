@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/sunbiz/fictitious-names` with the bod
 
 ## Details
 
-Browse the official alphabetical Florida fictitious name (DBA) list from a query. The list starts at the nearest name and includes neighbours; it is not an exact-match filter and an unmatched query still returns rows. Each row carries the registration number for fictitious_name. Follow next_cursor for the next 20 rows.
+This API browses the alphabetical Florida fictitious name (DBA) index, starting at the name nearest to the search term. It accepts a required starting query and an optional pagination cursor. Each returned record includes the business name, address, filing status, and registration number.
 
-### When to use
+### Use cases
 
-Find a Florida trade name / DBA and the registration number behind it; then call fictitious_name for the owner entity. Not for corporate entity names (use search).
+- Look up a Florida DBA registration number to query owner entity details.
+- Inspect alphabetical neighbors of a business name to check for similar existing trade names.
+- Verify the active or expired status of a known Florida fictitious business name.
+- Paginate through sequential Florida DBA records to track new or historical name filings.
 
 ### Request
 
@@ -114,9 +117,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].name` | The registered fictitious business or DBA name. |
+| `records[].registration_number` | The unique Florida state registration number for the fictitious name (for example, 'G20000029235'). |
+| `records[].status` | Single-letter filing status code, such as 'A' for active or 'E' for expired. |
+| `records[].address` | Street address filed for the fictitious business name. |
+| `records[].city` | City associated with the registration address. |
+| `records[].county` | County where the fictitious name is registered, or 'MULTIPLE'. |
+| `next_cursor` | Pagination string to pass into the cursor parameter to fetch the next 20 alphabetical records. |
+| `previous_cursor` | Pagination string to pass into the cursor parameter to fetch the preceding 20 alphabetical records. |
+| `observed_at_ms` | Unix epoch timestamp in milliseconds recording when the registry list was retrieved. |
+
 ### Notes
 
-- Data comes from Florida Sunbiz through Firecrawl Alexandria and is returned as the source publishes it.
+- Queries do not filter for exact matches; the response returns 20 alphabetical entries starting at or near your query even if no exact match exists.
+- For pagination, pass the unmodified `next_cursor` or `previous_cursor` value into `cursor` while retaining the original `query` parameter.
+- Use the returned `registration_number` with [sunbiz/fictitious-name](/apis/sunbiz/fictitious-name) to retrieve the underlying owner entity, or use [sunbiz/search](/apis/sunbiz/search) to search standard corporate entity names.
+- Data comes from Florida Sunbiz and is returned as the source publishes it.
 
 ### Pricing
 

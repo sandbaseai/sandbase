@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/company-list` with the body
 
 ## Details
 
-One company per row. Free-plan keys receive a single page of free-plan companies. Paginated: the body also carries a `pagination` block with page, pageSize, totalCount, totalPages, hasNextPage and hasPreviousPage.
+Returns a paginated master list of tracked companies, including their legal names, internal identifiers, ticker symbols, classification metadata, and supported datasets. It accepts optional request parameters for page number and a compact mode toggle.
 
-### When to use
+### Use cases
 
-Call to discover what is covered, or to resolve names to identifiers when you do not already have a ticker. Check the per-company dataset list before assuming a costlier capability will answer for it.
+- Discover the full coverage universe of companies tracked across the platform.
+- Resolve company names or SEC CIK numbers to tickers and proprietary platform identifiers.
+- Inspect the available datasets per company before making calls to deeper endpoint families.
+- Synchronize and map internal security master tables using FIGI identifiers and exchange MICs.
 
 ### Request
 
@@ -149,9 +152,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].companyId` | Numeric platform-assigned unique identifier for the company. |
+| `data[].companyKey` | Composite identifier string consisting of primary exchange code and ticker symbol. |
+| `data[].cik` | The Central Index Key assigned to the entity by the U.S. Securities and Exchange Commission. |
+| `data[].availableDatasets` | List of feature modules and data collections available for the company. |
+| `data[].primaryListing.ticker` | Stock ticker symbol for the company's primary equity listing. |
+| `data[].primaryListing.figi` | Financial Instrument Global Identifier for the specific primary listing share class. |
+| `data[].marketCapUsd` | Total market capitalization of the company expressed in USD. |
+| `data[].earningsFilingDate` | Timestamp of the company's earnings filing in ISO 8601 UTC format. |
+| `pagination.page` | Current 1-indexed page number returned in the response. |
+| `pagination.totalPages` | Total number of available pages based on current page size. |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests support 1-indexed pagination via `pageNumber`, with response metadata detailing `totalCount`, `totalPages`, `hasNextPage`, and `hasPreviousPage`.
+- Setting `compact` to `true` strips descriptive profile attributes to reduce payload size when only identifier resolution is required.
+- After resolving a company identifier or key, retrieve detailed descriptive attributes using [fiscal-ai/company-profile](/apis/fiscal-ai/company-profile).
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 

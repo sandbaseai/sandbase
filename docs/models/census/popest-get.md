@@ -70,11 +70,14 @@ Same call via the path form: `POST /v1/api/census/popest-get` with the body abov
 
 ## Details
 
-One PEP geography by its own codes, as its estimate-year records (same shape as popest_list). counties: state + county (county omitted or 000 = the state row). subcounty: the per-state file; select by place (default SUMLEV 162, or 157 together with county), cousub + county (SUMLEV 061), concit, or an explicit sumlev; nothing but state = the state row. More than one matching row is invalid_input asking for sumlev; none is not_found. state, county, place, cousub, concit and sumlev may be numbers (6 becomes 06, 40 becomes 040). Unknown options are rejected by name.
+This endpoint returns yearly population estimate records and demographic components of change for a single target geography from the US Census Population Estimates Program (PEP). Requests require selecting a dataset file type alongside identifying geographic codes such as state, county, place, county subdivision, or consolidated city FIPS codes. If multiple records match the supplied parameters, an explicit summary level code must also be provided.
 
-### When to use
+### Use cases
 
-Fetch one county (Gallatin County 30 031) or one place (Billings city, place 06550) with every estimate year.
+- Retrieve complete historical population estimates across all available vintage years for a single county.
+- Track annual components of population change, including net migration, births, and deaths, for a specific state.
+- Fetch time-series population estimates for an incorporated city using its place FIPS code.
+- Examine annual group quarters population shifts for a specified county subdivision.
 
 ### Request
 
@@ -173,9 +176,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of annual population estimate records returned for the geography. |
+| `geography` | Metadata about the selected geography, including its standard name, FIPS components, and summary level. |
+| `geography.geo_id` | The unique geographic identifier combining state and local FIPS codes, such as '06000'. |
+| `geography.sumlev` | The three-digit summary level designating the geographic tier, such as '040' for a state. |
+| `records[].year` | The reference calendar year for the annual demographic estimate record. |
+| `records[].popestimate` | The total estimated resident population count for the given reference year. |
+| `records[].naturalchg` | The net demographic change calculated as total births minus total deaths. |
+| `records[].internationalmig` | The net international migration count into the geography during the estimate period. |
+| `records[].domesticmig` | The net domestic migration count between this geography and other parts of the United States. |
+| `years` | A list of all individual calendar years represented across the returned records. |
+
 ### Notes
 
-- Data comes from US Census through Firecrawl Alexandria and is returned as the source publishes it.
+- FIPS parameters such as state, county, place, cousub, concit, and sumlev can be passed as integers or strings and are automatically zero-padded to their standard lengths.
+- If the provided codes map to more than one summary level, the API returns an invalid input error requiring the 'sumlev' parameter to disambiguate the request.
+- To search or discover multiple geographies at once rather than fetching a single entity, use [census/popest-list](/apis/census/popest-list).
+- Data comes from US Census and is returned as the source publishes it.
 
 ### Pricing
 

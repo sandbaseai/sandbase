@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/stockx/get-sales` with the body above
 
 ## Details
 
-Most recent verified sales of a StockX product (amount, size, time, order type), optionally for one size variant.
+This endpoint retrieves recent verified transaction history for a StockX product, including transaction amount, size, order type, and timestamp. It requires a product URL slug or UUID, with optional filters for a specific size variant, market region, and item count.
 
-### When to use
+### Use cases
 
-Recent sale prices for a product or one size. The site exposes only the most recent `first` sales; there is no older-page cursor through the public operations.
+- Tracking recent clearance prices and transaction frequency for a specific sneaker or streetwear item.
+- Evaluating price variance across individual size variants of a single product.
+- Benchmarking recent secondary market transactions in USD or GBP.
+- Feeding real-time sales price data into resale pricing algorithms.
 
 ### Request
 
@@ -135,9 +138,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing the provider response envelopes for the query. |
+| `alexandria[].capability` | The specific capability executed by the provider, such as products/get_sales. |
+| `alexandria[].error.code` | Machine-readable error category string, such as not_found. |
+| `alexandria[].error.message` | Descriptive text detailing why the request failed or why the item was missing. |
+| `alexandria[].error.status` | HTTP status code associated with the provider error, such as 404. |
+| `alexandria[].provider` | Identifier of the data provider fulfilling the request, returned as stockx-com. |
+| `alexandria[].providerRequestId` | Unique identifier assigned to trace the request execution. |
+| `creditsCost` | Total API credits deducted for executing this operation. |
+
 ### Notes
 
-- Data comes from StockX through Firecrawl Alexandria and is returned as the source publishes it.
+- The `id` parameter requires a valid product slug or UUID; retrieve product and size variant UUIDs using [stockx/get-product](/apis/stockx/get-product) or discover items using [stockx/search-products](/apis/stockx/search-products).
+- Results only show the most recent transactions up to the limit passed in `first`; there is no cursor or page token available to retrieve older historical sales.
+- Currency formatting depends on the `country` parameter, which supports `US` for USD and `GB` for GBP.
+- Data comes from StockX and is returned as the source publishes it.
 
 ### Pricing
 

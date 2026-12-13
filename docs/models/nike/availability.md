@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/nike/availability` with the body abov
 
 ## Details
 
-Labeled sizes and shipping stock bands for one style/color or a product family. No exact inventory quantities.
+The Nike Availability API returns size-level shipping stock bands for a given Nike item or product family. Requests require either a style/color identifier or a group key, with optional country and language settings. It delivers relative stock status tiers rather than exact inventory unit counts.
 
-### When to use
+### Use cases
 
-Stock bands per size for one style/color or a product family; no exact inventory counts.
+- Checking which shoe or apparel sizes are currently orderable for a specific style and color.
+- Displaying in-stock size options to shoppers before initiating checkout flows.
+- Tracking availability changes over time across an entire product family using a group key.
+- Filtering out unavailable sizes when synchronizing external retail product catalogs.
 
 ### Request
 
@@ -110,9 +113,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria` | List containing provider response objects and request execution status. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the request execution. |
+| `alexandria[].capability` | Name of the invoked endpoint capability, such as products/availability. |
+| `alexandria[].error.code` | Machine-readable error classification string indicating why the request failed. |
+| `alexandria[].error.message` | Human-readable message describing the error and required parameters. |
+| `alexandria[].error.status` | HTTP status code representing the error response as an integer. |
+| `alexandria[].feedbackRef` | Short tracking reference string used to report request issues. |
+| `alexandria[].feedbackToken` | Encoded security token string representing the feedback session context. |
+| `alexandria[].provider` | Identifier string for the underlying platform provider. |
+
 ### Notes
 
-- Data comes from Nike through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require either style_color (formatted as 6 to 12 alphanumeric characters followed by a hyphen and 3 digits) or group_key (1 to 64 alphanumeric characters).
+- Availability is reported as categorized stock bands rather than exact numerical inventory quantities.
+- You can discover valid product style/color codes using [nike/search](/apis/nike/search) or retrieve full item attributes using [nike/product](/apis/nike/product).
+- Data comes from Nike and is returned as the source publishes it.
 
 ### Pricing
 

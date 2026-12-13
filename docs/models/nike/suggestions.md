@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/nike/suggestions` with the body above
 
 ## Details
 
-Popular Nike US searches, or autocomplete suggestions for the supplied text.
+The Nike Suggestions API returns query autocomplete recommendations and popular search terms for Nike storefronts. It accepts an optional search query string alongside locale configurations such as country, language, and maximum result count. When called without query text, it provides default trending searches.
 
-### When to use
+### Use cases
 
-Autocomplete or popular searches; call before search when the query is uncertain.
+- Populate an interactive autocomplete dropdown as users type into a search bar.
+- Display trending search terms when a user activates an empty search input.
+- Normalize and refine user queries before passing them to catalog search endpoints.
+- Analyze consumer query phrasing and trending product keywords over time.
 
 ### Request
 
@@ -107,9 +110,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of suggestions requested or returned in the response. |
+| `country` | The two-letter country code applied to the search scope. |
+| `language` | The two-letter language code used for the suggestions. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the suggestions were generated. |
+| `text` | The original query string provided in the request, which is empty if none was passed. |
+| `suggestions[]` | List of search term recommendation objects. |
+| `suggestions[].id` | Identifier for the suggestion, represented as an integer string or UUID. |
+| `suggestions[].display_text` | The readable suggestion label intended for display in user interfaces. |
+| `suggestions[].search_text` | The exact search query string associated with the suggestion. |
+
 ### Notes
 
-- Data comes from Nike through Firecrawl Alexandria and is returned as the source publishes it.
+- Sending an empty or omitted text parameter returns current popular search terms for the specified country and language.
+- The search_text value from selected suggestions can be passed directly to [nike/search](/apis/nike/search) to query matching items.
+- Result quantity is controlled by the count parameter, which accepts integer values and defaults to 8.
+- Data comes from Nike and is returned as the source publishes it.
 
 ### Pricing
 

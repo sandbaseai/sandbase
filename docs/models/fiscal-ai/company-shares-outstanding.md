@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/company-shares-outstanding`
 
 ## Details
 
-Share count as of the latest filing, broken down by class.
+This endpoint returns the latest reported share counts for a company, broken down by share class as of the most recent regulatory filing. Requests require at least one valid company or security identifier, such as `fscl`, `companyKey`, `ticker`, `cik`, `cusip`, `isin`, or `figi`.
 
-### When to use
+### Use cases
 
-Call when a per-share figure has to be computed, or when a dual-class structure means the headline share count is misleading. Point-in-time, not a series.
+- Calculate current per-share financial figures using the most recent filing share count.
+- Evaluate voting power and dilution in companies with dual-class or multi-class share structures.
+- Determine exact class-level share totals to calculate accurate market capitalizations.
+- Verify total share capital changes following recent periodic reports.
 
 ### Request
 
@@ -118,9 +121,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of response objects returned for the queried capabilities. |
+| `alexandria[].alexandriaId` | Unique hex-encoded tracking identifier for the execution of the request. |
+| `alexandria[].capability` | Name of the requested endpoint capability, here `company/shares-outstanding`. |
+| `alexandria[].error` | Error details returned when the request fails validation or processing. |
+| `alexandria[].error.code` | Machine-readable error classification string, such as `missing_option`. |
+| `alexandria[].error.message` | Human-readable explanation of why the API request failed. |
+| `alexandria[].error.status` | HTTP status code corresponding to the error, such as 400. |
+| `alexandria[].feedbackRef` | Reference key used to link client feedback with this specific execution. |
+| `alexandria[].provider` | Internal vendor identifier that processed the capability, here `fiscal-ai`. |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- You must provide at least one identifier among `fscl`, `companyKey`, `ticker`, `cusip`, `isin`, `figi`, or `cik`; omitting all identifiers returns a 400 `missing_option` error.
+- When looking up by `ticker`, always pass `exchange` to avoid ambiguous matches across global venues.
+- This endpoint provides a point-in-time snapshot as of the latest filing rather than a historical time series.
+- To look up historical market valuation ratios that incorporate share counts over time, query [fiscal-ai/ratios-series](/apis/fiscal-ai/ratios-series) or verify core profile details with [fiscal-ai/company-profile](/apis/fiscal-ai/company-profile).
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 

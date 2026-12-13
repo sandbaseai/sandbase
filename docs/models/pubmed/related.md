@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/pubmed/related` with the body above m
 
 ## Details
 
-Articles linked to one PMID through NCBI E-utilities elink (ep-21): `similar` (PubMed's computed similar-articles list, `pubmed_pubmed`, the article itself removed), `cited_in` (PubMed articles citing it, `pubmed_pubmed_citedin`) or `references` (its references that are in PubMed, `pubmed_pubmed_refs`). Returns every linked PMID count, the first `limit` ids and, unless disabled, their document summaries via esummary (ep-18). An unknown PMID is `not_found`; a known article with no links of that kind is a valid empty list.
+This API retrieves articles linked to a target PubMed identifier by topic similarity, incoming citations, or cited references. It accepts a numeric PubMed ID along with optional parameters to specify the link type, restrict the result count, and toggle metadata summaries. Responses include the total link count, an array of matching PMIDs, and article summary records.
 
-### When to use
+### Use cases
 
-Expand from one paper to its neighbourhood: reviews on the same topic (`similar`), later work building on it (`cited_in`) or what it built on (`references`).
+- Discovering related research papers on the same topic as a seed article using the similar relationship.
+- Tracking downstream studies that cite a target paper by querying the cited_in link type.
+- Retrieving the PubMed-indexed bibliography of an article using the references relationship.
+- Fetching a lightweight list of related PMIDs without metadata payloads by disabling summary generation.
 
 ### Request
 
@@ -138,9 +141,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `pmid` | The PubMed identifier of the seed article queried. |
+| `kind` | The relationship type queried, such as similar, cited_in, or references. |
+| `total_count` | Total number of linked PubMed articles matching the selected relationship. |
+| `ids[]` | PubMed identifier of a linked article, returned up to the specified limit. |
+| `results[].title` | Full title of the linked article. |
+| `results[].doi` | Digital Object Identifier (DOI) assigned to the linked article. |
+| `results[].authors[]` | Author name formatted as surname followed by initials. |
+| `results[].pmcid` | PubMed Central identifier string (e.g., PMC7144067), or null if unavailable. |
+| `results[].cited_by_count_pmc` | Number of times the linked article was cited within PubMed Central, or null if unavailable. |
+
 ### Notes
 
-- Data comes from PubMed through Firecrawl Alexandria and is returned as the source publishes it.
+- The pmid parameter must be a string containing 1 to 9 digits matching ^[0-9]{1,9}$.
+- Setting include_summaries to false skips document metadata generation and returns only the ids array.
+- An unrecognized PMID returns not_found, while a valid PMID with zero related records returns an empty list.
+- To retrieve metadata for arbitrary article IDs without calculating relationship links, use [pubmed/summaries](/apis/pubmed/summaries).
+- Data comes from PubMed and is returned as the source publishes it.
 
 ### Pricing
 

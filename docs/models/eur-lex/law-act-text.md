@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/eur-lex/law-act-text` with the body a
 
 ## Details
 
-Full text of one EU legal act (by CELEX or type/year/number) in a chosen official language, taken from the Publications Office (Cellar) xhtml manifestation, or the legacy html one for acts published before ~2004: plain text with line breaks, character count, and an article-by-article split (number, heading, text). `format` tells which manifestation was used. Text longer than `max_chars` is truncated with `truncated: true`; acts that exist only as PDF/Formex return an error. max_chars bounds both text and article excerpts; char_count and article_count describe the full source. Oversized serialized responses fail with a request to lower max_chars.
+This API retrieves the full text and article-by-article breakdown of an EU legal act in an official language of choice. Requests require act identification via a CELEX number, a EUR-Lex URL, or the combination of act type, year, and number. It parses HTML and XHTML manifestations to return plain text with line breaks, character counts, and article headings.
 
-### When to use
+### Use cases
 
-Full text of one EU legal act (by CELEX or type/year/number) in a chosen official language, taken from the Publications Office (Cellar) xhtml manifestation, or the legacy html one for acts published before ~2004: plain text with line breaks, character count, and an article-by-article split (number, heading, text). `format` tells which manifestation was used. Text longer than `max_chars` is truncated with `truncated: true`; acts that exist only as PDF/Formex return an error. max_chars bounds both text and article excerpts; char_count and article_count describe the full source. Oversized serialized responses fail with a request to lower max_chars.
+- Extract specific article texts from EU directives or regulations for regulatory compliance mapping.
+- Ingest standardized, plain-text EU legislation into NLP and search indexing workflows.
+- Retrieve legislation text in specific official EU languages for multilingual legal analysis.
+- Verify the official numbering and section contents of enacted EU laws.
 
 ### Request
 
@@ -118,9 +121,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique identifier assigned to the internal workflow execution. |
+| `alexandria[].capability` | The specific capability executed, such as law/act_text. |
+| `alexandria[].error.code` | Machine-readable string identifying the error category, such as invalid_option. |
+| `alexandria[].error.message` | Human-readable description explaining why the input was rejected or failed. |
+| `alexandria[].error.status` | HTTP status code representing the error state, such as 400. |
+| `alexandria[].provider` | The upstream legal data provider system that processed the request. |
+| `alexandria[].workflowRunId` | Unique tracking ID for the individual workflow execution run. |
+
 ### Notes
 
-- Data comes from EUR-Lex through Firecrawl Alexandria and is returned as the source publishes it.
+- To target an act, you must supply either `celex`, a EUR-Lex `url`, or all three of `type`, `year`, and `number`.
+- Large acts can be capped with `max_chars`; acts that only exist in PDF or Formex format cannot be parsed and return an error.
+- For metadata and bibliographic relationships instead of raw full text, see [eur-lex/law-act](/apis/eur-lex/law-act), or search for documents using [eur-lex/law-search](/apis/eur-lex/law-search).
+- Data comes from EUR-Lex and is returned as the source publishes it.
 
 ### Pricing
 

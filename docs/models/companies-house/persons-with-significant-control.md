@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/companies-house/persons-with-signific
 
 ## Details
 
-Read public PSC records, statements or explicit exemption information for a company.
+The Companies House Persons With Significant Control API retrieves beneficial ownership records, statutory PSC statements, and formal exemption details for a UK entity. It requires an eight-character company number, including any leading zeros or uppercase prefixes.
 
-### When to use
+### Use cases
 
-Read public PSC records, statements or explicit exemption information for a company.
+- Verify the beneficial ownership or controlling interests of a UK-registered company.
+- Check whether a public company is exempt from PSC filing requirements due to trading on a regulated market.
+- Inspect statutory PSC statements filed in lieu of individual owner disclosures.
+- Automate corporate compliance audits and anti-money laundering (AML) ownership checks.
 
 ### Request
 
@@ -118,9 +121,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `company_name` | The official registered name of the company. |
+| `company_number` | The eight-character registration identifier for the company. |
+| `state` | The status of the company's PSC disclosures, such as "exempt". |
+| `exemption_reason` | The contextual explanation for why PSC information is not provided. |
+| `exemptions[]` | A string describing the specific statutory exemption rule and its effective date. |
+| `observed_at_ms` | The timestamp indicating when the record was observed, expressed in Unix milliseconds. |
+| `pagination.page` | The current page number within the paginated result set. |
+| `source_url` | The direct web URL to the company's PSC page on the Companies House service. |
+
 ### Notes
 
-- Data comes from Companies House through Firecrawl Alexandria and is returned as the source publishes it.
+- The `company_number` parameter must be exactly eight alphanumeric characters matching the pattern `^[A-Z0-9]{8}$`, preserving any leading zeros.
+- When a company is exempt from PSC reporting (such as listed public companies), `state` is set to "exempt" and the `records` list will be empty.
+- Pagination details are provided in the `pagination` object, with `pagination.end_reason` indicating when no further pages exist.
+- To quickly check PSC status without retrieving full exemption or owner lists, query [companies-house/psc-status](/apis/companies-house/psc-status).
+- Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing
 

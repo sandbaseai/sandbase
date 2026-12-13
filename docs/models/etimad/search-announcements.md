@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/etimad/search-announcements` with the
 
 ## Details
 
-Public announcements of direct-buy and limited-tender opportunities (AllVisitorAnnouncementsPaging): keyword, reference number, region, activity, agency, post window, active status and type filters with paging. Rows carry the name, details text, agency, status, period and publication/last-apply dates (Gregorian and Hijri). The announcement detail page itself requires a supplier login and is not covered.
+This API retrieves public announcements for direct-purchase and limited-tender opportunities from the Etimad portal that are not included in general tender listings. It accepts search parameters such as keywords, reference numbers, agency codes, regions, activities, and publication date filters. All queries are paginated and return announcement metadata including dates, durations, and issuing authorities.
 
-### When to use
+### Use cases
 
-To list direct-buy / limited-tender notices, which are not in search_tenders.
+- Monitor newly published direct-buy notices issued by government agencies.
+- Track limited-tender opportunities matching specific regional IDs or business activities.
+- Filter and audit concluded or active procurement announcements by reference number.
+- Synchronize application deadlines and publication dates into procurement management workflows.
 
 ### Request
 
@@ -138,9 +141,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `announcements[].agency_code` | The 12-digit numeric identifier for the issuing government agency. |
+| `announcements[].agency_name` | The Arabic name of the government entity publishing the notice. |
+| `announcements[].announcement_name` | The title or brief description of the direct-buy or limited-tender procurement. |
+| `announcements[].reference_number` | The unique procurement announcement reference number, typically 10 to 12 digits. |
+| `announcements[].published_date` | The Gregorian publication timestamp formatted in ISO 8601. |
+| `announcements[].last_applying_date_hijri` | The deadline date for supplier applications expressed in the Hijri calendar (DD/MM/YYYY). |
+| `announcements[].announcement_period_days` | The total duration in calendar days allocated for the announcement window. |
+| `announcements[].tender_type` | The classification of the notice in Arabic, such as direct buy or limited tender. |
+| `total_count` | The total number of announcements matching the request criteria across all pages. |
+
 ### Notes
 
-- Data comes from Etimad Tenders through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination is 1-based, and the server limits results to a maximum of 24 records per page via `page_size`.
+- Lookup values for filters such as `area_id` and `tender_type_id` can be retrieved using [etimad/list-lookups](/apis/etimad/list-lookups).
+- This endpoint covers direct-buy and limited-tender listings; standard competitive bids must be queried using [etimad/search-tenders](/apis/etimad/search-tenders).
+- Detailed announcement pages require supplier portal authentication and are not accessible via this listing endpoint.
+- Data comes from Etimad Tenders and is returned as the source publishes it.
 
 ### Pricing
 

@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/companies-list` with the bo
 
 ## Details
 
-The full current list of EDGAR filers in the ticker index, paginated by CIK: each page re-fetches company_tickers_exchange.json, pins its SHA-256 as publication_id, then reads one submissions JSON per CIK (sequential, paced) and emits the company identity record (cik, name, tickers, exchanges, SIC, entity type, category, EIN, LEI, state of incorporation, fiscal year end, addresses, former names, filing counts and the overflow page list). A stale cursor fails with publication_changed.
+This API retrieves a paginated directory of SEC EDGAR corporate filers currently tracked in the exchange ticker index. Each record returns company metadata, including CIK identifiers, trading symbols, stock exchanges, SIC industry classifications, mailing and business addresses, and historical filing counts. Requests accept optional parameters for page size, a starting CIK, and a continuation cursor to advance through the list.
 
-### When to use
+### Use cases
 
-Bulk collection of every listed filer's profile. Use companies_get for one CIK.
+- Build a local database of all exchange-listed EDGAR filers with their primary identifiers and industry codes.
+- Map company CIK numbers to their current stock ticker symbols and active exchanges.
+- Identify corporate headquarters and mailing addresses across all public reporting entities.
+- Audit total historical SEC submission volumes and locate paginated submission archive files for listed companies.
 
 ### Request
 
@@ -167,9 +170,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `publication_id` | The SHA-256 hash identifying the specific snapshot of the underlying ticker index file. |
+| `total_records` | The total number of filer records available across the full index. |
+| `records[].cik` | The ten-digit zero-padded Central Index Key assigned to the reporting entity by the SEC. |
+| `records[].name` | The official registered corporate name of the filer. |
+| `records[].tickers[]` | Stock ticker symbols associated with the company across reported trading venues. |
+| `records[].sic` | The four-digit Standard Industrial Classification code categorizing the company's primary business activity. |
+| `records[].fiscal_year_end` | The entity's fiscal year end represented as a four-character string in MMDD format. |
+| `records[].filing_count` | The cumulative count of all regulatory submissions filed by the entity on EDGAR. |
+| `records[].filing_files[].url` | Direct URL to a historical JSON overflow file containing older submission records for high-volume filers. |
+| `records[].business_address.state_or_country` | Two-letter state postal abbreviation or country code for the filer's primary executive offices. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- To look up a single company profile without paginating the entire list, use [sec-edgar/companies-get](/apis/sec-edgar/companies-get).
+- Pagination is controlled using `continuation`; passing a cursor after the underlying dataset updates returns an `invalid_input` error with issue code `publication_changed`.
+- The `cik_from` parameter allows starting at or after a specific CIK value, but it is ignored when a `continuation` cursor is provided.
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

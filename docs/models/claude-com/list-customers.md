@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/claude-com/list-customers` with the b
 
 ## Details
 
-Claude customer stories from claude.com/customers, newest first, read from the story list the page embeds (every story, not just the featured ones): customer name, headline, story URL, publication date, industries, company size, Claude products, partner and region. Filter by `q` (name, headline or slug), `industry`, `product`, `company_size`, `region` and `partner` (slug or name, case-insensitive); `facets` lists the accepted values. Window with `limit`/`offset` or the continuation.
+This API retrieves customer case studies published on claude.com, ordered from newest to oldest. It allows filtering by customer name, keyword, industry, product, company size, region, and partner, while supporting standard limit and offset pagination.
 
-### When to use
+### Use cases
 
-To find which companies use Claude for an industry, product or region (case studies), then read a story with get_page.
+- Find case studies detailing how financial services firms implement Claude.
+- Identify customers using specific tools like Claude Code or the Claude Platform.
+- Filter customer implementations by company size or geographic region.
+- Collect story URLs to fetch full case study articles using the [claude-com/get-page](/apis/claude-com/get-page) endpoint.
 
 ### Request
 
@@ -177,9 +180,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of customer case studies returned in the current page. |
+| `total` | The total number of customer case studies matching the filter criteria. |
+| `facets` | An object containing available filter options and their slugs for company size, industry, partner, product, and region. |
+| `results[].name` | The official name of the featured customer company. |
+| `results[].title` | The headline title of the customer story. |
+| `results[].date` | The publication date of the story in YYYY-MM-DD format. |
+| `results[].url` | The canonical URL to the complete customer story on claude.com. |
+| `results[].company_size.slug` | The size classification slug of the customer company, such as small, medium, or large. |
+| `results[].products[].name` | The display name of the Claude product featured in the case study. |
+| `results[].partner.name` | The name of the implementation or technology partner involved, or null if none. |
+
 ### Notes
 
-- Data comes from Claude.com through Firecrawl Alexandria and is returned as the source publishes it.
+- Filters such as `industry`, `product`, `partner`, and `region` accept either human-readable names or their canonical slugs as defined in the `facets` object.
+- Pagination uses `limit` (between 1 and 300, default 25) and `offset` (default 0).
+- Use the full story link found in `results[].url` with [claude-com/get-page](/apis/claude-com/get-page) to retrieve the complete case study text.
+- Data comes from Claude.com and is returned as the source publishes it.
 
 ### Pricing
 

@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/companies-get` with the bod
 
 ## Details
 
-One company identity record by CIK from its submissions JSON (publication_id = SHA-256 of that document), optionally with one page of its filings: filings_page 0 is filings.recent (up to 1,000 rows), n is the n-th older overflow page filings.files[n-1]; the continuation walks the pages.
+This API returns company identity information, organizational attributes, addresses, and optional paginated filing records for an SEC filer. It requires an SEC Central Index Key (CIK) as input and accepts an optional page number to include filing submissions. Omitting the page number returns only the entity's profile record.
 
-### When to use
+### Use cases
 
-A single filer's profile or its complete filing history page by page.
+- Look up a company's current SIC code, fiscal year end, and registered business address by CIK.
+- Audit historical name changes and their respective effective date ranges.
+- Inspect the total filing count and locate overflow JSON partition files for historical submissions.
+- Walk through historical filings page by page using sequential page index requests.
 
 ### Request
 
@@ -166,9 +169,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `record.cik` | The 10-digit, zero-padded Central Index Key assigned to the entity by the SEC. |
+| `record.sic` | The four-digit Standard Industrial Classification code representing the entity's industry. |
+| `record.filing_count` | Total number of SEC filings submitted by this entity across all years. |
+| `record.filing_files[].url` | HTTPS URL pointing to an individual historical filing archive partition file. |
+| `record.former_names[].name` | Previous legal entity name used in earlier SEC filings. |
+| `record.former_names[].from` | ISO 8601 UTC timestamp indicating when the entity began filing under the former name. |
+| `record.business_address.street1` | First line of the company's physical business street address. |
+| `filings_page_count` | Total count of available filings pages, including page 0 for recent filings and overflow archive files. |
+| `publication_id` | SHA-256 hash identifying the exact version of the underlying submissions document. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- The `cik` parameter accepts numeric strings with or without leading zeros (for example, "320193" or "0000320193").
+- Set `filings_page` to 0 to populate the `filings` object with up to 1,000 recent submissions, or supply an integer n ≥ 1 to retrieve the n-th older partition file.
+- To look up CIK numbers across all tracked entities, use [sec-edgar/companies-list](/apis/sec-edgar/companies-list), or query specific document contents using [sec-edgar/filing](/apis/sec-edgar/filing).
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

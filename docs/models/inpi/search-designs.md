@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/inpi/search-designs` with the body ab
 
 ## Details
 
-Search industrial designs (dessins et modèles) on data.inpi.fr: French registrations (FR) and Hague international designs (WO). Full text over titles and applicants; filter by Locarno class and office; sort by relevance, filing date or title.
+This API searches French (FR) and international Hague (WO) industrial designs registered with the French National Institute of Industrial Property (INPI). It accepts text queries across design titles and applicant names, with options to filter by Locarno classification and patent office. Responses contain matching design records with metadata, applicant details, and reproduction view descriptions.
 
-### When to use
+### Use cases
 
-Find designs by product name or applicant; chain `items[].id` into get_design.
+- Find registered designs associated with a specific applicant or company name.
+- Search for existing product designs within a given Locarno classification code.
+- Retrieve design identifiers to fetch full record details via the design lookup endpoint.
+- Monitor recent industrial design registrations matching specific product keywords.
 
 ### Request
 
@@ -160,9 +163,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of design records returned in the current response page. |
+| `total` | The total number of matching records found, bounded by the search window. |
+| `items[].id` | The unique identifier for the design, composed of the office, filing number, and design index. |
+| `items[].title` | The registered product title or description of the design. |
+| `items[].locarno_classes[]` | The Locarno classification or sub-classification code assigned to the design. |
+| `items[].office` | The registration authority code, such as FR for France or WO for Hague international registrations. |
+| `items[].application_date` | The filing date of the design application in YYYY-MM-DD format. |
+| `items[].applicants[].name` | The legal name of the entity or individual holding the application. |
+| `items[].views[].title` | The descriptive label and angle for an associated reproduction image or view. |
+| `items[].status` | The current legal registration status of the design. |
+
 ### Notes
 
-- Data comes from INPI through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination uses 1-based indexing via `page` and `per_page`, but the calculated offset (`page * per_page`) cannot exceed 10,000 results.
+- Supported page sizes match standard INPI presets of 20, 50, or 100 items per request.
+- Pass the retrieved `items[].id` value into [inpi/get-design](/apis/inpi/get-design) to access full record details and image assets.
+- Data comes from INPI and is returned as the source publishes it.
 
 ### Pricing
 

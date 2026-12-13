@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/facts-status` with the body
 
 ## Details
 
-Version check of one filer's XBRL companyfacts document (data.sec.gov sends no ETag or Last-Modified, so the SHA-256 of the body is the publication_id): size, fact, concept and frame-fact counts, per-taxonomy and per-unit counts, earliest and latest filing dates.
+This API returns XBRL metadata, document size, and version verification details for an SEC filer's complete company facts document. It requires a Central Index Key (CIK) as input. The response provides content checksums, total fact and concept counts, filing date boundaries, and breakdowns across taxonomies and units.
 
-### When to use
+### Use cases
 
-Before paging facts_list for a CIK, or to detect that a filer's facts changed.
+- Checking whether a filer's XBRL dataset has changed before fetching full records via sec-edgar/facts-list.
+- Evaluating the payload size and total fact counts for an entity before running data extraction jobs.
+- Determining the date range of XBRL filings currently available for a given company.
+- Verifying which accounting taxonomies and measurement units are present in a company's disclosures.
 
 ### Request
 
@@ -121,9 +124,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `cik` | The ten-digit zero-padded Central Index Key assigned to the entity by the SEC. |
+| `publication_id` | The SHA-256 digest of the company facts document body, acting as a unique version identifier. |
+| `record_count` | Total count of individual XBRL facts present in the entity's facts document. |
+| `concept_count` | Number of unique XBRL concepts reported by the entity across all filings. |
+| `size_bytes` | Raw size of the filer's facts JSON payload measured in bytes. |
+| `earliest_filed` | Date of the earliest SEC filing included in the dataset, formatted as YYYY-MM-DD. |
+| `latest_filed` | Date of the most recent SEC filing included in the dataset, formatted as YYYY-MM-DD. |
+| `taxonomies[].taxonomy` | Identifier of the XBRL taxonomy schema, such as 'us-gaap', 'dei', or 'ffd'. |
+| `taxonomies[].fact_count` | Number of facts associated with the specified taxonomy. |
+| `units[].unit` | Measurement unit applied to the facts, such as 'USD', 'shares', or custom unit designations. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- The input `cik` parameter accepts Central Index Key strings either with or without leading zeros.
+- Because the source data does not supply HTTP ETag or Last-Modified headers, `publication_id` and `content_hash` are generated from the SHA-256 hash of the response body.
+- To retrieve individual fact records after checking document status, query [sec-edgar/facts-list](/apis/sec-edgar/facts-list).
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/etimad/list-lookups` with the body ab
 
 ## Details
 
-Filter vocabularies behind the Etimad visitor search: regions (13 Saudi regions), activities (main activities), sub_activities (needs activity_id), agencies (about 1,800 government agencies with their 12-digit codes; use `query` to narrow), tender_types (13 types) and announcement_types (direct buy, limited tender). Ids are returned as strings exactly as the site uses them. Arabic labels only (the site has no English names).
+This API returns reference vocabularies used across Etimad search portals, including Saudi regions, government agencies, tender types, and activity classifications. Requests require the `kind` parameter to select the vocabulary category, and can optionally include `activity_id`, `query`, or `limit` to filter results.
 
-### When to use
+### Use cases
 
-To get valid ids for search_tenders, search_announcements, search_prequalifications and search_future_projects filters, or to map an id back to its label.
+- Retrieve valid agency and region IDs to construct query filters for search endpoints.
+- Map raw ID strings from tender records back to their official Arabic names for display.
+- Search for 12-digit Saudi government agency codes using partial entity names.
+- Populate dropdown menus in procurement interfaces with official tender and announcement categories.
 
 ### Request
 
@@ -111,9 +114,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Number of lookup items returned in the current response. |
+| `items[]` | Array of vocabulary entries matching the requested type and filters. |
+| `items[].group` | Grouping category for the lookup item, or null if no group is assigned. |
+| `items[].id` | Lookup identifier formatted as a string, matching the ID format expected by search filters. |
+| `items[].name` | Official Arabic label for the lookup item. |
+| `kind` | The vocabulary type returned, such as regions, activities, or agencies. |
+| `observed_at_ms` | Unix timestamp in milliseconds when the lookup data was fetched from the source. |
+| `source_url` | The Etimad endpoint URL from which this vocabulary set was retrieved. |
+| `total` | Total count of records available for the requested vocabulary type. |
+
 ### Notes
 
-- Data comes from Etimad Tenders through Firecrawl Alexandria and is returned as the source publishes it.
+- When requesting `kind=sub_activities`, providing a valid integer `activity_id` is required.
+- All entity and category names are returned exclusively in Arabic, as the upstream portal does not maintain English translations.
+- The agencies list defaults to 200 items; use the `query` parameter to perform substring searches across the approximately 1,800 registered government bodies.
+- IDs from this API can be passed directly as filter parameters to [etimad/search-tenders](/apis/etimad/search-tenders) and [etimad/search-announcements](/apis/etimad/search-announcements).
+- Data comes from Etimad Tenders and is returned as the source publishes it.
 
 ### Pricing
 

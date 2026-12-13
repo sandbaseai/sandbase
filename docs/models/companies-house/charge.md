@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/companies-house/charge` with the body
 
 ## Details
 
-Read a returned charge identifier, dates, status, entitled parties, particulars and filing links.
+The Companies House Charge API retrieves detailed information on a specific mortgage or charge registered against a UK company. It requires an eight-character company number and a charge identifier. Returned data includes registration dates, current charge status, entitled parties, secured amounts, and direct links to filing documents.
 
-### When to use
+### Use cases
 
-Read a returned charge identifier, dates, status, entitled parties, particulars and filing links.
+- Verify whether a specific charge registered against a borrower remains outstanding or has been satisfied.
+- Inspect the legal particulars and assets covered under a specific debenture or security agreement.
+- Retrieve direct filing history document URLs for a charge instrument to review certified PDF copies.
+- Identify the institutional lenders or trustees named as persons entitled to a registered corporate charge.
 
 ### Request
 
@@ -127,9 +130,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `company_number` | The eight-character alphanumeric registration number of the company, including leading zeros. |
+| `company_name` | The registered legal name of the company that issued the charge. |
+| `charge.charge_id` | The unique alphanumeric identifier for the registered charge. |
+| `charge.status` | The legal standing of the charge, such as 'Outstanding'. |
+| `charge.amount_secured` | Text description of the debt or liability covered by the charge agreement. |
+| `charge.particulars` | Details describing the property, assets, or undertakings pledged as security. |
+| `charge.persons_entitled[]` | List of individuals, trustees, or corporate entities entitled to the benefit of the charge. |
+| `charge.documents[].url` | Direct URL to download the filing document PDF associated with the charge registration. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the charge data was retrieved. |
+
 ### Notes
 
-- Data comes from Companies House through Firecrawl Alexandria and is returned as the source publishes it.
+- The company_number must be exactly eight alphanumeric characters, preserving leading zeros or standard country prefixes (e.g., '00445790').
+- To obtain the necessary charge_id values for a business, first query the [companies-house/charges](/apis/companies-house/charges) endpoint.
+- To retrieve or inspect the registered PDF filing directly, use the links in charge.documents[].url or integrate with [companies-house/filing-document](/apis/companies-house/filing-document).
+- Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing
 

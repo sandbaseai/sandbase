@@ -1,0 +1,51 @@
+{
+  "name": "particle/podcasts-clip",
+  "display_name": "Particle Podcasts Clip",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use when a segment needs to be cited as a playable range rather than as text.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/podcasts-clip"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "<id>",
+        "description": "Clip id, from a search match's clips or a clip list."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.03
+  },
+  "readme": "# Particle Podcasts Clip API\n\nThe Particle Podcasts Clip API retrieves metadata for an individual podcast clip using its identifier. It provides a bounded highlight of an episode along with its playable audio range, classification kind, engagement score, and speaker details. To obtain the spoken words for the segment instead of its bounds, query the clip transcript endpoint.\n\n## Use cases\n\n- Embed a specific playable highlight range of an episode in an audio player widget.\n- Sort and rank podcast highlights by engagement score within an editorial curation feed.\n- Filter audio clips based on the identified speaker and clip classification kind.\n- Cite an audio excerpt directly with start and end timestamps rather than raw transcript text.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/podcasts-clip\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Clip id, from a search match's clips or a clip list. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"4b68c13bd40f2e2ccb72ef8e63f4f8fc095a52379a2bdc7c571ca926b987324e\",\n      \"capability\": \"podcasts/clip\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"Particle has no record with this id. Take ids and slugs from a search response.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"aU1DEKsiXEN\",\n      \"feedbackToken\": \"v1.WyI0YjY4YzEzYmQ0MGYyZTJjY2I3MmVmOGU2M2Y0ZjhmYzA5NWE1MjM3OWEyYmRjN2M1NzFjYTkyNmI5ODczMjRlIiwicGFydGljbGUiLCJwb2RjYXN0cy9jbGlwIiwxNzk3MTgwOTA5XQ.oi87M0_bgZt...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"particle\",\n      \"providerRequestId\": \"7c0b99b7-178a-45aa-aa19-a7c59690a7d0\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria` | The list of response payloads returned by the service for the requested operation. |\n| `alexandria[].alexandriaId` | The unique hex-encoded tracking identifier for the execution record. |\n| `alexandria[].capability` | The capability or endpoint that handled the request, here podcasts/clip. |\n| `alexandria[].provider` | The upstream provider name associated with the data response. |\n| `alexandria[].providerRequestId` | The UUID tracking the execution on the provider's infrastructure. |\n| `alexandria[].error.code` | The error machine code, such as not_found when an ID does not match any record. |\n| `alexandria[].error.status` | The numeric HTTP status code associated with the error condition. |\n| `alexandria[].error.message` | A human-readable explanation of why the clip request failed. |\n\n## Notes\n\n- Requires a valid clip `id` string, which can be acquired from [particle/podcasts-episode-clips](/apis/particle/podcasts-episode-clips) or search match clip lists.\n- This endpoint returns audio bounds and metadata; to fetch the textual dialogue for the clip, use [particle/podcasts-clip-transcript](/apis/particle/podcasts-clip-transcript).\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.03 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/podcasts-clip",
+  "created_at": "2026-12-13T12:48:27.19Z"
+}

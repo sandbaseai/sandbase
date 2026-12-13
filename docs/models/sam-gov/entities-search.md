@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/sam-gov/entities-search` with the bod
 
 ## Details
 
-Search SAM.gov entity registrations (the public Entity Management API served keyless from sam.gov) by legal business name, primary or any NAICS code, physical-address state or city, CAGE or UEI, for active (default) or expired registrations. Each record carries UEI, CAGE, legal and DBA name, registration status and dates, exclusion flag, physical and mailing address, entity structure, state of incorporation, business types, primary NAICS and NAICS list, and the government and electronic business points of contact (name, title, address; the public tier has no email or phone). Pages of at most 10; SAM.gov serves at most 10,000 records per query.
+This endpoint searches public SAM.gov entity registrations and returns details including UEI, CAGE code, business addresses, classification codes, and points of contact. Requests require at least one entity filter, such as a legal business name, NAICS code, city, state, CAGE code, or UEI. Results default to active registrations but can also be filtered for expired records.
 
-### When to use
+### Use cases
 
-Find registrants by name, NAICS or state; use entities_get when you already have a UEI or CAGE.
+- Locate active government contractors operating within a specific state or city.
+- Find registered vendors classified under a particular primary or secondary NAICS industry code.
+- Search for an entity's UEI and physical address using its legal business name.
+- Check registration status across suppliers prior to award or onboarding.
 
 ### Request
 
@@ -124,9 +127,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique execution identifier assigned to the platform operation. |
+| `alexandria[].capability` | The specific capability invoked for the request, such as opportunities/entities_search. |
+| `alexandria[].error.code` | Machine-readable error classification code when a query fails validation. |
+| `alexandria[].error.message` | Human-readable description explaining why the search request was rejected. |
+| `alexandria[].error.status` | HTTP status code representing the error state, such as 400 for bad input. |
+| `alexandria[].provider` | Upstream source system providing the data, identified as sam-gov. |
+| `alexandria[].providerRequestId` | Identifier tracking the specific query transaction against the upstream provider. |
+
 ### Notes
 
-- Data comes from SAM.gov through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests must include at least one filter: legal_business_name, primary_naics, naics_code, state, city, cage_code, or uei_sam.
+- Pagination is 0-based via page and size, with a strict limit of 10 records per page and a maximum index depth of 10,000 (page * size <= 10,000).
+- If you already possess an exact identifier, query [sam-gov/entities-get](/apis/sam-gov/entities-get) instead of performing a broad search.
+- Data comes from SAM.gov and is returned as the source publishes it.
 
 ### Pricing
 

@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/ziprecruiter/job` with the body above
 
 ## Details
 
-One ZipRecruiter job posting from its detail page (/c/<Company>/Job/<Title>/-in-<City>,<ST>?jid=...): title, employer (name, ids, website, size, HQ, industries), location, salary range, employment/location types, benefits, active flag, posting and expiry dates, O*NET occupational category, full HTML description and apply routing, combining the page's JobPosting JSON-LD with its job details payload.
+The ZipRecruiter Job API retrieves full listing details from a specific ZipRecruiter job posting page. It requires a complete ZipRecruiter job detail URL containing the posting's 16-character hexadecimal job ID parameter. The returned payload includes employer attributes, compensation ranges, employment terms, O*NET categories, and the job description.
 
-### When to use
+### Use cases
 
-After search_jobs or company_jobs, with a card's url. Any pasted ziprecruiter.com /c/.../Job/... URL with a jid works.
+- Extracting structured salary ranges, employment types, and requirements for a specific job listing.
+- Fetching the full HTML job description and application routing details after discovering listings via search endpoints.
+- Checking whether a targeted job posting remains open or has expired and closed.
+- Collecting employer organizational metadata such as industry, size, and headquarters location from a posting.
 
 ### Request
 
@@ -129,9 +132,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique internal identifier string representing the processing task for the requested posting. |
+| `alexandria[].capability` | The capability name executed for the request, set to jobs/job. |
+| `alexandria[].error.code` | Machine-readable error classification string indicating why data was not returned, such as not_found. |
+| `alexandria[].error.message` | Human-readable description explaining the status or failure reason, including listing closure status. |
+| `alexandria[].error.status` | HTTP-style status code representing the outcome of the job lookup. |
+| `alexandria[].provider` | The domain source key associated with the job posting, set to ziprecruiter-com. |
+| `alexandria[].providerRequestId` | Unique identifier tracking the specific request execution. |
+
 ### Notes
 
-- Data comes from ZipRecruiter through Firecrawl Alexandria and is returned as the source publishes it.
+- The input url must follow the pattern `https://www.ziprecruiter.com/c/<Company>/Job/<Title>/-in-<City>,<ST>?jid=<16 hex>` containing an active 16-character hex job identifier.
+- Job postings can be initially discovered via [ziprecruiter/search-jobs](/apis/ziprecruiter/search-jobs) or [ziprecruiter/company-jobs](/apis/ziprecruiter/company-jobs) to obtain valid target URLs.
+- If a listing has expired, closed, or is marked noindex by ZipRecruiter, the endpoint returns an error object with status 404 and code `not_found`.
+- Data comes from ZipRecruiter and is returned as the source publishes it.
 
 ### Pricing
 

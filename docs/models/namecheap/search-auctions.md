@@ -72,11 +72,14 @@ Same call via the path form: `POST /v1/api/namecheap/search-auctions` with the b
 
 ## Details
 
-Keyword-filtered search over Namecheap Market sales: the expired-domain auctions and closeouts (SaleTable), the buy-now inventory including Afternic and Sedo partner listings (BuyNowTable), or one named collection (CollectionTable). Filters by TLD, price, name length, bid count and character class; sort by end date, price or bid count; 100 rows per page with a continuation.
+This endpoint searches Namecheap Market domain listings, including expired-domain auctions, closeouts, and buy-now inventory. It accepts keyword patterns, character composition rules, pricing ranges, bid minimums, and specific TLD lists to filter results. Use it when you need granular filtering over market listings rather than standard static feeds.
 
-### When to use
+### Use cases
 
-Find current expired-domain auctions or buy-now domains matching keywords (e.g. `ammo`), optionally restricted by TLD, price or bids. Use `auctions` only for the fixed 30-row widget feed; use this for anything with a filter.
+- Monitor ending auctions for short, numeric-only domains with existing bid activity.
+- Filter buy-now domains containing specific brand or product keywords below a target USD price threshold.
+- Track expired domains in specific TLDs like .com or .net that have no hyphens or numbers.
+- Search curated domain collections such as closeouts or recent 90-day sales for valuation research.
 
 ### Request
 
@@ -143,9 +146,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of listing records returned in the current response page. |
+| `next_continuation` | Opaque pagination token to supply in the subsequent request's continuation parameter. |
+| `total_count` | The total number of domain listings matching the applied query filters. |
+| `sales[].id` | The unique marketplace identifier string for the listing. |
+| `sales[].domain` | The full domain name offered for sale, including the extension. |
+| `sales[].bid_count` | The total number of bids submitted on an auction listing. |
+| `sales[].end_date` | The ISO 8601 UTC timestamp indicating when the auction or listing closes. |
+| `sales[].min_bid` | The minimum acceptable next bid amount in USD. |
+| `sales[].price` | The current auction price or fixed buy-now price in USD. |
+| `sales[].sale_type` | The sale model, such as 'auction' or 'buy_now'. |
+
 ### Notes
 
-- Data comes from Namecheap through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination uses opaque string tokens via `next_continuation` passed into the `continuation` request field, with page sizes capped at 100 rows.
+- Keywords support comma-separated values for OR logic, matching prefixes and substrings across domain names.
+- For quick access to an unfiltered, fixed 30-row auction feed without query parameters, use [namecheap/auctions](/apis/namecheap/auctions).
+- To inspect full listing details, bid histories, or seller information for an individual auction, pass `sales[].id` to [namecheap/auction-detail](/apis/namecheap/auction-detail).
+- Data comes from Namecheap and is returned as the source publishes it.
 
 ### Pricing
 

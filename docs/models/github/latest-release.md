@@ -4,7 +4,7 @@
 
 **Price:** $0.01 per call · **Modes:** sync
 
-The latest published, non-prerelease, non-draft release of a repository with its release notes (Markdown body), tag, publish date, author and downloadable assets.
+The latest published, non-prerelease, non-draft release of a repository with its release notes (Markdown body), tag, post date, author and downloadable assets.
 
 ## Pricing
 
@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/github/latest-release` with the body 
 
 ## Details
 
-The latest published, non-prerelease, non-draft release of a repository with its release notes (Markdown body), tag, publish date, author and downloadable assets. found=false with release=null when the repository exists but has no published release.
+Returns the latest published, non-prerelease, non-draft release for a specified GitHub repository, including release notes, tag name, publication timestamp, author details, and attached download assets. Requests require identifying the repository using either a combination of `owner` and `repo`, a single `repo` string formatted as `owner/name`, or a direct repository `url`. If a repository exists but has no published releases, the API returns a response indicating the release was not found.
 
-### When to use
+### Use cases
 
-The latest published, non-prerelease, non-draft release of a repository with its release notes (Markdown body), tag, publish date, author and downloadable assets. found=false with release=null when the repository exists but has no published release.
+- Checking for the most recent stable software version to automate update checks in desktop applications.
+- Fetching direct download URLs for compiled binary assets during deployment or installation scripts.
+- Displaying the Markdown changelog of the latest release inside an application dashboard or documentation site.
+- Monitoring a third-party dependency for new official production releases.
 
 ### Request
 
@@ -92,15 +95,15 @@ Real response for the request above, trimmed: lists keep their first item and lo
 {
   "alexandria": [
     {
-      "alexandriaId": "0d3c1cad6467dd3e108d40d5dfd04db0774dcd8963a59c949ba3297805cb9b85",
+      "alexandriaId": "6a8ddead7907ab7cba64200101555a16cda892500fab3b8f073657f1947dc53a",
       "capability": "repositories/latest_release",
       "error": {
         "code": "missing_option",
         "message": "repositories/latest_release requires one of repo or url.",
         "status": 400
       },
-      "feedbackRef": "aGeDVklikLu",
-      "feedbackToken": "v1.WyIwZDNjMWNhZDY0NjdkZDNlMTA4ZDQwZDVkZmQwNGRiMDc3NGRjZDg5NjNhNTljOTQ5YmEzMjk3ODA1Y2I5Yjg1IiwiZ2l0aHViLWNvbSIsInJlcG9zaXRvcmllcy9sYXRlc3RfcmVsZWFzZSIsMTc5Nz...",
+      "feedbackRef": "aSzTlZa3r3h",
+      "feedbackToken": "v1.WyI2YThkZGVhZDc5MDdhYjdjYmE2NDIwMDEwMTU1NWExNmNkYTg5MjUwMGZhYjNiOGYwNzM2NTdmMTk0N2RjNTNhIiwiZ2l0aHViLWNvbSIsInJlcG9zaXRvcmllcy9sYXRlc3RfcmVsZWFzZSIsMTc5Nz...",
       "provider": "github-com"
     }
   ],
@@ -108,9 +111,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of response objects containing capability metadata and operation results or errors. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier assigned to the processed request execution. |
+| `alexandria[].capability` | Identifier of the specific repository endpoint executed, such as `repositories/latest_release`. |
+| `alexandria[].error` | Object containing error details when a request fails validation or processing. |
+| `alexandria[].error.code` | Machine-readable string categorizing the failure, such as `missing_option`. |
+| `alexandria[].error.message` | Human-readable explanation of why the request failed. |
+| `alexandria[].error.status` | HTTP status code corresponding to the error, such as 400 for bad requests. |
+| `alexandria[].feedbackRef` | Short reference identifier string for the transaction. |
+| `alexandria[].provider` | Name of the upstream service provider handling the query, such as `github-com`. |
+
 ### Notes
 
-- Data comes from GitHub through Firecrawl Alexandria and is returned as the source publishes it.
+- You must supply either `repo` (optionally split with `owner`) or a full GitHub `url`; omitting both results in a 400 `missing_option` error.
+- Deeper paths passed to `url` (such as issues, pull requests, or tree branches) are automatically truncated to the base repository path.
+- Prereleases and draft releases are ignored by this endpoint; to browse historical releases or draft status, use [github/releases](/apis/github/releases).
+- Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing
 

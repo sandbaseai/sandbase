@@ -62,11 +62,13 @@ Same call via the path form: `POST /v1/api/cargurus/suggest-vehicles` with the b
 
 ## Details
 
-Resolve free text (e.g. 'toyota cam') to CarGurus make, make/model and make/model/trim suggestions with their ontology entity ids and make_model_trim_paths, as the site's search box does.
+This API resolves raw text queries into standardized CarGurus vehicle make, model, and trim suggestions. It requires a text query of at least two characters and accepts an optional parameter to filter inventory by new or used status.
 
-### When to use
+### Use cases
 
-To turn a vehicle name typed by a user into the entity_id / make_model_trim_paths that search_listings and model_owner_reviews take.
+- Power an autocomplete dropdown that displays vehicle matches as a user types into a search box.
+- Resolve user-typed vehicle strings into valid entity IDs and path identifiers required by [cargurus/search-listings](/apis/cargurus/search-listings).
+- Map informal or partial model names to precise trim identifiers for querying [cargurus/model-owner-reviews](/apis/cargurus/model-owner-reviews).
 
 ### Request
 
@@ -111,9 +113,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of vehicle suggestions returned for the search query. |
+| `new_or_used` | The inventory category used to generate suggestions, such as 'USED'. |
+| `observed_at_ms` | The Unix epoch timestamp in milliseconds when the query was executed. |
+| `query` | The input text query evaluated by the suggestion service. |
+| `source_url` | The full upstream CarGurus discovery endpoint URL and query parameters used to fetch the data. |
+| `suggestions[].entity_id` | The CarGurus ontology identifier for the resolved make, model, or trim entity. |
+| `suggestions[].label` | The human-readable display name of the suggested vehicle, model, or trim. |
+| `suggestions[].make_model_trim_paths[]` | Hierarchical path strings representing make, model, and trim associations used in listing search filters. |
+| `suggestions[].trim_name` | The specific trim name when the suggestion represents a trim variant, or null for general models. |
+| `suggestions[].type` | The classification level of the suggestion, such as 'MakeModel' or 'MakeModelTrim'. |
+
 ### Notes
 
-- Data comes from CarGurus through Firecrawl Alexandria and is returned as the source publishes it.
+- The `query` parameter requires a string of at least 2 characters.
+- The `new_or_used` parameter defaults to 'USED' if omitted from the request.
+- Entity IDs and path strings returned in `suggestions[].make_model_trim_paths` can be passed directly to [cargurus/search-listings](/apis/cargurus/search-listings) to filter inventory.
+- Data comes from CarGurus and is returned as the source publishes it.
 
 ### Pricing
 

@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/sunbiz/fictitious-name` with the body
 
 ## Details
 
-Look up a Florida fictitious name (DBA) registration by registration number: status, dates, county, mailing address, the owner(s) with their FEI/EIN and Florida document number (chain into entity), document image links and whether a filing history exists. A registration number the registry does not know fails with not_found.
+This API retrieves detailed Florida fictitious name (DBA) registration records using a Sunbiz registration number. It returns the DBA's registration status, effective dates, county, mailing address, listed owners with their identifiers, and document image references. If the specified registration number is not present in the registry, the lookup returns a not_found error.
 
-### When to use
+### Use cases
 
-Resolve a DBA registration number from fictitious_names or fictitious_names_by_owner to its owning entity or individual.
+- Verify whether a Florida DBA registration is currently active or expired.
+- Identify the legal business entity or individual registered as the owner of a trade name.
+- Extract an owner's Florida entity document number to look up their main corporate profile.
+- Retrieve direct Sunbiz links to view original filed fictitious name registration documents.
 
 ### Request
 
@@ -133,9 +136,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `registration_number` | The official Florida fictitious name registration identifier, formatted as 'G' followed by 11 digits. |
+| `name` | The registered fictitious name or DBA. |
+| `status` | The current registration status on Florida Sunbiz, such as 'EXPIRED' or 'ACTIVE'. |
+| `filed_date` | The date the fictitious name was officially filed, formatted as MM/DD/YYYY. |
+| `expiration_date` | The expiration date of the fictitious name registration, formatted as MM/DD/YYYY. |
+| `county` | The Florida county where the fictitious name is registered. |
+| `mailing_address` | The mailing address recorded for the fictitious name filing. |
+| `owners[].name` | The legal name of the entity or individual that owns the fictitious name. |
+| `owners[].document_number` | The Florida Department of State charter or document number of the owning entity, if applicable. |
+| `document_images[].url` | Direct URL linking to an image file (typically TIFF format) of the original paper filing. |
+
 ### Notes
 
-- Data comes from Florida Sunbiz through Firecrawl Alexandria and is returned as the source publishes it.
+- The `registration_number` parameter is case-insensitive but must match the pattern `^[Gg][0-9]{11}$`.
+- You can take the `owners[].document_number` value and query [sunbiz/entity](/apis/sunbiz/entity) to inspect the owning company's full corporate filing.
+- Registration numbers not found in the Sunbiz database result in a `not_found` error rather than an empty payload.
+- Use [sunbiz/fictitious-names](/apis/sunbiz/fictitious-names) or [sunbiz/fictitious-names-by-owner](/apis/sunbiz/fictitious-names-by-owner) to discover valid registration numbers prior to calling this endpoint.
+- Data comes from Florida Sunbiz and is returned as the source publishes it.
 
 ### Pricing
 

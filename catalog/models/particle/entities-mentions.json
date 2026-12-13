@@ -1,0 +1,51 @@
+{
+  "name": "particle/entities-mentions",
+  "display_name": "Particle Entities Mentions",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use to resolve an entity slug to its record and its linked company or person.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/entities-mentions"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "<id>",
+        "description": "Entity slug (sam-altman, apple) or id. A person slug also resolves, to that person's linked entity."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Particle Entities Mentions API\n\nThe Particle Entities Mentions API returns a single knowledge-graph entity record matching a specified identifier. It requires an entity ID or slug and provides core details such as the entity's name, slug, type, description, and linked company or person profiles. If you need specific dialogue lines or episode occurrences where an entity is discussed, use specialized mention and episode endpoints instead.\n\n## Use cases\n\n- Resolve a person or company slug to its primary knowledge-graph entity profile.\n- Retrieve the canonical record and metadata description associated with a specific entity ID.\n- Map an entity identifier to its corresponding linked person profile.\n- Verify the existence and type classification of an entity before querying historical podcast occurrences.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/entities-mentions\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Entity slug (sam-altman, apple) or id. A person slug also resolves, to that person's linked entity. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"ee2912eea21069ec739630020aa0eaeac8afaec13ddbc7cb9fcf4cc57b0f533b\",\n      \"capability\": \"entities/mentions\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"Particle has no record with this id. Take ids and slugs from a search response.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"aeCHNNkhNI-\",\n      \"feedbackToken\": \"v1.WyJlZTI5MTJlZWEyMTA2OWVjNzM5NjMwMDIwYWEwZWFlYWM4YWZhZWMxM2RkYmM3Y2I5ZmNmNGNjNTdiMGY1MzNiIiwicGFydGljbGUiLCJlbnRpdGllcy9tZW50aW9ucyIsMTc5NzE4MDk5N10.aQw02P...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"particle\",\n      \"providerRequestId\": \"cac12c31-1e1d-4b49-87bf-4e99caf083eb\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria[]` | The list of result objects returned by the query processing layer. |\n| `alexandria[].alexandriaId` | The unique hex-encoded tracking identifier for this specific API operation. |\n| `alexandria[].capability` | The specific service capability that handled the request, in this case 'entities/mentions'. |\n| `alexandria[].error.code` | The machine-readable error string, such as 'not_found' when the ID cannot be resolved. |\n| `alexandria[].error.message` | The human-readable description explaining why the lookup failed and suggesting remediation steps. |\n| `alexandria[].error.status` | The HTTP status code associated with the error response, such as 404. |\n| `alexandria[].feedbackRef` | An alphanumeric reference token used when submitting feedback about the query result. |\n| `alexandria[].provider` | The name of the backend data source provider, which is 'particle'. |\n| `alexandria[].providerRequestId` | A UUID string assigned by the provider to track this individual request. |\n\n## Notes\n\n- Accepts either a standardized entity ID or a slug (such as 'sam-altman' or 'apple'), and will also resolve person slugs directly to the linked entity.\n- If an invalid or unknown ID is passed, the API returns a 404 status code inside the 'error' object rather than returning an empty array.\n- To find valid entity IDs or slugs prior to lookup, search entities using [particle/entities-search](/apis/particle/entities-search).\n- To retrieve timestamps and dialogue occurrences of an entity across audio transcripts, query [particle/podcasts-mentions](/apis/particle/podcasts-mentions).\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/entities-mentions",
+  "created_at": "2026-12-13T12:47:56.072Z"
+}

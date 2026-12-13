@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/ungm/get-notice` with the body above 
 
 ## Details
 
-Full UN procurement notice by UNGM notice id or notice URL: agency, title, type, reference, beneficiary countries, registration level, publication date, deadline (shown local time, offset and UTC), description (text and HTML), contacts, links to the agency's tender documents, UNSPSC codes and revisions.
+The UNGM Get Notice API retrieves comprehensive details for a specific United Nations procurement notice. It accepts either a numeric UNGM notice ID or a full UNGM notice URL as input. The response provides metadata including publishing agency, deadlines, contact details, solicitation documents, and revision history.
 
-### When to use
+### Use cases
 
-After search_notices, with a row's `notice_id`, or when given a `https://www.ungm.org/Public/Notice/<id>` URL. An unknown id is not_found.
+- Retrieve detailed tender requirements after discovering notices using the search endpoint.
+- Extract direct document URLs and agency submission links to automate bid packet downloads.
+- Monitor deadline changes and scope updates via the revision log for an active procurement process.
+- Map procurement contact information and vendor registration requirements for supplier outreach.
 
 ### Request
 
@@ -136,9 +139,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `notice_id` | The numeric identifier for the procurement notice on the UNGM platform. |
+| `agency` | The acronym or name of the United Nations entity issuing the tender, such as UNDP. |
+| `beneficiary_countries[]` | List of countries or territories intended to receive the procured goods or services. |
+| `deadline_utc` | Submission deadline formatted in ISO 8601 UTC time. |
+| `deadline_utc_offset` | The UTC offset applied to the local submission deadline, formatted as ±HH:MM. |
+| `contacts[]` | List of procurement officers and focal points, including names and email addresses. |
+| `links[]` | External web links to agency tender portals, documents, and registration systems. |
+| `registration_level` | The vendor registration tier required on UNGM to participate in the tender. |
+| `revisions[]` | Log of notice amendments, including who made the edit, the date, and the stated reason. |
+
 ### Notes
 
-- Data comes from UNGM through Firecrawl Alexandria and is returned as the source publishes it.
+- Accepts either a raw numeric notice ID (e.g., `315702`) or a full URL path (`https://www.ungm.org/Public/Notice/315702`) in the `notice` parameter.
+- Returns a not found error if the provided identifier does not correspond to an existing notice.
+- Pair with [ungm/search-notices](/apis/ungm/search-notices) to find relevant `notice_id` values across UN agencies.
+- To interpret or search the classifications in `unspsc_codes`, refer to [ungm/search-unspsc](/apis/ungm/search-unspsc).
+- Data comes from UNGM and is returned as the source publishes it.
 
 ### Pricing
 

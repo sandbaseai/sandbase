@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/recherche-entreprises/get-company` wi
 
 ## Details
 
-One French legal unit by SIREN (or a pasted annuaire-entreprises.data.gouv.fr link): name, legal name, acronym, legal form with label, NAF activity with label, salaried headcount band decoded to a range, INSEE category, creation and cessation dates, status, head office (SIRET, address, postcode, commune, department, region, coordinates, activity, headcount), establishment counts, executives as published (natural persons with role, birth year/month and nationality when the source publishes them; legal entities such as auditors with their SIREN), latest published revenue and net income, VAT numbers, RNA id and public labels. not_found when the SIREN is unknown or not diffusible in open data.
+This API retrieves detailed official records for a single French legal entity using its 9-digit SIREN identifier or an Annuaire des Entreprises URL. The response includes legal registration metadata, NAF activity classifications, headcount ranges, head office details, published executives, and recent financial figures. It returns an error or not-found status if the entity does not exist or has non-diffusible open data status.
 
-### When to use
+### Use cases
 
-Due diligence or M&A screening on one French company: SIREN, headcount band, revenue and executives in one call. Use search_companies first when you only have a name.
+- Verify legal status, registration dates, and registered address during vendor onboarding.
+- Screen company executives, corporate officers, and appointed statutory auditors for compliance checks.
+- Extract recent revenue, net income, and headcount bands for M&A target evaluations.
+- Validate VAT numbers and establishment counts for French business partners.
 
 ### Request
 
@@ -108,9 +111,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | Array containing the execution results and response status for the requested company lookup. |
+| `alexandria[].alexandriaId` | Unique internal tracking identifier for the processed request execution. |
+| `alexandria[].capability` | The specific operation invoked, such as companies/get_company. |
+| `alexandria[].error.code` | Machine-readable error classification string indicating why a request failed. |
+| `alexandria[].error.message` | Human-readable explanation describing the error condition or missing parameters. |
+| `alexandria[].error.status` | Standard HTTP error status code represented as an integer. |
+| `alexandria[].provider` | Identifier of the service provider fulfilling the request. |
+| `alexandria[].workflowRunId` | Unique UUID assigned to track the execution workflow. |
+
 ### Notes
 
-- Data comes from French Company Search through Firecrawl Alexandria and is returned as the source publishes it.
+- You must provide either a 9-digit `siren` (validated against the Luhn algorithm, spaces allowed) or a valid Annuaire des Entreprises `url`.
+- When you only possess a company name rather than an identifier, look up the SIREN first using [recherche-entreprises/search-companies](/apis/recherche-entreprises/search-companies).
+- Returns an error status if the company record is marked as non-diffusible or not found in the national registry.
+- Data comes from French Company Search and is returned as the source publishes it.
 
 ### Pricing
 

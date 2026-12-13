@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/successfactors/search-jobs` with the 
 
 ## Details
 
-Search one SuccessFactors career site's open postings through its own /search/ page: keyword, location text and the site's facet filters (country, city, custom fields as each site exposes them), the site's page of results (25 on most sites) with offset paging and the total. Rows carry title, job id, URL, location, posted date, department and facility when the site lists them, plus every listed field with its label. Sites whose search results render only in the browser (newer Career Site Builder widget) are searched through their sitemap instead (title null, URL words matched).
+The SuccessFactors Jobs Search Jobs API searches open job postings from SAP SuccessFactors career sites by query, location, and facet filters. It returns a page of matching job listings along with metadata such as job IDs, locations, posted dates, and site-specific facets. The request requires a valid career site URL, with optional parameters for pagination offset, search terms, and locale.
 
-### When to use
+### Use cases
 
-Start here with any career-site URL running on SAP SuccessFactors / jobs2web (rmkcdn.successfactors.com assets, /job/{slug}/{id}/ posting URLs). Read `facets` for filterable fields, page with next_offset, then call get_job with a row's url (or career_site + job_id) for the full description.
+- Discover open job listings and collect job IDs from an employer's SAP SuccessFactors career site.
+- Retrieve site-specific facet values such as department, country codes, or languages to configure refined searches.
+- Track newly posted jobs by querying specific company career domains on a scheduled basis.
+- Find matching position URLs to fetch full job descriptions with the [successfactors/get-job](/apis/successfactors/get-job) API.
 
 ### Request
 
@@ -120,9 +123,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria` | The list of execution result objects for the requested search capability. |
+| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier for the search request. |
+| `alexandria[].capability` | The specific capability invoked, such as 'jobs/search_jobs'. |
+| `alexandria[].error.code` | Machine-readable error classification string returned when input validation fails. |
+| `alexandria[].error.message` | Plain-text explanation describing why the provided input was rejected. |
+| `alexandria[].error.status` | HTTP status code representing the error state, such as 400. |
+| `alexandria[].feedbackToken` | Encoded security token associated with this execution for telemetry and feedback. |
+| `alexandria[].provider` | Identifier of the service provider that processes the target career site. |
+| `alexandria[].workflowRunId` | UUID representing the individual workflow run for the execution. |
+
 ### Notes
 
-- Data comes from SuccessFactors Jobs through Firecrawl Alexandria and is returned as the source publishes it.
+- The `career_site` parameter must be a fully qualified URL on a valid public domain, such as 'https://careers.ey.com/'.
+- Pagination is handled using the `offset` parameter, which accepts 0 for the first page and increments based on the previous page's `next_offset`.
+- Filter values must match internal site values rather than display labels (for example, ISO 3166-1 alpha-2 codes like 'DE' for countries).
+- Once candidate postings are found, pass the job URL or site domain and job ID to [successfactors/get-job](/apis/successfactors/get-job) to fetch the full posting description.
+- Data comes from SuccessFactors Jobs and is returned as the source publishes it.
 
 ### Pricing
 

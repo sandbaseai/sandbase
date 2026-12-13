@@ -1,4 +1,4 @@
-# EUR-Lex Tenders Tenders API: pricing, parameters and code examples
+# EUR-Lex Tenders API: pricing, parameters and code examples
 
 `eur-lex/tenders-tenders` · data API · EUR-Lex · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/eur-lex/tenders-tenders` with the bod
 
 ## Details
 
-Search EU public procurement notices on TED (Tenders Electronic Daily) by full-text words, buyer country, CPV code, publication date range and notice kind (contract notice / award / prior information), or a raw TED expert query. Each hit carries the publication number, title, buyer, dates, deadline, procedure, CPV codes, estimated value and TED links. Newest notices first (unless the raw query has its own SORT BY); page-number pagination. The default `scope: active` keeps only competition notices whose submission deadline has not passed (plus award and planning notices, which have none); `scope: all` includes expired notices.
+The EUR-Lex Tenders Tenders API searches European public procurement notices published on Tenders Electronic Daily (TED). It returns notice details including publication numbers, buyer information, CPV classification codes, deadlines, estimated values, and direct TED links. Requests require at least one filter criterion such as text keywords, country codes, CPV codes, publication dates, or raw TED expert queries.
 
-### When to use
+### Use cases
 
-Search EU public procurement notices on TED (Tenders Electronic Daily) by full-text words, buyer country, CPV code, publication date range and notice kind (contract notice / award / prior information), or a raw TED expert query. Each hit carries the publication number, title, buyer, dates, deadline, procedure, CPV codes, estimated value and TED links. Newest notices first (unless the raw query has its own SORT BY); page-number pagination. The default `scope: active` keeps only competition notices whose submission deadline has not passed (plus award and planning notices, which have none); `scope: all` includes expired notices.
+- Track active European procurement competitions within specific IT or construction CPV categories.
+- Monitor newly published public tender opportunities from specific buyer countries.
+- Retrieve contract award notices and planning documents within defined date ranges.
+- Run complex procurement queries targeting specific buyers using raw TED search syntax.
 
 ### Request
 
@@ -124,9 +127,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria` | A list containing the execution results or error details for the tender search request. |
+| `alexandria[].alexandriaId` | The unique internal identifier assigned to this query execution. |
+| `alexandria[].capability` | The capability name corresponding to the invoked endpoint, in this case 'tenders/tenders'. |
+| `alexandria[].error.code` | A short machine-readable string identifying the error category when a query fails. |
+| `alexandria[].error.message` | A descriptive message explaining why the query failed, such as missing required filter criteria. |
+| `alexandria[].error.status` | The HTTP status code associated with the error condition (e.g., 400). |
+| `alexandria[].provider` | The identifier of the underlying upstream service provider handling the query. |
+| `alexandria[].workflowRunId` | The unique execution identifier for the backend workflow run. |
+
 ### Notes
 
-- Data comes from EUR-Lex through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require at least one search filter; sending an empty body returns a 400 'invalid_option' error.
+- Date parameters `published_after` and `published_before` require the YYYY-MM-DD format, while `cpv` requires an 8-digit numeric string.
+- By default, `scope` is set to 'active' to return only competitions with current deadlines, planning notices, and awards; set it to 'all' to include expired tenders.
+- To fetch complete details for a specific notice returned by a search, use the [eur-lex/tenders-tender](/apis/eur-lex/tenders-tender) endpoint.
+- Data comes from EUR-Lex and is returned as the source publishes it.
 
 ### Pricing
 

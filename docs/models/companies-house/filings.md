@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/companies-house/filings` with the bod
 
 ## Details
 
-Read one filing-history page, optionally filtered by category, with annotations and stable document links.
+This API retrieves a page of filing history records for a specified UK company, including filing dates, descriptions, document types, and direct download links. It requires an eight-character company number and supports optional filters for filing categories and page numbers.
 
-### When to use
+### Use cases
 
-Read one filing-history page, optionally filtered by category, with annotations and stable document links.
+- Auditing recent statutory filings submitted by a UK company.
+- Retrieving direct download links for filed PDF documents such as annual accounts or statements of capital.
+- Monitoring changes in corporate structure by tracking specific filing forms like SH06.
+- Verifying the filing history and compliance timeline of a business during vendor due diligence.
 
 ### Request
 
@@ -136,9 +139,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `company_number` | The eight-character alphanumeric identifier of the company. |
+| `company_name` | The official registered name of the company. |
+| `pagination.page` | The current page number of the filing history results. |
+| `pagination.next_page` | The index of the subsequent results page, or null if there are no more pages. |
+| `records[].date` | The date the filing was registered, formatted as day, month name, and year. |
+| `records[].type` | The Companies House form type code associated with the filing, such as SH06. |
+| `records[].description` | A summary of the filing contents and associated details. |
+| `records[].documents[].url` | The web URL to view or download the filing document in the specified format. |
+| `records[].documents[].transaction_id` | The unique transaction identifier assigned to the filing document. |
+| `returned` | The number of filing records included in the current response. |
+
 ### Notes
 
-- Data comes from Companies House through Firecrawl Alexandria and is returned as the source publishes it.
+- The company_number must be an eight-character string matching ^[A-Z0-9]{8}$, preserving any leading zeros and prefixes.
+- Pagination is controlled using the page parameter, and pagination details include next_page and next_url to fetch subsequent batches.
+- To retrieve raw filing metadata or alternate document formats by transaction, use [companies-house/filing-document](/apis/companies-house/filing-document).
+- Basic corporate profile details can be cross-referenced via [companies-house/company](/apis/companies-house/company).
+- Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing
 

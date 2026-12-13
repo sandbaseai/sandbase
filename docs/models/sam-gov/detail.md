@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/sam-gov/detail` with the body above m
 
 ## Details
 
-Fetch one US federal tender or solicitation (SAM.gov contract opportunity) by its 32-character notice id (the id in https://sam.gov/opp/{id}/view): full description, deadlines, NAICS, set-aside, place of performance, points of contact, award data, attachments (titles and download URLs only) and optionally the amendment history.
+This API retrieves full details for a single federal contract opportunity or solicitation from SAM.gov using its 32-character notice ID. It returns solicitation metadata, descriptions, agency hierarchies, response deadlines, points of contact, and optional attachment lists or amendment histories. You can find opportunities to query using [sam-gov/search](/apis/sam-gov/search).
 
-### When to use
+### Use cases
 
-Fetch one US federal tender or solicitation (SAM.gov contract opportunity) by its 32-character notice id (the id in https://sam.gov/opp/{id}/view): full description, deadlines, NAICS, set-aside, place of performance, points of contact, award data, attachments (titles and download URLs only) and optionally the amendment history.
+- Retrieve the full solicitation description, deadlines, and set-aside requirements for a specific federal contract opportunity.
+- Check whether a specific notice version is current or has been superseded by an amendment using the latest opportunity reference.
+- List attachment metadata and download URLs for tender specifications, statements of work, or solicitation packages.
+- Extract buyer contact information and agency organizational hierarchy to route procurement leads to sales teams.
 
 ### Request
 
@@ -210,9 +213,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].opportunity_id` | The 32-character hexadecimal unique identifier of the specific notice or amendment version. |
+| `records[].is_latest` | Boolean indicating whether this opportunity record represents the current active version of the notice. |
+| `records[].latest_opportunity_id` | The 32-character identifier pointing to the latest version of this opportunity if this record has been superseded. |
+| `records[].solicitation_number` | The official procurement identifier or solicitation code assigned by the issuing agency. |
+| `records[].response_deadline` | The deadline for proposal submissions formatted as an ISO 8601 UTC timestamp. |
+| `records[].attachments[].source_url` | The direct SAM.gov URL for downloading the solicitation attachment file. |
+| `records[].attachments[].size_bytes` | The file size of the attachment expressed in bytes. |
+| `records[].set_aside` | The federal procurement set-aside program code applied to the opportunity, such as SBA for small businesses. |
+| `records[].points_of_contact[].email` | Email address of the designated contracting officer or point of contact. |
+| `records[].organization_hierarchy[].name` | The name of the government department or command at each level of the agency hierarchy. |
+
 ### Notes
 
-- Data comes from SAM.gov through Firecrawl Alexandria and is returned as the source publishes it.
+- The opportunity_id parameter must be a 32-character hexadecimal string matching the pattern ^[0-9a-fA-F]{32}$.
+- Attachment file contents are not returned directly; the API returns file metadata and external download links via records[].attachments[].source_url.
+- Each amendment receives a unique opportunity_id; inspect records[].is_latest and warnings to determine if the notice has been superseded.
+- Data comes from SAM.gov and is returned as the source publishes it.
 
 ### Pricing
 

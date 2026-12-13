@@ -1,0 +1,49 @@
+{
+  "name": "particle/charts-list",
+  "display_name": "Particle Charts List",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use to see which charts exist (all, tv-series, movies, video-games, nfl, nba, guests and so on) and who leads each, before fetching one with charts/chart.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/charts-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "window": {
+        "type": "string",
+        "example": "7d",
+        "description": "Measurement window of the edition. Composite charts (all, all-entertainment, all-sports) post 7d only."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.1
+  },
+  "readme": "# Particle Charts List API\n\nReturns a catalog of available entity charts alongside the current edition date, processing status, supported measurement windows, and the top-ranked entity for each category. It accepts an optional window parameter to filter editions by tracking duration.\n\n## Use cases\n\n- Discover available chart categories and slugs before fetching full leaderboards with particle/charts-chart.\n- Display a high-level overview of top-ranking entities across movies, TV series, and other categories.\n- Verify the computation and narrative enrichment status of the latest chart editions.\n- Identify which measurement windows (such as 24h or 7d) are supported for each category.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/charts-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `window` | string | No | Measurement window of the edition. Composite charts (all, all-entertainment, all-sports) post 7d only. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": [\n    {\n      \"category_name\": \"All Entertainment\",\n      \"category_slug\": \"all-entertainment\",\n      \"computed_at\": \"2026-12-13T10:03:13.155985Z\",\n      \"edition_date\": \"2026-12-13\",\n      \"enriched_at\": \"2026-12-13T10:10:41.478241Z\",\n      \"group\": \"entertainment\",\n      \"leader\": {\n        \"entity\": {\n          \"description\": \"Video game\",\n          \"id\": \"1GmOP1C40zxkARQPgx\",\n          \"image_url\": \"https://cdn.particle.pro/url/media/kge/g/11t5b0qczk/a6819e90fca104c892102c9095596b8696c5cad2fdded7781b04b611ba48a6ff\",\n          \"name\": \"The Witcher IV\",\n          \"slug\": \"the-witcher-4\",\n          \"type\": {\n            \"name\": \"Video Game\",\n            \"slug\": \"video-game\"\n          },\n          \"wikipedia_url\": \"https://en.wikipedia.org/wiki/The_Witcher_IV\"\n        },\n        \"type\": \"entity\"\n      },\n      \"source\": \"mentions\",\n      \"status\": \"enriched\",\n      \"window\": \"7d\",\n      \"windows\": [\n        \"7d\"\n      ]\n    }\n  ],\n  \"has_more\": false\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data[].category_slug` | The unique URL-safe slug for the chart category, used to request category-specific leaderboards. |\n| `data[].category_name` | The human-readable display name of the chart category. |\n| `data[].edition_date` | The date of the current edition formatted as YYYY-MM-DD. |\n| `data[].status` | The enrichment status of the chart edition, such as enriched. |\n| `data[].leader.entity.id` | The unique alphanumeric identifier for the entity holding rank 1 in the chart. |\n| `data[].leader.entity.name` | The display name of the entity holding rank 1 in the chart. |\n| `data[].windows[]` | List of valid measurement window strings supported by this chart category, such as 7d or 24h. |\n| `has_more` | Boolean flag indicating whether additional chart categories remain to be paginated. |\n\n## Notes\n\n- Composite charts (such as all, all-entertainment, and all-sports) only generate 7d editions.\n- Use category slugs returned in this list to fetch complete ranking rosters using [particle/charts-chart](/apis/particle/charts-chart).\n- Pagination is reflected by the has_more boolean flag in the response payload.\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.1 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/charts-list",
+  "created_at": "2026-12-13T12:47:36.442Z"
+}

@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/justwatch/title-offers` with the body
 
 ## Details
 
-Streaming, rental and buy offers for one title in one or several countries in a single call, with the title's IMDb/TMDB ids. Address the title by JustWatch id, justwatch.com URL, or by an IMDb/TMDB id confirmed against a title search.
+This API retrieves streaming, rental, and purchase offers for a movie, show, season, or episode across one or more countries in a single request. Requests require a title identifier, supplied via a JustWatch title ID, a JustWatch URL, or a text search query paired with an IMDb or TMDB ID. Responses can be filtered by country, language, monetization model, and video quality variant.
 
-### When to use
+### Use cases
 
-The issue's core question: where can this movie or show be watched, per country. Pass `countries` for a multi-market comparison; one request serves every market.
+- Compare subscription streaming availability for a movie across multiple geographic regions.
+- Find all rental and purchase platforms offering a specific film along with available quality tiers.
+- Verify whether a TV show season or episode is available on a specific provider using its JustWatch URL.
+- Look up current viewing options for a title using an IMDb identifier matched against a search query.
 
 ### Request
 
@@ -120,9 +123,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier for the request operation. |
+| `alexandria[].capability` | The specific capability name invoked for the query. |
+| `alexandria[].error.code` | Machine-readable error classification code returned when validation fails. |
+| `alexandria[].error.message` | Human-readable explanation of why the request could not be processed. |
+| `alexandria[].error.status` | HTTP-style status code representing the error outcome. |
+| `alexandria[].feedbackRef` | Reference alphanumeric identifier for tracing and reporting support issues. |
+| `alexandria[].feedbackToken` | Encoded diagnostic token representing the request context. |
+| `alexandria[].provider` | Identifier of the backend data provider serving the request. |
+
 ### Notes
 
-- Data comes from JustWatch through Firecrawl Alexandria and is returned as the source publishes it.
+- Every request requires at least one title identifier: `title_id`, `url`, or `query` combined with `imdb_id` or `tmdb_id`.
+- Direct lookup by `imdb_id` or `tmdb_id` alone is not supported and must be accompanied by `query`, or resolved first using [justwatch/search-titles](/apis/justwatch/search-titles).
+- Target node IDs in `title_id` require a standard prefix: `tm` for movies, `ts` for shows, `tss` for seasons, and `tse` for episodes.
+- Setting `all_variants` to true returns every resolution option per provider, whereas false limits results to the single best quality tier per monetization type.
+- Data comes from JustWatch and is returned as the source publishes it.
 
 ### Pricing
 

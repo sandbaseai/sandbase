@@ -71,11 +71,14 @@ Same call via the path form: `POST /v1/api/shopify/storefront-search-catalog` wi
 
 ## Details
 
-Product records, product metadata and optional messages. Search includes pagination.cursor/has_next_page; repeat the original query with the returned cursor.
+This API retrieves product listings, collections, variants, pricing, and availability from a target Shopify store. It requires the canonical store domain and supports optional keywords, pagination cursors, buyer localization details, and structured filters. When no search query is specified, it returns a browse catalog of products.
 
-### When to use
+### Use cases
 
-Search products in a Shopify store by store_domain and query, or leave query empty to browse. Use limit and cursor for pagination. The store must expose Shopify's Storefront Catalog endpoint.
+- Displaying a searchable storefront catalog within an external mobile application or web portal.
+- Monitoring competitor pricing and variant inventory changes across public Shopify merchants.
+- Constructing localized shopping carts using direct variant checkout URLs.
+- Aggregating structured product taxonomies, options, and media for retail search engines.
 
 ### Request
 
@@ -224,9 +227,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `pagination.cursor` | An opaque string token used to request the next page of catalog results. |
+| `pagination.has_next_page` | A boolean indicating whether additional items are available after the current page. |
+| `products[].id` | The unique Shopify global product identifier in GID format. |
+| `products[].collections[].handle` | The URL-friendly slug identifying the collection to which the product belongs. |
+| `products[].options[].values[].label` | The display label for an individual product variant option, such as size or color. |
+| `products[].variants[].checkout_url` | A direct URL to add the specific variant to a Shopify cart and proceed to checkout. |
+| `products[].variants[].availability.available` | A boolean flag indicating whether the specific variant is currently in stock. |
+
 ### Notes
 
-- Data comes from Shopify through Firecrawl Alexandria and is returned as the source publishes it.
+- Supply `store_domain` as a clean canonical hostname without protocols (https://), trailing paths, or ports.
+- Pagination relies on passing the returned `pagination.cursor` value into the subsequent request while keeping the remaining parameters identical.
+- To look up specific individual items instead of running a search, consider using [shopify/storefront-lookup-catalog](/apis/shopify/storefront-lookup-catalog).
+- Data comes from Shopify and is returned as the source publishes it.
 
 ### Pricing
 

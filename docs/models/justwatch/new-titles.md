@@ -69,11 +69,13 @@ Same call via the path form: `POST /v1/api/justwatch/new-titles` with the body a
 
 ## Details
 
-Titles newly added to (or about to arrive on) streaming providers in a country on a given date: the new offer with provider and price, and the movie or season it belongs to.
+The JustWatch New Titles API returns newly added or upcoming movies and TV seasons for streaming and cinema providers in a specified country on a given date. Each result includes title metadata, external IDs, and the specific offer details such as provider name, monetization model, and direct watch links. It requires at least a target catalog date, with optional filters for country, language, content type, and providers.
 
-### When to use
+### Use cases
 
-'What came to Netflix in the US today', 'what arrives on Apple TV next week'. Dates are the catalog dates JustWatch posts; page through with `cursor`.
+- Track movies and show seasons newly added to specific streaming catalogs today.
+- Monitor upcoming announced digital and theatrical release dates for a country.
+- Sync daily provider additions with external movie databases using IMDb and TMDb IDs.
 
 ### Request
 
@@ -156,9 +158,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `items[].title` | The localized display title of the movie or TV show season. |
+| `items[].object_type` | The type of media returned, such as MOVIE or SHOW_SEASON. |
+| `items[].external_ids.imdb_id` | The IMDb identifier for the title, formatted with a leading 'tt'. |
+| `items[].offer.monetization_type` | The business model for the offer, such as FLATRATE, BUY, RENT, or CINEMA. |
+| `items[].offer.provider.clear_name` | The standard display name of the streaming or cinema provider offering the title. |
+| `items[].offer.retail_price_value` | The numeric purchase or rental cost in the local currency specified by offer.currency. |
+| `items[].show.title` | The parent television show's title when the item is a TV season, or null for movies. |
+| `next_cursor` | An opaque base64 string passed to the cursor parameter to retrieve the next page of results. |
+| `total_count` | The total number of offers matching the query criteria across all pages for the date. |
+
 ### Notes
 
-- Data comes from JustWatch through Firecrawl Alexandria and is returned as the source publishes it.
+- Dates must be supplied in standard ISO YYYY-MM-DD format, and country codes must be two-letter uppercase ISO 3166-1 alpha-2 strings.
+- Paginate through results by passing the returned next_cursor string into the cursor request parameter.
+- Provider technical IDs and identifiers can be resolved against [justwatch/providers](/apis/justwatch/providers), while full media metadata can be fetched via [justwatch/title-detail](/apis/justwatch/title-detail).
+- Data comes from JustWatch and is returned as the source publishes it.
 
 ### Pricing
 

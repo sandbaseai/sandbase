@@ -1,0 +1,51 @@
+{
+  "name": "particle/podcasts-segment",
+  "display_name": "Particle Podcasts Segment",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use to see what a matched segment is (an interview, a topic discussion, an ad) and its time range.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/podcasts-segment"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "<id>",
+        "description": "Segment id, from a search match or a segment list."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Particle Podcasts Segment API\n\nThis API retrieves metadata for a single podcast segment, including its classification type, title, summary, and position within the episode recording. It requires a specific segment identifier passed in the request body.\n\n## Use cases\n\n- Identify whether a specific segment is an interview, topic discussion, or advertisement.\n- Retrieve the start and end boundaries for an audio segment within an episode.\n- Display title and summary details for a segment matched in search results.\n- Inspect segment metadata prior to fetching its full spoken transcript.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/podcasts-segment\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Segment id, from a search match or a segment list. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"60d68f523641060142117fa7bfd748f426269f203f23f7e92871331dd90a7e68\",\n      \"capability\": \"podcasts/segment\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"Particle has no record with this id. Take ids and slugs from a search response.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"avOJuWRbtve\",\n      \"feedbackToken\": \"v1.WyI2MGQ2OGY1MjM2NDEwNjAxNDIxMTdmYTdiZmQ3NDhmNDI2MjY5ZjIwM2YyM2Y3ZTkyODcxMzMxZGQ5MGE3ZTY4IiwicGFydGljbGUiLCJwb2RjYXN0cy9zZWdtZW50IiwxNzk3MTgwOTA5XQ.VspuqWs...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"particle\",\n      \"providerRequestId\": \"0b044868-1ac9-4f1d-a771-35e4c468138d\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria[]` | List containing the capability execution results and metadata. |\n| `alexandria[].capability` | Name of the requested service capability, here podcasts/segment. |\n| `alexandria[].provider` | Name of the underlying data provider handling the request. |\n| `alexandria[].providerRequestId` | Unique UUID assigned to the request by the provider. |\n| `alexandria[].error.code` | Error classification string returned when an operation fails, such as not_found. |\n| `alexandria[].error.message` | Human-readable description explaining the error and suggested resolution. |\n| `alexandria[].error.status` | HTTP status code associated with the error, such as 404. |\n| `alexandria[].feedbackToken` | Opaque authentication token string used when logging feedback about the query result. |\n\n## Notes\n\n- The id parameter requires an existing segment identifier, typically retrieved from endpoints such as [particle/podcasts-episode-segments](/apis/particle/podcasts-episode-segments) or search queries.\n- This endpoint provides segment structural metadata and time ranges; to obtain the actual spoken text, call [particle/podcasts-segment-transcript](/apis/particle/podcasts-segment-transcript).\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/podcasts-segment",
+  "created_at": "2026-12-13T12:49:13.263Z"
+}

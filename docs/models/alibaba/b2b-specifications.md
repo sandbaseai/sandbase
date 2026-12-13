@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/alibaba/b2b-specifications` with the 
 
 ## Details
 
-Read supplier-advertised product specifications as name/value pairs. Preserves duplicate attribute labels and makes no independent certification claims.
+The Alibaba B2b Specifications API extracts supplier-listed technical and physical attributes from an Alibaba product listing. It requires a canonical product detail URL and returns attribute name-and-value pairs exactly as entered by the seller. This endpoint preserves duplicate attribute labels without attempting to normalize or certify the supplier's claims.
 
-### When to use
+### Use cases
 
-Read supplier-advertised product specifications as name/value pairs. Preserves duplicate attribute labels and makes no independent certification claims.
+- Populate technical specification sheets and comparison tables in procurement platforms.
+- Filter bulk supplier catalogs by verified material, capacity, or accessory attributes.
+- Standardize raw supplier metadata for ingestion into internal product information management (PIM) systems.
+- Verify advertised compliance, dimensions, and manufacturing types prior to issuing requests for quotation (RFQs).
 
 ### Request
 
@@ -103,9 +106,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `complete` | Boolean flag indicating whether the specification extraction process ran to completion. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the product specifications were retrieved. |
+| `records[]` | Array containing individual specification attribute records for the product. |
+| `records[].id` | Numeric product identifier parsed from the product URL as a string. |
+| `records[].name` | Label or key for the specification attribute as declared by the supplier. |
+| `records[].value` | Value associated with the specification attribute label. |
+| `source_url` | Canonical Alibaba product URL processed in the request. |
+
 ### Notes
 
-- Data comes from Alibaba through Firecrawl Alexandria and is returned as the source publishes it.
+- The url parameter must match the exact pattern ^https://www\.alibaba\.com/product-detail/[A-Za-z0-9-]+_[0-9]{1,20}\.html$ with no query strings or fragment identifiers.
+- Attribute labels are not deduplicated; listings with repeated specification keys will yield multiple objects in the records array.
+- For core listing data including product titles, categories, and main images, query [alibaba/b2b-product](/apis/alibaba/b2b-product).
+- Data comes from Alibaba and is returned as the source publishes it.
 
 ### Pricing
 

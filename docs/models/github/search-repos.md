@@ -19,7 +19,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "github/search-repos", "query": "firecrawl"}'
+  -d '{"model": "github/search-repos", "query": "language:go stars:>10000"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('github/search-repos', {'query': 'firecrawl'})
+result = SandBase().run('github/search-repos', {'query': 'language:go stars:>10000'})
 print(result["outputs"])
 ```
 
@@ -37,7 +37,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("github/search-repos", {
-  "query": "firecrawl"
+  "query": "language:go stars:>10000"
 });
 console.log(result.outputs);
 ```
@@ -47,7 +47,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "github/search-repos", sandbase.Params{
-	"query": "firecrawl",
+	"query": "language:go stars:>10000",
 })
 ```
 
@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/github/search-repos` with the body ab
 
 ## Details
 
-Search public GitHub repositories with GitHub's search syntax (free text plus qualifiers such as language:rust, stars:>1000, topic:llm, org:firecrawl, created:>2025-01-01), sorted by best match, stars, forks, help-wanted issues or last update. Returns one page of repository records with stars, forks and dates; total_count is GitHub's overall match count, capped at 1000 reachable results (page * per_page <= 1000). Keyless search is limited to 10 requests per minute per IP. A user:, org: or repo: qualifier naming an account or repository that does not exist or is not visible fails with not_found; any other query GitHub rejects (bad qualifier value, page beyond 1000 results) fails with invalid_input and GitHub's message.
+Searches public GitHub repositories matching standard GitHub search queries, returning a paginated list of repository metadata, owner details, and engagement counts. It requires a search query string and accepts optional pagination and sorting parameters. Each result includes repository health indicators, licensing, star counts, fork counts, and topic tags.
 
-### When to use
+### Use cases
 
-Search public GitHub repositories with GitHub's search syntax (free text plus qualifiers such as language:rust, stars:>1000, topic:llm, org:firecrawl, created:>2025-01-01), sorted by best match, stars, forks, help-wanted issues or last update. Returns one page of repository records with stars, forks and dates; total_count is GitHub's overall match count, capped at 1000 reachable results (page * per_page <= 1000). Keyless search is limited to 10 requests per minute per IP. A user:, org: or repo: qualifier naming an account or repository that does not exist or is not visible fails with not_found; any other query GitHub rejects (bad qualifier value, page beyond 1000 results) fails with invalid_input and GitHub's message.
+- Discover open-source libraries within a specific programming language exceeding a minimum star threshold.
+- Track recently updated repositories within a particular organization or technical topic.
+- Identify popular templates and boilerplate projects for software development tooling.
+- Monitor active community repositories with open issues or discussions for ecosystem research.
 
 ### Request
 
@@ -77,7 +80,7 @@ Search public GitHub repositories with GitHub's search syntax (free text plus qu
 curl -X POST "https://api.sandbase.ai/v1/api/github/search-repos" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"query": "firecrawl"}'
+  -d '{"query": "language:go stars:>10000"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -102,67 +105,86 @@ Real response for the request above, trimmed: lists keep their first item and lo
   "has_next": true,
   "incomplete_results": false,
   "next_page": 2,
-  "observed_at_ms": 1797128310067,
+  "observed_at_ms": 1797184403465,
   "order": "desc",
   "page": 1,
   "per_page": 10,
-  "query": "firecrawl",
+  "query": "language:go stars:>10000",
   "repositories": [
     {
       "archived": false,
-      "created_at": "2024-04-15T21:02:29Z",
+      "created_at": "2014-07-06T13:42:15Z",
       "default_branch": "main",
-      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "description": "A curated list of awesome Go frameworks, libraries and software",
       "disabled": false,
-      "forks": 11587,
-      "full_name": "firecrawl/firecrawl",
+      "forks": 13882,
+      "full_name": "avelino/awesome-go",
       "has_discussions": true,
       "has_issues": true,
-      "has_pages": false,
+      "has_pages": true,
       "has_wiki": false,
-      "homepage": "https://firecrawl.dev",
-      "id": 787076358,
+      "homepage": "https://awesome-go.com",
+      "id": 21540759,
       "is_fork": false,
       "is_template": false,
-      "language": "TypeScript",
+      "language": "Go",
       "license": {
-        "key": "agpl-3.0",
-        "name": "GNU Affero General Public License v3.0",
-        "spdx_id": "AGPL-3.0",
-        "url": "https://api.github.com/licenses/agpl-3.0"
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
       },
-      "name": "firecrawl",
-      "open_issues_and_prs": 926,
+      "name": "awesome-go",
+      "open_issues_and_prs": 98,
       "owner": {
-        "avatar_url": "https://avatars.githubusercontent.com/u/135057108?v=4",
-        "html_url": "https://github.com/firecrawl",
-        "id": 135057108,
-        "login": "firecrawl",
-        "type": "Organization"
+        "avatar_url": "https://avatars.githubusercontent.com/u/31996?v=4",
+        "html_url": "https://github.com/avelino",
+        "id": 31996,
+        "login": "avelino",
+        "type": "User"
       },
       "parent_full_name": null,
-      "pushed_at": "2026-12-13T00:34:56Z",
-      "size_kb": 198143,
-      "source_url": "https://github.com/firecrawl/firecrawl",
-      "stars": 219796,
+      "pushed_at": "2026-12-13T12:27:56Z",
+      "size_kb": 13582,
+      "source_url": "https://github.com/avelino/awesome-go",
+      "stars": 199374,
       "topics": [
-        "ai"
+        "awesome"
       ],
-      "updated_at": "2026-12-13T02:16:56Z",
+      "updated_at": "2026-12-13T17:52:46Z",
       "visibility": "public",
       "watchers": null
     }
   ],
   "sort": "best_match",
-  "source_url": "https://github.com/search?type=repositories&q=firecrawl",
-  "total_count": 2995,
+  "source_url": "https://github.com/search?type=repositories&q=language%3Ago%20stars%3A%3E10000",
+  "total_count": 462,
   "upstream_requests": 1
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `total_count` | Total number of matching repositories found by GitHub, capped at 1,000 accessible results. |
+| `repositories[].full_name` | Full repository identifier including the owner and repository name formatted as owner/repo. |
+| `repositories[].stars` | Total count of GitHub stars awarded to the repository. |
+| `repositories[].forks` | Total number of direct forks created from the repository. |
+| `repositories[].language` | Primary programming language detected in the repository codebase. |
+| `repositories[].topics` | List of topic tags applied to the repository by its maintainers. |
+| `repositories[].license.spdx_id` | Standard SPDX identifier for the repository's open-source license. |
+| `repositories[].open_issues_and_prs` | Combined count of currently open issues and pull requests. |
+| `repositories[].pushed_at` | Timestamp of the most recent git push to any branch, formatted as an ISO 8601 UTC date string. |
+| `repositories[].owner.type` | Classification of the repository owner, typically User or Organization. |
+
 ### Notes
 
-- Data comes from GitHub through Firecrawl Alexandria and is returned as the source publishes it.
+- Results are paginated up to a hard maximum of 1,000 accessible records, calculated as page multiplied by per_page.
+- Queries accept GitHub search qualifiers like language:, stars:, org:, topic:, and created:.
+- Unauthenticated requests are limited to 10 requests per minute per IP address.
+- To search for GitHub user accounts instead of repositories, use [github/search-users](/apis/github/search-users).
+- Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing
 

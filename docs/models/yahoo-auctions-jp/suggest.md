@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/yahoo-auctions-jp/suggest` with the b
 
 ## Details
 
-Keyword completions Yahoo! Auctions offers for a search prefix (Japanese or Latin text).
+The Yahoo Auctions Japan Suggest API returns keyword and category completions based on a partial search prefix. It requires a single `query` string, which can be formatted in Latin characters or Japanese script. Use this endpoint to discover marketplace-standard terminology before querying auction listings.
 
-### When to use
+### Use cases
 
-Before search when the exact Japanese term is unknown; an unknown prefix legitimately returns no keywords.
+- Populate real-time autocomplete suggestions in a marketplace search bar.
+- Convert Latin product names and model numbers into standard Japanese search phrases.
+- Expand broad search terms into specific product variants and model designations.
+- Validate search inputs before executing full listing queries.
 
 ### Request
 
@@ -100,9 +103,22 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `categories` | List of suggested category objects related to the input query. |
+| `count` | Total number of keyword completions returned in the response. |
+| `keywords[]` | Suggested search query string matching the input prefix. |
+| `observed_at_ms` | Unix epoch timestamp in milliseconds when the completion data was captured. |
+| `query` | The search prefix string submitted in the request. |
+
 ### Notes
 
-- Data comes from Yahoo Auctions Japan through Firecrawl Alexandria and is returned as the source publishes it.
+- The `query` parameter accepts both Latin text and Japanese characters (kanji, hiragana, and katakana).
+- Unrecognized prefixes or terms with no recorded auction traffic return an empty `keywords` array.
+- Output keywords can be passed directly as the query parameter to [yahoo-auctions-jp/search](/apis/yahoo-auctions-jp/search) to fetch live items.
+- Data comes from Yahoo Auctions Japan and is returned as the source publishes it.
 
 ### Pricing
 

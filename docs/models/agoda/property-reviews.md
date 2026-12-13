@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/agoda/property-reviews` with the body
 
 ## Details
 
-Guest reviews of one property from Agoda's HotelReviews: per-provider counts (332 = Agoda's verified guests, 3038 = Booking.com, ...), the overall score with sub-scores and city averages, and a page of review cards (rating, title, text, stay month, traveller group, room type, hotel response). Agoda returns `page_size` reviews per provider interleaved; `provider_id` keeps one provider only (332 for Agoda-only).
+This API retrieves guest reviews, ratings, and category sub-scores for a specific Agoda accommodation by property ID. It returns aggregate review counts across integrated review providers alongside paginated review cards containing titles, text, ratings, and traveler details. It requires a numerical property ID, with optional filtering by provider ID, page size, page number, and sort order.
 
-### When to use
+### Use cases
 
-Review text and score breakdown for a known property id; Agoda-only counts with provider_id 332.
+- Displaying categorized guest review scores like cleanliness and location on property detail pages.
+- Extracting recent guest feedback and positive/negative sentiment for hospitality competitor monitoring.
+- Filtering reviews specifically left by verified Agoda travelers using provider ID 332.
+- Analyzing guest demographics by correlating review ratings with reviewer country, group type, and room type.
 
 ### Request
 
@@ -158,9 +161,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `providers[].provider_id` | Numerical identifier for the review source platform, such as 332 for Agoda or 3038 for Booking.com. |
+| `providers[].review_count` | Total number of reviews available from that specific provider. |
+| `score.score` | Overall rating score on a scale up to score.max_score (typically 10). |
+| `score.grades[].name` | Name of the sub-score rating category, such as Cleanliness, Facilities, or Location. |
+| `score.grades[].score` | Numeric rating achieved for the specific sub-score category. |
+| `reviews[].rating` | Individual review score given by the guest, represented as a floating-point number up to 10. |
+| `reviews[].reviewer_group` | Category of traveler submitting the review, such as Solo traveler or Family with young children. |
+| `reviews[].review_date` | Submission timestamp of the review in ISO 8601 format with timezone offset. |
+| `reviews[].text` | Full text body of the review submitted by the guest, or null if split into separate positive and negative fields. |
+| `next_page` | Page number to use in the subsequent request for pagination, or null if no further pages exist. |
+
 ### Notes
 
-- Data comes from Agoda through Firecrawl Alexandria and is returned as the source publishes it.
+- When `provider_id` is omitted, the API interleaves reviews across all available sources, returning up to `page_size` items per provider.
+- Pass `provider_id` set to `332` to restrict review results exclusively to Agoda-verified guests.
+- Properties can be located using the [agoda/search](/apis/agoda/search) or [agoda/suggest](/apis/agoda/suggest) endpoints to obtain the required numerical `property_id`.
+- Data comes from Agoda and is returned as the source publishes it.
 
 ### Pricing
 

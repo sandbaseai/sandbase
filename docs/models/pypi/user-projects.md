@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/pypi/user-projects` with the body abo
 
 ## Details
 
-Projects a PyPI user owns or maintains, over XML-RPC `user_packages`: name and role (Owner or Maintainer). The HTML profile page is behind Fastly's Client Challenge, and PyPI returns an empty list for an unknown username, so an empty result carries a warning rather than `not_found`.
+This API returns the list of packages owned or maintained by a specific PyPI account, including the user's role on each package. It requires a PyPI username as input.
 
-### When to use
+### Use cases
 
-Find every package published or maintained by a given PyPI username (from a project's ownership or maintainer links).
+- Audit supply chain risk by mapping all packages maintained by a single developer account.
+- Discover other libraries published by the author or maintainer of a specific Python package.
+- Verify project ownership status during developer credential reviews or open-source audits.
+- Track maintainer portfolios across the Python packaging ecosystem.
 
 ### Request
 
@@ -106,9 +109,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `username` | The PyPI username specified in the request. |
+| `count` | The total number of packages associated with the user account. |
+| `observed_at_ms` | Timestamp representing when the profile data was retrieved, expressed in milliseconds since the Unix epoch. |
+| `profile_url` | Web URL pointing to the user's public profile page on PyPI. |
+| `projects[]` | List of projects that the user owns or maintains. |
+| `projects[].name` | The display name of the Python package. |
+| `projects[].normalized_name` | The normalized canonical package name conforming to PEP 503. |
+| `projects[].project_url` | The direct web URL to the package on PyPI. |
+| `projects[].role` | The user's permission level on the package, typically 'Owner' or 'Maintainer'. |
+| `source_url` | The upstream PyPI service endpoint queried for this user's project list. |
+
 ### Notes
 
-- Data comes from PyPI through Firecrawl Alexandria and is returned as the source publishes it.
+- The `username` parameter accepts characters matching the regex pattern `^[A-Za-z0-9._-]+$`.
+- PyPI returns an empty list for unknown usernames instead of a 404 status code, meaning non-existent users will return a count of zero.
+- To retrieve release information and package details for any discovered package, see [pypi/project](/apis/pypi/project).
+- Data comes from PyPI and is returned as the source publishes it.
 
 ### Pricing
 

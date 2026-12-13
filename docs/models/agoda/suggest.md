@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/agoda/suggest` with the body above mi
 
 ## Details
 
-Agoda's search-box suggestions for a free-text query: cities, areas, landmarks, airports and properties with their Agoda ids. Landmark and city ids feed `search`; property ids feed `property_rooms`, `property_reviews` and `property_faq`.
+The Agoda Suggest API returns search auto-complete results matching a free-text location or hotel query, including cities, landmarks, areas, and individual properties alongside their internal Agoda identifiers. It requires a search query string and accepts an optional ISO country code to rank suggestions by the traveler's origin.
 
-### When to use
+### Use cases
 
-Start here to turn a place or property name into Agoda ids.
+- Build auto-complete search inputs for booking interfaces and travel planning apps.
+- Resolve hotel or resort names to Agoda property IDs to fetch detailed room lists or reviews.
+- Look up city and landmark IDs from plain-text destination names to run availability searches.
+- Tailor destination search suggestions to match user expectations based on their country of origin.
 
 ### Request
 
@@ -120,9 +123,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Total number of suggestion objects returned in the response array. |
+| `observed_at_ms` | Unix timestamp in milliseconds when the suggestion results were generated. |
+| `results[].name` | Display name of the suggested property, landmark, city, or area. |
+| `results[].category` | High-level entity category, such as 'Property' or 'Landmark'. |
+| `results[].kind` | Normalized lower-case classification string for the match, such as 'property' or 'landmark'. |
+| `results[].object_id` | Agoda identifier for the item, representing a property ID or landmark ID depending on the kind. |
+| `results[].city_id` | Agoda internal integer identifier for the city where the entity is located. |
+| `results[].is_property` | Boolean flag indicating whether the item is an accommodation property. |
+| `results[].property_count` | Total number of accommodations near the suggested landmark or area, or null for individual properties. |
+| `results[].search_url` | Agoda web URL configured to run a search for this specific item or destination. |
+
 ### Notes
 
-- Data comes from Agoda through Firecrawl Alexandria and is returned as the source publishes it.
+- The origin parameter expects a 2-letter ISO 3166-1 alpha-2 country code (defaults to 'US') to adjust suggestion rankings.
+- Property matches provide an `object_id` that can be passed directly to [agoda/property-rooms](/apis/agoda/property-rooms) and [agoda/property-reviews](/apis/agoda/property-reviews).
+- Landmark and city matches yield `object_id` and `city_id` values needed to query property availability in [agoda/search](/apis/agoda/search).
+- Data comes from Agoda and is returned as the source publishes it.
 
 ### Pricing
 

@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/clinicaltrials/suggest` with the body
 
 ## Details
 
-Autocomplete a prefix against one registry dictionary (GET /api/int/suggest): Condition, InterventionName, LeadSponsorName or LocationFacility. Returns the registry's suggestion strings, which can be used verbatim as search terms. An empty list is a legitimate answer for an unknown prefix.
+The ClinicalTrials.gov Suggest API provides autocomplete suggestions and standardized terms from the clinical trials registry. It accepts a search prefix alongside a target dictionary, such as Condition or InterventionName. The returned strings match the official spelling used in the registry for downstream searches.
 
-### When to use
+### Use cases
 
-Normalize a drug, condition, sponsor or facility name to the spelling the registry uses before searching.
+- Populate autocomplete dropdowns in clinical trial search interfaces.
+- Resolve informal drug abbreviations to standardized intervention names.
+- Map user-entered medical conditions to recognized registry disease terms.
+- Verify official lead sponsor organization names before executing study queries.
 
 ### Request
 
@@ -103,9 +106,23 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `api_url` | The full upstream ClinicalTrials.gov endpoint URL called to generate the suggestions. |
+| `count` | The total number of suggested terms returned in the response. |
+| `dictionary` | The specific registry dictionary queried, such as Condition, InterventionName, LeadSponsorName, or LocationFacility. |
+| `input` | The original prefix or partial search string submitted in the request. |
+| `observed_at_ms` | The Unix epoch timestamp in milliseconds when the query was executed. |
+| `suggestions[]` | An array of standardized string values matching the input prefix that can be used directly as search terms. |
+
 ### Notes
 
-- Data comes from ClinicalTrials.gov through Firecrawl Alexandria and is returned as the source publishes it.
+- The dictionary parameter must match one of four supported registry types: Condition, InterventionName, LeadSponsorName, or LocationFacility.
+- An empty suggestions array is returned when the provided prefix does not match any terms in the selected dictionary.
+- Suggested terms can be fed directly into [clinicaltrials/search](/apis/clinicaltrials/search) as query parameters for accurate study retrieval.
+- Data comes from ClinicalTrials.gov and is returned as the source publishes it.
 
 ### Pricing
 

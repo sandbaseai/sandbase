@@ -62,11 +62,13 @@ Same call via the path form: `POST /v1/api/etimad/get-tender` with the body abov
 
 ## Details
 
-Public detail of one tender by its tender_id_string (from search_tenders rows or a pasted /Tender/DetailsForVisitor?STenderId= URL): basic information (name, number, reference, purpose, document price, status, contract duration, insurance, type, agency, submission method, guarantees), the dates tab (enquiry deadline, offer deadline with time, opening date, expected award, work start; Gregorian and Hijri) and the classification tab (contractor classification field, execution place with regions and cities, activities, construction and maintenance works). Three GETs: DetailsForVisitor, GetTenderDatesViewComponenet, GetRelationsDetailsViewComponenet. All labels and values are Arabic as printed. An unknown or old-system id is not_found (the site redirects it to its login page).
+The Etimad Tenders Get Tender API retrieves full public tender details, including general metadata, key milestone dates, and classification information. It accepts a unique tender ID string or a full public details URL, with an optional parameter to select specific sub-sections to fetch. All original text fields, labels, and status descriptions are returned in Arabic as published.
 
-### When to use
+### Use cases
 
-After search_tenders, to read one tender's full public notice.
+- Extracting submission deadlines and opening dates after identifying tenders using etimad/search-tenders.
+- Analyzing contractor classification fields and required execution regions for eligibility checks.
+- Retrieving the detailed scope of work and issuing agency metadata for public procurement reporting.
 
 ### Request
 
@@ -164,9 +166,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `tender_id_string` | The unique identifier string representing the tender on the portal. |
+| `tender_name` | The official Arabic title and summary description of the tender. |
+| `agency_name` | The name of the government or public entity issuing the tender. |
+| `documents_price` | The cost to purchase the tender documents, denominated in the local currency (SAR). |
+| `status` | The current operational status of the procurement process in Arabic. |
+| `dates.last_offer_presentation_date` | The final submission deadline date for vendor offers in DD/MM/YYYY format. |
+| `dates.offers_opening_time` | The scheduled time when submitted bids are officially opened. |
+| `classification.classification_field` | The required vendor contractor classification domain in Arabic. |
+| `classification.regions[].region` | The administrative region within Saudi Arabia where the contract will be executed. |
+| `basic_fields[].label` | The Arabic display label for key procurement metadata fields. |
+
 ### Notes
 
-- Data comes from Etimad Tenders through Firecrawl Alexandria and is returned as the source publishes it.
+- Tender identifiers can be supplied either as the raw `tender_id_string` from [etimad/search-tenders](/apis/etimad/search-tenders) or as a full URL containing the `STenderId` query parameter.
+- Supplying an unknown ID or an outdated system identifier results in a `not_found` response due to portal redirect behavior.
+- The `sections` parameter can be used to limit responses to specific lazy-loaded tabs like `dates` or relations.
+- Data comes from Etimad Tenders and is returned as the source publishes it.
 
 ### Pricing
 

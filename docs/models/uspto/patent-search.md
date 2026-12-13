@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/uspto/patent-search` with the body ab
 
 ## Details
 
-Search US patents and pre-grant publications through Patent Public Search (ppubs.uspto.gov) with the site's BRS query syntax, e.g. `"quantum computing".ti.`, `11234567.pn.`, `(KBR).as.`. One page of results sorted by publication date descending, with the guid each result needs for `patent_document`. Opens an anonymous ppubs session per call (two upstream requests).
+The USPTO Patent Search API searches US granted patents and pre-grant publications using Patent Public Search BRS syntax and returns matching records sorted by publication date descending. It requires a query string supporting field qualifiers such as title, document number, assignee, or classification codes, with optional parameters for pagination and database selection.
 
-### When to use
+### Use cases
 
-Start here to find patents or publications by title, number, assignee, inventor or classification; pass `patents[].guid` to `patent_document`.
+- Locate patent publications and granted patents filed under specific technology classifications like CPC or IPC.
+- Monitor newly published patent applications and granted assets assigned to a competitor organization.
+- Retrieve unique document GUID identifiers required to fetch full text and claims via the patent document endpoint.
+- Perform keyword-based prior art searches across titles and publication abstracts.
 
 ### Request
 
@@ -101,7 +104,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
     "US-PGPUB"
   ],
   "next_start": 25,
-  "observed_at_ms": 1797128331909,
+  "observed_at_ms": 1797184398714,
   "patents": [
     {
       "applicant_names": [
@@ -118,7 +121,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
       "database": "US-PGPUB",
       "date_published": "2026-12-10T00:00:00Z",
       "document_id": "US 20260397898 A1",
-      "family_id": 1000009375444,
+      "family_id": 102323385,
       "guid": "US-20260397898-A1",
       "invention_title": "QUANTUM COMPUTING DEVICE FOR QUANTUM SYSTEM SIMULATION AND DESIGN VALIDATION AND METHOD THEREOF",
       "inventors_short": "BAKER; Jack et al.",
@@ -135,13 +138,30 @@ Real response for the request above, trimmed: lists keep their first item and lo
   "query": "\"quantum computing\".ti.",
   "source_url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=%22quantum%20computing%22.ti.&db=US-PGPUB%2CUSPAT%2CUSOCR",
   "start": 0,
-  "total_results": 705
+  "total_results": 702
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `total_results` | The total count of patent documents matching the search query across the selected databases. |
+| `next_start` | The zero-based offset value to pass into the start parameter to fetch the next page of results. |
+| `patents[].guid` | The unique document identifier formatted with hyphens, used as the key for full-text lookup in related endpoints. |
+| `patents[].document_id` | The official document identifier string comprising country code, publication number, and kind code. |
+| `patents[].date_published` | The publication date of the patent or pre-grant application in ISO 8601 UTC format. |
+| `patents[].application_filing_date` | The date the patent application was originally filed in ISO 8601 UTC format. |
+| `patents[].assignee_names[]` | The legal entities or individuals assigned ownership of the patent document. |
+| `patents[].cpc_inventive[]` | The inventive Cooperative Patent Classification (CPC) codes assigned to the invention. |
+| `patents[].database` | The specific USPTO collection containing the record, such as US-PGPUB, USPAT, or USOCR. |
+
 ### Notes
 
-- Data comes from USPTO through Firecrawl Alexandria and is returned as the source publishes it.
+- Queries require USPTO BRS field syntax, such as `"quantum computing".ti.` for titles, `11234567.pn.` for document numbers, or `(SharkNinja).as.` for assignees.
+- Pagination uses zero-based indexing via `start` and `page_size`, but USPTO limits anonymous queries to a maximum of 1,000 documents.
+- Pass the value from `patents[].guid` into [uspto/patent-document](/apis/uspto/patent-document) to retrieve full patent descriptions and claims.
+- Data comes from USPTO and is returned as the source publishes it.
 
 ### Pricing
 

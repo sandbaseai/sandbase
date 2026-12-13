@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/claude-help/list-articles` with the b
 
 ## Details
 
-Every article in one Claude Help Center collection (GET /{locale}/collections/{id}.json, the collection page's JSON twin), subcollections flattened in page order with each article's section path, plus the collection's breadcrumb and subcollections. Paginated with `limit`/`offset`.
+This API returns all articles within a specified Claude Help Center collection, flattening subcollections in page order with section paths and breadcrumbs. It requires either a collection identifier or a collection URL in the request. Pagination is handled using limit and offset parameters.
 
-### When to use
+### Use cases
 
-To browse one area of the Claude Help Center, for example all Team and Enterprise plan articles or all Claude Code articles, before reading them with get_article.
+- List all article metadata within a collection before downloading individual article contents.
+- Map the full topic hierarchy and section breadcrumbs for a specific Claude documentation category.
+- Export all articles in a localized collection by setting the locale parameter.
+- Check for newly added articles across Claude Code or Team and Enterprise plan categories.
 
 ### Request
 
@@ -112,9 +115,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing operation execution results or error details. |
+| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier string. |
+| `alexandria[].capability` | The capability called by the request, such as help-center/list_articles. |
+| `alexandria[].error.code` | Error code string returned when request parameters are invalid. |
+| `alexandria[].error.message` | Human-readable description explaining the request error. |
+| `alexandria[].error.status` | HTTP status code integer associated with the failure. |
+| `alexandria[].provider` | Domain identifier string of the provider responding to the call. |
+
 ### Notes
 
-- Data comes from Claude Help Center through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests must include either a `collection` (such as `4078531` or `/en/collections/4078531-claude`) or a `url` starting with `http://` or `https://`.
+- Results support pagination via `limit` (defaults to 100) and `offset` (defaults to 0).
+- Collection identifiers can be discovered in advance using [claude-help/list-collections](/apis/claude-help/list-collections).
+- Individual article content can be fetched using [claude-help/get-article](/apis/claude-help/get-article) once article IDs are collected.
+- Data comes from Claude Help Center and is returned as the source publishes it.
 
 ### Pricing
 

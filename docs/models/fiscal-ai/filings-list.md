@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/filings-list` with the body
 
 ## Details
 
-What the company filed over the last 20 years: annual and interim reports, earnings press releases, current reports and initial registration statements.
+This endpoint retrieves a company's historical regulatory and corporate filings spanning the last 20 years, including annual reports, quarterly reports, earnings press releases, and registration statements. Requests require a company identifier such as `fscl`, `companyKey`, `cik`, or `ticker` paired with `exchange`. The response provides filing metadata and document handoff links such as PDF URLs.
 
-### When to use
+### Use cases
 
-Call to find out what exists and when it was filed, and to get the document links. The filing bytes themselves are not retrievable through this provider - see its page for why - so treat `pdfUrl` as a handoff.
+- Compile a 20-year chronological index of annual and interim report dates for a company.
+- Retrieve external document links to download historical earnings press releases.
+- Check for recent current reports or initial registration statements using an SEC CIK.
+- Map corporate filing histories to internal databases using stable Fiscal.ai identifiers.
 
 ### Request
 
@@ -118,9 +121,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of response payloads or status objects returned for the query. |
+| `alexandria[].alexandriaId` | Unique internal identifier string assigned to this request execution. |
+| `alexandria[].capability` | The capability or endpoint invoked, here `filings/list`. |
+| `alexandria[].error.code` | Machine-readable error classification string indicating why the request failed. |
+| `alexandria[].error.message` | Human-readable description explaining missing parameters or query failures. |
+| `alexandria[].error.status` | HTTP-equivalent status code for the response, such as 400. |
+| `alexandria[].provider` | Data provider servicing the request, returned as `fiscal-ai`. |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- You must pass at least one identifier among `fscl`, `companyKey`, `ticker`, `cusip`, `isin`, `figi`, or `cik`; sending an empty request returns a `missing_option` error.
+- When querying with `ticker`, also supply `exchange` to avoid ambiguous matching across international markets.
+- This endpoint provides metadata and external URLs (`pdfUrl`) for filings rather than raw document contents.
+- To look up the primary `fscl` identifier for an entity, refer to [fiscal-ai/company-profile](/apis/fiscal-ai/company-profile) or [fiscal-ai/company-list](/apis/fiscal-ai/company-list).
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 

@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/discogs/artist` with the body above m
 
 ## Details
 
-One Discogs artist or group by artist ID: name, real name, profile text, name variations, aliases, members (for groups) or groups (for people), external URLs and images.
+This API retrieves detailed metadata for a single Discogs artist or group using their unique artist ID. It returns profile information, legal names, aliases, group affiliations, external URLs, and associated imagery. To fetch these details, pass a valid `artist_id` string in the request body.
 
-### When to use
+### Use cases
 
-One Discogs artist or group by artist ID: name, real name, profile text, name variations, aliases, members (for groups) or groups (for people), external URLs and images.
+- Displaying artist biographical profiles, real names, and alternate aliases on music streaming or review pages.
+- Mapping band member relationships by extracting individual musicians for a band or groups for a solo artist.
+- Linking artist external web resources and social media links directly to an artist portfolio.
+- Enriching discography catalogs by pulling artist portraits and image galleries.
 
 ### Request
 
@@ -128,9 +131,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria` | An array containing execution results and provider response metadata for the request. |
+| `alexandria[].alexandriaId` | A unique internal tracking hash identifier for the query execution. |
+| `alexandria[].capability` | The specific operation executed by the underlying provider, such as 'releases/artist'. |
+| `alexandria[].error.code` | A machine-readable error string indicating the reason for failure, such as 'upstream_blocked'. |
+| `alexandria[].error.message` | A descriptive text explanation of why the upstream request failed. |
+| `alexandria[].error.status` | The HTTP status code associated with the upstream error, such as 403. |
+| `alexandria[].provider` | The identifier of the data source provider that handled the request, such as 'discogs-com'. |
+| `alexandria[].providerRequestId` | The unique request identifier assigned by the provider for the execution. |
+
 ### Notes
 
-- Data comes from Discogs through Firecrawl Alexandria and is returned as the source publishes it.
+- The `artist_id` parameter accepts a string representing the numerical Discogs artist ID, which can be extracted from search results or `discogs.com/artist/<id>` URLs.
+- You can find an artist's ID using [discogs/search](/apis/discogs/search) or list all their releases using [discogs/artist-releases](/apis/discogs/artist-releases).
+- Data comes from Discogs and is returned as the source publishes it.
 
 ### Pricing
 

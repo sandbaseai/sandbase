@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/usda-fooddata/list-food-categories` w
 
 ## Details
 
-The food category list of one data type (GET /portal-data/external/foundationSRFoodCategoryList, sRLegacySRFoodCategoryList or surveyWWEIAFoodCategoryList): the Foundation and SR Legacy food groups with their 4-digit codes (Dairy and Egg Products 0100, ...) and the WWEIA food categories of Survey (FNDDS) foods (code is null there). Category descriptions are what `search_foods` reports as `food_category` and `get_food` as `food_category.description`.
+This API returns the food categories and classification codes associated with a specific USDA FoodData Central data type. It requires a single input parameter, `data_type`, representing datasets like Foundation, SR Legacy, or Survey (FNDDS).
 
-### When to use
+### Use cases
 
-To see how FoodData Central groups foods of a data type, or to resolve a category code.
+- Resolving a 4-digit category code to its official food group title for Foundation and SR Legacy foods.
+- Populating category filter dropdowns prior to querying foods via [usda-fooddata/search-foods](/apis/usda-fooddata/search-foods).
+- Verifying the category structure and descriptions used across USDA survey datasets.
+- Cross-referencing category descriptions returned in the `food_category` field of individual food records.
 
 ### Request
 
@@ -104,9 +107,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `categories[]` | List of category definitions associated with the requested data type. |
+| `categories[].code` | The 4-digit food group code string for Foundation and SR Legacy foods, or null for Survey categories. |
+| `categories[].description` | The text name of the food category, matching the category labels returned in food search queries. |
+| `categories[].id` | The internal numeric identifier for the food category. |
+| `count` | The total number of category objects returned in the categories array. |
+| `data_type` | The food dataset type that was requested, such as Foundation. |
+| `observed_at_ms` | Timestamp of the data observation expressed in milliseconds since the Unix epoch. |
+| `source_url` | The URL of the USDA FoodData Central portal endpoint from which the category list was retrieved. |
+
 ### Notes
 
-- Data comes from USDA FoodData through Firecrawl Alexandria and is returned as the source publishes it.
+- Category descriptions in this list match the `food_category` field in [usda-fooddata/search-foods](/apis/usda-fooddata/search-foods) and `food_category.description` in [usda-fooddata/get-food](/apis/usda-fooddata/get-food).
+- The `code` field is only populated with 4-digit strings for Foundation and SR Legacy datasets; Survey (WWEIA) records return null for this field.
+- Data comes from USDA FoodData and is returned as the source publishes it.
 
 ### Pricing
 

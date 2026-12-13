@@ -1,0 +1,93 @@
+{
+  "name": "particle/podcasts-show-related",
+  "display_name": "Particle Podcasts Show Related",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use for shows like this one: competitive sets, a listener's next show, or the peer set a sponsor or guest pitch cites.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/podcasts-show-related"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "<id>",
+        "description": "Podcast slug (for example all-in), Particle id, or numeric Apple collection id. Take slugs from responses; a constructed slug returns 404."
+      },
+      "limit": {
+        "type": "number",
+        "example": 25,
+        "description": "Maximum records to return."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque cursor from a previous page. Omit for the first page; return the same filters with it."
+      },
+      "include": {
+        "type": "string",
+        "description": "Pass basis to attach, per result, the signals behind the pairing: content similarity, shared topics, shared guests by name, same publisher, shared sponsors."
+      },
+      "language": {
+        "type": "string",
+        "description": "ISO 639-1 language code, for example en or fr. Matches the primary subtag, so fr covers fr-CA."
+      },
+      "min_score": {
+        "type": "number",
+        "example": 1,
+        "description": "Only results at or above this fused score; the band field is the recommended way to filter."
+      },
+      "min_popularity": {
+        "type": "number",
+        "example": 1,
+        "description": "Only shows at or above this popularity percentile."
+      },
+      "suitability_tier": {
+        "type": "string",
+        "example": "SAFE",
+        "description": "Only shows whose latest brand-suitability assessment is this IAB Tech Lab tier. Shows never assessed are excluded when set."
+      },
+      "publishing_status": {
+        "type": "string",
+        "example": "active",
+        "description": "Only active (episode in the last 90 days) or dormant shows."
+      },
+      "exclude_same_publisher": {
+        "type": "boolean",
+        "example": false,
+        "description": "Drop shows from the source show's own publisher."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.03
+  },
+  "readme": "# Particle Podcasts Show Related API\n\nReturns a ranked list of podcasts related to a specified show, ordered from strongest match to weakest match along with calibrated similarity bands. It accepts an identifier such as a Particle ID, podcast slug, or Apple collection ID, alongside optional filters for language, status, and publisher exclusion. You can also pass include=basis to receive the specific signals driving each relationship.\n\n## Use cases\n\n- Compile competitive sets and direct peer shows for market analysis.\n- Generate recommendation lists suggesting what a listener should hear next.\n- Identify comparable podcasts to support sponsor pitches and advertising rate benchmarks.\n- Build targeted guest outreach lists based on peer shows in the same topic domain.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/podcasts-show-related\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Podcast slug (for example all-in), Particle id, or numeric Apple collection id. Take slugs from responses; a constructed slug returns 404. |\n| `include` | string | No | Pass basis to attach, per result, the signals behind the pairing: content similarity, shared topics, shared guests by name, same publisher, shared sponsors. |\n| `min_score` | number | No | Only results at or above this fused score; the band field is the recommended way to filter. |\n| `language` | string | No | ISO 639-1 language code, for example en or fr. Matches the primary subtag, so fr covers fr-CA. |\n| `publishing_status` | string | No | Only active (episode in the last 90 days) or dormant shows. |\n| `suitability_tier` | string | No | Only shows whose latest brand-suitability assessment is this IAB Tech Lab tier. Shows never assessed are excluded when set. |\n| `min_popularity` | number | No | Only shows at or above this popularity percentile. |\n| `exclude_same_publisher` | boolean | No | Drop shows from the source show's own publisher. |\n| `limit` | number | No | Maximum records to return. |\n| `cursor` | string | No | Opaque cursor from a previous page. Omit for the first page; return the same filters with it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"a02e41e9d71994c14a1cc5a358236fb06db069baabdda24927d3ffa96dab32dd\",\n      \"capability\": \"podcasts/show/related\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"Particle has no record with this id. Take ids and slugs from a search response.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"akwNc8AnKt3\",\n      \"feedbackToken\": \"v1.WyJhMDJlNDFlOWQ3MTk5NGMxNGExY2M1YTM1ODIzNmZiMDZkYjA2OWJhYWJkZGEyNDkyN2QzZmZhOTZkYWIzMmRkIiwicGFydGljbGUiLCJwb2RjYXN0cy9zaG93L3JlbGF0ZWQiLDE3OTcxODA5MDZd.E...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"particle\",\n      \"providerRequestId\": \"40977e88-2918-4e7b-a326-00e4cb26074b\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria` | List of platform execution responses for the requested capability. |\n| `alexandria[].alexandriaId` | Unique internal identifier for this execution event. |\n| `alexandria[].capability` | The specific capability name invoked, here podcasts/show/related. |\n| `alexandria[].error` | Error details object returned when a show cannot be located or processed. |\n| `alexandria[].error.code` | Machine-readable error classification string, such as not_found. |\n| `alexandria[].error.message` | Human-readable explanation of why the request failed. |\n| `alexandria[].error.status` | HTTP status code associated with the error, such as 404. |\n| `alexandria[].feedbackToken` | Opaque token used to provide tracing or feedback for the execution. |\n| `alexandria[].providerRequestId` | Unique request identifier generated by the upstream data provider. |\n\n## Notes\n\n- The id parameter requires an exact Particle ID, numeric Apple collection ID, or slug sourced directly from responses like [particle/podcasts-search](/apis/particle/podcasts-search); constructed slugs return a 404 error.\n- Use the categorical band value (strong, moderate, weak) to branch your application logic rather than filtering against raw similarity scores.\n- Pagination is handled via an opaque cursor token, which must be submitted alongside the identical filtering parameters used in the initial request.\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.03 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/podcasts-show-related",
+  "created_at": "2026-12-13T12:49:33.481Z"
+}

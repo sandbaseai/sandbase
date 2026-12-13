@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/workable/employer-job` with the body 
 
 ## Details
 
-One posting on an employer's Workable careers page by account and shortcode, or a pasted apply.workable.com/<account>/j/<SHORTCODE>/ URL (application page included), apply.workable.com/j/<SHORTCODE> short link, or legacy <account>.workable.com/jobs/<id> link: full HTML description, requirements and benefits, locations, department, work type, publish date, posting and application URLs, and the application form's questions.
+This API retrieves complete job posting details from a Workable employer careers page, including HTML descriptions, requirements, benefits, location metadata, and application questions. It requires either a job URL or a combination of the employer account identifier and the 10-character job shortcode. The endpoint operates in read-only mode and does not submit applications.
 
-### When to use
+### Use cases
 
-Full text, application link and application questions for a job listed by employer_jobs. Read only: it never submits an application.
+- Extracting full HTML job descriptions and candidate requirements from specific Workable postings.
+- Cataloging the application questions and custom screening fields required by an employer.
+- Verifying location, department, and work-type classifications for individual job requisitions.
+- Resolving legacy or shortlink Workable URLs into direct posting and application links.
 
 ### Request
 
@@ -108,9 +111,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of response objects containing query execution details, errors, and metadata. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the request execution. |
+| `alexandria[].capability` | The specific service capability that handled the request, here jobs/employer_job. |
+| `alexandria[].error.code` | Machine-readable error classification string returned when a request fails. |
+| `alexandria[].error.message` | Text explanation detailing why the request failed or what parameters were missing. |
+| `alexandria[].error.status` | Standard HTTP status code integer representing the error. |
+| `alexandria[].feedbackRef` | Short alphanumeric reference code assigned to this execution for troubleshooting. |
+| `alexandria[].feedbackToken` | Signed token string encoding request context and timestamp data. |
+| `alexandria[].provider` | The upstream platform serving the underlying data, set to workable. |
+
 ### Notes
 
-- Data comes from Workable through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests must include either a valid `url` parameter or both an `account` name and a 10-character hexadecimal `shortcode`.
+- Shortcodes and account names can be retrieved in bulk using [workable/employer-jobs](/apis/workable/employer-jobs).
+- Supported URL patterns include `apply.workable.com/<account>/j/<shortcode>/`, shortlinks matching `apply.workable.com/j/<shortcode>`, and legacy `<account>.workable.com/jobs/<id>` formats.
+- Data comes from Workable and is returned as the source publishes it.
 
 ### Pricing
 

@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/namecheap/search-domains` with the bo
 
 ## Details
 
-Search a keyword or domain across Namecheap-supported extensions: the exact name (when a TLD is given) plus a default or caller-supplied set of up to 28 TLDs, each resolved through the availability service with premium fees, aftermarket status and Namecheap's displayed pricing.
+This API checks the availability, aftermarket listing status, and registration pricing for a domain or keyword across multiple top-level domains on Namecheap. It accepts a search term, an optional list of extensions, and flags to retrieve extra aftermarket and pricing data. The response returns domain status, current nameservers, registrar information, and registration costs per extension.
 
-### When to use
+### Use cases
 
-Start here with a brand or keyword to see which extensions are free and what Namecheap displays for them.
+- Check whether a specific brand name is available across common extensions like .com, .net, and .org.
+- Identify current registrars, nameservers, and registration years for taken domain names.
+- Compare standard, promotional, and renewal rates across multiple TLDs for a target keyword.
+- Detect whether an unavailable domain has an active listing on the Namecheap aftermarket.
 
 ### Request
 
@@ -149,9 +152,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `available_count` | The total number of searched extensions that are currently open for registration. |
+| `candidate_tlds[]` | List of top-level domain extensions evaluated during the search query. |
+| `results[].domain` | The fully qualified domain name evaluated in this result item. |
+| `results[].available` | A boolean indicating whether the domain is available for immediate registration. |
+| `results[].created_year` | The four-digit calendar year the domain was first registered, or null if unregistered. |
+| `results[].registrar` | The name of the current domain registrar if the domain is registered. |
+| `results[].nameservers[]` | Hostnames of the active authoritative DNS nameservers for the domain. |
+| `results[].pricing.register_price` | The promotional or initial registration fee for the specified duration, in the listed currency. |
+| `results[].aftermarket.status` | The listing status of the domain in Namecheap's aftermarket, such as 'notfound'. |
+
 ### Notes
 
-- Data comes from Namecheap through Firecrawl Alexandria and is returned as the source publishes it.
+- The query parameter accepts a standalone keyword, a full domain including an extension, or a pasted Namecheap search results URL.
+- Supplying custom extensions via the tlds parameter accepts up to 28 items without leading dots; if omitted, it defaults to a standard list of 20 popular TLDs.
+- Setting include_aftermarket or include_pricing to true triggers additional lookups to populate the respective child objects.
+- To look up raw catalog fees across all extensions independently of a keyword search, refer to [namecheap/tld-pricing](/apis/namecheap/tld-pricing).
+- Data comes from Namecheap and is returned as the source publishes it.
 
 ### Pricing
 

@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/ungm/get-contract-award` with the bod
 
 ## Details
 
-Full UN contract award by UNGM contract award id or URL: title, awarding organization (full name), reference, award date, contract value in USD when published, description, beneficiary countries, suppliers, contacts and UNSPSC codes.
+This API retrieves full details for a single United Nations contract award using its UNGM identifier or URL. It returns metadata including the award date, awarding organization, monetary value in USD, beneficiary countries, winning suppliers, contact points, and procurement descriptions. Pass either a numeric ID or a full UNGM contract award URL in the request parameter.
 
-### When to use
+### Use cases
 
-After search_contract_awards, with a row's `contract_award_id`, or when given a `https://www.ungm.org/Public/ContractAward/<id>` URL. An unknown id is not_found.
+- Look up full procurement details for a specific award discovered via [ungm/search-contract-awards](/apis/ungm/search-contract-awards).
+- Extract winning supplier names and designated contact emails for past UN agency procurements.
+- Track contract awards and associated reference codes for specific beneficiary countries.
+- Parse procurement award values in USD when published by the issuing organization.
 
 ### Request
 
@@ -120,9 +123,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `contract_award_id` | The unique integer identifier assigned to the contract award by UNGM. |
+| `award_date` | The date the contract was awarded, formatted as YYYY-MM-DD. |
+| `contract_value_usd` | The published monetary value of the contract in USD, or null if undisclosed. |
+| `organization` | The full name of the United Nations entity or agency that awarded the contract. |
+| `reference` | The procurement solicitation or tender reference code assigned by the awarding agency. |
+| `suppliers[]` | The list of supplier or vendor names awarded the contract. |
+| `countries[]` | The beneficiary countries or territories where the contract activities take place. |
+| `contacts[].email` | The direct or team email address for the award contact point. |
+| `source_url` | The public UNGM web page URL corresponding to the contract award. |
+
 ### Notes
 
-- Data comes from UNGM through Firecrawl Alexandria and is returned as the source publishes it.
+- Accepts either a raw numeric UNGM award ID (such as `160009`) or a full URL (`https://www.ungm.org/Public/ContractAward/160009`) in the `contract_award` parameter.
+- Querying an invalid or nonexistent award identifier returns a not_found response.
+- Use [ungm/search-contract-awards](/apis/ungm/search-contract-awards) to discover valid `contract_award_id` values across organizations, countries, and date ranges.
+- Data comes from UNGM and is returned as the source publishes it.
 
 ### Pricing
 

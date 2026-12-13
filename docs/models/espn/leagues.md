@@ -57,11 +57,14 @@ Same call via the path form: `POST /v1/api/espn/leagues` with the body above min
 
 ## Details
 
-List the sports ESPN's core API exposes (no `sport`) or every league/competition slug within one sport (`sport`), from `sports.core.api.espn.com/v2/sports[/{sport}/leagues]`. Slugs are the stable identifiers every other function takes as `sport`/`league`. Football (soccer) lists ~219 competitions (eng.1, ger.1, ger.2, ger.dfb_pokal, aut.1, esp.1, ita.1, fra.1, ned.1, por.1, usa.1, mex.1, uefa.champions, uefa.europa, uefa.europa.conf, fifa.world, ...). One request; ESPN pages at 1000 so the list is complete for every sport observed. An unknown sport is `not_found`.
+The ESPN Leagues API returns all available sport identifiers, or all league and tournament slugs within a specified sport. It accepts an optional sport slug parameter to narrow results to a single sport, or no parameters to list all top-level sports. The resulting slugs provide the standard identifiers required by downstream endpoints.
 
-### When to use
+### Use cases
 
-Start here to discover `sport` and `league` slugs before calling scoreboard, teams, standings or search.
+- Discover valid sport and league slugs before querying downstream statistics and scoreboard endpoints.
+- Enumerate all international soccer leagues and tournaments supported by the platform.
+- Populate sport and league filter options dynamically within a sports dashboard.
+- Map internal league identifiers to standard ESPN league slugs in a data pipeline.
 
 ### Request
 
@@ -103,9 +106,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of items returned in the current response page. |
+| `items[]` | The list of sport or league resource objects. |
+| `items[].api_url` | The direct core API URL pointing to the specific sport or league resource. |
+| `items[].kind` | The type of resource represented by the item, such as sport. |
+| `items[].slug` | The stable text slug representing the sport or league identifier. |
+| `items[].sport` | The sport identifier associated with the item. |
+| `observed_at_ms` | The Unix timestamp in milliseconds when the response was retrieved. |
+| `page` | The current page number of the returned result set. |
+| `total` | The total number of available items across all pages. |
+
 ### Notes
 
-- Data comes from ESPN through Firecrawl Alexandria and is returned as the source publishes it.
+- Omit the sport parameter to list all top-level sports, or provide a sport slug (matching ^[a-z][a-z0-9-]*$) to fetch its constituent competitions.
+- The underlying source returns up to 1,000 items per request, so all sports or leagues for a sport are typically returned on page 1.
+- Passing an unrecognized sport slug results in a not_found response.
+- Use the retrieved slugs to query league-specific details like rosters in [espn/roster](/apis/espn/roster) or schedules in [espn/team-schedule](/apis/espn/team-schedule).
+- Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing
 

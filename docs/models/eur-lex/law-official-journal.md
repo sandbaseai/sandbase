@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/eur-lex/law-official-journal` with th
 
 ## Details
 
-Acts published in the Official Journal of the EU on one date (the EUR-Lex OJ daily view), from Cellar: CELEX, series (L or C), act-by-act OJ reference, title, ELI and EUR-Lex link, with offset pagination. A date with no issue (weekends, holidays) returns an empty list.
+This API retrieves legal acts published in the Official Journal of the European Union for a designated publication date or EUR-Lex daily view URL. It returns metadata for each published item, including CELEX identifiers, journal series designations, titles, and EUR-Lex links. Queries accept a target date, series filter ('L' or 'C'), language preference, and pagination parameters.
 
-### When to use
+### Use cases
 
-Acts published in the Official Journal of the EU on one date (the EUR-Lex OJ daily view), from Cellar: CELEX, series (L or C), act-by-act OJ reference, title, ELI and EUR-Lex link, with offset pagination. A date with no issue (weekends, holidays) returns an empty list.
+- Monitoring daily releases of binding EU legislation published in the L series.
+- Tracking official notices, announcements, and preparatory acts published in the C series.
+- Extracting newly issued CELEX identifiers to trigger downstream legal text retrieval workflows.
+- Checking specific historical dates to verify publication status and view official journal records.
 
 ### Request
 
@@ -109,9 +112,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of records returned in the current response page. |
+| `date` | The publication date of the Official Journal issue in YYYY-MM-DD format. |
+| `limit` | The maximum number of records requested per response page. |
+| `next_offset` | The offset integer to supply for fetching the next page of results, or null if no more items remain. |
+| `observed_at_ms` | The Unix timestamp in milliseconds indicating when the query was processed. |
+| `offset` | The zero-based record index where the current response page starts. |
+| `records` | A list of acts and notices published in the selected Official Journal issue. |
+| `series` | The Official Journal series queried, such as 'L', 'C', or 'all'. |
+| `source_url` | The direct EUR-Lex web URL for the daily view corresponding to the query. |
+| `title_language` | The ISO 639-1 language code applied to act titles in the response. |
+
 ### Notes
 
-- Data comes from EUR-Lex through Firecrawl Alexandria and is returned as the source publishes it.
+- The date parameter must follow the YYYY-MM-DD pattern; queries on weekends, official holidays, or dates without an issue return an empty records array.
+- Pagination is handled via offset and limit parameters, with next_offset indicating whether additional items are available.
+- You can inspect full metadata for retrieved CELEX IDs using [eur-lex/law-act](/apis/eur-lex/law-act) or fetch raw document contents using [eur-lex/law-act-text](/apis/eur-lex/law-act-text).
+- Data comes from EUR-Lex and is returned as the source publishes it.
 
 ### Pricing
 

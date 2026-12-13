@@ -71,11 +71,14 @@ Same call via the path form: `POST /v1/api/shopify/catalog-lookup-catalog` with 
 
 ## Details
 
-Product records, product metadata and optional messages. Search includes pagination.cursor/has_next_page; repeat the original query with the returned cursor.
+The Shopify Catalog Lookup Catalog API retrieves product records and catalog metadata for a specific set of items. It accepts between 1 and 50 product IDs or product URLs, alongside optional localization and filter criteria. If any requested items cannot be resolved, diagnostic messages are included alongside the matched products.
 
-### When to use
+### Use cases
 
-Look up 1–50 products using product_ids returned by search, or product URLs. Inspect messages for unmatched identifiers.
+- Hydrate detailed product information for items returned from catalog search results.
+- Resolve raw Shopify product URLs into structured catalog records.
+- Retrieve localized product availability and pricing for specific country and currency codes.
+- Check whether saved product identifiers remain active or have been removed.
 
 ### Request
 
@@ -119,9 +122,21 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `messages[]` | List of informational notices, errors, or resolution warnings regarding the lookup request. |
+| `messages[].code` | Machine-readable status code describing the issue, such as not_found. |
+| `messages[].content` | Identifier or string value associated with the returned status message. |
+| `messages[].type` | Classification of the message severity, such as info or warning. |
+
 ### Notes
 
-- Data comes from Shopify through Firecrawl Alexandria and is returned as the source publishes it.
+- Supply between 1 and 50 identifiers or URLs in the product_ids parameter.
+- To obtain valid product identifiers, query [shopify/catalog-search-catalog](/apis/shopify/catalog-search-catalog).
+- Unmatched or missing items do not fail the request; verify unreturned items using the messages array.
+- Data comes from Shopify and is returned as the source publishes it.
 
 ### Pricing
 

@@ -51,11 +51,14 @@ Same call via the path form: `POST /v1/api/upspring/taxonomy-verticals` with the
 
 ## Details
 
-{data: verticals}: every vertical with its categories, the ids the vertical and category filters take.
+This endpoint returns the full taxonomy of industry verticals and their nested subcategories. It takes no input parameters or request body. The returned identifiers can be used to filter subsequent advertiser and ad queries.
 
-### When to use
+### Use cases
 
-Use first, free, to learn the vertical and category ids the ads and advertiser filters accept.
+- Populate vertical and category filter menus in an ad analysis user interface.
+- Look up category slugs before querying [upspring/advertisers-request](/apis/upspring/advertisers-request).
+- Map internal product classifications to the standardized Upspring taxonomy.
+- Validate client-submitted vertical identifiers prior to executing ad searches.
 
 ### Request
 
@@ -89,9 +92,23 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[]` | List of top-level industry vertical objects containing labels, IDs, and nested categories. |
+| `data[].id` | Unique string slug for the vertical, used as a query filter in advertiser and ad endpoints. |
+| `data[].label` | Human-readable display name for the industry vertical. |
+| `data[].categories[]` | Array of specific subcategories belonging to the parent vertical. |
+| `data[].categories[].id` | Unique string slug for the category, used as a query filter in advertiser and ad endpoints. |
+| `data[].categories[].label` | Human-readable display name for the subcategory. |
+
 ### Notes
 
-- Data comes from Upspring through Firecrawl Alexandria and is returned as the source publishes it.
+- The endpoint requires no request parameters or body.
+- The complete taxonomy is returned in a single response without pagination.
+- The slug values found in `data[].id` and `data[].categories[].id` should be passed to the filter parameters of [upspring/advertisers-request](/apis/upspring/advertisers-request).
+- Data comes from Upspring and is returned as the source publishes it.
 
 ### Pricing
 

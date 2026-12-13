@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/ballotpedia/geocode-address` with the
 
 ## Details
 
-Resolve a US street address to the latitude/longitude Ballotpedia's lookup tools use. Runs Ballotpedia's address autocomplete (Esri via Amazon Location, US only) and geocodes the best suggestion. Returns not_found when the address produces no suggestion.
+This API resolves a US street address to geographic coordinates (latitude and longitude) using address autocomplete and geocoding. It takes a single US address string parameter and returns the matched coordinates along with address suggestions. Use this endpoint as the entry point to obtain coordinates needed for coordinate-based election and district lookups.
 
-### When to use
+### Use cases
 
-Start here when you have an address; every other function takes a coordinate or an id.
+- Convert a user's street address into coordinates to query their voting districts.
+- Standardize user-submitted US address strings using the matched address suggestions.
+- Acquire latitude and longitude pairs to locate local representatives for constituents.
+- Validate whether a given address produces a known geographic match before processing.
 
 ### Request
 
@@ -102,9 +105,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `address` | The normalized, matched street address string. |
+| `data_source` | The underlying geocoding data provider used for the match. |
+| `lat` | The latitude of the resolved address in decimal degrees. |
+| `long` | The longitude of the resolved address in decimal degrees. |
+| `observed_at_ms` | The Unix epoch timestamp in milliseconds when the address was evaluated. |
+| `query` | The original address string provided in the request. |
+| `suggestions[]` | A list of candidate address string matches found during autocomplete lookup. |
+
 ### Notes
 
-- Data comes from Ballotpedia through Firecrawl Alexandria and is returned as the source publishes it.
+- This endpoint only supports US addresses.
+- If an address yields no candidate matches, the API returns a not_found response.
+- Pass the resulting `lat` and `long` coordinates into [ballotpedia/districts-for-coordinate](/apis/ballotpedia/districts-for-coordinate) or [ballotpedia/officeholders-for-coordinate](/apis/ballotpedia/officeholders-for-coordinate) to retrieve political representation data.
+- Data comes from Ballotpedia and is returned as the source publishes it.
 
 ### Pricing
 

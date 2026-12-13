@@ -74,11 +74,14 @@ Same call via the path form: `POST /v1/api/un-comtrade/tariffline-data` with the
 
 ## Details
 
-National tariff-line trade records (reporter's own 8-10 digit codes) from the public tariffline preview (GET /public/v1/previewTariffline/{type}/{freq}/{classification}). One request per call; the API silently caps the answer at 500 records and `truncated` says so. Tariffline rows carry no description for national codes (cmd_desc null) and mode of transport / customs / second partner only where the reporter posts them.
+The UN Comtrade Tariffline Data API returns detailed national tariff-line trade records, reporting commodities at the reporter country's 8- to 10-digit code level. Requests require a reporting country code and time period, with optional filters for commodity codes, trading partners, trade flows, and transport modes. Aggregate trade flows at the HS6 level or above should instead be queried using the standard trade data endpoint.
 
-### When to use
+### Use cases
 
-Which national tariff lines under an HS6 code a reporter traded with a partner in a period, with value, quantity and weight, e.g. USA imports from China under 850440 in 2019. For HS6-and-above aggregates use trade_data.
+- Analyze trade volume and values for specific national tariff lines under an HS6 subheading between two countries.
+- Examine import and export trade statistics for a reporting nation broken down by customs procedures or transit modes.
+- Inspect reported primary values and physical shipment quantities for individual national product categories.
+- Compare bilateral trade differences between a primary partner country and a second consignment partner.
 
 ### Request
 
@@ -175,9 +178,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of trade records returned in the current response payload. |
+| `truncated` | A boolean indicating whether the response exceeded the maximum limit of 500 records and was cut off. |
+| `records[].cmd_code` | The reporter's national commodity classification code, typically 8 to 10 digits long. |
+| `records[].cmd_desc` | The description of the commodity code, which is null for national tariff line codes. |
+| `records[].flow_code` | The code designating the trade flow direction, such as 'X' for exports or 'M' for imports. |
+| `records[].primary_value` | The primary monetary value of the traded line item, reported in US dollars. |
+| `records[].qty` | The net reported quantity of goods traded for the line item. |
+| `records[].qty_unit_abbr` | The abbreviation of the unit of measurement applied to the quantity field, such as 'u' for units. |
+| `records[].reporter_code` | The UN M49 numeric country code for the reporting economy. |
+| `records[].partner_code` | The UN M49 numeric country or territory code for the trading partner, where 0 indicates the World total. |
+
 ### Notes
 
-- Data comes from UN Comtrade through Firecrawl Alexandria and is returned as the source publishes it.
+- Responses are capped at a maximum of 500 records per call; check the `truncated` field to verify if the output was limited.
+- National tariff-line descriptions are not provided and return as `null` in `records[].cmd_desc`.
+- Country and partner identifiers use numeric UN M49 codes, which can be retrieved using [un-comtrade/reference-codes](/apis/un-comtrade/reference-codes).
+- For standard HS6 or higher-level commodity aggregates without national tariff-line extensions, use [un-comtrade/trade-data](/apis/un-comtrade/trade-data).
+- Data comes from UN Comtrade and is returned as the source publishes it.
 
 ### Pricing
 

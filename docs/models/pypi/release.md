@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/pypi/release` with the body above min
 
 ## Details
 
-One release from the JSON API (`/pypi/{project}/{version}/json`): that version's metadata (`requires_python`, `requires_dist`, license, classifiers, yanked state), its files with sizes, hashes and upload times, and vulnerabilities affecting it.
+This API retrieves metadata, distribution files, file hashes, and vulnerability advisories for an exact PyPI release. It requires a package name and a PEP 440 release version string, with an optional parameter to include the long description.
 
-### When to use
+### Use cases
 
-Check a specific version: dependency pins, Python compatibility, wheels/sdist available with hashes, whether it was yanked, and advisories for that exact version.
+- Verify dependency specifications and supported Python versions for a target release.
+- Retrieve file sizes, upload timestamps, and checksums to validate downloaded wheel or source archives.
+- Check whether a specific release has been yanked or has associated security vulnerability advisories.
+- Inspect package license metadata and Trove classifiers prior to integrating a dependency.
 
 ### Request
 
@@ -114,9 +117,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing the operation execution records and result payloads. |
+| `alexandria[].alexandriaId` | Unique hex-encoded identifier for the execution record. |
+| `alexandria[].capability` | Identifier of the executed capability, indicating the package release operation. |
+| `alexandria[].error.code` | Machine-readable error classification string returned when a query fails validation. |
+| `alexandria[].error.message` | Detailed text explanation of the error, including violated pattern rules. |
+| `alexandria[].error.status` | Standard HTTP numeric status code corresponding to the error outcome. |
+| `alexandria[].feedbackRef` | Reference identifier used to log feedback or trace the specific execution. |
+| `alexandria[].provider` | Identifier of the data provider fulfilling the release request. |
+
 ### Notes
 
-- Data comes from PyPI through Firecrawl Alexandria and is returned as the source publishes it.
+- The project name must match the pattern ^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$ and undergoes standard PEP 503 normalization where case is ignored and periods, underscores, and hyphens are treated as equivalent.
+- The version string must follow PEP 440 format and conform to the pattern ^[A-Za-z0-9][A-Za-z0-9._+!~-]*$.
+- To view general project-level information across all releases, use [pypi/project](/apis/pypi/project), or use [pypi/files](/apis/pypi/files) to inspect archive downloads.
+- Data comes from PyPI and is returned as the source publishes it.
 
 ### Pricing
 

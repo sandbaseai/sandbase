@@ -1,0 +1,51 @@
+{
+  "name": "particle/podcasts-show-ratings-summary",
+  "display_name": "Particle Podcasts Show Ratings Summary",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use for a show's average rating and count per storefront, plus the combined figure and what recent reviews say in aggregate.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/podcasts-show-ratings-summary"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "<id>",
+        "description": "Podcast slug (for example all-in), Particle id, or numeric Apple collection id. Take slugs from responses; a constructed slug returns 404."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.03
+  },
+  "readme": "# Particle Podcasts Show Ratings Summary API\n\nThe Particle Podcasts Show Ratings Summary API returns rating counts, average ratings broken down by platform and locale, and an aggregated roll-up with an optional narrative sentiment summary of recent reviews. It requires a valid podcast identifier supplied as a slug, a Particle ID, or an Apple collection ID. Slugs and identifiers should be retrieved from search endpoints rather than manually constructed.\n\n## Use cases\n\n- Displaying combined and storefront-specific star ratings on a podcast directory page.\n- Evaluating aggregate audience reception and sentiment for show sponsorship assessments.\n- Benchmarking how a podcast performs across different geographic storefronts and platforms.\n- Generating automated reports that track show ratings and listener sentiment summaries.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/podcasts-show-ratings-summary\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Podcast slug (for example all-in), Particle id, or numeric Apple collection id. Take slugs from responses; a constructed slug returns 404. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"4a486305d37ed432312afdb71602e8ae36df064432ec56cd734c40b0b2c13813\",\n      \"capability\": \"podcasts/show/ratings-summary\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"Particle has no record with this id. Take ids and slugs from a search response.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"a58BlfPqcV2\",\n      \"feedbackToken\": \"v1.WyI0YTQ4NjMwNWQzN2VkNDMyMzEyYWZkYjcxNjAyZThhZTM2ZGYwNjQ0MzJlYzU2Y2Q3MzRjNDBiMGIyYzEzODEzIiwicGFydGljbGUiLCJwb2RjYXN0cy9zaG93L3JhdGluZ3Mtc3VtbWFyeSIsMTc5Nz...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"particle\",\n      \"providerRequestId\": \"abe025e0-a506-497a-966c-847651b0f026\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria[]` | List containing the capability execution results or error details for the requested query. |\n| `alexandria[].alexandriaId` | Unique internal identifier string assigned to this specific execution request. |\n| `alexandria[].capability` | The capability or endpoint executed, here 'podcasts/show/ratings-summary'. |\n| `alexandria[].error` | Error container object populated when the requested podcast record cannot be resolved. |\n| `alexandria[].error.code` | Machine-readable error code identifying the failure reason, such as 'not_found'. |\n| `alexandria[].error.message` | Human-readable explanation of why the request failed and how to locate a valid ID. |\n| `alexandria[].error.status` | HTTP-equivalent numeric status code indicating the outcome, such as 404. |\n| `alexandria[].feedbackRef` | Short tracking reference string used to correlate issues with feedback systems. |\n| `alexandria[].provider` | The upstream provider name executing the data retrieval, returned as 'particle'. |\n| `alexandria[].providerRequestId` | UUID assigned by the underlying provider to trace the query execution. |\n\n## Notes\n\n- The `id` parameter accepts a Particle ID, a numeric Apple collection ID, or a verified show slug; manually constructed slugs will fail with a 404 error.\n- Obtain valid IDs and slugs by first querying [particle/podcasts-search](/apis/particle/podcasts-search).\n- For individual rating breakdown entries or detailed listing feeds, see [particle/podcasts-show-ratings](/apis/particle/podcasts-show-ratings).\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.03 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/podcasts-show-ratings-summary",
+  "created_at": "2026-12-13T12:49:30.761Z"
+}

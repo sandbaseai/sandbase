@@ -59,11 +59,13 @@ Same call via the path form: `POST /v1/api/cargurus/get-listing` with the body a
 
 ## Details
 
-Read one CarGurus listing by its listing id, a pasted /details/{id} URL, or as the first organic result of a search near a ZIP: title, VIN, year/make/model/trim, price and base price in USD with CarGurus' expected price, deal rating and score, mileage, description, options, pictures, listing and vehicle history, NHTSA safety ratings, fuel economy, disclosed dealer fees, the site's specification sections and the selling dealer (address, coordinates, phone, website, hours, rating). A listing that has sold or expired is not_found.
+This API retrieves the complete details of a single vehicle inventory listing from CarGurus, including pricing, deal ratings, specifications, VIN, vehicle history, and selling dealer information. Each request requires exactly one lookup method: a numeric listing ID, a listing URL, or a search parameter object to fetch the first organic result. Listings that have sold or expired return a not-found status.
 
-### When to use
+### Use cases
 
-After search_listings, to read the full record of one vehicle. Also accepts a pasted https://www.cargurus.com/details/{id} URL.
+- Fetching full vehicle options, mileage, and dealer fees after selecting a listing from cargurus/search-listings.
+- Extracting dealer contact information, address, and operating hours from a pasted CarGurus listing URL.
+- Checking NHTSA safety ratings, accident records, and vehicle history details for a specific listing.
 
 ### Request
 
@@ -110,9 +112,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the execution record. |
+| `alexandria[].capability` | Internal operation name indicating the action executed, such as vehicles/get_listing. |
+| `alexandria[].error.code` | Short machine-readable error string identifying the failure reason. |
+| `alexandria[].error.message` | Text explanation describing the validation failure or error condition. |
+| `alexandria[].error.status` | HTTP status code representing the outcome of the capability execution. |
+| `alexandria[].provider` | Target service identifier for the data source, cargurus-com. |
+| `alexandria[].workflowRunId` | UUID assigned to track the specific execution workflow. |
+
 ### Notes
 
-- Data comes from CarGurus through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests must provide exactly one of listing_id, url, or first_result_of; omitting all or passing multiple parameters triggers a 400 invalid_option error.
+- To obtain listing IDs from a search query before requesting details, use [cargurus/search-listings](/apis/cargurus/search-listings).
+- Listings that have been sold or have expired cannot be retrieved and return a not_found error.
+- Data comes from CarGurus and is returned as the source publishes it.
 
 ### Pricing
 

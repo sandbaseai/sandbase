@@ -70,11 +70,13 @@ Same call via the path form: `POST /v1/api/fiscal-ai/ratios-daily` with the body
 
 ## Details
 
-One ratio, recomputed for each trading day.
+The Fiscal.ai Ratios Daily endpoint returns a day-by-day continuous time series for a financial ratio, recalculated for each trading day using that day's market close and the active fundamentals. Requests require a ratio identifier along with at least one company identifier, such as a Fiscal identifier, company key, ticker, or CIK. An optional ISO currency code can be passed to convert the series into a preferred currency.
 
-### When to use
+### Use cases
 
-Call when the question is how a ratio moved between reporting dates rather than what it was at them. Each day is recomputed against that day's close and the then-current fundamentals, so it is a real series, not a step function.
+- Track how valuation multiples like P/E or EV/EBITDA fluctuate between quarterly earnings reports.
+- Backtest algorithmic trading models that depend on daily ratio boundary crossings rather than periodic filing dates.
+- Convert continuous daily valuation metrics into an alternate reporting currency for peer group analysis.
 
 ### Request
 
@@ -126,9 +128,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing execution metadata, results, or error objects for the call. |
+| `alexandria[].alexandriaId` | Unique hex identifier assigned to the specific query execution. |
+| `alexandria[].capability` | The endpoint capability executed, which is ratios/daily. |
+| `alexandria[].error.code` | Machine-readable error classification string indicating why the request could not be processed. |
+| `alexandria[].error.message` | Human-readable explanation of the error and which parameters are missing or invalid. |
+| `alexandria[].error.status` | HTTP status code integer associated with the error response. |
+| `alexandria[].feedbackRef` | Alphanumeric reference token used to locate and troubleshoot the execution. |
+| `alexandria[].feedbackToken` | Cryptographic token string allowing feedback submission for this specific request. |
+| `alexandria[].provider` | The internal provider slug responsible for the dataset. |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests must include `ratioId` and at least one company identifier: `fscl`, `companyKey`, `ticker` (with `exchange`), `cusip`, `isin`, `figi`, or `cik`.
+- Only ratios where `hasDailyData` is true can be retrieved through this endpoint; verify available metrics via [fiscal-ai/metrics-ratios-list](/apis/fiscal-ai/metrics-ratios-list).
+- For standard point-in-time filing period ratios instead of day-by-day recomputed market multiples, use [fiscal-ai/ratios-series](/apis/fiscal-ai/ratios-series).
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 

@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/discogs/label-releases` with the body
 
 ## Details
 
-A label's catalog, one page at a time: one row per catalog number, shown by its first release, with artist, title, format and year, in catalog-number order.
+This API retrieves a paginated catalog of releases associated with a specific record label, sorted by catalog number. It requires a Discogs label ID and accepts optional pagination parameters to control page numbers and result counts per page.
 
-### When to use
+### Use cases
 
-A label's catalog, one page at a time: one row per catalog number, shown by its first release, with artist, title, format and year, in catalog-number order.
+- Auditing a record label's back catalog in order of catalog number.
+- Displaying release discographies on an artist or label profile page.
+- Cross-referencing catalog numbers to identify primary album pressings and reissues.
+- Tracking historical release formats and release years for a specific record imprint.
 
 ### Request
 
@@ -122,9 +125,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of release records returned in the current page. |
+| `label_id` | The unique numerical identifier of the Discogs label. |
+| `observed_at_ms` | The Unix timestamp in milliseconds when the catalog data was fetched. |
+| `pagination.page` | The current 1-based page number of the results. |
+| `pagination.total` | The total number of catalog items available for this label. |
+| `releases[].catno` | The label-assigned catalog number for the release. |
+| `releases[].format` | The physical or digital media formats and packaging descriptions. |
+| `releases[].id` | The unique Discogs release identifier integer. |
+| `releases[].year` | The four-digit release year, or null if unspecified. |
+
 ### Notes
 
-- Data comes from Discogs through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination uses 1-based indexing for `page` and supports a `per_page` value between 1 and 100.
+- Each row corresponds to an individual catalog number represented by its first release version.
+- For detailed label metadata rather than its catalog items, query [discogs/label](/apis/discogs/label).
+- Data comes from Discogs and is returned as the source publishes it.
 
 ### Pricing
 

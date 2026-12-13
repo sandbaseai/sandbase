@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/sunbiz/fictitious-names-by-owner` wit
 
 ## Details
 
-List every Florida fictitious name (DBA) registered to an owner, by the owner's Florida entity document number (from search/entity) or by the owner's FEI/EIN. Exactly one identifier. Fails with not_found when the registry lists no fictitious names for it (the source does not distinguish an unknown identifier from an owner without DBAs).
+This API lists all Florida fictitious names (doing-business-as trade names) registered to a specific corporate owner. Requests require exactly one owner identifier: either a Florida entity document number or an FEI/EIN. It serves as a reverse lookup tool to identify the trade names operated by a legal business entity.
 
-### When to use
+### Use cases
 
-Reverse lookup: from a Florida entity (document number or FEI/EIN) to the trade names it operates under.
+- Discover all registered operating trade names associated with a Florida parent company.
+- Verify business aliases and DBA registrations during corporate KYC and due diligence checks.
+- Map merchant trade names back to legal entities using federal employer identification numbers.
+- Audit business brand portfolios across Florida entity records.
 
 ### Request
 
@@ -110,9 +113,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing execution records and response outcomes for the request. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the request execution. |
+| `alexandria[].capability` | Identifier of the executed operation, such as entities/fictitious_names_by_owner. |
+| `alexandria[].error.code` | Short machine-readable error code returned when input validation fails. |
+| `alexandria[].error.message` | Explanation of why the request failed or was rejected. |
+| `alexandria[].error.status` | HTTP status code representing the error condition, such as 400. |
+| `alexandria[].feedbackRef` | Short alphanumeric identifier used to reference this specific execution for debugging. |
+| `alexandria[].provider` | System identifier indicating the data source engine that processed the query. |
+| `alexandria[].workflowRunId` | UUID identifying the specific workflow execution instance. |
+
 ### Notes
 
-- Data comes from Florida Sunbiz through Firecrawl Alexandria and is returned as the source publishes it.
+- You must supply exactly one identifier: either document_number (1 to 12 alphanumeric characters) or fei_ein (9 digits, with or without a hyphen).
+- If the registry contains no fictitious names for the owner, the request fails with a not_found error; the registry does not distinguish between an unknown entity and an entity with no registered DBAs.
+- When results span multiple pages, pass the returned next_cursor string into the cursor parameter of the next request.
+- You can look up unknown entity document numbers using [sunbiz/search](/apis/sunbiz/search) or inspect entity profiles using [sunbiz/entity](/apis/sunbiz/entity).
+- Data comes from Florida Sunbiz and is returned as the source publishes it.
 
 ### Pricing
 

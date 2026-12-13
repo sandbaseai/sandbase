@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/alibaba/b2b-supplier` with the body a
 
 ## Details
 
-Read the supplier summary attached to an Alibaba product: identity, country, business type, platform tenure and source-reported response/delivery metrics. Not a supplier background verification.
+This API retrieves supplier profile metadata associated with an Alibaba product listing using its canonical product detail URL. It returns basic vendor identification, location, business category, platform tenure, and platform-reported operational metrics. This endpoint provides listing-level summaries and does not perform comprehensive background checks.
 
-### When to use
+### Use cases
 
-Read the supplier summary attached to an Alibaba product: identity, country, business type, platform tenure and source-reported response/delivery metrics. Not a supplier background verification.
+- Evaluating vendor reliability using platform-reported delivery rates and average response times.
+- Distinguishing whether a product listing is supplied directly by a manufacturer or through a trading company.
+- Filtering catalog leads by supplier operating country and years of presence on the platform.
+- Checking whether a supplier holds a platform-verified source assessment.
 
 ### Request
 
@@ -109,9 +112,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `observed_at_ms` | Unix epoch timestamp in milliseconds recording when the supplier data was observed. |
+| `records[].company_id` | Unique platform identifier string for the supplier company. |
+| `records[].company_name` | Full registered name of the supplier business. |
+| `records[].business_type` | Comma-separated classification of the supplier's operations, such as manufacturer or trading company. |
+| `records[].country` | Two-letter ISO country code indicating the supplier's registered location. |
+| `records[].years_on_platform` | Total number of completed years the supplier has maintained an account on Alibaba. |
+| `records[].response_time_text` | Platform-reported average vendor response speed represented as a comparative text string (for example, '≤2h'). |
+| `records[].on_time_delivery_text` | Platform-reported on-time shipment rate expressed as a percentage string. |
+| `records[].source_assessment_passed` | Boolean flag indicating if the vendor passed the platform's supplier assessment. |
+
 ### Notes
 
-- Data comes from Alibaba through Firecrawl Alexandria and is returned as the source publishes it.
+- The 'url' parameter must strictly match the canonical pattern '^https://www\.alibaba\.com/product-detail/[A-Za-z0-9-]+_[0-9]{1,20}\.html$' without URL parameters or trailing hash fragments.
+- Reported delivery and response metrics are self-reported platform summaries rather than independent external audits.
+- To retrieve core item data or catalog attributes for the same listing, use [alibaba/b2b-product](/apis/alibaba/b2b-product) or [alibaba/b2b-specifications](/apis/alibaba/b2b-specifications).
+- Data comes from Alibaba and is returned as the source publishes it.
 
 ### Pricing
 

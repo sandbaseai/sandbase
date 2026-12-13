@@ -1,0 +1,53 @@
+{
+  "name": "particle/podcasts-topics",
+  "display_name": "Particle Podcasts Topics",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use to see which subject areas have the most shows.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/podcasts-topics"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 25,
+        "description": "Maximum records to return."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque cursor from a previous page. Omit for the first page; return the same filters with it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.03
+  },
+  "readme": "# Particle Podcasts Topics API\n\nThe Particle Podcasts Topics API returns top-level podcast topics sorted by show volume. It accepts optional pagination parameters, including a record limit and an opaque cursor to retrieve subsequent pages.\n\n## Use cases\n\n- Identify which broad subject categories contain the highest volume of podcast shows.\n- Populate high-level category navigation menus in podcast directories and listening apps.\n- Retrieve topic identifiers to filter show listings in downstream endpoints.\n- Track and compare overall catalog distributions across major podcast genres.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/podcasts-topics\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | number | No | Maximum records to return. |\n| `cursor` | string | No | Opaque cursor from a previous page. Omit for the first page; return the same filters with it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"cursor\": \"r.4gfFCT\",\n  \"data\": [\n    {\n      \"ancestry_path\": \"E-sJ7\",\n      \"id\": \"FMABRApV\",\n      \"name\": \"Society\",\n      \"podcast_count\": 108480,\n      \"slug\": \"society\"\n    }\n  ],\n  \"has_more\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `cursor` | An opaque string used to retrieve the next page of results. |\n| `has_more` | A boolean indicating whether additional pages of topics are available. |\n| `data[]` | A list of top-level podcast topic records ordered by podcast count. |\n| `data[].id` | The unique identifier for the topic. |\n| `data[].name` | The display name of the topic category. |\n| `data[].slug` | A URL-friendly, lowercase string representation of the topic name. |\n| `data[].podcast_count` | The total integer count of podcast shows associated with the topic. |\n| `data[].ancestry_path` | An internal hierarchical path string representing the topic's taxonomy node. |\n\n## Notes\n\n- Pagination is handled using the `limit` integer and the opaque `cursor` string returned in previous responses.\n- Omit the `cursor` parameter on the initial request, but keep any other parameters consistent when paginating.\n- For the full hierarchical taxonomy beyond top-level topics, use [particle/entities-topics](/apis/particle/entities-topics).\n- To list specific podcast shows assigned to a retrieved `id`, query [particle/podcasts-list](/apis/particle/podcasts-list) with the `topic_id` parameter.\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.03 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/podcasts-topics",
+  "created_at": "2026-12-13T12:49:36.159Z"
+}

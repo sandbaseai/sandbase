@@ -1,4 +1,4 @@
-# Firecrawl Trends Trends Interest by Region API: pricing, parameters and code examples
+# Firecrawl Trends Interest by Region API: pricing, parameters and code examples
 
 `firecrawl/trends-interest-by-region` · data API · Firecrawl · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/firecrawl/trends-interest-by-region` 
 
 ## Details
 
-Search interest by location for 1-5 terms or topics (Trends Explore 'Interest by subregion'). With one keyword values are 0-100 relative to the top location (share of that location's searches, so a small place can outrank a large one); with several, each keyword's percentage share of the location's searches. Values are relative, not absolute search counts. Resolutions offers by geo: worldwide: country (default), metro, city; US: region (default), metro (Nielsen DMA), city; another country: region (default), city (metro is a US breakdown and lists no locations in e.g. DE or LT, so requesting it there is invalid_input); a US state: metro (default), city; a US metro or a non-US region: city only. An unsupported combination is invalid_input at /resolution. Locations without data for any keyword are omitted, as on 's page. When the requested (or default) breakdown has no location with data, the next coarser one is tried: city, then metro, then region in the US; city, then region in other countries; city or metro, then country worldwide; city, then metro in a US state. `resolution` is the breakdown returned, `requested_resolution` the one asked for, and a warning such as city_resolution_unavailable_fallback_metro says so. If no breakdown has data, `regions` is empty with data_status insufficient_volume and an insufficient_search_volume warning: has too little search volume, which is not zero demand. City breakdowns list 's own sample of about 200 places, and for many terms outside the largest markets none of them has data.
+This API returns relative search interest broken down by geographic areas such as countries, subregions, metros, or cities for up to five terms or topics. It requires a list of keywords and accepts optional filters for geographical scope, breakdown resolution, search property, category, and time range. Results reflect search share on a relative 0 to 100 scale rather than absolute search volumes.
 
-### When to use
+### Use cases
 
-Where a term is most popular: top states, countries, metros or cities.
+- Compare relative brand awareness across different US states or Nielsen DMAs.
+- Identify countries showing the highest relative search interest for an export product.
+- Determine which metro areas generate the strongest interest for competing keyword topics.
+- Analyze localized geographic demand across distinct search properties like YouTube, News, or Shopping.
 
 ### Request
 
@@ -122,9 +125,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of capability execution items returned by the platform for the request. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier string for the execution record. |
+| `alexandria[].capability` | The specific capability invoked, set to trends/interest_by_region. |
+| `alexandria[].error.code` | Machine-readable error category string, such as provider_error. |
+| `alexandria[].error.message` | Text description explaining why the request failed or could not be processed. |
+| `alexandria[].error.status` | HTTP status code integer representing the error state, such as 502. |
+| `alexandria[].providerRequestId` | UUID string assigned by the provider to track the specific downstream execution. |
+
 ### Notes
 
-- Data comes from Firecrawl Trends through Firecrawl Alexandria and is returned as the source publishes it.
+- The keywords array accepts between 1 and 5 terms or topic IDs evaluated against each other on a single relative scale.
+- Valid resolution options depend strictly on geo: country is only valid for worldwide, metro applies only to the US and US states, and city is available across all regions.
+- When a requested resolution has no data, the API automatically falls back to the next coarser level (such as city to metro, or metro to region).
+- Data comes from Firecrawl Trends and is returned as the source publishes it.
 
 ### Pricing
 

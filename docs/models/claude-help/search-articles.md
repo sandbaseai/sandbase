@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/claude-help/search-articles` with the
 
 ## Details
 
-Search Claude Help Center articles about Claude plans (Free, Pro, Max, Team, Enterprise), pricing and billing, usage limits and usage credits, accounts, connectors, Claude Code, Cowork and the API Console, through the help center's own search endpoint (GET /{locale}/search.json, the call the search page makes). Returns the top hits in Intercom's order with article id, title, a summary built from the matched passages, URL and last-updated time, plus per-collection hit counts. Intercom answers at most 10 hits per query and offers no further pages; narrow with `collection_id` (from list_collections or `collection_facets`).
+The Claude Help Center Search Articles API queries public support documentation across Claude plans, billing, account management, limits, and developer tools. It returns ranked search results with article summaries, direct links, and hit counts grouped by collection. The endpoint accepts a plain-text search query, along with optional filters for collection ID, locale, and hit limit.
 
-### When to use
+### Use cases
 
-To find the Claude Help Center article that answers a question about Claude plans and what they include, billing, seats, promotional or API credits, usage and length limits, rate limits, SSO and SCIM, privacy, Claude Code, Cowork, connectors or the API Console. Pass a hit's `url` or `article_id` to get_article.
+- Locate official guidance on rate limits, session caps, and length restrictions for Claude models.
+- Retrieve relevant support documentation URLs for user billing, invoicing, and subscription management queries.
+- Find setup and troubleshooting articles for Claude Code, Cowork, connectors, or the API Console.
+- Direct users to security, SSO, and SCIM configuration documentation using targeted keyword searches.
 
 ### Request
 
@@ -122,9 +125,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `collection_facets[]` | List of top-level collections matching the search query along with their associated match counts. |
+| `collection_facets[].collection_id` | Unique numeric identifier for a support collection as a string. |
+| `collection_facets[].count` | Total number of matching articles found within the collection. |
+| `results[]` | Ranked list of help center articles matching the search criteria. |
+| `results[].article_id` | Unique numeric identifier for the support article as a string. |
+| `results[].title` | Headline title of the help center article. |
+| `results[].summary` | Text excerpt from the article highlighting the matched query terms. |
+| `results[].url` | Full canonical web URL to the published help article. |
+| `results[].updated_at` | Timestamp indicating when the article was last updated, formatted in ISO 8601 UTC. |
+| `results[].rank` | Numerical search relevance position of the article, starting at 1. |
+
 ### Notes
 
-- Data comes from Claude Help Center through Firecrawl Alexandria and is returned as the source publishes it.
+- The API returns a maximum of 10 results per query and does not support pagination offsets or cursors.
+- To narrow broad search results, pass a `collection_id` obtained from `collection_facets` or via [claude-help/list-collections](/apis/claude-help/list-collections).
+- Article contents can be retrieved in full by passing the `article_id` or `url` to [claude-help/get-article](/apis/claude-help/get-article).
+- Data comes from Claude Help Center and is returned as the source publishes it.
 
 ### Pricing
 

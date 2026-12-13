@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/clarity-elections/latest` with the bo
 
 ## Details
 
-Results pages of Clarity ENR sites in the shared latest-feed shape used by the news and wire programs: url (the election's or county's results page), publishedAt (RFC 3339 UTC), title, source "clarityelections" and category (state or county), newest first and de-duplicated by url. Each listed election is one item; the newest election of the site is stamped with its latest upload, and on a state site each participating county becomes its own item stamped with that county's last upload, so on election night every county upload surfaces. Older elections are stamped with their election date (midnight UTC). Page metadata only: no vote counts. since (or its alias publishedSince) keeps only items at or after that instant; nothing new is an empty list, not an error.
+Returns a chronological feed of Clarity ENR election and county results page metadata, sorted newest first and deduplicated by URL. It requires no parameters by default—tracking Iowa and Colorado statewide feeds—but accepts optional filters for specific state or county sites and date-time thresholds. It does not return vote totals or contest counts.
 
-### When to use
+### Use cases
 
-Polling official election-night results pages for updates: Iowa and Colorado statewide by default (open 2026 Senate and governor seats in Iowa, open governor seat and CO-08 in Colorado), or one county site through filter. For the contests and votes of a page pass its url to get_results.
+- Detecting when county election offices post new results batches on election night.
+- Polling for updates to statewide general election reporting pages across supported states.
+- Tracking reporting activity for a specific county by setting the site filter.
+- Collecting target results page URLs to pass downstream into vote extraction endpoints.
 
 ### Request
 
@@ -104,9 +107,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `items[]` | List of election results page metadata entries sorted in reverse chronological order. |
+| `items[].category` | Geographic scope of the results page, indicating whether it covers a 'state' or a 'county'. |
+| `items[].publishedAt` | RFC 3339 UTC timestamp representing the last upload instant for active elections, or midnight UTC of the election date for older elections. |
+| `items[].source` | Identifier of the upstream provider, fixed to 'clarityelections'. |
+| `items[].title` | Human-readable label describing the election jurisdiction and race cycle. |
+| `items[].url` | Direct URL to the Clarity ENR web results page for the election or county. |
+
 ### Notes
 
-- Data comes from Clarity Elections through Firecrawl Alexandria and is returned as the source publishes it.
+- To retrieve actual vote counts and contest breakdowns for an item, pass its `url` to [clarity-elections/get-results](/apis/clarity-elections/get-results).
+- Filter by specific jurisdictions using two-letter state codes or `STATE/County` paths (such as `CO/Adams` or `MI/Grand_Traverse`), where county names are case-sensitive and use underscores for spaces.
+- The `since` and `publishedSince` parameters filter for items updated on or after the specified RFC 3339 timestamp; queries with no new updates return an empty `items` array rather than an error.
+- Page size can be controlled with `limit`, which accepts an integer between 1 and 100.
+- Data comes from Clarity Elections and is returned as the source publishes it.
 
 ### Pricing
 

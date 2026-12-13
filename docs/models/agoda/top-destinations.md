@@ -59,11 +59,13 @@ Same call via the path form: `POST /v1/api/agoda/top-destinations` with the body
 
 ## Details
 
-Agoda's most popular destination cities for travellers from an origin country (international or domestic), with city ids, country and property counts.
+This API returns the most popular travel destination cities for users from a designated origin country. It supplies city IDs, property inventory counts, and landing page URLs for either international or domestic scopes. Requests accept optional parameters for the traveler origin country code, scope, and result limit.
 
-### When to use
+### Use cases
 
-Discover city ids to search without a free-text query.
+- Populating homepage recommendation carousels based on a visitor's country.
+- Analyzing property availability counts across major international travel hubs.
+- Building dynamic destination guides targeted to specific traveler markets.
 
 ### Request
 
@@ -112,9 +114,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `destinations[].city_id` | Unique numeric identifier for the destination city. |
+| `destinations[].name` | Display name of the city. |
+| `destinations[].country_id` | Unique numeric identifier for the country. |
+| `destinations[].property_count` | Total count of properties listed on Agoda for the destination city. |
+| `destinations[].image_url` | Direct URL to a representative thumbnail image for the city. |
+| `destinations[].url` | Direct URL to the city's landing page on Agoda. |
+| `observed_at_ms` | Unix timestamp in milliseconds indicating when the data was captured. |
+| `origin` | Two-letter ISO 3166-1 alpha-2 country code representing the traveler origin. |
+
 ### Notes
 
-- Data comes from Agoda through Firecrawl Alexandria and is returned as the source publishes it.
+- The `origin` parameter requires a two-letter ISO 3166-1 alpha-2 country code format.
+- Use the `scope` parameter to toggle between domestic and international destinations.
+- Returned `city_id` values can be used to query hotel listings directly via [agoda/search](/apis/agoda/search) without using [agoda/suggest](/apis/agoda/suggest).
+- Data comes from Agoda and is returned as the source publishes it.
 
 ### Pricing
 

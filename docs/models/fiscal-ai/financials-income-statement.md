@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/financials-income-statement
 
 ## Details
 
-Income statement mapped onto a common schema - revenue, costs and earnings - so figures line up across companies. The dictionary and the periods arrive together as one body; a period's values are keyed by the metric ids in `metrics`.
+This API returns standardized income statement data mapped onto a uniform schema across companies, pairing a metric dictionary with period values. Requests require at least one company identifier, such as `fscl`, `companyKey`, `ticker` (with `exchange`), `cik`, `cusip`, `isin`, or `figi`.
 
-### When to use
+### Use cases
 
-Call when comparing companies, screening, or computing anything that has to mean the same thing across two filers. The mapping is visible: each standardized metric names the as-reported lines behind it, so a surprising figure can be traced rather than trusted. Values are the latest on file, not point-in-time: there is no as-of or vintage option, so when a later filing restates a period, the response returns the restated figure. `isRestated` flags such a period and `lastSourceFilingDate` names the filing it was last sourced from.
+- Compare revenue, gross margins, and operating income across peer companies using a unified schema.
+- Screen for companies meeting specific profitability thresholds across trailing twelve months or annual filings.
+- Audit line-item standardizations by tracing standardized figures back to the company's original as-reported lines.
+- Retrieve the latest restated financial periods alongside tracking metadata for financial model updates.
 
 ### Request
 
@@ -126,9 +129,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | Array of response items representing the outcome or payload for each requested operation. |
+| `alexandria[].alexandriaId` | Unique hex-encoded string identifying the execution trace for the request. |
+| `alexandria[].capability` | Identifier of the specific endpoint capability executed, such as `financials/income-statement`. |
+| `alexandria[].error.code` | Machine-readable error string indicating why the request could not be processed. |
+| `alexandria[].error.message` | Human-readable description detailing validation errors or missing mandatory parameters. |
+| `alexandria[].error.status` | Standard HTTP status code associated with the error response. |
+| `alexandria[].feedbackRef` | Short alphanumeric identifier used for operational tracking and feedback support. |
+| `alexandria[].provider` | Vendor string indicating the upstream data source for the capability. |
+| `creditsCost` | Integer indicating the total balance cost consumed by this API call. |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require at least one identifier among `fscl`, `companyKey`, `ticker`, `cusip`, `isin`, `figi`, or `cik`. If supplying `ticker`, `exchange` must also be provided.
+- Data reflects the latest filing on record rather than point-in-time snapshots, meaning figures automatically incorporate restatements flagged by `isRestated`.
+- If raw, non-standardized financial line items are required instead, call [fiscal-ai/financials-income-statement-as-reported](/apis/fiscal-ai/financials-income-statement-as-reported).
+- Periods can be filtered via `periodType` using comma-separated values like `annual`, `quarterly`, `semi-annual`, `ltm`, `ytd`, or `latest` (defaults to `annual`).
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 

@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/wayback-machine/content` with the bod
 
 ## Details
 
-Retrieve readable static text and title from an exact archived HTML capture, or the verbatim text of a plain-text, XML/RSS or JSON capture, in any declared charset. PDFs and other binary captures are rejected as invalid input. Use a timestamp from history. Reports the actual timestamp and URL after archive-only redirects. Does not execute JavaScript or load assets; maximum response 2 MiB.
+The Wayback Machine Content API extracts readable static text and titles from archived web page snapshots, as well as raw text from plain-text, XML, and JSON captures. It requires a target URL and an exact 14-digit archive timestamp. The API resolves archive redirects and returns the parsed textual content without executing JavaScript or loading external assets.
 
-### When to use
+### Use cases
 
-Retrieve readable static text and title from an exact archived HTML capture, or the verbatim text of a plain-text, XML/RSS or JSON capture, in any declared charset. PDFs and other binary captures are rejected as invalid input. Use a timestamp from history. Reports the actual timestamp and URL after archive-only redirects. Does not execute JavaScript or load assets; maximum response 2 MiB.
+- Extract historical article bodies and headlines from archived news snapshots for textual analysis.
+- Monitor past changes to product descriptions or terms of service pages over specific historical dates.
+- Inspect the static state of historical XML or JSON data feeds for compliance and auditing.
+- Ingest plain-text snapshots from defunct or migrated websites for archival research.
 
 ### Request
 
@@ -106,9 +109,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `actual_timestamp` | The 14-digit timestamp (in YYYYMMDDhhmmss format) of the capture actually retrieved after resolving redirects. |
+| `archive_url` | The direct Wayback Machine URL linking to the raw archived snapshot. |
+| `content_type` | The MIME type of the archived capture, such as text/html or application/json. |
+| `exact_timestamp_match` | A boolean indicating whether the retrieved snapshot timestamp matches the requested timestamp precisely. |
+| `original_url` | The original URL specified in the API request. |
+| `requested_timestamp` | The 14-digit timestamp provided in the request body. |
+| `text` | The extracted readable plain text from HTML captures, or verbatim text for JSON, XML, and plain-text files. |
+| `title` | The content of the HTML title tag extracted from the archived page. |
+| `url` | The final target URL of the snapshot after any archive-level redirects. |
+
 ### Notes
 
-- Data comes from Wayback Machine through Firecrawl Alexandria and is returned as the source publishes it.
+- The timestamp parameter must be a 14-digit string in YYYYMMDDhhmmss format; use [wayback-machine/history](/apis/wayback-machine/history) or [wayback-machine/oldest](/apis/wayback-machine/oldest) to find valid timestamps.
+- The API does not execute JavaScript or load external media assets, and responses are subject to a maximum payload size of 2 MiB.
+- Binary file types, such as PDFs or executable files, are unsupported and rejected as invalid input.
+- Data comes from Wayback Machine and is returned as the source publishes it.
 
 ### Pricing
 

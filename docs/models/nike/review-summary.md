@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/nike/review-summary` with the body ab
 
 ## Details
 
-Rating histogram and fit/comfort summaries, with direct and related review counts kept separate.
+The Nike Review Summary API returns rating histograms, fit and comfort evaluations, and distinct counts for direct and related reviews. It requires either a style code or style color identifier, with optional country and language settings.
 
-### When to use
+### Use cases
 
-Rating histogram and fit/comfort summary for a style; cheaper than paging reviews.
+- Displaying aggregate rating breakdowns and fit feedback on product pages without fetching full review texts.
+- Benchmarking customer satisfaction and sizing consistency across different style lines.
+- Checking review score distributions before deciding to pull paginated customer feedback.
+- Auditing product quality metrics across regional storefronts using localized parameters.
 
 ### Request
 
@@ -110,9 +113,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of response objects returned for the query. |
+| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier for the request. |
+| `alexandria[].capability` | The specific operation executed, such as products/review_summary. |
+| `alexandria[].error.code` | Machine-readable error classification string. |
+| `alexandria[].error.message` | Human-readable explanation of why the request failed. |
+| `alexandria[].error.status` | Numeric HTTP status code associated with the error. |
+| `alexandria[].feedbackRef` | Short tracking reference string for diagnostics. |
+| `alexandria[].feedbackToken` | Base64-encoded token tied to this request execution. |
+| `alexandria[].provider` | Identifier of the data source provider. |
+
 ### Notes
 
-- Data comes from Nike through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require either style_code (6 to 12 alphanumeric characters) or style_color (style code followed by a hyphen and 3 digits).
+- Sending an empty request body returns a 400 error status with the missing_option code.
+- To access individual review bodies, author details, or paginated feedback, query [nike/reviews](/apis/nike/reviews).
+- Data comes from Nike and is returned as the source publishes it.
 
 ### Pricing
 

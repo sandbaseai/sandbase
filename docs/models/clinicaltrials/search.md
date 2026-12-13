@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/clinicaltrials/search` with the body 
 
 ## Details
 
-Search the registry (GET /api/v2/studies). Filter by condition, intervention, sponsor, location, title, free-text Essie expression, overall status, distance from a coordinate or an advanced Essie filter. Returns one page of study summaries with raw date structs (date + ACTUAL/ESTIMATED type) and a page token for the next page. Repeat every query parameter with page_token to continue.
+This endpoint searches the ClinicalTrials.gov registry and returns a paginated list of study summaries along with dates, sponsors, conditions, and trial statuses. It accepts filters for disease conditions, interventions, sponsors, locations, geographic coordinates, recruitment statuses, and advanced Essie query expressions. To fetch detailed protocol information for an individual result, use the returned identifier with [clinicaltrials/study](/apis/clinicaltrials/study).
 
-### When to use
+### Use cases
 
-Discover NCT numbers for a topic before calling study or study_dates; list trials by sponsor, status or location.
+- Retrieve active NCT identifiers for a specific medical condition such as breast cancer.
+- Monitor clinical trials associated with a specific pharmaceutical sponsor or collaborator.
+- Identify terminated or halted studies and extract the recorded reason for study cessation.
+- Locate geographically relevant trials using coordinate-based distance filters and city or country names.
 
 ### Request
 
@@ -172,9 +175,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `next_page_token` | An alphanumeric token used to request the subsequent page of search results. |
+| `total_count` | The total number of studies matching the provided search criteria. |
+| `studies[].nct_id` | The unique ClinicalTrials.gov identifier assigned to the trial, beginning with 'NCT'. |
+| `studies[].brief_title` | The short public title of the clinical study. |
+| `studies[].overall_status` | The current recruitment or execution status of the trial, such as COMPLETED, TERMINATED, or UNKNOWN. |
+| `studies[].lead_sponsor.name` | The name of the primary organization or individual responsible for conducting the study. |
+| `studies[].conditions[]` | The disease or health condition targeted by the trial. |
+| `studies[].interventions[].name` | The specific drug, device, procedure, or intervention evaluated in the study. |
+| `studies[].start_date.date` | The trial start date represented in YYYY-MM or YYYY-MM-DD format. |
+| `studies[].why_stopped` | The reason reported by the sponsor if the study was halted or terminated early, or null if ongoing or completed. |
+
 ### Notes
 
-- Data comes from ClinicalTrials.gov through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination requires passing `page_token` with the exact value from `next_page_token` while repeating all other original query parameters.
+- Page sizes can be configured up to a maximum limit of 100 studies per request.
+- Dates are returned as structured objects containing a `date` string in YYYY-MM or YYYY-MM-DD format and a `type` string indicating whether the date is ACTUAL or ESTIMATED.
+- For specialized date timelines and history of a specific record, pass the trial ID to [clinicaltrials/study-dates](/apis/clinicaltrials/study-dates).
+- Data comes from ClinicalTrials.gov and is returned as the source publishes it.
 
 ### Pricing
 

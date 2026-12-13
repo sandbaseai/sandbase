@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/espn/player` with the body above minu
 
 ## Details
 
-One athlete's public profile from `site.web.api.espn.com/apis/common/v3/sports/{sport}/{league}/athletes/{athlete_id}` (identity, position, current team, status, age, birth date/place, height, weight, experience, draft, college, headshot) and, unless `include_statistics` is false, career statistics by season from `.../athletes/{athlete_id}/stats`: ESPN's categories with labels, stat names, display names, per-season rows (team, position, values as ESPN prints them) and career totals. Stat names and units are sport-specific and kept verbatim; a player without a statistics page keeps `statistics: null` with a warning. `athlete_id` is ESPN's own athlete id (the number in an espn.com player URL, or from `search`, `roster`, `boxscore`), not MLB.com/MLBAM, Baseball-Reference or another site's id: an id ESPN does not know is `not_found` with a message that says so; resolve a name with `search` first. A football (soccer) player's full line for one competition and season (appearances, minutes, goals, assists, shots, cards, saves) is `player_season_stats`. ESPN's career statistics endpoint answers 404 for many soccer players (goalkeepers included); then `statistics` is null with `statistics_unavailable_reason`, and `season_summary` carries the bio's current-season headline stats (saves, clean sheets, goals against for a goalkeeper).
+The ESPN Player API retrieves an athlete's public profile information, including biographical details, current team, position, and status. It can also return career statistics broken down by season when requested. Calls require the athlete's ESPN-specific ID alongside valid sport and league slugs.
 
-### When to use
+### Use cases
 
-Read a player's bio and season-by-season statistics after finding the athlete_id in roster or search.
+- Displaying biographical summaries and career stat tables on player detail pages.
+- Verifying an athlete's physical metrics, draft status, and collegiate background.
+- Checking current roster status and team affiliations after extracting an ID from game data.
+- Pulling historical career totals across seasons for multi-sport fantasy sports applications.
 
 ### Request
 
@@ -139,9 +142,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique internal identifier for the execution record of this capability request. |
+| `alexandria[].capability` | The specific capability invoked, here set to 'sports-data/player'. |
+| `alexandria[].error.code` | Machine-readable status string for the error, such as 'not_found'. |
+| `alexandria[].error.message` | Human-readable description explaining why the player request failed. |
+| `alexandria[].error.status` | HTTP-style status code representing the outcome of the request, such as 404. |
+| `alexandria[].provider` | The upstream data provider identifier, here 'espn-com'. |
+| `alexandria[].workflowRunId` | Unique UUID assigned to track the execution of this specific workflow run. |
+
 ### Notes
 
-- Data comes from ESPN through Firecrawl Alexandria and is returned as the source publishes it.
+- The `athlete_id` must be an ESPN numeric ID; IDs from MLBAM or Baseball-Reference are not supported and will return a `not_found` error.
+- If an athlete cannot be found or their statistics page does not exist, `error` fields are populated with a 404 status code.
+- Retrieve valid athlete IDs and roster listings from [espn/roster](/apis/espn/roster) or match game performers using [espn/boxscore](/apis/espn/boxscore).
+- Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing
 

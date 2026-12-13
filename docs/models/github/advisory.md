@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/github/advisory` with the body above 
 
 ## Details
 
-One GitHub Advisory Database record by GHSA id, CVE id or github.com/advisories URL: type (reviewed, unreviewed or malware), severity, CVSS v3 and v4, the EPSS exploit probability and percentile, CWE ids with names, every affected package with its vulnerable range, first patched version and vulnerable functions, credits (finder, reporter, remediation developer ...), references, the markdown description, and the GitHub review, NVD publication and withdrawal dates. Adds over osv-dev vuln and nvd-nist-gov cve: EPSS, CWE names, credit roles, the advisory type and vulnerable functions in one record. A CVE shared by several GHSA records returns the reviewed one and lists the rest. An unknown id is not_found. CC BY 4.0, attribute GitHub.
+This API retrieves a single vulnerability record from the GitHub Advisory Database using a GHSA identifier, a CVE identifier, or a GitHub advisory URL. The returned record contains advisory classifications, CVSS v3/v4 metrics, EPSS exploit likelihood scores, affected package versions, and patched releases. At least one lookup parameter—cve_id, ghsa_id, or url—must be supplied.
 
-### When to use
+### Use cases
 
-One GitHub Advisory Database record by GHSA id, CVE id or github.com/advisories URL: type (reviewed, unreviewed or malware), severity, CVSS v3 and v4, the EPSS exploit probability and percentile, CWE ids with names, every affected package with its vulnerable range, first patched version and vulnerable functions, credits (finder, reporter, remediation developer ...), references, the markdown description, and the GitHub review, NVD publication and withdrawal dates. Adds over osv-dev vuln and nvd-nist-gov cve: EPSS, CWE names, credit roles, the advisory type and vulnerable functions in one record. A CVE shared by several GHSA records returns the reviewed one and lists the rest. An unknown id is not_found. CC BY 4.0, attribute GitHub.
+- Look up affected package ranges and first patched versions for a known CVE identifier.
+- Retrieve EPSS exploit probabilities and CVSS severity scores for a GHSA advisory.
+- Inspect vulnerable functions and developer remediation credits for automated dependency audits.
+- Resolve a repository or web advisory URL into standardized vulnerability metadata and CWE classifications.
 
 ### Request
 
@@ -92,15 +95,15 @@ Real response for the request above, trimmed: lists keep their first item and lo
 {
   "alexandria": [
     {
-      "alexandriaId": "36e152cac039715c17191424af65307f5356f6411a548806eac2918cc902cb73",
+      "alexandriaId": "401514f5d73a1520306173ef62a5c0dad323c298176d4e96fbc946b6f71f7453",
       "capability": "repositories/advisory",
       "error": {
         "code": "missing_option",
         "message": "repositories/advisory requires one of ghsa_id or cve_id or url.",
         "status": 400
       },
-      "feedbackRef": "aHR028f-lZ_",
-      "feedbackToken": "v1.WyIzNmUxNTJjYWMwMzk3MTVjMTcxOTE0MjRhZjY1MzA3ZjUzNTZmNjQxMWE1NDg4MDZlYWMyOTE4Y2M5MDJjYjczIiwiZ2l0aHViLWNvbSIsInJlcG9zaXRvcmllcy9hZHZpc29yeSIsMTc5NzEyODMwN1...",
+      "feedbackRef": "a06wtb0Psgt",
+      "feedbackToken": "v1.WyI0MDE1MTRmNWQ3M2ExNTIwMzA2MTczZWY2MmE1YzBkYWQzMjNjMjk4MTc2ZDRlOTZmYmM5NDZiNmY3MWY3NDUzIiwiZ2l0aHViLWNvbSIsInJlcG9zaXRvcmllcy9hZHZpc29yeSIsMTc5NzE4NDQwMF...",
       "provider": "github-com"
     }
   ],
@@ -108,9 +111,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing response metadata, execution details, and result data or errors. |
+| `alexandria[].alexandriaId` | Unique hex-encoded tracking identifier for the processed request. |
+| `alexandria[].capability` | Internal capability name executed by the provider, such as repositories/advisory. |
+| `alexandria[].error.code` | Machine-readable error identifier string, such as missing_option. |
+| `alexandria[].error.message` | Human-readable description of why the request failed. |
+| `alexandria[].error.status` | Numeric HTTP status code associated with the error. |
+| `alexandria[].provider` | Service identifier representing the platform provider, such as github-com. |
+| `creditsCost` | Number of platform query credits consumed by the request. |
+
 ### Notes
 
-- Data comes from GitHub through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require exactly one identifier parameter: cve_id (e.g., CVE-2021-44228), ghsa_id (e.g., GHSA-jfh8-c2jp-5v3q), or url.
+- When a single CVE corresponds to multiple GHSA records, the API returns the reviewed record and lists the alternative identifiers.
+- Unrecognized identifiers return a not_found error status.
+- To query lists of advisories instead of individual records, use [github/search-advisories](/apis/github/search-advisories) or [github/malware-advisories](/apis/github/malware-advisories).
+- Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing
 

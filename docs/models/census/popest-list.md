@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/census/popest-list` with the body abo
 
 ## Details
 
-List Vintage 2020-YYYY population estimates from one PEP file as one record per geography and estimate year: counties (SUMLEV 040 states and 050 counties; components of change, group quarters and per-1,000 rates) or subcounty (places, county subdivisions, consolidated cities; population only). The whole file is fetched per call (2.1 MB counties, 7.5 MB national subcounty, ~30 KB per state) and paged from memory; the cursor pins vintage, file, Last-Modified and size and a changed file fails with publication_changed. source_record_id = v<vintage>:<file>:<sumlev>:<geo_id>:<year>. Names are decoded from Latin-1.
+The US Census Popest List API returns annual population estimates and demographic components of change from Census Population Estimates Program (PEP) files, broken down by individual geography and year. It requires specifying whether to load county-level or subcounty-level files, with optional filters for vintage year, summary level, and state FIPS code. Results are returned as a paginated list of geographic-year observations.
 
-### When to use
+### Use cases
 
-Full collection of county or sub-county population estimates (annual population, births, deaths, migration) for a vintage, optionally for one state.
+- Tracking annual population counts and net migration shifts across US counties for a specific vintage.
+- Analyzing natural change by comparing birth and death counts and rates across states or county jurisdictions.
+- Extracting multi-year municipal or subcounty population totals for a single state using its 2-digit FIPS code.
+- Ingesting normalized Census PEP time-series records into data warehouses using stable record keys.
 
 ### Request
 
@@ -164,9 +167,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `next_cursor` | An opaque pagination cursor string encoding vintage, file identifier, timestamp, size, and record offset for retrieving the next page. |
+| `records[].geo_id` | The standard geographic identifier combining state and county FIPS codes (for example, '01000' for Alabama). |
+| `records[].sumlev` | The 3-digit summary level code indicating geographic hierarchy, such as '040' for state-level totals or '050' for counties. |
+| `records[].year` | The four-digit calendar year for the demographic estimate within the vintage series. |
+| `records[].popestimate` | The total resident population estimate for the specified geography and year. |
+| `records[].births` | The total number of live births recorded in that geography during the estimate period. |
+| `records[].netmig` | The net number of migrants, combining both net domestic migration and net international migration. |
+| `records[].rbirth` | The crude birth rate per 1,000 residents for the estimate year, or null when not calculated. |
+| `records[].source_record_id` | The unique composite identifier structured as v<vintage>:<file>:<sumlev>:<geo_id>:<year>. |
+| `total_records` | The total number of geography-year records available across the entire dataset matching the query. |
+
 ### Notes
 
-- Data comes from US Census through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination uses the continuation parameter; if the underlying data file updates between calls, requests fail with a publication_changed error rather than serving mixed versions.
+- The file parameter accepts 'counties' (which includes states and counties with component rates) or 'subcounty' (which supplies population counts for cities, towns, and places).
+- The optional state filter accepts a 2-digit FIPS string (pattern ^[0-9]{2}$) to restrict records to a specific state or load a dedicated per-state subcounty file.
+- To look up metadata or monitor the availability of vintage publications, use [census/popest-status](/apis/census/popest-status).
+- Data comes from US Census and is returned as the source publishes it.
 
 ### Pricing
 

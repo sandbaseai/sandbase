@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/claude-com/list-marketplace` with the
 
 ## Details
 
-Entries of the Claude connectors and plugins marketplace (claude.com/marketplace), read from the directory list the marketplace pages embed: every connector (about 1,000 remote MCP servers and desktop extensions) or every plugin (about 340). Each entry has its stable id, name, slug, claude.com URL, one-line description, publisher, categories, the Claude surfaces it works with, connector type, MCP server URL, verification, install or popularity numbers and the date added. Filter by `query` (name, slug, description or publisher), `category`, `works_with` and `connector_type`; `slug` returns one entry (`not_found` when absent). Sort like the site: `popular` (default), `trending`, `new` or `alphabetical`. `facets` counts every category and surface. Window with `limit`/`offset` or the continuation.
+Returns connector and plugin directory entries from the Claude marketplace, including metadata, publisher details, surface compatibility, and MCP server endpoints. Accepts filters for categories, connector types, Claude surfaces, and text search, or looks up a single record by slug. All request parameters are optional and default to listing connectors sorted by popularity.
 
-### When to use
+### Use cases
 
-To find which connectors or plugins exist for a tool or task (for example a CRM, Google Drive or code review), who posts them, which Claude surfaces they work with and their MCP server URLs, or to look up one entry by slug. Read an entry's full page with get_page on its URL.
+- Look up the remote MCP server URL and publisher for a specific integration like Google Drive.
+- List all connectors compatible with Claude Code or Claude Desktop under the developer-tools category.
+- Track newly added or trending Claude marketplace plugins and connectors.
+- Retrieve category and surface counts to display navigation filters across the directory.
 
 ### Request
 
@@ -159,9 +162,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of items returned in the current response page. |
+| `total` | The total number of entries matching the specified filter criteria. |
+| `facets.category[]` | Objects containing category slugs and their total occurrence counts across matching items. |
+| `results[].id` | The stable unique identifier assigned to the connector or plugin. |
+| `results[].server_url` | The remote MCP server base URL used by Claude to communicate with the connector. |
+| `results[].works_with[]` | The Claude interfaces that support the tool, such as claude, claude-api, or claude-code. |
+| `results[].connector_type` | The deployment type of the connector, indicating remote hosted MCP servers or desktop extensions. |
+| `results[].popularity_score` | An integer metric indicating the overall usage and popularity rank on the marketplace. |
+| `results[].added_at` | The ISO 8601 UTC timestamp recording when the entry was published to the marketplace. |
+
 ### Notes
 
-- Data comes from Claude.com through Firecrawl Alexandria and is returned as the source publishes it.
+- Paginate results using `limit` (between 1 and 200, defaulting to 25) and `offset` (defaulting to 0).
+- Provide `slug` to fetch a single entry; unmatched slugs return a `not_found` status.
+- Category and connector type filters only apply when `kind` is set to `connectors`.
+- To retrieve full page content for an entry's URL, query [claude-com/get-page](/apis/claude-com/get-page).
+- Data comes from Claude.com and is returned as the source publishes it.
 
 ### Pricing
 

@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/yahoo-auctions-jp/seller` with the bo
 
 ## Details
 
-Public profile of a Yahoo! Auctions seller by aucUserId: display name, store/eKYC flags, rating total and positive ratio, profile message and the URL of the seller's listings. Use search with seller_id for the listings themselves.
+The Yahoo Auctions Japan Seller API returns public seller profile information, including verification flags, display names, and transaction ratings. It requires a single parameter, the seller's aucUserId string.
 
-### When to use
+### Use cases
 
-After search or item returned a seller user_id and you need the seller's rating or profile.
+- Check a seller's rating total and positive feedback ratio before placing a bid.
+- Verify whether a seller is an officially registered business store or identity-verified via eKYC.
+- Identify sellers flagged for fast shipping to filter preferred merchants.
+- Retrieve the seller profile message and direct web listing URL for display in an auction browser.
 
 ### Request
 
@@ -109,9 +112,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `display_name` | Public or masked display name associated with the seller's account. |
+| `is_ekyc_verified` | Boolean indicating whether the seller has completed electronic Know Your Customer verification. |
+| `is_speed_shipping` | Boolean flag indicating whether the seller is recognized for fast order dispatch. |
+| `is_store` | Boolean indicating whether the account is a commercial store account rather than an individual seller. |
+| `listings_url` | Direct URL to the seller's full listing page on Yahoo! Auctions Japan. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when this seller profile snapshot was captured. |
+| `rating.good_ratio` | Ratio of positive ratings to total ratings, represented as a decimal between 0 and 1. |
+| `rating.total` | Total count of ratings received by the seller across all transactions. |
+| `rating.status` | Status string of the seller's feedback profile, such as RATED. |
+
 ### Notes
 
-- Data comes from Yahoo Auctions Japan through Firecrawl Alexandria and is returned as the source publishes it.
+- The user_id must be a string matching the pattern ^[A-Za-z0-9_-]{1,40}$.
+- To retrieve seller IDs from active listings, query [yahoo-auctions-jp/item](/apis/yahoo-auctions-jp/item).
+- This endpoint returns profile details only; to retrieve the seller's actual item listings, supply the seller_id to [yahoo-auctions-jp/search](/apis/yahoo-auctions-jp/search).
+- Data comes from Yahoo Auctions Japan and is returned as the source publishes it.
 
 ### Pricing
 

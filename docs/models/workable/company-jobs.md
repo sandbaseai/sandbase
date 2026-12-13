@@ -55,15 +55,18 @@ Same call via the path form: `POST /v1/api/workable/company-jobs` with the body 
 |---|---|---|---|
 | `id` | string |  | Short company id from jobs.workable.com/company/<id>/, or the account UUID search returns as company.id. Pattern: ^[A-Za-z0-9-]{8,64}$.  |
 | `url` | string |  | Pasted company page URL instead of id.  |
-| `cursor` | string |  | next_cursor from the previous page; send the same id or url with it.  |
+| `cursor` | string |  | next_cursor from the previous page; return the same id or url with it.  |
 
 ## Details
 
-One employer's profile on the public Workable job board and its published postings, by company id (the short id in jobs.workable.com/company/<id>/, or the account UUID search returns as company.id) or a pasted company URL: name, website, logo, about text, total posting count and 20 postings per page in the same shape as search items.
+This API retrieves an employer's public Workable job board profile and its active job postings. It requires either an employer identifier (`id`), which can be a short company slug or an account UUID, or a full company URL (`url`). Results include company metadata such as name, website, and logo, along with up to 20 postings per page.
 
-### When to use
+### Use cases
 
-List every board posting of an employer found through search (pass its company.id) or from a pasted jobs.workable.com/company/ URL. Pass next_cursor back as cursor for the next page; use board_job for one posting's full text. For an employer's own careers page use employer_jobs.
+- Fetch all public job board postings for a specific company discovered through search.
+- Extract an employer's profile metadata including website, logo, and overview text from a Workable URL.
+- Track an employer's total active hiring volume across pages over time.
+- Ingest an employer's public listings into a job board or talent database.
 
 ### Request
 
@@ -80,7 +83,7 @@ The result is returned in `outputs[0].data`.
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `cursor` | string | No | next_cursor from the previous page; send the same id or url with it. |
+| `cursor` | string | No | next_cursor from the previous page; return the same id or url with it. |
 | `id` | string | No | Short company id from jobs.workable.com/company/<id>/, or the account UUID search returns as company.id. Pattern: ^[A-Za-z0-9-]{8,64}$. |
 | `url` | string | No | Pasted company page URL instead of id. |
 
@@ -108,9 +111,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | A 64-character hexadecimal transaction identifier for the operation. |
+| `alexandria[].capability` | The specific job endpoint capability executed by the system. |
+| `alexandria[].error.code` | Machine-readable error identifier returned when a request fails validation. |
+| `alexandria[].error.message` | Human-readable description explaining why the request failed. |
+| `alexandria[].error.status` | Numeric HTTP status code representing the error state. |
+| `alexandria[].feedbackRef` | Alphanumeric reference string used to track and trace the request execution. |
+| `alexandria[].provider` | The name of the platform targeted by the capability. |
+
 ### Notes
 
-- Data comes from Workable through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require either `id` (an 8- to 64-character alphanumeric slug or UUID) or `url`; omitting both results in a 400 validation error.
+- To paginate through results, pass the returned `next_cursor` into the `cursor` parameter while keeping the original `id` or `url` unchanged.
+- Use [workable/board-job](/apis/workable/board-job) to fetch the full text and details of individual postings returned in the list.
+- For postings published on an organization's standalone career site rather than the public board, use [workable/employer-jobs](/apis/workable/employer-jobs).
+- Data comes from Workable and is returned as the source publishes it.
 
 ### Pricing
 

@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/smartrecruiters/find-companies` with 
 
 ## Details
 
-Companies whose SmartRecruiters name matches the query (up to 100), with the identifier every other function takes.
+The SmartRecruiters Find Companies API searches for organizations registered on SmartRecruiters by name. It accepts a partial or full company name as a query string and returns up to 100 matching company profiles with their SmartRecruiters identifiers. Use this to obtain the employer identifier required by downstream company job endpoints.
 
-### When to use
+### Use cases
 
-When you know an employer's name but not its SmartRecruiters identifier.
+- Find an employer's identifier using a plain-text corporate name.
+- Resolve subsidiary or regional employer names to their specific SmartRecruiters careers portal handles.
+- Validate whether a target hiring company hosts their public job board on SmartRecruiters.
+- Retrieve the direct SmartRecruiters careers page URL for a designated employer.
 
 ### Request
 
@@ -104,9 +107,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of company matches returned for the search query. |
+| `items` | An array containing matching company records, up to 100 entries. |
+| `items[].careers_url` | The full HTTPS URL pointing to the employer's public SmartRecruiters careers page. |
+| `items[].identifier` | The unique company identifier token used across SmartRecruiters endpoints. |
+| `items[].name` | The official display name of the employer. |
+| `observed_at_ms` | The timestamp indicating when the search was executed, in Unix epoch milliseconds. |
+| `query` | The raw search text string passed into the request parameter. |
+| `source` | The domain name that provided the search results. |
+
 ### Notes
 
-- Data comes from SmartRecruiters through Firecrawl Alexandria and is returned as the source publishes it.
+- The input query parameter accepts full or partial company names and returns up to 100 matching items.
+- Pass the retrieved items[].identifier to [smartrecruiters/list-company-jobs](/apis/smartrecruiters/list-company-jobs) to fetch current job openings for that employer.
+- If no companies match the submitted query string, the API returns a count of 0 with an empty items array.
+- Data comes from SmartRecruiters and is returned as the source publishes it.
 
 ### Pricing
 

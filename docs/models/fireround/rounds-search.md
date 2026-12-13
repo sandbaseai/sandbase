@@ -65,11 +65,13 @@ Same call via the path form: `POST /v1/api/fireround/rounds-search` with the bod
 
 ## Details
 
-One page of rounds under `data`, with `next_cursor` beside it (null on the last page). When a name matched nothing, `did_you_mean` lists up to three near names (`id`, `name`) to retry with. Each round is what Fireround checked: the company, stage, money, valuation when stated, date, certainty, investors, the sentence that states it and the pages it was read from.
+This endpoint searches venture capital and startup funding rounds announced from 2026 onward, returning paginated round details, company information, valuations, and verified sources. Requests accept optional filters for keywords, announcement dates, stages, certainty levels, sectors, and minimum dollar amounts.
 
-### When to use
+### Use cases
 
-Search startup funding rounds: the latest rounds, the biggest rounds, and rounds by stage, sector, investor, date or size across venture capital (VC funding) of private companies, pre-seed to growth. Who raised money in AI infrastructure this week, who raised a Series A in fintech this week, the largest AI rounds since a date, every round a named fund led or joined. Each funding round carries the company, amount, valuation when stated, lead and other investors, and its sources, so one call answers for many companies' rounds, investors and valuations. Coverage limit: Fireround tracks rounds announced from 2026 onward. It holds a few thousand companies, most of them startups that raised in 2026, and earlier rounds only for some of those. Most companies, and most rounds before 2026, are not on record, so a lookup of an arbitrary company's full funding history, its pre-2026 rounds, an investor's whole portfolio or acquisitions usually returns nothing here; use a company-data provider with historical funding coverage for those.
+- List recent Series A funding rounds in fintech announced over the past 30 days.
+- Track all public and reported funding activity associated with a specific venture capital firm.
+- Extract source articles and direct evidence quotes confirming recent startup investment announcements.
 
 ### Request
 
@@ -160,9 +162,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].id` | The unique identifier string for the funding round, formatted as company slug, stage, and announcement date. |
+| `data[].announced_on` | The round's announcement date formatted as YYYY-MM-DD. |
+| `data[].certainty` | The verification status of the round, such as announced, reported, or expected. |
+| `data[].stage` | The normalized funding stage classification, such as seed, series_a, or other. |
+| `data[].amount.usd_millions` | The funding amount normalized into millions of US dollars. |
+| `data[].company.name` | The legal or common trade name of the funded company. |
+| `data[].evidence` | The specific excerpt extracted from source coverage documenting the round details. |
+| `data[].sources[].url` | The web address of an article or press release reporting the transaction. |
+| `next_cursor` | The pagination token to supply in the cursor parameter for fetching the next page, or null on the final page. |
+
 ### Notes
 
-- Data comes from Fireround through Firecrawl Alexandria and is returned as the source publishes it.
+- Coverage is restricted to funding rounds announced from 2026 onward; pre-2026 historical funding is generally not included.
+- Pagination is handled via cursor using the value returned in next_cursor, with page sizes configured between 1 and 50 using limit.
+- Broad sector queries automatically encompass narrower subsectors, such as ai returning results tagged as ai infrastructure.
+- To view active rounds generating media discussion rather than querying by criteria, see [fireround/rounds-trending](/apis/fireround/rounds-trending).
+- Data comes from Fireround and is returned as the source publishes it.
 
 ### Pricing
 

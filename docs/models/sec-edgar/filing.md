@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/filing` with the body above
 
 ## Details
 
-One filing by accession number: its submission metadata (form, dates, 8-K items) and every document in the filing folder with size and direct URL (primary document, exhibits, XBRL instance, full submission text).
+This endpoint returns complete submission metadata and associated document links for an SEC EDGAR filing identified by its accession number. It provides filing details such as form type, acceptance timestamp, 8-K items, and primary document paths, along with a full manifest of filed files and their direct SEC URLs. Filer identification can be resolved using a CIK, stock ticker, or company name alongside the required accession number format.
 
-### When to use
+### Use cases
 
-One filing by accession number: its submission metadata (form, dates, 8-K items) and every document in the filing folder with size and direct URL (primary document, exhibits, XBRL instance, full submission text).
+- Retrieve direct download URLs for all raw attachments and exhibits within an individual filing folder.
+- Look up official filing dates, acceptance timestamps, and primary document paths for a specific accession number.
+- Check whether a submission contains XBRL or Inline XBRL structured financial data.
+- Inspect reported 8-K trigger items or Form 4 transaction filings for a particular company event.
 
 ### Request
 
@@ -139,9 +142,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `accession_number` | The unique SEC filing identifier formatted as a 20-character string with hyphens (e.g., 0001140361-26-047716). |
+| `company.cik` | The ten-digit zero-padded Central Index Key of the filing entity. |
+| `company.tickers[]` | List of stock ticker symbols associated with the reporting entity. |
+| `document_count` | Total count of individual document files contained in the filing submission directory. |
+| `documents[].url` | Direct HTTPS URL to access and download the specific file attachment on the SEC EDGAR archive. |
+| `filing.acceptance_datetime` | The exact UTC timestamp in ISO 8601 format when the SEC accepted the submission. |
+| `filing.form` | The SEC form designation of the filing, such as 4, 8-K, 10-K, or 10-Q. |
+| `filing.primary_document_url` | Direct HTTPS URL to the primary disclosure document in the filing folder. |
+| `filing.is_inline_xbrl` | Boolean indicator showing true if the filing incorporates Inline XBRL reporting, otherwise false. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- The accession_number parameter must follow the standard SEC format regex ^[0-9]{10}-[0-9]{2}-[0-9]{6}$.
+- Filer lookup accepts cik (with or without leading zeros), ticker (up to 12 characters, accepting dot or hyphen separators), or name matching EDGAR typeahead.
+- To search across filings by entity, date, or form type before fetching details, use [sec-edgar/filings](/apis/sec-edgar/filings) or [sec-edgar/search](/apis/sec-edgar/search).
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

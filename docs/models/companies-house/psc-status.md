@@ -51,11 +51,14 @@ Same call via the path form: `POST /v1/api/companies-house/psc-status` with the 
 
 ## Details
 
-PSC bulk snapshot version check (source/status) from download.companieshouse.gov.uk/en_pscdata.html: the snapshot date, the single-file snapshot and the N numbered parts with Content-Length, ETag and Last-Modified (HEAD), and the register totals (persons_of_significant_control_count, statements_count, exemptions_count, generated_at) read from the last line of the last part, which is downloaded and inflated. Parts 1 to N-1 (31 to 80 MB compressed, hundreds of MB inflated) and the 2.5 GB single file are beyond what one call may fetch and hold, so their URLs and validators are the hand-off; they are never downloaded. publication_id is <snapshot_date>:<last part ETag>.
+This endpoint returns metadata and download URLs for the current bulk snapshot of the Companies House Persons with Significant Control (PSC) register. It provides checksums, sizes, and file URLs for both the full archive and multi-part archives, alongside high-level register totals. The request takes no parameters.
 
-### When to use
+### Use cases
 
-Before loading or refreshing a copy of the whole PSC register, to learn which daily snapshot is current, fetch its part files elsewhere and check the totals. Per-company PSC reads stay on persons_with_significant_control.
+- Check whether a new daily bulk PSC snapshot is available before initiating large pipeline downloads.
+- Retrieve download links, byte counts, and ETags for multi-part PSC archive files to orchestrate parallel downloads.
+- Validate loaded PSC database records against official totals for persons of significant control, statements, and exemptions.
+- Determine when to run full database refreshes rather than individual company lookups.
 
 ### Request
 
@@ -116,9 +119,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `snapshot_date` | The date of the snapshot release in YYYY-MM-DD format. |
+| `publication_id` | A unique composite identifier for the release, combining the snapshot date and the ETag of the final part. |
+| `full_snapshot.file_url` | The direct HTTP URL to download the complete, single-file ZIP archive of the PSC snapshot. |
+| `full_snapshot.size_bytes` | The compressed size of the full single-file ZIP archive in bytes. |
+| `part_count` | The total number of partitioned ZIP files that make up the multi-part snapshot. |
+| `parts[].file_url` | The direct HTTP URL to download an individual partitioned ZIP file. |
+| `latest_part.record_count` | The number of individual PSC records contained within the final archive part file. |
+| `totals.persons_of_significant_control_count` | The total count of active persons of significant control across the entire register snapshot. |
+| `totals.statements_count` | The total count of PSC statements registered across all entities in the snapshot. |
+
 ### Notes
 
-- Data comes from Companies House through Firecrawl Alexandria and is returned as the source publishes it.
+- This endpoint accepts an empty JSON request body and requires no path or query parameters.
+- The API supplies file URLs and HTTP validators for bulk files but does not stream the full multi-gigabyte archive files directly.
+- For live, company-specific ownership queries rather than bulk dumps, use the [companies-house/persons-with-significant-control](/apis/companies-house/persons-with-significant-control) API.
+- Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing
 

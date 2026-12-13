@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/claude-code-docs/changelog` with the 
 
 ## Details
 
-Claude Code release notes from the official changelog page (GET /docs/en/changelog.md), newest first: version, date and each change item with its category. Filter by exact `version`, `since_version` (strictly newer) or `q` (items containing the text); paginated with `limit`/`offset`. An unknown `version` is `not_found`.
+This API retrieves release notes for Claude Code, returning release versions, publication dates, and categorized change items sorted newest first. It accepts optional filters for exact version, releases strictly newer than a specified version, text search across changes, and pagination parameters.
 
-### When to use
+### Use cases
 
-To check when a Claude Code feature, flag or fix shipped, or what changed since a given version.
+- Check which Claude Code version introduced a specific command, setting, or CLI flag.
+- Retrieve all release notes and bug fixes published since your currently installed version.
+- Track updates matching a keyword such as sandbox, OpenTelemetry, or plugins.
+- Fetch detailed release notes and itemized changes for a specific version number.
 
 ### Request
 
@@ -125,9 +128,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of release entries returned in the current page. |
+| `total_count` | The total number of release entries matching the query criteria. |
+| `latest_version` | The most recent Claude Code release version available. |
+| `next_offset` | The offset value to pass in the next request to fetch the subsequent page of results. |
+| `entries[].version` | The version identifier for the release entry, such as 2.1.346. |
+| `entries[].date` | The publication date of the release formatted as YYYY-MM-DD. |
+| `entries[].item_count` | The total count of individual changelog items associated with the release. |
+| `entries[].items[].category` | The classification category for the change item, such as Added. |
+| `entries[].items[].text` | The text description detailing the feature, fix, or update in the release. |
+| `entries[].url` | The direct web URL linking to the release entry in the official documentation. |
+
 ### Notes
 
-- Data comes from Claude Code Docs through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination uses `limit` (defaults to 10) and `offset` (defaults to 0), with `next_offset` indicating the subsequent page.
+- Version parameters `version` and `since_version` accept version strings formatted like `2.1.300` or prefixed with `v`.
+- Querying an unknown `version` returns a `not_found` error response.
+- To search across standard documentation rather than release notes, use [claude-code-docs/search-docs](/apis/claude-code-docs/search-docs).
+- Data comes from Claude Code Docs and is returned as the source publishes it.
 
 ### Pricing
 

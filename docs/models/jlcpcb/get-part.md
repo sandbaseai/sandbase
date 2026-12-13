@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/jlcpcb/get-part` with the body above 
 
 ## Details
 
-Full detail for one part from its JLCPCB detail page: identity, category, package, basic/extended type, stock, assembly and buy price breaks (USD), order quantities, attributes, MSL, ECCN, datasheet and related parts. Address the part by LCSC C-number, by manufacturer part number (resolved through an exact-match search), or by a pasted jlcpcb.com/partdetail URL. An unknown C-number is a not_found failure.
+This API retrieves detailed specifications, stock levels, USD pricing breaks, attributes, and datasheet links for a single JLCPCB electronic component. It requires exactly one identifier: an LCSC C-number (`component_code`), a manufacturer part number (`mpn`), or a direct JLCPCB part URL (`url`). Requests without an identifier or targeting an unknown component return an error.
 
-### When to use
+### Use cases
 
-After search_parts, or when the caller already has a C-number, MPN or a JLCPCB part URL.
+- Look up real-time inventory and tiered USD pricing for a known LCSC C-number.
+- Resolve a manufacturer part number to its corresponding JLCPCB component specifications and package type.
+- Inspect component lifecycle parameters, MSL ratings, and ECCN classifications for a bill of materials.
+- Extract component metadata and datasheet links directly from a pasted JLCPCB part detail URL.
 
 ### Request
 
@@ -110,9 +113,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of response objects containing capability execution outputs and status details. |
+| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier for the query. |
+| `alexandria[].capability` | The specific service capability executed, such as electronic-components/get_part. |
+| `alexandria[].error` | Container object present when a request fails validation or lookup. |
+| `alexandria[].error.code` | Short machine-readable error string, such as invalid_option. |
+| `alexandria[].error.message` | Human-readable explanation of why the request failed. |
+| `alexandria[].error.status` | HTTP status code associated with the error (e.g., 400). |
+| `alexandria[].provider` | Source identifier for the component provider service. |
+| `creditsCost` | Number of platform query credits consumed by the request. |
+
 ### Notes
 
-- Data comes from JLCPCB Parts through Firecrawl Alexandria and is returned as the source publishes it.
+- You must provide exactly one parameter from `component_code`, `mpn`, or `url`; providing none or multiple results in a 400 error.
+- The `component_code` parameter must match the regex pattern `^[Cc][0-9]{1,12}$` (e.g., C5358).
+- Searching by `mpn` requires an exact match; ambiguous MPNs automatically resolve to the first exact match and include a warning.
+- If you need to discover components by keyword or query multiple items, use [jlcpcb/search-parts](/apis/jlcpcb/search-parts) first.
+- Data comes from JLCPCB Parts and is returned as the source publishes it.
 
 ### Pricing
 

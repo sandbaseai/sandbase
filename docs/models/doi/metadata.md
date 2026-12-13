@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/doi/metadata` with the body above min
 
 ## Details
 
-Bibliographic metadata for a DOI through doi.org content negotiation: `GET https://doi.org/{doi}` with an `Accept` header, following the 302 to the registration agency's metadata service (api.crossref.org, data.crosscite.org, data.medra.org, japanlinkcenter.org, data.doi.or.kr, proxy.eidr.org). CSL JSON (every agency) and DataCite JSON are parsed and summarised; BibTeX, formatted citations, RDF/XML and UNIXREF XML are returned as text.
+The DOI Metadata API retrieves bibliographic records and citation data for Digital Object Identifiers (DOIs). It requires a DOI string and supports output formats such as parsed CSL JSON, DataCite JSON, BibTeX, formatted citations, and XML. The response includes structured citation fields, registration agency details, and an extracted summary.
 
-### When to use
+### Use cases
 
-You need the title, authors, venue, year or a citation for a DOI, or the full CSL/DataCite record.
+- Extract publication metadata like article titles, publication years, and authors from a DOI.
+- Generate pre-formatted citations in styles such as APA or IEEE for reference management software.
+- Export machine-readable BibTeX or CSL JSON records to sync with citation databases.
+- Verify the registration agency and resolved metadata source associated with a specific DOI.
 
 ### Request
 
@@ -263,9 +266,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `doi` | The normalized Digital Object Identifier requested. |
+| `registration_agency` | The authority responsible for the DOI registration, such as Crossref or DataCite. |
+| `source_url` | The resolved endpoint URL where the agency provided the raw metadata. |
+| `summary.title` | The resolved work's primary title as plain text. |
+| `summary.authors[]` | A string list of the work's authors with given and family names combined. |
+| `summary.year` | The four-digit calendar year in which the work was published. |
+| `summary.container_title` | The name of the publication, journal, or book containing the work. |
+| `document.DOI` | The official DOI string recorded in the agency's structured metadata record. |
+| `document.is-referenced-by-count` | The total number of known incoming citations referencing this DOI. |
+| `text` | The raw text string containing formatted citations, BibTeX, or XML output when non-JSON formats are requested, otherwise null. |
+
 ### Notes
 
-- Data comes from DOI through Firecrawl Alexandria and is returned as the source publishes it.
+- DOIs can be provided as bare strings (10.1038/nature12373) or prefixed as `doi:` and full `https://doi.org/` URLs.
+- The `format` parameter determines the response body: `csl_json` and `datacite_json` populate the `document` object, while formats like `bibtex` and `citation` populate the `text` field.
+- To look up the registration authority for a DOI prefix before requesting full metadata, use [doi/prefix](/apis/doi/prefix) or [doi/registration-agency](/apis/doi/registration-agency).
+- Data comes from DOI and is returned as the source publishes it.
 
 ### Pricing
 

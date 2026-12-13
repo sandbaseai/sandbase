@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/github/file` with the body above minu
 
 ## Details
 
-The text of one file in a public GitHub repository at a branch, tag or commit, given as a raw.githubusercontent.com URL, a github.com blob URL, or repo plus path (ref defaults to HEAD, the default branch). One ranged GET to raw.githubusercontent.com, which does not use the REST API's 60/hour quota. Returns at most the first 1 MiB: size_bytes is the full size and truncated marks a cut file, reported as partial. A binary or non-UTF-8 file fails with invalid_input (not_text); a missing file, ref or repository is not_found.
+Returns the text contents of a single file from a public GitHub repository at a specific branch, tag, or commit. Requests require either a direct GitHub web or raw URL, or a repository identifier paired with a file path. Non-text or binary files trigger an error, and successful text payloads are capped at 1 MiB.
 
-### When to use
+### Use cases
 
-The text of one file in a public GitHub repository at a branch, tag or commit, given as a raw.githubusercontent.com URL, a github.com blob URL, or repo plus path (ref defaults to HEAD, the default branch). One ranged GET to raw.githubusercontent.com, which does not use the REST API's 60/hour quota. Returns at most the first 1 MiB: size_bytes is the full size and truncated marks a cut file, reported as partial. A binary or non-UTF-8 file fails with invalid_input (not_text); a missing file, ref or repository is not_found.
+- Read project metadata files like package.json or pyproject.toml directly from a repository.
+- Fetch README.md or markdown documentation to display or analyze file contents.
+- Inspect workflow YAML files in .github/workflows/ at a specific branch or commit SHA.
+- Retrieve configuration files from public repositories without cloning the full git tree.
 
 ### Request
 
@@ -96,15 +99,15 @@ Real response for the request above, trimmed: lists keep their first item and lo
 {
   "alexandria": [
     {
-      "alexandriaId": "7ba15c4a3c82d3abf67bc7c2b82a9adb8a77935b69c9883894e7d7ca7d34d9ce",
+      "alexandriaId": "5de31ecce98ee6c93c3a154d5d16204d782457b03c04db7d41e1e4143e9f1cff",
       "capability": "repositories/file",
       "error": {
         "code": "missing_option",
         "message": "repositories/file requires one of url or repo or path.",
         "status": 400
       },
-      "feedbackRef": "a3EV5zDAz4v",
-      "feedbackToken": "v1.WyI3YmExNWM0YTNjODJkM2FiZjY3YmM3YzJiODJhOWFkYjhhNzc5MzViNjljOTg4Mzg5NGU3ZDdjYTdkMzRkOWNlIiwiZ2l0aHViLWNvbSIsInJlcG9zaXRvcmllcy9maWxlIiwxNzk3MTI4MzA3XQ.2To...",
+      "feedbackRef": "awxVmFEVvlx",
+      "feedbackToken": "v1.WyI1ZGUzMWVjY2U5OGVlNmM5M2MzYTE1NGQ1ZDE2MjA0ZDc4MjQ1N2IwM2MwNGRiN2Q0MWUxZTQxNDNlOWYxY2ZmIiwiZ2l0aHViLWNvbSIsInJlcG9zaXRvcmllcy9maWxlIiwxNzk3MTg0NDAwXQ.p2X...",
       "provider": "github-com"
     }
   ],
@@ -112,9 +115,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique tracking identifier assigned to the request execution. |
+| `alexandria[].capability` | Name of the capability executed, such as repositories/file. |
+| `alexandria[].error.code` | Machine-readable error identifier indicating why the request failed. |
+| `alexandria[].error.message` | Human-readable explanation of the validation or execution error. |
+| `alexandria[].error.status` | HTTP status code associated with the error condition. |
+| `alexandria[].feedbackRef` | Short reference code used to report issues or trace the execution. |
+| `alexandria[].provider` | Source provider identifier for the target service, such as github-com. |
+
 ### Notes
 
-- Data comes from GitHub through Firecrawl Alexandria and is returned as the source publishes it.
+- Supply either `url` (pointing to a github.com blob or raw.githubusercontent.com path) or both `repo` and `path`. The `ref` parameter defaults to the repository's default branch if omitted.
+- Files larger than 1 MiB are returned truncated, while binary or non-UTF-8 encoded files fail with an invalid_input error.
+- To find repository paths or names before retrieving files, use [github/search-repos](/apis/github/search-repos).
+- Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing
 

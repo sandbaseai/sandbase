@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/openstreetmap/changesets` with the bo
 
 ## Details
 
-Recent changesets from the OSM API v0.6 (`GET /api/0.6/changesets.json`), newest first, filtered by bounding box and/or editor display name, optionally closed ones only. Each changeset carries its counts, bbox and tags (comment, created_by, source).
+This API retrieves recent OpenStreetMap changesets in reverse chronological order, including bounding boxes, edit counts, and changeset tags like editor tools and comments. Requests require either a geographic bounding box (`bbox`) or an OSM user name (`display_name`), with optional filters for closed status and result count.
 
-### When to use
+### Use cases
 
-See who edited an area recently and with which tools; auditing a local copy.
+- Monitor recent mapping edits within a specific geographic bounding box.
+- Track editing activity, editor software, and upload frequency for an individual OSM contributor.
+- Audit a local geospatial database against recent upstream changes in OpenStreetMap.
+- Inspect recent changeset comments and source tags to detect potential map vandalism.
 
 ### Request
 
@@ -112,9 +115,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | An array of response objects containing changeset results or error statuses for the query. |
+| `alexandria[].alexandriaId` | A unique internal identifier string for the processed query item. |
+| `alexandria[].capability` | The API endpoint identifier that handled the request, such as `places/changesets`. |
+| `alexandria[].error.code` | A standardized machine-readable error code string returned when a request fails validation. |
+| `alexandria[].error.message` | A human-readable explanation of why the request failed, such as missing required filter parameters. |
+| `alexandria[].error.status` | The HTTP status code associated with the error condition, such as 400 for bad input. |
+| `alexandria[].provider` | The upstream service name responsible for the data, formatted as `openstreetmap-org`. |
+| `alexandria[].workflowRunId` | A UUID string identifying the internal execution run for the request. |
+
 ### Notes
 
-- Data comes from OpenStreetMap through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require at least one filter: provide either `bbox` or `display_name` to avoid validation errors.
+- The `bbox` parameter must follow the standard OSM ordering `min_lon,min_lat,max_lon,max_lat` in decimal degrees.
+- Use the `limit` parameter to adjust the number of returned changesets, defaulting to 20.
+- To inspect the specific edits or version changes within an area, pair this with [openstreetmap/element-history](/apis/openstreetmap/element-history) or [openstreetmap/map-bbox](/apis/openstreetmap/map-bbox).
+- Data comes from OpenStreetMap and is returned as the source publishes it.
 
 ### Pricing
 

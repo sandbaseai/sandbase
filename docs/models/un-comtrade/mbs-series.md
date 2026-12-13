@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/un-comtrade/mbs-series` with the body
 
 ## Details
 
-Monthly Bulletin of Statistics trade time series (GET /public/v1/getMBS): Table 35 total trade value (annual, quarterly or monthly, USD millions) and Table 38 conversion factors, for one or more countries.
+The UN Comtrade Mbs Series API provides historical trade time series from the Monthly Bulletin of Statistics, covering total trade values in Table 35 and currency conversion factors in Table 38 back to 1946. It accepts queries filtered by UN M49 country codes, reference years, periods, frequency, and specific table or series types. Responses contain aggregated trade observations along with flow directions, reported values in millions of USD, and query metadata.
 
-### When to use
+### Use cases
 
-Headline total imports/exports of a country over time (back to 1946) in one call, rather than summing commodity rows; or the exchange-rate conversion factors behind them.
+- Retrieve annual total import and export values for a specific country across several decades in a single request.
+- Access exchange rate and currency conversion factors used to standardize reported trade values into USD.
+- Track quarterly or monthly changes in a nation's total balance of trade with the rest of the world.
+- Gather aggregate headline trade figures without querying and aggregating individual commodity line items.
 
 ### Request
 
@@ -140,9 +143,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of trade observation records returned in the response. |
+| `observations[].country_name` | The name of the reporting country associated with the observation. |
+| `observations[].period` | The reporting period identifier, represented as a year followed by a period or week code. |
+| `observations[].series_type` | The series classification string indicating the table, frequency, measure type, and currency. |
+| `observations[].trade_flow_desc` | The direction of the trade flow, such as Imports or Exports. |
+| `observations[].value` | The total trade value recorded, expressed in millions of USD. |
+| `observations[].year` | The four-digit calendar reference year of the trade observation. |
+| `request.country_code` | The UN M49 country code parameter submitted in the request. |
+
 ### Notes
 
-- Data comes from UN Comtrade through Firecrawl Alexandria and is returned as the source publishes it.
+- Country codes must be formatted as one or more comma-separated UN M49 integer codes; valid codes can be checked using [un-comtrade/reference-codes](/apis/un-comtrade/reference-codes).
+- For detailed trade data broken down by individual Harmonized System commodity codes rather than total headline sums, use [un-comtrade/trade-data](/apis/un-comtrade/trade-data).
+- Filter parameters such as `period`, `period_type`, `series_type`, and `year` are optional and will return all available historical intervals if left null.
+- Data comes from UN Comtrade and is returned as the source publishes it.
 
 ### Pricing
 

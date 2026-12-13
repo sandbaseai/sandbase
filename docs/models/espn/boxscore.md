@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/espn/boxscore` with the body above mi
 
 ## Details
 
-Player box score (player stats, props auditing) for one game from ESPN's `site.api.espn.com/apis/site/v2/sports/{sport}/{league}/summary?event=`: the event card (status, final score), per-team per-period linescores, and every player's stat line grouped by ESPN's categories with ESPN's stat keys, labels and descriptions preserved: NFL passing/rushing/receiving/defensive/kicking/punting/returns, NHL forwards/defense and goalies (shots on goal = key `shotsTotal`, time on ice, saves, save percentage), NBA points/rebounds/assists/minutes, MLB batting and pitching, football (soccer) match rosters including goalkeepers (saves, goals conceded), each team with ESPN's `formation` (e.g. 4-2-3-1) when it sends one. Categories are read generically, so any league ESPN gives a box score for works. Since 1.3.1 a category with no `name` or `type` is kept and named from `label`, `displayName`, or its first stat key (an NBA or college basketball table has none of those and is named `minutes`). A player row whose `stats` length differs from `keys` is kept: missing cells are null, extra cells are dropped, and `note` names the rows. `upstream_schema_changed` is reserved for a payload that cannot be read. Also the per-team game leaders (e.g. passing/rushing/receiving yards, goals/assists/points). A scheduled game has no player lines (`teams: []` with a `note`); when ESPN reports every player stat as 0 for a match with a non-zero score (some women's soccer competitions) the lines are null with a `note` rather than zeros. An unknown event, or an event of another league, is `not_found`.
+This API retrieves player-level box scores, per-period linescores, and team leaders for a specified sporting event. It requires the numeric event ID along with the sport and league slug identifiers. Data includes comprehensive player statistics categorized by sport, such as passing, rushing, shots on goal, points, and pitching lines.
 
-### When to use
+### Use cases
 
-Get player-level box score stats for a game (shots on goal, passing/rushing/receiving yards, points, rebounds, strikeouts, saves) to audit props or bets, plus per-period scoring; find the event_id with scoreboard or team_schedule.
+- Auditing sports betting props against official player game stats such as shots on goal, points, or rebounds.
+- Tracking per-period linescores and final match outcomes across supported leagues.
+- Displaying categorized roster statistics such as soccer goalkeeping or baseball pitching breakdowns for completed games.
+- Identifying game leaders in major statistical categories like passing yards, scoring, or assists.
 
 ### Request
 
@@ -137,9 +140,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier generated for the API request attempt. |
+| `alexandria[].capability` | Identifier of the specific data retrieval capability executed, here set to 'sports-data/boxscore'. |
+| `alexandria[].error.code` | Machine-readable status string indicating the error outcome, such as 'not_found' when the event does not match the sport or league. |
+| `alexandria[].error.message` | Human-readable plain English description explaining the cause of the query failure. |
+| `alexandria[].error.status` | HTTP status code equivalent representing the error response, such as 404. |
+| `alexandria[].provider` | Name identifier of the data provider source fulfilling the request. |
+| `alexandria[].workflowRunId` | UUID assigned to track and correlate the workflow execution run. |
+
 ### Notes
 
-- Data comes from ESPN through Firecrawl Alexandria and is returned as the source publishes it.
+- The `event_id` must consist solely of digits matching regular expression `^[0-9]+$`, and can be obtained from [espn/team-schedule](/apis/espn/team-schedule).
+- If the `sport`, `league`, or `event_id` do not match, or if an event belongs to a different league, the endpoint returns an error object with code `not_found` and status 404.
+- Valid league and sport slugs must be matched accurately; refer to [espn/leagues](/apis/espn/leagues) to verify supported combinations.
+- Scheduled games that have not yet started return empty team arrays with notes rather than player box score rows.
+- Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing
 

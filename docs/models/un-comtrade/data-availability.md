@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/un-comtrade/data-availability` with t
 
 ## Details
 
-Which datasets UN Comtrade holds for a reporter, frequency, classification and period(s), with record counts, the HS edition actually reported and release dates (GET /public/v1/getDA or, with tariffline=true, /public/v1/getDATariffline). An empty list is a legitimate answer: nothing published for that selection.
+This API checks data availability in UN Comtrade for specific reporting countries, trade types, product classifications, and periods. It returns a catalog of published datasets alongside metadata including record counts, specific HS editions, and release dates. Requests require at least a reporter code, with optional parameters to filter by frequency, period, and trade classification.
 
-### When to use
+### Use cases
 
-Before pulling data: which years/months exist for a reporter, how many records each dataset has, when it was first and last released, which HS edition it uses. Also to resolve dataset_code values for dataset_metadata.
+- Verify which annual or monthly periods are available for a country before making bulk data download requests.
+- Retrieve the exact dataset_code needed to fetch detailed metadata via the dataset-metadata endpoint.
+- Determine which specific Harmonized System (HS) edition a country used for reporting in a given year.
+- Assess the expected volume of trade records for capacity planning before querying the main trade data endpoints.
 
 ### Request
 
@@ -130,9 +133,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of available dataset records matching the query parameters. |
+| `datasets[].dataset_code` | Unique numeric string identifier for the dataset, used to query dataset-specific metadata. |
+| `datasets[].classification_code` | The specific commodity or service classification code used for the published data, such as H0 for the original 1992 HS edition. |
+| `datasets[].period` | The reporting time period covered by the dataset, formatted as YYYY for annual data or YYYYMM for monthly data. |
+| `datasets[].reporter_code` | The UN M49 numeric country code for the reporting country or territory. |
+| `datasets[].reporter_desc` | The plain text name of the reporting country or territory. |
+| `datasets[].total_records` | The total count of trade data rows contained within this specific dataset. |
+| `datasets[].first_released` | ISO 8601 timestamp indicating when the dataset was initially published by UN Comtrade. |
+| `datasets[].last_released` | ISO 8601 timestamp indicating the most recent date and time the dataset was updated. |
+| `datasets[].is_original_classification` | Boolean indicating whether the data is presented in the original classification submitted by the reporter rather than a converted standard. |
+
 ### Notes
 
-- Data comes from UN Comtrade through Firecrawl Alexandria and is returned as the source publishes it.
+- An empty `datasets` list is a valid response indicating that no trade data has been published for the specified reporter and criteria.
+- Reporter codes use UN M49 numeric identifiers, which can be found using the [un-comtrade/reference-codes](/apis/un-comtrade/reference-codes) API.
+- Set `tariffline` to `true` to search the tariffline catalog instead of standard aggregated datasets before querying [un-comtrade/tariffline-data](/apis/un-comtrade/tariffline-data).
+- Dataset identifiers returned in `datasets[].dataset_code` can be passed to [un-comtrade/dataset-metadata](/apis/un-comtrade/dataset-metadata) for deeper file-level attributes.
+- Data comes from UN Comtrade and is returned as the source publishes it.
 
 ### Pricing
 

@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/usaspending/awards-subawards` with th
 
 ## Details
 
-Subawards reported under one prime award (FSRS data), newest first: subaward number, sub-recipient name, amount, action date and description. Paged with a cursor; an award with no subawards answers an empty page with a warning.
+This API retrieves subawards reported under a specified prime federal award from FSRS data, sorted in reverse chronological order. It requires a prime `award_id` and accepts optional pagination parameters like `cursor` and `page_size`. Responses include sub-recipient names, subaward dollar amounts, action dates, and descriptions.
 
-### When to use
+### Use cases
 
-Subawards reported under one prime award (FSRS data), newest first: subaward number, sub-recipient name, amount, action date and description. Paged with a cursor; an award with no subawards answers an empty page with a warning.
+- Audit subcontracting distribution and tier-one partner spending for a specific prime contract.
+- Track federal funding flows to small or specialized vendors acting as sub-recipients.
+- Cross-reference reported subaward task descriptions with prime contract deliverables.
+- Monitor sub-recipient compliance and reporting timelines against prime award milestones.
 
 ### Request
 
@@ -135,9 +138,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `award_id` | The unique identifier of the prime award queried, formatted as a string such as CONT_IDV_W58RGZ23D0011_9700. |
+| `complete` | A boolean indicating whether all available subaward records have been fetched across pagination requests. |
+| `next_cursor` | An opaque string used to retrieve the next page of results, or null if no further pages exist. |
+| `page.size` | The number of subaward records returned in the current page response. |
+| `records[].subaward_id` | The unique internal system identifier for the specific subaward. |
+| `records[].subaward_number` | The external subaward or subcontract number assigned by the prime recipient. |
+| `records[].recipient_name` | The legal name of the entity receiving the subaward. |
+| `records[].amount` | The monetary value of the subaward expressed as a string in nominal USD. |
+| `records[].action_date` | The date the subaward action was executed, formatted as YYYY-MM-DD. |
+| `records[].description` | A text description of the goods, services, or work performed under the subaward. |
+
 ### Notes
 
-- Data comes from USAspending through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination uses cursor-based navigation; pass `next_cursor` into the `cursor` request field to fetch subsequent records up to `page.max_pages`.
+- When an award contains no subawards, the API returns an empty `records` array accompanied by an entry in the `warnings` list.
+- To find valid prime award IDs or inspect the overarching contract details, query [usaspending/awards-award-search](/apis/usaspending/awards-award-search) or [usaspending/awards-award](/apis/usaspending/awards-award).
+- Data comes from USAspending and is returned as the source publishes it.
 
 ### Pricing
 

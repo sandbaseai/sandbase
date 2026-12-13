@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/un-comtrade/world-share` with the bod
 
 ## Details
 
-A reporter's share of world trade for a period, including UN estimates where the reporter has not published (GET /public/v1/getWorldShare/{type}/{freq}), with availability and release dates.
+The UN Comtrade World Share API returns a country or territory's proportion of total global goods or services trade for specified annual or monthly periods. It supplies calculated world share ratios, dataset availability flags, and official release timestamps, incorporating UN estimates when direct reporter figures have not been published. Requests require trade type, frequency, period, and UN M49 numeric reporter codes.
 
-### When to use
+### Use cases
 
-How large a reporter is in world goods or services trade in a year or month, and whether its figures for that period are published or estimated.
+- Measuring a country's percentage contribution to global merchandise trade across specific years.
+- Checking whether a reporter's monthly or annual trade figures are published or rely on UN estimates.
+- Tracking changes in a nation's global market share for commercial services over time.
+- Auditing data freshness by verifying the first and last release timestamps of country-level trade records.
 
 ### Request
 
@@ -126,9 +129,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Total number of share records returned in the response. |
+| `shares[].world_share` | The reporter's share of total global trade for the period, represented as a decimal fraction. |
+| `shares[].is_available` | Boolean flag indicating whether official reporter data is available (true) or estimated/missing (false). |
+| `shares[].period` | The reporting period represented as a four-digit year (YYYY) or six-digit year and month (YYYYMM). |
+| `shares[].reporter_code` | The UN M49 numeric country or area code for the reporting jurisdiction. |
+| `shares[].reporter_iso` | The three-letter ISO alpha-3 country code of the reporter. |
+| `shares[].first_released` | ISO 8601 timestamp recording when the data for this period was originally published. |
+| `shares[].last_released` | ISO 8601 timestamp recording when the data for this period was most recently updated. |
+
 ### Notes
 
-- Data comes from UN Comtrade through Firecrawl Alexandria and is returned as the source publishes it.
+- Reporter codes must be UN M49 numeric values (such as 156 for China or 842 for USA); you can look up valid identifiers using [un-comtrade/reference-codes](/apis/un-comtrade/reference-codes).
+- The period parameter accepts individual years (YYYY), year-month combinations (YYYYMM), comma-separated strings of periods, or the literal string 'recent'.
+- To access detailed bilateral commodity flows and monetary trade values rather than global share ratios, query [un-comtrade/trade-data](/apis/un-comtrade/trade-data).
+- Data comes from UN Comtrade and is returned as the source publishes it.
 
 ### Pricing
 

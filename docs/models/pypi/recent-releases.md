@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/pypi/recent-releases` with the body a
 
 ## Details
 
-PyPI's RSS feeds: the latest 40 releases of one project (`/rss/project/{project}/releases.xml`), or site-wide the latest 100 releases (`feed: updates`) or 40 newest projects (`feed: packages`). Each item carries project, version, link, summary, author and publication time.
+This API retrieves items from PyPI's RSS feeds as structured JSON. It returns either the latest 40 releases for a specified package, or site-wide activity showing either the 100 most recent releases or the 40 newest projects. It accepts optional parameters to target a specific project name or select between site-wide feed types.
 
-### When to use
+### Use cases
 
-Watch for new versions of a package, or discover what was just released or created on PyPI. Fixed windows; no history beyond the feed.
+- Monitor a specific package to trigger automated tests or builds when a new release is published.
+- Track site-wide PyPI releases in near real-time to index or mirror new package versions.
+- Discover newly created Python packages as soon as they appear on the index.
+- Detect naming patterns or typosquatting campaigns among newly registered project names.
 
 ### Request
 
@@ -106,9 +109,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of feed items returned in this response. |
+| `feed_title` | The title of the PyPI RSS feed that was queried. |
+| `feed_url` | The canonical URL of the PyPI RSS feed source. |
+| `observed_at_ms` | The timestamp when the feed data was fetched, represented as Unix time in milliseconds. |
+| `items[].project` | The name of the PyPI package. |
+| `items[].version` | The version string associated with this specific release. |
+| `items[].title` | The headline of the feed entry, typically formatted as the project name and version string. |
+| `items[].description` | The short text summary of the package release provided by the maintainer. |
+| `items[].link` | The direct web URL to the release page on PyPI. |
+| `items[].published_at` | The date and time the release was published, formatted as an RFC 2822 HTTP-date string. |
+
 ### Notes
 
-- Data comes from PyPI through Firecrawl Alexandria and is returned as the source publishes it.
+- Project names are normalized according to PEP 503 rules before querying, treating periods, hyphens, underscores, and letter case interchangeably.
+- Results reflect a fixed-window feed containing at most 100 items for site-wide updates or 40 items for single-project and new-package feeds, with no pagination or historical lookback.
+- For full metadata on a discovered release or project, look up details via [pypi/release](/apis/pypi/release) or [pypi/project](/apis/pypi/project).
+- Data comes from PyPI and is returned as the source publishes it.
 
 ### Pricing
 

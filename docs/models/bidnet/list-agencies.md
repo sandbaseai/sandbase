@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/bidnet/list-agencies` with the body a
 
 ## Details
 
-Participating agencies of a BidNet purchasing group (state portal), from `/{state_slug}/participating-buyers`: organization id, name, agency slug, agency page URL and logo. The page shows 48 tiles; further pages are behind a CSRF-protected POST form and are not fetched, so `page_count` > 1 is reported as partial coverage. Slugs are the state portal path prefixes (`colorado`, `mitn`, `new-york`, ...). An unknown slug is `not_found`.
+This API returns participating public procurement agencies—such as cities, counties, school districts, and utilities—associated with a given BidNet state purchasing group. It requires a `state_slug` path prefix identifying the target portal, such as `alaska`, `colorado`, or `mitn`. The response includes agency names, IDs, logo URLs, and direct profile links.
 
-### When to use
+### Use cases
 
-Enumerate the buyers (school districts, cities, counties, utilities) that post through a state purchasing group.
+- Compile a directory of local government agencies actively procuring through a state purchasing network.
+- Map agency organization IDs to filter or match bids found via [BidNet Search Solicitations](/apis/bidnet/search-solicitations).
+- Populate vendor dashboards with agency names, profile links, and logo images.
+- Audit which municipal entities and regional districts participate in a specific state buying portal.
 
 ### Request
 
@@ -110,9 +113,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `agencies[].agency_slug` | The URL slug identifying the agency within the state portal. |
+| `agencies[].logo_url` | The web URL pointing to the agency's logo image. |
+| `agencies[].name` | The official display name of the participating agency. |
+| `agencies[].organization_id` | The unique numeric ID string assigned to the agency. |
+| `agencies[].url` | The full URL to the agency's portal page on BidNet. |
+| `count` | The total number of agencies included in the response array. |
+| `observed_at_ms` | The Unix timestamp in milliseconds when the agency listings were captured. |
+| `page_count` | The total number of buyer pages available on the portal, indicating partial coverage when greater than 1. |
+| `purchasing_group` | The display name of the state purchasing group. |
+| `state_slug` | The state portal path prefix supplied in the request. |
+
 ### Notes
 
-- Data comes from BidNet through Firecrawl Alexandria and is returned as the source publishes it.
+- The `state_slug` parameter accepts hyphenated alphanumeric strings matching state portal prefixes (e.g., `colorado`, `mitn`, `new-york`); unmapped slugs return a `not_found` response.
+- This endpoint returns only the first 48 agency tiles; if `page_count` is greater than 1, the response provides partial coverage of the purchasing group.
+- Agency identifiers from this endpoint can be used to track specific buyers using [BidNet Search Solicitations](/apis/bidnet/search-solicitations).
+- Data comes from BidNet and is returned as the source publishes it.
 
 ### Pricing
 

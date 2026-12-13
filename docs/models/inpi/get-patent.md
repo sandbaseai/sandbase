@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/inpi/get-patent` with the body above 
 
 ## Details
 
-One patent record by publication identifier (EP1035843, FR3145888, WO9918941): title, publication and application references, applicants, inventors, IPC classes, priority claims and abstract.
+This API retrieves a single patent record containing bibliographic details, applicant and inventor names, IPC classifications, priority claims, and abstract text. Requests require a publication identifier consisting of a country prefix and registration number, such as EP1035843 or FR3145888.
 
-### When to use
+### Use cases
 
-When the publication number with its country prefix is known.
+- Retrieving the registered inventors and applicant entities for a known patent publication number.
+- Extracting IPC classification codes and abstract text to catalog technical inventions.
+- Checking priority filing dates and application references for patent validity reviews.
+- Fetching full bibliographic details for publication identifiers discovered via [inpi/search-patents](/apis/inpi/search-patents).
 
 ### Request
 
@@ -129,9 +132,23 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique execution identifier assigned to the retrieval operation. |
+| `alexandria[].capability` | The identifier of the capability executed, indicating the patent register operation. |
+| `alexandria[].error.code` | Machine-readable error category string, such as not_found when a record does not exist. |
+| `alexandria[].error.message` | Text explanation of the error, specifying the identifier that failed to match. |
+| `alexandria[].error.status` | Numeric HTTP-equivalent status code corresponding to the error outcome. |
+| `alexandria[].provider` | Name of the upstream registry service fulfilling the query. |
+| `alexandria[].providerRequestId` | Unique identifier tracking the request at the registry level. |
+
 ### Notes
 
-- Data comes from INPI through Firecrawl Alexandria and is returned as the source publishes it.
+- Identifiers must start with a two-letter country or authority prefix followed by the publication number, such as FR3145888, EP1035843, or WO9918941.
+- If a publication number is unknown, find it using [inpi/search-patents](/apis/inpi/search-patents) before calling this endpoint.
+- Data comes from INPI and is returned as the source publishes it.
 
 ### Pricing
 

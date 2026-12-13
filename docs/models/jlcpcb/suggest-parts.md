@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/jlcpcb/suggest-parts` with the body a
 
 ## Details
 
-Search-box autocomplete for a keyword prefix: the part-number and keyword completions JLCPCB's search suggests, with any category and manufacturer suggestions. Completions come back lower-cased, as the source sends them.
+The JLCPCB Parts Suggest Parts API returns search-box autocomplete recommendations, including part number queries, category suggestions, and manufacturer suggestions based on an input string. It requires a single JSON parameter, keyword, containing the partial part number or search term.
 
-### When to use
+### Use cases
 
-Expand a partial part number or keyword before a search.
+- Populate a real-time autocomplete dropdown as users type part numbers into a component search field.
+- Normalize user-typed part prefixes into valid manufacturer part numbers before running a search query.
+- Expand vague or incomplete electronics component names to guide user catalog navigation.
+- Resolve user typos by proposing the top suggested part number queries from the catalog index.
 
 ### Request
 
@@ -104,9 +107,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `keyword` | The exact input search prefix or keyword submitted in the request. |
+| `count` | The total number of suggested completions returned in the suggestions list. |
+| `observed_at_ms` | The timestamp when the suggestion data was captured, measured in Unix epoch milliseconds. |
+| `categories` | An array of category suggestions matching the keyword prefix, empty if none match. |
+| `manufacturers` | An array of manufacturer names matching the keyword prefix, empty if none match. |
+| `suggestions[]` | A list of individual part and query suggestions returned for the keyword. |
+| `suggestions[].query` | The lower-cased search query string to use for downstream part lookups. |
+| `suggestions[].text` | The display label for the suggestion, which may include source prefixes such as [jlcsmt]-. |
+
 ### Notes
 
-- Data comes from JLCPCB Parts through Firecrawl Alexandria and is returned as the source publishes it.
+- All suggestions[].query values are returned in lowercase regardless of the casing supplied in the keyword input.
+- The categories and manufacturers arrays return empty lists when the provided keyword matches part numbers rather than broader catalog taxonomies.
+- Use the resulting query values with [jlcpcb/search-parts](/apis/jlcpcb/search-parts) to retrieve full component inventory and parameter details.
+- Data comes from JLCPCB Parts and is returned as the source publishes it.
 
 ### Pricing
 

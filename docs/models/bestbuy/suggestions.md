@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/bestbuy/suggestions` with the body ab
 
 ## Details
 
-Get autocomplete suggestions for a search prefix.
+The Best Buy Suggestions API returns search autocomplete suggestions and associated product SKUs based on a search prefix. It requires a text query string and optionally accepts a count parameter to control the number of suggestions returned.
 
-### When to use
+### Use cases
 
-Get autocomplete suggestions for a search prefix.
+- Populate real-time autocomplete dropdowns in retail search interfaces.
+- Identify top-associated product SKUs before a full search is executed.
+- Detect query corrections for misspelled or incomplete product names.
+- Prefetch item listings by passing suggested SKUs to [bestbuy/product](/apis/bestbuy/product).
 
 ### Request
 
@@ -108,9 +111,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `corrected_query` | The spelling-corrected search term if an error was detected, otherwise null. |
+| `count` | The maximum number of suggestion entries requested or returned. |
+| `country` | The two-letter ISO country code associated with the results, such as US. |
+| `observed_at_ms` | The Unix epoch timestamp in milliseconds when the suggestion response was generated. |
+| `query` | The search prefix string submitted in the request. |
+| `suggestions[]` | A list of suggestion objects matching the query prefix. |
+| `suggestions[].text` | The completed search term suggested for the user query. |
+| `suggestions[].skus[]` | An array of product SKU identifiers associated with the suggested search phrase. |
+
 ### Notes
 
-- Data comes from Best Buy through Firecrawl Alexandria and is returned as the source publishes it.
+- The request body requires a `query` string, while the `count` integer is optional.
+- Returned SKUs from `suggestions[].skus` can be directly looked up using [bestbuy/product](/apis/bestbuy/product).
+- To retrieve full catalog results for a completed suggestion string, submit the `text` value to [bestbuy/search](/apis/bestbuy/search).
+- Data comes from Best Buy and is returned as the source publishes it.
 
 ### Pricing
 

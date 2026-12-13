@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/filings` with the body abov
 
 ## Details
 
-List a filer's EDGAR filings newest first, filtered by form type (10-K, 10-Q, 8-K, S-1, 13F-HR, 4, DEF 14A ...) and filing date. Each record carries accession number, dates, 8-K item codes with captions, XBRL flags and direct document URLs. Reaches into older submission pages when `from` predates the recent window.
+This API returns a list of SEC EDGAR filings for a specified company ordered from newest to oldest, including accession numbers, filing dates, and direct links to primary documents. Filers can be identified by Central Index Key (CIK), exchange ticker, or company name. Results can be filtered by form type, date range, and whether to include amended filings.
 
-### When to use
+### Use cases
 
-List a filer's EDGAR filings newest first, filtered by form type (10-K, 10-Q, 8-K, S-1, 13F-HR, 4, DEF 14A ...) and filing date. Each record carries accession number, dates, 8-K item codes with captions, XBRL flags and direct document URLs. Reaches into older submission pages when `from` predates the recent window.
+- Retrieving a company's historical annual (10-K) and quarterly (10-Q) reports across specific fiscal years.
+- Monitoring recent Form 4 insider transaction filings for corporate officers and institutional owners.
+- Tracking material corporate events by pulling Form 8-K filings and reviewing associated event items.
+- Extracting direct URLs to primary documents and XBRL files for automated ingestion pipelines.
 
 ### Request
 
@@ -142,9 +145,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `company.cik` | The 10-digit SEC Central Index Key identifying the filer, formatted with leading zeros. |
+| `company.name` | The official registered name of the filing entity. |
+| `count` | The total number of filing records returned in the current response. |
+| `filings[].accession_number` | The unique SEC-assigned accession number for the submission. |
+| `filings[].filing_date` | The date the filing was officially accepted by the SEC in YYYY-MM-DD format. |
+| `filings[].form` | The SEC form designation, such as 4, 8-K, 10-Q, or 10-K. |
+| `filings[].primary_document_url` | The full HTTPS URL pointing directly to the primary filing document. |
+| `filings[].is_inline_xbrl` | A boolean indicating whether the submission includes Inline XBRL data. |
+| `filings[].size_bytes` | The size of the primary document file in bytes. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- Filers can be targeted using a `cik`, exchange `ticker` (such as AAPL or BRK-B), or entity `name`.
+- The `from` and `to` date parameters require the YYYY-MM-DD format.
+- Setting `include_amendments` to true includes /A amended versions of forms specified in the `forms` array.
+- For full document content and metadata for a specific accession number, use [sec-edgar/filing](/apis/sec-edgar/filing).
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

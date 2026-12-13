@@ -62,7 +62,7 @@ Same call via the path form: `POST /v1/api/glassdoor/search-jobs` with the body 
 | `keyword` | string | yes | Job title or keywords, e.g. "data analyst" or "registered nurse" (the site's sc.keyword). Must contain a letter or digit.  |
 | `seniority` | string |  | Seniority level (seniorityType).  |
 | `min_rating` | number |  | Minimum employer overall rating, 1 to 4 stars (minRating).  |
-| `min_salary` | number |  | Annual pay floor in USD (minSalary); the site's UI steps are 40000 to 180000 by 20000, other values are passed through as given.  |
+| `min_salary` | number |  | Annual salary floor in USD (minSalary); the site's UI steps are 40000 to 180000 by 20000, other values are passed through as given.  |
 | `employer_id` | number |  | Only jobs from this Glassdoor employer id (companyId; id from suggest_employers, e.g. 9079 for Google).  |
 | `industry_id` | number |  | Glassdoor industry id (industryNId) as listed in the site's industry filter.  |
 | `location_id` | number |  | Glassdoor location id (location_id from suggest_locations, e.g. 1132348 for New York, NY; 428 for New York State; 1 for the United States). Omit to search the whole United States.  |
@@ -75,11 +75,14 @@ Same call via the path form: `POST /v1/api/glassdoor/search-jobs` with the body 
 
 ## Details
 
-Search Glassdoor US jobs by keyword, optionally within a Glassdoor location (location_id + location_type from suggest_locations; omitted means the whole United States), one page of up to 30 job cards: listing id, title, employer (id, name, short name, overall rating), job location, pay range (p10/p50/p90 with currency, period and whether the employer stated it or Glassdoor estimated it), posting age in days, Easy Apply and sponsored flags, the job page URL and the search snippet. Also returns the total match count, the filters the site applied (including the default radius) and related job titles. Page 1 comes from the public SEO result page (/Job/jobs.htm names the canonical /Job/<slug>-SRCH_... URL, which is fetched with the filters); next_cursor continues through the job-search BFF (jobSearchResultsQuery) with the page cursors the site issues. Filters: posted_within_days, remote_only, easy_apply_only, sort, min_salary, min_rating, seniority, radius_miles, employer_size, employer_id, industry_id.
+This API searches Glassdoor US job listings by keyword and optional location, returning up to 30 job cards per page. Each record includes listing identifiers, employer ratings, location tags, compensation percentiles, posting age, and direct job URLs. Searches can be filtered by employer, salary floor, rating, posting freshness, and workplace model.
 
-### When to use
+### Use cases
 
-Start here for job discovery and employer comparison by hiring activity. Resolve a city/state with suggest_locations first when you need a location; pass next_cursor back as cursor for the following page. Sponsored cards are mixed in and page composition varies between fetches.
+- Track active job openings and hiring velocity across specific employers by employer ID.
+- Benchmark compensation distributions for specific job titles using employer-stated and Glassdoor-estimated salary percentiles.
+- Aggregate recent remote-only or Easy Apply postings across the United States within a custom recency window.
+- Monitor competitor recruitment patterns and required qualifications using listing snippets and normalized job titles.
 
 ### Request
 
@@ -105,7 +108,7 @@ The result is returned in `outputs[0].data`.
 | `location_id` | number | No | Glassdoor location id (location_id from suggest_locations, e.g. 1132348 for New York, NY; 428 for New York State; 1 for the United States). Omit to search the whole United States. |
 | `location_type` | string | No | Kind of location_id as Glassdoor codes it (location_type from suggest_locations): C city, S state, N country. Default C. |
 | `min_rating` | number | No | Minimum employer overall rating, 1 to 4 stars (minRating). |
-| `min_salary` | number | No | Annual pay floor in USD (minSalary); the site's UI steps are 40000 to 180000 by 20000, other values are passed through as given. |
+| `min_salary` | number | No | Annual salary floor in USD (minSalary); the site's UI steps are 40000 to 180000 by 20000, other values are passed through as given. |
 | `posted_within_days` | number | No | Only jobs posted within the last N days (the site's fromAge filter; its UI offers 1, 3, 7, 14 and 30). |
 | `radius_miles` | number | No | Search radius around a city location in miles (radius). The site's default is 50 for a city; 0 means the exact location only. |
 | `remote_only` | boolean | No | Only remote jobs (remoteWorkType=1). |
@@ -165,9 +168,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `jobs[].listing_id` | Unique numeric identifier for the Glassdoor job posting. |
+| `jobs[].age_days` | Number of days elapsed since the job was posted. |
+| `jobs[].employer.rating` | Overall employer review score on a 1.0 to 5.0 star scale. |
+| `jobs[].pay.p50` | Median compensation figure in the specified currency and pay period. |
+| `jobs[].pay.source` | Source of the compensation data, indicating whether it was employer-provided or estimated by Glassdoor. |
+| `jobs[].snippet` | Text excerpt from the job description highlighting relevant search terms. |
+| `jobs[].url` | Direct canonical URL to the job listing page on Glassdoor. |
+| `next_cursor` | Opaque pagination token to pass as cursor to fetch the subsequent page of results. |
+| `related_job_titles[]` | Array of alternate or related job title strings suggested by Glassdoor for the search query. |
+| `total_jobs` | Total count of matching job postings found across all pages for the query. |
+
 ### Notes
 
-- Data comes from Glassdoor through Firecrawl Alexandria and is returned as the source publishes it.
+- To target a specific geography, resolve location identifiers first via [glassdoor/suggest-locations](/apis/glassdoor/suggest-locations) and pass both location_id and location_type; omitting them searches the entire United States.
+- To filter by a specific company, retrieve the numeric companyId using [glassdoor/suggest-employers](/apis/glassdoor/suggest-employers) and provide it in employer_id.
+- Paginate sequentially by passing the next_cursor value into cursor along with identical query parameters and filters.
+- Data comes from Glassdoor and is returned as the source publishes it.
 
 ### Pricing
 

@@ -61,11 +61,13 @@ Same call via the path form: `POST /v1/api/bestbuy/pricing` with the body above 
 
 ## Details
 
-Get displayed US pricing, condition and mobile-contract terms.
+The Best Buy Pricing API returns displayed US retail pricing, discount amounts, condition, seller data, and carrier contract terms for a specific item. It requires a single Best Buy SKU formatted as a numeric string.
 
-### When to use
+### Use cases
 
-Get displayed US pricing, condition and mobile-contract terms.
+- Compare device purchase options and pricing across mobile network carriers.
+- Display current versus regular retail pricing on e-commerce comparison tools.
+- Verify whether a product listing is sold directly as first-party inventory or by a third party.
 
 ### Request
 
@@ -119,9 +121,21 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `sku` | The unique product SKU identifier. |
+| `condition` | The retail condition of the item, such as new. |
+| `price.mobile_contracts[]` | Array of carrier contract options and contract-specific pricing. |
+| `price.mobile_contracts[].carrierCode` | Code designating the mobile network carrier, such as ATT or VEZ. |
+| `seller.classification` | The vendor classification of the merchant, such as 1P for direct retail. |
+
 ### Notes
 
-- Data comes from Best Buy through Firecrawl Alexandria and is returned as the source publishes it.
+- The sku parameter must be a numeric string between 6 and 8 digits.
+- To retrieve general catalog details or inventory status for a SKU, use [bestbuy/product](/apis/bestbuy/product) or [bestbuy/availability](/apis/bestbuy/availability).
+- Data comes from Best Buy and is returned as the source publishes it.
 
 ### Pricing
 

@@ -57,11 +57,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/ownership-13d13g-status` wi
 
 ## Details
 
-Version check of one day's Schedule 13D/13G publication: the EDGAR daily index master.YYYYMMDD.idx, or index.YYYYMMDD.json from 2026-12-07 (publication_id = its S3 ETag) with Last-Modified, size, SHA-256, the 13D/13G row and distinct-filing counts split by form type and by structured (SCHEDULE 13D/13G, XML since 2024-12-18) versus legacy (SC 13D/13G), and the days available in the quarter. Without a date, the newest published day.
+This endpoint returns publication metadata and filing volume statistics for SEC EDGAR daily Schedule 13D and 13G index files. It provides file hashes, publication identifiers, and counts categorized by form type and schema format (structured XML versus legacy). It accepts an optional business date parameter and defaults to the most recently published day.
 
-### When to use
+### Use cases
 
-To learn which day's index exists and how many 13D/13G filings it holds before ownership_13d13g_list, or to pin a publication.
+- Verify the publication state and ETag identifier before retrieving filing lists from sec-edgar/ownership-13d13g-list.
+- Check the daily breakdown between modern structured Schedule 13D/13G filings and legacy formats.
+- Retrieve the list of available index dates for the current calendar quarter.
+- Confirm whether the daily index for a specific date has finished processing and published.
 
 ### Request
 
@@ -117,9 +120,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `date` | The target business date for the index file in YYYY-MM-DD format. |
+| `publication_id` | The unique identifier of the publication release, matching the source S3 ETag. |
+| `size_bytes` | The total size of the daily index file in bytes. |
+| `content_hash` | The SHA-256 hexadecimal hash calculated from the index file body. |
+| `record_count` | The number of distinct 13D and 13G filings recorded in the daily index. |
+| `structured_count` | The count of filings submitted using the structured XML schema format. |
+| `legacy_count` | The count of filings submitted under the legacy text form types. |
+| `by_form` | A key-value map containing filing counts grouped by specific 13D and 13G form types. |
+| `available_dates_in_quarter[]` | A list of business dates in YYYY-MM-DD format that have published indexes within the active quarter. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- The optional date parameter requires a valid business day formatted as YYYY-MM-DD; omitting it returns data for the newest published index.
+- Daily index publications typically become available around 22:00 US Eastern and are not published on weekends or federal holidays.
+- Use the returned publication_id or date to query filing items through [sec-edgar/ownership-13d13g-list](/apis/sec-edgar/ownership-13d13g-list) or track revisions with [sec-edgar/ownership-13d13g-changes](/apis/sec-edgar/ownership-13d13g-changes).
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

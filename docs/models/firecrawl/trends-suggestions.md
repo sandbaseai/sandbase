@@ -1,4 +1,4 @@
-# Firecrawl Trends Trends Suggestions API: pricing, parameters and code examples
+# Firecrawl Trends Suggestions API: pricing, parameters and code examples
 
 `firecrawl/trends-suggestions` · data API · Firecrawl · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/firecrawl/trends-suggestions` with th
 
 ## Details
 
-Trends topic suggestions for a partial term: Knowledge Graph topics with id, title and type (e.g. /m/0663v Pizza, Dish). Pass an id as a keyword to the other functions to measure the topic (all its names and languages) instead of the literal search term.
+This API retrieves Knowledge Graph topic suggestions and identifiers for a partial or complete search query. It requires a single string parameter containing the term to look up. The resulting entity IDs can be used in downstream trends queries to track interest across topic variants and languages rather than literal search terms.
 
-### When to use
+### Use cases
 
-Disambiguate a term (Apple the company vs the fruit) before comparing interest.
+- Disambiguate terms with multiple meanings, such as separating a company name from a generic word, before comparing search metrics.
+- Resolve entity identifiers to pass into trend tracking endpoints for aggregate topic analysis.
+- Build search auto-suggest dropdowns that map partial user inputs to recognized Knowledge Graph topics.
+- Check whether a specific brand, place, or concept has an established Knowledge Graph topic entry.
 
 ### Request
 
@@ -96,9 +99,19 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `observed_at_ms` | Unix timestamp in milliseconds indicating when the suggestion data was retrieved. |
+| `query` | The search term or prefix that was submitted in the request. |
+| `suggestions` | List of matching Knowledge Graph topics found for the query term. |
+
 ### Notes
 
-- Data comes from Firecrawl Trends through Firecrawl Alexandria and is returned as the source publishes it.
+- The `query` parameter accepts both full words and partial strings for autocompletion.
+- The `suggestions` array returns empty if no recognized entities or topics match the submitted query string.
+- Data comes from Firecrawl Trends and is returned as the source publishes it.
 
 ### Pricing
 

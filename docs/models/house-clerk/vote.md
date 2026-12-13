@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/house-clerk/vote` with the body above
 
 ## Details
 
-One House roll call vote by congress, session and roll call number: question, legislation, type, result, date and time, totals by party and overall, and each member's recorded position keyed by Bioguide ID (optionally filtered by state, party or position). Read from the Clerk's roll call XML at /evs/{year}/roll{nnn}.xml; the year is derived from congress and session and cross-checked against the document.
+The House Clerk Vote API returns detailed results for a single U.S. House of Representatives roll call vote, including vote totals, legislation metadata, and individual member positions. Requests require either a combination of the congress, session, and roll call number or a direct Clerk vote URL. Optional parameters allow filtering recorded positions by party, state, or vote value.
 
-### When to use
+### Use cases
 
-You know the congress, session and roll call number (for example from `votes` or from a clerk.house.gov/Votes/{year}{roll} URL) and want the full result with member positions. Use `member_vote` for a single member.
+- Retrieve the final outcome and party breakdown of a specific House roll call vote.
+- Inspect how individual representatives voted on a specific piece of legislation using their Bioguide IDs.
+- Filter vote positions to see how a specific state delegation voted on a bill.
+- Look up roll call details directly using an official clerk.house.gov vote URL.
 
 ### Request
 
@@ -118,9 +121,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria` | A list containing workflow execution objects and operational metadata for the request. |
+| `alexandria[].capability` | The specific service capability executed, in this case 'legislative-votes/vote'. |
+| `alexandria[].error` | An object detailing any validation or processing errors encountered during the request. |
+| `alexandria[].error.code` | The error category string, such as 'invalid_option' when required arguments are missing. |
+| `alexandria[].error.message` | A human-readable explanation of why the request failed. |
+| `alexandria[].error.status` | The HTTP-style status code integer associated with the error, such as 400. |
+| `alexandria[].provider` | The data provider identifier string, set to 'clerk-house-gov'. |
+| `creditsCost` | The numeric balance deduction for executing the API call. |
+
 ### Notes
 
-- Data comes from House Clerk through Firecrawl Alexandria and is returned as the source publishes it.
+- You must provide either the combination of `congress`, `session_param`, and `roll` or a valid `url` parameter pointing to a clerk.house.gov roll call page.
+- Filter positions by exact string matches: `position` matches recorded vote labels (such as 'Yea', 'Nay', 'Aye', or 'No'), and `state` requires a two-letter postal abbreviation.
+- To retrieve an individual representative's position instead of the entire roll call, use [house-clerk/member-vote](/apis/house-clerk/member-vote), or list recent roll calls via [house-clerk/votes](/apis/house-clerk/votes).
+- Data comes from House Clerk and is returned as the source publishes it.
 
 ### Pricing
 

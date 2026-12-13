@@ -71,11 +71,14 @@ Same call via the path form: `POST /v1/api/courtlistener/dockets-search-dockets`
 
 ## Details
 
-Search federal PACER dockets (RECAP archive) on CourtListener by party name, attorney, case name, docket number, judge, nature of suit, cause, court and filing dates, or look one docket up by docket_id. Keyless: returns the dockets behind the newest 20 matching RECAP documents, each with its docket_id (for docket_entries), case name and court; parties, judges, dates and further pages need a CourtListener API token.
+This API searches federal PACER court dockets from the CourtListener RECAP archive and returns matching docket records, including docket IDs, case names, and courts. Requests require at least one search filter such as a docket number, case name, party name, or attorney name, or a direct lookup via docket ID. Unauthenticated queries return the 20 newest matching records.
 
-### When to use
+### Use cases
 
-Search federal PACER dockets (RECAP archive) on CourtListener by party name, attorney, case name, docket number, judge, nature of suit, cause, court and filing dates, or look one docket up by docket_id. Keyless: returns the dockets behind the newest 20 matching RECAP documents, each with its docket_id (for docket_entries), case name and court; parties, judges, dates and further pages need a CourtListener API token.
+- Look up a specific court case by its PACER docket number and court identifier.
+- Retrieve recent federal docket filings involving a specific company or individual party name.
+- Track ongoing litigation assigned to a particular federal judge.
+- Find a case's unique docket ID to retrieve its full history using the docket entries endpoint.
 
 ### Request
 
@@ -132,9 +135,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of response objects returned by the service provider for the requested operation. |
+| `alexandria[].alexandriaId` | Unique internal identifier string assigned to the specific query execution. |
+| `alexandria[].capability` | The specific API capability or endpoint that executed the request. |
+| `alexandria[].provider` | The underlying data provider serving the court record information. |
+| `alexandria[].feedbackRef` | Short reference code used to track request diagnostics and feedback. |
+| `alexandria[].feedbackToken` | Signed token string allowing reporting or follow-up on this specific query result. |
+| `alexandria[].error.code` | Machine-readable error classification code when a query is invalid. |
+| `alexandria[].error.message` | Human-readable explanation describing why the request failed to execute. |
+| `alexandria[].error.status` | Standard HTTP status code associated with the error condition. |
+
 ### Notes
 
-- Data comes from CourtListener through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require at least one qualifying search parameter, such as `query`, `docket_id`, `docket_number`, `case_name`, or `party_name`; empty requests return a 400 error.
+- The `court` parameter requires valid CourtListener court identifier strings, which can be identified using [courtlistener/courts-courts](/apis/courtlistener/courts-courts).
+- Pagination via `cursor` is unavailable for unauthenticated requests, and sort order is limited to `score desc` and `dateFiled desc`.
+- Once a `docket_id` is obtained from search results, use [courtlistener/dockets-docket-entries](/apis/courtlistener/dockets-docket-entries) to inspect individual document filings.
+- Data comes from CourtListener and is returned as the source publishes it.
 
 ### Pricing
 

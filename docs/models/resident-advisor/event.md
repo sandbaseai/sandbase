@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/resident-advisor/event` with the body
 
 ## Details
 
-One Resident Advisor event: title, local date and times with IANA time zone, status, venue with address and coordinates, lineup, artists, genres, promoters, description, images, promotional links, and the public primary ticket tiers RA lists anonymously: title, retail price, booking fee, currency, sale status (`VALID` on sale, `NOTYETONSALE`, `NOLONGERONSALE`, `SOLDOUT`, ...), on-sale window, add-on flag, plus RA's `any_tier_available` snapshot. Prices are per ticket as RA states them; whether the service fee is included in the retail price is not exposed by the API and is reported as `fees: unknown`. Resale offers, allocation and remaining quantities need an RA login and are not covered. Availability is a snapshot, not a reservation.
+The Resident Advisor Event API returns detailed information for a single event, including local dates, venue coordinates, lineup, genres, and public primary ticket tiers. It requires either a numeric Resident Advisor event ID or a direct event URL. Ticket pricing and availability are returned as snapshot data without requiring user authentication.
 
-### When to use
+### Use cases
 
-You have an RA event id (from `events`, `search`, `venue`, `artist`) or a pasted `https://ra.co/events/{id}` URL and need details or ticket prices and sale status.
+- Look up complete event details and venue location coordinates using an event ID found via [resident-advisor/search](/apis/resident-advisor/search).
+- Monitor primary ticket tier availability and on-sale statuses for an upcoming music event.
+- Display full artist lineups, genres, and promotional links on an external event aggregator.
+- Parse a pasted Resident Advisor event URL to extract structured schedule and pricing metadata.
 
 ### Request
 
@@ -106,9 +109,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria` | The list of response records returned for the capability execution. |
+| `alexandria[].alexandriaId` | The unique 64-character hexadecimal identifier for the request execution. |
+| `alexandria[].capability` | The specific capability name invoked, which is `events/event`. |
+| `alexandria[].error.code` | The machine-readable error classification string, such as `missing_option`. |
+| `alexandria[].error.message` | A human-readable explanation of why the request failed. |
+| `alexandria[].error.status` | The standard HTTP status code associated with the error response, formatted as an integer. |
+| `alexandria[].feedbackRef` | A short alphanumeric reference identifier used for feedback tracking. |
+| `alexandria[].feedbackToken` | A signed authentication token string associated with the request execution. |
+| `alexandria[].provider` | The underlying upstream platform identifier, represented here as `ra-co`. |
+
 ### Notes
 
-- Data comes from Resident Advisor through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests must provide exactly one parameter: either `event_id` (a numeric string matching `^[0-9]{1,12}$`) or a full `url` string matching `https://ra.co/events/{id}`.
+- Missing both `event_id` and `url` triggers a 400 Bad Request error with the `missing_option` error code.
+- Ticket tiers represent public primary offerings only; resale quantities, reserved allocations, and member-only pricing require a login and are not provided.
+- Event IDs can be retrieved programmatically through discovery endpoints like [resident-advisor/events](/apis/resident-advisor/events).
+- Data comes from Resident Advisor and is returned as the source publishes it.
 
 ### Pricing
 

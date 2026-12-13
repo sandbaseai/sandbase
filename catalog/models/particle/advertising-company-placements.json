@@ -1,0 +1,76 @@
+{
+  "name": "particle/advertising-company-placements",
+  "display_name": "Particle Advertising Company Placements",
+  "type": "api",
+  "vendor": "Particle",
+  "vendor_slug": "particle",
+  "description": "Use for the feed of a company's actual ad reads, episode by episode, to read or audit them.",
+  "tags": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "capabilities": [
+    "api",
+    "particle",
+    "sports"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/particle/advertising-company-placements"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "<id>",
+        "description": "Company slug (for example nvidia), domain (nvidia.com), or id."
+      },
+      "limit": {
+        "type": "number",
+        "example": 25,
+        "description": "Maximum records to return."
+      },
+      "since": {
+        "type": "string",
+        "description": "Only episodes published on or after this ISO 8601 date or date-time."
+      },
+      "until": {
+        "type": "string",
+        "description": "Only episodes published before this ISO 8601 date or date-time. A bare date covers that whole UTC day."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque cursor from a previous page. Omit for the first page; return the same filters with it."
+      },
+      "podcast_id": {
+        "type": "string",
+        "description": "Only placements on one show."
+      },
+      "sponsor_id": {
+        "type": "string",
+        "description": "Only placements attributed to this sponsor, keeping co-sponsors in the response."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.05
+  },
+  "readme": "# Particle Advertising Company Placements API\n\nThe Particle Advertising Company Placements API returns a chronological feed of physical podcast ad reads attributed to a specified company, ordered newest first with episode, show, and sponsor context. It requires a company identifier, domain, or slug in the request body. Requests can optionally be filtered by specific sponsor, show, or publication date ranges.\n\n## Use cases\n\n- Audit individual podcast ad reads run by a specific company across different shows.\n- Track newly published ad placements for a target brand within a given date window.\n- Isolate ad placements where a company appeared alongside specific co-sponsors.\n- Review historical ad read occurrences on a single podcast show.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/particle/advertising-company-placements\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Company slug (for example nvidia), domain (nvidia.com), or id. |\n| `sponsor_id` | string | No | Only placements attributed to this sponsor, keeping co-sponsors in the response. |\n| `podcast_id` | string | No | Only placements on one show. |\n| `since` | string | No | Only episodes published on or after this ISO 8601 date or date-time. |\n| `until` | string | No | Only episodes published before this ISO 8601 date or date-time. A bare date covers that whole UTC day. |\n| `limit` | number | No | Maximum records to return. |\n| `cursor` | string | No | Opaque cursor from a previous page. Omit for the first page; return the same filters with it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alexandria\": [\n    {\n      \"alexandriaId\": \"d30e07d6abe0f828fbc2edd9aeda3910f24d59649b1ab38b4d68a90e8a0bb96a\",\n      \"capability\": \"advertising/company/placements\",\n      \"error\": {\n        \"code\": \"not_found\",\n        \"message\": \"Particle has no record with this id. Take ids and slugs from a search response.\",\n        \"status\": 404\n      },\n      \"feedbackRef\": \"aA8fhT2QoeZ\",\n      \"feedbackToken\": \"v1.WyJkMzBlMDdkNmFiZTBmODI4ZmJjMmVkZDlhZWRhMzkxMGYyNGQ1OTY0OWIxYWIzOGI0ZDY4YTkwZThhMGJiOTZhIiwicGFydGljbGUiLCJhZHZlcnRpc2luZy9jb21wYW55L3BsYWNlbWVudHMiLDE3OT...\",\n      \"nextStep\": {\n        \"ifNotFound\": {\n          \"call\": {\n            \"capability\": \"report-missing-data\",\n            \"options\": {\n              \"need\": \"<exactly what data you needed>\",\n              \"tried\": [\n                {\n                  \"input\": \"<exactly what you asked it>\",\n                  \"outcome\": \"<what came back, or how it failed>\",\n                  \"used\": \"<what you used>\"\n                }\n              ]\n            },\n            \"provider\": \"firecrawl\"\n          },\n          \"note\": \"If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free.\"\n        }\n      },\n      \"provider\": \"particle\",\n      \"providerRequestId\": \"81b0036c-ffe2-4a16-a03b-66f0b51d6e7c\"\n    }\n  ],\n  \"creditsCost\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alexandria` | An array containing execution results or status objects for the requested capability. |\n| `alexandria[].alexandriaId` | The unique identifier string assigned to this specific execution result. |\n| `alexandria[].capability` | The capability name executed, specifically 'advertising/company/placements'. |\n| `alexandria[].error` | An error object present when the requested entity cannot be found or the request fails. |\n| `alexandria[].error.code` | The standardized error code string, such as 'not_found'. |\n| `alexandria[].error.message` | A human-readable explanation of why the request failed. |\n| `alexandria[].error.status` | The HTTP status code associated with the error, such as 404. |\n| `alexandria[].provider` | The source service that handled the query, which is 'particle'. |\n| `alexandria[].providerRequestId` | The unique UUID assigned to the query by the underlying provider. |\n\n## Notes\n\n- Valid company identifiers, slugs, and domains can be discovered in advance using [particle/companies-search](/apis/particle/companies-search).\n- Date parameters `since` and `until` accept ISO 8601 strings; providing a bare date for `until` covers the entirety of that UTC day.\n- Pagination is handled using an opaque `cursor` string and a configurable `limit` (defaulting to 25), requiring identical filter parameters across subsequent requests.\n- To review broader placement metrics or partner shows without episode-level granularity, refer to [particle/advertising-company-shows](/apis/particle/advertising-company-shows).\n- Data comes from Particle and is returned as the source publishes it.\n\n## Pricing\n\n$0.05 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/particle/advertising-company-placements",
+  "created_at": "2026-12-13T12:46:36.486Z"
+}

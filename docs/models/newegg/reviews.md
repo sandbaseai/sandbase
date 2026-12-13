@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/newegg/reviews` with the body above m
 
 ## Details
 
-Every written customer review for a Newegg US item, 100 per page: rating, title, text, pros, cons, public display name, ISO submission time, purchased-from-Newegg flag, helpful votes and photo count, plus the item's review total and star distribution. Sort newest, helpful, highest_rating or lowest_rating; page with next_cursor until it is null. For incremental sync use sort newest and stop at the first known review_id, or pass since.
+The Newegg Reviews API returns written customer reviews, star distributions, and aggregate ratings for items listed on Newegg US. It requires a Newegg item number, with optional parameters to sort reviews, paginate results, or filter by submission date. Results include review text, pros and cons, helpfulness votes, and submission timestamps.
 
-### When to use
+### Use cases
 
-Every written customer review for a Newegg US item, 100 per page: rating, title, text, pros, cons, public display name, ISO submission time, purchased-from-Newegg flag, helpful votes and photo count, plus the item's review total and star distribution. Sort newest, helpful, highest_rating or lowest_rating; page with next_cursor until it is null. For incremental sync use sort newest and stop at the first known review_id, or pass since.
+- Track customer sentiment and recurring product complaints for specific hardware components.
+- Perform incremental syncs of new customer feedback by filtering with the most recent submission date.
+- Analyze rating distributions and aggregate review scores across competitor products.
+- Extract customer-reported pros and cons to identify product strengths and defects.
 
 ### Request
 
@@ -122,9 +125,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `item_number` | The Newegg item identifier queried, such as a standard part number or marketplace ID. |
+| `average_rating` | The overall mean rating score for the item, or null if no ratings exist. |
+| `total_reviews` | The total number of written customer reviews associated with the product. |
+| `total_ratings` | The total count of all ratings submitted, including rating-only entries without written reviews. |
+| `rating_distribution` | An object breaking down the count of reviews received for each star level from 1 to 5. |
+| `reviews` | A list containing individual customer review objects for the requested page. |
+| `has_more` | A boolean indicating whether additional pages of reviews are available. |
+| `next_cursor` | An opaque string token passed to the cursor parameter to fetch the next page, or null on the final page. |
+| `observed_at_ms` | The Unix epoch timestamp in milliseconds when the review data was retrieved. |
+
 ### Notes
 
-- Data comes from Newegg through Firecrawl Alexandria and is returned as the source publishes it.
+- Item numbers accept standard Newegg formats (e.g., 14-932-771R or N82E16819113793) as well as marketplace group IDs, which you can look up using the [newegg/product](/apis/newegg/product) API.
+- Paginate by setting cursor to the previous response's next_cursor value while keeping the sort parameter consistent until next_cursor returns null.
+- For incremental syncs, set sort to newest and provide a since date (YYYY-MM-DD) to stop retrieval at the first older review.
+- Data comes from Newegg and is returned as the source publishes it.
 
 ### Pricing
 

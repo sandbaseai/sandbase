@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/ownership-13d13g-get` with 
 
 ## Details
 
-One Schedule 13D/13G filing by accession number: located in the submissions document of a filer or the subject company (data.sec.gov), then its primary_doc.xml parsed when the form is a structured SCHEDULE 13D/13G[/A] (legacy SC 13D/13G filings return metadata only). An accession that is not a 13D/13G, or not among that CIK's filings, is not_found.
+This API retrieves a single SEC Schedule 13D or 13G beneficial ownership filing by accession number and parses its primary XML document. It extracts reporting persons and share ownership details for modern structured filings, or base metadata for legacy text submissions. Requests require an EDGAR accession number and an optional Central Index Key (CIK) identifying the filer or subject company.
 
-### When to use
+### Use cases
 
-To read one filing's reporting persons and ownership figures when its accession is known.
+- Extracting beneficial ownership percentages and voting power reported by a major shareholder in a specific 13D filing.
+- Auditing amendments (13D/A or 13G/A) to track changes in institutional stakes over time.
+- Retrieving the identity, citizenship, and address of reporting persons associated with a target accession number.
+- Checking whether a specific ownership disclosure is available as structured XML or legacy text metadata.
 
 ### Request
 
@@ -131,9 +134,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | The unique identifier generated for this request execution. |
+| `alexandria[].capability` | The name of the endpoint capability that processed the request, such as filings/ownership_13d13g_get. |
+| `alexandria[].error.code` | Machine-readable error string indicating the failure reason, such as not_found. |
+| `alexandria[].error.message` | Human-readable description explaining why the filing could not be retrieved with the provided parameters. |
+| `alexandria[].error.status` | Standard HTTP error status code representing the outcome, such as 404. |
+| `alexandria[].feedbackRef` | Short tracking reference string associated with the operation feedback token. |
+| `alexandria[].provider` | The underlying system or agency providing the filing data, such as sec-gov. |
+| `alexandria[].providerRequestId` | The UUID assigned to track the downstream request sent to the data provider. |
+| `alexandria[].workflowRunId` | The execution identifier for the internal query workflow run. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- The accession parameter requires a standard 20-character EDGAR accession string formatted with hyphens (pattern: ^[0-9]{10}-[0-9]{2}-[0-9]{6}$).
+- If the filing was submitted through a third-party filing agent rather than self-filed, you must supply the subject company or filer CIK explicitly; otherwise, the lookup defaults to the first 10 digits of the accession.
+- If you need to discover accession numbers for a specific entity first, use [sec-edgar/ownership-13d13g-list](/apis/sec-edgar/ownership-13d13g-list).
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

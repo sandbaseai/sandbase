@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/companies-house/advanced-search` with
 
 ## Details
 
-Search companies by name, free-text registered-office address, dates, status, type and one SIC code. Returns one page; source limits access to 10,000 results and dissolved coverage to 2010 onward.
+This API searches UK companies using multi-criteria filters such as name substrings, registered office locations, incorporation and dissolution date ranges, company statuses, and industry codes. At least one substantive filter is required to perform a search. It returns matching company records on a paginated basis, with historical dissolution data available from 2010 onward.
 
-### When to use
+### Use cases
 
-Search companies by name, free-text registered-office address, dates, status, type and one SIC code. Returns one page; source limits access to 10,000 results and dissolved coverage to 2010 onward.
+- Identify companies incorporated within a specific date window under a targeted 5-digit SIC code.
+- Filter entities located in a specific postal town or street using registered office address keywords.
+- Locate dissolved businesses matching specific corporate structures and status criteria since 2010.
+- Screen corporate names by including required keywords while filtering out specific naming variations.
 
 ### Request
 
@@ -128,9 +131,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique internal identifier for the execution record. |
+| `alexandria[].capability` | The capability or search operation that was executed. |
+| `alexandria[].error.code` | String code indicating the category of query or validation failure. |
+| `alexandria[].error.message` | Description of the validation failure, including the specific missing or rejected filters. |
+| `alexandria[].error.status` | HTTP status code associated with the query execution error. |
+| `alexandria[].provider` | Identifier of the upstream registry service that processed the search. |
+| `alexandria[].workflowRunId` | Unique execution identifier for tracking the workflow run. |
+
 ### Notes
 
-- Data comes from Companies House through Firecrawl Alexandria and is returned as the source publishes it.
+- At least one substantive search parameter (such as `name_includes` or `sic_code`) must be provided; sending an empty payload returns a 400 validation error.
+- Results return up to 20 records per page via the `page` parameter, with total accessible results capped at 10,000.
+- Dissolution search filters only cover records from 2010 onward, and all dates must use `YYYY-MM-DD` format.
+- For basic text search without multi-criteria filters, refer to [companies-house/search](/apis/companies-house/search) or [companies-house/dissolved-search](/apis/companies-house/dissolved-search).
+- Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing
 

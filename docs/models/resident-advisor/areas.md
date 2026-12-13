@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/resident-advisor/areas` with the body
 
 ## Details
 
-Resolve a city or region to Resident Advisor areas: free-text search (`query`) or exact lookup by the area's url name and country code as they appear in `https://ra.co/events/{country}/{area}`. Returns each area's RA id, IANA time zone, country and currency, and the counts of listed events and venues.
+The Resident Advisor Areas API searches and resolves geographic regions on Resident Advisor to return numeric area identifiers, IANA time zones, currencies, and counts of active events and venues. Requests accept a free-text city or region query, or an exact area URL name combined with a two-letter country code. It is primarily used to identify valid area IDs needed for location-based event queries.
 
-### When to use
+### Use cases
 
-First step of event discovery: you need the numeric `area_id` for `events`, or the time zone and currency of a city.
+- Look up a numeric area ID by city name to query event listings in resident-advisor/events.
+- Resolve a Resident Advisor area URL slug and country code into structured region data.
+- Retrieve the canonical IANA time zone and local currency for an entertainment market.
+- Compare the total number of listed venues and events across target cities.
 
 ### Request
 
@@ -108,9 +111,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of response objects containing query results or error payloads. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal trace identifier for the execution. |
+| `alexandria[].capability` | Name of the invoked endpoint capability, such as events/areas. |
+| `alexandria[].error.code` | Machine-readable error slug returned when input validation fails. |
+| `alexandria[].error.message` | Explanation of the failure, including any missing required parameters. |
+| `alexandria[].error.status` | Standard HTTP error code associated with the failed call. |
+| `alexandria[].provider` | Platform domain providing the underlying data, specifically ra-co. |
+| `creditsCost` | Total API credits deducted for processing the request. |
+
 ### Notes
 
-- Data comes from Resident Advisor through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests must include at least one filter: query, country_code, or url_name.
+- When querying by url_name, the two-letter country_code parameter is required.
+- Resolved area IDs can be supplied directly to [resident-advisor/events](/apis/resident-advisor/events) to pull local calendar data.
+- Data comes from Resident Advisor and is returned as the source publishes it.
 
 ### Pricing
 

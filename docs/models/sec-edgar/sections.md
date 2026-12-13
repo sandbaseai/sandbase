@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/sections` with the body abo
 
 ## Details
 
-Item sections of a 10-K or 10-Q as plain text: Item 1 Business, 1A Risk Factors, 7 MD&A, 8 Financial Statements and so on (10-Q items carry their Part). Defaults to the filer's latest 10-K; pass form=10-Q or an accession number for another report, and items to keep only some sections.
+This API extracts standard sections from SEC Form 10-K and 10-Q filings as plain text, such as Item 1 (Business) or Item 1A (Risk Factors). It requires a company identifier such as a CIK, ticker, filer name, or a specific filing accession number. By default, it retrieves the filer's most recent 10-K, but users can specify Form 10-Q or restrict the response to specific items.
 
-### When to use
+### Use cases
 
-Item sections of a 10-K or 10-Q as plain text: Item 1 Business, 1A Risk Factors, 7 MD&A, 8 Financial Statements and so on (10-Q items carry their Part). Defaults to the filer's latest 10-K; pass form=10-Q or an accession number for another report, and items to keep only some sections.
+- Extracting Item 1A (Risk Factors) to monitor disclosed operational and market risks over time.
+- Pulling Item 7 (MD&A) text for automated sentiment analysis and executive commentary evaluation.
+- Reviewing Item 1 (Business) descriptions to classify company operations and core product lines.
+- Isolating specific quarterly disclosure items from 10-Q filings for targeted document comparison.
 
 ### Request
 
@@ -152,9 +155,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `company.cik` | The Central Index Key of the filer formatted as a 10-digit string with leading zeros. |
+| `count` | The total number of section items detected and parsed from the filing document. |
+| `detected_items[].item` | The identifier of the filing item, such as '1', '1A', or '7'. |
+| `filing.accession_number` | The unique SEC filing accession number formatted as a 20-character string. |
+| `filing.filing_date` | The date the filing was accepted by the SEC in YYYY-MM-DD format. |
+| `sections[].canonical_title` | The standardized name for the parsed section, such as 'Business' or 'Risk Factors'. |
+| `sections[].text` | The extracted plain text content for the specified filing item. |
+| `sections[].char_count` | The total character count of the text found within this section. |
+| `sections[].truncated` | A boolean indicating whether the text was cut off by the max_chars parameter. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- Filers can be targeted using `cik`, `ticker`, `name`, or directly by a filing's `accession_number`.
+- Section text length can be constrained using the `max_chars` parameter, which flags `sections[].truncated` as true when the limit is exceeded.
+- To find accession numbers or browse other filing types, use [sec-edgar/filings](/apis/sec-edgar/filings).
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

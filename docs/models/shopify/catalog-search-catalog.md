@@ -69,11 +69,13 @@ Same call via the path form: `POST /v1/api/shopify/catalog-search-catalog` with 
 
 ## Details
 
-Product records, product metadata and optional messages. Search includes pagination.cursor/has_next_page; repeat the original query with the returned cursor.
+This API searches product records and metadata across Shopify merchants based on text queries or item similarity. It requires either a text search string or similarity reference items, and optionally accepts buyer localization details, pricing filters, and pagination parameters. Responses return estimated matching products along with pagination tokens for retrieving subsequent pages.
 
-### When to use
+### Use cases
 
-Search products across Shopify merchants by query, such as trail running shoes under $150. Narrow results by country and use limit and cursor to page through them. Results are estimates, not an exhaustive merchant inventory.
+- Search for specific products across multiple Shopify stores using natural language keywords.
+- Find visually or structurally similar items using an existing product ID or base64 image data.
+- Page through multi-merchant search results using sequential cursor tokens.
 
 ### Request
 
@@ -128,9 +130,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing the provider response objects and execution details. |
+| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier for this specific provider request. |
+| `alexandria[].capability` | The specific capability method invoked on the provider, such as catalog/search_catalog. |
+| `alexandria[].error.code` | Standard error code string identifying the failure reason when an input validation error occurs. |
+| `alexandria[].error.message` | Human-readable explanation of why the request failed. |
+| `alexandria[].error.status` | HTTP status code integer representing the error, such as 400 for bad input. |
+| `alexandria[].feedbackRef` | Short tracking reference string for provider query feedback. |
+| `alexandria[].provider` | Identifier of the backend service fulfilling the request, in this case shopify. |
+
 ### Notes
 
-- Data comes from Shopify through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests must include at least one of `query` or `like`; sending an empty request results in a 400 missing_option error.
+- Pagination is handled via `cursor`; pass the returned pagination cursor back with identical query parameters to fetch the next set of results.
+- To retrieve known product records directly instead of performing a search, use [shopify/catalog-lookup-catalog](/apis/shopify/catalog-lookup-catalog).
+- Data comes from Shopify and is returned as the source publishes it.
 
 ### Pricing
 

@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/usaspending/awards-idv-children` with
 
 ## Details
 
-Awards issued under an indefinite delivery vehicle: child awards (orders), child IDVs or grandchild awards, newest period start first, with obligated amount and period of performance. Paged with a cursor.
+This API retrieves child awards, child IDVs, or grandchild awards issued under a specified Indefinite Delivery Vehicle (IDV). It requires the parent vehicle's unique award identifier (`award_id`) and returns orders sorted with the newest period of performance start date first. Results include obligated funding amounts, performance dates, and agency identifiers.
 
-### When to use
+### Use cases
 
-Awards issued under an indefinite delivery vehicle: child awards (orders), child IDVs or grandchild awards, newest period start first, with obligated amount and period of performance. Paged with a cursor.
+- Track all delivery orders and task orders issued against a specific IDV contract.
+- Monitor spending drawdowns by totaling the obligated amounts of child awards under a parent vehicle.
+- Verify the period of performance start and end dates for active orders under an umbrella contract.
+- Collect child award identifiers to query detailed contract profiles via related award endpoints.
 
 ### Request
 
@@ -152,9 +155,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].generated_unique_award_id` | The unique system-generated identifier for the child award (for example, starting with `CONT_AWD_`). |
+| `records[].piid` | The Procurement Instrument Identifier (PIID) assigned to the child order. |
+| `records[].award_type` | The classification of the child contract action, such as DELIVERY ORDER. |
+| `records[].obligated_amount` | The total nominal amount obligated to date on the child award, formatted as a string in USD. |
+| `records[].period_of_performance.start` | The start date of the child award's period of performance in YYYY-MM-DD format. |
+| `records[].period_of_performance.current_end` | The current scheduled completion date for the child award in YYYY-MM-DD format. |
+| `records[].awarding_agency.toptier` | The name of the top-tier government agency that issued the child award. |
+| `next_cursor` | The pagination token for retrieving the next page of results, or null if no further pages exist. |
+| `complete` | A boolean indicating whether the response includes all available records or reached pagination limits. |
+
 ### Notes
 
-- Data comes from USAspending through Firecrawl Alexandria and is returned as the source publishes it.
+- The required `award_id` parameter must be the parent vehicle's full identifier, typically beginning with `CONT_IDV_`.
+- Pagination is handled using the `cursor` parameter; pass the string returned in `next_cursor` into subsequent requests until it returns null.
+- You can inspect full details for any returned child award by passing its `generated_unique_award_id` to [usaspending/awards-award](/apis/usaspending/awards-award).
+- Data comes from USAspending and is returned as the source publishes it.
 
 ### Pricing
 

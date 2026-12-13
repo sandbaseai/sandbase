@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/pubmed/search` with the body above mi
 
 ## Details
 
-Search PubMed or PMC with the full PubMed query syntax (`crispr[Title] AND 2024[dp]`, MeSH terms, field tags) through NCBI E-utilities esearch (ep-17), then fetch document summaries for the page through esummary (ep-18): title, authors, journal, dates, volume/issue/pages, publication types and PMID/PMCID/DOI. Offset-paginated (`offset`, `next_offset`); `total_count` is the full hit count and `query_translation` shows how PubMed expanded the query. Empty results are a valid empty page. `term` and `q` are aliases of `query`; `retmax` is an alias of `limit`. A `limit` above 50 is clamped to 50 and noted in `messages`. Unknown options are rejected by name.
+Searches PubMed or PubMed Central (PMC) using standard PubMed query syntax and returns matching publication IDs alongside document summaries like titles, authors, and journal metadata. Requests require a search expression passed via `query`, `term`, or `q`. Optional filters allow narrowing results by database, sort order, and publication date ranges.
 
-### When to use
+### Use cases
 
-Start here to find PMIDs (or PMCIDs with `db=pmc`) for a topic, author or journal; then call `article` for the abstract and MeSH terms, `related` for similar/citing articles or `full_text` for open-access PMC text.
+- Find recent PubMed identifiers (PMIDs) for a specific biomedical topic using field tags and MeSH terms.
+- Retrieve open-access PMCIDs matching study keywords across PubMed Central.
+- Filter an author's publication list between specific years to collect citation summaries.
+- Fetch matching article IDs efficiently without summary metadata by disabling summary inclusion.
 
 ### Request
 
@@ -126,9 +129,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique hex-encoded tracking identifier for the execution record. |
+| `alexandria[].capability` | The specific service capability executed, such as publications/search. |
+| `alexandria[].error.code` | Error classification code, such as invalid_option when mandatory inputs are missing. |
+| `alexandria[].error.message` | Human-readable explanation of why the search request failed validation. |
+| `alexandria[].error.status` | HTTP status code representing the error state, such as 400 for client errors. |
+| `alexandria[].provider` | Identifier of the upstream data source supplying the records. |
+| `alexandria[].workflowRunId` | UUID assigned to trace the end-to-end execution run. |
+
 ### Notes
 
-- Data comes from PubMed through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests require `query`, `term`, or `q`; unsupplied or unknown options will result in an `invalid_option` error.
+- Results support offset pagination via `offset` and `limit`, with `limit` capped at 50 per page and total depth (`offset` + `limit`) restricted to 10,000.
+- Setting `include_summaries` to false skips metadata extraction and returns only identifier records.
+- Once IDs are retrieved, use [pubmed/article](/apis/pubmed/article) to fetch abstracts and MeSH headings, or [pubmed/full-text](/apis/pubmed/full-text) for open-access content.
+- Data comes from PubMed and is returned as the source publishes it.
 
 ### Pricing
 

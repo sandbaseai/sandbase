@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/ziprecruiter/suggest-titles` with the
 
 ## Details
 
-ZipRecruiter job title autocomplete (suggest_queries_v2): up to 10 title suggestions for a prefix.
+The ZipRecruiter Suggest Titles API returns up to 10 standardized job title recommendations matching a search prefix. It requires a single input parameter, prefix, representing the partial query string. The output helps standardize user input prior to downstream search or compensation lookups.
 
-### When to use
+### Use cases
 
-Normalize free text into a title ZipRecruiter knows before search_jobs or salary. An unknown prefix returns an empty list.
+- Providing interactive autocomplete recommendations in job search input fields.
+- Normalizing raw user-entered titles before running queries against the job search endpoint.
+- Standardizing job titles prior to fetching market compensation benchmarks.
+- Guiding candidate input during profile setup and resume creation.
 
 ### Request
 
@@ -101,9 +104,22 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `observed_at_ms` | Unix timestamp in milliseconds indicating when the suggestion response was generated. |
+| `prefix` | The search prefix string submitted in the request. |
+| `suggestions` | List of matching title suggestions, containing up to 10 items. |
+| `suggestions[].label` | The formatted display label for the suggested job title. |
+| `suggestions[].value` | The query value to use for standardized title lookups. |
+
 ### Notes
 
-- Data comes from ZipRecruiter through Firecrawl Alexandria and is returned as the source publishes it.
+- Returns an empty suggestions array when no matching titles correspond to the submitted prefix.
+- Results are capped at a maximum of 10 suggestions per request, with no pagination parameters.
+- Normalized title values from this endpoint can be passed into [ziprecruiter/search-jobs](/apis/ziprecruiter/search-jobs) or [ziprecruiter/salary](/apis/ziprecruiter/salary).
+- Data comes from ZipRecruiter and is returned as the source publishes it.
 
 ### Pricing
 

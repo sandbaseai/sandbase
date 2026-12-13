@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/fec/committee-totals` with the body a
 
 ## Details
 
-Financial totals for one FEC committee per two-year cycle, summed from its F3, F3P or F3X reports: receipts, contributions (individual itemized and unitemized, PAC, party, candidate), loans, transfers, disbursements, operating expenditures, independent expenditures, cash on hand and debts, with the coverage dates of the latest report. Newest cycle first.
+This API returns financial summary totals aggregated per two-year election cycle for a single Federal Election Commission (FEC) committee. It calculates sums from Form 3, Form 3P, or Form 3X filings, covering receipts, contributions, disbursements, cash on hand, and debts. Requests require a valid FEC committee ID and support optional election cycle and pagination parameters.
 
-### When to use
+### Use cases
 
-How much a campaign, PAC or party committee raised, spent and has on hand in a cycle. Use the candidate's principal committee ID for a candidate.
+- Track the total fundraising and spending totals of a candidate's principal campaign committee over successive election cycles.
+- Evaluate the financial strength of a political action committee (PAC) by checking its ending cash on hand and outstanding debts.
+- Compare the ratio of itemized versus unitemized small-dollar individual contributions across multiple campaign cycles.
+- Retrieve high-level financial benchmarks before looking up itemized expenses in the [fec/disbursements](/apis/fec/disbursements) endpoint.
 
 ### Request
 
@@ -164,9 +167,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].cycle` | The two-year election cycle represented by its ending even year, such as 2024 for the 2023–2024 cycle. |
+| `records[].receipts` | Total gross funds received by the committee during the cycle in US dollars. |
+| `records[].disbursements` | Total gross funds spent or paid out by the committee during the cycle in US dollars. |
+| `records[].contributions` | Total contributions received from all entities including individuals, political committees, and party organizations in US dollars. |
+| `records[].individual_itemized_contributions` | Total contributions in US dollars from individuals that meet the FEC threshold for itemization on Schedule A. |
+| `records[].individual_unitemized_contributions` | Total small-dollar contributions in US dollars from individuals that fall below the itemization threshold. |
+| `records[].last_cash_on_hand_end_period` | Cash on hand balance in US dollars at the close of the most recent report filed in that cycle. |
+| `records[].last_debts_owed_by_committee` | Total outstanding debt in US dollars owed by the committee as reported on the most recent filing. |
+| `records[].coverage_end_date` | The closing date of the reporting period for the latest filing included in the totals, in ISO 8601 format. |
+
 ### Notes
 
-- Data comes from FEC through Firecrawl Alexandria and is returned as the source publishes it.
+- The committee_id parameter must follow the FEC format consisting of the letter C followed by eight digits (e.g., C00500843).
+- Results are ordered with the newest election cycle first.
+- Pagination is 1-based using page and per_page (up to 100); next_page provides the integer for the subsequent page or null when on the final page.
+- To find the primary committee ID for a specific candidate, query the [fec/committees](/apis/fec/committees) endpoint first.
+- Data comes from FEC and is returned as the source publishes it.
 
 ### Pricing
 

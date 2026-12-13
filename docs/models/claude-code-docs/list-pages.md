@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/claude-code-docs/list-pages` with the
 
 ## Details
 
-The Claude Code docs page index (llms.txt) as records: title, page path, URL, Markdown URL, description and navigation group. Filter by `q` (title, path or description) and `group`; paginated with `limit`/`offset`.
+This API returns an index of Claude Code documentation pages, including page titles, URLs, Markdown source URLs, descriptions, and navigation hierarchy. All query parameters are optional, allowing requests to filter by keyword and navigation group or paginate using limit and offset.
 
-### When to use
+### Use cases
 
-To discover every Claude Code docs page, or the pages of one area such as Agent SDK, Plugins or Configuration, before reading them with get_page.
+- List all documentation pages within a specific navigation group like Agent SDK or Plugins.
+- Discover page URLs and Markdown URLs before fetching full content using get-page.
+- Search for documentation topics matching a keyword across titles, paths, and descriptions.
+- Build a local table of contents or sitemap of the Claude Code documentation.
 
 ### Request
 
@@ -122,9 +125,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of page records returned in the current response. |
+| `next_offset` | The offset value to use in the next request to fetch the following page of results, or null if there are no more pages. |
+| `total_count` | The total number of documentation pages matching the query criteria. |
+| `pages[].title` | The human-readable title of the documentation page. |
+| `pages[].slug` | The URL slug identifier for the documentation page. |
+| `pages[].url` | The canonical web URL of the documentation page. |
+| `pages[].markdown_url` | The direct URL to the raw Markdown version of the page. |
+| `pages[].group` | The full breadcrumb navigation hierarchy for the page formatted as a string delimited by ' > '. |
+| `pages[].group_path` | An array of strings representing each level in the page's navigation path. |
+| `pages[].description` | A short summary or excerpt describing the contents of the page. |
+
 ### Notes
 
-- Data comes from Claude Code Docs through Firecrawl Alexandria and is returned as the source publishes it.
+- Results default to 100 items per request and can be paginated by passing the next_offset value into the offset parameter.
+- The q parameter performs a case-insensitive substring search across the page title, slug path, and description.
+- Use the page slugs or URLs discovered here with [claude-code-docs/get-page](/apis/claude-code-docs/get-page) to retrieve the complete page content.
+- Data comes from Claude Code Docs and is returned as the source publishes it.
 
 ### Pricing
 

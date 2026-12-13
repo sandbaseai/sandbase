@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/insider-transactions-status
 
 ## Details
 
-Version check of one quarterly insider transactions data set (Forms 3/4/5, YYYYqN_form345.zip): the ZIP URL as linked on the SEC's data-sets page (never templated; the path moved in 2026Q2), Last-Modified, Content-Length and the publication id derived from them, plus every quarter the page offers. With include_hash the ZIP (8 to 15 MB) is downloaded for its SHA-256, table list and SUBMISSION row count. Without a quarter, the newest.
+This endpoint returns status metadata, file URLs, publication timestamps, and file sizes for quarterly SEC EDGAR insider transaction data sets (Forms 3, 4, and 5). It takes an optional quarter identifier and an optional boolean flag to download and inspect archive contents. When no quarter is provided, the API defaults to the most recently published quarter.
 
-### When to use
+### Use cases
 
-To learn which quarters exist and whether a quarter was re-posted before insider_transactions_list, or to hand the file URL to a downstream that reads the ZIP itself.
+- Check which quarterly insider transaction data sets are currently published and available for download.
+- Detect whether a quarterly archive has been updated or re-posted before pulling records via insider transaction query endpoints.
+- Retrieve the exact download URL and file size to ingest the raw quarterly ZIP archive into internal storage pipelines.
+- Inspect the SHA-256 hash and internal table row counts of a quarterly archive to verify file integrity.
 
 ### Request
 
@@ -110,9 +113,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `available_quarters` | List of quarterly data set identifiers currently published and available on the SEC data sets page, formatted as YYYYqN. |
+| `latest_quarter` | The quarter identifier for the most recent data set found on the source page. |
+| `quarter` | The quarter identifier evaluated for this response, matching the requested quarter or defaulting to the latest. |
+| `file_url` | Direct URL to download the quarterly ZIP archive containing Forms 3, 4, and 5 data. |
+| `published_at` | Last-Modified timestamp of the data set file reported by the host server, in ISO 8601 UTC format. |
+| `publication_id` | Unique composite identifier constructed from the quarter, publication timestamp, and file size in bytes. |
+| `size_bytes` | Total size of the compressed quarterly ZIP file in bytes. |
+| `content_hash` | SHA-256 hash of the quarterly archive, populated only when include_hash is set to true. |
+| `readme_url` | Direct URL to the official SEC documentation PDF explaining the data set schema and layout. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- The quarter parameter must match the case-insensitive format ^[0-9]{4}[qQ][1-4]$ (e.g., 2026q3).
+- By default, the endpoint performs a HEAD request; setting include_hash to true downloads the 8 to 15 MB ZIP to compute content_hash, tables, and record_count.
+- Check this endpoint to verify publication versions before querying granular rows with [sec-edgar/insider-transactions-list](/apis/sec-edgar/insider-transactions-list) or [sec-edgar/insider-transactions-get](/apis/sec-edgar/insider-transactions-get).
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

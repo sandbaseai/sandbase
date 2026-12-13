@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/fireround/news-latest` with the body 
 
 ## Details
 
-One page of articles under `data`, newest first, with `next_cursor` beside it (null on the last page).
+Returns a paginated list of recent press articles and newswire coverage tracking startup funding rounds, ordered newest first. It takes optional filters for publication timeframes, industry sectors, company identifiers, search terms, and page size.
 
-### When to use
+### Use cases
 
-The latest startup funding news: articles from press and newswires about the rounds Fireround tracks, newest first, each with its publisher, date, and the rounds it reports (company, amount, stage, lead investors). Use for what's happening in startup funding today or this week, or the coverage of one company's raise.
+- Track press coverage and newswire announcements for startup funding rounds published today or this week.
+- Monitor recent funding articles related to specific industries like fintech or biotech.
+- Retrieve historical and current press mentions of funding rounds for a specific company domain.
+- Feed an internal news dashboard with structured round data extracted from press releases.
 
 ### Request
 
@@ -129,9 +132,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].title` | Headline of the published news article. |
+| `data[].url` | Direct URL to the full news article or press release. |
+| `data[].published_on` | Date the article was published in YYYY-MM-DD format. |
+| `data[].publisher` | Domain name of the publication or newswire outlet. |
+| `data[].rounds[].company` | Name of the company that raised the funding round mentioned in the article. |
+| `data[].rounds[].amount.usd_millions` | Funding amount normalized to millions of US dollars. |
+| `data[].rounds[].stage` | Normalized investment stage code, such as series_a or series_b. |
+| `data[].rounds[].lead_investors[]` | Names of venture firms or investors identified as leading the round. |
+| `data[].rounds[].evidence` | Extracted excerpt from the article text supporting the round details. |
+| `next_cursor` | Opaque cursor string to pass into the cursor parameter for the next page, or null on the final page. |
+
 ### Notes
 
-- Data comes from Fireround through Firecrawl Alexandria and is returned as the source publishes it.
+- The `since` parameter accepts relative windows such as `7d` or `30d`, shortcuts like `today` and `yesterday`, or calendar formats like `YYYY-MM-DD` and `YYYY-MM`.
+- To isolate coverage for a single organization, pass its domain or identifier to `company` rather than using `q`, which matches broad keywords across headlines.
+- Pagination is controlled using `limit` (between 1 and 100, default 20) and passing `next_cursor` into `cursor`.
+- To look up company identifiers or review full round histories, use [fireround/companies-search](/apis/fireround/companies-search) and [fireround/rounds-search](/apis/fireround/rounds-search).
+- Data comes from Fireround and is returned as the source publishes it.
 
 ### Pricing
 

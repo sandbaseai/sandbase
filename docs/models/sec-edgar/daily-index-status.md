@@ -57,11 +57,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/daily-index-status` with th
 
 ## Details
 
-Version check of one day's EDGAR daily filings index (master.YYYYMMDD.idx, about 300 KB; index.YYYYMMDD.json with the same rows from 2026-12-07): publication_id is the file's S3 ETag, with Last-Modified, size, SHA-256, row and distinct-filing counts, the days available in the quarter, and the headers of the quarter's weekly full-index rebuild as a hand-off (the only place removals appear). Without a date, the newest published day.
+Returns version metadata, verification hashes, and row counts for a single SEC EDGAR daily filings index. It accepts an optional business date in YYYY-MM-DD format and defaults to the most recently published index. It also provides the status of the quarterly full-index rebuild to track file removals.
 
-### When to use
+### Use cases
 
-To learn which day's index exists before daily_index_list, or to pin a publication.
+- Check whether the daily index for a specific filing date has been generated before triggering data extraction.
+- Pin and verify the integrity of an index file version using its publication ID, ETag, and SHA-256 hash.
+- Inspect the total row count and distinct record count for a specific business day's filings.
+- Retrieve metadata for the weekly full-index rebuild to detect filing deletions and corrections.
 
 ### Request
 
@@ -114,9 +117,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `date` | The filing business date represented by this index, formatted as YYYY-MM-DD. |
+| `publication_id` | The unique publication identifier matching the S3 ETag of the index file. |
+| `content_hash` | The SHA-256 hash string calculated over the body of the index file. |
+| `size_bytes` | The size of the daily index file measured in bytes. |
+| `row_count` | The total number of rows contained in the daily index file. |
+| `record_count` | The count of distinct filings represented in the daily index. |
+| `available_dates_in_quarter[]` | An array of YYYY-MM-DD strings representing all published daily index dates in the current quarter. |
+| `full_index.url` | The direct URL to the quarter's weekly full-index master file used to reconcile removals and revisions. |
+| `published_at` | The timestamp when the daily index was published, formatted as an ISO 8601 UTC string. |
+
 ### Notes
 
-- Data comes from SEC EDGAR through Firecrawl Alexandria and is returned as the source publishes it.
+- The date parameter must match the YYYY-MM-DD format; if omitted, the endpoint defaults to the latest published business day.
+- Daily files generally appear around 22:00 US Eastern on business days and are not generated on weekends or US federal holidays.
+- Filing removals and corrections do not appear in daily indices; diff against the weekly full index or fetch filing rows via [sec-edgar/daily-index-list](/apis/sec-edgar/daily-index-list) and [sec-edgar/daily-index-get](/apis/sec-edgar/daily-index-get).
+- Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing
 

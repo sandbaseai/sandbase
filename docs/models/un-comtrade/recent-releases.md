@@ -57,11 +57,14 @@ Same call via the path form: `POST /v1/api/un-comtrade/recent-releases` with the
 
 ## Details
 
-The most recent dataset releases and revisions published by UN Comtrade (GET /public/v1/getComtradeReleases), newest first as served, optionally filtered to one reporter.
+This API returns the latest trade dataset releases and revisions published by UN Comtrade, sorted with the newest releases first. It accepts an optional reporter code to narrow the feed to a specific country or territory.
 
-### When to use
+### Use cases
 
-What was published or revised in the last days, or whether a given country's new annual or monthly data has landed.
+- Monitor whether new monthly or annual trade data has landed for a monitored market.
+- Detect dataset revisions that require re-running historical trade analysis pipelines.
+- Trigger data ingestion workflows for downstream tools like [un-comtrade/trade-data](/apis/un-comtrade/trade-data).
+- Track publication activity across all reporting countries over recent days.
 
 ### Request
 
@@ -101,9 +104,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of release records returned in the response array. |
+| `observed_at_ms` | The Unix epoch timestamp in milliseconds when the release data was fetched. |
+| `source_url` | The upstream UN Comtrade endpoint URL from which this release list was retrieved. |
+| `releases[]` | A list of recent UN Comtrade dataset publication and revision events. |
+| `releases[].dataset_desc` | The text description of the dataset, typically indicating the country name, trade flow type, and period (YYYYMM or YYYY). |
+| `releases[].date_release` | The publication or revision date formatted as an ISO 8601 timestamp (YYYY-MM-DDTHH:mm:ss). |
+| `releases[].flag_code` | The two-letter ISO country code for the reporting nation. |
+| `releases[].release_type` | The category of the release event, such as 'revised' or initial publication. |
+| `releases[].reporter_code` | The numerical UN M49 country or area code for the reporting entity. |
+
 ### Notes
 
-- Data comes from UN Comtrade through Firecrawl Alexandria and is returned as the source publishes it.
+- The optional `reporter_code` parameter must be a string containing 1 to 4 digits matching a valid UN M49 code.
+- Look up valid numerical country codes using [un-comtrade/reference-codes](/apis/un-comtrade/reference-codes) before filtering.
+- The endpoint does not support offset or page-based pagination; it returns a fixed snapshot of recent releases.
+- Data comes from UN Comtrade and is returned as the source publishes it.
 
 ### Pricing
 

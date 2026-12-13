@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/sam-gov/exclusions-get` with the body
 
 ## Details
 
-One exclusion by SAM Number (the UUID in the extract's `SAM Number` column, served by SAM.gov's view-exclusion-details service), or every exclusion of a UEI or CAGE code (the v4 exclusions API, with the SAM Number resolved through the UI exclusion index). Same record shape as exclusions_list; the `source` field says which service answered.
+This API retrieves SAM.gov exclusion records by specific identifier. It accepts exactly one parameter: an exclusion SAM Number UUID, an entity Unique Entity Identifier (UEI), or a CAGE code.
 
-### When to use
+### Use cases
 
-Look up one exclusion record, or check whether a registrant is excluded.
+- Retrieve the full exclusion details for a specific record using its SAM Number UUID.
+- Verify whether a vendor with a known Unique Entity Identifier (UEI) is excluded from federal contracting.
+- Check all active exclusion records tied to a supplier's 5-character CAGE code.
+- Cross-check exclusion identifiers retrieved from [sam-gov/exclusions-list](/apis/sam-gov/exclusions-list) to inspect complete exclusion records.
 
 ### Request
 
@@ -110,9 +113,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List containing execution metadata, provider identifiers, and returned data or error details for the request. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier representing the query execution. |
+| `alexandria[].capability` | Internal capability or endpoint identifier executed, such as 'opportunities/exclusions_get'. |
+| `alexandria[].error.code` | Machine-readable error classification string returned when the request fails. |
+| `alexandria[].error.message` | Human-readable explanation describing the cause of the failure or missing parameters. |
+| `alexandria[].error.status` | Numeric HTTP error status code representing the outcome of the query. |
+| `alexandria[].provider` | Name of the data provider fulfilling the request, such as 'sam-gov'. |
+| `alexandria[].providerRequestId` | UUID assigned by the provider to track this specific request execution. |
+
 ### Notes
 
-- Data comes from SAM.gov through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests must supply exactly one search parameter: `sam_number`, `uei_sam`, or `cage_code`. Supplying none or more than one results in a 400 validation error.
+- Parameter formatting requires `sam_number` to be a valid 36-character UUID, `uei_sam` to be a 12-character alphanumeric string, and `cage_code` to be a 5-character alphanumeric string.
+- For bulk querying or broader screening across multiple entities, consider using [sam-gov/exclusions-list](/apis/sam-gov/exclusions-list) or [sam-gov/exclusions-status](/apis/sam-gov/exclusions-status).
+- Data comes from SAM.gov and is returned as the source publishes it.
 
 ### Pricing
 

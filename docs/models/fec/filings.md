@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/fec/filings` with the body above minu
 
 ## Details
 
-Reports and statements filed with the FEC (F3/F3P/F3X financial reports, F24/F5 independent-expenditure reports, F1/F2 registrations and others), newest receipt first. Filter by committee, candidate, filer name, form, report type, report year, cycle, receipt date range or most-recent version. Rows include coverage dates, summary totals, amendment state and links to the filed PDF, HTML, .fec and CSV.
+Returns financial reports, registration statements, and disclosure filings submitted to the Federal Election Commission, sorted with the newest receipt dates first. It accepts filters such as committee ID, candidate ID, form type, report type, two-year election cycle, and receipt date ranges. Each record includes filing metadata, financial summary amounts, amendment tracking, and links to source files in PDF, HTML, CSV, and FEC formats.
 
-### When to use
+### Use cases
 
-List a committee's or candidate's FEC filings, find the latest quarterly report, or get links to the filed documents.
+- Retrieve the latest quarterly financial summary filings for a specific campaign committee.
+- Track the full amendment history and revisions for an individual FEC report.
+- Obtain direct download links to filed PDF, CSV, and raw FEC format report documents.
+- Monitor incoming independent-expenditure reports or registration forms filed within a specific date window.
 
 ### Request
 
@@ -188,9 +191,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].file_number` | Unique integer identifier assigned to the filing by the FEC. |
+| `records[].form_type` | The FEC form designation code, such as F3, F3X, or F1. |
+| `records[].receipt_date` | The date and time the report was received by the FEC, formatted as an ISO 8601 string. |
+| `records[].coverage_start_date` | The starting date of the financial activity covered by the report, in YYYY-MM-DD format. |
+| `records[].coverage_end_date` | The ending date of the financial activity covered by the report, in YYYY-MM-DD format. |
+| `records[].total_receipts` | Total financial receipts reported by the committee for the reporting period in US dollars. |
+| `records[].total_disbursements` | Total disbursements spent by the committee during the reporting period in US dollars. |
+| `records[].cash_on_hand_end_period` | Cash balance remaining at the close of the reporting period in US dollars. |
+| `records[].most_recent` | Boolean flag indicating whether this filing is the current active version rather than an amended predecessor. |
+| `records[].pdf_url` | Direct URL to download the filed report as a PDF document. |
+
 ### Notes
 
-- Data comes from FEC through Firecrawl Alexandria and is returned as the source publishes it.
+- To view committee details or candidate profiles associated with filing IDs, refer to [fec/committees](/apis/fec/committees) and [fec/candidates](/apis/fec/candidates).
+- Pagination is 1-based using `page` and `per_page` (maximum 100 rows per page), with subsequent requests taking the integer returned in `next_page`.
+- Dates for `min_receipt_date` and `max_receipt_date` must use the YYYY-MM-DD format.
+- Setting `most_recent` to true excludes superseded filings and only returns the final amended report version.
+- Data comes from FEC and is returned as the source publishes it.
 
 ### Pricing
 

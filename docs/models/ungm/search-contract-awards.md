@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/ungm/search-contract-awards` with the
 
 ## Details
 
-Search contract awards published by UN organizations on UNGM, 15 per page: title, description, reference and supplier text, award date range, awarding agencies (abbreviation or id), beneficiary and supplier countries (name or id). Each row carries the contract award id, title, supplier, award date, agency abbreviation, reference and beneficiary country.
+This API searches contract awards published by United Nations organizations on the United Nations Global Marketplace (UNGM). It returns paginated award summaries, including supplier names, awarding agencies, contract references, award dates, and beneficiary countries. All request parameters are optional, allowing users to filter by agency, date range, location, reference, or text keywords.
 
-### When to use
+### Use cases
 
-To find who won UN contracts, by supplier name, agency, country or award window; pass a row's `contract_award_id` to get_contract_award for the full award with contract value, description, suppliers, contacts and UNSPSC codes.
+- Track which vendors have won UN contracts within specific countries or agencies.
+- Monitor contract awards won by a specific supplier using keyword matching.
+- Audit UN procurement activity within a specified date window.
+- Retrieve contract award IDs to look up detailed award records.
 
 ### Request
 
@@ -142,9 +145,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of award records returned in the current response page. |
+| `has_next` | Boolean indicator showing whether additional pages of results are available. |
+| `page` | The current 1-based page number of the search results. |
+| `records[].contract_award_id` | The unique integer identifier assigned to the contract award on UNGM. |
+| `records[].agency` | The abbreviation of the awarding UN organization, such as ILO or UNOPS. |
+| `records[].award_date` | The date the contract was awarded, formatted as ISO YYYY-MM-DD. |
+| `records[].beneficiary_country` | The English name of the beneficiary country or territory receiving the goods or services. |
+| `records[].supplier` | The legal name of the entity awarded the contract. |
+| `records[].reference` | The tender or internal procurement reference code associated with the award. |
+| `records[].source_url` | The direct URL to the contract award page on the public UNGM portal. |
+
 ### Notes
 
-- Data comes from UNGM through Firecrawl Alexandria and is returned as the source publishes it.
+- Results are paginated at 15 records per page, controlled via the 1-based `page` request parameter.
+- Date filters `award_from` and `award_to` require strings matching the ISO `YYYY-MM-DD` format.
+- Agencies and countries accept either UNGM numeric IDs or standardized names and abbreviations.
+- Pass a record's `contract_award_id` to [ungm/get-contract-award](/apis/ungm/get-contract-award) to retrieve full contract values, UNSPSC codes, and contact details.
+- Data comes from UNGM and is returned as the source publishes it.
 
 ### Pricing
 

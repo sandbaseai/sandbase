@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/openstreetmap/notes` with the body ab
 
 ## Details
 
-Map notes (user-reported problems) in a bounding box from the OSM API v0.6 (`GET /api/0.6/notes.json?bbox=`): position, status, creation date and the comment thread. `closed_days` controls how long ago a closed note may have been closed to still appear (0 = open notes only, -1 = all). Source limit: bbox area at most 25 square degrees.
+This API retrieves user-submitted OpenStreetMap notes and issue reports within a specified geographic bounding box, including their location, status, timestamps, and comment threads. Requests require a `bbox` parameter consisting of WGS84 coordinates in `min_lon,min_lat,max_lon,max_lat` order. You can optionally filter notes based on days since closure and restrict the total number of returned entries.
 
-### When to use
+### Use cases
 
-Find open data-quality reports in an area before or after importing it.
+- Audit an area for unresolved mapping errors before importing external geographic datasets.
+- Monitor user-reported road closures, missing trails, or incorrect points of interest in a target city.
+- Inspect the comment history of resolved map notes to verify historical corrections.
+- Display localized map problem markers inside custom mapping and field verification tools.
 
 ### Request
 
@@ -112,9 +115,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | List of responses or operation outputs returned by the provider. |
+| `alexandria[].alexandriaId` | Unique string identifier assigned to this request transaction. |
+| `alexandria[].capability` | The capability namespace executed for this query, such as places/notes. |
+| `alexandria[].error.code` | Machine-readable error type identifier, such as invalid_option. |
+| `alexandria[].error.message` | Human-readable description explaining why the request failed, including validation details. |
+| `alexandria[].error.status` | HTTP status code representing the error state, such as 400. |
+| `alexandria[].provider` | The upstream data provider that handled the request, here openstreetmap-org. |
+
 ### Notes
 
-- Data comes from OpenStreetMap through Firecrawl Alexandria and is returned as the source publishes it.
+- The `bbox` parameter must be formatted as four comma-separated numbers (`min_lon,min_lat,max_lon,max_lat`) and must not exceed a total area of 25 square degrees.
+- Set `closed_days` to `0` to retrieve open notes only, or `-1` to include all closed notes regardless of when they were resolved.
+- To extract raw map features like nodes, ways, and relations within the same area instead of user notes, use [openstreetmap/map-bbox](/apis/openstreetmap/map-bbox).
+- Data comes from OpenStreetMap and is returned as the source publishes it.
 
 ### Pricing
 

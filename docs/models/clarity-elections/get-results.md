@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/clarity-elections/get-results` with t
 
 ## Details
 
-Every contest of one election with candidates, parties, votes, percentages, vote-for count, precincts reporting, registered voters and ballots cast where published, and the winner, recount and runoff flags the office sets; optional contest-name and category filters. State sites also list each participating county's election id, upload version and last update time. Reads the newest upload (current_ver.txt) unless version is pinned; three GETs.
+Returns contest results, candidate vote totals, turnout figures, and winner or recount flags for a specified Clarity election. Requests require either a direct Clarity results page URL or a two-letter state code and numeric election ID. Optional filters allow scoping results by contest name, ballot section category, or specific upload version.
 
-### When to use
+### Use cases
 
-Election-night or canvass results for a county or state on Clarity, including down-ballot and local races (city council, school board, ballot questions) national outlets skip. Poll by re-calling: election.version changes with each upload.
+- Tracking vote counts and precinct reporting percentages on election night across county and statewide races.
+- Monitoring local races such as school board, city council, and ballot measures not tracked by national news outlets.
+- Auditing official post-election canvass figures, turnout statistics, and recount declarations.
+- Polling for new results over time by checking if the returned upload version has incremented.
 
 ### Request
 
@@ -118,9 +121,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique alphanumeric string identifying the execution record. |
+| `alexandria[].capability` | The specific operation executed, such as elections/get_results. |
+| `alexandria[].error.code` | Machine-readable string classifying the failure when a request fails validation. |
+| `alexandria[].error.message` | Human-readable explanation of why the input parameters were rejected. |
+| `alexandria[].error.status` | HTTP status code representing the error, such as 400 for bad input. |
+| `alexandria[].provider` | Internal system slug indicating the underlying data service target. |
+| `alexandria[].workflowRunId` | Identifier tracking the backend execution instance for the request. |
+
 ### Notes
 
-- Data comes from Clarity Elections through Firecrawl Alexandria and is returned as the source publishes it.
+- You must provide either a complete results page URL via `url`, or a two-letter `state` code and an `election_id` discoverable via [clarity-elections/list-elections](/apis/clarity-elections/list-elections).
+- For county-specific elections queried without a URL, specify `county` formatted with underscores instead of spaces to match the Clarity URL path segment.
+- By default, the endpoint pulls the most recent vote batch; pass a numeric `version` to lock results to a specific historical upload snapshot.
+- For drill-down data on a single race or district, use [clarity-elections/get-contest-details](/apis/clarity-elections/get-contest-details).
+- Data comes from Clarity Elections and is returned as the source publishes it.
 
 ### Pricing
 

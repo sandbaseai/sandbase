@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/fec/committees` with the body above m
 
 ## Details
 
-Search FEC-registered committees: candidate campaign committees, PACs, super PACs, hybrid PACs and party committees. Filter by name, committee ID, linked candidate, committee type, designation, state, party or cycle. Rows carry type, designation, treasurer, linked candidate IDs and active cycles.
+Returns FEC-registered committees including principal campaign committees, PACs, super PACs, and party committees. Queries accept optional filters such as committee ID, candidate ID, committee type, designation, party, state, cycle, or a text search string. Each record provides registration metadata, filing frequency, active election cycles, and associated candidate IDs.
 
-### When to use
+### Use cases
 
-Resolve a campaign, PAC or party committee to its FEC committee ID, or list the committees linked to a candidate.
+- Look up the official FEC committee ID and principal status for a candidate's campaign committee.
+- List all political action committees and joint fundraising committees registered in a specific state.
+- Find all committees authorized by or affiliated with a particular federal candidate ID.
+- Filter for active super PACs and hybrid PACs operating during a given two-year election cycle.
 
 ### Request
 
@@ -159,9 +162,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].committee_id` | The unique nine-character FEC identification number assigned to the committee. |
+| `records[].name` | The registered legal name of the committee. |
+| `records[].committee_type` | Single-letter code representing the committee structure, such as 'S' for Senate, 'H' for House, or 'O' for super PAC. |
+| `records[].designation` | Single-letter code denoting the committee's role, such as 'P' for principal campaign committee or 'J' for joint fundraiser. |
+| `records[].candidate_ids[]` | FEC candidate IDs directly associated with or supported by this committee. |
+| `records[].cycles[]` | Two-year election cycles, designated by the even ending year, during which the committee was active. |
+| `records[].party` | Three-letter political party abbreviation, such as 'DEM' or 'REP'. |
+| `records[].first_file_date` | The date of the committee's initial filing with the FEC, formatted as YYYY-MM-DD. |
+| `records[].treasurer_name` | Full name of the designated treasurer of record for the committee. |
+| `total_count` | The total number of committee records matching the search criteria across all pages. |
+
 ### Notes
 
-- Data comes from FEC through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination is 1-based using `page` and `per_page` (maximum 100); subsequent pages can be fetched using the value returned in `next_page`.
+- Election cycles are identified by their even-numbered ending year (e.g., 2024 covers the 2023–2024 cycle).
+- Candidate IDs passed in `candidate_id` must match standard FEC formats, such as those returned by the [fec/candidates](/apis/fec/candidates) API.
+- To view aggregate financial receipts and spending for a retrieved committee, query [fec/committee-totals](/apis/fec/committee-totals) using the `committee_id`.
+- Data comes from FEC and is returned as the source publishes it.
 
 ### Pricing
 

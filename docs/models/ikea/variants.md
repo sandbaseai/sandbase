@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/ikea/variants` with the body above mi
 
 ## Details
 
-Read source-linked color/style alternatives of an IKEA product in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts such as /us/en/, /gb/en/, /de/de/, /ae/ar/ or /jp/ja/). Links stay in the same market; partial alternatives only, so fetch each returned URL for its own article and price.
+This API retrieves source-linked style, finish, and color alternatives for an IKEA product across regional storefronts. It accepts a single canonical IKEA product URL matching supported country and language paths. The response provides URLs and labels for each variant within the same market.
 
-### When to use
+### Use cases
 
-Read source-linked color/style alternatives of an IKEA product in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts such as /us/en/, /gb/en/, /de/de/, /ae/ar/ or /jp/ja/). Links stay in the same market; partial alternatives only, so fetch each returned URL for its own article and price.
+- Discovering all available color and finish options for a specific IKEA product listing.
+- Extracting variant URLs to check stock and pricing via downstream requests.
+- Mapping parent-child product relationships to organize catalog hierarchies.
+- Automating catalog indexing across multiple finishes of the same furniture line.
 
 ### Request
 
@@ -108,9 +111,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `source_url` | The canonical IKEA product URL supplied in the request. |
+| `market` | The two-letter country or market code parsed from the product URL storefront. |
+| `language` | The two-letter ISO language code associated with the localized storefront. |
+| `currency` | The three-letter ISO currency code used in the localized market. |
+| `observed_at_ms` | Unix epoch timestamp in milliseconds when the product variant data was captured. |
+| `complete` | Boolean flag indicating whether all linked variants were retrieved. |
+| `records[]` | List of linked product alternatives available for the item. |
+| `records[].label` | The descriptive text identifying the variation, such as color, finish, or material. |
+| `records[].url` | The canonical product page URL for the specific variant in the same market. |
+
 ### Notes
 
-- Data comes from IKEA through Firecrawl Alexandria and is returned as the source publishes it.
+- The input `url` must follow the canonical product URL pattern ending in an 8-digit product ID, without query parameters or URL fragments.
+- All discovered variant URLs remain within the same market and language directory as the input product.
+- Data comes from IKEA and is returned as the source publishes it.
 
 ### Pricing
 

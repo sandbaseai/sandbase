@@ -71,11 +71,14 @@ Same call via the path form: `POST /v1/api/un-comtrade/trade-data` with the body
 
 ## Details
 
-Trade values, quantities and weights from the public preview of UN Comtrade (GET /public/v1/preview/{type}/{freq}/{classification}). One commodity code per call; the API accepts one period per request and silently caps each request at 500 records, so the function issues one request per requested period (up to 12, listed or as a range such as 2012-2019) and reports `truncated` per period. Partner omitted = breakdown by every partner; partner 0 = the reporter's world total. Values are USD as published (CIF for imports, FOB for exports); the full key-gated /data/v1 endpoint is not used.
+This API retrieves international merchandise and services trade data from UN Comtrade, including trade values, weights, and quantities. Requests require at least a reporter country code and a time period, with optional filters for commodity code, partner area, and trade flow. All values are reported in USD as published.
 
-### When to use
+### Use cases
 
-Annual or monthly import/export value, net weight and quantity of one HS/SITC/BEC/EBOPS code (or TOTAL, AG2/AG4/AG6 aggregates) for a reporter, optionally broken down by partner, e.g. China HS6 850440 imports 2012-2019.
+- Tracking annual import values into China across all trading partners for a specific year.
+- Measuring bilateral export flows and net product weight between two countries for an HS-6 commodity code.
+- Analyzing monthly changes in national goods and services imports using aggregate commodity codes.
+- Monitoring long-term trade balance trends for a specific reporter using a multi-year period range.
 
 ### Request
 
@@ -175,9 +178,28 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Total number of trade records returned across all requested periods. |
+| `periods[].period` | The specific year (YYYY) or month (YYYYMM) for which trade data was retrieved. |
+| `periods[].truncated` | Boolean indicating whether the upstream API's 500-record cap was reached for this period. |
+| `records[].primary_value` | Primary trade value in USD, reflecting CIF for imports and FOB for exports. |
+| `records[].flow_code` | Trade flow direction code, such as M for import or X for export. |
+| `records[].cmd_code` | Commodity classification code, such as TOTAL or an HS/SITC product code. |
+| `records[].reporter_code` | UN M49 numeric country code for the reporting entity. |
+| `records[].partner_code` | UN M49 numeric country code for the trading partner, where 0 represents World. |
+| `records[].net_wgt` | Net weight of the traded goods, or null if unrecorded. |
+| `records[].qty` | Reported quantity of goods corresponding to the measurement unit in qty_unit_abbr. |
+
 ### Notes
 
-- Data comes from UN Comtrade through Firecrawl Alexandria and is returned as the source publishes it.
+- Up to 12 periods can be requested in a single call via comma-separated lists or ranges (such as '2012-2019'); each period is fetched individually and capped upstream at 500 records.
+- Setting partner_code to '0' returns the world total for the reporter, while omitting it returns a partner-by-partner breakdown.
+- Country and partner area codes can be validated using the [un-comtrade/reference-codes](/apis/un-comtrade/reference-codes) API.
+- Descriptive text labels (reporter_desc, partner_desc, cmd_desc) will be returned as null unless include_desc is set to true.
+- Data comes from UN Comtrade and is returned as the source publishes it.
 
 ### Pricing
 

@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/fund-letters-investors` wit
 
 ## Details
 
-One firm per row, most covered first. Paginated: the body also carries a `pagination` block with page, pageSize, totalCount, totalPages, hasNextPage and hasPreviousPage.
+Returns a paginated list of investment firms covered in fund letters, sorted descending by total coverage. It accepts optional pagination parameters specifying the page number and page size.
 
-### When to use
+### Use cases
 
-Call to find the investorId for a firm, or to pick firms by style or sector focus before reading any letters. Sorted by coverage, so the most-covered firms come first.
+- Look up unique investor IDs to pass into detailed fund letter queries.
+- Filter institutional managers by investment style, asset class, or sector focus.
+- Identify the most active or heavily covered fund managers based on total thesis count and letter volume.
+- Discover manager principals and team leads associated with specific investment firms.
 
 ### Request
 
@@ -125,9 +128,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].investorId` | Unique string identifier for the investment firm, prefixed with fscl_investor_. |
+| `data[].investorName` | The legal or operating name of the investment firm or publisher. |
+| `data[].investorType` | Internal classification key for the firm type, such as asset_manager or research_publisher. |
+| `data[].letterCount` | Total count of published letters cataloged for this firm. |
+| `data[].thesisCount` | Total number of individual investment theses extracted across all letters from this firm. |
+| `data[].companyCount` | Total number of unique companies discussed across the firm's letters. |
+| `data[].firstPeriod` | The earliest calendar quarter covered by the firm's letters, formatted as YYYYQQ (e.g., 2021Q3). |
+| `data[].styleTags[]` | List of qualitative investment approach tags, such as value, contrarian, or quality_growth. |
+| `data[].principalNames[]` | Names of portfolio managers, lead analysts, or key principals tied to the firm. |
+| `pagination.totalCount` | Total number of investor firms matching the query across all pages. |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- Pagination is 1-indexed via `pageNumber`, with `pageSize` allowing up to 250 records per request and defaulting to 250.
+- Results are pre-sorted by overall coverage volume, placing the most prolific firms first.
+- Use the returned `investorId` values to fetch specific firm profiles and holdings via [fiscal-ai/fund-letters-investor](/apis/fiscal-ai/fund-letters-investor) or query their published letters via [fiscal-ai/fund-letters-list](/apis/fiscal-ai/fund-letters-list).
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 

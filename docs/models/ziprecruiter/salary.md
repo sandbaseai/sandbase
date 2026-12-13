@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/ziprecruiter/salary` with the body ab
 
 ## Details
 
-ZipRecruiter's annual base salary estimate for a job title in a US city (or nationally): 10th/25th/median/75th/90th percentiles in USD per year, from the Occupation JSON-LD of the public /Salaries/<Title>-Salary-in-<City>,<ST> page.
+The ZipRecruiter Salary API returns annual base salary estimates in USD across standard percentiles (10th, 25th, median, 75th, and 90th) for a specified job title. It accepts a required job title and an optional US city and state combination to produce local or national benchmarks. This endpoint provides broad market salary estimates rather than the stated compensation of a specific job posting.
 
-### When to use
+### Use cases
 
-salary benchmark for a title and city; not a posting's salary (that is on the job card).
+- Benchmarking competitive compensation bands for newly created internal job requisitions.
+- Comparing local market salary percentiles against national compensation baselines.
+- Displaying estimated salary ranges on career guidance or job discovery portals.
+- Evaluating regional cost-of-labor variations for a specific job title across US metropolitan areas.
 
 ### Request
 
@@ -131,9 +134,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique string identifier assigned to the processed execution record. |
+| `alexandria[].capability` | The specific capability name invoked for the query, such as 'jobs/salary'. |
+| `alexandria[].error.code` | Machine-readable error classification string, such as 'not_found' when no salary data matches. |
+| `alexandria[].error.message` | Human-readable explanation describing why the request did not return data. |
+| `alexandria[].error.status` | HTTP status code representing the error state, such as 404. |
+| `alexandria[].provider` | Identifier string for the upstream data provider handling the request. |
+| `alexandria[].providerRequestId` | Tracking identifier for the specific request executed against the provider. |
+
 ### Notes
 
-- Data comes from ZipRecruiter through Firecrawl Alexandria and is returned as the source publishes it.
+- To retrieve city-specific estimates, format the location parameter strictly as 'City, ST' with a two-letter state code; omit it entirely to fetch national estimates.
+- If a title does not match an existing public salary record, the API returns an error object with status 404 and code 'not_found'.
+- Use [ziprecruiter/suggest-titles](/apis/ziprecruiter/suggest-titles) to identify standard title keywords, or [ziprecruiter/job](/apis/ziprecruiter/job) if you require the stated compensation listed directly on an individual job posting.
+- Data comes from ZipRecruiter and is returned as the source publishes it.
 
 ### Pricing
 

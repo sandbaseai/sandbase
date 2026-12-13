@@ -68,11 +68,13 @@ Same call via the path form: `POST /v1/api/agoda/search` with the body above min
 
 ## Details
 
-Dated property listing near a landmark (`landmark_id`) or in a city (`city_id`) through Agoda's GraphQL landmarkSearch / citySearch: name, stars, type, page URL, address, coordinates, overall and Agoda-only review score and count, availability, cancellation type and free-cancellation deadline, and the cheapest offer's per-night and whole-stay price both excluding and including taxes and fees, in the requested currency. Paginated by `page`.
+The Agoda Search API returns dated accommodation listings, including pricing, availability, review scores, and coordinates for properties in a target city or near a specific landmark. Requests require either a city ID or a landmark ID, with optional configurations for dates, guest counts, currency, and pagination. It provides property identifiers that connect to deeper property-level detail endpoints.
 
-### When to use
+### Use cases
 
-Compare properties for exact dates and guests; get property ids for the detail functions.
+- Locate properties within proximity of a specific landmark using a landmark identifier.
+- Retrieve property IDs to fetch room configurations and amenities from downstream endpoints.
+- Filter accommodations based on guest party composition, including adult and child counts.
 
 ### Request
 
@@ -128,9 +130,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique internal execution identifier for the request operation. |
+| `alexandria[].capability` | The capability name executed, indicating hotels search functionality. |
+| `alexandria[].error.code` | Machine-readable error classification code when a query fails validation. |
+| `alexandria[].error.message` | Human-readable description explaining why the search parameters were rejected. |
+| `alexandria[].error.status` | HTTP status code integer representing the error state. |
+| `alexandria[].provider` | Identifier indicating the service provider handling the query. |
+| `alexandria[].workflowRunId` | Unique identifier tracking the specific execution run of the workflow. |
+
 ### Notes
 
-- Data comes from Agoda through Firecrawl Alexandria and is returned as the source publishes it.
+- Requests must include at least one of `city_id` or `landmark_id`, which can be retrieved using [agoda/suggest](/apis/agoda/suggest).
+- The `check_in` parameter requires a `YYYY-MM-DD` date format set to today or later, defaulting to 30 days ahead if omitted.
+- Pagination is configured using `page` and `page_size`, though results may include additional sponsored placements on top of the requested size.
+- Property IDs retrieved from search results can be passed to [agoda/property-rooms](/apis/agoda/property-rooms) for room inventory.
+- Data comes from Agoda and is returned as the source publishes it.
 
 ### Pricing
 

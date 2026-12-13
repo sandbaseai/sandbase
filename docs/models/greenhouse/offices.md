@@ -58,11 +58,14 @@ Same call via the path form: `POST /v1/api/greenhouse/offices` with the body abo
 
 ## Details
 
-The offices of an employer's Greenhouse board from the public Job Board API (GET /v1/boards/<token>/offices): id, name, location, hierarchy and the number of open posts per office and per department within it.
+This API retrieves office location data and hierarchy from an employer's Greenhouse job board, including open job counts per office and department. It requires either a Greenhouse board token or a direct job board URL to identify the employer.
 
-### When to use
+### Use cases
 
-To discover office ids for search or to see where an employer is hiring.
+- Discover office IDs to filter job queries in search endpoints.
+- Map the physical and remote office locations where an employer is actively hiring.
+- Monitor headcount growth by analyzing open role counts across regional offices.
+- Inspect hierarchical relationships between corporate headquarters and branch offices.
 
 ### Request
 
@@ -106,9 +109,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[]` | Array of result objects returned for the query operation. |
+| `alexandria[].alexandriaId` | Unique 64-character hexadecimal execution identifier for the request. |
+| `alexandria[].capability` | The specific integration capability invoked, returning 'jobs/offices'. |
+| `alexandria[].error.code` | Machine-readable error category string when a request fails validation. |
+| `alexandria[].error.message` | Human-readable explanation of why the request could not be processed. |
+| `alexandria[].error.status` | HTTP status code representing the error state, such as 400. |
+| `alexandria[].provider` | Service identifier representing the target job board platform, set to 'greenhouse-io'. |
+
 ### Notes
 
-- Data comes from Greenhouse through Firecrawl Alexandria and is returned as the source publishes it.
+- You must pass exactly one identifier: either 'board_token' (a slug matching ^[A-Za-z0-9][A-Za-z0-9_-]{0,99}$) or a full 'url'.
+- Supported URL formats include job-boards.greenhouse.io, boards.greenhouse.io, boards-api.greenhouse.io, and their .eu.greenhouse.io equivalents.
+- Use office identifiers returned by this endpoint to filter job listings in [greenhouse/jobs](/apis/greenhouse/jobs) and [greenhouse/search](/apis/greenhouse/search).
+- Data comes from Greenhouse and is returned as the source publishes it.
 
 ### Pricing
 

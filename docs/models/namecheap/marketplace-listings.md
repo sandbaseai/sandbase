@@ -63,11 +63,13 @@ Same call via the path form: `POST /v1/api/namecheap/marketplace-listings` with 
 
 ## Details
 
-Aftermarket marketplace listings (Spaceship seller hub and BrandStore) for a second-level label as shown in namecheap.com's domain search: buy-it-now, minimum offer and lease-to-own prices with their marketplace entry URLs.
+This API retrieves aftermarket domain listings across Spaceship seller hub and BrandStore for a specified second-level domain (SLD). It accepts a label or domain name along with optional limits and marketplace source filters, returning active pricing models such as buy-it-now, minimum offer, and lease-to-own terms. Each listing includes direct URLs for initiating purchases or offers on the marketplace.
 
-### When to use
+### Use cases
 
-See which registered names on a keyword are for sale and at what asking price. An empty list is a valid answer.
+- Check whether domains matching a specific brand keyword are currently listed for resale across supported marketplaces.
+- Extract direct purchase and negotiation links to automate domain acquisition workflows.
+- Identify flexible financing options by reviewing available lease-to-own installment schedules.
 
 ### Request
 
@@ -138,9 +140,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of marketplace listings returned in the current response. |
+| `total_count` | The total number of available listings matching the query. |
+| `observed_at_ms` | Unix timestamp in milliseconds indicating when the marketplace data was retrieved. |
+| `listings[].domain` | The full domain name offered for sale, including both the SLD and TLD. |
+| `listings[].entry_points.buy_it_now` | Direct URL to add the domain to a shopping cart for immediate purchase. |
+| `listings[].seller_hub.min_offer.amount` | The minimum acceptable offer amount for buyer negotiations. |
+| `listings[].seller_hub.lease_to_own.installment_cycles` | The total count of periodic payment cycles required to complete the lease-to-own contract. |
+| `listings[].seller_hub.lease_to_own.installment_amount.amount` | The payment amount charged per cycle under the lease-to-own agreement. |
+| `listings[].sale_page_enabled` | Boolean flag indicating whether a dedicated landing sale page is active for the listing. |
+
 ### Notes
 
-- Data comes from Namecheap through Firecrawl Alexandria and is returned as the source publishes it.
+- If a full domain name is passed to `sld`, it is automatically stripped down to its first label before searching.
+- When no marketplace listings exist for the queried keyword, the API returns an empty `listings` array with a `count` of 0.
+- To check standard registration availability for unlisted names, use [namecheap/check-domains](/apis/namecheap/check-domains), or browse expiry inventory via [namecheap/auctions](/apis/namecheap/auctions).
+- Data comes from Namecheap and is returned as the source publishes it.
 
 ### Pricing
 

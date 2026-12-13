@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/clinicaltrials/study-dates` with the 
 
 ## Details
 
-Raw status and date metadata for up to 200 known NCT numbers in one request (GET /api/v2/studies?filter.ids=...). Each study returns overallStatus, lastKnownStatus, whyStopped, statusVerifiedDate and the start, primary-completion, completion, first-post and last-change-post date structs with their ACTUAL or ESTIMATED type exactly as the registry states them. NCT numbers the registry does not know are listed in not_found_ids; the call fails with not_found only when none of them is known.
+This API returns status details and milestone dates for up to 200 ClinicalTrials.gov studies in a single request. It provides fields such as overall status, verification dates, and milestone date structures labeled as actual or estimated. The endpoint requires an array of valid NCT identifier strings.
 
-### When to use
+### Use cases
 
-You already have NCT numbers and need to know whether their start and primary completion dates are actual or estimated, or their current status.
+- Verify whether study start and primary completion dates are confirmed actuals or estimated projections.
+- Track status changes and recorded reasons for stopped trials across a batch of known NCT numbers.
+- Synchronize trial milestones and status verification dates into internal clinical databases.
+- Filter a monitored portfolio of studies by their current overall status without fetching full records.
 
 ### Request
 
@@ -110,9 +113,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `alexandria[].alexandriaId` | Unique execution identifier assigned to the operation. |
+| `alexandria[].capability` | The specific capability namespace executed by the request. |
+| `alexandria[].provider` | The upstream data provider identifier. |
+| `alexandria[].error.code` | Machine-readable error classification string. |
+| `alexandria[].error.message` | Human-readable description explaining the validation failure or error condition. |
+| `alexandria[].error.status` | Numeric HTTP status code associated with the error. |
+| `alexandria[].feedbackRef` | Short tracking reference code for reporting execution issues. |
+| `alexandria[].feedbackToken` | Base64-encoded token containing execution metadata for diagnostic support. |
+
 ### Notes
 
-- Data comes from ClinicalTrials.gov through Firecrawl Alexandria and is returned as the source publishes it.
+- Every input item in `nct_ids` must match the regular expression pattern `^[Nn][Cc][Tt][0-9]{8}$`, up to a limit of 200 IDs per request.
+- Duplicate NCT identifiers in the request array are automatically collapsed before processing.
+- If none of the requested IDs exist in the registry, the call returns an error, whereas partially matched sets place unknown IDs into `not_found_ids`.
+- To retrieve comprehensive trial protocol and outcome data beyond status and dates, use [clinicaltrials/study](/apis/clinicaltrials/study).
+- Data comes from ClinicalTrials.gov and is returned as the source publishes it.
 
 ### Pricing
 

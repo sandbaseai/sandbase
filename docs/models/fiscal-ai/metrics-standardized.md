@@ -51,11 +51,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/metrics-standardized` with 
 
 ## Details
 
-One standardized metric per row, across every reporting template.
+This endpoint returns the complete catalog of standardized financial metrics available across all reporting templates. It requires no request parameters or company identifiers, providing a reference list to look up metric IDs before querying financial statements.
 
-### When to use
+### Use cases
 
-Call to find the standardized metric id for a concept before requesting statements, rather than guessing at a name. Free, and takes no company.
+- Look up valid standardized metric IDs before requesting standardized income statements or balance sheets.
+- Determine which reporting templates support a specific metric such as Gross Profit or Total Revenues.
+- Check metric metadata to confirm whether a data point represents currency or a point-in-time snapshot.
+- Build internal data mappings between standardized financial concepts and proprietary reporting schemas.
 
 ### Request
 
@@ -91,9 +94,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `metrics[]` | List of available standardized financial metric definitions. |
+| `metrics[].headers` | Array of parent headers or groupings under which the metric appears in financial statement layouts. |
+| `metrics[].isCurrency` | Boolean indicating whether the metric value is denominated in a currency. |
+| `metrics[].isPointInTime` | Boolean indicating whether the metric represents a specific point in time rather than a period of time. |
+| `metrics[].metricFormat` | The data format of the metric, such as 'number'. |
+| `metrics[].metricName` | The human-readable display name of the metric. |
+| `metrics[].reportingTemplates[]` | The industry reporting templates that include this metric, such as Standard, Capital Markets, Insurance, or Utilities. |
+| `metrics[].standardizedMetricId` | The unique snake_case identifier used to query this metric in financial statement endpoints. |
+| `metrics[].statementType` | The financial statement where the metric appears, such as 'Income Statement'. |
+
 ### Notes
 
-- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+- The endpoint takes an empty JSON object as its request body and requires no query parameters or company identifiers.
+- Use the returned `standardizedMetricId` values when querying endpoints like [fiscal-ai/financials-income-statement](/apis/fiscal-ai/financials-income-statement) and [fiscal-ai/financials-balance-sheet](/apis/fiscal-ai/financials-balance-sheet).
+- To view standardized metrics filtered or grouped by specific industry templates, refer to [fiscal-ai/metrics-standardized-by-template](/apis/fiscal-ai/metrics-standardized-by-template).
+- Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing
 
