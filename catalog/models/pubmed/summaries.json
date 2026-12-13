@@ -1,0 +1,61 @@
+{
+  "name": "pubmed/summaries",
+  "display_name": "PubMed Summaries",
+  "type": "api",
+  "vendor": "PubMed",
+  "vendor_slug": "pubmed",
+  "description": "Batch lookup of bibliographic metadata for known ids (from `search`, `related`, a reference list or a DOI resolved with `resolve_ids`).",
+  "tags": [
+    "api",
+    "pubmed",
+    "research"
+  ],
+  "capabilities": [
+    "api",
+    "pubmed",
+    "research"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pubmed/summaries"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "ids"
+    ],
+    "properties": {
+      "db": {
+        "type": "string",
+        "example": "pubmed",
+        "description": "Entrez database: `pubmed` (citations and abstracts) or `pmc` (PubMed Central full-text articles)."
+      },
+      "ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "1 to 50 identifiers."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# PubMed Summaries API\n\nDocument summaries for up to 50 PMIDs (or PMCIDs with `db=pmc`) in one NCBI E-utilities esummary call (ep-18): title, authors, journal, publication and e-publication dates, volume/issue/pages, publication types, languages, PMID/PMCID/DOI, PMC cited-by count and record status. Ids PubMed does not know are listed in `missing`; when none resolve the result is `not_found`.\n\n## When to use\n\nBatch lookup of bibliographic metadata for known ids (from `search`, `related`, a reference list or a DOI resolved with `resolve_ids`). Use `article` when you need the abstract or MeSH headings.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pubmed/summaries\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"ids\": [\"[]\"]}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `db` | string | No | Entrez database: `pubmed` (citations and abstracts) or `pmc` (PubMed Central full-text articles). |\n| `ids` | array<string> | Yes | 1 to 50 identifiers. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"db\": \"pubmed\",\n  \"missing\": [],\n  \"observed_at_ms\": 1790282883199,\n  \"records\": [\n    {\n      \"authors\": [\n        \"Nejat N\"\n      ],\n      \"cited_by_count_pmc\": null,\n      \"db\": \"pubmed\",\n      \"doi\": \"10.64898/2026.09.14.751565\",\n      \"epub_date\": \"2026 Sep 17\",\n      \"id\": \"42779897\",\n      \"issue\": null,\n      \"journal\": \"bioRxiv\",\n      \"journal_full\": \"bioRxiv : the preprint server for biology\",\n      \"languages\": [\n        \"eng\"\n      ],\n      \"last_author\": \"Rasgon JL\",\n      \"pages\": null,\n      \"pmcid\": \"PMC13596310\",\n      \"pmid\": \"42779897\",\n      \"pub_date\": \"2026 Sep 17\",\n      \"publication_types\": [\n        \"Journal Article\"\n      ],\n      \"record_status\": \"PubMed\",\n      \"title\": \"Infectious transgenesis in arthropods.\",\n      \"url\": \"https://pubmed.ncbi.nlm.nih.gov/42779897/\",\n      \"volume\": null\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from PubMed through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pubmed/summaries",
+  "created_at": "2026-12-13T07:31:09.905Z"
+}

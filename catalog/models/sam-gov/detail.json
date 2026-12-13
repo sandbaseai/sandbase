@@ -1,0 +1,66 @@
+{
+  "name": "sam-gov/detail",
+  "display_name": "SAM.gov Detail",
+  "type": "api",
+  "vendor": "SAM.gov",
+  "vendor_slug": "sam-gov",
+  "description": "Fetch one US federal tender or solicitation (SAM.gov contract opportunity) by its 32-character notice id (the id in https://sam.gov/opp/{id}/view): full description, deadlines, NAICS, set-aside, place of performance,…",
+  "tags": [
+    "api",
+    "sam-gov",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "sam-gov",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sam-gov/detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "opportunity_id"
+    ],
+    "properties": {
+      "fresh": {
+        "type": "boolean",
+        "example": false,
+        "description": "Always true in practice: every call goes to SAM.gov live with a cache-busting parameter; the workflow keeps no cache."
+      },
+      "opportunity_id": {
+        "type": "string",
+        "example": "a9da8c51e84a4b72a9897a6f483845e3",
+        "description": "SAM.gov notice id. Each published version (original or amendment) has its own id; is_latest/latest_opportunity_id in the record point at the current version. Pattern: ^[0-9a-fA-F]{32}$."
+      },
+      "include_history": {
+        "type": "boolean",
+        "example": false,
+        "description": "Include the version history (original notice and every amendment) as record.history."
+      },
+      "include_attachments": {
+        "type": "boolean",
+        "example": false,
+        "description": "List attachments (title, download URL, size, type). Contents are never fetched."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# SAM.gov Detail API\n\nFetch one US federal tender or solicitation (SAM.gov contract opportunity) by its 32-character notice id (the id in https://sam.gov/opp/{id}/view): full description, deadlines, NAICS, set-aside, place of performance, points of contact, award data, attachments (titles and download URLs only) and optionally the amendment history.\n\n## When to use\n\nFetch one US federal tender or solicitation (SAM.gov contract opportunity) by its 32-character notice id (the id in https://sam.gov/opp/{id}/view): full description, deadlines, NAICS, set-aside, place of performance, points of contact, award data, attachments (titles and download URLs only) and optionally the amendment history.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sam-gov/detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"opportunity_id\": \"a9da8c51e84a4b72a9897a6f483845e3\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `fresh` | boolean | No | Always true in practice: every call goes to SAM.gov live with a cache-busting parameter; the workflow keeps no cache. |\n| `include_attachments` | boolean | No | List attachments (title, download URL, size, type). Contents are never fetched. |\n| `include_history` | boolean | No | Include the version history (original notice and every amendment) as record.history. |\n| `opportunity_id` | string | Yes | SAM.gov notice id. Each published version (original or amendment) has its own id; is_latest/latest_opportunity_id in the record point at the current version. Pattern: ^[0-9a-fA-F]{32}$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"complete\": true,\n  \"fresh\": true,\n  \"next_cursor\": null,\n  \"records\": [\n    {\n      \"agency\": {\n        \"id\": \"500020367\",\n        \"name\": \"500020367\"\n      },\n      \"archive\": {\n        \"date\": \"2026-09-30\",\n        \"type\": \"auto15\"\n      },\n      \"attachments\": [],\n      \"attachments_retrieved\": false,\n      \"award\": null,\n      \"classification_code\": \"J041\",\n      \"description\": \"Combined Synopsis/Solicitation\\n\\nAFLCMC/PZI Installation Contracting Support\\n\\nWright Patterson AFB, OH 45433\\n\\nDate: 2 SEP 2026\\n\\nTitle: AFIT HVAC CLEANING\\n\\nReq...\",\n      \"description_is_excerpt\": false,\n      \"detail_level\": \"full\",\n      \"history\": null,\n      \"is_active\": true,\n      \"is_amendment\": false,\n      \"is_archived\": false,\n      \"is_cancelled\": false,\n      \"is_latest\": false,\n      \"latest_opportunity_id\": \"e4b01867044a4f0b9b56d506297ba84b\",\n      \"modification_count\": null,\n      \"naics_codes\": [\n        \"561790\"\n      ],\n      \"notice_type\": \"combined_synopsis_solicitation\",\n      \"notice_type_code\": \"k\",\n      \"notice_type_label\": \"Combined Synopsis/Solicitation\",\n      \"office\": null,\n      \"opportunity_id\": \"a9da8c51e84a4b72a9897a6f483845e3\",\n      \"organization_hierarchy\": [],\n      \"parent_opportunity_id\": null,\n      \"place_of_performance\": {\n        \"city\": {\n          \"code\": \"OH-05\",\n          \"name\": \"Wright Patterson AFB\"\n        },\n        \"country\": {\n          \"code\": \"USA\",\n          \"name\": \"UNITED STATES\"\n        },\n        \"state\": {\n          \"code\": \"OH\",\n          \"name\": \"Ohio\"\n        },\n        \"street_address\": null,\n        \"zip\": \"45433\"\n      },\n      \"points_of_contact\": [\n        {\n          \"email\": \"contact@example.gov\",\n          \"name\": \"Adam Holden\",\n          \"phone\": null,\n          \"title\": null,\n          \"type\": \"primary\"\n        }\n      ],\n      \"previous_opportunity_id\": null,\n      \"published_at\": \"2026-09-02T16:47:56Z\",\n      \"response_deadline\": \"2026-09-15T16:00:00Z\",\n      \"response_deadline_date\": \"2026-09-15\",\n      \"response_deadline_local\": \"2026-09-15T12:00:00-04:00\",\n      \"response_timezone\": \"America/New_York\",\n      \"set_aside\": \"SBA\",\n      \"set_aside_label\": \"Total Small Business Set-Aside (FAR 19.5)\",\n      \"solicitation_number\": \"FA860126Q0141\",\n      \"source_status\": \"published\",\n      \"source_url\": \"https://sam.gov/opp/a9da8c51e84a4b72a9897a6f483845e3/view\",\n      \"status\": \"open\",\n      \"title\": \"HVAC CLEANING\",\n      \"updated_at\": \"2026-09-03T14:54:09Z\",\n      \"version\": \"2\"\n    }\n  ],\n  \"retrieved_at\": \"2026-09-09T00:00:00Z\",\n  \"schema_version\": \"1.0.0\",\n  \"source_updated_at\": \"2026-09-03T14:54:09Z\",\n  \"upstream_requests\": 1,\n  \"warnings\": [\n    \"notice a9da8c51e84a4b72a9897a6f483845e3: organization lookup unavailable; agency name falls back to the organization id\"\n  ]\n}\n```\n\n## Notes\n\n- Data comes from SAM.gov through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sam-gov/detail",
+  "created_at": "2026-12-13T07:37:16.46Z"
+}

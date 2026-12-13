@@ -1,0 +1,89 @@
+{
+  "name": "shopify/storefront-lookup-catalog",
+  "display_name": "Shopify Storefront Lookup Catalog",
+  "type": "api",
+  "vendor": "Shopify",
+  "vendor_slug": "shopify",
+  "description": "Look up 1–10 product_ids within store_domain.",
+  "tags": [
+    "api",
+    "shopify",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "shopify",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/shopify/storefront-lookup-catalog"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "store_domain",
+      "product_ids"
+    ],
+    "properties": {
+      "intent": {
+        "type": "string",
+        "description": "Optional shopping preferences or intended use."
+      },
+      "region": {
+        "type": "string",
+        "description": "Buyer's state, province or region, such as CA."
+      },
+      "country": {
+        "type": "string",
+        "description": "Buyer's two-letter country code, such as US, CA or GB, for localized results."
+      },
+      "filters": {
+        "type": "object",
+        "description": "Advanced filters, such as {\"available\":true,\"price\":{\"max\":15000}}. Price amounts use minor currency units: 15000 means USD 150."
+      },
+      "currency": {
+        "type": "string",
+        "description": "Three-letter currency code, such as USD, CAD or GBP."
+      },
+      "language": {
+        "type": "string",
+        "description": "Preferred language tag, such as en or en-US."
+      },
+      "postal_code": {
+        "type": "string",
+        "description": "Buyer's postal or ZIP code for localized results."
+      },
+      "product_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Paste 1–10 product IDs from search in this store. In the web form, separate entries with commas."
+      },
+      "store_domain": {
+        "type": "string",
+        "description": "Store domain, such as `www.lemsshoes.com`. Enter the canonical hostname without https://, a path or port."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Shopify Storefront Lookup Catalog API\n\nProduct records, product metadata and optional messages. Search includes pagination.cursor/has_next_page; repeat the original query with the returned cursor.\n\n## When to use\n\nLook up 1–10 product_ids within store_domain. Use IDs returned by that store's search, not Global Catalog IDs. Inspect messages for unmatched identifiers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/shopify/storefront-lookup-catalog\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"store_domain\": \"www.lemsshoes.com\", \"product_ids\": [\"[]\"]}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `store_domain` | string | Yes | Store domain, such as `www.lemsshoes.com`. Enter the canonical hostname without https://, a path or port. |\n| `product_ids` | array<string> | Yes | Paste 1–10 product IDs from search in this store. In the web form, separate entries with commas. |\n| `country` | string | No | Buyer's two-letter country code, such as US, CA or GB, for localized results. |\n| `currency` | string | No | Three-letter currency code, such as USD, CAD or GBP. |\n| `language` | string | No | Preferred language tag, such as en or en-US. |\n| `region` | string | No | Buyer's state, province or region, such as CA. |\n| `postal_code` | string | No | Buyer's postal or ZIP code for localized results. |\n| `intent` | string | No | Optional shopping preferences or intended use. |\n| `filters` | object | No | Advanced filters, such as {\"available\":true,\"price\":{\"max\":15000}}. Price amounts use minor currency units: 15000 means USD 150. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"products\": [\n    {\n      \"id\": \"<id>\",\n      \"title\": \"<title>\",\n      \"description\": {},\n      \"price_range\": {},\n      \"variants\": [],\n      \"media\": [],\n      \"options\": [],\n      \"url\": \"<url>\",\n      \"handle\": \"<handle>\",\n      \"list_price_range\": {},\n      \"categories\": [],\n      \"tags\": [],\n      \"gift_card\": false,\n      \"collections\": []\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Shopify through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/shopify/storefront-lookup-catalog",
+  "created_at": "2026-12-13T07:42:54.556Z"
+}

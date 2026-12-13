@@ -1,0 +1,57 @@
+{
+  "name": "wayback-machine/content",
+  "display_name": "Wayback Machine Content",
+  "type": "api",
+  "vendor": "Internet Archive",
+  "vendor_slug": "wayback-machine",
+  "description": "Retrieve readable static text and title from an exact archived HTML capture, or the verbatim text of a plain-text, XML/RSS or JSON capture, in any declared charset.",
+  "tags": [
+    "api",
+    "wayback-machine",
+    "web-scraping"
+  ],
+  "capabilities": [
+    "api",
+    "wayback-machine",
+    "web-scraping"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/wayback-machine/content"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "timestamp",
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.firecrawl.dev/",
+        "description": "Url."
+      },
+      "timestamp": {
+        "type": "string",
+        "example": "20240413234824",
+        "description": "Pattern: ^[0-9]{14}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Wayback Machine Content API\n\nRetrieve readable static text and title from an exact archived HTML capture, or the verbatim text of a plain-text, XML/RSS or JSON capture, in any declared charset. PDFs and other binary captures are rejected as invalid input. Use a timestamp from history. Reports the actual timestamp and URL after archive-only redirects. Does not execute JavaScript or load assets; maximum response 2 MiB.\n\n## When to use\n\nRetrieve readable static text and title from an exact archived HTML capture, or the verbatim text of a plain-text, XML/RSS or JSON capture, in any declared charset. PDFs and other binary captures are rejected as invalid input. Use a timestamp from history. Reports the actual timestamp and URL after archive-only redirects. Does not execute JavaScript or load assets; maximum response 2 MiB.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/wayback-machine/content\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"timestamp\": \"20240413234824\", \"url\": \"https://www.firecrawl.dev/\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `timestamp` | string | Yes | Pattern: ^[0-9]{14}$. |\n| `url` | string | Yes | Url. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"actual_timestamp\": \"20240413234824\",\n  \"archive_url\": \"https://web.archive.org/web/20240413234824id_/https://www.firecrawl.dev/\",\n  \"content_type\": \"text/html\",\n  \"exact_timestamp_match\": true,\n  \"original_url\": \"https://www.firecrawl.dev/\",\n  \"requested_timestamp\": \"20240413234824\",\n  \"text\": \"Skip to content\\n🔥\\nFireCrawl\\nPlayground\\nPricing\\nLog In\\nLog In\\nSign Up\\nNew message in: #coach-gtm\\n@CoachGTM: Your meeting prep for Pied Piper < > WindFlow Dyna...\",\n  \"title\": \"Home - FireCrawl\",\n  \"url\": \"https://www.firecrawl.dev/\"\n}\n```\n\n## Notes\n\n- Data comes from Wayback Machine through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/wayback-machine/content",
+  "created_at": "2026-12-13T07:58:05.908Z"
+}

@@ -1,0 +1,137 @@
+{
+  "name": "cargurus/search-listings",
+  "display_name": "CarGurus Search Listings",
+  "type": "api",
+  "vendor": "CarGurus",
+  "vendor_slug": "cargurus",
+  "description": "Finding used vehicles for sale near a US ZIP code, comparing prices against CarGurus' market value, or enumerating trims and counts for a model in an area.",
+  "tags": [
+    "api",
+    "cargurus",
+    "product-data"
+  ],
+  "capabilities": [
+    "api",
+    "cargurus",
+    "product-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/cargurus/search-listings"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "zip"
+    ],
+    "properties": {
+      "zip": {
+        "type": "string",
+        "example": "02139",
+        "description": "5-digit US ZIP code the search radius is centred on. A ZIP the site cannot resolve is invalid_input. Pattern: ^[0-9]{5}$."
+      },
+      "page": {
+        "type": "number",
+        "example": 10,
+        "description": "1-based page number (page 1 carries 18 organic results, later pages 21, plus sponsored tiles); use next_page from the previous result. A page past the last one is invalid_input."
+      },
+      "end_year": {
+        "type": "number",
+        "example": 1900,
+        "description": "Latest model year."
+      },
+      "sort_dir": {
+        "type": "string",
+        "example": "ASC",
+        "description": "Sort direction. Default ASC."
+      },
+      "entity_id": {
+        "type": "string",
+        "description": "CarGurus ontology id to search: a make (m7 = Toyota), model (d292 = Toyota Camry), model year (c33246) or trim (t56819), from suggest_vehicles, list_makes or list_models. Omit to search all vehicles. Pattern: ^[mdct][0-9]{1,9}$."
+      },
+      "max_price": {
+        "type": "number",
+        "example": 10,
+        "description": "Maximum listing price in USD."
+      },
+      "min_price": {
+        "type": "number",
+        "example": 10,
+        "description": "Minimum listing price in USD."
+      },
+      "sort_type": {
+        "type": "string",
+        "example": "BEST_MATCH",
+        "description": "Sort key: BEST_MATCH (default), DEAL_SCORE (best deals first), PRICE, MILEAGE, PROXIMITY, NEWEST_CAR_YEAR, AGE_IN_DAYS (listing age)."
+      },
+      "start_year": {
+        "type": "number",
+        "example": 1900,
+        "description": "Earliest model year."
+      },
+      "max_mileage": {
+        "type": "number",
+        "example": 10,
+        "description": "Maximum odometer miles."
+      },
+      "max_results": {
+        "type": "number",
+        "example": 10,
+        "description": "Return only the first N listings of the page (the site's page is 24 tiles; next_page still advances by site page). Default: the whole page."
+      },
+      "min_mileage": {
+        "type": "number",
+        "example": 10,
+        "description": "Minimum odometer miles."
+      },
+      "distance_miles": {
+        "type": "number",
+        "example": 10,
+        "description": "Search radius in miles; the site offers 10, 25, 50, 75, 100, 150, 200, 500 and 50000 (nationwide). Default 50. Only listings physically within the radius are returned (the site's nationwide store-transfer / home-delivery padding is switched off)."
+      },
+      "transmission_types": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"AUTOMATIC\"]"
+        ],
+        "description": "Transmission filter."
+      },
+      "body_type_group_ids": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "description": "Body style group ids: 0 Coupe, 1 Convertible, 3 Hatchback, 4 Minivan, 5 Pickup Truck, 6 Sedan, 7 SUV / Crossover, 8 Van, 9 Wagon (the numeric part of a listing's body_type_group_id bg<n>)."
+      },
+      "make_model_trim_paths": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Make/model/trim paths as the site encodes them, e.g. [\"m7\", \"m7/d292\"] or [\"m7/d292/XLE AWD\"] (a trims facet value). Usually unnecessary: the site derives them from entity_id."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# CarGurus Search Listings API\n\nSearch CarGurus used-car listings within distance_miles of a US ZIP code. Narrow by ontology entity (make m<n>, model d<n>, trim t<n>) or make_model_trim_paths, price, model year, mileage, body style, transmission and sort order. Returns one page of up to 24 listings (18 on page 1) (id, VIN, title, year/make/model/trim, price in USD with CarGurus' expected price and deal rating, mileage, days on market, distance, colors, powertrain, photo, dealer summary), the total match count, the resolved search location, selected facets with counts (body style, condition, deal rating, transmission, fuel, drivetrain, seller type, color, trims) and the next page number. Sponsored tiles (priority, featured, highlight) are listings marked sponsored=true; a sponsored tile that repeats an organic row on the same page is dropped, as are merchandising cards. Only listings within distance_miles are returned (no nationwide delivery or store-transfer padding).\n\n## When to use\n\nFinding used vehicles for sale near a US ZIP code, comparing prices against CarGurus' market value, or enumerating trims and counts for a model in an area. Chain listing_id into get_listing, entity_id into model_owner_reviews, and use suggest_vehicles or list_makes/list_models to obtain entity ids first.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/cargurus/search-listings\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"zip\": \"02139\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `body_type_group_ids` | array<number> | No | Body style group ids: 0 Coupe, 1 Convertible, 3 Hatchback, 4 Minivan, 5 Pickup Truck, 6 Sedan, 7 SUV / Crossover, 8 Van, 9 Wagon (the numeric part of a listing's body_type_group_id bg<n>). |\n| `distance_miles` | number | No | Search radius in miles; the site offers 10, 25, 50, 75, 100, 150, 200, 500 and 50000 (nationwide). Default 50. Only listings physically within the radius are returned (the site's nationwide store-transfer / home-delivery padding is switched off). |\n| `end_year` | number | No | Latest model year. |\n| `entity_id` | string | No | CarGurus ontology id to search: a make (m7 = Toyota), model (d292 = Toyota Camry), model year (c33246) or trim (t56819), from suggest_vehicles, list_makes or list_models. Omit to search all vehicles. Pattern: ^[mdct][0-9]{1,9}$. |\n| `make_model_trim_paths` | array<string> | No | Make/model/trim paths as the site encodes them, e.g. [\"m7\", \"m7/d292\"] or [\"m7/d292/XLE AWD\"] (a trims facet value). Usually unnecessary: the site derives them from entity_id. |\n| `max_mileage` | number | No | Maximum odometer miles. |\n| `max_price` | number | No | Maximum listing price in USD. |\n| `max_results` | number | No | Return only the first N listings of the page (the site's page is 24 tiles; next_page still advances by site page). Default: the whole page. |\n| `min_mileage` | number | No | Minimum odometer miles. |\n| `min_price` | number | No | Minimum listing price in USD. |\n| `page` | number | No | 1-based page number (page 1 carries 18 organic results, later pages 21, plus sponsored tiles); use next_page from the previous result. A page past the last one is invalid_input. |\n| `sort_dir` | string | No | Sort direction. Default ASC. |\n| `sort_type` | string | No | Sort key: BEST_MATCH (default), DEAL_SCORE (best deals first), PRICE, MILEAGE, PROXIMITY, NEWEST_CAR_YEAR, AGE_IN_DAYS (listing age). |\n| `start_year` | number | No | Earliest model year. |\n| `transmission_types` | array<string> | No | Transmission filter. |\n| `zip` | string | Yes | 5-digit US ZIP code the search radius is centred on. A ZIP the site cannot resolve is invalid_input. Pattern: ^[0-9]{5}$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 8,\n  \"country\": \"US\",\n  \"currency\": \"USD\",\n  \"facets\": [\n    {\n      \"filter_key\": \"bodyTypeGroupIds\",\n      \"label\": \"Body style\",\n      \"name\": \"BODY_TYPE_GROUP\",\n      \"options\": [\n        {\n          \"count\": 664,\n          \"label\": \"Sedan\",\n          \"name\": \"6\",\n          \"value\": 6\n        }\n      ]\n    }\n  ],\n  \"listings\": [\n    {\n      \"base_price\": 23498,\n      \"body_type\": \"Sedan\",\n      \"body_type_group_id\": \"bg6\",\n      \"condition\": null,\n      \"days_on_market\": 23,\n      \"deal_rating\": \"GREAT_PRICE\",\n      \"deal_score\": 0.87492126,\n      \"distance_miles\": 15.050436,\n      \"doors\": \"4 doors\",\n      \"drivetrain\": \"All-Wheel Drive\",\n      \"engine\": \"202 hp 2.5L I4\",\n      \"entity_id\": \"t95568\",\n      \"expected_price\": 26205,\n      \"exterior_color\": \"Supersonic Red\",\n      \"features\": [\n        \"Sunroof/Moonroof\"\n      ],\n      \"fuel_type\": \"Gasoline\",\n      \"interior_color\": \"Ash\",\n      \"is_cpo\": false,\n      \"is_new\": false,\n      \"listing_id\": 461691165,\n      \"make\": \"Toyota\",\n      \"make_id\": \"m7\",\n      \"mileage\": 28635,\n      \"model\": \"Camry\",\n      \"model_id\": \"d292\",\n      \"mpg_city\": 25,\n      \"mpg_combined\": 29.05,\n      \"mpg_highway\": 34,\n      \"picture_count\": 23,\n      \"picture_url\": \"https://static.cargurus.com/images/forsale/2026/11/07/18/13/2021_toyota_camry-pic-1701030009584031714-1024x768.jpeg\",\n      \"price\": 23498,\n      \"price_differential\": 2707,\n      \"price_drop\": null,\n      \"price_plus_fees\": 23997,\n      \"safety_rating\": \"5\",\n      \"seller\": {\n        \"city\": \"Sudbury\",\n        \"display_location\": \"Sudbury, MA\",\n        \"name\": \"Mercedes-Benz of Sudbury\",\n        \"phone\": \"+1 000-000-0000\",\n        \"postal_code\": \"01776\",\n        \"region\": \"MA\",\n        \"sales_status\": \"PAYING\",\n        \"service_provider_id\": 152311\n      },\n      \"sponsored\": true,\n      \"stock_number\": \"MU042144P\",\n      \"tile_type\": \"LISTING_USED_FEATURED\",\n      \"title\": \"2021 Toyota Camry\",\n      \"transmission\": \"Automatic\",\n      \"trim\": \"SE AWD\",\n      \"url\": \"https://www.cargurus.com/details/461691165\",\n      \"vin\": \"4T1G11BK9MU042144\",\n      \"year\": 2021\n    }\n  ],\n  \"location\": {\n    \"latitude\": 42.3644,\n    \"longitude\": -71.1012,\n    \"name\": \"Cambridge, MA\",\n    \"region\": \"MA\"\n  },\n  \"next_page\": 2,\n  \"observed_at_ms\": 1794096000000,\n  \"page_count\": 32,\n  \"page_listings\": 20,\n  \"page_number\": 1,\n  \"query\": {\n    \"body_type_group_ids\": [],\n    \"distance_miles\": 50,\n    \"end_year\": null,\n    \"entity_id\": \"d292\",\n    \"make_model_trim_paths\": [\n      \"m7\"\n    ],\n    \"max_mileage\": null,\n    \"max_price\": null,\n    \"max_results\": 8,\n    \"min_mileage\": null,\n    \"min_price\": null,\n    \"page\": 1,\n    \"sort_dir\": \"ASC\",\n    \"sort_type\": \"BEST_MATCH\",\n    \"start_year\": null,\n    \"transmission_types\": [],\n    \"zip\": \"02139\"\n  },\n  \"source_url\": \"https://www.cargurus.com/search?zip=02139&distance=50&entityId=d292&isDeliveryEnabled=false&sortType=BEST_MATCH&sortDir=ASC\",\n  \"total_listings\": 664\n}\n```\n\n## Notes\n\n- Data comes from CarGurus through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/cargurus/search-listings",
+  "created_at": "2026-12-13T06:33:51.283Z"
+}

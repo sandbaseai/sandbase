@@ -1,0 +1,77 @@
+{
+  "name": "eur-lex/law-act-text",
+  "display_name": "EUR-Lex Law Act Text",
+  "type": "api",
+  "vendor": "EUR-Lex",
+  "vendor_slug": "eur-lex",
+  "description": "Full text of one EU legal act (by CELEX or type/year/number) in a chosen official language, taken from the Publications Office (Cellar) xhtml manifestation, or the legacy html one for acts published before ~2004: plain…",
+  "tags": [
+    "api",
+    "eur-lex",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "eur-lex",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/eur-lex/law-act-text"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "Pasted EUR-Lex act URL instead of `celex` or `type`/`year`/`number`: legal-content/<LANG>/TXT|ALL/?uri=CELEX:<celex>, LexUriServ.do?uri=CELEX:<celex>, or /eli/<reg|dir|dec>/<year>/<number>/oj[/<lang>]. Its language is used unless `language` is given."
+      },
+      "type": {
+        "type": "string",
+        "example": "regulation",
+        "description": "Type."
+      },
+      "year": {
+        "type": "number",
+        "example": 1950,
+        "description": "Year."
+      },
+      "celex": {
+        "type": "string",
+        "description": "Celex."
+      },
+      "number": {
+        "type": "number",
+        "example": 10,
+        "description": "Number."
+      },
+      "language": {
+        "type": "string",
+        "example": "en",
+        "description": "Language."
+      },
+      "max_chars": {
+        "type": "number",
+        "example": 400000,
+        "description": "Cap on the returned plain text."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# EUR-Lex Law Act Text API\n\nFull text of one EU legal act (by CELEX or type/year/number) in a chosen official language, taken from the Publications Office (Cellar) xhtml manifestation, or the legacy html one for acts published before ~2004: plain text with line breaks, character count, and an article-by-article split (number, heading, text). `format` tells which manifestation was used. Text longer than `max_chars` is truncated with `truncated: true`; acts that exist only as PDF/Formex return an error. max_chars bounds both text and article excerpts; char_count and article_count describe the full source. Oversized serialized responses fail with a request to lower max_chars.\n\n## When to use\n\nFull text of one EU legal act (by CELEX or type/year/number) in a chosen official language, taken from the Publications Office (Cellar) xhtml manifestation, or the legacy html one for acts published before ~2004: plain text with line breaks, character count, and an article-by-article split (number, heading, text). `format` tells which manifestation was used. Text longer than `max_chars` is truncated with `truncated: true`; acts that exist only as PDF/Formex return an error. max_chars bounds both text and article excerpts; char_count and article_count describe the full source. Oversized serialized responses fail with a request to lower max_chars.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/eur-lex/law-act-text\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `celex` | string | No | Celex. |\n| `language` | string | No | Language. |\n| `max_chars` | number | No | Cap on the returned plain text. |\n| `number` | number | No | Number. |\n| `type` | string | No | Type. |\n| `url` | string | No | Pasted EUR-Lex act URL instead of `celex` or `type`/`year`/`number`: legal-content/<LANG>/TXT/ALL/?uri=CELEX:<celex>, LexUriServ.do?uri=CELEX:<celex>, or /eli/<reg/dir/dec>/<year>/<number>/oj[/<lang>]. Its language is used unless `language` is given. |\n| `year` | number | No | Year. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"article_count\": 42,\n  \"articles\": [],\n  \"celex\": \"32004L0038\",\n  \"char_count\": 58592,\n  \"first_line\": \"Official Journal of the European Communities\",\n  \"format\": \"xhtml\",\n  \"language\": \"en\",\n  \"manifestation_url\": \"http://publications.europa.eu/resource/cellar/a1435737-300a-4760-8462-03db75b27caa.0004.04/DOC_1\",\n  \"observed_at_ms\": 1789440330657,\n  \"source_url\": \"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004L0038\",\n  \"text\": \"30.4.2004\\n\\nEN\\n\\nOfficial Journal of the European Communities\\n\\nL 158/77\\n\\nDIRECTIVE 2004/38/EC OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL\\n\\nof 29 April 2004\\n\\n...\",\n  \"truncated\": true\n}\n```\n\n## Notes\n\n- Data comes from EUR-Lex through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/eur-lex/law-act-text",
+  "created_at": "2026-12-13T06:54:33.514Z"
+}

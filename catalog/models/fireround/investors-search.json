@@ -1,0 +1,63 @@
+{
+  "name": "fireround/investors-search",
+  "display_name": "Fireround Investors Search",
+  "type": "api",
+  "vendor": "Fireround",
+  "vendor_slug": "fireround",
+  "description": "Find a venture investor or fund by name, or list the investors with the most rounds on record: how many rounds a firm led and joined and its newest round.",
+  "tags": [
+    "api",
+    "fireround",
+    "company-data"
+  ],
+  "capabilities": [
+    "api",
+    "fireround",
+    "company-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fireround/investors-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "q": {
+        "type": "string",
+        "description": "Part of the investor's name or site, for example `sequoia`, `khosla` or `a16z`."
+      },
+      "page": {
+        "type": "number",
+        "example": 10,
+        "description": "Page number, from 1."
+      },
+      "sort": {
+        "type": "string",
+        "example": "led",
+        "description": "led (rounds led, the default), rounds (every round it is named on), latest (its newest round first) or name."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Investors per page, 1 to 100. Defaults to 20."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Fireround Investors Search API\n\nOne page of investors under `data`, with `total` and `next_page` beside it (null on the last page). When a name matched nothing, `did_you_mean` lists up to three near names (`id`, `name`) to retry with.\n\n## When to use\n\nFind a venture investor or fund by name, or list the investors with the most rounds on record: how many rounds a firm led and joined and its newest round. Use the returned id with investors/profile for its portfolio and sectors. Coverage limit: Fireround tracks rounds announced from 2026 onward. It holds a few thousand companies, most of them startups that raised in 2026, and earlier rounds only for some of those. Most companies, and most rounds before 2026, are not on record, so a lookup of an arbitrary company's full funding history, its pre-2026 rounds, an investor's whole portfolio or acquisitions usually returns nothing here; use a company-data provider with historical funding coverage for those.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fireround/investors-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `q` | string | No | Part of the investor's name or site, for example `sequoia`, `khosla` or `a16z`. |\n| `sort` | string | No | led (rounds led, the default), rounds (every round it is named on), latest (its newest round first) or name. |\n| `page` | number | No | Page number, from 1. |\n| `limit` | number | No | Investors per page, 1 to 100. Defaults to 20. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": [\n    {\n      \"id\": \"sequoia\",\n      \"name\": \"Sequoia Capital\",\n      \"domain\": \"sequoiacap.com\",\n      \"url\": \"https://fireround.dev/investors/sequoia\",\n      \"rounds_led\": 16,\n      \"rounds_participated\": 36,\n      \"rounds_total\": 52,\n      \"latest_round\": {\n        \"company\": \"Gardens Interactive\",\n        \"company_url\": \"https://fireround.dev/companies/gardens.dev\",\n        \"stage\": \"series_b\",\n        \"stage_as_written\": \"Series B\",\n        \"announced_on\": \"2026-10-07\"\n      }\n    }\n  ],\n  \"total\": 5,\n  \"next_page\": 2\n}\n```\n\n## Notes\n\n- Data comes from Fireround through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fireround/investors-search",
+  "created_at": "2026-12-13T06:58:16.72Z"
+}

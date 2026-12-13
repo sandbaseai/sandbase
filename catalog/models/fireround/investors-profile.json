@@ -1,0 +1,51 @@
+{
+  "name": "fireround/investors-profile",
+  "display_name": "Fireround Investors Profile",
+  "type": "api",
+  "vendor": "Fireround",
+  "vendor_slug": "fireround",
+  "description": "One investor's track record on Fireround, which covers rounds from 2026 onward: the rounds it led and joined, the sectors and stages it backs, the investors it co-invests with, and its newest rounds with its role in…",
+  "tags": [
+    "api",
+    "fireround",
+    "company-data"
+  ],
+  "capabilities": [
+    "api",
+    "fireround",
+    "company-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fireround/investors-profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "firecrawl:series_b:2026-09-22",
+        "description": "The investor's id from investors/search or investors/top, for example `sequoia` or `andreessen-horowitz`; its name or site as written (`Andreessen Horowitz`, `a16z.com`) works too."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Fireround Investors Profile API\n\nOne investor's profile.\n\n## When to use\n\nOne investor's track record on Fireround, which covers rounds from 2026 onward: the rounds it led and joined, the sectors and stages it backs, the investors it co-invests with, and its newest rounds with its role in each. Takes the id from investors/search or investors/top, or the investor's name. Coverage limit: Fireround tracks rounds announced from 2026 onward. It holds a few thousand companies, most of them startups that raised in 2026, and earlier rounds only for some of those. Most companies, and most rounds before 2026, are not on record, so a lookup of an arbitrary company's full funding history, its pre-2026 rounds, an investor's whole portfolio or acquisitions usually returns nothing here; use a company-data provider with historical funding coverage for those.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fireround/investors-profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"firecrawl:series_b:2026-09-22\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | The investor's id from investors/search or investors/top, for example `sequoia` or `andreessen-horowitz`; its name or site as written (`Andreessen Horowitz`, `a16z.com`) works too. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"id\": \"khosla\",\n  \"name\": \"Khosla Ventures\",\n  \"domain\": \"khoslaventures.com\",\n  \"url\": \"https://fireround.dev/investors/khosla\",\n  \"kind\": \"Venture capital\",\n  \"description\": null,\n  \"headquarters\": null,\n  \"totals\": {\n    \"rounds_led\": 15,\n    \"rounds_co_led\": 8,\n    \"rounds_participated\": 13,\n    \"lead_share_usd_millions\": 693.167\n  },\n  \"sectors\": [\n    {\n      \"sector\": \"ai\",\n      \"count\": 7\n    }\n  ],\n  \"stages\": [\n    {\n      \"stage\": \"series_a\",\n      \"count\": 9\n    }\n  ],\n  \"co_investors\": [\n    {\n      \"id\": \"sequoia\",\n      \"name\": \"Sequoia Capital\",\n      \"shared_rounds\": 5\n    }\n  ],\n  \"recent_rounds\": [\n    {\n      \"company\": \"Oratomic\",\n      \"company_domain\": \"oratomic.com\",\n      \"company_url\": \"https://fireround.dev/companies/oratomic\",\n      \"stage\": \"series_b\",\n      \"stage_as_written\": \"Series B\",\n      \"amount\": {\n        \"usd_millions\": 475,\n        \"as_written\": \"475 million dollars\"\n      },\n      \"announced_on\": \"2026-10-08\",\n      \"role\": \"lead\",\n      \"certainty\": \"announced\",\n      \"lead_investors\": [\n        \"Spark Capital\"\n      ],\n      \"sector\": \"quantum\",\n      \"earlier_round\": false\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Fireround through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fireround/investors-profile",
+  "created_at": "2026-12-13T06:58:15.313Z"
+}

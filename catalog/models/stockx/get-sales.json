@@ -1,0 +1,65 @@
+{
+  "name": "stockx/get-sales",
+  "display_name": "StockX Get Sales",
+  "type": "api",
+  "vendor": "StockX",
+  "vendor_slug": "stockx",
+  "description": "Recent sale prices for a product or one size.",
+  "tags": [
+    "api",
+    "stockx",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "stockx",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/stockx/get-sales"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "featured",
+        "description": "Product urlKey (the slug in https://stockx.com/{urlKey}) or product UUID. Pattern: ^[a-z0-9][a-z0-9-]{1,199}$."
+      },
+      "first": {
+        "type": "number",
+        "example": 20,
+        "description": "How many recent sales (the web app asks for 20)."
+      },
+      "country": {
+        "type": "string",
+        "example": "US",
+        "description": "StockX market: US (prices in USD) or GB (prices in GBP). Other markets exist upstream but were not verified."
+      },
+      "variant_id": {
+        "type": "string",
+        "description": "Size variant UUID from get_product; restricts the sales to that size. Pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# StockX Get Sales API\n\nMost recent verified sales of a StockX product (amount, size, time, order type), optionally for one size variant.\n\n## When to use\n\nRecent sale prices for a product or one size. The site exposes only the most recent `first` sales; there is no older-page cursor through the public operations.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/stockx/get-sales\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"featured\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country` | string | No | StockX market: US (prices in USD) or GB (prices in GBP). Other markets exist upstream but were not verified. |\n| `first` | number | No | How many recent sales (the web app asks for 20). |\n| `id` | string | Yes | Product urlKey (the slug in https://stockx.com/{urlKey}) or product UUID. Pattern: ^[a-z0-9][a-z0-9-]{1,199}$. |\n| `variant_id` | string | No | Size variant UUID from get_product; restricts the sales to that size. Pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 5,\n  \"country\": \"US\",\n  \"currency\": \"USD\",\n  \"first\": 5,\n  \"observed_at_ms\": 1791621805470,\n  \"product_id\": \"air-jordan-1-retro-high-og-royal-2026\",\n  \"resolved_id\": \"019c8c79-5b21-75a2-adb2-591768ff9b7c\",\n  \"sales\": [\n    {\n      \"amount\": 167,\n      \"created_at\": \"2026-10-10T08:36:27.2Z\",\n      \"cursor\": \"MjAyNi0xMC0xMCAwODozNjoyNw==\",\n      \"order_type\": \"STANDARD\",\n      \"same_fees\": true,\n      \"size\": \"10.5\",\n      \"variant_id\": \"019c8c7c-35a7-793b-92b5-ea0f78326bc8\"\n    }\n  ],\n  \"variant_id\": null\n}\n```\n\n## Notes\n\n- Data comes from StockX through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/stockx/get-sales",
+  "created_at": "2026-12-13T07:51:48.96Z"
+}

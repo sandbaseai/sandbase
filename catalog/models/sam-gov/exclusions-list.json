@@ -1,0 +1,58 @@
+{
+  "name": "sam-gov/exclusions-list",
+  "display_name": "SAM.gov Exclusions List",
+  "type": "api",
+  "vendor": "SAM.gov",
+  "vendor_slug": "sam-gov",
+  "description": "Collect every active exclusion, or one classification, in pages.",
+  "tags": [
+    "api",
+    "sam-gov",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "sam-gov",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sam-gov/exclusions-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_size": {
+        "type": "number",
+        "example": 10,
+        "description": "Rows per page, 1 to 500 (default 100). Each page downloads the whole 12 MB extract."
+      },
+      "continuation": {
+        "type": "string",
+        "description": "Opaque cursor from the previous page's meta.page.next_cursor (file|etag|offset)."
+      },
+      "classification": {
+        "type": "string",
+        "example": "Individual",
+        "description": "Individual, Firm, Special Entity Designation or Vessel; default all."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# SAM.gov Exclusions List API\n\nThe full current list of SAM.gov exclusions from the daily public extract (SAM_Exclusions_Public_Extract_V2_YYDDD.ZIP: about 169,000 rows, individuals, firms, special entity designations and vessels), paged with a cursor pinned to the file name and its S3 ETag. Every page re-resolves the newest file through listfiles, downloads the 12 MB zip through the download route's 303, inflates and parses the quoted multi-line CSV in one pass and returns the rows of the requested window; when the publication moved on since the cursor was issued the call fails with invalid_input at /continuation (issue code publication_changed). source_record_id is the extract's SAM Number. Optional classification filter. Each daily file is a full snapshot: there is no exclusions changes feed, diff consecutive snapshots.\n\n## When to use\n\nCollect every active exclusion, or one classification, in pages.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sam-gov/exclusions-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `classification` | string | No | Individual, Firm, Special Entity Designation or Vessel; default all. |\n| `continuation` | string | No | Opaque cursor from the previous page's meta.page.next_cursor (file/etag/offset). |\n| `page_size` | number | No | Rows per page, 1 to 500 (default 100). Each page downloads the whole 12 MB extract. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"columns\": [\n    \"Classification\"\n  ],\n  \"content_hash\": \"a3236cae8121651415a56828f72dc690-2\",\n  \"count\": 2,\n  \"etag\": \"a3236cae8121651415a56828f72dc690-2\",\n  \"file_date\": \"2026-10-18\",\n  \"file_name\": \"SAM_Exclusions_Public_Extract_V2_26291.ZIP\",\n  \"has_more\": true,\n  \"hash_source\": \"s3_etag\",\n  \"inner_file_name\": \"SAM_Exclusions_Public_Extract_V2_26291.CSV\",\n  \"next_offset\": 2,\n  \"offset\": 0,\n  \"publication_id\": \"SAM_Exclusions_Public_Extract_V2_26291.ZIP\",\n  \"published_at\": \"2026-10-18T09:39:26Z\",\n  \"query\": {\n    \"classification\": \"Firm\",\n    \"page_size\": 2\n  },\n  \"records\": [\n    {\n      \"active_date\": \"2024-12-04\",\n      \"additional_comments\": null,\n      \"address\": {\n        \"address_line1\": \"3231 W Thunderbird Rd\",\n        \"address_line2\": null,\n        \"address_line3\": null,\n        \"address_line4\": null,\n        \"city\": \"Phoenix\",\n        \"country_code\": \"USA\",\n        \"state_or_province_code\": \"AZ\",\n        \"zip_code\": \"85053-5605\"\n      },\n      \"cage_code\": null,\n      \"classification\": \"Firm\",\n      \"creation_date\": \"2024-12-04\",\n      \"cross_reference\": \"(also Jason Junior Coleman, Kimberly Djai Coleman)\",\n      \"ct_code\": null,\n      \"excluding_agency_code\": \"ICE\",\n      \"excluding_agency_name\": null,\n      \"excluding_agency_org_id\": null,\n      \"exclusion_program\": \"Reciprocal\",\n      \"exclusion_type\": \"Ineligible (Proceedings Completed)\",\n      \"first_name\": null,\n      \"is_fascsa_order\": null,\n      \"last_name\": null,\n      \"middle_name\": null,\n      \"name\": \"106 Coronado, LLC\",\n      \"npi\": null,\n      \"open_data_flag\": null,\n      \"prefix\": null,\n      \"publication_id\": \"SAM_Exclusions_Public_Extract_V2_26291.ZIP\",\n      \"record_status\": \"Active\",\n      \"retrieved_at\": \"2026-10-18T22:35:51Z\",\n      \"row_number\": 133797,\n      \"sam_number\": \"39e5ebc7-5766-41a9-9d6b-6956376b34ca\",\n      \"source\": \"public_extract_csv\",\n      \"source_record_id\": \"39e5ebc7-5766-41a9-9d6b-6956376b34ca\",\n      \"source_url\": \"https://sam.gov/api/prod/fileextractservices/v1/api/download/Exclusions/Public%20V2/SAM_Exclusions_Public_Extract_V2_26291.ZIP?privacy=Public\",\n      \"suffix\": null,\n      \"termination_date\": \"2029-12-03\",\n      \"uei_sam\": \"Y8CHG5Y7Z488\",\n      \"update_date\": null\n    }\n  ],\n  \"retrieved_at\": \"2026-10-18T22:35:51Z\",\n  \"size_bytes\": 11878470,\n  \"source_url\": \"https://sam.gov/api/prod/fileextractservices/v1/api/download/Exclusions/Public%20V2/SAM_Exclusions_Public_Extract_V2_26291.ZIP?privacy=Public\",\n  \"total_matching\": 8365,\n  \"total_rows\": 169040,\n  \"uncompressed_size_bytes\": 78631673\n}\n```\n\n## Notes\n\n- Data comes from SAM.gov through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sam-gov/exclusions-list",
+  "created_at": "2026-12-13T07:38:28.958Z"
+}

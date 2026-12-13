@@ -1,0 +1,54 @@
+{
+  "name": "doi/resolve",
+  "display_name": "DOI Resolve",
+  "type": "api",
+  "vendor": "DOI",
+  "vendor_slug": "doi",
+  "description": "You hold a DOI (or a doi.org link) and want its canonical landing URL, its registration agency and the raw handle record.",
+  "tags": [
+    "api",
+    "doi",
+    "research"
+  ],
+  "capabilities": [
+    "api",
+    "doi",
+    "research"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/doi/resolve"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "doi": {
+        "type": "string",
+        "example": "10.1038/nature12373",
+        "description": "A DOI name such as `10.1038/nature12373`; `doi:` and `https://doi.org/...` forms are accepted."
+      },
+      "url": {
+        "type": "string",
+        "example": "https://doi.org/10.xxxx/...",
+        "description": "A pasted `https://doi.org/10.xxxx/...` (or dx.doi.org) link; exactly one of `doi` or `url`."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# DOI Resolve API\n\nResolve a DOI through the doi.org Handle proxy (`GET /api/handles/{doi}`): the URL it redirects to, every handle value and the registration agency (`GET /doiRA/{doi}`). Nothing is fetched from the publisher.\n\n## When to use\n\nYou hold a DOI (or a doi.org link) and want its canonical landing URL, its registration agency and the raw handle record.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/doi/resolve\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `doi` | string | No | A DOI name such as `10.1038/nature12373`; `doi:` and `https://doi.org/...` forms are accepted. |\n| `url` | string | No | A pasted `https://doi.org/10.xxxx/...` (or dx.doi.org) link; exactly one of `doi` or `url`. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"doi\": \"10.5334/dsj-2017-040\",\n  \"doi_url\": \"https://doi.org/10.5334/dsj-2017-040\",\n  \"handle\": \"10.5334/dsj-2017-040\",\n  \"observed_at_ms\": 1790282594130,\n  \"registration_agency\": \"Crossref\",\n  \"source_url\": \"https://doi.org/api/handles/10.5334/dsj-2017-040\",\n  \"url\": \"http://datascience.codata.org/articles/10.5334/dsj-2017-040/\",\n  \"value_count\": 3,\n  \"values\": [\n    {\n      \"format\": \"string\",\n      \"index\": 1,\n      \"timestamp\": \"2017-08-18T13:49:50Z\",\n      \"ttl\": 86400,\n      \"type\": \"URL\",\n      \"value\": \"http://datascience.codata.org/articles/10.5334/dsj-2017-040/\"\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from DOI through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/doi/resolve",
+  "created_at": "2026-12-13T06:40:47.38Z"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "alibaba/b2b-price-tiers",
+  "display_name": "Alibaba B2b Price Tiers",
+  "type": "api",
+  "vendor": "Alibaba",
+  "vendor_slug": "alibaba",
+  "description": "Read advertised unit prices in USD from source dollarPrice fields: quantity tiers when the product publishes a ladder, otherwise one record per SKU (colour or other variant, labeled in variant and sku_id) at the…",
+  "tags": [
+    "api",
+    "alibaba",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "alibaba",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/alibaba/b2b-price-tiers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.alibaba.com/product-detail/Custom-Logo-Dishwasher-Microwave-Safe-Ceramic_1601651021684.html",
+        "description": "Exact https://www.alibaba.com/product-detail/<slug>_<numeric-id>.html URL without query or fragment. Pattern: ^https://www\\.alibaba\\.com/product-detail/[A-Za-z0-9-]+_[0-9]{1,20}\\.html$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Alibaba B2b Price Tiers API\n\nRead advertised unit prices in USD from source dollarPrice fields: quantity tiers when the product publishes a ladder, otherwise one record per SKU (colour or other variant, labeled in variant and sku_id) at the product MOQ. Excludes shipping, tax and customization; localized display strings are separate and not labeled USD.\n\n## When to use\n\nRead advertised unit prices in USD from source dollarPrice fields: quantity tiers when the product publishes a ladder, otherwise one record per SKU (colour or other variant, labeled in variant and sku_id) at the product MOQ. Excludes shipping, tax and customization; localized display strings are separate and not labeled USD.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/alibaba/b2b-price-tiers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.alibaba.com/product-detail/Custom-Logo-Dishwasher-Microwave-Safe-Ceramic_1601651021684.html\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Exact https://www.alibaba.com/product-detail/<slug>_<numeric-id>.html URL without query or fragment. Pattern: ^https://www\\.alibaba\\.com/product-detail/[A-Za-z0-9-]+_[0-9]{1,20}\\.html$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"complete\": false,\n  \"observed_at_ms\": 1789508227088,\n  \"records\": [\n    {\n      \"currency\": \"USD\",\n      \"display_price\": \"$0.5338\",\n      \"id\": \"1601651021684\",\n      \"maximum_quantity\": 4999,\n      \"minimum_quantity\": 100,\n      \"unit\": \"piece\",\n      \"unit_price\": 0.38\n    }\n  ],\n  \"source_url\": \"https://www.alibaba.com/product-detail/Custom-Logo-Dishwasher-Microwave-Safe-Ceramic_1601651021684.html\"\n}\n```\n\n## Notes\n\n- Data comes from Alibaba through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/alibaba/b2b-price-tiers",
+  "created_at": "2026-12-13T04:42:08.941Z"
+}

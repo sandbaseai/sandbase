@@ -1,0 +1,57 @@
+{
+  "name": "fiscal-ai/metrics-standardized-by-template",
+  "display_name": "Fiscal.ai Metrics Standardized by Template",
+  "type": "api",
+  "vendor": "Fiscal.ai",
+  "vendor_slug": "fiscal-ai",
+  "description": "Call rather than the full list when the template is already known - it is the only place the prose definition and the sub-component breakdown of each metric are published, which is what settles what a line actually…",
+  "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+  ],
+  "capabilities": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fiscal-ai/metrics-standardized-by-template"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "templateType",
+      "statementType"
+    ],
+    "properties": {
+      "templateType": {
+        "type": "string",
+        "example": "standard",
+        "description": "Reporting template, for example `standard`. A company's template is on its profile."
+      },
+      "statementType": {
+        "type": "string",
+        "example": "income-statement",
+        "description": "Which statement to list metrics for."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.001
+  },
+  "readme": "# Fiscal.ai Metrics Standardized by Template API\n\nOne metric per row, for one statement under one template. The body also carries the `reportingTemplate` it was asked for.\n\n## When to use\n\nCall rather than the full list when the template is already known - it is the only place the prose definition and the sub-component breakdown of each metric are published, which is what settles what a line actually includes.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fiscal-ai/metrics-standardized-by-template\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"templateType\": \"standard\", \"statementType\": \"income-statement\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `templateType` | string | Yes | Reporting template, for example `standard`. A company's template is on its profile. |\n| `statementType` | string | Yes | Which statement to list metrics for. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"metrics\": [\n    {\n      \"standardizedMetricId\": \"<standardizedMetricId>\",\n      \"metricName\": \"<metricName>\",\n      \"metricFormat\": \"<metricFormat>\",\n      \"isPointInTime\": false,\n      \"isCurrency\": false,\n      \"isTotal\": false,\n      \"headers\": [],\n      \"definition\": \"<definition>\",\n      \"subComponents\": []\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fiscal-ai/metrics-standardized-by-template",
+  "created_at": "2026-12-13T07:03:38.404Z"
+}

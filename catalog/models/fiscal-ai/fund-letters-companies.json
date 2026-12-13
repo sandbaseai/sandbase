@@ -1,0 +1,54 @@
+{
+  "name": "fiscal-ai/fund-letters-companies",
+  "display_name": "Fiscal.ai Fund Letters Companies",
+  "type": "api",
+  "vendor": "Fiscal.ai",
+  "vendor_slug": "fiscal-ai",
+  "description": "Call to find which companies professional investors are actually writing about, and how heavily, before asking what they said.",
+  "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+  ],
+  "capabilities": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fiscal-ai/fund-letters-companies"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "pageSize": {
+        "type": "number",
+        "example": 250,
+        "description": "Rows per page, up to 250. Defaults to 250; page for more."
+      },
+      "pageNumber": {
+        "type": "number",
+        "example": 1,
+        "description": "Page number, 1-indexed."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.03
+  },
+  "readme": "# Fiscal.ai Fund Letters Companies API\n\nOne company per row, most written-about first. Paginated: the body also carries a `pagination` block with page, pageSize, totalCount, totalPages, hasNextPage and hasPreviousPage.\n\n## When to use\n\nCall to find which companies professional investors are actually writing about, and how heavily, before asking what they said.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fiscal-ai/fund-letters-companies\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `pageNumber` | number | No | Page number, 1-indexed. |\n| `pageSize` | number | No | Rows per page, up to 250. Defaults to 250; page for more. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": [\n    {\n      \"companyFiscalIdentifier\": \"<companyFiscalIdentifier>\",\n      \"companyKey\": \"<companyKey>\",\n      \"displayNameEnglish\": \"<displayNameEnglish>\",\n      \"sector\": \"<sector>\",\n      \"industryGroup\": \"<industryGroup>\",\n      \"industry\": \"<industry>\",\n      \"subIndustry\": \"<subIndustry>\",\n      \"headquartersCountryCode\": \"<headquartersCountryCode>\",\n      \"headquartersCountryName\": \"<headquartersCountryName>\",\n      \"marketCapUsd\": 0,\n      \"primaryListing\": {},\n      \"letterCount\": 0,\n      \"investorCount\": 0,\n      \"fundCount\": 0,\n      \"firstPeriod\": \"<firstPeriod>\",\n      \"latestPeriod\": \"<latestPeriod>\"\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.03 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fiscal-ai/fund-letters-companies",
+  "created_at": "2026-12-13T07:03:23.003Z"
+}

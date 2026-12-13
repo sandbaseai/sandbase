@@ -1,0 +1,66 @@
+{
+  "name": "doi/metadata",
+  "display_name": "DOI Metadata",
+  "type": "api",
+  "vendor": "DOI",
+  "vendor_slug": "doi",
+  "description": "You need the title, authors, venue, year or a citation for a DOI, or the full CSL/DataCite record.",
+  "tags": [
+    "api",
+    "doi",
+    "research"
+  ],
+  "capabilities": [
+    "api",
+    "doi",
+    "research"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/doi/metadata"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "doi"
+    ],
+    "properties": {
+      "doi": {
+        "type": "string",
+        "example": "10.1038/nature12373",
+        "description": "A DOI name such as `10.1038/nature12373`; `doi:` and `https://doi.org/...` forms are accepted."
+      },
+      "style": {
+        "type": "string",
+        "example": "format: citation",
+        "description": "CSL style id for `format: citation`, e.g. `apa` (default), `chicago-author-date`, `ieee`. Pattern: ^[a-z0-9-]{1,64}$."
+      },
+      "format": {
+        "type": "string",
+        "example": "csl_json",
+        "description": "`csl_json` (default; all agencies), `bibtex`, `citation` (formatted text, see `style`), `rdf_xml`, `unixref_xml` (Crossref only), `datacite_json` (DataCite only)."
+      },
+      "include_references": {
+        "type": "boolean",
+        "example": false,
+        "description": "Keep the CSL `reference` list in `document` (can be large)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# DOI Metadata API\n\nBibliographic metadata for a DOI through doi.org content negotiation: `GET https://doi.org/{doi}` with an `Accept` header, following the 302 to the registration agency's metadata service (api.crossref.org, data.crosscite.org, data.medra.org, japanlinkcenter.org, data.doi.or.kr, proxy.eidr.org). CSL JSON (every agency) and DataCite JSON are parsed and summarised; BibTeX, formatted citations, RDF/XML and UNIXREF XML are returned as text.\n\n## When to use\n\nYou need the title, authors, venue, year or a citation for a DOI, or the full CSL/DataCite record.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/doi/metadata\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"doi\": \"10.1038/nature12373\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `doi` | string | Yes | A DOI name such as `10.1038/nature12373`; `doi:` and `https://doi.org/...` forms are accepted. |\n| `format` | string | No | `csl_json` (default; all agencies), `bibtex`, `citation` (formatted text, see `style`), `rdf_xml`, `unixref_xml` (Crossref only), `datacite_json` (DataCite only). |\n| `include_references` | boolean | No | Keep the CSL `reference` list in `document` (can be large). |\n| `style` | string | No | CSL style id for `format: citation`, e.g. `apa` (default), `chicago-author-date`, `ieee`. Pattern: ^[a-z0-9-]{1,64}$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"accept\": \"application/vnd.citationstyles.csl+json\",\n  \"content_type\": \"application/vnd.citationstyles.csl+json; charset=utf-8\",\n  \"document\": {\n    \"DOI\": \"10.5438/0012\",\n    \"URL\": \"https://schema.datacite.org/meta/kernel-4.0/index.html\",\n    \"abstract\": \"1 Introduction\\n1.1 The DataCite Consortium\\n1.2 DataCite Community Participation\\n1.3 The Metadata Schema\\n1.4 Version 4.0 Update\\n2 DataCite Metadata Properties...\",\n    \"author\": [\n      {\n        \"literal\": \"DataCite Metadata Working Group\"\n      }\n    ],\n    \"container-title\": \"DataCite e.V.\",\n    \"contributor\": [\n      {\n        \"family\": \"Starr\",\n        \"given\": \"Joan\"\n      }\n    ],\n    \"editor\": [\n      {\n        \"family\": \"Ashton\",\n        \"given\": \"Jan\"\n      }\n    ],\n    \"id\": \"https://doi.org/10.5438/0012\",\n    \"issued\": {\n      \"date-parts\": [\n        [\n          2016\n        ]\n      ]\n    },\n    \"language\": \"en\",\n    \"publisher\": \"DataCite e.V.\",\n    \"title\": \"DataCite Metadata Schema Documentation for the Publication and Citation of Research Data v4.0\",\n    \"type\": \"article-journal\"\n  },\n  \"doi\": \"10.5438/0012\",\n  \"format\": \"csl_json\",\n  \"observed_at_ms\": 1790282612633,\n  \"reference_count\": null,\n  \"registration_agency\": \"DataCite\",\n  \"source_url\": \"https://data.crosscite.org/10.5438%2F0012\",\n  \"summary\": {\n    \"authors\": [\n      \"DataCite Metadata Working Group\"\n    ],\n    \"container_title\": \"DataCite e.V.\",\n    \"publisher\": \"DataCite e.V.\",\n    \"title\": \"DataCite Metadata Schema Documentation for the Publication and Citation of Research Data v4.0\",\n    \"type\": \"article-journal\",\n    \"url\": \"https://schema.datacite.org/meta/kernel-4.0/index.html\",\n    \"year\": 2016\n  },\n  \"text\": null\n}\n```\n\n## Notes\n\n- Data comes from DOI through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/doi/metadata",
+  "created_at": "2026-12-13T06:39:41.469Z"
+}

@@ -1,0 +1,105 @@
+{
+  "name": "agoda/search",
+  "display_name": "Agoda Search",
+  "type": "api",
+  "vendor": "Agoda",
+  "vendor_slug": "agoda",
+  "description": "Compare properties for exact dates and guests; get property ids for the detail functions.",
+  "tags": [
+    "api",
+    "agoda",
+    "travel"
+  ],
+  "capabilities": [
+    "api",
+    "agoda",
+    "travel"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/agoda/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "Page."
+      },
+      "sort": {
+        "type": "string",
+        "example": "recommended",
+        "description": "Sort."
+      },
+      "rooms": {
+        "type": "number",
+        "example": 1,
+        "description": "Rooms."
+      },
+      "adults": {
+        "type": "number",
+        "example": 2,
+        "description": "Adults."
+      },
+      "nights": {
+        "type": "number",
+        "example": 1,
+        "description": "Nights."
+      },
+      "city_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Agoda city id from `suggest` (kind city, or the city_id of any suggestion). With `landmark_id` it only scopes content; alone it searches the whole city."
+      },
+      "check_in": {
+        "type": "string",
+        "description": "Check-in date YYYY-MM-DD, today or later. Default: 30 days from today. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "children": {
+        "type": "number",
+        "example": 0,
+        "description": "Children."
+      },
+      "currency": {
+        "type": "string",
+        "example": "USD",
+        "description": "Pattern: ^[A-Za-z]{3}$."
+      },
+      "page_size": {
+        "type": "number",
+        "example": 20,
+        "description": "Agoda may add sponsored rows on top of the requested size."
+      },
+      "child_ages": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "description": "One age per child; defaults to 8 for each child when omitted (Agoda's own default child age)."
+      },
+      "landmark_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Agoda landmark id from `suggest` (kind landmark). Either this or `city_id`."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Agoda Search API\n\nDated property listing near a landmark (`landmark_id`) or in a city (`city_id`) through Agoda's GraphQL landmarkSearch / citySearch: name, stars, type, page URL, address, coordinates, overall and Agoda-only review score and count, availability, cancellation type and free-cancellation deadline, and the cheapest offer's per-night and whole-stay price both excluding and including taxes and fees, in the requested currency. Paginated by `page`.\n\n## When to use\n\nCompare properties for exact dates and guests; get property ids for the detail functions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/agoda/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `adults` | number | No | Adults. |\n| `check_in` | string | No | Check-in date YYYY-MM-DD, today or later. Default: 30 days from today. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `child_ages` | array<number> | No | One age per child; defaults to 8 for each child when omitted (Agoda's own default child age). |\n| `children` | number | No | Children. |\n| `city_id` | number | No | Agoda city id from `suggest` (kind city, or the city_id of any suggestion). With `landmark_id` it only scopes content; alone it searches the whole city. |\n| `currency` | string | No | Pattern: ^[A-Za-z]{3}$. |\n| `landmark_id` | number | No | Agoda landmark id from `suggest` (kind landmark). Either this or `city_id`. |\n| `nights` | number | No | Nights. |\n| `page` | number | No | Page. |\n| `page_size` | number | No | Agoda may add sponsored rows on top of the requested size. |\n| `rooms` | number | No | Rooms. |\n| `sort` | string | No | Sort. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"adults\": 2,\n  \"check_in\": \"2026-11-19\",\n  \"check_out\": \"2026-11-21\",\n  \"children\": 0,\n  \"city_id\": 13170,\n  \"city_name\": \"Ho Chi Minh City\",\n  \"count\": 11,\n  \"currency\": \"USD\",\n  \"is_complete\": true,\n  \"landmark_id\": 1518284,\n  \"next_page\": 2,\n  \"nights\": 2,\n  \"observed_at_ms\": 1792518164746,\n  \"page\": 1,\n  \"page_size\": 10,\n  \"properties\": [\n    {\n      \"accommodation_type_id\": 29,\n      \"agoda_review_count\": 658,\n      \"agoda_review_score\": 7.5,\n      \"area\": \"Bình Thạnh\",\n      \"area_id\": 61314,\n      \"bathrooms\": 1,\n      \"bedrooms\": null,\n      \"beds\": 1,\n      \"cancellation_type\": \"FreeCancellation\",\n      \"city\": \"Ho Chi Minh City\",\n      \"city_id\": 13170,\n      \"country\": \"Vietnam\",\n      \"country_code\": \"VN\",\n      \"default_name\": \"Landmark 81 & Vinhomes - ZEN Saigon Citypoint\",\n      \"free_cancellation_until\": \"2026-11-17T00:00:00.000+07:00\",\n      \"image_url\": \"https://pix8.agoda.net/hotelImages/66755965/0/e637908a96ebf4117bb7e0022bf89318.jpeg?ce=3\",\n      \"is_available\": true,\n      \"is_ready\": true,\n      \"is_sponsored\": false,\n      \"latitude\": 10.795099258422852,\n      \"longitude\": 106.72203063964844,\n      \"name\": \"Landmark 81 & Vinhomes - ZEN Saigon Citypoint\",\n      \"nearest_landmark\": {\n        \"distance_m\": 2924.76,\n        \"name\": \"Saigon Opera House (Ho Chi Minh Municipal Theater)\"\n      },\n      \"pay_at_hotel\": false,\n      \"pay_later\": true,\n      \"price\": {\n        \"currency\": \"USD\",\n        \"per_night_exclusive\": 50.44,\n        \"per_night_exclusive_original\": 50.44,\n        \"per_night_inclusive\": 54.48,\n        \"per_night_inclusive_original\": 54.48,\n        \"total_exclusive\": 100.88,\n        \"total_inclusive\": 108.96,\n        \"total_inclusive_crossed_out\": null\n      },\n      \"property_id\": 66755965,\n      \"property_type\": \"NonHotel\",\n      \"result_type\": \"NormalProperty\",\n      \"review_count\": 658,\n      \"review_score\": 7.5,\n      \"room_size_sqm\": 59,\n      \"rooms_left\": 1,\n      \"star_rating\": 5,\n      \"supplier_id\": 332,\n      \"url\": \"https://www.agoda.com/celavie-serviced-apartment-the-landmark-81/hotel/ho-chi-minh-city-vn.html\"\n    }\n  ],\n  \"rooms\": 1,\n  \"scope\": \"landmark\",\n  \"scope_name\": \"Landmark 81 SkyView\",\n  \"sort\": \"recommended\",\n  \"source_url\": \"https://www.agoda.com/search?poi=1518284&city=13170&checkIn=2026-11-19&los=2&rooms=1&adults=2&children=0&currency=USD\",\n  \"total_properties\": 395\n}\n```\n\n## Notes\n\n- Data comes from Agoda through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/agoda/search",
+  "created_at": "2026-12-13T04:39:45.279Z"
+}

@@ -1,0 +1,71 @@
+{
+  "name": "agoda/property-reviews",
+  "display_name": "Agoda Property Reviews",
+  "type": "api",
+  "vendor": "Agoda",
+  "vendor_slug": "agoda",
+  "description": "Review text and score breakdown for a known property id; Agoda-only counts with provider_id 332.",
+  "tags": [
+    "api",
+    "agoda",
+    "travel"
+  ],
+  "capabilities": [
+    "api",
+    "agoda",
+    "travel"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/agoda/property-reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "property_id"
+    ],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "Page."
+      },
+      "sort": {
+        "type": "string",
+        "example": "most_recent",
+        "description": "Sort."
+      },
+      "page_size": {
+        "type": "number",
+        "example": 10,
+        "description": "Reviews per provider per page."
+      },
+      "property_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Property id."
+      },
+      "provider_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Keep reviews from this provider only (332 = Agoda). Omit for every provider Agoda returns."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Agoda Property Reviews API\n\nGuest reviews of one property from Agoda's HotelReviews: per-provider counts (332 = Agoda's verified guests, 3038 = Booking.com, ...), the overall score with sub-scores and city averages, and a page of review cards (rating, title, text, stay month, traveller group, room type, hotel response). Agoda returns `page_size` reviews per provider interleaved; `provider_id` keeps one provider only (332 for Agoda-only).\n\n## When to use\n\nReview text and score breakdown for a known property id; Agoda-only counts with provider_id 332.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/agoda/property-reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"property_id\": 10}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page` | number | No | Page. |\n| `page_size` | number | No | Reviews per provider per page. |\n| `property_id` | number | Yes | Property id. |\n| `provider_id` | number | No | Keep reviews from this provider only (332 = Agoda). Omit for every provider Agoda returns. |\n| `sort` | string | No | Sort. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"combined_score\": null,\n  \"count\": 5,\n  \"name\": \"Vinpearl Landmark 81, Autograph Collection\",\n  \"next_page\": 2,\n  \"observed_at_ms\": 1792518176797,\n  \"page\": 1,\n  \"page_size\": 5,\n  \"property_id\": 6428322,\n  \"provider_id\": 332,\n  \"providers\": [\n    {\n      \"is_default\": true,\n      \"name\": \"Agoda\",\n      \"provider_id\": 332,\n      \"review_count\": 514\n    }\n  ],\n  \"review_page_url\": \"https://www.agoda.com/vinpearl-landmark-81-autograph-collection/reviews/ho-chi-minh-city-vn.html\",\n  \"reviews\": [\n    {\n      \"check_in_date\": \"2026-09-11T00:00:00+07:00\",\n      \"helpful_votes\": 0,\n      \"length_of_stay\": 3,\n      \"negatives\": null,\n      \"positives\": null,\n      \"provider_id\": 332,\n      \"provider_name\": \"Agoda\",\n      \"rating\": 10,\n      \"rating_text\": \"Exceptional\",\n      \"response\": {\n        \"date\": \"2026-09-28T10:14:06.648+07:00\",\n        \"responder\": \"Vinpearl Landmark 81, Autograph Collection\",\n        \"text\": \"Dear Guest,\\nThank you for your wonderful review and for choosing Vinpearl Landmark 81, Autograph Collection.\\n\\nWe are truly honored to hear that, among the ma...\"\n      },\n      \"review_date\": \"2026-09-15T03:07:21+07:00\",\n      \"review_id\": 1180094955,\n      \"reviewer_country\": \"Australia\",\n      \"reviewer_group\": \"Family with teens\",\n      \"room_type\": \"Premier room, Sky view, Guest room, 2 Twin\",\n      \"text\": \"I've stayed at many different 5 star hotels in Ho Chi  Minh City, this has to be the best that I've experienced. The service is amazing, and is the highlight...\",\n      \"title\": \"Exceptional\",\n      \"translated_from\": \"en\"\n    }\n  ],\n  \"score\": {\n    \"grades\": [\n      {\n        \"city_average\": 8.4,\n        \"id\": \"cleanliness\",\n        \"name\": \"Cleanliness\",\n        \"score\": 9.5\n      }\n    ],\n    \"max_score\": 10,\n    \"provider_id\": 332,\n    \"review_count\": 1915,\n    \"score\": 8.9,\n    \"text\": \"Excellent\"\n  },\n  \"sort\": \"most_recent\",\n  \"source_url\": \"https://www.agoda.com/search?hotel=6428322&selectedproperty=6428322&tab=reviews\"\n}\n```\n\n## Notes\n\n- Data comes from Agoda through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/agoda/property-reviews",
+  "created_at": "2026-12-13T04:39:41.782Z"
+}

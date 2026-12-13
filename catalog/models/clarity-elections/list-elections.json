@@ -1,0 +1,56 @@
+{
+  "name": "clarity-elections/list-elections",
+  "display_name": "Clarity Elections List Elections",
+  "type": "api",
+  "vendor": "Clarity Elections",
+  "vendor_slug": "clarity-elections",
+  "description": "Find the election id of a county's or state's election (e.g.",
+  "tags": [
+    "api",
+    "clarity-elections",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "clarity-elections",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/clarity-elections/list-elections"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A pasted results.enr.clarityelections.com URL such as https://results.enr.clarityelections.com/NJ/Cumberland/127562/web.345435/#/summary; state, county and election id are read from its path. Takes precedence over state and county."
+      },
+      "state": {
+        "type": "string",
+        "description": "Two-letter US state code of the Clarity site, e.g. IA (a state site) or NJ with county Cumberland (a county site). Case-insensitive. Pattern: ^[A-Za-z]{2}$."
+      },
+      "county": {
+        "type": "string",
+        "description": "County path segment exactly as the site writes it after the state (case-sensitive), e.g. Cumberland, Black_Hawk; spaces become underscores. Omit for a state-level site."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Clarity Elections List Elections API\n\nElections a Clarity ENR site lists, newest first: election id, name, date and results URL. A state site (state only, e.g. IA) or a county site (state plus county, e.g. NJ + Cumberland). One GET of elections.json.\n\n## When to use\n\nFind the election id of a county's or state's election (e.g. the 2026 General Election) before get_results, or check whether a jurisdiction publishes on Clarity at all (not_found when it has no Clarity site).\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/clarity-elections/list-elections\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `county` | string | No | County path segment exactly as the site writes it after the state (case-sensitive), e.g. Cumberland, Black_Hawk; spaces become underscores. Omit for a state-level site. |\n| `state` | string | No | Two-letter US state code of the Clarity site, e.g. IA (a state site) or NJ with county Cumberland (a county site). Case-insensitive. Pattern: ^[A-Za-z]{2}$. |\n| `url` | string | No | A pasted results.enr.clarityelections.com URL such as https://results.enr.clarityelections.com/NJ/Cumberland/127562/web.345435/#/summary; state, county and election id are read from its path. Takes precedence over state and county. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 25,\n  \"county\": \"Cumberland\",\n  \"elections\": [\n    {\n      \"county\": \"Cumberland\",\n      \"date\": \"2026-11-03\",\n      \"election_id\": \"127562\",\n      \"name\": \"2026 GENERAL ELECTION\",\n      \"results_url\": \"https://results.enr.clarityelections.com/NJ/Cumberland/127562/\",\n      \"state\": \"NJ\"\n    }\n  ],\n  \"observed_at_ms\": 1793104503731,\n  \"site_level\": \"county\",\n  \"source_url\": \"https://results.enr.clarityelections.com/NJ/Cumberland/elections.json\",\n  \"state\": \"NJ\"\n}\n```\n\n## Notes\n\n- Data comes from Clarity Elections through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/clarity-elections/list-elections",
+  "created_at": "2026-12-13T06:37:05.352Z"
+}

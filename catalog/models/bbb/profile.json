@@ -1,0 +1,61 @@
+{
+  "name": "bbb/profile",
+  "display_name": "BBB Profile",
+  "type": "api",
+  "vendor": "BBB",
+  "vendor_slug": "bbb",
+  "description": "One BBB business profile identified by its bbb.org profile URL or by bbb_id + business_id (from search): BBB letter grade with reasons, accreditation status and dates, file-opened/start/incorporation dates, years in…",
+  "tags": [
+    "api",
+    "bbb",
+    "company-reviews"
+  ],
+  "capabilities": [
+    "api",
+    "bbb",
+    "company-reviews"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bbb/profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "HTTPS www.bbb.org/{us|ca}/<state>/<city>/profile/<category>/<name>-<bbb_id>-<business_id> profile URL (section suffixes such as /complaints are accepted). Provide either url, or bbb_id with business_id."
+      },
+      "bbb_id": {
+        "type": "string",
+        "description": "4-digit BBB office id from search results, e.g. 0825. Provide together with business_id."
+      },
+      "country": {
+        "type": "string",
+        "example": "us",
+        "description": "Accepted for compatibility; bbb.org resolves a profile from bbb_id and business_id alone."
+      },
+      "business_id": {
+        "type": "string",
+        "description": "Numeric BBB business id from search results, e.g. 90019908. Provide together with bbb_id."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.002
+  },
+  "readme": "# BBB Profile API\n\nOne BBB business profile identified by its bbb.org profile URL or by bbb_id + business_id (from search): BBB letter grade with reasons, accreditation status and dates, file-opened/start/incorporation dates, years in business, entity type, categories, address, coordinates, contacts, websites, social links, local BBB office, alerts, and complaint and customer-review totals.\n\n## When to use\n\nOne BBB business profile identified by its bbb.org profile URL or by bbb_id + business_id (from search): BBB letter grade with reasons, accreditation status and dates, file-opened/start/incorporation dates, years in business, entity type, categories, address, coordinates, contacts, websites, social links, local BBB office, alerts, and complaint and customer-review totals.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bbb/profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | No | HTTPS www.bbb.org/{us/ca}/<state>/<city>/profile/<category>/<name>-<bbb_id>-<business_id> profile URL (section suffixes such as /complaints are accepted). Provide either url, or bbb_id with business_id. |\n| `bbb_id` | string | No | 4-digit BBB office id from search results, e.g. 0825. Provide together with business_id. |\n| `business_id` | string | No | Numeric BBB business id from search results, e.g. 90019908. Provide together with bbb_id. |\n| `country` | string | No | Accepted for compatibility; bbb.org resolves a profile from bbb_id and business_id alone. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"id\": \"<id>\",\n  \"bbb_id\": \"<bbb_id>\",\n  \"business_id\": \"<business_id>\",\n  \"name\": \"<name>\",\n  \"alternate_names\": [],\n  \"profile_url\": \"<profile_url>\",\n  \"complaints_url\": \"<complaints_url>\",\n  \"reviews_url\": \"<reviews_url>\",\n  \"website\": \"<website>\",\n  \"additional_websites\": [],\n  \"phone\": \"<phone>\",\n  \"additional_phones\": [],\n  \"email\": \"<email>\",\n  \"rating\": {},\n  \"accreditation\": {},\n  \"dates\": {},\n  \"years_in_business\": 0,\n  \"entity_type\": \"<entity_type>\",\n  \"number_of_employees\": 0,\n  \"is_out_of_business\": false,\n  \"is_hq\": false,\n  \"is_multi_location\": false,\n  \"hq_information\": {},\n  \"business_description\": \"<business_description>\",\n  \"products_and_services\": \"<products_and_services>\",\n  \"primary_category\": \"<primary_category>\",\n  \"primary_category_id\": \"<primary_category_id>\",\n  \"categories\": [],\n  \"has_high_risk_category\": false,\n  \"address\": {},\n  \"latitude\": 0,\n  \"longitude\": 0,\n  \"service_area_descriptions\": [],\n  \"service_area_postal_codes\": [],\n  \"contacts\": [],\n  \"social_media\": [],\n  \"local_bbb\": {},\n  \"reviews_summary\": {},\n  \"complaints_summary\": {},\n  \"alerts\": [],\n  \"latest_reviews\": [],\n  \"payment_methods\": [],\n  \"license\": {},\n  \"source_url\": \"<source_url>\",\n  \"observed_at_ms\": 0\n}\n```\n\n## Notes\n\n- Data comes from BBB through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bbb/profile",
+  "created_at": "2026-12-13T06:26:19.438Z"
+}

@@ -1,0 +1,61 @@
+{
+  "name": "etsy/similar-listings",
+  "display_name": "Etsy Similar Listings",
+  "type": "api",
+  "vendor": "Etsy",
+  "vendor_slug": "etsy",
+  "description": "Fan out from one known listing to related listings.",
+  "tags": [
+    "api",
+    "etsy",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "etsy",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/etsy/similar-listings"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "listing_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 12,
+        "description": "Maximum number of listings to return."
+      },
+      "currency": {
+        "type": "string",
+        "example": "USD",
+        "description": "Currency."
+      },
+      "listing_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Seed listing id."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Etsy Similar Listings API\n\nListings Etsy recommends as similar to a seed listing: up to `limit` listing cards with title, URL, price, state, shop and primary image. The only discovery surface reachable without a browser session; results are recommendation-driven and vary between calls. No pagination (the API ignores offsets).\n\n## When to use\n\nFan out from one known listing to related listings. Etsy keyword search is DataDome-gated and not available; use search_suggestions for query completions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/etsy/similar-listings\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"listing_id\": 10}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `currency` | string | No | Currency. |\n| `limit` | number | No | Maximum number of listings to return. |\n| `listing_id` | number | Yes | Seed listing id. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 3,\n  \"currency\": \"USD\",\n  \"listings\": [\n    {\n      \"category_path\": \"home_and_living.kitchen_and_dining.drink_and_barware.drinkware\",\n      \"discount_percent\": null,\n      \"favorites\": 0,\n      \"has_variation_pricing\": false,\n      \"image_url\": \"https://i.etsystatic.com/38814377/r/il/4d7354/4846729565/il_fullxfull.4846729565_4mbl.jpg\",\n      \"is_available\": true,\n      \"is_bestseller\": false,\n      \"is_digital\": false,\n      \"is_on_vacation\": false,\n      \"is_sold_out\": false,\n      \"listing_id\": 1442564560,\n      \"price\": {\n        \"amount\": \"15.00\",\n        \"amount_minor\": 1500,\n        \"currency\": \"USD\",\n        \"formatted\": \"$15.00\"\n      },\n      \"price_usd_minor\": 1500,\n      \"sale_price\": null,\n      \"sale_price_usd_minor\": null,\n      \"shop\": {\n        \"shop_id\": 38814377,\n        \"shop_name\": \"AMGDesignsNC\"\n      },\n      \"state\": \"active\",\n      \"title\": \"Coffee Glass, Iced Coffee Glass, Beer Can Glass, Coffee Coffee Coffee, Coffee Glass Can\",\n      \"url\": \"https://www.etsy.com/listing/1442564560/coffee-glass-iced-coffee-glass-beer-can\"\n    }\n  ],\n  \"observed_at_ms\": 1789767414592,\n  \"seed_listing_id\": 1442569696\n}\n```\n\n## Notes\n\n- Data comes from Etsy through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/etsy/similar-listings",
+  "created_at": "2026-12-13T06:50:57.95Z"
+}

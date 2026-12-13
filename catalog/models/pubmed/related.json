@@ -1,0 +1,66 @@
+{
+  "name": "pubmed/related",
+  "display_name": "PubMed Related",
+  "type": "api",
+  "vendor": "PubMed",
+  "vendor_slug": "pubmed",
+  "description": "Expand from one paper to its neighbourhood: reviews on the same topic (`similar`), later work building on it (`cited_in`) or what it built on (`references`).",
+  "tags": [
+    "api",
+    "pubmed",
+    "research"
+  ],
+  "capabilities": [
+    "api",
+    "pubmed",
+    "research"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pubmed/related"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "pmid"
+    ],
+    "properties": {
+      "kind": {
+        "type": "string",
+        "example": "similar",
+        "description": "Kind."
+      },
+      "pmid": {
+        "type": "string",
+        "example": "37742320",
+        "description": "PubMed identifier, digits only (e.g. `37742320`). Pattern: ^[0-9]{1,9}$."
+      },
+      "limit": {
+        "type": "number",
+        "example": 20,
+        "description": "How many linked ids to return summaries for (and to list in `ids`)."
+      },
+      "include_summaries": {
+        "type": "boolean",
+        "example": false,
+        "description": "When false, return ids only (one upstream request)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# PubMed Related API\n\nArticles linked to one PMID through NCBI E-utilities elink (ep-21): `similar` (PubMed's computed similar-articles list, `pubmed_pubmed`, the article itself removed), `cited_in` (PubMed articles citing it, `pubmed_pubmed_citedin`) or `references` (its references that are in PubMed, `pubmed_pubmed_refs`). Returns every linked PMID count, the first `limit` ids and, unless disabled, their document summaries via esummary (ep-18). An unknown PMID is `not_found`; a known article with no links of that kind is a valid empty list.\n\n## When to use\n\nExpand from one paper to its neighbourhood: reviews on the same topic (`similar`), later work building on it (`cited_in`) or what it built on (`references`).\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pubmed/related\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"pmid\": \"37742320\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `include_summaries` | boolean | No | When false, return ids only (one upstream request). |\n| `kind` | string | No | Kind. |\n| `limit` | number | No | How many linked ids to return summaries for (and to list in `ids`). |\n| `pmid` | string | Yes | PubMed identifier, digits only (e.g. `37742320`). Pattern: ^[0-9]{1,9}$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"ids\": [\n    \"32715554\"\n  ],\n  \"kind\": \"similar\",\n  \"linkname\": \"pubmed_pubmed\",\n  \"observed_at_ms\": 1790282928697,\n  \"pmid\": \"37742320\",\n  \"results\": [\n    {\n      \"authors\": [\n        \"Chaverra-Rodriguez D\"\n      ],\n      \"cited_by_count_pmc\": null,\n      \"db\": \"pubmed\",\n      \"doi\": \"10.1111/imb.12663\",\n      \"epub_date\": \"2020 Aug 19\",\n      \"id\": \"32715554\",\n      \"issue\": \"6\",\n      \"journal\": \"Insect Mol Biol\",\n      \"journal_full\": \"Insect molecular biology\",\n      \"languages\": [\n        \"eng\"\n      ],\n      \"last_author\": \"Akbari OS\",\n      \"pages\": \"569-577\",\n      \"pmcid\": null,\n      \"pmid\": \"32715554\",\n      \"pub_date\": \"2020 Dec\",\n      \"publication_types\": [\n        \"Journal Article\"\n      ],\n      \"record_status\": \"PubMed - indexed for MEDLINE\",\n      \"title\": \"Germline mutagenesis of Nasonia vitripennis through ovarian delivery of CRISPR-Cas9 ribonucleoprotein.\",\n      \"url\": \"https://pubmed.ncbi.nlm.nih.gov/32715554/\",\n      \"volume\": \"29\"\n    }\n  ],\n  \"source_url\": \"https://pubmed.ncbi.nlm.nih.gov/?linkname=pubmed_pubmed&from_uid=37742320\",\n  \"total_count\": 99\n}\n```\n\n## Notes\n\n- Data comes from PubMed through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pubmed/related",
+  "created_at": "2026-12-13T07:31:04.645Z"
+}

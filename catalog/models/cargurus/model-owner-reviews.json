@@ -1,0 +1,51 @@
+{
+  "name": "cargurus/model-owner-reviews",
+  "display_name": "CarGurus Model Owner Reviews",
+  "type": "api",
+  "vendor": "CarGurus",
+  "vendor_slug": "cargurus",
+  "description": "Research on a model's owner satisfaction, keyed by the model_id of a search result or suggestion.",
+  "tags": [
+    "api",
+    "cargurus",
+    "product-data"
+  ],
+  "capabilities": [
+    "api",
+    "cargurus",
+    "product-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/cargurus/model-owner-reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "entity_id"
+    ],
+    "properties": {
+      "entity_id": {
+        "type": "string",
+        "example": "t121713",
+        "description": "Model ontology id, e.g. d292 (Toyota Camry). Pattern: ^d[0-9]{1,9}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# CarGurus Model Owner Reviews API\n\nLatest owner reviews for one CarGurus model (entity id d<n>) as the site shows them. The site no longer serves the rating summary, so total_ratings, average_rating and rating_counts are null and ratings_by_year is empty unless it returns. A model the site does not know is not_found.\n\n## When to use\n\nResearch on a model's owner satisfaction, keyed by the model_id of a search result or suggestion.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/cargurus/model-owner-reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"entity_id\": \"t121713\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `entity_id` | string | Yes | Model ontology id, e.g. d292 (Toyota Camry). Pattern: ^d[0-9]{1,9}$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"average_rating\": null,\n  \"count\": 5,\n  \"entity_id\": \"d292\",\n  \"observed_at_ms\": 1794096000000,\n  \"rating_counts\": null,\n  \"ratings_by_year\": [],\n  \"reviews\": [\n    {\n      \"author\": \"Jaime M\",\n      \"content\": \"I absolutely love my 2021 Toyota Camry. From the moment I got it, I honestly fell in love with it. The car looks sporty and modern, but at the same time it’s...\",\n      \"posted_at_ms\": 1775192895000,\n      \"rating\": 5,\n      \"review_id\": 370050,\n      \"title\": \"Review\",\n      \"vehicle\": \"2021 Toyota SE FWD\"\n    }\n  ],\n  \"source_url\": \"https://www.cargurus.com/search/resource/auto-show/user-reviews?entityId=d292\",\n  \"total_ratings\": null\n}\n```\n\n## Notes\n\n- Data comes from CarGurus through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/cargurus/model-owner-reviews",
+  "created_at": "2026-12-13T06:33:48.964Z"
+}

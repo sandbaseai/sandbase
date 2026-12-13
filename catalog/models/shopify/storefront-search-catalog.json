@@ -1,0 +1,92 @@
+{
+  "name": "shopify/storefront-search-catalog",
+  "display_name": "Shopify Storefront Search Catalog",
+  "type": "api",
+  "vendor": "Shopify",
+  "vendor_slug": "shopify",
+  "description": "Search products in a Shopify store by store_domain and query, or leave query empty to browse.",
+  "tags": [
+    "api",
+    "shopify",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "shopify",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/shopify/storefront-search-catalog"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "store_domain"
+    ],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Number of products per page, from 1 to 250. Shopify defaults to 10."
+      },
+      "query": {
+        "type": "string",
+        "example": "trail shoes",
+        "description": "What are you looking for? For example: `trail shoes`. Leave empty to browse the store."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "For the next page, paste pagination.cursor from the previous response and keep the same search and filters."
+      },
+      "intent": {
+        "type": "string",
+        "description": "Optional shopping preferences or intended use."
+      },
+      "region": {
+        "type": "string",
+        "description": "Buyer's state, province or region, such as CA."
+      },
+      "country": {
+        "type": "string",
+        "description": "Buyer's two-letter country code, such as US, CA or GB, for localized results."
+      },
+      "filters": {
+        "type": "object",
+        "description": "Advanced filters, such as {\"available\":true,\"price\":{\"max\":15000}}. Price amounts use minor currency units: 15000 means USD 150."
+      },
+      "currency": {
+        "type": "string",
+        "description": "Three-letter currency code, such as USD, CAD or GBP."
+      },
+      "language": {
+        "type": "string",
+        "description": "Preferred language tag, such as en or en-US."
+      },
+      "postal_code": {
+        "type": "string",
+        "description": "Buyer's postal or ZIP code for localized results."
+      },
+      "store_domain": {
+        "type": "string",
+        "description": "Store domain, such as `www.lemsshoes.com`. Enter the canonical hostname without https://, a path or port."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Shopify Storefront Search Catalog API\n\nProduct records, product metadata and optional messages. Search includes pagination.cursor/has_next_page; repeat the original query with the returned cursor.\n\n## When to use\n\nSearch products in a Shopify store by store_domain and query, or leave query empty to browse. Use limit and cursor for pagination. The store must expose Shopify's Storefront Catalog endpoint.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/shopify/storefront-search-catalog\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"store_domain\": \"www.lemsshoes.com\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `store_domain` | string | Yes | Store domain, such as `www.lemsshoes.com`. Enter the canonical hostname without https://, a path or port. |\n| `query` | string | No | What are you looking for? For example: `trail shoes`. Leave empty to browse the store. |\n| `country` | string | No | Buyer's two-letter country code, such as US, CA or GB, for localized results. |\n| `limit` | number | No | Number of products per page, from 1 to 250. Shopify defaults to 10. |\n| `currency` | string | No | Three-letter currency code, such as USD, CAD or GBP. |\n| `language` | string | No | Preferred language tag, such as en or en-US. |\n| `cursor` | string | No | For the next page, paste pagination.cursor from the previous response and keep the same search and filters. |\n| `region` | string | No | Buyer's state, province or region, such as CA. |\n| `postal_code` | string | No | Buyer's postal or ZIP code for localized results. |\n| `intent` | string | No | Optional shopping preferences or intended use. |\n| `filters` | object | No | Advanced filters, such as {\"available\":true,\"price\":{\"max\":15000}}. Price amounts use minor currency units: 15000 means USD 150. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"products\": [\n    {\n      \"id\": \"<id>\",\n      \"title\": \"<title>\",\n      \"description\": {},\n      \"price_range\": {},\n      \"variants\": [],\n      \"media\": [],\n      \"options\": [],\n      \"url\": \"<url>\",\n      \"handle\": \"<handle>\",\n      \"list_price_range\": {},\n      \"categories\": [],\n      \"tags\": [],\n      \"gift_card\": false,\n      \"collections\": []\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Shopify through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/shopify/storefront-search-catalog",
+  "created_at": "2026-12-13T07:42:56.538Z"
+}

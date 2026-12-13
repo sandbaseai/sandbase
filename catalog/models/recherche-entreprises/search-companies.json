@@ -1,0 +1,209 @@
+{
+  "name": "recherche-entreprises/search-companies",
+  "display_name": "French Company Search Search Companies",
+  "type": "api",
+  "vendor": "Recherche d'entreprises",
+  "vendor_slug": "recherche-entreprises",
+  "description": "Screening and prospect lists of French companies: e.g.",
+  "tags": [
+    "api",
+    "recherche-entreprises",
+    "business-registry"
+  ],
+  "capabilities": [
+    "api",
+    "recherche-entreprises",
+    "business-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/recherche-entreprises/search-companies"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "q": {
+        "type": "string",
+        "description": "Free text over company names, addresses and executive or elected-official names, or a direct SIREN (9 digits) / SIRET (14 digits) lookup. At least 3 characters unless a filter is also given."
+      },
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "Page number (1-based). Pass `next_page` from the previous answer. page * per_page may not exceed 10,000."
+      },
+      "labels": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"ess\"]"
+        ],
+        "description": "Only units carrying all these public labels: ess (social and solidarity economy), sole_proprietorship (entreprise individuelle), association, local_authority (collectivité territoriale), mission_company (société à mission), public_administration, rge (RGE environmental certification), qualiopi (training quality), organic (Agence Bio), training_organization, siae (work-integration structure), finess (health/social facility), living_heritage (Entreprise du Patrimoine Vivant), entertainment_contractor (licence d'entrepreneur de spectacles), responsible_purchasing (RFAR label), alim_confiance (food-safety inspection published), uai (education establishment), egapro (gender pay-equality index published), collective_agreement (collective agreement IDCC on file)."
+      },
+      "status": {
+        "type": "string",
+        "example": "active",
+        "description": "Administrative state of the legal unit in Sirene."
+      },
+      "regions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"01\"]"
+        ],
+        "description": "INSEE region codes; matches units with an establishment there: 01 Guadeloupe, 02 Martinique, 03 Guyane, 04 La Réunion, 06 Mayotte, 11 Île-de-France, 24 Centre-Val de Loire, 27 Bourgogne-Franche-Comté, 28 Normandie, 32 Hauts-de-France, 44 Grand Est, 52 Pays de la Loire, 53 Bretagne, 75 Nouvelle-Aquitaine, 76 Occitanie, 84 Auvergne-Rhône-Alpes, 93 Provence-Alpes-Côte d'Azur, 94 Corse."
+      },
+      "per_page": {
+        "type": "number",
+        "example": 10,
+        "description": "Results per page, 1-25 (API cap)."
+      },
+      "naf_codes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Main activity of the legal unit, NAF rév. 2 / APE codes such as 62.01Z (6201Z accepted). Any of them matches."
+      },
+      "departments": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Department codes (01-95, 2A, 2B, 971-976); matches units with an establishment there."
+      },
+      "legal_forms": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "INSEE legal categories (catégorie juridique, 4 digits): e.g. 5710 SAS, 5720 SASU, 5499 SARL, 5498 EURL, 5599/5699 SA, 5800 SE, 1000 sole proprietor, 9220 association."
+      },
+      "person_type": {
+        "type": "string",
+        "example": "executive",
+        "description": "Restrict the person filters to executives (dirigeants) or local elected officials (élus)."
+      },
+      "revenue_max": {
+        "type": "number",
+        "example": 10,
+        "description": "Maximum revenue of the latest published accounts, euros."
+      },
+      "revenue_min": {
+        "type": "number",
+        "example": 10,
+        "description": "Minimum revenue (chiffre d'affaires) of the latest published accounts, euros. Units without published accounts never match."
+      },
+      "naf_sections": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"A\"]"
+        ],
+        "description": "NAF sections of the main activity: A agriculture, B mining, C manufacturing, D energy, E water/waste, F construction, G wholesale/retail trade, H transport, I accommodation/food, J information/communication, K finance/insurance, L real estate, M professional/scientific/technical (incl. head offices 70.10Z), N administrative support, O public administration, P education, Q health/social, R arts/recreation, S other services, T households, U extraterritorial."
+      },
+      "postal_codes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Postal codes; matches legal units with at least one establishment there."
+      },
+      "sort_by_size": {
+        "type": "boolean",
+        "example": false,
+        "description": "true: order by company size (number of establishments) instead of relevance."
+      },
+      "commune_codes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "INSEE commune codes (5 characters, e.g. 75056 Paris, 2A004 Ajaccio); matches units with an establishment there."
+      },
+      "net_income_max": {
+        "type": "number",
+        "example": 10,
+        "description": "Maximum net income of the latest published accounts, euros."
+      },
+      "net_income_min": {
+        "type": "number",
+        "example": 10,
+        "description": "Minimum net income (résultat net) of the latest published accounts, euros (negative allowed)."
+      },
+      "headcount_bands": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"NN\"]"
+        ],
+        "description": "INSEE salaried headcount bands of the legal unit: NN none, 00 zero at year end, 01 1-2, 02 3-5, 03 6-9, 11 10-19, 12 20-49, 21 50-99, 22 100-199, 31 200-249, 32 250-499, 41 500-999, 42 1,000-1,999, 51 2,000-4,999, 52 5,000-9,999, 53 10,000+. For '50+ employees' pass 21 through 53."
+      },
+      "person_last_name": {
+        "type": "string",
+        "description": "Last name of an executive (dirigeant) or local elected official."
+      },
+      "company_categories": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"PME\"]"
+        ],
+        "description": "INSEE company category: PME (SME), ETI (mid-cap), GE (large enterprise)."
+      },
+      "person_first_names": {
+        "type": "string",
+        "description": "First name(s) of an executive or elected official."
+      },
+      "person_birth_date_max": {
+        "type": "string",
+        "description": "Latest birth date of an executive or elected official (YYYY-MM). For 'executive aged 60+' in October 2026, pass 1966-10. Pattern: ^[0-9]{4}-(0[1-9]|1[0-2])(-[0-9]{2})?$."
+      },
+      "person_birth_date_min": {
+        "type": "string",
+        "description": "Earliest birth date of an executive or elected official (YYYY-MM; a day is accepted and ignored). For 'executive under 40' in 2026, pass 1986-11. Pattern: ^[0-9]{4}-(0[1-9]|1[0-2])(-[0-9]{2})?$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# French Company Search Search Companies API\n\nSearch French legal units (unités légales) in Sirene + RNE by name, address, executive name or SIREN/SIRET, and/or filter by NAF activity code or section, salaried headcount band, INSEE category (PME/ETI/GE), legal form, postal code, commune, department, region, active/ceased status, public labels (ESS, sole proprietorship, association, RGE, Qualiopi, mission company...), latest revenue and net-income ranges, and executive or elected-official name and birth-date range. Each result is the full company record (legal form, NAF code and label, headcount band decoded to a range, category, creation date, status, head office with address and coordinates, executives, latest published revenue and net income, establishment counts, VAT numbers, labels) plus the establishments that matched the query. 10 per page by default (25 max), `next_page` continues; the API serves at most 10,000 results per query.\n\n## When to use\n\nScreening and prospect lists of French companies: e.g. software publishers (58.29C) or IT consultancies (62.02A) in Île-de-France with 50-249 employees and over EUR 10M revenue, manufacturers whose executive is 60+ (succession targets), ESS structures in a department, or finding a company's SIREN from its name. Chain `results[].siren` into get_company.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/recherche-entreprises/search-companies\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `commune_codes` | array<string> | No | INSEE commune codes (5 characters, e.g. 75056 Paris, 2A004 Ajaccio); matches units with an establishment there. |\n| `company_categories` | array<string> | No | INSEE company category: PME (SME), ETI (mid-cap), GE (large enterprise). |\n| `departments` | array<string> | No | Department codes (01-95, 2A, 2B, 971-976); matches units with an establishment there. |\n| `headcount_bands` | array<string> | No | INSEE salaried headcount bands of the legal unit: NN none, 00 zero at year end, 01 1-2, 02 3-5, 03 6-9, 11 10-19, 12 20-49, 21 50-99, 22 100-199, 31 200-249, 32 250-499, 41 500-999, 42 1,000-1,999, 51 2,000-4,999, 52 5,000-9,999, 53 10,000+. For '50+ employees' pass 21 through 53. |\n| `labels` | array<string> | No | Only units carrying all these public labels: ess (social and solidarity economy), sole_proprietorship (entreprise individuelle), association, local_authority (collectivité territoriale), mission_company (société à mission), public_administration, rge (RGE environmental certification), qualiopi (training quality), organic (Agence Bio), training_organization, siae (work-integration structure), finess (health/social facility), living_heritage (Entreprise du Patrimoine Vivant), entertainment_contractor (licence d'entrepreneur de spectacles), responsible_purchasing (RFAR label), alim_confiance (food-safety inspection published), uai (education establishment), egapro (gender pay-equality index published), collective_agreement (collective agreement IDCC on file). |\n| `legal_forms` | array<string> | No | INSEE legal categories (catégorie juridique, 4 digits): e.g. 5710 SAS, 5720 SASU, 5499 SARL, 5498 EURL, 5599/5699 SA, 5800 SE, 1000 sole proprietor, 9220 association. |\n| `naf_codes` | array<string> | No | Main activity of the legal unit, NAF rév. 2 / APE codes such as 62.01Z (6201Z accepted). Any of them matches. |\n| `naf_sections` | array<string> | No | NAF sections of the main activity: A agriculture, B mining, C manufacturing, D energy, E water/waste, F construction, G wholesale/retail trade, H transport, I accommodation/food, J information/communication, K finance/insurance, L real estate, M professional/scientific/technical (incl. head offices 70.10Z), N administrative support, O public administration, P education, Q health/social, R arts/recreation, S other services, T households, U extraterritorial. |\n| `net_income_max` | number | No | Maximum net income of the latest published accounts, euros. |\n| `net_income_min` | number | No | Minimum net income (résultat net) of the latest published accounts, euros (negative allowed). |\n| `page` | number | No | Page number (1-based). Pass `next_page` from the previous answer. page * per_page may not exceed 10,000. |\n| `per_page` | number | No | Results per page, 1-25 (API cap). |\n| `person_birth_date_max` | string | No | Latest birth date of an executive or elected official (YYYY-MM). For 'executive aged 60+' in October 2026, pass 1966-10. Pattern: ^[0-9]{4}-(0[1-9]/1[0-2])(-[0-9]{2})?$. |\n| `person_birth_date_min` | string | No | Earliest birth date of an executive or elected official (YYYY-MM; a day is accepted and ignored). For 'executive under 40' in 2026, pass 1986-11. Pattern: ^[0-9]{4}-(0[1-9]/1[0-2])(-[0-9]{2})?$. |\n| `person_first_names` | string | No | First name(s) of an executive or elected official. |\n| `person_last_name` | string | No | Last name of an executive (dirigeant) or local elected official. |\n| `person_type` | string | No | Restrict the person filters to executives (dirigeants) or local elected officials (élus). |\n| `postal_codes` | array<string> | No | Postal codes; matches legal units with at least one establishment there. |\n| `q` | string | No | Free text over company names, addresses and executive or elected-official names, or a direct SIREN (9 digits) / SIRET (14 digits) lookup. At least 3 characters unless a filter is also given. |\n| `regions` | array<string> | No | INSEE region codes; matches units with an establishment there: 01 Guadeloupe, 02 Martinique, 03 Guyane, 04 La Réunion, 06 Mayotte, 11 Île-de-France, 24 Centre-Val de Loire, 27 Bourgogne-Franche-Comté, 28 Normandie, 32 Hauts-de-France, 44 Grand Est, 52 Pays de la Loire, 53 Bretagne, 75 Nouvelle-Aquitaine, 76 Occitanie, 84 Auvergne-Rhône-Alpes, 93 Provence-Alpes-Côte d'Azur, 94 Corse. |\n| `revenue_max` | number | No | Maximum revenue of the latest published accounts, euros. |\n| `revenue_min` | number | No | Minimum revenue (chiffre d'affaires) of the latest published accounts, euros. Units without published accounts never match. |\n| `sort_by_size` | boolean | No | true: order by company size (number of establishments) instead of relevance. |\n| `status` | string | No | Administrative state of the legal unit in Sirene. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"next_page\": null,\n  \"notice\": \"Source: API Recherche d'entreprises (DINUM, annuaire-entreprises.data.gouv.fr), compiled from INSEE Sirene, INPI RNE and other French public registers; Licen...\",\n  \"observed_at_ms\": 1791536460000,\n  \"page\": 1,\n  \"per_page\": 10,\n  \"results\": [\n    {\n      \"acronym\": null,\n      \"activity\": {\n        \"naf25_code\": \"70.10Y\",\n        \"naf_code\": \"70.10Z\",\n        \"naf_label\": \"Activités des sièges sociaux\",\n        \"section\": \"M\",\n        \"section_label\": \"Activités spécialisées, scientifiques et techniques\"\n      },\n      \"association_id\": null,\n      \"category\": {\n        \"code\": \"GE\",\n        \"label\": \"Large enterprise (GE)\",\n        \"year\": 2024\n      },\n      \"ceased_on\": null,\n      \"created_on\": \"1954-01-01\",\n      \"diffusion_status\": \"O\",\n      \"establishments_count\": 16,\n      \"executives\": [\n        {\n          \"birth_month\": \"1954-01\",\n          \"birth_year\": 1954,\n          \"first_names\": \"PRENOM1\",\n          \"kind\": \"person\",\n          \"last_name\": \"NOM1\",\n          \"name\": null,\n          \"nationality\": null,\n          \"role\": \"Administrateur\",\n          \"siren\": null\n        }\n      ],\n      \"finances\": [\n        {\n          \"net_income\": 16031000000,\n          \"revenue\": 214550000000,\n          \"year\": 2024\n        }\n      ],\n      \"head_office\": {\n        \"address\": \"LA DEFENSE 6 2 PLACE JEAN MILLIER 92400 COURBEVOIE\",\n        \"closed_on\": null,\n        \"commune\": \"COURBEVOIE\",\n        \"commune_code\": \"92026\",\n        \"created_on\": \"2000-03-22\",\n        \"department\": \"92\",\n        \"foreign_country\": null,\n        \"headcount\": {\n          \"band\": \"51\",\n          \"label\": \"2,000 to 4,999 employees\",\n          \"max\": 4999,\n          \"min\": 2000,\n          \"year\": 2024\n        },\n        \"is_head_office\": true,\n        \"latitude\": 48.892593777,\n        \"longitude\": 2.2430590926,\n        \"naf_code\": \"70.10Z\",\n        \"postal_code\": \"92400\",\n        \"region\": \"Île-de-France\",\n        \"region_code\": \"11\",\n        \"signs\": [],\n        \"siret\": \"54205118000066\",\n        \"status\": \"active\",\n        \"trade_name\": \"TOTALENERGIE SE\"\n      },\n      \"headcount\": {\n        \"band\": \"51\",\n        \"label\": \"2,000 to 4,999 employees\",\n        \"max\": 4999,\n        \"min\": 2000,\n        \"year\": 2024\n      },\n      \"labels\": [\n        \"finess\"\n      ],\n      \"legal_form\": {\n        \"code\": \"5800\",\n        \"label\": \"Société européenne\"\n      },\n      \"legal_name\": \"TOTALENERGIES SE\",\n      \"matching_establishments\": [\n        {\n          \"address\": \"LA DEFENSE 6 2 PLACE JEAN MILLIER 92400 COURBEVOIE\",\n          \"closed_on\": null,\n          \"commune\": \"COURBEVOIE\",\n          \"commune_code\": \"92026\",\n          \"created_on\": \"2000-03-22\",\n          \"department\": \"92\",\n          \"foreign_country\": null,\n          \"headcount\": {\n            \"band\": \"51\",\n            \"label\": \"2,000 to 4,999 employees\",\n            \"max\": 4999,\n            \"min\": 2000,\n            \"year\": 2024\n          },\n          \"is_head_office\": true,\n          \"latitude\": 48.892593777,\n          \"longitude\": 2.2430590926,\n          \"naf_code\": \"70.10Z\",\n          \"postal_code\": \"92400\",\n          \"region\": \"Île-de-France\",\n          \"region_code\": \"11\",\n          \"signs\": [],\n          \"siret\": \"54205118000066\",\n          \"status\": \"active\",\n          \"trade_name\": \"TOTALENERGIE SE\"\n        }\n      ],\n      \"name\": \"TOTALENERGIES SE (TOTALENERGIE SE)\",\n      \"open_establishments_count\": 3,\n      \"siren\": \"542051180\",\n      \"status\": \"active\",\n      \"updated_at\": \"2026-10-08T09:05:45\",\n      \"vat_numbers\": [\n        \"FR59542051180\"\n      ]\n    }\n  ],\n  \"source_url\": \"https://recherche-entreprises.api.gouv.fr/search?q=totalenergies+se&nature_juridique=5800&etat_administratif=A&page=1&per_page=10\",\n  \"total_pages\": 1,\n  \"total_results\": 1\n}\n```\n\n## Notes\n\n- Data comes from French Company Search through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/recherche-entreprises/search-companies",
+  "created_at": "2026-12-13T07:34:36.102Z"
+}

@@ -1,0 +1,89 @@
+{
+  "name": "eur-lex/tenders-tenders",
+  "display_name": "EUR-Lex Tenders Tenders",
+  "type": "api",
+  "vendor": "EUR-Lex",
+  "vendor_slug": "eur-lex",
+  "description": "Search EU public procurement notices on TED (Tenders Electronic Daily) by full-text words, buyer country, CPV code, publication date range and notice kind (contract notice / award / prior information), or a raw TED…",
+  "tags": [
+    "api",
+    "eur-lex",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "eur-lex",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/eur-lex/tenders-tenders"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "cpv": {
+        "type": "string",
+        "description": "CPV code, e.g. 72000000 (IT services). Pattern: ^[0-9]{8}$."
+      },
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "Page."
+      },
+      "text": {
+        "type": "string",
+        "description": "Words searched in the notice full text (all must match, stemmed by TED). Wrap a span in double quotes for an exact phrase, e.g. \"Immersive Labs\"; bare words and quoted phrases can be mixed."
+      },
+      "limit": {
+        "type": "number",
+        "example": 20,
+        "description": "Limit."
+      },
+      "query": {
+        "type": "string",
+        "example": "buyer-name~(\"Deutsche Bahn\")",
+        "description": "Raw TED expert query, e.g. `buyer-name~(\"Deutsche Bahn\")`; combined with the other filters using AND."
+      },
+      "scope": {
+        "type": "string",
+        "example": "active",
+        "description": "`active` (default): TED's non-archived notices, further restricted to competition notices whose deadline for receipt of tenders or requests is today (UTC) or later; notices without a submission deadline (awards, planning) are kept. `all`: every notice, including expired ones."
+      },
+      "country": {
+        "type": "string",
+        "description": "Buyer country, ISO 3166-1 alpha-2 or alpha-3."
+      },
+      "notice_type": {
+        "type": "string",
+        "example": "any",
+        "description": "Notice type."
+      },
+      "published_after": {
+        "type": "string",
+        "description": "Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "published_before": {
+        "type": "string",
+        "description": "Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# EUR-Lex Tenders Tenders API\n\nSearch EU public procurement notices on TED (Tenders Electronic Daily) by full-text words, buyer country, CPV code, publication date range and notice kind (contract notice / award / prior information), or a raw TED expert query. Each hit carries the publication number, title, buyer, dates, deadline, procedure, CPV codes, estimated value and TED links. Newest notices first (unless the raw query has its own SORT BY); page-number pagination. The default `scope: active` keeps only competition notices whose submission deadline has not passed (plus award and planning notices, which have none); `scope: all` includes expired notices.\n\n## When to use\n\nSearch EU public procurement notices on TED (Tenders Electronic Daily) by full-text words, buyer country, CPV code, publication date range and notice kind (contract notice / award / prior information), or a raw TED expert query. Each hit carries the publication number, title, buyer, dates, deadline, procedure, CPV codes, estimated value and TED links. Newest notices first (unless the raw query has its own SORT BY); page-number pagination. The default `scope: active` keeps only competition notices whose submission deadline has not passed (plus award and planning notices, which have none); `scope: all` includes expired notices.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/eur-lex/tenders-tenders\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country` | string | No | Buyer country, ISO 3166-1 alpha-2 or alpha-3. |\n| `cpv` | string | No | CPV code, e.g. 72000000 (IT services). Pattern: ^[0-9]{8}$. |\n| `limit` | number | No | Limit. |\n| `notice_type` | string | No | Notice type. |\n| `page` | number | No | Page. |\n| `published_after` | string | No | Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `published_before` | string | No | Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `query` | string | No | Raw TED expert query, e.g. `buyer-name~(\"Deutsche Bahn\")`; combined with the other filters using AND. |\n| `scope` | string | No | `active` (default): TED's non-archived notices, further restricted to competition notices whose deadline for receipt of tenders or requests is today (UTC) or later; notices without a submission deadline (awards, planning) are kept. `all`: every notice, including expired ones. |\n| `text` | string | No | Words searched in the notice full text (all must match, stemmed by TED). Wrap a span in double quotes for an exact phrase, e.g. \"Immersive Labs\"; bare words and quoted phrases can be mixed. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 5,\n  \"limit\": 5,\n  \"next_page\": 2,\n  \"observed_at_ms\": 1789440452718,\n  \"page\": 1,\n  \"query\": \"buyer-country=DEU\",\n  \"records\": [\n    {\n      \"buyer\": {\n        \"city\": \"Chemnitz\",\n        \"country\": \"DEU\",\n        \"name\": \"Justizvollzugsanstalt Chemnitz\",\n        \"website\": \"https://www.justiz.sachsen.de/jvac\"\n      },\n      \"contract_conclusion_date\": null,\n      \"contract_nature\": \"services\",\n      \"cpv_codes\": [\n        \"72500000\"\n      ],\n      \"cpv_main\": \"72500000\",\n      \"deadline_receipt_requests\": null,\n      \"deadline_receipt_tenders\": \"2026-10-22\",\n      \"deadline_receipt_tenders_time\": \"12:00:00+02:00\",\n      \"description\": \"Rahmenvertrag zur Erbringung von videogestützten Dolmetscherleistungen für die Justizvollzugseinrichtungen des Freistaates Sachsen\",\n      \"dispatch_date\": \"2026-09-14\",\n      \"document_urls\": [\n        \"https://www.evergabe.sachsen.de/NetServer/TenderingProcedureDetails?function=_Details&TenderOID=54321-Tender-1a08f274348-502d9c4a293120e6\"\n      ],\n      \"estimated_value\": null,\n      \"estimated_value_currency\": null,\n      \"form_type\": \"competition\",\n      \"legal_basis\": \"vgv\",\n      \"links\": {\n        \"html\": \"https://ted.europa.eu/en/notice/-/detail/635909-2026\",\n        \"pdf\": \"https://ted.europa.eu/en/notice/635909-2026/pdf\",\n        \"xml\": \"https://ted.europa.eu/en/notice/635909-2026/xml\"\n      },\n      \"lots\": {\n        \"count\": 1,\n        \"identifiers\": [\n          \"LOT-0000\"\n        ],\n        \"titles\": [\n          \"Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\"\n        ]\n      },\n      \"notice_id\": \"8a8f7230-eba1-4499-95f9-4ec91ab62f5f\",\n      \"notice_kind\": \"contract_notice\",\n      \"notice_subtype\": \"16\",\n      \"notice_title_by_language\": {\n        \"bul\": \"Гepмaния – Услуги, свързани с използване на компютри – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n        \"ces\": \"Německo – Výpočetní služby – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n        \"dan\": \"Tyskland – Servicevirksomhed i forbindelse med datamater – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n        \"deu\": \"Deutschland – Datenverarbeitungsdienste – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n        \"ell\": \"Γερμανία – Υπηρεσίες πληροφορικής – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n        \"eng\": \"Germany – Computer-related services – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n        \"est\": \"Saksamaa – Arvutiga seotud teenused – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n        \"fin\": \"Saksa – Tietokonepalvelut – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n        \"fra\": \"Allemagne – Services informatiques – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n        \"gle\": \"An Ghearmáin – Computer-related services – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n        \"hrv\": \"Njemačka – Usluge povezane s računalom – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n        \"hun\": \"Németország – Számítógépekkel kapcsolatos szolgáltatások – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n        \"ita\": \"Germania – Servizi informatici – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n        \"lav\": \"Vācija – Datorsaistītie pakalpojumi – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n        \"lit\": \"Vokietija – Su kompiuteriais susijusios paslaugos – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n        \"mlt\": \"Il-Ġermanja – Servizzi relatati mal-kompjuter – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n        \"nld\": \"Duitsland – Informaticadiensten – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n        \"pol\": \"Niemcy – Komputerowe usługi pokrewne – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n        \"por\": \"Alemanha – Serviços relacionados com a informática – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n        \"ron\": \"Germania – Servicii informatice – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n        \"slk\": \"Nemecko – Služby súvisiace s počítačmi – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n        \"slv\": \"Nemčija – Z računalniki povezane storitve – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n        \"spa\": \"Alemania – Servicios informáticos – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n        \"swe\": \"Tyskland – Datortjänster – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\"\n      },\n      \"notice_type\": \"cn-standard\",\n      \"official_languages\": [\n        \"DEU\"\n      ],\n      \"ojs_sequence\": 635909,\n      \"ojs_year\": 2026,\n      \"place_of_performance_cities\": [\n        \"Chemnitz\"\n      ],\n      \"place_of_performance_countries\": [\n        \"DEU\"\n      ],\n      \"procedure_type\": \"open\",\n      \"publication_date\": \"2026-09-15\",\n      \"publication_number\": \"635909-2026\",\n      \"source_url\": \"https://ted.europa.eu/en/notice/-/detail/635909-2026\",\n      \"submission_urls\": [\n        \"https://evergabe.sachsen.de\"\n      ],\n      \"title\": \"Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\",\n      \"title_by_language\": {\n        \"deu\": \"Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen\"\n      },\n      \"total_value\": null,\n      \"total_value_currency\": null,\n      \"winners\": []\n    }\n  ],\n  \"scope\": \"all\",\n  \"source_url\": \"https://ted.europa.eu/en/search/result?q=buyer-country%3DDEU\",\n  \"timed_out\": false,\n  \"total\": 1250251\n}\n```\n\n## Notes\n\n- Data comes from EUR-Lex through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/eur-lex/tenders-tenders",
+  "created_at": "2026-12-13T06:54:46.394Z"
+}

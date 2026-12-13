@@ -1,0 +1,104 @@
+{
+  "name": "shopify/catalog-search-catalog",
+  "display_name": "Shopify Catalog Search Catalog",
+  "type": "api",
+  "vendor": "Shopify",
+  "vendor_slug": "shopify",
+  "description": "Search products across Shopify merchants by query, such as trail running shoes under $150.",
+  "tags": [
+    "api",
+    "shopify",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "shopify",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/shopify/catalog-search-catalog"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "like": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Advanced similarity search instead of, or alongside, query. Provide up to two items as {\"id\":\"gid://shopify/...\"} or {\"image\":{\"content_type\":\"image/jpeg\",\"data\":\"<base64>\"}}."
+      },
+      "view": {
+        "type": "string",
+        "description": "Advanced Shopify output view. Leave empty for the default representation."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Number of products per page, from 1 to 50. Shopify defaults to 10."
+      },
+      "query": {
+        "type": "string",
+        "example": "trail running shoes",
+        "description": "What are you looking for? For example: `trail running shoes`. Required unless using like for similarity search."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "For the next page, paste pagination.cursor from the previous response and keep the same search and filters."
+      },
+      "intent": {
+        "type": "string",
+        "description": "Optional shopping preferences or intended use."
+      },
+      "region": {
+        "type": "string",
+        "description": "Buyer's state, province or region, such as CA."
+      },
+      "country": {
+        "type": "string",
+        "description": "Buyer's two-letter country code, such as US, CA or GB, for localized results."
+      },
+      "filters": {
+        "type": "object",
+        "description": "Advanced filters, such as {\"available\":true,\"price\":{\"max\":15000}}. Price amounts use minor currency units: 15000 means USD 150."
+      },
+      "currency": {
+        "type": "string",
+        "description": "Three-letter currency code, such as USD, CAD or GBP."
+      },
+      "language": {
+        "type": "string",
+        "description": "Preferred language tag, such as en or en-US."
+      },
+      "catalog_id": {
+        "type": "string",
+        "description": "Optional saved Shopify catalog ID to restrict the search."
+      },
+      "postal_code": {
+        "type": "string",
+        "description": "Buyer's postal or ZIP code for localized results."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Shopify Catalog Search Catalog API\n\nProduct records, product metadata and optional messages. Search includes pagination.cursor/has_next_page; repeat the original query with the returned cursor.\n\n## When to use\n\nSearch products across Shopify merchants by query, such as trail running shoes under $150. Narrow results by country and use limit and cursor to page through them. Results are estimates, not an exhaustive merchant inventory.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/shopify/catalog-search-catalog\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query` | string | No | What are you looking for? For example: `trail running shoes`. Required unless using like for similarity search. |\n| `country` | string | No | Buyer's two-letter country code, such as US, CA or GB, for localized results. |\n| `limit` | number | No | Number of products per page, from 1 to 50. Shopify defaults to 10. |\n| `currency` | string | No | Three-letter currency code, such as USD, CAD or GBP. |\n| `language` | string | No | Preferred language tag, such as en or en-US. |\n| `cursor` | string | No | For the next page, paste pagination.cursor from the previous response and keep the same search and filters. |\n| `region` | string | No | Buyer's state, province or region, such as CA. |\n| `postal_code` | string | No | Buyer's postal or ZIP code for localized results. |\n| `intent` | string | No | Optional shopping preferences or intended use. |\n| `filters` | object | No | Advanced filters, such as {\"available\":true,\"price\":{\"max\":15000}}. Price amounts use minor currency units: 15000 means USD 150. |\n| `like` | array<string> | No | Advanced similarity search instead of, or alongside, query. Provide up to two items as {\"id\":\"gid://shopify/...\"} or {\"image\":{\"content_type\":\"image/jpeg\",\"data\":\"<base64>\"}}. |\n| `catalog_id` | string | No | Optional saved Shopify catalog ID to restrict the search. |\n| `view` | string | No | Advanced Shopify output view. Leave empty for the default representation. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"products\": [\n    {\n      \"id\": \"<id>\",\n      \"title\": \"<title>\",\n      \"description\": {},\n      \"price_range\": {},\n      \"variants\": [],\n      \"media\": [],\n      \"rating\": {},\n      \"options\": [],\n      \"metadata\": {}\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Shopify through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/shopify/catalog-search-catalog",
+  "created_at": "2026-12-13T07:42:52.256Z"
+}

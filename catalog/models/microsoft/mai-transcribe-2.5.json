@@ -1,0 +1,119 @@
+{
+  "name": "microsoft/mai-transcribe-2.5",
+  "display_name": "MAI Transcribe 2.5",
+  "type": "audio",
+  "vendor": "Microsoft",
+  "vendor_slug": "microsoft",
+  "description": "MAI Transcribe 2.5 is Microsoft's multilingual speech-to-text model. It transcribes audio in 65 languages with automatic language detection, mixed-language speech, and optional speaker labels.",
+  "tags": [
+    "speech-to-text"
+  ],
+  "capabilities": [
+    "speech-to-text"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "audio"
+    ],
+    "properties": {
+      "audio": {
+        "type": "string",
+        "title": "Audio",
+        "format": "uri",
+        "examples": [
+          "https://static.sandbase.ai/examples/elevenlabs/scribe-v2/input_audio_0.mp3"
+        ],
+        "description": "URL of the audio file to transcribe (WAV, MP3, FLAC, or OGG)."
+      },
+      "diarize": {
+        "type": "boolean",
+        "title": "Diarize",
+        "default": false,
+        "description": "Label which speaker said each part of the transcript."
+      },
+      "language": {
+        "type": "string",
+        "title": "Language",
+        "examples": [
+          "en",
+          "zh",
+          "ja",
+          "es",
+          "fr"
+        ],
+        "description": "ISO-639-1 language code. Omit to detect the language automatically."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "The full transcribed text."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.max(1.0, Math.ceil((usage.duration ?? media_duration(params.audio) ?? 18000.0) / 60.0)) * 0.001667",
+    "formula_variables": [
+      "params.audio",
+      "usage.duration"
+    ],
+    "reference_price": 0.001667
+  },
+  "readme": "# MAI Transcribe 2.5\nMAI Transcribe 2.5 is Microsoft's multilingual speech-to-text model. It transcribes 65 languages, detects the language automatically, handles speech that switches between languages, and can label speakers.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio URL, required | — | WAV, MP3, FLAC, or OGG. Up to 25 MB. |\n| `language` | string | — | ISO-639-1 code such as `en` or `zh`. Omit to detect. |\n| `diarize` | boolean | false | Label who is speaking. |\n## Billing\n$0.001667 per started minute of audio ($0.10 per hour), minimum 1 minute. The final charge uses the measured audio length.\n| Audio | Price |\n|---|---|\n| 1 min | $0.001667 |\n| 10 min | $0.01667 |\n| 60 min | $0.10 |\nFailed runs are not charged.\n## Also on SandBase\nRelated: `elevenlabs/scribe-v2`, `microsoft/mai-image-2.7`.\n",
+  "page_url": "https://www.sandbase.ai/model/microsoft/mai-transcribe-2.5",
+  "created_at": "2026-12-13T07:10:32.402Z"
+}

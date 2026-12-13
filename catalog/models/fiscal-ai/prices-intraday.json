@@ -1,0 +1,86 @@
+{
+  "name": "fiscal-ai/prices-intraday",
+  "display_name": "Fiscal.ai Prices Intraday",
+  "type": "api",
+  "vendor": "Fiscal.ai",
+  "vendor_slug": "fiscal-ai",
+  "description": "Call when the question is about movement within a session - a reaction to an announcement, say.",
+  "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+  ],
+  "capabilities": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fiscal-ai/prices-intraday"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "cik": {
+        "type": "string",
+        "description": "SEC Central Index Key. Use when a company has no ticker, or after a rename."
+      },
+      "figi": {
+        "type": "string",
+        "description": "OpenFIGI identifier of the security. Licensed identifier."
+      },
+      "fscl": {
+        "type": "string",
+        "description": "Fiscal.ai's stable company identifier, the `companyFiscalIdentifier` field. The only identifier that survives a ticker change or a relisting, so prefer it when carrying a company between calls."
+      },
+      "isin": {
+        "type": "string",
+        "description": "ISIN of the security. Licensed identifier."
+      },
+      "cusip": {
+        "type": "string",
+        "description": "CUSIP of the security. Licensed identifier."
+      },
+      "ticker": {
+        "type": "string",
+        "example": "AAPL",
+        "description": "Ticker symbol, for example MSFT. Only unique within an exchange, so pass `exchange` with it."
+      },
+      "endDate": {
+        "type": "string",
+        "description": "Inclusive end date, ISO 8601."
+      },
+      "exchange": {
+        "type": "string",
+        "description": "Exchange code for `ticker`, for example NASDAQ, or a MIC code for a non-US/CA listing."
+      },
+      "startDate": {
+        "type": "string",
+        "description": "Inclusive start date, ISO 8601."
+      },
+      "companyKey": {
+        "type": "string",
+        "example": "NASDAQ_MSFT",
+        "description": "Exchange and ticker joined by an underscore: `NASDAQ_MSFT` for US and Canadian listings, or MIC code and ticker elsewhere, as in `XWAR_PKN`."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.03
+  },
+  "readme": "# Fiscal.ai Prices Intraday API\n\nIntraday prices, one entry per trade.\n\n## When to use\n\nCall when the question is about movement within a session - a reaction to an announcement, say. Rounded to two decimals, so it is not a tick feed for execution purposes. Fiscal.ai documents no exchange or date-range coverage for this series: a listing or window it holds no trades for answers an empty array, not an error, and that can be a coverage gap as much as a day without a session. Call prices/daily for the same listing and dates to tell the two apart, and fall back to it for a non-US listing.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fiscal-ai/prices-intraday\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `fscl` | string | No | Fiscal.ai's stable company identifier, the `companyFiscalIdentifier` field. The only identifier that survives a ticker change or a relisting, so prefer it when carrying a company between calls. |\n| `companyKey` | string | No | Exchange and ticker joined by an underscore: `NASDAQ_MSFT` for US and Canadian listings, or MIC code and ticker elsewhere, as in `XWAR_PKN`. |\n| `ticker` | string | No | Ticker symbol, for example MSFT. Only unique within an exchange, so pass `exchange` with it. |\n| `exchange` | string | No | Exchange code for `ticker`, for example NASDAQ, or a MIC code for a non-US/CA listing. |\n| `cusip` | string | No | CUSIP of the security. Licensed identifier. |\n| `isin` | string | No | ISIN of the security. Licensed identifier. |\n| `figi` | string | No | OpenFIGI identifier of the security. Licensed identifier. |\n| `cik` | string | No | SEC Central Index Key. Use when a company has no ticker, or after a rename. |\n| `startDate` | string | No | Inclusive start date, ISO 8601. |\n| `endDate` | string | No | Inclusive end date, ISO 8601. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n[\n  {\n    \"datetime\": \"<datetime>\",\n    \"price\": 0\n  }\n]\n```\n\n## Notes\n\n- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.03 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fiscal-ai/prices-intraday",
+  "created_at": "2026-12-13T07:03:53.29Z"
+}

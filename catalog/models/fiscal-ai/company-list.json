@@ -1,0 +1,54 @@
+{
+  "name": "fiscal-ai/company-list",
+  "display_name": "Fiscal.ai Company List",
+  "type": "api",
+  "vendor": "Fiscal.ai",
+  "vendor_slug": "fiscal-ai",
+  "description": "Call to discover what is covered, or to resolve names to identifiers when you do not already have a ticker.",
+  "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+  ],
+  "capabilities": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fiscal-ai/company-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "compact": {
+        "type": "boolean",
+        "example": false,
+        "description": "Return a slimmer row: fewer descriptors per company, for when the list is only being used to resolve identifiers."
+      },
+      "pageNumber": {
+        "type": "number",
+        "example": 1,
+        "description": "Page number, 1-indexed."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.001
+  },
+  "readme": "# Fiscal.ai Company List API\n\nOne company per row. Free-plan keys receive a single page of free-plan companies. Paginated: the body also carries a `pagination` block with page, pageSize, totalCount, totalPages, hasNextPage and hasPreviousPage.\n\n## When to use\n\nCall to discover what is covered, or to resolve names to identifiers when you do not already have a ticker. Check the per-company dataset list before assuming a costlier capability will answer for it.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fiscal-ai/company-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `pageNumber` | number | No | Page number, 1-indexed. |\n| `compact` | boolean | No | Return a slimmer row: fewer descriptors per company, for when the list is only being used to resolve identifiers. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": [\n    {\n      \"companyFiscalIdentifier\": \"<companyFiscalIdentifier>\",\n      \"companyKey\": \"<companyKey>\",\n      \"displayNameEnglish\": \"<displayNameEnglish>\",\n      \"legalNameEnglish\": \"<legalNameEnglish>\",\n      \"tradeNameEnglish\": \"<tradeNameEnglish>\",\n      \"legalNameNative\": {},\n      \"tradeNameNative\": {},\n      \"companyType\": \"<companyType>\",\n      \"companyStatus\": \"<companyStatus>\",\n      \"headquartersCountryCode\": \"<headquartersCountryCode>\",\n      \"headquartersCountryName\": \"<headquartersCountryName>\",\n      \"headquartersRegion\": \"<headquartersRegion>\",\n      \"legalDomicileCountryCode\": \"<legalDomicileCountryCode>\",\n      \"legalDomicileCountryName\": \"<legalDomicileCountryName>\",\n      \"sector\": \"<sector>\",\n      \"industryGroup\": \"<industryGroup>\",\n      \"industry\": \"<industry>\",\n      \"subIndustry\": \"<subIndustry>\",\n      \"reportingTemplate\": \"<reportingTemplate>\",\n      \"cik\": \"<cik>\",\n      \"marketCapUsd\": 0,\n      \"primaryListing\": {},\n      \"companyId\": 0,\n      \"reportingCurrency\": \"<reportingCurrency>\",\n      \"updatedAt\": 0,\n      \"earningsFilingDate\": \"<earningsFilingDate>\",\n      \"availableDatasets\": []\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fiscal-ai/company-list",
+  "created_at": "2026-12-13T07:01:15.751Z"
+}

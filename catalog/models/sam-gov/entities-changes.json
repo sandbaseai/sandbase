@@ -1,0 +1,76 @@
+{
+  "name": "sam-gov/entities-changes",
+  "display_name": "SAM.gov Entities Changes",
+  "type": "api",
+  "vendor": "SAM.gov",
+  "vendor_slug": "sam-gov",
+  "description": "Collect registrations updated since the last run.",
+  "tags": [
+    "api",
+    "sam-gov",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "sam-gov",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sam-gov/entities-changes"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "updated_from",
+      "updated_to"
+    ],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 10,
+        "description": "0-based page (default 0); page * size may not exceed 10,000."
+      },
+      "size": {
+        "type": "number",
+        "example": 10,
+        "description": "Records per page, 1 to 10 (SAM.gov's hard limit; default 10)."
+      },
+      "state": {
+        "type": "string",
+        "description": "Physical-address state code, to split a window above 10,000 records. Pattern: ^[A-Za-z]{2}$."
+      },
+      "updated_to": {
+        "type": "string",
+        "example": "2026-10-16",
+        "description": "Last day of the window, YYYY-MM-DD (inclusive). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "updated_from": {
+        "type": "string",
+        "example": "2026-10-15",
+        "description": "First day of the window, YYYY-MM-DD (inclusive). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "registration_status": {
+        "type": "string",
+        "example": "A",
+        "description": "A (active) or E (expired); default both."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# SAM.gov Entities Changes API\n\nEntity registrations whose SAM.gov record changed in a date window (the Entity Management API's updateDate filter, the publisher's own modified-since feed), same record shape as entities_search, pages of at most 10. A one-day window holds about 9,700 updates against the 10,000-record query window; split larger windows by registration_status or state.\n\n## When to use\n\nCollect registrations updated since the last run.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sam-gov/entities-changes\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"updated_from\": \"2026-10-15\", \"updated_to\": \"2026-10-16\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page` | number | No | 0-based page (default 0); page * size may not exceed 10,000. |\n| `registration_status` | string | No | A (active) or E (expired); default both. |\n| `size` | number | No | Records per page, 1 to 10 (SAM.gov's hard limit; default 10). |\n| `state` | string | No | Physical-address state code, to split a window above 10,000 records. Pattern: ^[A-Za-z]{2}$. |\n| `updated_from` | string | Yes | First day of the window, YYYY-MM-DD (inclusive). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `updated_to` | string | Yes | Last day of the window, YYYY-MM-DD (inclusive). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 2,\n  \"has_more\": true,\n  \"next_page\": 1,\n  \"page\": 0,\n  \"publication_id\": \"entity-information/v4:2026-10-18\",\n  \"query\": {\n    \"registration_status\": null,\n    \"state\": null,\n    \"updated_from\": \"2026-10-15\",\n    \"updated_to\": \"2026-10-16\"\n  },\n  \"records\": [\n    {\n      \"activation_date\": \"2024-08-29\",\n      \"business_types\": [\n        {\n          \"code\": \"F\",\n          \"description\": \"Business or Organization\"\n        }\n      ],\n      \"cage_code\": \"9JFF6\",\n      \"congressional_district\": \"03\",\n      \"country_of_incorporation_code\": \"USA\",\n      \"dba_name\": null,\n      \"electronic_business_poc\": {\n        \"address_line1\": \"3417 Keston Rd\",\n        \"address_line2\": null,\n        \"city\": \"Gwynn Oak\",\n        \"country_code\": \"USA\",\n        \"first_name\": \"Yolanda\",\n        \"last_name\": \"Crenshaw\",\n        \"middle_initial\": \"D\",\n        \"state_or_province_code\": \"MD\",\n        \"title\": \"Member\",\n        \"zip_code\": \"21207\",\n        \"zip_code_plus4\": null\n      },\n      \"entity_division_name\": null,\n      \"entity_start_date\": \"2020-08-10\",\n      \"entity_structure_code\": \"2L\",\n      \"entity_structure_desc\": \"Corporate Entity (Not Tax Exempt)\",\n      \"entity_type_desc\": \"Business or Organization\",\n      \"entity_url\": null,\n      \"exclusion_status_flag\": \"N\",\n      \"exclusion_url\": null,\n      \"fiscal_year_end_close_date\": \"12/31\",\n      \"government_business_poc\": {\n        \"address_line1\": \"3417 Keston Rd\",\n        \"address_line2\": null,\n        \"city\": \"Gwynn Oak\",\n        \"country_code\": \"USA\",\n        \"first_name\": \"Yolanda\",\n        \"last_name\": \"Crenshaw\",\n        \"middle_initial\": \"D\",\n        \"state_or_province_code\": \"MD\",\n        \"title\": \"Member\",\n        \"zip_code\": \"21207\",\n        \"zip_code_plus4\": null\n      },\n      \"last_update_date\": \"2026-10-16\",\n      \"legal_business_name\": \"LEGACY PREMIER PROPERTIES LLC\",\n      \"mailing_address\": {\n        \"address_line1\": \"200 HIGH ST STE 500\",\n        \"address_line2\": null,\n        \"city\": \"PORTSMOUTH\",\n        \"country_code\": \"USA\",\n        \"state_or_province_code\": \"VA\",\n        \"zip_code\": \"23704\",\n        \"zip_code_plus4\": \"3703\"\n      },\n      \"naics_list\": [\n        {\n          \"code\": \"445132\",\n          \"description\": \"Vending Machine Operators \",\n          \"naics_exception\": null,\n          \"sba_small_business\": \"Y\"\n        }\n      ],\n      \"organization_structure_desc\": \"Limited Liability Company\",\n      \"physical_address\": {\n        \"address_line1\": \"200 HIGH ST STE 500\",\n        \"address_line2\": null,\n        \"city\": \"PORTSMOUTH\",\n        \"country_code\": \"USA\",\n        \"state_or_province_code\": \"VA\",\n        \"zip_code\": \"23704\",\n        \"zip_code_plus4\": \"3703\"\n      },\n      \"primary_naics\": \"325620\",\n      \"profit_structure_desc\": \"For Profit Organization\",\n      \"psc_list\": [\n        {\n          \"code\": \"3550\",\n          \"description\": \"VENDING AND COIN OPERATED MACHINES\"\n        }\n      ],\n      \"publication_id\": \"entity-information/v4:2026-10-18\",\n      \"purpose_of_registration_code\": \"Z2\",\n      \"purpose_of_registration_desc\": \"All Awards\",\n      \"registration_date\": \"2023-02-17\",\n      \"registration_expiration_date\": \"2025-08-26\",\n      \"registration_status\": \"Inactive\",\n      \"retrieved_at\": \"2026-10-18T22:35:24Z\",\n      \"sba_business_types\": [],\n      \"sections_present\": {\n        \"assertions\": true,\n        \"core_data\": true,\n        \"points_of_contact\": true\n      },\n      \"source_record_id\": \"S875K1JE3FJ5\",\n      \"source_url\": \"https://sam.gov/api/prod/entity-information/v4/entities?ueiSAM=S875K1JE3FJ5\",\n      \"state_of_incorporation_code\": \"VA\",\n      \"submission_date\": \"2024-08-27\",\n      \"uei_sam\": \"S875K1JE3FJ5\",\n      \"uei_status\": \"Active\"\n    }\n  ],\n  \"result_cap\": 10000,\n  \"retrieved_at\": \"2026-10-18T22:35:24Z\",\n  \"size\": 2,\n  \"source_url\": \"https://sam.gov/api/prod/entity-information/v4/entities?updateDate=%5B10/15/2026,10/16/2026%5D&includeSections=entityRegistration,coreData,assertions,pointsO...\",\n  \"total_records\": 9743\n}\n```\n\n## Notes\n\n- Data comes from SAM.gov through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sam-gov/entities-changes",
+  "created_at": "2026-12-13T07:38:17.29Z"
+}

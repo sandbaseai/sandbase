@@ -1,0 +1,57 @@
+{
+  "name": "greenhouse/departments",
+  "display_name": "Greenhouse Departments",
+  "type": "api",
+  "vendor": "Greenhouse",
+  "vendor_slug": "greenhouse",
+  "description": "To discover department ids for search or to see how openings spread across departments.",
+  "tags": [
+    "api",
+    "greenhouse",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "greenhouse",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/greenhouse/departments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A pasted Greenhouse board URL on job-boards.greenhouse.io, boards.greenhouse.io (including /embed/job_board?for=<token>) or boards-api.greenhouse.io/v1/boards/<token>; the .eu.greenhouse.io variants of those hosts (EU-hosted boards) are accepted too. Exactly one of board_token or url. Pattern: ^https?://."
+      },
+      "board_token": {
+        "type": "string",
+        "description": "The employer's Greenhouse board token: the slug in https://job-boards.greenhouse.io/<board_token> or boards.greenhouse.io/embed/job_board?for=<board_token> (e.g. discord, gitlab). Case-insensitive. Pattern: ^[A-Za-z0-9][A-Za-z0-9_-]{0,99}$."
+      },
+      "include_jobs": {
+        "type": "boolean",
+        "example": false,
+        "description": "Include each department's open posts (id, title, location, url). Default false keeps the result small."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Greenhouse Departments API\n\nThe departments of an employer's Greenhouse board from the public Job Board API (GET /v1/boards/<token>/departments): id, name, hierarchy and the number of open posts in each, optionally with the posts themselves.\n\n## When to use\n\nTo discover department ids for search or to see how openings spread across departments.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/greenhouse/departments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `board_token` | string | No | The employer's Greenhouse board token: the slug in https://job-boards.greenhouse.io/<board_token> or boards.greenhouse.io/embed/job_board?for=<board_token> (e.g. discord, gitlab). Case-insensitive. Pattern: ^[A-Za-z0-9][A-Za-z0-9_-]{0,99}$. |\n| `include_jobs` | boolean | No | Include each department's open posts (id, title, location, url). Default false keeps the result small. |\n| `url` | string | No | A pasted Greenhouse board URL on job-boards.greenhouse.io, boards.greenhouse.io (including /embed/job_board?for=<token>) or boards-api.greenhouse.io/v1/boards/<token>; the .eu.greenhouse.io variants of those hosts (EU-hosted boards) are accepted too. Exactly one of board_token or url. Pattern: ^https?://. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"board_token\": \"discord\",\n  \"board_url\": \"https://job-boards.greenhouse.io/discord\",\n  \"count\": 58,\n  \"departments\": [\n    {\n      \"child_ids\": [],\n      \"id\": 4074069002,\n      \"job_count\": 1,\n      \"name\": \"Accounting\",\n      \"parent_id\": 4094262002\n    }\n  ],\n  \"observed_at_ms\": 1789866028708,\n  \"source\": \"greenhouse.io\",\n  \"source_url\": \"https://boards-api.greenhouse.io/v1/boards/discord/departments\"\n}\n```\n\n## Notes\n\n- Data comes from Greenhouse through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/greenhouse/departments",
+  "created_at": "2026-12-13T07:23:08.953Z"
+}

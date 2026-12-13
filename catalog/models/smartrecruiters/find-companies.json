@@ -1,0 +1,51 @@
+{
+  "name": "smartrecruiters/find-companies",
+  "display_name": "SmartRecruiters Find Companies",
+  "type": "api",
+  "vendor": "SmartRecruiters",
+  "vendor_slug": "smartrecruiters",
+  "description": "When you know an employer's name but not its SmartRecruiters identifier.",
+  "tags": [
+    "api",
+    "smartrecruiters",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "smartrecruiters",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/smartrecruiters/find-companies"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "query": {
+        "type": "string",
+        "example": "bosch",
+        "description": "Company name or part of it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# SmartRecruiters Find Companies API\n\nCompanies whose SmartRecruiters name matches the query (up to 100), with the identifier every other function takes.\n\n## When to use\n\nWhen you know an employer's name but not its SmartRecruiters identifier.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/smartrecruiters/find-companies\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"bosch\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query` | string | Yes | Company name or part of it. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 4,\n  \"items\": [\n    {\n      \"careers_url\": \"https://jobs.smartrecruiters.com/BoschGroup\",\n      \"identifier\": \"BoschGroup\",\n      \"name\": \"Bosch Group\"\n    }\n  ],\n  \"observed_at_ms\": 1792696293853,\n  \"query\": \"bosch\",\n  \"source\": \"smartrecruiters.com\"\n}\n```\n\n## Notes\n\n- Data comes from SmartRecruiters through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/smartrecruiters/find-companies",
+  "created_at": "2026-12-13T07:46:36.486Z"
+}

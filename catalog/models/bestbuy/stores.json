@@ -1,0 +1,51 @@
+{
+  "name": "bestbuy/stores",
+  "display_name": "Best Buy Stores",
+  "type": "api",
+  "vendor": "Best Buy",
+  "vendor_slug": "bestbuy",
+  "description": "Find nearby open Best Buy stores by US ZIP code with names, street addresses, dated sales hours and distances in miles; use store_id for availability.",
+  "tags": [
+    "api",
+    "bestbuy",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "bestbuy",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bestbuy/stores"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "zip_code"
+    ],
+    "properties": {
+      "zip_code": {
+        "type": "string",
+        "example": "55423",
+        "description": "Pattern: ^[0-9]{5}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Best Buy Stores API\n\nFind nearby open Best Buy stores by US ZIP code with names, street addresses, dated sales hours and distances in miles; use store_id for availability.\n\n## When to use\n\nFind nearby open Best Buy stores by US ZIP code with names, street addresses, dated sales hours and distances in miles; use store_id for availability.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bestbuy/stores\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"zip_code\": \"55423\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `zip_code` | string | Yes | Pattern: ^[0-9]{5}$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 10,\n  \"country\": \"US\",\n  \"distance_unit\": \"miles\",\n  \"observed_at_ms\": 1790183070195,\n  \"stores\": [\n    {\n      \"address\": {\n        \"city\": \"Minneapolis\",\n        \"state\": \"MN\",\n        \"street\": \"1000 West 78th St\",\n        \"street2\": null,\n        \"zip_code\": \"55423\"\n      },\n      \"distance\": 0.971072,\n      \"has_pickup\": true,\n      \"hours\": [\n        {\n          \"close\": \"20:00\",\n          \"date\": \"2026-09-20\",\n          \"open\": \"10:00\"\n        }\n      ],\n      \"latitude\": 44.86321,\n      \"longitude\": -93.29274,\n      \"name\": \"Richfield\",\n      \"state\": \"MN\",\n      \"store_id\": \"281\",\n      \"store_type\": \"Big Box\",\n      \"time_zone\": \"America/Chicago\"\n    }\n  ],\n  \"zip_code\": \"55423\"\n}\n```\n\n## Notes\n\n- Data comes from Best Buy through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bestbuy/stores",
+  "created_at": "2026-12-13T06:30:18.763Z"
+}

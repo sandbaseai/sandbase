@@ -1,0 +1,51 @@
+{
+  "name": "glassdoor/suggest-employers",
+  "display_name": "Glassdoor Suggest Employers",
+  "type": "api",
+  "vendor": "Glassdoor",
+  "vendor_slug": "glassdoor",
+  "description": "Resolve an employer name to its Glassdoor employer id, e.g.",
+  "tags": [
+    "api",
+    "glassdoor",
+    "company-reviews"
+  ],
+  "capabilities": [
+    "api",
+    "glassdoor",
+    "company-reviews"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/glassdoor/suggest-employers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "term"
+    ],
+    "properties": {
+      "term": {
+        "type": "string",
+        "example": "google",
+        "description": "Employer name or prefix, e.g. \"google\". Must contain a non-whitespace character."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Glassdoor Suggest Employers API\n\nGlassdoor employer autocomplete (the site header's company box): employers matching a term with their Glassdoor employer id, full and short names, square logo and website domain.\n\n## When to use\n\nResolve an employer name to its Glassdoor employer id, e.g. to filter search_jobs by employer_id. Returns an empty list for an unknown term.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/glassdoor/suggest-employers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"term\": \"google\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `term` | string | Yes | Employer name or prefix, e.g. \"google\". Must contain a non-whitespace character. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"employers\": [\n    {\n      \"id\": 9079,\n      \"logo_url\": \"https://media.glassdoor.com/sqlm/9079/google-squarelogo-1441130773284.png\",\n      \"name\": \"Google Inc.\",\n      \"short_name\": \"Google\",\n      \"website\": \"www.google.com\"\n    }\n  ],\n  \"observed_at_ms\": 1791944809715,\n  \"source_url\": \"https://www.glassdoor.com/autocomplete/employers?term=google\",\n  \"term\": \"google\"\n}\n```\n\n## Notes\n\n- Data comes from Glassdoor through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/glassdoor/suggest-employers",
+  "created_at": "2026-12-13T07:08:16.262Z"
+}

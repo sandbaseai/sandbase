@@ -1,0 +1,74 @@
+{
+  "name": "fiscal-ai/fund-letters-list",
+  "display_name": "Fiscal.ai Fund Letters List",
+  "type": "api",
+  "vendor": "Fiscal.ai",
+  "vendor_slug": "fiscal-ai",
+  "description": "Call to see what was published in a quarter.",
+  "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+  ],
+  "capabilities": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fiscal-ai/fund-letters-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "year"
+    ],
+    "properties": {
+      "year": {
+        "type": "number",
+        "example": 10,
+        "description": "Calendar year of the reporting period, 2020 or later. Upstream refuses the call without it."
+      },
+      "fundId": {
+        "type": "string",
+        "description": "Restrict to one fund, by id."
+      },
+      "quarter": {
+        "type": "number",
+        "example": 10,
+        "description": "Quarter, 1 to 4. Omit for the whole year."
+      },
+      "pageSize": {
+        "type": "number",
+        "example": 250,
+        "description": "Rows per page, up to 250. Defaults to 250; page for more."
+      },
+      "investorId": {
+        "type": "string",
+        "description": "Restrict to one investment firm, by id from fund-letters/investors."
+      },
+      "pageNumber": {
+        "type": "number",
+        "example": 1,
+        "description": "Page number, 1-indexed."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.03
+  },
+  "readme": "# Fiscal.ai Fund Letters List API\n\nOne letter per row. Paginated: the body also carries a `pagination` block with page, pageSize, totalCount, totalPages, hasNextPage and hasPreviousPage.\n\n## When to use\n\nCall to see what was published in a quarter. Returns the letter index rather than the letters - take a letterId to fund-letters/detail for the content.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fiscal-ai/fund-letters-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"year\": 10}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `year` | number | Yes | Calendar year of the reporting period, 2020 or later. Upstream refuses the call without it. |\n| `quarter` | number | No | Quarter, 1 to 4. Omit for the whole year. |\n| `investorId` | string | No | Restrict to one investment firm, by id from fund-letters/investors. |\n| `fundId` | string | No | Restrict to one fund, by id. |\n| `pageNumber` | number | No | Page number, 1-indexed. |\n| `pageSize` | number | No | Rows per page, up to 250. Defaults to 250; page for more. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": [\n    {\n      \"letterId\": \"<letterId>\",\n      \"investorId\": \"<investorId>\",\n      \"fundId\": \"<fundId>\",\n      \"investorName\": \"<investorName>\",\n      \"fundName\": \"<fundName>\",\n      \"fundType\": \"<fundType>\",\n      \"title\": \"<title>\",\n      \"reportPeriod\": \"<reportPeriod>\",\n      \"reportPeriodYear\": 0,\n      \"reportPeriodQuarter\": 0,\n      \"reportPeriodType\": \"<reportPeriodType>\",\n      \"periodLabel\": \"<periodLabel>\",\n      \"publicationDate\": \"<publicationDate>\",\n      \"letterType\": \"<letterType>\",\n      \"thesisCount\": 0,\n      \"keyTopics\": [],\n      \"companyKeys\": [],\n      \"companyTickers\": []\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.03 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fiscal-ai/fund-letters-list",
+  "created_at": "2026-12-13T07:03:32.591Z"
+}

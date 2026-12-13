@@ -1,0 +1,43 @@
+{
+  "name": "fiscal-ai/metrics-standardized",
+  "display_name": "Fiscal.ai Metrics Standardized",
+  "type": "api",
+  "vendor": "Fiscal.ai",
+  "vendor_slug": "fiscal-ai",
+  "description": "Call to find the standardized metric id for a concept before requesting statements, rather than guessing at a name.",
+  "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+  ],
+  "capabilities": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fiscal-ai/metrics-standardized"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.001
+  },
+  "readme": "# Fiscal.ai Metrics Standardized API\n\nOne standardized metric per row, across every reporting template.\n\n## When to use\n\nCall to find the standardized metric id for a concept before requesting statements, rather than guessing at a name. Free, and takes no company.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fiscal-ai/metrics-standardized\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"metrics\": [\n    {\n      \"standardizedMetricId\": \"<standardizedMetricId>\",\n      \"metricName\": \"<metricName>\",\n      \"metricFormat\": \"<metricFormat>\",\n      \"statementType\": \"<statementType>\",\n      \"isPointInTime\": false,\n      \"isCurrency\": false,\n      \"headers\": [],\n      \"reportingTemplates\": []\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fiscal-ai/metrics-standardized",
+  "created_at": "2026-12-13T07:03:36.184Z"
+}

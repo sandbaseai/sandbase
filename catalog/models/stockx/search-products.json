@@ -1,0 +1,71 @@
+{
+  "name": "stockx/search-products",
+  "display_name": "StockX Search Products",
+  "type": "api",
+  "vendor": "StockX",
+  "vendor_slug": "stockx",
+  "description": "Find products and their url_key by keyword.",
+  "tags": [
+    "api",
+    "stockx",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "stockx",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/stockx/search-products"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "1-based page index."
+      },
+      "sort": {
+        "type": "string",
+        "example": "featured",
+        "description": "Sort id as the site names it (getBrowseSorts)."
+      },
+      "limit": {
+        "type": "number",
+        "example": 20,
+        "description": "Results per page (the web app uses 10, 20 or 40)."
+      },
+      "query": {
+        "type": "string",
+        "example": "jordan 1",
+        "description": "Search text."
+      },
+      "country": {
+        "type": "string",
+        "example": "US",
+        "description": "StockX market: US (prices in USD) or GB (prices in GBP). Other markets exist upstream but were not verified."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# StockX Search Products API\n\nSearch StockX products by text (sneakers, apparel, collectibles, ...) for one market; returns product cards with ask counts per service level and per-category result counts.\n\n## When to use\n\nFind products and their url_key by keyword. Then call get_product for market data per size, get_sales for recent sales or get_price_levels for the order book. The site caps a query at 1000 results; use browse_products with filters to go deeper.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/stockx/search-products\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"jordan 1\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country` | string | No | StockX market: US (prices in USD) or GB (prices in GBP). Other markets exist upstream but were not verified. |\n| `limit` | number | No | Results per page (the web app uses 10, 20 or 40). |\n| `page` | number | No | 1-based page index. |\n| `query` | string | Yes | Search text. |\n| `sort` | string | No | Sort id as the site names it (getBrowseSorts). |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"categories\": [\n    {\n      \"count\": 77666,\n      \"id\": \"sneakers\",\n      \"name\": null\n    }\n  ],\n  \"country\": \"US\",\n  \"currency\": \"USD\",\n  \"limit\": 5,\n  \"next_page\": 2,\n  \"observed_at_ms\": 1791622309081,\n  \"page\": 1,\n  \"page_count\": 200,\n  \"products\": [\n    {\n      \"ask_levels\": [\n        {\n          \"count\": 495,\n          \"expected_delivery\": null,\n          \"inventory_type\": \"CUSTODIAL\",\n          \"latest_delivery\": null,\n          \"level\": \"expressStandard\",\n          \"lowest_ask\": 251,\n          \"lowest_ask_with_fee\": 272.39\n        }\n      ],\n      \"brand\": \"Jordan\",\n      \"categories\": null,\n      \"description\": null,\n      \"gender\": null,\n      \"highest_bid\": null,\n      \"highest_bid_updated_at\": null,\n      \"id\": \"019cfdb4-3545-7b24-8773-11f7411145fb\",\n      \"image_url\": \"https://images.stockx.com/images/Air-Jordan-1-Retro-Low-OG-SP-Travis-Scott-Sail-Tropical-Pink-Product.jpg?fit=fill&bg=FFFFFF&w=140&h=100&fm=webp&auto=compres...\",\n      \"listing_type\": \"STANDARD\",\n      \"lowest_ask\": null,\n      \"lowest_ask_updated_at\": null,\n      \"model\": null,\n      \"primary_title\": \"Jordan 1 Retro Low OG SP\",\n      \"product_category\": \"sneakers\",\n      \"release_date\": null,\n      \"secondary_title\": \"Travis Scott Sail Tropical Pink\",\n      \"title\": \"Jordan 1 Retro Low OG SP Travis Scott Sail Tropical Pink\",\n      \"url\": \"https://stockx.com/air-jordan-1-retro-low-og-sp-travis-scott-sail-tropical-pink\",\n      \"url_key\": \"air-jordan-1-retro-low-og-sp-travis-scott-sail-tropical-pink\",\n      \"variant_count\": null,\n      \"variant_id\": null,\n      \"variant_size\": null\n    }\n  ],\n  \"query\": \"jordan 1\",\n  \"result_count\": 5,\n  \"sort\": \"featured\",\n  \"total\": 1000\n}\n```\n\n## Notes\n\n- Data comes from StockX through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/stockx/search-products",
+  "created_at": "2026-12-13T07:51:50.71Z"
+}

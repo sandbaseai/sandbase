@@ -1,0 +1,43 @@
+{
+  "name": "upspring/taxonomy-verticals",
+  "display_name": "Upspring Taxonomy Verticals",
+  "type": "api",
+  "vendor": "Upspring",
+  "vendor_slug": "upspring",
+  "description": "Use first, free, to learn the vertical and category ids the ads and advertiser filters accept.",
+  "tags": [
+    "api",
+    "upspring",
+    "ads"
+  ],
+  "capabilities": [
+    "api",
+    "upspring",
+    "ads"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/upspring/taxonomy-verticals"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.001
+  },
+  "readme": "# Upspring Taxonomy Verticals API\n\n{data: verticals}: every vertical with its categories, the ids the vertical and category filters take.\n\n## When to use\n\nUse first, free, to learn the vertical and category ids the ads and advertiser filters accept.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/upspring/taxonomy-verticals\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": [\n    {\n      \"id\": \"<id>\",\n      \"label\": \"<label>\",\n      \"categories\": []\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Upspring through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/upspring/taxonomy-verticals",
+  "created_at": "2026-12-13T07:55:29.071Z"
+}

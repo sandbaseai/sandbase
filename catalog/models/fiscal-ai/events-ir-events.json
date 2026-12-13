@@ -1,0 +1,78 @@
+{
+  "name": "fiscal-ai/events-ir-events",
+  "display_name": "Fiscal.ai Events Ir Events",
+  "type": "api",
+  "vendor": "Fiscal.ai",
+  "vendor_slug": "fiscal-ai",
+  "description": "Call to find what exists for a quarter before asking for any of it - the deck, the release, the report, the transcript.",
+  "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+  ],
+  "capabilities": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fiscal-ai/events-ir-events"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "cik": {
+        "type": "string",
+        "description": "SEC Central Index Key. Use when a company has no ticker, or after a rename."
+      },
+      "figi": {
+        "type": "string",
+        "description": "OpenFIGI identifier of the security. Licensed identifier."
+      },
+      "fscl": {
+        "type": "string",
+        "description": "Fiscal.ai's stable company identifier, the `companyFiscalIdentifier` field. The only identifier that survives a ticker change or a relisting, so prefer it when carrying a company between calls."
+      },
+      "isin": {
+        "type": "string",
+        "description": "ISIN of the security. Licensed identifier."
+      },
+      "cusip": {
+        "type": "string",
+        "description": "CUSIP of the security. Licensed identifier."
+      },
+      "ticker": {
+        "type": "string",
+        "example": "AAPL",
+        "description": "Ticker symbol, for example MSFT. Only unique within an exchange, so pass `exchange` with it."
+      },
+      "exchange": {
+        "type": "string",
+        "description": "Exchange code for `ticker`, for example NASDAQ, or a MIC code for a non-US/CA listing."
+      },
+      "companyKey": {
+        "type": "string",
+        "example": "NASDAQ_MSFT",
+        "description": "Exchange and ticker joined by an underscore: `NASDAQ_MSFT` for US and Canadian listings, or MIC code and ticker elsewhere, as in `XWAR_PKN`."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.06
+  },
+  "readme": "# Fiscal.ai Events Ir Events API\n\nThe resources attached to a company's earnings events, one row per resource.\n\n## When to use\n\nCall to find what exists for a quarter before asking for any of it - the deck, the release, the report, the transcript. Rows sharing a fiscal year and quarter are one event, so group on that pair rather than on the date.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fiscal-ai/events-ir-events\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `fscl` | string | No | Fiscal.ai's stable company identifier, the `companyFiscalIdentifier` field. The only identifier that survives a ticker change or a relisting, so prefer it when carrying a company between calls. |\n| `companyKey` | string | No | Exchange and ticker joined by an underscore: `NASDAQ_MSFT` for US and Canadian listings, or MIC code and ticker elsewhere, as in `XWAR_PKN`. |\n| `ticker` | string | No | Ticker symbol, for example MSFT. Only unique within an exchange, so pass `exchange` with it. |\n| `exchange` | string | No | Exchange code for `ticker`, for example NASDAQ, or a MIC code for a non-US/CA listing. |\n| `cusip` | string | No | CUSIP of the security. Licensed identifier. |\n| `isin` | string | No | ISIN of the security. Licensed identifier. |\n| `figi` | string | No | OpenFIGI identifier of the security. Licensed identifier. |\n| `cik` | string | No | SEC Central Index Key. Use when a company has no ticker, or after a rename. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n[\n  {\n    \"eventType\": \"<eventType>\",\n    \"eventDate\": \"<eventDate>\",\n    \"fiscalYear\": 0,\n    \"fiscalQuarter\": 0,\n    \"resourceType\": \"<resourceType>\",\n    \"role\": \"<role>\",\n    \"resourceId\": \"<resourceId>\",\n    \"url\": \"<url>\"\n  }\n]\n```\n\n## Notes\n\n- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.06 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fiscal-ai/events-ir-events",
+  "created_at": "2026-12-13T07:03:04.373Z"
+}

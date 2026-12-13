@@ -1,0 +1,51 @@
+{
+  "name": "fiscal-ai/fund-letters-detail",
+  "display_name": "Fiscal.ai Fund Letters Detail",
+  "type": "api",
+  "vendor": "Fiscal.ai",
+  "vendor_slug": "fiscal-ai",
+  "description": "Call for what one letter actually argued.",
+  "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+  ],
+  "capabilities": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fiscal-ai/fund-letters-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "letterId"
+    ],
+    "properties": {
+      "letterId": {
+        "type": "string",
+        "example": "<letterId>",
+        "description": "Letter id, from fund-letters/list."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.03
+  },
+  "readme": "# Fiscal.ai Fund Letters Detail API\n\nOne fund letter, extracted.\n\n## When to use\n\nCall for what one letter actually argued. The narrative sections are the investor's own words; the theses are the extraction, and each names what it was based on so a thin mention is not mistaken for a conviction.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fiscal-ai/fund-letters-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"letterId\": \"<letterId>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `letterId` | string | Yes | Letter id, from fund-letters/list. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"letterId\": \"<letterId>\",\n  \"investor\": {},\n  \"fund\": {},\n  \"reportPeriod\": \"<reportPeriod>\",\n  \"publicationDate\": \"<publicationDate>\",\n  \"letterType\": \"<letterType>\",\n  \"marketBackdrop\": \"<marketBackdrop>\",\n  \"portfolioPositioning\": \"<portfolioPositioning>\",\n  \"performanceSummary\": \"<performanceSummary>\",\n  \"performanceFigures\": [],\n  \"theses\": [],\n  \"keyTopics\": [],\n  \"reportPeriodYear\": 0,\n  \"reportPeriodQuarter\": 0,\n  \"reportPeriodType\": \"<reportPeriodType>\",\n  \"periodLabel\": \"<periodLabel>\",\n  \"title\": \"<title>\"\n}\n```\n\n## Notes\n\n- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.03 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fiscal-ai/fund-letters-detail",
+  "created_at": "2026-12-13T07:03:27.328Z"
+}

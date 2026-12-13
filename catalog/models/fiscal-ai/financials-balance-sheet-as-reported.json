@@ -1,0 +1,87 @@
+{
+  "name": "fiscal-ai/financials-balance-sheet-as-reported",
+  "display_name": "Fiscal.ai Financials Balance Sheet As Reported",
+  "type": "api",
+  "vendor": "Fiscal.ai",
+  "vendor_slug": "fiscal-ai",
+  "description": "Call when fidelity to the filing matters more than comparability: the labels and groupings are the company's own, so two companies cannot be lined up against each other.",
+  "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+  ],
+  "capabilities": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fiscal-ai/financials-balance-sheet-as-reported"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "cik": {
+        "type": "string",
+        "description": "SEC Central Index Key. Use when a company has no ticker, or after a rename."
+      },
+      "figi": {
+        "type": "string",
+        "description": "OpenFIGI identifier of the security. Licensed identifier."
+      },
+      "fscl": {
+        "type": "string",
+        "description": "Fiscal.ai's stable company identifier, the `companyFiscalIdentifier` field. The only identifier that survives a ticker change or a relisting, so prefer it when carrying a company between calls."
+      },
+      "isin": {
+        "type": "string",
+        "description": "ISIN of the security. Licensed identifier."
+      },
+      "cusip": {
+        "type": "string",
+        "description": "CUSIP of the security. Licensed identifier."
+      },
+      "ticker": {
+        "type": "string",
+        "example": "AAPL",
+        "description": "Ticker symbol, for example MSFT. Only unique within an exchange, so pass `exchange` with it."
+      },
+      "currency": {
+        "type": "string",
+        "description": "ISO 4217 code to convert into, for example USD or EUR. Defaults to the company's own reporting currency, and the response carries the rate that was applied."
+      },
+      "exchange": {
+        "type": "string",
+        "description": "Exchange code for `ticker`, for example NASDAQ, or a MIC code for a non-US/CA listing."
+      },
+      "companyKey": {
+        "type": "string",
+        "example": "NASDAQ_MSFT",
+        "description": "Exchange and ticker joined by an underscore: `NASDAQ_MSFT` for US and Canadian listings, or MIC code and ticker elsewhere, as in `XWAR_PKN`."
+      },
+      "periodType": {
+        "type": "string",
+        "example": "annual",
+        "description": "Comma-separated period filter: annual, quarterly, semi-annual, ltm, ytd, latest. Defaults to annual."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.06
+  },
+  "readme": "# Fiscal.ai Financials Balance Sheet As Reported API\n\nBalance sheet line items exactly as the company disclosed them - assets, liabilities and equity - under its own labels. The dictionary and the periods arrive together as one body; a period's values are keyed by the metric ids in `metrics`, so neither half is readable alone.\n\n## When to use\n\nCall when fidelity to the filing matters more than comparability: the labels and groupings are the company's own, so two companies cannot be lined up against each other. Use the standardized view for that. Each value carries a link back to the filing page it came from. Values are the latest on file, not point-in-time: there is no as-of or vintage option, so when a later filing restates a period, the response returns the restated figure. `isRestated` flags such a period and `lastSourceFilingDate` names the filing it was last sourced from.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fiscal-ai/financials-balance-sheet-as-reported\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `fscl` | string | No | Fiscal.ai's stable company identifier, the `companyFiscalIdentifier` field. The only identifier that survives a ticker change or a relisting, so prefer it when carrying a company between calls. |\n| `companyKey` | string | No | Exchange and ticker joined by an underscore: `NASDAQ_MSFT` for US and Canadian listings, or MIC code and ticker elsewhere, as in `XWAR_PKN`. |\n| `ticker` | string | No | Ticker symbol, for example MSFT. Only unique within an exchange, so pass `exchange` with it. |\n| `exchange` | string | No | Exchange code for `ticker`, for example NASDAQ, or a MIC code for a non-US/CA listing. |\n| `cusip` | string | No | CUSIP of the security. Licensed identifier. |\n| `isin` | string | No | ISIN of the security. Licensed identifier. |\n| `figi` | string | No | OpenFIGI identifier of the security. Licensed identifier. |\n| `cik` | string | No | SEC Central Index Key. Use when a company has no ticker, or after a rename. |\n| `periodType` | string | No | Comma-separated period filter: annual, quarterly, semi-annual, ltm, ytd, latest. Defaults to annual. |\n| `currency` | string | No | ISO 4217 code to convert into, for example USD or EUR. Defaults to the company's own reporting currency, and the response carries the rate that was applied. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"metrics\": [],\n  \"data\": []\n}\n```\n\n## Notes\n\n- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.06 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fiscal-ai/financials-balance-sheet-as-reported",
+  "created_at": "2026-12-13T07:03:13.56Z"
+}

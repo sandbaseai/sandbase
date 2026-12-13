@@ -1,9 +1,10 @@
-# Alibaba models API: 100 endpoints with pricing and code examples
+# Alibaba models API: 101 endpoints with pricing and code examples
 
-Call 100 Alibaba models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 101 Alibaba models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
+| [`alibaba/b2b-price-tiers`](../models/alibaba/b2b-price-tiers.md) | Read advertised unit prices in USD from source dollarPrice fields: quantity tiers when the product publishes a ladder, otherwise one… | $0.01 per call |
 | [`alibaba/flashvsr`](../models/alibaba/flashvsr.md) | FlashVSR is a video super-resolution model that upscales videos to higher resolutions (720p / 1080p / 2K / 4K) with fast inference. | about $0.155 per call |
 | [`alibaba/happy-horse/1.1/image-to-video`](../models/alibaba/happy-horse/1.1/image-to-video.md) | Happy Horse 1.1 by Alibaba - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion,… | from $0.21 to $1.44 per run, depending on parameters |
 | [`alibaba/happy-horse/1.1/reference-to-video`](../models/alibaba/happy-horse/1.1/reference-to-video.md) | Happy Horse 1.1 by Alibaba - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion,… | from $0.21 to $1.44 per run, depending on parameters |
@@ -110,7 +111,7 @@ Call 100 Alibaba models through SandBase with one API key: no separate account, 
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/flashvsr", "resolution": "2k", "video": "https://static.sandbase.ai/examples/8acd0d8a-088b-4604-ad72-5a0dcbc434c7/input/1864c7a4-c2eb-424c-905d-26de902f8c5c.mp4"}'
+  -d '{"model": "alibaba/b2b-price-tiers", "url": "https://www.alibaba.com/product-detail/Custom-Logo-Dishwasher-Microwave-Safe-Ceramic_1601651021684.html"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

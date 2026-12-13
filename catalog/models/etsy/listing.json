@@ -1,0 +1,58 @@
+{
+  "name": "etsy/listing",
+  "display_name": "Etsy Listing",
+  "type": "api",
+  "vendor": "Etsy",
+  "vendor_slug": "etsy",
+  "description": "You have a listing id or an etsy.com/listing/{id}/ URL.",
+  "tags": [
+    "api",
+    "etsy",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "etsy",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/etsy/listing"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "An etsy.com listing URL: https://www.etsy.com/listing/{id}/..., a regional /uk/listing/{id}/ form or a {shop}.etsy.com/listing/{id} storefront URL."
+      },
+      "currency": {
+        "type": "string",
+        "example": "USD",
+        "description": "Currency the listing price is returned in (Etsy's x-detected-locale). price_usd is always returned as well."
+      },
+      "listing_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Numeric Etsy listing id (the number after /listing/ in a listing URL)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Etsy Listing API\n\nOne Etsy listing by id or listing URL: title, description, state and availability, price in the requested currency (USD, GBP, EUR or CAD) plus the USD price, quantity, tags, materials, images, category (taxonomy node), shop identity and ships-from country.\n\n## When to use\n\nYou have a listing id or an etsy.com/listing/{id}/ URL. Use similar_listings for discovery, listing_variations for option prices, shop_sections for the seller's sections.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/etsy/listing\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `currency` | string | No | Currency the listing price is returned in (Etsy's x-detected-locale). price_usd is always returned as well. |\n| `listing_id` | number | No | Numeric Etsy listing id (the number after /listing/ in a listing URL). |\n| `url` | string | No | An etsy.com listing URL: https://www.etsy.com/listing/{id}/..., a regional /uk/listing/{id}/ form or a {shop}.etsy.com/listing/{id} storefront URL. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"category\": {\n    \"full_path_taxonomy_ids\": [\n      891\n    ],\n    \"level\": 3,\n    \"name\": \"Drinkware\",\n    \"path\": \"home_and_living.kitchen_and_dining.drink_and_barware.drinkware\",\n    \"taxonomy_id\": 1862\n  },\n  \"created_at\": 1782096093,\n  \"currency\": \"USD\",\n  \"description\": \"Perfect glass for iced coffees, iced teas, sodas or any beverage.  \\n20 oz Beer Can Glass\",\n  \"discount_percent\": null,\n  \"favorites\": 0,\n  \"has_variation_pricing\": false,\n  \"image_count\": 1,\n  \"images\": [\n    {\n      \"height\": 3000,\n      \"image_id\": 4798486416,\n      \"url\": \"https://i.etsystatic.com/38814377/r/il/4ec0bd/4798486416/il_fullxfull.4798486416_gd73.jpg\",\n      \"width\": 2250\n    }\n  ],\n  \"is_available\": true,\n  \"is_bestseller\": false,\n  \"is_customizable\": false,\n  \"is_digital\": false,\n  \"is_made_to_order\": false,\n  \"is_on_vacation\": false,\n  \"is_sold_out\": false,\n  \"language\": \"en-US\",\n  \"listing_id\": 1442569696,\n  \"materials\": [\n    \"Glass\"\n  ],\n  \"observed_at_ms\": 1789767406278,\n  \"price\": {\n    \"amount\": \"15.00\",\n    \"amount_minor\": 1500,\n    \"currency\": \"USD\",\n    \"formatted\": \"$15.00\"\n  },\n  \"price_usd_minor\": 1500,\n  \"quantity\": 1,\n  \"sale_price\": null,\n  \"sale_price_usd_minor\": null,\n  \"ships_from_country\": \"US\",\n  \"shop\": {\n    \"avatar_url\": \"https://i.etsystatic.com/iusa/664aed/96706734/iusa_75x75.96706734_oe94.jpg?version=0\",\n    \"section_id\": null,\n    \"section_name\": null,\n    \"shop_id\": 38814377,\n    \"shop_name\": \"AMGDesignsNC\",\n    \"user_id\": 703590372\n  },\n  \"shop_subdomain_url\": \"https://amgdesignsnc.etsy.com/listing/1442569696\",\n  \"state\": \"active\",\n  \"tags\": [\n    \"Bride To Be\"\n  ],\n  \"title\": \"Bride To Be, Iced Coffee Glass, Beer Can Glass, Coffee Glass,\",\n  \"updated_at\": 1782096093,\n  \"url\": \"https://www.etsy.com/listing/1442569696/bride-to-be-iced-coffee-glass-beer-can\",\n  \"views\": null,\n  \"when_made\": \"2020,2023\"\n}\n```\n\n## Notes\n\n- Data comes from Etsy through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/etsy/listing",
+  "created_at": "2026-12-13T06:49:52.03Z"
+}

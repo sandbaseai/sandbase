@@ -1,0 +1,86 @@
+{
+  "name": "stockx/browse-products",
+  "display_name": "StockX Browse Products",
+  "type": "api",
+  "vendor": "StockX",
+  "vendor_slug": "stockx",
+  "description": "Walk a catalogue slice by category, brand, size, price range or gender instead of free text.",
+  "tags": [
+    "api",
+    "stockx",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "stockx",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/stockx/browse-products"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "category"
+    ],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "1-based page index."
+      },
+      "sort": {
+        "type": "string",
+        "example": "most-active",
+        "description": "Sort id as the site names it (getBrowseSorts)."
+      },
+      "limit": {
+        "type": "number",
+        "example": 20,
+        "description": "Results per page (the web app uses 10, 20 or 40)."
+      },
+      "country": {
+        "type": "string",
+        "example": "US",
+        "description": "StockX market: US (prices in USD) or GB (prices in GBP). Other markets exist upstream but were not verified."
+      },
+      "filters": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Additional filters applied together with the category."
+      },
+      "category": {
+        "type": "string",
+        "example": "sneakers",
+        "description": "Level-1 category alias: sneakers, shoes, apparel, accessories, collectibles, electronics, trading-cards, ... Pattern: ^[a-z0-9][a-z0-9-]{0,79}$."
+      },
+      "include_filters": {
+        "type": "boolean",
+        "example": false,
+        "description": "Also return the filter definitions and option counts for this slice (large)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# StockX Browse Products API\n\nBrowse a StockX category (sneakers, shoes, apparel, accessories, collectibles, ...) with the site's filters and sorts; optionally returns the available filter definitions with counts.\n\n## When to use\n\nWalk a catalogue slice by category, brand, size, price range or gender instead of free text. Filter ids and values come from the `filters` of a previous call made with include_filters true (for example brand -> 'Jordan', mens-shoe-size -> 'US M 10', lowest-ask-range -> 'range(100|300)').\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/stockx/browse-products\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"category\": \"sneakers\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | Yes | Level-1 category alias: sneakers, shoes, apparel, accessories, collectibles, electronics, trading-cards, ... Pattern: ^[a-z0-9][a-z0-9-]{0,79}$. |\n| `country` | string | No | StockX market: US (prices in USD) or GB (prices in GBP). Other markets exist upstream but were not verified. |\n| `filters` | array<string> | No | Additional filters applied together with the category. |\n| `include_filters` | boolean | No | Also return the filter definitions and option counts for this slice (large). |\n| `limit` | number | No | Results per page (the web app uses 10, 20 or 40). |\n| `page` | number | No | 1-based page index. |\n| `sort` | string | No | Sort id as the site names it (getBrowseSorts). |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"ads_skipped\": 0,\n  \"category\": \"sneakers\",\n  \"country\": \"US\",\n  \"currency\": \"USD\",\n  \"filters\": null,\n  \"filters_applied\": [\n    {\n      \"id\": \"brand\",\n      \"values\": [\n        \"Jordan\"\n      ]\n    }\n  ],\n  \"limit\": 5,\n  \"next_page\": 2,\n  \"observed_at_ms\": 1791622319476,\n  \"page\": 1,\n  \"page_count\": 200,\n  \"products\": [\n    {\n      \"ask_levels\": [\n        {\n          \"count\": 649,\n          \"expected_delivery\": null,\n          \"inventory_type\": \"DFS\",\n          \"latest_delivery\": null,\n          \"level\": \"standard\",\n          \"lowest_ask\": 322,\n          \"lowest_ask_with_fee\": 337.55\n        }\n      ],\n      \"brand\": \"Jordan\",\n      \"categories\": [\n        \"sneakers\"\n      ],\n      \"description\": \"The Jordan 4 Retro London gives the AJ4 a look shaped by the city in its name. Dark Smoke Grey suede and textured overlays create a worn, concrete inspired a...\",\n      \"gender\": \"men\",\n      \"highest_bid\": 735,\n      \"highest_bid_updated_at\": \"2026-10-06T02:23:27Z\",\n      \"id\": \"01a03f66-f332-702b-803f-c3141b318ae5\",\n      \"image_url\": \"https://images.stockx.com/images/Air-Jordan-4-Retro-London.jpg?fit=fill&bg=FFFFFF&w=140&h=100&fm=webp&auto=compress&q=90&dpr=2&trim=color&updated_at=1790958883\",\n      \"listing_type\": \"STANDARD\",\n      \"lowest_ask\": 322,\n      \"lowest_ask_updated_at\": \"2026-10-09T04:24:22Z\",\n      \"model\": \"Jordan 4 Retro\",\n      \"primary_title\": null,\n      \"product_category\": \"sneakers\",\n      \"release_date\": \"2026-09-12\",\n      \"secondary_title\": null,\n      \"title\": \"Jordan 4 Retro London\",\n      \"url\": \"https://stockx.com/air-jordan-4-retro-london\",\n      \"url_key\": \"air-jordan-4-retro-london\",\n      \"variant_count\": 25,\n      \"variant_id\": null,\n      \"variant_size\": null\n    }\n  ],\n  \"result_count\": 5,\n  \"seo\": {\n    \"blurb\": \"Buy and Sell Sneakers on StockX. Every item is Verified by StockX or sent directly from a StockX Verified Seller.\",\n    \"title\": \"Sneakers\"\n  },\n  \"sort\": {\n    \"id\": \"most-active\",\n    \"name\": \"Top Selling\"\n  },\n  \"total\": 1000\n}\n```\n\n## Notes\n\n- Data comes from StockX through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/stockx/browse-products",
+  "created_at": "2026-12-13T07:51:40.322Z"
+}

@@ -1,0 +1,58 @@
+{
+  "name": "pubmed/full-text",
+  "display_name": "PubMed Full Text",
+  "type": "api",
+  "vendor": "PubMed",
+  "vendor_slug": "pubmed",
+  "description": "Read the body of an open-access paper once you have its PMCID (from `search` with `db=pmc`, `summaries`, `article` identifiers or `resolve_ids`).",
+  "tags": [
+    "api",
+    "pubmed",
+    "research"
+  ],
+  "capabilities": [
+    "api",
+    "pubmed",
+    "research"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pubmed/full-text"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3531190/",
+        "description": "PMC article URL, e.g. `https://pmc.ncbi.nlm.nih.gov/articles/PMC3531190/`. Exactly one of `pmcid` and `url`."
+      },
+      "pmcid": {
+        "type": "string",
+        "description": "PMC identifier with or without the `PMC` prefix (e.g. `PMC3531190`). Pattern: ^(PMC|pmc)?[0-9]{1,9}$."
+      },
+      "max_chars": {
+        "type": "number",
+        "example": 200,
+        "description": "Stop adding passages once the returned text reaches this many characters (`truncated` becomes true)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# PubMed Full Text API\n\nFull text of a PubMed Central article from the NCBI BioC RESTful service (ep-31, `pmcoa.cgi`), which serves the PMC Open Access subset: title, license, article ids, authors, year and every passage (abstract, section headings, paragraphs, table and figure captions) with its section type, in reading order. `availability` is `full_text` when body passages are present, `abstract_only` when the OA record has only front matter (typical for preprints), and `not_in_open_access_subset` when PMC knows the article but does not license its text for the service (then `sections` is empty and ids come from the PMC ID Converter, ep-25). Accepts a PMCID or a `pmc.ncbi.nlm.nih.gov/articles/PMC.../` URL; an unknown PMCID is `not_found`. `max_chars` truncates the concatenated text.\n\n## When to use\n\nRead the body of an open-access paper once you have its PMCID (from `search` with `db=pmc`, `summaries`, `article` identifiers or `resolve_ids`). Publisher-restricted articles only expose the abstract through `article`.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pubmed/full-text\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `max_chars` | number | No | Stop adding passages once the returned text reaches this many characters (`truncated` becomes true). |\n| `pmcid` | string | No | PMC identifier with or without the `PMC` prefix (e.g. `PMC3531190`). Pattern: ^(PMC/pmc)?[0-9]{1,9}$. |\n| `url` | string | No | PMC article URL, e.g. `https://pmc.ncbi.nlm.nih.gov/articles/PMC3531190/`. Exactly one of `pmcid` and `url`. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"authors\": [\n    \"Dennis A. Benson\"\n  ],\n  \"availability\": \"full_text\",\n  \"doi\": \"10.1093/nar/gks1195\",\n  \"first_page\": \"D36\",\n  \"issue\": \"Database issue\",\n  \"last_page\": \"D42\",\n  \"license\": \"CC BY-NC\",\n  \"license_statement\": \"This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by-nc/3.0/), whic...\",\n  \"observed_at_ms\": 1790282901575,\n  \"pmcid\": \"PMC3531190\",\n  \"pmid\": \"23193287\",\n  \"section_count\": 7,\n  \"sections\": [\n    {\n      \"offset\": 0,\n      \"section_type\": \"TITLE\",\n      \"text\": \"GenBank\",\n      \"type\": \"front\"\n    }\n  ],\n  \"title\": \"GenBank\",\n  \"total_chars\": 2547,\n  \"truncated\": true,\n  \"url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3531190/\",\n  \"volume\": \"41\",\n  \"year\": \"2012\"\n}\n```\n\n## Notes\n\n- Data comes from PubMed through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pubmed/full-text",
+  "created_at": "2026-12-13T07:31:02.699Z"
+}

@@ -1,13 +1,13 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-13T04:27:33Z",
+ "generated_at": "2026-12-13T08:28:28Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3118,
+ "count": 3277,
  "counts_by_type": {
-  "api": 2326,
+  "api": 2484,
   "image": 253,
   "video": 236,
-  "audio": 164,
+  "audio": 165,
   "llm": 137,
   "embedding": 2
  },
@@ -662,6 +662,132 @@
     "usd_per_call": 0.05
    },
    "record": "catalog/models/accuweather/weather.json"
+  },
+  {
+   "name": "agoda/property-faq",
+   "display_name": "Agoda Property Faq",
+   "type": "api",
+   "vendor": "Agoda",
+   "description": "Quick facts and policy Q&A for a known property id.",
+   "tags": [
+    "api",
+    "agoda",
+    "travel"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/agoda/property-faq.json"
+  },
+  {
+   "name": "agoda/property-reviews",
+   "display_name": "Agoda Property Reviews",
+   "type": "api",
+   "vendor": "Agoda",
+   "description": "Review text and score breakdown for a known property id; Agoda-only counts with provider_id 332.",
+   "tags": [
+    "api",
+    "agoda",
+    "travel"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/agoda/property-reviews.json"
+  },
+  {
+   "name": "agoda/property-rooms",
+   "display_name": "Agoda Property Rooms",
+   "type": "api",
+   "vendor": "Agoda",
+   "description": "Exact-date, room-type-level, tax-inclusive totals with cancellation terms for a known property id.",
+   "tags": [
+    "api",
+    "agoda",
+    "travel"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/agoda/property-rooms.json"
+  },
+  {
+   "name": "agoda/search",
+   "display_name": "Agoda Search",
+   "type": "api",
+   "vendor": "Agoda",
+   "description": "Compare properties for exact dates and guests; get property ids for the detail functions.",
+   "tags": [
+    "api",
+    "agoda",
+    "travel"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/agoda/search.json"
+  },
+  {
+   "name": "agoda/suggest",
+   "display_name": "Agoda Suggest",
+   "type": "api",
+   "vendor": "Agoda",
+   "description": "Start here to turn a place or property name into Agoda ids.",
+   "tags": [
+    "api",
+    "agoda",
+    "travel"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/agoda/suggest.json"
+  },
+  {
+   "name": "agoda/top-destinations",
+   "display_name": "Agoda Top Destinations",
+   "type": "api",
+   "vendor": "Agoda",
+   "description": "Discover city ids to search without a free-text query.",
+   "tags": [
+    "api",
+    "agoda",
+    "travel"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/agoda/top-destinations.json"
   },
   {
    "name": "ahrefs/batch-analysis-batch-analysis",
@@ -1656,6 +1782,27 @@
    "record": "catalog/models/akta/news-by-id.json"
   },
   {
+   "name": "alibaba/b2b-price-tiers",
+   "display_name": "Alibaba B2b Price Tiers",
+   "type": "api",
+   "vendor": "Alibaba",
+   "description": "Read advertised unit prices in USD from source dollarPrice fields: quantity tiers when the product publishes a ladder, otherwise one record per SKU (colour or other variant, labeled in variant and sku_id) at the…",
+   "tags": [
+    "api",
+    "alibaba",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/alibaba/b2b-price-tiers.json"
+  },
+  {
    "name": "alibaba/search",
    "display_name": "Alibaba.com Search",
    "type": "api",
@@ -2516,6 +2663,69 @@
    "record": "catalog/models/arxiv/search-papers.json"
   },
   {
+   "name": "ashby/board",
+   "display_name": "Ashby Board",
+   "type": "api",
+   "vendor": "Ashby",
+   "description": "To confirm a board slug exists on Ashby and read the employer's name, teams and posting count before listing openings with jobs.",
+   "tags": [
+    "api",
+    "ashby",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ashby/board.json"
+  },
+  {
+   "name": "ashby/job",
+   "display_name": "Ashby Job",
+   "type": "api",
+   "vendor": "Ashby",
+   "description": "When you have a posting id from jobs (items[].id) or a pasted jobs.ashbyhq.com posting or /application URL and need the description, compensation details or the questions the application form asks.",
+   "tags": [
+    "api",
+    "ashby",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ashby/job.json"
+  },
+  {
+   "name": "ashby/jobs",
+   "display_name": "Ashby Jobs",
+   "type": "api",
+   "vendor": "Ashby",
+   "description": "Start here with a board slug to enumerate openings.",
+   "tags": [
+    "api",
+    "ashby",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ashby/jobs.json"
+  },
+  {
    "name": "asos/product",
    "display_name": "ASOS Product",
    "type": "api",
@@ -2867,6 +3077,90 @@
    "record": "catalog/models/baidu/tv-drama-rankings.json"
   },
   {
+   "name": "bbb/complaints",
+   "display_name": "BBB Complaints",
+   "type": "api",
+   "vendor": "BBB",
+   "description": "One page (10) of the public complaint history for a BBB business identified by profile URL or bbb_id + business_id: complaint type, status, date, redacted text and business/consumer responses, with per-type and…",
+   "tags": [
+    "api",
+    "bbb",
+    "company-reviews"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/bbb/complaints.json"
+  },
+  {
+   "name": "bbb/profile",
+   "display_name": "BBB Profile",
+   "type": "api",
+   "vendor": "BBB",
+   "description": "One BBB business profile identified by its bbb.org profile URL or by bbb_id + business_id (from search): BBB letter grade with reasons, accreditation status and dates, file-opened/start/incorporation dates, years in…",
+   "tags": [
+    "api",
+    "bbb",
+    "company-reviews"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/bbb/profile.json"
+  },
+  {
+   "name": "bbb/reviews",
+   "display_name": "BBB Reviews",
+   "type": "api",
+   "vendor": "BBB",
+   "description": "One page (10) of BBB customer reviews for a business identified by profile URL or bbb_id + business_id: star rating, reviewer display name, date, text and business/customer follow-up responses, plus the profile's…",
+   "tags": [
+    "api",
+    "bbb",
+    "company-reviews"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/bbb/reviews.json"
+  },
+  {
+   "name": "bbb/search",
+   "display_name": "BBB Search",
+   "type": "api",
+   "vendor": "BBB",
+   "description": "Find BBB business profiles by business name or category near a place (US or Canada).",
+   "tags": [
+    "api",
+    "bbb",
+    "company-reviews"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/bbb/search.json"
+  },
+  {
    "name": "best-buy/product",
    "display_name": "Best Buy Product",
    "type": "api",
@@ -2931,6 +3225,195 @@
     "usd_reference": 0.0009
    },
    "record": "catalog/models/best-buy/search.json"
+  },
+  {
+   "name": "bestbuy/availability",
+   "display_name": "Best Buy Availability",
+   "type": "api",
+   "vendor": "Best Buy",
+   "description": "Get shipping, delivery and pickup promises for a SKU, ZIP code and store.",
+   "tags": [
+    "api",
+    "bestbuy",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/bestbuy/availability.json"
+  },
+  {
+   "name": "bestbuy/pricing",
+   "display_name": "Best Buy Pricing",
+   "type": "api",
+   "vendor": "Best Buy",
+   "description": "Get displayed US pricing, condition and mobile-contract terms.",
+   "tags": [
+    "api",
+    "bestbuy",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/bestbuy/pricing.json"
+  },
+  {
+   "name": "bestbuy/product",
+   "display_name": "Best Buy Product",
+   "type": "api",
+   "vendor": "Best Buy",
+   "description": "Get public Bestbuy product details, displayed price, images, variants and review totals.",
+   "tags": [
+    "api",
+    "bestbuy",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/bestbuy/product.json"
+  },
+  {
+   "name": "bestbuy/review-summary",
+   "display_name": "Best Buy Review Summary",
+   "type": "api",
+   "vendor": "Best Buy",
+   "description": "Get the displayed rating and count; individual review text is not included.",
+   "tags": [
+    "api",
+    "bestbuy",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/bestbuy/review-summary.json"
+  },
+  {
+   "name": "bestbuy/reviews",
+   "display_name": "Best Buy Reviews",
+   "type": "api",
+   "vendor": "Best Buy",
+   "description": "Page through all customer reviews of one Best Buy US product (SKU or product/review URL), 20 per source page, via the endpoint Best Buy's own review pages call.",
+   "tags": [
+    "api",
+    "bestbuy",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/bestbuy/reviews.json"
+  },
+  {
+   "name": "bestbuy/search",
+   "display_name": "Best Buy Search",
+   "type": "api",
+   "vendor": "Best Buy",
+   "description": "Fetch one search page.",
+   "tags": [
+    "api",
+    "bestbuy",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/bestbuy/search.json"
+  },
+  {
+   "name": "bestbuy/stores",
+   "display_name": "Best Buy Stores",
+   "type": "api",
+   "vendor": "Best Buy",
+   "description": "Find nearby open Best Buy stores by US ZIP code with names, street addresses, dated sales hours and distances in miles; use store_id for availability.",
+   "tags": [
+    "api",
+    "bestbuy",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/bestbuy/stores.json"
+  },
+  {
+   "name": "bestbuy/suggestions",
+   "display_name": "Best Buy Suggestions",
+   "type": "api",
+   "vendor": "Best Buy",
+   "description": "Get autocomplete suggestions for a search prefix.",
+   "tags": [
+    "api",
+    "bestbuy",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/bestbuy/suggestions.json"
+  },
+  {
+   "name": "bestbuy/variations",
+   "display_name": "Best Buy Variations",
+   "type": "api",
+   "vendor": "Best Buy",
+   "description": "List product variants and their attributes.",
+   "tags": [
+    "api",
+    "bestbuy",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/bestbuy/variations.json"
   },
   {
    "name": "bilibili/app/bangumi-tab",
@@ -4490,6 +4973,132 @@
    "record": "catalog/models/capterra/search-software.json"
   },
   {
+   "name": "cargurus/get-listing",
+   "display_name": "CarGurus Get Listing",
+   "type": "api",
+   "vendor": "CarGurus",
+   "description": "After search_listings, to read the full record of one vehicle.",
+   "tags": [
+    "api",
+    "cargurus",
+    "product-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cargurus/get-listing.json"
+  },
+  {
+   "name": "cargurus/list-makes",
+   "display_name": "CarGurus List Makes",
+   "type": "api",
+   "vendor": "CarGurus",
+   "description": "To enumerate makes or find a make's id for list_models and search_listings.",
+   "tags": [
+    "api",
+    "cargurus",
+    "product-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cargurus/list-makes.json"
+  },
+  {
+   "name": "cargurus/list-models",
+   "display_name": "CarGurus List Models",
+   "type": "api",
+   "vendor": "CarGurus",
+   "description": "After list_makes or suggest_vehicles, to pick the model entity_id for search_listings or model_owner_reviews.",
+   "tags": [
+    "api",
+    "cargurus",
+    "product-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cargurus/list-models.json"
+  },
+  {
+   "name": "cargurus/model-owner-reviews",
+   "display_name": "CarGurus Model Owner Reviews",
+   "type": "api",
+   "vendor": "CarGurus",
+   "description": "Research on a model's owner satisfaction, keyed by the model_id of a search result or suggestion.",
+   "tags": [
+    "api",
+    "cargurus",
+    "product-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cargurus/model-owner-reviews.json"
+  },
+  {
+   "name": "cargurus/search-listings",
+   "display_name": "CarGurus Search Listings",
+   "type": "api",
+   "vendor": "CarGurus",
+   "description": "Finding used vehicles for sale near a US ZIP code, comparing prices against CarGurus' market value, or enumerating trims and counts for a model in an area.",
+   "tags": [
+    "api",
+    "cargurus",
+    "product-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cargurus/search-listings.json"
+  },
+  {
+   "name": "cargurus/suggest-vehicles",
+   "display_name": "CarGurus Suggest Vehicles",
+   "type": "api",
+   "vendor": "CarGurus",
+   "description": "To turn a vehicle name typed by a user into the entity_id / make_model_trim_paths that search_listings and model_owner_reviews take.",
+   "tags": [
+    "api",
+    "cargurus",
+    "product-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cargurus/suggest-vehicles.json"
+  },
+  {
    "name": "censusdata-xyz/explore-variables",
    "display_name": "US Census Explore Variables",
    "type": "api",
@@ -4778,6 +5387,48 @@
     "usd_reference": 0.0018
    },
    "record": "catalog/models/chatgpt/search.json"
+  },
+  {
+   "name": "clarity-elections/latest",
+   "display_name": "Clarity Elections Latest",
+   "type": "api",
+   "vendor": "Clarity Elections",
+   "description": "Polling official election-night results pages for updates: Iowa and Colorado statewide by default (open 2026 Senate and governor seats in Iowa, open governor seat and CO-08 in Colorado), or one county site through…",
+   "tags": [
+    "api",
+    "clarity-elections",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/clarity-elections/latest.json"
+  },
+  {
+   "name": "clarity-elections/list-elections",
+   "display_name": "Clarity Elections List Elections",
+   "type": "api",
+   "vendor": "Clarity Elections",
+   "description": "Find the election id of a county's or state's election (e.g.",
+   "tags": [
+    "api",
+    "clarity-elections",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/clarity-elections/list-elections.json"
   },
   {
    "name": "cloudsway/search",
@@ -8965,6 +9616,153 @@
     "usd_per_call": 0.006
    },
    "record": "catalog/models/dataforseo/v3/serp/youtube/video_subtitles/live/advanced.json"
+  },
+  {
+   "name": "doi/metadata",
+   "display_name": "DOI Metadata",
+   "type": "api",
+   "vendor": "DOI",
+   "description": "You need the title, authors, venue, year or a citation for a DOI, or the full CSL/DataCite record.",
+   "tags": [
+    "api",
+    "doi",
+    "research"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/doi/metadata.json"
+  },
+  {
+   "name": "doi/monthly-statistics",
+   "display_name": "DOI Monthly Statistics",
+   "type": "api",
+   "vendor": "DOI",
+   "description": "Chart DOI system growth or resolution volume over time.",
+   "tags": [
+    "api",
+    "doi",
+    "research"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/doi/monthly-statistics.json"
+  },
+  {
+   "name": "doi/prefix",
+   "display_name": "DOI Prefix",
+   "type": "api",
+   "vendor": "DOI",
+   "description": "Learn which agency and which metadata endpoint serve every DOI under a prefix.",
+   "tags": [
+    "api",
+    "doi",
+    "research"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/doi/prefix.json"
+  },
+  {
+   "name": "doi/registration-agencies",
+   "display_name": "DOI Registration Agencies",
+   "type": "api",
+   "vendor": "DOI",
+   "description": "List the agencies that issue DOIs and where to find them.",
+   "tags": [
+    "api",
+    "doi",
+    "research"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/doi/registration-agencies.json"
+  },
+  {
+   "name": "doi/registration-agency",
+   "display_name": "DOI Registration Agency",
+   "type": "api",
+   "vendor": "DOI",
+   "description": "Triage a list of DOIs before fetching metadata: which are real, and which agency's metadata service will answer.",
+   "tags": [
+    "api",
+    "doi",
+    "research"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/doi/registration-agency.json"
+  },
+  {
+   "name": "doi/resolution-statistics",
+   "display_name": "DOI Resolution Statistics",
+   "type": "api",
+   "vendor": "DOI",
+   "description": "Size the DOI system or see where resolutions come from.",
+   "tags": [
+    "api",
+    "doi",
+    "research"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/doi/resolution-statistics.json"
+  },
+  {
+   "name": "doi/resolve",
+   "display_name": "DOI Resolve",
+   "type": "api",
+   "vendor": "DOI",
+   "description": "You hold a DOI (or a doi.org link) and want its canonical landing URL, its registration agency and the raw handle record.",
+   "tags": [
+    "api",
+    "doi",
+    "research"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/doi/resolve.json"
   },
   {
    "name": "doordash/search",
@@ -16509,6 +17307,48 @@
    "record": "catalog/models/espn/teams.json"
   },
   {
+   "name": "etsy/listing",
+   "display_name": "Etsy Listing",
+   "type": "api",
+   "vendor": "Etsy",
+   "description": "You have a listing id or an etsy.com/listing/{id}/ URL.",
+   "tags": [
+    "api",
+    "etsy",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/etsy/listing.json"
+  },
+  {
+   "name": "etsy/listing-variations",
+   "display_name": "Etsy Listing Variations",
+   "type": "api",
+   "vendor": "Etsy",
+   "description": "A listing shows has_variation_pricing or you need the option values a buyer can pick.",
+   "tags": [
+    "api",
+    "etsy",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/etsy/listing-variations.json"
+  },
+  {
    "name": "etsy/product",
    "display_name": "Etsy Product",
    "type": "api",
@@ -16553,6 +17393,27 @@
    "record": "catalog/models/etsy/search.json"
   },
   {
+   "name": "etsy/search-suggestions",
+   "display_name": "Etsy Search Suggestions",
+   "type": "api",
+   "vendor": "Etsy",
+   "description": "Expand or normalize a shopping query before looking for listings elsewhere.",
+   "tags": [
+    "api",
+    "etsy",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/etsy/search-suggestions.json"
+  },
+  {
    "name": "etsy/shop",
    "display_name": "Etsy Shop",
    "type": "api",
@@ -16595,6 +17456,195 @@
     "usd_reference": 0.0009
    },
    "record": "catalog/models/etsy/shop-listings.json"
+  },
+  {
+   "name": "etsy/shop-sections",
+   "display_name": "Etsy Shop Sections",
+   "type": "api",
+   "vendor": "Etsy",
+   "description": "You have a shop_id from a listing and want the shop's catalog structure and active listing counts.",
+   "tags": [
+    "api",
+    "etsy",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/etsy/shop-sections.json"
+  },
+  {
+   "name": "etsy/similar-listings",
+   "display_name": "Etsy Similar Listings",
+   "type": "api",
+   "vendor": "Etsy",
+   "description": "Fan out from one known listing to related listings.",
+   "tags": [
+    "api",
+    "etsy",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/etsy/similar-listings.json"
+  },
+  {
+   "name": "eur-lex/law-act",
+   "display_name": "EUR-Lex Law Act",
+   "type": "api",
+   "vendor": "EUR-Lex",
+   "description": "Metadata record for one EU legal act identified by CELEX number or by type/year/number (e.g.",
+   "tags": [
+    "api",
+    "eur-lex",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/eur-lex/law-act.json"
+  },
+  {
+   "name": "eur-lex/law-act-text",
+   "display_name": "EUR-Lex Law Act Text",
+   "type": "api",
+   "vendor": "EUR-Lex",
+   "description": "Full text of one EU legal act (by CELEX or type/year/number) in a chosen official language, taken from the Publications Office (Cellar) xhtml manifestation, or the legacy html one for acts published before ~2004: plain…",
+   "tags": [
+    "api",
+    "eur-lex",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/eur-lex/law-act-text.json"
+  },
+  {
+   "name": "eur-lex/law-official-journal",
+   "display_name": "EUR-Lex Law Official Journal",
+   "type": "api",
+   "vendor": "EUR-Lex",
+   "description": "Acts published in the Official Journal of the EU on one date (the EUR-Lex OJ daily view), from Cellar: CELEX, series (L or C), act-by-act OJ reference, title, ELI and EUR-Lex link, with offset pagination.",
+   "tags": [
+    "api",
+    "eur-lex",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/eur-lex/law-official-journal.json"
+  },
+  {
+   "name": "eur-lex/law-search",
+   "display_name": "EUR-Lex Law Search",
+   "type": "api",
+   "vendor": "EUR-Lex",
+   "description": "Find EU documents whose English title contains every word of `query` (Cellar full-text index over titles, not body text), optionally restricted to regulations/directives/decisions, a CELEX sector (legislation by…",
+   "tags": [
+    "api",
+    "eur-lex",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/eur-lex/law-search.json"
+  },
+  {
+   "name": "eur-lex/law-transposition",
+   "display_name": "EUR-Lex Law Transposition",
+   "type": "api",
+   "vendor": "EUR-Lex",
+   "description": "National transposition measures (NIM) that Member States notified for one EU directive (by CELEX or type/year/number): per-country totals with first/last measure dates, and a paginated list of the measures themselves…",
+   "tags": [
+    "api",
+    "eur-lex",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/eur-lex/law-transposition.json"
+  },
+  {
+   "name": "eur-lex/tenders-tender",
+   "display_name": "EUR-Lex Tenders Tender",
+   "type": "api",
+   "vendor": "EUR-Lex",
+   "description": "One TED procurement notice by publication number (e.g.",
+   "tags": [
+    "api",
+    "eur-lex",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/eur-lex/tenders-tender.json"
+  },
+  {
+   "name": "eur-lex/tenders-tenders",
+   "display_name": "EUR-Lex Tenders Tenders",
+   "type": "api",
+   "vendor": "EUR-Lex",
+   "description": "Search EU public procurement notices on TED (Tenders Electronic Daily) by full-text words, buyer country, CPV code, publication date range and notice kind (contract notice / award / prior information), or a raw TED…",
+   "tags": [
+    "api",
+    "eur-lex",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/eur-lex/tenders-tenders.json"
   },
   {
    "name": "eventbrite/search",
@@ -18319,6 +19369,909 @@
     "usd_per_call": 0.01
    },
    "record": "catalog/models/firecrawl/trends-trending-now.json"
+  },
+  {
+   "name": "fireround/companies-profile",
+   "display_name": "Fireround Companies Profile",
+   "type": "api",
+   "vendor": "Fireround",
+   "description": "One recently funded startup's profile and venture funding, when Fireround holds it: its headquarters (location), its sector, what the company does, its total raised (announced and reported rounds), its valuation…",
+   "tags": [
+    "api",
+    "fireround",
+    "company-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fireround/companies-profile.json"
+  },
+  {
+   "name": "fireround/companies-rounds",
+   "display_name": "Fireround Companies Rounds",
+   "type": "api",
+   "vendor": "Fireround",
+   "description": "Every funding round Fireround holds for one recently funded startup, as full round records, newest first: each with amount, valuation, investors, certainty, the sentence that states it and its sources.",
+   "tags": [
+    "api",
+    "fireround",
+    "company-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fireround/companies-rounds.json"
+  },
+  {
+   "name": "fireround/companies-search",
+   "display_name": "Fireround Companies Search",
+   "type": "api",
+   "vendor": "Fireround",
+   "description": "Find startups and other venture-backed private companies by sector, stage, location (headquarters city or country), what the company does, or when they last raised, one row per company: which fintech startups in London…",
+   "tags": [
+    "api",
+    "fireround",
+    "company-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fireround/companies-search.json"
+  },
+  {
+   "name": "fireround/investors-profile",
+   "display_name": "Fireround Investors Profile",
+   "type": "api",
+   "vendor": "Fireround",
+   "description": "One investor's track record on Fireround, which covers rounds from 2026 onward: the rounds it led and joined, the sectors and stages it backs, the investors it co-invests with, and its newest rounds with its role in…",
+   "tags": [
+    "api",
+    "fireround",
+    "company-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fireround/investors-profile.json"
+  },
+  {
+   "name": "fireround/investors-search",
+   "display_name": "Fireround Investors Search",
+   "type": "api",
+   "vendor": "Fireround",
+   "description": "Find a venture investor or fund by name, or list the investors with the most rounds on record: how many rounds a firm led and joined and its newest round.",
+   "tags": [
+    "api",
+    "fireround",
+    "company-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fireround/investors-search.json"
+  },
+  {
+   "name": "fireround/investors-top",
+   "display_name": "Fireround Investors Top",
+   "type": "api",
+   "vendor": "Fireround",
+   "description": "Rank the investors that led the most startup funding rounds this week, this month or this quarter, overall or in one sector or stage: which VCs led the most AI rounds this month, who is leading the most seed deals this…",
+   "tags": [
+    "api",
+    "fireround",
+    "company-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fireround/investors-top.json"
+  },
+  {
+   "name": "fireround/news-latest",
+   "display_name": "Fireround News Latest",
+   "type": "api",
+   "vendor": "Fireround",
+   "description": "The latest startup funding news: articles from press and newswires about the rounds Fireround tracks, newest first, each with its publisher, date, and the rounds it reports (company, amount, stage, lead investors).",
+   "tags": [
+    "api",
+    "fireround",
+    "company-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fireround/news-latest.json"
+  },
+  {
+   "name": "fireround/rounds-search",
+   "display_name": "Fireround Rounds Search",
+   "type": "api",
+   "vendor": "Fireround",
+   "description": "Search startup funding rounds: the latest rounds, the biggest rounds, and rounds by stage, sector, investor, date or size across venture capital (VC funding) of private companies, pre-seed to growth.",
+   "tags": [
+    "api",
+    "fireround",
+    "company-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fireround/rounds-search.json"
+  },
+  {
+   "name": "fireround/rounds-trending",
+   "display_name": "Fireround Rounds Trending",
+   "type": "api",
+   "vendor": "Fireround",
+   "description": "The funding rounds first seen in the last three days that are being discussed most, ranked by distinct people posting about them on X, press outlets covering them, and Hacker News points.",
+   "tags": [
+    "api",
+    "fireround",
+    "company-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fireround/rounds-trending.json"
+  },
+  {
+   "name": "fiscal-ai/company-list",
+   "display_name": "Fiscal.ai Company List",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call to discover what is covered, or to resolve names to identifiers when you do not already have a ticker.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/fiscal-ai/company-list.json"
+  },
+  {
+   "name": "fiscal-ai/company-profile",
+   "display_name": "Fiscal.ai Company Profile",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call first when starting from a company name or ticker: it returns every other identifier, so one call here makes the rest of this provider addressable.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.06
+   },
+   "record": "catalog/models/fiscal-ai/company-profile.json"
+  },
+  {
+   "name": "fiscal-ai/company-segments-and-kpis",
+   "display_name": "Fiscal.ai Company Segments and Kpis",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call for the numbers a business is actually run on - segment revenue, units, subscribers - which never reach the three statements.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.06
+   },
+   "record": "catalog/models/fiscal-ai/company-segments-and-kpis.json"
+  },
+  {
+   "name": "fiscal-ai/company-shares-outstanding",
+   "display_name": "Fiscal.ai Company Shares Outstanding",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call when a per-share figure has to be computed, or when a dual-class structure means the headline share count is misleading.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.06
+   },
+   "record": "catalog/models/fiscal-ai/company-shares-outstanding.json"
+  },
+  {
+   "name": "fiscal-ai/events-calendar",
+   "display_name": "Fiscal.ai Events Calendar",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call to answer who reports when.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/fiscal-ai/events-calendar.json"
+  },
+  {
+   "name": "fiscal-ai/events-ir-events",
+   "display_name": "Fiscal.ai Events Ir Events",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call to find what exists for a quarter before asking for any of it - the deck, the release, the report, the transcript.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.06
+   },
+   "record": "catalog/models/fiscal-ai/events-ir-events.json"
+  },
+  {
+   "name": "fiscal-ai/events-transcript",
+   "display_name": "Fiscal.ai Events Transcript",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call for what was said on the call, attributed and timed.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.06
+   },
+   "record": "catalog/models/fiscal-ai/events-transcript.json"
+  },
+  {
+   "name": "fiscal-ai/filings-list",
+   "display_name": "Fiscal.ai Filings List",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call to find out what exists and when it was filed, and to get the document links.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/fiscal-ai/filings-list.json"
+  },
+  {
+   "name": "fiscal-ai/financials-adjusted-metrics",
+   "display_name": "Fiscal.ai Financials Adjusted Metrics",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call when comparing against analyst estimates or consensus, which are quoted on an adjusted basis rather than a GAAP one.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.06
+   },
+   "record": "catalog/models/fiscal-ai/financials-adjusted-metrics.json"
+  },
+  {
+   "name": "fiscal-ai/financials-balance-sheet",
+   "display_name": "Fiscal.ai Financials Balance Sheet",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call when comparing companies, screening, or computing anything that has to mean the same thing across two filers.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/fiscal-ai/financials-balance-sheet.json"
+  },
+  {
+   "name": "fiscal-ai/financials-balance-sheet-as-reported",
+   "display_name": "Fiscal.ai Financials Balance Sheet As Reported",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call when fidelity to the filing matters more than comparability: the labels and groupings are the company's own, so two companies cannot be lined up against each other.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.06
+   },
+   "record": "catalog/models/fiscal-ai/financials-balance-sheet-as-reported.json"
+  },
+  {
+   "name": "fiscal-ai/financials-cash-flow-statement",
+   "display_name": "Fiscal.ai Financials Cash Flow Statement",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call when comparing companies, screening, or computing anything that has to mean the same thing across two filers.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/fiscal-ai/financials-cash-flow-statement.json"
+  },
+  {
+   "name": "fiscal-ai/financials-cash-flow-statement-as-reported",
+   "display_name": "Fiscal.ai Financials Cash Flow Statement As Reported",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call when fidelity to the filing matters more than comparability: the labels and groupings are the company's own, so two companies cannot be lined up against each other.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.06
+   },
+   "record": "catalog/models/fiscal-ai/financials-cash-flow-statement-as-reported.json"
+  },
+  {
+   "name": "fiscal-ai/financials-income-statement",
+   "display_name": "Fiscal.ai Financials Income Statement",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call when comparing companies, screening, or computing anything that has to mean the same thing across two filers.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/fiscal-ai/financials-income-statement.json"
+  },
+  {
+   "name": "fiscal-ai/financials-income-statement-as-reported",
+   "display_name": "Fiscal.ai Financials Income Statement As Reported",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call when fidelity to the filing matters more than comparability: the labels and groupings are the company's own, so two companies cannot be lined up against each other.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.06
+   },
+   "record": "catalog/models/fiscal-ai/financials-income-statement-as-reported.json"
+  },
+  {
+   "name": "fiscal-ai/fund-letters-companies",
+   "display_name": "Fiscal.ai Fund Letters Companies",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call to find which companies professional investors are actually writing about, and how heavily, before asking what they said.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/fiscal-ai/fund-letters-companies.json"
+  },
+  {
+   "name": "fiscal-ai/fund-letters-company",
+   "display_name": "Fiscal.ai Fund Letters Company",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call for the qualitative case on a company as professional investors put it, with the stance and conviction attached.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/fiscal-ai/fund-letters-company.json"
+  },
+  {
+   "name": "fiscal-ai/fund-letters-detail",
+   "display_name": "Fiscal.ai Fund Letters Detail",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call for what one letter actually argued.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/fiscal-ai/fund-letters-detail.json"
+  },
+  {
+   "name": "fiscal-ai/fund-letters-investor",
+   "display_name": "Fiscal.ai Fund Letters Investor",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call to understand how a firm invests before weighting what it says about a company.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/fiscal-ai/fund-letters-investor.json"
+  },
+  {
+   "name": "fiscal-ai/fund-letters-investors",
+   "display_name": "Fiscal.ai Fund Letters Investors",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call to find the investorId for a firm, or to pick firms by style or sector focus before reading any letters.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/fiscal-ai/fund-letters-investors.json"
+  },
+  {
+   "name": "fiscal-ai/fund-letters-list",
+   "display_name": "Fiscal.ai Fund Letters List",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call to see what was published in a quarter.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/fiscal-ai/fund-letters-list.json"
+  },
+  {
+   "name": "fiscal-ai/metrics-ratios-list",
+   "display_name": "Fiscal.ai Metrics Ratios List",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call to find a ratio id before requesting a series, and to check `hasDailyData` before asking for a daily one - not every ratio has it.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/fiscal-ai/metrics-ratios-list.json"
+  },
+  {
+   "name": "fiscal-ai/metrics-standardized",
+   "display_name": "Fiscal.ai Metrics Standardized",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call to find the standardized metric id for a concept before requesting statements, rather than guessing at a name.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/fiscal-ai/metrics-standardized.json"
+  },
+  {
+   "name": "fiscal-ai/metrics-standardized-by-template",
+   "display_name": "Fiscal.ai Metrics Standardized by Template",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call rather than the full list when the template is already known - it is the only place the prose definition and the sub-component breakdown of each metric are published, which is what settles what a line actually…",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/fiscal-ai/metrics-standardized-by-template.json"
+  },
+  {
+   "name": "fiscal-ai/ownership-holder-holdings",
+   "display_name": "Fiscal.ai Ownership Holder Holdings",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call to read ownership from the investor's end rather than the company's - what a fund holds and how it is weighted.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/fiscal-ai/ownership-holder-holdings.json"
+  },
+  {
+   "name": "fiscal-ai/ownership-holders-list",
+   "display_name": "Fiscal.ai Ownership Holders List",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call to resolve an institution's name to the holder id that ownership/holder-holdings needs.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/fiscal-ai/ownership-holders-list.json"
+  },
+  {
+   "name": "fiscal-ai/ownership-insider-holders",
+   "display_name": "Fiscal.ai Ownership Insider Holders",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call for the current standing position of officers and directors, including holdings held through trusts and other vehicles.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/fiscal-ai/ownership-insider-holders.json"
+  },
+  {
+   "name": "fiscal-ai/ownership-insider-transactions",
+   "display_name": "Fiscal.ai Ownership Insider Transactions",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call to see insider activity over time.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/fiscal-ai/ownership-insider-transactions.json"
+  },
+  {
+   "name": "fiscal-ai/ownership-institutional-holders",
+   "display_name": "Fiscal.ai Ownership Institutional Holders",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call to see who institutionally owns a company and who moved last quarter.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/fiscal-ai/ownership-institutional-holders.json"
+  },
+  {
+   "name": "fiscal-ai/prices-daily",
+   "display_name": "Fiscal.ai Prices Daily",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call for a daily close series.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/fiscal-ai/prices-daily.json"
+  },
+  {
+   "name": "fiscal-ai/prices-intraday",
+   "display_name": "Fiscal.ai Prices Intraday",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call when the question is about movement within a session - a reaction to an announcement, say.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/fiscal-ai/prices-intraday.json"
+  },
+  {
+   "name": "fiscal-ai/prices-splits",
+   "display_name": "Fiscal.ai Prices Splits",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call to explain a discontinuity, or to reconcile against a price series from elsewhere that is not split-adjusted.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/fiscal-ai/prices-splits.json"
+  },
+  {
+   "name": "fiscal-ai/ratios-daily",
+   "display_name": "Fiscal.ai Ratios Daily",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call when the question is how a ratio moved between reporting dates rather than what it was at them.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/fiscal-ai/ratios-daily.json"
+  },
+  {
+   "name": "fiscal-ai/ratios-series",
+   "display_name": "Fiscal.ai Ratios Series",
+   "type": "api",
+   "vendor": "Fiscal.ai",
+   "description": "Call for valuation, margin and leverage ratios already computed against the reported statements, rather than recomputing them from financials and risking a different denominator.",
+   "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/fiscal-ai/ratios-series.json"
   },
   {
    "name": "flightradar24/flights",
@@ -20199,6 +22152,90 @@
    "record": "catalog/models/glassdoor/reviews.json"
   },
   {
+   "name": "glassdoor/search-jobs",
+   "display_name": "Glassdoor Search Jobs",
+   "type": "api",
+   "vendor": "Glassdoor",
+   "description": "Start here for job discovery and employer comparison by hiring activity.",
+   "tags": [
+    "api",
+    "glassdoor",
+    "company-reviews"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/glassdoor/search-jobs.json"
+  },
+  {
+   "name": "glassdoor/suggest-employers",
+   "display_name": "Glassdoor Suggest Employers",
+   "type": "api",
+   "vendor": "Glassdoor",
+   "description": "Resolve an employer name to its Glassdoor employer id, e.g.",
+   "tags": [
+    "api",
+    "glassdoor",
+    "company-reviews"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/glassdoor/suggest-employers.json"
+  },
+  {
+   "name": "glassdoor/suggest-keywords",
+   "display_name": "Glassdoor Suggest Keywords",
+   "type": "api",
+   "vendor": "Glassdoor",
+   "description": "Normalize a free-text role to the job titles Glassdoor knows before search_jobs.",
+   "tags": [
+    "api",
+    "glassdoor",
+    "company-reviews"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/glassdoor/suggest-keywords.json"
+  },
+  {
+   "name": "glassdoor/suggest-locations",
+   "display_name": "Glassdoor Suggest Locations",
+   "type": "api",
+   "vendor": "Glassdoor",
+   "description": "Resolve a place name to a Glassdoor location id before search_jobs.",
+   "tags": [
+    "api",
+    "glassdoor",
+    "company-reviews"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/glassdoor/suggest-locations.json"
+  },
+  {
    "name": "google-flights/autocomplete",
    "display_name": "Google Flights Autocomplete",
    "type": "api",
@@ -21389,6 +23426,132 @@
    "record": "catalog/models/google/videos.json"
   },
   {
+   "name": "greenhouse/board",
+   "display_name": "Greenhouse Board",
+   "type": "api",
+   "vendor": "Greenhouse",
+   "description": "To confirm a board token exists on Greenhouse and read the employer's name and blurb before listing its openings with jobs or search.",
+   "tags": [
+    "api",
+    "greenhouse",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/greenhouse/board.json"
+  },
+  {
+   "name": "greenhouse/departments",
+   "display_name": "Greenhouse Departments",
+   "type": "api",
+   "vendor": "Greenhouse",
+   "description": "To discover department ids for search or to see how openings spread across departments.",
+   "tags": [
+    "api",
+    "greenhouse",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/greenhouse/departments.json"
+  },
+  {
+   "name": "greenhouse/job",
+   "display_name": "Greenhouse Job",
+   "type": "api",
+   "vendor": "Greenhouse",
+   "description": "When you have a job post id from jobs or search, or a pasted job page URL, and need the description, departments or application questions.",
+   "tags": [
+    "api",
+    "greenhouse",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/greenhouse/job.json"
+  },
+  {
+   "name": "greenhouse/jobs",
+   "display_name": "Greenhouse Jobs",
+   "type": "api",
+   "vendor": "Greenhouse",
+   "description": "Start here with a board token to enumerate every opening with id, title, location, requisition id, dates and the public job URL.",
+   "tags": [
+    "api",
+    "greenhouse",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/greenhouse/jobs.json"
+  },
+  {
+   "name": "greenhouse/offices",
+   "display_name": "Greenhouse Offices",
+   "type": "api",
+   "vendor": "Greenhouse",
+   "description": "To discover office ids for search or to see where an employer is hiring.",
+   "tags": [
+    "api",
+    "greenhouse",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/greenhouse/offices.json"
+  },
+  {
+   "name": "greenhouse/search",
+   "display_name": "Greenhouse Search",
+   "type": "api",
+   "vendor": "Greenhouse",
+   "description": "When you need Greenhouse's own keyword search or a department/office filter, or the department of each post.",
+   "tags": [
+    "api",
+    "greenhouse",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/greenhouse/search.json"
+  },
+  {
    "name": "hacker-news/profile",
    "display_name": "Hacker News Profile",
    "type": "api",
@@ -22327,6 +24490,237 @@
     "usd_per_call": 0.01
    },
    "record": "catalog/models/indeed/jobs.json"
+  },
+  {
+   "name": "influencers-club/dictionary-audience-brand-categories",
+   "display_name": "Influencers.club Dictionary Audience Brand Categories",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Audience Brand Categories.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/influencers-club/dictionary-audience-brand-categories.json"
+  },
+  {
+   "name": "influencers-club/dictionary-audience-brand-names",
+   "display_name": "Influencers.club Dictionary Audience Brand Names",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Audience Brand Names.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/influencers-club/dictionary-audience-brand-names.json"
+  },
+  {
+   "name": "influencers-club/dictionary-audience-interests",
+   "display_name": "Influencers.club Dictionary Audience Interests",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Audience Interests.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/influencers-club/dictionary-audience-interests.json"
+  },
+  {
+   "name": "influencers-club/dictionary-audience-locations",
+   "display_name": "Influencers.club Dictionary Audience Locations",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Audience Locations.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/influencers-club/dictionary-audience-locations.json"
+  },
+  {
+   "name": "influencers-club/dictionary-brands",
+   "display_name": "Influencers.club Dictionary Brands",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Brands.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/influencers-club/dictionary-brands.json"
+  },
+  {
+   "name": "influencers-club/dictionary-games",
+   "display_name": "Influencers.club Dictionary Games",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Twitch Games.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/influencers-club/dictionary-games.json"
+  },
+  {
+   "name": "influencers-club/dictionary-languages",
+   "display_name": "Influencers.club Dictionary Languages",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Languages.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/influencers-club/dictionary-languages.json"
+  },
+  {
+   "name": "influencers-club/dictionary-locations",
+   "display_name": "Influencers.club Dictionary Locations",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Platform Locations.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/influencers-club/dictionary-locations.json"
+  },
+  {
+   "name": "influencers-club/dictionary-niche",
+   "display_name": "Influencers.club Dictionary Niche",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Niche.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/influencers-club/dictionary-niche.json"
+  },
+  {
+   "name": "influencers-club/dictionary-sub-niche",
+   "display_name": "Influencers.club Dictionary Sub Niche",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Sub-Niche.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/influencers-club/dictionary-sub-niche.json"
+  },
+  {
+   "name": "influencers-club/dictionary-yt-topics",
+   "display_name": "Influencers.club Dictionary Yt Topics",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Youtube Topics.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/influencers-club/dictionary-yt-topics.json"
   },
   {
    "name": "instagram/audio-reels",
@@ -30051,6 +32445,132 @@
    "record": "catalog/models/polymarket/value.json"
   },
   {
+   "name": "pubmed/article",
+   "display_name": "PubMed Article",
+   "type": "api",
+   "vendor": "PubMed",
+   "description": "After `search` or `resolve_ids`, to read the abstract, MeSH indexing, affiliations, funding or references of one article.",
+   "tags": [
+    "api",
+    "pubmed",
+    "research"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/pubmed/article.json"
+  },
+  {
+   "name": "pubmed/full-text",
+   "display_name": "PubMed Full Text",
+   "type": "api",
+   "vendor": "PubMed",
+   "description": "Read the body of an open-access paper once you have its PMCID (from `search` with `db=pmc`, `summaries`, `article` identifiers or `resolve_ids`).",
+   "tags": [
+    "api",
+    "pubmed",
+    "research"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/pubmed/full-text.json"
+  },
+  {
+   "name": "pubmed/related",
+   "display_name": "PubMed Related",
+   "type": "api",
+   "vendor": "PubMed",
+   "description": "Expand from one paper to its neighbourhood: reviews on the same topic (`similar`), later work building on it (`cited_in`) or what it built on (`references`).",
+   "tags": [
+    "api",
+    "pubmed",
+    "research"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/pubmed/related.json"
+  },
+  {
+   "name": "pubmed/resolve-ids",
+   "display_name": "PubMed Resolve Ids",
+   "type": "api",
+   "vendor": "PubMed",
+   "description": "Turn a DOI into a PMID before calling `article`, or a PMID into a PMCID before calling `full_text`.",
+   "tags": [
+    "api",
+    "pubmed",
+    "research"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/pubmed/resolve-ids.json"
+  },
+  {
+   "name": "pubmed/search",
+   "display_name": "PubMed Search",
+   "type": "api",
+   "vendor": "PubMed",
+   "description": "Start here to find PMIDs (or PMCIDs with `db=pmc`) for a topic, author or journal; then call `article` for the abstract and MeSH terms, `related` for similar/citing articles or `full_text` for open-access PMC text.",
+   "tags": [
+    "api",
+    "pubmed",
+    "research"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/pubmed/search.json"
+  },
+  {
+   "name": "pubmed/summaries",
+   "display_name": "PubMed Summaries",
+   "type": "api",
+   "vendor": "PubMed",
+   "description": "Batch lookup of bibliographic metadata for known ids (from `search`, `related`, a reference list or a DOI resolved with `resolve_ids`).",
+   "tags": [
+    "api",
+    "pubmed",
+    "research"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/pubmed/summaries.json"
+  },
+  {
    "name": "querit/search",
    "display_name": "Querit Web Search",
    "type": "api",
@@ -30113,6 +32633,69 @@
     "usd_per_call": 0.00015
    },
    "record": "catalog/models/realtor/search.json"
+  },
+  {
+   "name": "recherche-entreprises/get-company",
+   "display_name": "French Company Search Get Company",
+   "type": "api",
+   "vendor": "Recherche d'entreprises",
+   "description": "Due diligence or M&A screening on one French company: SIREN, headcount band, revenue and executives in one call.",
+   "tags": [
+    "api",
+    "recherche-entreprises",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/recherche-entreprises/get-company.json"
+  },
+  {
+   "name": "recherche-entreprises/search-companies",
+   "display_name": "French Company Search Search Companies",
+   "type": "api",
+   "vendor": "Recherche d'entreprises",
+   "description": "Screening and prospect lists of French companies: e.g.",
+   "tags": [
+    "api",
+    "recherche-entreprises",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/recherche-entreprises/search-companies.json"
+  },
+  {
+   "name": "recherche-entreprises/search-near-point",
+   "display_name": "French Company Search Search Near Point",
+   "type": "api",
+   "vendor": "Recherche d'entreprises",
+   "description": "Local market mapping: which companies operate establishments around an address or coordinates, e.g.",
+   "tags": [
+    "api",
+    "recherche-entreprises",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/recherche-entreprises/search-near-point.json"
   },
   {
    "name": "reddit/app/check-subreddit-muted",
@@ -30868,6 +33451,195 @@
     "usd_per_call": 0.00015
    },
    "record": "catalog/models/redfin/search.json"
+  },
+  {
+   "name": "sam-gov/detail",
+   "display_name": "SAM.gov Detail",
+   "type": "api",
+   "vendor": "SAM.gov",
+   "description": "Fetch one US federal tender or solicitation (SAM.gov contract opportunity) by its 32-character notice id (the id in https://sam.gov/opp/{id}/view): full description, deadlines, NAICS, set-aside, place of performance,…",
+   "tags": [
+    "api",
+    "sam-gov",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sam-gov/detail.json"
+  },
+  {
+   "name": "sam-gov/entities-changes",
+   "display_name": "SAM.gov Entities Changes",
+   "type": "api",
+   "vendor": "SAM.gov",
+   "description": "Collect registrations updated since the last run.",
+   "tags": [
+    "api",
+    "sam-gov",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sam-gov/entities-changes.json"
+  },
+  {
+   "name": "sam-gov/entities-get",
+   "display_name": "SAM.gov Entities Get",
+   "type": "api",
+   "vendor": "SAM.gov",
+   "description": "You have UEIs or CAGE codes and want the registration records.",
+   "tags": [
+    "api",
+    "sam-gov",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sam-gov/entities-get.json"
+  },
+  {
+   "name": "sam-gov/entities-search",
+   "display_name": "SAM.gov Entities Search",
+   "type": "api",
+   "vendor": "SAM.gov",
+   "description": "Find registrants by name, NAICS or state; use entities_get when you already have a UEI or CAGE.",
+   "tags": [
+    "api",
+    "sam-gov",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sam-gov/entities-search.json"
+  },
+  {
+   "name": "sam-gov/entities-status",
+   "display_name": "SAM.gov Entities Status",
+   "type": "api",
+   "vendor": "SAM.gov",
+   "description": "Learn whether a new monthly entity extract was published and get its URL, size, hash and record count before downloading it elsewhere.",
+   "tags": [
+    "api",
+    "sam-gov",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sam-gov/entities-status.json"
+  },
+  {
+   "name": "sam-gov/exclusions-get",
+   "display_name": "SAM.gov Exclusions Get",
+   "type": "api",
+   "vendor": "SAM.gov",
+   "description": "Look up one exclusion record, or check whether a registrant is excluded.",
+   "tags": [
+    "api",
+    "sam-gov",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sam-gov/exclusions-get.json"
+  },
+  {
+   "name": "sam-gov/exclusions-list",
+   "display_name": "SAM.gov Exclusions List",
+   "type": "api",
+   "vendor": "SAM.gov",
+   "description": "Collect every active exclusion, or one classification, in pages.",
+   "tags": [
+    "api",
+    "sam-gov",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sam-gov/exclusions-list.json"
+  },
+  {
+   "name": "sam-gov/exclusions-status",
+   "display_name": "SAM.gov Exclusions Status",
+   "type": "api",
+   "vendor": "SAM.gov",
+   "description": "Check for a new daily exclusions snapshot before exclusions_list, or to pin a publication.",
+   "tags": [
+    "api",
+    "sam-gov",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sam-gov/exclusions-status.json"
+  },
+  {
+   "name": "sam-gov/search",
+   "display_name": "SAM.gov Search",
+   "type": "api",
+   "vendor": "SAM.gov",
+   "description": "Search US federal procurement tenders on SAM.gov: open solicitations, RFPs, RFQs, sources sought, presolicitations, special notices and contract award notices from every federal agency, by keyword, agency, notice…",
+   "tags": [
+    "api",
+    "sam-gov",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/sam-gov/search.json"
   },
   {
    "name": "sams-club/product",
@@ -32385,6 +35157,48 @@
    "record": "catalog/models/shopee/search/facets.json"
   },
   {
+   "name": "shopify/catalog-lookup-catalog",
+   "display_name": "Shopify Catalog Lookup Catalog",
+   "type": "api",
+   "vendor": "Shopify",
+   "description": "Look up 1–50 products using product_ids returned by search, or product URLs.",
+   "tags": [
+    "api",
+    "shopify",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/shopify/catalog-lookup-catalog.json"
+  },
+  {
+   "name": "shopify/catalog-search-catalog",
+   "display_name": "Shopify Catalog Search Catalog",
+   "type": "api",
+   "vendor": "Shopify",
+   "description": "Search products across Shopify merchants by query, such as trail running shoes under $150.",
+   "tags": [
+    "api",
+    "shopify",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/shopify/catalog-search-catalog.json"
+  },
+  {
    "name": "shopify/product",
    "display_name": "Shopify Product",
    "type": "api",
@@ -32471,6 +35285,48 @@
     "usd_reference": 0.00085
    },
    "record": "catalog/models/shopify/store.json"
+  },
+  {
+   "name": "shopify/storefront-lookup-catalog",
+   "display_name": "Shopify Storefront Lookup Catalog",
+   "type": "api",
+   "vendor": "Shopify",
+   "description": "Look up 1–10 product_ids within store_domain.",
+   "tags": [
+    "api",
+    "shopify",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/shopify/storefront-lookup-catalog.json"
+  },
+  {
+   "name": "shopify/storefront-search-catalog",
+   "display_name": "Shopify Storefront Search Catalog",
+   "type": "api",
+   "vendor": "Shopify",
+   "description": "Search products in a Shopify store by store_domain and query, or leave query empty to browse.",
+   "tags": [
+    "api",
+    "shopify",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/shopify/storefront-search-catalog.json"
   },
   {
    "name": "similarweb/ad-networks",
@@ -33084,6 +35940,90 @@
    "record": "catalog/models/slickdeals/search.json"
   },
   {
+   "name": "smartrecruiters/find-companies",
+   "display_name": "SmartRecruiters Find Companies",
+   "type": "api",
+   "vendor": "SmartRecruiters",
+   "description": "When you know an employer's name but not its SmartRecruiters identifier.",
+   "tags": [
+    "api",
+    "smartrecruiters",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/smartrecruiters/find-companies.json"
+  },
+  {
+   "name": "smartrecruiters/get-job",
+   "display_name": "SmartRecruiters Get Job",
+   "type": "api",
+   "vendor": "SmartRecruiters",
+   "description": "For a pasted posting URL in any SmartRecruiters shape (jobs.smartrecruiters.com/<company>/<id>-<slug>, /ni/<company>/<uuid>, /oneclick-ui/company/<company>/publication/<uuid>, www.smartrecruiters.com/<company>/<id>,…",
+   "tags": [
+    "api",
+    "smartrecruiters",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/smartrecruiters/get-job.json"
+  },
+  {
+   "name": "smartrecruiters/list-company-jobs",
+   "display_name": "SmartRecruiters List Company Jobs",
+   "type": "api",
+   "vendor": "SmartRecruiters",
+   "description": "To enumerate a company's openings, e.g.",
+   "tags": [
+    "api",
+    "smartrecruiters",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/smartrecruiters/list-company-jobs.json"
+  },
+  {
+   "name": "smartrecruiters/search-jobs",
+   "display_name": "SmartRecruiters Search Jobs",
+   "type": "api",
+   "vendor": "SmartRecruiters",
+   "description": "Start here for a keyword or cross-company search, or for a company's newest openings.",
+   "tags": [
+    "api",
+    "smartrecruiters",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/smartrecruiters/search-jobs.json"
+  },
+  {
    "name": "snapchat/profile",
    "display_name": "Snapchat Profile",
    "type": "api",
@@ -33534,6 +36474,132 @@
     "usd_per_call": 0.01
    },
    "record": "catalog/models/stockanalysis/stock-statistics.json"
+  },
+  {
+   "name": "stockx/browse-options",
+   "display_name": "StockX Browse Options",
+   "type": "api",
+   "vendor": "StockX",
+   "description": "Look up valid sort ids and brand aliases before calling search_products or browse_products.",
+   "tags": [
+    "api",
+    "stockx",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/stockx/browse-options.json"
+  },
+  {
+   "name": "stockx/browse-products",
+   "display_name": "StockX Browse Products",
+   "type": "api",
+   "vendor": "StockX",
+   "description": "Walk a catalogue slice by category, brand, size, price range or gender instead of free text.",
+   "tags": [
+    "api",
+    "stockx",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/stockx/browse-products.json"
+  },
+  {
+   "name": "stockx/get-price-levels",
+   "display_name": "StockX Get Price Levels",
+   "type": "api",
+   "vendor": "StockX",
+   "description": "Market depth for a product or one size variant.",
+   "tags": [
+    "api",
+    "stockx",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/stockx/get-price-levels.json"
+  },
+  {
+   "name": "stockx/get-product",
+   "display_name": "StockX Get Product",
+   "type": "api",
+   "vendor": "StockX",
+   "description": "Price and market check for one known product.",
+   "tags": [
+    "api",
+    "stockx",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/stockx/get-product.json"
+  },
+  {
+   "name": "stockx/get-sales",
+   "display_name": "StockX Get Sales",
+   "type": "api",
+   "vendor": "StockX",
+   "description": "Recent sale prices for a product or one size.",
+   "tags": [
+    "api",
+    "stockx",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/stockx/get-sales.json"
+  },
+  {
+   "name": "stockx/search-products",
+   "display_name": "StockX Search Products",
+   "type": "api",
+   "vendor": "StockX",
+   "description": "Find products and their url_key by keyword.",
+   "tags": [
+    "api",
+    "stockx",
+    "ecommerce"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/stockx/search-products.json"
   },
   {
    "name": "substack/posts",
@@ -40131,6 +43197,69 @@
    "record": "catalog/models/unsplash/search-photos.json"
   },
   {
+   "name": "upspring/advertisers-request",
+   "display_name": "Upspring Advertisers Request",
+   "type": "api",
+   "vendor": "Upspring",
+   "description": "Use when advertisers/brief answers not found or status unavailable for an advertiser id you know exists: asks Upspring to source it, then poll advertisers/brief.",
+   "tags": [
+    "api",
+    "upspring",
+    "ads"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/upspring/advertisers-request.json"
+  },
+  {
+   "name": "upspring/taxonomy-vertical",
+   "display_name": "Upspring Taxonomy Vertical",
+   "type": "api",
+   "vendor": "Upspring",
+   "description": "Use, free, before filtering ads by persona, hook or another dimension: lists the valid ids in one vertical.",
+   "tags": [
+    "api",
+    "upspring",
+    "ads"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/upspring/taxonomy-vertical.json"
+  },
+  {
+   "name": "upspring/taxonomy-verticals",
+   "display_name": "Upspring Taxonomy Verticals",
+   "type": "api",
+   "vendor": "Upspring",
+   "description": "Use first, free, to learn the vertical and category ids the ads and advertiser filters accept.",
+   "tags": [
+    "api",
+    "upspring",
+    "ads"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/upspring/taxonomy-verticals.json"
+  },
+  {
    "name": "upwork/jobs",
    "display_name": "Upwork Jobs",
    "type": "api",
@@ -40690,6 +43819,69 @@
     "usd_to": 0.4977
    },
    "record": "catalog/models/waveinflu/similar-creators.json"
+  },
+  {
+   "name": "wayback-machine/content",
+   "display_name": "Wayback Machine Content",
+   "type": "api",
+   "vendor": "Internet Archive",
+   "description": "Retrieve readable static text and title from an exact archived HTML capture, or the verbatim text of a plain-text, XML/RSS or JSON capture, in any declared charset.",
+   "tags": [
+    "api",
+    "wayback-machine",
+    "web-scraping"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/wayback-machine/content.json"
+  },
+  {
+   "name": "wayback-machine/history",
+   "display_name": "Wayback Machine History",
+   "type": "api",
+   "vendor": "Internet Archive",
+   "description": "Oldest indexed snapshots (default 5, maximum 20), or the snapshot closest to midnight UTC on date YYYYMMDD; earlier wins ties.",
+   "tags": [
+    "api",
+    "wayback-machine",
+    "web-scraping"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/wayback-machine/history.json"
+  },
+  {
+   "name": "wayback-machine/oldest",
+   "display_name": "Wayback Machine Oldest",
+   "type": "api",
+   "vendor": "Internet Archive",
+   "description": "Find when a website first appeared in the Internet Archive, or get its oldest archived page.",
+   "tags": [
+    "api",
+    "wayback-machine",
+    "web-scraping"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/wayback-machine/oldest.json"
   },
   {
    "name": "wayfair/search",
@@ -43276,6 +46468,132 @@
     "usd_per_call": 0.00015
    },
    "record": "catalog/models/whole-foods/search.json"
+  },
+  {
+   "name": "wipo/get-coverage",
+   "display_name": "WIPO Brand Database Get Coverage",
+   "type": "api",
+   "vendor": "WIPO",
+   "description": "To list the office codes accepted by search_trademarks and see how fresh each collection is.",
+   "tags": [
+    "api",
+    "wipo",
+    "intellectual-property"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/wipo/get-coverage.json"
+  },
+  {
+   "name": "wipo/get-database-stats",
+   "display_name": "WIPO Brand Database Get Database Stats",
+   "type": "api",
+   "vendor": "WIPO",
+   "description": "For the size of the database and the distribution of records by office or country.",
+   "tags": [
+    "api",
+    "wipo",
+    "intellectual-property"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/wipo/get-database-stats.json"
+  },
+  {
+   "name": "wipo/get-trademark",
+   "display_name": "WIPO Brand Database Get Trademark",
+   "type": "api",
+   "vendor": "WIPO",
+   "description": "After search_trademarks, with a result's st13.",
+   "tags": [
+    "api",
+    "wipo",
+    "intellectual-property"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/wipo/get-trademark.json"
+  },
+  {
+   "name": "wipo/search-trademarks",
+   "display_name": "WIPO Brand Database Search Trademarks",
+   "type": "api",
+   "vendor": "WIPO",
+   "description": "Start here to find trademark records and their st13 identifiers; pass an st13 to get_trademark for the full record.",
+   "tags": [
+    "api",
+    "wipo",
+    "intellectual-property"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/wipo/search-trademarks.json"
+  },
+  {
+   "name": "wipo/suggest-terms",
+   "display_name": "WIPO Brand Database Suggest Terms",
+   "type": "api",
+   "vendor": "WIPO",
+   "description": "To expand a goods/services keyword before search_trademarks.",
+   "tags": [
+    "api",
+    "wipo",
+    "intellectual-property"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/wipo/suggest-terms.json"
+  },
+  {
+   "name": "workable/board-job",
+   "display_name": "Workable Board Job",
+   "type": "api",
+   "vendor": "Workable",
+   "description": "Full text of a posting found with search.",
+   "tags": [
+    "api",
+    "workable",
+    "jobs"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/workable/board-job.json"
   },
   {
    "name": "x-rates/24h-percent-changes",
@@ -49652,6 +52970,25 @@
     "usd_reference": 0.05
    },
    "record": "catalog/models/meta/sam-audio/visual-separate.json"
+  },
+  {
+   "name": "microsoft/mai-transcribe-2.5",
+   "display_name": "MAI Transcribe 2.5",
+   "type": "audio",
+   "vendor": "Microsoft",
+   "description": "MAI Transcribe 2.5 is Microsoft's multilingual speech-to-text model. It transcribes audio in 65 languages with automatic language detection, mixed-language speech, and optional speaker labels.",
+   "tags": [
+    "speech-to-text"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.001667
+   },
+   "record": "catalog/models/microsoft/mai-transcribe-2.5.json"
   },
   {
    "name": "microsoft/vibevoice",

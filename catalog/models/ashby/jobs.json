@@ -1,0 +1,91 @@
+{
+  "name": "ashby/jobs",
+  "display_name": "Ashby Jobs",
+  "type": "api",
+  "vendor": "Ashby",
+  "vendor_slug": "ashby",
+  "description": "Start here with a board slug to enumerate openings.",
+  "tags": [
+    "api",
+    "ashby",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "ashby",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ashby/jobs"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A pasted board URL: https://jobs.ashbyhq.com/<board> (also /<board>/embed) or https://api.ashbyhq.com/posting-api/job-board/<board> (query strings such as includeCompensation=true are ignored). Exactly one of board or url. Pattern: ^https?://."
+      },
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "1-based page over the (filtered) list; pass next_page back here."
+      },
+      "team": {
+        "type": "string",
+        "description": "Exact team name, case-insensitive (e.g. EMEA Engineering); team names come from board."
+      },
+      "board": {
+        "type": "string",
+        "description": "The employer's Ashby board slug: the path segment of https://jobs.ashbyhq.com/<board> (e.g. ashby, openai, Alpaca Research, or Alpaca%20Research). Case-insensitive. Pattern: ^[A-Za-z0-9](?:(?:[A-Za-z0-9._&'+, -]|%(?:2[067BbCcDdEe]|3[0-9]|4[1-9A-Fa-f]|5[0-9AaFf]|6[1-9A-Fa-f]|7[0-9Aa])){0,98}(?:[A-Za-z0-9._&'+,-]|%(?:2[67BbCcDdEe]|3[0-9]|4[1-9A-Fa-f]|5[0-9AaFf]|6[1-9A-Fa-f]|7[0-9Aa])))?$."
+      },
+      "remote": {
+        "type": "boolean",
+        "example": false,
+        "description": "Keep only postings flagged remote (true) or not remote (false)."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Case-insensitive substring matched against the title by this program (the API has no filter). Whitespace-only is rejected."
+      },
+      "location": {
+        "type": "string",
+        "description": "Case-insensitive substring matched against the primary location, every secondary location and their postal-address fragments (e.g. Canada, Remote - US)."
+      },
+      "per_page": {
+        "type": "number",
+        "example": 25,
+        "description": "Items per page; up to 1000, so one call can return a whole board."
+      },
+      "department": {
+        "type": "string",
+        "description": "Exact department name, case-insensitive (e.g. Engineering)."
+      },
+      "workplace_type": {
+        "type": "string",
+        "description": "Ashby workplace type, case-insensitive: Remote, Hybrid or OnSite."
+      },
+      "employment_type": {
+        "type": "string",
+        "description": "Ashby employment type, case-insensitive: FullTime, PartTime, Intern, Contract or Temporary."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Ashby Jobs API\n\nEvery listed posting on an employer's Ashby board from the public Posting API (GET api.ashbyhq.com/posting-api/job-board/<board>?includeCompensation=true, unpaginated upstream), served in pages of per_page with optional case-insensitive filters (keyword over title, department, team, location, employment_type, workplace_type, remote) applied by this program. Each item carries the primary and secondary locations with their postal-address fragments, publish date, job and apply URLs, and the employer's published compensation (tiers with numeric salary components). Descriptions are left to job.\n\n## When to use\n\nStart here with a board slug to enumerate openings. Pass next_page back as page. Use job for the description, compensation philosophy and deadline of one posting.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ashby/jobs\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `board` | string | No | The employer's Ashby board slug: the path segment of https://jobs.ashbyhq.com/<board> (e.g. ashby, openai, Alpaca Research, or Alpaca%20Research). Case-insensitive. Pattern: ^[A-Za-z0-9](?:(?:[A-Za-z0-9._&'+, -]/%(?:2[067BbCcDdEe]/3[0-9]/4[1-9A-Fa-f]/5[0-9AaFf]/6[1-9A-Fa-f]/7[0-9Aa])){0,98}(?:[A-Za-z0-9._&'+,-]/%(?:2[67BbCcDdEe]/3[0-9]/4[1-9A-Fa-f]/5[0-9AaFf]/6[1-9A-Fa-f]/7[0-9Aa])))?$. |\n| `department` | string | No | Exact department name, case-insensitive (e.g. Engineering). |\n| `employment_type` | string | No | Ashby employment type, case-insensitive: FullTime, PartTime, Intern, Contract or Temporary. |\n| `keyword` | string | No | Case-insensitive substring matched against the title by this program (the API has no filter). Whitespace-only is rejected. |\n| `location` | string | No | Case-insensitive substring matched against the primary location, every secondary location and their postal-address fragments (e.g. Canada, Remote - US). |\n| `page` | number | No | 1-based page over the (filtered) list; pass next_page back here. |\n| `per_page` | number | No | Items per page; up to 1000, so one call can return a whole board. |\n| `remote` | boolean | No | Keep only postings flagged remote (true) or not remote (false). |\n| `team` | string | No | Exact team name, case-insensitive (e.g. EMEA Engineering); team names come from board. |\n| `url` | string | No | A pasted board URL: https://jobs.ashbyhq.com/<board> (also /<board>/embed) or https://api.ashbyhq.com/posting-api/job-board/<board> (query strings such as includeCompensation=true are ignored). Exactly one of board or url. Pattern: ^https?://. |\n| `workplace_type` | string | No | Ashby workplace type, case-insensitive: Remote, Hybrid or OnSite. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"api_version\": \"1\",\n  \"board\": \"ashby\",\n  \"board_url\": \"https://jobs.ashbyhq.com/ashby\",\n  \"count\": 3,\n  \"filters\": {\n    \"department\": null,\n    \"employment_type\": null,\n    \"keyword\": null,\n    \"location\": null,\n    \"remote\": null,\n    \"team\": null,\n    \"workplace_type\": null\n  },\n  \"items\": [\n    {\n      \"address\": {\n        \"country\": \"European Union\",\n        \"locality\": null,\n        \"postal_code\": null,\n        \"region\": null\n      },\n      \"apply_url\": \"https://jobs.ashbyhq.com/ashby/7458d4e9-da2e-47bd-98cb-adfda43d42b2/application\",\n      \"compensation\": {\n        \"salary_summary\": \"€110K - €185K\",\n        \"summary_components\": [\n          {\n            \"currency\": \"EUR\",\n            \"id\": null,\n            \"interval\": \"1 YEAR\",\n            \"max_value\": null,\n            \"min_value\": null,\n            \"summary\": null,\n            \"type\": \"Bonus\"\n          }\n        ],\n        \"tier_summary\": \"€110K – €185K • Offers Equity • Offers Bonus\",\n        \"tiers\": [\n          {\n            \"additional_information\": null,\n            \"components\": [\n              {\n                \"currency\": \"EUR\",\n                \"id\": \"04679796-e0e4-4d9b-a5c0-0cad3ff8ae95\",\n                \"interval\": \"1 YEAR\",\n                \"max_value\": null,\n                \"min_value\": null,\n                \"summary\": \"Offers Bonus\",\n                \"type\": \"Bonus\"\n              }\n            ],\n            \"id\": \"f1284fac-20e9-4ed0-9a10-776d526a636c\",\n            \"tier_summary\": \"€110K – €185K • Offers Equity • Offers Bonus\",\n            \"title\": \"EU\"\n          }\n        ]\n      },\n      \"department\": \"Engineering\",\n      \"employment_type\": \"FullTime\",\n      \"id\": \"7458d4e9-da2e-47bd-98cb-adfda43d42b2\",\n      \"is_listed\": true,\n      \"is_remote\": true,\n      \"job_url\": \"https://jobs.ashbyhq.com/ashby/7458d4e9-da2e-47bd-98cb-adfda43d42b2\",\n      \"location\": \"Remote - European Union\",\n      \"published_at\": \"2024-03-04T14:29:08.532+00:00\",\n      \"secondary_locations\": [\n        {\n          \"address\": {\n            \"country\": \"Spain\",\n            \"locality\": \"Spain\",\n            \"postal_code\": null,\n            \"region\": \"Spain\"\n          },\n          \"location\": \"Spain\"\n        }\n      ],\n      \"show_compensation\": true,\n      \"team\": \"EMEA Engineering\",\n      \"title\": \"Engineering Manager - EU\",\n      \"workplace_type\": \"Remote\"\n    }\n  ],\n  \"matched\": 66,\n  \"next_page\": 2,\n  \"observed_at_ms\": 1790495438635,\n  \"page\": 1,\n  \"per_page\": 3,\n  \"source\": \"ashbyhq.com\",\n  \"source_url\": \"https://api.ashbyhq.com/posting-api/job-board/ashby?includeCompensation=true\",\n  \"total\": 66,\n  \"total_pages\": 22\n}\n```\n\n## Notes\n\n- Data comes from Ashby through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ashby/jobs",
+  "created_at": "2026-12-13T06:22:43.92Z"
+}

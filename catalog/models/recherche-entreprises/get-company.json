@@ -1,0 +1,52 @@
+{
+  "name": "recherche-entreprises/get-company",
+  "display_name": "French Company Search Get Company",
+  "type": "api",
+  "vendor": "Recherche d'entreprises",
+  "vendor_slug": "recherche-entreprises",
+  "description": "Due diligence or M&A screening on one French company: SIREN, headcount band, revenue and executives in one call.",
+  "tags": [
+    "api",
+    "recherche-entreprises",
+    "business-registry"
+  ],
+  "capabilities": [
+    "api",
+    "recherche-entreprises",
+    "business-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/recherche-entreprises/get-company"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "Alternative to siren: a pasted Annuaire des Entreprises link, https://annuaire-entreprises.data.gouv.fr/entreprise/<name>-<siren> or /etablissement/<siret>."
+      },
+      "siren": {
+        "type": "string",
+        "description": "SIREN, 9 digits (spaces allowed, e.g. '542 051 180'); checked with the Luhn key. Pattern: ^\\s*[0-9]{3}\\s?[0-9]{3}\\s?[0-9]{3}\\s*$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# French Company Search Get Company API\n\nOne French legal unit by SIREN (or a pasted annuaire-entreprises.data.gouv.fr link): name, legal name, acronym, legal form with label, NAF activity with label, salaried headcount band decoded to a range, INSEE category, creation and cessation dates, status, head office (SIRET, address, postcode, commune, department, region, coordinates, activity, headcount), establishment counts, executives as published (natural persons with role, birth year/month and nationality when the source publishes them; legal entities such as auditors with their SIREN), latest published revenue and net income, VAT numbers, RNA id and public labels. not_found when the SIREN is unknown or not diffusible in open data.\n\n## When to use\n\nDue diligence or M&A screening on one French company: SIREN, headcount band, revenue and executives in one call. Use search_companies first when you only have a name.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/recherche-entreprises/get-company\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `siren` | string | No | SIREN, 9 digits (spaces allowed, e.g. '542 051 180'); checked with the Luhn key. Pattern: ^\\s*[0-9]{3}\\s?[0-9]{3}\\s?[0-9]{3}\\s*$. |\n| `url` | string | No | Alternative to siren: a pasted Annuaire des Entreprises link, https://annuaire-entreprises.data.gouv.fr/entreprise/<name>-<siren> or /etablissement/<siret>. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"company\": {\n    \"acronym\": null,\n    \"activity\": {\n      \"naf25_code\": \"70.10Y\",\n      \"naf_code\": \"70.10Z\",\n      \"naf_label\": \"Activités des sièges sociaux\",\n      \"section\": \"M\",\n      \"section_label\": \"Activités spécialisées, scientifiques et techniques\"\n    },\n    \"association_id\": null,\n    \"category\": {\n      \"code\": \"GE\",\n      \"label\": \"Large enterprise (GE)\",\n      \"year\": 2024\n    },\n    \"ceased_on\": null,\n    \"created_on\": \"1954-01-01\",\n    \"diffusion_status\": \"O\",\n    \"establishments_count\": 16,\n    \"executives\": [\n      {\n        \"birth_month\": \"1954-01\",\n        \"birth_year\": 1954,\n        \"first_names\": \"PRENOM1\",\n        \"kind\": \"person\",\n        \"last_name\": \"NOM1\",\n        \"name\": null,\n        \"nationality\": null,\n        \"role\": \"Administrateur\",\n        \"siren\": null\n      }\n    ],\n    \"finances\": [\n      {\n        \"net_income\": 16031000000,\n        \"revenue\": 214550000000,\n        \"year\": 2024\n      }\n    ],\n    \"head_office\": {\n      \"address\": \"LA DEFENSE 6 2 PLACE JEAN MILLIER 92400 COURBEVOIE\",\n      \"closed_on\": null,\n      \"commune\": \"COURBEVOIE\",\n      \"commune_code\": \"92026\",\n      \"created_on\": \"2000-03-22\",\n      \"department\": \"92\",\n      \"foreign_country\": null,\n      \"headcount\": {\n        \"band\": \"51\",\n        \"label\": \"2,000 to 4,999 employees\",\n        \"max\": 4999,\n        \"min\": 2000,\n        \"year\": 2024\n      },\n      \"is_head_office\": true,\n      \"latitude\": 48.892593777,\n      \"longitude\": 2.2430590926,\n      \"naf_code\": \"70.10Z\",\n      \"postal_code\": \"92400\",\n      \"region\": \"Île-de-France\",\n      \"region_code\": \"11\",\n      \"signs\": [],\n      \"siret\": \"54205118000066\",\n      \"status\": \"active\",\n      \"trade_name\": \"TOTALENERGIE SE\"\n    },\n    \"headcount\": {\n      \"band\": \"51\",\n      \"label\": \"2,000 to 4,999 employees\",\n      \"max\": 4999,\n      \"min\": 2000,\n      \"year\": 2024\n    },\n    \"labels\": [\n      \"finess\"\n    ],\n    \"legal_form\": {\n      \"code\": \"5800\",\n      \"label\": \"Société européenne\"\n    },\n    \"legal_name\": \"TOTALENERGIES SE\",\n    \"name\": \"TOTALENERGIES SE (TOTALENERGIE SE)\",\n    \"open_establishments_count\": 3,\n    \"siren\": \"542051180\",\n    \"status\": \"active\",\n    \"updated_at\": \"2026-10-08T09:05:45\",\n    \"vat_numbers\": [\n      \"FR59542051180\"\n    ]\n  },\n  \"notice\": \"Source: API Recherche d'entreprises (DINUM, annuaire-entreprises.data.gouv.fr), compiled from INSEE Sirene, INPI RNE and other French public registers; Licen...\",\n  \"observed_at_ms\": 1791536460000,\n  \"source_url\": \"https://recherche-entreprises.api.gouv.fr/search?q=542051180&page=1&per_page=5\"\n}\n```\n\n## Notes\n\n- Data comes from French Company Search through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/recherche-entreprises/get-company",
+  "created_at": "2026-12-13T07:33:40.685Z"
+}

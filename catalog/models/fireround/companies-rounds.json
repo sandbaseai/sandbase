@@ -1,0 +1,65 @@
+{
+  "name": "fireround/companies-rounds",
+  "display_name": "Fireround Companies Rounds",
+  "type": "api",
+  "vendor": "Fireround",
+  "vendor_slug": "fireround",
+  "description": "Every funding round Fireround holds for one recently funded startup, as full round records, newest first: each with amount, valuation, investors, certainty, the sentence that states it and its sources.",
+  "tags": [
+    "api",
+    "fireround",
+    "company-data"
+  ],
+  "capabilities": [
+    "api",
+    "fireround",
+    "company-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fireround/companies-rounds"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "company"
+    ],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Rounds per page, 1 to 50. Defaults to 20. Each round is a full record of about 1,500 characters, so read more with `cursor` rather than a larger page."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "The `next_cursor` of the previous page, to read the next one under the same filters."
+      },
+      "company": {
+        "type": "string",
+        "example": "supabase.com",
+        "description": "The company's domain (`supabase.com`, a URL works too) or its name. The domain is exact; a name matches the company's own name."
+      },
+      "certainty": {
+        "type": "string",
+        "example": "announced",
+        "description": "Only rounds of this certainty: announced (closed on the record), reported (said to have closed by a publisher citing unnamed sources), expected (still being raised), unconfirmed. Absent means every certainty but unconfirmed."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Fireround Companies Rounds API\n\nOne page of rounds under `data`, with `next_cursor` beside it (null on the last page). When a name matched nothing, `did_you_mean` lists up to three near names (`id`, `name`) to retry with. Each round is what Fireround checked: the company, stage, money, valuation when stated, date, certainty, investors, the sentence that states it and the pages it was read from.\n\n## When to use\n\nEvery funding round Fireround holds for one recently funded startup, as full round records, newest first: each with amount, valuation, investors, certainty, the sentence that states it and its sources. Use when you need the evidence and sources behind a company's rounds; for an overview of its funding (total raised, investors) use companies/profile. Coverage limit: Fireround tracks rounds announced from 2026 onward. It holds a few thousand companies, most of them startups that raised in 2026, and earlier rounds only for some of those. Most companies, and most rounds before 2026, are not on record, so a lookup of an arbitrary company's full funding history, its pre-2026 rounds, an investor's whole portfolio or acquisitions usually returns nothing here; use a company-data provider with historical funding coverage for those.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fireround/companies-rounds\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"company\": \"supabase.com\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company` | string | Yes | The company's domain (`supabase.com`, a URL works too) or its name. The domain is exact; a name matches the company's own name. |\n| `certainty` | string | No | Only rounds of this certainty: announced (closed on the record), reported (said to have closed by a publisher citing unnamed sources), expected (still being raised), unconfirmed. Absent means every certainty but unconfirmed. |\n| `limit` | number | No | Rounds per page, 1 to 50. Defaults to 20. Each round is a full record of about 1,500 characters, so read more with `cursor` rather than a larger page. |\n| `cursor` | string | No | The `next_cursor` of the previous page, to read the next one under the same filters. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": [\n    {\n      \"id\": \"supabase:other:2026-10-05\",\n      \"url\": \"https://fireround.dev/companies/supabase\",\n      \"company\": {\n        \"name\": \"Supabase\",\n        \"domain\": \"supabase.com\",\n        \"website\": \"https://supabase.com\",\n        \"description\": \"a leader in agentic infrastructure and open source Postgres development platform\",\n        \"sector\": \"ai infrastructure\",\n        \"headquarters\": \"San Francisco\"\n      },\n      \"stage\": \"growth\",\n      \"stage_as_written\": \"growth equity\",\n      \"amount\": {\n        \"usd_millions\": 150,\n        \"as_written\": \"$150 million\",\n        \"currency\": \"USD\"\n      },\n      \"valuation\": null,\n      \"valuation_disclosed\": null,\n      \"total_as_written\": null,\n      \"announced_on\": \"2026-10-02\",\n      \"date_precision\": \"day\",\n      \"certainty\": \"announced\",\n      \"verified\": true,\n      \"provisional\": false,\n      \"earlier_round\": false,\n      \"is_extension\": false,\n      \"lead_investors\": [\n        \"GIC\"\n      ],\n      \"other_investors\": [\n        \"Alphabet's CapitalG\"\n      ],\n      \"evidence\": \"Supabase, a San Francisco, CA-based provider of an agentic infrastructure and open source Postgres development platform, raised $150M in funding.\",\n      \"primary_source\": {\n        \"url\": \"https://www.prnewswire.com/news-releases/supabase-announces-150m-in-new-funding-and-turso-acquisition-302896752.html\",\n        \"kind\": \"wire\"\n      },\n      \"sources\": [\n        {\n          \"url\": \"https://www.prnewswire.com/news-releases/supabase-announces-150m-in-new-funding-and-turso-acquisition-302896752.html\",\n          \"title\": \"Supabase Announces $150M in New Funding and Turso Acquisition\",\n          \"publisher\": \"prnewswire.com\",\n          \"published\": \"2026-10-02\"\n        }\n      ],\n      \"source_count\": 16,\n      \"trending\": null,\n      \"previous_rounds\": [\n        {\n          \"id\": \"supabase:series_d_plus:2026-06-04\",\n          \"stage\": \"series_d_plus\",\n          \"stage_as_written\": \"Series F\",\n          \"amount\": {\n            \"usd_millions\": 500,\n            \"as_written\": \"$500 million\"\n          },\n          \"announced_on\": \"2026-06-04\",\n          \"lead_investors\": [\n            \"GIC\"\n          ],\n          \"url\": \"https://supabase.com/blog/supabase-series-f\"\n        }\n      ]\n    }\n  ],\n  \"next_cursor\": \"2025-10-03|supabase:series_d_plus:2025-10-03\"\n}\n```\n\n## Notes\n\n- Data comes from Fireround through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fireround/companies-rounds",
+  "created_at": "2026-12-13T06:58:12.257Z"
+}

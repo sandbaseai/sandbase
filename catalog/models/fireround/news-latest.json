@@ -1,0 +1,70 @@
+{
+  "name": "fireround/news-latest",
+  "display_name": "Fireround News Latest",
+  "type": "api",
+  "vendor": "Fireround",
+  "vendor_slug": "fireround",
+  "description": "The latest startup funding news: articles from press and newswires about the rounds Fireround tracks, newest first, each with its publisher, date, and the rounds it reports (company, amount, stage, lead investors).",
+  "tags": [
+    "api",
+    "fireround",
+    "company-data"
+  ],
+  "capabilities": [
+    "api",
+    "fireround",
+    "company-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fireround/news-latest"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "q": {
+        "type": "string",
+        "description": "A company name or a word in the headline."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Articles per page, 1 to 100. Defaults to 20."
+      },
+      "since": {
+        "type": "string",
+        "description": "Articles published on or after this day: a date (YYYY-MM-DD), a month (YYYY-MM, from its first day), today, yesterday, or a number of days back such as 7d or 30d."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "The `next_cursor` of the previous page, to read the next one under the same filters."
+      },
+      "sector": {
+        "type": "string",
+        "description": "Only articles about rounds of companies in this sector, for example `ai` or `fintech`."
+      },
+      "company": {
+        "type": "string",
+        "example": "supabase.com",
+        "description": "Only articles about one company's rounds, its earlier rounds included: its id from companies/search, its domain (a URL works too) or its name slug, for example `supabase.com`. Use it rather than q for one company's coverage; q matches headline words and can find another company of the same name."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Fireround News Latest API\n\nOne page of articles under `data`, newest first, with `next_cursor` beside it (null on the last page).\n\n## When to use\n\nThe latest startup funding news: articles from press and newswires about the rounds Fireround tracks, newest first, each with its publisher, date, and the rounds it reports (company, amount, stage, lead investors). Use for what's happening in startup funding today or this week, or the coverage of one company's raise.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fireround/news-latest\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `since` | string | No | Articles published on or after this day: a date (YYYY-MM-DD), a month (YYYY-MM, from its first day), today, yesterday, or a number of days back such as 7d or 30d. |\n| `sector` | string | No | Only articles about rounds of companies in this sector, for example `ai` or `fintech`. |\n| `company` | string | No | Only articles about one company's rounds, its earlier rounds included: its id from companies/search, its domain (a URL works too) or its name slug, for example `supabase.com`. Use it rather than q for one company's coverage; q matches headline words and can find another company of the same name. |\n| `q` | string | No | A company name or a word in the headline. |\n| `limit` | number | No | Articles per page, 1 to 100. Defaults to 20. |\n| `cursor` | string | No | The `next_cursor` of the previous page, to read the next one under the same filters. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": [\n    {\n      \"title\": \"(Weekly funding roundup Oct 3-9) Steep decline in VC inflow\",\n      \"url\": \"https://yourstory.com/2026/10/weekly-funding-roundup-oct-3-9-steep-decline-in-vc-inflow\",\n      \"publisher\": \"yourstory.com\",\n      \"published_on\": \"2026-10-11\",\n      \"excerpt\": null,\n      \"rounds\": [\n        {\n          \"company\": \"myTVS\",\n          \"company_domain\": \"mytvs.com\",\n          \"company_url\": \"https://fireround.dev/companies/mytvs\",\n          \"stage\": \"series_d_plus\",\n          \"stage_as_written\": \"Series D\",\n          \"amount\": {\n            \"usd_millions\": 43.937,\n            \"as_written\": \"Rs 425 crore\"\n          },\n          \"announced_on\": \"2026-10-05\",\n          \"certainty\": \"announced\",\n          \"sector\": \"mobility\",\n          \"lead_investors\": [\n            \"CE-Invests\"\n          ]\n        }\n      ]\n    }\n  ],\n  \"next_cursor\": \"2026-10-11|https://www.whalesbook.com/news/Hinglish/technology/Hero-Electronix-Backed-Tessolve-Raises-dollar75-Million-for-Expansion/6acb5f0579a16deaeaed467c\"\n}\n```\n\n## Notes\n\n- Data comes from Fireround through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fireround/news-latest",
+  "created_at": "2026-12-13T06:58:19.573Z"
+}

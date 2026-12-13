@@ -1,0 +1,57 @@
+{
+  "name": "stockx/get-product",
+  "display_name": "StockX Get Product",
+  "type": "api",
+  "vendor": "StockX",
+  "vendor_slug": "stockx",
+  "description": "Price and market check for one known product.",
+  "tags": [
+    "api",
+    "stockx",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "stockx",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/stockx/get-product"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Product urlKey (the slug in https://stockx.com/{urlKey}) or product UUID. Pattern: ^[a-z0-9][a-z0-9-]{1,199}$."
+      },
+      "url": {
+        "type": "string",
+        "description": "Product page URL (https://stockx.com/{urlKey}), alternative to id."
+      },
+      "country": {
+        "type": "string",
+        "example": "US",
+        "description": "StockX market: US (prices in USD) or GB (prices in GBP). Other markets exist upstream but were not verified."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# StockX Get Product API\n\nOne StockX product by url_key or UUID: identity, style code, colorway, retail price, release date, market state (lowest ask, highest bid, last sale, 90-day and annual statistics, volatility, price premium) and the same market state per size variant.\n\n## When to use\n\nPrice and market check for one known product. Use search_products or browse_products to find the url_key; use the variant ids here for size-level get_sales / get_price_levels.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/stockx/get-product\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country` | string | No | StockX market: US (prices in USD) or GB (prices in GBP). Other markets exist upstream but were not verified. |\n| `id` | string | No | Product urlKey (the slug in https://stockx.com/{urlKey}) or product UUID. Pattern: ^[a-z0-9][a-z0-9-]{1,199}$. |\n| `url` | string | No | Product page URL (https://stockx.com/{urlKey}), alternative to id. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"colorway\": \"Black/White/Game Royal\",\n  \"condition\": \"New & Verified\",\n  \"content_group\": \"sneakers\",\n  \"country\": \"US\",\n  \"currency\": \"USD\",\n  \"id\": \"019c8c79-5b21-75a2-adb2-591768ff9b7c\",\n  \"image_url\": \"https://images.stockx.com/images/Air-Jordan-1-Retro-High-OG-Royal-2026.jpg?fit=fill&bg=FFFFFF&w=700&h=500&fm=webp&auto=compress&q=90&dpr=2&trim=color&updated...\",\n  \"listing_type\": \"STANDARD\",\n  \"lock_buying\": false,\n  \"lock_selling\": false,\n  \"market\": {\n    \"annual\": {\n      \"average_price\": 162,\n      \"high\": 331,\n      \"low\": 27,\n      \"sales_count\": 1427\n    },\n    \"ask_levels\": [\n      {\n        \"count\": 518,\n        \"expected_delivery\": null,\n        \"inventory_type\": null,\n        \"latest_delivery\": null,\n        \"level\": \"standard\",\n        \"lowest_ask\": 147,\n        \"lowest_ask_with_fee\": 155.82\n      }\n    ],\n    \"highest_bid\": 150,\n    \"last_90_days\": {\n      \"average_price\": 162,\n      \"range_high\": 0,\n      \"range_low\": 0,\n      \"sales_count\": 1427\n    },\n    \"last_sale\": 147,\n    \"last_sale_change_percentage\": -0.126653,\n    \"last_sale_change_value\": -21,\n    \"lowest_ask\": 147,\n    \"number_of_asks\": 518,\n    \"number_of_bids\": 669,\n    \"price_premium\": -0.205,\n    \"sales_last_72_hours\": 90,\n    \"volatility\": 0.048845\n  },\n  \"minimum_bid\": 1,\n  \"observed_at_ms\": 1792649210582,\n  \"primary_title\": \"Jordan 1 Retro High OG\",\n  \"product_category\": \"sneakers\",\n  \"release_date\": \"2026-10-10\",\n  \"retail_price\": 185,\n  \"size_descriptor\": \"Size\",\n  \"style_id\": \"IQ5495-005\",\n  \"title\": \"Jordan 1 Retro High OG Royal (2026)\",\n  \"traits\": [\n    {\n      \"format\": null,\n      \"name\": \"Style\",\n      \"value\": \"IQ5495-005\"\n    }\n  ],\n  \"url\": \"https://stockx.com/air-jordan-1-retro-high-og-royal-2026\",\n  \"url_key\": \"air-jordan-1-retro-high-og-royal-2026\",\n  \"variants\": [\n    {\n      \"ask_levels\": [\n        {\n          \"count\": 19,\n          \"expected_delivery\": null,\n          \"inventory_type\": null,\n          \"latest_delivery\": null,\n          \"level\": \"standard\",\n          \"lowest_ask\": 166,\n          \"lowest_ask_with_fee\": 175.96\n        }\n      ],\n      \"highest_bid\": 131,\n      \"id\": \"019c8c7c-359d-72de-95bb-069eea417659\",\n      \"last_90_days_average_price\": 178,\n      \"last_90_days_sales_count\": 9,\n      \"last_sale\": 145,\n      \"lowest_ask\": 166,\n      \"number_of_asks\": 19,\n      \"number_of_bids\": 19,\n      \"sales_last_72_hours\": 0,\n      \"size\": \"7\"\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from StockX through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/stockx/get-product",
+  "created_at": "2026-12-13T07:51:43.965Z"
+}

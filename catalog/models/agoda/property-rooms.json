@@ -1,0 +1,80 @@
+{
+  "name": "agoda/property-rooms",
+  "display_name": "Agoda Property Rooms",
+  "type": "api",
+  "vendor": "Agoda",
+  "vendor_slug": "agoda",
+  "description": "Exact-date, room-type-level, tax-inclusive totals with cancellation terms for a known property id.",
+  "tags": [
+    "api",
+    "agoda",
+    "travel"
+  ],
+  "capabilities": [
+    "api",
+    "agoda",
+    "travel"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/agoda/property-rooms"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "property_id"
+    ],
+    "properties": {
+      "rooms": {
+        "type": "number",
+        "example": 1,
+        "description": "Rooms."
+      },
+      "adults": {
+        "type": "number",
+        "example": 2,
+        "description": "Adults."
+      },
+      "nights": {
+        "type": "number",
+        "example": 1,
+        "description": "Nights."
+      },
+      "check_in": {
+        "type": "string",
+        "description": "Check-in date YYYY-MM-DD, today or later. Default: 30 days from today. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "children": {
+        "type": "number",
+        "example": 0,
+        "description": "Children."
+      },
+      "currency": {
+        "type": "string",
+        "example": "USD",
+        "description": "Pattern: ^[A-Za-z]{3}$."
+      },
+      "property_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Agoda property id (hotel id) from `suggest` or `search`."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Agoda Property Rooms API\n\nThe dated room grid of one property from Agoda's GetSecondaryData: property identity and address, and every room type with its offers: per-night price excluding and including taxes and fees, the whole-stay total excluding and including taxes and fees, the tax and fee lines (e.g. 'Service charge 5%', 'Tax 8%'), cancellation title, policy text and deadline code, breakfast, book-on-request and rooms left, in the requested currency.\n\n## When to use\n\nExact-date, room-type-level, tax-inclusive totals with cancellation terms for a known property id.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/agoda/property-rooms\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"property_id\": 10}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `adults` | number | No | Adults. |\n| `check_in` | string | No | Check-in date YYYY-MM-DD, today or later. Default: 30 days from today. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `children` | number | No | Children. |\n| `currency` | string | No | Pattern: ^[A-Za-z]{3}$. |\n| `nights` | number | No | Nights. |\n| `property_id` | number | Yes | Agoda property id (hotel id) from `suggest` or `search`. |\n| `rooms` | number | No | Rooms. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"accommodation_type\": \"Entire House\",\n  \"address\": {\n    \"area\": \"Bình Thạnh\",\n    \"city\": \"Ho Chi Minh City\",\n    \"city_id\": 13170,\n    \"country\": \"Vietnam\",\n    \"country_id\": 38,\n    \"full\": \"Bình Thạnh, Ho Chi Minh City, Vietnam\",\n    \"postal_code\": null,\n    \"street\": \"720A Điện Biên Phủ, Khu phố 5, Thạnh Mỹ Tây, Hồ Chí Minh, Việt Nam\"\n  },\n  \"adults\": 2,\n  \"check_in\": \"2026-11-19\",\n  \"check_out\": \"2026-11-21\",\n  \"child_policies\": [\n    {\n      \"description\": \"Stay for free if using existing bedding. Note, if you need a cot, it may incur an extra charge and is subject to availability.\",\n      \"is_infant\": true,\n      \"policy\": \"Infant 0-2 year(s)\"\n    }\n  ],\n  \"children\": 0,\n  \"currency\": \"USD\",\n  \"english_name\": \"Landmark Plus 1BR - w/ Bathtub\",\n  \"is_data_ready\": true,\n  \"is_nha\": true,\n  \"latitude\": 10.79514915563495,\n  \"longitude\": 106.72241646964196,\n  \"name\": \"Landmark Plus 1BR - w/ Bathtub\",\n  \"nights\": 2,\n  \"observed_at_ms\": 1792518170815,\n  \"offer_count\": 1,\n  \"property_id\": 96461587,\n  \"room_type_count\": 1,\n  \"room_types\": [\n    {\n      \"amenities\": [\n        \"Air conditioning\"\n      ],\n      \"bed_summary\": \"1 queen bed\",\n      \"cheapest_price\": 30.57,\n      \"image_url\": \"https://pix8.agoda.net/hotelImages/96461587/0/5cdf898d21f0979fd42164229a9b6267.jpg?ce=3&s=208x117&ar=16x9\",\n      \"is_dormitory\": false,\n      \"max_extra_beds\": 0,\n      \"max_occupancy\": 2,\n      \"name\": \"home\",\n      \"number_of_beds\": \"1 bed\",\n      \"offers\": [\n        {\n          \"benefits\": [\n            \"Free WiFi\"\n          ],\n          \"book_on_request\": true,\n          \"booking_key\": \"1599678667|False|False|False|2|30.57\",\n          \"breakfast_included\": false,\n          \"cancellation_code\": \"5D100P_100P\",\n          \"cancellation_description\": \"Stay flexible! Cancel for free before November 14, 2026 Any cancellation received within 5 days prior to the arrival date will be charged for the entire stay...\",\n          \"cancellation_title\": \"Cancel for free before November 14, 2026\",\n          \"currency\": \"USD\",\n          \"free_cancellation\": true,\n          \"max_occupancy\": 2,\n          \"name\": \"home\",\n          \"occupancy\": 2,\n          \"offer_uid\": \"981efa0b-529e-2191-7e68-70994ae3e637\",\n          \"per_night_exclusive\": 30.57,\n          \"per_night_inclusive\": 33.02,\n          \"rate_plan_id\": 24412185,\n          \"rooms_left\": 1,\n          \"supplier_id\": 332,\n          \"supplier_name\": \"Agoda.com\",\n          \"taxes_and_fees\": 4.9,\n          \"taxes_and_surcharges\": [\n            \"Service charge 5%\"\n          ],\n          \"total_exclusive\": 61.14,\n          \"total_inclusive\": 66.04,\n          \"total_pay_at_property\": null,\n          \"urgency_message\": \"Our last room!\"\n        }\n      ],\n      \"room_type_id\": 1599678667\n    }\n  ],\n  \"rooms\": 1,\n  \"source_url\": \"https://www.agoda.com/search?hotel=96461587&selectedproperty=96461587&checkIn=2026-11-19&los=2&rooms=1&adults=2&children=0&currency=USD\",\n  \"star_rating\": 1.5,\n  \"taxes_and_surcharges\": \"Service charge 5%, Tax 8%\"\n}\n```\n\n## Notes\n\n- Data comes from Agoda through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/agoda/property-rooms",
+  "created_at": "2026-12-13T04:39:43.209Z"
+}

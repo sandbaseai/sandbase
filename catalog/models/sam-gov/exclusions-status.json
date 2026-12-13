@@ -1,0 +1,48 @@
+{
+  "name": "sam-gov/exclusions-status",
+  "display_name": "SAM.gov Exclusions Status",
+  "type": "api",
+  "vendor": "SAM.gov",
+  "vendor_slug": "sam-gov",
+  "description": "Check for a new daily exclusions snapshot before exclusions_list, or to pin a publication.",
+  "tags": [
+    "api",
+    "sam-gov",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "sam-gov",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sam-gov/exclusions-status"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "file_name": {
+        "type": "string",
+        "description": "Pin one listed file name (default: the newest daily file)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# SAM.gov Exclusions Status API\n\nVersion check of the daily public exclusions extract (SAM_Exclusions_Public_Extract_V2_YYDDD.ZIP, Julian-dated, about 12 MB zip holding a 79 MB CSV): file name as publication_id, S3 Last-Modified, size and ETag from a 1 KB range read through the download route's 303, and the inner CSV's name and sizes from the zip local header. The zip fits the runner cap, so hand_off is false; exclusions_list reads it. record_count is null until a full read.\n\n## When to use\n\nCheck for a new daily exclusions snapshot before exclusions_list, or to pin a publication.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sam-gov/exclusions-status\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `file_name` | string | No | Pin one listed file name (default: the newest daily file). |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"cadence\": \"daily full snapshot (Julian YYDDD stamp); no delta feed, diff consecutive snapshots\",\n  \"content_hash\": \"a3236cae8121651415a56828f72dc690-2\",\n  \"date_modified_label\": \"Oct 18,2026\",\n  \"description\": \"This data package is refreshed daily and contains the publicly available data for all active exclusion records entered by the Federal government identifying ...\",\n  \"etag\": \"a3236cae8121651415a56828f72dc690-2\",\n  \"file_date\": \"2026-10-18\",\n  \"file_format\": \"ZIP, CSV\",\n  \"file_name\": \"SAM_Exclusions_Public_Extract_V2_26291.ZIP\",\n  \"file_url\": \"https://sam.gov/api/prod/fileextractservices/v1/api/download/Exclusions/Public%20V2/SAM_Exclusions_Public_Extract_V2_26291.ZIP?privacy=Public\",\n  \"files_listed\": [\n    {\n      \"date_modified\": \"Oct 18,2026\",\n      \"display_key\": \"SAM_Exclusions_Public_Extract_V2_26291.ZIP\",\n      \"file_format\": \"ZIP, CSV\",\n      \"key\": \"Exclusions/Public V2/SAM_Exclusions_Public_Extract_V2_26291.ZIP\"\n    }\n  ],\n  \"hand_off\": false,\n  \"hand_off_reason\": null,\n  \"hash_source\": \"s3_etag\",\n  \"inner_entry\": {\n    \"compressed_size\": 11878288,\n    \"method\": 8,\n    \"name\": \"SAM_Exclusions_Public_Extract_V2_26291.CSV\",\n    \"uncompressed_size\": 78631673\n  },\n  \"julian_stamp\": \"26291\",\n  \"last_modified_header\": \"Sun, 18 Oct 2026 09:39:26 GMT\",\n  \"listing_url\": \"https://sam.gov/api/prod/fileextractservices/v1/api/listfiles?domain=Exclusions/Public%20V2&privacy=Public\",\n  \"publication_id\": \"SAM_Exclusions_Public_Extract_V2_26291.ZIP\",\n  \"published_at\": \"2026-10-18T09:39:26Z\",\n  \"record_count\": null,\n  \"record_count_note\": \"known only after a full read; exclusions_list reports total_rows\",\n  \"retrieved_at\": \"2026-10-18T22:35:42Z\",\n  \"size_bytes\": 11878470\n}\n```\n\n## Notes\n\n- Data comes from SAM.gov through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sam-gov/exclusions-status",
+  "created_at": "2026-12-13T07:38:31.235Z"
+}

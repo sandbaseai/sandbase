@@ -1,0 +1,60 @@
+{
+  "name": "wayback-machine/history",
+  "display_name": "Wayback Machine History",
+  "type": "api",
+  "vendor": "Internet Archive",
+  "vendor_slug": "wayback-machine",
+  "description": "Oldest indexed snapshots (default 5, maximum 20), or the snapshot closest to midnight UTC on date YYYYMMDD; earlier wins ties.",
+  "tags": [
+    "api",
+    "wayback-machine",
+    "web-scraping"
+  ],
+  "capabilities": [
+    "api",
+    "wayback-machine",
+    "web-scraping"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/wayback-machine/history"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.firecrawl.dev/",
+        "description": "Url."
+      },
+      "date": {
+        "type": "string",
+        "description": "Pattern: ^[0-9]{8}$."
+      },
+      "limit": {
+        "type": "number",
+        "example": 5,
+        "description": "Limit."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Wayback Machine History API\n\nOldest indexed snapshots (default 5, maximum 20), or the snapshot closest to midnight UTC on date YYYYMMDD; earlier wins ties. One page, not a domain crawl. Replay may redirect.\n\n## When to use\n\nOldest indexed snapshots (default 5, maximum 20), or the snapshot closest to midnight UTC on date YYYYMMDD; earlier wins ties. One page, not a domain crawl. Replay may redirect.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/wayback-machine/history\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.firecrawl.dev/\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `date` | string | No | Pattern: ^[0-9]{8}$. |\n| `limit` | number | No | Limit. |\n| `url` | string | Yes | Url. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"available_years\": [\n    2024\n  ],\n  \"captures\": [\n    {\n      \"archive_url\": \"https://web.archive.org/web/20240413234824/https://firecrawl.dev/\",\n      \"status\": 200,\n      \"timestamp\": \"20240413234824\"\n    }\n  ],\n  \"exact_date_match\": null,\n  \"mode\": \"oldest\",\n  \"requested_date\": null,\n  \"url\": \"https://firecrawl.dev/\"\n}\n```\n\n## Notes\n\n- Data comes from Wayback Machine through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/wayback-machine/history",
+  "created_at": "2026-12-13T07:59:05.311Z"
+}

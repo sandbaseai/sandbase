@@ -1,0 +1,69 @@
+{
+  "name": "greenhouse/search",
+  "display_name": "Greenhouse Search",
+  "type": "api",
+  "vendor": "Greenhouse",
+  "vendor_slug": "greenhouse",
+  "description": "When you need Greenhouse's own keyword search or a department/office filter, or the department of each post.",
+  "tags": [
+    "api",
+    "greenhouse",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "greenhouse",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/greenhouse/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A pasted Greenhouse board URL on job-boards.greenhouse.io, boards.greenhouse.io (including /embed/job_board?for=<token>) or boards-api.greenhouse.io/v1/boards/<token>; the .eu.greenhouse.io variants of those hosts (EU-hosted boards) are accepted too. Exactly one of board_token or url. Pattern: ^https?://."
+      },
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "1-based page of 50; pass next_page back here."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Keyword passed to the board's search box (server-side)."
+      },
+      "office_id": {
+        "type": "string",
+        "description": "Office id (offices[]= filter). Pattern: ^[0-9]{1,20}$."
+      },
+      "board_token": {
+        "type": "string",
+        "description": "The employer's Greenhouse board token: the slug in https://job-boards.greenhouse.io/<board_token> or boards.greenhouse.io/embed/job_board?for=<board_token> (e.g. discord, gitlab). Case-insensitive. Pattern: ^[A-Za-z0-9][A-Za-z0-9_-]{0,99}$."
+      },
+      "department_id": {
+        "type": "string",
+        "description": "Department id (departments[]= filter). Pattern: ^[0-9]{1,20}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Greenhouse Search API\n\nOne page (50 posts) of an employer's Greenhouse board filtered server-side by keyword, department and office through the job-boards.greenhouse.io board loader, with the board's department and office filter options. Boards configured to redirect job-boards.greenhouse.io to the employer's own site (e.g. figma, stripe) are served through the board's embed loader; their posts' absolute_url is the employer's job page as the board publishes it.\n\n## When to use\n\nWhen you need Greenhouse's own keyword search or a department/office filter, or the department of each post. Ids for department_id and office_id come from this function's departments/offices lists or from the departments and offices functions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/greenhouse/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `board_token` | string | No | The employer's Greenhouse board token: the slug in https://job-boards.greenhouse.io/<board_token> or boards.greenhouse.io/embed/job_board?for=<board_token> (e.g. discord, gitlab). Case-insensitive. Pattern: ^[A-Za-z0-9][A-Za-z0-9_-]{0,99}$. |\n| `department_id` | string | No | Department id (departments[]= filter). Pattern: ^[0-9]{1,20}$. |\n| `keyword` | string | No | Keyword passed to the board's search box (server-side). |\n| `office_id` | string | No | Office id (offices[]= filter). Pattern: ^[0-9]{1,20}$. |\n| `page` | number | No | 1-based page of 50; pass next_page back here. |\n| `url` | string | No | A pasted Greenhouse board URL on job-boards.greenhouse.io, boards.greenhouse.io (including /embed/job_board?for=<token>) or boards-api.greenhouse.io/v1/boards/<token>; the .eu.greenhouse.io variants of those hosts (EU-hosted boards) are accepted too. Exactly one of board_token or url. Pattern: ^https?://. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"board_name\": \"Discord\",\n  \"board_token\": \"discord\",\n  \"board_url\": \"https://job-boards.greenhouse.io/discord\",\n  \"count\": 29,\n  \"department_id\": null,\n  \"departments\": [\n    {\n      \"id\": 4074069002,\n      \"name\": \"Accounting\"\n    }\n  ],\n  \"items\": [\n    {\n      \"absolute_url\": \"https://job-boards.greenhouse.io/discord/jobs/8694476002\",\n      \"department\": {\n        \"id\": 4074059002,\n        \"name\": \"Core Tech Engineering\",\n        \"path\": [\n          \"D3\"\n        ]\n      },\n      \"id\": 8694476002,\n      \"internal_job_id\": 6473939002,\n      \"is_featured\": false,\n      \"location\": \"San Francisco Bay Area\",\n      \"published_at\": \"2026-08-12T16:01:52-04:00\",\n      \"requisition_id\": \"R-107369\",\n      \"title\": \"Senior Software Engineer, Data Platform\",\n      \"updated_at\": \"2026-09-19T18:28:09-04:00\"\n    }\n  ],\n  \"keyword\": \"engineer\",\n  \"next_page\": null,\n  \"observed_at_ms\": 1789866020188,\n  \"office_id\": null,\n  \"offices\": [\n    {\n      \"id\": 4105189002,\n      \"name\": \"Los Angeles Metro Area\",\n      \"parent_id\": null\n    }\n  ],\n  \"page\": 1,\n  \"source\": \"greenhouse.io\",\n  \"source_url\": \"https://job-boards.greenhouse.io/discord?keyword=engineer&_data=routes%2F%24url_token\",\n  \"total\": 29,\n  \"total_pages\": 1\n}\n```\n\n## Notes\n\n- Data comes from Greenhouse through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/greenhouse/search",
+  "created_at": "2026-12-13T07:23:16.473Z"
+}

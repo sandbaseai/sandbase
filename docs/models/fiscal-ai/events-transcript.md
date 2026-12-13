@@ -1,0 +1,126 @@
+# Fiscal.ai Events Transcript API: pricing, parameters and code examples
+
+`fiscal-ai/events-transcript` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
+
+**Price:** $0.06 per call · **Modes:** sync
+
+Call for what was said on the call, attributed and timed.
+
+## Pricing
+
+- **$0.06 per call** (USD)
+
+## Call it
+
+Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
+
+**curl**
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "fiscal-ai/events-transcript", "eventKey": "q3-2026"}'
+```
+
+**Python** ([sdk/python](../../../sdk/python))
+
+```python
+from sandbase import SandBase
+
+result = SandBase().run('fiscal-ai/events-transcript', {'eventKey': 'q3-2026'})
+print(result["outputs"])
+```
+
+**TypeScript** ([sdk/typescript](../../../sdk/typescript))
+
+```ts
+import { SandBase } from "@sandbaseai/sdk";
+
+const result = await new SandBase().run("fiscal-ai/events-transcript", {
+  "eventKey": "q3-2026"
+});
+console.log(result.outputs);
+```
+
+**Go** ([sdk/go](../../../sdk/go))
+
+```go
+c, _ := sandbase.NewClient("")
+run, err := c.Run(ctx, "fiscal-ai/events-transcript", sandbase.Params{
+	"eventKey": "q3-2026",
+})
+```
+
+Same call via the path form: `POST /v1/api/fiscal-ai/events-transcript` with the body above minus `model`.
+
+## Parameters
+
+| name | type | required | description |
+|---|---|---|---|
+| `cik` | string |  | SEC Central Index Key. Use when a company has no ticker, or after a rename.  |
+| `figi` | string |  | OpenFIGI identifier of the security. Licensed identifier.  |
+| `fscl` | string |  | Fiscal.ai's stable company identifier, the `companyFiscalIdentifier` field. The only identifier that survives a ticker change or a relisting, so prefer it when carrying a company between calls.  |
+| `isin` | string |  | ISIN of the security. Licensed identifier.  |
+| `cusip` | string |  | CUSIP of the security. Licensed identifier.  |
+| `ticker` | string |  | Ticker symbol, for example MSFT. Only unique within an exchange, so pass `exchange` with it.  |
+| `eventKey` | string | yes | The q{quarter}-{year} key of the event, for example q3-2026, from the events/ir-events list. A transcript URL is accepted, as are event_key, eventId and resourceId.  |
+| `exchange` | string |  | Exchange code for `ticker`, for example NASDAQ, or a MIC code for a non-US/CA listing.  |
+| `companyKey` | string |  | Exchange and ticker joined by an underscore: `NASDAQ_MSFT` for US and Canadian listings, or MIC code and ticker elsewhere, as in `XWAR_PKN`.  |
+
+## Details
+
+The structured transcript of one earnings call.
+
+### When to use
+
+Call for what was said on the call, attributed and timed. The speaker mapping is what makes it worth more than the raw text: management's prepared remarks and an analyst's question can be told apart, and the Q&A boundary is given rather than guessed.
+
+### Request
+
+```bash
+curl -X POST "https://api.sandbase.ai/v1/api/fiscal-ai/events-transcript" \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"eventKey": "q3-2026"}'
+```
+
+The result is returned in `outputs[0].data`.
+
+### Parameters
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `fscl` | string | No | Fiscal.ai's stable company identifier, the `companyFiscalIdentifier` field. The only identifier that survives a ticker change or a relisting, so prefer it when carrying a company between calls. |
+| `companyKey` | string | No | Exchange and ticker joined by an underscore: `NASDAQ_MSFT` for US and Canadian listings, or MIC code and ticker elsewhere, as in `XWAR_PKN`. |
+| `ticker` | string | No | Ticker symbol, for example MSFT. Only unique within an exchange, so pass `exchange` with it. |
+| `exchange` | string | No | Exchange code for `ticker`, for example NASDAQ, or a MIC code for a non-US/CA listing. |
+| `cusip` | string | No | CUSIP of the security. Licensed identifier. |
+| `isin` | string | No | ISIN of the security. Licensed identifier. |
+| `figi` | string | No | OpenFIGI identifier of the security. Licensed identifier. |
+| `cik` | string | No | SEC Central Index Key. Use when a company has no ticker, or after a rename. |
+| `eventKey` | string | Yes | The q{quarter}-{year} key of the event, for example q3-2026, from the events/ir-events list. A transcript URL is accepted, as are event_key, eventId and resourceId. |
+
+### Example response
+
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+
+```json
+{
+  "event": {},
+  "speakers": [],
+  "transcript": {},
+  "sections": {},
+  "stats": {}
+}
+```
+
+### Notes
+
+- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.
+
+### Pricing
+
+$0.06 per successful call. Failed calls are not charged.
+
+---
+Machine-readable: [`catalog/models/fiscal-ai/events-transcript.json`](../../../catalog/models/fiscal-ai/events-transcript.json) · Store page: https://www.sandbase.ai/model/fiscal-ai/events-transcript

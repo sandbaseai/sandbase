@@ -1,0 +1,43 @@
+{
+  "name": "fiscal-ai/metrics-ratios-list",
+  "display_name": "Fiscal.ai Metrics Ratios List",
+  "type": "api",
+  "vendor": "Fiscal.ai",
+  "vendor_slug": "fiscal-ai",
+  "description": "Call to find a ratio id before requesting a series, and to check `hasDailyData` before asking for a daily one - not every ratio has it.",
+  "tags": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+  ],
+  "capabilities": [
+    "api",
+    "fiscal-ai",
+    "stocks"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fiscal-ai/metrics-ratios-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.001
+  },
+  "readme": "# Fiscal.ai Metrics Ratios List API\n\nOne ratio per row.\n\n## When to use\n\nCall to find a ratio id before requesting a series, and to check `hasDailyData` before asking for a daily one - not every ratio has it.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fiscal-ai/metrics-ratios-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n[\n  {\n    \"ratioId\": \"<ratioId>\",\n    \"metricName\": \"<metricName>\",\n    \"metricFormat\": \"<metricFormat>\",\n    \"isCurrency\": false,\n    \"category\": \"<category>\",\n    \"hasDailyData\": false,\n    \"formulaHuman\": \"<formulaHuman>\"\n  }\n]\n```\n\n## Notes\n\n- Data comes from Fiscal.ai through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fiscal-ai/metrics-ratios-list",
+  "created_at": "2026-12-13T07:03:34.189Z"
+}

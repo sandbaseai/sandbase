@@ -1,0 +1,68 @@
+{
+  "name": "fireround/rounds-trending",
+  "display_name": "Fireround Rounds Trending",
+  "type": "api",
+  "vendor": "Fireround",
+  "vendor_slug": "fireround",
+  "description": "The funding rounds first seen in the last three days that are being discussed most, ranked by distinct people posting about them on X, press outlets covering them, and Hacker News points.",
+  "tags": [
+    "api",
+    "fireround",
+    "company-data"
+  ],
+  "capabilities": [
+    "api",
+    "fireround",
+    "company-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fireround/rounds-trending"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Rounds per page, 1 to 50. Defaults to 20. Each round is a full record of about 1,500 characters, so read more with `cursor` rather than a larger page."
+      },
+      "stage": {
+        "type": "string",
+        "example": "series_a,series_b",
+        "description": "Comma-separated stages, any of: pre_seed, seed, pre_a, series_a, series_b, series_c, series_d_plus, growth, bridge, debt, grant, convertible, secondary, undisclosed, other, or the words for them. For example `series_a,series_b` or `Series A`."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "The `next_cursor` of the previous page, to read the next one under the same filters."
+      },
+      "sector": {
+        "type": "string",
+        "example": "ai-infra",
+        "description": "The company's sector, as fireround classifies it: ai, ai infrastructure, developer tools, data and analytics, cybersecurity, enterprise software, fintech, payments, insurtech, crypto, healthtech, biotech, medtech, climate, energy, mobility, robotics, hardware, semiconductors, quantum, space, defense, consumer, ecommerce, marketplace, media and gaming, edtech, hr tech, legal tech, proptech, logistics, agtech and food, manufacturing, other. Case and dashes don't matter and common other names work (`ai-infra`, `healthcare`, `dev tools`). A broad sector takes in its narrower ones, so one call covers them: `ai` includes ai infrastructure; `fintech` includes payments, insurtech and crypto; `climate` includes energy. The narrower word alone reads only that sector."
+      },
+      "certainty": {
+        "type": "string",
+        "example": "announced",
+        "description": "Only rounds of this certainty: announced (closed on the record), reported (said to have closed by a publisher citing unnamed sources), expected (still being raised), unconfirmed. Absent means every certainty but unconfirmed."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Fireround Rounds Trending API\n\nOne page of rounds under `data`, with `next_cursor` beside it (null on the last page). When a name matched nothing, `did_you_mean` lists up to three near names (`id`, `name`) to retry with. Each round is what Fireround checked: the company, stage, money, valuation when stated, date, certainty, investors, the sentence that states it and the pages it was read from.\n\n## When to use\n\nThe funding rounds first seen in the last three days that are being discussed most, ranked by distinct people posting about them on X, press outlets covering them, and Hacker News points. Each row's `trending` carries rank, people_on_x, outlets and hn_points.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fireround/rounds-trending\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `stage` | string | No | Comma-separated stages, any of: pre_seed, seed, pre_a, series_a, series_b, series_c, series_d_plus, growth, bridge, debt, grant, convertible, secondary, undisclosed, other, or the words for them. For example `series_a,series_b` or `Series A`. |\n| `certainty` | string | No | Only rounds of this certainty: announced (closed on the record), reported (said to have closed by a publisher citing unnamed sources), expected (still being raised), unconfirmed. Absent means every certainty but unconfirmed. |\n| `sector` | string | No | The company's sector, as fireround classifies it: ai, ai infrastructure, developer tools, data and analytics, cybersecurity, enterprise software, fintech, payments, insurtech, crypto, healthtech, biotech, medtech, climate, energy, mobility, robotics, hardware, semiconductors, quantum, space, defense, consumer, ecommerce, marketplace, media and gaming, edtech, hr tech, legal tech, proptech, logistics, agtech and food, manufacturing, other. Case and dashes don't matter and common other names work (`ai-infra`, `healthcare`, `dev tools`). A broad sector takes in its narrower ones, so one call covers them: `ai` includes ai infrastructure; `fintech` includes payments, insurtech and crypto; `climate` includes energy. The narrower word alone reads only that sector. |\n| `limit` | number | No | Rounds per page, 1 to 50. Defaults to 20. Each round is a full record of about 1,500 characters, so read more with `cursor` rather than a larger page. |\n| `cursor` | string | No | The `next_cursor` of the previous page, to read the next one under the same filters. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": [\n    {\n      \"id\": \"universal-quantum:series_a:2026-10-08\",\n      \"url\": \"https://fireround.dev/companies/universal-quantum\",\n      \"company\": {\n        \"name\": \"Universal Quantum\",\n        \"domain\": \"universalquantum.com\",\n        \"website\": \"https://universalquantum.com\",\n        \"description\": \"a British startup seeking to build a working quantum computer\",\n        \"sector\": \"quantum\",\n        \"headquarters\": \"Haywards Heath, Sussex\"\n      },\n      \"stage\": \"series_a\",\n      \"stage_as_written\": \"Series A\",\n      \"amount\": {\n        \"usd_millions\": 100,\n        \"as_written\": \"over $100 million\",\n        \"currency\": \"USD\"\n      },\n      \"valuation\": null,\n      \"valuation_disclosed\": null,\n      \"total_as_written\": null,\n      \"announced_on\": \"2026-10-08\",\n      \"date_precision\": \"day\",\n      \"certainty\": \"announced\",\n      \"verified\": true,\n      \"provisional\": false,\n      \"earlier_round\": false,\n      \"is_extension\": false,\n      \"lead_investors\": [\n        \"DCVC\"\n      ],\n      \"other_investors\": [\n        \"Integral GlobalTech Partners\"\n      ],\n      \"evidence\": \"A British startup seeking to build a working quantum computer has raised $100 million from a range of investors, including a Singapore government fund and Ro...\",\n      \"primary_source\": {\n        \"url\": \"https://universalquantum.com/knowledge-hub/universal-quantum-raises-over-100m-series-a-to-scale-quantum-computing-globally\",\n        \"kind\": \"company\"\n      },\n      \"sources\": [\n        {\n          \"url\": \"https://universalquantum.com/knowledge-hub/universal-quantum-raises-over-100m-series-a-to-scale-quantum-computing-globally\",\n          \"title\": \"Universal Quantum raises over $100m Series A to scale quantum computing globally\",\n          \"publisher\": \"universalquantum.com\",\n          \"published\": \"2026-10-08\"\n        }\n      ],\n      \"source_count\": 16,\n      \"trending\": {\n        \"rank\": 1,\n        \"people_on_x\": 0,\n        \"outlets\": 15,\n        \"hn_points\": 0\n      },\n      \"previous_rounds\": [\n        {\n          \"id\": \"universal-quantum:other:2020-06-14\",\n          \"stage\": \"other\",\n          \"stage_as_written\": \"early-stage funding round\",\n          \"amount\": {\n            \"usd_millions\": 4.5,\n            \"as_written\": \"$4.5 million\"\n          },\n          \"announced_on\": \"2020-06-14\",\n          \"lead_investors\": [],\n          \"url\": \"https://venturebeat.com/business/universal-quantum-raises-4-5-million-to-build-a-large-scale-quantum-computer\"\n        }\n      ]\n    }\n  ],\n  \"next_cursor\": \"trend:2\"\n}\n```\n\n## Notes\n\n- Data comes from Fireround through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fireround/rounds-trending",
+  "created_at": "2026-12-13T06:58:22.425Z"
+}

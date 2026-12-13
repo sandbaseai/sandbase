@@ -1,0 +1,61 @@
+{
+  "name": "clarity-elections/latest",
+  "display_name": "Clarity Elections Latest",
+  "type": "api",
+  "vendor": "Clarity Elections",
+  "vendor_slug": "clarity-elections",
+  "description": "Polling official election-night results pages for updates: Iowa and Colorado statewide by default (open 2026 Senate and governor seats in Iowa, open governor seat and CO-08 in Colorado), or one county site through…",
+  "tags": [
+    "api",
+    "clarity-elections",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "clarity-elections",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/clarity-elections/latest"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 50,
+        "description": "Maximum items (1-100)."
+      },
+      "since": {
+        "type": "string",
+        "description": "RFC 3339 date-time; return only items with publishedAt at or after it."
+      },
+      "filter": {
+        "type": "string",
+        "description": "One Clarity site path instead of the default Iowa and Colorado statewide sites: a state code (IA, CO) or STATE/County as the site writes it (case-sensitive county; a space in a county name becomes an underscore, and one leading or trailing slash is ignored). Sites with 2026 general elections or competitive 2026 races, probed 2026-10-28: OH/Hamilton (OH-01, Ohio Senate and governor), MI/Ottawa and MI/Grand_Traverse (Michigan Senate and governor), PA/Beaver, NE/Sarpy (NE-02), CO/Adams (CO-08), NJ/Somerset (NJ-07), NJ/Passaic (NJ-09), NJ/Cumberland (NJ-02), NJ/Essex, NJ/Ocean, TX/Denton, TX/Travis, TX/Dallas, TX/Williamson, IL/DuPage, IA/Linn, GA/Cobb. A path with no Clarity site answers not_found. Pattern: ^\\s*/?[A-Za-z]{2}(/[A-Za-z0-9_.'-]([A-Za-z0-9_.' -]{0,58}[A-Za-z0-9_.'-])?)?/?\\s*$."
+      },
+      "publishedSince": {
+        "type": "string",
+        "description": "Alias of since. When both are given the later instant applies."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.002
+  },
+  "readme": "# Clarity Elections Latest API\n\nResults pages of Clarity ENR sites in the shared latest-feed shape used by the news and wire programs: url (the election's or county's results page), publishedAt (RFC 3339 UTC), title, source \"clarityelections\" and category (state or county), newest first and de-duplicated by url. Each listed election is one item; the newest election of the site is stamped with its latest upload, and on a state site each participating county becomes its own item stamped with that county's last upload, so on election night every county upload surfaces. Older elections are stamped with their election date (midnight UTC). Page metadata only: no vote counts. since (or its alias publishedSince) keeps only items at or after that instant; nothing new is an empty list, not an error.\n\n## When to use\n\nPolling official election-night results pages for updates: Iowa and Colorado statewide by default (open 2026 Senate and governor seats in Iowa, open governor seat and CO-08 in Colorado), or one county site through filter. For the contests and votes of a page pass its url to get_results.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/clarity-elections/latest\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `filter` | string | No | One Clarity site path instead of the default Iowa and Colorado statewide sites: a state code (IA, CO) or STATE/County as the site writes it (case-sensitive county; a space in a county name becomes an underscore, and one leading or trailing slash is ignored). Sites with 2026 general elections or competitive 2026 races, probed 2026-10-28: OH/Hamilton (OH-01, Ohio Senate and governor), MI/Ottawa and MI/Grand_Traverse (Michigan Senate and governor), PA/Beaver, NE/Sarpy (NE-02), CO/Adams (CO-08), NJ/Somerset (NJ-07), NJ/Passaic (NJ-09), NJ/Cumberland (NJ-02), NJ/Essex, NJ/Ocean, TX/Denton, TX/Travis, TX/Dallas, TX/Williamson, IL/DuPage, IA/Linn, GA/Cobb. A path with no Clarity site answers not_found. Pattern: ^\\s*/?[A-Za-z]{2}(/[A-Za-z0-9_.'-]([A-Za-z0-9_.' -]{0,58}[A-Za-z0-9_.'-])?)?/?\\s*$. |\n| `limit` | number | No | Maximum items (1-100). |\n| `publishedSince` | string | No | Alias of since. When both are given the later instant applies. |\n| `since` | string | No | RFC 3339 date-time; return only items with publishedAt at or after it. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"items\": [\n    {\n      \"category\": \"state\",\n      \"publishedAt\": \"2026-11-03T16:51:43Z\",\n      \"source\": \"clarityelections\",\n      \"title\": \"Iowa: 2026 General Election results\",\n      \"url\": \"https://results.enr.clarityelections.com/IA/127077/\"\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Clarity Elections through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/clarity-elections/latest",
+  "created_at": "2026-12-13T06:37:04.037Z"
+}

@@ -1,0 +1,56 @@
+{
+  "name": "etsy/listing-variations",
+  "display_name": "Etsy Listing Variations",
+  "type": "api",
+  "vendor": "Etsy",
+  "vendor_slug": "etsy",
+  "description": "A listing shows has_variation_pricing or you need the option values a buyer can pick.",
+  "tags": [
+    "api",
+    "etsy",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "etsy",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/etsy/listing-variations"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "listing_id"
+    ],
+    "properties": {
+      "currency": {
+        "type": "string",
+        "example": "USD",
+        "description": "Currency."
+      },
+      "listing_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Listing id."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Etsy Listing Variations API\n\nVariation properties of a listing (for example size or finish) with each value's availability and its price and price difference in the requested currency. Values carry undiscounted list prices; during a sale apply the listing's discount. has_variation_pricing is derived from the prices themselves, and prices_exact is false when Etsy marks the listing variation-priced but publishes the same base price for every option. An empty properties list means the listing has no variations.\n\n## When to use\n\nA listing shows has_variation_pricing or you need the option values a buyer can pick. Needs a listing id from listing or similar_listings.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/etsy/listing-variations\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"listing_id\": 10}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `currency` | string | No | Currency. |\n| `listing_id` | number | Yes | Listing id. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"currency\": \"USD\",\n  \"has_variation_pricing\": true,\n  \"listing_id\": 1582028184,\n  \"observed_at_ms\": 1789767410794,\n  \"prices_exact\": true,\n  \"properties\": [\n    {\n      \"name\": \"Lid type finish\",\n      \"property_id\": 513,\n      \"type\": \"ListingMetadata_Variation_Custom1\",\n      \"values\": [\n        {\n          \"image_id\": null,\n          \"is_available\": true,\n          \"listing_variation_id\": 3986098762,\n          \"price\": {\n            \"amount\": \"27.00\",\n            \"amount_minor\": 2700,\n            \"currency\": \"USD\",\n            \"formatted\": \"$27.00\"\n          },\n          \"price_diff\": {\n            \"amount\": \"4.00\",\n            \"amount_minor\": 400,\n            \"currency\": \"USD\",\n            \"formatted\": \"$4.00\"\n          },\n          \"value\": \"W/rhinestones\",\n          \"value_id\": 117815404815\n        }\n      ]\n    }\n  ],\n  \"property_count\": 1,\n  \"url\": \"https://www.etsy.com/listing/1582028184/\"\n}\n```\n\n## Notes\n\n- Data comes from Etsy through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/etsy/listing-variations",
+  "created_at": "2026-12-13T06:50:53.16Z"
+}

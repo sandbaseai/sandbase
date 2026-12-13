@@ -1,0 +1,66 @@
+{
+  "name": "greenhouse/jobs",
+  "display_name": "Greenhouse Jobs",
+  "type": "api",
+  "vendor": "Greenhouse",
+  "vendor_slug": "greenhouse",
+  "description": "Start here with a board token to enumerate every opening with id, title, location, requisition id, dates and the public job URL.",
+  "tags": [
+    "api",
+    "greenhouse",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "greenhouse",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/greenhouse/jobs"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A pasted Greenhouse board URL on job-boards.greenhouse.io, boards.greenhouse.io (including /embed/job_board?for=<token>) or boards-api.greenhouse.io/v1/boards/<token>; the .eu.greenhouse.io variants of those hosts (EU-hosted boards) are accepted too. Exactly one of board_token or url. Pattern: ^https?://."
+      },
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "1-based page over the (filtered) list; pass next_page back here."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Case-insensitive substring matched against title and location by this program (the API has no filter). Whitespace-only is rejected."
+      },
+      "per_page": {
+        "type": "number",
+        "example": 50,
+        "description": "Items per page."
+      },
+      "board_token": {
+        "type": "string",
+        "description": "The employer's Greenhouse board token: the slug in https://job-boards.greenhouse.io/<board_token> or boards.greenhouse.io/embed/job_board?for=<board_token> (e.g. discord, gitlab). Case-insensitive. Pattern: ^[A-Za-z0-9][A-Za-z0-9_-]{0,99}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Greenhouse Jobs API\n\nAll open job posts on an employer's Greenhouse board from the public Job Board API (GET /v1/boards/<token>/jobs, unpaginated upstream), served in pages of per_page with an optional case-insensitive keyword filter over title and location applied by this program.\n\n## When to use\n\nStart here with a board token to enumerate every opening with id, title, location, requisition id, dates and the public job URL. Pass next_page back as page. Use search for the board's own server-side keyword, department and office filters, and job for descriptions and application questions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/greenhouse/jobs\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `board_token` | string | No | The employer's Greenhouse board token: the slug in https://job-boards.greenhouse.io/<board_token> or boards.greenhouse.io/embed/job_board?for=<board_token> (e.g. discord, gitlab). Case-insensitive. Pattern: ^[A-Za-z0-9][A-Za-z0-9_-]{0,99}$. |\n| `keyword` | string | No | Case-insensitive substring matched against title and location by this program (the API has no filter). Whitespace-only is rejected. |\n| `page` | number | No | 1-based page over the (filtered) list; pass next_page back here. |\n| `per_page` | number | No | Items per page. |\n| `url` | string | No | A pasted Greenhouse board URL on job-boards.greenhouse.io, boards.greenhouse.io (including /embed/job_board?for=<token>) or boards-api.greenhouse.io/v1/boards/<token>; the .eu.greenhouse.io variants of those hosts (EU-hosted boards) are accepted too. Exactly one of board_token or url. Pattern: ^https?://. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"board_token\": \"discord\",\n  \"board_url\": \"https://job-boards.greenhouse.io/discord\",\n  \"count\": 5,\n  \"items\": [\n    {\n      \"absolute_url\": \"https://job-boards.greenhouse.io/discord/jobs/8806482002\",\n      \"application_deadline\": null,\n      \"company_name\": \"Discord\",\n      \"first_published\": \"2026-09-15T12:52:11-04:00\",\n      \"id\": 8806482002,\n      \"internal_job_id\": 6524134002,\n      \"language\": \"en\",\n      \"location\": \"San Francisco Bay Area\",\n      \"metadata\": [\n        {\n          \"id\": 4105571002,\n          \"name\": \"Featured on Website\",\n          \"value\": \"\",\n          \"value_type\": \"multi_select\"\n        }\n      ],\n      \"requisition_id\": \"R-107406\",\n      \"title\": \"Commercial Policy Lead\",\n      \"updated_at\": \"2026-09-15T12:52:11-04:00\"\n    }\n  ],\n  \"keyword\": null,\n  \"matched\": 47,\n  \"next_page\": 2,\n  \"observed_at_ms\": 1789866015936,\n  \"page\": 1,\n  \"per_page\": 5,\n  \"source\": \"greenhouse.io\",\n  \"source_url\": \"https://boards-api.greenhouse.io/v1/boards/discord/jobs\",\n  \"total\": 47,\n  \"total_pages\": 10\n}\n```\n\n## Notes\n\n- Data comes from Greenhouse through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/greenhouse/jobs",
+  "created_at": "2026-12-13T07:23:12.625Z"
+}

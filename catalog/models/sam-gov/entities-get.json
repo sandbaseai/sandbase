@@ -1,0 +1,64 @@
+{
+  "name": "sam-gov/entities-get",
+  "display_name": "SAM.gov Entities Get",
+  "type": "api",
+  "vendor": "SAM.gov",
+  "vendor_slug": "sam-gov",
+  "description": "You have UEIs or CAGE codes and want the registration records.",
+  "tags": [
+    "api",
+    "sam-gov",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "sam-gov",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sam-gov/entities-get"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "uei_sam": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "One to ten UEIs."
+      },
+      "cage_code": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "One to ten CAGE codes."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# SAM.gov Entities Get API\n\nOne to ten SAM.gov entity registrations by UEI or by CAGE code (the public Entity Management API, sections entityRegistration, coreData, assertions and pointsOfContact). Identifiers with no public registration are listed in not_found; when none is found the call fails with not_found.\n\n## When to use\n\nYou have UEIs or CAGE codes and want the registration records.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sam-gov/entities-get\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cage_code` | array<string> | No | One to ten CAGE codes. |\n| `uei_sam` | array<string> | No | One to ten UEIs. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"by\": \"uei_sam\",\n  \"count\": 1,\n  \"not_found\": [],\n  \"publication_id\": \"entity-information/v4:2026-10-18\",\n  \"records\": [\n    {\n      \"activation_date\": \"2026-01-09\",\n      \"business_types\": [\n        {\n          \"code\": \"27\",\n          \"description\": \"Self Certified Small Disadvantaged Business\"\n        }\n      ],\n      \"cage_code\": \"115S3\",\n      \"congressional_district\": \"07\",\n      \"country_of_incorporation_code\": \"USA\",\n      \"dba_name\": null,\n      \"electronic_business_poc\": {\n        \"address_line1\": \"10921 36TH AVE NE\",\n        \"address_line2\": null,\n        \"city\": \"SEATTLE\",\n        \"country_code\": \"USA\",\n        \"first_name\": \"Mary\",\n        \"last_name\": \"Moser\",\n        \"middle_initial\": null,\n        \"state_or_province_code\": \"WA\",\n        \"title\": null,\n        \"zip_code\": \"98125\",\n        \"zip_code_plus4\": null\n      },\n      \"entity_division_name\": null,\n      \"entity_start_date\": \"2021-04-01\",\n      \"entity_structure_code\": \"2J\",\n      \"entity_structure_desc\": \"Sole Proprietorship\",\n      \"entity_type_desc\": \"Business or Organization\",\n      \"entity_url\": null,\n      \"exclusion_status_flag\": \"N\",\n      \"exclusion_url\": null,\n      \"fiscal_year_end_close_date\": \"12/31\",\n      \"government_business_poc\": {\n        \"address_line1\": \"10921 36TH AVE NE\",\n        \"address_line2\": null,\n        \"city\": \"SEATTLE\",\n        \"country_code\": \"USA\",\n        \"first_name\": \"Mary\",\n        \"last_name\": \"Moser\",\n        \"middle_initial\": null,\n        \"state_or_province_code\": \"WA\",\n        \"title\": null,\n        \"zip_code\": \"98125\",\n        \"zip_code_plus4\": null\n      },\n      \"last_update_date\": \"2026-01-09\",\n      \"legal_business_name\": \"MOSERWORKS LLC\",\n      \"mailing_address\": {\n        \"address_line1\": \"10921 36TH AVE NE\",\n        \"address_line2\": null,\n        \"city\": \"SEATTLE\",\n        \"country_code\": \"USA\",\n        \"state_or_province_code\": \"WA\",\n        \"zip_code\": \"98125\",\n        \"zip_code_plus4\": \"7905\"\n      },\n      \"naics_list\": [\n        {\n          \"code\": \"541990\",\n          \"description\": \"All Other Professional, Scientific, and Technical Services\",\n          \"naics_exception\": null,\n          \"sba_small_business\": \"Y\"\n        }\n      ],\n      \"organization_structure_desc\": null,\n      \"physical_address\": {\n        \"address_line1\": \"10921 36TH AVE NE\",\n        \"address_line2\": null,\n        \"city\": \"SEATTLE\",\n        \"country_code\": \"USA\",\n        \"state_or_province_code\": \"WA\",\n        \"zip_code\": \"98125\",\n        \"zip_code_plus4\": \"7905\"\n      },\n      \"primary_naics\": \"541990\",\n      \"profit_structure_desc\": \"For Profit Organization\",\n      \"psc_list\": [],\n      \"publication_id\": \"entity-information/v4:2026-10-18\",\n      \"purpose_of_registration_code\": \"Z2\",\n      \"purpose_of_registration_desc\": \"All Awards\",\n      \"registration_date\": \"2025-01-20\",\n      \"registration_expiration_date\": \"2027-01-07\",\n      \"registration_status\": \"Active\",\n      \"retrieved_at\": \"2026-10-18T22:34:45Z\",\n      \"sba_business_types\": [],\n      \"sections_present\": {\n        \"assertions\": true,\n        \"core_data\": true,\n        \"points_of_contact\": true\n      },\n      \"source_record_id\": \"WM1KQNQGV7M9\",\n      \"source_url\": \"https://sam.gov/api/prod/entity-information/v4/entities?ueiSAM=WM1KQNQGV7M9\",\n      \"state_of_incorporation_code\": \"WA\",\n      \"submission_date\": \"2026-01-07\",\n      \"uei_sam\": \"WM1KQNQGV7M9\",\n      \"uei_status\": \"Active\"\n    }\n  ],\n  \"requested\": [\n    \"WM1KQNQGV7M9\"\n  ],\n  \"retrieved_at\": \"2026-10-18T22:34:45Z\",\n  \"source_url\": \"https://sam.gov/api/prod/entity-information/v4/entities?ueiSAM=WM1KQNQGV7M9&includeSections=entityRegistration,coreData,assertions,pointsOfContact&page=0&siz...\",\n  \"total_records\": 1\n}\n```\n\n## Notes\n\n- Data comes from SAM.gov through Firecrawl Alexandria and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sam-gov/entities-get",
+  "created_at": "2026-12-13T07:38:18.421Z"
+}
