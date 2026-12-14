@@ -2,13 +2,15 @@
 
 `pypi/project` · data API · PyPI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Look up a Python package by name or pasted pypi.org URL: what it is, who posts it, which Python versions and dependencies it needs, which versions exist, and whether the current release has advisories.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -59,14 +61,11 @@ Same call via the path form: `POST /v1/api/pypi/project` with the body above min
 
 ## Details
 
-The PyPI Project API returns metadata for a Python package, including latest release details, dependency markers, Python version requirements, release history, and vulnerability advisories. It requires either a package name in `project` or a PyPI package URL in `url`. You can optionally fetch the full README description by enabling `include_description`.
+One project from the JSON API (`/pypi/{project}/json`): identity, latest-release metadata (summary, license, author, `requires_python`, `requires_dist` dependencies with extras markers, classifiers, project URLs), every release version with file count, first upload time and yanked state, the latest release's files with sizes and hashes, and known vulnerabilities for the latest release.
 
-### Use cases
+### When to use
 
-- Verify supported Python versions and dependency specifications before installing a package.
-- Check whether the latest release of a package has known security advisories or yanked files.
-- Inspect the full release history and file counts to audit package maintenance activity.
-- Retrieve package checksums and file sizes for the current release to validate distribution integrity.
+Look up a Python package by name or pasted pypi.org URL: what it is, who posts it, which Python versions and dependencies it needs, which versions exist, and whether the current release has advisories.
 
 ### Request
 
@@ -89,49 +88,80 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "author": null,
+  "author_email": "Kenneth Reitz <me@kennethreitz.org>",
+  "classifiers": [
+    "Development Status :: 5 - Production/Stable"
+  ],
+  "description_content_type": "text/markdown",
+  "files": [
     {
-      "alexandriaId": "7f1dbe5b8c3730dafea5fe3e5820f8274a89247ab04cc5f7d223563c2e4377a3",
-      "capability": "packages/project",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: provide exactly one of `project` or `url`",
-        "status": 400
-      },
-      "feedbackRef": "a36AhWvbI4N",
-      "feedbackToken": "v1.WyI3ZjFkYmU1YjhjMzczMGRhZmVhNWZlM2U1ODIwZjgyNzRhODkyNDdhYjA0Y2M1ZjdkMjIzNTYzYzJlNDM3N2EzIiwicHlwaS1vcmciLCJwYWNrYWdlcy9wcm9qZWN0IiwxNzk3MTY4MTg2XQ._NJAVkB...",
-      "provider": "pypi-org",
-      "providerRequestId": "1a589695-d20d-4704-ab74-9e9dde1ac5a7",
-      "workflowRunId": "1a589695-d20d-4704-ab74-9e9dde1ac5a7"
+      "blake2b_256": "a0f4c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a",
+      "filename": "requests-2.34.2-py3-none-any.whl",
+      "md5": "cc4287951c320ff794e5e183c7a91f85",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.10",
+      "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+      "size": 73075,
+      "upload_time": "2026-05-14T19:25:26.443000Z",
+      "url": "https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl",
+      "yanked": false,
+      "yanked_reason": null
     }
   ],
-  "creditsCost": 0
+  "home_page": null,
+  "keywords": null,
+  "last_serial": 37059094,
+  "license": "Apache-2.0",
+  "license_expression": null,
+  "license_files": [
+    "LICENSE"
+  ],
+  "maintainer": null,
+  "maintainer_email": "Ian Stapleton Cordasco <graffatcolmingov@gmail.com>, Nate Prewitt <nate.prewitt@gmail.com>",
+  "name": "requests",
+  "normalized_name": "requests",
+  "observed_at_ms": 1790032625490,
+  "project_url": "https://pypi.org/project/requests/",
+  "project_urls": [
+    {
+      "label": "Documentation",
+      "url": "https://requests.readthedocs.io"
+    }
+  ],
+  "provides_extra": [
+    "security"
+  ],
+  "release_url": "https://pypi.org/project/requests/2.34.2/",
+  "requires_dist": [
+    "charset_normalizer<4,>=2"
+  ],
+  "requires_python": ">=3.10",
+  "source_url": "https://pypi.org/pypi/requests/json",
+  "summary": "Python HTTP for Humans.",
+  "version": "2.34.2",
+  "version_count": 163,
+  "versions": [
+    {
+      "file_count": 0,
+      "upload_time": null,
+      "version": "0.0.1",
+      "yanked": false
+    }
+  ],
+  "vulnerabilities": [],
+  "yanked": false,
+  "yanked_reason": null
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | Array containing execution results or error details for the requested package operation. |
-| `alexandria[].alexandriaId` | Unique internal identifier for the platform operation execution. |
-| `alexandria[].capability` | The capability name of the executed operation, such as 'packages/project'. |
-| `alexandria[].error.code` | Machine-readable error code indicating why the request failed, such as 'invalid_option'. |
-| `alexandria[].error.message` | Detailed message describing why the input options were rejected. |
-| `alexandria[].error.status` | HTTP status code corresponding to the error, such as 400. |
-| `alexandria[].provider` | The data provider identifier handling the request, such as 'pypi-org'. |
-| `alexandria[].workflowRunId` | UUID identifying the specific execution workflow instance. |
-
 ### Notes
 
-- Requests must provide exactly one target parameter: either `project` or `url`.
-- Package names in `project` follow PEP 503 normalization rules, treating hyphens, underscores, dots, and letter cases as equivalent.
-- Set `include_description` to true to include the complete README text, which may significantly increase the response size.
-- For details on a specific version rather than the latest release, refer to [pypi/release](/apis/pypi/release) or [pypi/files](/apis/pypi/files).
 - Data comes from PyPI and is returned as the source publishes it.
 
 ### Pricing

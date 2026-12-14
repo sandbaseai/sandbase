@@ -2,13 +2,15 @@
 
 `sam-gov/entities-status` · data API · SAM.gov · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Learn whether a new monthly entity extract was published and get its URL, size, hash and record count before downloading it elsewhere.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

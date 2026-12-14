@@ -2,13 +2,15 @@
 
 `wipo/search-trademarks` · data API · WIPO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Start here to find trademark records and their st13 identifiers; pass an st13 to get_trademark for the full record.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -69,14 +71,11 @@ Same call via the path form: `POST /v1/api/wipo/search-trademarks` with the body
 
 ## Details
 
-This API searches trademark records and identifier codes across the WIPO Global Brand Database. Requests require at least one filter, such as a brand name, owner, application or registration number, goods and services text, Nice classification, or territory. All provided search parameters are combined using logical AND operations.
+Search trademark records in the WIPO Global Brand Database (POST /search). Combine a brand name (embedded, fuzzy, phonetic, stemming or exact-phrase match), an owner name, an application or registration number, goods and services text, Nice classes, IP offices, designated territories and statuses; all given criteria are ANDed. Pages of up to 60 hits with offset pagination; `include_facets` adds the aggregate counts the site's Explore view shows (owner, country, class, status...).
 
-### Use cases
+### When to use
 
-- Find trademark records and obtain their st13 identifiers for detailed inspection.
-- Search for existing trademarks using exact, fuzzy, phonetic, or stemmed brand matching across specific Nice classes.
-- Monitor trademark filings and status changes associated with a specific company or applicant name.
-- Identify brand registrations designated within specific national or regional intellectual property offices.
+Start here to find trademark records and their st13 identifiers; pass an st13 to get_trademark for the full record.
 
 ### Request
 
@@ -109,49 +108,74 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "count": 2,
+  "facets": null,
+  "next_cursor": "2",
+  "observed_at_ms": 1791012835600,
+  "query": {
+    "criteria": [
+      {
+        "key": "brandName",
+        "strategy": "Simple",
+        "value": "nike"
+      }
+    ],
+    "rows": 2,
+    "sort": "score desc"
+  },
+  "results": [
     {
-      "alexandriaId": "821f6a5a7dfa586e29499cb4d1021772c8b9a8b25419df87be98ea340cd5409d",
-      "capability": "intellectual-property/search_trademarks",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: give at least one of brand_name, owner, number, goods_services, nice_classes, offices, designations, statuses",
-        "status": 400
-      },
-      "feedbackRef": "aUfK3Ekn5oj",
-      "feedbackToken": "v1.WyI4MjFmNmE1YTdkZmE1ODZlMjk0OTljYjRkMTAyMTc3MmM4YjlhOGIyNTQxOWRmODdiZTk4ZWEzNDBjZDU0MDlkIiwiYnJhbmRkYi13aXBvLWludCIsImludGVsbGVjdHVhbC1wcm9wZXJ0eS9zZWFyY2...",
-      "provider": "branddb-wipo-int",
-      "providerRequestId": "9876c44b-2c99-4728-9607-1eb84f2ee550",
-      "workflowRunId": "9876c44b-2c99-4728-9607-1eb84f2ee550"
+      "applicant_country_codes": [
+        "US"
+      ],
+      "applicants": [
+        "نايك إنوفيت سي . في"
+      ],
+      "application_date": "2018-01-01",
+      "application_number": "QA/T/1/119782",
+      "brand_names": [
+        "NIKE"
+      ],
+      "collection": "qatm",
+      "designations": [
+        "QA"
+      ],
+      "expiry_date": "2028-01-01",
+      "kind": [
+        "Individual"
+      ],
+      "logo_ids": [
+        "EED9DD50"
+      ],
+      "mark_feature": "Combined",
+      "nice_classes": [
+        35
+      ],
+      "office": "QA",
+      "record_url": "https://branddb.wipo.int/en/similarname/brand/QA502018000119782",
+      "registration_date": "2018-10-18",
+      "registration_number": "119782",
+      "score": 18.1302,
+      "st13": "QA502018000119782",
+      "status": "Registered",
+      "termination_date": null,
+      "thumbnail_urls": [
+        "https://images.branddb.wipo.int/brands/qatm/QA502018000119782/EED9DD50-th.jpg"
+      ],
+      "type": "TRADEMARK"
     }
   ],
-  "creditsCost": 0
+  "start": 0,
+  "total": 14
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique hex string identifying the query execution record. |
-| `alexandria[].capability` | The capability string executed for the query, such as intellectual-property/search_trademarks. |
-| `alexandria[].provider` | Identifier code of the data provider answering the search. |
-| `alexandria[].providerRequestId` | UUID assigned to the provider-level query execution. |
-| `alexandria[].workflowRunId` | UUID assigned to the overall workflow execution. |
-| `alexandria[].error.code` | Error code string returned when input parameters fail validation. |
-| `alexandria[].error.message` | Detailed explanation of why the input parameters were rejected. |
-| `alexandria[].error.status` | HTTP status code associated with the execution error. |
-
 ### Notes
 
-- You must provide at least one search parameter among brand_name, owner, number, goods_services, nice_classes, offices, designations, or statuses.
-- Results support up to 60 hits per page using offset pagination; pass the returned next_cursor value into the cursor parameter for subsequent pages.
-- Valid office codes include ISO country codes as well as EM for EUIPO and WO for WIPO Madrid, all of which can be checked using [wipo/get-coverage](/apis/wipo/get-coverage).
-- Use the st13 identifier from search results to retrieve the full record with [wipo/get-trademark](/apis/wipo/get-trademark).
 - Data comes from WIPO Brand Database and is returned as the source publishes it.
 
 ### Pricing

@@ -4,10 +4,10 @@ Call 4 JLCPCB endpoints through SandBase with one API key: no separate account, 
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`jlcpcb/get-part`](../models/jlcpcb/get-part.md) | After search_parts, or when the caller already has a C-number, MPN or a JLCPCB part URL. | $0.01 per call |
-| [`jlcpcb/list-categories`](../models/jlcpcb/list-categories.md) | Discover category names and ids before a category search. | $0.01 per call |
-| [`jlcpcb/search-parts`](../models/jlcpcb/search-parts.md) | Find candidate parts for a keyword, part number or category; page through a category; then call get_part with a returned component_code… | $0.01 per call |
-| [`jlcpcb/suggest-parts`](../models/jlcpcb/suggest-parts.md) | Expand a partial part number or keyword before a search. | $0.01 per call |
+| [`jlcpcb/get-part`](../models/jlcpcb/get-part.md) | After search_parts, or when the caller already has a C-number, MPN or a JLCPCB part URL. | about $0.01 per call |
+| [`jlcpcb/list-categories`](../models/jlcpcb/list-categories.md) | Discover category names and ids before a category search. | about $0.01 per call |
+| [`jlcpcb/search-parts`](../models/jlcpcb/search-parts.md) | Find candidate parts for a keyword, part number or category; page through a category; then call get_part with a returned component_code… | about $0.01 per call |
+| [`jlcpcb/suggest-parts`](../models/jlcpcb/suggest-parts.md) | Expand a partial part number or keyword before a search. | about $0.01 per call |
 
 ## Quick start
 

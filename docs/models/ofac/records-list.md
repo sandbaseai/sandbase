@@ -2,13 +2,15 @@
 
 `ofac/records-list` · data API · OFAC · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Collect the whole SDN or Consolidated list record by record.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -90,95 +92,83 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "data_as_of": "2026-09-14T00:00:00",
-  "etag": "\"c3c6cc83b5526fc19c9b638ea999313f\"",
-  "file_name": "CONS_ENHANCED.XML",
-  "file_size": 3829359,
-  "list": "consolidated",
-  "next_cursor": "v1|consolidated|1054|\"c3c6cc83b5526fc19c9b638ea999313f\"|3829359|147440|2026-09-14T00:00:00",
-  "next_offset": 147440,
-  "observed_at_ms": 1792279367689,
-  "publication_id": 1054,
+  "data_as_of": "2026-12-10T00:00:00-05:00",
+  "etag": "\"2f59661ec16d0841fe99849320ee65d4\"",
+  "file_name": "SDN_ENHANCED.XML",
+  "file_size": 111185990,
+  "list": "sdn",
+  "next_cursor": "v1|sdn|1120|\"2f59661ec16d0841fe99849320ee65d4\"|111185990|625917|2026-12-10T00:00:00-05:00",
+  "next_offset": 625917,
+  "observed_at_ms": 1797196991352,
+  "publication_id": 1120,
   "records": [
     {
       "addresses": [
         {
-          "address_id": 12813,
-          "city": null,
-          "country": null,
+          "address_id": 25,
+          "city": "Havana",
+          "country": "Cuba",
           "lines": [],
           "other_parts": [],
           "postal_code": null,
           "state_province": null
         }
       ],
-      "birth_dates": [
-        {
-          "approximate": false,
-          "from": "1951-01-01",
-          "is_range": false,
-          "to": "1951-12-31",
-          "value": "1951"
-        }
-      ],
-      "birth_places": [
-        "Umm Tuba"
-      ],
+      "birth_dates": [],
+      "birth_places": [],
       "citizenships": [],
       "delisted": null,
-      "entity_type": "person",
-      "entity_type_raw": "Individual",
+      "entity_type": "organization",
+      "entity_type_raw": "Entity",
       "extra": {
         "features": []
       },
       "identifiers": [],
-      "identity_id": 1979,
-      "legal_basis": [
-        "General License 4 Under EO 13224 (Terrorism)"
-      ],
-      "listed_on": "2006-04-12",
+      "identity_id": 4375,
+      "legal_basis": [],
+      "listed_on": "1986-12-10",
       "lists": [
         {
-          "listed_on": "2006-04-12",
-          "name": "Non-SDN Palestinian Legislative Council List"
+          "listed_on": "1986-12-10",
+          "name": "SDN List"
         }
       ],
       "measures": [
-        "other"
+        "asset_freeze"
       ],
       "names": [
         {
           "alias_type": null,
           "is_low_quality": false,
-          "name": "ABU TEIR, Mohammed",
+          "name": "AEROCARIBBEAN AIRLINES",
           "script": "Latin",
           "type": "primary"
         }
       ],
       "nationalities": [],
-      "primary_name": "ABU TEIR, Mohammed",
+      "primary_name": "AEROCARIBBEAN AIRLINES",
       "programs": [
-        "NS-PLC"
+        "CUBA"
       ],
-      "publication_id": 1054,
+      "publication_id": 1120,
       "relationships": [],
       "remarks": null,
-      "retrieved_at": "2026-10-17T23:22:43Z",
+      "retrieved_at": "2026-12-13T21:23:10Z",
       "sanctions_types": [
-        "Reject"
+        "Block"
       ],
-      "source_id": 9640,
-      "source_record_id": "ofac:9640",
-      "source_url": "https://sanctionslistservice.ofac.treas.gov/entities/9640",
+      "source_id": 36,
+      "source_record_id": "ofac:36",
+      "source_url": "https://sanctionslistservice.ofac.treas.gov/entities/36",
       "un_reference": null
     }
   ],
-  "retrieved_at": "2026-10-17T23:22:43Z",
-  "source_url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/CONS_ENHANCED.XML"
+  "retrieved_at": "2026-12-13T21:23:10Z",
+  "source_url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN_ENHANCED.XML"
 }
 ```
 

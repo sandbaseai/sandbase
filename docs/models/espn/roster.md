@@ -2,13 +2,15 @@
 
 `espn/roster` · data API · ESPN · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Get athlete_id values and roster details for a team; feed athlete_id to `player`.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -69,14 +71,11 @@ Same call via the path form: `POST /v1/api/espn/roster` with the body above minu
 
 ## Details
 
-This API retrieves a team's current roster, flattened into a single list of athletes along with team coaches and season metadata. It requires the sport slug, league slug, and numeric team ID, supporting pagination controls via offset and limit parameters.
+A team's current roster from `site.api.espn.com/apis/site/v2/sports/{sport}/{league}/teams/{team_id}/roster`, flattened to one player list (NFL unit groups such as offense/defense/practiceSquad become `group`) in a bounded window (`offset`/`limit`, default 100) with `next_offset`: athlete_id, names, jersey, position, age, date of birth, height/weight (raw inches/pounds and display), birthplace, citizenship (soccer), college and experience (NFL), status, injuries, headshot, player URL; plus coaches and season. An unknown team_id is `not_found`.
 
-### Use cases
+### When to use
 
-- Look up active athlete IDs to query detailed player profiles using the player API.
-- Display current team depth charts, jersey numbers, and assigned positions.
-- Track injury designations and status updates across a team's active roster.
-- Retrieve physical measurements, colleges, and experience levels for team roster analysis.
+Get athlete_id values and roster details for a team; feed athlete_id to `player`.
 
 ### Request
 
@@ -101,67 +100,83 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "coaches": [
     {
-      "alexandriaId": "b3218f234f25f390aea7c91469d047326e9cd8af72593166ce8e3bc3cc4016e8",
-      "capability": "sports-data/roster",
-      "error": {
-        "code": "not_found",
-        "message": "The workflow could not find that resource.",
-        "status": 404
-      },
-      "feedbackRef": "acBrwM9Ff4D",
-      "feedbackToken": "v1.WyJiMzIxOGYyMzRmMjVmMzkwYWVhN2M5MTQ2OWQwNDczMjZlOWNkOGFmNzI1OTMxNjZjZThlM2JjM2NjNDAxNmU4IiwiZXNwbi1jb20iLCJzcG9ydHMtZGF0YS9yb3N0ZXIiLDE3OTcxNTA1NDRd.sul38...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "espn-com",
-      "providerRequestId": "d5274bef-414c-4fe2-b801-b026defec3d4",
-      "workflowRunId": "d5274bef-414c-4fe2-b801-b026defec3d4"
+      "experience": null,
+      "first_name": "Arsene",
+      "id": "5",
+      "last_name": "Wenger"
     }
   ],
-  "creditsCost": 0
+  "count": 5,
+  "groups": [],
+  "league": "eng.1",
+  "limit": 5,
+  "next_offset": 5,
+  "observed_at_ms": 1790018251888,
+  "offset": 0,
+  "players": [
+    {
+      "age": 31,
+      "athlete_id": "169532",
+      "birth_place": null,
+      "citizenship": "Spain",
+      "college": null,
+      "date_of_birth": "1994-10-03T07:00Z",
+      "debut_year": null,
+      "display_name": "Kepa Arrizabalaga",
+      "experience_years": null,
+      "first_name": "Kepa",
+      "full_name": "Kepa Arrizabalaga",
+      "group": null,
+      "headshot": null,
+      "height": "6' 2\"",
+      "height_in": 74,
+      "injuries": [],
+      "jersey": "13",
+      "last_name": "Arrizabalaga",
+      "position": {
+        "abbreviation": "G",
+        "display_name": "Goalkeeper",
+        "id": "1",
+        "name": "Goalkeeper"
+      },
+      "short_name": "K. Arrizabalaga",
+      "status": "Active",
+      "uid": "s:600~a:169532",
+      "url": "https://www.espn.com/soccer/player/_/id/169532/kepa-arrizabalaga",
+      "weight": "183 lbs",
+      "weight_lb": 183
+    }
+  ],
+  "season": {
+    "name": "2026-27 English Premier League",
+    "type": 14308,
+    "year": 2026
+  },
+  "sport": "soccer",
+  "team": {
+    "abbreviation": "ARS",
+    "display_name": "Arsenal",
+    "location": "Arsenal",
+    "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+    "name": "Arsenal",
+    "record_summary": "4-0-1",
+    "season_summary": "2026-27",
+    "standing_summary": "2nd in English Premier League",
+    "team_id": "359",
+    "url": "https://www.espn.com/soccer/club/_/id/359/arsenal"
+  },
+  "total": 27
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing the execution results and response status for the roster request. |
-| `alexandria[].capability` | The capability name executed for this request, formatted as sports-data/roster. |
-| `alexandria[].error.code` | The error machine code, such as not_found when a team ID cannot be located. |
-| `alexandria[].error.message` | A human-readable explanation of why the request failed. |
-| `alexandria[].error.status` | The HTTP status code associated with the error condition, such as 404. |
-| `alexandria[].provider` | The data provider identifier handling the request, such as espn-com. |
-| `alexandria[].providerRequestId` | Unique UUID tracking the downstream provider execution. |
-
 ### Notes
 
-- Input requires matching `sport` and `league` slugs, which can be retrieved using [espn/leagues](/apis/espn/leagues).
-- Pagination uses zero-based `offset` and supports a `limit` between 1 and 200 (defaults to 100).
-- If an invalid or mismatched `team_id` is supplied, the API returns a 404 `not_found` error object.
-- Extracted player IDs from a successful response can be passed directly to [espn/player](/apis/espn/player) for comprehensive profile details.
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

@@ -2,13 +2,15 @@
 
 `doi/resolve` · data API · DOI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You hold a DOI (or a doi.org link) and want its canonical landing URL, its registration agency and the raw handle record.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -58,14 +60,11 @@ Same call via the path form: `POST /v1/api/doi/resolve` with the body above minu
 
 ## Details
 
-This API resolves a Digital Object Identifier (DOI) or doi.org URL to its target landing URL, handle records, and registration agency. It requires exactly one input: either a `doi` string or a full `url` link. Resolution data is retrieved directly from the Handle proxy without querying the publisher's site.
+Resolve a DOI through the doi.org Handle proxy (`GET /api/handles/{doi}`): the URL it redirects to, every handle value and the registration agency (`GET /doiRA/{doi}`). Nothing is fetched from the publisher.
 
-### Use cases
+### When to use
 
-- Discover the canonical destination landing URL for a DOI without following HTTP redirects.
-- Identify which registration agency manages a given DOI handle.
-- Retrieve raw Handle System metadata values associated with an identifier.
-- Normalize and inspect arbitrary `doi.org` or `dx.doi.org` links programmatically.
+You hold a DOI (or a doi.org link) and want its canonical landing URL, its registration agency and the raw handle record.
 
 ### Request
 
@@ -87,46 +86,33 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "doi": "10.5334/dsj-2017-040",
+  "doi_url": "https://doi.org/10.5334/dsj-2017-040",
+  "handle": "10.5334/dsj-2017-040",
+  "observed_at_ms": 1790282594130,
+  "registration_agency": "Crossref",
+  "source_url": "https://doi.org/api/handles/10.5334/dsj-2017-040",
+  "url": "http://datascience.codata.org/articles/10.5334/dsj-2017-040/",
+  "value_count": 3,
+  "values": [
     {
-      "alexandriaId": "6a546656d2c215558550f184763bfd3cf120ec274218c8543aef3e2429cb0f01",
-      "capability": "identifiers/resolve",
-      "error": {
-        "code": "invalid_option",
-        "message": "doi-org/resolve: data must NOT have fewer than 1 properties.",
-        "status": 400
-      },
-      "feedbackRef": "aY7ONX5LxPh",
-      "feedbackToken": "v1.WyI2YTU0NjY1NmQyYzIxNTU1ODU1MGYxODQ3NjNiZmQzY2YxMjBlYzI3NDIxOGM4NTQzYWVmM2UyNDI5Y2IwZjAxIiwiZG9pLW9yZyIsImlkZW50aWZpZXJzL3Jlc29sdmUiLDE3OTcxNTA1Mzld.SdcKx...",
-      "provider": "doi-org"
+      "format": "string",
+      "index": 1,
+      "timestamp": "2017-08-18T13:49:50Z",
+      "ttl": 86400,
+      "type": "URL",
+      "value": "http://datascience.codata.org/articles/10.5334/dsj-2017-040/"
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of provider-level execution details and resolution results. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the request execution. |
-| `alexandria[].capability` | Operation name associated with this request, such as `identifiers/resolve`. |
-| `alexandria[].error.code` | Machine-readable error code string indicating the failure category. |
-| `alexandria[].error.message` | Human-readable description of the error or validation failure. |
-| `alexandria[].error.status` | HTTP status code integer associated with the error. |
-| `alexandria[].feedbackRef` | Short tracking reference string used to report issues with this execution. |
-| `alexandria[].provider` | Identifier string for the source provider, such as `doi-org`. |
-
 ### Notes
 
-- Requests must contain exactly one property: either `doi` or `url`. Submitting an empty object results in an HTTP 400 error.
-- The `doi` field accepts plain DOIs (`10.1038/...`), `doi:` URIs, or full `https://doi.org/...` URLs.
-- To retrieve publication records instead of handle routing data, use [doi/metadata](/apis/doi/metadata), or inspect agency details via [doi/registration-agency](/apis/doi/registration-agency).
 - Data comes from DOI and is returned as the source publishes it.
 
 ### Pricing

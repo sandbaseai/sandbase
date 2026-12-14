@@ -2,13 +2,15 @@
 
 `sam-gov/entities-search` · data API · SAM.gov · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Find registrants by name, NAICS or state; use entities_get when you already have a UEI or CAGE.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -66,14 +68,11 @@ Same call via the path form: `POST /v1/api/sam-gov/entities-search` with the bod
 
 ## Details
 
-This endpoint searches public SAM.gov entity registrations and returns details including UEI, CAGE code, business addresses, classification codes, and points of contact. Requests require at least one entity filter, such as a legal business name, NAICS code, city, state, CAGE code, or UEI. Results default to active registrations but can also be filtered for expired records.
+Search SAM.gov entity registrations (the public Entity Management API served keyless from sam.gov) by legal business name, primary or any NAICS code, physical-address state or city, CAGE or UEI, for active (default) or expired registrations. Each record carries UEI, CAGE, legal and DBA name, registration status and dates, exclusion flag, physical and mailing address, entity structure, state of incorporation, business types, primary NAICS and NAICS list, and the government and electronic business points of contact (name, title, address; the public tier has no email or phone). Pages of at most 10; SAM.gov serves at most 10,000 records per query.
 
-### Use cases
+### When to use
 
-- Locate active government contractors operating within a specific state or city.
-- Find registered vendors classified under a particular primary or secondary NAICS industry code.
-- Search for an entity's UEI and physical address using its legal business name.
-- Check registration status across suppliers prior to award or onboarding.
+Find registrants by name, NAICS or state; use entities_get when you already have a UEI or CAGE.
 
 ### Request
 
@@ -103,47 +102,136 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "count": 1,
+  "has_more": false,
+  "next_page": null,
+  "page": 0,
+  "publication_id": "entity-information/v4:2026-10-18",
+  "query": {
+    "cage_code": null,
+    "city": null,
+    "legal_business_name": "moserworks",
+    "naics_code": null,
+    "primary_naics": null,
+    "registration_status": "A",
+    "state": null,
+    "uei_sam": null
+  },
+  "records": [
     {
-      "alexandriaId": "decb3e057a1bdad7814cb4a6dfd24762e2ad372dd9500ba6e17f87c5552b713d",
-      "capability": "opportunities/entities_search",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: give at least one filter: legal_business_name, primary_naics, naics_code, state, city, cage_code or uei_sam",
-        "status": 400
+      "activation_date": "2026-01-09",
+      "business_types": [
+        {
+          "code": "27",
+          "description": "Self Certified Small Disadvantaged Business"
+        }
+      ],
+      "cage_code": "115S3",
+      "congressional_district": "07",
+      "country_of_incorporation_code": "USA",
+      "dba_name": null,
+      "electronic_business_poc": {
+        "address_line1": "10921 36TH AVE NE",
+        "address_line2": null,
+        "city": "SEATTLE",
+        "country_code": "USA",
+        "first_name": "Mary",
+        "last_name": "Moser",
+        "middle_initial": null,
+        "state_or_province_code": "WA",
+        "title": null,
+        "zip_code": "98125",
+        "zip_code_plus4": null
       },
-      "feedbackRef": "aa2puOHBLD1",
-      "feedbackToken": "v1.WyJkZWNiM2UwNTdhMWJkYWQ3ODE0Y2I0YTZkZmQyNDc2MmUyYWQzNzJkZDk1MDBiYTZlMTdmODdjNTU1MmI3MTNkIiwic2FtLWdvdiIsIm9wcG9ydHVuaXRpZXMvZW50aXRpZXNfc2VhcmNoIiwxNzk3MT...",
-      "provider": "sam-gov",
-      "providerRequestId": "9b2719a1-65a7-4651-99d2-2f32520bffa2",
-      "workflowRunId": "9b2719a1-65a7-4651-99d2-2f32520bffa2"
+      "entity_division_name": null,
+      "entity_start_date": "2021-04-01",
+      "entity_structure_code": "2J",
+      "entity_structure_desc": "Sole Proprietorship",
+      "entity_type_desc": "Business or Organization",
+      "entity_url": null,
+      "exclusion_status_flag": "N",
+      "exclusion_url": null,
+      "fiscal_year_end_close_date": "12/31",
+      "government_business_poc": {
+        "address_line1": "10921 36TH AVE NE",
+        "address_line2": null,
+        "city": "SEATTLE",
+        "country_code": "USA",
+        "first_name": "Mary",
+        "last_name": "Moser",
+        "middle_initial": null,
+        "state_or_province_code": "WA",
+        "title": null,
+        "zip_code": "98125",
+        "zip_code_plus4": null
+      },
+      "last_update_date": "2026-01-09",
+      "legal_business_name": "MOSERWORKS LLC",
+      "mailing_address": {
+        "address_line1": "10921 36TH AVE NE",
+        "address_line2": null,
+        "city": "SEATTLE",
+        "country_code": "USA",
+        "state_or_province_code": "WA",
+        "zip_code": "98125",
+        "zip_code_plus4": "7905"
+      },
+      "naics_list": [
+        {
+          "code": "541990",
+          "description": "All Other Professional, Scientific, and Technical Services",
+          "naics_exception": null,
+          "sba_small_business": "Y"
+        }
+      ],
+      "organization_structure_desc": null,
+      "physical_address": {
+        "address_line1": "10921 36TH AVE NE",
+        "address_line2": null,
+        "city": "SEATTLE",
+        "country_code": "USA",
+        "state_or_province_code": "WA",
+        "zip_code": "98125",
+        "zip_code_plus4": "7905"
+      },
+      "primary_naics": "541990",
+      "profit_structure_desc": "For Profit Organization",
+      "psc_list": [],
+      "publication_id": "entity-information/v4:2026-10-18",
+      "purpose_of_registration_code": "Z2",
+      "purpose_of_registration_desc": "All Awards",
+      "registration_date": "2025-01-20",
+      "registration_expiration_date": "2027-01-07",
+      "registration_status": "Active",
+      "retrieved_at": "2026-10-18T22:34:54Z",
+      "sba_business_types": [],
+      "sections_present": {
+        "assertions": true,
+        "core_data": true,
+        "points_of_contact": true
+      },
+      "source_record_id": "WM1KQNQGV7M9",
+      "source_url": "https://sam.gov/api/prod/entity-information/v4/entities?ueiSAM=WM1KQNQGV7M9",
+      "state_of_incorporation_code": "WA",
+      "submission_date": "2026-01-07",
+      "uei_sam": "WM1KQNQGV7M9",
+      "uei_status": "Active"
     }
   ],
-  "creditsCost": 0
+  "result_cap": 10000,
+  "retrieved_at": "2026-10-18T22:34:54Z",
+  "size": 10,
+  "source_url": "https://sam.gov/api/prod/entity-information/v4/entities?legalBusinessName=moserworks&registrationStatus=A&includeSections=entityRegistration,coreData,asserti...",
+  "total_records": 1
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique execution identifier assigned to the platform operation. |
-| `alexandria[].capability` | The specific capability invoked for the request, such as opportunities/entities_search. |
-| `alexandria[].error.code` | Machine-readable error classification code when a query fails validation. |
-| `alexandria[].error.message` | Human-readable description explaining why the search request was rejected. |
-| `alexandria[].error.status` | HTTP status code representing the error state, such as 400 for bad input. |
-| `alexandria[].provider` | Upstream source system providing the data, identified as sam-gov. |
-| `alexandria[].providerRequestId` | Identifier tracking the specific query transaction against the upstream provider. |
-
 ### Notes
 
-- Requests must include at least one filter: legal_business_name, primary_naics, naics_code, state, city, cage_code, or uei_sam.
-- Pagination is 0-based via page and size, with a strict limit of 10 records per page and a maximum index depth of 10,000 (page * size <= 10,000).
-- If you already possess an exact identifier, query [sam-gov/entities-get](/apis/sam-gov/entities-get) instead of performing a broad search.
 - Data comes from SAM.gov and is returned as the source publishes it.
 
 ### Pricing

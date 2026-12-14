@@ -4,12 +4,12 @@ Call 6 Workable endpoints through SandBase with one API key: no separate account
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`workable/board-job`](../models/workable/board-job.md) | Full text of a posting found with search. | $0.01 per call |
-| [`workable/company-jobs`](../models/workable/company-jobs.md) | List every board posting of an employer found through search (pass its company.id) or from a pasted jobs.workable.com/company/ URL. | $0.01 per call |
-| [`workable/employer`](../models/workable/employer.md) | Resolve a careers URL or slug to the employer and learn which country/city, worktype and workplace values employer_jobs can filter on. | $0.01 per call |
-| [`workable/employer-job`](../models/workable/employer-job.md) | Full text, application link and application questions for a job listed by employer_jobs. | $0.01 per call |
-| [`workable/employer-jobs`](../models/workable/employer-jobs.md) | List an employer's open roles when you know its Workable account slug or careers URL. | $0.01 per call |
-| [`workable/search`](../models/workable/search.md) | Discovery across employers. | $0.002 per call |
+| [`workable/board-job`](../models/workable/board-job.md) | Full text of a posting found with search. | about $0.01 per call |
+| [`workable/company-jobs`](../models/workable/company-jobs.md) | List every board posting of an employer found through search (pass its company.id) or from a pasted jobs.workable.com/company/ URL. | about $0.01 per call |
+| [`workable/employer`](../models/workable/employer.md) | Resolve a careers URL or slug to the employer and learn which country/city, worktype and workplace values employer_jobs can filter on. | about $0.01 per call |
+| [`workable/employer-job`](../models/workable/employer-job.md) | Full text, application link and application questions for a job listed by employer_jobs. | about $0.01 per call |
+| [`workable/employer-jobs`](../models/workable/employer-jobs.md) | List an employer's open roles when you know its Workable account slug or careers URL. | about $0.01 per call |
+| [`workable/search`](../models/workable/search.md) | Discovery across employers. | about $0.002 per call |
 
 ## Quick start
 

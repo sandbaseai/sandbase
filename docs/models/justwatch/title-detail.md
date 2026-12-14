@@ -2,13 +2,15 @@
 
 `justwatch/title-detail` · data API · JustWatch · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 After search_titles, or with a pasted justwatch.com URL.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -60,14 +62,11 @@ Same call via the path form: `POST /v1/api/justwatch/title-detail` with the body
 
 ## Details
 
-This API returns detailed metadata for a movie, TV show, or season, including overviews, ratings, external IDs (IMDb, TMDB, Wikidata), cast, crew, and regional streaming offers. Requests require either a JustWatch title ID or a JustWatch page URL. Optional parameters allow localizing text content and selecting the country for streaming availability.
+Full record for a movie, show or season: titles, description, release date, runtime, age certification, production countries, genres, IMDb/TMDB/Wikidata ids, ratings, cast and directors, poster, backdrops, trailers, seasons (for shows), upcoming releases, streaming-chart rank, and the best offers for one country.
 
-### Use cases
+### When to use
 
-- Retrieve complete metadata, cast members, and external database IDs for a movie found via search.
-- Display available streaming, rental, and purchase platforms for a title within a specific country.
-- Extract season identifiers for a television show to prepare subsequent episode queries.
-- Resolve a pasted JustWatch title URL directly into structured media metadata.
+After search_titles, or with a pasted justwatch.com URL. For offers in several countries use title_offers; for episodes use season_episodes with a season id from `seasons`.
 
 ### Request
 
@@ -91,46 +90,137 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "age_certification": "TV-MA",
+  "backdrop_urls": [
+    "https://images.justwatch.com/backdrop/272750278/s1920/slow-horses.jpg"
+  ],
+  "clips": [
     {
-      "alexandriaId": "1bfec6eee82403cbcba3fe56e4f0a0f6a757fdceb7f71bb1a7e7b0f08952c12b",
-      "capability": "streaming-availability/title_detail",
-      "error": {
-        "code": "missing_option",
-        "message": "streaming-availability/title_detail requires one of title_id or url.",
-        "status": 400
-      },
-      "feedbackRef": "aZpNfm4fsr_",
-      "feedbackToken": "v1.WyIxYmZlYzZlZWU4MjQwM2NiY2JhM2ZlNTZlNGYwYTBmNmE3NTdmZGNlYjdmNzFiYjFhN2U3YjBmMDg5NTJjMTJiIiwianVzdHdhdGNoLWNvbSIsInN0cmVhbWluZy1hdmFpbGFiaWxpdHkvdGl0bGVfZG...",
-      "provider": "justwatch-com"
+      "external_id": "O9ZJChzPn0U",
+      "name": "Slow Horses — Official Trailer | Apple TV",
+      "provider": "YOUTUBE",
+      "url": "https://www.youtube.com/watch?v=O9ZJChzPn0U"
     }
   ],
-  "creditsCost": 0
+  "country": "US",
+  "credits": [
+    {
+      "character_name": "",
+      "name": "Adam Randall",
+      "person_id": 248792,
+      "role": "DIRECTOR"
+    }
+  ],
+  "external_ids": {
+    "imdb_id": "tt33097212",
+    "tmdb_id": "95480",
+    "wikidata_id": "Q104880809"
+  },
+  "full_path": "/us/tv-show/slow-horses",
+  "genres": [
+    {
+      "name": "Crime",
+      "short_name": "crm"
+    }
+  ],
+  "id": "ts131317",
+  "language": "en",
+  "max_offer_updated_at": "2026-10-02T21:54:30.254098Z",
+  "object_id": 131317,
+  "object_type": "SHOW",
+  "observed_at_ms": 1790980294315,
+  "offer_count": 8,
+  "offers": [
+    {
+      "available_from": "2026-09-30T00:00:00Z",
+      "available_to": null,
+      "country": "US",
+      "currency": "USD",
+      "date_created": "2026-09-30",
+      "element_count": 6,
+      "id": "b2Z8dHMxMzEzMTc6VVM6YXRwOmZsYXRyYXRlOjRr",
+      "monetization_type": "FLATRATE",
+      "presentation_type": "_4K",
+      "provider": {
+        "clear_name": "Apple TV",
+        "icon_url": "https://images.justwatch.com/icon/338367329/s100/appletvplus.jpeg",
+        "package_id": 350,
+        "short_name": "atp",
+        "slug": "apple-tv-plus",
+        "technical_name": "appletvplus"
+      },
+      "retail_price": null,
+      "retail_price_value": null,
+      "url": "https://tv.apple.com/us/episode/failures-contagious/umc.cmc.72legmwolm5ytctyq637r6x0?at=1000l3V2&ct=app_tvplus&itscg=30200&itsct=justwatch_tv&playableId=tvs...."
+    }
+  ],
+  "original_release_date": "2022-04-01",
+  "original_release_year": 2022,
+  "original_title": "Slow Horses",
+  "poster_url": "https://images.justwatch.com/poster/349310634/s332/slow-horses.jpg",
+  "production_countries": [
+    "GB"
+  ],
+  "runtime": 46,
+  "scoring": {
+    "imdb_score": 8.4,
+    "imdb_votes": 160037,
+    "jw_rating": 0.947973375419,
+    "tmdb_popularity": 211.5623,
+    "tmdb_score": 8,
+    "tomato_meter": 98
+  },
+  "season_number": null,
+  "seasons": [
+    {
+      "full_path": "/us/tv-show/slow-horses/season-6",
+      "id": "tss469359",
+      "is_released": true,
+      "offer_count": 4,
+      "season_number": 6,
+      "title": "Season 6",
+      "total_episode_count": 7,
+      "url": "https://www.justwatch.com/us/tv-show/slow-horses/season-6"
+    }
+  ],
+  "short_description": "Follow a dysfunctional team of MI5 agents—and their obnoxious boss, the notorious Jackson Lamb—as they navigate the espionage world's smoke and mirrors to de...",
+  "show": null,
+  "streaming_chart": {
+    "days_in_top10": 190,
+    "days_in_top100": 1056,
+    "days_in_top1000": 1663,
+    "days_in_top3": 53,
+    "rank": 4,
+    "top_rank": 1,
+    "trend": "DOWN",
+    "trend_difference": -1,
+    "updated_at": "2026-10-02T21:17:29.342Z"
+  },
+  "title": "Slow Horses",
+  "total_episode_count": null,
+  "total_season_count": 6,
+  "upcoming_releases": [
+    {
+      "label": "DATE",
+      "provider": {
+        "clear_name": "Apple TV",
+        "package_id": 350,
+        "short_name": "atp"
+      },
+      "release_date": "2026-10-07",
+      "release_type": "DIGITAL"
+    }
+  ],
+  "url": "https://www.justwatch.com/us/tv-show/slow-horses"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique hex-encoded string identifying the execution attempt. |
-| `alexandria[].capability` | Identifier of the specific provider capability executed. |
-| `alexandria[].error.code` | Machine-readable error code explaining why the query could not be completed. |
-| `alexandria[].error.message` | Human-readable explanation of the validation or processing failure. |
-| `alexandria[].error.status` | HTTP status code representing the error state. |
-| `alexandria[].feedbackRef` | Reference identifier for debugging and tracing request logs. |
-| `alexandria[].provider` | Identifier of the upstream data source handling the request. |
-
 ### Notes
 
-- Requests require either `title_id` (prefixed with `tm` for movies, `ts` for shows, or `tss` for seasons) or a valid JustWatch `url`.
-- `country` must be an ISO 3166-1 alpha-2 uppercase string (such as `US` or `DE`), and `language` must be an ISO 639-1 lowercase string (such as `en`).
-- To view streaming availability across multiple countries simultaneously, query [justwatch/title-offers](/apis/justwatch/title-offers).
-- To fetch individual episode breakdowns using a season ID from this response, use [justwatch/season-episodes](/apis/justwatch/season-episodes).
 - Data comes from JustWatch and is returned as the source publishes it.
 
 ### Pricing

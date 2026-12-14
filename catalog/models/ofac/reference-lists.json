@@ -34,10 +34,12 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.01
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
   },
-  "readme": "# OFAC Sanctions Reference Lists API\n\nThe Sanctions List Service reference vocabularies: every sanctions program code (GET /sanctions-programs) and every sanctions list name (GET /sanctions-lists), as the service returns them. Program codes are the values `search.programs` accepts (the search form offers a subset) and the codes printed in results and records.\n\n## When to use\n\nBefore filtering by program, or to map a program code or list name seen in a record.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ofac/reference-lists\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"lists\": [\n    \"SDN List\"\n  ],\n  \"observed_at_ms\": 1791163808423,\n  \"programs\": [\n    \"CUBA\"\n  ],\n  \"source_url\": \"https://sanctionslistservice.ofac.treas.gov/sanctions-programs\"\n}\n```\n\n## Notes\n\n- Data comes from OFAC Sanctions and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "readme": "# OFAC Sanctions Reference Lists API\n\nThe Sanctions List Service reference vocabularies: every sanctions program code (GET /sanctions-programs) and every sanctions list name (GET /sanctions-lists), as the service returns them. Program codes are the values `search.programs` accepts (the search form offers a subset) and the codes printed in results and records.\n\n## When to use\n\nBefore filtering by program, or to map a program code or list name seen in a record.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ofac/reference-lists\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"lists\": [\n    \"SDN List\"\n  ],\n  \"observed_at_ms\": 1797196990464,\n  \"programs\": [\n    \"CUBA\"\n  ],\n  \"source_url\": \"https://sanctionslistservice.ofac.treas.gov/sanctions-programs\"\n}\n```\n\n## Notes\n\n- Data comes from OFAC Sanctions and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/ofac/reference-lists",
   "created_at": "2026-12-13T21:13:30.768Z"
 }

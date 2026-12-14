@@ -2,13 +2,15 @@
 
 `etsy/listing-variations` · data API · Etsy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 A listing shows has_variation_pricing or you need the option values a buyer can pick.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -62,14 +64,11 @@ Same call via the path form: `POST /v1/api/etsy/listing-variations` with the bod
 
 ## Details
 
-This endpoint returns selectable variation options—such as sizes, materials, or finishes—for an Etsy listing, along with their availability and prices in a specified currency. It requires a numeric `listing_id` and accepts an optional `currency` code. It is used when an item indicates variation pricing or when full buyer configuration options are needed.
+Variation properties of a listing (for example size or finish) with each value's availability and its price and price difference in the requested currency. Values carry undiscounted list prices; during a sale apply the listing's discount. has_variation_pricing is derived from the prices themselves, and prices_exact is false when Etsy marks the listing variation-priced but posts the same base price for every option. An empty properties list means the listing has no variations.
 
-### Use cases
+### When to use
 
-- Displaying selectable product attributes like size and color on an item detail page.
-- Calculating price adjustments across different listing configurations.
-- Checking item stock availability for specific option combinations.
-- Auditing list prices for each variation tier across a merchant's inventory.
+A listing shows has_variation_pricing or you need the option values a buyer can pick. Needs a listing id from listing or similar_listings.
 
 ### Request
 
@@ -91,68 +90,50 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "currency": "USD",
+  "has_variation_pricing": true,
+  "listing_id": 1582028184,
+  "observed_at_ms": 1789767410794,
+  "prices_exact": true,
+  "properties": [
     {
-      "alexandriaId": "b2ab000b29c629a58310cd93ba0604e950d17d426e15ca65cc47f05f19846dae",
-      "capability": "listings/listing_variations",
-      "error": {
-        "code": "not_found",
-        "message": "The workflow could not find that resource.",
-        "status": 404
-      },
-      "feedbackRef": "ayXWaW49uqE",
-      "feedbackToken": "v1.WyJiMmFiMDAwYjI5YzYyOWE1ODMxMGNkOTNiYTA2MDRlOTUwZDE3ZDQyNmUxNWNhNjVjYzQ3ZjA1ZjE5ODQ2ZGFlIiwiZXRzeS1jb20iLCJsaXN0aW5ncy9saXN0aW5nX3ZhcmlhdGlvbnMiLDE3OTcxNT...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
+      "name": "Lid type finish",
+      "property_id": 513,
+      "type": "ListingMetadata_Variation_Custom1",
+      "values": [
+        {
+          "image_id": null,
+          "is_available": true,
+          "listing_variation_id": 3986098762,
+          "price": {
+            "amount": "27.00",
+            "amount_minor": 2700,
+            "currency": "USD",
+            "formatted": "$27.00"
           },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
+          "price_diff": {
+            "amount": "4.00",
+            "amount_minor": 400,
+            "currency": "USD",
+            "formatted": "$4.00"
+          },
+          "value": "W/rhinestones",
+          "value_id": 117815404815
         }
-      },
-      "provider": "etsy-com",
-      "providerRequestId": "503b1ad1-a441-4aa0-9649-38ee5cdad985",
-      "workflowRunId": "503b1ad1-a441-4aa0-9649-38ee5cdad985"
+      ]
     }
   ],
-  "creditsCost": 0
+  "property_count": 1,
+  "url": "https://www.etsy.com/listing/1582028184/"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `creditsCost` | The credit cost charged for this request. |
-| `alexandria[].alexandriaId` | A unique identifier for the execution record. |
-| `alexandria[].capability` | The capability executed for the request, identifying the specific operation. |
-| `alexandria[].provider` | The provider name associated with the listing data. |
-| `alexandria[].error.code` | A short error string indicating the failure reason, such as `not_found`. |
-| `alexandria[].error.message` | A human-readable explanation of why the resource could not be returned. |
-| `alexandria[].error.status` | The HTTP status code associated with the error condition. |
-| `alexandria[].workflowRunId` | The unique identifier tracking the automated run. |
-
 ### Notes
 
-- Obtain the required `listing_id` using [etsy/listing](/apis/etsy/listing) or [etsy/similar-listings](/apis/etsy/similar-listings).
-- Prices returned are undiscounted base list prices; active shop discounts must be applied manually from the primary listing details.
-- A listing without options will return an empty properties array, and `prices_exact` indicates whether variations have distinct pricing.
-- The `currency` parameter can be passed to convert returned variation prices into a specific currency code (e.g., USD).
 - Data comes from Etsy and is returned as the source publishes it.
 
 ### Pricing

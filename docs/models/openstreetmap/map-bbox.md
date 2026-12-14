@@ -2,13 +2,15 @@
 
 `openstreetmap/map-bbox` · data API · OpenStreetMap · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 A complete dump of a block or plaza for a local database; for category queries over a larger area use `search_elements`.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -59,14 +61,11 @@ Same call via the path form: `POST /v1/api/openstreetmap/map-bbox` with the body
 
 ## Details
 
-This API downloads all OpenStreetMap elements within a specified bounding box, including nodes, ways, and relations. It requires either a bounding box coordinate string (`bbox`) or a full OpenStreetMap map endpoint link (`url`). The response includes map elements alongside Open Database License (ODbL) attribution.
+Download every element in a small bounding box from the OSM API v0.6 (`GET /api/0.6/map.json?bbox=`): all nodes inside, the ways that reference them (with their nodes) and the relations that reference those. Source limits: area at most 0.25 square degrees and at most 50 000 nodes, otherwise the source rejects the request (`invalid_input`). `include_untagged: false` drops nodes without tags from the output (way geometry nodes) to keep it small. Give `bbox`, or a pasted map URL in `url`. The output carries the ODbL `attribution`.
 
-### Use cases
+### When to use
 
-- Populate a local spatial database with full map data for a single city block or town square.
-- Extract complete geometry and relation structures for buildings and pathways in a small neighborhood.
-- Download raw feature data within a small defined perimeter to render custom local offline map tiles.
-- Inspect all active map features and relations across a specific intersection for urban planning analysis.
+A complete dump of a block or plaza for a local database; for category queries over a larger area use `search_elements`.
 
 ### Request
 
@@ -89,49 +88,48 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "attribution": "Data © OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+  "bounds": {
+    "max_lat": -30.0329,
+    "max_lon": -51.2301,
+    "min_lat": -30.0333,
+    "min_lon": -51.2306
+  },
+  "count": 10,
+  "elements": [
     {
-      "alexandriaId": "1af8d89d9ee198ad837b87127eccd273c86bd137f18007a381a5fee09e0af710",
-      "capability": "places/map_bbox",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: provide `bbox`, or a `url` like https://api.openstreetmap.org/api/0.6/map.json?bbox=..",
-        "status": 400
+      "changeset": 40770387,
+      "id": 4305250709,
+      "lat": -30.0330436,
+      "lon": -51.2304791,
+      "members": null,
+      "nodes": null,
+      "tags": {
+        "natural": "tree"
       },
-      "feedbackRef": "anvMbZyLkRY",
-      "feedbackToken": "v1.WyIxYWY4ZDg5ZDllZTE5OGFkODM3Yjg3MTI3ZWNjZDI3M2M4NmJkMTM3ZjE4MDA3YTM4MWE1ZmVlMDllMGFmNzEwIiwib3BlbnN0cmVldG1hcC1vcmciLCJwbGFjZXMvbWFwX2Jib3giLDE3OTcxNjc4NT...",
-      "provider": "openstreetmap-org",
-      "providerRequestId": "d67951df-b3f9-44df-b1d4-a0259f85c9ce",
-      "workflowRunId": "d67951df-b3f9-44df-b1d4-a0259f85c9ce"
+      "timestamp": "2016-07-15T23:05:16Z",
+      "type": "node",
+      "uid": 1852029,
+      "url": "https://www.openstreetmap.org/node/4305250709",
+      "user": "smaprs",
+      "version": 1,
+      "visible": true
     }
   ],
-  "creditsCost": 0
+  "node_count": 61,
+  "observed_at_ms": 1790759267160,
+  "relation_count": 0,
+  "source_url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-51.2306%2C-30.0333%2C-51.2301%2C-30.0329",
+  "way_count": 8
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | A list containing operation result objects and service execution metadata. |
-| `alexandria[].alexandriaId` | A unique 64-character hexadecimal identifier assigned to this operation. |
-| `alexandria[].capability` | The name of the executed service operation, such as 'places/map_bbox'. |
-| `alexandria[].error.code` | A machine-readable error code indicating why the request could not be processed. |
-| `alexandria[].error.message` | A human-readable string explaining the validation or execution error. |
-| `alexandria[].error.status` | The HTTP status code associated with the error response, such as 400. |
-| `alexandria[].provider` | The underlying service source name, such as 'openstreetmap-org'. |
-| `alexandria[].workflowRunId` | A UUID string identifying the workflow execution run for the request. |
-
 ### Notes
 
-- Coordinates in the `bbox` parameter must follow the standard WGS84 decimal format `min_lon,min_lat,max_lon,max_lat`.
-- Requests are limited to a maximum bounding area of 0.25 square degrees and up to 50,000 nodes; exceeding these thresholds returns an invalid input error.
-- Setting `include_untagged` to `false` reduces response size by stripping out nodes that do not contain tags, such as interior way vertices.
-- To retrieve individual elements or version histories outside a bounding box, use [openstreetmap/get-element](/apis/openstreetmap/get-element) or [openstreetmap/element-history](/apis/openstreetmap/element-history).
 - Data comes from OpenStreetMap and is returned as the source publishes it.
 
 ### Pricing

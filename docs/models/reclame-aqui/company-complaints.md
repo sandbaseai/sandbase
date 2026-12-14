@@ -2,13 +2,15 @@
 
 `reclame-aqui/company-complaints` · data API · Reclame Aqui · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 List or paginate a company's complaints.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -66,14 +68,11 @@ Same call via the path form: `POST /v1/api/reclame-aqui/company-complaints` with
 
 ## Details
 
-Returns a paginated list of public complaints filed against a company on Reclame Aqui, ordered newest first. It supports status tab filters (such as unanswered, answered, and solved) as well as category, product, and problem facets. Requests require either a numeric company ID or the company profile shortname.
+One page of a company's public complaints (iosearch companyComplains), newest first, with the site's tabs: all, unanswered (nao respondidas), answered (respondidas), evaluated (avaliadas), solved (resolvidas) and unsolved (nao resolvidas), plus optional category, product type and problem type filters whose ids come from the facets in the response. Each complaint carries id, title, masked public text, status, solved/evaluated flags, consumer score, location, created date and its page URL. Takes the numeric company id or resolves a shortname first. When Cloudflare challenges the complaints API, the all, answered, evaluated, solved and unsolved tabs are served from the site's complaints list pages (same fields, a source_fallback warning). The answered tab is the page's respondidas list, `?status=ANSWERED` (answered and not yet evaluated). The unanswered tab has no list page; when companyComplains is challenged it is read from the site's search index for common words, merged newest first (index_fallback warning, partial coverage, total a lower bound). If the index is challenged too it fails upstream_blocked, retryable after 10 s. A remaining block on any other tab is upstream_blocked, retryable after 10 s. If the call deadline runs out between list pages, the rows read so far are returned with partial coverage and a deadline_partial warning. An unparseable complaint is skipped and named (skipped_complaint); the rest of the page is returned. A short list page is not the end of the list while more rows exist. companyComplains serves only the newest 255 complaints: offset >= 255 is an upstream_window warning, not no_results. created_from and created_to (YYYY-MM-DD or YYYY-MM-DDTHH:MM:SS, inclusive) are sent as createdFrom/createdTo and, if that 500s, applied to the rows returned. They do not move the 255-row window. A page reaching a complaint older than created_from has no next_page. Warnings are also returned in data.warnings.
 
-### Use cases
+### When to use
 
-- Audit recent consumer complaints and monitor response statuses for a specific company profile.
-- Track unresolved or unanswered complaints to prioritize customer support escalations.
-- Categorize customer service issues by filtering against company-specific problem and product types.
-- Gather consumer feedback scores and resolution flags to benchmark brand reputation.
+List or paginate a company's complaints. Pass company_id from search_companies or company (or shortname). Use page for the next page while next_page is set.
 
 ### Request
 
@@ -103,50 +102,75 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "company_id": "29266",
+  "company_name": "Magazine Luiza - Loja Online",
+  "company_shortname": "magazine-luiza-loja-online",
+  "complaints": [
     {
-      "alexandriaId": "4cada34d4a6d67883bc27533444225a1940174a72c158c5bf6601e0fc1d24a37",
-      "capability": "complaints/company_complaints",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: one of `company_id` or `shortname` is required",
-        "status": 400
-      },
-      "feedbackRef": "aIX6t84CLsB",
-      "feedbackToken": "v1.WyI0Y2FkYTM0ZDRhNmQ2Nzg4M2JjMjc1MzM0NDQyMjVhMTk0MDE3NGE3MmMxNThjNWJmNjYwMWUwZmMxZDI0YTM3IiwicmVjbGFtZWFxdWktY29tLWJyIiwiY29tcGxhaW50cy9jb21wYW55X2NvbXBsYW...",
-      "provider": "reclameaqui-com-br",
-      "providerRequestId": "a1f3923d-b07b-4005-b8b1-aa7d92af56ae",
-      "workflowRunId": "a1f3923d-b07b-4005-b8b1-aa7d92af56ae"
+      "category_id": null,
+      "company_id": "29266",
+      "company_name": "Magazine Luiza - Loja Online",
+      "company_shortname": "magazine-luiza-loja-online",
+      "created": "2026-09-22T00:06:49",
+      "deal_again": null,
+      "description": "<br/>Fiz uma compra dia 05/09 ,e no dia 11/09 foi cancelado a compra mas até agora nada do meu reembolso",
+      "evaluated": false,
+      "id": "clOOck1KWrpbbqp4",
+      "interaction_count": 0,
+      "legacy_id": 259695969,
+      "modified": "2026-09-22T00:20:35",
+      "problem_type_id": null,
+      "product_type_id": null,
+      "score": null,
+      "solved": false,
+      "status": "PENDING",
+      "title": "Reembolso",
+      "url": "https://www.reclameaqui.com.br/magazine-luiza-loja-online/reembolso_clOOck1KWrpbbqp4/",
+      "user_city": "Embu das Artes",
+      "user_state": "SP"
     }
   ],
-  "creditsCost": 0
+  "count": 3,
+  "country": "BR",
+  "facets": {
+    "categories": [
+      {
+        "count": 135687,
+        "id": "0000000000000060",
+        "name": "Eletrodomésticos"
+      }
+    ],
+    "problems": [
+      {
+        "count": 223660,
+        "id": "0000000000000001",
+        "name": "Atraso na entrega"
+      }
+    ],
+    "products": [
+      {
+        "count": 102449,
+        "id": "0000000000000000",
+        "name": "Outro Tipo de produto/Serviço"
+      }
+    ]
+  },
+  "language": "pt-BR",
+  "next_page": 2,
+  "observed_at_ms": 1790047693799,
+  "page": 1,
+  "page_size": 3,
+  "status": "all",
+  "total": 1078185
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | Array of execution results and diagnostic metadata returned for the request. |
-| `alexandria[].alexandriaId` | Unique internal identifier for the platform operation. |
-| `alexandria[].capability` | Name of the capability executed, such as complaints/company_complaints. |
-| `alexandria[].error.code` | Machine-readable error string indicating the reason for failure. |
-| `alexandria[].error.message` | Human-readable description of why the request failed or was rejected. |
-| `alexandria[].error.status` | HTTP status code representing the error state, such as 400. |
-| `alexandria[].feedbackRef` | Reference token used for feedback and tracking upstream responses. |
-| `alexandria[].provider` | Origin platform identifier, reclameaqui-com-br. |
-| `alexandria[].workflowRunId` | UUID identifying the specific workflow execution run. |
-
 ### Notes
 
-- Either `company_id` (discoverable via [reclame-aqui/search-companies](/apis/reclame-aqui/search-companies) or [reclame-aqui/company](/apis/reclame-aqui/company)) or `shortname` must be provided in the request body.
-- The upstream complaint service only exposes the newest 255 complaints; setting an offset beyond 255 returns an upstream window warning rather than additional older complaints.
-- Date filters `created_from` and `created_to` accept `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS` formats and filter within the available 255-complaint window without extending into older history.
-- Paginate using the 1-based `page` parameter alongside `page_size`, continuing as long as `next_page` is present in the response.
 - Data comes from Reclame Aqui and is returned as the source publishes it.
 
 ### Pricing

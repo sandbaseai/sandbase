@@ -2,13 +2,15 @@
 
 `espn/power-index` · data API · ESPN · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Read ESPN's BPI/FPI rating, projected record, projected tournament seed/S-curve position, playoff and title probabilities for a league or one team; the quantitative 'how good / how likely' question `team` and…
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -70,14 +72,11 @@ Same call via the path form: `POST /v1/api/espn/power-index` with the body above
 
 ## Details
 
-The ESPN Power Index API returns quantitative team ratings, projected records, strength-of-schedule metrics, and simulation probabilities such as BPI for college basketball or FPI for football. Requests require a valid sport and league slug, with optional parameters for filtering by conference, selecting a specific team, specifying a season, or sorting results. Unsupported combinations or leagues return a 404 not_found error status.
+ESPN's power index (BPI for men's college basketball, FPI for college football and the NFL) from `site.web.api.espn.com/apis/fitt/v3/sports/{sport}/{league}/powerindex`: ratings, projected records, strength of schedule and ESPN's simulation probabilities, one row per team, columns driven by the response's own glossary (`categories[].columns`). Men's college basketball exposes `bpi` (rating, rank, projected W-L, chance to win the conference), `resume` (SOR rank, projected NCAA tournament seed and S-curve position once the season is under way) and `tournament` (seed, region, chance to reach each round and win the title; populated from Selection Sunday on, `null` before). Football exposes `probmakeplayoffs`, `probwinconf`, `probwintitle` etc. ESPN posts no direct 'chance to make the NCAA tournament' column for basketball: `resume.projectedtournamentseed` / `projectedtournamentorder` (null = outside ESPN's projected field) is the closest signal. Supports page/limit, a `conference` group filter, ESPN sort keys and a one-team lookup by `team_id`. Unsupported leagues (womens-college-basketball, nba, ...) are `not_found`.
 
-### Use cases
+### When to use
 
-- Retrieve men's college basketball BPI ratings and projected tournament seedings for all Division I teams.
-- Fetch college football FPI metrics to evaluate playoff and conference championship probabilities.
-- Look up projected regular-season win-loss totals and strength-of-schedule rankings for a single team using its team ID.
-- Rank NFL teams by their probability of making the playoffs or winning their division.
+Read ESPN's BPI/FPI rating, projected record, projected tournament seed/S-curve position, playoff and title probabilities for a league or one team; the quantitative 'how good / how likely' question `team` and `standings` cannot answer.
 
 ### Request
 
@@ -105,68 +104,108 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "categories": [
     {
-      "alexandriaId": "82aa770639e0e4d268224a361c89e74e960ebcaed9c246fdd0bec5eb836ba0ef",
-      "capability": "sports-data/power_index",
-      "error": {
-        "code": "not_found",
-        "message": "The workflow could not find that resource.",
-        "status": 404
-      },
-      "feedbackRef": "awCoiXtBY_W",
-      "feedbackToken": "v1.WyI4MmFhNzcwNjM5ZTBlNGQyNjgyMjRhMzYxYzg5ZTc0ZTk2MGViY2FlZDljMjQ2ZmRkMGJlYzVlYjgzNmJhMGVmIiwiZXNwbi1jb20iLCJzcG9ydHMtZGF0YS9wb3dlcl9pbmRleCIsMTc5NzE1MDU0NF...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
+      "columns": [
+        {
+          "description": "Basketball Power Index measures a team's true strength going forward; expected point margin per 70 possessions vs an average opponent on a neutral court. BPI...",
+          "display_name": "BPI",
+          "name": "bpi"
         }
-      },
-      "provider": "espn-com",
-      "providerRequestId": "ddb7dd6b-2679-4e47-bd9f-3e2132091512",
-      "workflowRunId": "ddb7dd6b-2679-4e47-bd9f-3e2132091512"
+      ],
+      "display_name": "BPI",
+      "name": "bpi"
     }
   ],
-  "creditsCost": 0
+  "conference": "50",
+  "current_season": {
+    "display_name": "2026-27",
+    "end_date": "2027-04-07T06:59:00.000+00:00",
+    "start_date": "2026-07-13T07:00:00.000+00:00",
+    "type_id": 2,
+    "type_name": "Regular Season",
+    "year": 2027
+  },
+  "last_updated": "2026-11-17T09:08Z",
+  "league": "mens-college-basketball",
+  "next_page": null,
+  "observed_at_ms": 1794927212418,
+  "pagination": {
+    "count": 365,
+    "limit": 400,
+    "page": 1,
+    "pages": 1
+  },
+  "requested_season": {
+    "display_name": "2026-27",
+    "end_date": "2027-04-07T06:59:00.000+00:00",
+    "start_date": "2026-07-13T07:00:00.000+00:00",
+    "type_id": 2,
+    "type_name": "Regular Season",
+    "year": 2027
+  },
+  "sort": {
+    "direction": "desc",
+    "stat": "bpi.bpi"
+  },
+  "sport": "basketball",
+  "teams": [
+    {
+      "abbreviation": "USC",
+      "categories": [
+        {
+          "display_name": "BPI",
+          "name": "bpi",
+          "stats": [
+            {
+              "display": "14.8",
+              "display_name": "BPI",
+              "name": "bpi",
+              "rank": "23rd",
+              "value": 14.8158
+            }
+          ]
+        }
+      ],
+      "display_name": "USC Trojans",
+      "group": {
+        "abbreviation": "big10",
+        "id": "7",
+        "is_conference": true,
+        "name": "Big Ten Conference",
+        "parent_id": "50",
+        "short_name": "Big Ten"
+      },
+      "name": "Trojans",
+      "nickname": "USC",
+      "polls": [
+        {
+          "current": 18,
+          "name": "AP Top 25",
+          "points": 341,
+          "previous": 21,
+          "short_name": "AP Poll",
+          "type": "ap"
+        }
+      ],
+      "rank": 23,
+      "rank_display": "23",
+      "short_display_name": "USC",
+      "slug": "usc-trojans",
+      "team_id": "30",
+      "uid": "s:40~l:41~t:30",
+      "url": "https://www.espn.com/mens-college-basketball/team/_/id/30/usc-trojans"
+    }
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].capability` | The internal capability name executing the request, such as sports-data/power_index. |
-| `alexandria[].error.code` | Short machine-readable error string indicating the failure reason, such as not_found. |
-| `alexandria[].error.message` | Human-readable explanation of why the API request failed. |
-| `alexandria[].error.status` | HTTP status code corresponding to the error outcome, such as 404. |
-| `alexandria[].feedbackToken` | Token used for reporting feedback or errors related to the execution step. |
-| `alexandria[].provider` | The upstream provider name supplying the sports data (espn-com). |
-| `alexandria[].workflowRunId` | UUID tracking the execution run of the workflow. |
-| `creditsCost` | Integer balance cost deducted for running the query, typically 0 on failed lookups. |
-
 ### Notes
 
-- Only leagues with active power index systems are supported: 'mens-college-basketball' under 'basketball', and 'college-football' or 'nfl' under 'football'; others return a 404 error.
-- You can request specific single-team metrics by passing `team_id`, but it cannot be combined with the `page` or `limit` parameters.
-- Sort expressions must follow the format `category.stat:direction` (for example, `fpi.probmakeplayoffs:desc` or `resume.projectedtournamentorder:asc`).
-- For basic team metadata and traditional standings rather than predictive simulations, query [espn/team](/apis/espn/team).
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

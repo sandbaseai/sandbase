@@ -2,13 +2,15 @@
 
 `scrapecreators/youtube-channel-videos` · data API · ScrapeCreators · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.002 per call · **Modes:** sync
+**Price:** about $0.002 per call · **Modes:** sync
 
 Fetches a paginated list of videos uploaded by a YouTube channel, including each video's title, URL, thumbnail, view count (views), post date, duration, and description.
 
 ## Pricing
 
-- **$0.002 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.002)`
 
 ## Call it
 
@@ -90,26 +92,45 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "channels": [],
+  "continuationToken": "4qmFsgKzCxIYVUNMQV9EaVIxRmZLTnZqdVVwQkhteWxRGpYLOGdhcUNCcW5DSHFrQ0RxaENBb2tObVZoTnpVME5ETXRNREF3TUMweU9ETXlMVGd3TkRNdFpEUm1OVFEzWmprd056UTBFdmdIUVZkV05XUldTM...",
+  "lives": [],
+  "playlists": [],
+  "shelves": [],
+  "shorts": [],
+  "success": true,
   "videos": [
     {
-      "type": "<type>",
-      "id": "<id>",
-      "url": "<url>",
-      "title": "<title>",
-      "description": "<description>",
-      "thumbnail": "<thumbnail>",
-      "channel": {},
-      "viewCountText": "<viewCountText>",
-      "viewCountInt": 0,
-      "publishedTimeText": "<publishedTimeText>",
-      "publishedTime": "<publishedTime>",
-      "lengthText": "<lengthText>",
-      "lengthSeconds": 0,
-      "badges": []
+      "badges": [],
+      "channel": {
+        "handle": "NASA",
+        "id": "UCLA_DiR1FfKNvjuUpBHmylQ",
+        "thumbnail": "https://yt3.googleusercontent.com/eIf5fNPcIcj9ig-wZBeq4stFy1lgjWTW1nLT5dYlFkHZprZ03QBiMcbpwNMB6XSBjrSFGtAGQg=s160-c-k-c0x00ffffff-no-rj",
+        "title": "NASA"
+      },
+      "commentCountInt": null,
+      "description": "What mysteries lie within Jupiter's moon, Europa?\n\nOur Europa Clipper spacecraft is on its way to find out. Europa Clipper lifted off from Earth in 2024 and ...",
+      "durationFormatted": "01:02:47",
+      "durationMs": 3767000,
+      "genre": "Science & Technology",
+      "id": "Lbnb_HZP9io",
+      "lengthSeconds": 3767,
+      "lengthText": "1:02:47",
+      "likeCountInt": 21549,
+      "likeCountText": "21549",
+      "publishDate": "2026-12-03T12:59:53-08:00",
+      "publishedTime": "2026-12-03T21:23:47.225Z",
+      "publishedTimeText": "10 days ago",
+      "thumbnail": "https://i.ytimg.com/vi/Lbnb_HZP9io/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBqlfaWb-OAvPkOiaobGhQsa4MMiQ",
+      "title": "The Europa Concept (Full Documentary)",
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=Lbnb_HZP9io",
+      "viewCountInt": 1512218,
+      "viewCountText": "1,512,218"
     }
   ]
 }

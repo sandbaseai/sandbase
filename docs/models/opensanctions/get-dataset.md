@@ -2,13 +2,15 @@
 
 `opensanctions/get-dataset` · data API · OpenSanctions · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 With a dataset name from list_datasets, search facets or an entity's data sources.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -86,7 +88,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -100,48 +102,48 @@ Example response published by the data provider, trimmed: lists keep their first
     "start": "2015-12-05"
   },
   "dataset": "us_ofac_sdn",
-  "delta_url": "https://data.opensanctions.org/artifacts/us_ofac_sdn/20261004201005-mwi/delta.json",
+  "delta_url": "https://data.opensanctions.org/artifacts/us_ofac_sdn/20261213201005-krh/delta.json",
   "deprecated": false,
   "description": "As part of its enforcement efforts, OFAC publishes a list of individuals and\ncompanies owned or controlled by, or acting for or on behalf of, targeted\ncountr...",
-  "entity_count": 72739,
+  "entity_count": 73279,
   "hidden": false,
-  "index_url": "https://data.opensanctions.org/artifacts/us_ofac_sdn/20261004201005-mwi/index.json",
+  "index_url": "https://data.opensanctions.org/artifacts/us_ofac_sdn/20261213201005-krh/index.json",
   "issue_count": 0,
-  "last_change": "2026-10-02T16:10:04",
-  "last_export": "2026-10-04T20:10:05",
-  "observed_at_ms": 1791150992105,
+  "last_change": "2026-12-10T16:10:04",
+  "last_export": "2026-12-13T20:10:05",
+  "observed_at_ms": 1797196977095,
   "publisher": {
     "acronym": "OFAC",
     "country": "us",
     "country_label": "United States",
-    "description": "OFAC is a divison of the United States Department of the Treasury that administers and enforces economic and trade sanctions based on US foreign policy and n...",
+    "description": "OFAC is a division of the United States Department of the Treasury that administers and enforces economic and trade sanctions based on US foreign policy and ...",
     "name": "Office of Foreign Assets Control",
     "official": true,
-    "url": "https://www.treasury.gov/"
+    "url": "https://ofac.treasury.gov/"
   },
   "resources": [
     {
-      "checksum": "c883cd8d3d3104374b6f5ab29451cb0ef97f22b1",
+      "checksum": "1c541001d5ab08b4a50b30d1b2cf485e7658e4cd",
       "mime_type": "application/json+ftm",
       "name": "entities.ftm.json",
-      "size": 53288650,
+      "size": 53766724,
       "title": "FollowTheMoney entities",
-      "url": "https://data.opensanctions.org/artifacts/us_ofac_sdn/20261004201005-mwi/entities.ftm.json"
+      "url": "https://data.opensanctions.org/artifacts/us_ofac_sdn/20261213201005-krh/entities.ftm.json"
     }
   ],
   "source_url": "https://www.treasury.gov/resource-center/sanctions/Pages/default.aspx",
-  "statistics_url": "https://data.opensanctions.org/artifacts/us_ofac_sdn/20261004201005-mwi/statistics.json",
+  "statistics_url": "https://data.opensanctions.org/artifacts/us_ofac_sdn/20261213201005-krh/statistics.json",
   "summary": "The primary United States' sanctions list, specially designated nationals (SDN) part.\n",
   "tags": [
     "list.sanction"
   ],
-  "target_count": 20451,
-  "thing_count": 38426,
+  "target_count": 20616,
+  "thing_count": 38538,
   "title": "US OFAC Specially Designated Nationals (SDN) List",
   "type": "source",
-  "updated_at": "2026-10-04T20:10:05",
+  "updated_at": "2026-12-13T20:10:05",
   "url": "https://www.opensanctions.org/datasets/us_ofac_sdn/",
-  "version": "20261004201005-mwi"
+  "version": "20261213201005-krh"
 }
 ```
 

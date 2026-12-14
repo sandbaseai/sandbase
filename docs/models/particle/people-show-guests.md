@@ -2,13 +2,15 @@
 
 `particle/people-show-guests` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Use for who has been on a show and how often.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -63,14 +65,11 @@ Same call via the path form: `POST /v1/api/particle/people-show-guests` with the
 
 ## Details
 
-Returns the identified guests of a podcast show grouped by individual, including appearance counts and their first and last appearance dates. The endpoint requires a podcast slug, Particle ID, or numeric Apple collection ID as the `id` parameter. Slugs must be obtained directly from search or lookup endpoints rather than constructed manually.
+The identified guests of the show, grouped by person, with per-show appearance counts and first and last dates.
 
-### Use cases
+### When to use
 
-- Identify frequent repeat guests across a podcast's broadcast history.
-- Find the first and most recent appearance dates for specific podcast interviewees.
-- Evaluate historical guest demographics and expertise areas before pitching new topics.
-- Audit guest frequency to avoid rebooking recent interviewees too quickly.
+Use for who has been on a show and how often. For who it could book next use people/show-recommended-guests.
 
 ### Request
 
@@ -93,65 +92,28 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "8fdf0ca5085a4d4bfb9aa35aaa47239e5d5e4e1a0feccf79448b121f7071f1cd",
-      "capability": "people/show-guests",
-      "error": {
-        "code": "not_found",
-        "message": "Particle has no record with this id. Take ids and slugs from a search response.",
-        "status": 404
-      },
-      "feedbackRef": "a9INXBaZmtq",
-      "feedbackToken": "v1.WyI4ZmRmMGNhNTA4NWE0ZDRiZmI5YWEzNWFhYTQ3MjM5ZTVkNWU0ZTFhMGZlY2NmNzk0NDhiMTIxZjcwNzFmMWNkIiwicGFydGljbGUiLCJwZW9wbGUvc2hvdy1ndWVzdHMiLDE3OTcxODA5MjRd.mENAw...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "particle",
-      "providerRequestId": "e1f354e9-22ea-43f3-b6aa-945002b61f39"
+      "id": "<id>",
+      "slug": "<slug>",
+      "name": "<name>",
+      "description": "<description>",
+      "image_url": "<image_url>",
+      "appearance_count": 0,
+      "distinct_podcasts": 0,
+      "first_appearance_at": "<first_appearance_at>",
+      "last_appearance_at": "<last_appearance_at>"
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of response objects containing query execution details, provider metadata, and payload results. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier assigned to the request execution. |
-| `alexandria[].capability` | Identifier of the requested capability, such as 'people/show-guests'. |
-| `alexandria[].error.code` | Machine-readable error string indicating the failure reason, such as 'not_found'. |
-| `alexandria[].error.message` | Human-readable explanation of why the query failed and recommended remediation steps. |
-| `alexandria[].error.status` | Standard HTTP status code representing the outcome of the capability call, such as 404. |
-| `alexandria[].provider` | Backend service identifier that processed the guest data request. |
-
 ### Notes
 
-- Use IDs or slugs obtained directly from [particle/podcasts-search](/apis/particle/podcasts-search); constructed slugs will return a 404 error.
-- Paginate using the opaque `cursor` string received from a previous response while preserving all other request parameters.
-- To discover prospective booking targets rather than past guests, query [particle/people-show-recommended-guests](/apis/particle/people-show-recommended-guests).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -2,13 +2,15 @@
 
 `particle/advertising-company-placements` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.05 per call · **Modes:** sync
+**Price:** about $0.05 per call · **Modes:** sync
 
 Use for the feed of a company's actual ad reads, episode by episode, to read or audit them.
 
 ## Pricing
 
-- **$0.05 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.05)`
 
 ## Call it
 
@@ -67,14 +69,11 @@ Same call via the path form: `POST /v1/api/particle/advertising-company-placemen
 
 ## Details
 
-The Particle Advertising Company Placements API returns a chronological feed of physical podcast ad reads attributed to a specified company, ordered newest first with episode, show, and sponsor context. It requires a company identifier, domain, or slug in the request body. Requests can optionally be filtered by specific sponsor, show, or publication date ranges.
+Physical ad placements attributed to the company, newest first, each with episode and show context and every company-scoped sponsor attribution.
 
-### Use cases
+### When to use
 
-- Audit individual podcast ad reads run by a specific company across different shows.
-- Track newly published ad placements for a target brand within a given date window.
-- Isolate ad placements where a company appeared alongside specific co-sponsors.
-- Review historical ad read occurrences on a single podcast show.
+Use for the feed of a company's actual ad reads, episode by episode, to read or audit them.
 
 ### Request
 
@@ -101,68 +100,35 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "d30e07d6abe0f828fbc2edd9aeda3910f24d59649b1ab38b4d68a90e8a0bb96a",
-      "capability": "advertising/company/placements",
-      "error": {
-        "code": "not_found",
-        "message": "Particle has no record with this id. Take ids and slugs from a search response.",
-        "status": 404
-      },
-      "feedbackRef": "aA8fhT2QoeZ",
-      "feedbackToken": "v1.WyJkMzBlMDdkNmFiZTBmODI4ZmJjMmVkZDlhZWRhMzkxMGYyNGQ1OTY0OWIxYWIzOGI0ZDY4YTkwZThhMGJiOTZhIiwicGFydGljbGUiLCJhZHZlcnRpc2luZy9jb21wYW55L3BsYWNlbWVudHMiLDE3OT...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "particle",
-      "providerRequestId": "81b0036c-ffe2-4a16-a03b-66f0b51d6e7c"
+      "id": "<id>",
+      "number": 0,
+      "title": "<title>",
+      "type": "<type>",
+      "description": "<description>",
+      "summary": "<summary>",
+      "start_seconds": 0,
+      "end_seconds": 0,
+      "duration_seconds": 0,
+      "start_line": 0,
+      "end_line": 0,
+      "read_type": "<read_type>",
+      "audio_url": "<audio_url>",
+      "episode": {},
+      "placement_type": "<placement_type>",
+      "sponsors": []
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | An array containing execution results or status objects for the requested capability. |
-| `alexandria[].alexandriaId` | The unique identifier string assigned to this specific execution result. |
-| `alexandria[].capability` | The capability name executed, specifically 'advertising/company/placements'. |
-| `alexandria[].error` | An error object present when the requested entity cannot be found or the request fails. |
-| `alexandria[].error.code` | The standardized error code string, such as 'not_found'. |
-| `alexandria[].error.message` | A human-readable explanation of why the request failed. |
-| `alexandria[].error.status` | The HTTP status code associated with the error, such as 404. |
-| `alexandria[].provider` | The source service that handled the query, which is 'particle'. |
-| `alexandria[].providerRequestId` | The unique UUID assigned to the query by the underlying provider. |
-
 ### Notes
 
-- Valid company identifiers, slugs, and domains can be discovered in advance using [particle/companies-search](/apis/particle/companies-search).
-- Date parameters `since` and `until` accept ISO 8601 strings; providing a bare date for `until` covers the entirety of that UTC day.
-- Pagination is handled using an opaque `cursor` string and a configurable `limit` (defaulting to 25), requiring identical filter parameters across subsequent requests.
-- To review broader placement metrics or partner shows without episode-level granularity, refer to [particle/advertising-company-shows](/apis/particle/advertising-company-shows).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

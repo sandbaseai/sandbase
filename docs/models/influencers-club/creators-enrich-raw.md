@@ -2,13 +2,15 @@
 
 `influencers-club/creators-enrich-raw` · data API · Influencers.club · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.016 per call · **Modes:** sync
+**Price:** about $0.016 per call · **Modes:** sync
 
 Enrich by handle raw.
 
 ## Pricing
 
-- **$0.016 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.016)`
 
 ## Call it
 
@@ -90,42 +92,56 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "result": {
-    "instagram": {
-      "biography": "Making the seemingly impossible, possible. ✨",
-      "exists": true,
-      "follower_count": 104369295,
-      "following_count": 90,
-      "full_name": "NASA",
-      "is_business_account": true,
-      "is_private": false,
-      "is_verified": true,
-      "links_in_bio": [
-        "https://www.nasa.gov"
-      ],
-      "post_data": [
-        {
-          "caption": "Fire burn and cauldron bubble 🫧",
-          "created_at": "2026-10-28T14:24:30",
-          "engagement": {
-            "comments": 416,
-            "likes": 109565
-          },
-          "hashtags": [
-            "#Nebula"
-          ],
-          "post_id": "4017953995096374853",
-          "post_url": "https://instagram.com/p/DfCo97ZlL5F",
-          "product_type": "feed"
-        }
-      ],
-      "userid": "528817151",
-      "username": "nasa",
-      "video_content_creator": true
+    "discord": {
+      "code": "nasa",
+      "expires_at": null,
+      "flags": null,
+      "guild": {
+        "banner": null,
+        "description": null,
+        "icon": "a_49455399f71eaed18307ea1b9961acf9",
+        "id": "1527414693218619434",
+        "name": "# 𝗨𝗞",
+        "nsfw": false,
+        "nsfw_level": 0,
+        "premium_subscription_count": 14,
+        "premium_tier": 3,
+        "splash": null,
+        "vanity_url_code": "nasa",
+        "verification_level": 1
+      },
+      "inviter": {},
+      "profile": {
+        "badge": 5,
+        "badge_color_primary": null,
+        "badge_color_secondary": null,
+        "badge_hash": "518d5b14c12e9f247bf5135da76a729f",
+        "banner_hash": null,
+        "custom_banner_hash": null,
+        "description": null,
+        "features": [
+          "COMMUNITY"
+        ],
+        "game_activity": {},
+        "game_application_ids": [],
+        "icon_hash": "a_49455399f71eaed18307ea1b9961acf9",
+        "id": "1527414693218619434",
+        "member_count": 869,
+        "name": "# 𝗨𝗞",
+        "online_count": 127,
+        "premium_subscription_count": 14,
+        "premium_tier": 3,
+        "tag": "１０１",
+        "traits": [],
+        "visibility": 1
+      },
+      "profile_picture_hd": "https://pictures.influencersclub.workers.dev/img/TEhKHgiNVjb6IBSdJwZf7W0-IZJUGvHTSFKqx0qbJYxEZp3w5N-50CbXLNpW-Or7_c8dcuczwOsv58TsZr89h8RqJj3A15hl1aVpNWbbb6ux...",
+      "type": 0
     }
   }
 }

@@ -2,13 +2,15 @@
 
 `etimad/search-tenders` · data API · Etimad · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To find tenders by keyword/filters or to resolve a 12-digit reference number to its tender_id_string before calling get_tender.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

@@ -34,10 +34,12 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.2
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.2)",
+    "formula_variables": [],
+    "reference_price": 0.2
   },
-  "readme": "# EODHD Exchanges List API\n\nOne row per exchange, including the virtual CC, FOREX, MONEY, GBOND, and EUFUND codes, whose country fields read Unknown or are empty.\n\n## When to use\n\nList the exchanges EODHD covers, about 70, with the exchange code used as the ticker suffix, operating MICs, country, and currency. A successful call costs 10 Firecrawl credits. Use exchanges/symbols for the tickers on one exchange.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/eodhd/exchanges-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n[\n  {\n    \"Name\": \"<Name>\",\n    \"Code\": \"<Code>\",\n    \"OperatingMIC\": \"<OperatingMIC>\",\n    \"Country\": \"<Country>\",\n    \"Currency\": \"<Currency>\",\n    \"CountryISO2\": \"<CountryISO2>\",\n    \"CountryISO3\": \"<CountryISO3>\"\n  }\n]\n```\n\n## Notes\n\n- Data comes from EODHD and is returned as the source publishes it.\n\n## Pricing\n\n$0.2 per successful call. Failed calls are not charged.\n",
+  "readme": "# EODHD Exchanges List API\n\nOne row per exchange, including the virtual CC, FOREX, MONEY, GBOND, and EUFUND codes, whose country fields read Unknown or are empty.\n\n## When to use\n\nList the exchanges EODHD covers, about 70, with the exchange code used as the ticker suffix, operating MICs, country, and currency. A successful call costs 10 Firecrawl credits. Use exchanges/symbols for the tickers on one exchange.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/eodhd/exchanges-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n[\n  {\n    \"Code\": \"US\",\n    \"Country\": \"USA\",\n    \"CountryISO2\": \"US\",\n    \"CountryISO3\": \"USA\",\n    \"Currency\": \"USD\",\n    \"Name\": \"USA Stocks\",\n    \"OperatingMIC\": \"XNAS, XNYS, OTCM, XCBO\"\n  }\n]\n```\n\n## Notes\n\n- Data comes from EODHD and is returned as the source publishes it.\n\n## Pricing\n\n$0.2 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/eodhd/exchanges-list",
   "created_at": "2026-12-13T21:05:56.31Z"
 }

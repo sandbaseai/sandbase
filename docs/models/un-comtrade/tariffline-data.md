@@ -2,13 +2,15 @@
 
 `un-comtrade/tariffline-data` · data API · UN Comtrade · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Which national tariff lines under an HS6 code a reporter traded with a partner in a period, with value, quantity and weight, e.g.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

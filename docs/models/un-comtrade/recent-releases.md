@@ -2,13 +2,15 @@
 
 `un-comtrade/recent-releases` · data API · UN Comtrade · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 What was published or revised in the last days, or whether a given country's new annual or monthly data has landed.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

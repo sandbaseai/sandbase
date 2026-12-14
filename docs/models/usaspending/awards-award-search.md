@@ -2,13 +2,15 @@
 
 `usaspending/awards-award-search` · data API · USAspending · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Search US federal contract awards and other USAspending prime awards (who won a federal contract, tender or RFP, for how much and from which agency) by keyword, awarding or funding agency, recipient name or UEI,…
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -75,14 +77,11 @@ Same call via the path form: `POST /v1/api/usaspending/awards-award-search` with
 
 ## Details
 
-This API searches US federal prime awards, including contracts, grants, loans, and IDVs, returning award summaries matching specific criteria. It requires an award type code from a single award family and accepts filters such as agencies, recipient identifiers, performance locations, NAICS codes, and date ranges. If a time period is omitted, queries default to the current federal fiscal year.
+Search US federal contract awards and other USAspending prime awards (who won a federal contract, tender or RFP, for how much and from which agency) by keyword, awarding or funding agency, recipient name or UEI, recipient location, action-date window, place of performance, NAICS, PSC and award amount within one award family (contracts, IDVs, grants, loans, direct payments or other). One page (default 20, capped at 25, or at 10 when a time window is longer than 5 years) of summary award records with an opaque cursor for the next page. An omitted time_period is the current federal fiscal year. place_of_performance and recipient_location accept state, state_code, city, zip and county, and default country to USA when a US state, ZIP or city is given. Add `award` for the full record.
 
-### Use cases
+### When to use
 
-- Find prime contracts awarded by the Department of Defense within a specific fiscal year and dollar range.
-- Identify federal grant recipients in a designated city or county matching specific research keywords.
-- Track task orders and delivery orders associated with specific North American Industry Classification System (NAICS) codes.
-- Monitor competitor win rates and federal contract award values using a recipient's Unique Entity Identifier (UEI).
+Search US federal contract awards and other USAspending prime awards (who won a federal contract, tender or RFP, for how much and from which agency) by keyword, awarding or funding agency, recipient name or UEI, recipient location, action-date window, place of performance, NAICS, PSC and award amount within one award family (contracts, IDVs, grants, loans, direct payments or other). One page (default 20, capped at 25, or at 10 when a time window is longer than 5 years) of summary award records with an opaque cursor for the next page. An omitted time_period is the current federal fiscal year. place_of_performance and recipient_location accept state, state_code, city, zip and county, and default country to USA when a US state, ZIP or city is given. Add `award` for the full record.
 
 ### Request
 
@@ -115,48 +114,148 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "award_type_codes": [
+    "A"
+  ],
+  "category": "contract",
+  "complete": true,
+  "next_cursor": "v1:2:dc75022b9a379b5b",
+  "page": {
+    "max_pages": 500,
+    "number": 1,
+    "size": 2
+  },
+  "records": [
     {
-      "alexandriaId": "97f18b843d4c2e22ccecbad66e54de35885b7273b66ea08a2e206a13f052c6f5",
-      "capability": "awards/award_search",
-      "error": {
-        "code": "invalid_option",
-        "message": "awards/award_search: award_type_codes must be one of A, B, C, D, IDV_A, IDV_B, IDV_B_A, IDV_B_B, IDV_B_C, IDV_C, IDV_D, IDV_E, 02, 03, 04, 05, 06, 07, 08, 09...",
-        "status": 400
+      "amount_unit": {
+        "basis": "nominal dollars as reported to USAspending; award-level totals sum every transaction to date",
+        "currency": "USD",
+        "scale": "1"
       },
-      "feedbackRef": "a91uul2kYDp",
-      "feedbackToken": "v1.WyI5N2YxOGI4NDNkNGMyZTIyY2NlY2JhZDY2ZTU0ZGUzNTg4NWI3MjczYjY2ZWEwOGEyZTIwNmExM2YwNTJjNmY1IiwidXNhc3BlbmRpbmctZ292IiwiYXdhcmRzL2F3YXJkX3NlYXJjaCIsMTc5NzE2OD...",
-      "provider": "usaspending-gov"
+      "award_type": "DEFINITIVE CONTRACT",
+      "award_type_code": null,
+      "awarding_agency": {
+        "office": null,
+        "subtier": "Department of Energy",
+        "subtier_code": null,
+        "toptier": "Department of Energy",
+        "toptier_code": null
+      },
+      "base_and_all_options": null,
+      "base_exercised_options": null,
+      "category": "contract",
+      "cfda": null,
+      "cfda_number": null,
+      "date_signed": "1993-10-15",
+      "def_codes": [
+        "Q"
+      ],
+      "description": null,
+      "detail_level": "summary",
+      "fain": null,
+      "funding_agency": {
+        "office": null,
+        "subtier": "Department of Energy",
+        "subtier_code": null,
+        "toptier": "Department of Energy",
+        "toptier_code": null
+      },
+      "generated_unique_award_id": "CONT_AWD_DEAC0494AL85000_8900_-NONE-_-NONE-",
+      "internal_id": "295476065",
+      "last_modified_date": "2026-07-07 17:57:06",
+      "loan_face_value": null,
+      "loan_subsidy_cost": null,
+      "naics": {
+        "code": "561210",
+        "description": "FACILITIES SUPPORT SERVICES"
+      },
+      "observed_at_ms": 1789444592871,
+      "parent_award": null,
+      "period_of_performance": {
+        "current_end": "2017-04-30",
+        "last_date_to_order": null,
+        "potential_end": null,
+        "start": "1993-10-15"
+      },
+      "piid": "DEAC0494AL85000",
+      "place_of_performance": {
+        "city_code": null,
+        "city_name": null,
+        "congressional_code": null,
+        "country_code": "USA",
+        "county_code": null,
+        "state_code": "NM",
+        "zip5": "87185"
+      },
+      "psc": {
+        "code": "M181",
+        "description": "OPER OF GOVT R&D GOCO FACILITIES"
+      },
+      "recipient": {
+        "business_categories": null,
+        "duns": null,
+        "location": null,
+        "name": "LOCKHEED MARTIN CORP",
+        "parent_name": null,
+        "parent_recipient_id": null,
+        "parent_uei": null,
+        "recipient_id": "6e7a895c-aa57-8600-2a8a-4e237f6213f6-C",
+        "uei": "FYHNA5WC8XD7"
+      },
+      "source_url": "https://www.usaspending.gov/award/CONT_AWD_DEAC0494AL85000_8900_-NONE-_-NONE-",
+      "source_vintage": "2026-09-14",
+      "subaward_count": null,
+      "total_obligation": "48063737196.35",
+      "total_outlays": "-4166130.71",
+      "total_subaward_amount": null,
+      "uri": null
     }
   ],
-  "creditsCost": 0
+  "retrieved_at": "2026-09-15T03:56:32Z",
+  "schema_version": "1.0.0",
+  "sort": "amount_desc",
+  "source_request": {
+    "fields": [
+      "Award ID"
+    ],
+    "filters": {
+      "award_type_codes": [
+        "A"
+      ],
+      "recipient_search_text": [
+        "LOCKHEED MARTIN"
+      ],
+      "time_period": [
+        {
+          "end_date": "2025-09-30",
+          "start_date": "2024-10-01"
+        }
+      ]
+    },
+    "limit": 2,
+    "order": "desc",
+    "page": 1,
+    "sort": "Award Amount",
+    "subawards": false
+  },
+  "source_updated_at": "2026-09-14",
+  "source_url": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+  "units": {
+    "basis": "nominal dollars as published by USAspending",
+    "currency": "USD",
+    "scale": "1"
+  },
+  "upstream_requests": 2,
+  "warnings": []
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | The list of execution results containing metadata or error responses for the requested capability. |
-| `alexandria[].alexandriaId` | A unique tracking string identifying this specific execution or request attempt. |
-| `alexandria[].capability` | The name of the targeted endpoint or action, in this case 'awards/award_search'. |
-| `alexandria[].error` | An object containing failure details when a query is invalid or cannot be processed. |
-| `alexandria[].error.code` | A machine-readable string classifying the failure type, such as 'invalid_option'. |
-| `alexandria[].error.message` | A human-readable explanation of why the request failed, including required values or formatting constraints. |
-| `alexandria[].error.status` | The HTTP status code corresponding to the error, such as 400 for bad input. |
-| `alexandria[].feedbackRef` | A short reference string associated with the execution feedback. |
-| `alexandria[].feedbackToken` | A signed token used to submit diagnostic feedback for this query execution. |
-| `alexandria[].provider` | The upstream data source providing the information, designated as 'usaspending-gov'. |
-
 ### Notes
 
-- All queries require `award_type_codes` containing codes from only a single family (contracts, IDVs, grants, direct payments, loans, or other).
-- Results return up to 20 records by default (capped at 25, or 10 for queries spanning more than 5 years); use the opaque `cursor` parameter to traverse up to 500 pages.
-- To retrieve the complete details for a discovered award identifier, call the [usaspending/awards-award](/apis/usaspending/awards-award) endpoint.
 - Data comes from USAspending and is returned as the source publishes it.
 
 ### Pricing

@@ -2,13 +2,15 @@
 
 `particle/podcasts-mentions` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Use for every line of dialogue about one person or company across podcasts: the read-everything-about-X call.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -70,14 +72,11 @@ Same call via the path form: `POST /v1/api/particle/podcasts-mentions` with the 
 
 ## Details
 
-The Particle Podcasts Mentions API retrieves dialogue excerpts where a specified person or company is discussed across podcast episodes. Requests require either an entity identifier or a company identifier, with optional filters for shows, publishers, dates, and transcript context windows. The response returns transcript dialogue windows grouped by episode with matched entity metadata.
+Under data, one row per episode with every mention window in it, newest episode first, mention lines flagged is_mention. Beside data the body carries the resolved entity, or person and company blocks and matched_by when matched by name.
 
-### Use cases
+### When to use
 
-- Tracking spoken mentions and surrounding dialogue regarding a competitor company across podcasts.
-- Monitoring media commentary and dialogue about an executive or public figure.
-- Extracting specific quote segments referencing a target entity within a single episode.
-- Auditing brand appearances and coverage across an entire publisher's catalog of shows.
+Use for every line of dialogue about one person or company across podcasts: the read-everything-about-X call. Resolve the subject with entities/search first. For dialogue by topic or exact phrase use podcasts/episodes/search.
 
 ### Request
 
@@ -111,46 +110,24 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "0587e521fedb5d7601f164136fb4bdedb1bfd75c25c0a5e2b4e0f1aaeaf607a1",
-      "capability": "podcasts/mentions",
-      "error": {
-        "code": "missing_option",
-        "message": "podcasts/mentions requires one of entity_id or company_id.",
-        "status": 400
-      },
-      "feedbackRef": "a2lDVHGIiqB",
-      "feedbackToken": "v1.WyIwNTg3ZTUyMWZlZGI1ZDc2MDFmMTY0MTM2ZmI0YmRlZGIxYmZkNzVjMjVjMGE1ZTJiNGUwZjFhYWVhZjYwN2ExIiwicGFydGljbGUiLCJwb2RjYXN0cy9tZW50aW9ucyIsMTc5NzE4MDkxNl0.9xwudJ...",
-      "provider": "particle"
+      "episode": {},
+      "mention_count": 0,
+      "mention_variants": [],
+      "windows": [],
+      "truncated": false
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | A unique hexadecimal identifier assigned to the request execution. |
-| `alexandria[].capability` | The name of the platform capability called, such as podcasts/mentions. |
-| `alexandria[].provider` | The provider namespace handling the execution, set to particle. |
-| `alexandria[].error.code` | A machine-readable error string indicating why the request was rejected. |
-| `alexandria[].error.message` | A human-readable explanation of the validation or processing failure. |
-| `alexandria[].error.status` | The HTTP status code associated with the error condition. |
-| `alexandria[].feedbackToken` | An opaque token string used to report feedback or debug request processing. |
-
 ### Notes
 
-- Requests require either entity_id or company_id; resolve unknown subjects first using [particle/entities-search](/apis/particle/entities-search).
-- For keyword or topical phrase matching instead of entity tracking, use [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search).
-- Ad-read mentions are omitted by default; set include_ads to true to include them.
-- Pagination uses an opaque cursor parameter; pass the cursor with the identical filter parameters to fetch subsequent pages.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

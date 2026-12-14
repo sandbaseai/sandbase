@@ -42,8 +42,10 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.002
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.002)",
+    "formula_variables": [],
+    "reference_price": 0.002
   },
   "readme": "# ScrapeCreators Linkedin Post API\n\nOne object. Fields are the vendor's own; vendor account fields are omitted.\n\n## When to use\n\nFetches a single LinkedIn post or article, returning the title, headline, full description text, author info with follower count, publication date, like count (reactions), comment count, and individual comments. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/scrapecreators/linkedin-post\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"<url>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The URL of the LinkedIn post to get. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"success\": false,\n  \"url\": \"<url>\",\n  \"name\": \"<name>\",\n  \"headline\": \"<headline>\",\n  \"commentCount\": 0,\n  \"likeCount\": 0,\n  \"datePublished\": \"<datePublished>\",\n  \"description\": \"<description>\",\n  \"author\": {},\n  \"comments\": [],\n  \"moreArticles\": []\n}\n```\n\n## Notes\n\n- Data comes from ScrapeCreators and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/scrapecreators/linkedin-post",

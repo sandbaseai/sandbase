@@ -2,13 +2,15 @@
 
 `pypi/provenance` · data API · PyPI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Verify where a specific wheel or sdist was built and published from (GitHub/GitLab Trusted Publishing) before trusting it.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -67,14 +69,11 @@ Same call via the path form: `POST /v1/api/pypi/provenance` with the body above 
 
 ## Details
 
-This API retrieves PEP 740 cryptographic provenance and attestation records for a single distribution file on PyPI. It requires the package name, release version, and exact archive filename. The output details Trusted Publisher identities—such as source repository, workflow, and build environment—as well as in-toto attestation subjects and predicate types.
+PEP 740 provenance for one distribution file from the integrity API (`/integrity/{project}/{version}/{filename}/provenance`): Trusted Publisher identity (kind, repository, workflow, environment) and each attestation's in-toto subjects and predicate type. A file without attestations returns `has_provenance: false`.
 
-### Use cases
+### When to use
 
-- Verify that a downloaded wheel was built by an authorized GitHub Actions workflow before running it in a CI/CD pipeline.
-- Inspect supply chain integrity data for a source distribution to ensure it has not been tampered with post-build.
-- Check whether a third-party Python dependency uses PyPI Trusted Publishing or traditional API tokens.
-- Validate in-toto cryptographic subject hashes against locally downloaded archive artifacts.
+Verify where a specific wheel or sdist was built and published from (GitHub/GitLab Trusted Publishing) before trusting it.
 
 ### Request
 
@@ -97,46 +96,49 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "api_version": 1,
+  "bundle_count": 1,
+  "bundles": [
     {
-      "alexandriaId": "d681c46e4d5c616dad549bb73ad698e64702618fb53d97a911575ecd878e1dfe",
-      "capability": "packages/provenance",
-      "error": {
-        "code": "invalid_option",
-        "message": "pypi-org/provenance: data/filename must match pattern \"^[A-Za-z0-9][A-Za-z0-9._+!~-]*$\", data/project must match pattern \"^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z...",
-        "status": 400
-      },
-      "feedbackRef": "aeB7wx9Yro2",
-      "feedbackToken": "v1.WyJkNjgxYzQ2ZTRkNWM2MTZkYWQ1NDliYjczYWQ2OThlNjQ3MDI2MThmYjUzZDk3YTkxMTU3NWVjZDg3OGUxZGZlIiwicHlwaS1vcmciLCJwYWNrYWdlcy9wcm92ZW5hbmNlIiwxNzk3MTY4MTg2XQ.6Ew...",
-      "provider": "pypi-org"
+      "attestation_count": 1,
+      "attestations": [
+        {
+          "has_certificate": true,
+          "predicate_type": "https://docs.pypi.org/attestations/publish/v1",
+          "statement_type": "https://in-toto.io/Statement/v1",
+          "subjects": [
+            {
+              "name": "requests-2.34.2.tar.gz",
+              "sha256": "f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed"
+            }
+          ],
+          "transparency_entry_count": 1,
+          "version": 1
+        }
+      ],
+      "publisher": {
+        "environment": "publish",
+        "kind": "GitHub",
+        "repository": "psf/requests",
+        "workflow": "publish.yml"
+      }
     }
   ],
-  "creditsCost": 0
+  "filename": "requests-2.34.2.tar.gz",
+  "has_provenance": true,
+  "observed_at_ms": 1790032669077,
+  "project": "requests",
+  "source_url": "https://pypi.org/integrity/requests/2.34.2/requests-2.34.2.tar.gz/provenance",
+  "version": "2.34.2"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique tracking identifier assigned to the provenance lookup execution. |
-| `alexandria[].capability` | Identifier of the executed operation, set to packages/provenance. |
-| `alexandria[].provider` | Upstream service provider responding to the query, typically pypi-org. |
-| `alexandria[].error.code` | Machine-readable error category string returned if the request fails validation. |
-| `alexandria[].error.message` | Description of the validation failure or reason the provenance record could not be fetched. |
-| `alexandria[].error.status` | HTTP status code representing the error state, such as 400. |
-| `alexandria[].feedbackRef` | Reference identifier for tracking, debugging, or submitting feedback about the query. |
-
 ### Notes
 
-- You can discover valid filenames for a given package and version by querying [pypi/files](/apis/pypi/files) or [pypi/release](/apis/pypi/release).
-- The project parameter supports PEP 503 normalization: hyphens, underscores, and periods are treated as interchangeable, and casing is ignored.
-- If a distribution archive was published without PEP 740 attestations, the endpoint returns with has_provenance set to false.
-- The project, version, and filename parameters are strictly validated against regex patterns requiring leading alphanumeric characters.
 - Data comes from PyPI and is returned as the source publishes it.
 
 ### Pricing

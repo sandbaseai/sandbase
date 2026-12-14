@@ -2,13 +2,15 @@
 
 `uspto/assignments` · data API · USPTO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You need who owns or has a security interest in a patent or trademark, or the reel/frame of a recorded assignment.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

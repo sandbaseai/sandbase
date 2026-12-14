@@ -2,13 +2,15 @@
 
 `un-comtrade/dataset-metadata` · data API · UN Comtrade · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 How a reporter's figures for a year were compiled (CIF vs FOB, general vs special trade system, source agency note, revision date) before comparing them with another reporter's.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

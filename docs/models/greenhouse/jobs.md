@@ -2,13 +2,15 @@
 
 `greenhouse/jobs` · data API · Greenhouse · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Start here with a board token to enumerate every opening with id, title, location, requisition id, dates and the public job URL.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -61,14 +63,11 @@ Same call via the path form: `POST /v1/api/greenhouse/jobs` with the body above 
 
 ## Details
 
-Returns all open job postings for a specified Greenhouse job board, including job titles, locations, requisition IDs, and public posting URLs. It requires either an employer board token or a valid Greenhouse board URL, with optional pagination and keyword filtering.
+All open job posts on an employer's Greenhouse board from the public Job Board API (GET /v1/boards/<token>/jobs, unpaginated upstream), served in pages of per_page with an optional case-insensitive keyword filter over title and location applied by this program.
 
-### Use cases
+### When to use
 
-- Scraping an entire company's active Greenhouse listings into an external job directory.
-- Monitoring new job postings and role availability for a specific employer over time.
-- Filtering openings by title or location substring before fetching full job details.
-- Collecting job IDs to query application requirements and full descriptions via the Greenhouse Job endpoint.
+Start here with a board token to enumerate every opening with id, title, location, requisition id, dates and the public job URL. Pass next_page back as page. Use search for the board's own server-side keyword, department and office filters, and job for descriptions and application questions.
 
 ### Request
 
@@ -93,48 +92,51 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "board_token": "discord",
+  "board_url": "https://job-boards.greenhouse.io/discord",
+  "count": 5,
+  "items": [
     {
-      "alexandriaId": "d46b49a12cfd203ced44a31128a32091d3a016fdbf5810cb454a79b9ac0177a2",
-      "capability": "jobs/jobs",
-      "error": {
-        "code": "missing_option",
-        "message": "jobs/jobs requires one of board_token or url.",
-        "status": 400
-      },
-      "feedbackRef": "ahMGnVRW5GC",
-      "feedbackToken": "v1.WyJkNDZiNDlhMTJjZmQyMDNjZWQ0NGEzMTEyOGEzMjA5MWQzYTAxNmZkYmY1ODEwY2I0NTRhNzliOWFjMDE3N2EyIiwiZ3JlZW5ob3VzZS1pbyIsImpvYnMvam9icyIsMTc5NzE1MDU4OV0._QBRHYy-qS...",
-      "provider": "greenhouse-io"
+      "absolute_url": "https://job-boards.greenhouse.io/discord/jobs/8806482002",
+      "application_deadline": null,
+      "company_name": "Discord",
+      "first_published": "2026-09-15T12:52:11-04:00",
+      "id": 8806482002,
+      "internal_job_id": 6524134002,
+      "language": "en",
+      "location": "San Francisco Bay Area",
+      "metadata": [
+        {
+          "id": 4105571002,
+          "name": "Featured on Website",
+          "value": "",
+          "value_type": "multi_select"
+        }
+      ],
+      "requisition_id": "R-107406",
+      "title": "Commercial Policy Lead",
+      "updated_at": "2026-09-15T12:52:11-04:00"
     }
   ],
-  "creditsCost": 0
+  "keyword": null,
+  "matched": 47,
+  "next_page": 2,
+  "observed_at_ms": 1789866015936,
+  "page": 1,
+  "per_page": 5,
+  "source": "greenhouse.io",
+  "source_url": "https://boards-api.greenhouse.io/v1/boards/discord/jobs",
+  "total": 47,
+  "total_pages": 10
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | A list of execution results and status objects returned for the request. |
-| `alexandria[].alexandriaId` | A unique hex-encoded transaction identifier for the request execution. |
-| `alexandria[].capability` | The specific capability invoked, matching the job listing service format 'jobs/jobs'. |
-| `alexandria[].error` | An object detailing any error encountered during processing, present on failure. |
-| `alexandria[].error.code` | A machine-readable string identifying the error type, such as 'missing_option'. |
-| `alexandria[].error.message` | A human-readable explanation of why the request failed. |
-| `alexandria[].error.status` | The HTTP status code associated with the error, such as 400. |
-| `alexandria[].feedbackRef` | A short reference string used for logging and tracking provider requests. |
-| `alexandria[].provider` | The service provider queried, set to 'greenhouse-io'. |
-
 ### Notes
 
-- You must supply either `board_token` or `url`; omitting both results in a 400 error.
-- Pagination is 1-based using `page` and `per_page`, where successful responses yield a `next_page` value to pass forward.
-- The `keyword` parameter applies a case-insensitive substring filter over job titles and locations.
-- To access full job descriptions and application forms, query [greenhouse/job](/apis/greenhouse/job) using the IDs returned here, or use [greenhouse/search](/apis/greenhouse/search) for department-level filtering.
 - Data comes from Greenhouse and is returned as the source publishes it.
 
 ### Pricing

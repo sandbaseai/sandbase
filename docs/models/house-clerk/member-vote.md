@@ -2,13 +2,15 @@
 
 `house-clerk/member-vote` · data API · U.S. House Clerk · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Answering 'how did member X vote on roll call N of session S of the Cth Congress'.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -70,14 +72,11 @@ Same call via the path form: `POST /v1/api/house-clerk/member-vote` with the bod
 
 ## Details
 
-The House Clerk Member Vote API returns a specific U.S. House representative's vote position on an individual roll call, alongside vote metadata such as the question, legislation, and vote totals. Requests require the member's Bioguide ID, Congress number, session number, and roll call number.
+How one House member, identified by Bioguide ID, voted on a given roll call (congress, session, roll call number), with the vote's question, legislation, type, result, date and totals. Read from the same roll call XML as `vote`.
 
-### Use cases
+### When to use
 
-- Checking how a specific representative voted on a landmark roll call vote.
-- Verifying a member's voting record against published roll call results for constituent scorecards.
-- Auditing attendance by confirming whether a representative was present, absent, or abstaining on a vote.
-- Displaying individual voting decisions alongside overall tally results in legislative tracking apps.
+Answering 'how did member X vote on roll call N of session S of the Cth Congress'.
 
 ### Request
 
@@ -101,48 +100,47 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "c79753e1c594a42ebe48f705894dde2d27e32c2911435ec84e03db68e09a0082",
-      "capability": "legislative-votes/member_vote",
-      "error": {
-        "code": "provider_error",
-        "message": "The data source changed what it returns, and this provider can no longer read it. Retrying will not help until the provider is updated. Nothing was charged.",
-        "status": 502
-      },
-      "feedbackRef": "agk57uaWQNR",
-      "feedbackToken": "v1.WyJjNzk3NTNlMWM1OTRhNDJlYmU0OGY3MDU4OTRkZGUyZDI3ZTMyYzI5MTE0MzVlYzg0ZTAzZGI2OGUwOWEwMDgyIiwiY2xlcmstaG91c2UtZ292IiwibGVnaXNsYXRpdmUtdm90ZXMvbWVtYmVyX3ZvdG...",
-      "provider": "clerk-house-gov",
-      "providerRequestId": "bcb7edd6-3cec-4b9b-863d-bad2f6e3d433",
-      "workflowRunId": "bcb7edd6-3cec-4b9b-863d-bad2f6e3d433"
-    }
-  ],
-  "creditsCost": 0
+  "bill_number": "HR1",
+  "congress": 119,
+  "date": "2025-05-22",
+  "description": "One Big Beautiful Act",
+  "legis_num": "H R 1",
+  "member": {
+    "bioguide_id": "O000172",
+    "member_url": "https://clerk.house.gov/Members/O000172",
+    "name": "Ocasio-Cortez",
+    "party": "D",
+    "role": "legislator",
+    "sort_name": "Ocasio-Cortez",
+    "state": "NY",
+    "vote": "Nay"
+  },
+  "observed_at_ms": 1791767769539,
+  "page_url": "https://clerk.house.gov/Votes/2025145",
+  "question": "On Passage",
+  "result": "Passed",
+  "roll": 145,
+  "session": 1,
+  "source_url": "https://clerk.house.gov/evs/2025/roll145.xml",
+  "time": "6:54 AM",
+  "totals": {
+    "nay": 214,
+    "not_voting": 2,
+    "present": 1,
+    "yea": 215
+  },
+  "vote_id": "2025145",
+  "vote_type": "YEA-AND-NAY",
+  "year": 2025
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of provider responses and execution details returned for the query. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the query execution. |
-| `alexandria[].capability` | Identifier of the specific provider capability invoked, such as legislative-votes/member_vote. |
-| `alexandria[].error.code` | Machine-readable error classification string returned when an execution failure occurs. |
-| `alexandria[].error.message` | Plain-text explanation describing the failure cause. |
-| `alexandria[].error.status` | HTTP status code associated with the provider error. |
-| `alexandria[].provider` | Identifier string representing the upstream data source provider. |
-
 ### Notes
 
-- The `bioguide_id` parameter must match the format of an initial letter followed by six digits (for example, O000172).
-- `congress`, `session_param`, and `roll` must be supplied as numbers.
-- To inspect all member positions for a roll call instead of a single representative, use [house-clerk/vote](/apis/house-clerk/vote).
-- To browse multiple votes cast across a session for a member, use [house-clerk/member-votes](/apis/house-clerk/member-votes).
 - Data comes from House Clerk and is returned as the source publishes it.
 
 ### Pricing

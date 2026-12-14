@@ -2,13 +2,15 @@
 
 `fiscal-ai/company-segments-and-kpis` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.06 per call · **Modes:** sync
+**Price:** about $0.06 per call · **Modes:** sync
 
 Call for the numbers a business is actually run on - segment revenue, units, subscribers - which never reach the three statements.
 
 ## Pricing
 
-- **$0.06 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.06)`
 
 ## Call it
 
@@ -66,14 +68,11 @@ Same call via the path form: `POST /v1/api/fiscal-ai/company-segments-and-kpis` 
 
 ## Details
 
-This API returns reported business segment breakdowns and operational KPIs, such as subscriber counts, unit volumes, or division revenue, that are not captured directly in core financial statements. Requests require at least one company identifier, such as `fscl`, `companyKey`, `ticker` (with `exchange`), `cik`, `cusip`, `isin`, or `figi`. Optional parameters allow filtering by period type and converting amounts to a target ISO 4217 currency.
+The breakdowns beneath the statements: reported segments and the operating KPIs a company discloses.
 
-### Use cases
+### When to use
 
-- Extracting subscriber additions and active customer counts disclosed in quarterly filings.
-- Measuring revenue and operating profit contributions across distinct geographic or business segments.
-- Tracking physical operational units, such as store counts or product deliveries, over sequential reporting periods.
-- Modeling division-level performance to supplement top-line income statement analyses.
+Call for the numbers a business is actually run on - segment revenue, units, subscribers - which never reach the three statements. Coverage is narrower than for financials, and varies by company.
 
 ### Request
 
@@ -103,46 +102,20 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "e9c45214dd8285806e385078e1f030df5aa00cf58c51a95351934c0fe56ad3ee",
-      "capability": "company/segments-and-kpis",
-      "error": {
-        "code": "missing_option",
-        "message": "company/segments-and-kpis requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
-        "status": 400
-      },
-      "feedbackRef": "aVe-vpPKuqq",
-      "feedbackToken": "v1.WyJlOWM0NTIxNGRkODI4NTgwNmUzODUwNzhlMWYwMzBkZjVhYTAwY2Y1OGM1MWE5NTM1MTkzNGMwZmU1NmFkM2VlIiwiZmlzY2FsLWFpIiwiY29tcGFueS9zZWdtZW50cy1hbmQta3BpcyIsMTc5NzE1MD...",
-      "provider": "fiscal-ai"
-    }
-  ],
-  "creditsCost": 0
+  "reportingCurrency": "<reportingCurrency>",
+  "currency": "<currency>",
+  "metrics": [],
+  "segmentGroups": [],
+  "data": []
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of provider responses and execution metadata for the request. |
-| `alexandria[].alexandriaId` | Unique hex-encoded tracking identifier for the execution record. |
-| `alexandria[].capability` | The endpoint capability name invoked, matching `company/segments-and-kpis`. |
-| `alexandria[].error.code` | Machine-readable error string, such as `missing_option` when required parameters are omitted. |
-| `alexandria[].error.message` | Plain-text explanation describing why the request failed and which required options were missing. |
-| `alexandria[].error.status` | HTTP status code associated with the error condition, such as 400. |
-| `alexandria[].feedbackRef` | Reference string used to track and report issues for this specific query. |
-| `alexandria[].provider` | Name of the upstream data provider handling the request. |
-
 ### Notes
 
-- At least one identifier must be passed in the request: `fscl`, `companyKey`, `ticker` (with `exchange`), `cik`, `cusip`, `isin`, or `figi`.
-- The `periodType` parameter defaults to `annual` and accepts comma-separated values including `quarterly`, `semi-annual`, `ltm`, `ytd`, and `latest`.
-- Disclosed segment and KPI coverage varies widely by company; for standard statutory line items, use [fiscal-ai/financials-income-statement](/apis/fiscal-ai/financials-income-statement).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

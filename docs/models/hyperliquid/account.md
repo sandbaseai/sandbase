@@ -2,13 +2,15 @@
 
 `hyperliquid/account` · data API · Hyperliquid · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Positions and liquidation prices for a trader, sub-account or vault address (from recent_trades users, account_fills or a vault).
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -86,30 +88,30 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "address": "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303",
   "cross_maintenance_margin_used": "0.0",
   "cross_margin_summary": {
-    "account_value": "45198916.2830799967",
+    "account_value": "2115075.5687150001",
     "total_margin_used": "0.0",
     "total_ntl_pos": "0.0",
-    "total_raw_usd": "45198916.2830799967"
+    "total_raw_usd": "2115075.5687150001"
   },
   "margin_summary": {
-    "account_value": "45199394.1504769996",
+    "account_value": "2115553.4361120001",
     "total_margin_used": "477.867397",
     "total_ntl_pos": "0.0",
-    "total_raw_usd": "45199394.1504769996"
+    "total_raw_usd": "2115553.4361120001"
   },
-  "observed_at_ms": 1790118559561,
+  "observed_at_ms": 1797196930872,
   "position_count": 0,
   "positions": [],
-  "time": 1790118559212,
+  "time": 1797196930577,
   "url": "https://app.hyperliquid.xyz/explorer/address/0xdfc24b077bc1425ad1dea75bcb6f8158e10df303",
-  "withdrawable": "45198916.2830799967"
+  "withdrawable": "2115075.5687150001"
 }
 ```
 

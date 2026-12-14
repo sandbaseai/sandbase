@@ -2,13 +2,15 @@
 
 `inpi/get-patent` · data API · INPI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 When the publication number with its country prefix is known.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -61,14 +63,11 @@ Same call via the path form: `POST /v1/api/inpi/get-patent` with the body above 
 
 ## Details
 
-This API retrieves a single patent record containing bibliographic details, applicant and inventor names, IPC classifications, priority claims, and abstract text. Requests require a publication identifier consisting of a country prefix and registration number, such as EP1035843 or FR3145888.
+One patent record by publication identifier (EP1035843, FR3145888, WO9918941): title, publication and application references, applicants, inventors, IPC classes, priority claims and abstract.
 
-### Use cases
+### When to use
 
-- Retrieving the registered inventors and applicant entities for a known patent publication number.
-- Extracting IPC classification codes and abstract text to catalog technical inventions.
-- Checking priority filing dates and application references for patent validity reviews.
-- Fetching full bibliographic details for publication identifiers discovered via [inpi/search-patents](/apis/inpi/search-patents).
+When the publication number with its country prefix is known.
 
 ### Request
 
@@ -89,65 +88,68 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "abstract": "The present invention relates to the use of an I h chanel modular in the manufacture of a medicament for use in psychiatry. To certain novel methanamine deri...",
+  "applicants": [
     {
-      "alexandriaId": "b22e14ad1be658a821dec30edec201cc0c1600a131c8261e5cd02af61f1e38cb",
-      "capability": "intellectual-property-registers/get_patent",
-      "error": {
-        "code": "not_found",
-        "message": "no patent record for FR20242952032",
-        "status": 404
-      },
-      "feedbackRef": "ayAqyaXzZQV",
-      "feedbackToken": "v1.WyJiMjJlMTRhZDFiZTY1OGE4MjFkZWMzMGVkZWMyMDFjYzBjMTYwMGExMzFjODI2MWU1Y2QwMmFmNjFmMWUzOGNiIiwiZGF0YS1pbnBpLWZyIiwiaW50ZWxsZWN0dWFsLXByb3BlcnR5LXJlZ2lzdGVycy...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "data-inpi-fr",
-      "providerRequestId": "4e274efc-aee1-4ad4-878b-d27079fffb45",
-      "workflowRunId": "4e274efc-aee1-4ad4-878b-d27079fffb45"
+      "city": null,
+      "country": "NL",
+      "identifier": null,
+      "name": "AKZO NOBEL NV"
     }
   ],
-  "creditsCost": 0
+  "application": {
+    "country": "EP",
+    "date": "1998-10-14",
+    "kind": "A",
+    "number": "98966232"
+  },
+  "filing_language": "fr",
+  "id": "EP1035843",
+  "inventors": [
+    {
+      "city": null,
+      "country": "NL",
+      "identifier": null,
+      "name": "DIJCKS FREDERICUS ANTONIUS"
+    }
+  ],
+  "ipc_classes": [
+    "G01N 33/50"
+  ],
+  "last_update": {
+    "ccp": "2026-09-18T03:18:22Z",
+    "eu": "2026-09-18T09:17:07Z",
+    "fr": "2026-09-18T03:00:42Z",
+    "wo": "2026-09-18T03:18:21Z"
+  },
+  "observed_at_ms": 1790188971721,
+  "origin": "EP",
+  "priority_claims": [
+    {
+      "country": "US",
+      "date": "1997-10-14",
+      "kind": "A",
+      "number": "95035997"
+    }
+  ],
+  "publication": {
+    "country": "EP",
+    "date": "2000-09-20",
+    "kind": "A2",
+    "number": "1035843"
+  },
+  "source": "data.inpi.fr",
+  "title": "MODULATEURS DE CANAL I h?",
+  "url": "https://data.inpi.fr/brevets/EP1035843"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique execution identifier assigned to the retrieval operation. |
-| `alexandria[].capability` | The identifier of the capability executed, indicating the patent register operation. |
-| `alexandria[].error.code` | Machine-readable error category string, such as not_found when a record does not exist. |
-| `alexandria[].error.message` | Text explanation of the error, specifying the identifier that failed to match. |
-| `alexandria[].error.status` | Numeric HTTP-equivalent status code corresponding to the error outcome. |
-| `alexandria[].provider` | Name of the upstream registry service fulfilling the query. |
-| `alexandria[].providerRequestId` | Unique identifier tracking the request at the registry level. |
-
 ### Notes
 
-- Identifiers must start with a two-letter country or authority prefix followed by the publication number, such as FR3145888, EP1035843, or WO9918941.
-- If a publication number is unknown, find it using [inpi/search-patents](/apis/inpi/search-patents) before calling this endpoint.
 - Data comes from INPI and is returned as the source publishes it.
 
 ### Pricing

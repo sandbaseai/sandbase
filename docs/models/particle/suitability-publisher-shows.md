@@ -2,13 +2,15 @@
 
 `particle/suitability-publisher-shows` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.05 per call · **Modes:** sync
+**Price:** about $0.05 per call · **Modes:** sync
 
 Use to build an inclusion or exclusion list inside one network: its shows by tier, or the ones exposed in a category.
 
 ## Pricing
 
-- **$0.05 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.05)`
 
 ## Call it
 
@@ -68,14 +70,11 @@ Same call via the path form: `POST /v1/api/particle/suitability-publisher-shows`
 
 ## Details
 
-The Particle Suitability Publisher Shows API returns brand suitability assessments for podcasts produced by a specified publisher. It provides each show's safety tier, confidence score, and flagged content categories. Requests require a publisher ID or slug, with optional filters for safety tiers, specific categories, content prevalence, and sorting preferences.
+The publisher's assessed shows with their latest tier, confidence and flagged categories. Per-category reasoning is left to suitability/show.
 
-### Use cases
+### When to use
 
-- Compile an advertising inclusion list containing only shows graded as safe within a podcast publisher's roster.
-- Filter a publisher's podcast catalog to identify shows flagged for adult or sensitive content categories.
-- Sort a publisher's inventory by content risk level to evaluate brand safety exposure across ad buys.
-- Audit newly evaluated shows across a network to monitor recent shifts in content suitability ratings.
+Use to build an inclusion or exclusion list inside one network: its shows by tier, or the ones exposed in a category.
 
 ### Request
 
@@ -103,69 +102,24 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "d6ea24b43c57a43c65a5f3ab17ffaef4c7c1a9c31d6ff3d117ce7962e0153b97",
-      "capability": "suitability/publisher/shows",
-      "error": {
-        "code": "not_found",
-        "message": "Particle has no record with this id. Take ids and slugs from a search response.",
-        "status": 404
-      },
-      "feedbackRef": "aHeobbVtY_x",
-      "feedbackToken": "v1.WyJkNmVhMjRiNDNjNTdhNDNjNjVhNWYzYWIxN2ZmYWVmNGM3YzFhOWMzMWQ2ZmYzZDExN2NlNzk2MmUwMTUzYjk3IiwicGFydGljbGUiLCJzdWl0YWJpbGl0eS9wdWJsaXNoZXIvc2hvd3MiLDE3OTcxOD...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "particle",
-      "providerRequestId": "9648936f-e224-4b1d-9ab0-41c774447577"
+      "podcast": {},
+      "overall_tier": "<overall_tier>",
+      "confidence": "<confidence>",
+      "flagged_categories": [],
+      "evaluated_at": "<evaluated_at>"
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | A list containing the response payloads and status records for each processed request. |
-| `alexandria[].alexandriaId` | A unique hex-encoded identifier for the execution of the request. |
-| `alexandria[].capability` | The specific capability name executed by the provider, such as suitability/publisher/shows. |
-| `alexandria[].error.code` | A short machine-readable error string indicating why the request failed, such as not_found. |
-| `alexandria[].error.message` | A plain-text description of the error and instructions for resolving it. |
-| `alexandria[].error.status` | The standard HTTP status code associated with the error result, such as 404. |
-| `alexandria[].feedbackRef` | An internal reference code for tracing the request. |
-| `alexandria[].feedbackToken` | A base64-encoded token passed along to provide feedback or file issue reports. |
-| `alexandria[].provider` | The provider system handling the suitability assessment data, returned as particle. |
-| `alexandria[].providerRequestId` | The UUID assigned to track the specific operation by the backend provider. |
-
 ### Notes
 
-- Publisher identifiers must be valid slugs (such as 'bbc-radio-4') or IDs; you can discover publisher records using [particle/podcasts-publishers](/apis/particle/podcasts-publishers).
-- Pagination is handled via the 'cursor' parameter; repeat the exact same request filters when fetching subsequent pages.
-- Results can be sorted by 'risk_desc', 'risk_asc', or 'recently_evaluated', and category filters can be refined using 'min_prevalence' and 'treatment'.
-- For detailed per-category reasoning and deep episode-level breakdowns of a single show, use [particle/suitability-show](/apis/particle/suitability-show).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

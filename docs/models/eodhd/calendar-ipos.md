@@ -2,13 +2,15 @@
 
 `eodhd/calendar-ipos` · data API · EODHD · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.2 per call · **Modes:** sync
+**Price:** about $0.2 per call · **Modes:** sync
 
 List IPO filings, expected listings, and priced deals in a date window worldwide, with price range, offer price, shares, and deal status.
 
 ## Pricing
 
-- **$0.2 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.2)`
 
 ## Call it
 
@@ -84,26 +86,30 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "description": "Historical and upcoming IPOs",
+  "from": "2026-12-13",
   "ipos": [
     {
-      "code": "<code>",
-      "name": "<name>",
-      "exchange": "<exchange>",
-      "currency": "<currency>",
-      "start_date": "<start_date>",
-      "filing_date": "<filing_date>",
-      "amended_date": "<amended_date>",
+      "amended_date": "2026-12-14",
+      "code": "TACK.US",
+      "currency": null,
+      "deal_type": "Expected",
+      "exchange": "NYSE",
+      "filing_date": "2026-12-14",
+      "name": "Amplify ETF Trust",
+      "offer_price": 0,
       "price_from": 0,
       "price_to": 0,
-      "offer_price": 0,
       "shares": 0,
-      "deal_type": "<deal_type>"
+      "start_date": "2026-12-14"
     }
-  ]
+  ],
+  "to": "2026-12-20",
+  "type": "IPOs"
 }
 ```
 

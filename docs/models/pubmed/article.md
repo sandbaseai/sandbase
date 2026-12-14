@@ -2,13 +2,15 @@
 
 `pubmed/article` · data API · PubMed · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 After `search` or `resolve_ids`, to read the abstract, MeSH indexing, affiliations, funding or references of one article.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -60,14 +62,11 @@ Same call via the path form: `POST /v1/api/pubmed/article` with the body above m
 
 ## Details
 
-The PubMed Article API retrieves full metadata for a single PubMed or NCBI Bookshelf record, including titles, abstracts, author affiliations, MeSH terms, identifiers, and references. It requires either a numeric PubMed ID (`pmid` or `id`) or a direct PubMed URL (`url`). An optional boolean flag allows users to include full reference lists or only return total reference counts.
+One PubMed record in full from NCBI E-utilities efetch XML (ep-19): title, abstract (plain text plus labelled sections for structured abstracts), authors with affiliations and ORCID, journal and issue, publication date and history, language, publication types, MeSH headings with qualifiers and major-topic flags, keywords, chemicals, grants, conflict-of-interest statement, identifiers (PMID, DOI, PMCID, PII) and the reference list with PMIDs where PubMed has them. NCBI Bookshelf records (GeneReviews, StatPearls, LiverTox, LactMed chapters and whole books) return the same shape with the journal fields null plus a `book` object (book title, NBK accession, publisher, editors). Accepts a PMID (`id` is an alias, and a number is accepted) or a `pubmed.ncbi.nlm.nih.gov/{pmid}/` URL. An unknown PMID is `not_found`. Unknown options are rejected by name.
 
-### Use cases
+### When to use
 
-- Extract structured abstracts and author affiliations following an initial query to [pubmed/search](/apis/pubmed/search).
-- Inspect MeSH headings, chemical tags, and grant details to categorize research topics and funding sources.
-- Retrieve citation lists and mapped PMIDs to trace bibliographies across related studies.
-- Parse chapter details and editor metadata for NCBI Bookshelf entries such as StatPearls or GeneReviews.
+After `search` or `resolve_ids`, to read the abstract, MeSH indexing, affiliations, funding or references of one article.
 
 ### Request
 
@@ -91,49 +90,99 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "abstract": "In the past 20 years, sequencing technologies have led to easy access to genomic data from nonmodel organisms in all biological realms. Insect genetic manipu...",
+  "abstract_sections": [
     {
-      "alexandriaId": "378dc9b34955878b483a0006d8c26d50914dcbb5bd194b1d9ce4b7a56ccc1a9d",
-      "capability": "publications/article",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: one of `pmid` or `url` is required",
-        "status": 400
-      },
-      "feedbackRef": "axw0HIdXAbh",
-      "feedbackToken": "v1.WyIzNzhkYzliMzQ5NTU4NzhiNDgzYTAwMDZkOGMyNmQ1MDkxNGRjYmI1YmQxOTRiMWQ5Y2U0YjdhNTZjY2MxYTlkIiwicHVibWVkLW5jYmktbmxtLW5paC1nb3YiLCJwdWJsaWNhdGlvbnMvYXJ0aWNsZS...",
-      "provider": "pubmed-ncbi-nlm-nih-gov",
-      "providerRequestId": "298c1628-651d-4a1b-a9bf-33b31c2b08d2",
-      "workflowRunId": "298c1628-651d-4a1b-a9bf-33b31c2b08d2"
+      "label": null,
+      "text": "In the past 20 years, sequencing technologies have led to easy access to genomic data from nonmodel organisms in all biological realms. Insect genetic manipu..."
     }
   ],
-  "creditsCost": 0
+  "authors": [
+    {
+      "affiliations": [
+        "Department of Entomology, Center for Infectious Disease Dynamics, and the Huck Institutes of the Life Sciences, Pennsylvania State University, University Par..."
+      ],
+      "collective_name": null,
+      "fore_name": "Gerard",
+      "initials": "G",
+      "last_name": "Terradas",
+      "orcid": null
+    }
+  ],
+  "chemicals": [],
+  "citation_status": "MEDLINE",
+  "coi_statement": "J.L.R. has applied for patent protection on the ReMOT Control technology.",
+  "copyright": "© The Author(s) 2023. Published by Oxford University Press on behalf of the Society for Integrative and Comparative Biology.",
+  "grants": [
+    {
+      "acronym": "AI",
+      "agency": "NIAID NIH HHS",
+      "country": "United States",
+      "grant_id": "R21 AI111175"
+    }
+  ],
+  "history": [
+    {
+      "date": "2023-02-28",
+      "status": "received"
+    }
+  ],
+  "identifiers": {
+    "doi": "10.1093/icb/icad123",
+    "mid": null,
+    "pii": "7281718",
+    "pmcid": "PMC10755176",
+    "pmid": "37742320"
+  },
+  "journal": {
+    "country": "England",
+    "iso_abbreviation": "Integr Comp Biol",
+    "issn": "1557-7023",
+    "issn_linking": "1540-7063",
+    "issue": "6",
+    "nlm_unique_id": "101152341",
+    "pages": "1550-1563",
+    "title": "Integrative and comparative biology",
+    "volume": "63"
+  },
+  "keywords": [],
+  "languages": [
+    "eng"
+  ],
+  "mesh_headings": [
+    {
+      "descriptor": "Female",
+      "major_topic": false,
+      "qualifiers": [],
+      "ui": "D005260"
+    }
+  ],
+  "observed_at_ms": 1790282887946,
+  "pmid": "37742320",
+  "pub_date": {
+    "day": 29,
+    "display": "2023 Dec 29",
+    "medline_date": null,
+    "month": "Dec",
+    "year": 2023
+  },
+  "publication_status": "ppublish",
+  "publication_types": [
+    "Review"
+  ],
+  "reference_count": 103,
+  "references": [],
+  "title": "The Development and Expansion of in vivo Germline Editing Technologies in Arthropods: Receptor-Mediated Ovary Transduction of Cargo (ReMOT Control) and Beyond.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/37742320/"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | An array containing execution records, error details, and status metadata for the article lookup request. |
-| `alexandria[].alexandriaId` | A unique hexadecimal identifier assigned to the specific execution instance. |
-| `alexandria[].capability` | The capability path invoked for this operation, returned as 'publications/article'. |
-| `alexandria[].error.code` | A machine-readable error code describing why the request failed, such as 'invalid_option'. |
-| `alexandria[].error.message` | A descriptive error message explaining missing or malformed query parameters. |
-| `alexandria[].error.status` | The HTTP status code associated with the error, such as 400. |
-| `alexandria[].provider` | The upstream data source provider identifier, formatted as 'pubmed-ncbi-nlm-nih-gov'. |
-| `creditsCost` | The integer transaction cost charged for executing the query, which is 0 for failed validation requests. |
-
 ### Notes
 
-- You must supply exactly one identifier: either `pmid` (or its alias `id`, which accepts digits as a string or number) or a standard `url` matching `https://pubmed.ncbi.nlm.nih.gov/{pmid}/`.
-- Setting `include_references` to `false` omits the full reference list array and only returns `reference_count`.
-- If an unrecognized identifier is provided, the API returns a `not_found` error, while unrecognized parameter keys are rejected by name.
-- To look up PMIDs from other persistent identifiers like DOIs or PMCIDs before calling this endpoint, use [pubmed/resolve-ids](/apis/pubmed/resolve-ids).
 - Data comes from PubMed and is returned as the source publishes it.
 
 ### Pricing

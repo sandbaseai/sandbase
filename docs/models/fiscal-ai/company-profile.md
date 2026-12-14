@@ -2,13 +2,15 @@
 
 `fiscal-ai/company-profile` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.06 per call · **Modes:** sync
+**Price:** about $0.06 per call · **Modes:** sync
 
 Call first when starting from a company name or ticker: it returns every other identifier, so one call here makes the rest of this provider addressable.
 
 ## Pricing
 
-- **$0.06 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.06)`
 
 ## Call it
 
@@ -64,14 +66,11 @@ Same call via the path form: `POST /v1/api/fiscal-ai/company-profile` with the b
 
 ## Details
 
-This endpoint returns comprehensive profile details for a single company, including its peer group and secondary listings across exchanges. It requires at least one valid company or security identifier, such as `fscl`, `companyKey`, `ticker`, `cusip`, `isin`, `figi`, or `cik`. Resolving a company here first yields the identifiers required to query downstream endpoints across this provider.
+One company, with its listings and its peers.
 
-### Use cases
+### When to use
 
-- Resolve a common ticker symbol or exchange code into a stable `fscl` identifier to use across subsequent API requests.
-- Retrieve secondary listings and exchange mappings for cross-listed international securities.
-- Identify peer companies associated with a target entity for comparative benchmarking.
-- Map licensed identifiers like CUSIP, ISIN, or FIGI directly to an SEC Central Index Key (CIK) or ticker.
+Call first when starting from a company name or ticker: it returns every other identifier, so one call here makes the rest of this provider addressable. Also the only place peers and secondary listings are published.
 
 ### Request
 
@@ -99,47 +98,50 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "a4d707772b79bedddaf98d05d3fb63dca2bc01b7f9f945ae6607858c2b300ea3",
-      "capability": "company/profile",
-      "error": {
-        "code": "missing_option",
-        "message": "company/profile requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
-        "status": 400
-      },
-      "feedbackRef": "aeAxDMFsCAA",
-      "feedbackToken": "v1.WyJhNGQ3MDc3NzJiNzliZWRkZGFmOThkMDVkM2ZiNjNkY2EyYmMwMWI3ZjlmOTQ1YWU2NjA3ODU4YzJiMzAwZWEzIiwiZmlzY2FsLWFpIiwiY29tcGFueS9wcm9maWxlIiwxNzk3MTUwNTY0XQ.BEj-t53...",
-      "provider": "fiscal-ai"
-    }
-  ],
-  "creditsCost": 0
+  "companyFiscalIdentifier": "<companyFiscalIdentifier>",
+  "companyKey": "<companyKey>",
+  "displayNameEnglish": "<displayNameEnglish>",
+  "legalNameEnglish": "<legalNameEnglish>",
+  "tradeNameEnglish": "<tradeNameEnglish>",
+  "legalNameNative": {},
+  "tradeNameNative": {},
+  "companyType": "<companyType>",
+  "companyStatus": "<companyStatus>",
+  "headquartersCountryCode": "<headquartersCountryCode>",
+  "headquartersCountryName": "<headquartersCountryName>",
+  "headquartersRegion": "<headquartersRegion>",
+  "legalDomicileCountryCode": "<legalDomicileCountryCode>",
+  "legalDomicileCountryName": "<legalDomicileCountryName>",
+  "descriptionShort": "<descriptionShort>",
+  "descriptionLong": "<descriptionLong>",
+  "chiefExecutiveOfficer": "<chiefExecutiveOfficer>",
+  "foundingYear": 0,
+  "ipoYear": 0,
+  "sector": "<sector>",
+  "industryGroup": "<industryGroup>",
+  "industry": "<industry>",
+  "subIndustry": "<subIndustry>",
+  "reportingTemplate": "<reportingTemplate>",
+  "cik": "<cik>",
+  "marketCapUsd": 0,
+  "primaryListing": {},
+  "secondaryListings": [],
+  "peers": [],
+  "companyId": 0,
+  "reportingCurrency": "<reportingCurrency>",
+  "updatedAt": 0,
+  "earningsFilingDate": "<earningsFilingDate>",
+  "availableDatasets": [],
+  "financialPeriodsAvailable": []
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | The list of response items containing execution status, results, or error objects for the query. |
-| `alexandria[].alexandriaId` | Unique hex-encoded string identifier for the execution of the request. |
-| `alexandria[].capability` | The specific capability name invoked for the request, such as `company/profile`. |
-| `alexandria[].provider` | The upstream provider key handling the data request, here `fiscal-ai`. |
-| `alexandria[].error.code` | Machine-readable error slug indicating why the request failed, such as `missing_option`. |
-| `alexandria[].error.message` | Human-readable explanation of the validation or lookup failure. |
-| `alexandria[].error.status` | HTTP status code integer representing the error state, such as 400. |
-| `alexandria[].feedbackRef` | Short alphanumeric reference string used for logging and tracking issue reports. |
-| `alexandria[].feedbackToken` | Opaque signed string token used to report issues or track the execution context. |
-
 ### Notes
 
-- Requests require at least one identifier among `fscl`, `companyKey`, `ticker`, `cusip`, `isin`, `figi`, or `cik`; omitting all identifiers results in a 400 `missing_option` error.
-- When querying by `ticker`, supply the `exchange` parameter alongside it to disambiguate identical tickers across different exchanges.
-- Use the returned `fscl` identifier for persistent tracking across subsequent requests, such as pulling financial statements via [fiscal-ai/financials-income-statement](/apis/fiscal-ai/financials-income-statement) or [fiscal-ai/financials-balance-sheet](/apis/fiscal-ai/financials-balance-sheet).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

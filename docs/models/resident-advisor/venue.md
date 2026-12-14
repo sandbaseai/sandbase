@@ -2,13 +2,15 @@
 
 `resident-advisor/venue` · data API · Resident Advisor · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You have a venue id (from `search`, `events[].venue.id`, or a pasted `https://ra.co/clubs/{id}` URL) and need the venue's details or its upcoming events.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -59,14 +61,11 @@ Same call via the path form: `POST /v1/api/resident-advisor/venue` with the body
 
 ## Details
 
-This API retrieves profile details and upcoming event listings for a Resident Advisor club or venue. It provides venue metadata such as address, coordinates, capacity, operational status, and a list of upcoming shows. Requests require either a numeric venue ID or a full club page URL.
+A Resident Advisor venue (club) profile: name, address, coordinates, website, capacity, closed flag, follower and event counts, area with IANA time zone and currency, and up to 20 upcoming events listed at the venue.
 
-### Use cases
+### When to use
 
-- Display physical address, geographic coordinates, and capacity information for a specific club.
-- List upcoming events scheduled at a venue using a venue identifier.
-- Verify whether a club is marked as permanently or temporarily closed.
-- Resolve venue metadata and local time zone from a pasted Resident Advisor club URL.
+You have a venue id (from `search`, `events[].venue.id`, or a pasted `https://ra.co/clubs/{id}` URL) and need the venue's details or its upcoming events.
 
 ### Request
 
@@ -89,46 +88,71 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "address": "1271 Myrtle Ave; Brooklyn, NY 11221; United States",
+  "area": {
+    "country_code": "US",
+    "currency": "USD",
+    "id": "8",
+    "name": "New York City",
+    "timezone": "America/New_York",
+    "url_name": "newyorkcity"
+  },
+  "capacity": null,
+  "event_count_this_year": 413,
+  "follower_count": 6636,
+  "id": "71292",
+  "is_closed": false,
+  "latitude": 40.697974,
+  "live": true,
+  "logo_url": "https://static.ra.co/images/clubs/us-bossanovacivicclub.jpg?dateUpdated=1783975242130",
+  "longitude": -73.927965,
+  "name": "Bossa Nova Civic Club",
+  "observed_at_ms": 1790018816151,
+  "phone": null,
+  "photo_url": "https://static.ra.co/images/clubs/lg/dscf1612.jpeg?dateUpdated=1783975242130",
+  "source_url": "https://ra.co/clubs/71292",
+  "upcoming_events": [
     {
-      "alexandriaId": "59de82d5a2a29867822e00189a94d2b14ce3bcece149ce7b23b209ab4948fb3b",
-      "capability": "events/venue",
-      "error": {
-        "code": "missing_option",
-        "message": "events/venue requires one of venue_id or url.",
-        "status": 400
-      },
-      "feedbackRef": "aG4BFlk1VkU",
-      "feedbackToken": "v1.WyI1OWRlODJkNWEyYTI5ODY3ODIyZTAwMTg5YTk0ZDJiMTRjZTNiY2VjZTE0OWNlN2IyM2IyMDlhYjQ5NDhmYjNiIiwicmEtY28iLCJldmVudHMvdmVudWUiLDE3OTcxNjgxOTFd.QuTum5GXTQZaV5L7y...",
-      "provider": "ra-co"
+      "artists": [
+        {
+          "id": "107433",
+          "name": "James Axon"
+        }
+      ],
+      "cost_display": "0",
+      "date": "2026-09-21",
+      "end_time": "2026-09-22T04:00:00",
+      "id": "2507323",
+      "is_ticketed": false,
+      "source_url": "https://ra.co/events/2507323",
+      "start_time": "2026-09-21T19:00:00",
+      "timezone": "America/New_York",
+      "title": "TELEPORT: 3 YEARS OF TELEMETRY",
+      "venue": {
+        "area": {
+          "country_code": "US",
+          "currency": "USD",
+          "id": "8",
+          "name": "New York City",
+          "timezone": "America/New_York",
+          "url_name": "newyorkcity"
+        },
+        "id": "71292",
+        "name": "Bossa Nova Civic Club",
+        "source_url": "https://ra.co/clubs/71292"
+      }
     }
   ],
-  "creditsCost": 0
+  "website": "http://bossanovacivicclub.com"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing execution outputs or operational status records for the query. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier assigned to the request execution. |
-| `alexandria[].capability` | The specific API capability invoked, such as events/venue. |
-| `alexandria[].error.code` | Machine-readable error category, such as missing_option when required inputs are not provided. |
-| `alexandria[].error.message` | Human-readable description explaining why the operation failed. |
-| `alexandria[].error.status` | HTTP status code representing the error condition, such as 400. |
-| `alexandria[].feedbackRef` | Short alphanumeric reference code used to report issues with the response. |
-| `alexandria[].provider` | Target platform identifier for the data source, such as ra-co. |
-
 ### Notes
 
-- You must provide exactly one lookup parameter: either venue_id (a string of 1 to 12 digits) or url (a full club profile URL).
-- Use events_limit to adjust the number of returned upcoming venue events, which defaults to 20.
-- To locate a venue ID by name, query [resident-advisor/search](/apis/resident-advisor/search) or extract it from event payloads in [resident-advisor/events](/apis/resident-advisor/events).
 - Data comes from Resident Advisor and is returned as the source publishes it.
 
 ### Pricing

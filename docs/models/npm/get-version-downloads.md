@@ -2,13 +2,15 @@
 
 `npm/get-version-downloads` · data API · npm · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 See which versions of a package are actually installed this week (major-version adoption, whether a deprecated line is still in use).
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -86,18 +88,18 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "observed_at_ms": 1790282768052,
+  "observed_at_ms": 1797196966071,
   "package": "express",
   "period": "last-week",
   "source_url": "https://api.npmjs.org/versions/express/last-week",
-  "total": 101489586,
+  "total": 226355180,
   "versions": [
     {
-      "downloads": 44475401,
+      "downloads": 68493102,
       "version": "5.2.1"
     }
   ]

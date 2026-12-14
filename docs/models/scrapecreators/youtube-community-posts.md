@@ -2,13 +2,15 @@
 
 `scrapecreators/youtube-community-posts` · data API · ScrapeCreators · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.002 per call · **Modes:** sync
+**Price:** about $0.002 per call · **Modes:** sync
 
 Fetches community posts from a YouTube channel's Posts tab, including post ID, URL, content, images, attached video, like count, post time, channel info, and a continuationToken when YouTube has more results.
 
 ## Pricing
 
-- **$0.002 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.002)`
 
 ## Call it
 
@@ -86,25 +88,43 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "continuationToken": "4qmFsgKTARIYVUNMQV9EaVIxRmZLTnZqdVVwQkhteWxRGl5FZ1Z3YjNOMGM3Z0JBSklEQUtvREtBb2tVVEpvUTFKR1VuSlZhM1JzVTBVMWVWVnFRbGRVYkVWM1pIcFdVRlpzV2tWU1ZVWkNLQXJ5QmdrS0Iwb...",
   "posts": [
     {
-      "id": "<id>",
-      "url": "<url>",
-      "channel": {},
-      "content": "<content>",
-      "image": "<image>",
+      "channel": {
+        "handle": "NASA",
+        "id": "UCLA_DiR1FfKNvjuUpBHmylQ",
+        "title": "NASA",
+        "url": "https://www.youtube.com/@NASA"
+      },
+      "content": "You won't want to miss this. 🤩\n \nAfter a successful launch on Aug. 30, our Nancy Grace Roman Space Telescope is ready to share its first views of our univers...",
+      "id": "UgkxUy-2XE2vT9_LNU9ITa0B6KN6SGoQxjIG",
+      "image": null,
       "images": [],
-      "likeCountText": "<likeCountText>",
-      "likeCount": 0,
-      "publishedTimeText": "<publishedTimeText>",
-      "publishedTime": "<publishedTime>",
-      "video": {}
+      "likeCount": 215,
+      "likeCountText": "215",
+      "publishedTime": "2026-12-04T21:23:49.324Z",
+      "publishedTimeText": "9 days ago",
+      "url": "https://www.youtube.com/post/UgkxUy-2XE2vT9_LNU9ITa0B6KN6SGoQxjIG",
+      "video": {
+        "id": "sdqmf-ZuWJ4",
+        "lengthSeconds": 2902,
+        "lengthText": "48:22",
+        "publishedTime": null,
+        "publishedTimeText": "Streamed 6d ago",
+        "thumbnail": "https://i.ytimg.com/vi/sdqmf-ZuWJ4/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCmdEyFsm3Tflq6q27Womr_deO-1g",
+        "title": "First Images from NASA's Nancy Grace Roman Space Telescope (Official NASA Broadcast)",
+        "url": "https://www.youtube.com/watch?v=sdqmf-ZuWJ4",
+        "viewCountInt": 916192,
+        "viewCountText": "916,192 views"
+      }
     }
-  ]
+  ],
+  "success": true
 }
 ```
 

@@ -48,8 +48,10 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.01
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
   },
   "readme": "# TMDB Get Season API\n\nOne season of a TV show from its TMDB season page: season name and year plus every episode with number, name, air date, runtime, user score percentage and overview.\n\n## When to use\n\nEpisode list and air dates of a season; is a new episode out yet.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tmdb/get-season\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"season_number\": 10, \"tmdb_id\": 10}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `season_number` | number | Yes | Season number as TMDB numbers it (0 = specials). |\n| `tmdb_id` | number | Yes | TMDB TV show id. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"episode_count\": 7,\n  \"episodes\": [\n    {\n      \"air_date\": \"2026-10-01\",\n      \"episode_number\": 1,\n      \"name\": \"Brothers\",\n      \"overview\": \"Torn apart by a domineering father, brothers Adam and Charles Trask are forced into opposing paths to adulthood — one far away, one close to home.\",\n      \"runtime_minutes\": 51,\n      \"url\": \"https://www.themoviedb.org/tv/258165-east-of-eden/season/1/episode/1\",\n      \"user_score_percent\": 81\n    }\n  ],\n  \"name\": \"Limited Series\",\n  \"observed_at_ms\": 1791923503427,\n  \"season_number\": 1,\n  \"tmdb_id\": 258165,\n  \"url\": \"https://www.themoviedb.org/tv/258165-east-of-eden/season/1\",\n  \"year\": 2026\n}\n```\n\n## Notes\n\n- Data comes from TMDB and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/tmdb/get-season",

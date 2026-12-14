@@ -2,13 +2,15 @@
 
 `influencers-club/instagram-creator-posts` · data API · Influencers.club · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.016 per call · **Modes:** sync
+**Price:** about $0.016 per call · **Modes:** sync
 
 Creator Posts.
 
 ## Pricing
 
-- **$0.016 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.016)`
 
 ## Call it
 
@@ -90,11 +92,42 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "result": {}
+  "result": {
+    "items": [
+      {
+        "caption": "10Gbps!",
+        "device_timestamp": 1796841771000000,
+        "engagement": {
+          "comments": 1434,
+          "likes": 134575,
+          "views": 2099195
+        },
+        "image_versions": null,
+        "media_id": "4048554089892649536",
+        "media_type": 2,
+        "media_url": "https://scontent-iad3-1.cdninstagram.com/o1/v/t2/f2/m86/AQP9OCTkV83gtXqf2IV_cMGwi-rRFaRl8kJrgR8T2F1j-iCkNn7P7XVWdeaLluY2sAXVGLW1cO2jns1L4fsFft2I2RPs1YD3xG4PL...",
+        "pk": "4048554089892649536",
+        "taken_at": 1796841771,
+        "thumbnails": {},
+        "title": null,
+        "url": "https://instagram.com/p/DgvWn6eAZpA",
+        "user": {
+          "full_name": null,
+          "pk": "",
+          "profile_pic_url": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-19/587817368_18545874469015447_3745195562993032801_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=1&ig_cache_key...",
+          "username": "mkbhd"
+        }
+      }
+    ],
+    "more_available": true,
+    "next_token": "ih1.eyJ1IjoiMjg5NDM0NDYiLCJwIjoiMTc4NDE0MDA0NjMzODA0NTIiLCJuIjoibWtiaGQiLCJ2Ijp0cnVlLCJwaWMiOiJodHRwczovL3Njb250ZW50LWlhZDMtMS5jZG5pbnN0YWdyYW0uY29tL3YvdDUxL...",
+    "num_results": 12,
+    "status": "ok"
+  }
 }
 ```
 

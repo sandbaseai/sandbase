@@ -2,13 +2,15 @@
 
 `nike/review-summary` · data API · Nike · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Rating histogram and fit/comfort summary for a style; cheaper than paging reviews.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -60,14 +62,11 @@ Same call via the path form: `POST /v1/api/nike/review-summary` with the body ab
 
 ## Details
 
-The Nike Review Summary API returns rating histograms, fit and comfort evaluations, and distinct counts for direct and related reviews. It requires either a style code or style color identifier, with optional country and language settings.
+Rating histogram and fit/comfort summaries, with direct and related review counts kept separate.
 
-### Use cases
+### When to use
 
-- Displaying aggregate rating breakdowns and fit feedback on product pages without fetching full review texts.
-- Benchmarking customer satisfaction and sizing consistency across different style lines.
-- Checking review score distributions before deciding to pull paginated customer feedback.
-- Auditing product quality metrics across regional storefronts using localized parameters.
+Rating histogram and fit/comfort summary for a style; cheaper than paging reviews.
 
 ### Request
 
@@ -91,47 +90,42 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "average_rating": 4.8,
+  "country": "US",
+  "dimensions": [
     {
-      "alexandriaId": "f295ecd9057081ffcc832f24f5a35d48936afd785d6a9264cd18c2d30277f1e0",
-      "capability": "products/review_summary",
-      "error": {
-        "code": "missing_option",
-        "message": "products/review_summary requires one of style_code or style_color.",
-        "status": 400
-      },
-      "feedbackRef": "aTL62xCJZ16",
-      "feedbackToken": "v1.WyJmMjk1ZWNkOTA1NzA4MWZmY2M4MzJmMjRmNWEzNWQ0ODkzNmFmZDc4NWQ2YTkyNjRjZDE4YzJkMzAyNzdmMWUwIiwibmlrZS1jb20iLCJwcm9kdWN0cy9yZXZpZXdfc3VtbWFyeSIsMTc5NzE2Nzg0OF...",
-      "provider": "nike-com"
+      "average": 1,
+      "label": "How did this product fit?",
+      "values": [
+        {
+          "count": 22,
+          "label": "Runs Small"
+        }
+      ]
     }
   ],
-  "creditsCost": 0
+  "direct_reviews": 3,
+  "language": "en",
+  "observed_at_ms": 1757300000000,
+  "ratings": [
+    {
+      "count": 21,
+      "rating": 1
+    }
+  ],
+  "related_reviews": 2451,
+  "style_code": "IV6045",
+  "title": "Air Jordan 1 Low Men's Shoes",
+  "total_reviews": 2454
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of response objects returned for the query. |
-| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier for the request. |
-| `alexandria[].capability` | The specific operation executed, such as products/review_summary. |
-| `alexandria[].error.code` | Machine-readable error classification string. |
-| `alexandria[].error.message` | Human-readable explanation of why the request failed. |
-| `alexandria[].error.status` | Numeric HTTP status code associated with the error. |
-| `alexandria[].feedbackRef` | Short tracking reference string for diagnostics. |
-| `alexandria[].feedbackToken` | Base64-encoded token tied to this request execution. |
-| `alexandria[].provider` | Identifier of the data source provider. |
-
 ### Notes
 
-- Requests require either style_code (6 to 12 alphanumeric characters) or style_color (style code followed by a hyphen and 3 digits).
-- Sending an empty request body returns a 400 error status with the missing_option code.
-- To access individual review bodies, author details, or paginated feedback, query [nike/reviews](/apis/nike/reviews).
 - Data comes from Nike and is returned as the source publishes it.
 
 ### Pricing

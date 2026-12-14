@@ -2,13 +2,15 @@
 
 `particle/podcasts-show-episodes` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Use to get from a show to its episodes and their ids: the latest episode, an episode by title, or the run of episodes in a date range.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -66,14 +68,11 @@ Same call via the path form: `POST /v1/api/particle/podcasts-show-episodes` with
 
 ## Details
 
-This API retrieves a podcast show's full episode records, ordered newest first. It requires a show identifier such as a Particle ID, an Apple collection ID, or a slug obtained from other API endpoints. Optional parameters allow filtering by title keywords, publication date windows, and page size.
+The show's episodes, newest first, as full episode records.
 
-### Use cases
+### When to use
 
-- Retrieve the most recent episode release and ID for a specific podcast.
-- Find an episode within a known show by matching words in its title.
-- Fetch all episodes published by a podcast within a specific calendar range.
-- Obtain episode IDs from a show to query downstream episode-level data.
+Use to get from a show to its episodes and their ids: the latest episode, an episode by title, or the run of episodes in a date range. A podcast slug is never an episode id; this is how you get one.
 
 ### Request
 
@@ -99,68 +98,42 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "468ba0f6e0022dd572cec0c4d161478d78623208c2d2672508a36e00857b596c",
-      "capability": "podcasts/show/episodes",
-      "error": {
-        "code": "not_found",
-        "message": "Particle has no record with this id. Take ids and slugs from a search response.",
-        "status": 404
-      },
-      "feedbackRef": "aD7fPz2GG8j",
-      "feedbackToken": "v1.WyI0NjhiYTBmNmUwMDIyZGQ1NzJjZWMwYzRkMTYxNDc4ZDc4NjIzMjA4YzJkMjY3MjUwOGEzNmUwMDg1N2I1OTZjIiwicGFydGljbGUiLCJwb2RjYXN0cy9zaG93L2VwaXNvZGVzIiwxNzk3MTgwOTA1XQ...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "particle",
-      "providerRequestId": "23b9e190-72c2-4eea-b2c7-72400704c04c"
+      "id": "<id>",
+      "slug": "<slug>",
+      "title": "<title>",
+      "description": "<description>",
+      "published_at": "<published_at>",
+      "duration_seconds": 0,
+      "explicit": false,
+      "has_transcript": false,
+      "language": "<language>",
+      "episode_number": 0,
+      "image_url": "<image_url>",
+      "url": "<url>",
+      "audio_url": "<audio_url>",
+      "podcast": {},
+      "speakers": [],
+      "topics": [],
+      "segments": [],
+      "clips": [],
+      "transcript": {},
+      "videos": [],
+      "clip_count": 0,
+      "entity_count": 0,
+      "segment_count": 0
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | The list of response records returned for the requested operation. |
-| `alexandria[].alexandriaId` | A unique hex identifier for the request operation. |
-| `alexandria[].capability` | The capability name corresponding to this endpoint (podcasts/show/episodes). |
-| `alexandria[].error` | Error details returned when the request cannot be resolved, containing code, message, and status. |
-| `alexandria[].error.code` | A short machine-readable string indicating the failure reason, such as 'not_found'. |
-| `alexandria[].error.message` | A plain-text description explaining why the query failed. |
-| `alexandria[].error.status` | The HTTP status code associated with the error, such as 404. |
-| `alexandria[].provider` | The internal data provider namespace handling the request. |
-| `alexandria[].providerRequestId` | The UUID assigned to track the execution with the provider. |
-
 ### Notes
 
-- Show slugs must be obtained directly from search or lookup endpoints like [particle/podcasts-search](/apis/particle/podcasts-search); constructed or guessed slugs return a 404 error.
-- The 'q' parameter searches only episode titles; to search spoken episode transcripts, use [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search).
-- Pagination uses an opaque cursor string; pass the same filter parameters alongside the cursor when requesting the next page.
-- Date filters ('published_after' and 'published_before') accept standard ISO 8601 date or date-time strings.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

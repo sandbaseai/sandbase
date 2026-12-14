@@ -61,8 +61,10 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.002
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.002)",
+    "formula_variables": [],
+    "reference_price": 0.002
   },
   "readme": "# ScrapeCreators Reddit Subreddit Posts API\n\nA list under posts, one row per item. The response also carries success, after. Pass back as after for the next page. Fields are the vendor's own; vendor account fields are omitted.\n\n## When to use\n\nFetches posts from a subreddit with sorting and filtering options. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/scrapecreators/reddit-subreddit-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"subreddit\": \"<subreddit>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `subreddit` | string | Yes | Subreddit name (with or without r/ prefix or Reddit URL). |\n| `sort` | string | No | Sort order. |\n| `timeframe` | string | No | Timeframe to get posts from. |\n| `trim` | boolean | No | Set to true for a trimmed down version of the response. |\n| `after` | string | No | After to get more posts. Get 'after' from previous response. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"posts\": [\n    {\n      \"id\": \"<id>\",\n      \"author\": \"<author>\",\n      \"author_fullname\": \"<author_fullname>\",\n      \"subreddit\": \"<subreddit>\",\n      \"title\": \"<title>\",\n      \"link_flair_text\": \"<link_flair_text>\",\n      \"selftext\": \"<selftext>\",\n      \"selftext_html\": \"<selftext_html>\",\n      \"downs\": 0,\n      \"name\": \"<name>\",\n      \"upvote_ratio\": 0,\n      \"ups\": 0,\n      \"total_awards_received\": 0,\n      \"score\": 0,\n      \"created\": 0,\n      \"num_comments\": 0,\n      \"url\": \"<url>\",\n      \"subreddit_subscribers\": 0,\n      \"is_video\": false,\n      \"created_utc\": 0\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from ScrapeCreators and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/scrapecreators/reddit-subreddit-posts",

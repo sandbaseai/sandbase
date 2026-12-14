@@ -2,13 +2,15 @@
 
 `particle/companies-external-links` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Use to get a company's handles, domain, CIK or ticker.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -63,14 +65,11 @@ Same call via the path form: `POST /v1/api/particle/companies-external-links` wi
 
 ## Details
 
-This API retrieves external links and cross-reference identifiers for a company, including web domains, social media handles, Wikidata QIDs, SEC CIK numbers, and stock tickers. Requests require a company identifier, slug, or domain. You can paginate through results using cursor tokens or retrieve all identifiers by omitting the limit.
+Every known profile and identifier of the company: LinkedIn, social accounts, domain, Wikidata QID, SEC CIK, tickers. All of them when limit is omitted.
 
-### Use cases
+### When to use
 
-- Look up official stock tickers and SEC CIK numbers using a company's web domain.
-- Enrich company profiles with official LinkedIn and social media account URLs.
-- Map corporate database records to Wikidata QID identifiers for knowledge graph linking.
-- Resolve company slugs retrieved from search results to their associated web properties.
+Use to get a company's handles, domain, CIK or ticker. The reverse, identifier to company, is entities/lookup.
 
 ### Request
 
@@ -93,65 +92,23 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "1e2cd421b299cf58ec0f704157b726bb49033405c6249f3ee687a96f8938d7a1",
-      "capability": "companies/external-links",
-      "error": {
-        "code": "not_found",
-        "message": "Particle has no record with this id. Take ids and slugs from a search response.",
-        "status": 404
-      },
-      "feedbackRef": "aVxdK_VDgN-",
-      "feedbackToken": "v1.WyIxZTJjZDQyMWIyOTljZjU4ZWMwZjcwNDE1N2I3MjZiYjQ5MDMzNDA1YzYyNDlmM2VlNjg3YTk2Zjg5MzhkN2ExIiwicGFydGljbGUiLCJjb21wYW5pZXMvZXh0ZXJuYWwtbGlua3MiLDE3OTcxODA5Mj...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "particle",
-      "providerRequestId": "2187878a-4a27-4e2d-870d-73be2a5c8668"
+      "platform": {},
+      "identifier": "<identifier>",
+      "url": "<url>",
+      "attributes": []
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique internal identifier for the execution record. |
-| `alexandria[].capability` | The specific capability invoked for the request, such as companies/external-links. |
-| `alexandria[].provider` | The data provider that handled the request. |
-| `alexandria[].providerRequestId` | Unique request identifier assigned by the provider for tracking. |
-| `alexandria[].error.code` | Machine-readable error string returned if the company ID was not found. |
-| `alexandria[].error.message` | Detailed message explaining the failure and remediation steps. |
-| `alexandria[].error.status` | HTTP status code associated with the error condition. |
-
 ### Notes
 
-- The id parameter accepts a company slug, domain, or ID; slugs and IDs can be located using [particle/companies-search](/apis/particle/companies-search).
-- Omitting the limit parameter returns all known external links and identifiers for the company.
-- To perform the reverse mapping from an external identifier or URL back to a company, use [particle/entities-lookup](/apis/particle/entities-lookup).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

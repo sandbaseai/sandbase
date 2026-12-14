@@ -2,13 +2,15 @@
 
 `influencers-club/dictionary-games` · data API · Influencers.club · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.001 per call · **Modes:** sync
+**Price:** about $0.001 per call · **Modes:** sync
 
 Twitch Games.
 
 ## Pricing
 
-- **$0.001 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.001)`
 
 ## Call it
 
@@ -51,14 +53,11 @@ Same call via the path form: `POST /v1/api/influencers-club/dictionary-games` wi
 
 ## Details
 
-This API retrieves a reference dictionary of Twitch game categories used for creator search and classification. It takes an empty JSON object with no required request parameters. Responses provide standardized game taxonomy records or upstream provider status metadata.
+Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
 
-### Use cases
+### When to use
 
-- Populate game category dropdown filters in influencer discovery platforms.
-- Validate Twitch category identifiers before executing gaming creator searches.
-- Map internal game catalogs against standard streaming platform classifications.
-- Cache supported gaming tags to cross-reference with YouTube topics from [influencers-club/dictionary-yt-topics](/apis/influencers-club/dictionary-yt-topics).
+Twitch Games. One upstream call, 0 Firecrawl credits. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/dictionary/public_v1_discovery_classifier_games_list
 
 ### Request
 
@@ -73,48 +72,19 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
-{
-  "alexandria": [
-    {
-      "alexandriaId": "3e43d3e934f1493dc809c1de40fed7e3be2ec4f28edf8be355c0793629463432",
-      "capability": "dictionary/games",
-      "error": {
-        "code": "provider_error",
-        "message": "We couldn’t complete this request. Please try again later.",
-        "status": 502
-      },
-      "feedbackRef": "auKHh2papbv",
-      "feedbackToken": "v1.WyIzZTQzZDNlOTM0ZjE0OTNkYzgwOWMxZGU0MGZlZDdlM2JlMmVjNGYyOGVkZjhiZTM1NWMwNzkzNjI5NDYzNDMyIiwiaW5mbHVlbmNlcnMtY2x1YiIsImRpY3Rpb25hcnkvZ2FtZXMiLDE3OTcxNTA1OT...",
-      "provider": "influencers-club",
-      "providerRequestId": "106ce429-fd13-48f9-93a9-b14bf49c2fce"
-    }
-  ],
-  "creditsCost": 0
-}
+[
+  {
+    "topic_details": "<topic_details>",
+    "sub_topic_details": []
+  }
+]
 ```
-
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of provider response records and execution metadata. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the execution record. |
-| `alexandria[].capability` | Identifier string for the executed dictionary endpoint capability. |
-| `alexandria[].error.code` | Standard error code string returned by the provider if the request fails. |
-| `alexandria[].error.message` | Text description of the error encountered during execution. |
-| `alexandria[].error.status` | HTTP status code integer associated with the provider error. |
-| `alexandria[].feedbackRef` | Short alphanumeric identifier used for logging and tracking support requests. |
-| `alexandria[].provider` | Identifier string for the underlying data provider. |
-| `alexandria[].providerRequestId` | UUID assigned to the specific query by the provider. |
 
 ### Notes
 
-- The request payload requires an empty JSON object with no parameters.
-- Pagination is explicit on successful lists, and optional fields may be omitted or null.
-- To retrieve related classification taxonomies, see [influencers-club/dictionary-yt-topics](/apis/influencers-club/dictionary-yt-topics) and [influencers-club/dictionary-niche](/apis/influencers-club/dictionary-niche).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

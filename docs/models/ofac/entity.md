@@ -2,13 +2,15 @@
 
 `ofac/entity` · data API · OFAC · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You have an OFAC entity id (from `search`, `record` or elsewhere) and want the structured, machine-readable record instead of the HTML details page.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -86,7 +88,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -102,7 +104,7 @@ Example response published by the data provider, trimmed: lists keep their first
       ]
     }
   ],
-  "data_as_of": "2026-10-04T21:30:02.7818598-04:00",
+  "data_as_of": "2026-12-13T16:23:09.0736504-05:00",
   "entity_id": 17250,
   "entity_type": "Entity",
   "features": [
@@ -153,7 +155,7 @@ Example response published by the data provider, trimmed: lists keep their first
       ]
     }
   ],
-  "observed_at_ms": 1791163803058,
+  "observed_at_ms": 1797196989360,
   "remarks": "For more information on directives, please visit the following link: http://www.treasury.gov/resource-center/sanctions/Programs/Pages/ukraine.aspx#directives.",
   "sanctions_lists": [
     {

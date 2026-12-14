@@ -2,13 +2,15 @@
 
 `espn/futures` · data API · ESPN · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Read current betting odds (American format) for a team or player to win a title, make the Final Four or playoffs, win a conference or an award, or list every futures market ESPN prices for a league season.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -68,14 +70,11 @@ Same call via the path form: `POST /v1/api/espn/futures` with the body above min
 
 ## Details
 
-This API returns futures betting odds for league championships, conference titles, playoff qualification, and individual player awards in American odds format. It requires a sport slug and a league slug, with optional parameters to target a specific season, market, team, or athlete. When entities or markets do not match or carry no active books, the API returns a not found response.
+ESPN's futures (bookmaker odds) markets for a league season from `sports.core.api.espn.com/v2/sports/{sport}/leagues/{league}/seasons/{season}/futures` (list) and `.../futures/{market_id}` (one market): championship winner, Final Four / playoff qualification, conference winners, player awards, each with the provider (DraftKings in every market observed) and one American-odds book per team or athlete. `season` defaults to ESPN's current season for the league. Optional `team_id` / `athlete_id` filters keep only that side's books and the markets that carry one (`not_found` when none does); `market_id` reads one market. The market set is the bookmaker's and changes through the season; ESPN lists no 'make the NCAA tournament' market, so title / Final Four / conference odds are the closest priced signals for men's college basketball.
 
-### Use cases
+### When to use
 
-- Retrieve current American-style championship and conference title odds across an entire league.
-- Look up player award betting markets such as MVP or Player of the Year using athlete IDs.
-- Filter active title and Final Four qualification odds for a specific team using its ESPN team ID.
-- Query detailed odds and bookmaker entries for an individual market using its market ID.
+Read current betting odds (American format) for a team or player to win a title, make the Final Four or playoffs, win a conference or an award, or list every futures market ESPN prices for a league season.
 
 ### Request
 
@@ -101,66 +100,49 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "filter": {
+    "athlete_id": null,
+    "team_id": "30"
+  },
+  "league": "mens-college-basketball",
+  "market_count": 12,
+  "markets": [
     {
-      "alexandriaId": "a7aa2c8a622a9f5a29c04379ce889c4b1428ab7d09da0b49410f553776b08d10",
-      "capability": "sports-data/futures",
-      "error": {
-        "code": "not_found",
-        "message": "The workflow could not find that resource.",
-        "status": 404
-      },
-      "feedbackRef": "aKg176hk1Hr",
-      "feedbackToken": "v1.WyJhN2FhMmM4YTYyMmE5ZjVhMjljMDQzNzljZTg4OWM0YjE0MjhhYjdkMDlkYTBiNDk0MTBmNTUzNzc2YjA4ZDEwIiwiZXNwbi1jb20iLCJzcG9ydHMtZGF0YS9mdXR1cmVzIiwxNzk3MTUwNTQxXQ.Vz8...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
+      "api_url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/futures/201100?lang=en&region=us",
+      "book_count": 1,
+      "display_name": "NCAA(B) - To Make The Final 4",
+      "market_id": "201100",
+      "name": "NCAA(B) - To Make The Final 4",
+      "providers": [
+        {
+          "active": true,
+          "books": [
+            {
+              "athlete_id": null,
+              "team_id": "30",
+              "value": "+1100"
+            }
+          ],
+          "name": "DraftKings",
+          "priority": 1,
+          "provider_id": "100"
         }
-      },
-      "provider": "espn-com",
-      "providerRequestId": "8e783c8a-21cb-4dc8-94b9-f536d116f84f",
-      "workflowRunId": "8e783c8a-21cb-4dc8-94b9-f536d116f84f"
+      ]
     }
   ],
-  "creditsCost": 0
+  "observed_at_ms": 1794927219778,
+  "page_count": 1,
+  "season": 2027,
+  "sport": "basketball"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique hex string identifying the query execution result. |
-| `alexandria[].capability` | The capability name invoked to service the futures lookup. |
-| `alexandria[].error.code` | Machine-readable error identifier indicating failure, such as 'not_found'. |
-| `alexandria[].error.message` | Human-readable description explaining why the data was not found or failed. |
-| `alexandria[].error.status` | HTTP status code representing the outcome of the query, such as 404. |
-| `alexandria[].provider` | The source platform identifier handling the underlying data resolution. |
-| `alexandria[].workflowRunId` | Identifier tracking the execution run of the workflow request. |
-
 ### Notes
 
-- The 'season' parameter represents the completion year for basketball (e.g., 2027 for the 2026-27 season) or the calendar year for football; leaving it blank defaults to the current league season.
-- Mismatched parameters (such as pairing hockey sport with mens-college-basketball league) or nonexistent market IDs result in a 404 'not_found' error.
-- Sport and league slugs can be looked up using [espn/leagues](/apis/espn/leagues), and team identifiers can be confirmed using [espn/team](/apis/espn/team).
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

@@ -2,13 +2,15 @@
 
 `fiscal-ai/company-list` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.001 per call · **Modes:** sync
+**Price:** about $0.001 per call · **Modes:** sync
 
 Call to discover what is covered, or to resolve names to identifiers when you do not already have a ticker.
 
 ## Pricing
 
-- **$0.001 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.001)`
 
 ## Call it
 

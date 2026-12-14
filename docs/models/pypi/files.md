@@ -2,13 +2,15 @@
 
 `pypi/files` · data API · PyPI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Enumerate all files across all versions of a package (for mirroring, hash pinning or compatibility scans), or get the complete version list cheaply.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -63,14 +65,11 @@ Same call via the path form: `POST /v1/api/pypi/files` with the body above minus
 
 ## Details
 
-The PyPI Files API returns distribution file records and metadata for every release of a given PyPI package, including download URLs, hashes, file sizes, and Python version constraints. It requires a valid `project` name conforming to PEP 503 normalization rules, along with optional pagination parameters. Use this endpoint to inspect distribution assets and version histories without querying individual release pages.
+Every distribution file of a project from the Simple repository API (PEP 691 JSON, `/simple/{project}/`): filename, download URL, sha256, size, upload time, `requires_python`, yanked state and provenance URL, plus the full version list and project status. The index has no server pages; `cursor`/`limit` window the file list.
 
-### Use cases
+### When to use
 
-- Pin exact sha256 hashes and download URLs for lockfiles across multiple package versions.
-- Mirror PyPI wheel and source distribution files locally for offline builds or private repositories.
-- Evaluate Python compatibility constraints (`requires_python`) across an entire project's release history.
-- Detect yanked releases and locate cryptographic provenance attestations for security auditing.
+Enumerate all files across all versions of a package (for mirroring, hash pinning or compatibility scans), or get the complete version list cheaply.
 
 ### Request
 
@@ -93,46 +92,42 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "api_version": "1.4",
+  "file_count": 244,
+  "files": [
     {
-      "alexandriaId": "3a1626dee97a24f65cb21caf586017d4999726a05d66ebf88e1b93d97c7cf0cb",
-      "capability": "packages/files",
-      "error": {
-        "code": "invalid_option",
-        "message": "pypi-org/files: data/project must match pattern \"^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$\".",
-        "status": 400
-      },
-      "feedbackRef": "a7CN-GtwgJh",
-      "feedbackToken": "v1.WyIzYTE2MjZkZWU5N2EyNGY2NWNiMjFjYWY1ODYwMTdkNDk5OTcyNmEwNWQ2NmViZjg4ZTFiOTNkOTdjN2NmMGNiIiwicHlwaS1vcmciLCJwYWNrYWdlcy9maWxlcyIsMTc5NzE2ODE4Nl0.N-mgs3NQhD...",
-      "provider": "pypi-org"
+      "filename": "requests-0.2.0.tar.gz",
+      "provenance_url": null,
+      "requires_python": null,
+      "sha256": "813202ace4d9301a3c00740c700e012fb9f3f8c73ddcfe02ab558a8df6f175fd",
+      "size": 5533,
+      "upload_time": "2011-02-14T08:49:42.641660Z",
+      "url": "https://files.pythonhosted.org/packages/ba/bb/dfa0141a32d773c47e4dede1a617c59a23b74dd302e449cf85413fc96bc4/requests-0.2.0.tar.gz",
+      "yanked": false,
+      "yanked_reason": null
     }
   ],
-  "creditsCost": 0
+  "last_serial": 37059094,
+  "name": "requests",
+  "next_cursor": "5",
+  "normalized_name": "requests",
+  "observed_at_ms": 1790032664545,
+  "offset": 0,
+  "project_status": "active",
+  "source_url": "https://pypi.org/simple/requests/",
+  "version_count": 160,
+  "versions": [
+    "0.2.0"
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | A list containing response items or error details returned for the requested operation. |
-| `alexandria[].alexandriaId` | A unique hex identifier assigned to the internal processing execution of this request. |
-| `alexandria[].capability` | The specific capability or operation that handled the request, such as `packages/files`. |
-| `alexandria[].error.code` | A machine-readable error code string indicating why the request failed, such as `invalid_option`. |
-| `alexandria[].error.message` | A descriptive error message detailing validation failures or schema mismatch issues. |
-| `alexandria[].error.status` | The HTTP status code associated with the error condition, such as 400. |
-| `alexandria[].feedbackRef` | A short reference identifier useful for reporting or tracing this specific request. |
-| `alexandria[].provider` | The identifier of the upstream service handling the request, such as `pypi-org`. |
-
 ### Notes
 
-- The `project` parameter must match the regex `^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$`; invalid inputs result in a 400 error status.
-- Pagination is handled via `limit` (number of files per page) and `cursor` (pass the `next_cursor` from the previous page).
-- To retrieve release-level metadata or project-level summaries instead of raw distribution files, see [pypi/release](/apis/pypi/release) or [pypi/project](/apis/pypi/project).
 - Data comes from PyPI and is returned as the source publishes it.
 
 ### Pricing

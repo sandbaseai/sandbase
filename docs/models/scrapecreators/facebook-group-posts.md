@@ -2,13 +2,15 @@
 
 `scrapecreators/facebook-group-posts` · data API · ScrapeCreators · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.002 per call · **Modes:** sync
+**Price:** about $0.002 per call · **Modes:** sync
 
 Fetches posts from a public Facebook group, limited to 3 posts per page due to API limitations.
 
 ## Pricing
 
-- **$0.002 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.002)`
 
 ## Call it
 

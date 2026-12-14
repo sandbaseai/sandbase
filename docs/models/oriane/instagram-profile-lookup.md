@@ -2,13 +2,15 @@
 
 `oriane/instagram-profile-lookup` · data API · Oriane · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.084 per call · **Modes:** sync
+**Price:** about $0.084 per call · **Modes:** sync
 
 Pass a canonical Instagram profile URL to look up account details in Oriane's index.
 
 ## Pricing
 
-- **$0.084 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.084)`
 
 ## Call it
 
@@ -88,53 +90,53 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": {
     "aggregations": {
-      "totalFollowersCount": 89341084,
-      "averageFollowersCount": 89341084,
-      "totalFollowingCount": 1005,
-      "averageFollowingCount": 1005,
-      "totalPostsCount": 510,
-      "averagePostsCount": 510,
+      "averageFollowersCount": 104313579,
+      "averageFollowingCount": 92,
+      "averageLikesCount": null,
+      "averagePostsCount": 4927,
+      "totalFollowersCount": 104313579,
+      "totalFollowingCount": 92,
       "totalLikesCount": null,
-      "averageLikesCount": null
+      "totalPostsCount": 4927
     },
     "results": [
       {
-        "id": "prf_b2caba553ecf8e7df48fd4ef010d",
-        "platform": "instagram",
-        "handle": "mrbeast",
-        "displayName": "MrBeast",
-        "followersCount": 89341084,
-        "platformId": "2278169415",
-        "profilePictureUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/mrbeast/pfp.webp",
-        "bio": "Watch my latest video!! 👇",
-        "bioLink": "https://youtu.be/gTKS8SAwUzE?is=ajfROi9qnNjV0jMh",
+        "bio": "Making the seemingly impossible, possible. ✨",
+        "bioLink": "https://www.nasa.gov",
+        "displayName": "NASA",
+        "followersCount": 104313579,
+        "followingCount": 92,
+        "handle": "nasa",
+        "id": "prf_da1e2ecfcff9e7db83435e4c470b",
         "isPrivate": false,
         "isVerified": true,
-        "postsCount": 510,
         "likesCount": null,
-        "followingCount": 1005,
-        "locationPlatformId": "1521410468170410",
         "locationCompleteAddress": null,
-        "locationLatitude": null,
-        "locationLongitude": null,
-        "profileUrl": "https://www.instagram.com/mrbeast/"
+        "locationLatitude": 0,
+        "locationLongitude": 0,
+        "locationPlatformId": "54971236771",
+        "platform": "instagram",
+        "platformId": "528817151",
+        "postsCount": 4927,
+        "profilePictureUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/nasa/pfp.webp",
+        "profileUrl": "https://www.instagram.com/nasa/"
       }
     ]
   },
   "metadata": {
+    "executionTime": 232,
     "pagination": {
-      "offset": 0,
       "limit": 1,
+      "offset": 0,
       "totalCount": 1
     },
-    "executionTime": 47,
-    "timestamp": 1794212660241
+    "timestamp": 1797196978720
   }
 }
 ```

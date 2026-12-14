@@ -2,13 +2,15 @@
 
 `particle/charts-list` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.1 per call · **Modes:** sync
+**Price:** about $0.1 per call · **Modes:** sync
 
 Use to see which charts exist (all, tv-series, movies, video-games, nfl, nba, guests and so on) and who leads each, before fetching one with charts/chart.
 
 ## Pricing
 
-- **$0.1 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.1)`
 
 ## Call it
 

@@ -2,13 +2,15 @@
 
 `influencers-club/instagram-connected-socials` · data API · Influencers.club · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.25 per call · **Modes:** sync
+**Price:** about $0.25 per call · **Modes:** sync
 
 Connected Socials.
 
 ## Pricing
 
-- **$0.25 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.25)`
 
 ## Call it
 
@@ -86,19 +88,30 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "result": [
     {
-      "engagement_percent": 1.79,
-      "follower_count": 5287923,
+      "engagement_percent": 1.7000000476837158,
+      "follower_count": 5296142,
       "full_name": "Marques Brownlee",
+      "gender": "male",
+      "has_brand_deals": true,
+      "has_link_in_bio": false,
+      "is_business": false,
+      "is_creator": true,
       "is_verified": true,
+      "links_in_bio": [
+        "http://youtube.com/MKBHD"
+      ],
       "location": "New York City, New York, United States",
       "platform": "instagram",
+      "profile_picture": "https://pictures.influencersclub.workers.dev/img/vIA8uP3QRmoMV2w0ZM3OlG8A5iW-45EHFzVikiL0TYJUWYpL7n_BQ2Du_xa3q8Pvxj_TSajdIZZ7UyyfcUOV5P6kadGdnYNv0prSEXFqhV7S...",
+      "speaking_language": "en",
       "url": "https://www.instagram.com/mkbhd",
+      "user_id": "28943446",
       "username": "mkbhd"
     }
   ]

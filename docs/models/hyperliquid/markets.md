@@ -2,13 +2,15 @@
 
 `hyperliquid/markets` · data API · Hyperliquid · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Start here to discover coin identifiers and read live funding and open interest.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -84,39 +86,39 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "collateral_token": 0,
-  "count": 1,
+  "count": 235,
   "dex": null,
   "markets": [
     {
       "coin": "BTC",
-      "day_base_vlm": "31451.84186",
-      "day_ntl_vlm": "2705934540.5221138",
+      "day_base_vlm": "43254.11185",
+      "day_ntl_vlm": "2073554489.0677118301",
       "dex": null,
-      "funding": "0.0000125",
+      "funding": "-0.0000057771",
       "impact_pxs": [
-        "86438.0"
+        "47970.0"
       ],
       "is_delisted": false,
       "margin_mode": null,
       "margin_table_id": 56,
-      "mark_px": "86420.0",
+      "mark_px": "47970.0",
       "max_leverage": 40,
-      "mid_px": "86438.5",
+      "mid_px": "47970.5",
       "only_isolated": false,
-      "open_interest": "46224.83712",
-      "oracle_px": "86386.0",
-      "premium": "0.0006019494",
-      "prev_day_px": "86692.0",
+      "open_interest": "42972.1532",
+      "oracle_px": "47993.5",
+      "premium": "-0.0004688135",
+      "prev_day_px": "47926.0",
       "sz_decimals": 5,
       "url": "https://app.hyperliquid.xyz/trade/BTC"
     }
   ],
-  "observed_at_ms": 1790118449162
+  "observed_at_ms": 1797196932943
 }
 ```
 

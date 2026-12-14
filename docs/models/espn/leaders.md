@@ -2,13 +2,15 @@
 
 `espn/leaders` · data API · ESPN · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Find a football (soccer) league's top scorers or assist leaders (Torjäger, Golden Boot race) for the current or a past season; feed athlete_id to `player_season_stats`.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -64,14 +66,11 @@ Same call via the path form: `POST /v1/api/espn/leaders` with the body above min
 
 ## Details
 
-Returns football (soccer) league statistical leaders, specifically ranking top goal scorers and assist leaders up to 50 players per category. It requires a valid soccer league slug, such as 'eng.1' or 'esp.1', and optionally accepts a season start year and a result limit.
+Football (soccer) league leaders from `site.web.api.espn.com/apis/site/v2/sports/soccer/{league}/statistics[?season=]`: the top scorers (goals, Torschützenliste) and assist leaders ESPN ranks for one competition and season, up to 50 each. Every leader has a rank (1, 2, 2, 4 on ties), athlete_id, name, club (team_id, name, abbreviation), matches played, the value and ESPN's display text ("Matches: 32, Goals: 36"). Verified for eng.1, ger.1, ger.2, ger.dfb_pokal, aut.1, esp.1, ita.1, fra.1, ned.1, por.1, usa.1, uefa.champions, uefa.europa and sui.1 (2025-26). Without `season` ESPN returns the current season. ESPN always echoes its current season, so a requested season is reported as requested and `season.name` is set only for the current one. `limit` keeps the first N per category (default 20, max 50); the result is partial when ESPN lists more. A season or competition ESPN lists no leaders for (season 2030, aut.2) is `not_found`; a sport other than soccer is `invalid_input`.
 
-### Use cases
+### When to use
 
-- Track the Golden Boot and top scorer rankings across European soccer leagues.
-- Monitor top assist providers for a specific soccer season.
-- Retrieve athlete IDs for league leaders to look up detailed individual statistics.
-- Display current or historical offensive leaderboards for a domestic cup or league.
+Find a football (soccer) league's top scorers or assist leaders (Torjäger, Golden Boot race) for the current or a past season; feed athlete_id to `player_season_stats`.
 
 ### Request
 
@@ -95,67 +94,52 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "categories": [
     {
-      "alexandriaId": "ebe09981c9b8c89a958df1e0ab14096350b73db22602c365cffb3be331a40e93",
-      "capability": "sports-data/leaders",
-      "error": {
-        "code": "not_found",
-        "message": "The workflow could not find that resource.",
-        "status": 404
-      },
-      "feedbackRef": "a8zpKBqT6y2",
-      "feedbackToken": "v1.WyJlYmUwOTk4MWM5YjhjODlhOTU4ZGYxZTBhYjE0MDk2MzUwYjczZGIyMjYwMmMzNjVjZmZiM2JlMzMxYTQwZTkzIiwiZXNwbi1jb20iLCJzcG9ydHMtZGF0YS9sZWFkZXJzIiwxNzk3MTUwNTQzXQ.2mC...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
+      "abbreviation": "G",
+      "count": 5,
+      "display_name": "Goals",
+      "leaders": [
+        {
+          "athlete_id": "142200",
+          "display_value": "Matches: 32, Goals: 36",
+          "matches": 32,
+          "name": "Harry Kane",
+          "rank": 1,
+          "team": {
+            "abbreviation": "MUN",
+            "name": "Bayern Munich",
+            "team_id": "132"
           },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
+          "value": 36
         }
-      },
-      "provider": "espn-com",
-      "providerRequestId": "f59ccdaf-f55e-421e-baaa-438f6efbf013",
-      "workflowRunId": "f59ccdaf-f55e-421e-baaa-438f6efbf013"
+      ],
+      "name": "goalsLeaders",
+      "total": 50
     }
   ],
-  "creditsCost": 0
+  "league": {
+    "abbreviation": "Bundesliga",
+    "id": "720",
+    "name": "German Bundesliga",
+    "slug": "ger.1"
+  },
+  "limit": 5,
+  "observed_at_ms": 1795489733467,
+  "season": {
+    "name": null,
+    "year": 2023
+  },
+  "sport": "soccer"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique execution identifier for the data retrieval request. |
-| `alexandria[].capability` | The specific capability invoked, indicating the data category handled. |
-| `alexandria[].error.code` | Error classification code, such as 'not_found' when a league or season lacks data. |
-| `alexandria[].error.message` | Text explanation describing why the data operation failed or was not found. |
-| `alexandria[].error.status` | HTTP status code associated with the outcome, such as 404 for missing resources. |
-| `alexandria[].provider` | Identifier of the data source provider that processed the query. |
-| `alexandria[].workflowRunId` | Unique trace identifier assigned to the workflow execution run. |
-
 ### Notes
 
-- Only soccer competitions are supported; passing a non-soccer slug or requesting an unsupported season results in a `not_found` error.
-- The `limit` parameter defines how many leaders are retained per category, defaulting to 20 with a maximum of 50.
-- Omitting `season` defaults to the current season, which can be combined with [espn/leagues](/apis/espn/leagues) to find valid league slugs.
-- Leader athlete IDs can be passed directly to [espn/player-season-stats](/apis/espn/player-season-stats) to review deeper individual player metrics.
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

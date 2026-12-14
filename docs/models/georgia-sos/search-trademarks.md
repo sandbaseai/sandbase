@@ -2,13 +2,15 @@
 
 `georgia-sos/search-trademarks` · data API · Georgia Secretary of State · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To find Georgia state (not federal USPTO) trademark registrations by mark text or registrant.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -63,14 +65,11 @@ Same call via the path form: `POST /v1/api/georgia-sos/search-trademarks` with t
 
 ## Details
 
-Searches Georgia state-level trademark and service mark registrations maintained by the Georgia Secretary of State. It returns matching records containing the mark name, registration number, mark type, classification code, registrant name, registration status, and internal mark ID. Queries require at least one identifier: a mark name, registrant name, or registration number.
+Search Georgia state trademark and service mark registrations (POST /TrademarksSearch) by mark name (Contains / StartsWith / ExactMatch), registrant name, registration number and class of goods (1-52) or services (1-8). Returns the results grid: mark name, registration number (e.g. S-9878, T-10224), mark type (Trademark / Service Mark), class, registrant name, status and the site's internal mark_id. 25 rows per page; the pager is reliable on every page. The mark detail page is session-gated upstream and not retrieved. No match is a valid empty result.
 
-### Use cases
+### When to use
 
-- Checking if a proposed brand name or slogan conflicts with an existing Georgia state trademark registration.
-- Auditing all state-level trademarks and service marks held by a specific registrant name.
-- Looking up a registration record directly using its state registration number, such as S-9878 or T-10224.
-- Filtering state trademark search results by specific classes of goods (1-52) or services (1-8).
+To find Georgia state (not federal USPTO) trademark registrations by mark text or registrant.
 
 ### Request
 
@@ -97,46 +96,31 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "observed_at_ms": 1790989104710,
+  "page": 1,
+  "results": [
     {
-      "alexandriaId": "8ab008b1af4b7a0e98d6501898d5fc67cd1d418a239b28d3990ac26aa33d99d7",
-      "capability": "entities/search_trademarks",
-      "error": {
-        "code": "missing_option",
-        "message": "entities/search_trademarks requires one of mark_name or registrant_name or registration_number.",
-        "status": 400
-      },
-      "feedbackRef": "apjKJOxqIRB",
-      "feedbackToken": "v1.WyI4YWIwMDhiMWFmNGI3YTBlOThkNjUwMTg5OGQ1ZmM2N2NkMWQ0MThhMjM5YjI4ZDM5OTBhYzI2YWEzM2Q5OWQ3IiwiZWNvcnAtc29zLWdhLWdvdiIsImVudGl0aWVzL3NlYXJjaF90cmFkZW1hcmtzIi...",
-      "provider": "ecorp-sos-ga-gov"
+      "class": "8",
+      "mark_id": "46088",
+      "mark_name": "\"PEACH BOWL & DESIGN\"",
+      "mark_type": "Service Mark",
+      "registrant_name": "PEACH BOWL,INC.",
+      "registration_number": "S-8603",
+      "status": "Inactive"
     }
   ],
-  "creditsCost": 0
+  "source_url": "https://ecorp.sos.ga.gov/TrademarksSearch",
+  "total_pages": 1,
+  "total_records": 4
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique hex-encoded identifier assigned to the query execution. |
-| `alexandria[].capability` | Identifier of the API operation executed, such as entities/search_trademarks. |
-| `alexandria[].error.code` | Machine-readable error code string returned when request criteria fail validation. |
-| `alexandria[].error.message` | Human-readable description explaining why the request failed. |
-| `alexandria[].error.status` | HTTP status code corresponding to the error, such as 400. |
-| `alexandria[].feedbackRef` | Short reference string used to track and report issues for this request. |
-| `alexandria[].provider` | System identifier for the upstream data provider domain. |
-
 ### Notes
 
-- Requests require at least one of mark_name, registrant_name, or registration_number.
-- Results return up to 25 items per page and can be navigated using the numeric page parameter.
-- Searches with no matching entries return a valid empty result set rather than an error.
-- To search registered Georgia business entities rather than state trademarks, use [georgia-sos/search-businesses](/apis/georgia-sos/search-businesses).
 - Data comes from Georgia Corporations and is returned as the source publishes it.
 
 ### Pricing

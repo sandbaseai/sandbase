@@ -2,13 +2,15 @@
 
 `fiscal-ai/ratios-daily` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Call when the question is how a ratio moved between reporting dates rather than what it was at them.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -70,13 +72,11 @@ Same call via the path form: `POST /v1/api/fiscal-ai/ratios-daily` with the body
 
 ## Details
 
-The Fiscal.ai Ratios Daily endpoint returns a day-by-day continuous time series for a financial ratio, recalculated for each trading day using that day's market close and the active fundamentals. Requests require a ratio identifier along with at least one company identifier, such as a Fiscal identifier, company key, ticker, or CIK. An optional ISO currency code can be passed to convert the series into a preferred currency.
+One ratio, recomputed for each trading day.
 
-### Use cases
+### When to use
 
-- Track how valuation multiples like P/E or EV/EBITDA fluctuate between quarterly earnings reports.
-- Backtest algorithmic trading models that depend on daily ratio boundary crossings rather than periodic filing dates.
-- Convert continuous daily valuation metrics into an alternate reporting currency for peer group analysis.
+Call when the question is how a ratio moved between reporting dates rather than what it was at them. Each day is recomputed against that day's close and the then-current fundamentals, so it is a real series, not a step function.
 
 ### Request
 
@@ -106,47 +106,19 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
-{
-  "alexandria": [
-    {
-      "alexandriaId": "fb665c1a335c586aeb85450b05121f73b8278f422129448904bf2b16a7762165",
-      "capability": "ratios/daily",
-      "error": {
-        "code": "missing_option",
-        "message": "ratios/daily requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
-        "status": 400
-      },
-      "feedbackRef": "afcunXmcqtr",
-      "feedbackToken": "v1.WyJmYjY2NWMxYTMzNWM1ODZhZWI4NTQ1MGIwNTEyMWY3M2I4Mjc4ZjQyMjEyOTQ0ODkwNGJmMmIxNmE3NzYyMTY1IiwiZmlzY2FsLWFpIiwicmF0aW9zL2RhaWx5IiwxNzk3MTUwNTcwXQ.bVvuZzLvik-...",
-      "provider": "fiscal-ai"
-    }
-  ],
-  "creditsCost": 0
-}
+[
+  {
+    "date": "<date>",
+    "ratio": 0
+  }
+]
 ```
-
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing execution metadata, results, or error objects for the call. |
-| `alexandria[].alexandriaId` | Unique hex identifier assigned to the specific query execution. |
-| `alexandria[].capability` | The endpoint capability executed, which is ratios/daily. |
-| `alexandria[].error.code` | Machine-readable error classification string indicating why the request could not be processed. |
-| `alexandria[].error.message` | Human-readable explanation of the error and which parameters are missing or invalid. |
-| `alexandria[].error.status` | HTTP status code integer associated with the error response. |
-| `alexandria[].feedbackRef` | Alphanumeric reference token used to locate and troubleshoot the execution. |
-| `alexandria[].feedbackToken` | Cryptographic token string allowing feedback submission for this specific request. |
-| `alexandria[].provider` | The internal provider slug responsible for the dataset. |
 
 ### Notes
 
-- Requests must include `ratioId` and at least one company identifier: `fscl`, `companyKey`, `ticker` (with `exchange`), `cusip`, `isin`, `figi`, or `cik`.
-- Only ratios where `hasDailyData` is true can be retrieved through this endpoint; verify available metrics via [fiscal-ai/metrics-ratios-list](/apis/fiscal-ai/metrics-ratios-list).
-- For standard point-in-time filing period ratios instead of day-by-day recomputed market multiples, use [fiscal-ai/ratios-series](/apis/fiscal-ai/ratios-series).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

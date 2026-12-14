@@ -2,13 +2,15 @@
 
 `nike/product` · data API · Nike · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 One known style/color or a nike.com/t/ product URL.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -61,14 +63,11 @@ Same call via the path form: `POST /v1/api/nike/product` with the body above min
 
 ## Details
 
-The Nike Product API returns comprehensive product specifications, pricing, labeled sizes, and stock availability for an individual Nike item. Queries require either a direct Nike product URL or a style/color identifier code. Setting the family flag optionally expands the response to include related variants in the product family.
+Product details, prices, labeled sizes and stock by style/color or Nike URL; optionally include family variants.
 
-### Use cases
+### When to use
 
-- Retrieving localized pricing and labeled size options using a known style-color identifier.
-- Importing complete product descriptions and specifications from a direct nike.com product URL.
-- Fetching the entire variant family linked to a primary sneaker or apparel model.
-- Checking current item-level stock state alongside full catalog metadata.
+One known style/color or a nike.com/t/ product URL. Use search for discovery, availability for stock only.
 
 ### Request
 
@@ -93,47 +92,96 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "available": true,
+  "brand": "Jordan",
+  "color": "Obsidian/Grey Fog/Pink Foam/Obsidian",
+  "colors": [
     {
-      "alexandriaId": "8f179c4fb0a7d6cd1a9e25c4615d13a869b3c2a101845fe6a5f519611db69a85",
-      "capability": "products/product",
-      "error": {
-        "code": "missing_option",
-        "message": "products/product requires one of style_color or url.",
-        "status": 400
-      },
-      "feedbackRef": "aBDiuufKG0S",
-      "feedbackToken": "v1.WyI4ZjE3OWM0ZmIwYTdkNmNkMWE5ZTI1YzQ2MTVkMTNhODY5YjNjMmExMDE4NDVmZTZhNWY1MTk2MTFkYjY5YTg1IiwibmlrZS1jb20iLCJwcm9kdWN0cy9wcm9kdWN0IiwxNzk3MTY3ODQ4XQ.ReHXk5v...",
-      "provider": "nike-com"
+      "hex": "1F4090",
+      "name": "Blue",
+      "type": "SIMPLE"
     }
   ],
-  "creditsCost": 0
+  "country": "US",
+  "description_html": "<div class=\"pi-tier3\"><div class=\"pi-pdpmainbody\"><p><b>&nbsp;</b></p><br><p>Inspired by the original that debuted in 1985, the Air Jordan 1 Low offers a cle...",
+  "family": {
+    "colorway_images": [
+      {
+        "alt": "Jordan 1 Low Alt Baby/Toddler Shoes",
+        "portrait": "https://static.nike.com/a/images/t_default/u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/09d89ff9-a8ff-466f-8d8d-7514...",
+        "square": "https://static.nike.com/a/images/t_default/u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/8c78a3ae-49fc-4d2e-a7e8-0558...",
+        "style_color": "DR9747-404"
+      }
+    ],
+    "group_key": "w9HO9jOz",
+    "groups": [
+      {
+        "label": "Baby/Toddler",
+        "variants": [
+          {
+            "color": "Black/White/Pink Gaze",
+            "group_key": "w9HO9jOz",
+            "price": {
+              "currency": "USD",
+              "current": 40.97,
+              "full": 60
+            },
+            "style_color": "DR9747-025",
+            "subtitle": "Baby/Toddler Shoes",
+            "title": "Jordan 1 Low Alt",
+            "url": "https://www.nike.com/t/jordan-1-low-alt-baby-toddler-shoes-w9HO9jOz/DR9747-025"
+          }
+        ]
+      }
+    ]
+  },
+  "genders": [
+    "MEN"
+  ],
+  "global_pid": "1015957780",
+  "group_key": "w9HO9jOz",
+  "images": [
+    "https://secure-images.nike.com/is/image/DotCom/IV6045_451"
+  ],
+  "language": "en",
+  "merch_product_id": "d2599a51-096f-5cf7-b207-5be9cdf2165b",
+  "observed_at_ms": 1757300000000,
+  "price": {
+    "currency": "USD",
+    "current": 120,
+    "discounted": false,
+    "full": 120
+  },
+  "product_type": "FOOTWEAR",
+  "purchase_limit": 10,
+  "size_chart_url": "https://www.nike.com/size-fit/mens-footwear",
+  "sizes": [
+    {
+      "available": false,
+      "group_label": null,
+      "gtin": "00198963076740",
+      "label": "4",
+      "localized_label": "M 4 / W 5.5",
+      "sku_id": "38dfcbab-c9c8-54df-89a0-5083dafc5a13",
+      "stock_level": "OOS",
+      "style_color": "IV6045-451"
+    }
+  ],
+  "specifications": "",
+  "style_code": "IV6045",
+  "style_color": "IV6045-451",
+  "subtitle": "Men's Shoes",
+  "title": "Air Jordan 1 Low",
+  "url": "https://www.nike.com/t/air-jordan-1-low-mens-shoes-w9HO9jOz/IV6045-451"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of response payloads, status indicators, and execution records. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal execution tracking identifier. |
-| `alexandria[].capability` | Provider operation invoked, such as products/product. |
-| `alexandria[].provider` | Underlying data service identifier, represented as nike-com. |
-| `alexandria[].feedbackRef` | Short alphanumeric tracking reference string for query feedback. |
-| `alexandria[].feedbackToken` | Base64-encoded authentication token associated with the feedback reference. |
-| `alexandria[].error.code` | Machine-readable error identifier string, such as missing_option. |
-| `alexandria[].error.message` | Human-readable explanation describing why the request could not be completed. |
-| `alexandria[].error.status` | Standard HTTP error status integer returned by the processing service. |
-
 ### Notes
 
-- Requests must supply at least one target locator: either a style_color adhering to the pattern ^[A-Z0-9]{6,12}-[0-9]{3}$ or a valid product url.
-- Regional pricing and catalog translations can be targeted by supplying standard country (e.g., US) and language (e.g., en) codes.
-- For multi-item catalog discovery rather than single-product lookup, use [nike/search](/apis/nike/search), or use [nike/availability](/apis/nike/availability) when you only need size-level inventory status.
 - Data comes from Nike and is returned as the source publishes it.
 
 ### Pricing

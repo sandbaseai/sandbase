@@ -2,13 +2,15 @@
 
 `pubmed/search` · data API · PubMed · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Start here to find PMIDs (or PMCIDs with `db=pmc`) for a topic, author or journal; then call `article` for the abstract and MeSH terms, `related` for similar/citing articles or `full_text` for open-access PMC text.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -67,14 +69,11 @@ Same call via the path form: `POST /v1/api/pubmed/search` with the body above mi
 
 ## Details
 
-Searches PubMed or PubMed Central (PMC) using standard PubMed query syntax and returns matching publication IDs alongside document summaries like titles, authors, and journal metadata. Requests require a search expression passed via `query`, `term`, or `q`. Optional filters allow narrowing results by database, sort order, and publication date ranges.
+Search PubMed or PMC with the full PubMed query syntax (`crispr[Title] AND 2024[dp]`, MeSH terms, field tags) through NCBI E-utilities esearch (ep-17), then fetch document summaries for the page through esummary (ep-18): title, authors, journal, dates, volume/issue/pages, publication types and PMID/PMCID/DOI. Offset-paginated (`offset`, `next_offset`); `total_count` is the full hit count and `query_translation` shows how PubMed expanded the query. Empty results are a valid empty page. `term` and `q` are aliases of `query`; `retmax` is an alias of `limit`. A `limit` above 50 is clamped to 50 and noted in `messages`. Unknown options are rejected by name.
 
-### Use cases
+### When to use
 
-- Find recent PubMed identifiers (PMIDs) for a specific biomedical topic using field tags and MeSH terms.
-- Retrieve open-access PMCIDs matching study keywords across PubMed Central.
-- Filter an author's publication list between specific years to collect citation summaries.
-- Fetch matching article IDs efficiently without summary metadata by disabling summary inclusion.
+Start here to find PMIDs (or PMCIDs with `db=pmc`) for a topic, author or journal; then call `article` for the abstract and MeSH terms, `related` for similar/citing articles or `full_text` for open-access PMC text.
 
 ### Request
 
@@ -105,48 +104,58 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "db": "pubmed",
+  "ids": [
+    "42779897"
+  ],
+  "limit": 20,
+  "messages": [],
+  "next_offset": 20,
+  "observed_at_ms": 1790282876532,
+  "offset": 0,
+  "query": "crispr gene editing",
+  "query_translation": "(\"clustered regularly interspaced short palindromic repeats\"[MeSH Terms] OR (\"clustered\"[All Fields] AND \"regularly\"[All Fields] AND \"interspaced\"[All Fields...",
+  "results": [
     {
-      "alexandriaId": "99078e45af6ba5a18be64e5047520f114763293451d994a4921d6c2b534b3f1d",
-      "capability": "publications/search",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: query: `search` requires `query` (also accepted as `term` or `q`)",
-        "status": 400
-      },
-      "feedbackRef": "aQdoi9UuWxl",
-      "feedbackToken": "v1.WyI5OTA3OGU0NWFmNmJhNWExOGJlNjRlNTA0NzUyMGYxMTQ3NjMyOTM0NTFkOTk0YTQ5MjFkNmMyYjUzNGIzZjFkIiwicHVibWVkLW5jYmktbmxtLW5paC1nb3YiLCJwdWJsaWNhdGlvbnMvc2VhcmNoIi...",
-      "provider": "pubmed-ncbi-nlm-nih-gov",
-      "providerRequestId": "26119ee6-4c8f-4c0d-8421-9a4d4b7997d8",
-      "workflowRunId": "26119ee6-4c8f-4c0d-8421-9a4d4b7997d8"
+      "authors": [
+        "Nejat N"
+      ],
+      "cited_by_count_pmc": null,
+      "db": "pubmed",
+      "doi": "10.64898/2026.09.14.751565",
+      "epub_date": "2026 Sep 17",
+      "id": "42779897",
+      "issue": null,
+      "journal": "bioRxiv",
+      "journal_full": "bioRxiv : the preprint server for biology",
+      "languages": [
+        "eng"
+      ],
+      "last_author": "Rasgon JL",
+      "pages": null,
+      "pmcid": "PMC13596310",
+      "pmid": "42779897",
+      "pub_date": "2026 Sep 17",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "record_status": "PubMed",
+      "title": "Infectious transgenesis in arthropods.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42779897/",
+      "volume": null
     }
   ],
-  "creditsCost": 0
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/?term=crispr+gene+editing",
+  "total_count": 25455
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique hex-encoded tracking identifier for the execution record. |
-| `alexandria[].capability` | The specific service capability executed, such as publications/search. |
-| `alexandria[].error.code` | Error classification code, such as invalid_option when mandatory inputs are missing. |
-| `alexandria[].error.message` | Human-readable explanation of why the search request failed validation. |
-| `alexandria[].error.status` | HTTP status code representing the error state, such as 400 for client errors. |
-| `alexandria[].provider` | Identifier of the upstream data source supplying the records. |
-| `alexandria[].workflowRunId` | UUID assigned to trace the end-to-end execution run. |
-
 ### Notes
 
-- Requests require `query`, `term`, or `q`; unsupplied or unknown options will result in an `invalid_option` error.
-- Results support offset pagination via `offset` and `limit`, with `limit` capped at 50 per page and total depth (`offset` + `limit`) restricted to 10,000.
-- Setting `include_summaries` to false skips metadata extraction and returns only identifier records.
-- Once IDs are retrieved, use [pubmed/article](/apis/pubmed/article) to fetch abstracts and MeSH headings, or [pubmed/full-text](/apis/pubmed/full-text) for open-access content.
 - Data comes from PubMed and is returned as the source publishes it.
 
 ### Pricing

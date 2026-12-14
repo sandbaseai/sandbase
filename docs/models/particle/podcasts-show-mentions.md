@@ -2,13 +2,15 @@
 
 `particle/podcasts-show-mentions` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Use for how much one show talks about a person or company: an episode-level roll-up inside one podcast.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -68,14 +70,11 @@ Same call via the path form: `POST /v1/api/particle/podcasts-show-mentions` with
 
 ## Details
 
-Returns an episode-level list of appearances for a specific person or company across a single podcast show, ordered newest first. Each record includes entity salience, occurrence counts, and participation roles. Requests require a podcast show identifier along with either an entity or company identifier.
+Episodes of this show where the entity appears, newest first, each with salience, occurrence count and the roles it held.
 
-### Use cases
+### When to use
 
-- Measure how frequently and prominently a company is discussed on a specific podcast over time.
-- Verify whether a specific individual has appeared as a guest on a target show before pitching them.
-- Filter a show's catalog to episodes that reference an entity within a defined date window.
-- Analyze the shift in an entity's role from subject of discussion to direct podcast participant.
+Use for how much one show talks about a person or company: an episode-level roll-up inside one podcast. For the dialogue lines themselves, across shows, use podcasts/mentions.
 
 ### Request
 
@@ -103,48 +102,23 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "6464acc24d3816128f7952e54497e270f981557b51164fbc94b85f1d39da01f1",
-      "capability": "podcasts/show/mentions",
-      "error": {
-        "code": "missing_option",
-        "message": "podcasts/show/mentions requires one of entity_id or company_id.",
-        "status": 400
-      },
-      "feedbackRef": "aqRJJJrM3m0",
-      "feedbackToken": "v1.WyI2NDY0YWNjMjRkMzgxNjEyOGY3OTUyZTU0NDk3ZTI3MGY5ODE1NTdiNTExNjRmYmM5NGI4NWYxZDM5ZGEwMWYxIiwicGFydGljbGUiLCJwb2RjYXN0cy9zaG93L21lbnRpb25zIiwxNzk3MTgwOTA1XQ...",
-      "provider": "particle"
+      "episode": {},
+      "salience": 0,
+      "occurrences": 0,
+      "speaker_roles": []
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | Array containing provider execution results, response metadata, or error details. |
-| `alexandria[].alexandriaId` | Unique hex-encoded tracking identifier for the request execution. |
-| `alexandria[].capability` | The specific API capability invoked, set to 'podcasts/show/mentions'. |
-| `alexandria[].provider` | The name of the service provider fulfilling the request, such as 'particle'. |
-| `alexandria[].feedbackRef` | Alphanumeric reference string used for logging and provider feedback. |
-| `alexandria[].feedbackToken` | Encoded security and tracing token associated with the API call. |
-| `alexandria[].error.code` | Machine-readable error category string, such as 'missing_option'. |
-| `alexandria[].error.message` | Human-readable explanation of why the request failed. |
-| `alexandria[].error.status` | HTTP-equivalent numeric status code indicating the nature of the error. |
-
 ### Notes
 
-- Requests require `id` (podcast slug, Particle ID, or Apple collection ID) and at least one of `entity_id` or `company_id`; omitting both returns a 400 `missing_option` error.
-- Podcast slugs must come from prior API responses rather than manual construction to prevent 404 errors.
-- Date filtering supports ISO 8601 strings via `published_after` and `published_before`, with result pagination handled by `limit` and an opaque `cursor`.
-- To retrieve cross-show dialogue lines and spoken quotes rather than single-show aggregated episode counts, use [particle/podcasts-mentions](/apis/particle/podcasts-mentions).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

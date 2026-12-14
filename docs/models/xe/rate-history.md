@@ -2,13 +2,15 @@
 
 `xe/rate-history` · data API · XE · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Charting or trend analysis of one pair.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -94,24 +96,24 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "count": 31,
-  "from": "EUR",
+  "from": "USD",
   "interval": "day",
-  "observed_at_ms": 1791138149116,
+  "observed_at_ms": 1797197077462,
   "points": [
     {
-      "rate": 181.5467827188504,
-      "time": "2026-09-04T23:00:00Z"
+      "rate": 5.6656677005,
+      "time": "2026-11-13T23:00:00Z"
     }
   ],
   "range": "1M",
-  "series_timestamp": "2026-10-04T18:22:00Z",
-  "source_url": "https://www.xe.com/en-us/currencycharts/?from=EUR&to=JPY",
-  "to": "JPY"
+  "series_timestamp": "2026-12-13T21:24:00Z",
+  "source_url": "https://www.xe.com/en-us/currencycharts/?from=USD&to=BRL",
+  "to": "BRL"
 }
 ```
 

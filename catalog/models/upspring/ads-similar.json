@@ -47,8 +47,10 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.05
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.05)",
+    "formula_variables": [],
+    "reference_price": 0.05
   },
   "readme": "# Upspring Ads Similar API\n\n{data: {same_brand, same_vertical}}: the advertiser's closest other ads, and the closest ads from other brands in the vertical.\n\n## When to use\n\nUse to find ads creatively like one ad, from the same brand and from its competitors.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/upspring/ads-similar\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Ad id from an ads/search, ads/browse or ads/similar row. |\n| `include` | string | No | Deprecated: descriptors is accepted but returns nothing extra. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"same_brand\": [],\n    \"same_vertical\": []\n  }\n}\n```\n\n## Notes\n\n- Data comes from Upspring and is returned as the source publishes it.\n\n## Pricing\n\n$0.05 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/upspring/ads-similar",

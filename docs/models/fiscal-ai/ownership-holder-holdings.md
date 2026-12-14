@@ -2,13 +2,15 @@
 
 `fiscal-ai/ownership-holder-holdings` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Call to read ownership from the investor's end rather than the company's - what a fund holds and how it is weighted.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -65,14 +67,11 @@ Same call via the path form: `POST /v1/api/fiscal-ai/ownership-holder-holdings` 
 
 ## Details
 
-This endpoint returns institutional portfolio holdings and position weights reported on Form 13F for a specific investment fund. It requires an institutional holder identifier (`holderId`), with optional parameters to filter by calendar year, quarter, and pagination bounds.
+One position per row, from the holder's side. Paginated: the body also carries a `pagination` block with page, pageSize, totalCount, totalPages, hasNextPage and hasPreviousPage.
 
-### Use cases
+### When to use
 
-- Analyze the equity portfolio breakdown and asset weightings of a specific hedge fund or mutual fund.
-- Track how an asset manager adjusts individual stock allocations across consecutive quarters.
-- Inspect an institution's total reported positions for risk exposure analysis.
-- Compare holdings across multiple fund managers using standardized 13F reporting periods.
+Call to read ownership from the investor's end rather than the company's - what a fund holds and how it is weighted. The counterpart to institutional-holders, over the same 13F data.
 
 ### Request
 
@@ -97,46 +96,33 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "d63f658cd639e42c769977f51f391bb2500ea600ddf4f93f383de4866772b6de",
-      "capability": "ownership/holder-holdings",
-      "error": {
-        "code": "invalid_option",
-        "message": "Fiscal.ai rejected these options. Check the company identifiers and the event key.",
-        "status": 400
-      },
-      "feedbackRef": "ax1R6pKfaOf",
-      "feedbackToken": "v1.WyJkNjNmNjU4Y2Q2MzllNDJjNzY5OTc3ZjUxZjM5MWJiMjUwMGVhNjAwZGRmNGY5M2YzODNkZTQ4NjY3NzJiNmRlIiwiZmlzY2FsLWFpIiwib3duZXJzaGlwL2hvbGRlci1ob2xkaW5ncyIsMTc5NzE1MD...",
-      "provider": "fiscal-ai",
-      "providerRequestId": "8f803616-3e41-47a6-b1ba-72ab768d74c1"
+      "holderId": "<holderId>",
+      "holdingType": "<holdingType>",
+      "company": {},
+      "fund": {},
+      "reportDate": "<reportDate>",
+      "filingDate": "<filingDate>",
+      "shares": 0,
+      "currency": "<currency>",
+      "value": 0,
+      "sharesChange": 0,
+      "sharesChangePercent": 0,
+      "valueChange": 0,
+      "percentOfPortfolio": 0,
+      "sources": []
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique tracking identifier assigned to the request execution. |
-| `alexandria[].capability` | Identifier of the data capability invoked, here ownership/holder-holdings. |
-| `alexandria[].provider` | Name of the upstream data provider handling the request. |
-| `alexandria[].providerRequestId` | Upstream tracking identifier assigned to the transaction. |
-| `alexandria[].error.code` | Short machine-readable error code if parameter validation fails. |
-| `alexandria[].error.message` | Human-readable description of why the request could not be fulfilled. |
-| `alexandria[].error.status` | HTTP status code representing the outcome of the downstream query. |
-
 ### Notes
 
-- Obtain a valid `holderId` using [fiscal-ai/ownership-holders-list](/apis/fiscal-ai/ownership-holders-list) or [fiscal-ai/ownership-institutional-holders](/apis/fiscal-ai/ownership-institutional-holders).
-- Queries default to the latest available quarter unless specified with integer `year` and `quarter` (1 to 4) parameters.
-- Pagination is 1-indexed via `pageNumber`, with `pageSize` supporting up to 250 records per page.
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

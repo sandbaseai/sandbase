@@ -2,13 +2,15 @@
 
 `discogs/artist` · data API · Discogs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 One Discogs artist or group by artist ID: name, real name, profile text, name variations, aliases, members (for groups) or groups (for people), external URLs and images.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -61,14 +63,11 @@ Same call via the path form: `POST /v1/api/discogs/artist` with the body above m
 
 ## Details
 
-This API retrieves detailed metadata for a single Discogs artist or group using their unique artist ID. It returns profile information, legal names, aliases, group affiliations, external URLs, and associated imagery. To fetch these details, pass a valid `artist_id` string in the request body.
+One Discogs artist or group by artist ID: name, real name, profile text, name variations, aliases, members (for groups) or groups (for people), external URLs and images.
 
-### Use cases
+### When to use
 
-- Displaying artist biographical profiles, real names, and alternate aliases on music streaming or review pages.
-- Mapping band member relationships by extracting individual musicians for a band or groups for a solo artist.
-- Linking artist external web resources and social media links directly to an artist portfolio.
-- Enriching discography catalogs by pulling artist portraits and image galleries.
+One Discogs artist or group by artist ID: name, real name, profile text, name variations, aliases, members (for groups) or groups (for people), external URLs and images.
 
 ### Request
 
@@ -89,65 +88,56 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "aliases": [
     {
-      "alexandriaId": "acb2879738595902454db31dcf0ea1f23c8d52411a0b197896d92085f3d04b46",
-      "capability": "releases/artist",
-      "error": {
-        "code": "upstream_blocked",
-        "message": "The data source blocked the request.",
-        "status": 403
-      },
-      "feedbackRef": "awNjxYWzRrm",
-      "feedbackToken": "v1.WyJhY2IyODc5NzM4NTk1OTAyNDU0ZGIzMWRjZjBlYTFmMjNjOGQ1MjQxMWEwYjE5Nzg5NmQ5MjA4NWYzZDA0YjQ2IiwiZGlzY29ncy1jb20iLCJyZWxlYXNlcy9hcnRpc3QiLDE3OTcxNjc3OTFd.s3yiZ...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "discogs-com",
-      "providerRequestId": "b425bafd-2496-44a7-829c-d89f11b395b7"
+      "id": 840842,
+      "name": "On A Friday",
+      "resource_url": null
     }
   ],
-  "creditsCost": 0
+  "data_quality": null,
+  "groups": [],
+  "id": 3840,
+  "images": [
+    {
+      "height": 2418,
+      "thumbnail_url": "https://i.discogs.com/CddzF4iIebRlkzKwQdygR9FsMN-fe8KGtOUFlu5wy7g/rs:fit/g:sm/q:40/h:300/w:300/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTM4NDAt/MTc2MTY5NDA...",
+      "type": "primary",
+      "url": "https://i.discogs.com/1rOFEc5UAgD22TTmUwBfBmyRCGM3vdM8ghTG-C2iQtU/rs:fit/g:sm/q:90/h:600/w:446/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTM4NDAt/MTc2MTY5NDA...",
+      "width": 1800
+    }
+  ],
+  "members": [
+    {
+      "active": true,
+      "id": 365785,
+      "name": "Colin Greenwood",
+      "resource_url": null
+    }
+  ],
+  "name": "Radiohead",
+  "name_variations": [
+    "Radio Head"
+  ],
+  "observed_at_ms": 1796222400000,
+  "profile": "Electronic and alternative rock (modern rock) band from Oxfordshire, England (United Kingdom).\n\nThe name Radiohead comes from the Talking Heads song, \"Radio ...",
+  "real_name": null,
+  "releases_url": null,
+  "resource_url": null,
+  "source_url": "https://www.discogs.com/service/catalog/api/graphql?operationName=ArtistData&variables=%7B%22discogsId%22%3A3840%7D&extensions=%7B%22persistedQuery%22%3A%7B%...",
+  "url": "https://www.discogs.com/artist/3840-Radiohead",
+  "urls": [
+    "https://www.radiohead.com/"
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | An array containing execution results and provider response metadata for the request. |
-| `alexandria[].alexandriaId` | A unique internal tracking hash identifier for the query execution. |
-| `alexandria[].capability` | The specific operation executed by the underlying provider, such as 'releases/artist'. |
-| `alexandria[].error.code` | A machine-readable error string indicating the reason for failure, such as 'upstream_blocked'. |
-| `alexandria[].error.message` | A descriptive text explanation of why the upstream request failed. |
-| `alexandria[].error.status` | The HTTP status code associated with the upstream error, such as 403. |
-| `alexandria[].provider` | The identifier of the data source provider that handled the request, such as 'discogs-com'. |
-| `alexandria[].providerRequestId` | The unique request identifier assigned by the provider for the execution. |
-
 ### Notes
 
-- The `artist_id` parameter accepts a string representing the numerical Discogs artist ID, which can be extracted from search results or `discogs.com/artist/<id>` URLs.
-- You can find an artist's ID using [discogs/search](/apis/discogs/search) or list all their releases using [discogs/artist-releases](/apis/discogs/artist-releases).
 - Data comes from Discogs and is returned as the source publishes it.
 
 ### Pricing

@@ -2,13 +2,15 @@
 
 `ziprecruiter/company-jobs` · data API · ZipRecruiter · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 After search_jobs, with the company slug from a card's company_url (e.g.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -65,14 +67,11 @@ Same call via the path form: `POST /v1/api/ziprecruiter/company-jobs` with the b
 
 ## Details
 
-The ZipRecruiter Company Jobs API returns up to 20 open job listings for a specific employer near a US city, along with the company's total job count. It requires the employer's company slug and a target location, with an optional search radius.
+Open jobs of one employer on ZipRecruiter near a US city, one page of up to 20 job cards from the public /co/<Company-Slug>/Jobs/-in-<City>,<ST> page (same card shape as search_jobs), with the site's total count for the company.
 
-### Use cases
+### When to use
 
-- List all localized job openings for a specific company identified through general job search results.
-- Track local hiring demand and active department vacancies for a competitor in a target city.
-- Verify whether an employer is currently hiring within a specific mileage radius of a metropolitan area.
-- Feed company-specific career board postings into a regional recruiting dashboard.
+After search_jobs, with the company slug from a card's company_url (e.g. YO-AI-Labs from /co/YO-AI-Labs/Jobs) and a city.
 
 ### Request
 
@@ -95,68 +94,66 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "company": {
+    "name": "Yo Ai Labs",
+    "slug": "YO-AI-Labs",
+    "uuid": "uYYdRDSTxdPeVltN904h8nYLw/o="
+  },
+  "jobs": [
     {
-      "alexandriaId": "03b7b89eceff6832fa6669863c2963f435f32a8528a537d672625f0e9589c8a5",
-      "capability": "jobs/company_jobs",
-      "error": {
-        "code": "not_found",
-        "message": "The workflow could not find that resource.",
-        "status": 404
+      "benefits": [],
+      "company": {
+        "hiring_company_id": "5d34adfe",
+        "name": "YO AI Labs",
+        "uuid": "uYYdRDSTxdPeVltN904h8nYLw/o="
       },
-      "feedbackRef": "a_vwMN5D9tA",
-      "feedbackToken": "v1.WyIwM2I3Yjg5ZWNlZmY2ODMyZmE2NjY5ODYzYzI5NjNmNDM1ZjMyYTg1MjhhNTM3ZDY3MjYyNWYwZTk1ODljOGE1IiwiemlwcmVjcnVpdGVyLWNvbSIsImpvYnMvY29tcGFueV9qb2JzIiwxNzk3MTY4Mj...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
+      "company_url": "https://www.ziprecruiter.com/co/YO-AI-Labs/Jobs",
+      "employment_types": [
+        "full_time"
+      ],
+      "is_new": true,
+      "jid": "d3beefb5d4f1b7ff",
+      "listing_key": "ZZWXaTxKvdxqXhLLWq5Wig",
+      "location": {
+        "city": "Austin",
+        "country_code": "US",
+        "display_name": "Austin, TX US",
+        "state_code": "TX"
       },
-      "provider": "ziprecruiter-com",
-      "providerRequestId": "ed5f542f-230e-4b47-a26d-b14c720ac3c4",
-      "workflowRunId": "ed5f542f-230e-4b47-a26d-b14c720ac3c4"
+      "location_types": [
+        "remote"
+      ],
+      "pay": {
+        "currency": "USD",
+        "interval": "hour",
+        "max": 17,
+        "max_annual": 34000,
+        "min": 10,
+        "min_annual": 20000,
+        "source": "provided",
+        "text": "$10 - $17/hr"
+      },
+      "posted_at_utc": "2026-09-18T09:39:47Z",
+      "short_description": "The collected data will support AI and machine-learning projects. Key Responsibilities * Record first-person video footage of everyday activities using a sma...",
+      "title": "Video Recorder - Remote",
+      "updated_at": "2026-09-19T18:31:40.803690792Z",
+      "url": "https://www.ziprecruiter.com/c/YO-AI-Labs/Job/Video-Recorder-Remote/-in-Austin,TX?jid=d3beefb5d4f1b7ff"
     }
   ],
-  "creditsCost": 0
+  "location": "Austin, TX",
+  "observed_at_ms": 1789907492010,
+  "radius_miles": 25,
+  "source_url": "https://www.ziprecruiter.com/co/YO-AI-Labs/Jobs/-in-Austin,TX?uuid=&radius=25",
+  "total_listings": 235
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of capability execution objects containing response metadata, payload data, or error details. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the execution record. |
-| `alexandria[].capability` | Name of the invoked endpoint capability, formatted as 'jobs/company_jobs'. |
-| `alexandria[].error.code` | Machine-readable error string, such as 'not_found' when the company or location does not exist. |
-| `alexandria[].error.message` | Plain-language explanation of why the request could not be fulfilled. |
-| `alexandria[].error.status` | HTTP status code integer associated with the error condition, such as 404. |
-| `alexandria[].provider` | Platform identifier string indicating the source domain, 'ziprecruiter-com'. |
-| `alexandria[].workflowRunId` | UUID tracking the execution run of the request. |
-| `creditsCost` | Integer cost unit deducted for running the query. |
-
 ### Notes
 
-- The `company_slug` must follow the format found in ZipRecruiter URLs (e.g., 'YO-AI-Labs' from `/co/YO-AI-Labs/Jobs`), which can be obtained from [ziprecruiter/search-jobs](/apis/ziprecruiter/search-jobs).
-- `location` expects a US city and two-letter state abbreviation formatted strictly as 'City, ST'.
-- `radius_miles` accepts a numeric distance to search around the city, defaulting to 25 miles if omitted.
 - Data comes from ZipRecruiter and is returned as the source publishes it.
 
 ### Pricing

@@ -2,13 +2,15 @@
 
 `sunbiz/fictitious-name` · data API · Florida Sunbiz · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Resolve a DBA registration number from fictitious_names or fictitious_names_by_owner to its owning entity or individual.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

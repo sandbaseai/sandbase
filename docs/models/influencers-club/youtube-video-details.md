@@ -2,13 +2,15 @@
 
 `influencers-club/youtube-video-details` · data API · Influencers.club · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.04 per call · **Modes:** sync
+**Price:** about $0.04 per call · **Modes:** sync
 
 Post Details.
 
 ## Pricing
 
-- **$0.04 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.04)`
 
 ## Call it
 

@@ -2,13 +2,15 @@
 
 `fireround/investors-profile` · data API · Fireround · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 One investor's track record on Fireround, which covers rounds from 2026 onward: the rounds it led and joined, the sectors and stages it backs, the investors it co-invests with, and its newest rounds with its role in…
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -61,14 +63,11 @@ Same call via the path form: `POST /v1/api/fireround/investors-profile` with the
 
 ## Details
 
-This endpoint returns an investor's profile and track record, including rounds led or joined, preferred sectors and stages, and frequent co-investors. It requires an investor identifier, name, or website domain to execute the lookup. Coverage is limited to funding activity recorded from 2026 onward.
+One investor's profile.
 
-### Use cases
+### When to use
 
-- Look up whether an investor typically leads or follows in funding rounds.
-- Identify an investor's most frequent co-investors across recent deals.
-- Check the stage and sector preferences of an investor based on 2026 onward funding activity.
-- Review the most recent rounds joined by a specific venture firm.
+One investor's track record on Fireround, which covers rounds from 2026 onward: the rounds it led and joined, the sectors and stages it backs, the investors it co-invests with, and its newest rounds with its role in each. Takes the id from investors/search or investors/top, or the investor's name. Coverage limit: Fireround tracks rounds announced from 2026 onward. It holds a few thousand companies, most of them startups that raised in 2026, and earlier rounds only for some of those. Most companies, and most rounds before 2026, are not on record, so a lookup of an arbitrary company's full funding history, its pre-2026 rounds, an investor's whole portfolio or acquisitions usually returns nothing here; use a company-data provider with historical funding coverage for those.
 
 ### Request
 
@@ -89,66 +88,68 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "id": "khosla",
+  "name": "Khosla Ventures",
+  "domain": "khoslaventures.com",
+  "url": "https://fireround.dev/investors/khosla",
+  "kind": "Venture capital",
+  "description": null,
+  "headquarters": null,
+  "totals": {
+    "rounds_led": 15,
+    "rounds_co_led": 8,
+    "rounds_participated": 13,
+    "lead_share_usd_millions": 693.167
+  },
+  "sectors": [
     {
-      "alexandriaId": "0c96ffade746793d5fd301662bbc028c0245beefc916d504dbd04df3080d868d",
-      "capability": "investors/profile",
-      "error": {
-        "code": "not_found",
-        "message": "fireround: No investor matches that name or site; try the site, or the id from investors/search.",
-        "status": 404
-      },
-      "feedbackRef": "aBwKhstQSPA",
-      "feedbackToken": "v1.WyIwYzk2ZmZhZGU3NDY3OTNkNWZkMzAxNjYyYmJjMDI4YzAyNDViZWVmYzkxNmQ1MDRkYmQwNGRmMzA4MGQ4NjhkIiwiZmlyZXJvdW5kIiwiaW52ZXN0b3JzL3Byb2ZpbGUiLDE3OTcxNTA1NTZd.NsSrH...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "fireround",
-      "providerRequestId": "40ea52f1-31f4-4f41-8cad-499cacca3d87"
+      "sector": "ai",
+      "count": 7
     }
   ],
-  "creditsCost": 0
+  "stages": [
+    {
+      "stage": "series_a",
+      "count": 9
+    }
+  ],
+  "co_investors": [
+    {
+      "id": "sequoia",
+      "name": "Sequoia Capital",
+      "shared_rounds": 5
+    }
+  ],
+  "recent_rounds": [
+    {
+      "company": "Oratomic",
+      "company_domain": "oratomic.com",
+      "company_url": "https://fireround.dev/companies/oratomic",
+      "stage": "series_b",
+      "stage_as_written": "Series B",
+      "amount": {
+        "usd_millions": 475,
+        "as_written": "475 million dollars"
+      },
+      "announced_on": "2026-10-08",
+      "role": "lead",
+      "certainty": "announced",
+      "lead_investors": [
+        "Spark Capital"
+      ],
+      "sector": "quantum",
+      "earlier_round": false
+    }
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | The list of response objects returned for the queried operation. |
-| `alexandria[].alexandriaId` | A unique internal identifier string for the execution record. |
-| `alexandria[].capability` | The capability name that executed the request, in this case 'investors/profile'. |
-| `alexandria[].error.code` | A short machine-readable error classification string, such as 'not_found'. |
-| `alexandria[].error.message` | A plain text explanation of the error along with suggested alternative inputs. |
-| `alexandria[].error.status` | The HTTP status code associated with the error condition, such as 404. |
-| `alexandria[].provider` | The data provider that handled the request, here 'fireround'. |
-| `alexandria[].providerRequestId` | A unique identifier string assigned by the provider to trace the specific request. |
-
 ### Notes
 
-- Accepts an investor slug (like `sequoia`), an investor name, or their website domain; you can locate valid slugs via [fireround/investors-search](/apis/fireround/investors-search) or [fireround/investors-top](/apis/fireround/investors-top).
-- Tracks rounds announced from 2026 onward; it will not return complete historical portfolios or pre-2026 deals.
-- If the provided identifier or domain does not match any tracked entity, the API returns a 404 status object in the `error` field.
 - Data comes from Fireround and is returned as the source publishes it.
 
 ### Pricing

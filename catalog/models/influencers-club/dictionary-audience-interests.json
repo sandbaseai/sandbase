@@ -44,8 +44,10 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.001
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001
   },
   "readme": "# Influencers.club Dictionary Audience Interests API\n\nThis API returns a list of standardized audience interest categories available for creator and audience filtering. It accepts optional search and offset query parameters to find specific interest categories and handle pagination. Callers receive an array of interest objects without nested metadata.\n\n## Use cases\n\n- Populate audience interest filter dropdowns in influencer discovery platforms.\n- Validate user-entered interest keywords against standardized taxonomy terms before searching.\n- Search for specific interest niches like photography or fashion using keyword queries.\n- Map third-party audience interest categories to the platform's recognized interest definitions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/influencers-club/dictionary-audience-interests\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `search` | string | No | Search. |\n| `offset` | number | No | Offset. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n[\n  {\n    \"name\": \"Camera & Photography\"\n  }\n]\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `[].name` | The standardized display name of the audience interest category. |\n\n## Notes\n\n- The search parameter performs text matching on interest names.\n- Pagination is controlled using the numeric offset parameter.\n- When no parameters are provided, the API returns the initial list of audience interest categories.\n- To look up brand-specific category classifications instead, see [influencers-club/dictionary-audience-brand-categories](/apis/influencers-club/dictionary-audience-brand-categories).\n- Data comes from Influencers.club and is returned as the source publishes it.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/influencers-club/dictionary-audience-interests",

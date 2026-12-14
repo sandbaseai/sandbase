@@ -2,13 +2,15 @@
 
 `particle/podcasts-mentions-timeseries` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Use for how mentions of a person or company trend by day, week or month, optionally within one show or network.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -66,14 +68,11 @@ Same call via the path form: `POST /v1/api/particle/podcasts-mentions-timeseries
 
 ## Details
 
-This endpoint returns zero-filled UTC timeseries buckets and aggregated totals for podcast mentions of an entity or company. Requests require either an entity_id or a company_id to generate the timeline. Results can be grouped by custom intervals and filtered by show, publisher, language, participant role, and publication date.
+Zero-filled UTC buckets under buckets, with range totals beside them at the top level. Totals: total_episodes, total_mentions, distinct_podcasts, and the resolved entity or company block. Ranges are capped at 1000 buckets.
 
-### Use cases
+### When to use
 
-- Track weekly trends in podcast mentions for a specific company or brand.
-- Measure the volume of appearances for an individual entity acting specifically as a guest.
-- Evaluate how frequently a topic or entity is discussed across a single publisher's network.
-- Analyze historical mention frequency over time without paging through individual episode mentions.
+Use for how mentions of a person or company trend by day, week or month, optionally within one show or network. One call instead of paging podcasts/mentions per period.
 
 ### Request
 
@@ -103,48 +102,22 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "buckets": [
     {
-      "alexandriaId": "980fb0d11ff983dce8d9b84f50582d94f885604c80a49d53858dfe4f3a2aeb5d",
-      "capability": "podcasts/mentions/timeseries",
-      "error": {
-        "code": "missing_option",
-        "message": "podcasts/mentions/timeseries requires one of entity_id or company_id.",
-        "status": 400
-      },
-      "feedbackRef": "aY0eeqay4Px",
-      "feedbackToken": "v1.WyI5ODBmYjBkMTFmZjk4M2RjZThkOWI4NGY1MDU4MmQ5NGY4ODU2MDRjODBhNDlkNTM4NThkZmU0ZjNhMmFlYjVkIiwicGFydGljbGUiLCJwb2RjYXN0cy9tZW50aW9ucy90aW1lc2VyaWVzIiwxNzk3MT...",
-      "provider": "particle"
+      "start": "<start>",
+      "episode_count": 0,
+      "mention_count": 0
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | An array containing execution metadata, results, or error diagnostics for the requested timeseries operation. |
-| `alexandria[].alexandriaId` | The unique hex-encoded identifier assigned to this API execution request. |
-| `alexandria[].capability` | The specific capability name invoked for the query, such as podcasts/mentions/timeseries. |
-| `alexandria[].error` | An object describing validation failures or request processing errors. |
-| `alexandria[].error.code` | A machine-readable string identifying the error type, such as missing_option. |
-| `alexandria[].error.message` | A human-readable explanation specifying why the request failed. |
-| `alexandria[].error.status` | The HTTP status code associated with the error condition, such as 400. |
-| `alexandria[].feedbackRef` | An alphanumeric reference identifier used to track or submit feedback about the query. |
-| `alexandria[].feedbackToken` | A signed base64-encoded token tied to this request execution. |
-| `alexandria[].provider` | The internal provider service handling the request, such as particle. |
-
 ### Notes
 
-- Requests require at least one identifier parameter: entity_id or company_id.
-- Returned timeseries ranges are capped at 1,000 buckets, with weekly buckets aligned to UTC Mondays.
-- For granular mention details instead of aggregated time buckets, query [particle/podcasts-mentions](/apis/particle/podcasts-mentions) or [particle/podcasts-show-mentions](/apis/particle/podcasts-show-mentions).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

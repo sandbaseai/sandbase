@@ -2,13 +2,15 @@
 
 `fiscal-ai/ownership-insider-holders` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Call for the current standing position of officers and directors, including holdings held through trusts and other vehicles.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -67,14 +69,11 @@ Same call via the path form: `POST /v1/api/fiscal-ai/ownership-insider-holders` 
 
 ## Details
 
-Returns current insider ownership positions for a company, with one row per officer, director, or affiliated entity, including positions held via trusts. Requests require at least one company identifier, such as `fscl`, `companyKey`, `ticker`, `cik`, `isin`, `cusip`, or `figi`. Results are paginated and return up to 250 records per page.
+One insider per row, with their positions. Paginated: the body also carries a `pagination` block with page, pageSize, totalCount, totalPages, hasNextPage and hasPreviousPage.
 
-### Use cases
+### When to use
 
-- Audit total equity and indirect holdings owned by corporate officers and board members.
-- Assess insider alignment and ownership concentration ahead of an investment decision.
-- Verify indirect beneficial ownership held through family trusts or holding companies.
-- Track executive departures and dormant positions by filtering on inactive insider records.
+Call for the current standing position of officers and directors, including holdings held through trusts and other vehicles. Use insider-transactions for what they have been doing rather than what they hold.
 
 ### Request
 
@@ -105,48 +104,30 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "dbc64350dd56ba94b4b75a1b17857ef39a4df29e7fccfb3daff13dc48d07a2b3",
-      "capability": "ownership/insider-holders",
-      "error": {
-        "code": "missing_option",
-        "message": "ownership/insider-holders requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
-        "status": 400
-      },
-      "feedbackRef": "aRdRgFDJfVR",
-      "feedbackToken": "v1.WyJkYmM2NDM1MGRkNTZiYTk0YjRiNzVhMWIxNzg1N2VmMzlhNGRmMjllN2ZjY2ZiM2RhZmYxM2RjNDhkMDdhMmIzIiwiZmlzY2FsLWFpIiwib3duZXJzaGlwL2luc2lkZXItaG9sZGVycyIsMTc5NzE1MD...",
-      "provider": "fiscal-ai"
+      "holderId": "<holderId>",
+      "holderName": "<holderName>",
+      "cik": "<cik>",
+      "title": "<title>",
+      "relationship": [],
+      "isActive": false,
+      "sharesHeldTotal": 0,
+      "valueTotal": 0,
+      "percentOfSharesOutstanding": 0,
+      "currency": "<currency>",
+      "holdings": []
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of provider responses and operational payloads for the insider holders query. |
-| `alexandria[].alexandriaId` | Unique hex-encoded string identifying the execution trace for the request. |
-| `alexandria[].capability` | The endpoint action executed, returned here as `ownership/insider-holders`. |
-| `alexandria[].provider` | Source namespace providing the ownership data, set to `fiscal-ai`. |
-| `alexandria[].error.code` | Machine-readable error identifier returned when a request is invalid, such as `missing_option`. |
-| `alexandria[].error.message` | Human-readable explanation describing why the request failed and which required identifiers were missing. |
-| `alexandria[].error.status` | HTTP status code representing the error state, such as 400 for bad requests. |
-| `alexandria[].feedbackRef` | Alphanumeric tracking reference used for support and diagnostics. |
-| `alexandria[].feedbackToken` | Cryptographic authentication token tied to the specific request and feedback session. |
-
 ### Notes
 
-- You must pass at least one valid company identifier (`fscl`, `companyKey`, `ticker`, `cik`, `isin`, `cusip`, or `figi`); if you supply `ticker`, you must also supply `exchange`.
-- Results support pagination via `pageNumber` (1-indexed) and `pageSize` (defaults to and caps at 250 rows).
-- Inactive holders are hidden by default; pass `includeInactive: true` to include them in the results.
-- To view historical buy and sell trades rather than current standing balances, use [fiscal-ai/ownership-insider-transactions](/apis/fiscal-ai/ownership-insider-transactions).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

@@ -2,13 +2,15 @@
 
 `fda/records-drug-ndc` · data API · FDA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 NDC Directory product listings: product NDC, brand and generic names, labeler, dosage form, route, active ingredients, marketing category and packages.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -88,75 +90,72 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "dataset": "drug_ndc",
   "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results ar...",
-  "last_updated": "2026-09-25",
-  "next_skip": 1,
-  "observed_at_ms": 1790553970428,
+  "last_updated": "2026-12-11",
+  "next_skip": 5,
+  "observed_at_ms": 1797196919774,
   "pagination_truncated": false,
   "records": [
     {
       "data": {
         "active_ingredients": [
           {
-            "name": "ALCOHOL",
-            "strength": "67 mL/100mL"
+            "name": "ZINC OXIDE",
+            "strength": "120 mg/mL"
           }
         ],
-        "application_number": "505G(a)(3)",
-        "brand_name": "Antiseptic Gel Handwash",
-        "brand_name_base": "Antiseptic Gel Handwash",
-        "dosage_form": "LIQUID",
+        "application_number": "M020",
+        "brand_name": "Halo Glow Skin Tint SPF50 -84520",
+        "brand_name_base": "Halo Glow Skin Tint SPF50 -84520",
+        "dosage_form": "LOTION",
         "finished": true,
-        "generic_name": "Antiseptic Gel Handwash",
-        "labeler_name": "SafeSpace Co.",
+        "generic_name": "Zinc Oxide",
+        "labeler_name": "e.l.f. Cosmetics, Inc.",
         "listing_expiration_date": "20261231",
         "marketing_category": "OTC MONOGRAPH DRUG",
-        "marketing_start_date": "20200130",
+        "marketing_start_date": "20250505",
         "openfda": {
           "is_original_packager": [
             true
           ],
           "manufacturer_name": [
-            "SafeSpace Co."
+            "e.l.f. Cosmetics, Inc."
           ],
           "spl_set_id": [
-            "bd969c73-af6c-6bb3-e053-2995a90a6a3f"
+            "31328845-9a67-d237-e063-6294a90a2a7f"
           ],
           "unii": [
-            "3K9958V90M"
-          ],
-          "upc": [
-            "0857783001096"
+            "SOI2LOH54Z"
           ]
         },
         "packaging": [
           {
-            "description": "118 mL in 1 BOTTLE, PLASTIC (81471-693-01)",
-            "marketing_start_date": "20200130",
-            "package_ndc": "81471-693-01",
+            "description": "1 TUBE in 1 CARTON (76354-666-01)  / 30 mL in 1 TUBE",
+            "marketing_start_date": "20250505",
+            "package_ndc": "76354-666-01",
             "sample": false
           }
         ],
-        "product_id": "81471-693_28c54937-a2fb-a331-e063-6294a90a81b3",
-        "product_ndc": "81471-693",
+        "product_id": "76354-666_31353a67-e1f3-4de6-e063-6294a90a9648",
+        "product_ndc": "76354-666",
         "product_type": "HUMAN OTC DRUG",
         "route": [
           "TOPICAL"
         ],
-        "spl_id": "28c54937-a2fb-a331-e063-6294a90a81b3"
+        "spl_id": "31353a67-e1f3-4de6-e063-6294a90a9648"
       },
-      "record_id": "81471-693",
-      "source_url": "https://api.fda.gov/drug/ndc.json?search=product_ndc%3A%2281471-693%22&skip=0&limit=1"
+      "record_id": "76354-666",
+      "source_url": "https://api.fda.gov/drug/ndc.json?search=product_ndc%3A%2276354-666%22&skip=0&limit=1"
     }
   ],
   "skip": 0,
-  "source_url": "https://api.fda.gov/drug/ndc.json?skip=0&limit=1",
-  "total_matching": 138259
+  "source_url": "https://api.fda.gov/drug/ndc.json?skip=0&limit=5",
+  "total_matching": 138921
 }
 ```
 

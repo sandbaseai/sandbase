@@ -2,13 +2,15 @@
 
 `openstreetmap/changesets` · data API · OpenStreetMap · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 See who edited an area recently and with which tools; auditing a local copy.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -60,14 +62,11 @@ Same call via the path form: `POST /v1/api/openstreetmap/changesets` with the bo
 
 ## Details
 
-This API retrieves recent OpenStreetMap changesets in reverse chronological order, including bounding boxes, edit counts, and changeset tags like editor tools and comments. Requests require either a geographic bounding box (`bbox`) or an OSM user name (`display_name`), with optional filters for closed status and result count.
+Recent changesets from the OSM API v0.6 (`GET /api/0.6/changesets.json`), newest first, filtered by bounding box and/or editor display name, optionally closed ones only. Each changeset carries its counts, bbox and tags (comment, created_by, source).
 
-### Use cases
+### When to use
 
-- Monitor recent mapping edits within a specific geographic bounding box.
-- Track editing activity, editor software, and upload frequency for an individual OSM contributor.
-- Audit a local geospatial database against recent upstream changes in OpenStreetMap.
-- Inspect recent changeset comments and source tags to detect potential map vandalism.
+See who edited an area recently and with which tools; auditing a local copy.
 
 ### Request
 
@@ -91,49 +90,50 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "changesets": [
     {
-      "alexandriaId": "87506e1cc17309bc1c473489c8855f7a9d6e6209bd6b23b909a0a2248daa8251",
-      "capability": "places/changesets",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: provide `bbox` and/or `display_name`",
-        "status": 400
+      "bounds": {
+        "max_lat": 50.5238314,
+        "max_lon": 4.9503214,
+        "min_lat": -32.9240339,
+        "min_lon": -60.7119839
       },
-      "feedbackRef": "aseIcLUBaY6",
-      "feedbackToken": "v1.WyI4NzUwNmUxY2MxNzMwOWJjMWM0NzM0ODljODg1NWY3YTlkNmU2MjA5YmQ2YjIzYjkwOWEwYTIyNDhkYWE4MjUxIiwib3BlbnN0cmVldG1hcC1vcmciLCJwbGFjZXMvY2hhbmdlc2V0cyIsMTc5NzE2Nz...",
-      "provider": "openstreetmap-org",
-      "providerRequestId": "d95fb4fa-802b-45f5-b4cd-02caf687a87a",
-      "workflowRunId": "d95fb4fa-802b-45f5-b4cd-02caf687a87a"
+      "changes_count": 35,
+      "closed_at": "2026-09-22T11:46:51Z",
+      "comments_count": 1,
+      "created_at": "2026-09-22T11:46:51Z",
+      "created_count": 33,
+      "deleted_count": 0,
+      "id": 189395102,
+      "modified_count": 2,
+      "open": false,
+      "tags": {
+        "changesets_count": "9",
+        "comment": "#hotosm-project-61518 #UNMappers_Ambassador #UNMappers #Rosario",
+        "created_by": "iD 2.41.2",
+        "hashtags": "#hotosm-project-61518;#UNMappers_Ambassador;#UNMappers;#Rosario;#ipc",
+        "host": "https://tasks.hotosm.org/projects/61518/map/",
+        "imagery_used": "Bing Maps Aerial;unknown.geojson",
+        "locale": "fr",
+        "review_requested": "yes"
+      },
+      "uid": 23949729,
+      "url": "https://www.openstreetmap.org/changeset/189395102",
+      "user": "FreDorian-3"
     }
   ],
-  "creditsCost": 0
+  "count": 3,
+  "observed_at_ms": 1790759386798,
+  "source_url": "https://www.openstreetmap.org/api/0.6/changesets.json?bbox=-51.232%2C-30.034%2C-51.229%2C-30.0315&closed=true&limit=3"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | An array of response objects containing changeset results or error statuses for the query. |
-| `alexandria[].alexandriaId` | A unique internal identifier string for the processed query item. |
-| `alexandria[].capability` | The API endpoint identifier that handled the request, such as `places/changesets`. |
-| `alexandria[].error.code` | A standardized machine-readable error code string returned when a request fails validation. |
-| `alexandria[].error.message` | A human-readable explanation of why the request failed, such as missing required filter parameters. |
-| `alexandria[].error.status` | The HTTP status code associated with the error condition, such as 400 for bad input. |
-| `alexandria[].provider` | The upstream service name responsible for the data, formatted as `openstreetmap-org`. |
-| `alexandria[].workflowRunId` | A UUID string identifying the internal execution run for the request. |
-
 ### Notes
 
-- Requests require at least one filter: provide either `bbox` or `display_name` to avoid validation errors.
-- The `bbox` parameter must follow the standard OSM ordering `min_lon,min_lat,max_lon,max_lat` in decimal degrees.
-- Use the `limit` parameter to adjust the number of returned changesets, defaulting to 20.
-- To inspect the specific edits or version changes within an area, pair this with [openstreetmap/element-history](/apis/openstreetmap/element-history) or [openstreetmap/map-bbox](/apis/openstreetmap/map-bbox).
 - Data comes from OpenStreetMap and is returned as the source publishes it.
 
 ### Pricing

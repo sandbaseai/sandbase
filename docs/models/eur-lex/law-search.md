@@ -2,13 +2,15 @@
 
 `eur-lex/law-search` · data API · EUR-Lex · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Find EU documents whose English title contains every word of `query` (Cellar full-text index over titles, not body text), optionally restricted to regulations/directives/decisions, a CELEX sector (legislation by…
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -64,14 +66,11 @@ Same call via the path form: `POST /v1/api/eur-lex/law-search` with the body abo
 
 ## Details
 
-The EUR-Lex Law Search API searches European Union legal documents indexed in Cellar where all specified keywords appear in the English title. Requests require either a title keyword string via `query` or a standard EUR-Lex search `url`, with optional parameters for filtering by sector, act type, and document year. Returned records provide document metadata including CELEX numbers, titles, act types, dates, in-force flags, ELI identifiers, and EUR-Lex links.
+Find EU documents whose English title contains every word of `query` (Cellar full-text index over titles, not body text), optionally restricted to regulations/directives/decisions, a CELEX sector (legislation by default) and a document-date year range. Returns CELEX, title, type, dates, in-force flag, ELI and EUR-Lex URL per hit, newest first, with offset pagination.
 
-### Use cases
+### When to use
 
-- Locate EU regulations and directives covering specific keywords like artificial intelligence or data protection.
-- Filter European legislation enacted within a specific range of years using document date bounds.
-- Convert an interactive EUR-Lex search URL into structured document records and CELEX identifiers.
-- Find CELEX identifiers for legislation before retrieving full text or transposition status.
+Find EU documents whose English title contains every word of `query` (Cellar full-text index over titles, not body text), optionally restricted to regulations/directives/decisions, a CELEX sector (legislation by default) and a document-date year range. Returns CELEX, title, type, dates, in-force flag, ELI and EUR-Lex URL per hit, newest first, with offset pagination.
 
 ### Request
 
@@ -99,48 +98,44 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "count": 3,
+  "limit": 20,
+  "next_offset": null,
+  "observed_at_ms": 1789440332310,
+  "offset": 0,
+  "query": {
+    "sector": "legislation",
+    "terms": [
+      "artificial"
+    ],
+    "type": "regulation",
+    "year_from": null,
+    "year_to": null
+  },
+  "records": [
     {
-      "alexandriaId": "4a5890a057af8ea2875eefec87054e6c7a8c120615744c471afd300ddb4bcdf1",
-      "capability": "law/search",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: invalid input: give `query` (title words) or a EUR-Lex search `url`",
-        "status": 400
-      },
-      "feedbackRef": "axqFikjqR-L",
-      "feedbackToken": "v1.WyI0YTU4OTBhMDU3YWY4ZWEyODc1ZWVmZWM4NzA1NGU2YzdhOGMxMjA2MTU3NDRjNDcxYWZkMzAwZGRiNGJjZGYxIiwiZXUtaW5zdGl0dXRpb25zLWxhdy1ldXItbGV4LW9mZmljaWFsIiwibGF3L3NlYX...",
-      "provider": "eu-institutions-law-eur-lex-official",
-      "providerRequestId": "3aa9a0db-91db-425b-8f36-1f3222af1075",
-      "workflowRunId": "3aa9a0db-91db-425b-8f36-1f3222af1075"
+      "celex": "32026R1744",
+      "cellar_uri": "http://publications.europa.eu/resource/cellar/b459c07f-86fb-11f1-bf5e-01aa75ed71a1",
+      "date_document": "2026-07-08",
+      "date_end_of_validity": null,
+      "eli": "http://data.europa.eu/eli/reg/2026/1744/oj",
+      "in_force": true,
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1744",
+      "title": "Regulation (EU) 2026/1744 of the European Parliament and of the Council of 8 July 2026 amending Regulations (EU) 2024/1689, (EU) 2018/1139 and (EU) 2023/1230...",
+      "type": "regulation",
+      "type_code": "REG"
     }
   ],
-  "creditsCost": 0
+  "source_url": "https://eur-lex.europa.eu/search.html?scope=EURLEX&type=quick&lang=en&text=artificial+intelligence"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique internal identifier for the execution record. |
-| `alexandria[].capability` | The specific service capability invoked, here 'law/search'. |
-| `alexandria[].error.code` | Short machine-readable error string indicating the validation failure reason. |
-| `alexandria[].error.message` | Human-readable description of the validation error explaining missing or invalid inputs. |
-| `alexandria[].error.status` | HTTP status code associated with the error condition. |
-| `alexandria[].provider` | Identifier of the upstream data provider handling the request. |
-| `alexandria[].workflowRunId` | Unique transaction identifier assigned to the workflow execution. |
-
 ### Notes
 
-- Requests require either `query` (words that must all appear in the title) or a EUR-Lex search `url`; omitting both results in an HTTP 400 validation error.
-- Searches match words against the Cellar index of English document titles only, not full document body texts.
-- Results support pagination using the `limit` and `offset` numeric parameters.
-- Once you retrieve a CELEX ID, you can fetch complete act metadata using [eur-lex/law-act](/apis/eur-lex/law-act) or fetch act contents using [eur-lex/law-act-text](/apis/eur-lex/law-act-text).
 - Data comes from EUR-Lex and is returned as the source publishes it.
 
 ### Pricing

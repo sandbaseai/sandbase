@@ -2,13 +2,15 @@
 
 `eurostat/price-level-indices` · data API · Eurostat · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 The 'how expensive is country X relative to the EU' question.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -90,27 +92,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "category": "A01",
   "category_label": "Actual individual consumption",
-  "count": 2,
+  "count": 1335,
   "dataset": "prc_ppp_ind_1",
   "indicator": "PLI_EU27_2020",
   "indicator_label": "Price level indices (EU27_2020=100)",
-  "observed_at_ms": 1790272637246,
+  "observed_at_ms": 1797196897763,
   "rows": [
     {
-      "geo": "DE",
-      "geo_label": "Germany",
-      "price_level_index": 109.3,
+      "geo": "EU27_2020",
+      "geo_label": "European Union - 27 countries (from 2020)",
+      "price_level_index": 100,
       "status": null,
-      "year": "2024"
+      "year": "1995"
     }
   ],
-  "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind_1?indic_ppp=PLI_EU27_2020&ppp_cat18=A01&geo=DE&geo=FR&time=2024&lang=en",
+  "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind_1?indic_ppp=PLI_EU27_2020&ppp_cat18=A01&lang=en",
   "title": "Purchasing power parities, price level indices, nominal and real expenditures by analytical categories - based on COICOP 2018",
   "updated": "2026-07-09T23:00:00+0200",
   "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table?lang=en"

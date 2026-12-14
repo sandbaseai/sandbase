@@ -2,13 +2,15 @@
 
 `reclame-aqui/search-companies` · data API · Reclame Aqui · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Start here to resolve a company's shortname and numeric id from a name or CNPJ before calling company, company_complaints or search_complaints.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

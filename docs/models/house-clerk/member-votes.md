@@ -2,13 +2,15 @@
 
 `house-clerk/member-votes` · data API · U.S. House Clerk · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Listing how a current member has been voting recently.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -62,14 +64,11 @@ Same call via the path form: `POST /v1/api/house-clerk/member-votes` with the bo
 
 ## Details
 
-This API retrieves recent roll call voting records for a sitting member of the U.S. House of Representatives during the current Congress. Requests require a member's Bioguide ID or Clerk profile URL, along with an optional page number. Results are returned in reverse chronological order with up to 10 votes per page.
+Recent roll call votes of one sitting House member by Bioguide ID, newest first, 10 per page: date, roll call number, bill number, bill title, the member's vote and the result. Read from the Clerk's /Members/ViewRecentVotes partial; covers the current Congress only.
 
-### Use cases
+### When to use
 
-- Displaying a representative's latest floor votes on a public accountability dashboard.
-- Tracking how a specific lawmaker voted on recently passed bills during the current session.
-- Generating alerts for advocacy groups when a monitored member casts a vote.
-- Auditing recent voting activity and attendance for sitting House members.
+Listing how a current member has been voting recently. For a specific historical roll call use `member_vote`.
 
 ### Request
 
@@ -91,47 +90,35 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "bioguide_id": "O000172",
+  "member_url": "https://clerk.house.gov/Members/O000172",
+  "observed_at_ms": 1791767883052,
+  "page": 1,
+  "page_size": 10,
+  "source_url": "https://clerk.house.gov/Members/ViewRecentVotes?memberID=O000172&Page=1",
+  "votes": [
     {
-      "alexandriaId": "74737b5d78f0ab1fae21ca7aff3be1038af894cd5a2135c4e227b928e8b394d8",
-      "capability": "legislative-votes/member_votes",
-      "error": {
-        "code": "provider_error",
-        "message": "The data source changed what it returns, and this provider can no longer read it. Retrying will not help until the provider is updated. Nothing was charged.",
-        "status": 502
-      },
-      "feedbackRef": "aPLFmTEpCe9",
-      "feedbackToken": "v1.WyI3NDczN2I1ZDc4ZjBhYjFmYWUyMWNhN2FmZjNiZTEwMzhhZjg5NGNkNWEyMTM1YzRlMjI3YjkyOGU4YjM5NGQ4IiwiY2xlcmstaG91c2UtZ292IiwibGVnaXNsYXRpdmUtdm90ZXMvbWVtYmVyX3ZvdG...",
-      "provider": "clerk-house-gov",
-      "providerRequestId": "d8bca878-2ed0-4e64-a050-0d70be11735d",
-      "workflowRunId": "d8bca878-2ed0-4e64-a050-0d70be11735d"
+      "bill_number": "S. 2403",
+      "date": "2026-09-16",
+      "result": "Passed",
+      "roll": 314,
+      "title": "Retire through Ownership Act",
+      "vote": "Yea",
+      "vote_id": "2026314",
+      "vote_url": "https://clerk.house.gov/Votes/2026314",
+      "xml_url": "https://clerk.house.gov/evs/2026/roll314.xml",
+      "year": 2026
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing execution metadata, output data, or service error responses. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the execution record. |
-| `alexandria[].capability` | The name of the internal capability executed, such as legislative-votes/member_votes. |
-| `alexandria[].error.code` | Machine-readable string categorizing the failure type, such as provider_error. |
-| `alexandria[].error.message` | Human-readable description detailing why the request failed. |
-| `alexandria[].error.status` | HTTP status code representing the upstream service failure, such as 502. |
-| `alexandria[].provider` | Identifier of the upstream data source provider, such as clerk-house-gov. |
-
 ### Notes
 
-- The bioguide_id parameter accepts either an alphanumeric Bioguide ID (like O000172) or a full Clerk member URL.
-- Results paginate in batches of 10 rows; set page to the next integer to fetch subsequent records.
-- This endpoint only lists votes from the current Congress; for older records on a specific roll call, use [house-clerk/member-vote](/apis/house-clerk/member-vote).
 - Data comes from House Clerk and is returned as the source publishes it.
 
 ### Pricing

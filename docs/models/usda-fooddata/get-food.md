@@ -2,13 +2,15 @@
 
 `usda-fooddata/get-food` · data API · USDA FoodData Central · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 After `search_foods` or `search_foods_by_nutrient` returned an FDC id, or when the user pastes a food-details URL.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -58,14 +60,11 @@ Same call via the path form: `POST /v1/api/usda-fooddata/get-food` with the body
 
 ## Details
 
-Retrieves the complete FoodData Central record for a single food item, including its per-100 g nutrient breakdown, portion measurements, and product details. The endpoint requires either a numeric FoodData Central ID (`fdc_id`) or a food-details URL (`url`). Missing optional attributes resolve to null, while invalid identifiers return a not found response.
+The complete FoodData Central record of one food by FDC id (GET /portal-data/external/{fdcId}, the web portal's own backend; also accepts a pasted fdc.nal.usda.gov/food-details/{fdcId}/... URL). Returns identity (data type, NDB number / FNDDS food code / GTIN-UPC, category, publication and change dates), every nutrient with its per-100 g value, unit, data points, min/max/median, derivation and source, portions with gram weights, nutrient conversion factors, ontology attributes (FoodOn, NCBI taxon), the Survey input foods, and for Branded foods the brand, ingredients, serving size and label nutrients. Section-header rows without a value (e.g. 'Proximates') and the per-sample laboratory analysis details of Foundation foods are not returned; `analyses` counts them. Missing optional fields are null. An unknown id is `not_found`.
 
-### Use cases
+### When to use
 
-- Look up full nutrient breakdowns and portion gram weights for an item identified using search endpoints.
-- Retrieve package details, ingredient lists, and serving sizes for branded products using their FDC ID.
-- Fetch ontology mappings, such as FoodOn and NCBI taxon terms, for reference and foundation foods.
-- Extract nutrient conversion factors and derivation sources for research and dietary modeling.
+After `search_foods` or `search_foods_by_nutrient` returned an FDC id, or when the user pastes a food-details URL.
 
 ### Request
 
@@ -87,46 +86,85 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "attributes": [
     {
-      "alexandriaId": "ef3d1ae674e648a89207d5f08d3f7a83a76f0481caa1fbff38fa3d9291a20056",
-      "capability": "foods/get_food",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: fdc_id: give `fdc_id` or `url`",
-        "status": 400
-      },
-      "feedbackRef": "a9uG-dP-XLP",
-      "feedbackToken": "v1.WyJlZjNkMWFlNjc0ZTY0OGE4OTIwN2Q1ZjA4ZDNmN2E4M2E3NmYwNDgxY2FhMWZiZmYzOGZhM2Q5MjkxYTIwMDU2IiwiZmRjLW5hbC11c2RhLWdvdiIsImZvb2RzL2dldF9mb29kIiwxNzk3MTY3ODIwXQ...",
-      "provider": "fdc-nal-usda-gov",
-      "providerRequestId": "57804ed3-796a-4f71-8e54-59645078dfb6",
-      "workflowRunId": "57804ed3-796a-4f71-8e54-59645078dfb6"
+      "name": "WWEIA Category description",
+      "value": "Cheese"
     }
   ],
-  "creditsCost": 0
+  "brand": null,
+  "conversion_factors": [],
+  "data_type": "Survey (FNDDS)",
+  "description": "Cheese, Cheddar",
+  "fdc_id": 2705709,
+  "food_category": {
+    "code": null,
+    "description": "Cheese",
+    "id": 3298966
+  },
+  "food_class": "Survey",
+  "food_code": "14104100",
+  "gtin_upc": null,
+  "is_historical_reference": null,
+  "label_nutrients": null,
+  "last_updated": "10/31/2024",
+  "ndb_number": null,
+  "nutrient_count": 65,
+  "nutrients": [
+    {
+      "analyses": null,
+      "data_points": null,
+      "derivation_code": null,
+      "derivation_description": null,
+      "max": null,
+      "median": null,
+      "min": null,
+      "name": "Protein",
+      "number": "203",
+      "nutrient_id": 1003,
+      "percent_daily_value": null,
+      "source_description": null,
+      "unit": "g",
+      "value": 23.3
+    }
+  ],
+  "observed_at_ms": 1791014877628,
+  "portions": [
+    {
+      "amount": null,
+      "data_points": null,
+      "description": "1 slice",
+      "gram_weight": 21,
+      "id": 291559,
+      "modifier": "61935",
+      "unit": "undetermined"
+    }
+  ],
+  "published_date": "10/31/2024",
+  "source_url": "https://fdc.nal.usda.gov/portal-data/external/2705709",
+  "survey": {
+    "end_date": "12/31/2023",
+    "input_foods": [
+      {
+        "description": "Cheese, cheddar",
+        "gram_weight": 100,
+        "portion_description": "NONE",
+        "sr_code": "1009"
+      }
+    ],
+    "start_date": "1/1/2021"
+  },
+  "total_refuse": 0,
+  "url": "https://fdc.nal.usda.gov/food-details/2705709/nutrients"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique execution identifier assigned to the capability operation. |
-| `alexandria[].capability` | Identifier of the executed capability within the service. |
-| `alexandria[].error.code` | Error code string describing the failure type when a request cannot be fulfilled. |
-| `alexandria[].error.message` | Plain-text explanation describing why the request or input parameters failed validation. |
-| `alexandria[].error.status` | HTTP-style status code representing the result of the capability execution. |
-| `alexandria[].provider` | Identifier indicating the upstream service endpoint domain. |
-
 ### Notes
 
-- Requests require either `fdc_id` or `url`; omitting both results in an `invalid_option` error.
-- FDC IDs can be discovered by querying [usda-fooddata/search-foods](/apis/usda-fooddata/search-foods) or [usda-fooddata/search-foods-by-nutrient](/apis/usda-fooddata/search-foods-by-nutrient).
-- Section-header rows without numeric values are excluded from nutrient lists, and foundation food sample records are summarized as an `analyses` count.
 - Data comes from USDA FoodData and is returned as the source publishes it.
 
 ### Pricing

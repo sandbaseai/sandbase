@@ -2,13 +2,15 @@
 
 `particle/rankings-show` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.05 per call · **Modes:** sync
+**Price:** about $0.05 per call · **Modes:** sync
 
 Use for where a show charts today, everywhere it charts.
 
 ## Pricing
 
-- **$0.05 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.05)`
 
 ## Call it
 
@@ -63,14 +65,11 @@ Same call via the path form: `POST /v1/api/particle/rankings-show` with the body
 
 ## Details
 
-This endpoint returns every active chart placement for a podcast across supported platforms, countries, and categories. It requires a valid podcast identifier, such as a Particle ID, a system-generated slug, or an Apple collection ID. Optional pagination parameters allow control over the number of records returned.
+Every live chart appearance of the show across sources, countries and categories. All of them when limit is omitted.
 
-### Use cases
+### When to use
 
-- Check all international and category charts where a specific show currently ranks.
-- Track chart visibility across different podcast platforms for a newly launched show.
-- Audit a competitor show's current chart positions across various genres.
-- Verify current chart appearances before committing ad spend to a specific podcast.
+Use for where a show charts today, everywhere it charts. For a one-number summary use rankings/show/summary.
 
 ### Request
 
@@ -93,68 +92,39 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "25c087630147bcc3664a2b6f64ca6c9a1deabe5cb7b86a0a57828b78c064d365",
-      "capability": "rankings/show",
-      "error": {
-        "code": "not_found",
-        "message": "Particle has no record with this id. Take ids and slugs from a search response.",
-        "status": 404
-      },
-      "feedbackRef": "aib7jVUR2EX",
-      "feedbackToken": "v1.WyIyNWMwODc2MzAxNDdiY2MzNjY0YTJiNmY2NGNhNmM5YTFkZWFiZTVjYjdiODZhMGE1NzgyOGI3OGMwNjRkMzY1IiwicGFydGljbGUiLCJyYW5raW5ncy9zaG93IiwxNzk3MTgwOTY4XQ.makW-5agYOr...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "particle",
-      "providerRequestId": "09014841-0871-4124-9d6e-bff71fa91f0d"
+      "id": "<id>",
+      "rank": 0,
+      "previous_rank": 0,
+      "source": "<source>",
+      "chart_type": "<chart_type>",
+      "country": "<country>",
+      "category": {},
+      "show": {},
+      "podcast": {},
+      "external_id": "<external_id>",
+      "external_url": "<external_url>",
+      "captured_at": "<captured_at>",
+      "is_current": false,
+      "chart_total": 0,
+      "reach_pct": 0,
+      "growth_indicator": "<growth_indicator>",
+      "weekly_avg_downloads": 0,
+      "view_count": 0,
+      "channel_subscriber_count": 0,
+      "source_updated_at": "<source_updated_at>"
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | A list of platform execution results and response payloads for the query. |
-| `alexandria[].alexandriaId` | The unique hex-encoded identifier for the specific execution record. |
-| `alexandria[].capability` | The endpoint capability executed, which is rankings/show for this request. |
-| `alexandria[].error.code` | A short machine-readable error string, such as not_found when the ID does not exist. |
-| `alexandria[].error.message` | A human-readable explanation of why the request failed. |
-| `alexandria[].error.status` | The HTTP status code representing the outcome of the request, such as 404. |
-| `alexandria[].feedbackToken` | An opaque token string used to report issues or missing data regarding the query. |
-| `alexandria[].provider` | The name of the underlying data service handling the request, such as particle. |
-| `alexandria[].providerRequestId` | The UUID assigned to this request by the data provider. |
-
 ### Notes
 
-- The id field must be a valid Particle ID, an Apple collection ID, or a slug retrieved directly from search endpoints such as [particle/podcasts-search](/apis/particle/podcasts-search); manually generated slugs return a 404 error.
-- When limit is omitted, the API returns all current chart appearances across all regions and categories.
-- Use the opaque cursor string returned from previous pages to paginate through results, keeping all other filter arguments identical.
-- For a single aggregated ranking metric instead of individual chart placements, use [particle/rankings-show-summary](/apis/particle/rankings-show-summary).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

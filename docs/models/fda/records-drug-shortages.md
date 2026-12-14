@@ -2,13 +2,15 @@
 
 `fda/records-drug-shortages` · data API · FDA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 FDA drug shortage entries: generic name, company, presentation, status (Current, Resolved, To Be Discontinued), therapeutic category and posting and change dates.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -88,42 +90,82 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "dataset": "drug_shortages",
   "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results ar...",
-  "last_updated": "2026-09-26",
-  "next_skip": 1,
-  "observed_at_ms": 1790553970698,
+  "last_updated": "2026-12-11",
+  "next_skip": 5,
+  "observed_at_ms": 1797196922200,
   "pagination_truncated": false,
   "records": [
     {
       "data": {
-        "company_name": "Pfizer Inc.",
-        "contact_info": "844-646-4398",
-        "discontinued_date": "02/25/2026",
-        "dosage_form": "Capsule",
-        "generic_name": "Clindamycin Hydrochloride Capsule",
-        "initial_posting_date": "02/25/2026",
-        "package_ndc": "0009-0225-02",
-        "presentation": "Cleocin Hydrochloride, Capsule, 150 mg (NDC 0009-0225-02)",
-        "related_info": "Discontinuation of the manufacture of the drug",
-        "status": "To Be Discontinued",
+        "availability": "Available",
+        "company_name": "Baxter Healthcare",
+        "contact_info": "888-229-0001",
+        "dosage_form": "Injection",
+        "generic_name": "Dextrose Monohydrate 5% Injection",
+        "initial_posting_date": "02/14/2022",
+        "openfda": {
+          "application_number": [
+            "NDA016673"
+          ],
+          "brand_name": [
+            "DEXTROSE"
+          ],
+          "generic_name": [
+            "DEXTROSE MONOHYDRATE"
+          ],
+          "manufacturer_name": [
+            "Baxter Healthcare Corporation"
+          ],
+          "package_ndc": [
+            "0338-0017-10"
+          ],
+          "product_ndc": [
+            "0338-0017"
+          ],
+          "product_type": [
+            "HUMAN PRESCRIPTION DRUG"
+          ],
+          "route": [
+            "INTRAVENOUS"
+          ],
+          "rxcui": [
+            "1795477"
+          ],
+          "spl_id": [
+            "9c644eb4-5844-415a-8c01-4459d98af222"
+          ],
+          "spl_set_id": [
+            "3bb406a9-f5cb-403a-b1bb-5c4facbea3d5"
+          ],
+          "substance_name": [
+            "DEXTROSE MONOHYDRATE"
+          ],
+          "unii": [
+            "LX22YL083G"
+          ]
+        },
+        "package_ndc": "0338-0017-41",
+        "presentation": "Dextrose 5% In Plastic Container, Injection, 50 g/1000 mL (NDC 0338-0017-41)",
+        "status": "Current",
         "therapeutic_category": [
-          "Anti-Infective"
+          "Endocrinology/Metabolism"
         ],
-        "update_date": "02/25/2026",
-        "update_type": "New"
+        "update_date": "12/03/2026",
+        "update_type": "Reverified"
       },
-      "record_id": "0009-0225-02",
-      "source_url": "https://api.fda.gov/drug/shortages.json?search=package_ndc%3A%220009-0225-02%22&skip=0&limit=1"
+      "record_id": "0338-0017-41",
+      "source_url": "https://api.fda.gov/drug/shortages.json?search=package_ndc%3A%220338-0017-41%22&skip=0&limit=1"
     }
   ],
   "skip": 0,
-  "source_url": "https://api.fda.gov/drug/shortages.json?skip=0&limit=1",
-  "total_matching": 1601
+  "source_url": "https://api.fda.gov/drug/shortages.json?skip=0&limit=5",
+  "total_matching": 1596
 }
 ```
 

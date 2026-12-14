@@ -2,13 +2,15 @@
 
 `fda/records-orphan-designation` · data API · FDA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Get a clean record for a pasted OOPD page (detailedIndex.cfm?cfgridkey=...) or re-read a designation found with orphan_designations.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -86,7 +88,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -104,7 +106,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "designation_date": "2019-09-11",
   "designation_id": "707019",
   "generic_name": "infigratinib",
-  "observed_at_ms": 1793379826083,
+  "observed_at_ms": 1797196922474,
   "source_url": "https://www.accessdata.fda.gov/scripts/opdlisting/oopd/detailedIndex.cfm?cfgridkey=707019",
   "sponsor": "QED Therapeutics, Inc.",
   "sponsor_country": "United States",

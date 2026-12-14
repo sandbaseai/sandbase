@@ -2,13 +2,15 @@
 
 `greenhouse/offices` · data API · Greenhouse · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To discover office ids for search or to see where an employer is hiring.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -58,14 +60,11 @@ Same call via the path form: `POST /v1/api/greenhouse/offices` with the body abo
 
 ## Details
 
-This API retrieves office location data and hierarchy from an employer's Greenhouse job board, including open job counts per office and department. It requires either a Greenhouse board token or a direct job board URL to identify the employer.
+The offices of an employer's Greenhouse board from the public Job Board API (GET /v1/boards/<token>/offices): id, name, location, hierarchy and the number of open posts per office and per department within it.
 
-### Use cases
+### When to use
 
-- Discover office IDs to filter job queries in search endpoints.
-- Map the physical and remote office locations where an employer is actively hiring.
-- Monitor headcount growth by analyzing open role counts across regional offices.
-- Inspect hierarchical relationships between corporate headquarters and branch offices.
+To discover office ids for search or to see where an employer is hiring.
 
 ### Request
 
@@ -87,45 +86,32 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "board_token": "discord",
+  "board_url": "https://job-boards.greenhouse.io/discord",
+  "count": 11,
+  "observed_at_ms": 1789866032954,
+  "offices": [
     {
-      "alexandriaId": "307e0b8ef7c5dc857ab9857af1737a5df2d92db1339d5b8874b303f5885ec7c1",
-      "capability": "jobs/offices",
-      "error": {
-        "code": "missing_option",
-        "message": "jobs/offices requires one of board_token or url.",
-        "status": 400
-      },
-      "feedbackRef": "azGbNGGV9zv",
-      "feedbackToken": "v1.WyIzMDdlMGI4ZWY3YzVkYzg1N2FiOTg1N2FmMTczN2E1ZGYyZDkyZGIxMzM5ZDViODg3NGIzMDNmNTg4NWVjN2MxIiwiZ3JlZW5ob3VzZS1pbyIsImpvYnMvb2ZmaWNlcyIsMTc5NzE1MDU5MF0.ehaJj6...",
-      "provider": "greenhouse-io"
+      "child_ids": [],
+      "departments": [],
+      "id": 4120568002,
+      "job_count": 0,
+      "location": null,
+      "name": "Canada",
+      "parent_id": null
     }
   ],
-  "creditsCost": 0
+  "source": "greenhouse.io",
+  "source_url": "https://boards-api.greenhouse.io/v1/boards/discord/offices"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | Array of result objects returned for the query operation. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal execution identifier for the request. |
-| `alexandria[].capability` | The specific integration capability invoked, returning 'jobs/offices'. |
-| `alexandria[].error.code` | Machine-readable error category string when a request fails validation. |
-| `alexandria[].error.message` | Human-readable explanation of why the request could not be processed. |
-| `alexandria[].error.status` | HTTP status code representing the error state, such as 400. |
-| `alexandria[].provider` | Service identifier representing the target job board platform, set to 'greenhouse-io'. |
-
 ### Notes
 
-- You must pass exactly one identifier: either 'board_token' (a slug matching ^[A-Za-z0-9][A-Za-z0-9_-]{0,99}$) or a full 'url'.
-- Supported URL formats include job-boards.greenhouse.io, boards.greenhouse.io, boards-api.greenhouse.io, and their .eu.greenhouse.io equivalents.
-- Use office identifiers returned by this endpoint to filter job listings in [greenhouse/jobs](/apis/greenhouse/jobs) and [greenhouse/search](/apis/greenhouse/search).
 - Data comes from Greenhouse and is returned as the source publishes it.
 
 ### Pricing

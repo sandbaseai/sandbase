@@ -2,13 +2,15 @@
 
 `reclame-aqui/company` · data API · Reclame Aqui · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Look up a company's reputation and identity when you know its shortname (from search_companies or a pasted profile URL).
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -58,14 +60,11 @@ Same call via the path form: `POST /v1/api/reclame-aqui/company` with the body a
 
 ## Details
 
-The Reclame Aqui Company API returns a company's complete profile and reputation data, including legal identity details, contact information, industry segments, and reputation metrics across multiple time windows. Requests require either the company's profile slug or a direct profile URL. If an unknown shortname is queried, the endpoint returns a not-found status.
+One company's reputation profile by shortname or profile URL (iosite company/shortname): identity (name, fantasy name, CNPJ, status), description, website, contact URL, phones, address, segments, the headline 6-month reputation index (score, status, totals, response/solution/deal-again rates) and every published reputation window. Unknown shortnames are not_found.
 
-### Use cases
+### When to use
 
-- Verify Brazilian business credentials including official company name, fantasy name, and CNPJ.
-- Evaluate customer service performance using response rates, solution rates, and the 6-month reputation score.
-- Extract verified customer service contact details such as official phone numbers and support URLs.
-- Track historical customer satisfaction trends across different published evaluation periods.
+Look up a company's reputation and identity when you know its shortname (from search_companies or a pasted profile URL).
 
 ### Request
 
@@ -87,48 +86,100 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "address": {
+    "city": "FRANCA",
+    "neighborhood": "CENTRO",
+    "route": "DA FRANCA, 1465",
+    "state": "SP",
+    "zip_code": "14400490"
+  },
+  "cnpj": "47960950000121",
+  "cnpj_validated": true,
+  "complaint_count": 59859,
+  "complaints_url": "https://www.reclameaqui.com.br/empresa/magazine-luiza-loja-online/lista-reclamacoes/",
+  "contact_url": "https://www.magazineluiza.com.br/central-de-atendimento/",
+  "country": "BR",
+  "created": "2008-07-28T00:01:00",
+  "description": "O Magazine Luiza é uma empresa que tem o varejo na alma. Somos uma plataforma digital com pontos físicos e calor humano, e damos acesso à tecnologia que dese...",
+  "fantasy_name": "Magazine Luiza - Loja Online",
+  "has_sub_brands": false,
+  "id": "29266",
+  "indexes": [
     {
-      "alexandriaId": "e16c8278a0b7a6ed94d4f1e35bcbaf0b4b7a280b2d5968044d990ac6a34f4225",
-      "capability": "complaints/company",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: one of `shortname` or `url` is required",
-        "status": 400
-      },
-      "feedbackRef": "a4w8aYKaYd1",
-      "feedbackToken": "v1.WyJlMTZjODI3OGEwYjdhNmVkOTRkNGYxZTM1YmNiYWYwYjRiN2EyODBiMmQ1OTY4MDQ0ZDk5MGFjNmEzNGY0MjI1IiwicmVjbGFtZWFxdWktY29tLWJyIiwiY29tcGxhaW50cy9jb21wYW55IiwxNzk3MT...",
-      "provider": "reclameaqui-com-br",
-      "providerRequestId": "a34684b5-ea6d-42dc-9db9-4a3214041562",
-      "workflowRunId": "a34684b5-ea6d-42dc-9db9-4a3214041562"
+      "answered_rate": 95,
+      "average_answer_time": 1078115.0833086767,
+      "consumer_score": 7.11,
+      "deal_again_rate": 74.9,
+      "end": "2026-08-31T23:59:59",
+      "has_stamp": true,
+      "score": 8.3,
+      "solved_rate": 90.8,
+      "start": "2026-03-01T00:00:00",
+      "status": "RA1000",
+      "total_answered": 54076,
+      "total_complaints": 56901,
+      "total_complaints_30d": 8276,
+      "total_evaluated": 30924,
+      "total_not_answered": 2187,
+      "window": "SIX_MONTHS"
     }
   ],
-  "creditsCost": 0
+  "language": "pt-BR",
+  "legacy_id": 29266,
+  "logo": "https://raichu-uploads.s3.amazonaws.com/logo_magazine-luiza-loja-online_asIky4.png",
+  "main_segment": {
+    "id": "31",
+    "shortname": "varejo",
+    "title": "Varejo"
+  },
+  "modified": "2026-09-21T10:32:49",
+  "name": "Magazine Luiza - Loja Online",
+  "observed_at_ms": 1790047688558,
+  "phones": [
+    "0800 310 0002"
+  ],
+  "previous_names": [
+    "Magalu"
+  ],
+  "reputation": {
+    "answered_rate": 95,
+    "average_answer_time": 1078115.0833086767,
+    "consumer_score": 7.11,
+    "deal_again_rate": 74.9,
+    "end": "2026-08-31T23:59:59",
+    "has_stamp": true,
+    "score": 8.3,
+    "solved_rate": 90.8,
+    "start": "2026-03-01T00:00:00",
+    "status": "RA1000",
+    "total_answered": 54076,
+    "total_complaints": 56901,
+    "total_complaints_30d": 8276,
+    "total_evaluated": 30924,
+    "total_not_answered": 2187,
+    "window": "SIX_MONTHS"
+  },
+  "secondary_segments": [
+    {
+      "id": "159MzpScABSe7kAS",
+      "shortname": "marketplaces",
+      "title": "Marketplaces"
+    }
+  ],
+  "shortname": "magazine-luiza-loja-online",
+  "status": "ACTIVE",
+  "url": "https://www.reclameaqui.com.br/empresa/magazine-luiza-loja-online/",
+  "verified_label": "DONT_SHOW",
+  "website": "http://www.magazineluiza.com.br"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | An array containing execution status objects and response payloads for the request. |
-| `alexandria[].alexandriaId` | The unique internal execution identifier string generated for the run. |
-| `alexandria[].capability` | The specific platform capability invoked, in this case complaints/company. |
-| `alexandria[].error.code` | The machine-readable error string, such as invalid_option when inputs are missing. |
-| `alexandria[].error.message` | A plain English description explaining the cause of the failure. |
-| `alexandria[].error.status` | The HTTP-style status code for the error, such as 400 for bad requests. |
-| `alexandria[].feedbackToken` | A signed token string used to report feedback on this specific query execution. |
-| `alexandria[].providerRequestId` | The unique request UUID assigned to track the execution with the provider. |
-
 ### Notes
 
-- At least one of shortname (e.g., magazine-luiza-loja-online) or url (a full Reclame Aqui company URL) must be provided in the request body.
-- If you do not know a company's slug, look it up by name first using [reclame-aqui/search-companies](/apis/reclame-aqui/search-companies).
-- To retrieve user reviews and support tickets for a discovered company, pass the shortname to [reclame-aqui/company-complaints](/apis/reclame-aqui/company-complaints).
 - Data comes from Reclame Aqui and is returned as the source publishes it.
 
 ### Pricing

@@ -2,13 +2,15 @@
 
 `particle/people-guest-appearances` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Use for where someone has appeared, episode by episode, to read what they said: take episode.id to podcasts/transcript with speaker set to their name.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -69,14 +71,11 @@ Same call via the path form: `POST /v1/api/particle/people-guest-appearances` wi
 
 ## Details
 
-This endpoint returns a chronological list of podcast episodes where a specified person appeared as a guest, ordered from most recent to oldest. It details the podcast show, identified guest speaking time, and content suitability or bias evaluations. Requests require a person slug or identifier, with optional filters for date ranges, topic, podcast show, and minimum speaking duration.
+The episodes the guest appeared on, most recent first, each with the show, speaking time and the show's bias and suitability tier when evaluated.
 
-### Use cases
+### When to use
 
-- Compile an archive of every podcast episode where an executive or public figure appeared as a guest.
-- Obtain episode identifiers to retrieve verbatim quotes using the podcast transcript endpoint.
-- Filter guest appearances by minimum speaking time to exclude brief cameo mentions or panel introductions.
-- Evaluate a guest's media history against brand-suitability tiers before booking or partnership commitments.
+Use for where someone has appeared, episode by episode, to read what they said: take episode.id to podcasts/transcript with speaker set to their name.
 
 ### Request
 
@@ -105,66 +104,24 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "667b7ee9b6efeec191150e5f65a8ba00e56cd35fce11a3662e7680a34dc507bb",
-      "capability": "people/guest/appearances",
-      "error": {
-        "code": "not_found",
-        "message": "Particle has no record with this id. Take ids and slugs from a search response.",
-        "status": 404
-      },
-      "feedbackRef": "aRySsAwS0ot",
-      "feedbackToken": "v1.WyI2NjdiN2VlOWI2ZWZlZWMxOTExNTBlNWY2NWE4YmEwMGU1NmNkMzVmY2UxMWEzNjYyZTc2ODBhMzRkYzUwN2JiIiwicGFydGljbGUiLCJwZW9wbGUvZ3Vlc3QvYXBwZWFyYW5jZXMiLDE3OTcxODA5Mj...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "particle",
-      "providerRequestId": "6c70f604-0ebd-4103-a8cb-eb6098c6668e"
+      "episode": {},
+      "podcast": {},
+      "speaking_seconds": 0,
+      "bias": "<bias>",
+      "suitability_tier": "<suitability_tier>"
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing the capability execution response records and request metadata. |
-| `alexandria[].alexandriaId` | Unique hex-encoded string identifying the execution record. |
-| `alexandria[].capability` | The endpoint capability invoked, set to people/guest/appearances. |
-| `alexandria[].error.code` | Machine-readable error code string returned when a record cannot be found or processed. |
-| `alexandria[].error.message` | Human-readable description explaining the error and suggested resolution. |
-| `alexandria[].error.status` | HTTP-style integer status code corresponding to the error. |
-| `alexandria[].providerRequestId` | UUID assigned to trace the request within the provider infrastructure. |
-
 ### Notes
 
-- Requests require a valid person slug or entity ID; unresolvable identifiers return a 404 not_found error.
-- Pagination is controlled using the cursor parameter returned on multi-page responses; keep all other filter parameters identical between pages.
-- Filter returned appearances by identified dialogue duration using min_speaking_seconds or restrict output to brand-safe shows with suitability_tier_max.
-- Pass returned episode IDs to [particle/podcasts-transcript](/apis/particle/podcasts-transcript) with the speaker's name to isolate and read their quotes.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

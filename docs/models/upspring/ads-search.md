@@ -2,13 +2,15 @@
 
 `upspring/ads-search` · data API · Upspring · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.05 per call · **Modes:** sync
+**Price:** about $0.05 per call · **Modes:** sync
 
 Use to find Meta ads matching a free-text idea, relevance-ranked across Upspring's competitor ad corpus, optionally in given countries.
 
 ## Pricing
 
-- **$0.05 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.05)`
 
 ## Call it
 
@@ -132,27 +134,63 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "id": "<id>",
-      "advertiser": {},
-      "media_type": "<media_type>",
+      "ad_library_url": "https://www.facebook.com/ads/library/?id=898071666514451",
+      "advertiser": {
+        "id": "101077004856501",
+        "name": "Poppi"
+      },
+      "countries": [
+        "US"
+      ],
+      "dimensions": {
+        "archetype": {
+          "id": "the_clean_label_proof",
+          "label": "The Clean Label Proof"
+        },
+        "funnel": {
+          "id": "awareness",
+          "label": "Awareness"
+        },
+        "hook_archetype": {
+          "id": "bold_claim",
+          "label": "Bold claim"
+        },
+        "mechanism": {
+          "id": "specificity_as_credibility",
+          "label": "Specificity-as-credibility"
+        },
+        "persona": {
+          "id": "the_better_for_you_switcher",
+          "label": "The Better For You Switcher"
+        },
+        "positioning": {
+          "id": "differentiated",
+          "label": "Differentiated"
+        }
+      },
+      "hook_text": "Soda's Back, but Better",
+      "id": "c481a135e07a",
       "is_active": false,
-      "started_at": "<started_at>",
-      "dimensions": {},
-      "one_line": "<one_line>",
-      "hook_text": "<hook_text>",
-      "strength": {},
-      "ad_library_url": "<ad_library_url>",
-      "countries": [],
-      "media": {},
-      "raw": false
+      "media_type": "video",
+      "one_line": "A graphic presents prebiotic soda.",
+      "started_at": "2026-09-10T07:00:00.000Z",
+      "strength": {
+        "engagement": "none",
+        "impressions": 5
+      }
     }
-  ]
+  ],
+  "meta": {
+    "next_cursor": "eyJ2IjoxLCJ0IjoicyIsImsiOjAuMDIxODAwNjcxMjM4ODczNDg4LCJhIjoiYmM4ZDYwMmJlMjRmIiwiZiI6ImQ4YzE3MjgzZWU3YjYzM2MifQ",
+    "note": "Relevance-ranked matches for \"prebiotic soda\" across the highest-signal ads.",
+    "order": "relevance"
+  }
 }
 ```
 

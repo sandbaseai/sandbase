@@ -2,13 +2,15 @@
 
 `resident-advisor/event` · data API · Resident Advisor · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You have an RA event id (from `events`, `search`, `venue`, `artist`) or a pasted `https://ra.co/events/{id}` URL and need details or ticket prices and sale status.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -58,14 +60,11 @@ Same call via the path form: `POST /v1/api/resident-advisor/event` with the body
 
 ## Details
 
-The Resident Advisor Event API returns detailed information for a single event, including local dates, venue coordinates, lineup, genres, and public primary ticket tiers. It requires either a numeric Resident Advisor event ID or a direct event URL. Ticket pricing and availability are returned as snapshot data without requiring user authentication.
+One Resident Advisor event: title, local date and times with IANA time zone, status, venue with address and coordinates, lineup, artists, genres, promoters, description, images, promotional links, and the public primary ticket tiers RA lists anonymously: title, retail price, booking fee, currency, sale status (`VALID` on sale, `NOTYETONSALE`, `NOLONGERONSALE`, `SOLDOUT`, ...), on-sale window, add-on flag, plus RA's `any_tier_available` snapshot. Prices are per ticket as RA states them; whether the service fee is included in the retail price is not exposed by the API and is reported as `fees: unknown`. Resale offers, allocation and remaining quantities need an RA login and are not covered. Availability is a snapshot, not a reservation.
 
-### Use cases
+### When to use
 
-- Look up complete event details and venue location coordinates using an event ID found via [resident-advisor/search](/apis/resident-advisor/search).
-- Monitor primary ticket tier availability and on-sale statuses for an upcoming music event.
-- Display full artist lineups, genres, and promotional links on an external event aggregator.
-- Parse a pasted Resident Advisor event URL to extract structured schedule and pricing metadata.
+You have an RA event id (from `events`, `search`, `venue`, `artist`) or a pasted `https://ra.co/events/{id}` URL and need details or ticket prices and sale status.
 
 ### Request
 
@@ -87,48 +86,126 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "area": {
+    "country_code": "US",
+    "country_name": "United States of America",
+    "currency": "USD",
+    "id": "8",
+    "name": "New York City",
+    "timezone": "America/New_York",
+    "url_name": "newyorkcity"
+  },
+  "artists": [
     {
-      "alexandriaId": "ec7c616bd4a37bb9fc754c93ac790e573a88475cd9cfe3ef539c1dbdea1f976b",
-      "capability": "events/event",
-      "error": {
-        "code": "missing_option",
-        "message": "events/event requires one of event_id or url.",
-        "status": 400
-      },
-      "feedbackRef": "a8EPUrqUORM",
-      "feedbackToken": "v1.WyJlYzdjNjE2YmQ0YTM3YmI5ZmM3NTRjOTNhYzc5MGU1NzNhODg0NzVjZDljZmUzZWY1MzljMWRiZGVhMWY5NzZiIiwicmEtY28iLCJldmVudHMvZXZlbnQiLDE3OTcxNjgxODld.5ENEf6pQduIwGf8Hk...",
-      "provider": "ra-co"
+      "id": "76619",
+      "name": "The Illustrious Blacks",
+      "source_url": "https://ra.co/dj/theillustriousblacks"
     }
   ],
-  "creditsCost": 0
+  "attending": 3,
+  "child_events": [],
+  "cost_display": "29.50-39.75",
+  "date": "2026-09-23",
+  "date_posted": "2026-07-31T07:00:39.167Z",
+  "date_updated": "2026-09-08T18:35:25.803Z",
+  "description": "Beyond the Stardust is an immersive club performance and live-album experience conceived by Niegel Smith and The Illustrious Blacks—the afrofuturist DJ duo M...",
+  "end_time": "2026-09-23T20:00:00",
+  "flyer_url": "https://images.ra.co/6a74cab62b0fe70e44f60d0a64846dad42c2b01f.jpg",
+  "genres": [
+    {
+      "id": "6",
+      "name": "House",
+      "slug": "house"
+    }
+  ],
+  "id": "2502189",
+  "images": [
+    {
+      "type": "FLYERFRONT",
+      "url": "https://images.ra.co/6a74cab62b0fe70e44f60d0a64846dad42c2b01f.jpg"
+    }
+  ],
+  "interested_count": 3,
+  "is_festival": false,
+  "is_multi_day": false,
+  "is_ticketed": true,
+  "lineup": "<artist id=\"76619\">The Illustrious Blacks</artist>\nNiegel Smith\nAmazonian Rockstar\nCourtney J. Cook\nQueen Ravenden\nDeShawn Marshall\nBlaine Petrovia",
+  "live": true,
+  "minimum_age": 18,
+  "observed_at_ms": 1790018798330,
+  "pick": null,
+  "promoters": [
+    {
+      "id": "90",
+      "name": "Manchildblack",
+      "source_url": "https://ra.co/promoters/90"
+    }
+  ],
+  "promotional_links": [
+    {
+      "title": "The Flea Theater",
+      "url": "https://theflea.org/stardust"
+    }
+  ],
+  "resale_active": false,
+  "set_times_status": "NONE",
+  "source_url": "https://ra.co/events/2502189",
+  "start_time": "2026-09-23T19:00:00",
+  "status": "LIVE",
+  "ticket_fee_type": "SERVICEFEE",
+  "ticket_summary": {
+    "currency": "USD",
+    "fees": "unknown",
+    "market": "primary",
+    "max_price": 39.75,
+    "min_price": 29.5,
+    "on_sale_count": 2,
+    "tier_count": 2
+  },
+  "ticketing": {
+    "any_tier_available": false,
+    "currency": "USD",
+    "id": "adaf5ef4-18c2-4114-946a-cd656dda1b52",
+    "legacy_id": "2502189",
+    "ticket_status": "approved"
+  },
+  "ticketing_system": "LEGACY",
+  "tickets": [
+    {
+      "booking_fee": 0,
+      "currency": "USD",
+      "currency_symbol": "$",
+      "id": "1392435",
+      "is_add_on": false,
+      "on_sale": true,
+      "on_sale_from": "2026-07-30T21:00:00.000Z",
+      "on_sale_until": "2026-09-23T19:00:00.000Z",
+      "price": 29.5,
+      "title": "Early bird",
+      "valid_type": "VALID",
+      "visible": true
+    }
+  ],
+  "timezone": "America/New_York",
+  "title": "BEYOND THE STARDUST",
+  "venue": {
+    "address": "20 Thomas St, New York, NY 10007",
+    "id": "298330",
+    "latitude": 40.72,
+    "live": true,
+    "longitude": -74.01,
+    "name": "The Flea Theater",
+    "source_url": "https://ra.co/clubs/298330"
+  }
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | The list of response records returned for the capability execution. |
-| `alexandria[].alexandriaId` | The unique 64-character hexadecimal identifier for the request execution. |
-| `alexandria[].capability` | The specific capability name invoked, which is `events/event`. |
-| `alexandria[].error.code` | The machine-readable error classification string, such as `missing_option`. |
-| `alexandria[].error.message` | A human-readable explanation of why the request failed. |
-| `alexandria[].error.status` | The standard HTTP status code associated with the error response, formatted as an integer. |
-| `alexandria[].feedbackRef` | A short alphanumeric reference identifier used for feedback tracking. |
-| `alexandria[].feedbackToken` | A signed authentication token string associated with the request execution. |
-| `alexandria[].provider` | The underlying upstream platform identifier, represented here as `ra-co`. |
-
 ### Notes
 
-- Requests must provide exactly one parameter: either `event_id` (a numeric string matching `^[0-9]{1,12}$`) or a full `url` string matching `https://ra.co/events/{id}`.
-- Missing both `event_id` and `url` triggers a 400 Bad Request error with the `missing_option` error code.
-- Ticket tiers represent public primary offerings only; resale quantities, reserved allocations, and member-only pricing require a login and are not provided.
-- Event IDs can be retrieved programmatically through discovery endpoints like [resident-advisor/events](/apis/resident-advisor/events).
 - Data comes from Resident Advisor and is returned as the source publishes it.
 
 ### Pricing

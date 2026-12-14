@@ -2,13 +2,15 @@
 
 `scrapecreators/bluesky-post` · data API · ScrapeCreators · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.002 per call · **Modes:** sync
+**Price:** about $0.002 per call · **Modes:** sync
 
 Fetches a single Bluesky post by URL, returning the post's record text, author info, embed content, replyCount, repostCount, likeCount, and quoteCount.
 
 ## Pricing
 
-- **$0.002 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.002)`
 
 ## Call it
 
@@ -86,13 +88,11 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "success": false,
-  "post": {},
-  "replies": []
+  "success": true
 }
 ```
 

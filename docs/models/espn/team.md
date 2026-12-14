@@ -2,13 +2,15 @@
 
 `espn/team` · data API · ESPN · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Read a team's record, standing and next fixture by team_id.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -67,14 +69,11 @@ Same call via the path form: `POST /v1/api/espn/team` with the body above minus 
 
 ## Details
 
-Returns profile and season metadata for a single sports team, including standing summaries, records, group IDs, venue information, and upcoming fixtures. It requires the sport slug, league slug, and numeric team ID. If the specified team ID does not exist in the requested sport and league combination, the endpoint returns a not-found error.
+One team from `site.api.espn.com/apis/site/v2/sports/{sport}/{league}/teams/{team_id}`: identity, current record items with ESPN's stat names, standing summary (e.g. "1st in AFC East"), group/division ids, home venue and the next scheduled event(s). An unknown team_id is `not_found`.
 
-### Use cases
+### When to use
 
-- Displaying current league standings and divisional ranking summaries on a team profile page.
-- Checking a team's upcoming scheduled fixture to highlight next match details.
-- Retrieving home venue details and group affiliations for specific sports franchises.
-- Showing season win-loss records and stat lines for a selected team.
+Read a team's record, standing and next fixture by team_id.
 
 ### Request
 
@@ -97,66 +96,129 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "group": {
+    "id": "4",
+    "is_conference": false,
+    "parent_id": "8"
+  },
+  "league": "nfl",
+  "next_events": [
     {
-      "alexandriaId": "914d3b6cb56c094da058d6506e30aa3517f6d3ac6ae78e37d78ea737225559b9",
-      "capability": "sports-data/team",
-      "error": {
-        "code": "not_found",
-        "message": "ESPN has no team 30 in hockey/mens-college-basketball",
-        "status": 404
-      },
-      "feedbackRef": "apHL_-3OMOC",
-      "feedbackToken": "v1.WyI5MTRkM2I2Y2I1NmMwOTRkYTA1OGQ2NTA2ZTMwYWEzNTE3ZjZkM2FjNmFlNzhlMzdkNzhlYTczNzIyNTU1OWI5IiwiZXNwbi1jb20iLCJzcG9ydHMtZGF0YS90ZWFtIiwxNzk3MTUwNTQ0XQ.5DtWh_C...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
+      "attendance": 60644,
+      "broadcasts": [
+        "Prime Video"
+      ],
+      "competitors": [
+        {
+          "abbreviation": "BUF",
+          "display_name": "Buffalo Bills",
+          "form": null,
+          "home_away": "home",
+          "location": "Buffalo",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
+          "order": 0,
+          "rank": null,
+          "records": [
+            {
+              "name": null,
+              "summary": "2-0",
+              "type": "total"
+            }
+          ],
+          "score": "41",
+          "score_value": 41,
+          "short_display_name": "Bills",
+          "team_id": "2",
+          "uid": null,
+          "url": "https://www.espn.com/nfl/team/_/name/buf/buffalo-bills",
+          "winner": true
         }
+      ],
+      "event_id": "401872932",
+      "name": "Detroit Lions at Buffalo Bills",
+      "neutral_site": false,
+      "season": {
+        "name": "2026",
+        "type": 2,
+        "year": 2026
       },
-      "provider": "espn-com",
-      "providerRequestId": "cedcbdc6-3eaa-43b3-8d46-666d0ffd7155",
-      "workflowRunId": "cedcbdc6-3eaa-43b3-8d46-666d0ffd7155"
+      "short_name": "DET @ BUF",
+      "start_time": "2026-09-18T00:15Z",
+      "status": {
+        "category": "final",
+        "clock": 0,
+        "completed": true,
+        "description": "Final",
+        "detail": "Final",
+        "display_clock": "0:00",
+        "id": "3",
+        "name": "STATUS_FINAL",
+        "period": 4,
+        "short_detail": "Final",
+        "state": "post"
+      },
+      "time_valid": true,
+      "uid": null,
+      "url": "https://www.espn.com/nfl/game/_/gameId/401872932/lions-bills",
+      "venue": {
+        "city": "Orchard Park",
+        "country": "USA",
+        "id": null,
+        "indoor": null,
+        "name": "Highmark Stadium",
+        "state": "NY"
+      },
+      "week": 2
     }
   ],
-  "creditsCost": 0
+  "observed_at_ms": 1790018169804,
+  "record": [
+    {
+      "description": null,
+      "stats": [
+        {
+          "name": "OTLosses",
+          "value": 0
+        }
+      ],
+      "summary": "2-0",
+      "type": "total"
+    }
+  ],
+  "sport": "football",
+  "standing_summary": "1st in AFC East",
+  "team": {
+    "abbreviation": "BUF",
+    "color": "00338d",
+    "display_name": "Buffalo Bills",
+    "is_active": true,
+    "location": "Buffalo",
+    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
+    "name": "Bills",
+    "nickname": "Bills",
+    "short_display_name": "Bills",
+    "slug": "buffalo-bills",
+    "team_id": "2",
+    "uid": "s:20~l:28~t:2",
+    "url": "https://www.espn.com/nfl/team/_/name/buf/buffalo-bills"
+  },
+  "venue": {
+    "city": "Orchard Park",
+    "country": "USA",
+    "id": "11938",
+    "indoor": false,
+    "name": "Highmark Stadium",
+    "state": "NY"
+  }
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].capability` | The internal capability identifier assigned to this query, such as 'sports-data/team'. |
-| `alexandria[].error.code` | A machine-readable string code indicating the error state, such as 'not_found'. |
-| `alexandria[].error.message` | A human-readable description explaining why the request failed. |
-| `alexandria[].error.status` | The standard HTTP status code corresponding to the result, such as 404. |
-| `alexandria[].provider` | The origin data provider tag associated with the response. |
-| `alexandria[].providerRequestId` | The unique UUID generated to track this individual request. |
-
 ### Notes
 
-- The 'sport' and 'league' parameters require valid slug combinations, which can be verified using [espn/leagues](/apis/espn/leagues).
-- Team IDs must be purely numeric strings matching the pattern '^[0-9]+$'.
-- Invalid or mismatched team, league, and sport combinations return an error object with status 404 and code 'not_found'.
-- To view a team's full calendar of past and upcoming matchups, use [espn/team-schedule](/apis/espn/team-schedule).
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

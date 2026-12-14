@@ -2,13 +2,15 @@
 
 `particle/podcasts-show-format` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Use for the exact rates and distributions behind a show's format: how often it has guests, how long episodes run, how often it posts and on which days.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -61,14 +63,11 @@ Same call via the path form: `POST /v1/api/particle/podcasts-show-format` with t
 
 ## Details
 
-This API returns formatting statistics for a podcast show, including guest and panel rates, episode duration percentiles, release cadence, publication day distributions, and ad or video presence. It accepts a single show identifier such as a platform slug, Particle ID, or Apple collection ID. If metrics have not yet been generated for the show, the endpoint returns a 404 status.
+The show's format breakdown, returned directly: guest and panel rates, detected formats, ad and video presence, episode length percentiles, cadence, post-day histogram and the sample sizes behind each. 404 when not yet computed.
 
-### Use cases
+### When to use
 
-- Determine whether a show relies primarily on guest interviews, panel discussions, or solo hosts.
-- Evaluate typical episode runtimes and duration distributions across a show's catalog.
-- Inspect publishing frequency and day-of-week release histograms to understand release patterns.
-- Verify the presence of video recordings and advertisements across episode samples.
+Use for the exact rates and distributions behind a show's format: how often it has guests, how long episodes run, how often it posts and on which days. The compact form rides on every show record as format.
 
 ### Request
 
@@ -89,65 +88,35 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "cc47bba2b0aa1dc6c518cf15c0e51f6cc6b4fd2b7ede66b568433c6eeb5896ff",
-      "capability": "podcasts/show/format",
-      "error": {
-        "code": "not_found",
-        "message": "Particle has no record with this id. Take ids and slugs from a search response.",
-        "status": 404
-      },
-      "feedbackRef": "aJF7nrPGrGI",
-      "feedbackToken": "v1.WyJjYzQ3YmJhMmIwYWExZGM2YzUxOGNmMTVjMGU1MWY2Y2M2YjRmZDJiN2VkZTY2YjU2ODQzM2M2ZWViNTg5NmZmIiwicGFydGljbGUiLCJwb2RjYXN0cy9zaG93L2Zvcm1hdCIsMTc5NzE4MDkwNl0.1M...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "particle",
-      "providerRequestId": "f7e6133e-98c5-4a8f-9685-a5917e56b787"
-    }
-  ],
-  "creditsCost": 0
+  "guest_frequency": "<guest_frequency>",
+  "guest_episode_rate": 0,
+  "panel_episode_rate": 0,
+  "call_in_episode_rate": 0,
+  "signals": [],
+  "has_ads": false,
+  "ad_episode_rate": 0,
+  "has_video": false,
+  "avg_episode_minutes": 0,
+  "episode_minutes_p25": 0,
+  "episode_minutes_median": 0,
+  "episode_minutes_p75": 0,
+  "episodes_per_week": 0,
+  "publish_days": {},
+  "publishing_status": "<publishing_status>",
+  "episode_count": 0,
+  "analyzed_episodes": 0,
+  "first_episode_published_at": "<first_episode_published_at>",
+  "latest_episode_published_at": "<latest_episode_published_at>",
+  "computed_at": "<computed_at>"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier for the request envelope. |
-| `alexandria[].capability` | The capability executed by the provider, matching podcasts/show/format. |
-| `alexandria[].error.code` | Machine-readable error identifier indicating why data was not returned, such as not_found. |
-| `alexandria[].error.message` | Detailed description explaining the error condition and resolution steps. |
-| `alexandria[].error.status` | HTTP status code corresponding to the error, such as 404. |
-| `alexandria[].provider` | Name of the service provider that resolved the request. |
-| `alexandria[].providerRequestId` | Provider-specific UUID assigned to the query. |
-
 ### Notes
 
-- The id parameter accepts a valid podcast slug, a Particle ID, or an Apple collection ID; slugs must be retrieved from query endpoints rather than constructed manually.
-- When a show exists but format metrics have not yet been computed, the response yields a 404 status code.
-- Valid podcast identifiers and slugs can be located using [particle/podcasts-search](/apis/particle/podcasts-search) or inspected via [particle/podcasts-show](/apis/particle/podcasts-show).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

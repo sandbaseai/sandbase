@@ -2,13 +2,15 @@
 
 `newegg/reviews` · data API · Newegg · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Every written customer review for a Newegg US item, 100 per page: rating, title, text, pros, cons, public display name, ISO submission time, purchased-from-Newegg flag, helpful votes and photo count, plus the item's…
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

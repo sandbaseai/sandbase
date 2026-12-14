@@ -2,13 +2,15 @@
 
 `fda/adverse-events-device-events` · data API · FDA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Post-market device safety: reports for a device or manufacturer in a period, deaths or injuries reported with a device, which problems are reported most (count_by), or one report by MDR key or report number.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -102,31 +104,71 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count_by": "event_type",
-  "counts": [
-    {
-      "count": 220783,
-      "term": "Malfunction"
-    }
-  ],
+  "count_by": null,
+  "counts": [],
   "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results ar...",
-  "last_updated": "2026-10-13",
+  "last_updated": "2026-12-09",
   "license": {
     "attribution": "Data provided by the U.S. Food and Drug Administration (https://open.fda.gov): MAUDE medical device adverse event reports (device/event). Use does not imply ...",
     "name": "Public domain (CC0 1.0 Universal)",
     "url": "https://open.fda.gov/license/"
   },
-  "next_skip": null,
-  "observed_at_ms": 1793395070796,
+  "next_skip": 10,
+  "observed_at_ms": 1797196927825,
   "pagination_truncated": false,
-  "reports": [],
+  "reports": [
+    {
+      "adverse_event": false,
+      "date_of_event": "2026-11-01",
+      "date_received": "2026-11-30",
+      "devices": [
+        {
+          "brand_name": "Omnipod 5 Pods",
+          "catalog_number": "POD-OMNI-I1-6720",
+          "device_class": "2",
+          "device_name": "Alternate Controller Enabled Insulin Infusion Pump",
+          "generic_name": "Omnipod 5 Pods",
+          "lot_number": "PR1U07192611",
+          "manufacturer": "Insulet Corporation",
+          "model_number": "PT-001662",
+          "operator": "LAY USER/PATIENT",
+          "product_code": "QFG",
+          "regulation_number": "880.5730",
+          "udi_di": "20385083000579"
+        }
+      ],
+      "event_description": null,
+      "event_type": "Malfunction",
+      "manufacturer_narrative": null,
+      "patient_outcomes": [],
+      "patient_problems": [
+        "No Clinical Signs, Symptoms or Conditions"
+      ],
+      "premarket_number": "K231826",
+      "product_problem": true,
+      "product_problems": [
+        "Premature Activation"
+      ],
+      "remedial_actions": [],
+      "report_key": "51500739",
+      "report_number": "3014585508-2026-88325",
+      "report_source": "Manufacturer report",
+      "report_types": [
+        "Initial submission"
+      ],
+      "source_types": [
+        "Consumer"
+      ],
+      "source_url": "https://api.fda.gov/device/event.json?search=mdr_report_key%3A%2251500739%22&limit=1"
+    }
+  ],
   "skip": 0,
-  "source_url": "https://api.fda.gov/device/event.json?search=%28device.brand_name%3A%22Dexcom+G7%22+OR+device.generic_name%3A%22Dexcom+G7%22%29+AND+date_received%3A%5B202601...",
-  "total_matching": 226057
+  "source_url": "https://api.fda.gov/device/event.json?sort=date_received%3Adesc&skip=0&limit=10",
+  "total_matching": 27115485
 }
 ```
 

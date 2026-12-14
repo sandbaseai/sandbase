@@ -2,13 +2,15 @@
 
 `etsy/listing` · data API · Etsy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You have a listing id or an etsy.com/listing/{id}/ URL.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -59,13 +61,11 @@ Same call via the path form: `POST /v1/api/etsy/listing` with the body above min
 
 ## Details
 
-The Etsy Listing API retrieves detailed metadata for a single item on Etsy, including its title, description, pricing, inventory count, tags, and images. Requests require either a numeric listing ID or a full Etsy listing URL, with an optional target currency. It also returns shop identity, shipping origin country, and taxonomy categorization.
+One Etsy listing by id or listing URL: title, description, state and availability, price in the requested currency (USD, GBP, EUR or CAD) plus the USD price, quantity, tags, materials, images, category (taxonomy node), shop identity and ships-from country.
 
-### Use cases
+### When to use
 
-- Extracting item descriptions, materials, and image URLs for product cataloging.
-- Identifying seller shop information and dispatch country for shipping calculations.
-- Auditing listing taxonomy nodes and tags for competitive marketplace analysis.
+You have a listing id or an etsy.com/listing/{id}/ URL. Use similar_listings for discovery, listing_variations for option prices, shop_sections for the seller's sections.
 
 ### Request
 
@@ -88,47 +88,81 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "category": {
+    "full_path_taxonomy_ids": [
+      891
+    ],
+    "level": 3,
+    "name": "Drinkware",
+    "path": "home_and_living.kitchen_and_dining.drink_and_barware.drinkware",
+    "taxonomy_id": 1862
+  },
+  "created_at": 1782096093,
+  "currency": "USD",
+  "description": "Perfect glass for iced coffees, iced teas, sodas or any beverage.  \n20 oz Beer Can Glass",
+  "discount_percent": null,
+  "favorites": 0,
+  "has_variation_pricing": false,
+  "image_count": 1,
+  "images": [
     {
-      "alexandriaId": "759c74c4caa5ce37debbee489d119cde36fd9247ebd3019cbb0898fc86420917",
-      "capability": "listings/listing",
-      "error": {
-        "code": "missing_option",
-        "message": "listings/listing requires one of listing_id or url.",
-        "status": 400
-      },
-      "feedbackRef": "a-4rO6NDRw6",
-      "feedbackToken": "v1.WyI3NTljNzRjNGNhYTVjZTM3ZGViYmVlNDg5ZDExOWNkZTM2ZmQ5MjQ3ZWJkMzAxOWNiYjA4OThmYzg2NDIwOTE3IiwiZXRzeS1jb20iLCJsaXN0aW5ncy9saXN0aW5nIiwxNzk3MTUwNTQ2XQ.dqPwOGs...",
-      "provider": "etsy-com"
+      "height": 3000,
+      "image_id": 4798486416,
+      "url": "https://i.etsystatic.com/38814377/r/il/4ec0bd/4798486416/il_fullxfull.4798486416_gd73.jpg",
+      "width": 2250
     }
   ],
-  "creditsCost": 0
+  "is_available": true,
+  "is_bestseller": false,
+  "is_customizable": false,
+  "is_digital": false,
+  "is_made_to_order": false,
+  "is_on_vacation": false,
+  "is_sold_out": false,
+  "language": "en-US",
+  "listing_id": 1442569696,
+  "materials": [
+    "Glass"
+  ],
+  "observed_at_ms": 1789767406278,
+  "price": {
+    "amount": "15.00",
+    "amount_minor": 1500,
+    "currency": "USD",
+    "formatted": "$15.00"
+  },
+  "price_usd_minor": 1500,
+  "quantity": 1,
+  "sale_price": null,
+  "sale_price_usd_minor": null,
+  "ships_from_country": "US",
+  "shop": {
+    "avatar_url": "https://i.etsystatic.com/iusa/664aed/96706734/iusa_75x75.96706734_oe94.jpg?version=0",
+    "section_id": null,
+    "section_name": null,
+    "shop_id": 38814377,
+    "shop_name": "AMGDesignsNC",
+    "user_id": 703590372
+  },
+  "shop_subdomain_url": "https://amgdesignsnc.etsy.com/listing/1442569696",
+  "state": "active",
+  "tags": [
+    "Bride To Be"
+  ],
+  "title": "Bride To Be, Iced Coffee Glass, Beer Can Glass, Coffee Glass,",
+  "updated_at": 1782096093,
+  "url": "https://www.etsy.com/listing/1442569696/bride-to-be-iced-coffee-glass-beer-can",
+  "views": null,
+  "when_made": "2020,2023"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | A list of execution results and diagnostic records for the request. |
-| `alexandria[].alexandriaId` | A unique identifier string assigned to this specific execution run. |
-| `alexandria[].capability` | The internal capability or endpoint invoked, such as listings/listing. |
-| `alexandria[].error.code` | A short machine-readable error identifier indicating failure cause. |
-| `alexandria[].error.message` | A human-readable explanation of the validation failure or missing parameter. |
-| `alexandria[].error.status` | The HTTP status code associated with the operation error, such as 400. |
-| `alexandria[].feedbackRef` | A short reference code for tracking and troubleshooting the request. |
-| `alexandria[].feedbackToken` | An encoded verification token used to submit execution feedback. |
-| `alexandria[].provider` | The target platform identifier for the data request, such as etsy-com. |
-
 ### Notes
 
-- Requests must include at least one of listing_id or url; omitting both results in a missing_option error.
-- To retrieve SKU-level pricing and option choices, call [etsy/listing-variations](/apis/etsy/listing-variations).
-- To discover related items based on a listing, use [etsy/similar-listings](/apis/etsy/similar-listings).
 - Data comes from Etsy and is returned as the source publishes it.
 
 ### Pricing

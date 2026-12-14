@@ -2,13 +2,15 @@
 
 `ofac/source-status` · data API · OFAC · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Before `records_list` or `records_changes`, to decide whether the list moved (compare publication_id / sha256 with the last run) and to hand the SDN bulk file to a downloader.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -86,51 +88,51 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "bulk_file": {
-    "delta_name": "2026-10-15_delta.xml",
-    "etag": "\"c3c6cc83b5526fc19c9b638ea999313f\"",
-    "file_name": "CONS_ENHANCED.XML",
-    "fits_single_fetch": true,
-    "s3_publication_id": 1054,
-    "sha256": "bcba5118a5ca4b643ee47311864a3333d76875454ed5b82d3198b38e3679da18",
-    "sha384": "e22b6a7efb5104fbf68beb49f82db02717613658ffa93bab3da490ec00d32b9477d015d4dca968b322671048cf7ce17c",
-    "sha512": "73fd1a932369de62660984780f2c42e3a7c21d3a4149d95def8096f710cb673a969d27439ae154491393ab56ab173cd5ffc8c118c3bb2a636b4d6afb1d96d2ad",
-    "size": 3829359,
-    "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/CONS_ENHANCED.XML",
-    "zip_file_name": "CONS_ENHANCED.ZIP",
-    "zip_size": 220934,
-    "zip_url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/CONS_ENHANCED.ZIP"
+    "delta_name": "2026-12-10_delta.xml",
+    "etag": "\"2f59661ec16d0841fe99849320ee65d4\"",
+    "file_name": "SDN_ENHANCED.XML",
+    "fits_single_fetch": false,
+    "s3_publication_id": 1120,
+    "sha256": "ab93cd3490aa1cdea9855c19690a81e6295de24b4c25d5bb0eee4c3488b658e7",
+    "sha384": "aa4771c6f1701bfff628f9b10782a0358138812b6fac722877ce1052b156e7c8eb5ef006fbcc43da630b7be712ab2f99",
+    "sha512": "c5312304a2f06817ebe9316e4c2c05bc555daab2dac5604f7dd8047adf35f37f198f3e08474442742125ed0ef58e105a3fa1c96a5cdf7846777f08b8e1fe812e",
+    "size": 111185990,
+    "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN_ENHANCED.XML",
+    "zip_file_name": "SDN_ENHANCED.ZIP",
+    "zip_size": 6851844,
+    "zip_url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN_ENHANCED.ZIP"
   },
-  "content_hash": "sha256:bcba5118a5ca4b643ee47311864a3333d76875454ed5b82d3198b38e3679da18",
-  "data_as_of": "2026-09-14T00:00:00",
+  "content_hash": "sha256:ab93cd3490aa1cdea9855c19690a81e6295de24b4c25d5bb0eee4c3488b658e7",
+  "data_as_of": "2026-12-10T00:00:00-05:00",
   "files": [
     {
-      "description": "Compressed XML version of the Consolidated Sanctions List that conforms to the enhanced data standard",
-      "download_link": "Published/b4ccfc9a-f3cd-4ba0-8a0e-be09e84b4581/2026-10-15/717f0934-c28b-4824-bcb9-7060a8fae1af/CONS_ENHANCED.ZIP",
+      "description": "Compressed XML version of the SDN list that conforms to the enhanced data standard",
+      "download_link": "Published/579a0602-bb3e-4924-9658-a13ac60313bc/2026-12-09/30d36ec1-0acc-4973-92aa-0a45691fda91/SDN_ENHANCED.ZIP",
       "external": false,
-      "file_name": "CONS_ENHANCED.ZIP",
-      "last_updated": "2026-09-14T00:00:00",
+      "file_name": "SDN_ENHANCED.ZIP",
+      "last_updated": "2026-12-10T00:00:00",
       "sha256": null,
       "sha384": null,
       "sha512": null,
-      "size": 220934,
-      "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/CONS_ENHANCED.ZIP"
+      "size": 6851844,
+      "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN_ENHANCED.ZIP"
     }
   ],
-  "list": "consolidated",
-  "list_last_updated": "2026-09-14T00:00:00",
-  "list_name": "Consolidated List",
-  "observed_at_ms": 1792279336522,
-  "publication_id": 1054,
-  "publish_date": "09/14/2026",
-  "published_at": "2026-10-15T12:34:27.87183",
-  "record_count": 481,
-  "retrieved_at": "2026-10-17T23:22:13Z",
-  "source_url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/ConsolidatedList"
+  "list": "sdn",
+  "list_last_updated": "2026-12-10T00:00:00",
+  "list_name": "SDN List",
+  "observed_at_ms": 1797196992508,
+  "publication_id": 1120,
+  "publish_date": "12/10/2026",
+  "published_at": "2026-12-10T10:01:51.207152",
+  "record_count": 19635,
+  "retrieved_at": "2026-12-13T21:23:11Z",
+  "source_url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/SdnList"
 }
 ```
 

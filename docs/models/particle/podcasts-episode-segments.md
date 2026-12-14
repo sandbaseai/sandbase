@@ -2,13 +2,15 @@
 
 `particle/podcasts-episode-segments` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Use to see the structure of an episode and pick the section to read: which time ranges are ads to skip, where the interview starts, what each discussion covers.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -63,14 +65,11 @@ Same call via the path form: `POST /v1/api/particle/podcasts-episode-segments` w
 
 ## Details
 
-Returns ordered, AI-identified segments for a podcast episode, including intros, ad reads, topic discussions, interviews, and outros. It requires an episode identifier or slug, such as an ID obtained from an episode search or listing endpoint. Callers can optionally specify pagination parameters like limit and cursor.
+The episode's AI-identified segments in order: intros, ad reads, topic discussions, interviews, outros. All of them when limit is omitted.
 
-### Use cases
+### When to use
 
-- Identify ad break timestamps to allow listeners to skip sponsor reads.
-- Locate the exact starting timestamp of an interview segment within a full episode.
-- Index episode sections by topic to let users jump directly to specific discussions.
-- Map segment boundaries before calling segment-specific transcript endpoints.
+Use to see the structure of an episode and pick the section to read: which time ranges are ads to skip, where the interview starts, what each discussion covers. Then podcasts/segment/transcript for the words.
 
 ### Request
 
@@ -93,67 +92,33 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "c4084653f9160b67eb715ab4bcbb192f6590b9e9b029f619c39dbc1be31bc079",
-      "capability": "podcasts/episode/segments",
-      "error": {
-        "code": "not_found",
-        "message": "Particle has no record with this id. Take ids and slugs from a search response.",
-        "status": 404
-      },
-      "feedbackRef": "argRa22Zm1t",
-      "feedbackToken": "v1.WyJjNDA4NDY1M2Y5MTYwYjY3ZWI3MTVhYjRiY2JiMTkyZjY1OTBiOWU5YjAyOWY2MTljMzlkYmMxYmUzMWJjMDc5IiwicGFydGljbGUiLCJwb2RjYXN0cy9lcGlzb2RlL3NlZ21lbnRzIiwxNzk3MTgwOT...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "particle",
-      "providerRequestId": "aa380f8d-beae-417e-a367-fbcc7f72a6f6"
+      "id": "<id>",
+      "number": 0,
+      "title": "<title>",
+      "type": "<type>",
+      "description": "<description>",
+      "summary": "<summary>",
+      "start_seconds": 0,
+      "end_seconds": 0,
+      "duration_seconds": 0,
+      "start_line": 0,
+      "end_line": 0,
+      "read_type": "<read_type>",
+      "audio_url": "<audio_url>",
+      "episode": {}
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of provider execution wrappers containing response payloads or error details. |
-| `alexandria[].alexandriaId` | Internal tracking hash representing the unique request execution. |
-| `alexandria[].capability` | The specific capability string that was called, such as podcasts/episode/segments. |
-| `alexandria[].error.code` | Machine-readable status string returned when the request fails, such as not_found. |
-| `alexandria[].error.message` | Human-readable explanation of why the operation failed. |
-| `alexandria[].error.status` | Standard HTTP status code integer representing the error, such as 404. |
-| `alexandria[].provider` | Identifies the data provider fulfilling the request, such as particle. |
-| `alexandria[].providerRequestId` | UUID assigned by the upstream provider for request tracking. |
-
 ### Notes
 
-- The id parameter requires an episode ID or episode slug; passing a podcast or show slug will return a 404 not_found error.
-- Omit the limit parameter to return all segments for the episode at once.
-- Use the cursor parameter alongside identical query parameters to retrieve subsequent pages.
-- Retrieve the actual text of a identified segment using [particle/podcasts-segment-transcript](/apis/particle/podcasts-segment-transcript) or search for episodes first using [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

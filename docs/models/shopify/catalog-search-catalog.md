@@ -2,13 +2,15 @@
 
 `shopify/catalog-search-catalog` · data API · Shopify · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Search products across Shopify merchants by query, such as trail running shoes under $150.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -69,13 +71,11 @@ Same call via the path form: `POST /v1/api/shopify/catalog-search-catalog` with 
 
 ## Details
 
-This API searches product records and metadata across Shopify merchants based on text queries or item similarity. It requires either a text search string or similarity reference items, and optionally accepts buyer localization details, pricing filters, and pagination parameters. Responses return estimated matching products along with pagination tokens for retrieving subsequent pages.
+Product records, product metadata and optional messages. Search includes pagination.cursor/has_next_page; repeat the original query with the returned cursor.
 
-### Use cases
+### When to use
 
-- Search for specific products across multiple Shopify stores using natural language keywords.
-- Find visually or structurally similar items using an existing product ID or base64 image data.
-- Page through multi-merchant search results using sequential cursor tokens.
+Search products across Shopify merchants by query, such as trail running shoes under $150. Narrow results by country and use limit and cursor to page through them. Results are estimates, not an exhaustive merchant inventory.
 
 ### Request
 
@@ -108,46 +108,28 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "products": [
     {
-      "alexandriaId": "4c9a7cc18f7720e1949e6087aa197f7113aca0c7cb8b0e0b937f107aca2f9923",
-      "capability": "catalog/search_catalog",
-      "error": {
-        "code": "missing_option",
-        "message": "catalog/search_catalog requires one of query or like.",
-        "status": 400
-      },
-      "feedbackRef": "adTdz_FHuhH",
-      "feedbackToken": "v1.WyI0YzlhN2NjMThmNzcyMGUxOTQ5ZTYwODdhYTE5N2Y3MTEzYWNhMGM3Y2I4YjBlMGI5MzdmMTA3YWNhMmY5OTIzIiwic2hvcGlmeSIsImNhdGFsb2cvc2VhcmNoX2NhdGFsb2ciLDE3OTcxNTA2MTBd.E...",
-      "provider": "shopify"
+      "id": "<id>",
+      "title": "<title>",
+      "description": {},
+      "price_range": {},
+      "variants": [],
+      "media": [],
+      "rating": {},
+      "options": [],
+      "metadata": {}
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing the provider response objects and execution details. |
-| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier for this specific provider request. |
-| `alexandria[].capability` | The specific capability method invoked on the provider, such as catalog/search_catalog. |
-| `alexandria[].error.code` | Standard error code string identifying the failure reason when an input validation error occurs. |
-| `alexandria[].error.message` | Human-readable explanation of why the request failed. |
-| `alexandria[].error.status` | HTTP status code integer representing the error, such as 400 for bad input. |
-| `alexandria[].feedbackRef` | Short tracking reference string for provider query feedback. |
-| `alexandria[].provider` | Identifier of the backend service fulfilling the request, in this case shopify. |
-
 ### Notes
 
-- Requests must include at least one of `query` or `like`; sending an empty request results in a 400 missing_option error.
-- Pagination is handled via `cursor`; pass the returned pagination cursor back with identical query parameters to fetch the next set of results.
-- To retrieve known product records directly instead of performing a search, use [shopify/catalog-lookup-catalog](/apis/shopify/catalog-lookup-catalog).
 - Data comes from Shopify and is returned as the source publishes it.
 
 ### Pricing

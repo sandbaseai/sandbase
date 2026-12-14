@@ -2,13 +2,15 @@
 
 `npm/get-downloads` · data API · npm · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Compare popularity of a few packages or get the weekly/monthly/yearly download total of one; use `get_download_range` for a daily series.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

@@ -2,13 +2,15 @@
 
 `oriane/tiktok-profile-lookup` · data API · Oriane · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.084 per call · **Modes:** sync
+**Price:** about $0.084 per call · **Modes:** sync
 
 Pass a canonical TikTok profile URL to look up account details in Oriane's index.
 
 ## Pricing
 
-- **$0.084 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.084)`
 
 ## Call it
 
@@ -88,53 +90,53 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": {
     "aggregations": {
-      "totalFollowersCount": 141200000,
-      "averageFollowersCount": 141200000,
-      "totalFollowingCount": 355,
-      "averageFollowingCount": 355,
-      "totalPostsCount": 474,
-      "averagePostsCount": 474,
-      "totalLikesCount": 1500000000,
-      "averageLikesCount": 1500000000
+      "averageFollowersCount": 2638730,
+      "averageFollowingCount": 23,
+      "averageLikesCount": 13190187,
+      "averagePostsCount": 73,
+      "totalFollowersCount": 2638730,
+      "totalFollowingCount": 23,
+      "totalLikesCount": 13190187,
+      "totalPostsCount": 73
     },
     "results": [
       {
-        "id": "prf_6ecc76267ab86ae0b3b76390ff6e",
-        "platform": "tiktok",
-        "handle": "mrbeast",
-        "displayName": "MrBeast",
-        "followersCount": 141200000,
-        "platformId": "6614519312189947909",
-        "profilePictureUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/mrbeast/pfp.webp",
-        "bio": "Checkout My New Book!👇",
-        "bioLink": "http://themostdangerousgames.com",
+        "bio": "Making the seemingly impossible, possible.✨",
+        "bioLink": "https://go.nasa.gov/RomanPixels",
+        "displayName": "NASA",
+        "followersCount": 2638730,
+        "followingCount": 23,
+        "handle": "nasa",
+        "id": "prf_12f66ba2325eed3c9b60dcda4a5a",
         "isPrivate": false,
         "isVerified": true,
-        "postsCount": 474,
-        "likesCount": 1500000000,
-        "followingCount": 355,
-        "locationPlatformId": null,
+        "likesCount": 13190187,
         "locationCompleteAddress": null,
         "locationLatitude": null,
         "locationLongitude": null,
-        "profileUrl": "https://www.tiktok.com/@mrbeast"
+        "locationPlatformId": null,
+        "platform": "tiktok",
+        "platformId": "7664638705177150477",
+        "postsCount": 73,
+        "profilePictureUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/nasa/pfp.webp",
+        "profileUrl": "https://www.tiktok.com/@nasa"
       }
     ]
   },
   "metadata": {
+    "executionTime": 103,
     "pagination": {
-      "offset": 0,
       "limit": 1,
+      "offset": 0,
       "totalCount": 1
     },
-    "executionTime": 52,
-    "timestamp": 1794212660677
+    "timestamp": 1797196980443
   }
 }
 ```

@@ -2,13 +2,15 @@
 
 `eodhd/exchanges-list` · data API · EODHD · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.2 per call · **Modes:** sync
+**Price:** about $0.2 per call · **Modes:** sync
 
 List the exchanges EODHD covers, about 70, with the exchange code used as the ticker suffix, operating MICs, country, and currency.
 
 ## Pricing
 
-- **$0.2 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.2)`
 
 ## Call it
 
@@ -70,18 +72,18 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 [
   {
-    "Name": "<Name>",
-    "Code": "<Code>",
-    "OperatingMIC": "<OperatingMIC>",
-    "Country": "<Country>",
-    "Currency": "<Currency>",
-    "CountryISO2": "<CountryISO2>",
-    "CountryISO3": "<CountryISO3>"
+    "Code": "US",
+    "Country": "USA",
+    "CountryISO2": "US",
+    "CountryISO3": "USA",
+    "Currency": "USD",
+    "Name": "USA Stocks",
+    "OperatingMIC": "XNAS, XNYS, OTCM, XCBO"
   }
 ]
 ```

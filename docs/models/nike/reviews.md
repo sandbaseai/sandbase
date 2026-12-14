@@ -2,13 +2,15 @@
 
 `nike/reviews` · data API · Nike · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 One page of recent public reviews; use review_summary for the histogram, review_photos for images.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -63,14 +65,11 @@ Same call via the path form: `POST /v1/api/nike/reviews` with the body above min
 
 ## Details
 
-This API retrieves a paginated list of public customer reviews for Nike merchandise, including fit and comfort ratings. Queries require either a valid style_code or style_color identifier to return results. It also supports optional parameters for pagination, sorting, language, and country targeting.
+One page of recent public reviews, including related styles, fit/comfort feedback and media.
 
-### Use cases
+### When to use
 
-- Displaying recent customer reviews and sizing feedback on a product details page.
-- Analyzing buyer sentiment and common fit issues across different style codes.
-- Tracking new user reviews over time to monitor product satisfaction trends.
-- Auditing product feedback quality across different regional storefronts and languages.
+One page of recent public reviews; use review_summary for the histogram, review_photos for images.
 
 ### Request
 
@@ -97,46 +96,50 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "count": 2,
+  "country": "US",
+  "includes_related": true,
+  "language": "en",
+  "next_offset": 2,
+  "observed_at_ms": 1757300000000,
+  "offset": 0,
+  "reviews": [
     {
-      "alexandriaId": "641a6c89c2581f280e1cf2bb7a5348b2477f9d97b20d60087e13c9dff8359660",
-      "capability": "products/reviews",
-      "error": {
-        "code": "missing_option",
-        "message": "products/reviews requires one of style_code or style_color.",
-        "status": 400
-      },
-      "feedbackRef": "aOIaNaZqifa",
-      "feedbackToken": "v1.WyI2NDFhNmM4OWMyNTgxZjI4MGUxY2YyYmI3YTUzNDhiMjQ3N2Y5ZDk3YjIwZDYwMDg3ZTEzYzlkZmY4MzU5NjYwIiwibmlrZS1jb20iLCJwcm9kdWN0cy9yZXZpZXdzIiwxNzk3MTY3ODQ4XQ.-ZDf_nD...",
-      "provider": "nike-com"
+      "created_at_ms": 1788462292000,
+      "dimensions": [
+        {
+          "label": "How did this product fit?",
+          "labels": [
+            "Runs Small"
+          ],
+          "value": 1
+        }
+      ],
+      "down_votes": 0,
+      "id": "1732285",
+      "incentivized": false,
+      "locale": "en_US",
+      "media": [],
+      "product_style_code": "553558",
+      "product_url": "https://www.nike.com/t/air-jordan-1-low-mens-shoes-w9HO9jOz/553558-039?nikemt=true",
+      "rating": 5,
+      "text": "Review text omitted in fixture.",
+      "title": "Example review",
+      "up_votes": 0
     }
   ],
-  "creditsCost": 0
+  "sort": "RECENT",
+  "style_code": "IV6045",
+  "total": 2454
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of responses or execution status objects returned for the query. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier assigned to the execution request. |
-| `alexandria[].capability` | Name of the invoked endpoint capability, such as products/reviews. |
-| `alexandria[].error.code` | Short machine-readable error classification string. |
-| `alexandria[].error.message` | Detailed message explaining the parameter failure or execution error. |
-| `alexandria[].error.status` | HTTP status code integer associated with the response. |
-| `alexandria[].feedbackToken` | Base64-encoded token string used for telemetry and error tracking. |
-| `alexandria[].provider` | Identifier string for the source platform responding to the request. |
-
 ### Notes
 
-- Requests require either style_code (6 to 12 alphanumeric characters) or style_color (style code followed by a hyphen and a 3-digit color code).
-- Pagination is controlled using count for the page size and offset for the item index, sorted via the sort parameter.
-- To obtain aggregate rating scores and review histograms instead of individual entries, query [nike/review-summary](/apis/nike/review-summary).
 - Data comes from Nike and is returned as the source publishes it.
 
 ### Pricing

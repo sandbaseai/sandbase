@@ -2,13 +2,15 @@
 
 `ofac/record` · data API · OFAC · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You have an entity_id from `search` (or an SLS entity id) and want the human-readable record as OFAC's search tool shows it.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -86,55 +88,55 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "addresses": [
     {
-      "address": "Calle 49 A Nro. 3626; Playa",
-      "city": "Havana",
-      "country": "Cuba",
-      "postal_code": null,
-      "state_province": null
+      "address": "2/3 Lakhtinsky Avenue; Bldg. 1",
+      "city": "St. Petersburg",
+      "country": "Russia",
+      "postal_code": "197229",
+      "state_province": "Russia"
     }
   ],
   "aliases": [
     {
       "category": "strong",
-      "name": "RODRIGUEZ LOPEZ-CALLEJAS, Luis Alberto",
+      "name": "GAZPROM PAO",
       "type": "a.k.a."
     }
   ],
   "citizenship": null,
-  "date_of_birth": "19 Jan 1960",
-  "detail_url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=30042",
-  "entity_id": 30042,
-  "first_name": "Luis Alberto",
+  "date_of_birth": null,
+  "detail_url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=17250",
+  "entity_id": 17250,
+  "first_name": null,
   "identifications": [
     {
-      "country": "Cuba",
-      "expire_date": "23 Jan 2029",
-      "id_number": "A009956",
-      "issue_date": "23 Jan 2017",
-      "type": "Passport"
+      "country": "Russia",
+      "expire_date": null,
+      "id_number": "00040778",
+      "issue_date": null,
+      "type": "Government Gazette Number"
     }
   ],
-  "last_name": "RODRIGUEZ LOPEZ-CALLEJA",
-  "list": "SDN",
-  "name": "RODRIGUEZ LOPEZ-CALLEJA, Luis Alberto",
-  "nationality": "Cuba",
-  "non_sdn_list_updated": "9/14/2026 2:35:42 PM",
-  "observed_at_ms": 1791163797641,
+  "last_name": null,
+  "list": "Non-SDN",
+  "name": "PUBLIC JOINT STOCK COMPANY GAZPROM",
+  "nationality": null,
+  "non_sdn_list_updated": "11/4/2026 12:33:06 PM",
+  "observed_at_ms": 1797196988591,
   "other_fields": [],
-  "place_of_birth": "Cuba",
+  "place_of_birth": null,
   "programs": [
-    "CUBA"
+    "UKRAINE-EO13662"
   ],
-  "remarks": null,
-  "sdn_list_updated": "10/2/2026 11:55:41 AM",
+  "remarks": "For more information on directives, please visit the following link: http://www.treasury.gov/resource-center/sanctions/Programs/Pages/ukraine.aspx#directives.",
+  "sdn_list_updated": "12/10/2026 10:01:51 AM",
   "title": null,
-  "type": "Individual"
+  "type": "Entity"
 }
 ```
 

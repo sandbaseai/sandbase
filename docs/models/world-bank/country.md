@@ -2,13 +2,15 @@
 
 `world-bank/country` · data API · World Bank · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Confirm a code and read its region, income level and lending type before querying data.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -86,41 +88,37 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "country": {
-    "admin_region": {
-      "id": "LAC",
-      "iso2_code": "XJ",
-      "name": "Latin America & Caribbean (excluding high income)"
-    },
-    "capital_city": "Brasilia",
-    "country_id": "BRA",
+    "admin_region": null,
+    "capital_city": "Washington D.C.",
+    "country_id": "USA",
     "income_level": {
-      "id": "UMC",
-      "iso2_code": "XT",
-      "name": "Upper middle income"
+      "id": "HIC",
+      "iso2_code": "XD",
+      "name": "High income"
     },
     "is_aggregate": false,
-    "iso2_code": "BR",
-    "latitude": -15.7801,
+    "iso2_code": "US",
+    "latitude": 38.8895,
     "lending_type": {
-      "id": "IBD",
-      "iso2_code": "XF",
-      "name": "IBRD"
+      "id": "LNX",
+      "iso2_code": "XX",
+      "name": "Not classified"
     },
-    "longitude": -47.9292,
-    "name": "Brazil",
+    "longitude": -77.032,
+    "name": "United States",
     "region": {
-      "id": "LCN",
-      "iso2_code": "ZJ",
-      "name": "Latin America & Caribbean"
+      "id": "NAC",
+      "iso2_code": "XU",
+      "name": "North America"
     }
   },
-  "observed_at_ms": 1789999355384,
-  "source_url": "https://api.worldbank.org/v2/country/BRA?format=json"
+  "observed_at_ms": 1797196887718,
+  "source_url": "https://api.worldbank.org/v2/country/US?format=json"
 }
 ```
 

@@ -47,8 +47,10 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.1
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.1)",
+    "formula_variables": [],
+    "reference_price": 0.1
   },
   "readme": "# Influencers.club Twitch Creator Enrich API\n\nComplete upstream JSON response; pagination is explicit and optional fields may be absent or null.\n\n## When to use\n\nEnrich by handle profile. One upstream call, 50 Firecrawl credits per call. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/enrich-by-handle-profile/public_v1_creators_enrich_handle_profile_create Platform is fixed to Twitch; pass the canonical Twitch profile URL as url.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/influencers-club/twitch-creator-enrich\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.instagram.com/mkbhd\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Canonical Twitch profile URL, such as https://www.twitch.tv/ninja. Short links are unsupported. |\n| `email_required` | string | No | email required |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"result\": {}\n}\n```\n\n## Notes\n\n- Data comes from Influencers.club and is returned as the source publishes it.\n\n## Pricing\n\n$0.1 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/influencers-club/twitch-creator-enrich",

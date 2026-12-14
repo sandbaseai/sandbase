@@ -2,13 +2,15 @@
 
 `eurostat/search-datasets` · data API · Eurostat · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Start here to find a dataset code (for example 'price level indices' -> prc_ppp_ind_1, tec00120) before calling get_dataset or query_data.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -92,7 +94,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -113,7 +115,7 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   ],
   "lang": "en",
-  "observed_at_ms": 1790272619363,
+  "observed_at_ms": 1797196899798,
   "query": "price level indices",
   "source_url": "https://ec.europa.eu/eurostat/api/dissemination/catalogue/toc/txt?lang=en",
   "total_matches": 3

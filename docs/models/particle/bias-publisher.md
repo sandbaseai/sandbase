@@ -2,13 +2,15 @@
 
 `particle/bias-publisher` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.05 per call · **Modes:** sync
+**Price:** about $0.05 per call · **Modes:** sync
 
 Use for a network's political profile as a whole: how political its catalogue is and which way it leans.
 
 ## Pricing
 
-- **$0.05 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.05)`
 
 ## Call it
 
@@ -61,14 +63,11 @@ Same call via the path form: `POST /v1/api/particle/bias-publisher` with the bod
 
 ## Details
 
-The Particle Bias Publisher API returns political bias metrics aggregated across an entire podcast publisher's catalogue, including coverage rates, political share, average lean on a -3 to +3 scale, lean diversity, and distribution across political buckets and regions. It requires a publisher slug or unique identifier as input. If the provided identifier does not exist, the API returns a structured not-found error with recovery instructions.
+Bias rolled up across a publisher's analysed shows, returned directly: coverage, political share, average lean on a -3 to +3 scale, lean diversity, and the bucket and regional distributions.
 
-### Use cases
+### When to use
 
-- Assess the overall political alignment and catalog balance of a podcast network before placing brand sponsorships.
-- Compare average political lean scores across multiple media networks for market research.
-- Determine what share of a publisher's podcast library covers political subject matter.
-- Evaluate political viewpoint diversity across a network's distributed programming.
+Use for a network's political profile as a whole: how political its catalogue is and which way it leans.
 
 ### Request
 
@@ -89,65 +88,21 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "6522c0b77fc61daeed3856a111b54d6df1a9f071219b0dd1616dd72da9c2b00c",
-      "capability": "bias/publisher",
-      "error": {
-        "code": "not_found",
-        "message": "Particle has no record with this id. Take ids and slugs from a search response.",
-        "status": 404
-      },
-      "feedbackRef": "a7NsVygQN34",
-      "feedbackToken": "v1.WyI2NTIyYzBiNzdmYzYxZGFlZWQzODU2YTExMWI1NGQ2ZGYxYTlmMDcxMjE5YjBkZDE2MTZkZDcyZGE5YzJiMDBjIiwicGFydGljbGUiLCJiaWFzL3B1Ymxpc2hlciIsMTc5NzE4MDk3M10.GY0NUS9YF_...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "particle",
-      "providerRequestId": "429521aa-cda5-4b9f-b980-25969391fc47"
-    }
-  ],
-  "creditsCost": 0
+  "publisher": {},
+  "coverage": {},
+  "political_content": {},
+  "lean": {},
+  "distributions": {},
+  "last_evaluated_at": "<last_evaluated_at>"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | The list of response payloads and operational status objects corresponding to the request. |
-| `alexandria[].alexandriaId` | The unique hex-encoded identifier assigned to this query execution. |
-| `alexandria[].capability` | The specific capability name invoked for this endpoint, such as 'bias/publisher'. |
-| `alexandria[].error.code` | A machine-readable string indicating the failure reason, such as 'not_found'. |
-| `alexandria[].error.message` | A human-readable explanation of the error and guidance on where to source valid identifiers. |
-| `alexandria[].error.status` | The HTTP-style numeric status code representing the outcome, such as 404. |
-| `alexandria[].provider` | The name of the underlying data service provider handling the query. |
-| `alexandria[].providerRequestId` | The UUID tracking this specific request within the provider's execution infrastructure. |
-
 ### Notes
 
-- The required `id` parameter accepts publisher slugs (such as `iheartpodcasts` or `bbc-radio-4`) or publisher ID strings.
-- Valid publisher IDs and slugs can be discovered using [particle/podcasts-publishers](/apis/particle/podcasts-publishers) or [particle/podcasts-search](/apis/particle/podcasts-search).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

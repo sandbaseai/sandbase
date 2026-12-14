@@ -2,13 +2,15 @@
 
 `eurostat/city-price-parities` · data API · Eurostat · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 The 'how expensive is EU city X relative to Brussels' question at half-year granularity.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -88,27 +90,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "coicop": "TOTAL",
   "coicop_label": "Total",
-  "count": 2,
+  "count": 631,
   "dataset": "prc_colc_ppptot",
-  "observed_at_ms": 1790272641302,
+  "observed_at_ms": 1797196895887,
   "rows": [
     {
-      "city_code": "DE_CAP",
-      "city_label": "Berlin",
-      "index_brussels_1": 1.027,
-      "period": "2025-S2",
+      "city_code": "BE_CAP",
+      "city_label": "Bruxelles/Brussel",
+      "index_brussels_1": 1,
+      "period": "2010-S2",
       "status": null
     }
   ],
-  "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_colc_ppptot?coicop=TOTAL&geo=DE_CAP&geo=FR_CAP&sinceTimePeriod=2025-S1&lang=en",
+  "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_colc_ppptot?coicop=TOTAL&lang=en",
   "title": "Purchasing Power Parities in the European Union (Duty stations) - index (Brussels = 1)",
-  "updated": "2026-06-17T23:00:00+0200",
+  "updated": "2026-12-01T23:00:00+0100",
   "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_colc_ppptot/default/table?lang=en"
 }
 ```

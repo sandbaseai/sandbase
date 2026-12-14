@@ -2,13 +2,15 @@
 
 `nvd/recent` · data API · NIST NVD · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Monitoring: what NVD published or changed recently, e.g.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -96,81 +98,67 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 3,
-  "next_cursor": "3.1791336455000.1791422855000",
+  "count": 10,
+  "next_cursor": "10.1797110568723.1797196968723",
   "notice": "This product uses the NVD API but is not endorsed or certified by the NVD.",
-  "nvd_timestamp": "2026-10-08T01:27:35.733",
-  "observed_at_ms": 1791423210658,
+  "nvd_timestamp": "2026-12-13T21:22:48.799",
+  "observed_at_ms": 1797196968861,
   "results": [
     {
-      "cpe_match_count": 6,
-      "cpe_matches": [
-        {
-          "configuration": 0,
-          "configuration_operator": null,
-          "criteria": "cpe:2.3:a:apache:commons_fileupload:1.0:*:*:*:*:*:*:*",
-          "match_criteria_id": "F15B6651-DC03-4403-BA24-847509A818C5",
-          "node_negate": false,
-          "node_operator": "OR",
-          "version_end_excluding": null,
-          "version_end_including": null,
-          "version_start_excluding": null,
-          "version_start_including": null,
-          "vulnerable": true
-        }
-      ],
+      "cpe_match_count": 0,
+      "cpe_matches": [],
       "cpe_matches_truncated": false,
-      "cve_id": "CVE-2013-0248",
+      "cve_id": "CVE-2024-1139",
       "cve_tags": [],
       "cvss": {
-        "base_score": 6.8,
-        "base_severity": "MEDIUM",
-        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+        "base_score": 7.7,
+        "base_severity": "HIGH",
+        "source": "secalert@redhat.com",
         "type": "Secondary",
-        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:L",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
         "version": "3.1"
       },
       "cvss_metrics": [
         {
-          "base_score": 6.8,
-          "base_severity": "MEDIUM",
-          "exploitability_score": 2.5,
-          "impact_score": 4.2,
-          "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+          "base_score": 7.7,
+          "base_severity": "HIGH",
+          "exploitability_score": 3.1,
+          "impact_score": 4,
+          "source": "secalert@redhat.com",
           "type": "Secondary",
-          "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:L",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
           "version": "3.1"
         }
       ],
       "cwes": [
         {
-          "cwe_id": "CWE-264",
-          "source": "nvd@nist.gov",
-          "type": "Primary"
+          "cwe_id": "CWE-200",
+          "source": "secalert@redhat.com",
+          "type": "Secondary"
         }
       ],
-      "description": "The default configuration of javax.servlet.context.tempdir in Apache Commons FileUpload 1.0 through 1.2.2 uses the /tmp directory for uploaded files, which a...",
+      "description": "A credentials leak vulnerability was found in the cluster monitoring operator in OCP.  This issue may allow a remote attacker who has basic login credentials...",
       "in_kev": false,
       "kev": null,
-      "last_modified": "2026-10-07T19:17:08.970",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2013-0248",
-      "published": "2013-03-15T20:55:10.553",
+      "last_modified": "2026-12-13T02:17:55.200",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-1139",
+      "published": "2024-04-25T17:15:47.650",
       "reference_count": 12,
       "source_identifier": "secalert@redhat.com",
-      "status": "Modified"
+      "status": "Deferred"
     }
   ],
-  "source_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?lastModStartDate=2026-10-07T01%3A27%3A35.000Z&lastModEndDate=2026-10-08T01%3A27%3A35.000Z&noRejected&results...",
+  "source_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?lastModStartDate=2026-12-12T21%3A22%3A48.723Z&lastModEndDate=2026-12-13T21%3A22%3A48.723Z&noRejected&results...",
   "start_index": 0,
-  "total_results": 3778,
+  "total_results": 207,
   "window": {
     "change": "modified",
-    "from": "2026-10-07T01:27:35.000Z",
-    "to": "2026-10-08T01:27:35.000Z"
+    "from": "2026-12-12T21:22:48.723Z",
+    "to": "2026-12-13T21:22:48.723Z"
   }
 }
 ```

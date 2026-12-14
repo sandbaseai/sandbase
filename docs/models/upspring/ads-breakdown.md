@@ -2,13 +2,15 @@
 
 `upspring/ads-breakdown` · data API · Upspring · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.05 per call · **Modes:** sync
+**Price:** about $0.05 per call · **Modes:** sync
 
 Use for how a market advertises: the share of hooks, personas, offers or formats across a vertical, brand or filter.
 
 ## Pricing
 
-- **$0.05 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.05)`
 
 ## Call it
 
@@ -128,18 +130,21 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "id": "<id>",
-      "label": "<label>",
-      "description": "<description>",
-      "share": 0
+      "description": null,
+      "id": "video",
+      "label": "Video",
+      "share": 0.5268378743004941
     }
-  ]
+  ],
+  "meta": {
+    "note": "Distribution across the highest performance-signal ads in the matching ads. Shares describe what's working in this scope. Ads without creative-dimension anal..."
+  }
 }
 ```
 

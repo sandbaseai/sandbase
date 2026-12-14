@@ -2,13 +2,15 @@
 
 `forexfactory/event-graph` · data API · Forex Factory · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 For charting or computing over an indicator's history; event_history gives the same releases as paged strings with links.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -62,14 +64,11 @@ Same call via the path form: `POST /v1/api/forexfactory/event-graph` with the bo
 
 ## Details
 
-This API returns the numeric historical time series for an economic indicator, including actual, forecast, and revised values alongside epoch timestamps and period labels. It requires an event_id representing an indicator release and optionally accepts a limit to specify how many historical points to return. Output data points are structured for graphing and sorted chronologically, oldest first.
+Numeric history series of an indicator (the data behind the site's event chart): per release the actual, forecast and revision as numbers and as formatted strings, the period label and epoch time, oldest first.
 
-### Use cases
+### When to use
 
-- Plotting historical economic indicator trends against consensus forecasts on market charts.
-- Evaluating macroeconomic surprise metrics by calculating differences between actual values and prior forecasts.
-- Measuring the frequency and magnitude of data revisions across past reporting periods.
-- Backtesting algorithmic trading models using chronological numeric indicator releases.
+For charting or computing over an indicator's history; event_history gives the same releases as paged strings with links.
 
 ### Request
 
@@ -91,68 +90,38 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "decimals": 1,
+  "ebase_id": 85,
+  "event_id": 148235,
+  "interval": "MN1",
+  "is_more": true,
+  "observed_at_ms": 1791018197549,
+  "point_count": 12,
+  "points": [
     {
-      "alexandriaId": "caff3a5c221e691d381dbac9d51cd586844c8d927d1d712e190cbc88d089c4c7",
-      "capability": "economic-calendar/event_graph",
-      "error": {
-        "code": "not_found",
-        "message": "The workflow could not find that resource.",
-        "status": 404
-      },
-      "feedbackRef": "azQ_PBemMSJ",
-      "feedbackToken": "v1.WyJjYWZmM2E1YzIyMWU2OTFkMzgxZGJhYzlkNTFjZDU4Njg0NGM4ZDkyN2QxZDcxMmUxOTBjYmM4OGQwODljNGM3IiwiZm9yZXhmYWN0b3J5LWNvbSIsImVjb25vbWljLWNhbGVuZGFyL2V2ZW50X2dyYX...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "forexfactory-com",
-      "providerRequestId": "4f5f5537-c634-4545-805a-23b259af4c84",
-      "workflowRunId": "4f5f5537-c634-4545-805a-23b259af4c84"
+      "actual": 0.2,
+      "actual_formatted": "0.2%",
+      "dateline": 1764946800,
+      "datetime_utc": "2025-12-05T15:00:00Z",
+      "event_id": 150985,
+      "forecast": 0.2,
+      "forecast_formatted": "0.2%",
+      "is_most_recent": false,
+      "period": "Dec 2025",
+      "revision": null,
+      "revision_formatted": null
     }
   ],
-  "creditsCost": 0
+  "source_url": "https://www.forexfactory.com/calendar/graph/148235?limit=12&site_id=1"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing execution metadata, provider identifiers, and query status objects. |
-| `alexandria[].alexandriaId` | Unique tracking string identifying the individual execution record. |
-| `alexandria[].capability` | Name of the requested capability endpoint. |
-| `alexandria[].error.code` | Short machine-readable error token if the request fails or the record is missing. |
-| `alexandria[].error.message` | Text description explaining the cause of the failure or missing resource. |
-| `alexandria[].error.status` | Standard HTTP status code associated with the execution error. |
-| `alexandria[].provider` | Identifier of the data provider fulfilling the request. |
-| `alexandria[].providerRequestId` | Unique execution identifier generated for the provider-level query. |
-
 ### Notes
 
-- Valid event IDs can be located by querying [forexfactory/list-events](/apis/forexfactory/list-events).
-- The limit parameter controls the maximum number of recent data points to fetch, with 100 points matching standard chart views.
-- If an invalid or non-existent event_id is supplied, the API responds with a 404 status and a not_found error code.
-- To retrieve release notes, links, and formatted strings as paginated tables rather than chart points, use [forexfactory/event-history](/apis/forexfactory/event-history).
 - Data comes from Forex Factory and is returned as the source publishes it.
 
 ### Pricing

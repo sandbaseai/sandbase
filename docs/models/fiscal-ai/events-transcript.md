@@ -2,13 +2,15 @@
 
 `fiscal-ai/events-transcript` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.06 per call · **Modes:** sync
+**Price:** about $0.06 per call · **Modes:** sync
 
 Call for what was said on the call, attributed and timed.
 
 ## Pricing
 
-- **$0.06 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.06)`
 
 ## Call it
 
@@ -69,14 +71,11 @@ Same call via the path form: `POST /v1/api/fiscal-ai/events-transcript` with the
 
 ## Details
 
-Returns the structured transcript of a single earnings call, including speaker attribution and timing to separate prepared remarks from Q&A sessions. Requests require an event identifier such as `eventKey` alongside at least one company identifier, such as `fscl`, `companyKey`, or `ticker` with `exchange`.
+The structured transcript of one earnings call.
 
-### Use cases
+### When to use
 
-- Isolate executive remarks from analyst questions during quarterly earnings calls.
-- Extract management commentary and forward guidance for specific fiscal quarters.
-- Track question topics raised by financial analysts across different earnings periods.
-- Index timestamped earnings call dialogue for natural language search and sentiment analysis.
+Call for what was said on the call, attributed and timed. The speaker mapping is what makes it worth more than the raw text: management's prepared remarks and an analyst's question can be told apart, and the Q&A boundary is given rather than guessed.
 
 ### Request
 
@@ -105,46 +104,20 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "0cce33833e0408b5d93d3fd8ba5176246c4a596529f012cf09fb60ac74ad77ed",
-      "capability": "events/transcript",
-      "error": {
-        "code": "missing_option",
-        "message": "events/transcript requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
-        "status": 400
-      },
-      "feedbackRef": "aA5p6VmPlV2",
-      "feedbackToken": "v1.WyIwY2NlMzM4MzNlMDQwOGI1ZDkzZDNmZDhiYTUxNzYyNDZjNGE1OTY1MjlmMDEyY2YwOWZiNjBhYzc0YWQ3N2VkIiwiZmlzY2FsLWFpIiwiZXZlbnRzL3RyYW5zY3JpcHQiLDE3OTcxNTA1NzZd.v0LQ2...",
-      "provider": "fiscal-ai"
-    }
-  ],
-  "creditsCost": 0
+  "event": {},
+  "speakers": [],
+  "transcript": {},
+  "sections": {},
+  "stats": {}
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | A list of response or execution status objects returned for the query. |
-| `alexandria[].alexandriaId` | A unique hex string identifying this specific query execution. |
-| `alexandria[].capability` | The endpoint capability invoked, matching `events/transcript`. |
-| `alexandria[].error.code` | An error code indicating why the request could not be processed, such as `missing_option`. |
-| `alexandria[].error.message` | A plain text explanation of the validation error and missing required fields. |
-| `alexandria[].error.status` | The HTTP status code associated with the error condition, such as 400. |
-| `alexandria[].feedbackRef` | A short tracking reference string for operational support and debugging. |
-| `alexandria[].provider` | The underlying data provider service identifier, here `fiscal-ai`. |
-
 ### Notes
 
-- You must pass an `eventKey` along with at least one company identifier (`fscl`, `companyKey`, `ticker` plus `exchange`, `cusip`, `isin`, `figi`, or `cik`).
-- Valid `eventKey` values (such as `q3-2026`) can be retrieved using [fiscal-ai/events-ir-events](/apis/fiscal-ai/events-ir-events).
-- When identifying a company by `ticker`, you must also supply the `exchange` code or MIC to avoid ambiguous matches.
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

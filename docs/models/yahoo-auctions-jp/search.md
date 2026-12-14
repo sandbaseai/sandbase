@@ -2,13 +2,15 @@
 
 `yahoo-auctions-jp/search` · data API · Yahoo! Auctions Japan · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Start here to find auction ids (then call item) or to get sold-price history for a keyword.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -69,14 +71,11 @@ Same call via the path form: `POST /v1/api/yahoo-auctions-jp/search` with the bo
 
 ## Details
 
-This endpoint searches Yahoo! Auctions Japan for active listings or ended auction history using keywords, category IDs, or seller IDs. It returns matching listings, cross-listed flea market items, and aggregated sold-price statistics when querying ended auctions. Every request requires at least one primary filter: `query`, `category_id`, or `seller_id`.
+Search Yahoo! Auctions Japan listings by keyword, category and/or seller. status OPEN lists live auctions; status CLOSED lists ended auctions with their final price and adds avg/min/max sold-price statistics for the whole result set. Like the site's own result page, rows include Yahoo! Flea Market (Yahoo!フリマ) cross-listings (is_fleamarket_item true, z-prefixed ids) unless seller_types narrows the seller kinds: pass ["AUC_STORE", "AUCTION"] for Yahoo! Auctions listings only, so total, items and statistics cover auctions only. When no listing matches the whole query the site answers listings matching only some of its keywords and rewritten_query is set (null for real matches); check it before trusting total or statistics. Prices are JPY integers, times are JST (+09:00) ISO strings, text is Japanese.
 
-### Use cases
+### When to use
 
-- Find active auction IDs for a specific search term to inspect later with the item endpoint.
-- Track historical sold prices and average winning bids for a product using ended auctions.
-- Monitor all active items listed by a specific seller ID.
-- Filter product listings within a specific category to only show fixed-price items with free shipping.
+Start here to find auction ids (then call item) or to get sold-price history for a keyword. Provide at least one of query, category_id or seller_id.
 
 ### Request
 
@@ -109,50 +108,66 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "category_id": 0,
+  "count": 3,
+  "country": "JP",
+  "currency": "JPY",
+  "items": [
     {
-      "alexandriaId": "a3ddfe4b1d3a301384490591b8dfebaddd5b18c16bce0d2023c52885b09b4288",
-      "capability": "listings/search",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: provide at least one of query, category_id or seller_id",
-        "status": 400
+      "auction_id": "w1247826750",
+      "bid_count": 11,
+      "brand_id": 101345,
+      "buy_now_price": 89800,
+      "category": {
+        "id": 2084044778,
+        "name": "ニコン"
       },
-      "feedbackRef": "an9fXNHazA5",
-      "feedbackToken": "v1.WyJhM2RkZmU0YjFkM2EzMDEzODQ0OTA1OTFiOGRmZWJhZGRkNWIxOGMxNmJjZTBkMjAyM2M1Mjg4NWIwOWI0Mjg4IiwiYXVjdGlvbnMteWFob28tY28tanAiLCJsaXN0aW5ncy9zZWFyY2giLDE3OTcxNj...",
-      "provider": "auctions-yahoo-co-jp",
-      "providerRequestId": "cdd29bf6-c831-4f7c-a697-9f6d790b8cfb",
-      "workflowRunId": "cdd29bf6-c831-4f7c-a697-9f6d790b8cfb"
+      "category_path": [
+        {
+          "id": 0,
+          "name": "オークション"
+        }
+      ],
+      "condition": "USED20",
+      "end_time": "2026-10-13T22:16:34+09:00",
+      "image_url": "https://auc-pctr.c.yimg.jp/i/auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0210/user/f6d3e6510b82cf1988071f8fe1a2b4705839accc92c0249f6ce972c8...",
+      "is_fixed_price": false,
+      "is_fleamarket_item": false,
+      "is_free_shipping": false,
+      "prefecture_code": "23",
+      "price": 27055,
+      "seller": {
+        "good_rating": "99.2%",
+        "is_store": false,
+        "user_id": "Fh6Ce79ib2EA3LSdwp5HWBDYk3LqJ"
+      },
+      "shipping_fee": 750,
+      "start_time": "2026-10-10T20:16:43+09:00",
+      "title": "★超美品★Nikon ニコン F3 HP ボディ 使用感の少ない綺麗な外観！クリアーな光学！0970",
+      "url": "https://auctions.yahoo.co.jp/jp/auction/w1247826750",
+      "watch_count": 21
     }
   ],
-  "creditsCost": 0
+  "limit": 3,
+  "next_offset": 3,
+  "observed_at_ms": 1791819826148,
+  "offset": 0,
+  "query": "nikon f3",
+  "rewritten_query": null,
+  "seller_id": null,
+  "sort": "-RANKING",
+  "statistics": null,
+  "status": "OPEN",
+  "total": 6439
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | The list of execution result containers returned by the search workflow. |
-| `alexandria[].alexandriaId` | A unique internal identifier string for the executed request operation. |
-| `alexandria[].capability` | The capability name executed by the provider, such as listings/search. |
-| `alexandria[].error` | An object describing validation or processing failures when a query fails. |
-| `alexandria[].error.code` | The error code string identifying the rejection type, such as invalid_option. |
-| `alexandria[].error.message` | A human-readable explanation of why the parameters failed validation. |
-| `alexandria[].error.status` | The HTTP status code associated with the error condition, such as 400. |
-| `alexandria[].providerRequestId` | The UUID assigned to track the execution request on the provider service. |
-| `creditsCost` | The number of billing credits consumed to execute the request. |
-
 ### Notes
 
-- Requests require at least one of `query`, `category_id`, or `seller_id` to be populated; empty parameter bodies return a 400 validation error.
-- Category IDs can be discovered using [yahoo-auctions-jp/category-facets](/apis/yahoo-auctions-jp/category-facets), while auction IDs retrieved from search results can be inspected via [yahoo-auctions-jp/item](/apis/yahoo-auctions-jp/item).
-- Set `seller_types` to `["AUC_STORE", "AUCTION"]` to exclude cross-listed Yahoo! Flea Market items and keep aggregated statistics restricted to auctions.
-- Pagination uses `offset` and `limit`, with subsequent pages fetched by passing the `next_offset` value from previous responses.
 - Data comes from Yahoo Auctions Japan and is returned as the source publishes it.
 
 ### Pricing

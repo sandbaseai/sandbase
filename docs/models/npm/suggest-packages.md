@@ -2,13 +2,15 @@
 
 `npm/suggest-packages` · data API · npm · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Resolve a partial or misspelled package name to real package names quickly; use `search_packages` for full result pages.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -86,26 +88,26 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "observed_at_ms": 1790282711039,
+  "observed_at_ms": 1797196967399,
   "query": "react-rout",
   "source_url": "https://www.npmjs.com/search/suggestions?q=react-rout",
   "suggestions": [
     {
-      "dependents": 4122,
-      "description": "Brand checking of React Elements.",
+      "dependents": 0,
+      "description": "Ouroboros, the agent harness: agents with durable memory that live where you talk (terminal, Teams, iMessage, mail, voice) and use real tools. Start with npx...",
       "downloads": {
-        "monthly": 1303629462,
-        "weekly": 269865474
+        "monthly": 183346,
+        "weekly": 23260
       },
-      "name": "react-is",
-      "package_url": "https://www.npmjs.com/package/react-is",
-      "published_at": "2026-09-09T17:17:33.743Z",
+      "name": "@ouro.bot/cli",
+      "package_url": "https://www.npmjs.com/package/@ouro.bot/cli",
+      "published_at": "2026-12-09T11:08:13.252Z",
       "publisher": "GitHub Actions",
-      "version": "19.3.0"
+      "version": "0.1.0-alpha.1836"
     }
   ]
 }

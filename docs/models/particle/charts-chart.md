@@ -2,13 +2,15 @@
 
 `particle/charts-chart` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.1 per call · **Modes:** sync
+**Price:** about $0.1 per call · **Modes:** sync
 
 Use for what podcasts are talking about most this week in one domain: the most-mentioned shows, films, games, teams or players, or the most-booked guests, with movement since last edition.
 
 ## Pricing
 
-- **$0.1 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.1)`
 
 ## Call it
 

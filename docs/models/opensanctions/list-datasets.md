@@ -2,13 +2,15 @@
 
 `opensanctions/list-datasets` · data API · OpenSanctions · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To discover dataset names for search_entities (datasets / scope) and get_dataset.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -88,7 +90,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -97,36 +99,36 @@ Example response published by the data provider, trimmed: lists keep their first
       "collections": [
         "default"
       ],
-      "dataset": "us_ofac_sdn",
+      "dataset": "us_fed_enforcements",
       "deprecated": false,
-      "entity_count": 72739,
+      "entity_count": 10662,
       "hidden": false,
-      "index_url": "https://data.opensanctions.org/artifacts/us_ofac_sdn/20261004201005-mwi/index.json",
-      "last_change": "2026-10-02T16:10:04",
-      "last_export": "2026-10-04T20:10:05",
+      "index_url": "https://data.opensanctions.org/artifacts/us_fed_enforcements/20261213193104-inm/index.json",
+      "last_change": "2026-12-11T19:32:36",
+      "last_export": "2026-12-13T19:31:04",
       "publisher": {
         "country": "us",
         "country_label": "United States",
-        "name": "Office of Foreign Assets Control",
+        "name": "Federal Reserve Board",
         "official": true
       },
-      "summary": "The primary United States' sanctions list, specially designated nationals (SDN) part.\n",
+      "summary": "Enforcement actions against entities and individuals for violations of laws, rules, or regulations\n",
       "tags": [
-        "list.sanction"
+        "sector.banking"
       ],
-      "target_count": 20451,
-      "title": "US OFAC Specially Designated Nationals (SDN) List",
+      "target_count": 1548,
+      "title": "US Federal Reserve Enforcement Actions",
       "type": "source",
-      "url": "https://www.opensanctions.org/datasets/us_ofac_sdn/",
-      "version": "20261004201005-mwi"
+      "url": "https://www.opensanctions.org/datasets/us_fed_enforcements/",
+      "version": "20261213193104-inm"
     }
   ],
-  "next_continuation": null,
-  "observed_at_ms": 1791150987446,
+  "next_continuation": "20",
+  "observed_at_ms": 1797196976431,
   "offset": 0,
-  "run_time": "2026-10-04T21:46:26",
+  "run_time": "2026-12-13T21:20:41",
   "source_url": "https://data.opensanctions.org/datasets/latest/index.json",
-  "total": 3
+  "total": 523
 }
 ```
 

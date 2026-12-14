@@ -4,7 +4,7 @@ Call 1 StubHub endpoints through SandBase with one API key: no separate account,
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`stubhub/search`](../models/stubhub/search.md) | Search public StubHub events by keywords such as an artist, team, venue or city. | $0.01 per call |
+| [`stubhub/search`](../models/stubhub/search.md) | Search public StubHub events by keywords such as an artist, team, venue or city. | about $0.01 per call |
 
 ## Quick start
 

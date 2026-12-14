@@ -2,13 +2,15 @@
 
 `usaspending/recipients-recipient` · data API · USAspending · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Recipient profile by USAspending recipient_id (hash with -C/-P/-R level) or 12-character UEI: names, identifiers, parent, business types, location and transaction obligations for the latest 12 months or a fiscal year,…
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -60,14 +62,11 @@ Same call via the path form: `POST /v1/api/usaspending/recipients-recipient` wit
 
 ## Details
 
-This API retrieves profile and obligation data for a federal award recipient, including identifiers, business classifications, location details, and parent organization links. Requests require either a USAspending recipient ID or a 12-character Unique Entity Identifier (UEI). It can calculate obligations for the trailing 12 months or return breakdowns for specified fiscal years.
+Recipient profile by USAspending recipient_id (hash with -C/-P/-R level) or 12-character UEI: names, identifiers, parent, business types, location and transaction obligations for the latest 12 months or a fiscal year, plus per-fiscal-year obligations for the years requested.
 
-### Use cases
+### When to use
 
-- Analyzing an organization's annual federal obligation trends across specific fiscal years.
-- Validating recipient entity details and registered business types using their 12-character UEI.
-- Mapping parent-subsidiary corporate structures for federal contractors and grantees.
-- Auditing trailing 12-month federal funding received by a specific vendor.
+Recipient profile by USAspending recipient_id (hash with -C/-P/-R level) or 12-character UEI: names, identifiers, parent, business types, location and transaction obligations for the latest 12 months or a fiscal year, plus per-fiscal-year obligations for the years requested.
 
 ### Request
 
@@ -91,46 +90,83 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "complete": true,
+  "next_cursor": null,
+  "records": [
     {
-      "alexandriaId": "14bf770c77d0337bcbd036878c0479d944bbb278ad70d7df7a5a2978608ab540",
-      "capability": "recipients/recipient",
-      "error": {
-        "code": "missing_option",
-        "message": "recipients/recipient requires one of recipient_id or uei.",
-        "status": 400
+      "alternate_names": [
+        "GENERAL DYNAMICS CORPORATION"
+      ],
+      "amount_unit": {
+        "basis": "transaction-level obligations summed over the requested period (latest = trailing 12 months; a fiscal year = Oct 1 to Sep 30)",
+        "currency": "USD",
+        "scale": "1"
       },
-      "feedbackRef": "alBe7w-F-WC",
-      "feedbackToken": "v1.WyIxNGJmNzcwYzc3ZDAzMzdiY2JkMDM2ODc4YzA0NzlkOTQ0YmJiMjc4YWQ3MGQ3ZGY3YTVhMjk3ODYwOGFiNTQwIiwidXNhc3BlbmRpbmctZ292IiwicmVjaXBpZW50cy9yZWNpcGllbnQiLDE3OTcxNj...",
-      "provider": "usaspending-gov"
+      "business_types": [
+        "category_business"
+      ],
+      "duns": "008016958",
+      "location": {
+        "address_line1": "1 LOCKHEED BLVD",
+        "address_line2": null,
+        "city_name": "FORT WORTH",
+        "congressional_code": "12",
+        "country_code": "USA",
+        "country_name": "UNITED STATES",
+        "county_name": null,
+        "foreign_postal_code": null,
+        "foreign_province": null,
+        "state_code": "TX",
+        "zip4": "3619",
+        "zip5": "76108"
+      },
+      "name": "LOCKHEED MARTIN CORPORATION",
+      "obligations_by_fiscal_year": [],
+      "observed_at_ms": 1789444592871,
+      "parent_duns": "834951691",
+      "parent_name": "LOCKHEED MARTIN CORPORATION",
+      "parent_recipient_id": "8e2862a3-62bd-4514-180d-47f089a24644-P",
+      "parent_uei": "JSQTW5L2SSM1",
+      "parents": [
+        {
+          "duns": "834951691",
+          "name": "LOCKHEED MARTIN CORPORATION",
+          "recipient_id": "8e2862a3-62bd-4514-180d-47f089a24644-P",
+          "uei": "JSQTW5L2SSM1"
+        }
+      ],
+      "period": "latest",
+      "recipient_id": "6cf5fb1b-4988-d087-5dc1-70939d8fc6c4-C",
+      "recipient_level": "C",
+      "source_url": "https://www.usaspending.gov/recipient/6cf5fb1b-4988-d087-5dc1-70939d8fc6c4-C/latest",
+      "source_vintage": "2026-09-14",
+      "total_face_value_loan_amount": "0.0",
+      "total_face_value_loan_transactions": 0,
+      "total_transaction_amount": "28688875586.97",
+      "total_transactions": 1559,
+      "uei": "G4KDGE4JFFK7"
     }
   ],
-  "creditsCost": 0
+  "retrieved_at": "2026-09-15T03:56:32Z",
+  "schema_version": "1.0.0",
+  "source_updated_at": "2026-09-14",
+  "source_url": "https://api.usaspending.gov/api/v2/recipient/6cf5fb1b-4988-d087-5dc1-70939d8fc6c4-C/?year=latest",
+  "units": {
+    "basis": "nominal dollars as published by USAspending",
+    "currency": "USD",
+    "scale": "1"
+  },
+  "upstream_requests": 2,
+  "warnings": []
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique hex-encoded string identifying the execution transaction. |
-| `alexandria[].capability` | The API endpoint identifier handling the query, such as recipients/recipient. |
-| `alexandria[].error.code` | Machine-readable string code indicating the failure reason, such as missing_option. |
-| `alexandria[].error.message` | Text explanation detailing the parameter validation or execution issue. |
-| `alexandria[].error.status` | HTTP status code representing the error state, such as 400 for a bad request. |
-| `alexandria[].feedbackRef` | Alphanumeric reference token used for operational logging and request tracking. |
-| `alexandria[].provider` | Identifies the underlying data platform provider, such as usaspending-gov. |
-
 ### Notes
 
-- Requests require either recipient_id (a 36-character UUID followed by -C, -P, or -R) or a 12-character alphanumeric uei.
-- Using uei triggers an upstream search lookup that increases latency; use recipient_id directly when known.
-- Specify fiscal_year for a single period's headline totals, or pass an array of numbers in fiscal_years to break down historical obligations.
-- For individual contract or grant details associated with a recipient, query [usaspending/awards-award-search](/apis/usaspending/awards-award-search) or [usaspending/awards-transactions](/apis/usaspending/awards-transactions).
 - Data comes from USAspending and is returned as the source publishes it.
 
 ### Pricing

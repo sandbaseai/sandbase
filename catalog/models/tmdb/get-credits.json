@@ -49,8 +49,10 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.01
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
   },
   "readme": "# TMDB Get Credits API\n\nThe full cast and crew of a movie or TV show from its TMDB cast page: every cast member with character (and episode count for TV), every crew member with department and job(s), plus the counts the page shows.\n\n## When to use\n\nWho is in a film or show and who made it, beyond the top-billed strip get_title returns.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tmdb/get-credits\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `media_type` | string | No | Media type. |\n| `tmdb_id` | number | No | Tmdb id. |\n| `url` | string | No | A themoviedb.org movie or TV URL; alternative to media_type + tmdb_id. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"cast\": [\n    {\n      \"character\": \"Cal Trask\",\n      \"name\": \"James Dean\",\n      \"order\": 0,\n      \"person_id\": 2749,\n      \"url\": \"https://www.themoviedb.org/person/2749-james-dean\"\n    }\n  ],\n  \"cast_count\": 82,\n  \"crew\": [\n    {\n      \"department\": \"Art\",\n      \"jobs\": [\n        \"Production Design\"\n      ],\n      \"name\": \"James Basevi\",\n      \"person_id\": 2763,\n      \"url\": \"https://www.themoviedb.org/person/2763-james-basevi\"\n    }\n  ],\n  \"crew_count\": 28,\n  \"media_type\": \"movie\",\n  \"observed_at_ms\": 1791923467085,\n  \"title\": \"East of Eden\",\n  \"tmdb_id\": 220,\n  \"url\": \"https://www.themoviedb.org/movie/220-east-of-eden/cast\",\n  \"year\": 1955\n}\n```\n\n## Notes\n\n- Data comes from TMDB and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/tmdb/get-credits",

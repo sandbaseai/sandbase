@@ -2,13 +2,15 @@
 
 `particle/advertising-company-shows` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.05 per call · **Modes:** sync
+**Price:** about $0.05 per call · **Modes:** sync
 
 Use for where a company advertises, ranked by volume, with the reads to sample.
 
 ## Pricing
 
-- **$0.05 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.05)`
 
 ## Call it
 
@@ -72,14 +74,11 @@ Same call via the path form: `POST /v1/api/particle/advertising-company-shows` w
 
 ## Details
 
-The Particle Advertising Company Shows API returns a list of podcast shows ranked by an organization's advertisement count on them, including sponsor breakdowns and sample ad reads. It requires a company identifier such as a slug, domain name, or entity ID. Optional parameters filter by specific sponsor, publisher, show, or publication date range.
+Shows ranked by the company's ad count on them, each with its sponsor breakdown and recent preview segments. Beside data: company-wide sponsors and, when asked, facets.
 
-### Use cases
+### When to use
 
-- Identify which podcast shows receive the highest ad placement volume from a target company.
-- Sample recent ad read previews across a company's sponsored podcast network.
-- Analyze an organization's advertising presence across specific podcast publishers or networks.
-- Track historical podcast show sponsorship patterns for a brand using publication date bounds.
+Use for where a company advertises, ranked by volume, with the reads to sample. Pages are at most 24 rows.
 
 ### Request
 
@@ -111,66 +110,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "830e75cf11d05243894f52e001830a903ce640eaa723ca3a76f16d68bead2ce1",
-      "capability": "advertising/company/shows",
-      "error": {
-        "code": "not_found",
-        "message": "Particle has no record with this id. Take ids and slugs from a search response.",
-        "status": 404
-      },
-      "feedbackRef": "aWEFaNDY2BA",
-      "feedbackToken": "v1.WyI4MzBlNzVjZjExZDA1MjQzODk0ZjUyZTAwMTgzMGE5MDNjZTY0MGVhYTcyM2NhM2E3NmYxNmQ2OGJlYWQyY2UxIiwicGFydGljbGUiLCJhZHZlcnRpc2luZy9jb21wYW55L3Nob3dzIiwxNzk3MTgwOT...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "particle",
-      "providerRequestId": "0144335a-3429-4795-bd39-2cf46b63c169"
+      "podcast": {},
+      "ad_count": 0,
+      "episode_count": 0,
+      "last_seen_at": "<last_seen_at>",
+      "sponsors": [],
+      "preview_segments": []
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | Array containing provider execution results, status messages, and payload data. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the request record. |
-| `alexandria[].capability` | The capability string of the queried endpoint, here 'advertising/company/shows'. |
-| `alexandria[].error.code` | Error code identifier string indicating the failure reason, such as 'not_found'. |
-| `alexandria[].error.message` | Text explanation describing why the request could not be fulfilled. |
-| `alexandria[].error.status` | Standard HTTP numeric status code associated with the error response. |
-| `alexandria[].provider` | The name of the upstream data provider handling the request. |
-| `alexandria[].providerRequestId` | UUID assigned to the operation by the provider for tracking and diagnostics. |
-
 ### Notes
 
-- Identify companies using their slug (e.g., 'nvidia'), domain ('nvidia.com'), or specific ID retrieved from [particle/companies-search](/apis/particle/companies-search).
-- Results are paginated up to a hard cap of 24 rows per page using an opaque 'cursor' string; cursor requests cannot use the 'include_facets' parameter.
-- Filter episodes by publishing timeline using ISO 8601 timestamps or dates in the 'since' and 'until' query parameters.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

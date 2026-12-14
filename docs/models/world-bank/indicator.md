@@ -2,13 +2,15 @@
 
 `world-bank/indicator` · data API · World Bank · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You have an indicator id and need its definition or its source before calling `data`.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -88,7 +90,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -108,7 +110,7 @@ Example response published by the data provider, trimmed: lists keep their first
     ],
     "unit": null
   },
-  "observed_at_ms": 1789999347413,
+  "observed_at_ms": 1797196889145,
   "source_url": "https://api.worldbank.org/v2/indicator/NY.GDP.MKTP.CD?format=json"
 }
 ```

@@ -2,13 +2,15 @@
 
 `workable/employer-jobs` · data API · Workable · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 List an employer's open roles when you know its Workable account slug or careers URL.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -65,14 +67,11 @@ Same call via the path form: `POST /v1/api/workable/employer-jobs` with the body
 
 ## Details
 
-This API retrieves active job listings from an employer's Workable careers page. Requests require either an employer account slug or a direct careers page URL, with optional filters for keyword, location, work type, and workplace setup. Results return up to 10 postings per page with pagination support.
+Published jobs on one employer's Workable careers page (apply.workable.com/<account>/ or a legacy <account>.workable.com page), filtered by keyword, country/region/city, work type and workplace; 10 per page with shortcode, title, locations, department, post date, posting URL and application URL. next_cursor walks the whole board (the careers page's load-more).
 
-### Use cases
+### When to use
 
-- Sync an employer's active Workable job openings into an external job board or aggregator.
-- Monitor newly posted roles at specific target companies by department or city.
-- Filter an employer's catalog of roles to isolate remote or hybrid openings.
-- Verify whether a specific position is still open before redirecting job seekers to apply.
+List an employer's open roles when you know its Workable account slug or careers URL. Pass next_cursor back as cursor with the same filters. Use employer for the account's departments and locations, employer_job for one posting's text.
 
 ### Request
 
@@ -101,47 +100,57 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "account": "blueground",
+  "careers_url": "https://apply.workable.com/blueground/",
+  "items": [
     {
-      "alexandriaId": "cea8081efdb7227cad8417c89d1acc1675c938e8453adab6e2583f6a3a882058",
-      "capability": "jobs/employer_jobs",
-      "error": {
-        "code": "missing_option",
-        "message": "jobs/employer_jobs requires one of account or url.",
-        "status": 400
+      "account": "blueground",
+      "account_uid": "91dbb93a-9802-4b3d-89b7-80e7243d0ba2",
+      "application_url": "https://apply.workable.com/blueground/j/08717EF2F6/apply/",
+      "code": null,
+      "departments": [
+        "Shared Services"
+      ],
+      "id": 6083341,
+      "language": "en",
+      "location": {
+        "city": "Athens",
+        "country": "Greece",
+        "country_code": "GR",
+        "region": "Attica"
       },
-      "feedbackRef": "aH7x0oQFSQs",
-      "feedbackToken": "v1.WyJjZWE4MDgxZWZkYjcyMjdjYWQ4NDE3Yzg5ZDFhY2MxNjc1YzkzOGU4NDUzYWRhYjZlMjU4M2Y2YTNhODgyMDU4Iiwid29ya2FibGUiLCJqb2JzL2VtcGxveWVyX2pvYnMiLDE3OTcxNTA2MzNd.O-A9Y...",
-      "provider": "workable"
+      "locations": [
+        {
+          "city": "Athens",
+          "country": "Greece",
+          "country_code": "GR",
+          "region": "Attica"
+        }
+      ],
+      "published_at": "2026-09-10T00:00:00.000Z",
+      "remote": false,
+      "shortcode": "08717EF2F6",
+      "state": "published",
+      "title": "Senior Product Designer & Builder",
+      "url": "https://apply.workable.com/blueground/j/08717EF2F6/",
+      "workplace": "hybrid",
+      "worktype": "full"
     }
   ],
-  "creditsCost": 0
+  "next_cursor": "WzE3NjIzODcyMDAwMDAsNTI3Njk4OF0=",
+  "observed_at_ms": 1789390000000,
+  "source": "workable.com",
+  "terms_url": "https://www.workable.com/terms",
+  "total": 20
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique request execution identifier. |
-| `alexandria[].capability` | The platform operation or capability executed, such as jobs/employer_jobs. |
-| `alexandria[].error.code` | Error identifier indicating why a request failed validation or execution. |
-| `alexandria[].error.message` | Human-readable explanation of the error condition. |
-| `alexandria[].error.status` | HTTP status code associated with the error response. |
-| `alexandria[].feedbackRef` | Short tracking reference string for logging and feedback. |
-| `alexandria[].feedbackToken` | Signed token encoding request metadata for debugging and feedback. |
-| `alexandria[].provider` | Name of the underlying service provider (workable). |
-
 ### Notes
 
-- Requests must include either account or url; passing neither returns a missing_option error.
-- Filters for city or region must be accompanied by a valid two-letter ISO 3166-1 country_code.
-- To paginate through results, pass the returned next_cursor back in cursor alongside the same filter parameters.
-- To fetch complete job description text or account-level metadata, use [workable/employer-job](/apis/workable/employer-job) or [workable/employer](/apis/workable/employer).
 - Data comes from Workable and is returned as the source publishes it.
 
 ### Pricing

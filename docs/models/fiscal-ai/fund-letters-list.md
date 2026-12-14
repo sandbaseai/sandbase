@@ -2,13 +2,15 @@
 
 `fiscal-ai/fund-letters-list` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Call to see what was published in a quarter.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -66,14 +68,11 @@ Same call via the path form: `POST /v1/api/fiscal-ai/fund-letters-list` with the
 
 ## Details
 
-Returns a paginated index of published fund letters for a specified reporting period. The request requires a calendar year of 2020 or later, with optional filtering by quarter, fund, or investment manager. Individual letter IDs from this index can be used to retrieve full document contents from the detail endpoint.
+One letter per row. Paginated: the body also carries a `pagination` block with page, pageSize, totalCount, totalPages, hasNextPage and hasPreviousPage.
 
-### Use cases
+### When to use
 
-- Discovering newly released hedge fund letters published during a specific calendar quarter.
-- Auditing the quarterly letter publication history of a specific investment manager.
-- Collecting letter IDs to retrieve full commentary and portfolio holdings updates from the detail endpoint.
-- Building a structured repository of shareholder reports across asset managers for sentiment analysis.
+Call to see what was published in a quarter. Returns the letter index rather than the letters - take a letterId to fund-letters/detail for the content.
 
 ### Request
 
@@ -99,48 +98,37 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "6f3f95813f305078a381ca4abe42eccde820cbc8c9ef6c24992e9d191d790dad",
-      "capability": "fund-letters/list",
-      "error": {
-        "code": "invalid_option",
-        "message": "Fiscal.ai rejected these options. Check the company identifiers and the event key.",
-        "status": 400
-      },
-      "feedbackRef": "aqzj_nNfJDK",
-      "feedbackToken": "v1.WyI2ZjNmOTU4MTNmMzA1MDc4YTM4MWNhNGFiZTQyZWNjZGU4MjBjYmM4YzllZjZjMjQ5OTJlOWQxOTFkNzkwZGFkIiwiZmlzY2FsLWFpIiwiZnVuZC1sZXR0ZXJzL2xpc3QiLDE3OTcxNTA1NzZd.ubF2g...",
-      "provider": "fiscal-ai",
-      "providerRequestId": "10c80661-f6fc-428d-8951-3fcdba99de43"
+      "letterId": "<letterId>",
+      "investorId": "<investorId>",
+      "fundId": "<fundId>",
+      "investorName": "<investorName>",
+      "fundName": "<fundName>",
+      "fundType": "<fundType>",
+      "title": "<title>",
+      "reportPeriod": "<reportPeriod>",
+      "reportPeriodYear": 0,
+      "reportPeriodQuarter": 0,
+      "reportPeriodType": "<reportPeriodType>",
+      "periodLabel": "<periodLabel>",
+      "publicationDate": "<publicationDate>",
+      "letterType": "<letterType>",
+      "thesisCount": 0,
+      "keyTopics": [],
+      "companyKeys": [],
+      "companyTickers": []
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of provider execution records and query outcomes. |
-| `alexandria[].alexandriaId` | Unique platform execution identifier for the request. |
-| `alexandria[].capability` | Name of the invoked endpoint capability, such as fund-letters/list. |
-| `alexandria[].provider` | Name of the upstream data provider handling the request. |
-| `alexandria[].providerRequestId` | Unique transaction identifier assigned by the upstream provider. |
-| `alexandria[].error.code` | Machine-readable error classification returned by the upstream service. |
-| `alexandria[].error.message` | Human-readable explanation of why the request parameters failed validation. |
-| `alexandria[].error.status` | HTTP status code representing the outcome of the upstream query. |
-
 ### Notes
 
-- The year parameter is required and must be set to 2020 or later; missing or invalid years result in an HTTP 400 error.
-- Results support pagination via pageNumber (1-indexed) and pageSize, which accepts up to 250 records per page.
-- Use [fiscal-ai/fund-letters-investors](/apis/fiscal-ai/fund-letters-investors) to discover valid investorId values before filtering.
-- This endpoint returns letter metadata and IDs only; pass the letterId to [fiscal-ai/fund-letters-detail](/apis/fiscal-ai/fund-letters-detail) to view the actual letter contents.
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

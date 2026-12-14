@@ -2,13 +2,15 @@
 
 `fireround/investors-top` · data API · Fireround · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Rank the investors that led the most startup funding rounds this week, this month or this quarter, overall or in one sector or stage: which VCs led the most AI rounds this month, who is leading the most seed deals this…
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

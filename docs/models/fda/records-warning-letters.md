@@ -2,13 +2,15 @@
 
 `fda/records-warning-letters` · data API · FDA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Find warning letters about a company, product, ingredient or violation type, or recent letters from one FDA center.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -96,30 +98,30 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "letters": [
     {
       "closeout_letter": null,
-      "company_name": "SCA Pharmaceuticals, LLC",
-      "excerpt": "… SCA Pharmaceuticals, LLC … WARNING LETTER WL # 724202 September … 30, 2025, an FDA investigator inspected your facility, SCA Pharmaceuticals, LLC located a...",
+      "company_name": "AgelessRX",
+      "excerpt": null,
       "issuing_office": "Center for Drug Evaluation and Research (CDER)",
-      "letter_id": "sca-pharmaceuticals-llc-724202-09142026",
-      "letter_issue_date": "2026-09-14",
-      "posted_date": "2026-10-13",
+      "letter_id": "agelessrx-736478-11242026",
+      "letter_issue_date": "2026-11-24",
+      "posted_date": "2026-12-08",
       "response_letter": null,
-      "subject": "CGMP/Finished Pharmaceuticals/Adulterated",
-      "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/sca-pharmaceuticals-llc-724202-09142026"
+      "subject": "False & Misleading Claims/Misbranded (Telehealth)",
+      "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/agelessrx-736478-11242026"
     }
   ],
-  "next_skip": null,
-  "observed_at_ms": 1792445847163,
+  "next_skip": 25,
+  "observed_at_ms": 1797196924308,
   "pagination_truncated": false,
   "skip": 0,
   "source_url": "https://www.fda.gov/datatables/views/ajax?_drupal_ajax=1&_wrapper_format=drupal_ajax&pager_element=0&view_args=&view_base_path=inspections-compliance-enforce...",
-  "total_matching": 1
+  "total_matching": 3874
 }
 ```
 

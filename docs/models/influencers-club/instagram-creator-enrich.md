@@ -2,13 +2,15 @@
 
 `influencers-club/instagram-creator-enrich` · data API · Influencers.club · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.1 per call · **Modes:** sync
+**Price:** about $0.1 per call · **Modes:** sync
 
 Enrich by handle profile.
 
 ## Pricing
 
-- **$0.1 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.1)`
 
 ## Call it
 
@@ -88,7 +90,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -103,32 +105,59 @@ Example response published by the data provider, trimmed: lists keep their first
       "twitter": true,
       "youtube": true
     },
+    "email": "business@mkbhd.com",
     "email_status": "valid",
     "email_type": "role_based_email",
+    "first_name": "@mkbhd",
     "gender": "male",
     "has_brand_deals": true,
+    "has_link_in_bio": false,
     "instagram": {
-      "avg_comments": 1936.5,
-      "avg_likes": 215938,
+      "account_type": 2,
+      "avg_comments": 967.25,
+      "avg_likes": 90708.58,
       "biography": "I promise I won't overdo the filters.",
-      "engagement_percent": 2.04,
-      "follower_count": 5302316,
-      "following_count": 583,
+      "engagement_percent": 1.223,
+      "exists": true,
+      "follower_count": 5305010,
+      "following_count": 591,
       "full_name": "Marques Brownlee",
+      "has_profile_pic": true,
+      "is_business_account": true,
+      "is_private": false,
       "is_verified": true,
-      "most_recent_post_date": "2026-10-27",
+      "language_code": [
+        "en"
+      ],
+      "links_in_bio": [
+        "https://www.mkbhd.com/"
+      ],
+      "most_recent_post_date": "2026-12-09",
       "niche_class": [
         "Lifestyle"
       ],
-      "username": "mkbhd"
+      "profile_picture": "https://pictures.influencersclub.workers.dev/img/ryqNfNUin99GxCKBfkGyLpzQT6shEy5bR1mrdNCbyq_ukX6cAsLBhAe_bI42OuPemie87GD_YZfrp-A4sm826KlyIymJr3JkaKKtbw0K2qP9...",
+      "profile_picture_hd": "https://pictures.influencersclub.workers.dev/img/KK8Jc3NKrigf8prjtj-CVrfRpg1szeIpGdklLfA8o1DkEUhtK0hxeJ8HorgmCToWZCMr-arZJy-OWqu_FIhwZpDLFfCL7wT8UGaUQHM6L7aC...",
+      "streamer": false,
+      "userid": "28943446",
+      "username": "mkbhd",
+      "uses_link_in_bio": false,
+      "video_content_creator": true
     },
     "instagram_link": "https://www.instagram.com/mkbhd",
+    "is_business": false,
     "is_creator": true,
     "links_in_bio": [
-      "https://mkbhd.com/"
+      "http://youtube.com/MKBHD"
     ],
     "location": "New York City, New York, United States",
-    "speaking_language": "en"
+    "other_links": [
+      "https://twitter.com/MKBHD/status/2012284040762490899/video/1"
+    ],
+    "speaking_language": "en",
+    "tiktok_link": null,
+    "twitter_link": null,
+    "youtube_link": null
   }
 }
 ```

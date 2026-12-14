@@ -2,13 +2,15 @@
 
 `hyperliquid/vault` · data API · Hyperliquid · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Look up a vault such as HLP by its address.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -88,31 +90,31 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "allow_deposits": true,
   "always_close_on_withdraw": false,
-  "apr": 0.032664394177099834,
+  "apr": 0.038488412822806864,
   "description": "This community-owned vault provides liquidity to Hyperliquid through multiple market making strategies, performs liquidations, and accrues platform fees.",
   "follower_count": 100,
   "followers": null,
   "is_closed": false,
-  "leader": "0x677d831aef5328190852e24f13c46cac05f984e7",
+  "leader": "0xcccccccccccccccccccccccccccccccccccccccc",
   "leader_commission": 0,
-  "leader_fraction": 0.001956344504408804,
-  "max_distributable": 45198960.23405,
+  "leader_fraction": 0.0026656268071982335,
+  "max_distributable": 2115075.601132,
   "max_withdrawable": 0,
   "name": "Hyperliquidity Provider (HLP)",
-  "observed_at_ms": 1790118574977,
+  "observed_at_ms": 1797196935323,
   "portfolio": [
     {
-      "account_value": "184636928.8125460148",
-      "first_time": 1790030354424,
-      "last_time": 1790118574378,
-      "pnl": "14833.844728",
-      "points": 58,
+      "account_value": "138406029.8904080093",
+      "first_time": 1797107624343,
+      "last_time": 1797196934973,
+      "pnl": "8378.835142",
+      "points": 42,
       "vlm": "0.0",
       "window": "day"
     }

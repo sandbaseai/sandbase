@@ -2,13 +2,15 @@
 
 `kickstarter/list-categories` · data API · Kickstarter · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Find category ids and tag slugs for search_projects.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -70,7 +72,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -93,13 +95,13 @@ Example response published by the data provider, trimmed: lists keep their first
   ],
   "category_count": 15,
   "metrics": {
-    "number_of_pledges": 112325365,
-    "number_of_projects": 307271,
-    "total_dollars_pledged": 10220463696
+    "number_of_pledges": 113722244,
+    "number_of_projects": 312093,
+    "total_dollars_pledged": 10494428227
   },
-  "observed_at_ms": 1791175281710,
+  "observed_at_ms": 1797196962721,
   "source_url": "https://www.kickstarter.com/",
-  "subcategory_count": 154,
+  "subcategory_count": 153,
   "tags": {
     "on_our_radar": [
       {

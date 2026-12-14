@@ -2,13 +2,15 @@
 
 `eur-lex/law-act` · data API · EUR-Lex · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Metadata record for one EU legal act identified by CELEX number or by type/year/number (e.g.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -62,14 +64,11 @@ Same call via the path form: `POST /v1/api/eur-lex/law-act` with the body above 
 
 ## Details
 
-This API retrieves metadata for a single European Union legal act, including its official title, European Legislation Identifier (ELI), validity status, key dates, EuroVoc descriptors, and amendment relationships. A query requires an identifier passed as a CELEX number, a complete set of `type`, `year`, and `number` parameters, or a direct EUR-Lex act URL.
+Metadata record for one EU legal act identified by CELEX number or by type/year/number (e.g. directive 2019/1937): official title, ELI, in-force flag, dates (document, signature, entry into force, end of validity, transposition deadline), Official Journal reference, authors, subject matters, EuroVoc descriptors, legal bases, repeal/amendment relations, consolidated versions, available languages, count of notified national measures, and EUR-Lex links.
 
-### Use cases
+### When to use
 
-- Verify whether a specific EU directive or regulation is currently in force or has expired.
-- Inspect the legal bases, amendments, and repeal relations associated with an EU legal act.
-- Extract EuroVoc descriptors and official titles across different EU languages for legal classification.
-- Check national transposition deadlines and counts of notified national execution measures for directives.
+Metadata record for one EU legal act identified by CELEX number or by type/year/number (e.g. directive 2019/1937): official title, ELI, in-force flag, dates (document, signature, entry into force, end of validity, transposition deadline), Official Journal reference, authors, subject matters, EuroVoc descriptors, legal bases, repeal/amendment relations, consolidated versions, available languages, count of notified national measures, and EUR-Lex links.
 
 ### Request
 
@@ -95,47 +94,106 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "da64b3477dde2a2c3161403dd0d485718bcbbecfe079675d627c3172e7b49839",
-      "capability": "law/act",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: invalid input: give `celex` (e.g. 32016R0679), all of `type`, `year` and `number` (e.g. directive 2019/1937), or a...",
-        "status": 400
-      },
-      "feedbackRef": "aZZWc1c3omH",
-      "feedbackToken": "v1.WyJkYTY0YjM0NzdkZGUyYTJjMzE2MTQwM2RkMGQ0ODU3MThiY2JiZWNmZTA3OTY3NWQ2MjdjMzE3MmU3YjQ5ODM5IiwiZXUtaW5zdGl0dXRpb25zLWxhdy1ldXItbGV4LW9mZmljaWFsIiwibGF3L2FjdC...",
-      "provider": "eu-institutions-law-eur-lex-official",
-      "providerRequestId": "87cd093e-3bb3-41bd-bcc5-bcf7334d1b18",
-      "workflowRunId": "87cd093e-3bb3-41bd-bcc5-bcf7334d1b18"
-    }
-  ],
-  "creditsCost": 0
+  "act": {
+    "amended_by": [],
+    "amends": [],
+    "authors": [
+      "CONSIL"
+    ],
+    "celex": "32016R0679",
+    "cellar_uri": "http://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1",
+    "consolidated_versions": [
+      {
+        "as_of_date": "2018-05-25",
+        "celex": "01995L0046-20180525",
+        "eur_lex_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01995L0046-20180525"
+      }
+    ],
+    "date_document": "2016-04-27",
+    "date_end_of_validity": null,
+    "date_signature": "2016-04-27",
+    "dates_entry_into_force": [
+      "2016-05-24"
+    ],
+    "directory_codes": [
+      "152020"
+    ],
+    "eli": "http://data.europa.eu/eli/reg/2016/679/oj",
+    "eurovoc": [
+      {
+        "code": "2338",
+        "label": "natural person",
+        "uri": "http://eurovoc.europa.eu/2338"
+      }
+    ],
+    "in_force": true,
+    "languages": [
+      "BUL"
+    ],
+    "latest_consolidated_version": {
+      "as_of_date": "2016-05-04",
+      "celex": "02016R0679-20160504",
+      "eur_lex_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02016R0679-20160504"
+    },
+    "legal_bases": [
+      {
+        "celex": "12012E016",
+        "eur_lex_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12012E016"
+      }
+    ],
+    "links": {
+      "cellar": "https://publications.europa.eu/resource/celex/32016R0679",
+      "eur_lex": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679",
+      "eur_lex_html": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+      "eur_lex_pdf": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32016R0679",
+      "national_transposition": "https://eur-lex.europa.eu/legal-content/EN/NIM/?uri=CELEX:32016R0679"
+    },
+    "national_measures_count": 0,
+    "number": 679,
+    "official_journal": {
+      "collection": "OJ-L",
+      "date_publication": "2016-05-04",
+      "number": "119",
+      "year": 2016
+    },
+    "repealed_by": [],
+    "repeals": [
+      {
+        "celex": "31995L0046",
+        "eur_lex_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995L0046"
+      }
+    ],
+    "sector": 3,
+    "short_titles": [
+      "gdpr, personal data, personal data protection"
+    ],
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679",
+    "subject_matters": [
+      {
+        "code": "ELSJ",
+        "label": "Area of freedom, security and justice",
+        "uri": "http://publications.europa.eu/resource/authority/subject-matter/ELSJ"
+      }
+    ],
+    "title": "Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of...",
+    "title_language": "en",
+    "transposition_deadline": "2020-05-25",
+    "type": "regulation",
+    "type_code": "REG",
+    "year": 2016
+  },
+  "celex": "32016R0679",
+  "observed_at_ms": 1789440329901,
+  "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | A unique internal identifier assigned to the execution record. |
-| `alexandria[].capability` | The specific capability string executed by the platform, such as law/act. |
-| `alexandria[].error.code` | A machine-readable string code identifying the error encountered during execution. |
-| `alexandria[].error.message` | A plain-text description explaining why the input was rejected or failed. |
-| `alexandria[].error.status` | The numeric HTTP status code associated with the error. |
-| `alexandria[].provider` | The name identifier of the underlying service handling the request. |
-| `alexandria[].workflowRunId` | A unique identifier tracking the automated workflow execution run. |
-
 ### Notes
 
-- You must provide either `celex` (e.g., 32016R0679), all three of `type`, `year`, and `number` (e.g., regulation 2016 679), or a valid EUR-Lex `url`.
-- The `language` parameter accepts two-letter ISO 639-1 language codes (such as 'en' or 'de') to control the language returned for titles and labels.
-- To access full act texts instead of metadata, refer to [eur-lex/law-act-text](/apis/eur-lex/law-act-text), or query [eur-lex/law-transposition](/apis/eur-lex/law-transposition) for national implementation details.
 - Data comes from EUR-Lex and is returned as the source publishes it.
 
 ### Pricing

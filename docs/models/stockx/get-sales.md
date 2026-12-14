@@ -2,13 +2,15 @@
 
 `stockx/get-sales` · data API · StockX · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Recent sale prices for a product or one size.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -64,14 +66,11 @@ Same call via the path form: `POST /v1/api/stockx/get-sales` with the body above
 
 ## Details
 
-This endpoint retrieves recent verified transaction history for a StockX product, including transaction amount, size, order type, and timestamp. It requires a product URL slug or UUID, with optional filters for a specific size variant, market region, and item count.
+Most recent verified sales of a StockX product (amount, size, time, order type), optionally for one size variant.
 
-### Use cases
+### When to use
 
-- Tracking recent clearance prices and transaction frequency for a specific sneaker or streetwear item.
-- Evaluating price variance across individual size variants of a single product.
-- Benchmarking recent secondary market transactions in USD or GBP.
-- Feeding real-time sales price data into resale pricing algorithms.
+Recent sale prices for a product or one size. The site exposes only the most recent `first` sales; there is no older-page cursor through the public operations.
 
 ### Request
 
@@ -95,67 +94,34 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "count": 5,
+  "country": "US",
+  "currency": "USD",
+  "first": 5,
+  "observed_at_ms": 1791621805470,
+  "product_id": "air-jordan-1-retro-high-og-royal-2026",
+  "resolved_id": "019c8c79-5b21-75a2-adb2-591768ff9b7c",
+  "sales": [
     {
-      "alexandriaId": "dbf6bc6b54cb0c036a80394b948e505fcbe35089f5df34329387a5a938863406",
-      "capability": "products/get_sales",
-      "error": {
-        "code": "not_found",
-        "message": "StockX has no product `featured`",
-        "status": 404
-      },
-      "feedbackRef": "aiYv-Yndpv9",
-      "feedbackToken": "v1.WyJkYmY2YmM2YjU0Y2IwYzAzNmE4MDM5NGI5NDhlNTA1ZmNiZTM1MDg5ZjVkZjM0MzI5Mzg3YTVhOTM4ODYzNDA2Iiwic3RvY2t4LWNvbSIsInByb2R1Y3RzL2dldF9zYWxlcyIsMTc5NzE1MDYxN10.cy...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "stockx-com",
-      "providerRequestId": "fdba61ee-2306-4b4d-b0e9-440f15bd267f",
-      "workflowRunId": "fdba61ee-2306-4b4d-b0e9-440f15bd267f"
+      "amount": 167,
+      "created_at": "2026-10-10T08:36:27.2Z",
+      "cursor": "MjAyNi0xMC0xMCAwODozNjoyNw==",
+      "order_type": "STANDARD",
+      "same_fees": true,
+      "size": "10.5",
+      "variant_id": "019c8c7c-35a7-793b-92b5-ea0f78326bc8"
     }
   ],
-  "creditsCost": 0
+  "variant_id": null
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing the provider response envelopes for the query. |
-| `alexandria[].capability` | The specific capability executed by the provider, such as products/get_sales. |
-| `alexandria[].error.code` | Machine-readable error category string, such as not_found. |
-| `alexandria[].error.message` | Descriptive text detailing why the request failed or why the item was missing. |
-| `alexandria[].error.status` | HTTP status code associated with the provider error, such as 404. |
-| `alexandria[].provider` | Identifier of the data provider fulfilling the request, returned as stockx-com. |
-| `alexandria[].providerRequestId` | Unique identifier assigned to trace the request execution. |
-| `creditsCost` | Total API credits deducted for executing this operation. |
-
 ### Notes
 
-- The `id` parameter requires a valid product slug or UUID; retrieve product and size variant UUIDs using [stockx/get-product](/apis/stockx/get-product) or discover items using [stockx/search-products](/apis/stockx/search-products).
-- Results only show the most recent transactions up to the limit passed in `first`; there is no cursor or page token available to retrieve older historical sales.
-- Currency formatting depends on the `country` parameter, which supports `US` for USD and `GB` for GBP.
 - Data comes from StockX and is returned as the source publishes it.
 
 ### Pricing

@@ -2,13 +2,15 @@
 
 `sam-gov/entities-get` · data API · SAM.gov · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You have UEIs or CAGE codes and want the registration records.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -58,14 +60,11 @@ Same call via the path form: `POST /v1/api/sam-gov/entities-get` with the body a
 
 ## Details
 
-This API retrieves SAM.gov entity registration records, including core entity data, assertions, and points of contact. Requests require at least one input identifier list: either one to ten UEIs or one to ten CAGE codes. Identifiers without a matching public registration are listed separately in the response.
+One to ten SAM.gov entity registrations by UEI or by CAGE code (the public Entity Management API, sections entityRegistration, coreData, assertions and pointsOfContact). Identifiers with no public registration are listed in not_found; when none is found the call fails with not_found.
 
-### Use cases
+### When to use
 
-- Look up complete registration records and assertions for a known vendor using its Unique Entity Identifier (UEI).
-- Retrieve core data and points of contact for up to ten entities using their CAGE codes in a single request.
-- Validate business structure, NAICS classifications, and government registration data before issuing contracts.
-- Verify whether a list of partner or subcontractor CAGE codes have active public records on SAM.gov.
+You have UEIs or CAGE codes and want the registration records.
 
 ### Request
 
@@ -87,47 +86,126 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "by": "uei_sam",
+  "count": 1,
+  "not_found": [],
+  "publication_id": "entity-information/v4:2026-10-18",
+  "records": [
     {
-      "alexandriaId": "b5acaf7015e4b9684759fbf9e74d556d9b4cf5ab3e4ede881237d3bba1e9394f",
-      "capability": "opportunities/entities_get",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: give uei_sam or cage_code",
-        "status": 400
+      "activation_date": "2026-01-09",
+      "business_types": [
+        {
+          "code": "27",
+          "description": "Self Certified Small Disadvantaged Business"
+        }
+      ],
+      "cage_code": "115S3",
+      "congressional_district": "07",
+      "country_of_incorporation_code": "USA",
+      "dba_name": null,
+      "electronic_business_poc": {
+        "address_line1": "10921 36TH AVE NE",
+        "address_line2": null,
+        "city": "SEATTLE",
+        "country_code": "USA",
+        "first_name": "Mary",
+        "last_name": "Moser",
+        "middle_initial": null,
+        "state_or_province_code": "WA",
+        "title": null,
+        "zip_code": "98125",
+        "zip_code_plus4": null
       },
-      "feedbackRef": "aL78vE5zmaY",
-      "feedbackToken": "v1.WyJiNWFjYWY3MDE1ZTRiOTY4NDc1OWZiZjllNzRkNTU2ZDliNGNmNWFiM2U0ZWRlODgxMjM3ZDNiYmExZTkzOTRmIiwic2FtLWdvdiIsIm9wcG9ydHVuaXRpZXMvZW50aXRpZXNfZ2V0IiwxNzk3MTUwNj...",
-      "provider": "sam-gov",
-      "providerRequestId": "9876fdb0-b2ab-4b0f-af74-807be932306e",
-      "workflowRunId": "9876fdb0-b2ab-4b0f-af74-807be932306e"
+      "entity_division_name": null,
+      "entity_start_date": "2021-04-01",
+      "entity_structure_code": "2J",
+      "entity_structure_desc": "Sole Proprietorship",
+      "entity_type_desc": "Business or Organization",
+      "entity_url": null,
+      "exclusion_status_flag": "N",
+      "exclusion_url": null,
+      "fiscal_year_end_close_date": "12/31",
+      "government_business_poc": {
+        "address_line1": "10921 36TH AVE NE",
+        "address_line2": null,
+        "city": "SEATTLE",
+        "country_code": "USA",
+        "first_name": "Mary",
+        "last_name": "Moser",
+        "middle_initial": null,
+        "state_or_province_code": "WA",
+        "title": null,
+        "zip_code": "98125",
+        "zip_code_plus4": null
+      },
+      "last_update_date": "2026-01-09",
+      "legal_business_name": "MOSERWORKS LLC",
+      "mailing_address": {
+        "address_line1": "10921 36TH AVE NE",
+        "address_line2": null,
+        "city": "SEATTLE",
+        "country_code": "USA",
+        "state_or_province_code": "WA",
+        "zip_code": "98125",
+        "zip_code_plus4": "7905"
+      },
+      "naics_list": [
+        {
+          "code": "541990",
+          "description": "All Other Professional, Scientific, and Technical Services",
+          "naics_exception": null,
+          "sba_small_business": "Y"
+        }
+      ],
+      "organization_structure_desc": null,
+      "physical_address": {
+        "address_line1": "10921 36TH AVE NE",
+        "address_line2": null,
+        "city": "SEATTLE",
+        "country_code": "USA",
+        "state_or_province_code": "WA",
+        "zip_code": "98125",
+        "zip_code_plus4": "7905"
+      },
+      "primary_naics": "541990",
+      "profit_structure_desc": "For Profit Organization",
+      "psc_list": [],
+      "publication_id": "entity-information/v4:2026-10-18",
+      "purpose_of_registration_code": "Z2",
+      "purpose_of_registration_desc": "All Awards",
+      "registration_date": "2025-01-20",
+      "registration_expiration_date": "2027-01-07",
+      "registration_status": "Active",
+      "retrieved_at": "2026-10-18T22:34:45Z",
+      "sba_business_types": [],
+      "sections_present": {
+        "assertions": true,
+        "core_data": true,
+        "points_of_contact": true
+      },
+      "source_record_id": "WM1KQNQGV7M9",
+      "source_url": "https://sam.gov/api/prod/entity-information/v4/entities?ueiSAM=WM1KQNQGV7M9",
+      "state_of_incorporation_code": "WA",
+      "submission_date": "2026-01-07",
+      "uei_sam": "WM1KQNQGV7M9",
+      "uei_status": "Active"
     }
   ],
-  "creditsCost": 0
+  "requested": [
+    "WM1KQNQGV7M9"
+  ],
+  "retrieved_at": "2026-10-18T22:34:45Z",
+  "source_url": "https://sam.gov/api/prod/entity-information/v4/entities?ueiSAM=WM1KQNQGV7M9&includeSections=entityRegistration,coreData,assertions,pointsOfContact&page=0&siz...",
+  "total_records": 1
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique internal identifier for the execution record. |
-| `alexandria[].capability` | The specific service capability executed, such as opportunities/entities_get. |
-| `alexandria[].error.code` | Standard error code string identifying the issue encountered during execution. |
-| `alexandria[].error.message` | Detailed message explaining why the query failed, such as missing required inputs. |
-| `alexandria[].error.status` | HTTP status code representing the outcome of the capability request. |
-| `alexandria[].provider` | The data provider identifier handling the request. |
-| `alexandria[].workflowRunId` | Unique tracking ID for the workflow run handling the query. |
-
 ### Notes
 
-- Every request requires either uei_sam or cage_code containing between 1 and 10 identifier strings; sending an empty object results in an invalid_option error.
-- If none of the supplied identifiers have public entity registrations, the API fails with a not_found error.
-- To find entity identifiers by name, location, or keyword instead of direct ID lookup, use [sam-gov/entities-search](/apis/sam-gov/entities-search).
 - Data comes from SAM.gov and is returned as the source publishes it.
 
 ### Pricing

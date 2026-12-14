@@ -2,13 +2,15 @@
 
 `europepmc/full-text` · data API · Europe PMC · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Read an article's methods, results or data-availability statement when `search` or `get` shows `full_text: available`.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -60,14 +62,11 @@ Same call via the path form: `POST /v1/api/europepmc/full-text` with the body ab
 
 ## Details
 
-This API retrieves parsed plain-text full content, figure captions, and structured tables from open-access Europe PMC articles and preprints. Requests require an article identifier such as a PMID, PMCID, DOI, or preprint ID, or a supported direct URL. Output can be filtered to specific manuscript sections and truncated by character limits.
+Full text of one open-access article or preprint from Europe PMC's JATS XML, as plain-text sections (introduction, methods, results, discussion, conclusions, data availability, acknowledgements, supplementary, other) with their headings, plus the abstract, figure captions and tables as rows of cells. Text is returned only when Europe PMC lists the article as open access under CC0, CC BY, CC BY-SA or CC BY-ND and the article's own licence statement agrees; otherwise `availability` is `license_restricted` (CC BY-NC variants, free-to-read only) or `not_available` (no open full text) with a message and the europepmc.org link, and no text. This covers PMC articles and the preprints whose full text only Europe PMC holds (bioRxiv, medRxiv, Research Square). `sections` picks parts (`abstract`, `introduction`, `methods`, `results`, `discussion`, `conclusions`, `data_availability`, `acknowledgements`, `supplementary`, `other`, `figures`, `tables`, in any common spelling) and `max_chars` caps the total; when the article has no part of a requested kind, `message` says so and lists the parts it has. `attribution` is the credit line the licence requires. Unknown identifiers are `not_found`.
 
-### Use cases
+### When to use
 
-- Extracting methodology sections to evaluate experimental protocols and reagent details.
-- Retrieving data availability statements to locate associated repositories and accession codes.
-- Parsing tables as structured rows of cells for systematic data extraction pipelines.
-- Fetching figure captions and discussion sections for specialized biomedical text mining.
+Read an article's methods, results or data-availability statement when `search` or `get` shows `full_text: available`. For anything else, `get` returns the abstract and links.
 
 ### Request
 
@@ -91,49 +90,48 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "abstract": "Introduction\n\nThe role of population-wide smoking cessation campaigns is uncertain as smoking prevalence reaches historically low levels. We examined whether...",
+  "attribution": {
+    "terms_url": "https://www.ebi.ac.uk/about/terms-of-use",
+    "text": "Jackson SE, Brown J. Are population-wide mass media campaigns still relevant in an era of low smoking prevalence? Insights from the Power to Quit campaign in..."
+  },
+  "availability": "available",
+  "characters": 3000,
+  "doi": "10.64898/2026.09.14.26362985",
+  "europepmc_url": "https://europepmc.org/article/PPR/PPR1319985",
+  "figures": [],
+  "id": "PPR:PPR1319985",
+  "license": {
+    "commercial_reuse": true,
+    "name": "CC BY",
+    "statement": "https://creativecommons.org/licenses/by/4.0/This work is licensed under a CC BY 4.0 International license.",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "max_chars": 3000,
+  "message": null,
+  "observed_at_ms": 1792530593088,
+  "pmcid": null,
+  "pmid": null,
+  "sections": [
     {
-      "alexandriaId": "9c92cc00086114bb84e75e7f199acc4742b5890bc535e5e6e19a9054d505ee3e",
-      "capability": "publications/full_text",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: id: give `id` (PMID, PMCID, PPR ID, DOI or SOURCE:ID) or `url`",
-        "status": 400
-      },
-      "feedbackRef": "aj-SaLcuS38",
-      "feedbackToken": "v1.WyI5YzkyY2MwMDA4NjExNGJiODRlNzVlN2YxOTlhY2M0NzQyYjU4OTBiYzUzNWU1ZTZlMTlhOTA1NGQ1MDVlZTNlIiwiZXVyb3BlcG1jLW9yZyIsInB1YmxpY2F0aW9ucy9mdWxsX3RleHQiLDE3OTcxNj...",
-      "provider": "europepmc-org",
-      "providerRequestId": "28c5a232-8621-4213-8346-5e982885b435",
-      "workflowRunId": "28c5a232-8621-4213-8346-5e982885b435"
+      "kind": "introduction",
+      "text": "Mass media tobacco control campaigns are an effective population-level intervention for increasing smoking cessation activity.1 However, in a context where s...",
+      "title": "Introduction"
     }
   ],
-  "creditsCost": 0
+  "source": "preprint",
+  "tables": [],
+  "title": "Are population-wide mass media campaigns still relevant in an era of low smoking prevalence? Insights from the Power to Quit campaign in England",
+  "truncated": true
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | Array containing execution results and metadata for the requested publication full-text query. |
-| `alexandria[].alexandriaId` | Unique internal identifier string assigned to this specific execution result. |
-| `alexandria[].capability` | The specific API capability executed, represented here as 'publications/full_text'. |
-| `alexandria[].error` | An object detailing any validation or processing error encountered during the call. |
-| `alexandria[].error.code` | Machine-readable status code describing the error category, such as 'invalid_option'. |
-| `alexandria[].error.message` | Human-readable explanation of why the request failed or what required parameters were omitted. |
-| `alexandria[].error.status` | Standard HTTP status code representing the error state, such as 400. |
-| `alexandria[].provider` | Identifier string for the source organization providing the data, such as 'europepmc-org'. |
-| `alexandria[].workflowRunId` | UUID string identifying the specific execution run of the request workflow. |
-
 ### Notes
 
-- You must supply either an `id` (PMID, PMCID, PPR ID, DOI, or SOURCE:ID) or an article `url`; omitting both results in a 400 `invalid_option` error.
-- Full text is returned only for articles under CC0, CC BY, CC BY-SA, or CC BY-ND licenses; others return empty text with an availability status of `license_restricted` or `not_available`.
-- You can verify if full text is available or inspect citation metadata first using [europepmc/get](/apis/europepmc/get) or [europepmc/search](/apis/europepmc/search).
 - Data comes from Europe PMC and is returned as the source publishes it.
 
 ### Pricing

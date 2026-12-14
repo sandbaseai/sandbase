@@ -2,13 +2,15 @@
 
 `fireround/news-latest` · data API · Fireround · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 The latest startup funding news: articles from press and newswires about the rounds Fireround tracks, newest first, each with its publisher, date, and the rounds it reports (company, amount, stage, lead investors).
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

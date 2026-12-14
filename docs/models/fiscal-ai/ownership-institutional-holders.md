@@ -2,13 +2,15 @@
 
 `fiscal-ai/ownership-institutional-holders` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Call to see who institutionally owns a company and who moved last quarter.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -68,14 +70,11 @@ Same call via the path form: `POST /v1/api/fiscal-ai/ownership-institutional-hol
 
 ## Details
 
-Returns institutional ownership data for a company during a specified reporting quarter, reporting one holder per row along with quarter-end report dates and actual SEC filing dates. Requests require at least one company identifier, such as `fscl`, `companyKey`, `ticker`, `cusip`, `isin`, `figi`, or `cik`. If omitted, historical quarters can be queried using `year` and `quarter` parameters.
+One institutional holder per row, for one reported quarter. Paginated: the body also carries a `pagination` block with page, pageSize, totalCount, totalPages, hasNextPage and hasPreviousPage.
 
-### Use cases
+### When to use
 
-- Identify which institutional investment managers hold equity in a specific public company.
-- Track quarter-over-quarter position shifts and changes in institutional ownership levels.
-- Inspect the lag between the quarter-end report date and the actual Form 13F filing date.
-- Retrieve historical institutional shareholder breakdowns for past financial quarters.
+Call to see who institutionally owns a company and who moved last quarter. 13F data lags: the report date is the quarter end, the filing date is up to 45 days later, and both are returned so the lag is visible.
 
 ### Request
 
@@ -107,45 +106,32 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "d1a0249936937b393607e53fd0bdfae566faba3ec2a64d3f9a026b2d6e57ac78",
-      "capability": "ownership/institutional-holders",
-      "error": {
-        "code": "missing_option",
-        "message": "ownership/institutional-holders requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
-        "status": 400
-      },
-      "feedbackRef": "aaoJAdWInJu",
-      "feedbackToken": "v1.WyJkMWEwMjQ5OTM2OTM3YjM5MzYwN2U1M2ZkMGJkZmFlNTY2ZmFiYTNlYzJhNjRkM2Y5YTAyNmIyZDZlNTdhYzc4IiwiZmlzY2FsLWFpIiwib3duZXJzaGlwL2luc3RpdHV0aW9uYWwtaG9sZGVycyIsMT...",
-      "provider": "fiscal-ai"
+      "holderId": "<holderId>",
+      "holderName": "<holderName>",
+      "cik": "<cik>",
+      "reportDate": "<reportDate>",
+      "filingDate": "<filingDate>",
+      "shares": 0,
+      "currency": "<currency>",
+      "value": 0,
+      "sharesChange": 0,
+      "sharesChangePercent": 0,
+      "valueChange": 0,
+      "percentOfSharesOutstanding": 0,
+      "sources": []
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | Array containing response objects or operation statuses for the executed request. |
-| `alexandria[].alexandriaId` | Unique execution identifier assigned to the specific query transaction. |
-| `alexandria[].capability` | The name of the API capability evaluated, here set to 'ownership/institutional-holders'. |
-| `alexandria[].error.code` | Short code identifying the reason for request failure, such as 'missing_option'. |
-| `alexandria[].error.message` | Human-readable description explaining the error and any missing required parameters. |
-| `alexandria[].error.status` | Standard HTTP error status code representing the outcome of the request. |
-| `alexandria[].provider` | Data provider providing the endpoint response, set to 'fiscal-ai'. |
-
 ### Notes
 
-- At least one identifier must be provided (`fscl`, `companyKey`, `ticker`, `cusip`, `isin`, `figi`, or `cik`). Passing `ticker` requires also supplying `exchange`.
-- Results are paginated up to 250 records per page using `pageNumber` and `pageSize`, and successful responses include a `pagination` block with offset and navigation flags.
-- To view holdings grouped by the investor rather than the company, query [fiscal-ai/ownership-holder-holdings](/apis/fiscal-ai/ownership-holder-holdings), or check [fiscal-ai/ownership-insider-holders](/apis/fiscal-ai/ownership-insider-holders) for insider positions.
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

@@ -2,13 +2,15 @@
 
 `doi/registration-agency` · data API · DOI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Triage a list of DOIs before fetching metadata: which are real, and which agency's metadata service will answer.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -63,14 +65,11 @@ Same call via the path form: `POST /v1/api/doi/registration-agency` with the bod
 
 ## Details
 
-The DOI Registration Agency API identifies which registration agency (such as Crossref, DataCite, or mEDRA) manages a given set of DOIs. It accepts an array of 1 to 50 DOIs and returns the registration details or status for each identifier. Use this endpoint to verify DOIs and determine where to direct subsequent metadata queries.
+Which registration agency (Crossref, DataCite, mEDRA, JaLC, EIDR, KISTI, ...) registered each DOI, for up to 50 DOIs in one `GET /doiRA/{a},{b},...` request. Unregistered DOIs are reported per row; the call fails with `not_found` only when none of them is registered.
 
-### Use cases
+### When to use
 
-- Verify whether submitted DOI strings are actively registered before running downstream ingestion pipelines.
-- Route metadata lookup jobs to the specific registration agency responsible for each DOI.
-- Filter out invalid or unregistered DOIs from bibliographic reference lists.
-- Categorize research outputs and datasets across Crossref, DataCite, and regional DOI agencies.
+Triage a list of DOIs before fetching metadata: which are real, and which agency's metadata service will answer.
 
 ### Request
 
@@ -91,46 +90,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "observed_at_ms": 1790282603266,
+  "registered_count": 2,
+  "requested_count": 3,
+  "results": [
     {
-      "alexandriaId": "dccea4bb10caa104705728a6ccae2ca4556a48fb91b61adf993f2543db63aef5",
-      "capability": "identifiers/registration_agency",
-      "error": {
-        "code": "invalid_option",
-        "message": "doi-org/registration_agency: data/dois/0 must NOT have fewer than 7 characters.",
-        "status": 400
-      },
-      "feedbackRef": "ad3kShWTcKh",
-      "feedbackToken": "v1.WyJkY2NlYTRiYjEwY2FhMTA0NzA1NzI4YTZjY2FlMmNhNDU1NmE0OGZiOTFiNjFhZGY5OTNmMjU0M2RiNjNhZWY1IiwiZG9pLW9yZyIsImlkZW50aWZpZXJzL3JlZ2lzdHJhdGlvbl9hZ2VuY3kiLDE3OT...",
-      "provider": "doi-org"
+      "doi": "10.1038/nature12373",
+      "registration_agency": "Crossref",
+      "state": "registered",
+      "upstream_status": null
     }
   ],
-  "creditsCost": 0
+  "source_url": "https://doi.org/doiRA/10.1038/nature12373,10.5438/0012,10.9999/does-not-exist-xyz"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of response objects containing query results or error reports. |
-| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier for the request record. |
-| `alexandria[].capability` | The internal capability string describing the operation that was performed. |
-| `alexandria[].error.code` | Machine-readable error classification string if the request or parameter validation failed. |
-| `alexandria[].error.message` | Human-readable explanation of why the input or request was rejected. |
-| `alexandria[].error.status` | Standard HTTP error status integer returned for the failure. |
-| `alexandria[].feedbackRef` | Alphanumeric reference key used for support and query diagnostics. |
-| `alexandria[].provider` | Identifier of the provider system that handled the verification request. |
-
 ### Notes
 
-- The request parameter `dois` accepts a minimum of 1 and a maximum of 50 DOI strings per call.
-- Each individual DOI string must be at least 7 characters in length.
-- After resolving which agency manages a DOI, retrieve its bibliographic records using [doi/metadata](/apis/doi/metadata).
 - Data comes from DOI and is returned as the source publishes it.
 
 ### Pricing

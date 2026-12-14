@@ -2,13 +2,15 @@
 
 `hyperliquid/recent-trades` · data API · Hyperliquid · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Latest prints for a coin from markets.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -86,25 +88,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "coin": "BTC",
+  "coin": "ETH",
   "count": 10,
-  "observed_at_ms": 1790118555767,
+  "observed_at_ms": 1797196934504,
   "trades": [
     {
-      "coin": "BTC",
-      "hash": "0x91329d669b63845692ac0444fe0bf70202eb004c3666a32834fb48b95a675e41",
-      "px": "86472.0",
+      "coin": "ETH",
+      "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "px": "1479.0",
       "side": "B",
-      "sz": "0.00325",
-      "tid": 610637312180163,
-      "time": 1790118554051,
-      "url": "https://app.hyperliquid.xyz/explorer/tx/0x91329d669b63845692ac0444fe0bf70202eb004c3666a32834fb48b95a675e41",
+      "sz": "0.052",
+      "tid": 676183199790727,
+      "time": 1797196934008,
+      "url": null,
       "users": [
-        "0x785ea23df7740584127b290a695ac766f498317e"
+        "0x0c684f333a7e120bce61383da670bbb0157e82d0"
       ]
     }
   ]

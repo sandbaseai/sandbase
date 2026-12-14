@@ -2,13 +2,15 @@
 
 `eodhd/corporate-actions-dividends` · data API · EODHD · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.2 per call · **Modes:** sync
+**Price:** about $0.2 per call · **Modes:** sync
 
 List dividends paid by one stock or fund: ex-date, declaration, record and payment dates, adjusted and unadjusted amount, and currency.
 
 ## Pricing
 
-- **$0.2 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.2)`
 
 ## Call it
 
@@ -90,19 +92,19 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 [
   {
-    "date": "<date>",
-    "declarationDate": "<declarationDate>",
-    "recordDate": "<recordDate>",
-    "paymentDate": "<paymentDate>",
-    "period": "<period>",
-    "value": 0,
-    "unadjustedValue": 0,
-    "currency": "<currency>"
+    "currency": "USD",
+    "date": "1987-05-11",
+    "declarationDate": "1987-04-22",
+    "paymentDate": "1987-06-15",
+    "period": null,
+    "recordDate": "1987-05-15",
+    "unadjustedValue": 0.12096,
+    "value": 0.00054
   }
 ]
 ```

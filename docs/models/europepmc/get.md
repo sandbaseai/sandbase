@@ -2,13 +2,15 @@
 
 `europepmc/get` · data API · Europe PMC · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Read one paper's abstract and metadata, check whether it was retracted or has a published version, or find which grants funded it.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -58,14 +60,11 @@ Same call via the path form: `POST /v1/api/europepmc/get` with the body above mi
 
 ## Details
 
-This API retrieves detailed metadata for a single Europe PMC publication, preprint, or article. It returns fields such as the title, abstract, authors with ORCID identifiers, citation count, funding grants, retraction status, and links to full text and related versions. Requests require either an identifier (`id`) like a PMID, PMCID, DOI, or preprint ID, or a supported article URL (`url`).
+One Europe PMC record by PMID, PMCID, Europe PMC preprint ID, DOI or article URL (europepmc.org, PubMed, PMC, doi.org, bioRxiv, medRxiv): title, authors with ORCID iDs and affiliations, journal or preprint server with volume, issue and pages, publication date and types, the abstract, keywords, MeSH terms, chemicals, funding grants, the licence and whether `full_text` can return the text, full-text links (Europe PMC, publisher, DOI), citation count, retraction status, and linked records: a preprint's published version, an article's preprint, retraction notices, errata and comments. A DOI resolves to the Europe PMC record that carries it. Unknown identifiers are `not_found`.
 
-### Use cases
+### When to use
 
-- Look up the abstract and author list of a research paper using its PMID or DOI.
-- Check whether a publication has been retracted, amended, or linked to an erratum notice.
-- Determine which grants and funding organizations supported a specific study.
-- Identify if an early preprint has an associated peer-reviewed published version.
+Read one paper's abstract and metadata, check whether it was retracted or has a published version, or find which grants funded it. Use the `id` from `search` or any PMID, PMCID, PPR ID or DOI the user gives.
 
 ### Request
 
@@ -87,48 +86,97 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "abstract": "Like many organisms the fungal pathogen Candida albicans senses changes in the environmental CO(2) concentration. This response involves two major proteins: ...",
+  "attribution": {
+    "terms_url": "https://www.ebi.ac.uk/about/terms-of-use",
+    "text": "Europe PMC (https://europepmc.org), EMBL-EBI. Cite: Europe PMC in 2023, Nucleic Acids Research 52(D1):D1668-D1676 (2024), https://doi.org/10.1093/nar/gkad1085"
+  },
+  "author_count": 12,
+  "authors": [
     {
-      "alexandriaId": "5c4d7c44f70c4faaa12a115c01bace96f346bb8b38e5975a079f6c0125864f08",
-      "capability": "publications/get",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: id: give `id` (PMID, PMCID, PPR ID, DOI or SOURCE:ID) or `url`",
-        "status": 400
-      },
-      "feedbackRef": "aIE6lTNq6Lk",
-      "feedbackToken": "v1.WyI1YzRkN2M0NGY3MGM0ZmFhYTEyYTExNWMwMWJhY2U5NmYzNDZiYjhiMzhlNTk3NWEwNzlmNmMwMTI1ODY0ZjA4IiwiZXVyb3BlcG1jLW9yZyIsInB1YmxpY2F0aW9ucy9nZXQiLDE3OTcxNjc3OTld.D...",
-      "provider": "europepmc-org",
-      "providerRequestId": "9ad566d5-c21c-46c8-8f1c-ffa1bec303b1",
-      "workflowRunId": "9ad566d5-c21c-46c8-8f1c-ffa1bec303b1"
+      "affiliations": [
+        "School of Biosciences, University of Kent, Canterbury, United Kingdom."
+      ],
+      "name": "Cottier F",
+      "orcid": null
     }
   ],
-  "creditsCost": 0
+  "chemicals": [
+    {
+      "name": "YTA12 protein, S cerevisiae",
+      "registry_number": "EC 3.6.1.-"
+    }
+  ],
+  "cited_by_count": 47,
+  "database_links": [],
+  "doi": "10.1371/journal.ppat.1002485",
+  "europepmc_url": "https://europepmc.org/article/MED/22253597",
+  "full_text": "available",
+  "full_text_links": [
+    {
+      "availability": "Subscription required",
+      "format": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1371/journal.ppat.1002485"
+    }
+  ],
+  "grants": [
+    {
+      "agency": "NIAID NIH HHS",
+      "grant_id": "R21 AI071134"
+    }
+  ],
+  "has_references": true,
+  "id": "MED:22253597",
+  "journal": {
+    "abbreviation": "PLoS Pathog",
+    "essn": "1553-7374",
+    "issn": "1553-7366",
+    "issue": "1",
+    "pages": "e1002485",
+    "title": "PLoS pathogens",
+    "volume": "8"
+  },
+  "keywords": [],
+  "language": "eng",
+  "license": {
+    "commercial_reuse": true,
+    "name": "CC BY"
+  },
+  "mesh_terms": [
+    {
+      "descriptor": "Phagosomes",
+      "major_topic": false,
+      "qualifiers": [
+        "genetics"
+      ]
+    }
+  ],
+  "observed_at_ms": 1792530588071,
+  "open_access": true,
+  "pmcid": "PMC3257301",
+  "pmid": "22253597",
+  "publication_date": "2012-01-12",
+  "publication_types": [
+    "Research Support, Non-U.S. Gov't"
+  ],
+  "publisher": null,
+  "related": [],
+  "retracted": false,
+  "source": "pubmed",
+  "text_mined_accession_types": [],
+  "title": "The bZIP transcription factor Rca1p is a central regulator of a novel CO₂ sensing pathway in yeast.",
+  "version": null,
+  "year": 2012
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | A list of execution status objects and provider results for the request. |
-| `alexandria[].alexandriaId` | A unique internal tracking hash for the executed request. |
-| `alexandria[].capability` | The specific capability invoked, here set to 'publications/get'. |
-| `alexandria[].error.code` | A machine-readable error code indicating why the request failed, such as 'invalid_option'. |
-| `alexandria[].error.message` | A human-readable explanation of the validation or processing failure. |
-| `alexandria[].error.status` | The HTTP status code associated with the error condition. |
-| `alexandria[].provider` | The backend data service providing the record, such as 'europepmc-org'. |
-| `alexandria[].providerRequestId` | The unique request identifier assigned by the provider execution. |
-
 ### Notes
 
-- You must supply either `id` (e.g., PMID, PMCID, PPR ID, DOI) or `url`; leaving both empty results in a 400 validation error.
-- Recognized `url` domains include europepmc.org, pubmed.ncbi.nlm.nih.gov, pmc.ncbi.nlm.nih.gov, doi.org, biorxiv.org, and medrxiv.org.
-- Identifiers can be discovered using [europepmc/search](/apis/europepmc/search), and if full-text availability is confirmed in the record, content can be retrieved via [europepmc/full-text](/apis/europepmc/full-text).
 - Data comes from Europe PMC and is returned as the source publishes it.
 
 ### Pricing

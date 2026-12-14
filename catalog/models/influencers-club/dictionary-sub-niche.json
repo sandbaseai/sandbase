@@ -48,8 +48,10 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.001
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001
   },
   "readme": "# Influencers.club Dictionary Sub Niche API\n\nThe Influencers.club Dictionary Sub Niche API returns a standardized list of creator sub-niche classification labels. It accepts optional parameters to filter results by search keyword, target platform, and pagination offset. Responses are delivered as a flat JSON array of strings.\n\n## Use cases\n\n- Populate category filter dropdowns and multi-select menus in creator search dashboards.\n- Validate creator specialty tags against standardized taxonomy labels before indexing.\n- Power autocomplete suggestions as users type creator niche search terms.\n- Map granular creator categories to platform-specific taxonomy alongside top-level niches.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/influencers-club/dictionary-sub-niche\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `search` | string | No | Search. |\n| `offset` | number | No | Offset. |\n| `platform` | string | No | Platform. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n[\n  \"3D Modeling\"\n]\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `[]` | A creator sub-niche classification label returned as a plain text string. |\n\n## Notes\n\n- Accepts optional JSON request parameters: string 'search' for keyword matching, string 'platform' for platform-specific taxonomies, and integer 'offset' for pagination.\n- Returns an empty array [] if no sub-niches match the provided search or platform criteria.\n- For top-level creator categories, query the related [influencers-club/dictionary-niche](/apis/influencers-club/dictionary-niche) endpoint.\n- Data comes from Influencers.club and is returned as the source publishes it.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/influencers-club/dictionary-sub-niche",

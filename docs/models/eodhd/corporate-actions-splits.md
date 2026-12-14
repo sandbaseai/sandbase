@@ -2,13 +2,15 @@
 
 `eodhd/corporate-actions-splits` · data API · EODHD · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.2 per call · **Modes:** sync
+**Price:** about $0.2 per call · **Modes:** sync
 
 List stock splits, reverse splits, and share reorganisations for one instrument with the exact ratio.
 
 ## Pricing
 
-- **$0.2 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.2)`
 
 ## Call it
 
@@ -90,13 +92,13 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 [
   {
-    "date": "<date>",
-    "split": "<split>"
+    "date": "1987-06-16",
+    "split": "2.000000/1.000000"
   }
 ]
 ```

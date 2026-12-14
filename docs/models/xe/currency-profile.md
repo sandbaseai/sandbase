@@ -2,13 +2,15 @@
 
 `xe/currency-profile` · data API · XE · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Reference facts about a currency.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -86,7 +88,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -94,58 +96,56 @@ Example response published by the data provider, trimmed: lists keep their first
     {
       "frequency": "freq",
       "unit": "major",
-      "value": "5"
+      "value": "1000"
     }
   ],
   "central_bank": {
-    "name": "European Central Bank",
-    "url": "https://www.ecb.eu"
+    "name": "Bank of Japan",
+    "url": "https://www.boj.or.jp"
   },
-  "central_bank_rate": 0.0425,
-  "code": "EUR",
+  "central_bank_rate": 0.0125,
+  "code": "JPY",
   "coins": [
     {
       "frequency": "freq",
-      "unit": "minor",
-      "value": "5"
+      "unit": "major",
+      "value": "1"
     }
   ],
-  "country": "Euro Member Countries",
-  "description_html": "<p>\r\nThe central bank in Europe is called the European Central Bank (ECB). Currently, 17 EU member states have adopted the Euro. It is the second-most traded...",
-  "inflation_rate": 0.015,
+  "country": "Japan",
+  "description_html": "<p><strong>Importance of the Japanese Yen</strong>\r\n<br />\r\nThe Japanese Yen is the third most traded currency in the world, and the most heavily traded curr...",
+  "inflation_rate": 0.005,
   "is_crypto": false,
   "is_tradable": true,
   "minor_unit": {
-    "label": "1/100 = cent",
-    "symbol": "cent",
+    "label": "1/100 = Sen",
+    "symbol": "sen",
     "symbol_on_right": true
   },
-  "name": "Euro",
-  "nicknames": [
-    "Ege (Finnish)"
-  ],
-  "observed_at_ms": 1791138157658,
-  "plural_name": "Euros",
+  "name": "Japanese Yen",
+  "nicknames": [],
+  "observed_at_ms": 1797197075766,
+  "plural_name": "Yen",
   "popular_rates": [
     {
       "from": "EUR",
-      "percentage_change": 4.5365354305984166e-05,
-      "rate": 1.1257833595765894,
-      "rate_change": 5.106924420461567e-05,
+      "percentage_change": -0.00045864878289106185,
+      "rate": 1.0782767342714366,
+      "rate_change": -0.0004947772407726259,
       "to": "USD",
-      "trend": "up"
+      "trend": "down"
     }
   ],
-  "slug": "eur-euro",
-  "source_url": "https://www.xe.com/en-us/currency/eur-euro/",
-  "symbol": "€",
+  "slug": "jpy-japanese-yen",
+  "source_url": "https://www.xe.com/en-us/currency/jpy-japanese-yen/",
+  "symbol": "¥",
   "symbol_on_right": false,
   "top_conversion": {
-    "from": "EUR",
+    "from": "JPY",
     "to": "USD"
   },
   "users": [
-    "Euro Member Countries"
+    "Japan"
   ]
 }
 ```

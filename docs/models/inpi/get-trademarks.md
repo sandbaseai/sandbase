@@ -2,13 +2,15 @@
 
 `inpi/get-trademarks` · data API · INPI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 After search_trademarks, or when the office code + application number is known.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -63,14 +65,11 @@ Same call via the path form: `POST /v1/api/inpi/get-trademarks` with the body ab
 
 ## Details
 
-The INPI Get Trademarks API retrieves comprehensive trademark records, including registration statuses, filing dates, Nice classifications, applicant information, and mark image URLs. It requires an array of up to 20 trademark identifiers, formatted as an office code followed by the application number. It is intended for batch lookups of known registrations or as a follow-up to trademark search queries.
+Full trademark records for up to 20 site identifiers (FR5275249, EM019408702, WO1936936) from the JSON detail-by-id endpoint: status, dates, Nice classes with goods and services text, applicants, current holders (FR), representatives and the mark image URL.
 
-### Use cases
+### When to use
 
-- Retrieve current legal status and renewal dates for specific French, European, or WIPO trademarks.
-- Extract registered Nice class numbers and associated goods and services text for trademark clearance checks.
-- Fetch trademark applicant and legal representative details for portfolio auditing.
-- Download mark image URLs to display registered logos in trademark management tools.
+After search_trademarks, or when the office code + application number is known.
 
 ### Request
 
@@ -91,46 +90,72 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "count": 1,
+  "items": [
     {
-      "alexandriaId": "77fcf7230ee31c770d866c2df6fe0e81465e16d974453682be1c505cdcf8b5d2",
-      "capability": "intellectual-property-registers/get_trademarks",
-      "error": {
-        "code": "invalid_option",
-        "message": "data-inpi-fr/get_trademarks: data/ids/0 must NOT have fewer than 3 characters.",
-        "status": 400
-      },
-      "feedbackRef": "apvBg3MEXOD",
-      "feedbackToken": "v1.WyI3N2ZjZjcyMzBlZTMxYzc3MGQ4NjZjMmRmNmZlMGU4MTQ2NWUxNmQ5NzQ0NTM2ODJiZTFjNTA1Y2RjZjhiNWQyIiwiZGF0YS1pbnBpLWZyIiwiaW50ZWxsZWN0dWFsLXByb3BlcnR5LXJlZ2lzdGVycy...",
-      "provider": "data-inpi-fr"
+      "applicants": [
+        {
+          "city": "Neuilly-sur-Seine",
+          "country": "FR",
+          "identifier": "542052766",
+          "name": "CHANEL"
+        }
+      ],
+      "application_date": "2025-12-30",
+      "application_language": "fr",
+      "application_number": "5212927",
+      "expiry_date": "2035-12-30",
+      "goods_services": [
+        {
+          "description": "Produits cosmétiques et préparations de toilette non médicamenteux ; produits de parfumerie ; huiles essentielles ; eau de Cologne ; eau de parfum ; eau de t...",
+          "nice_class": "3"
+        }
+      ],
+      "holders": [
+        {
+          "city": null,
+          "country": null,
+          "identifier": "542052766",
+          "name": "CHANEL"
+        }
+      ],
+      "id": "FR5212927",
+      "image_url": "https://data.inpi.fr/image/marques/FR5212927",
+      "last_record_kind": "Enregistrement avec modification",
+      "mark_feature": "Word",
+      "mark_kind": null,
+      "mark_name": "COCO CHANEL",
+      "nice_classes": [
+        "3"
+      ],
+      "office": "FR",
+      "opposition_period_end_date": null,
+      "publication_date": "2026-05-15",
+      "registration_date": "2026-05-15",
+      "registration_number": null,
+      "representatives": [],
+      "status": "Marque enregistrée",
+      "url": "https://data.inpi.fr/marques/FR5212927"
     }
   ],
-  "creditsCost": 0
+  "kind": "trademark",
+  "last_update": {
+    "eu": "2026-09-18T03:25:13Z",
+    "fr": "2026-09-18T03:23:57Z",
+    "wo": "2026-09-18T03:27:51Z"
+  },
+  "missing_ids": [],
+  "observed_at_ms": 1790188943255,
+  "source": "data.inpi.fr"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of response objects containing transaction metadata, registry results, or execution errors. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier assigned to the execution record. |
-| `alexandria[].capability` | Name of the registry capability executed for the request. |
-| `alexandria[].error.code` | Machine-readable error identifier indicating the reason for failure. |
-| `alexandria[].error.message` | Human-readable explanation of the validation or processing error. |
-| `alexandria[].error.status` | HTTP status code integer associated with the error condition. |
-| `alexandria[].feedbackRef` | Short tracking reference string associated with the execution feedback entry. |
-| `alexandria[].provider` | Identifier of the data provider source fulfilling the request. |
-
 ### Notes
 
-- Each identifier string in `ids` must begin with a valid office code (FR, EM, or WO) followed by the application number and must be at least 3 characters long.
-- A single request accepts a maximum of 20 trademark identifiers in the `ids` array.
-- To look up trademark numbers by company name, mark text, or registration criteria, use [inpi/search-trademarks](/apis/inpi/search-trademarks).
 - Data comes from INPI and is returned as the source publishes it.
 
 ### Pricing

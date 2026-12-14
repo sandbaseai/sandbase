@@ -4,9 +4,9 @@ Call 3 European Central Bank endpoints through SandBase with one API key: no sep
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`ecb/fx-rates`](../models/ecb/fx-rates.md) | Official ECB EUR exchange rates (e.g. | $0.01 per call |
-| [`ecb/search-dataflows`](../models/ecb/search-dataflows.md) | Finding which ECB dataflow holds a statistic, or which dimension codes make up a series key, before calling series. | $0.01 per call |
-| [`ecb/series`](../models/ecb/series.md) | Euro area statistics from the ECB: €STR (EST B.EU000A2X2A25.WT), key ECB interest rates (FM B.U2.EUR.4F.KR.MRR_FR.LEV, DFR, MLFR), HICP… | $0.01 per call |
+| [`ecb/fx-rates`](../models/ecb/fx-rates.md) | Official ECB EUR exchange rates (e.g. | about $0.01 per call |
+| [`ecb/search-dataflows`](../models/ecb/search-dataflows.md) | Finding which ECB dataflow holds a statistic, or which dimension codes make up a series key, before calling series. | about $0.01 per call |
+| [`ecb/series`](../models/ecb/series.md) | Euro area statistics from the ECB: €STR (EST B.EU000A2X2A25.WT), key ECB interest rates (FM B.U2.EUR.4F.KR.MRR_FR.LEV, DFR, MLFR), HICP… | about $0.01 per call |
 
 ## Quick start
 

@@ -2,13 +2,15 @@
 
 `pubmed/summaries` · data API · PubMed · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Batch lookup of bibliographic metadata for known ids (from `search`, `related`, a reference list or a DOI resolved with `resolve_ids`).
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -64,14 +66,11 @@ Same call via the path form: `POST /v1/api/pubmed/summaries` with the body above
 
 ## Details
 
-This API retrieves bibliographic metadata summaries for up to 50 PubMed or PubMed Central records in a single request. It requires a list of numeric PMIDs or PMCIDs and accepts an optional database parameter specifying either pubmed or pmc. Returned data includes article titles, author names, publication dates, journal citations, DOIs, and citation counts.
+Document summaries for up to 50 PMIDs (or PMCIDs with `db=pmc`) in one NCBI E-utilities esummary call (ep-18): title, authors, journal, publication and e-publication dates, volume/issue/pages, publication types, languages, PMID/PMCID/DOI, PMC cited-by count and record status. Ids PubMed does not know are listed in `missing`; when none resolve the result is `not_found`.
 
-### Use cases
+### When to use
 
-- Hydrating citation details for lists of IDs obtained from pubmed/search.
-- Formatting reference bibliographies using publication titles, authors, and page numbers.
-- Checking citation counts and record availability across batches of PMC identifiers.
-- Resolving journal issue, volume, and date metadata for academic document indexing.
+Batch lookup of bibliographic metadata for known ids (from `search`, `related`, a reference list or a DOI resolved with `resolve_ids`). Use `article` when you need the abstract or MeSH headings.
 
 ### Request
 
@@ -93,45 +92,48 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "db": "pubmed",
+  "missing": [],
+  "observed_at_ms": 1790282883199,
+  "records": [
     {
-      "alexandriaId": "c28988c76ae00411913b47eb9e8f56fa63b144cdaa7b32ce2a794810830019a9",
-      "capability": "publications/summaries",
-      "error": {
-        "code": "invalid_option",
-        "message": "pubmed-ncbi-nlm-nih-gov/summaries: data/ids/0 must match pattern \"^(PMC|pmc)?[0-9]{1,9}$\".",
-        "status": 400
-      },
-      "feedbackRef": "aYXkU_JGhvy",
-      "feedbackToken": "v1.WyJjMjg5ODhjNzZhZTAwNDExOTEzYjQ3ZWI5ZThmNTZmYTYzYjE0NGNkYWE3YjMyY2UyYTc5NDgxMDgzMDAxOWE5IiwicHVibWVkLW5jYmktbmxtLW5paC1nb3YiLCJwdWJsaWNhdGlvbnMvc3VtbWFyaW...",
-      "provider": "pubmed-ncbi-nlm-nih-gov"
+      "authors": [
+        "Nejat N"
+      ],
+      "cited_by_count_pmc": null,
+      "db": "pubmed",
+      "doi": "10.64898/2026.09.14.751565",
+      "epub_date": "2026 Sep 17",
+      "id": "42779897",
+      "issue": null,
+      "journal": "bioRxiv",
+      "journal_full": "bioRxiv : the preprint server for biology",
+      "languages": [
+        "eng"
+      ],
+      "last_author": "Rasgon JL",
+      "pages": null,
+      "pmcid": "PMC13596310",
+      "pmid": "42779897",
+      "pub_date": "2026 Sep 17",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "record_status": "PubMed",
+      "title": "Infectious transgenesis in arthropods.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42779897/",
+      "volume": null
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing the processing results or status reports for the operation. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the operation execution. |
-| `alexandria[].capability` | Name of the service capability executed, such as publications/summaries. |
-| `alexandria[].error.code` | Machine-readable string categorizing the error, such as invalid_option. |
-| `alexandria[].error.message` | Text description of the error, including parameter validation failure details. |
-| `alexandria[].error.status` | HTTP status code representing the error state. |
-| `alexandria[].provider` | Identifier of the service provider handling the query. |
-
 ### Notes
 
-- The ids array accepts 1 to 50 identifiers, where each identifier must match the regex pattern ^(PMC|pmc)?[0-9]{1,9}$.
-- Identifiers not recognized by PubMed are listed under a missing array in successful responses, returning not_found if none resolve.
-- Use [pubmed/article](/apis/pubmed/article) instead when full abstract texts or MeSH headings are required.
 - Data comes from PubMed and is returned as the source publishes it.
 
 ### Pricing

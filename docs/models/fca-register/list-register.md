@@ -2,13 +2,15 @@
 
 `fca-register/list-register` · data API · FCA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You need the complete list of registered cryptoasset firms or of unregistered cryptoasset businesses the FCA warns about.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -90,35 +92,33 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 13,
-  "next_page": null,
-  "observed_at_ms": 1791167132568,
+  "count": 20,
+  "next_page": 2,
+  "observed_at_ms": 1797196986634,
   "page": 1,
   "page_size": 20,
-  "register": "cryptoasset_unregistered",
+  "register": "cryptoasset_registered",
   "results": [
     {
-      "country": null,
-      "emoney_status": "Unauthorised",
-      "firm_id": "0010X00004ETlmgQAD",
-      "frn": null,
-      "mld_status": null,
-      "mld_status_effective_date": null,
-      "name": "Bitcoin Loophole/ Bitcoin News Trader",
-      "postcode": null,
-      "source_url": "https://register.fca.org.uk/s/firm?id=0010X00004ETlmgQAD",
-      "status": null,
-      "unregistered_from": "2023-03-30",
-      "websites": [
-        "http://bitcoinloophole.com or bitcoinloophole.io"
-      ]
+      "country": "UNITED KINGDOM",
+      "emoney_status": "Authorised",
+      "firm_id": "0010X00004H8km8QAB",
+      "frn": "823590",
+      "mld_status": "MLRs Registered",
+      "mld_status_effective_date": "2026-07-31",
+      "name": "Robinhood U.K. Ltd",
+      "postcode": "EC3A 8BE",
+      "source_url": "https://register.fca.org.uk/s/firm?id=0010X00004H8km8QAB",
+      "status": "Authorised",
+      "unregistered_from": null,
+      "websites": []
     }
   ],
-  "total": 13
+  "total": 75
 }
 ```
 

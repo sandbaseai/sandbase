@@ -2,13 +2,15 @@
 
 `fda/approvals-first-generics` · data API · FDA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Loss of exclusivity in practice: when the first generic of a brand was approved and by whom.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -90,34 +92,34 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "approvals": [
     {
-      "anda_number": "202327",
-      "applicant": "Watson Laboratories Inc.",
-      "approval_date": "2025-12-30",
-      "brand_application_number": "021995",
-      "brand_name": "Januvia Tablet",
-      "generic_name": "Sitagliptin Phosphate Tablet",
-      "indication": "Indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.",
+      "anda_number": "211255",
+      "applicant": "Actavis Laboratories FL, Inc.",
+      "approval_date": "2026-09-24",
+      "brand_application_number": "202811",
+      "brand_name": "Linzess Capsule",
+      "generic_name": "Linaclotide Capsule",
+      "indication": "For the treatment of: irritable bowel syndrome with constipation (IBS-C) in adults and pediatric patients 7 years of age and older, chronic idiopathic consti...",
       "number": 91
     }
   ],
-  "content_current_as_of": "2026-05-22",
+  "content_current_as_of": "2026-11-20",
   "license": {
     "attribution": "Source: U.S. Food and Drug Administration (FDA), First Generic Drug Approvals (CDER). Use does not imply FDA endorsement.",
     "name": "Public domain (U.S. Government work)",
     "url": "https://www.fda.gov/about-fda/about-website/website-policies"
   },
-  "next_skip": null,
-  "observed_at_ms": 1793392117564,
+  "next_skip": 25,
+  "observed_at_ms": 1797196927255,
   "skip": 0,
-  "source_url": "https://www.fda.gov/drugs/drug-and-biologic-approval-and-ind-activity-reports/2025-first-generic-drug-approvals",
-  "total_matching": 1,
-  "year": 2025
+  "source_url": "https://www.fda.gov/drugs/drug-and-biologic-approval-and-ind-activity-reports/first-generic-drug-approvals",
+  "total_matching": 91,
+  "year": 2026
 }
 ```
 

@@ -2,13 +2,15 @@
 
 `particle/people-guest-pitch-list` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.05 per call · **Modes:** sync
+**Price:** about $0.05 per call · **Modes:** sync
 
 Use to build a pitch list for a guest: the shows most like the ones that already booked them, with the venues to cite.
 
 ## Pricing
 
-- **$0.05 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.05)`
 
 ## Call it
 
@@ -64,14 +66,11 @@ Same call via the path form: `POST /v1/api/particle/people-guest-pitch-list` wit
 
 ## Details
 
-This API generates a targeted podcast pitch list for a person by returning shows they have not yet appeared on, ranked by similarity to shows that previously booked them. It requires a person slug, entity slug, or encoded person identifier, with an optional parameter to include the specific prior appearances that justified each recommendation.
+Shows the person has not appeared on, ranked by how related they are to the shows that booked them, each with a score and band. Empty for someone with no guest bookings on record.
 
-### Use cases
+### When to use
 
-- Build outreach target lists for a guest based on thematic similarity to podcasts they have previously visited.
-- Identify specific past appearances to reference as proof of fit when pitching a speaker to new podcast hosts.
-- Expand a public relations campaign by discovering adjacent shows within the same domain as a client's past interviews.
-- Filter prospective podcast venues to avoid pitching shows where a speaker has already appeared.
+Use to build a pitch list for a guest: the shows most like the ones that already booked them, with the venues to cite.
 
 ### Request
 
@@ -95,66 +94,23 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "cc81a86a7da2c0cc6fc6713c6908e30e2b35961e33bf5154feb472a9c6910164",
-      "capability": "people/guest/pitch-list",
-      "error": {
-        "code": "not_found",
-        "message": "Particle has no record with this id. Take ids and slugs from a search response.",
-        "status": 404
-      },
-      "feedbackRef": "aHifXWz6mfi",
-      "feedbackToken": "v1.WyJjYzgxYTg2YTdkYTJjMGNjNmZjNjcxM2M2OTA4ZTMwZTJiMzU5NjFlMzNiZjUxNTRmZWI0NzJhOWM2OTEwMTY0IiwicGFydGljbGUiLCJwZW9wbGUvZ3Vlc3QvcGl0Y2gtbGlzdCIsMTc5NzE4MDkyM1...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "particle",
-      "providerRequestId": "d0cd2309-0d3c-49dc-99f3-8380fe1044a1"
+      "podcast": {},
+      "score": 0,
+      "band": "<band>",
+      "via": []
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | The list of result objects containing the capability response or diagnostic information. |
-| `alexandria[].alexandriaId` | Unique internal identifier for the platform response record. |
-| `alexandria[].capability` | The name of the evaluated capability, in this case 'people/guest/pitch-list'. |
-| `alexandria[].error.code` | Machine-readable status string returned when the person record cannot be resolved, such as 'not_found'. |
-| `alexandria[].error.message` | Human-readable explanation of why the pitch list query failed. |
-| `alexandria[].error.status` | Standard HTTP error status integer associated with the response error, such as 404. |
-| `alexandria[].providerRequestId` | Unique tracking identifier assigned to the request by the underlying provider. |
-
 ### Notes
 
-- Query identifiers should be valid person slugs or IDs; you can verify a person's guest history first using [particle/people-guest-shows](/apis/particle/people-guest-shows) or [particle/people-profile](/apis/particle/people-profile).
-- Setting the 'include' parameter to 'via' appends the person's previous show appearances that triggered each pitch recommendation.
-- Pagination is handled using the opaque 'cursor' string returned from preceding calls alongside an optional 'limit' integer.
-- If the target individual has no past guest appearances on record, the API returns an empty recommendation list.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

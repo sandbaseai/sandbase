@@ -2,13 +2,15 @@
 
 `statcan/search-tables` · data API · Statistics Canada · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Start here to find the table for a topic (CPI, population estimates, labour force, farm cash receipts) or to resolve a table number; then call table_metadata for its dimensions or table_data for values.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -94,7 +96,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -104,7 +106,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "include_archived": false,
   "limit": 20,
   "next_offset": null,
-  "observed_at_ms": 1792968984749,
+  "observed_at_ms": 1797197045261,
   "offset": 0,
   "query": "consumer price index monthly",
   "source_url": "https://www150.statcan.gc.ca/t1/wds/rest/getAllCubesListLite",
@@ -112,10 +114,10 @@ Example response published by the data provider, trimmed: lists keep their first
     {
       "archived": false,
       "cansim_id": "326-0022",
-      "end_date": "2026-09-01",
+      "end_date": "2026-10-01",
       "frequency": "Monthly",
       "product_id": 18100006,
-      "release_time": "2026-10-19T12:30:00Z",
+      "release_time": "2026-11-16T13:30:00Z",
       "start_date": "1992-01-01",
       "subject_codes": [
         "18"
@@ -130,7 +132,7 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   ],
   "total_matches": 2,
-  "total_tables": 8279
+  "total_tables": 8277
 }
 ```
 

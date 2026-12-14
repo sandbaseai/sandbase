@@ -2,13 +2,15 @@
 
 `particle/podcasts-show-external-links` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Use to get a show's Apple, Spotify or YouTube ids and links, its social handles, or its website.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -63,14 +65,11 @@ Same call via the path form: `POST /v1/api/particle/podcasts-show-external-links
 
 ## Details
 
-Returns all third-party presences recorded for a podcast show, including directory listings like Apple Podcasts and Spotify, video channels, social media profiles, and official websites. It requires a show identifier such as a slug, internal Particle ID, or Apple collection ID. The response provides platform-native identifiers and fully resolved destination URLs.
+Every third-party presence of the show: directories (Apple Podcasts, Spotify), social profiles, video channels and the website, each with its platform-native id and resolved URL.
 
-### Use cases
+### When to use
 
-- Retrieve official Apple Podcasts and Spotify web URLs and IDs for a specific show.
-- Collect social media profile handles and URLs connected to a podcast.
-- Identify associated YouTube or video channels for a show.
-- Obtain the primary canonical website link for a podcast series.
+Use to get a show's Apple, Spotify or YouTube ids and links, its social handles, or its website. The reverse direction, platform id to show, is podcasts/lookup.
 
 ### Request
 
@@ -93,66 +92,23 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "fe1f8b4b68f9f59b0e9f5751d88624d8708fc6f06797f77f9d47b067ce14b536",
-      "capability": "podcasts/show/external-links",
-      "error": {
-        "code": "not_found",
-        "message": "Particle has no record with this id. Take ids and slugs from a search response.",
-        "status": 404
-      },
-      "feedbackRef": "aVcwFwJAi_E",
-      "feedbackToken": "v1.WyJmZTFmOGI0YjY4ZjlmNTliMGU5ZjU3NTFkODg2MjRkODcwOGZjNmYwNjc5N2Y3N2Y5ZDQ3YjA2N2NlMTRiNTM2IiwicGFydGljbGUiLCJwb2RjYXN0cy9zaG93L2V4dGVybmFsLWxpbmtzIiwxNzk3MT...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "particle",
-      "providerRequestId": "896cfb18-fbeb-4f36-95a2-d411c4e1d3b7"
+      "platform": {},
+      "identifier": "<identifier>",
+      "url": "<url>",
+      "attributes": []
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of response objects returned by the API provider. |
-| `alexandria[].alexandriaId` | A unique hex-encoded string identifier for the execution record. |
-| `alexandria[].capability` | The name of the capability executed, here 'podcasts/show/external-links'. |
-| `alexandria[].provider` | The upstream data provider name, such as 'particle'. |
-| `alexandria[].providerRequestId` | A UUID string assigned to trace the request within the provider's infrastructure. |
-| `alexandria[].feedbackToken` | An opaque string token used to submit feedback about the data result. |
-| `alexandria[].error.code` | Machine-readable error identifier string, such as 'not_found'. |
-| `alexandria[].error.status` | HTTP numeric status code associated with the provider error, such as 404. |
-
 ### Notes
 
-- The `id` parameter accepts a Particle ID, a numeric Apple collection ID, or a verified slug; manually constructed slugs will fail with a 404 error.
-- Use the opaque `cursor` returned from prior pages alongside identical filters to paginate through result sets.
-- To look up a podcast show starting from an external platform ID instead, use [particle/podcasts-lookup](/apis/particle/podcasts-lookup).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

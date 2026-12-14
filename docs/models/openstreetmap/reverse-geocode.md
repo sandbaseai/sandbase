@@ -2,13 +2,15 @@
 
 `openstreetmap/reverse-geocode` · data API · OpenStreetMap · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You have a lat/lon and need the OSM object and address there.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -61,14 +63,11 @@ Same call via the path form: `POST /v1/api/openstreetmap/reverse-geocode` with t
 
 ## Details
 
-This API reverse-geocodes coordinate pairs to find the nearest OpenStreetMap place, address components, and bounding box. It requires either numeric `lat` and `lon` coordinates or a preformed Nominatim reverse `url`. You can optionally adjust the level of detail with `zoom` and request specific localization using the `language` parameter.
+Reverse-geocode a coordinate with Nominatim (`GET nominatim.openstreetmap.org/reverse`, jsonv2): the nearest place at the requested `zoom` (18 building, 16 street, 14 suburb, 10 city, 3 country) with its OSM type/id, address and bounding box. Give `lat` and `lon`, or a pasted Nominatim reverse URL in `url`. One Nominatim request per call; the output carries the ODbL `attribution`.
 
-### Use cases
+### When to use
 
-- Resolving mobile device GPS coordinates to a physical street address.
-- Finding the administrative municipality or country boundary encompassing a specific point.
-- Retrieving the OpenStreetMap object type and ID for a building located at known coordinates.
-- Displaying localized address names in a designated language using BCP-47 codes.
+You have a lat/lon and need the OSM object and address there.
 
 ### Request
 
@@ -93,48 +92,62 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "bc4a6baf331418cc6c47abcf66c6000ac9b2abde3875ace13a2531b05cb8fa08",
-      "capability": "places/reverse_geocode",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: provide `lat` and `lon`, or a `url` like https://nominatim.openstreetmap.org/reverse?lat=..&lon=..",
-        "status": 400
-      },
-      "feedbackRef": "aUqutjftzff",
-      "feedbackToken": "v1.WyJiYzRhNmJhZjMzMTQxOGNjNmM0N2FiY2Y2NmM2MDAwYWM5YjJhYmRlMzg3NWFjZTEzYTI1MzFiMDVjYjhmYTA4Iiwib3BlbnN0cmVldG1hcC1vcmciLCJwbGFjZXMvcmV2ZXJzZV9nZW9jb2RlIiwxNz...",
-      "provider": "openstreetmap-org",
-      "providerRequestId": "5d402cc4-6634-4d49-afb2-598f9a052e04",
-      "workflowRunId": "5d402cc4-6634-4d49-afb2-598f9a052e04"
-    }
-  ],
-  "creditsCost": 0
+  "attribution": "Data © OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+  "lat": -30.0325,
+  "lon": -51.2304,
+  "observed_at_ms": 1790759164651,
+  "place": {
+    "address": {
+      "ISO3166-2-lvl4": "BR-RS",
+      "country": "Brazil",
+      "country_code": "br",
+      "municipality": "Porto Alegre",
+      "region": "South Region",
+      "state": "Rio Grande do Sul"
+    },
+    "addresstype": "municipality",
+    "boundingbox": {
+      "east": -51.0188522,
+      "north": -29.9324744,
+      "south": -30.2694499,
+      "west": -51.3034404
+    },
+    "category": "boundary",
+    "display_name": "Porto Alegre, Rio Grande do Sul, South Region, Brazil",
+    "extratags": {
+      "IBGE:GEOCODIGO": "4314902",
+      "admin_level": "8",
+      "flag": "http://upload.wikimedia.org/wikipedia/commons/3/39/Bandeira_de_Porto_Alegre_%28RS%29.svg",
+      "population": "1332833",
+      "population:date": "2023-08-31",
+      "state_capital": "yes",
+      "website": "http://www.portoalegre.rs.gov.br/",
+      "wikidata": "Q40269",
+      "wikipedia": "pt:Porto Alegre"
+    },
+    "geojson": null,
+    "importance": 0.6801365745834766,
+    "lat": -30.1009166,
+    "lon": -51.1887882,
+    "name": "Porto Alegre",
+    "osm_id": 242397,
+    "osm_type": "relation",
+    "place_id": 8356226,
+    "place_rank": 16,
+    "type": "administrative",
+    "url": "https://www.openstreetmap.org/relation/242397"
+  },
+  "source_url": "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=-30.0325&lon=-51.2304&zoom=10&addressdetails=1&extratags=1",
+  "zoom": 10
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing the execution results or error details for the geocoding operation. |
-| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier string. |
-| `alexandria[].capability` | The executed operation name, here `places/reverse_geocode`. |
-| `alexandria[].error.code` | Error classification code, such as `invalid_option` when required coordinates are missing. |
-| `alexandria[].error.message` | Human-readable description of the validation or processing failure. |
-| `alexandria[].error.status` | HTTP status code representing the error condition, such as 400. |
-| `alexandria[].provider` | Identifier string for the underlying data service, here `openstreetmap-org`. |
-| `alexandria[].workflowRunId` | UUID tracking the execution run of the request. |
-
 ### Notes
 
-- Requests must include both `lat` and `lon` or a valid `url` containing those parameters; sending an empty request results in an `invalid_option` error.
-- The `zoom` parameter takes an integer from 0 (country level) to 18 (building level), controlling the geographic granularity of the matched place.
-- For forward geocoding from street addresses to coordinates, use [openstreetmap/geocode](/apis/openstreetmap/geocode).
 - Data comes from OpenStreetMap and is returned as the source publishes it.
 
 ### Pricing

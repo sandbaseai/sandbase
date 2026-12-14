@@ -47,8 +47,10 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.01
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
   },
   "readme": "# Kickstarter Get Project Stats API\n\nLive funding counters the project page polls (GET /projects/{creator}/{slug}/stats.json?v=1, CDN-cached for 5 s): state, backers_count, pledged (project currency), comments_count. ~170 bytes; the cheapest way to track a campaign's progress. Unknown projects are `not_found`.\n\n## When to use\n\nRefresh backers and pledged totals for a known project without re-reading the full page.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kickstarter/get-project-stats\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `creator` | string | No | Creator slug or numeric creator id, the first path segment after /projects/. Pattern: ^[A-Za-z0-9_.-]{1,100}$. |\n| `slug` | string | No | Project slug, the second path segment after /projects/. Pattern: ^[a-z0-9][a-z0-9-]{0,200}$. |\n| `url` | string | No | Pasted project URL: https://www.kickstarter.com/projects/{creator}/{slug}[/...]. Alternative to `creator` + `slug`. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"backers_count\": 2306,\n  \"comments_count\": 1457,\n  \"comments_for_display_count\": 482,\n  \"observed_at_ms\": 1791175243067,\n  \"pledged\": 164859,\n  \"project_id\": 543943974,\n  \"project_url\": \"https://www.kickstarter.com/projects/crowdgames/city-of-the-great-machine-rl\",\n  \"source_url\": \"https://www.kickstarter.com/projects/crowdgames/city-of-the-great-machine-rl/stats.json?v=1\",\n  \"state\": \"successful\",\n  \"state_changed_at\": 1637353200\n}\n```\n\n## Notes\n\n- Data comes from Kickstarter and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/kickstarter/get-project-stats",

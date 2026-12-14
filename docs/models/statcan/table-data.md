@@ -2,13 +2,15 @@
 
 `statcan/table-data` · data API · Statistics Canada · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To get numbers from a table: CPI for Edmonton, Alberta population, labour force by province, farm cash receipts.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

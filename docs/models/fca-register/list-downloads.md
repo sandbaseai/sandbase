@@ -2,13 +2,15 @@
 
 `fca-register/list-downloads` · data API · FCA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You want a whole register extract (investment firms, PSD/EMD agents, appointed representatives ...) rather than per-record calls.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -70,7 +72,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -84,7 +86,7 @@ Example response published by the data provider, trimmed: lists keep their first
       "url": "https://register.fca.org.uk/servlet/servlet.FileDownload?file=015b0000006CXKz"
     }
   ],
-  "observed_at_ms": 1791167142170
+  "observed_at_ms": 1797196983919
 }
 ```
 

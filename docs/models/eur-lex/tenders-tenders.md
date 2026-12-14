@@ -2,13 +2,15 @@
 
 `eur-lex/tenders-tenders` · data API · EUR-Lex · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Search EU public procurement notices on TED (Tenders Electronic Daily) by full-text words, buyer country, CPV code, publication date range and notice kind (contract notice / award / prior information), or a raw TED…
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -66,14 +68,11 @@ Same call via the path form: `POST /v1/api/eur-lex/tenders-tenders` with the bod
 
 ## Details
 
-The EUR-Lex Tenders Tenders API searches European public procurement notices published on Tenders Electronic Daily (TED). It returns notice details including publication numbers, buyer information, CPV classification codes, deadlines, estimated values, and direct TED links. Requests require at least one filter criterion such as text keywords, country codes, CPV codes, publication dates, or raw TED expert queries.
+Search EU public procurement notices on TED (Tenders Electronic Daily) by full-text words, buyer country, CPV code, publication date range and notice kind (contract notice / award / prior information), or a raw TED expert query. Each hit carries the publication number, title, buyer, dates, deadline, procedure, CPV codes, estimated value and TED links. Newest notices first (unless the raw query has its own SORT BY); page-number pagination. The default `scope: active` keeps only competition notices whose submission deadline has not passed (plus award and planning notices, which have none); `scope: all` includes expired notices.
 
-### Use cases
+### When to use
 
-- Track active European procurement competitions within specific IT or construction CPV categories.
-- Monitor newly published public tender opportunities from specific buyer countries.
-- Retrieve contract award notices and planning documents within defined date ranges.
-- Run complex procurement queries targeting specific buyers using raw TED search syntax.
+Search EU public procurement notices on TED (Tenders Electronic Daily) by full-text words, buyer country, CPV code, publication date range and notice kind (contract notice / award / prior information), or a raw TED expert query. Each hit carries the publication number, title, buyer, dates, deadline, procedure, CPV codes, estimated value and TED links. Newest notices first (unless the raw query has its own SORT BY); page-number pagination. The default `scope: active` keeps only competition notices whose submission deadline has not passed (plus award and planning notices, which have none); `scope: all` includes expired notices.
 
 ### Request
 
@@ -103,49 +102,122 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "count": 5,
+  "limit": 5,
+  "next_page": 2,
+  "observed_at_ms": 1789440452718,
+  "page": 1,
+  "query": "buyer-country=DEU",
+  "records": [
     {
-      "alexandriaId": "a412dc0e085a954e2df47e2bd8dfd11ac23fdf40e2786e55393c646aaaee01f3",
-      "capability": "tenders/tenders",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: invalid input: give at least one filter: `text`, `query`, `country`, `cpv`, `published_after`, `published_before` ...",
-        "status": 400
+      "buyer": {
+        "city": "Chemnitz",
+        "country": "DEU",
+        "name": "Justizvollzugsanstalt Chemnitz",
+        "website": "https://www.justiz.sachsen.de/jvac"
       },
-      "feedbackRef": "a2v-iXLyJpL",
-      "feedbackToken": "v1.WyJhNDEyZGMwZTA4NWE5NTRlMmRmNDdlMmJkOGRmZDExYWMyM2ZkZjQwZTI3ODZlNTUzOTNjNjQ2YWFhZWUwMWYzIiwiZXUtaW5zdGl0dXRpb25zLWxhdy1ldXItbGV4LW9mZmljaWFsIiwidGVuZGVycy...",
-      "provider": "eu-institutions-law-eur-lex-official",
-      "providerRequestId": "849e7a49-420c-4a05-a34a-e158505b7628",
-      "workflowRunId": "849e7a49-420c-4a05-a34a-e158505b7628"
+      "contract_conclusion_date": null,
+      "contract_nature": "services",
+      "cpv_codes": [
+        "72500000"
+      ],
+      "cpv_main": "72500000",
+      "deadline_receipt_requests": null,
+      "deadline_receipt_tenders": "2026-10-22",
+      "deadline_receipt_tenders_time": "12:00:00+02:00",
+      "description": "Rahmenvertrag zur Erbringung von videogestützten Dolmetscherleistungen für die Justizvollzugseinrichtungen des Freistaates Sachsen",
+      "dispatch_date": "2026-09-14",
+      "document_urls": [
+        "https://www.evergabe.sachsen.de/NetServer/TenderingProcedureDetails?function=_Details&TenderOID=54321-Tender-1a08f274348-502d9c4a293120e6"
+      ],
+      "estimated_value": null,
+      "estimated_value_currency": null,
+      "form_type": "competition",
+      "legal_basis": "vgv",
+      "links": {
+        "html": "https://ted.europa.eu/en/notice/-/detail/635909-2026",
+        "pdf": "https://ted.europa.eu/en/notice/635909-2026/pdf",
+        "xml": "https://ted.europa.eu/en/notice/635909-2026/xml"
+      },
+      "lots": {
+        "count": 1,
+        "identifiers": [
+          "LOT-0000"
+        ],
+        "titles": [
+          "Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen"
+        ]
+      },
+      "notice_id": "8a8f7230-eba1-4499-95f9-4ec91ab62f5f",
+      "notice_kind": "contract_notice",
+      "notice_subtype": "16",
+      "notice_title_by_language": {
+        "bul": "Гepмaния – Услуги, свързани с използване на компютри – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+        "ces": "Německo – Výpočetní služby – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+        "dan": "Tyskland – Servicevirksomhed i forbindelse med datamater – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+        "deu": "Deutschland – Datenverarbeitungsdienste – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+        "ell": "Γερμανία – Υπηρεσίες πληροφορικής – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+        "eng": "Germany – Computer-related services – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+        "est": "Saksamaa – Arvutiga seotud teenused – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+        "fin": "Saksa – Tietokonepalvelut – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+        "fra": "Allemagne – Services informatiques – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+        "gle": "An Ghearmáin – Computer-related services – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+        "hrv": "Njemačka – Usluge povezane s računalom – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+        "hun": "Németország – Számítógépekkel kapcsolatos szolgáltatások – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+        "ita": "Germania – Servizi informatici – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+        "lav": "Vācija – Datorsaistītie pakalpojumi – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+        "lit": "Vokietija – Su kompiuteriais susijusios paslaugos – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+        "mlt": "Il-Ġermanja – Servizzi relatati mal-kompjuter – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+        "nld": "Duitsland – Informaticadiensten – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+        "pol": "Niemcy – Komputerowe usługi pokrewne – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+        "por": "Alemanha – Serviços relacionados com a informática – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+        "ron": "Germania – Servicii informatice – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+        "slk": "Nemecko – Služby súvisiace s počítačmi – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+        "slv": "Nemčija – Z računalniki povezane storitve – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+        "spa": "Alemania – Servicios informáticos – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+        "swe": "Tyskland – Datortjänster – Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen"
+      },
+      "notice_type": "cn-standard",
+      "official_languages": [
+        "DEU"
+      ],
+      "ojs_sequence": 635909,
+      "ojs_year": 2026,
+      "place_of_performance_cities": [
+        "Chemnitz"
+      ],
+      "place_of_performance_countries": [
+        "DEU"
+      ],
+      "procedure_type": "open",
+      "publication_date": "2026-09-15",
+      "publication_number": "635909-2026",
+      "source_url": "https://ted.europa.eu/en/notice/-/detail/635909-2026",
+      "submission_urls": [
+        "https://evergabe.sachsen.de"
+      ],
+      "title": "Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen",
+      "title_by_language": {
+        "deu": "Rahmenvertrag zur Erbringung videogestützer Dolmetscherleistungen"
+      },
+      "total_value": null,
+      "total_value_currency": null,
+      "winners": []
     }
   ],
-  "creditsCost": 0
+  "scope": "all",
+  "source_url": "https://ted.europa.eu/en/search/result?q=buyer-country%3DDEU",
+  "timed_out": false,
+  "total": 1250251
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | A list containing the execution results or error details for the tender search request. |
-| `alexandria[].alexandriaId` | The unique internal identifier assigned to this query execution. |
-| `alexandria[].capability` | The capability name corresponding to the invoked endpoint, in this case 'tenders/tenders'. |
-| `alexandria[].error.code` | A short machine-readable string identifying the error category when a query fails. |
-| `alexandria[].error.message` | A descriptive message explaining why the query failed, such as missing required filter criteria. |
-| `alexandria[].error.status` | The HTTP status code associated with the error condition (e.g., 400). |
-| `alexandria[].provider` | The identifier of the underlying upstream service provider handling the query. |
-| `alexandria[].workflowRunId` | The unique execution identifier for the backend workflow run. |
-
 ### Notes
 
-- Requests require at least one search filter; sending an empty body returns a 400 'invalid_option' error.
-- Date parameters `published_after` and `published_before` require the YYYY-MM-DD format, while `cpv` requires an 8-digit numeric string.
-- By default, `scope` is set to 'active' to return only competitions with current deadlines, planning notices, and awards; set it to 'all' to include expired tenders.
-- To fetch complete details for a specific notice returned by a search, use the [eur-lex/tenders-tender](/apis/eur-lex/tenders-tender) endpoint.
 - Data comes from EUR-Lex and is returned as the source publishes it.
 
 ### Pricing

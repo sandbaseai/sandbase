@@ -4,14 +4,14 @@ Call 8 PyPI endpoints through SandBase with one API key: no separate account, on
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`pypi/changelog`](../models/pypi/changelog.md) | Incrementally track everything that changes on PyPI: poll with the last seen serial. | $0.01 per call |
-| [`pypi/files`](../models/pypi/files.md) | Enumerate all files across all versions of a package (for mirroring, hash pinning or compatibility scans), or get the complete version… | $0.01 per call |
-| [`pypi/project`](../models/pypi/project.md) | Look up a Python package by name or pasted pypi.org URL: what it is, who posts it, which Python versions and dependencies it needs, which… | $0.01 per call |
-| [`pypi/provenance`](../models/pypi/provenance.md) | Verify where a specific wheel or sdist was built and published from (GitHub/GitLab Trusted Publishing) before trusting it. | $0.01 per call |
-| [`pypi/recent-releases`](../models/pypi/recent-releases.md) | Watch for new versions of a package, or discover what was just released or created on PyPI. | $0.01 per call |
-| [`pypi/release`](../models/pypi/release.md) | Check a specific version: dependency pins, Python compatibility, wheels/sdist available with hashes, whether it was yanked, and advisories… | $0.01 per call |
-| [`pypi/stats`](../models/pypi/stats.md) | Size PyPI as a whole or see which projects dominate its storage. | $0.01 per call |
-| [`pypi/user-projects`](../models/pypi/user-projects.md) | Find every package published or maintained by a given PyPI username (from a project's ownership or maintainer links). | $0.01 per call |
+| [`pypi/changelog`](../models/pypi/changelog.md) | Incrementally track everything that changes on PyPI: poll with the last seen serial. | about $0.01 per call |
+| [`pypi/files`](../models/pypi/files.md) | Enumerate all files across all versions of a package (for mirroring, hash pinning or compatibility scans), or get the complete version… | about $0.01 per call |
+| [`pypi/project`](../models/pypi/project.md) | Look up a Python package by name or pasted pypi.org URL: what it is, who posts it, which Python versions and dependencies it needs, which… | about $0.01 per call |
+| [`pypi/provenance`](../models/pypi/provenance.md) | Verify where a specific wheel or sdist was built and published from (GitHub/GitLab Trusted Publishing) before trusting it. | about $0.01 per call |
+| [`pypi/recent-releases`](../models/pypi/recent-releases.md) | Watch for new versions of a package, or discover what was just released or created on PyPI. | about $0.01 per call |
+| [`pypi/release`](../models/pypi/release.md) | Check a specific version: dependency pins, Python compatibility, wheels/sdist available with hashes, whether it was yanked, and advisories… | about $0.01 per call |
+| [`pypi/stats`](../models/pypi/stats.md) | Size PyPI as a whole or see which projects dominate its storage. | about $0.01 per call |
+| [`pypi/user-projects`](../models/pypi/user-projects.md) | Find every package published or maintained by a given PyPI username (from a project's ownership or maintainer links). | about $0.01 per call |
 
 ## Quick start
 

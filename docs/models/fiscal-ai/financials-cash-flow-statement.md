@@ -2,13 +2,15 @@
 
 `fiscal-ai/financials-cash-flow-statement` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.002 per call · **Modes:** sync
+**Price:** about $0.002 per call · **Modes:** sync
 
 Call when comparing companies, screening, or computing anything that has to mean the same thing across two filers.
 
 ## Pricing
 
-- **$0.002 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.002)`
 
 ## Call it
 
@@ -68,14 +70,11 @@ Same call via the path form: `POST /v1/api/fiscal-ai/financials-cash-flow-statem
 
 ## Details
 
-This API returns standardized cash flow statement data mapped onto a common schema covering operating, investing, and financing activities. Requests require at least one company identifier such as `fscl`, `companyKey`, `ticker` (with `exchange`), `cik`, `isin`, `cusip`, or `figi`. Optional parameters allow filtering by period type and converting values to a specified target currency.
+Cash flow statement mapped onto a common schema - operating, investing and financing cash flows - so figures line up across companies. The dictionary and the periods arrive together as one body; a period's values are keyed by the metric ids in `metrics`.
 
-### Use cases
+### When to use
 
-- Screening and benchmarking operating cash flow and capital expenditures across peer companies on a normalized basis.
-- Auditing standardized financial items against the filer's underlying as-reported line items.
-- Feeding cash flow metrics into automated valuation models and corporate financial analysis pipelines.
-- Tracking multi-period cash burn and financing flows across annual, quarterly, or trailing twelve month (LTM) intervals.
+Call when comparing companies, screening, or computing anything that has to mean the same thing across two filers. The mapping is visible: each standardized metric names the as-reported lines behind it, so a surprising figure can be traced rather than trusted. Values are the latest on file, not point-in-time: there is no as-of or vintage option, so when a later filing restates a period, the response returns the restated figure. `isRestated` flags such a period and `lastSourceFilingDate` names the filing it was last sourced from.
 
 ### Request
 
@@ -107,45 +106,18 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "dcde50d72ee92525e9981460e05d42bd44fc065db221c5efb85223f26fc74f98",
-      "capability": "financials/cash-flow-statement",
-      "error": {
-        "code": "missing_option",
-        "message": "financials/cash-flow-statement requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
-        "status": 400
-      },
-      "feedbackRef": "aUVTitNWQhZ",
-      "feedbackToken": "v1.WyJkY2RlNTBkNzJlZTkyNTI1ZTk5ODE0NjBlMDVkNDJiZDQ0ZmMwNjVkYjIyMWM1ZWZiODUyMjNmMjZmYzc0Zjk4IiwiZmlzY2FsLWFpIiwiZmluYW5jaWFscy9jYXNoLWZsb3ctc3RhdGVtZW50IiwxNz...",
-      "provider": "fiscal-ai"
-    }
-  ],
-  "creditsCost": 0
+  "reportingTemplate": "<reportingTemplate>",
+  "metrics": [],
+  "data": []
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of responses or execution results generated for the capability request. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal execution identifier for the request. |
-| `alexandria[].capability` | The capability name invoked, here `financials/cash-flow-statement`. |
-| `alexandria[].error.code` | Machine-readable error string indicating why the request was rejected, such as `missing_option`. |
-| `alexandria[].error.message` | Human-readable description of the error explaining the missing or invalid parameters. |
-| `alexandria[].error.status` | HTTP status code integer representing the error state, such as 400. |
-| `alexandria[].provider` | Identifier of the data provider fulfilling the request. |
-
 ### Notes
 
-- At least one identifier must be provided: `fscl`, `companyKey`, `ticker` (with `exchange`), `cusip`, `isin`, `figi`, or `cik`.
-- Data reflects the latest available filings rather than point-in-time archives; periods with restatements return the updated values alongside an `isRestated` flag and `lastSourceFilingDate`.
-- For original unstandardized line items as filed with the regulator, use [fiscal-ai/financials-cash-flow-statement-as-reported](/apis/fiscal-ai/financials-cash-flow-statement-as-reported).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

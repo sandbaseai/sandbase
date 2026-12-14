@@ -2,13 +2,15 @@
 
 `ziprecruiter/search-jobs` · data API · ZipRecruiter · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Start here to find job detail URLs and company slugs; pass page=next_page to continue.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -64,14 +66,11 @@ Same call via the path form: `POST /v1/api/ziprecruiter/search-jobs` with the bo
 
 ## Details
 
-This API searches ZipRecruiter US job postings by title and optional city or state, returning batches of 20 job cards containing titles, companies, locations, salary ranges, and job URLs. Requests require a job title string and can be refined using location, page numbers, or recency filters. It allows you to paginate through public directory listings or interactive search results.
+Search ZipRecruiter US jobs by title, optionally in a city ("Austin, TX"), one page of 20 job cards: listing key, jid, title, company, location, salary range (min/max, interval, annualized), employment and location types, benefits, posting/change times, snippet and the job detail URL. Without filters the cards come from the public /Jobs/<Title>/-in-<City>,<ST>[/<page>] directory page; with posted_within_days and/or min_annual_pay they come from the site's interactive search (/jobs-search?days=&refine_by_salary=) with those filters applied server-side. Sponsored placements are mixed in and page composition can vary between fetches.
 
-### Use cases
+### When to use
 
-- Find active job postings and URLs matching a specific job title in a target US metropolitan area.
-- Monitor newly published job listings by filtering for postings created within the last 1 to 30 days.
-- Collect initial job IDs and detail links to subsequently query detailed listings via [ziprecruiter/job](/apis/ziprecruiter/job).
-- Discover companies actively hiring for specific roles in order to explore their full openings via [ziprecruiter/company-jobs](/apis/ziprecruiter/company-jobs).
+Start here to find job detail URLs and company slugs; pass page=next_page to continue. Filter by posting date (posted_within_days) and annual salary floor (min_annual_pay); title and city/state select the page. Distance, employment-type and location-type filters are not exposed.
 
 ### Request
 
@@ -95,67 +94,66 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "jobs": [
     {
-      "alexandriaId": "b0a25d5a5766bda351af8634cd8e3d7171fb636b403a06668319c706e75f7d81",
-      "capability": "jobs/search_jobs",
-      "error": {
-        "code": "not_found",
-        "message": "The workflow could not find that resource.",
-        "status": 404
+      "benefits": [],
+      "company": {
+        "hiring_company_id": "5d34adfe",
+        "name": "YO AI Labs",
+        "uuid": "uYYdRDSTxdPeVltN904h8nYLw/o="
       },
-      "feedbackRef": "anubDVVtcpN",
-      "feedbackToken": "v1.WyJiMGEyNWQ1YTU3NjZiZGEzNTFhZjg2MzRjZDhlM2Q3MTcxZmI2MzZiNDAzYTA2NjY4MzE5YzcwNmU3NWY3ZDgxIiwiemlwcmVjcnVpdGVyLWNvbSIsImpvYnMvc2VhcmNoX2pvYnMiLDE3OTcxNjgyMz...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
+      "company_url": "https://www.ziprecruiter.com/co/YO-AI-Labs/Jobs",
+      "employment_types": [
+        "full_time"
+      ],
+      "is_new": true,
+      "jid": "0c13727504b8adf8",
+      "listing_key": "OuyXsZPwT-kwogSAbq7rVA",
+      "location": {
+        "city": "Austin",
+        "country_code": "US",
+        "display_name": "Austin, TX US",
+        "state_code": "TX"
       },
-      "provider": "ziprecruiter-com",
-      "providerRequestId": "cb3efdc2-571c-4098-85fb-032ef5898eca",
-      "workflowRunId": "cb3efdc2-571c-4098-85fb-032ef5898eca"
+      "location_types": [
+        "remote"
+      ],
+      "pay": {
+        "currency": "USD",
+        "interval": "hour",
+        "max": 100,
+        "max_annual": 200000,
+        "min": 50,
+        "min_annual": 100000,
+        "source": "provided",
+        "text": "$50 - $100/hr"
+      },
+      "posted_at_utc": "2026-09-19T21:27:19Z",
+      "short_description": "Full-Stack Software Engineer Location: Global, Fully Remote Job Type: Contractor | ~15 hours/week Schedule: Flexible We're looking for experienced Full-Stack...",
+      "title": "Sr. Full-Stack Software Engineer - Remote",
+      "updated_at": "2026-09-19T21:29:34.105947855Z",
+      "url": "https://www.ziprecruiter.com/c/YO-AI-Labs/Job/Sr.-Full-Stack-Software-Engineer-Remote/-in-Austin,TX?jid=0c13727504b8adf8"
     }
   ],
-  "creditsCost": 0
+  "next_page": 2,
+  "observed_at_ms": 1789907482389,
+  "page": 1,
+  "query": {
+    "country": "US",
+    "location": "Austin, TX",
+    "title": "Software Engineer"
+  },
+  "source_url": "https://www.ziprecruiter.com/Jobs/Software-Engineer/-in-Austin,TX",
+  "total_listings": 472
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | The list of execution results and status reports for the attempted search operations. |
-| `alexandria[].alexandriaId` | A unique hex-encoded string identifying the execution attempt. |
-| `alexandria[].capability` | The specific internal search operation executed, such as 'jobs/search_jobs'. |
-| `alexandria[].error.code` | The machine-readable error string, such as 'not_found', returned when no listings match the query. |
-| `alexandria[].error.message` | A human-readable explanation of why the search returned no results or failed. |
-| `alexandria[].error.status` | The HTTP-style status code representing the outcome of the request, such as 404. |
-| `alexandria[].provider` | The identifier of the underlying target platform, such as 'ziprecruiter-com'. |
-| `alexandria[].workflowRunId` | The UUID tracking the backend workflow run for the query. |
-
 ### Notes
 
-- Location must be formatted as a US city and two-letter state code, such as 'Austin, TX'; leaving it empty searches national postings.
-- Pagination is 1-based with 20 job cards per page, navigated by incrementing the 'page' parameter with next_page values.
-- Applying 'posted_within_days' (typically 1, 5, 10, or 30) or 'min_annual_pay' switches the data retrieval from public directory listings to the interactive search endpoint.
 - Data comes from ZipRecruiter and is returned as the source publishes it.
 
 ### Pricing

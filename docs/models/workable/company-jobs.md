@@ -2,13 +2,15 @@
 
 `workable/company-jobs` · data API · Workable · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 List every board posting of an employer found through search (pass its company.id) or from a pasted jobs.workable.com/company/ URL.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -59,14 +61,11 @@ Same call via the path form: `POST /v1/api/workable/company-jobs` with the body 
 
 ## Details
 
-This API retrieves an employer's public Workable job board profile and its active job postings. It requires either an employer identifier (`id`), which can be a short company slug or an account UUID, or a full company URL (`url`). Results include company metadata such as name, website, and logo, along with up to 20 postings per page.
+One employer's profile on the public Workable job board and its published postings, by company id (the short id in jobs.workable.com/company/<id>/, or the account UUID search returns as company.id) or a pasted company URL: name, website, logo, about text, total posting count and 20 postings per page in the same shape as search items.
 
-### Use cases
+### When to use
 
-- Fetch all public job board postings for a specific company discovered through search.
-- Extract an employer's profile metadata including website, logo, and overview text from a Workable URL.
-- Track an employer's total active hiring volume across pages over time.
-- Ingest an employer's public listings into a job board or talent database.
+List every board posting of an employer found through search (pass its company.id) or from a pasted jobs.workable.com/company/ URL. Pass next_cursor back as cursor for the next page; use board_job for one posting's full text. For an employer's own careers page use employer_jobs.
 
 ### Request
 
@@ -89,46 +88,59 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "company": {
+    "description_html": "<p>Simply put, our mission is to use innovative technology, to\ntransform operations at sea, to enable people and the planet to thrive.</p><p>We are using and...",
+    "id": "4fd749ec-a03c-4b43-bb8d-d72b228d849f",
+    "is_hidden": false,
+    "logo_url": "https://workablehr.s3.amazonaws.com/uploads/account/logo/712929/logo",
+    "name": "Ocean Infinity",
+    "summary": null,
+    "url": "https://jobs.workable.com/company/aRQ2q8yapu851mu6dpxJ42/jobs-at-ocean-infinity",
+    "website": "https://oceaninfinity.com/"
+  },
+  "items": [
     {
-      "alexandriaId": "46d687510dcc0c422a4b02cef52b8ecc6eac9612f173251447edffa53a3fcc5a",
-      "capability": "jobs/company_jobs",
-      "error": {
-        "code": "missing_option",
-        "message": "jobs/company_jobs requires one of id or url.",
-        "status": 400
+      "company": {
+        "id": "4fd749ec-a03c-4b43-bb8d-d72b228d849f",
+        "logo_url": "https://workablehr.s3.amazonaws.com/uploads/account/logo/712929/logo",
+        "name": "Ocean Infinity",
+        "url": "https://jobs.workable.com/company/aRQ2q8yapu851mu6dpxJ42/jobs-at-ocean-infinity",
+        "website": "https://oceaninfinity.com/"
       },
-      "feedbackRef": "azOClyb29WP",
-      "feedbackToken": "v1.WyI0NmQ2ODc1MTBkY2MwYzQyMmE0YjAyY2VmNTJiOGVjYzZlYWM5NjEyZjE3MzI1MTQ0N2VkZmZhNTNhM2ZjYzVhIiwid29ya2FibGUiLCJqb2JzL2NvbXBhbnlfam9icyIsMTc5NzE1MDYzM10.IkfM9e...",
-      "provider": "workable"
+      "created_at": "2026-09-15T12:26:25.299Z",
+      "employment_type": null,
+      "id": "57b3663c-8113-4348-a892-bcdbdddace75",
+      "is_featured": false,
+      "language": "en",
+      "location": {
+        "city": "London",
+        "country": "United Kingdom",
+        "region": "England"
+      },
+      "locations": [
+        "London, England, United Kingdom"
+      ],
+      "state": "published",
+      "title": "Senior Platform Engineer",
+      "updated_at": "2026-09-15T12:26:25.299Z",
+      "url": "https://jobs.workable.com/view/bQ7ZNwnhtou2k8AvXvvHJV/hybrid-senior-platform-engineer-in-london-at-ocean-infinity",
+      "workplace": "hybrid"
     }
   ],
-  "creditsCost": 0
+  "next_cursor": null,
+  "observed_at_ms": 1789390000000,
+  "source": "workable.com",
+  "terms_url": "https://www.workable.com/terms",
+  "total": 8
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | A 64-character hexadecimal transaction identifier for the operation. |
-| `alexandria[].capability` | The specific job endpoint capability executed by the system. |
-| `alexandria[].error.code` | Machine-readable error identifier returned when a request fails validation. |
-| `alexandria[].error.message` | Human-readable description explaining why the request failed. |
-| `alexandria[].error.status` | Numeric HTTP status code representing the error state. |
-| `alexandria[].feedbackRef` | Alphanumeric reference string used to track and trace the request execution. |
-| `alexandria[].provider` | The name of the platform targeted by the capability. |
-
 ### Notes
 
-- Requests require either `id` (an 8- to 64-character alphanumeric slug or UUID) or `url`; omitting both results in a 400 validation error.
-- To paginate through results, pass the returned `next_cursor` into the `cursor` parameter while keeping the original `id` or `url` unchanged.
-- Use [workable/board-job](/apis/workable/board-job) to fetch the full text and details of individual postings returned in the list.
-- For postings published on an organization's standalone career site rather than the public board, use [workable/employer-jobs](/apis/workable/employer-jobs).
 - Data comes from Workable and is returned as the source publishes it.
 
 ### Pricing

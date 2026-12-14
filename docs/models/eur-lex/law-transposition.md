@@ -2,13 +2,15 @@
 
 `eur-lex/law-transposition` · data API · EUR-Lex · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 National transposition measures (NIM) that Member States notified for one EU directive (by CELEX or type/year/number): per-country totals with first/last measure dates, and a paginated list of the measures themselves…
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -63,14 +65,11 @@ Same call via the path form: `POST /v1/api/eur-lex/law-transposition` with the b
 
 ## Details
 
-This API retrieves national execution measures (NIM) communicated by EU Member States to transpose a specific EU directive into domestic law. It provides per-country measure counts, date ranges, and a paginated list of national legal acts with gazette and Commission references. To query, you must supply either a CELEX document identifier or the combination of act type, year, and number.
+National transposition measures (NIM) that Member States notified for one EU directive (by CELEX or type/year/number): per-country totals with first/last measure dates, and a paginated list of the measures themselves (national title, act type, dates, national gazette reference, Commission MNE reference, national URL). Optional `country` filter (ISO alpha-2). Regulations have no transposition measures and return an explanatory warning.
 
-### Use cases
+### When to use
 
-- Track how individual EU Member States have implemented a specific European directive into domestic legislation.
-- Retrieve official national gazette citations and national URLs for local transposition acts.
-- Audit the timeline of implementation across countries by comparing first and last national measure notification dates.
-- Filter transposition records by ISO country code to analyze compliance for a single jurisdiction.
+National transposition measures (NIM) that Member States notified for one EU directive (by CELEX or type/year/number): per-country totals with first/last measure dates, and a paginated list of the measures themselves (national title, act type, dates, national gazette reference, Commission MNE reference, national URL). Optional `country` filter (ISO alpha-2). Regulations have no transposition measures and return an explanatory warning.
 
 ### Request
 
@@ -97,49 +96,62 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "by_country": [
     {
-      "alexandriaId": "52de0851952da6fb4fc2e45043f8e2947fccad49fa01f7278bb57a5e674bb223",
-      "capability": "law/transposition",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: invalid input: give `celex` (e.g. 32016R0679), all of `type`, `year` and `number` (e.g. directive 2019/1937), or a...",
-        "status": 400
-      },
-      "feedbackRef": "aLUBYiWHXQI",
-      "feedbackToken": "v1.WyI1MmRlMDg1MTk1MmRhNmZiNGZjMmU0NTA0M2Y4ZTI5NDdmY2NhZDQ5ZmEwMWY3Mjc4YmI1N2E1ZTY3NGJiMjIzIiwiZXUtaW5zdGl0dXRpb25zLWxhdy1ldXItbGV4LW9mZmljaWFsIiwibGF3L3RyYW...",
-      "provider": "eu-institutions-law-eur-lex-official",
-      "providerRequestId": "eb030964-0937-4193-b8d0-2190e183df87",
-      "workflowRunId": "eb030964-0937-4193-b8d0-2190e183df87"
+      "country": "AT",
+      "country_iso3": "AUT",
+      "country_name": "Austria",
+      "first_measure_date": "1975-12-30",
+      "last_measure_date": "2025-08-04",
+      "last_notified": "2025-08-06",
+      "measures": 32
     }
   ],
-  "creditsCost": 0
+  "celex": "32019L1937",
+  "count": 17,
+  "country_filter": "DE",
+  "limit": 50,
+  "member_states_with_measures": 27,
+  "next_offset": null,
+  "observed_at_ms": 1789440331466,
+  "offset": 0,
+  "records": [
+    {
+      "act_type": "Gesetz",
+      "celex": "72019L1937DEU_202305414",
+      "cellar_uri": "http://publications.europa.eu/resource/cellar/35d63afa-6e63-4055-9312-99bab0808635",
+      "commission_reference": "MNE(2023)05414",
+      "country": "DE",
+      "country_iso3": "DEU",
+      "country_name": "Germany",
+      "date_document": "2023-06-02",
+      "date_entry_into_force": "2023-07-02",
+      "date_notified": "2023-10-24",
+      "declaration_of_transposition": null,
+      "member_state_reference": null,
+      "national_official_journal": {
+        "date": "2023-06-02",
+        "name": null,
+        "number": "140",
+        "page": "00001-00019"
+      },
+      "national_url": null,
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:72019L1937DEU_202305414",
+      "title": "Gesetz für einen besseren Schutz hinweisgebender Personen sowie zur Umsetzung der Richtlinie zum Schutz von Personen, die Verstöße gegen das Unionsrecht melden"
+    }
+  ],
+  "source_url": "https://eur-lex.europa.eu/EN/NIM/?uri=CELEX:32019L1937",
+  "total_measures": 517,
+  "warnings": []
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of response objects containing capability output, execution metadata, or error details. |
-| `alexandria[].alexandriaId` | A unique internal identifier string for the request execution. |
-| `alexandria[].capability` | The specific capability invoked, here set to 'law/transposition'. |
-| `alexandria[].error` | An error object containing diagnostic details when the request inputs are missing or invalid. |
-| `alexandria[].error.code` | A machine-readable string classifying the error type, such as 'invalid_option'. |
-| `alexandria[].error.message` | A human-readable explanation describing the validation failure and expected parameters. |
-| `alexandria[].error.status` | The HTTP status code associated with the error condition, such as 400. |
-| `alexandria[].provider` | The underlying service provider handling the query ('eu-institutions-law-eur-lex-official'). |
-
 ### Notes
 
-- You must specify either a valid CELEX identifier (e.g., '32016R0679') or provide all three of 'type', 'year', and 'number' (e.g., 'directive', 2019, 1937) to target an act.
-- Results can be filtered by Member State using a two-letter ISO 3166-1 alpha-2 code in the 'country' parameter.
-- Transposition measures only apply to directives; querying regulations will return an explanatory warning since they are directly applicable without national transposition.
-- You can look up unknown CELEX identifiers or act metadata prior to requesting transposition data using [eur-lex/law-search](/apis/eur-lex/law-search) or [eur-lex/law-act](/apis/eur-lex/law-act).
 - Data comes from EUR-Lex and is returned as the source publishes it.
 
 ### Pricing

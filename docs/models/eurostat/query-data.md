@@ -2,13 +2,15 @@
 
 `eurostat/query-data` · data API · Eurostat · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Any dataset code from search_datasets once get_dataset has shown its dimensions and codes.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -96,17 +98,17 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "code": "prc_ppp_ind_1",
+  "code": "prc_colc_ppptot",
   "dimensions": [
     {
       "codes": [
         {
-          "code": "A",
-          "label": "Annual"
+          "code": "S",
+          "label": "Half-yearly, semesterly"
         }
       ],
       "id": "freq",
@@ -114,24 +116,24 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   ],
   "lang": "en",
-  "observation_count": 2,
+  "observation_count": 1262,
   "observations": [
     {
       "key": {
-        "freq": "A",
-        "geo": "DE",
-        "indic_ppp": "PLI_EU27_2020",
-        "ppp_cat18": "A01"
+        "coicop": "TOTAL",
+        "freq": "S",
+        "geo": "BE_CAP",
+        "unit": "INX"
       },
       "status": null,
-      "time": "2024",
-      "value": 109.3
+      "time": "2010-S2",
+      "value": 1
     }
   ],
-  "observed_at_ms": 1790272633140,
-  "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind_1?geo=DE&geo=FR&indic_ppp=PLI_EU27_2020&ppp_cat18=A01&time=2024&lang=en",
-  "title": "Purchasing power parities, price level indices, nominal and real expenditures by analytical categories - based on COICOP 2018",
-  "updated": "2026-07-09T23:00:00+0200"
+  "observed_at_ms": 1797196898619,
+  "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_colc_ppptot?lang=en",
+  "title": "Purchasing Power Parities in the European Union (Duty stations) - index (Brussels = 1)",
+  "updated": "2026-12-01T23:00:00+0100"
 }
 ```
 

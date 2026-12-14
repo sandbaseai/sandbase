@@ -2,13 +2,15 @@
 
 `resident-advisor/areas` · data API · Resident Advisor · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 First step of event discovery: you need the numeric `area_id` for `events`, or the time zone and currency of a city.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -59,14 +61,11 @@ Same call via the path form: `POST /v1/api/resident-advisor/areas` with the body
 
 ## Details
 
-The Resident Advisor Areas API searches and resolves geographic regions on Resident Advisor to return numeric area identifiers, IANA time zones, currencies, and counts of active events and venues. Requests accept a free-text city or region query, or an exact area URL name combined with a two-letter country code. It is primarily used to identify valid area IDs needed for location-based event queries.
+Resolve a city or region to Resident Advisor areas: free-text search (`query`) or exact lookup by the area's url name and country code as they appear in `https://ra.co/events/{country}/{area}`. Returns each area's RA id, IANA time zone, country and currency, and the counts of listed events and venues.
 
-### Use cases
+### When to use
 
-- Look up a numeric area ID by city name to query event listings in resident-advisor/events.
-- Resolve a Resident Advisor area URL slug and country code into structured region data.
-- Retrieve the canonical IANA time zone and local currency for an entertainment market.
-- Compare the total number of listed venues and events across target cities.
+First step of event discovery: you need the numeric `area_id` for `events`, or the time zone and currency of a city.
 
 ### Request
 
@@ -89,46 +88,37 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "areas": [
     {
-      "alexandriaId": "b6b76af4070ad06e1defd57ae0d85943b1bad69ebb398d3a955da583b9eef588",
-      "capability": "events/areas",
-      "error": {
-        "code": "missing_option",
-        "message": "events/areas requires one of query or url_name or country_code.",
-        "status": 400
+      "country": {
+        "code": "DE",
+        "currency": "EUR",
+        "name": "Germany"
       },
-      "feedbackRef": "abGIwhJmqTT",
-      "feedbackToken": "v1.WyJiNmI3NmFmNDA3MGFkMDZlMWRlZmQ1N2FlMGQ4NTk0M2IxYmFkNjllYmIzOThkM2E5NTVkYTU4M2I5ZWVmNTg4IiwicmEtY28iLCJldmVudHMvYXJlYXMiLDE3OTcxNjgxOTBd.fxKXjSy0Cy4PY4hEJ...",
-      "provider": "ra-co"
+      "events_count": 1410,
+      "id": "34",
+      "is_country": false,
+      "latitude": 52.521819,
+      "longitude": 13.401549,
+      "name": "Berlin",
+      "source_url": "https://ra.co/events/de/berlin",
+      "timezone": "Europe/Berlin",
+      "url_name": "berlin",
+      "venues_count": 2037
     }
   ],
-  "creditsCost": 0
+  "count": 1,
+  "observed_at_ms": 1790018789825,
+  "query": "berlin"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of response objects containing query results or error payloads. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal trace identifier for the execution. |
-| `alexandria[].capability` | Name of the invoked endpoint capability, such as events/areas. |
-| `alexandria[].error.code` | Machine-readable error slug returned when input validation fails. |
-| `alexandria[].error.message` | Explanation of the failure, including any missing required parameters. |
-| `alexandria[].error.status` | Standard HTTP error code associated with the failed call. |
-| `alexandria[].provider` | Platform domain providing the underlying data, specifically ra-co. |
-| `creditsCost` | Total API credits deducted for processing the request. |
-
 ### Notes
 
-- Requests must include at least one filter: query, country_code, or url_name.
-- When querying by url_name, the two-letter country_code parameter is required.
-- Resolved area IDs can be supplied directly to [resident-advisor/events](/apis/resident-advisor/events) to pull local calendar data.
 - Data comes from Resident Advisor and is returned as the source publishes it.
 
 ### Pricing

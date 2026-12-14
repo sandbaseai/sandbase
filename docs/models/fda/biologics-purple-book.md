@@ -2,13 +2,15 @@
 
 `fda/biologics-purple-book` · data API · FDA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Biologic loss of exclusivity: when a reference product's 12-year exclusivity ends, which biosimilars and interchangeables cite a reference product, or what a BLA licenses.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -100,50 +102,53 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "biologics": [
     {
-      "applicant": "AbbVie Inc.",
-      "bla_number": "125057",
+      "applicant": "Xbrane Biopharma AB",
+      "bla_number": "761187",
       "center": "CDER",
       "date_notes": [],
       "date_of_first_licensure": null,
-      "first_approval_date": "2002-12-31",
+      "first_approval_date": "2026-10-27",
       "first_interchangeable_exclusivity_expires": [],
-      "license_number": "1889",
+      "license_number": "2207",
       "license_types": [
-        "351(a)"
+        "351(k) Biosimilar"
       ],
-      "orphan_exclusivity_expires": [
-        "2028-02-24"
-      ],
-      "patent_list_provided": true,
+      "orphan_exclusivity_expires": [],
+      "patent_list_provided": false,
       "products": [
         {
-          "approval_date": "2002-12-31",
+          "approval_date": "2026-10-27",
           "dosage_form": "Injection",
           "interchangeable_approval_date": null,
-          "license_type": "351(a)",
+          "license_type": "351(k) Biosimilar",
           "licensure": "Licensed",
           "marketing_status": "Rx",
-          "presentation": "Autoinjector",
+          "presentation": "Single-Dose Vial",
           "product_number": "001",
-          "proprietary_name": "Humira",
-          "release_change": null,
-          "route": "Subcutaneous",
-          "strength": "40MG/0.8ML",
+          "proprietary_name": "Lucamzi",
+          "release_change": "new",
+          "route": "Intravitreal",
+          "strength": "10MG/ML (0.5MG/0.05ML)",
           "submission_type": "Original",
           "supplement_number": null
         }
       ],
-      "proper_name": "adalimumab",
+      "proper_name": "ranibizumab-blrz",
       "proprietary_names": [
-        "Humira"
+        "Lucamzi"
       ],
-      "reference_product": null,
+      "reference_product": {
+        "proper_name": "ranibizumab",
+        "proprietary_names": [
+          "Lucentis"
+        ]
+      },
       "reference_product_exclusivity_expires": null
     }
   ],
@@ -154,11 +159,11 @@ Example response published by the data provider, trimmed: lists keep their first
     "name": "Public domain (U.S. Government work)",
     "url": "https://www.fda.gov/about-fda/about-website/website-policies"
   },
-  "next_skip": null,
-  "observed_at_ms": 1793392115622,
+  "next_skip": 10,
+  "observed_at_ms": 1797196924136,
   "skip": 0,
   "source_url": "https://purplebooksearch.fda.gov/downloads",
-  "total_matching": 1
+  "total_matching": 865
 }
 ```
 

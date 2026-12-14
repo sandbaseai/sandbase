@@ -2,13 +2,15 @@
 
 `tmdb/search` · data API · TMDB · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Resolve a title or person name to a TMDB id and media type before calling get_title, get_credits, get_watch_providers, get_release_dates, get_person or get_season.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -88,12 +90,12 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "media_type": "multi",
-  "observed_at_ms": 1795118354389,
+  "observed_at_ms": 1797197052609,
   "query": "inception",
   "results": [
     {
@@ -102,14 +104,14 @@ Example response published by the data provider, trimmed: lists keep their first
       "media_type": "movie",
       "original_title": "Inception",
       "overview": "Cobb, a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets is offered a chance to regain his old life as payment f...",
-      "popularity": 49.7497,
-      "poster_url": "https://media.themoviedb.org/t/p/w500/xlaY2zyzMfkhk0HSC5VUwzoZPU1.jpg",
+      "popularity": 62.746,
+      "poster_url": "https://media.themoviedb.org/t/p/w500/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg",
       "release_date": "2010-07-16",
       "title": "Inception",
       "tmdb_id": 27205,
       "url": "https://www.themoviedb.org/movie/27205",
       "vote_average": 8.373,
-      "vote_count": 40776,
+      "vote_count": 41004,
       "year": 2010
     }
   ]

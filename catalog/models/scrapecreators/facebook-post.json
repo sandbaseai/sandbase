@@ -47,8 +47,10 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.002
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.002)",
+    "formula_variables": [],
+    "reference_price": 0.002
   },
   "readme": "# ScrapeCreators Facebook Post API\n\nOne object. Fields are the vendor's own; vendor account fields are omitted.\n\n## When to use\n\nRetrieves a single public Facebook post or reel by URL. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/scrapecreators/facebook-post\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"<url>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The URL of the post to get. |\n| `cache_max_age` | string | No | If we have a response in the cache that is this many days old or newer, return the cached response (0 credits, with \"cached\": true and a \"cached_at\" timestamp). Otherwise, scrape a live result (1 credit). See the Caching page for details. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"success\": false,\n  \"post_id\": \"<post_id>\",\n  \"shared_post_id\": \"<shared_post_id>\",\n  \"shared_post_url\": \"<shared_post_url>\",\n  \"like_count\": 0,\n  \"comment_count\": 0,\n  \"share_count\": 0,\n  \"view_count\": 0,\n  \"description\": \"<description>\",\n  \"creation_time\": \"<creation_time>\",\n  \"feedback_id\": \"<feedback_id>\",\n  \"url\": \"<url>\"\n}\n```\n\n## Notes\n\n- Data comes from ScrapeCreators and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/scrapecreators/facebook-post",

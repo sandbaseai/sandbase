@@ -2,13 +2,15 @@
 
 `upspring/advertisers-search` · data API · Upspring · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.05 per call · **Modes:** sync
+**Price:** about $0.05 per call · **Modes:** sync
 
 Use to find a brand's advertiser id by name, website or Facebook page, or to list and rank the advertisers in a vertical, category or country: the top ad spenders in US skincare (vertical=skincare, countries=US,…
 
 ## Pricing
 
-- **$0.05 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.05)`
 
 ## Call it
 
@@ -132,28 +134,105 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "id": "<id>",
-      "name": "<name>",
-      "domain": "<domain>",
-      "vertical": {},
-      "category": {},
-      "subcategories": [],
-      "dominant": {},
-      "geo": "<geo>",
-      "active_ads": 0,
-      "countries": [],
-      "active_ads_by_country": {},
-      "enrichment": {},
-      "keywords": [],
-      "growth": {}
+      "active_ads": 2836,
+      "active_ads_by_country": {
+        "ALL": 2836,
+        "AR": 0,
+        "AU": 1275,
+        "CO": 0,
+        "DE": 577,
+        "ES": 576,
+        "FR": 650,
+        "GB": 734,
+        "IT": 642,
+        "MX": 764,
+        "NL": 546,
+        "US": 888
+      },
+      "category": {
+        "id": "womens_clothing",
+        "label": "Womens Clothing"
+      },
+      "countries": [
+        "US"
+      ],
+      "domain": "meshki.com.au",
+      "dominant": {
+        "archetype": {
+          "id": "the_lifestyle_aspiration",
+          "label": "The Lifestyle Aspiration"
+        },
+        "mechanism": {
+          "id": "aspiration_as_promise",
+          "label": "Aspiration-as-promise"
+        },
+        "persona": {
+          "id": "the_trend_chaser",
+          "label": "The Trend Chaser"
+        }
+      },
+      "enrichment": {
+        "site_rank": {
+          "bucket": 500000,
+          "country": "US"
+        },
+        "spend": {
+          "estimated": true,
+          "floor": "≥ $400K/mo",
+          "grade": "A"
+        },
+        "spend_confidence": "high",
+        "spend_percentile": {
+          "label": "Top 5%",
+          "peer_group": "US apparel"
+        },
+        "traffic": {
+          "estimated": true,
+          "floor": "≥ 300K/mo",
+          "grade": "B"
+        },
+        "traffic_confidence": "high",
+        "traffic_percentile": null
+      },
+      "geo": "global",
+      "growth": {
+        "ad_change": {
+          "change": -1597,
+          "change_pct": -36,
+          "days": 30,
+          "from": 4433,
+          "to": 2836
+        },
+        "first_seen": "2026-08",
+        "popularity_climb": null
+      },
+      "id": "1399309633614041",
+      "keywords": [
+        "guest"
+      ],
+      "name": "Meshki",
+      "subcategories": [
+        {
+          "id": "mini_dress",
+          "label": "Mini Dress"
+        }
+      ],
+      "vertical": {
+        "id": "apparel",
+        "label": "Apparel"
+      }
     }
-  ]
+  ],
+  "meta": {
+    "next_cursor": "eyJ2IjoxLCJ0IjoiYiIsIm8iOjI1LCJmIjoiMzRhZmY4Y2NlOTY1NmQ1NiJ9",
+    "note": "Advertisers matching your filters, ranked by ad volume. active_ads is the currently-running ad count (when known)."
+  }
 }
 ```
 

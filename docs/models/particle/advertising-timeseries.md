@@ -2,13 +2,15 @@
 
 `particle/advertising-timeseries` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.05 per call · **Modes:** sync
+**Price:** about $0.05 per call · **Modes:** sync
 
 Use for how an advertiser's podcast spend trends by week or month, optionally on one show or network, and its host-read mix.
 
 ## Pricing
 
-- **$0.05 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.05)`
 
 ## Call it
 
@@ -63,14 +65,11 @@ Same call via the path form: `POST /v1/api/particle/advertising-timeseries` with
 
 ## Details
 
-The Particle Advertising Timeseries API returns time-bucketed placement volumes and cumulative placement totals for a podcast sponsor or company. It requires either a sponsor identifier or a company identifier to aggregate ad metrics across specified UTC intervals. You can optionally filter placements by individual show, publisher, or publication date range.
+Zero-filled UTC buckets under buckets, with range totals beside them at the top level. Totals: total_ads, host_read_count, pre_recorded_count, distinct_podcasts, distinct_episodes. Network promos are excluded.
 
-### Use cases
+### When to use
 
-- Track weekly or monthly podcast advertising volume trends for a specific sponsor.
-- Measure the ratio of host-read versus pre-recorded ad placements across an advertiser's campaigns.
-- Monitor an advertiser's placement cadence within a specific podcast or publisher network.
-- Identify seasonal changes in podcast sponsorship frequency using custom date ranges.
+Use for how an advertiser's podcast spend trends by week or month, optionally on one show or network, and its host-read mix.
 
 ### Request
 
@@ -97,46 +96,23 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "buckets": [
     {
-      "alexandriaId": "a2c0ea45d441303afb3441d1f8fc82cb2fdac950917be6cec1a5be2691fb17ad",
-      "capability": "advertising/timeseries",
-      "error": {
-        "code": "missing_option",
-        "message": "advertising/timeseries requires one of sponsor_id or company_id.",
-        "status": 400
-      },
-      "feedbackRef": "azcXDKjlNy6",
-      "feedbackToken": "v1.WyJhMmMwZWE0NWQ0NDEzMDNhZmIzNDQxZDFmOGZjODJjYjJmZGFjOTUwOTE3YmU2Y2VjMWE1YmUyNjkxZmIxN2FkIiwicGFydGljbGUiLCJhZHZlcnRpc2luZy90aW1lc2VyaWVzIiwxNzk3MTgwOTQzXQ...",
-      "provider": "particle"
+      "start": "<start>",
+      "count": 0,
+      "host_read_count": 0,
+      "pre_recorded_count": 0
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique execution identifier assigned to the query. |
-| `alexandria[].capability` | The capability name handling the query, returned as advertising/timeseries. |
-| `alexandria[].error.code` | Machine-readable error classification string, such as missing_option. |
-| `alexandria[].error.message` | Human-readable explanation of why the request could not be processed. |
-| `alexandria[].error.status` | Standard HTTP status code corresponding to the error condition. |
-| `alexandria[].feedbackRef` | Reference key used when tracing requests or logging feedback. |
-| `alexandria[].provider` | Upstream service provider that generated the response, returned as particle. |
-
 ### Notes
 
-- Requests require exactly one of `sponsor_id` or `company_id`; omitting both results in a 400 validation error.
-- Buckets are zero-filled and UTC-aligned; weekly buckets begin on Monday.
-- Network promotional placements are excluded from placement counts and totals.
-- To obtain identifiers for query filtering, reference [particle/advertising-sponsor](/apis/particle/advertising-sponsor) or [particle/advertising-company](/apis/particle/advertising-company).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

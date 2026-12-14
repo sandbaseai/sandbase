@@ -2,13 +2,15 @@
 
 `europepmc/annotations` · data API · Europe PMC · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 After `search` or `get`, to list the genes, diseases, chemicals, organisms or accessions an article discusses with machine-readable IDs, e.g.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -61,13 +63,11 @@ Same call via the path form: `POST /v1/api/europepmc/annotations` with the body 
 
 ## Details
 
-This API retrieves text-mined biomedical entities—such as genes, proteins, diseases, chemicals, and accession numbers—and relational statements extracted from Europe PMC articles and mapped to standard database identifiers. Requests require an article identifier like a PMID, PMCID, or DOI, or a direct article URL. Results can be filtered by specific manuscript sections and entity or relationship types.
+Text-mined annotations of one article from the Europe PMC annotations platform (SciLite): the genes and proteins, diseases, chemicals, organisms, GO terms, experimental methods and database accession numbers named in it, each grounded to a database identifier (UniProt, NCBI Taxonomy, ChEBI, GO, UMLS, EFO, PDB, ENA and others), plus gene-disease, gene-drug and disease-drug relationships (Open Targets) and gene-function statements (SIB). Entities are merged per identifier with a mention count, the matched spellings, the sections they occur in and one example in context, sorted by mentions; relationships keep the sentence that states them. Coverage is the abstract for every article and the body for open-access full text. For an article whose licence does not allow commercial reuse, sentences and context from outside the title and abstract are left out (`text_withheld`) while entities and identifiers stay. Europe PMC posts annotations as public domain.
 
-### Use cases
+### When to use
 
-- Extract UniProt or PDB database accessions from an article's methods section to link literature directly to structural data.
-- Harvest gene-disease, gene-drug, and disease-drug relationships to enrich biomedical knowledge graphs.
-- Retrieve gene-function assertions to identify candidate protein mechanisms described in open-access literature.
+After `search` or `get`, to list the genes, diseases, chemicals, organisms or accessions an article discusses with machine-readable IDs, e.g. to pass UniProt accessions to a protein database or PDB IDs to a structure database. Filter with `types` and `sections` (e.g. only `methods`).
 
 ### Request
 
@@ -92,49 +92,63 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "article": {
+    "doi": "10.1371/journal.ppat.1002485",
+    "europepmc_url": "https://europepmc.org/article/MED/22253597",
+    "full_text": "available",
+    "id": "MED:22253597",
+    "license": {
+      "commercial_reuse": true,
+      "name": "CC BY"
+    },
+    "pmcid": "PMC3257301",
+    "pmid": "22253597",
+    "source": "pubmed",
+    "title": "The bZIP transcription factor Rca1p is a central regulator of a novel CO₂ sensing pathway in yeast."
+  },
+  "attribution": {
+    "terms_url": "https://europepmc.org/AnnotationsSubmission",
+    "text": "Text-mined annotations from the Europe PMC annotations platform (Europe PMC), published by Europe PMC as public domain. Cite: Europe PMC in 2023, Nucleic Aci..."
+  },
+  "entities": [
     {
-      "alexandriaId": "93925f832af0599cf586b827208dc89226e7148c1010809c5a2afb07b2a05c7b",
-      "capability": "publications/annotations",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: id: give `id` (PMID, PMCID, PPR ID, DOI or SOURCE:ID) or `url`",
-        "status": 400
-      },
-      "feedbackRef": "aZdASUYIJME",
-      "feedbackToken": "v1.WyI5MzkyNWY4MzJhZjA1OTljZjU4NmI4MjcyMDhkYzg5MjI2ZTcxNDhjMTAxMDgwOWM1YTJhZmIwN2IyYTA1YzdiIiwiZXVyb3BlcG1jLW9yZyIsInB1YmxpY2F0aW9ucy9hbm5vdGF0aW9ucyIsMTc5Nz...",
-      "provider": "europepmc-org",
-      "providerRequestId": "11f01c0c-cb12-42c1-8298-063e61f22a4e",
-      "workflowRunId": "11f01c0c-cb12-42c1-8298-063e61f22a4e"
+      "database": "uniprot",
+      "example": "YPD of strains RCA1/ rca1 Δ+",
+      "identifier": "P40341",
+      "matched_text": [
+        "RCA1"
+      ],
+      "mentions": 53,
+      "name": "YM9582.14C",
+      "sections": [
+        "methods"
+      ],
+      "type": "genes_proteins",
+      "uri": "https://www.uniprot.org/uniprotkb/P40341/entry"
     }
   ],
-  "creditsCost": 0
+  "limit": 5,
+  "observed_at_ms": 1792530591400,
+  "providers": [
+    "Europe PMC"
+  ],
+  "relations": [],
+  "sections": null,
+  "text_withheld": false,
+  "total_entities": 75,
+  "total_relations": 0,
+  "types": [
+    "genes_proteins"
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing execution outputs, provider tracking details, and status information for the annotation request. |
-| `alexandria[].alexandriaId` | Unique internal identifier string assigned to the execution task. |
-| `alexandria[].capability` | Name of the requested capability, formatted as publications/annotations. |
-| `alexandria[].error.code` | Machine-readable error classification string indicating why the request was rejected. |
-| `alexandria[].error.message` | Plain-text explanation describing missing required parameters or invalid input options. |
-| `alexandria[].error.status` | HTTP status code associated with the error condition, represented as an integer. |
-| `alexandria[].provider` | Source provider identifier for the annotation service (europepmc-org). |
-| `alexandria[].workflowRunId` | UUID tracking the execution run of the backend workflow. |
-
 ### Notes
 
-- You must supply either `id` (PMID, PMCID, preprint ID, DOI, or SOURCE:ID) or `url`; omitting both results in an `invalid_option` error.
-- Use `sections` to restrict annotations to specific publication segments like `title`, `abstract`, or `methods`, and `types` to filter by categories like `genes_proteins` or `gene_disease`.
-- For articles with non-commercial licenses, full-text sentence snippets outside the title and abstract are set to `text_withheld`, but entity mappings and IDs are retained.
-- Article identifiers can be discovered via [europepmc/search](/apis/europepmc/search) or verified using [europepmc/get](/apis/europepmc/get).
 - Data comes from Europe PMC and is returned as the source publishes it.
 
 ### Pricing

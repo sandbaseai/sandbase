@@ -2,13 +2,15 @@
 
 `ofac/records-changes` · data API · OFAC · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Apply OFAC's own change history publication by publication instead of diffing snapshots.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -86,57 +88,62 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "counts": {
     "elements": {
-      "add": 0,
-      "remove": 1,
+      "add": 5,
+      "remove": 0,
       "update": 0
     },
     "entities": {
-      "add": 0,
-      "remove": 1,
+      "add": 5,
+      "remove": 0,
       "update": 0
     }
   },
-  "delta_name": "2026-10-14_delta.xml",
-  "observed_at_ms": 1792279343976,
-  "publication_id": 1050,
+  "delta_name": "2026-10-02_delta.xml",
+  "observed_at_ms": 1797196989728,
+  "publication_id": 1045,
   "publication_type": "Standard Action",
-  "published_at": "2026-10-14T00:00:00-04:00",
+  "published_at": "2026-10-02T00:00:00-04:00",
   "records": [
     {
-      "action": "remove",
+      "action": "add",
       "changes": [],
       "record": {
         "addresses": [
           {
-            "address_id": 37998,
-            "city": "El Valle, Libertador",
-            "country": "Venezuela",
-            "lines": [],
-            "other_parts": [],
+            "address_id": 88503,
+            "city": null,
+            "country": null,
+            "lines": [
+              "Mailbox 5151"
+            ],
+            "other_parts": [
+              {
+                "type": "REGION",
+                "value": "Gaza"
+              }
+            ],
             "postal_code": null,
-            "state_province": "Capital District"
+            "state_province": null
           }
         ],
         "birth_dates": [
           {
             "approximate": false,
-            "from": "1965-11-09",
+            "from": "1981-05-12",
             "is_range": false,
-            "to": "1965-11-09",
-            "value": "09 Nov 1965"
+            "to": "1981-05-12",
+            "value": "12 May 1981"
           }
         ],
         "birth_places": [],
-        "citizenships": [
-          "Venezuela"
-        ],
-        "delisted": true,
+        "citizenships": [],
+        "delisted": null,
         "entity_type": "person",
         "entity_type_raw": "Individual",
         "extra": {
@@ -155,21 +162,21 @@ Example response published by the data provider, trimmed: lists keep their first
             "expiration_date": null,
             "is_valid": true,
             "issue_date": null,
-            "issuing_country": "Venezuela",
+            "issuing_country": "Palestinian",
             "issuing_location": null,
             "origin": "identity_document",
-            "scheme": "Cedula No.",
-            "value": "6823952"
+            "scheme": "National ID No.",
+            "value": "909097131"
           }
         ],
-        "identity_id": 16782,
+        "identity_id": 49196,
         "legal_basis": [
-          "Executive Order 13692 (Venezuela)"
+          "Executive Order 13224 (Terrorism)"
         ],
-        "listed_on": "2018-09-25",
+        "listed_on": "2026-10-02",
         "lists": [
           {
-            "listed_on": "2018-09-25",
+            "listed_on": "2026-10-02",
             "name": "SDN List"
           }
         ],
@@ -180,34 +187,42 @@ Example response published by the data provider, trimmed: lists keep their first
           {
             "alias_type": null,
             "is_low_quality": false,
-            "name": "RODRIGUEZ GOMEZ, Jorge Jesus",
+            "name": "AL-ZAQ, Saleem Abdallah Saleem",
             "script": "Latin",
             "type": "primary"
           }
         ],
-        "nationalities": [],
-        "primary_name": "RODRIGUEZ GOMEZ, Jorge Jesus",
-        "programs": [
-          "VENEZUELA"
+        "nationalities": [
+          "Palestinian"
         ],
-        "publication_id": 1050,
-        "relationships": [],
+        "primary_name": "AL-ZAQ, Saleem Abdallah Saleem",
+        "programs": [
+          "SDGT"
+        ],
+        "publication_id": 1045,
+        "relationships": [
+          {
+            "related_entity_id": 4695,
+            "related_name": "HAMAS",
+            "type": "Acting for or on behalf of"
+          }
+        ],
         "remarks": null,
-        "retrieved_at": "2026-10-17T23:22:23Z",
+        "retrieved_at": "2026-12-13T21:23:08Z",
         "sanctions_types": [
           "Block"
         ],
-        "source_id": 25078,
-        "source_record_id": "ofac:25078",
-        "source_url": "https://sanctionslistservice.ofac.treas.gov/entities/25078",
+        "source_id": 57717,
+        "source_record_id": "ofac:57717",
+        "source_url": "https://sanctionslistservice.ofac.treas.gov/entities/57717",
         "un_reference": null
       },
-      "source_id": 25078,
-      "source_record_id": "ofac:25078"
+      "source_id": 57717,
+      "source_record_id": "ofac:57717"
     }
   ],
-  "retrieved_at": "2026-10-17T23:22:23Z",
-  "source_url": "https://sanctionslistservice.ofac.treas.gov/changes/1050"
+  "retrieved_at": "2026-12-13T21:23:08Z",
+  "source_url": "https://sanctionslistservice.ofac.treas.gov/changes/1045"
 }
 ```
 

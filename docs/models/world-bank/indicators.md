@@ -2,13 +2,15 @@
 
 `world-bank/indicators` · data API · World Bank · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Discover indicator ids for `indicator` and `data`; browse a topic (see `reference` kind topic) or a database.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -90,38 +92,40 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "next_page": 2,
-  "observed_at_ms": 1789999343328,
+  "observed_at_ms": 1797196889304,
   "page": 1,
-  "pages": 62,
-  "per_page": 5,
+  "pages": 30,
+  "per_page": 50,
   "query": null,
   "records": [
     {
-      "indicator_id": "5.0.AMeanIncGr.All",
-      "name": "Annualized Mean Income Growth (2004-2014)",
-      "source_id": "37",
-      "source_name": "LAC Equity Lab",
-      "source_note": "The official indicator to monitor shared prosperity is the growth in real per capita income (or consumption) of the bottom 40 percent of the income (or consu...",
-      "source_organization": "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank) and World Development Indicators",
-      "source_url": "https://data.worldbank.org/indicator/5.0.AMeanIncGr.All",
+      "indicator_id": "AG.CON.FERT.PT.ZS",
+      "name": "Fertilizer consumption (% of fertilizer production)",
+      "source_id": "2",
+      "source_name": "World Development Indicators",
+      "source_note": "Fertilizer consumption measures the quantity of plant nutrients and is calculated as production plus imports minus exports. Fertilizer products cover nitroge...",
+      "source_organization": "FAO electronic files and web site, Food and Agriculture Organization of the United Nations (FAO), publisher: Food and Agriculture Organization of the United ...",
+      "source_url": "https://data.worldbank.org/indicator/AG.CON.FERT.PT.ZS",
       "topics": [
         {
-          "name": "Economy & Growth",
-          "topic_id": "3"
+          "name": "Agriculture & Rural Development",
+          "topic_id": "1"
         }
       ],
       "unit": null
     }
   ],
-  "scope": "topic 3",
-  "source_url": "https://api.worldbank.org/v2/topic/3/indicator?format=json&per_page=5&page=1",
-  "total": 306,
-  "warnings": []
+  "scope": "source 2",
+  "source_url": "https://api.worldbank.org/v2/indicator?format=json&source=2&per_page=50&page=1",
+  "total": 1498,
+  "warnings": [
+    "no source_id or topic_id given; World Development Indicators (source 2) was listed. Pass source_id to list another database."
+  ]
 }
 ```
 

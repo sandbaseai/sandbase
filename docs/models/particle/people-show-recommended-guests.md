@@ -2,13 +2,15 @@
 
 `particle/people-show-recommended-guests` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.05 per call · **Modes:** sync
+**Price:** about $0.05 per call · **Modes:** sync
 
 Use as a booking pipeline for a show: guests its peers chose that it has not had yet.
 
 ## Pricing
 
-- **$0.05 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.05)`
 
 ## Call it
 
@@ -64,14 +66,11 @@ Same call via the path form: `POST /v1/api/particle/people-show-recommended-gues
 
 ## Details
 
-This API returns recommended guests who have appeared on related podcasts but have never appeared on the specified show. Recommendations are ranked by the relatedness of the shows they appeared on and their booking count across independent publishers, excluding circuit regulars. It requires a show identifier and supports options for attaching originating shows and cursor pagination.
+People who guested on the show's related shows but never on this one, ranked by venue relatedness and how many independent publishers chose them. Circuit regulars are excluded.
 
-### Use cases
+### When to use
 
-- Building a guest booking pipeline for a podcast using guests vetted by similar shows.
-- Identifying rising subject-matter experts who have not yet reached universal podcast circuit saturation.
-- Benchmarking guest overlap and discovery against peer podcasts in the same category.
-- Automating outreach lists with references to the specific related shows where a candidate previously guested.
+Use as a booking pipeline for a show: guests its peers chose that it has not had yet.
 
 ### Request
 
@@ -95,66 +94,24 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "59bb7b4053c5863b32e1254fcb72e1201dbd08ce03c619f02717a71deda200db",
-      "capability": "people/show-recommended-guests",
-      "error": {
-        "code": "not_found",
-        "message": "Particle has no record with this id. Take ids and slugs from a search response.",
-        "status": 404
-      },
-      "feedbackRef": "ajlOI6Q5MxF",
-      "feedbackToken": "v1.WyI1OWJiN2I0MDUzYzU4NjNiMzJlMTI1NGZjYjcyZTEyMDFkYmQwOGNlMDNjNjE5ZjAyNzE3YTcxZGVkYTIwMGRiIiwicGFydGljbGUiLCJwZW9wbGUvc2hvdy1yZWNvbW1lbmRlZC1ndWVzdHMiLDE3OT...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "particle",
-      "providerRequestId": "47525fd8-1a0c-40b2-b70b-13e640eea78d"
+      "person": {},
+      "score": 0,
+      "band": "<band>",
+      "shared_show_count": 0,
+      "via": []
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | A unique 64-character hexadecimal identifier representing this execution entry. |
-| `alexandria[].capability` | The capability name of the endpoint that was executed. |
-| `alexandria[].provider` | The name of the upstream service provider processing the request. |
-| `alexandria[].providerRequestId` | The UUID assigned to the query by the provider. |
-| `alexandria[].feedbackRef` | A short reference string used when submitting feedback or reporting issues with the call. |
-| `alexandria[].error.code` | Machine-readable error code describing why the request did not return data. |
-| `alexandria[].error.message` | Detailed message explaining the error and troubleshooting steps. |
-| `alexandria[].error.status` | Standard HTTP status code associated with the capability execution result. |
-
 ### Notes
 
-- The `id` parameter requires a verified Particle slug, Particle ID, or numeric Apple collection ID; manually constructed slugs return a 404 error and should be resolved using [particle/podcasts-search](/apis/particle/podcasts-search).
-- Pass `include="via"` in the request to attach the specific related shows that previously booked each recommended guest.
-- Pagination is handled via the opaque `cursor` parameter returned from prior pages alongside an optional `limit` to control batch size.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

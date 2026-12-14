@@ -2,13 +2,15 @@
 
 `fiscal-ai/fund-letters-investor` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Call to understand how a firm invests before weighting what it says about a company.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -61,14 +63,11 @@ Same call via the path form: `POST /v1/api/fiscal-ai/fund-letters-investor` with
 
 ## Details
 
-This endpoint returns an investment firm's fund-letter profile based on analysis of its published letters. It requires an investor identifier string to retrieve the firm's strategic focus, commentary patterns, and investment history.
+One firm's full fund-letters profile.
 
-### Use cases
+### When to use
 
-- Evaluate an investment firm's historical positioning and philosophy before reviewing its commentary on specific assets.
-- Cross-reference an investor's stated portfolio strategy against their reported institutional holdings.
-- Assess the credibility and past focus areas of fund managers authoring market commentary.
-- Build analytical profiles of fund managers based on primary letter disclosures rather than external marketing.
+Call to understand how a firm invests before weighting what it says about a company. The profile is derived from its own letters rather than from marketing material.
 
 ### Request
 
@@ -89,48 +88,20 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "d714bf106a3c864aa8b3161820054d362016aed28efabf2e07bb4b78d825a882",
-      "capability": "fund-letters/investor",
-      "error": {
-        "code": "invalid_option",
-        "message": "Fiscal.ai rejected these options. Check the company identifiers and the event key.",
-        "status": 400
-      },
-      "feedbackRef": "aFsof4PPJy4",
-      "feedbackToken": "v1.WyJkNzE0YmYxMDZhM2M4NjRhYThiMzE2MTgyMDA1NGQzNjIwMTZhZWQyOGVmYWJmMmUwN2JiNGI3OGQ4MjVhODgyIiwiZmlzY2FsLWFpIiwiZnVuZC1sZXR0ZXJzL2ludmVzdG9yIiwxNzk3MTUwNTc4XQ...",
-      "provider": "fiscal-ai",
-      "providerRequestId": "8a1bb7cc-d8e5-4bb3-95c6-52ae51558651"
-    }
-  ],
-  "creditsCost": 0
+  "investor": {},
+  "profile": {},
+  "stats": {},
+  "funds": [],
+  "letters": []
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing the provider response objects and request metadata. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal tracking hash for the request execution. |
-| `alexandria[].capability` | The specific capability called within the service, returning 'fund-letters/investor'. |
-| `alexandria[].error` | Object containing error details if the request parameters failed validation or could not be processed. |
-| `alexandria[].error.code` | Error code identifier indicating the category of failure, such as 'invalid_option'. |
-| `alexandria[].error.message` | Descriptive text detailing why the request was rejected by the provider. |
-| `alexandria[].error.status` | HTTP status code associated with the provider error, such as 400. |
-| `alexandria[].provider` | Identifier string for the upstream data source, set to 'fiscal-ai'. |
-| `alexandria[].providerRequestId` | UUID assigned to the transaction by the upstream provider. |
-
 ### Notes
 
-- The required `investorId` parameter is permanent and can be obtained via the [fiscal-ai/fund-letters-investors](/apis/fiscal-ai/fund-letters-investors) endpoint.
-- Passing invalid or placeholder identifiers will result in a 400 status error with code `invalid_option`.
-- You can review specific letters referenced in the profile using [fiscal-ai/fund-letters-detail](/apis/fiscal-ai/fund-letters-detail).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

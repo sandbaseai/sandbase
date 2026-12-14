@@ -2,13 +2,15 @@
 
 `github/latest-release` · data API · GitHub · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 The latest published, non-prerelease, non-draft release of a repository with its release notes (Markdown body), tag, post date, author and downloadable assets.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -59,14 +61,11 @@ Same call via the path form: `POST /v1/api/github/latest-release` with the body 
 
 ## Details
 
-Returns the latest published, non-prerelease, non-draft release for a specified GitHub repository, including release notes, tag name, publication timestamp, author details, and attached download assets. Requests require identifying the repository using either a combination of `owner` and `repo`, a single `repo` string formatted as `owner/name`, or a direct repository `url`. If a repository exists but has no published releases, the API returns a response indicating the release was not found.
+The latest published, non-prerelease, non-draft release of a repository with its release notes (Markdown body), tag, post date, author and downloadable assets. found=false with release=null when the repository exists but has no published release.
 
-### Use cases
+### When to use
 
-- Checking for the most recent stable software version to automate update checks in desktop applications.
-- Fetching direct download URLs for compiled binary assets during deployment or installation scripts.
-- Displaying the Markdown changelog of the latest release inside an application dashboard or documentation site.
-- Monitoring a third-party dependency for new official production releases.
+The latest published, non-prerelease, non-draft release of a repository with its release notes (Markdown body), tag, post date, author and downloadable assets. found=false with release=null when the repository exists but has no published release.
 
 ### Request
 
@@ -89,47 +88,43 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "6a8ddead7907ab7cba64200101555a16cda892500fab3b8f073657f1947dc53a",
-      "capability": "repositories/latest_release",
-      "error": {
-        "code": "missing_option",
-        "message": "repositories/latest_release requires one of repo or url.",
-        "status": 400
-      },
-      "feedbackRef": "aSzTlZa3r3h",
-      "feedbackToken": "v1.WyI2YThkZGVhZDc5MDdhYjdjYmE2NDIwMDEwMTU1NWExNmNkYTg5MjUwMGZhYjNiOGYwNzM2NTdmMTk0N2RjNTNhIiwiZ2l0aHViLWNvbSIsInJlcG9zaXRvcmllcy9sYXRlc3RfcmVsZWFzZSIsMTc5Nz...",
-      "provider": "github-com"
-    }
-  ],
-  "creditsCost": 0
+  "found": true,
+  "observed_at_ms": 1789441357342,
+  "release": {
+    "assets": [],
+    "assets_count": 0,
+    "author": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/257320934?v=4",
+      "html_url": "https://github.com/rhys-firecrawl",
+      "id": 257320934,
+      "login": "rhys-firecrawl",
+      "type": "User"
+    },
+    "body": "# Firecrawl v2.11.0\r\n \r\n## Improvements\r\n \r\n- **Firecrawl Research Index** — Added a specialized index for agentic AI/ML research: search across 3M+ arXiv pa...",
+    "created_at": "2026-06-18T17:30:07Z",
+    "draft": false,
+    "id": 342004247,
+    "name": "Firecrawl v2.11.0",
+    "prerelease": false,
+    "published_at": "2026-06-19T15:09:30Z",
+    "source_url": "https://github.com/firecrawl/firecrawl/releases/tag/v2.11.0",
+    "tag_name": "v2.11.0",
+    "tarball_url": "https://api.github.com/repos/firecrawl/firecrawl/tarball/v2.11.0",
+    "target_commitish": "main",
+    "zipball_url": "https://api.github.com/repos/firecrawl/firecrawl/zipball/v2.11.0"
+  },
+  "repo": "firecrawl/firecrawl",
+  "source_url": "https://github.com/firecrawl/firecrawl/releases/latest",
+  "upstream_requests": 1
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of response objects containing capability metadata and operation results or errors. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier assigned to the processed request execution. |
-| `alexandria[].capability` | Identifier of the specific repository endpoint executed, such as `repositories/latest_release`. |
-| `alexandria[].error` | Object containing error details when a request fails validation or processing. |
-| `alexandria[].error.code` | Machine-readable string categorizing the failure, such as `missing_option`. |
-| `alexandria[].error.message` | Human-readable explanation of why the request failed. |
-| `alexandria[].error.status` | HTTP status code corresponding to the error, such as 400 for bad requests. |
-| `alexandria[].feedbackRef` | Short reference identifier string for the transaction. |
-| `alexandria[].provider` | Name of the upstream service provider handling the query, such as `github-com`. |
-
 ### Notes
 
-- You must supply either `repo` (optionally split with `owner`) or a full GitHub `url`; omitting both results in a 400 `missing_option` error.
-- Deeper paths passed to `url` (such as issues, pull requests, or tree branches) are automatically truncated to the base repository path.
-- Prereleases and draft releases are ignored by this endpoint; to browse historical releases or draft status, use [github/releases](/apis/github/releases).
 - Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing

@@ -2,13 +2,15 @@
 
 `world-bank/sources` · data API · World Bank · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Start here to find the source id of a database (2 WDI, 6 IDS, 15 GEM) or to read its vintage.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -82,30 +84,30 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "next_page": null,
-  "observed_at_ms": 1789999322168,
+  "observed_at_ms": 1797196891608,
   "page": 1,
   "pages": 1,
-  "per_page": 50,
+  "per_page": 500,
   "records": [
     {
-      "code": "WDI",
+      "code": "DBS",
       "concepts": 3,
       "data_availability": true,
       "description": null,
-      "last_updated": "2026-07-13",
+      "last_updated": "2021-08-18",
       "metadata_availability": true,
-      "name": "World Development Indicators",
-      "source_id": "2",
+      "name": "Doing Business",
+      "source_id": "1",
       "url": null
     }
   ],
-  "source_url": "https://api.worldbank.org/v2/sources/2?format=json",
-  "total": 1,
+  "source_url": "https://api.worldbank.org/v2/sources?format=json&per_page=500",
+  "total": 71,
   "warnings": []
 }
 ```

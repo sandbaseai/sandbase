@@ -2,13 +2,15 @@
 
 `scrapecreators/instagram-search-reels` · data API · ScrapeCreators · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.002 per call · **Modes:** sync
+**Price:** about $0.002 per call · **Modes:** sync
 
 Use this when you only want Google-indexed Instagram reels matching a keyword or phrase, with optional date filters and pagination.
 
 ## Pricing
 
-- **$0.002 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.002)`
 
 ## Call it
 
@@ -90,34 +92,65 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "next_page": 2,
   "reels": [
     {
-      "id": "<id>",
-      "__typename": "<__typename>",
-      "shortcode": "<shortcode>",
-      "url": "<url>",
-      "caption": "<caption>",
-      "thumbnail_src": "<thumbnail_src>",
-      "display_url": "<display_url>",
-      "video_url": "<video_url>",
-      "has_audio": false,
-      "accessibility_caption": "<accessibility_caption>",
-      "product_type": "<product_type>",
-      "video_duration": 0,
-      "clips_music_attribution_info": {},
-      "is_video": false,
-      "owner": {},
-      "taken_at": "<taken_at>",
+      "__typename": "XDTGraphVideo",
+      "caption": "Tiny Changes, Different Coffee ☕✨",
+      "clips_music_attribution_info": {
+        "artist_name": "dr.coffist",
+        "audio_id": "27440136155661215",
+        "should_mute_audio": false,
+        "should_mute_audio_reason": "",
+        "song_name": "Original audio",
+        "uses_original_audio": true
+      },
+      "comment_count": 2291,
+      "comments": [
+        {
+          "created_at": "2026-12-09T19:45:40.000Z",
+          "id": "17952125706363584",
+          "like_count": 0,
+          "owner": {
+            "full_name": "",
+            "id": "71445326439",
+            "is_verified": false,
+            "profile_pic_url": "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-19/744737847_17929503264382440_2025536436386059292_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=108&_nc_map=ur...",
+            "username": "sayidumarov.v"
+          },
+          "text": "Coffe coffe coffe coffe😂😂"
+        }
+      ],
+      "display_url": "https://scontent-lga3-3.cdninstagram.com/v/t51.71878-15/793457195_1421583583180581_7263658757290001001_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=111&_nc_map=urlgen_b...",
+      "has_audio": true,
+      "id": "3978777877408720951",
       "is_ad": false,
-      "like_count": 0,
-      "is_affiliate": false,
-      "is_paid_partnership": false
+      "is_paid_partnership": false,
+      "is_video": true,
+      "like_count": 293177,
+      "location": null,
+      "owner": {
+        "full_name": "Dr. Coffist",
+        "id": "60899846377",
+        "is_verified": false,
+        "profile_pic_url": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/753989726_17984172969030378_548203586022242022_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=1&ig_cache_key=...",
+        "username": "dr.coffist"
+      },
+      "product_type": "clips",
+      "shortcode": "Dc3dWYnISg3",
+      "taken_at": "2026-09-04T13:09:32.000Z",
+      "thumbnail_src": "https://scontent-lga3-3.cdninstagram.com/v/t51.71878-15/793457195_1421583583180581_7263658757290001001_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=111&_nc_map=urlgen_b...",
+      "url": "https://www.instagram.com/reel/Dc3dWYnISg3/",
+      "video_duration": 32.484,
+      "video_url": "https://scontent-lga3-2.cdninstagram.com/o1/v/t2/f2/m86/AQP84RR1kn502oRHmvJa5yIl9hoLclXBJJFC9RbrMa9KQfAasQOPWnmij945LQGKtBwtIQZzpijiICLfi_ygoDQtU0CufYC0femhj...",
+      "video_view_count": 7412814
     }
-  ]
+  ],
+  "success": true
 }
 ```
 

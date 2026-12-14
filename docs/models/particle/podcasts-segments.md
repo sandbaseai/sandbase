@@ -2,13 +2,15 @@
 
 `particle/podcasts-segments` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Use to pull one kind of section across a show: every interview, every ad read, every topic discussion in a date range.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -63,14 +65,11 @@ Same call via the path form: `POST /v1/api/particle/podcasts-segments` with the 
 
 ## Details
 
-This endpoint retrieves podcast episode segments filtered by specific criteria across shows and episodes. It does not provide an unfiltered global feed; requests must include at least one identifier or category filter such as an episode ID, podcast ID, or segment type. Optional publication date ranges and pagination parameters allow narrowing the returned segments.
+Segments across episodes matching the filters. No global feed: a filter is required.
 
-### Use cases
+### When to use
 
-- Extract every intro or outro segment from a podcast show across its entire catalog.
-- Track all advertisement read segments broadcast across selected shows over a given date range.
-- Collect interview segments matching a specific topic across multiple episodes.
-- Audit recurring structural segments within a show using cursor-based pagination.
+Use to pull one kind of section across a show: every interview, every ad read, every topic discussion in a date range. For one episode's structure use podcasts/episode/segments.
 
 ### Request
 
@@ -97,47 +96,33 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "89b0eca6c6042315c1401cc5ac52d64f9e32c4ca1fb6778d831dd4045d56da7b",
-      "capability": "podcasts/segments",
-      "error": {
-        "code": "missing_option",
-        "message": "podcasts/segments requires one of episode_id or podcast_id or type.",
-        "status": 400
-      },
-      "feedbackRef": "aYuBMlugrAW",
-      "feedbackToken": "v1.WyI4OWIwZWNhNmM2MDQyMzE1YzE0MDFjYzVhYzUyZDY0ZjllMzJjNGNhMWZiNjc3OGQ4MzFkZDQwNDVkNTZkYTdiIiwicGFydGljbGUiLCJwb2RjYXN0cy9zZWdtZW50cyIsMTc5NzE4MDkxN10.uRBIU0...",
-      "provider": "particle"
+      "id": "<id>",
+      "number": 0,
+      "title": "<title>",
+      "type": "<type>",
+      "description": "<description>",
+      "summary": "<summary>",
+      "start_seconds": 0,
+      "end_seconds": 0,
+      "duration_seconds": 0,
+      "start_line": 0,
+      "end_line": 0,
+      "read_type": "<read_type>",
+      "audio_url": "<audio_url>",
+      "episode": {}
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | A list of response execution results and metadata for the requested segment query. |
-| `alexandria[].alexandriaId` | A unique hex-encoded identifier for the specific API execution record. |
-| `alexandria[].capability` | The API capability name that processed the request, in this case 'podcasts/segments'. |
-| `alexandria[].error` | An object containing error details when a required filter parameter is omitted or invalid. |
-| `alexandria[].error.code` | The machine-readable error string, such as 'missing_option'. |
-| `alexandria[].error.message` | A plain English description explaining the validation failure or missing parameter requirement. |
-| `alexandria[].error.status` | The HTTP status code associated with the error condition, such as 400. |
-| `alexandria[].feedbackToken` | An opaque string token associated with the request execution for tracking and diagnostics. |
-
 ### Notes
 
-- Requests require at least one of `episode_id`, `podcast_id`, or `type` to be provided; omitting all three results in a 400 `missing_option` error.
-- Date boundaries (`since` and `until`) must be formatted as ISO 8601 strings, where a bare date covers the full 24 hours of that UTC day.
-- Pagination uses an opaque `cursor` string and a configurable `limit` parameter; pass the same filter parameters alongside the cursor when fetching subsequent pages.
-- To inspect the complete structural breakdown of a single episode rather than searching across episodes, use [particle/podcasts-episode-segments](/apis/particle/podcasts-episode-segments).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -2,13 +2,15 @@
 
 `particle/podcasts-episodes-timeseries` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Use for a trend rather than a list: how often a person appeared by month, how a show's output changed, how many episodes discussed a term each week.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -71,14 +73,11 @@ Same call via the path form: `POST /v1/api/particle/podcasts-episodes-timeseries
 
 ## Details
 
-The Particle Podcasts Episodes Timeseries API returns aggregated episode frequency data grouped into zero-filled UTC time buckets alongside aggregate range totals. Calls require at least one primary filter: podcast_id, entity_id, person_id, company_id, keyword_search, or semantic_search. It is designed to track publishing volume and subject trends over time without fetching and paginating individual episode records.
+Zero-filled UTC buckets under buckets, with range totals beside them at the top level. Totals: total_episodes, distinct_podcasts and, with a search term, total_mentions.
 
-### Use cases
+### When to use
 
-- Track the monthly publishing volume and cadence changes of a specific podcast show.
-- Monitor weekly spikes in podcast discussions mentioning a specific brand or company.
-- Quantify the appearance frequency of a guest speaker across different shows over quarters.
-- Analyze historical trends in episodes discussing a target keyword or phrase.
+Use for a trend rather than a list: how often a person appeared by month, how a show's output changed, how many episodes discussed a term each week. One call replaces paging the episode list per period.
 
 ### Request
 
@@ -113,47 +112,22 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "buckets": [
     {
-      "alexandriaId": "d86e2b4266b3d9b47bdc443b939d88b10609cfcaa3a702e41f0ed78732137720",
-      "capability": "podcasts/episodes/timeseries",
-      "error": {
-        "code": "missing_option",
-        "message": "podcasts/episodes/timeseries requires one of entity_id or person_id or company_id or podcast_id or keyword_search or semantic_search.",
-        "status": 400
-      },
-      "feedbackRef": "a_NKmoK_8P1",
-      "feedbackToken": "v1.WyJkODZlMmI0MjY2YjNkOWI0N2JkYzQ0M2I5MzlkODhiMTA2MDljZmNhYTNhNzAyZTQxZjBlZDc4NzMyMTM3NzIwIiwicGFydGljbGUiLCJwb2RjYXN0cy9lcGlzb2Rlcy90aW1lc2VyaWVzIiwxNzk3MT...",
-      "provider": "particle"
+      "start": "<start>",
+      "count": 0,
+      "mention_count": 0
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | Array containing provider execution results, payload data, or error details. |
-| `alexandria[].alexandriaId` | Unique request transaction identifier string. |
-| `alexandria[].capability` | The specific capability name invoked for the query (podcasts/episodes/timeseries). |
-| `alexandria[].error.code` | Machine-readable error identifier indicating the failure reason, such as missing_option. |
-| `alexandria[].error.message` | Text explanation describing why the request failed and detailing required filter parameters. |
-| `alexandria[].error.status` | HTTP status code integer associated with the error response, such as 400. |
-| `alexandria[].feedbackRef` | Short reference string used to trace queries for debugging and feedback. |
-| `alexandria[].provider` | Name of the underlying service provider handling the timeseries query. |
-
 ### Notes
 
-- Requests must include at least one of entity_id, person_id, company_id, podcast_id, keyword_search, or semantic_search.
-- The keyword_search and semantic_search parameters are mutually exclusive, and semantic_search requires setting published_after.
-- Time intervals group data into UTC-aligned buckets; when using week, buckets start on Monday.
-- To retrieve episode details and transcripts instead of timeseries counts, use [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search) or [particle/podcasts-episodes-list](/apis/particle/podcasts-episodes-list).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

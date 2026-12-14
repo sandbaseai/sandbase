@@ -2,13 +2,15 @@
 
 `resident-advisor/events` · data API · Resident Advisor · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Discover events by city and date; take `area_id` from `areas` and chain each `events[].id` into `event` for tickets.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -68,14 +70,11 @@ Same call via the path form: `POST /v1/api/resident-advisor/events` with the bod
 
 ## Details
 
-The Resident Advisor Events API returns paginated event listings, genre facets, and event-type aggregations for a specified Resident Advisor area and date range. It requires a valid `area_id` and accepts optional filters for dates, genre slugs, keywords, and sorting preferences. Successful responses provide venue details, lineups, promoter information, and attendance counts for matching events.
+Event listings for one RA area and a local date window (default: today and the next 7 days), page by page. Optional genre slug and title keyword filters, sort by date or by attendance. Each row carries the RA event id, local date and start/end times with the area's IANA time zone, venue, artists, genres, promoters, ticketed flag, promoter-entered display price and attendance counts; the response also carries genre and event-type facets for the window. Availability and structured ticket prices are in `event`.
 
-### Use cases
+### When to use
 
-- Discover upcoming electronic music events across a specific metropolitan area for a given week.
-- Filter nightlife events in a city by specific musical genre slugs like techno or house.
-- Rank local area events by attendee count to surface the most popular parties.
-- Collect event identifiers to query detailed ticket tiers and availability from the event endpoint.
+Discover events by city and date; take `area_id` from `areas` and chain each `events[].id` into `event` for tickets.
 
 ### Request
 
@@ -103,68 +102,105 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "area": {
+    "country_code": "US",
+    "currency": "USD",
+    "id": "8",
+    "name": "New York City",
+    "timezone": "America/New_York",
+    "url_name": "newyorkcity"
+  },
+  "count": 5,
+  "date_from": "2026-09-21",
+  "date_to": "2026-09-28",
+  "events": [
     {
-      "alexandriaId": "6851af99ed1a53c190ed5929eb8d292be1209cbff1d9b6873c8f4a9bbb71390d",
-      "capability": "events/events",
-      "error": {
-        "code": "not_found",
-        "message": "ra.co has no area with id 10",
-        "status": 404
+      "area": {
+        "country_code": "US",
+        "currency": "USD",
+        "id": "8",
+        "name": "New York City",
+        "timezone": "America/New_York",
+        "url_name": "newyorkcity"
       },
-      "feedbackRef": "avooFdXvepB",
-      "feedbackToken": "v1.WyI2ODUxYWY5OWVkMWE1M2MxOTBlZDU5MjllYjhkMjkyYmUxMjA5Y2JmZjFkOWI2ODczYzhmNGE5YmJiNzEzOTBkIiwicmEtY28iLCJldmVudHMvZXZlbnRzIiwxNzk3MTY4MTkwXQ.3jNkmyZAE_7pTbu...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
+      "artists": [
+        {
+          "id": "107433",
+          "name": "James Axon",
+          "source_url": "https://ra.co/dj/jamesaxon"
         }
-      },
-      "provider": "ra-co",
-      "providerRequestId": "ae5901e2-4d6c-4d94-8b84-123794a7a34d",
-      "workflowRunId": "ae5901e2-4d6c-4d94-8b84-123794a7a34d"
+      ],
+      "attending": 28,
+      "cost_display": "0",
+      "date": "2026-09-21",
+      "end_time": "2026-09-22T04:00:00",
+      "flyer_url": "https://images.ra.co/30a51a6fe404e533624968fe9b0a4e704205a4ca.jpg",
+      "genres": [
+        {
+          "id": "5",
+          "name": "Techno",
+          "slug": "techno"
+        }
+      ],
+      "id": "2507323",
+      "interested_count": 28,
+      "is_festival": false,
+      "is_pick": true,
+      "is_ticketed": false,
+      "listing_date": "2026-09-21",
+      "live": true,
+      "minimum_age": 21,
+      "promoters": [
+        {
+          "id": "156422",
+          "name": "TAKE TIME BK"
+        }
+      ],
+      "source_url": "https://ra.co/events/2507323",
+      "start_time": "2026-09-21T19:00:00",
+      "status": "LIVE",
+      "timezone": "America/New_York",
+      "title": "TELEPORT: 3 YEARS OF TELEMETRY",
+      "venue": {
+        "id": "71292",
+        "live": true,
+        "name": "Bossa Nova Civic Club",
+        "source_url": "https://ra.co/clubs/71292"
+      }
     }
   ],
-  "creditsCost": 0
+  "facets": {
+    "event_types": [
+      {
+        "count": 118,
+        "value": 1
+      }
+    ],
+    "genres": [
+      {
+        "count": 4,
+        "label": "Acid",
+        "slug": "acid"
+      }
+    ]
+  },
+  "genre": null,
+  "next_page": 2,
+  "observed_at_ms": 1790018862504,
+  "page": 1,
+  "page_size": 5,
+  "query": null,
+  "sort": "date",
+  "total_results": 263
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | Array containing execution status, results, and provider responses for the requested operation. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the specific API transaction. |
-| `alexandria[].capability` | The specific capability invoked for the request, such as `events/events`. |
-| `alexandria[].error.code` | String code indicating the category of failure, such as `not_found`. |
-| `alexandria[].error.message` | Human-readable description of why the request failed, such as an invalid area identifier. |
-| `alexandria[].error.status` | HTTP status code integer representing the outcome of the downstream provider query. |
-| `alexandria[].provider` | The identifier of the underlying service provider, such as `ra-co`. |
-| `alexandria[].providerRequestId` | UUID tracking the specific request dispatched to the upstream provider. |
-
 ### Notes
 
-- Retrieve valid 16-bit integer area identifiers using [resident-advisor/areas](/apis/resident-advisor/areas) before querying events.
-- Date parameters `date_from` and `date_to` must match the `YYYY-MM-DD` format, spanning a maximum window of 366 days.
-- Pagination is 1-based using `page` and `page_size`, defaulting to 20 events per page.
-- Individual event IDs returned by successful queries can be passed into [resident-advisor/event](/apis/resident-advisor/event) to retrieve structured ticket pricing and availability.
 - Data comes from Resident Advisor and is returned as the source publishes it.
 
 ### Pricing

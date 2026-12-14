@@ -2,13 +2,15 @@
 
 `house-clerk/vote` · data API · U.S. House Clerk · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You know the congress, session and roll call number (for example from `votes` or from a clerk.house.gov/Votes/{year}{roll} URL) and want the full result with member positions.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -63,14 +65,11 @@ Same call via the path form: `POST /v1/api/house-clerk/vote` with the body above
 
 ## Details
 
-The House Clerk Vote API returns detailed results for a single U.S. House of Representatives roll call vote, including vote totals, legislation metadata, and individual member positions. Requests require either a combination of the congress, session, and roll call number or a direct Clerk vote URL. Optional parameters allow filtering recorded positions by party, state, or vote value.
+One House roll call vote by congress, session and roll call number: question, legislation, type, result, date and time, totals by party and overall, and each member's recorded position keyed by Bioguide ID (optionally filtered by state, party or position). Read from the Clerk's roll call XML at /evs/{year}/roll{nnn}.xml; the year is derived from congress and session and cross-checked against the document.
 
-### Use cases
+### When to use
 
-- Retrieve the final outcome and party breakdown of a specific House roll call vote.
-- Inspect how individual representatives voted on a specific piece of legislation using their Bioguide IDs.
-- Filter vote positions to see how a specific state delegation voted on a bill.
-- Look up roll call details directly using an official clerk.house.gov vote URL.
+You know the congress, session and roll call number (for example from `votes` or from a clerk.house.gov/Votes/{year}{roll} URL) and want the full result with member positions. Use `member_vote` for a single member.
 
 ### Request
 
@@ -97,48 +96,71 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "amendment_author": null,
+  "amendment_num": null,
+  "bill_number": "HR1",
+  "chamber": "U.S. House of Representatives",
+  "congress": 119,
+  "date": "2025-05-22",
+  "date_text": "22-May-2025",
+  "description": "One Big Beautiful Act",
+  "filters": {
+    "party": null,
+    "position": null,
+    "state": "NY"
+  },
+  "legis_num": "H R 1",
+  "majority": "R",
+  "member_count": 432,
+  "members": [
     {
-      "alexandriaId": "79234b098113196049600df32a060e00977e244613323368e2658947e834e0ce",
-      "capability": "legislative-votes/vote",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: `congress`, `session` and `roll` are required unless `url` is given",
-        "status": 400
-      },
-      "feedbackRef": "aznlwa3ey4m",
-      "feedbackToken": "v1.WyI3OTIzNGIwOTgxMTMxOTYwNDk2MDBkZjMyYTA2MGUwMDk3N2UyNDQ2MTMzMjMzNjhlMjY1ODk0N2U4MzRlMGNlIiwiY2xlcmstaG91c2UtZ292IiwibGVnaXNsYXRpdmUtdm90ZXMvdm90ZSIsMTc5Nz...",
-      "provider": "clerk-house-gov",
-      "providerRequestId": "4446dac1-05c4-4656-91fe-e5c50d07d467",
-      "workflowRunId": "4446dac1-05c4-4656-91fe-e5c50d07d467"
+      "bioguide_id": "C001067",
+      "member_url": "https://clerk.house.gov/Members/C001067",
+      "name": "Clarke (NY)",
+      "party": "D",
+      "role": "legislator",
+      "sort_name": "Clarke (NY)",
+      "state": "NY",
+      "vote": "Nay"
     }
   ],
-  "creditsCost": 0
+  "observed_at_ms": 1791767761158,
+  "page_url": "https://clerk.house.gov/Votes/2025145",
+  "question": "On Passage",
+  "result": "Passed",
+  "returned_count": 26,
+  "roll": 145,
+  "session": 1,
+  "source_url": "https://clerk.house.gov/evs/2025/roll145.xml",
+  "time": "6:54 AM",
+  "time_etz": "06:54",
+  "totals": {
+    "nay": 214,
+    "not_voting": 2,
+    "present": 1,
+    "yea": 215
+  },
+  "totals_by_party": [
+    {
+      "nay": 2,
+      "not_voting": 2,
+      "party": "Republican",
+      "present": 1,
+      "yea": 215
+    }
+  ],
+  "vote_id": "2025145",
+  "vote_type": "YEA-AND-NAY",
+  "year": 2025
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | A list containing workflow execution objects and operational metadata for the request. |
-| `alexandria[].capability` | The specific service capability executed, in this case 'legislative-votes/vote'. |
-| `alexandria[].error` | An object detailing any validation or processing errors encountered during the request. |
-| `alexandria[].error.code` | The error category string, such as 'invalid_option' when required arguments are missing. |
-| `alexandria[].error.message` | A human-readable explanation of why the request failed. |
-| `alexandria[].error.status` | The HTTP-style status code integer associated with the error, such as 400. |
-| `alexandria[].provider` | The data provider identifier string, set to 'clerk-house-gov'. |
-| `creditsCost` | The numeric balance deduction for executing the API call. |
-
 ### Notes
 
-- You must provide either the combination of `congress`, `session_param`, and `roll` or a valid `url` parameter pointing to a clerk.house.gov roll call page.
-- Filter positions by exact string matches: `position` matches recorded vote labels (such as 'Yea', 'Nay', 'Aye', or 'No'), and `state` requires a two-letter postal abbreviation.
-- To retrieve an individual representative's position instead of the entire roll call, use [house-clerk/member-vote](/apis/house-clerk/member-vote), or list recent roll calls via [house-clerk/votes](/apis/house-clerk/votes).
 - Data comes from House Clerk and is returned as the source publishes it.
 
 ### Pricing

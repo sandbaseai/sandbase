@@ -2,13 +2,15 @@
 
 `github/repo-advisories` · data API · GitHub · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Published security advisories of one GitHub repository (its Security > Advisories tab) by owner/name or URL, or one of them by GHSA id or github.com/{owner}/{name}/security/advisories/GHSA-...
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -64,13 +66,11 @@ Same call via the path form: `POST /v1/api/github/repo-advisories` with the body
 
 ## Details
 
-Returns security advisories published by maintainers for a specific GitHub repository, including summaries, CVSS scores, CWEs, vulnerable versions, and patch details. Requests require either a repository identifier via `repo` (optionally split with `owner`) or a direct repository `url`. A specific advisory can also be queried directly by providing a `ghsa_id` or an advisory URL.
+Published security advisories of one GitHub repository (its Security > Advisories tab) by owner/name or URL, or one of them by GHSA id or github.com/{owner}/{name}/security/advisories/GHSA-... URL: summary, markdown description, severity, CVSS v3/v4, CWEs, affected packages with vulnerable ranges and patched versions (including ecosystems the global database does not cover), credits, publisher and dates. Cursor-paged, newest published first by default. Covers maintainer-published advisories that never reach OSV.dev or the global database. An unknown repository or advisory is not_found.
 
-### Use cases
+### When to use
 
-- Audit a repository for repository-level maintainer security advisories that are not listed in global databases.
-- Retrieve CVSS severity scores and affected package ranges for a specific GHSA identifier.
-- Track newly published security patches and remediation versions across critical dependencies.
+Published security advisories of one GitHub repository (its Security > Advisories tab) by owner/name or URL, or one of them by GHSA id or github.com/{owner}/{name}/security/advisories/GHSA-... URL: summary, markdown description, severity, CVSS v3/v4, CWEs, affected packages with vulnerable ranges and patched versions (including ecosystems the global database does not cover), credits, publisher and dates. Cursor-paged, newest published first by default. Covers maintainer-published advisories that never reach OSV.dev or the global database. An unknown repository or advisory is not_found.
 
 ### Request
 
@@ -98,49 +98,61 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "advisories": [
     {
-      "alexandriaId": "91c14dbbcdd18ec9774469e47d8fc187324cb5007cf815c7aae48358c4b79233",
-      "capability": "repositories/repo_advisories",
-      "error": {
-        "code": "missing_option",
-        "message": "repositories/repo_advisories requires one of repo or url.",
-        "status": 400
+      "credits": [],
+      "cve_id": "CVE-2025-59532",
+      "cvss_v3": null,
+      "cvss_v4": {
+        "score": 8.6,
+        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
       },
-      "feedbackRef": "ae-aqTGFJGP",
-      "feedbackToken": "v1.WyI5MWMxNGRiYmNkZDE4ZWM5Nzc0NDY5ZTQ3ZDhmYzE4NzMyNGNiNTAwN2NmODE1YzdhYWU0ODM1OGM0Yjc5MjMzIiwiZ2l0aHViLWNvbSIsInJlcG9zaXRvcmllcy9yZXBvX2Fkdmlzb3JpZXMiLDE3OT...",
-      "provider": "github-com"
+      "cwes": [],
+      "description": "Due to a bug in the sandbox configuration logic, Codex CLI could treat a model-generated `cwd` as the sandbox’s writable root, including paths outside of the...",
+      "ghsa_id": "GHSA-w5fx-fh39-j5rw",
+      "html_url": "https://github.com/openai/codex/security/advisories/GHSA-w5fx-fh39-j5rw",
+      "identifiers": [
+        {
+          "type": "GHSA",
+          "value": "GHSA-w5fx-fh39-j5rw"
+        }
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "first_patched_version": "0.39.0",
+          "name": "@openai/codex",
+          "vulnerable_functions": [],
+          "vulnerable_version_range": "0.2.0 <= 0.38.0"
+        }
+      ],
+      "published_at": "2025-09-19T00:24:10Z",
+      "publisher": "fouad-openai",
+      "severity": "high",
+      "state": "published",
+      "summary": "Sandbox bypass due to bug in path configuration logic",
+      "updated_at": "2025-09-22T20:07:26Z",
+      "withdrawn_at": null
     }
   ],
-  "creditsCost": 0
+  "attribution": "GitHub Advisory Database (https://github.com/advisories), licensed CC BY 4.0",
+  "count": 1,
+  "ghsa_id": null,
+  "license": "CC-BY-4.0",
+  "next_cursor": null,
+  "observed_at_ms": 1792789824000,
+  "repo": "openai/codex",
+  "source_url": "https://github.com/openai/codex/security/advisories?state=published",
+  "upstream_requests": 1
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing the capability execution results or error details for the repository advisory query. |
-| `alexandria[].alexandriaId` | A 64-character hexadecimal unique identifier assigned to this query execution. |
-| `alexandria[].capability` | The specific capability invoked, which is `repositories/repo_advisories`. |
-| `alexandria[].error` | Error container present when a request fails validation or processing. |
-| `alexandria[].error.code` | Machine-readable error identifier string, such as `missing_option`. |
-| `alexandria[].error.message` | Human-readable description explaining why the request failed. |
-| `alexandria[].error.status` | HTTP status code associated with the error, such as 400 for bad requests. |
-| `alexandria[].feedbackRef` | Short feedback reference string used to track the query result. |
-| `alexandria[].feedbackToken` | Opaque token string passed back to submit feedback on the specific result. |
-| `alexandria[].provider` | Identifier of the data source provider, which is `github-com`. |
-
 ### Notes
 
-- You must supply either `repo` (formatted as `owner/name` or paired with `owner`) or `url` pointing to the repository or specific advisory.
-- Pagination is handled using `cursor` tokens returned from previous pages, ordered newest first by default via `sort` and `direction`.
-- Unknown repositories or advisories return a `not_found` error status.
-- To search across all public advisories rather than a single repository, use [github/search-advisories](/apis/github/search-advisories) or inspect individual advisories via [github/advisory](/apis/github/advisory).
 - Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing

@@ -2,13 +2,15 @@
 
 `influencers-club/creators-enrich-full` · data API · Influencers.club · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.5 per call · **Modes:** sync
+**Price:** about $0.5 per call · **Modes:** sync
 
 Enrich by handle full.
 
 ## Pricing
 
-- **$0.5 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.5)`
 
 ## Call it
 
@@ -96,11 +98,61 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "result": {}
+  "result": {
+    "discord": {
+      "code": "nasa",
+      "expires_at": null,
+      "guild": {
+        "banner": null,
+        "description": null,
+        "icon": "a_49455399f71eaed18307ea1b9961acf9",
+        "id": "1527414693218619434",
+        "name": "# 𝗨𝗞",
+        "nsfw": false,
+        "nsfw_level": 0,
+        "premium_subscription_count": 14,
+        "premium_tier": 3,
+        "splash": null,
+        "vanity_url_code": "nasa",
+        "verification_level": 1
+      },
+      "id": "1527811468764909568",
+      "profile": {
+        "badge": 5,
+        "badge_color_primary": null,
+        "badge_color_secondary": null,
+        "badge_hash": "518d5b14c12e9f247bf5135da76a729f",
+        "banner_hash": null,
+        "custom_banner_hash": null,
+        "description": null,
+        "features": [
+          "COMMUNITY"
+        ],
+        "game_activity": {},
+        "game_application_ids": [],
+        "icon_hash": "a_49455399f71eaed18307ea1b9961acf9",
+        "id": "1527414693218619434",
+        "member_count": 869,
+        "name": "# 𝗨𝗞",
+        "online_count": 127,
+        "premium_subscription_count": 14,
+        "premium_tier": 3,
+        "tag": "１０１",
+        "traits": [],
+        "visibility": 1
+      },
+      "profile_picture": "https://pictures.influencersclub.workers.dev/img/y1HLpGJu_ol8n2jf6gd9KX3P0C7N1waKc6PRTKoi2jjocAEUfjq4MkBZ5lGIn_Lbzhf7LnLDvti0k8d3X_O1bgkhJQvo4QuqVfA2VzGDJzsq...",
+      "profile_picture_hd": "https://pictures.influencersclub.workers.dev/img/YEJ7W5smzYhIQk9ql-LI_U1LYQc_p1H7dM91yuK2ZlAyCEYb7SplhkWPwPt34-pxIMtlX4CDyR4Sm5-AvAstTiCKgoQrd9or-o-LWbfeUgQL...",
+      "type": 0
+    },
+    "email": null,
+    "email_status": "no_email",
+    "email_type": null
+  }
 }
 ```
 

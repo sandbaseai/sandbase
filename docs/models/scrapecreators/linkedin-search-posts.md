@@ -2,13 +2,15 @@
 
 `scrapecreators/linkedin-search-posts` · data API · ScrapeCreators · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.002 per call · **Modes:** sync
+**Price:** about $0.002 per call · **Modes:** sync
 
 Finds public LinkedIn posts, feed updates, and Pulse articles by keyword using Google Search, then returns post details such as description, author, media, images, like count, comment count, and published date when…
 
 ## Pricing
 
-- **$0.002 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.002)`
 
 ## Call it
 
@@ -90,24 +92,47 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "cursor": "2",
   "posts": [
     {
-      "url": "<url>",
-      "datePublished": "<datePublished>",
-      "description": "<description>",
-      "media": "<media>",
+      "activityUrn": "urn:li:activity:7536857093148938241",
+      "author": {
+        "followers": 3201,
+        "name": "Luke Waite",
+        "url": "https://www.linkedin.com/in/lukedwaite"
+      },
+      "commentCount": 2,
+      "comments": [
+        {
+          "author": "Alejandro C.",
+          "datePublished": "2026-12-13T11:10:54.548Z",
+          "id": "7537836444288024576",
+          "linkedinUrl": "https://uk.linkedin.com/in/alejandro-c-74241a",
+          "publishedTimeAgo": "10h",
+          "reactionCount": 1,
+          "text": "Luke Waite I really enjoyed this conversation with Edward Fischer. Candid, personal and full of insights that should make us reflect as an industry.\n\nMy favo...",
+          "urn": "urn:li:comment:(urn:li:ugcPost:7536857092469510144,7537836444288024576)"
+        }
+      ],
+      "contentUrn": "urn:li:ugcPost:7536857092469510144",
+      "datePublished": "2026-12-10T18:19:19.039Z",
+      "description": "Four years ago, I read Making Better Coffee: How Maya Farmers and Third-Wave Tastemakers Create Value.\n\nTo this day, it's the only coffee book that has ever ...",
+      "image": null,
       "images": [],
-      "image": "<image>",
-      "author": {},
-      "comments": [],
-      "likeCount": 0,
-      "commentCount": 0
+      "likeCount": 5,
+      "media": "https://dms.licdn.com/playlist/vid/v2/D4E10AQEK9ow23Uw7xw/mp4-720p-30fp-crf28/B4EaJfnLavGkBo-/0/1796900449145?e=2147483647&v=beta&t=A6bcgS4FHFuARqk0DmsfvUR9a...",
+      "name": "Four years ago, I read Making Better Coffee: How Maya Farmers and Third-Wave Tastemakers Create Value.\n\nTo this day, it's the only coffee book that has ever ...",
+      "thumbnailUrl": "https://media.licdn.com/dms/image/v2/D4E10AQEK9ow23Uw7xw/videocover-high/B4EaJfnLavGkAs-/0/1796900443731?e=2147483647&v=beta&t=H_C5vWO32p7U5OVJAbsN14GmcI9kHt...",
+      "uploadDate": "2026-12-10T18:19:19.039Z",
+      "url": "https://www.linkedin.com/posts/lukedwaite_four-years-ago-i-read-making-better-coffee-activity-7536857093148938241-QR70"
     }
-  ]
+  ],
+  "query": "coffee",
+  "success": true
 }
 ```
 

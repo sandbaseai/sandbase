@@ -46,8 +46,10 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.1
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.1)",
+    "formula_variables": [],
+    "reference_price": 0.1
   },
   "readme": "# Upspring Ads Landing Page API\n\n{data: page}: the page, the ads that point at it, same-type pages from other brands and similar pages from other advertisers.\n\n## When to use\n\nUse for one landing page in full, with comparable pages from other brands.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/upspring/ads-landing-page\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | page_id from ads/landing-pages, or an ad's landing_page.id. |\n| `countries` | string | No | Comma-separated ISO country codes, for example US or US,GB: only comparison pages in those markets; the page itself always returns. Omit for every market. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"page_id\": \"<page_id>\",\n    \"advertiser\": {},\n    \"url\": \"<url>\",\n    \"title\": \"<title>\",\n    \"page_type\": {},\n    \"traffic_share\": 0,\n    \"active_ad_count\": 0,\n    \"screenshots\": {},\n    \"ad_ids\": [],\n    \"same_type_other_brands\": [],\n    \"similar_from_other_advertisers\": []\n  }\n}\n```\n\n## Notes\n\n- Data comes from Upspring and is returned as the source publishes it.\n\n## Pricing\n\n$0.1 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/upspring/ads-landing-page",

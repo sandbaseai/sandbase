@@ -2,13 +2,15 @@
 
 `fda/patent-challenges-paragraph-iv-certifications` · data API · FDA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Small-molecule loss of exclusivity: whether generic makers have challenged a brand's patents and when, whether 180-day exclusivity is still possible, and when the last qualifying patent expires.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -98,7 +100,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -106,19 +108,19 @@ Example response published by the data provider, trimmed: lists keep their first
     {
       "anda_count": 1,
       "decision_posting_dates": [],
-      "dosage_form": "Tablets",
-      "drug_name": "Abemaciclib",
+      "dosage_form": "Extended-release Tablets",
+      "drug_name": "Deutetrabenazine New",
       "exclusivity_status": [],
       "first_applicant_approval_dates": [],
       "first_commercial_marketing_dates": [],
       "last_qualifying_patent_expirations": [
-        "2031-09-28"
+        "2041-06-10"
       ],
       "notes": [],
-      "reference_listed_drug": "Verzenio",
-      "rld_application_number": "208716",
-      "strength": "50 mg, 100 mg, 150 mg, 200 mg",
-      "submission_date": "2026-03-23",
+      "reference_listed_drug": "Austedo XR",
+      "rld_application_number": "216354",
+      "strength": "42 mg",
+      "submission_date": "2026-10-14",
       "submission_note": null
     }
   ],
@@ -128,12 +130,12 @@ Example response published by the data provider, trimmed: lists keep their first
     "name": "Public domain (U.S. Government work)",
     "url": "https://www.fda.gov/about-fda/about-website/website-policies"
   },
-  "list_date": "2026-10-27",
-  "next_skip": null,
-  "observed_at_ms": 1793392116446,
+  "list_date": "2026-11-23",
+  "next_skip": 25,
+  "observed_at_ms": 1797196929010,
   "skip": 0,
   "source_url": "https://www.fda.gov/drugs/abbreviated-new-drug-application-anda/patent-certifications-and-suitability-petitions",
-  "total_matching": 1
+  "total_matching": 1658
 }
 ```
 

@@ -2,13 +2,15 @@
 
 `influencers-club/creators-connected-socials` · data API · Influencers.club · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.25 per call · **Modes:** sync
+**Price:** about $0.25 per call · **Modes:** sync
 
 Connected Socials.
 
 ## Pricing
 
-- **$0.25 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.25)`
 
 ## Call it
 
@@ -90,20 +92,31 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "result": [
     {
-      "engagement_percent": 1.79,
-      "follower_count": 5287923,
-      "full_name": "Marques Brownlee",
+      "engagement_percent": 0.14000000059604645,
+      "follower_count": 104226646,
+      "full_name": "NASA",
+      "gender": "female",
+      "has_brand_deals": true,
+      "has_link_in_bio": false,
+      "is_business": true,
+      "is_creator": false,
       "is_verified": true,
-      "location": "New York City, New York, United States",
+      "links_in_bio": [
+        "https://go.nasa.gov/astro2026"
+      ],
+      "location": "United States",
       "platform": "instagram",
-      "url": "https://www.instagram.com/mkbhd",
-      "username": "mkbhd"
+      "profile_picture": "https://pictures.influencersclub.workers.dev/img/5A9GPvMDyHFM2RLxZas5pEN-lyqCc9-53bcuw8qXA-JMzP3P0R6twMIfvPK3jrUsHj01lcw9eOMZVtUDVNkcZLVEmg1nqm9VLS5zRcCD8cYx...",
+      "speaking_language": "en",
+      "url": "https://www.instagram.com/nasa",
+      "user_id": "528817151",
+      "username": "nasa"
     }
   ]
 }

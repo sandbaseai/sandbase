@@ -2,13 +2,15 @@
 
 `particle/rankings-show-history` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.05 per call · **Modes:** sync
+**Price:** about $0.05 per call · **Modes:** sync
 
 Use for a show's chart trajectory over time.
 
 ## Pricing
 
-- **$0.05 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.05)`
 
 ## Call it
 
@@ -69,14 +71,11 @@ Same call via the path form: `POST /v1/api/particle/rankings-show-history` with 
 
 ## Details
 
-This API retrieves historical chart ranking entries for a specified podcast show across various platforms and chart categories. It requires a valid show identifier such as a slug, Particle ID, or numeric Apple collection ID, and accepts optional filters for platform source, country, category, and date boundaries.
+The show's historical rank entries across chart slots, optionally narrowed to one source, country, category or date range.
 
-### Use cases
+### When to use
 
-- Track historical podcast chart movements before and after key marketing campaigns or guest releases.
-- Compare ranking trends for a single show across different international markets over time.
-- Analyze how a show's performance within a specific category compares to its rank on overall charts.
-- Audit long-term chart rank durability when evaluating podcast sponsorship or acquisition targets.
+Use for a show's chart trajectory over time.
 
 ### Request
 
@@ -105,68 +104,39 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "ba48aabe3827652db6db215edff2cde00df37bf5ae36b3ca3910d5600568d0e3",
-      "capability": "rankings/show/history",
-      "error": {
-        "code": "not_found",
-        "message": "Particle has no record with this id. Take ids and slugs from a search response.",
-        "status": 404
-      },
-      "feedbackRef": "aEM_XOx5YSG",
-      "feedbackToken": "v1.WyJiYTQ4YWFiZTM4Mjc2NTJkYjZkYjIxNWVkZmYyY2RlMDBkZjM3YmY1YWUzNmIzY2EzOTEwZDU2MDA1NjhkMGUzIiwicGFydGljbGUiLCJyYW5raW5ncy9zaG93L2hpc3RvcnkiLDE3OTcxODA5Njld.3...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "particle",
-      "providerRequestId": "c62ae617-b43d-4337-810b-9a5b9f531d7d"
+      "id": "<id>",
+      "rank": 0,
+      "previous_rank": 0,
+      "source": "<source>",
+      "chart_type": "<chart_type>",
+      "country": "<country>",
+      "category": {},
+      "show": {},
+      "podcast": {},
+      "external_id": "<external_id>",
+      "external_url": "<external_url>",
+      "captured_at": "<captured_at>",
+      "is_current": false,
+      "chart_total": 0,
+      "reach_pct": 0,
+      "growth_indicator": "<growth_indicator>",
+      "weekly_avg_downloads": 0,
+      "view_count": 0,
+      "channel_subscriber_count": 0,
+      "source_updated_at": "<source_updated_at>"
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing provider execution details and response metadata. |
-| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier for the request record. |
-| `alexandria[].capability` | The capability or endpoint invoked, represented as a string (such as rankings/show/history). |
-| `alexandria[].error.code` | Machine-readable error string indicating why the request could not be fulfilled. |
-| `alexandria[].error.message` | Human-readable explanation of the error. |
-| `alexandria[].error.status` | HTTP status code integer associated with the response error. |
-| `alexandria[].feedbackRef` | Reference identifier string used when submitting feedback about the query. |
-| `alexandria[].provider` | Name of the upstream service provider servicing the request. |
-| `alexandria[].providerRequestId` | Unique request UUID assigned by the underlying provider. |
-
 ### Notes
 
-- Podcast identifiers must be taken directly from search endpoints like [particle/podcasts-search](/apis/particle/podcasts-search); constructed slugs will return a 404 error.
-- Country filtering expects a case-insensitive two-letter ISO 3166-1 alpha-2 code, and date bounds for 'since' and 'until' must be formatted as ISO 8601 strings.
-- Pagination is controlled using the 'limit' parameter and an opaque 'cursor' string; repeat the identical query filters on subsequent page requests.
-- To view current chart standings rather than full time series history, query [particle/rankings-show](/apis/particle/rankings-show).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

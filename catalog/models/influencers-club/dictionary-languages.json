@@ -34,8 +34,10 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.001
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001
   },
   "readme": "# Influencers.club Dictionary Languages API\n\nThis API returns a reference list of supported languages and their corresponding two-letter abbreviations. It requires no path parameters, query parameters, or request body payload. The returned dictionary is used to look up valid language codes for influencer discovery filters.\n\n## Use cases\n\n- Populate language selection dropdowns in influencer discovery interfaces.\n- Validate two-letter language codes before submitting creator search requests.\n- Map language abbreviations to full display names in campaign reporting dashboards.\n- Standardize language classification values across creator data pipelines.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/influencers-club/dictionary-languages\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n[\n  {\n    \"abbreviation\": \"en\",\n    \"language\": \"English\"\n  }\n]\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `[]` | Top-level array containing supported language dictionary entries. |\n| `[].abbreviation` | Two-letter language abbreviation code, such as 'en', 'es', or 'de'. |\n| `[].language` | Full English display name of the language, such as 'English', 'Spanish', or 'German'. |\n\n## Notes\n\n- No parameters or request body are required; an empty JSON object `{}` can be passed.\n- The endpoint returns the full list in a single flat array without pagination wrappers or metadata.\n- For other taxonomy dictionaries, see [influencers-club/dictionary-locations](/apis/influencers-club/dictionary-locations) and [influencers-club/dictionary-yt-topics](/apis/influencers-club/dictionary-yt-topics).\n- Data comes from Influencers.club and is returned as the source publishes it.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/influencers-club/dictionary-languages",

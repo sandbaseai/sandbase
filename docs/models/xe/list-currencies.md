@@ -2,13 +2,15 @@
 
 `xe/list-currencies` · data API · XE · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Discover valid codes and slugs before calling the other functions.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -70,7 +72,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -83,7 +85,7 @@ Example response published by the data provider, trimmed: lists keep their first
       "slug": "ada-cardano"
     }
   ],
-  "observed_at_ms": 1791138166820,
+  "observed_at_ms": 1797197075821,
   "popular": [
     "USD"
   ],

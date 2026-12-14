@@ -2,13 +2,15 @@
 
 `sec-edgar/holdings-13f` · data API · SEC EDGAR · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Form 13F-HR holdings of an institutional investment manager: every position from the XML information table (issuer, class, CUSIP, value, shares or principal, put/call, discretion, voting authority).
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -64,14 +66,11 @@ Same call via the path form: `POST /v1/api/sec-edgar/holdings-13f` with the body
 
 ## Details
 
-This API retrieves Form 13F-HR institutional investment manager holdings from SEC EDGAR XML tables, providing position-level data including issuer name, share class, CUSIP, position value, share counts, and voting authority. Filers are identified using an SEC Central Index Key (CIK), exchange ticker, or entity name. By default, it returns positions from the manager's most recent 13F-HR filing, but specific quarters or filings can be targeted using a report date or accession number.
+Form 13F-HR holdings of an institutional investment manager: every position from the XML information table (issuer, class, CUSIP, value, shares or principal, put/call, discretion, voting authority). Defaults to the latest 13F-HR; pick a quarter with report_date or a filing with accession_number. Values are whole USD for filings since 2023-01-03 and thousands before.
 
-### Use cases
+### When to use
 
-- Track quarterly equity portfolio adjustments and position sizes of institutional investment managers.
-- Monitor institutional holdings and voting discretion for specific securities via their CUSIP.
-- Inspect disclosed put and call option holdings held by institutional funds.
-- Retrieve historical quarter-end portfolio snapshots using specific report dates or accession numbers.
+Form 13F-HR holdings of an institutional investment manager: every position from the XML information table (issuer, class, CUSIP, value, shares or principal, put/call, discretion, voting authority). Defaults to the latest 13F-HR; pick a quarter with report_date or a filing with accession_number. Values are whole USD for filings since 2023-01-03 and thousands before.
 
 ### Request
 
@@ -99,68 +98,73 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "count": 89,
+  "filing": {
+    "acceptance_datetime": "2026-08-14T20:05:04.000Z",
+    "accession_number": "0001193125-26-352200",
+    "act": "34",
+    "cik": "0001067983",
+    "file_number": "028-04545",
+    "filing_date": "2026-08-14",
+    "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526352200/0001193125-26-352200-index.htm",
+    "film_number": "261281164",
+    "form": "13F-HR",
+    "is_inline_xbrl": false,
+    "is_xbrl": false,
+    "items": [],
+    "primary_document": "xslForm13F_X02/primary_doc.xml",
+    "primary_document_description": null,
+    "primary_document_url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526352200/xslForm13F_X02/primary_doc.xml",
+    "report_date": "2026-06-30",
+    "size_bytes": 51654,
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526352200/0001193125-26-352200-index.htm"
+  },
+  "has_more": false,
+  "holdings": [
     {
-      "alexandriaId": "f79cb15a496d4647e703af3065e88d75c1bfce29b74d40aebcb6a535c275067d",
-      "capability": "filings/holdings_13f",
-      "error": {
-        "code": "not_found",
-        "message": "CIK 0000320193 has no 13F-HR filing; it may not be an institutional investment manager",
-        "status": 404
-      },
-      "feedbackRef": "alkDxh2GAt7",
-      "feedbackToken": "v1.WyJmNzljYjE1YTQ5NmQ0NjQ3ZTcwM2FmMzA2NWU4OGQ3NWMxYmZjZTI5Yjc0ZDQwYWViY2I2YTUzNWMyNzUwNjdkIiwic2VjLWdvdiIsImZpbGluZ3MvaG9sZGluZ3NfMTNmIiwxNzk3MTI4OTU1XQ.u1d...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "sec-gov",
-      "providerRequestId": "c4311193-e189-4fb5-910e-38b46b2c76a3",
-      "workflowRunId": "c4311193-e189-4fb5-910e-38b46b2c76a3"
+      "class": "COM",
+      "cusip": "02005N100",
+      "figi": null,
+      "investment_discretion": "DFND",
+      "issuer": "ALLY FINL INC",
+      "other_managers": [
+        "4"
+      ],
+      "put_call": null,
+      "shares_or_principal": 12561737,
+      "shares_or_principal_type": "SH",
+      "value": 577211815,
+      "voting_authority": {
+        "none": 0,
+        "shared": 0,
+        "sole": 12561737
+      }
     }
   ],
-  "creditsCost": 0
+  "information_table_url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526352200/56757.xml",
+  "manager": {
+    "cik": "0001067983",
+    "name": "BERKSHIRE HATHAWAY INC",
+    "tickers": [
+      "BRK-B"
+    ]
+  },
+  "next_offset": null,
+  "observed_at_ms": 1788900000000,
+  "offset": 0,
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526352200/56757.xml",
+  "total_holdings": 89,
+  "total_value": 299253556246,
+  "value_unit": "USD"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing execution metadata, provider information, and query results or error details. |
-| `alexandria[].alexandriaId` | Unique tracking string identifying the individual execution record. |
-| `alexandria[].capability` | The specific capability executed, such as filings/holdings_13f. |
-| `alexandria[].error.code` | Machine-readable error identifier indicating why a request failed, such as not_found. |
-| `alexandria[].error.message` | Text explanation describing why data could not be returned for the specified identifier. |
-| `alexandria[].error.status` | Numeric HTTP-equivalent status code for the operation outcome. |
-| `alexandria[].provider` | Identifier of the underlying provider used to satisfy the query. |
-| `alexandria[].providerRequestId` | Identifier assigned to trace the request within the provider's system. |
-
 ### Notes
 
-- Targets can be selected using `cik`, `ticker`, or `name`. Entities that do not file Form 13F-HR (such as non-institutional corporations) return a 404 error with the `not_found` error code.
-- Reported position values use whole US dollars for filings submitted on or after 2023-01-03, and thousands of US dollars for filings submitted prior to that date.
-- Results can be paginated using `limit` and `offset`, or isolated to a single filing using `accession_number` (formatted as `##########-##-######`) or `report_date` (formatted as `YYYY-MM-DD`).
-- To find accession numbers or inspect non-13F filings for an entity, query [sec-edgar/filings](/apis/sec-edgar/filings).
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

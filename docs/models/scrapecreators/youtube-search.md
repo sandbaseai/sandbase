@@ -2,13 +2,15 @@
 
 `scrapecreators/youtube-search` · data API · ScrapeCreators · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.002 per call · **Modes:** sync
+**Price:** about $0.002 per call · **Modes:** sync
 
 Searches YouTube by keyword query and returns matching videos, channels, playlists, shorts, shelves, and live streams.
 
 ## Pricing
 
-- **$0.002 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.002)`
 
 ## Call it
 
@@ -100,25 +102,83 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "channels": [],
+  "continuationToken": "EqICEgZjb2ZmZWUalAJTQlNDQVF0VldVTlhWbUphVmpOU2E0SUJDMXB0TmpGMk9WTjBRbWhyZ2dFTFRWbFFWbEZqWTBob1FWR0NBUXRwVDA1VVIzWjVYMjgzVVlJQkN6UmtMWEI0TjNWclZXUnZnZ0VMUXpaR...",
+  "lives": [
+    {
+      "badges": [],
+      "channel": {
+        "handle": "channel/UCyUTC3jCAaLd639lo9n9Bqw",
+        "id": "UCyUTC3jCAaLd639lo9n9Bqw",
+        "thumbnail": "https://yt3.ggpht.com/b6hC-MMhYKEZRzTtnSQ-DE8IkXj-faspPmlTX6OVWHFErr-UxuadV1xer2nKwImms0WQ17s3Rw=s88-c-k-c0x00ffffff-no-rj",
+        "title": "Cafe Cozy Jazz"
+      },
+      "id": "ITAiiJj69vM",
+      "lengthSeconds": 42899,
+      "lengthText": "11:54:59",
+      "publishedTime": "2024-12-13T21:23:48.649Z",
+      "publishedTimeText": "Streamed 2 years ago",
+      "thumbnail": "https://i.ytimg.com/vi/ITAiiJj69vM/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCfronotnTW9XHnQjEFvl4TyOgAAQ",
+      "title": "Morning Living Coffee Jazz - Positive Jazz Playlist & Instrumental Bossa Nova for Begin the day,work",
+      "type": "live",
+      "url": "https://www.youtube.com/watch?v=ITAiiJj69vM",
+      "viewCountInt": 1754952,
+      "viewCountText": "1,754,952 views"
+    }
+  ],
+  "playlists": [
+    {
+      "channel": {
+        "channelUrl": "https://www.youtube.com/@undefined",
+        "title": "Good Kid and more"
+      },
+      "id": "RDZm61v9StBhk",
+      "playlistUrl": "https://www.youtube.com/playlist?list=RDZm61v9StBhk",
+      "thumbnail": "https://i.ytimg.com/vi/Zm61v9StBhk/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCTOUxrS3YUN7yNPfLbadCFsVb1KA",
+      "title": "Mix - Good Kid - Coffee (Official Video)",
+      "type": "playlist",
+      "videoCount": null,
+      "videoId": "Zm61v9StBhk",
+      "videoUrl": "https://www.youtube.com/watch?v=Zm61v9StBhk"
+    }
+  ],
+  "shelves": [],
+  "shorts": [
+    {
+      "id": "wEzHu8oZcCM",
+      "title": "Make my coffee with me!!",
+      "type": "short",
+      "url": "https://www.youtube.com/watch?v=wEzHu8oZcCM",
+      "viewCountInt": null
+    }
+  ],
+  "success": true,
   "videos": [
     {
-      "type": "<type>",
-      "id": "<id>",
-      "url": "<url>",
-      "title": "<title>",
-      "thumbnail": "<thumbnail>",
-      "channel": {},
-      "viewCountText": "<viewCountText>",
-      "viewCountInt": 0,
-      "publishedTimeText": "<publishedTimeText>",
-      "publishedTime": "<publishedTime>",
-      "lengthText": "<lengthText>",
-      "lengthSeconds": 0,
-      "badges": []
+      "badges": [
+        "New"
+      ],
+      "channel": {
+        "handle": "RelaxJazzCafe1990",
+        "id": "UCZR3-lM6Z-n5_UGHlwx_Rpw",
+        "thumbnail": "https://yt3.ggpht.com/ch7-gru5HaQqKEkGHQwCP4hmVmjD08v6u6Zl-S5lBJiZKskbpbwBIb1jTgm4xJWS4gxt5NMieA=s68-c-k-c0x00ffffff-no-rj",
+        "title": "Relax Jazz Cafe"
+      },
+      "id": "UYCWVbZV3Rk",
+      "lengthSeconds": 13307,
+      "lengthText": "3:41:47",
+      "publishedTime": "2026-12-13T10:23:48.649Z",
+      "publishedTimeText": "11 hours ago",
+      "thumbnail": "https://i.ytimg.com/vi/UYCWVbZV3Rk/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLA1smADvdPTH2u2EhPRR7SOf9oOwQ",
+      "title": "Cozy Winter Coffee Shop Ambience ⛄ Warm Night with Smooth Jazz Instrumental Music for Relaxing, Work",
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=UYCWVbZV3Rk",
+      "viewCountInt": 9969,
+      "viewCountText": "9,969 views"
     }
   ]
 }

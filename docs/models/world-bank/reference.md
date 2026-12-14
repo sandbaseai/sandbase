@@ -2,13 +2,15 @@
 
 `world-bank/reference` · data API · World Bank · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Find valid `topic_id`, `region`, `income_level` or `lending_type` codes.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -88,27 +90,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "kind": "income_level",
+  "kind": "topic",
   "next_page": null,
-  "observed_at_ms": 1789999359317,
+  "observed_at_ms": 1797196890855,
   "page": 1,
   "pages": 1,
   "per_page": 500,
   "records": [
     {
-      "description": null,
-      "id": "HIC",
-      "iso2_code": "XD",
-      "kind": "income_level",
-      "name": "High income"
+      "description": "For the 70 percent of the world's poor who live in rural areas, agriculture is the main source of income and employment. But depletion and degradation of lan...",
+      "id": "1",
+      "iso2_code": null,
+      "kind": "topic",
+      "name": "Agriculture & Rural Development"
     }
   ],
-  "source_url": "https://api.worldbank.org/v2/incomeLevel?format=json&per_page=500",
-  "total": 7,
+  "source_url": "https://api.worldbank.org/v2/topic?format=json&per_page=500",
+  "total": 21,
   "warnings": []
 }
 ```

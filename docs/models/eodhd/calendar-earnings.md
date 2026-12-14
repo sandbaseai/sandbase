@@ -2,13 +2,15 @@
 
 `eodhd/calendar-earnings` · data API · EODHD · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.2 per call · **Modes:** sync
+**Price:** about $0.2 per call · **Modes:** sync
 
 Find who reports earnings when, or one company's reported and upcoming earnings with actual EPS, consensus estimate, and surprise.
 
 ## Pricing
 
-- **$0.2 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.2)`
 
 ## Call it
 
@@ -86,23 +88,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "description": "Historical and upcoming Earnings",
   "earnings": [
     {
-      "code": "<code>",
-      "report_date": "<report_date>",
-      "date": "<date>",
-      "before_after_market": "<before_after_market>",
-      "currency": "<currency>",
-      "actual": 0,
-      "estimate": 0,
-      "difference": 0,
-      "percent": 0
+      "actual": -70.1631,
+      "before_after_market": "BeforeMarket",
+      "code": "092040.KQ",
+      "currency": null,
+      "date": "2026-09-30",
+      "difference": null,
+      "estimate": null,
+      "percent": null,
+      "report_date": "2026-12-14"
     }
-  ]
+  ],
+  "from": "2026-12-13",
+  "to": "2026-12-20",
+  "type": "Earnings"
 }
 ```
 

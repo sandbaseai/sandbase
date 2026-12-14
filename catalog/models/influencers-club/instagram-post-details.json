@@ -50,8 +50,10 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.032
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.032)",
+    "formula_variables": [],
+    "reference_price": 0.032
   },
   "readme": "# Influencers.club Instagram Post Details API\n\nComplete upstream JSON response; pagination is explicit and optional fields may be absent or null.\n\n## When to use\n\nPost Details. One upstream call, 8 Firecrawl credits per call (16 for a TikTok transcript, 0 when it comes back empty). Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/post-details/public_v1_creators_content_details_create Platform is fixed to Instagram; pass the canonical Instagram post or reel URL as url.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/influencers-club/instagram-post-details\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.instagram.com/mkbhd\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Canonical Instagram post or reel URL, such as https://www.instagram.com/p/DfdAEEIA6oP/. Short links are unsupported. |\n| `content_type` | string | No | What to return for the post: data (default; post stats, author, caption), comments, transcript (Reels or video), or audio (Reels). |\n| `pagination_token` | string | No | pagination token |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"result\": {}\n}\n```\n\n## Notes\n\n- Data comes from Influencers.club and is returned as the source publishes it.\n\n## Pricing\n\n$0.032 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/influencers-club/instagram-post-details",

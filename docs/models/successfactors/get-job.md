@@ -2,13 +2,15 @@
 
 `successfactors/get-job` · data API · SAP SuccessFactors · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 With a pasted SuccessFactors posting URL (https://{site}/[...]/job/{slug}/{id}/), or career_site plus a search_jobs job_id.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -60,14 +62,11 @@ Same call via the path form: `POST /v1/api/successfactors/get-job` with the body
 
 ## Details
 
-This API retrieves full job posting details from a SuccessFactors career site, including job titles, requisition IDs, schema.org microdata, employment types, apply links, and descriptions in text and HTML format. It requires either a direct posting URL or a combination of a career site domain and a job ID. You can also specify an optional locale code to retrieve translations of the job posting.
+Read one posting from a SuccessFactors career site: title, posting and requisition ids, location, posted and valid-through dates (schema.org JobPosting microdata), employment type and every labelled field the posting page shows, hiring organization, job segments, apply URL and the full description as text and HTML.
 
-### Use cases
+### When to use
 
-- Extracting full job descriptions and application links using URLs found on SuccessFactors career portals.
-- Fetching structured posting attributes like valid-through dates and employment types using job IDs discovered via search.
-- Retrieving localized job posting content in specific languages using locale parameters.
-- Synchronizing internal recruitment databases with updated schema.org microdata from specific job postings.
+With a pasted SuccessFactors posting URL (https://{site}/[...]/job/{slug}/{id}/), or career_site plus a search_jobs job_id.
 
 ### Request
 
@@ -91,48 +90,46 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "apply_url": "https://jobs.fraunhofer.de/talentcommunity/apply/765197101/?locale=de_DE",
+  "attribution": "Source: the named employer's SAP SuccessFactors career site",
+  "career_site": {
+    "host": "jobs.fraunhofer.de",
+    "url": "https://jobs.fraunhofer.de/"
+  },
+  "description_html": "<span class=\"rtltextaligneligible\" data-careersite-propertyid=\"description\" itemprop=\"description\" lang=\"de-DE\" xml:lang=\"de-DE\">\n                <span class...",
+  "description_text": "Die besondere Stärke des Fraunhofer-Instituts für Elektronische Nanosysteme ENAS liegt in der Entwicklung von Smart Systems - sogenannten intelligenten Syste...",
+  "employment_type": null,
+  "fields": [
     {
-      "alexandriaId": "8ba1c5dec1fadf1fce82d75f76b00e4be22046d10816ccea430b86d2e506a544",
-      "capability": "jobs/get_job",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: url: pass a posting url, or career_site plus job_id",
-        "status": 400
-      },
-      "feedbackRef": "aYKmDYPEmFe",
-      "feedbackToken": "v1.WyI4YmExYzVkZWMxZmFkZjFmY2U4MmQ3NWY3NmIwMGU0YmUyMjA0NmQxMDgxNmNjZWE0MzBiODZkMmU1MDZhNTQ0Iiwic3VjY2Vzc2ZhY3RvcnMtY29tIiwiam9icy9nZXRfam9iIiwxNzk3MTY4MjE2XQ...",
-      "provider": "successfactors-com",
-      "providerRequestId": "5cba15aa-0898-4698-a1f2-98e8774cbaf2",
-      "workflowRunId": "5cba15aa-0898-4698-a1f2-98e8774cbaf2"
+      "key": "city",
+      "label": "Ort",
+      "value": "Chemnitz"
     }
   ],
-  "creditsCost": 0
+  "hiring_organization": "Fraunhofer-Gesellschaft",
+  "job_id": "765197101",
+  "job_segments": [
+    "Administrative Assistant"
+  ],
+  "layout": "classic",
+  "locale": "de_DE",
+  "location": "Chemnitz, DE, 09126",
+  "observed_at_ms": 1791538994451,
+  "posted_date": "2026-09-11",
+  "posted_text": "11.09.2026",
+  "requisition_id": null,
+  "title": "Initiativbewerbung administrative Fachkräfte",
+  "url": "https://jobs.fraunhofer.de/job/Chemnitz-Initiativbewerbung-administrative-Fachkr%C3%A4fte-09126/765197101/",
+  "valid_through": null
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | List of response objects returned by the execution engine for the requested capability. |
-| `alexandria[].alexandriaId` | Unique internal identifier string assigned to the execution record. |
-| `alexandria[].capability` | The specific operation executed, such as 'jobs/get_job'. |
-| `alexandria[].error.code` | Machine-readable error classification string indicating why the request failed, such as 'invalid_option'. |
-| `alexandria[].error.message` | Human-readable explanation describing the validation failure or rejected parameters. |
-| `alexandria[].error.status` | HTTP status code integer representing the error, such as 400. |
-| `alexandria[].provider` | Identifier string for the integration target, such as 'successfactors-com'. |
-| `alexandria[].workflowRunId` | UUID tracking the execution lifecycle of the workflow run. |
-
 ### Notes
 
-- Requests require either a direct posting `url` (formatted as `https://{site}/[...]/job/{slug}/{id}/`) or both `career_site` and `job_id` together.
-- When providing a `job_id`, use numeric IDs or IDs with locale suffixes matching the `^[0-9]{1,15}(-[a-z]{2,3}_[A-Z]{2})?$` pattern, which can be found via [successfactors/search-jobs](/apis/successfactors/search-jobs).
-- Language variants can be selected by passing a standard locale code such as `en_US` matching the `^[a-z]{2,3}_[A-Z]{2}$` pattern.
 - Data comes from SuccessFactors Jobs and is returned as the source publishes it.
 
 ### Pricing

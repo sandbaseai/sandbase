@@ -2,13 +2,15 @@
 
 `influencers-club/tiktok-connected-socials` · data API · Influencers.club · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.25 per call · **Modes:** sync
+**Price:** about $0.25 per call · **Modes:** sync
 
 Connected Socials.
 
 ## Pricing
 
-- **$0.25 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.25)`
 
 ## Call it
 

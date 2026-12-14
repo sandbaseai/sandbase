@@ -2,13 +2,15 @@
 
 `fda/devices-device-classifications` · data API · FDA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 What a product code means and how it is regulated, which product codes a regulation covers, or the class III codes for a device type.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -94,42 +96,42 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "classifications": [
     {
-      "definition": "An integrated continuous glucose monitoring system (iCGM) is intended to automatically measure glucose in bodily fluids continuously or frequently for a spec...",
-      "device_class": "2",
-      "device_name": "Integrated Continuous Glucose Monitoring System, Factory Calibrated",
+      "definition": "A PMA or notice of completion of a PDP is required to be filed with the Food and Drug Administration on or before September 21, 2004, for any indwelling bloo...",
+      "device_class": "3",
+      "device_name": "Analyzer, Oxyhemoglobin Concentration, Blood-Phase, Indwelling",
       "gmp_exempt": false,
       "implant": false,
       "life_sustaining": false,
-      "medical_specialty": "Clinical Chemistry",
-      "product_code": "QBJ",
-      "regulation_number": "862.1355",
-      "review_panel": "CH",
-      "source_url": "https://api.fda.gov/device/classification.json?search=product_code%3AQBJ&limit=1",
-      "submission_type": "510(k)",
-      "summary_malfunction_reporting": "Ineligible",
+      "medical_specialty": "Anesthesiology",
+      "product_code": "JED",
+      "regulation_number": "868.1120",
+      "review_panel": "AN",
+      "source_url": "https://api.fda.gov/device/classification.json?search=product_code%3AJED&limit=1",
+      "submission_type": "PMA",
+      "summary_malfunction_reporting": "Eligible",
       "third_party_review": false,
       "unclassified_reason": null
     }
   ],
   "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results ar...",
-  "last_updated": "2026-10-19",
+  "last_updated": "2026-11-30",
   "license": {
     "attribution": "Data provided by the U.S. Food and Drug Administration (https://open.fda.gov): Product classification database (device/classification). Use does not imply FD...",
     "name": "Public domain (CC0 1.0 Universal)",
     "url": "https://open.fda.gov/license/"
   },
-  "next_skip": null,
-  "observed_at_ms": 1793395070807,
+  "next_skip": 25,
+  "observed_at_ms": 1797196925429,
   "pagination_truncated": false,
   "skip": 0,
-  "source_url": "https://api.fda.gov/device/classification.json?search=product_code%3AQBJ&skip=0&limit=25",
-  "total_matching": 1
+  "source_url": "https://api.fda.gov/device/classification.json?skip=0&limit=25",
+  "total_matching": 7106
 }
 ```
 

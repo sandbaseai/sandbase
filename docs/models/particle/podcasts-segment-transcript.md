@@ -2,13 +2,15 @@
 
 `particle/podcasts-segment-transcript` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Use to read the words of one segment in full and in order, at the price of a segment rather than an episode.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -62,14 +64,11 @@ Same call via the path form: `POST /v1/api/particle/podcasts-segment-transcript`
 
 ## Details
 
-This API returns the complete spoken transcript for a specific podcast segment. Requests require a segment ID and accept an optional format parameter to deliver the content as dialogue JSON, plain text, or SubRip subtitles. In dialogue format, transcript lines are indexed from 1 with timestamps measured relative to the start of the segment.
+In the dialogue format: the segment's lines, renumbered from 1 with timestamps relative to the segment's start. The text and srt formats answer with that format's body instead.
 
-### Use cases
+### When to use
 
-- Generate synchronized SubRip (srt) subtitle files for a specific podcast segment.
-- Display speaker-attributed dialogue beside a standalone segment audio player.
-- Analyze the verbatim text of an excerpt without fetching the full episode transcript.
-- Index conversational text from targeted podcast highlights for search and entity extraction.
+Use to read the words of one segment in full and in order, at the price of a segment rather than an episode.
 
 ### Request
 
@@ -91,67 +90,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "lines": [
     {
-      "alexandriaId": "cf11dc503e1e04e559b1158ecd4434e45d597904cf644b902bd57b1a0ed28d80",
-      "capability": "podcasts/segment/transcript",
-      "error": {
-        "code": "not_found",
-        "message": "Particle has no record with this id. Take ids and slugs from a search response.",
-        "status": 404
-      },
-      "feedbackRef": "aM7VhzYzqY8",
-      "feedbackToken": "v1.WyJjZjExZGM1MDNlMWUwNGU1NTliMTE1OGVjZDQ0MzRlNDVkNTk3OTA0Y2Y2NDRiOTAyYmQ1N2IxYTBlZDI4ZDgwIiwicGFydGljbGUiLCJwb2RjYXN0cy9zZWdtZW50L3RyYW5zY3JpcHQiLDE3OTcxOD...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "particle",
-      "providerRequestId": "26bd7a11-a7cb-460c-960a-8a45e39be163"
+      "number": 0,
+      "speaker": "<speaker>",
+      "role": "<role>",
+      "text": "<text>",
+      "start_seconds": 0,
+      "end_seconds": 0
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing the query execution results or error details for the requested transcript. |
-| `alexandria[].alexandriaId` | Unique hex identifier for the request record. |
-| `alexandria[].capability` | The specific capability called, such as podcasts/segment/transcript. |
-| `alexandria[].error.code` | Machine-readable error classification string, such as not_found. |
-| `alexandria[].error.message` | Explanation describing why the transcript lookup failed. |
-| `alexandria[].error.status` | HTTP status code corresponding to the error, such as 404. |
-| `alexandria[].feedbackRef` | Reference key used to track the request in diagnostic reporting. |
-| `alexandria[].provider` | Identifier of the data service that processed the request. |
-| `alexandria[].providerRequestId` | UUID assigned to track the execution on the service provider. |
-
 ### Notes
 
-- Supported format values are dialogue (structured JSON with speaker labels and segment-relative timestamps), text (Speaker: text string lines), and srt (standard SubRip subtitle blocks).
-- Segment IDs must be gathered in advance from APIs such as [particle/podcasts-segment](/apis/particle/podcasts-segment) or [particle/podcasts-segments](/apis/particle/podcasts-segments).
-- If an invalid or non-existent segment ID is submitted, the API returns a 404 status inside an error object rather than transcript lines.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

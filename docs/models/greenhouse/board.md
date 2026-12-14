@@ -2,13 +2,15 @@
 
 `greenhouse/board` · data API · Greenhouse · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To confirm a board token exists on Greenhouse and read the employer's name and blurb before listing its openings with jobs or search.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -58,14 +60,11 @@ Same call via the path form: `POST /v1/api/greenhouse/board` with the body above
 
 ## Details
 
-This API returns the employer name and introduction text configured on a Greenhouse job board. It requires exactly one input: either an employer's board token or a valid Greenhouse board URL. It allows callers to confirm a board exists before requesting its job listings.
+Describe an employer's Greenhouse job board: its name and the employer's introduction text, from the public Job Board API (GET /v1/boards/<token>).
 
-### Use cases
+### When to use
 
-- Verify that a Greenhouse board token exists before triggering automated job scrapers.
-- Retrieve an organization's public name and introduction blurb to display on an employer overview page.
-- Resolve a pasted Greenhouse board URL into an active board profile.
-- Confirm board accessibility prior to fetching openings with [greenhouse/jobs](/apis/greenhouse/jobs).
+To confirm a board token exists on Greenhouse and read the employer's name and blurb before listing its openings with jobs or search.
 
 ### Request
 
@@ -87,48 +86,23 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "fb4513b33f67ef9e75efe5a65d8c0a24639e735435d811c513481d709f6dcdce",
-      "capability": "jobs/board",
-      "error": {
-        "code": "missing_option",
-        "message": "jobs/board requires one of board_token or url.",
-        "status": 400
-      },
-      "feedbackRef": "aBhbVA2wi-4",
-      "feedbackToken": "v1.WyJmYjQ1MTNiMzNmNjdlZjllNzVlZmU1YTY1ZDhjMGEyNDYzOWU3MzU0MzVkODExYzUxMzQ4MWQ3MDlmNmRjZGNlIiwiZ3JlZW5ob3VzZS1pbyIsImpvYnMvYm9hcmQiLDE3OTcxNTA1ODld.G8HxN9RSM...",
-      "provider": "greenhouse-io"
-    }
-  ],
-  "creditsCost": 0
+  "board_token": "discord",
+  "board_url": "https://job-boards.greenhouse.io/discord",
+  "description_html": "<p><a href=\"https://discord.com/\">Discord</a> is a voice, video and text platform that helps friends come together to hang out, play games and have fun. When...",
+  "description_text": "Discord is a voice, video and text platform that helps friends come together to hang out, play games and have fun. When Jason Citron and Stanislav Vishnevski...",
+  "name": "Discord",
+  "observed_at_ms": 1789866009866,
+  "source": "greenhouse.io",
+  "source_url": "https://boards-api.greenhouse.io/v1/boards/discord"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing the response payload or execution status objects for the request. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the specific API execution. |
-| `alexandria[].capability` | The specific job board capability that was executed, formatted as a string. |
-| `alexandria[].error.code` | Machine-readable error code explaining why the operation failed. |
-| `alexandria[].error.message` | Human-readable explanation of the error. |
-| `alexandria[].error.status` | Integer HTTP status code corresponding to the error. |
-| `alexandria[].feedbackRef` | Short reference string used to track and report issues with the request. |
-| `alexandria[].feedbackToken` | Cryptographic token used to authenticate diagnostic feedback submissions. |
-| `alexandria[].provider` | Identifier string representing the service platform, such as greenhouse-io. |
-
 ### Notes
 
-- Exactly one of `board_token` or `url` must be provided in the request body.
-- The `board_token` parameter accepts case-insensitive alphanumeric strings, hyphens, and underscores up to 100 characters.
-- Accepted URLs include `boards.greenhouse.io`, `job-boards.greenhouse.io`, `boards-api.greenhouse.io`, and their corresponding `.eu.greenhouse.io` variants.
-- Once verified, active job listings can be retrieved using [greenhouse/jobs](/apis/greenhouse/jobs) or filtered using [greenhouse/search](/apis/greenhouse/search).
 - Data comes from Greenhouse and is returned as the source publishes it.
 
 ### Pricing

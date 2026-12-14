@@ -2,13 +2,15 @@
 
 `upspring/advertisers-brief` · data API · Upspring · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.1 per call · **Modes:** sync
+**Price:** about $0.1 per call · **Modes:** sync
 
 Use for a brand's ad strategy at a glance: size grades, Facebook and Instagram followers, Reddit sentiment, its creative fingerprint (personas, mechanisms, hooks, media mix, funnel), hook themes and its top ads.
 
 ## Pricing
 
-- **$0.1 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.1)`
 
 ## Call it
 

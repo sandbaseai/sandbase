@@ -4,12 +4,12 @@ Call 6 Kickstarter endpoints through SandBase with one API key: no separate acco
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`kickstarter/get-project`](../models/kickstarter/get-project.md) | Full detail, reward tiers and add-ons for a project found with search_projects or suggest_projects, or from a pasted… | $0.01 per call |
-| [`kickstarter/get-project-stats`](../models/kickstarter/get-project-stats.md) | Refresh backers and pledged totals for a known project without re-reading the full page. | $0.01 per call |
-| [`kickstarter/list-categories`](../models/kickstarter/list-categories.md) | Find category ids and tag slugs for search_projects. | $0.01 per call |
-| [`kickstarter/search-locations`](../models/kickstarter/search-locations.md) | Turn a city or region name into a `woe_id` before filtering search_projects by location. | $0.01 per call |
-| [`kickstarter/search-projects`](../models/kickstarter/search-projects.md) | Discover projects before fetching one with get_project. | $0.01 per call |
-| [`kickstarter/suggest-projects`](../models/kickstarter/suggest-projects.md) | Resolve a project name to its id, creator and slug quickly; prefer search_projects for filtered, paginated discovery. | $0.01 per call |
+| [`kickstarter/get-project`](../models/kickstarter/get-project.md) | Full detail, reward tiers and add-ons for a project found with search_projects or suggest_projects, or from a pasted… | about $0.01 per call |
+| [`kickstarter/get-project-stats`](../models/kickstarter/get-project-stats.md) | Refresh backers and pledged totals for a known project without re-reading the full page. | about $0.01 per call |
+| [`kickstarter/list-categories`](../models/kickstarter/list-categories.md) | Find category ids and tag slugs for search_projects. | about $0.01 per call |
+| [`kickstarter/search-locations`](../models/kickstarter/search-locations.md) | Turn a city or region name into a `woe_id` before filtering search_projects by location. | about $0.01 per call |
+| [`kickstarter/search-projects`](../models/kickstarter/search-projects.md) | Discover projects before fetching one with get_project. | about $0.01 per call |
+| [`kickstarter/suggest-projects`](../models/kickstarter/suggest-projects.md) | Resolve a project name to its id, creator and slug quickly; prefer search_projects for filtered, paginated discovery. | about $0.01 per call |
 
 ## Quick start
 

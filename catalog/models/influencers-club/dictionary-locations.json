@@ -56,8 +56,10 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.001
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001
   },
   "readme": "# Influencers.club Dictionary Locations API\n\nThe Influencers.club Dictionary Locations API returns a list of supported geographical location names available for creator discovery and filtering on a given social platform. It requires the platform identifier as an input parameter and accepts optional text search and pagination arguments.\n\n## Use cases\n\n- Populating location selector menus and dropdowns in influencer discovery interfaces.\n- Validating country and territory names prior to submitting creator search requests.\n- Powering autocomplete suggestions for location-based search inputs.\n- Aligning creator location filters alongside audience demographic filters.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/influencers-club/dictionary-locations\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"platform\": \"instagram\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `platform` | string | Yes | Platform. |\n| `search` | string | No | Search. |\n| `offset` | number | No | Offset. |\n| `limit` | number | No | Limit. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n[\n  \"United States\"\n]\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `[]` | List of supported location strings available for creator filtering on the selected platform. |\n\n## Notes\n\n- Requests require the platform parameter (for example, instagram) and accept optional search, offset, and limit parameters.\n- Pagination is explicit and must be controlled manually using offset and limit parameters.\n- To look up locations applicable to follower demographics rather than creator profiles, query [influencers-club/dictionary-audience-locations](/apis/influencers-club/dictionary-audience-locations).\n- Data comes from Influencers.club and is returned as the source publishes it.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/influencers-club/dictionary-locations",

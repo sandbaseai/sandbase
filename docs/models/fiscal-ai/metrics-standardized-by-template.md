@@ -2,13 +2,15 @@
 
 `fiscal-ai/metrics-standardized-by-template` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.001 per call · **Modes:** sync
+**Price:** about $0.001 per call · **Modes:** sync
 
 Call rather than the full list when the template is already known - it is the only place the prose definition and the sub-component breakdown of each metric are published, which is what settles what a line actually…
 
 ## Pricing
 
-- **$0.001 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.001)`
 
 ## Call it
 

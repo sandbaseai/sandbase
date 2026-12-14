@@ -2,13 +2,15 @@
 
 `jlcpcb/search-parts` · data API · JLCPCB · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Find candidate parts for a keyword, part number or category; page through a category; then call get_part with a returned component_code for the full detail.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -66,14 +68,11 @@ Same call via the path form: `POST /v1/api/jlcpcb/search-parts` with the body ab
 
 ## Details
 
-This API searches the JLCPCB parts catalog and returns matching components with stock counts, package formats, and pricing tiers. It requires at least one of `query`, `category`, or `subcategory` to be specified in the request. Callers can further refine searches using package types, manufacturer names, sorting rules, and assembly library classifications.
+Search the JLCPCB parts library. Accepts a free-text keyword (description words, an LCSC C-number such as C5358, or a manufacturer part number such as STM32F103C8T6) and/or a category, with optional manufacturer, package, availability tab, basic/extended and sort filters. Returns one page of parts with stock, assembly and buy price breaks (USD), package, type, attributes, datasheet and canonical URLs. Keyword matching is fuzzy on the source: an unknown C-number still returns similar parts, so `exact_match` marks rows whose C-number or MPN equals the query.
 
-### Use cases
+### When to use
 
-- Look up candidate parts by manufacturer part number or JLCPCB C-number.
-- Browse components inside a specific category while filtering by package footprint.
-- Filter for basic library components to avoid extended library feeder setup fees.
-- Locate available stock alternatives when a target microcontroller or passive component is unavailable.
+Find candidate parts for a keyword, part number or category; page through a category; then call get_part with a returned component_code for the full detail.
 
 ### Request
 
@@ -103,48 +102,72 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "availability": "all",
+  "category": null,
+  "count": 5,
+  "currency": "USD",
+  "next_page": 2,
+  "observed_at_ms": 1791923060773,
+  "page": 1,
+  "page_size": 5,
+  "parts": [
     {
-      "alexandriaId": "f778cc7380b7e188cb3fac3688b06f1d8094f2e9a8d7ed0c92e04f1d695efa67",
-      "capability": "electronic-components/search_parts",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: give a `query`, a `category`, or both",
-        "status": 400
-      },
-      "feedbackRef": "a9vDsxJJhyw",
-      "feedbackToken": "v1.WyJmNzc4Y2M3MzgwYjdlMTg4Y2IzZmFjMzY4OGIwNmYxZDgwOTRmMmU5YThkN2VkMGM5MmUwNGYxZDY5NWVmYTY3IiwiamxjcGNiLWNvbSIsImVsZWN0cm9uaWMtY29tcG9uZW50cy9zZWFyY2hfcGFydH...",
-      "provider": "jlcpcb-com",
-      "providerRequestId": "faf57436-b9d3-482f-8d03-42c43d693204",
-      "workflowRunId": "faf57436-b9d3-482f-8d03-42c43d693204"
+      "assembly_prices": [
+        {
+          "max_qty": 2,
+          "min_qty": 1,
+          "price": 35.4184
+        }
+      ],
+      "attributes": [
+        {
+          "name": "Number of Macrocells",
+          "value": "980"
+        }
+      ],
+      "attrition_qty": 0,
+      "category": "Embedded Processors & Controllers",
+      "component_code": "C5358",
+      "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809301911_Intel-Altera-EPM1270T144C5N_C5358.pdf",
+      "description": "0℃~+85℃ 1270 2.5V、3.3V Other PLDs TQFP-144(20x20) Programmable Logic Device (CPLDs/FPGAs) ROHS",
+      "exact_match": true,
+      "lcsc_url": "https://www.lcsc.com/product-detail/programmable-logic-device-cplds-fpgas_intel-altera-epm1270t144c5n_C5358.html",
+      "library_type": "extended",
+      "manufacturer": "Intel/Altera",
+      "min_assembly_qty": 0,
+      "min_order_qty": 1,
+      "mpn": "EPM1270T144C5N",
+      "package": "TQFP-144(20x20)",
+      "preferred": false,
+      "purchasable": true,
+      "purchase_prices": [
+        {
+          "max_qty": 2,
+          "min_qty": 1,
+          "price": 34.1186
+        }
+      ],
+      "reel_qty": 60,
+      "rohs": true,
+      "stock": 204,
+      "subcategory": "Programmable Logic Device (CPLDs/FPGAs)",
+      "url": "https://jlcpcb.com/partdetail/IntelAltera-EPM1270T144C5N/C5358"
     }
   ],
-  "creditsCost": 0
+  "query": "C5358",
+  "subcategory": null,
+  "total": 9,
+  "total_pages": 2,
+  "url": "https://jlcpcb.com/parts/componentSearch?searchTxt=C5358"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique execution identifier assigned to the search operation. |
-| `alexandria[].capability` | The capability name corresponding to this search routine, such as `electronic-components/search_parts`. |
-| `alexandria[].error.code` | Machine-readable error identifier indicating why a request failed validation, such as `invalid_option`. |
-| `alexandria[].error.message` | Human-readable explanation of input validation or workflow failures. |
-| `alexandria[].error.status` | HTTP status code associated with the operation error. |
-| `alexandria[].provider` | Identifier of the upstream catalog provider handling the request. |
-| `alexandria[].workflowRunId` | Unique run identifier representing the execution instance of the request pipeline. |
-
 ### Notes
 
-- At least one of `query`, `category`, or `subcategory` is required; passing an empty request results in an `invalid_option` error.
-- Category and subcategory values must match the exact taxonomy names provided by [jlcpcb/list-categories](/apis/jlcpcb/list-categories).
-- Pagination is controlled using the `page` and `page_size` numeric parameters.
-- Keyword searches use fuzzy matching, so retrieve individual component codes and confirm specifications with [jlcpcb/get-part](/apis/jlcpcb/get-part).
 - Data comes from JLCPCB Parts and is returned as the source publishes it.
 
 ### Pricing

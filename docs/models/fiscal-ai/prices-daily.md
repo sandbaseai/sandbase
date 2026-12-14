@@ -2,13 +2,15 @@
 
 `fiscal-ai/prices-daily` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.002 per call · **Modes:** sync
+**Price:** about $0.002 per call · **Modes:** sync
 
 Call for a daily close series.
 
 ## Pricing
 
-- **$0.002 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.002)`
 
 ## Call it
 
@@ -67,14 +69,11 @@ Same call via the path form: `POST /v1/api/fiscal-ai/prices-daily` with the body
 
 ## Details
 
-Returns split-adjusted daily price bars for a specific security listing, ordered most recent first. Requests require at least one identifier such as fscl, companyKey, ticker, CUSIP, ISIN, FIGI, or CIK, and optionally accept a date range or latest flag. Results are tied directly to the specified listing rather than aggregated across multiple exchanges.
+Daily bars for one listing, most recent first.
 
-### Use cases
+### When to use
 
-- Plotting historical split-adjusted closing price charts for a specific exchange listing.
-- Fetching the single most recent daily close bar for portfolio valuation by setting latest to true.
-- Backtesting equity trading strategies against daily high, low, and close time series.
-- Tracking multi-year stock performance across an inclusive ISO 8601 date window.
+Call for a daily close series. Prices are split-adjusted already, so no correction against prices/splits is needed; the series is per listing, so a cross-listed company answers in whichever listing the identifier denoted.
 
 ### Request
 
@@ -105,49 +104,23 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "7949b57413d7e3613b095f3e9c884ab853baf4d9e8f9c5aa7e51652b3365b2d5",
-      "capability": "prices/daily",
-      "error": {
-        "code": "missing_option",
-        "message": "prices/daily requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
-        "status": 400
-      },
-      "feedbackRef": "ai8IjEAaFQF",
-      "feedbackToken": "v1.WyI3OTQ5YjU3NDEzZDdlMzYxM2IwOTVmM2U5Yzg4NGFiODUzYmFmNGQ5ZThmOWM1YWE3ZTUxNjUyYjMzNjViMmQ1IiwiZmlzY2FsLWFpIiwicHJpY2VzL2RhaWx5IiwxNzk3MTUwNTcyXQ.tX8Q-Q55SV9...",
-      "provider": "fiscal-ai"
-    }
-  ],
-  "creditsCost": 0
+  "listingFiscalIdentifier": "<listingFiscalIdentifier>",
+  "ticker": "<ticker>",
+  "exchangeCode": "<exchangeCode>",
+  "tradingCurrency": "<tradingCurrency>",
+  "tradingStatus": "<tradingStatus>",
+  "segmentMic": "<segmentMic>",
+  "operatingMic": "<operatingMic>",
+  "prices": []
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing the query execution results or error details for the requested listing. |
-| `alexandria[].alexandriaId` | Unique hex-encoded string identifier generated for this specific API request. |
-| `alexandria[].capability` | The specific capability name invoked for the query, such as prices/daily. |
-| `alexandria[].error.code` | Machine-readable error code string indicating why the request could not be processed. |
-| `alexandria[].error.message` | Human-readable description explaining the missing parameters or failure reason. |
-| `alexandria[].error.status` | HTTP status code integer associated with the response error. |
-| `alexandria[].feedbackRef` | Short tracking reference code used for support and tracing. |
-| `alexandria[].feedbackToken` | Cryptographic feedback token encoding query execution context. |
-| `alexandria[].provider` | Name of the upstream data provider handling the endpoint. |
-| `creditsCost` | Number of billing credits consumed by executing this query. |
-
 ### Notes
 
-- Requests must include at least one valid identifier: fscl, companyKey, ticker (with exchange), cusip, isin, figi, or cik.
-- Prices are already split-adjusted; for raw corporate actions or unadjusted data, inspect [fiscal-ai/prices-splits](/apis/fiscal-ai/prices-splits).
-- Filter the historical series by supplying inclusive ISO 8601 strings in startDate and endDate, or set latest to true to return only the most recent bar.
-- For minute-by-minute pricing throughout the active market session, use [fiscal-ai/prices-intraday](/apis/fiscal-ai/prices-intraday).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

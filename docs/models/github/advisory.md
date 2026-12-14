@@ -2,13 +2,15 @@
 
 `github/advisory` · data API · GitHub · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 One GitHub Advisory Database record by GHSA id, CVE id or github.com/advisories URL: type (reviewed, unreviewed or malware), severity, CVSS v3 and v4, the EPSS exploit probability and percentile, CWE ids with names,…
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -59,14 +61,11 @@ Same call via the path form: `POST /v1/api/github/advisory` with the body above 
 
 ## Details
 
-This API retrieves a single vulnerability record from the GitHub Advisory Database using a GHSA identifier, a CVE identifier, or a GitHub advisory URL. The returned record contains advisory classifications, CVSS v3/v4 metrics, EPSS exploit likelihood scores, affected package versions, and patched releases. At least one lookup parameter—cve_id, ghsa_id, or url—must be supplied.
+One GitHub Advisory Database record by GHSA id, CVE id or github.com/advisories URL: type (reviewed, unreviewed or malware), severity, CVSS v3 and v4, the EPSS exploit probability and percentile, CWE ids with names, every affected package with its vulnerable range, first patched version and vulnerable functions, credits (finder, reporter, remediation developer ...), references, the markdown description, and the GitHub review, NVD publication and withdrawal dates. Adds over osv-dev vuln and nvd-nist-gov cve: EPSS, CWE names, credit roles, the advisory type and vulnerable functions in one record. A CVE shared by several GHSA records returns the reviewed one and lists the rest. An unknown id is not_found. CC BY 4.0, attribute GitHub.
 
-### Use cases
+### When to use
 
-- Look up affected package ranges and first patched versions for a known CVE identifier.
-- Retrieve EPSS exploit probabilities and CVSS severity scores for a GHSA advisory.
-- Inspect vulnerable functions and developer remediation credits for automated dependency audits.
-- Resolve a repository or web advisory URL into standardized vulnerability metadata and CWE classifications.
+One GitHub Advisory Database record by GHSA id, CVE id or github.com/advisories URL: type (reviewed, unreviewed or malware), severity, CVSS v3 and v4, the EPSS exploit probability and percentile, CWE ids with names, every affected package with its vulnerable range, first patched version and vulnerable functions, credits (finder, reporter, remediation developer ...), references, the markdown description, and the GitHub review, NVD publication and withdrawal dates. Adds over osv-dev vuln and nvd-nist-gov cve: EPSS, CWE names, credit roles, the advisory type and vulnerable functions in one record. A CVE shared by several GHSA records returns the reviewed one and lists the rest. An unknown id is not_found. CC BY 4.0, attribute GitHub.
 
 ### Request
 
@@ -89,47 +88,76 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "401514f5d73a1520306173ef62a5c0dad323c298176d4e96fbc946b6f71f7453",
-      "capability": "repositories/advisory",
-      "error": {
-        "code": "missing_option",
-        "message": "repositories/advisory requires one of ghsa_id or cve_id or url.",
-        "status": 400
-      },
-      "feedbackRef": "a06wtb0Psgt",
-      "feedbackToken": "v1.WyI0MDE1MTRmNWQ3M2ExNTIwMzA2MTczZWY2MmE1YzBkYWQzMjNjMjk4MTc2ZDRlOTZmYmM5NDZiNmY3MWY3NDUzIiwiZ2l0aHViLWNvbSIsInJlcG9zaXRvcmllcy9hZHZpc29yeSIsMTc5NzE4NDQwMF...",
-      "provider": "github-com"
-    }
-  ],
-  "creditsCost": 0
+  "advisory": {
+    "credits": [
+      {
+        "login": "ppkarwasz",
+        "type": "analyst"
+      }
+    ],
+    "cve_id": "CVE-2021-44228",
+    "cvss_v3": {
+      "score": 10,
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H/E:H"
+    },
+    "cvss_v4": null,
+    "cwes": [
+      {
+        "cwe_id": "CWE-20",
+        "name": "Improper Input Validation"
+      }
+    ],
+    "description": "# Summary\n\nLog4j versions prior to 2.16.0 are subject to a remote code execution vulnerability via the ldap JNDI parser.\nAs per [Apache's Log4j security guid...",
+    "epss": {
+      "percentage": 0.99999,
+      "percentile": 1
+    },
+    "ghsa_id": "GHSA-jfh8-c2jp-5v3q",
+    "github_reviewed_at": "2021-12-10T00:40:41Z",
+    "html_url": "https://github.com/advisories/GHSA-jfh8-c2jp-5v3q",
+    "identifiers": [
+      {
+        "type": "GHSA",
+        "value": "GHSA-jfh8-c2jp-5v3q"
+      }
+    ],
+    "nvd_published_at": "2021-12-10T10:15:00Z",
+    "packages": [
+      {
+        "ecosystem": "maven",
+        "first_patched_version": "2.15.0",
+        "name": "org.apache.logging.log4j:log4j-core",
+        "vulnerable_functions": [],
+        "vulnerable_version_range": ">= 2.13.0, < 2.15.0"
+      }
+    ],
+    "published_at": "2021-12-10T00:40:56Z",
+    "references": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2021-44228"
+    ],
+    "repository_advisory_url": null,
+    "severity": "critical",
+    "source_code_location": "https://github.com/apache/logging-log4j2",
+    "summary": "Remote code injection in Log4j",
+    "type": "reviewed",
+    "updated_at": "2025-10-22T19:13:26Z",
+    "withdrawn_at": null
+  },
+  "attribution": "GitHub Advisory Database (https://github.com/advisories), licensed CC BY 4.0",
+  "license": "CC-BY-4.0",
+  "observed_at_ms": 1792789824000,
+  "other_ghsa_ids": [],
+  "source_url": "https://github.com/advisories/GHSA-jfh8-c2jp-5v3q",
+  "upstream_requests": 1
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing response metadata, execution details, and result data or errors. |
-| `alexandria[].alexandriaId` | Unique hex-encoded tracking identifier for the processed request. |
-| `alexandria[].capability` | Internal capability name executed by the provider, such as repositories/advisory. |
-| `alexandria[].error.code` | Machine-readable error identifier string, such as missing_option. |
-| `alexandria[].error.message` | Human-readable description of why the request failed. |
-| `alexandria[].error.status` | Numeric HTTP status code associated with the error. |
-| `alexandria[].provider` | Service identifier representing the platform provider, such as github-com. |
-| `creditsCost` | Number of platform query credits consumed by the request. |
-
 ### Notes
 
-- Requests require exactly one identifier parameter: cve_id (e.g., CVE-2021-44228), ghsa_id (e.g., GHSA-jfh8-c2jp-5v3q), or url.
-- When a single CVE corresponds to multiple GHSA records, the API returns the reviewed record and lists the alternative identifiers.
-- Unrecognized identifiers return a not_found error status.
-- To query lists of advisories instead of individual records, use [github/search-advisories](/apis/github/search-advisories) or [github/malware-advisories](/apis/github/malware-advisories).
 - Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing

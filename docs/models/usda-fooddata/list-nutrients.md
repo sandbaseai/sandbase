@@ -2,13 +2,15 @@
 
 `usda-fooddata/list-nutrients` · data API · USDA FoodData Central · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To find a nutrient id or unit before `search_foods_by_nutrient`, or to see which nutrients the database tracks at all.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

@@ -2,13 +2,15 @@
 
 `ecb/series` · data API · European Central Bank · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Euro area statistics from the ECB: €STR (EST B.EU000A2X2A25.WT), key ECB interest rates (FM B.U2.EUR.4F.KR.MRR_FR.LEV, DFR, MLFR), HICP inflation (ICP M.U2.N.000000.4.ANR), M3 (BSI M.U2.Y.V.M30.X.1.U2.2300.Z01.E), bank…
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -98,7 +100,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -107,8 +109,8 @@ Example response published by the data provider, trimmed: lists keep their first
   "flow": "FM",
   "flow_name": "Financial market data",
   "key": "B.U2.EUR.4F.KR.MRR_FR.LEV",
-  "last_n": 3,
-  "observed_at_ms": 1791674451792,
+  "last_n": null,
+  "observed_at_ms": 1797196903103,
   "series": [
     {
       "attributes": [
@@ -132,12 +134,12 @@ Example response published by the data provider, trimmed: lists keep their first
         "code": "B",
         "name": "Daily - businessweek"
       },
-      "observation_count": 3,
+      "observation_count": 48,
       "observations": [
         {
-          "date": "2025-06-11",
+          "date": "1999-01-01",
           "status": "A",
-          "value": 2.15
+          "value": 3
         }
       ],
       "portal_url": "https://data.ecb.europa.eu/data/datasets/FM/FM.B.U2.EUR.4F.KR.MRR_FR.LEV",
@@ -155,7 +157,7 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   ],
   "series_count": 1,
-  "source_url": "https://data-api.ecb.europa.eu/service/data/FM/B.U2.EUR.4F.KR.MRR_FR.LEV?format=jsondata&lastNObservations=3",
+  "source_url": "https://data-api.ecb.europa.eu/service/data/FM/B.U2.EUR.4F.KR.MRR_FR.LEV?format=jsondata",
   "start_period": null,
   "terms_url": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html",
   "total_series": 1,

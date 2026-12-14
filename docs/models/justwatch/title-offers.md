@@ -2,13 +2,15 @@
 
 `justwatch/title-offers` · data API · JustWatch · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 The issue's core question: where can this movie or show be watched, per country.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -65,14 +67,11 @@ Same call via the path form: `POST /v1/api/justwatch/title-offers` with the body
 
 ## Details
 
-This API retrieves streaming, rental, and purchase offers for a movie, show, season, or episode across one or more countries in a single request. Requests require a title identifier, supplied via a JustWatch title ID, a JustWatch URL, or a text search query paired with an IMDb or TMDB ID. Responses can be filtered by country, language, monetization model, and video quality variant.
+Streaming, rental and buy offers for one title in one or several countries in a single call, with the title's IMDb/TMDB ids. Address the title by JustWatch id, justwatch.com URL, or by an IMDb/TMDB id confirmed against a title search.
 
-### Use cases
+### When to use
 
-- Compare subscription streaming availability for a movie across multiple geographic regions.
-- Find all rental and purchase platforms offering a specific film along with available quality tiers.
-- Verify whether a TV show season or episode is available on a specific provider using its JustWatch URL.
-- Look up current viewing options for a title using an IMDb identifier matched against a search query.
+The issue's core question: where can this movie or show be watched, per country. Pass `countries` for a multi-market comparison; one request serves every market.
 
 ### Request
 
@@ -101,47 +100,64 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "countries": [
     {
-      "alexandriaId": "664223298bd82c5c5f1a41c9e6c822f5044869c9cdecfcf69c36e33113356bb7",
-      "capability": "streaming-availability/title_offers",
-      "error": {
-        "code": "missing_option",
-        "message": "streaming-availability/title_offers requires one of title_id or url or imdb_id or query or tmdb_id.",
-        "status": 400
-      },
-      "feedbackRef": "atK7d8d77x6",
-      "feedbackToken": "v1.WyI2NjQyMjMyOThiZDgyYzVjNWYxYTQxYzllNmM4MjJmNTA0NDg2OWM5Y2RlY2ZjZjY5YzM2ZTMzMTEzMzU2YmI3IiwianVzdHdhdGNoLWNvbSIsInN0cmVhbWluZy1hdmFpbGFiaWxpdHkvdGl0bGVfb2...",
-      "provider": "justwatch-com"
+      "country": "US",
+      "max_offer_updated_at": "2026-10-02T22:21:35.278213Z",
+      "offer_count": 25,
+      "offers": [
+        {
+          "available_from": "2022-01-01T05:00:00Z",
+          "available_to": null,
+          "country": "US",
+          "currency": "USD",
+          "date_created": "2022-09-16",
+          "element_count": 0,
+          "id": "b2Z8dG05MjY0MTpVUzpzb2Q6cmVudDpoZA==",
+          "monetization_type": "RENT",
+          "presentation_type": "HD",
+          "provider": {
+            "clear_name": "Spectrum On Demand",
+            "icon_url": "https://images.justwatch.com/icon/305635208/s100/spectrumondemand.jpeg",
+            "package_id": 486,
+            "short_name": "sod",
+            "slug": "spectrum-on-demand",
+            "technical_name": "spectrumondemand"
+          },
+          "retail_price": "$3.99",
+          "retail_price_value": 3.99,
+          "url": "https://ondemand.spectrum.net/movies/7825626/inception/"
+        }
+      ]
     }
   ],
-  "creditsCost": 0
+  "episode_number": null,
+  "external_ids": {
+    "imdb_id": "tt1375666",
+    "tmdb_id": "27205",
+    "wikidata_id": "Q25188"
+  },
+  "full_path": "/us/movie/inception",
+  "id": "tm92641",
+  "language": "en",
+  "object_id": 92641,
+  "object_type": "MOVIE",
+  "observed_at_ms": 1790980399052,
+  "original_release_year": 2010,
+  "poster_url": "https://images.justwatch.com/poster/302449148/s332/inception.jpg",
+  "season_number": null,
+  "show": null,
+  "title": "Inception",
+  "url": "https://www.justwatch.com/us/movie/inception"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier for the request operation. |
-| `alexandria[].capability` | The specific capability name invoked for the query. |
-| `alexandria[].error.code` | Machine-readable error classification code returned when validation fails. |
-| `alexandria[].error.message` | Human-readable explanation of why the request could not be processed. |
-| `alexandria[].error.status` | HTTP-style status code representing the error outcome. |
-| `alexandria[].feedbackRef` | Reference alphanumeric identifier for tracing and reporting support issues. |
-| `alexandria[].feedbackToken` | Encoded diagnostic token representing the request context. |
-| `alexandria[].provider` | Identifier of the backend data provider serving the request. |
-
 ### Notes
 
-- Every request requires at least one title identifier: `title_id`, `url`, or `query` combined with `imdb_id` or `tmdb_id`.
-- Direct lookup by `imdb_id` or `tmdb_id` alone is not supported and must be accompanied by `query`, or resolved first using [justwatch/search-titles](/apis/justwatch/search-titles).
-- Target node IDs in `title_id` require a standard prefix: `tm` for movies, `ts` for shows, `tss` for seasons, and `tse` for episodes.
-- Setting `all_variants` to true returns every resolution option per provider, whereas false limits results to the single best quality tier per monetization type.
 - Data comes from JustWatch and is returned as the source publishes it.
 
 ### Pricing

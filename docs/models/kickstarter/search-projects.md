@@ -2,13 +2,15 @@
 
 `kickstarter/search-projects` · data API · Kickstarter · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Discover projects before fetching one with get_project.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -106,78 +108,78 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "count": 12,
   "has_more": true,
-  "next_cursor": "2985292:2",
+  "next_cursor": "2995328:2",
   "next_page": 2,
-  "observed_at_ms": 1791175276029,
+  "observed_at_ms": 1797196959961,
   "page": 1,
   "projects": [
     {
-      "backers_count": 811,
-      "blurb": "ORGANISM is a board game of growth, exploration, survival, and reproduction! with simple rules and boundless potential",
+      "backers_count": 567,
+      "blurb": "13 years, thousands of users, millions of miles: a travel backpack and an everyday bag that just don’t stop. Because neither do you.",
       "category": {
-        "id": 34,
-        "name": "Tabletop Games",
-        "parent_id": 12,
-        "parent_name": "Games",
-        "slug": "games/tabletop games"
+        "id": 28,
+        "name": "Product Design",
+        "parent_id": 7,
+        "parent_name": "Design",
+        "slug": "design/product design"
       },
-      "converted_pledged_amount": 65813,
+      "converted_pledged_amount": 175232,
       "country": "US",
       "country_displayable_name": "the United States",
-      "created_at": 1626835169,
+      "created_at": 1773358175,
       "creator": {
-        "id": 129768092,
-        "name": "Elephant Laboratories",
-        "slug": "elephantlaboratories",
-        "url": "https://www.kickstarter.com/profile/elephantlaboratories"
+        "id": 1437833258,
+        "name": "Minaal",
+        "slug": "minaal",
+        "url": "https://www.kickstarter.com/profile/minaal"
       },
       "currency": "USD",
       "currency_symbol": "$",
       "current_currency": "USD",
-      "deadline": 1791294542,
-      "deadline_iso": "2026-10-06T13:49:02Z",
+      "deadline": 1797623929,
+      "deadline_iso": "2026-12-18T19:58:49Z",
       "fx_rate": 1,
-      "goal": 35000,
-      "id": 1075851628,
+      "goal": 175000,
+      "id": 225158325,
       "is_in_post_campaign_pledging_phase": false,
       "is_launched": true,
-      "launched_at": 1788875342,
-      "launched_at_iso": "2026-09-08T13:49:02Z",
+      "launched_at": 1795031929,
+      "launched_at_iso": "2026-11-18T19:58:49Z",
       "location": {
         "country": "US",
-        "discover_url": "https://www.kickstarter.com/discover/places/olympia-wa",
-        "displayable_name": "Olympia, WA",
+        "discover_url": "https://www.kickstarter.com/discover/places/san-francisco-ca",
+        "displayable_name": "San Francisco, CA",
         "expanded_country": "United States",
-        "id": 2465478,
+        "id": 2487956,
         "is_root": false,
-        "localized_name": "Olympia",
-        "name": "Olympia",
-        "short_name": "Olympia, WA",
-        "slug": "olympia-wa",
-        "state": "WA",
+        "localized_name": "San Francisco",
+        "name": "San Francisco",
+        "short_name": "San Francisco, CA",
+        "slug": "san-francisco-ca",
+        "state": "CA",
         "type": "Town"
       },
-      "name": "ORGANISM",
-      "percent_funded": 188.03714285714287,
-      "photo_url": "https://i.kickstarter.com/assets/055/040/885/6c4ff880aa4193dc9c4e761513ae1301_original.png?anim=false&fit=cover&gravity=auto&height=315&origin=ugc&q=92&v=178...",
-      "pledged": 65813,
+      "name": "Minaal Carry-on & Daily 4.0: do more with less.",
+      "percent_funded": 100.13257142857144,
+      "photo_url": "https://i.kickstarter.com/assets/055/941/697/da603916b988b9b2e67f4b3bb47062f4_original.jpg?anim=false&fit=cover&gravity=auto&height=315&origin=ugc&q=92&v=179...",
+      "pledged": 175232,
       "prelaunch_activated": true,
-      "rewards_url": "https://www.kickstarter.com/projects/elephantlaboratories/organism/rewards",
-      "slug": "organism",
+      "rewards_url": "https://www.kickstarter.com/projects/minaal/carry-on-daily-4-0-bags/rewards",
+      "slug": "carry-on-daily-4-0-bags",
       "spotlight": false,
-      "staff_pick": false,
+      "staff_pick": true,
       "state": "live",
-      "state_changed_at": 1788875346,
+      "state_changed_at": 1795031932,
       "static_usd_rate": 1,
-      "url": "https://www.kickstarter.com/projects/elephantlaboratories/organism",
-      "usd_pledged": 65813,
-      "video_url": "https://v2.kickstarter.com/1791122441-gPzGF1QZpk%2BX6iC39zW5z%2BwRE1yaCC0f6BJ24%2FuDnW8%3D/projects/4212229/video-1457389-h264_high.mp4"
+      "url": "https://www.kickstarter.com/projects/minaal/carry-on-daily-4-0-bags",
+      "usd_pledged": 175232,
+      "video_url": "https://v2.kickstarter.com/1797194743-abnXPs7NUhm7yQObPewIo1FH0U2Qmvo8s3LyW2FSWN4%3D/projects/5302605/video-1478046-h264_high.mp4"
     }
   ],
   "query": {
@@ -186,24 +188,19 @@ Example response published by the data provider, trimmed: lists keep their first
     "page": 1,
     "raised": null,
     "recommended": null,
-    "sort": "end_date",
+    "sort": "magic",
     "staff_picks": null,
-    "state": "live",
+    "state": null,
     "tag": null,
-    "term": "board game",
+    "term": null,
     "woe_id": null
   },
-  "ref_tag": "discovery_ending_soon",
-  "request_url": "https://www.kickstarter.com/discover/advanced?term=board+game&state=live&sort=end_date&page=1&format=json",
-  "search_url": "/discover?page=1&sort=end_date&term=board+game",
-  "seed": 2985292,
-  "term_categories": [
-    {
-      "id": 270,
-      "name": "Gaming Hardware"
-    }
-  ],
-  "total_hits": 39
+  "ref_tag": "discovery",
+  "request_url": "https://www.kickstarter.com/discover/advanced?sort=magic&page=1&format=json",
+  "search_url": "/discover?page=1&sort=magic",
+  "seed": 2995328,
+  "term_categories": [],
+  "total_hits": 697848
 }
 ```
 

@@ -2,13 +2,15 @@
 
 `nike/availability` · data API · Nike · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Stock bands per size for one style/color or a product family; no exact inventory counts.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -60,14 +62,11 @@ Same call via the path form: `POST /v1/api/nike/availability` with the body abov
 
 ## Details
 
-The Nike Availability API returns size-level shipping stock bands for a given Nike item or product family. Requests require either a style/color identifier or a group key, with optional country and language settings. It delivers relative stock status tiers rather than exact inventory unit counts.
+Labeled sizes and shipping stock bands for one style/color or a product family. No exact inventory quantities.
 
-### Use cases
+### When to use
 
-- Checking which shoe or apparel sizes are currently orderable for a specific style and color.
-- Displaying in-stock size options to shoppers before initiating checkout flows.
-- Tracking availability changes over time across an entire product family using a group key.
-- Filtering out unavailable sizes when synchronizing external retail product catalogs.
+Stock bands per size for one style/color or a product family; no exact inventory counts.
 
 ### Request
 
@@ -91,47 +90,35 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "available_count": 18,
+  "count": 24,
+  "country": "US",
+  "group_key": "w9HO9jOz",
+  "language": "en",
+  "observed_at_ms": 1757300000000,
+  "sizes": [
     {
-      "alexandriaId": "2b3222d74c64c690aecb16177e48a00590eb3b0e0fadbe86ea30d5e3d2d3209f",
-      "capability": "products/availability",
-      "error": {
-        "code": "missing_option",
-        "message": "products/availability requires one of style_color or group_key.",
-        "status": 400
-      },
-      "feedbackRef": "amQFgl500Dr",
-      "feedbackToken": "v1.WyIyYjMyMjJkNzRjNjRjNjkwYWVjYjE2MTc3ZTQ4YTAwNTkwZWIzYjBlMGZhZGJlODZlYTMwZDVlM2QyZDMyMDlmIiwibmlrZS1jb20iLCJwcm9kdWN0cy9hdmFpbGFiaWxpdHkiLDE3OTcxNjc4NDhd.x...",
-      "provider": "nike-com"
+      "available": false,
+      "group_label": "Adults",
+      "gtin": "00198963076740",
+      "label": "4",
+      "localized_label": "M 4 / W 5.5",
+      "sku_id": "38dfcbab-c9c8-54df-89a0-5083dafc5a13",
+      "stock_level": "OOS",
+      "style_color": "IV6045-451"
     }
   ],
-  "creditsCost": 0
+  "style_color": "IV6045-451",
+  "unknown_count": 0
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | List containing provider response objects and request execution status. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the request execution. |
-| `alexandria[].capability` | Name of the invoked endpoint capability, such as products/availability. |
-| `alexandria[].error.code` | Machine-readable error classification string indicating why the request failed. |
-| `alexandria[].error.message` | Human-readable message describing the error and required parameters. |
-| `alexandria[].error.status` | HTTP status code representing the error response as an integer. |
-| `alexandria[].feedbackRef` | Short tracking reference string used to report request issues. |
-| `alexandria[].feedbackToken` | Encoded security token string representing the feedback session context. |
-| `alexandria[].provider` | Identifier string for the underlying platform provider. |
-
 ### Notes
 
-- Requests require either style_color (formatted as 6 to 12 alphanumeric characters followed by a hyphen and 3 digits) or group_key (1 to 64 alphanumeric characters).
-- Availability is reported as categorized stock bands rather than exact numerical inventory quantities.
-- You can discover valid product style/color codes using [nike/search](/apis/nike/search) or retrieve full item attributes using [nike/product](/apis/nike/product).
 - Data comes from Nike and is returned as the source publishes it.
 
 ### Pricing

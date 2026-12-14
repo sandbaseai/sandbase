@@ -2,13 +2,15 @@
 
 `uspto/trademark-status` · data API · USPTO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You have a serial or registration number and need the current status and parties of the mark.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -58,14 +60,11 @@ Same call via the path form: `POST /v1/api/uspto/trademark-status` with the body
 
 ## Details
 
-This API retrieves USPTO Trademark Status and Document Retrieval (TSDR) data for a single trademark, including mark text, prosecution history, ownership details, and goods and services classifications. Requests require either an 8-digit application serial number or a 6- to 8-digit registration number. Exactly one of these two identification parameters must be supplied.
+Trademark Status and Document Retrieval (tsdr.uspto.gov) record for one application serial number or registration number: mark text, status code and description, key dates, owners, goods and services by class, and prosecution history.
 
-### Use cases
+### When to use
 
-- Checking the current filing status and renewal deadlines for a registered trademark number.
-- Tracking office actions and prosecution events on a pending trademark application.
-- Verifying registered owner entity names and correspondence addresses for legal due diligence.
-- Inspecting goods and services descriptions across international classes for an active mark.
+You have a serial or registration number and need the current status and parties of the mark.
 
 ### Request
 
@@ -87,48 +86,72 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "abandon_date": null,
+  "attorney_name": "Emiah Youman",
+  "cancel_date": null,
+  "disclaimer": null,
+  "filing_date": "2025-08-28",
+  "goods_and_services": [
     {
-      "alexandriaId": "117ee6f39078e0d66277c86e02a5b559b3e7eac782dd9a0ddf1750ee912c3fee",
-      "capability": "intellectual-property/trademark_status",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: one of `serial_number` or `registration_number` is required",
-        "status": 400
-      },
-      "feedbackRef": "aiK4B_f8CfW",
-      "feedbackToken": "v1.WyIxMTdlZTZmMzkwNzhlMGQ2NjI3N2M4NmUwMmE1YjU1OWIzZTdlYWM3ODJkZDlhMGRkZjE3NTBlZTkxMmMzZmVlIiwidXNwdG8tZ292IiwiaW50ZWxsZWN0dWFsLXByb3BlcnR5L3RyYWRlbWFya19zdG...",
-      "provider": "uspto-gov",
-      "providerRequestId": "a20c77ba-6819-4ef6-a34c-8a584be7f6f0",
-      "workflowRunId": "a20c77ba-6819-4ef6-a34c-8a584be7f6f0"
+      "description": "Application service provider featuring application programming interface (API) software; Application service provider featuring application programming inter...",
+      "first_use_date": "2024-04-01",
+      "first_use_in_commerce_date": "2024-04-01",
+      "international_classes": [
+        "042"
+      ],
+      "status": "ACTIVE",
+      "us_classes": [
+        "100"
+      ]
     }
   ],
-  "creditsCost": 0
+  "law_office": "LAW OFFICE 122",
+  "live": true,
+  "mark": "FIRECRAWL",
+  "mark_description": null,
+  "mark_drawing_code": "4",
+  "mark_drawing_description": "STANDARD CHARACTER MARK",
+  "mark_image_url": "https://tmcms-docs.uspto.gov/cases/99363167/mark/large.png",
+  "observed_at_ms": 1789795527678,
+  "owners": [
+    {
+      "citizenship": "DELAWARE",
+      "city": "San Francisco",
+      "country": "US",
+      "entity_type": "CORPORATION",
+      "name": "Sideguide Technologies, Inc.",
+      "party_type": "ORIGINAL APPLICANT",
+      "state": "CA"
+    }
+  ],
+  "prosecution_history": [
+    {
+      "code": "NRCC",
+      "date": "2026-04-07",
+      "description": "NOTICE OF REGISTRATION CONFIRMATION EMAILED"
+    }
+  ],
+  "pseudo_mark": "FIRE CRAWL",
+  "publication_date": "2026-02-17",
+  "registration_date": "2026-04-07",
+  "registration_number": "8203243",
+  "serial_number": "99363167",
+  "source_url": "https://tsdr.uspto.gov/#caseNumber=99363167&caseType=SERIAL_NO&searchType=statusSearch",
+  "standard_character": true,
+  "status_code": 700,
+  "status_date": "2026-04-07",
+  "status_description": "Registered.  The registration date is used to determine when post-registration maintenance documents are due.",
+  "supplemental_register": false,
+  "tm5_status": "LIVE/REGISTRATION/Issued and Active"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing execution outputs and processing metadata for the submitted trademark query. |
-| `alexandria[].alexandriaId` | Unique hex-encoded string identifier for the execution record. |
-| `alexandria[].capability` | Name of the service capability invoked, such as intellectual-property/trademark_status. |
-| `alexandria[].error.code` | Machine-readable string error code identifying validation or processing failures. |
-| `alexandria[].error.message` | Plain-text explanation describing why the request failed validation or execution. |
-| `alexandria[].error.status` | Numeric HTTP error code associated with the processing failure, such as 400. |
-| `alexandria[].provider` | Identifier string for the source provider system, such as uspto-gov. |
-| `alexandria[].workflowRunId` | UUID tracking the execution run of the request workflow. |
-
 ### Notes
 
-- You must provide exactly one parameter: either `serial_number` (an 8-digit string) or `registration_number` (a 6- to 8-digit string).
-- If you do not have a serial or registration number, search by text or owner using [uspto/trademark-search](/apis/uspto/trademark-search).
-- To view recorded assignments, conveyances, or changes of ownership for a mark, use [uspto/assignments](/apis/uspto/assignments).
 - Data comes from USPTO and is returned as the source publishes it.
 
 ### Pricing

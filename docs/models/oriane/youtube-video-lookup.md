@@ -2,13 +2,15 @@
 
 `oriane/youtube-video-lookup` · data API · Oriane · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.084 per call · **Modes:** sync
+**Price:** about $0.084 per call · **Modes:** sync
 
 Resolve a canonical YouTube post/video URL against Oriane's index.
 
 ## Pricing
 
-- **$0.084 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.084)`
 
 ## Call it
 
@@ -88,113 +90,33 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": {
     "aggregations": {
-      "totalViewsCount": 9253534,
-      "averageViewsCount": 9253534,
-      "totalLikesCount": 229883,
-      "averageLikesCount": 229883,
-      "totalInteractionsCount": 239883,
-      "averageInteractionsCount": 239883,
-      "averageEngagementRatePerViews": 2.592339315984574,
-      "averageEngagementRatePerFollowers": 0.045691999999999997,
-      "averageViewsRatePerFollowers": 1.7625779047619048
+      "averageEngagementRatePerFollowers": null,
+      "averageEngagementRatePerViews": null,
+      "averageInteractionsCount": null,
+      "averageLikesCount": null,
+      "averageViewsCount": null,
+      "averageViewsRatePerFollowers": null,
+      "totalInteractionsCount": null,
+      "totalLikesCount": null,
+      "totalViewsCount": null
     },
-    "results": [
-      {
-        "id": "cnt_612a0ef33ec5b089faf444a4819a",
-        "matchedQueries": [],
-        "platform": "youtube",
-        "profileId": "prf_3fa3451ed320672bb7b9a41091f2",
-        "profileHandle": "mrbeast",
-        "profileDisplayName": "MrBeast",
-        "format": "video",
-        "platformType": "short",
-        "title": "Angry Birds in Real Life",
-        "caption": "GET YOUR TICKETS NOW. MOVIE IN THEATERS DECEMBER 23RD",
-        "thumbnailMediaId": "med_ee5b8ba36f3699af3670b37a3722",
-        "thumbnailMediaUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/youtube/34zsuyQn_W0/thumbnail.webp",
-        "publishedAt": "2026-12-04T17:00:54.000Z",
-        "viewsCount": 9253534,
-        "likesCount": 229883,
-        "sharesCount": null,
-        "commentsCount": 10000,
-        "interactionsCount": 239883,
-        "profileFollowersCount": 525000000,
-        "mediaCount": 1,
-        "hashtags": [],
-        "mentions": [],
-        "platformId": "34zsuyQn_W0",
-        "profilePlatformId": "UCX6OQ3DkcsbYNE6H8uQQuVA",
-        "profilePictureUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/youtube/mrbeast/pfp.webp",
-        "media": [
-          {
-            "type": "video",
-            "duration": 56,
-            "caption": null,
-            "onScreenText": [
-              "彩临"
-            ],
-            "transcript": "ANGRY BIRDS IN REAL LIFE. OH, LET'S GO. ONE FOR ONE. BUT now you have the harder tower. Oh, here he goes. Oh. Oh, he missed. MY TURN. OH, DIRECT. THERE'S STI...",
-            "transcriptSentimentPolarity": 0.49758702516555786,
-            "transcriptSentimentPolarityConfidence": 0.5783416032791138,
-            "tags": []
-          }
-        ],
-        "profileEmails": [],
-        "engagementRatePerViews": 2.592339315984574,
-        "engagementRatePerFollowers": 0.045691999999999997,
-        "viewsRatePerFollowers": 1.7625779047619048,
-        "profileFollowingCount": null,
-        "profilePostsCount": 1011,
-        "coAuthors": [],
-        "profileBio": "SUBSCRIBE FOR A COOKIE!\nNew MrBeast or MrBeast Gaming video every single Saturday at noon eastern time!\nAccomplishments:\n- Raised $20,000,000 To Plant 20,000...",
-        "profileVerified": true,
-        "locationPlatformId": null,
-        "locationName": null,
-        "locationAddress": null,
-        "locationCity": null,
-        "locationCitySource": null,
-        "locationCityConfidence": null,
-        "locationProvince": null,
-        "locationProvinceSource": null,
-        "locationProvinceConfidence": null,
-        "locationCountry": null,
-        "locationCountryCode": null,
-        "locationCountrySource": null,
-        "locationCountryConfidence": null,
-        "locationCompleteAddress": null,
-        "locationCoordinates": null,
-        "locationCoordinatesSource": null,
-        "locationCoordinatesConfidence": null,
-        "profileLocationPlatformId": null,
-        "profileLocationCompleteAddress": "United States",
-        "profileLocationLatitude": null,
-        "profileLocationLongitude": null,
-        "audioPlatformId": null,
-        "audioTitle": null,
-        "audioAuthor": null,
-        "audioType": null,
-        "audioCopyrighted": null,
-        "commentsGlobalSentimentPolarity": 0.3388210113134944,
-        "commentsGlobalSentimentPolarityConfidence": 0.7684214692498659,
-        "profileUrl": "https://www.youtube.com/@mrbeast",
-        "postUrl": "https://www.youtube.com/shorts/34zsuyQn_W0"
-      }
-    ]
+    "results": []
   },
+  "message": "Oriane was unable to resolve this URL in its index.",
   "metadata": {
+    "executionTime": 61,
     "pagination": {
-      "offset": 0,
       "limit": 1,
-      "totalCount": 1
+      "offset": 0,
+      "totalCount": 0
     },
-    "executionTime": 138,
-    "timestamp": 1796942103173
+    "timestamp": 1797196981956
   }
 }
 ```

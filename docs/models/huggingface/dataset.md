@@ -2,13 +2,15 @@
 
 `huggingface/dataset` · data API · Hugging Face · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 One dataset repository: canonical id, author, license(s), task categories, languages, size categories, 30-day and all-time downloads, likes, gating, tags, description, citation, file list, configs, dataset_info…
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -63,14 +65,11 @@ Same call via the path form: `POST /v1/api/huggingface/dataset` with the body ab
 
 ## Details
 
-This API retrieves metadata for a single Hugging Face dataset repository, including its author, licensing, download metrics, file inventory, and dataset configurations. It requires specifying a dataset identifier or URL using parameters such as repo_id, url, or id.
+One dataset repository: canonical id, author, license(s), task categories, languages, size categories, 30-day and all-time downloads, likes, gating, tags, description, citation, file list, configs, dataset_info (features and splits) and the parsed dataset-card front matter.
 
-### Use cases
+### When to use
 
-- Inspect dataset schema features, configs, and splits before loading data into a pipeline.
-- Track usage and community adoption by monitoring 30-day and all-time download counts alongside likes.
-- Check licensing, gating, and task category compliance before incorporating a dataset into model training.
-- Retrieve the parsed dataset card front matter and file list for programmatic verification.
+One dataset repository: canonical id, author, license(s), task categories, languages, size categories, 30-day and all-time downloads, likes, gating, tags, description, citation, file list, configs, dataset_info (features and splits) and the parsed dataset-card front matter.
 
 ### Request
 
@@ -97,47 +96,181 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "author": "rajpurkar",
+  "card_data": {
+    "annotations_creators": [
+      "crowdsourced"
+    ],
+    "configs": [
+      {
+        "config_name": "plain_text",
+        "data_files": [
+          {
+            "path": "plain_text/train-*",
+            "split": "train"
+          }
+        ],
+        "default": true
+      }
+    ],
+    "dataset_info": {
+      "config_name": "plain_text",
+      "dataset_size": 89819092,
+      "download_size": 16278203,
+      "features": [
+        {
+          "dtype": "string",
+          "name": "id"
+        }
+      ],
+      "splits": [
+        {
+          "name": "train",
+          "num_bytes": 79346108,
+          "num_examples": 87599
+        }
+      ]
+    },
+    "language": [
+      "en"
+    ],
+    "language_creators": [
+      "crowdsourced"
+    ],
+    "license": "cc-by-sa-4.0",
+    "multilinguality": [
+      "monolingual"
+    ],
+    "paperswithcode_id": "squad",
+    "pretty_name": "SQuAD",
+    "size_categories": [
+      "10K<n<100K"
+    ],
+    "source_datasets": [
+      "extended|wikipedia"
+    ],
+    "task_categories": [
+      "question-answering"
+    ],
+    "task_ids": [
+      "extractive-qa"
+    ],
+    "train-eval-index": [
+      {
+        "col_mapping": {
+          "answers": {
+            "answer_start": "answer_start",
+            "text": "text"
+          },
+          "context": "context",
+          "question": "question"
+        },
+        "config": "plain_text",
+        "metrics": [
+          {
+            "name": "SQuAD",
+            "type": "squad"
+          }
+        ],
+        "splits": {
+          "eval_split": "validation",
+          "train_split": "train"
+        },
+        "task": "question-answering",
+        "task_id": "extractive_question_answering"
+      }
+    ]
+  },
+  "citation": null,
+  "configs": [
     {
-      "alexandriaId": "9c5bb8d4c6a194714b982240a3fdd021fcda8eea1eca222ddc5817791a297d83",
-      "capability": "hub/dataset",
-      "error": {
-        "code": "missing_option",
-        "message": "hub/dataset requires one of repo_id or model or model_id or url or id or name or repo.",
-        "status": 400
-      },
-      "feedbackRef": "amBR-SL99E8",
-      "feedbackToken": "v1.WyI5YzViYjhkNGM2YTE5NDcxNGI5ODIyNDBhM2ZkZDAyMWZjZGE4ZWVhMWVjYTIyMmRkYzU4MTc3OTFhMjk3ZDgzIiwiaHVnZ2luZ2ZhY2UtY28iLCJodWIvZGF0YXNldCIsMTc5NzE2NzgyN10.9f_Y43...",
-      "provider": "huggingface-co"
+      "data_files": [
+        {
+          "path": "plain_text/train-*",
+          "split": "train"
+        }
+      ],
+      "name": "plain_text"
     }
   ],
-  "creditsCost": 0
+  "created_at": "2022-03-02T23:29:22.000Z",
+  "dataset_info": {
+    "config_name": "plain_text",
+    "dataset_size": 89819092,
+    "download_size": 16278203,
+    "features": [
+      {
+        "dtype": "string",
+        "name": "id"
+      }
+    ],
+    "splits": [
+      {
+        "name": "train",
+        "num_bytes": 79346108,
+        "num_examples": 87599
+      }
+    ]
+  },
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tDataset Card for SQuAD\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Summary\n\t\n\nStanford Question Answering Dataset (SQuAD) is a reading comprehension dataset, consisti...",
+  "disabled": false,
+  "downloads_30d": 254152,
+  "downloads_all_time": 7965198,
+  "file_count": 4,
+  "files": [
+    ".gitattributes"
+  ],
+  "formats": [
+    "parquet"
+  ],
+  "gated": false,
+  "gated_mode": null,
+  "id": "rajpurkar/squad",
+  "languages": [
+    "en"
+  ],
+  "last_modified": "2024-03-04T13:54:37.000Z",
+  "license": "cc-by-sa-4.0",
+  "license_link": null,
+  "license_name": null,
+  "licenses": [
+    "cc-by-sa-4.0"
+  ],
+  "likes": 984,
+  "modalities": [
+    "text"
+  ],
+  "observed_at_ms": 1789431350865,
+  "paperswithcode_id": "squad",
+  "pretty_name": "SQuAD",
+  "private": false,
+  "requested_repo_id": "rajpurkar/squad",
+  "sha": "7b6d24c440a36b6815f21b70d25016731768db1f",
+  "size_categories": [
+    "10K<n<100K"
+  ],
+  "source_url": "https://huggingface.co/datasets/rajpurkar/squad",
+  "tags": [
+    "task_categories:question-answering"
+  ],
+  "task_categories": [
+    "question-answering"
+  ],
+  "task_ids": [
+    "extractive-qa"
+  ],
+  "trending_score": 152,
+  "url": "https://huggingface.co/datasets/rajpurkar/squad",
+  "used_storage_bytes": 16279705
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | A list containing the response metadata and execution status for the requested repository operation. |
-| `alexandria[].alexandriaId` | A unique hex-encoded identifier for the execution record. |
-| `alexandria[].capability` | The specific capability invoked, which is 'hub/dataset' for this endpoint. |
-| `alexandria[].error` | An object describing error details if the request failed or was missing required parameters. |
-| `alexandria[].error.code` | A string error code indicating the failure reason, such as 'missing_option'. |
-| `alexandria[].error.message` | A human-readable explanation of why the request failed. |
-| `alexandria[].error.status` | The HTTP status code associated with the error, such as 400 for bad input. |
-| `alexandria[].feedbackRef` | A short alphanumeric reference code for tracing the request. |
-| `alexandria[].provider` | The backend provider fulfilling the request, represented here as 'huggingface-co'. |
-
 ### Notes
 
-- You must provide at least one identifier parameter from repo_id, id, model, model_id, name, repo, or url; if multiple are passed, they must refer to the same repository.
-- Accepted identifier formats include owner/name (e.g., 'meta-llama/Llama-3.1-8B-Instruct'), legacy top-level names, or full huggingface.co URLs.
-- To discover and list repositories rather than querying a single target, see [huggingface/datasets](/apis/huggingface/datasets).
 - Data comes from Hugging Face and is returned as the source publishes it.
 
 ### Pricing

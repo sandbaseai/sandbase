@@ -2,13 +2,15 @@
 
 `upspring/ads-browse` · data API · Upspring · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.05 per call · **Modes:** sync
+**Price:** about $0.05 per call · **Modes:** sync
 
 Use to list a brand's or a vertical's ads by filter: what an advertiser is running now (advertiser_id + is_active=true), the winners in a category (order_by=best, min_impressions=4), or the ads running in a country or…
 
 ## Pricing
 
-- **$0.05 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.05)`
 
 ## Call it
 
@@ -130,27 +132,59 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "id": "<id>",
-      "advertiser": {},
-      "media_type": "<media_type>",
+      "ad_library_url": "https://www.facebook.com/ads/library/?id=1994715501915298",
+      "advertiser": {
+        "id": "309506851302",
+        "name": "BMW USA"
+      },
+      "countries": [
+        "US"
+      ],
+      "dimensions": {
+        "archetype": {
+          "id": "the_hero_beauty_shot",
+          "label": "The Hero Beauty Shot"
+        },
+        "funnel": {
+          "id": "awareness",
+          "label": "Awareness"
+        },
+        "mechanism": {
+          "id": "aspiration_as_promise",
+          "label": "Aspiration-as-promise"
+        },
+        "persona": {
+          "id": "the_status_seeker",
+          "label": "The Status Seeker"
+        },
+        "positioning": {
+          "id": "differentiated",
+          "label": "Differentiated"
+        }
+      },
+      "hook_text": null,
+      "id": "4b12c85354c2",
       "is_active": false,
-      "started_at": "<started_at>",
-      "dimensions": {},
-      "one_line": "<one_line>",
-      "hook_text": "<hook_text>",
-      "strength": {},
-      "ad_library_url": "<ad_library_url>",
-      "countries": [],
-      "media": {},
-      "raw": false
+      "media_type": "image",
+      "one_line": "BMW USA · hero beauty shot ad · high-status awareness campaign positioning the 4 Series Gran Coupe as an object of sculptural luxury.",
+      "started_at": "2026-10-20T07:00:00.000Z",
+      "strength": {
+        "engagement": "none",
+        "impressions": 1
+      }
     }
-  ]
+  ],
+  "meta": {
+    "next_cursor": "eyJ2IjoxLCJ0IjoiYiIsIm8iOjI1LCJmIjoiNWI1ZDAzNGQ0ZDg3Y2JkMyIsInMiOiI0ODJjZGU4ZDNkOGJjNGMzIn0",
+    "note": "The ads worth learning from for this scope — the highest performance-signal creative from our analysis. Results are served in a shuffled order — follow the r...",
+    "order": "random"
+  }
 }
 ```
 

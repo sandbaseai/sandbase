@@ -2,13 +2,15 @@
 
 `fda/biologics-cell-gene-therapies` · data API · FDA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Which cell and gene therapies FDA has approved, when, by whom, and when their exclusivities end.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -90,51 +92,49 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "content_current_as_of": "2026-09-17",
+  "content_current_as_of": "2026-10-30",
   "license": {
     "attribution": "Source: U.S. Food and Drug Administration (FDA), Approved Cellular and Gene Therapy Products (CBER) joined to the Purple Book monthly data file. Use does not...",
     "name": "Public domain (U.S. Government work)",
     "url": "https://www.fda.gov/about-fda/about-website/website-policies"
   },
-  "next_skip": null,
-  "observed_at_ms": 1793392117048,
+  "next_skip": 25,
+  "observed_at_ms": 1797196924439,
   "products": [
     {
       "blas": [
         {
-          "applicant": "Novartis Gene Therapies, Inc.",
-          "bla_number": "125694",
-          "first_approval_date": "2019-05-24",
+          "applicant": "Ultragenyx Pharmaceutical Inc.",
+          "bla_number": "125845",
+          "first_approval_date": "2026-09-17",
           "licensure": [
             "Licensed"
           ],
-          "orphan_exclusivity_expires": [
-            "2026-11-24"
-          ],
-          "proper_name": "onasemnogene abeparvovec-xioi",
+          "orphan_exclusivity_expires": [],
+          "proper_name": "rebisufligene etisparvovec-hopf",
           "proprietary_names": [
-            "Zolgensma"
+            "Fayuvi"
           ],
-          "reference_product_exclusivity_expires": "2031-11-24"
+          "reference_product_exclusivity_expires": null
         }
       ],
-      "first_approval_date": "2019-05-24",
-      "manufacturer": "Novartis Gene Therapies, Inc.",
-      "name": "ZOLGENSMA (onasemnogene abeparvovec-xioi)",
-      "product_url": "https://www.fda.gov/vaccines-blood-biologics/zolgensma",
-      "proper_name": "onasemnogene abeparvovec-xioi",
-      "trade_name": "ZOLGENSMA"
+      "first_approval_date": "2026-09-17",
+      "manufacturer": "Ultragenyx Pharmaceutical Inc.",
+      "name": "FAYUVI (rebisufligene etisparvovec-hopf)",
+      "product_url": "https://www.fda.gov/vaccines-blood-biologics/fayuvi",
+      "proper_name": "rebisufligene etisparvovec-hopf",
+      "trade_name": "FAYUVI"
     }
   ],
   "purple_book_file_url": "https://www.accessdata.fda.gov/drugsatfda_docs/PurpleBook/2026/purplebook-search-October-data-download.csv",
   "purple_book_release": "2026-10",
   "skip": 0,
   "source_url": "https://www.fda.gov/vaccines-blood-biologics/cellular-gene-therapy-products/approved-cellular-and-gene-therapy-products",
-  "total_matching": 1
+  "total_matching": 55
 }
 ```
 

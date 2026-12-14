@@ -1,6 +1,6 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-14T08:32:42Z",
+ "generated_at": "2026-12-14T12:33:53Z",
  "base_url": "https://api.sandbase.ai",
  "count": 3888,
  "counts_by_type": {
@@ -8363,8 +8363,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/companies-house/company.json"
   },
@@ -8384,8 +8384,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/companies-house/disqualification.json"
   },
@@ -8426,8 +8426,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/companies-house/filing-document.json"
   },
@@ -8468,8 +8468,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/companies-house/insolvency.json"
   },
@@ -8510,8 +8510,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/companies-house/officer-appointments.json"
   },
@@ -8531,8 +8531,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/companies-house/officers.json"
   },
@@ -8552,8 +8552,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/companies-house/persons-with-significant-control.json"
   },
@@ -8573,8 +8573,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/companies-house/psc-latest-part.json"
   },
@@ -8658,8 +8658,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/courtlistener/courts-courts.json"
   },
@@ -8700,8 +8700,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/courtlistener/dockets-search-dockets.json"
   },
@@ -12006,8 +12006,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/discogs/artist.json"
   },
@@ -12027,8 +12027,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/discogs/artist-releases.json"
   },
@@ -12048,8 +12048,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/discogs/label.json"
   },
@@ -12069,8 +12069,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/discogs/label-releases.json"
   },
@@ -12090,8 +12090,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/discogs/master.json"
   },
@@ -12111,8 +12111,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/discogs/release.json"
   },
@@ -12153,8 +12153,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/doi/metadata.json"
   },
@@ -12174,8 +12174,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/doi/monthly-statistics.json"
   },
@@ -12195,8 +12195,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/doi/prefix.json"
   },
@@ -12216,8 +12216,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/doi/registration-agencies.json"
   },
@@ -12237,8 +12237,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/doi/registration-agency.json"
   },
@@ -12258,8 +12258,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/doi/resolution-statistics.json"
   },
@@ -12279,8 +12279,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/doi/resolve.json"
   },
@@ -19358,8 +19358,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ecb/fx-rates.json"
   },
@@ -19379,8 +19379,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ecb/search-dataflows.json"
   },
@@ -19400,8 +19400,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ecb/series.json"
   },
@@ -19443,8 +19443,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.2
+    "model": "formula",
+    "usd_reference": 0.2
    },
    "record": "catalog/models/eodhd/calendar-earnings.json"
   },
@@ -19464,8 +19464,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.2
+    "model": "formula",
+    "usd_reference": 0.2
    },
    "record": "catalog/models/eodhd/calendar-ipos.json"
   },
@@ -19485,8 +19485,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.2
+    "model": "formula",
+    "usd_reference": 0.2
    },
    "record": "catalog/models/eodhd/corporate-actions-dividends.json"
   },
@@ -19506,8 +19506,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.2
+    "model": "formula",
+    "usd_reference": 0.2
    },
    "record": "catalog/models/eodhd/corporate-actions-splits.json"
   },
@@ -19527,8 +19527,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.2
+    "model": "formula",
+    "usd_reference": 0.2
    },
    "record": "catalog/models/eodhd/exchanges-list.json"
   },
@@ -19548,8 +19548,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.2
+    "model": "formula",
+    "usd_reference": 0.2
    },
    "record": "catalog/models/eodhd/exchanges-symbols.json"
   },
@@ -19947,8 +19947,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/espn/boxscore.json"
   },
@@ -19968,8 +19968,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/espn/event.json"
   },
@@ -19989,8 +19989,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/espn/futures.json"
   },
@@ -20010,8 +20010,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/espn/injuries.json"
   },
@@ -20031,8 +20031,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/espn/leaders.json"
   },
@@ -20052,8 +20052,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/espn/leagues.json"
   },
@@ -20094,8 +20094,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/espn/player.json"
   },
@@ -20115,8 +20115,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/espn/player-season-stats.json"
   },
@@ -20136,8 +20136,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/espn/power-index.json"
   },
@@ -20157,8 +20157,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/espn/roster.json"
   },
@@ -20262,8 +20262,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/espn/team.json"
   },
@@ -20304,8 +20304,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/espn/team-schedule.json"
   },
@@ -20346,8 +20346,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/etimad/get-tender.json"
   },
@@ -20367,8 +20367,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/etimad/list-lookups.json"
   },
@@ -20388,8 +20388,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/etimad/search-announcements.json"
   },
@@ -20409,8 +20409,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/etimad/search-future-projects.json"
   },
@@ -20430,8 +20430,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/etimad/search-prequalifications.json"
   },
@@ -20451,8 +20451,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/etimad/search-tenders.json"
   },
@@ -20472,8 +20472,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/etsy/listing.json"
   },
@@ -20493,8 +20493,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/etsy/listing-variations.json"
   },
@@ -20558,8 +20558,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/etsy/search-suggestions.json"
   },
@@ -20623,8 +20623,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/etsy/shop-sections.json"
   },
@@ -20644,8 +20644,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/etsy/similar-listings.json"
   },
@@ -20665,8 +20665,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/eur-lex/law-act.json"
   },
@@ -20686,8 +20686,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/eur-lex/law-act-text.json"
   },
@@ -20707,8 +20707,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/eur-lex/law-official-journal.json"
   },
@@ -20728,8 +20728,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/eur-lex/law-search.json"
   },
@@ -20749,8 +20749,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/eur-lex/law-transposition.json"
   },
@@ -20770,8 +20770,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/eur-lex/tenders-tender.json"
   },
@@ -20791,8 +20791,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/eur-lex/tenders-tenders.json"
   },
@@ -20812,8 +20812,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/europepmc/annotations.json"
   },
@@ -20833,8 +20833,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/europepmc/full-text.json"
   },
@@ -20854,8 +20854,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/europepmc/get.json"
   },
@@ -20875,8 +20875,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/europepmc/search.json"
   },
@@ -20896,8 +20896,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/eurostat/city-price-parities.json"
   },
@@ -20917,8 +20917,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/eurostat/get-dataset.json"
   },
@@ -20938,8 +20938,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/eurostat/goods-trade-by-product.json"
   },
@@ -20959,8 +20959,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/eurostat/industrial-production-by-product.json"
   },
@@ -20980,8 +20980,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/eurostat/price-level-indices.json"
   },
@@ -21001,8 +21001,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/eurostat/query-data.json"
   },
@@ -21022,8 +21022,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/eurostat/search-datasets.json"
   },
@@ -21711,8 +21711,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fca-register/get-firm.json"
   },
@@ -21732,8 +21732,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fca-register/get-fund.json"
   },
@@ -21753,8 +21753,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fca-register/get-individual.json"
   },
@@ -21774,8 +21774,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fca-register/list-downloads.json"
   },
@@ -21795,8 +21795,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fca-register/list-register.json"
   },
@@ -21816,8 +21816,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fca-register/search-firms.json"
   },
@@ -21837,8 +21837,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fca-register/search-funds.json"
   },
@@ -21858,8 +21858,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fca-register/search-individuals.json"
   },
@@ -21879,8 +21879,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/adverse-events-device-events.json"
   },
@@ -21900,8 +21900,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/approvals-first-generics.json"
   },
@@ -21921,8 +21921,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/approvals-novel-drug-approvals.json"
   },
@@ -21942,8 +21942,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/biologics-cell-gene-therapies.json"
   },
@@ -21963,8 +21963,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/biologics-purple-book.json"
   },
@@ -21984,8 +21984,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/devices-device-classifications.json"
   },
@@ -22005,8 +22005,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/devices-device-udi.json"
   },
@@ -22026,8 +22026,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/devices-pma-approvals.json"
   },
@@ -22047,8 +22047,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/patent-challenges-paragraph-iv-certifications.json"
   },
@@ -22068,8 +22068,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/records-complete-response-letter.json"
   },
@@ -22089,8 +22089,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/records-complete-response-letters.json"
   },
@@ -22110,8 +22110,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/records-device-clearances.json"
   },
@@ -22131,8 +22131,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/records-device-recalls.json"
   },
@@ -22152,8 +22152,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/records-drug-application-documents.json"
   },
@@ -22173,8 +22173,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/records-drug-applications.json"
   },
@@ -22194,8 +22194,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/records-drug-events.json"
   },
@@ -22215,8 +22215,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/records-drug-labels.json"
   },
@@ -22236,8 +22236,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/records-drug-ndc.json"
   },
@@ -22257,8 +22257,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/records-drug-recalls.json"
   },
@@ -22278,8 +22278,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/records-drug-shortages.json"
   },
@@ -22299,8 +22299,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/records-food-recalls.json"
   },
@@ -22320,8 +22320,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/records-orange-book.json"
   },
@@ -22341,8 +22341,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/records-orphan-designation.json"
   },
@@ -22362,8 +22362,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/records-orphan-designations.json"
   },
@@ -22383,8 +22383,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/records-warning-letter.json"
   },
@@ -22404,8 +22404,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/records-warning-letters.json"
   },
@@ -22425,8 +22425,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fda/substances-substances.json"
   },
@@ -22446,8 +22446,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fec/candidates.json"
   },
@@ -22467,8 +22467,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fec/committee-totals.json"
   },
@@ -22488,8 +22488,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fec/committees.json"
   },
@@ -22509,8 +22509,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fec/disbursements.json"
   },
@@ -22530,8 +22530,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fec/filings.json"
   },
@@ -22551,8 +22551,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fec/independent-expenditures.json"
   },
@@ -22572,8 +22572,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fec/receipt-aggregates.json"
   },
@@ -23502,8 +23502,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fireround/companies-profile.json"
   },
@@ -23523,8 +23523,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fireround/companies-rounds.json"
   },
@@ -23544,8 +23544,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fireround/companies-search.json"
   },
@@ -23565,8 +23565,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fireround/investors-profile.json"
   },
@@ -23586,8 +23586,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fireround/investors-search.json"
   },
@@ -23607,8 +23607,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fireround/investors-top.json"
   },
@@ -23628,8 +23628,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fireround/news-latest.json"
   },
@@ -23649,8 +23649,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fireround/rounds-search.json"
   },
@@ -23670,8 +23670,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/fireround/rounds-trending.json"
   },
@@ -23691,8 +23691,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.001
+    "model": "formula",
+    "usd_reference": 0.001
    },
    "record": "catalog/models/fiscal-ai/company-list.json"
   },
@@ -23712,8 +23712,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.06
+    "model": "formula",
+    "usd_reference": 0.06
    },
    "record": "catalog/models/fiscal-ai/company-profile.json"
   },
@@ -23733,8 +23733,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.06
+    "model": "formula",
+    "usd_reference": 0.06
    },
    "record": "catalog/models/fiscal-ai/company-segments-and-kpis.json"
   },
@@ -23754,8 +23754,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.06
+    "model": "formula",
+    "usd_reference": 0.06
    },
    "record": "catalog/models/fiscal-ai/company-shares-outstanding.json"
   },
@@ -23775,8 +23775,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/fiscal-ai/events-calendar.json"
   },
@@ -23796,8 +23796,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.06
+    "model": "formula",
+    "usd_reference": 0.06
    },
    "record": "catalog/models/fiscal-ai/events-ir-events.json"
   },
@@ -23817,8 +23817,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.06
+    "model": "formula",
+    "usd_reference": 0.06
    },
    "record": "catalog/models/fiscal-ai/events-transcript.json"
   },
@@ -23838,8 +23838,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/fiscal-ai/filings-list.json"
   },
@@ -23859,8 +23859,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.06
+    "model": "formula",
+    "usd_reference": 0.06
    },
    "record": "catalog/models/fiscal-ai/financials-adjusted-metrics.json"
   },
@@ -23880,8 +23880,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/fiscal-ai/financials-balance-sheet.json"
   },
@@ -23901,8 +23901,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.06
+    "model": "formula",
+    "usd_reference": 0.06
    },
    "record": "catalog/models/fiscal-ai/financials-balance-sheet-as-reported.json"
   },
@@ -23922,8 +23922,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/fiscal-ai/financials-cash-flow-statement.json"
   },
@@ -23943,8 +23943,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.06
+    "model": "formula",
+    "usd_reference": 0.06
    },
    "record": "catalog/models/fiscal-ai/financials-cash-flow-statement-as-reported.json"
   },
@@ -23964,8 +23964,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/fiscal-ai/financials-income-statement.json"
   },
@@ -23985,8 +23985,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.06
+    "model": "formula",
+    "usd_reference": 0.06
    },
    "record": "catalog/models/fiscal-ai/financials-income-statement-as-reported.json"
   },
@@ -24006,8 +24006,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/fiscal-ai/fund-letters-companies.json"
   },
@@ -24027,8 +24027,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/fiscal-ai/fund-letters-company.json"
   },
@@ -24048,8 +24048,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/fiscal-ai/fund-letters-detail.json"
   },
@@ -24069,8 +24069,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/fiscal-ai/fund-letters-investor.json"
   },
@@ -24090,8 +24090,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/fiscal-ai/fund-letters-investors.json"
   },
@@ -24111,8 +24111,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/fiscal-ai/fund-letters-list.json"
   },
@@ -24132,8 +24132,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.001
+    "model": "formula",
+    "usd_reference": 0.001
    },
    "record": "catalog/models/fiscal-ai/metrics-ratios-list.json"
   },
@@ -24153,8 +24153,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.001
+    "model": "formula",
+    "usd_reference": 0.001
    },
    "record": "catalog/models/fiscal-ai/metrics-standardized.json"
   },
@@ -24174,8 +24174,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.001
+    "model": "formula",
+    "usd_reference": 0.001
    },
    "record": "catalog/models/fiscal-ai/metrics-standardized-by-template.json"
   },
@@ -24195,8 +24195,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/fiscal-ai/ownership-holder-holdings.json"
   },
@@ -24216,8 +24216,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.001
+    "model": "formula",
+    "usd_reference": 0.001
    },
    "record": "catalog/models/fiscal-ai/ownership-holders-list.json"
   },
@@ -24237,8 +24237,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/fiscal-ai/ownership-insider-holders.json"
   },
@@ -24258,8 +24258,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/fiscal-ai/ownership-insider-transactions.json"
   },
@@ -24279,8 +24279,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/fiscal-ai/ownership-institutional-holders.json"
   },
@@ -24300,8 +24300,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/fiscal-ai/prices-daily.json"
   },
@@ -24321,8 +24321,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/fiscal-ai/prices-intraday.json"
   },
@@ -24342,8 +24342,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/fiscal-ai/prices-splits.json"
   },
@@ -24363,8 +24363,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/fiscal-ai/ratios-daily.json"
   },
@@ -24384,8 +24384,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/fiscal-ai/ratios-series.json"
   },
@@ -24515,8 +24515,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/forexfactory/event-detail.json"
   },
@@ -24536,8 +24536,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/forexfactory/event-graph.json"
   },
@@ -24557,8 +24557,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/forexfactory/event-history.json"
   },
@@ -24578,8 +24578,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/forexfactory/list-events.json"
   },
@@ -24599,8 +24599,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/forexfactory/search-events.json"
   },
@@ -25530,8 +25530,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/georgia-sos/get-business.json"
   },
@@ -25551,8 +25551,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/georgia-sos/get-filing-history.json"
   },
@@ -25572,8 +25572,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/georgia-sos/get-name-history.json"
   },
@@ -25593,8 +25593,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/georgia-sos/search-businesses.json"
   },
@@ -25614,8 +25614,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/georgia-sos/search-service-of-process.json"
   },
@@ -25635,8 +25635,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/georgia-sos/search-trademarks.json"
   },
@@ -25866,8 +25866,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/github/advisory.json"
   },
@@ -25887,8 +25887,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/github/file.json"
   },
@@ -25930,8 +25930,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/github/issue-counts.json"
   },
@@ -25951,8 +25951,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/github/labels.json"
   },
@@ -25972,8 +25972,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/github/latest-release.json"
   },
@@ -25993,8 +25993,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/github/malware-advisories.json"
   },
@@ -26014,8 +26014,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/github/releases.json"
   },
@@ -26035,8 +26035,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/github/repo-advisories.json"
   },
@@ -26166,8 +26166,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/github/search-advisories.json"
   },
@@ -26209,8 +26209,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/github/search-repos.json"
   },
@@ -26230,8 +26230,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/github/search-users.json"
   },
@@ -26514,8 +26514,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/glassdoor/search-jobs.json"
   },
@@ -26535,8 +26535,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/glassdoor/suggest-employers.json"
   },
@@ -26556,8 +26556,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/glassdoor/suggest-keywords.json"
   },
@@ -26577,8 +26577,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/glassdoor/suggest-locations.json"
   },
@@ -27788,8 +27788,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/greenhouse/board.json"
   },
@@ -27809,8 +27809,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/greenhouse/departments.json"
   },
@@ -27830,8 +27830,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/greenhouse/job.json"
   },
@@ -27851,8 +27851,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/greenhouse/jobs.json"
   },
@@ -27872,8 +27872,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/greenhouse/offices.json"
   },
@@ -27893,8 +27893,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/greenhouse/search.json"
   },
@@ -28349,8 +28349,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/house-clerk/member.json"
   },
@@ -28370,8 +28370,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/house-clerk/member-vote.json"
   },
@@ -28391,8 +28391,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/house-clerk/member-votes.json"
   },
@@ -28412,8 +28412,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/house-clerk/members.json"
   },
@@ -28433,8 +28433,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/house-clerk/vote.json"
   },
@@ -28454,8 +28454,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/house-clerk/votes.json"
   },
@@ -28475,8 +28475,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/huggingface/card.json"
   },
@@ -28496,8 +28496,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/huggingface/dataset.json"
   },
@@ -28517,8 +28517,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/huggingface/datasets.json"
   },
@@ -28538,8 +28538,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/huggingface/model.json"
   },
@@ -28559,8 +28559,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/huggingface/models.json"
   },
@@ -28642,8 +28642,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/hyperliquid/account.json"
   },
@@ -28663,8 +28663,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/hyperliquid/account-fills.json"
   },
@@ -28684,8 +28684,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/hyperliquid/account-funding.json"
   },
@@ -28705,8 +28705,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/hyperliquid/account-ledger.json"
   },
@@ -28726,8 +28726,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/hyperliquid/candles.json"
   },
@@ -28747,8 +28747,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/hyperliquid/exchange-stats.json"
   },
@@ -28768,8 +28768,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/hyperliquid/funding-history.json"
   },
@@ -28789,8 +28789,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/hyperliquid/markets.json"
   },
@@ -28810,8 +28810,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/hyperliquid/order-book.json"
   },
@@ -28831,8 +28831,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/hyperliquid/predicted-fundings.json"
   },
@@ -28852,8 +28852,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/hyperliquid/recent-trades.json"
   },
@@ -28873,8 +28873,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/hyperliquid/vault.json"
   },
@@ -28894,8 +28894,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ikea/availability.json"
   },
@@ -28915,8 +28915,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ikea/discover.json"
   },
@@ -28936,8 +28936,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ikea/materials-care.json"
   },
@@ -28979,8 +28979,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ikea/reviews.json"
   },
@@ -29000,8 +29000,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ikea/safety-documents.json"
   },
@@ -29043,8 +29043,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ikea/variants.json"
   },
@@ -29463,8 +29463,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.04
+    "model": "formula",
+    "usd_reference": 0.04
    },
    "record": "catalog/models/influencers-club/content-details.json"
   },
@@ -29484,8 +29484,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.02
+    "model": "formula",
+    "usd_reference": 0.02
    },
    "record": "catalog/models/influencers-club/content-posts.json"
   },
@@ -29505,8 +29505,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.5
+    "model": "formula",
+    "usd_reference": 0.5
    },
    "record": "catalog/models/influencers-club/creators-audience-overlap.json"
   },
@@ -29526,8 +29526,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.25
+    "model": "formula",
+    "usd_reference": 0.25
    },
    "record": "catalog/models/influencers-club/creators-connected-socials.json"
   },
@@ -29547,8 +29547,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.4
+    "model": "formula",
+    "usd_reference": 0.4
    },
    "record": "catalog/models/influencers-club/creators-enrich-analytics.json"
   },
@@ -29568,8 +29568,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.5
+    "model": "formula",
+    "usd_reference": 0.5
    },
    "record": "catalog/models/influencers-club/creators-enrich-full.json"
   },
@@ -29589,8 +29589,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.1
+    "model": "formula",
+    "usd_reference": 0.1
    },
    "record": "catalog/models/influencers-club/creators-enrich-profile.json"
   },
@@ -29610,8 +29610,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.016
+    "model": "formula",
+    "usd_reference": 0.016
    },
    "record": "catalog/models/influencers-club/creators-enrich-raw.json"
   },
@@ -29631,8 +29631,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.001
+    "model": "formula",
+    "usd_reference": 0.001
    },
    "record": "catalog/models/influencers-club/dictionary-audience-brand-categories.json"
   },
@@ -29652,8 +29652,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.001
+    "model": "formula",
+    "usd_reference": 0.001
    },
    "record": "catalog/models/influencers-club/dictionary-audience-brand-names.json"
   },
@@ -29673,8 +29673,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.001
+    "model": "formula",
+    "usd_reference": 0.001
    },
    "record": "catalog/models/influencers-club/dictionary-audience-interests.json"
   },
@@ -29694,8 +29694,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.001
+    "model": "formula",
+    "usd_reference": 0.001
    },
    "record": "catalog/models/influencers-club/dictionary-audience-locations.json"
   },
@@ -29715,8 +29715,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.001
+    "model": "formula",
+    "usd_reference": 0.001
    },
    "record": "catalog/models/influencers-club/dictionary-brands.json"
   },
@@ -29736,8 +29736,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.001
+    "model": "formula",
+    "usd_reference": 0.001
    },
    "record": "catalog/models/influencers-club/dictionary-games.json"
   },
@@ -29757,8 +29757,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.001
+    "model": "formula",
+    "usd_reference": 0.001
    },
    "record": "catalog/models/influencers-club/dictionary-languages.json"
   },
@@ -29778,8 +29778,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.001
+    "model": "formula",
+    "usd_reference": 0.001
    },
    "record": "catalog/models/influencers-club/dictionary-locations.json"
   },
@@ -29799,8 +29799,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.001
+    "model": "formula",
+    "usd_reference": 0.001
    },
    "record": "catalog/models/influencers-club/dictionary-niche.json"
   },
@@ -29820,8 +29820,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.001
+    "model": "formula",
+    "usd_reference": 0.001
    },
    "record": "catalog/models/influencers-club/dictionary-sub-niche.json"
   },
@@ -29841,8 +29841,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.001
+    "model": "formula",
+    "usd_reference": 0.001
    },
    "record": "catalog/models/influencers-club/dictionary-yt-topics.json"
   },
@@ -29862,8 +29862,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.1
+    "model": "formula",
+    "usd_reference": 0.1
    },
    "record": "catalog/models/influencers-club/facebook-creator-enrich.json"
   },
@@ -29883,8 +29883,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.25
+    "model": "formula",
+    "usd_reference": 0.25
    },
    "record": "catalog/models/influencers-club/instagram-connected-socials.json"
   },
@@ -29904,8 +29904,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.1
+    "model": "formula",
+    "usd_reference": 0.1
    },
    "record": "catalog/models/influencers-club/instagram-creator-enrich.json"
   },
@@ -29925,8 +29925,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.016
+    "model": "formula",
+    "usd_reference": 0.016
    },
    "record": "catalog/models/influencers-club/instagram-creator-posts.json"
   },
@@ -29946,8 +29946,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.032
+    "model": "formula",
+    "usd_reference": 0.032
    },
    "record": "catalog/models/influencers-club/instagram-post-details.json"
   },
@@ -29967,8 +29967,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.1
+    "model": "formula",
+    "usd_reference": 0.1
    },
    "record": "catalog/models/influencers-club/linkedin-creator-enrich.json"
   },
@@ -29988,8 +29988,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.1
+    "model": "formula",
+    "usd_reference": 0.1
    },
    "record": "catalog/models/influencers-club/pinterest-creator-enrich.json"
   },
@@ -30009,8 +30009,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.25
+    "model": "formula",
+    "usd_reference": 0.25
    },
    "record": "catalog/models/influencers-club/tiktok-connected-socials.json"
   },
@@ -30030,8 +30030,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.1
+    "model": "formula",
+    "usd_reference": 0.1
    },
    "record": "catalog/models/influencers-club/tiktok-creator-enrich.json"
   },
@@ -30051,8 +30051,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.016
+    "model": "formula",
+    "usd_reference": 0.016
    },
    "record": "catalog/models/influencers-club/tiktok-creator-posts.json"
   },
@@ -30072,8 +30072,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.04
+    "model": "formula",
+    "usd_reference": 0.04
    },
    "record": "catalog/models/influencers-club/tiktok-video-details.json"
   },
@@ -30093,8 +30093,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.25
+    "model": "formula",
+    "usd_reference": 0.25
    },
    "record": "catalog/models/influencers-club/twitch-connected-socials.json"
   },
@@ -30114,8 +30114,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.1
+    "model": "formula",
+    "usd_reference": 0.1
    },
    "record": "catalog/models/influencers-club/twitch-creator-enrich.json"
   },
@@ -30135,8 +30135,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.25
+    "model": "formula",
+    "usd_reference": 0.25
    },
    "record": "catalog/models/influencers-club/x-connected-socials.json"
   },
@@ -30156,8 +30156,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.1
+    "model": "formula",
+    "usd_reference": 0.1
    },
    "record": "catalog/models/influencers-club/x-creator-enrich.json"
   },
@@ -30177,8 +30177,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.25
+    "model": "formula",
+    "usd_reference": 0.25
    },
    "record": "catalog/models/influencers-club/youtube-connected-socials.json"
   },
@@ -30198,8 +30198,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.1
+    "model": "formula",
+    "usd_reference": 0.1
    },
    "record": "catalog/models/influencers-club/youtube-creator-enrich.json"
   },
@@ -30219,8 +30219,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.016
+    "model": "formula",
+    "usd_reference": 0.016
    },
    "record": "catalog/models/influencers-club/youtube-creator-posts.json"
   },
@@ -30240,8 +30240,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.04
+    "model": "formula",
+    "usd_reference": 0.04
    },
    "record": "catalog/models/influencers-club/youtube-video-details.json"
   },
@@ -30261,8 +30261,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/inpi/get-company.json"
   },
@@ -30282,8 +30282,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/inpi/get-design.json"
   },
@@ -30303,8 +30303,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/inpi/get-patent.json"
   },
@@ -30324,8 +30324,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/inpi/get-trademarks.json"
   },
@@ -30345,8 +30345,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/inpi/search-designs.json"
   },
@@ -30366,8 +30366,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/inpi/search-patents.json"
   },
@@ -30387,8 +30387,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/inpi/search-trademarks.json"
   },
@@ -32808,8 +32808,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/jlcpcb/get-part.json"
   },
@@ -32829,8 +32829,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/jlcpcb/list-categories.json"
   },
@@ -32850,8 +32850,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/jlcpcb/search-parts.json"
   },
@@ -32871,8 +32871,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/jlcpcb/suggest-parts.json"
   },
@@ -32892,8 +32892,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/justwatch/browse-titles.json"
   },
@@ -32913,8 +32913,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/justwatch/new-titles.json"
   },
@@ -32934,8 +32934,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/justwatch/providers.json"
   },
@@ -32955,8 +32955,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/justwatch/search-titles.json"
   },
@@ -32976,8 +32976,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/justwatch/season-episodes.json"
   },
@@ -32997,8 +32997,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/justwatch/title-detail.json"
   },
@@ -33018,8 +33018,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/justwatch/title-offers.json"
   },
@@ -33186,8 +33186,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/kickstarter/get-project.json"
   },
@@ -33207,8 +33207,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/kickstarter/get-project-stats.json"
   },
@@ -33228,8 +33228,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/kickstarter/list-categories.json"
   },
@@ -33249,8 +33249,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/kickstarter/search-locations.json"
   },
@@ -33270,8 +33270,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/kickstarter/search-projects.json"
   },
@@ -33291,8 +33291,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/kickstarter/suggest-projects.json"
   },
@@ -35873,8 +35873,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/namecheap/auction-detail.json"
   },
@@ -35894,8 +35894,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/namecheap/auctions.json"
   },
@@ -35915,8 +35915,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/namecheap/check-domains.json"
   },
@@ -35936,8 +35936,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/namecheap/market-overview.json"
   },
@@ -35957,8 +35957,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/namecheap/marketplace-listings.json"
   },
@@ -35978,8 +35978,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/namecheap/search-auctions.json"
   },
@@ -35999,8 +35999,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/namecheap/search-domains.json"
   },
@@ -36020,8 +36020,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/namecheap/tld-pricing.json"
   },
@@ -36529,8 +36529,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/newegg/open-box.json"
   },
@@ -36550,8 +36550,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/newegg/product.json"
   },
@@ -36571,8 +36571,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/newegg/reviews.json"
   },
@@ -36592,8 +36592,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/newegg/search.json"
   },
@@ -36635,8 +36635,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/nike/availability.json"
   },
@@ -36656,8 +36656,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/nike/product.json"
   },
@@ -36677,8 +36677,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/nike/review-summary.json"
   },
@@ -36698,8 +36698,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/nike/reviews.json"
   },
@@ -36719,8 +36719,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/nike/search.json"
   },
@@ -36740,8 +36740,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/nike/suggestions.json"
   },
@@ -36761,8 +36761,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/npm/get-download-range.json"
   },
@@ -36782,8 +36782,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/npm/get-downloads.json"
   },
@@ -36803,8 +36803,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/npm/get-package.json"
   },
@@ -36824,8 +36824,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/npm/get-package-version.json"
   },
@@ -36845,8 +36845,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/npm/get-version-downloads.json"
   },
@@ -36866,8 +36866,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/npm/list-dependents.json"
   },
@@ -36887,8 +36887,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/npm/list-owner-packages.json"
   },
@@ -36908,8 +36908,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/npm/search-packages.json"
   },
@@ -36929,8 +36929,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/npm/suggest-packages.json"
   },
@@ -36950,8 +36950,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/nvd/cve.json"
   },
@@ -36971,8 +36971,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/nvd/recent.json"
   },
@@ -36992,8 +36992,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/nvd/search.json"
   },
@@ -37013,8 +37013,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ofac/entity.json"
   },
@@ -37034,8 +37034,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ofac/publications.json"
   },
@@ -37055,8 +37055,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ofac/record.json"
   },
@@ -37076,8 +37076,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ofac/records-changes.json"
   },
@@ -37097,8 +37097,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ofac/records-list.json"
   },
@@ -37118,8 +37118,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ofac/reference-lists.json"
   },
@@ -37139,8 +37139,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ofac/search.json"
   },
@@ -37160,8 +37160,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ofac/source-status.json"
   },
@@ -37433,8 +37433,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/opensanctions/get-dataset.json"
   },
@@ -37454,8 +37454,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/opensanctions/get-entity.json"
   },
@@ -37475,8 +37475,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/opensanctions/list-datasets.json"
   },
@@ -37496,8 +37496,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/opensanctions/search-entities.json"
   },
@@ -37517,8 +37517,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/openstreetmap/changesets.json"
   },
@@ -37538,8 +37538,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/openstreetmap/element-history.json"
   },
@@ -37559,8 +37559,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/openstreetmap/geocode.json"
   },
@@ -37580,8 +37580,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/openstreetmap/get-element.json"
   },
@@ -37601,8 +37601,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/openstreetmap/map-bbox.json"
   },
@@ -37622,8 +37622,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/openstreetmap/notes.json"
   },
@@ -37643,8 +37643,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/openstreetmap/reverse-geocode.json"
   },
@@ -37793,8 +37793,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.42,
-    "usd_to": 0.42
+    "usd_reference": 0.42
    },
    "record": "catalog/models/oriane/instagram-posts-search.json"
   },
@@ -37814,8 +37813,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.084
+    "model": "formula",
+    "usd_reference": 0.084
    },
    "record": "catalog/models/oriane/instagram-profile-lookup.json"
   },
@@ -37836,8 +37835,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.42,
-    "usd_to": 0.42
+    "usd_reference": 0.42
    },
    "record": "catalog/models/oriane/instagram-profiles-search.json"
   },
@@ -37858,8 +37856,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.42,
-    "usd_to": 0.42
+    "usd_reference": 0.42
    },
    "record": "catalog/models/oriane/tiktok-posts-search.json"
   },
@@ -37879,8 +37876,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.084
+    "model": "formula",
+    "usd_reference": 0.084
    },
    "record": "catalog/models/oriane/tiktok-profile-lookup.json"
   },
@@ -37901,8 +37898,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.42,
-    "usd_to": 0.42
+    "usd_reference": 0.42
    },
    "record": "catalog/models/oriane/tiktok-profiles-search.json"
   },
@@ -37923,8 +37919,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.42,
-    "usd_to": 0.42
+    "usd_reference": 0.42
    },
    "record": "catalog/models/oriane/youtube-posts-search.json"
   },
@@ -37944,8 +37939,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.084
+    "model": "formula",
+    "usd_reference": 0.084
    },
    "record": "catalog/models/oriane/youtube-profile-lookup.json"
   },
@@ -37966,8 +37961,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.42,
-    "usd_to": 0.42
+    "usd_reference": 0.42
    },
    "record": "catalog/models/oriane/youtube-profiles-search.json"
   },
@@ -37987,8 +37981,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.084
+    "model": "formula",
+    "usd_reference": 0.084
    },
    "record": "catalog/models/oriane/youtube-video-lookup.json"
   },
@@ -38008,8 +38002,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/advertising-co-occurrence.json"
   },
@@ -38029,8 +38023,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/particle/advertising-company.json"
   },
@@ -38050,8 +38044,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/advertising-company-overview.json"
   },
@@ -38071,8 +38065,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/advertising-company-placements.json"
   },
@@ -38092,8 +38086,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/advertising-company-prospects.json"
   },
@@ -38113,8 +38107,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/advertising-company-shows.json"
   },
@@ -38134,8 +38128,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/advertising-episode.json"
   },
@@ -38155,8 +38149,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/advertising-leaderboard.json"
   },
@@ -38176,8 +38170,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/advertising-leaderboard-preview.json"
   },
@@ -38197,8 +38191,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/advertising-publisher.json"
   },
@@ -38218,8 +38212,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/advertising-publisher-shows.json"
   },
@@ -38239,8 +38233,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/advertising-publisher-sponsors.json"
   },
@@ -38260,8 +38254,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/advertising-publishers-leaderboard.json"
   },
@@ -38281,8 +38275,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/advertising-show.json"
   },
@@ -38302,8 +38296,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/advertising-show-prospects.json"
   },
@@ -38323,8 +38317,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/advertising-show-sponsors.json"
   },
@@ -38344,8 +38338,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/advertising-sponsor.json"
   },
@@ -38365,8 +38359,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/advertising-sponsor-publishers.json"
   },
@@ -38386,8 +38380,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/advertising-sponsor-segments.json"
   },
@@ -38407,8 +38401,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/advertising-sponsor-shows.json"
   },
@@ -38428,8 +38422,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/advertising-sponsors.json"
   },
@@ -38449,8 +38443,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/advertising-sponsors-trending.json"
   },
@@ -38470,8 +38464,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/advertising-timeseries.json"
   },
@@ -38491,8 +38485,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/bias-publisher.json"
   },
@@ -38512,8 +38506,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/bias-publisher-shows.json"
   },
@@ -38533,8 +38527,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/bias-publishers-by-bucket.json"
   },
@@ -38554,8 +38548,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/bias-publishers-leaderboard.json"
   },
@@ -38575,8 +38569,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/bias-show.json"
   },
@@ -38596,8 +38590,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.1
+    "model": "formula",
+    "usd_reference": 0.1
    },
    "record": "catalog/models/particle/charts-chart.json"
   },
@@ -38617,8 +38611,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.1
+    "model": "formula",
+    "usd_reference": 0.1
    },
    "record": "catalog/models/particle/charts-list.json"
   },
@@ -38638,8 +38632,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/companies-competitors.json"
   },
@@ -38659,8 +38653,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/companies-external-links.json"
   },
@@ -38680,8 +38674,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/companies-people.json"
   },
@@ -38701,8 +38695,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/companies-products.json"
   },
@@ -38722,8 +38716,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/particle/companies-search.json"
   },
@@ -38743,8 +38737,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/particle/entities-list.json"
   },
@@ -38764,8 +38758,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/particle/entities-lookup.json"
   },
@@ -38785,8 +38779,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/particle/entities-mentions.json"
   },
@@ -38806,8 +38800,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/particle/entities-search.json"
   },
@@ -38827,8 +38821,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/particle/entities-topic.json"
   },
@@ -38848,8 +38842,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/entities-topics.json"
   },
@@ -38869,8 +38863,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/entities-types.json"
   },
@@ -38890,8 +38884,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/people-external-links.json"
   },
@@ -38911,8 +38905,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/people-guest.json"
   },
@@ -38932,8 +38926,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/people-guest-appearances.json"
   },
@@ -38953,8 +38947,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/people-guest-pitch-list.json"
   },
@@ -38974,8 +38968,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/people-guest-shows.json"
   },
@@ -38995,8 +38989,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/people-guests.json"
   },
@@ -39016,8 +39010,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/people-guests-trending.json"
   },
@@ -39037,8 +39031,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/particle/people-profile.json"
   },
@@ -39058,8 +39052,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/people-show-guests.json"
   },
@@ -39079,8 +39073,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/people-show-recommended-guests.json"
   },
@@ -39100,8 +39094,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-clip.json"
   },
@@ -39121,8 +39115,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-clip-transcript.json"
   },
@@ -39142,8 +39136,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-clips.json"
   },
@@ -39163,8 +39157,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/particle/podcasts-episode.json"
   },
@@ -39184,8 +39178,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/particle/podcasts-episode-clips.json"
   },
@@ -39205,8 +39199,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-episode-entities.json"
   },
@@ -39226,8 +39220,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-episode-related.json"
   },
@@ -39247,8 +39241,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-episode-segments.json"
   },
@@ -39268,8 +39262,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-episode-speakers.json"
   },
@@ -39289,8 +39283,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-episode-topics.json"
   },
@@ -39310,8 +39304,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/particle/podcasts-episodes-feed.json"
   },
@@ -39331,8 +39325,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/particle/podcasts-episodes-list.json"
   },
@@ -39352,8 +39346,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/particle/podcasts-episodes-lookup.json"
   },
@@ -39373,8 +39367,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-episodes-search.json"
   },
@@ -39394,8 +39388,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/particle/podcasts-episodes-timeseries.json"
   },
@@ -39415,8 +39409,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/particle/podcasts-list.json"
   },
@@ -39436,8 +39430,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/particle/podcasts-lookup.json"
   },
@@ -39457,8 +39451,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-mentions.json"
   },
@@ -39478,8 +39472,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-mentions-timeseries.json"
   },
@@ -39499,8 +39493,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-publisher.json"
   },
@@ -39520,8 +39514,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-publisher-shows.json"
   },
@@ -39541,8 +39535,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-publishers.json"
   },
@@ -39562,8 +39556,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/particle/podcasts-search.json"
   },
@@ -39583,8 +39577,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/particle/podcasts-segment.json"
   },
@@ -39604,8 +39598,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-segment-transcript.json"
   },
@@ -39625,8 +39619,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/particle/podcasts-segments.json"
   },
@@ -39646,8 +39640,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/particle/podcasts-show.json"
   },
@@ -39667,8 +39661,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-show-episodes.json"
   },
@@ -39688,8 +39682,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-show-external-links.json"
   },
@@ -39709,8 +39703,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-show-format.json"
   },
@@ -39730,8 +39724,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-show-mentions.json"
   },
@@ -39751,8 +39745,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/particle/podcasts-show-ratings.json"
   },
@@ -39772,8 +39766,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-show-ratings-summary.json"
   },
@@ -39793,8 +39787,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-show-related.json"
   },
@@ -39814,8 +39808,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-topics.json"
   },
@@ -39835,8 +39829,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-transcript.json"
   },
@@ -39856,8 +39850,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-transcript-mentions.json"
   },
@@ -39877,8 +39871,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/podcasts-transcript-preview.json"
   },
@@ -39898,8 +39892,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/rankings-categories.json"
   },
@@ -39919,8 +39913,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/rankings-charts.json"
   },
@@ -39940,8 +39934,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/rankings-countries.json"
   },
@@ -39961,8 +39955,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/rankings-history.json"
   },
@@ -39982,8 +39976,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/rankings-movers.json"
   },
@@ -40003,8 +39997,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/rankings-show.json"
   },
@@ -40024,8 +40018,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/rankings-show-history.json"
   },
@@ -40045,8 +40039,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/rankings-show-summary.json"
   },
@@ -40066,8 +40060,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.03
+    "model": "formula",
+    "usd_reference": 0.03
    },
    "record": "catalog/models/particle/rankings-sources.json"
   },
@@ -40087,8 +40081,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/suitability-category-publishers.json"
   },
@@ -40108,8 +40102,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/suitability-guest.json"
   },
@@ -40129,8 +40123,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/suitability-publisher.json"
   },
@@ -40150,8 +40144,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/suitability-publisher-shows.json"
   },
@@ -40171,8 +40165,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/suitability-publishers-leaderboard.json"
   },
@@ -40192,8 +40186,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/particle/suitability-show.json"
   },
@@ -41937,8 +41931,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/pubmed/article.json"
   },
@@ -41958,8 +41952,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/pubmed/full-text.json"
   },
@@ -41979,8 +41973,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/pubmed/related.json"
   },
@@ -42000,8 +41994,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/pubmed/resolve-ids.json"
   },
@@ -42021,8 +42015,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/pubmed/search.json"
   },
@@ -42042,8 +42036,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/pubmed/summaries.json"
   },
@@ -42063,8 +42057,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/pypi/changelog.json"
   },
@@ -42084,8 +42078,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/pypi/files.json"
   },
@@ -42105,8 +42099,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/pypi/project.json"
   },
@@ -42126,8 +42120,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/pypi/provenance.json"
   },
@@ -42147,8 +42141,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/pypi/recent-releases.json"
   },
@@ -42168,8 +42162,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/pypi/release.json"
   },
@@ -42189,8 +42183,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/pypi/stats.json"
   },
@@ -42210,8 +42204,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/pypi/user-projects.json"
   },
@@ -42358,8 +42352,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/reclame-aqui/company.json"
   },
@@ -42379,8 +42373,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/reclame-aqui/company-complaints.json"
   },
@@ -42400,8 +42394,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/reclame-aqui/complaint.json"
   },
@@ -42421,8 +42415,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/reclame-aqui/search-companies.json"
   },
@@ -42442,8 +42436,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/reclame-aqui/search-complaints.json"
   },
@@ -42463,8 +42457,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/reclame-aqui/segment-ranking.json"
   },
@@ -42484,8 +42478,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/reclame-aqui/segments.json"
   },
@@ -43260,8 +43254,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/resident-advisor/areas.json"
   },
@@ -43281,8 +43275,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/resident-advisor/artist.json"
   },
@@ -43302,8 +43296,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/resident-advisor/event.json"
   },
@@ -43323,8 +43317,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/resident-advisor/events.json"
   },
@@ -43344,8 +43338,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/resident-advisor/search.json"
   },
@@ -43365,8 +43359,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/resident-advisor/venue.json"
   },
@@ -43386,8 +43380,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sam-gov/detail.json"
   },
@@ -43407,8 +43401,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sam-gov/entities-changes.json"
   },
@@ -43428,8 +43422,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sam-gov/entities-get.json"
   },
@@ -43449,8 +43443,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sam-gov/entities-search.json"
   },
@@ -43470,8 +43464,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sam-gov/entities-status.json"
   },
@@ -43491,8 +43485,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sam-gov/exclusions-get.json"
   },
@@ -43512,8 +43506,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sam-gov/exclusions-list.json"
   },
@@ -43533,8 +43527,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sam-gov/exclusions-status.json"
   },
@@ -43554,8 +43548,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sam-gov/search.json"
   },
@@ -43721,8 +43715,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/bluesky-post.json"
   },
@@ -43742,8 +43736,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/bluesky-user-posts.json"
   },
@@ -43763,8 +43757,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/facebook-comment-replies.json"
   },
@@ -43784,8 +43778,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/facebook-group-posts.json"
   },
@@ -43805,8 +43799,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/facebook-post.json"
   },
@@ -43826,8 +43820,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/facebook-post-comments.json"
   },
@@ -43847,8 +43841,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/facebook-profile-posts.json"
   },
@@ -43868,8 +43862,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/facebook-profile-reels.json"
   },
@@ -43889,8 +43883,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/instagram-hashtag-posts.json"
   },
@@ -43910,8 +43904,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/instagram-post.json"
   },
@@ -43931,8 +43925,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/instagram-post-comments.json"
   },
@@ -43952,8 +43946,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/instagram-search-reels.json"
   },
@@ -43973,8 +43967,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/instagram-user-posts.json"
   },
@@ -43994,8 +43988,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/instagram-user-reels.json"
   },
@@ -44015,8 +44009,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/linkedin-company-posts.json"
   },
@@ -44036,8 +44030,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/linkedin-post.json"
   },
@@ -44057,8 +44051,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/linkedin-search-posts.json"
   },
@@ -44078,8 +44072,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/pinterest-board.json"
   },
@@ -44099,8 +44093,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/pinterest-pin.json"
   },
@@ -44120,8 +44114,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/pinterest-search-pins.json"
   },
@@ -44141,8 +44135,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/reddit-post-comments.json"
   },
@@ -44162,8 +44156,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/reddit-search-posts.json"
   },
@@ -44183,8 +44177,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/reddit-subreddit-posts.json"
   },
@@ -44204,8 +44198,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/threads-post.json"
   },
@@ -44225,8 +44219,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/threads-search-posts.json"
   },
@@ -44246,8 +44240,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/threads-user-posts.json"
   },
@@ -44267,8 +44261,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/tiktok-search-videos.json"
   },
@@ -44288,8 +44282,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/tiktok-user-videos.json"
   },
@@ -44309,8 +44303,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/tiktok-video.json"
   },
@@ -44330,8 +44324,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/tiktok-video-comments.json"
   },
@@ -44351,8 +44345,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/truthsocial-post.json"
   },
@@ -44372,8 +44366,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/truthsocial-user-posts.json"
   },
@@ -44393,8 +44387,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/x-community-posts.json"
   },
@@ -44414,8 +44408,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/x-post.json"
   },
@@ -44435,8 +44429,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/x-user-posts.json"
   },
@@ -44456,8 +44450,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/youtube-channel-videos.json"
   },
@@ -44477,8 +44471,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/youtube-community-post.json"
   },
@@ -44498,8 +44492,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/youtube-community-posts.json"
   },
@@ -44519,8 +44513,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/youtube-search.json"
   },
@@ -44540,8 +44534,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/youtube-video.json"
   },
@@ -44561,8 +44555,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/youtube-video-comments.json"
   },
@@ -44582,8 +44576,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/companies-get.json"
   },
@@ -44603,8 +44597,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/companies-list.json"
   },
@@ -44624,8 +44618,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/companies-status.json"
   },
@@ -44645,8 +44639,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/company.json"
   },
@@ -44666,8 +44660,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/concept.json"
   },
@@ -44687,8 +44681,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/daily-index-changes.json"
   },
@@ -44708,8 +44702,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/daily-index-get.json"
   },
@@ -44729,8 +44723,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/daily-index-list.json"
   },
@@ -44750,8 +44744,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/daily-index-status.json"
   },
@@ -44771,8 +44765,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/facts-list.json"
   },
@@ -44792,8 +44786,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/facts-status.json"
   },
@@ -44813,8 +44807,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/filing.json"
   },
@@ -44834,8 +44828,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/filings.json"
   },
@@ -44855,8 +44849,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/form-d.json"
   },
@@ -44876,8 +44870,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/form-d-search.json"
   },
@@ -44897,8 +44891,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/holdings-13f.json"
   },
@@ -44918,8 +44912,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/insider-transactions-get.json"
   },
@@ -44939,8 +44933,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/insider-transactions-list.json"
   },
@@ -44960,8 +44954,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/insider-transactions-status.json"
   },
@@ -44981,8 +44975,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/ownership-13d13g-changes.json"
   },
@@ -45002,8 +44996,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/ownership-13d13g-get.json"
   },
@@ -45023,8 +45017,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/ownership-13d13g-list.json"
   },
@@ -45044,8 +45038,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/ownership-13d13g-status.json"
   },
@@ -45065,8 +45059,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/product-revenue.json"
   },
@@ -45086,8 +45080,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/search.json"
   },
@@ -45107,8 +45101,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sec-edgar/sections.json"
   },
@@ -45951,8 +45945,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/shopify/catalog-lookup-catalog.json"
   },
@@ -45972,8 +45966,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/shopify/catalog-search-catalog.json"
   },
@@ -46081,8 +46075,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/shopify/storefront-lookup-catalog.json"
   },
@@ -46102,8 +46096,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/shopify/storefront-search-catalog.json"
   },
@@ -47058,8 +47052,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/statcan/changed-tables.json"
   },
@@ -47079,8 +47073,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/statcan/daily-release.json"
   },
@@ -47100,8 +47094,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/statcan/daily-releases.json"
   },
@@ -47121,8 +47115,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/statcan/search-tables.json"
   },
@@ -47142,8 +47136,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/statcan/table-data.json"
   },
@@ -47163,8 +47157,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/statcan/table-metadata.json"
   },
@@ -47184,8 +47178,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/statcan/vector-data.json"
   },
@@ -47417,8 +47411,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/stockx/browse-options.json"
   },
@@ -47438,8 +47432,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/stockx/browse-products.json"
   },
@@ -47459,8 +47453,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/stockx/get-price-levels.json"
   },
@@ -47480,8 +47474,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/stockx/get-product.json"
   },
@@ -47501,8 +47495,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/stockx/get-sales.json"
   },
@@ -47522,8 +47516,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/stockx/search-products.json"
   },
@@ -47543,8 +47537,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/stubhub/search.json"
   },
@@ -47585,8 +47579,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/successfactors/get-job.json"
   },
@@ -47606,8 +47600,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/successfactors/search-jobs.json"
   },
@@ -47627,8 +47621,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sunbiz/entity.json"
   },
@@ -47648,8 +47642,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sunbiz/fictitious-name.json"
   },
@@ -47669,8 +47663,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sunbiz/fictitious-name-events.json"
   },
@@ -47690,8 +47684,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sunbiz/fictitious-names.json"
   },
@@ -47711,8 +47705,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sunbiz/fictitious-names-by-owner.json"
   },
@@ -47732,8 +47726,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/sunbiz/search.json"
   },
@@ -52723,8 +52717,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/tmdb/get-credits.json"
   },
@@ -52744,8 +52738,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/tmdb/get-person.json"
   },
@@ -52765,8 +52759,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/tmdb/get-release-dates.json"
   },
@@ -52786,8 +52780,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/tmdb/get-season.json"
   },
@@ -52807,8 +52801,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/tmdb/get-title.json"
   },
@@ -52828,8 +52822,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/tmdb/get-watch-providers.json"
   },
@@ -52849,8 +52843,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/tmdb/search.json"
   },
@@ -54452,8 +54446,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/un-comtrade/data-availability.json"
   },
@@ -54473,8 +54467,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/un-comtrade/dataset-metadata.json"
   },
@@ -54494,8 +54488,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/un-comtrade/mbs-series.json"
   },
@@ -54515,8 +54509,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/un-comtrade/recent-releases.json"
   },
@@ -54536,8 +54530,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/un-comtrade/reference-codes.json"
   },
@@ -54557,8 +54551,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/un-comtrade/tariffline-data.json"
   },
@@ -54578,8 +54572,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/un-comtrade/trade-data.json"
   },
@@ -54599,8 +54593,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/un-comtrade/world-share.json"
   },
@@ -54620,8 +54614,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ungm/get-contract-award.json"
   },
@@ -54641,8 +54635,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ungm/get-notice.json"
   },
@@ -54662,8 +54656,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ungm/search-contract-awards.json"
   },
@@ -54683,8 +54677,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ungm/search-notices.json"
   },
@@ -54704,8 +54698,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ungm/search-unspsc.json"
   },
@@ -54747,8 +54741,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/upspring/ads-breakdown.json"
   },
@@ -54768,8 +54762,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/upspring/ads-browse.json"
   },
@@ -54789,8 +54783,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.1
+    "model": "formula",
+    "usd_reference": 0.1
    },
    "record": "catalog/models/upspring/ads-detail.json"
   },
@@ -54810,8 +54804,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.1
+    "model": "formula",
+    "usd_reference": 0.1
    },
    "record": "catalog/models/upspring/ads-landing-page.json"
   },
@@ -54831,8 +54825,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/upspring/ads-landing-pages.json"
   },
@@ -54852,8 +54846,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/upspring/ads-search.json"
   },
@@ -54873,8 +54867,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/upspring/ads-similar.json"
   },
@@ -54894,8 +54888,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.1
+    "model": "formula",
+    "usd_reference": 0.1
    },
    "record": "catalog/models/upspring/advertisers-brief.json"
   },
@@ -54915,8 +54909,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.1
+    "model": "formula",
+    "usd_reference": 0.1
    },
    "record": "catalog/models/upspring/advertisers-by-domain.json"
   },
@@ -54936,8 +54930,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.001
+    "model": "formula",
+    "usd_reference": 0.001
    },
    "record": "catalog/models/upspring/advertisers-request.json"
   },
@@ -54957,8 +54951,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/upspring/advertisers-search.json"
   },
@@ -54978,8 +54972,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
+    "model": "formula",
+    "usd_reference": 0.05
    },
    "record": "catalog/models/upspring/advertisers-similar.json"
   },
@@ -54999,8 +54993,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.001
+    "model": "formula",
+    "usd_reference": 0.001
    },
    "record": "catalog/models/upspring/taxonomy-vertical.json"
   },
@@ -55020,8 +55014,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.001
+    "model": "formula",
+    "usd_reference": 0.001
    },
    "record": "catalog/models/upspring/taxonomy-verticals.json"
   },
@@ -55063,8 +55057,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/usaspending/agencies-agency.json"
   },
@@ -55084,8 +55078,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/usaspending/awards-award.json"
   },
@@ -55105,8 +55099,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/usaspending/awards-award-search.json"
   },
@@ -55126,8 +55120,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/usaspending/awards-idv-children.json"
   },
@@ -55147,8 +55141,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/usaspending/awards-subawards.json"
   },
@@ -55168,8 +55162,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/usaspending/awards-transactions.json"
   },
@@ -55189,8 +55183,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/usaspending/recipients-recipient.json"
   },
@@ -55210,8 +55204,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/usda-fooddata/get-food.json"
   },
@@ -55231,8 +55225,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/usda-fooddata/list-food-categories.json"
   },
@@ -55252,8 +55246,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/usda-fooddata/list-nutrients.json"
   },
@@ -55273,8 +55267,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/usda-fooddata/search-foods.json"
   },
@@ -55294,8 +55288,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/usda-fooddata/search-foods-by-nutrient.json"
   },
@@ -55315,8 +55309,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/uspto/assignments.json"
   },
@@ -55336,8 +55330,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/uspto/patent-document.json"
   },
@@ -55357,8 +55351,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/uspto/patent-search.json"
   },
@@ -55378,8 +55372,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/uspto/trademark-search.json"
   },
@@ -55399,8 +55393,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/uspto/trademark-status.json"
   },
@@ -55854,8 +55848,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/wayback-machine/content.json"
   },
@@ -55875,8 +55869,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/wayback-machine/history.json"
   },
@@ -55896,8 +55890,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/wayback-machine/oldest.json"
   },
@@ -58503,8 +58497,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.001
+    "model": "formula",
+    "usd_reference": 0.001
    },
    "record": "catalog/models/wikipedia/reference-languages.json"
   },
@@ -58524,8 +58518,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.001
+    "model": "formula",
+    "usd_reference": 0.001
    },
    "record": "catalog/models/wikipedia/reference-projects.json"
   },
@@ -58608,8 +58602,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/wipo/get-coverage.json"
   },
@@ -58629,8 +58623,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/wipo/get-database-stats.json"
   },
@@ -58650,8 +58644,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/wipo/get-trademark.json"
   },
@@ -58671,8 +58665,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/wipo/search-trademarks.json"
   },
@@ -58692,8 +58686,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/wipo/suggest-terms.json"
   },
@@ -58713,8 +58707,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/workable/board-job.json"
   },
@@ -58734,8 +58728,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/workable/company-jobs.json"
   },
@@ -58755,8 +58749,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/workable/employer.json"
   },
@@ -58776,8 +58770,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/workable/employer-job.json"
   },
@@ -58797,8 +58791,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/workable/employer-jobs.json"
   },
@@ -58818,8 +58812,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/workable/search.json"
   },
@@ -58839,8 +58833,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/workday-jobs/get-job.json"
   },
@@ -58860,8 +58854,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/world-bank/concept-values.json"
   },
@@ -58881,8 +58875,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/world-bank/countries.json"
   },
@@ -58902,8 +58896,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/world-bank/country.json"
   },
@@ -58923,8 +58917,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/world-bank/data.json"
   },
@@ -58944,8 +58938,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/world-bank/indicator.json"
   },
@@ -58965,8 +58959,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/world-bank/indicators.json"
   },
@@ -58986,8 +58980,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/world-bank/metadata.json"
   },
@@ -59007,8 +59001,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/world-bank/reference.json"
   },
@@ -59028,8 +59022,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/world-bank/source-concepts.json"
   },
@@ -59049,8 +59043,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/world-bank/source-data.json"
   },
@@ -59070,8 +59064,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/world-bank/sources.json"
   },
@@ -59267,8 +59261,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/xe/convert.json"
   },
@@ -59332,8 +59326,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/xe/currency-profile.json"
   },
@@ -59397,8 +59391,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/xe/historical-table.json"
   },
@@ -59418,8 +59412,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/xe/list-currencies.json"
   },
@@ -59461,8 +59455,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/xe/live-rates.json"
   },
@@ -59504,8 +59498,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/xe/rate-history.json"
   },
@@ -61234,8 +61228,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/yahoo-auctions-jp/category-facets.json"
   },
@@ -61301,8 +61295,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/yahoo-auctions-jp/item.json"
   },
@@ -61322,8 +61316,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/yahoo-auctions-jp/search.json"
   },
@@ -61389,8 +61383,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/yahoo-auctions-jp/seller.json"
   },
@@ -61410,8 +61404,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/yahoo-auctions-jp/suggest.json"
   },
@@ -64400,8 +64394,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ziprecruiter/company-jobs.json"
   },
@@ -64421,8 +64415,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ziprecruiter/job.json"
   },
@@ -64442,8 +64436,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ziprecruiter/salary.json"
   },
@@ -64463,8 +64457,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ziprecruiter/search-jobs.json"
   },
@@ -64484,8 +64478,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ziprecruiter/suggest-locations.json"
   },
@@ -64505,8 +64499,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/ziprecruiter/suggest-titles.json"
   },

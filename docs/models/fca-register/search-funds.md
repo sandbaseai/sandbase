@@ -2,13 +2,15 @@
 
 `fca-register/search-funds` · data API · FCA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You know (part of) a fund or umbrella name or a PRN and need its status, structure or the `fund_id` that get_fund takes.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -90,31 +92,18 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 5,
-  "next_page": 2,
-  "observed_at_ms": 1791167110468,
+  "count": 0,
+  "next_page": null,
+  "observed_at_ms": 1797196986364,
   "page": 1,
-  "page_size": 5,
-  "query": "Vanguard",
-  "results": [
-    {
-      "fund_id": "a3hSk000000N8sxIAC",
-      "legislative_reference": "Section 271A Recognition of a CIS (Overseas Funds Regime)",
-      "long_name": "Vanguard Funds PLC",
-      "name": "Vanguard Funds PLC",
-      "prn": "1059349",
-      "product_type": "SICAV",
-      "register_status": "Recognised",
-      "source_url": "https://register.fca.org.uk/s/product?id=a3hSk000000N8sxIAC",
-      "status": "Recognised",
-      "structure_type": "Umbrella"
-    }
-  ],
-  "total": 144
+  "page_size": 20,
+  "query": "122702",
+  "results": [],
+  "total": 0
 }
 ```
 

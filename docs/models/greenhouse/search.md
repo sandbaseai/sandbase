@@ -2,13 +2,15 @@
 
 `greenhouse/search` · data API · Greenhouse · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 When you need Greenhouse's own keyword search or a department/office filter, or the department of each post.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -62,14 +64,11 @@ Same call via the path form: `POST /v1/api/greenhouse/search` with the body abov
 
 ## Details
 
-The Greenhouse Search API queries an employer's Greenhouse job board and returns a paginated list of up to 50 matching job postings along with department and office filter options. Requests require either a `board_token` or a direct board `url`, and can be filtered by keyword, department ID, and office ID. It executes server-side searches directly against standard Greenhouse boards or embedded board loaders.
+One page (50 posts) of an employer's Greenhouse board filtered server-side by keyword, department and office through the job-boards.greenhouse.io board loader, with the board's department and office filter options. Boards configured to redirect job-boards.greenhouse.io to the employer's own site (e.g. figma, stripe) are served through the board's embed loader; their posts' absolute_url is the employer's job page as the board posts it.
 
-### Use cases
+### When to use
 
-- Search an employer's open roles by keyword using Greenhouse's native search engine.
-- Filter a company's job listings by specific department or office location identifiers.
-- Retrieve the available department and office filter facets configured on a specific job board.
-- Paginate through matching openings on redirected or embedded job board sites.
+When you need Greenhouse's own keyword search or a department/office filter, or the department of each post. Ids for department_id and office_id come from this function's departments/offices lists or from the departments and offices functions.
 
 ### Request
 
@@ -95,47 +94,62 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "board_name": "Discord",
+  "board_token": "discord",
+  "board_url": "https://job-boards.greenhouse.io/discord",
+  "count": 29,
+  "department_id": null,
+  "departments": [
     {
-      "alexandriaId": "d290398349c6048b30becb1a4f766a0be4a0bd703d4d630b568bfce0f430f080",
-      "capability": "jobs/search",
-      "error": {
-        "code": "missing_option",
-        "message": "jobs/search requires one of board_token or url.",
-        "status": 400
-      },
-      "feedbackRef": "afR9VTy_h0L",
-      "feedbackToken": "v1.WyJkMjkwMzk4MzQ5YzYwNDhiMzBiZWNiMWE0Zjc2NmEwYmU0YTBiZDcwM2Q0ZDYzMGI1NjhiZmNlMGY0MzBmMDgwIiwiZ3JlZW5ob3VzZS1pbyIsImpvYnMvc2VhcmNoIiwxNzk3MTUwNTkwXQ.JqW2i_l...",
-      "provider": "greenhouse-io"
+      "id": 4074069002,
+      "name": "Accounting"
     }
   ],
-  "creditsCost": 0
+  "items": [
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/discord/jobs/8694476002",
+      "department": {
+        "id": 4074059002,
+        "name": "Core Tech Engineering",
+        "path": [
+          "D3"
+        ]
+      },
+      "id": 8694476002,
+      "internal_job_id": 6473939002,
+      "is_featured": false,
+      "location": "San Francisco Bay Area",
+      "published_at": "2026-08-12T16:01:52-04:00",
+      "requisition_id": "R-107369",
+      "title": "Senior Software Engineer, Data Platform",
+      "updated_at": "2026-09-19T18:28:09-04:00"
+    }
+  ],
+  "keyword": "engineer",
+  "next_page": null,
+  "observed_at_ms": 1789866020188,
+  "office_id": null,
+  "offices": [
+    {
+      "id": 4105189002,
+      "name": "Los Angeles Metro Area",
+      "parent_id": null
+    }
+  ],
+  "page": 1,
+  "source": "greenhouse.io",
+  "source_url": "https://job-boards.greenhouse.io/discord?keyword=engineer&_data=routes%2F%24url_token",
+  "total": 29,
+  "total_pages": 1
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing execution metadata, provider identifiers, and status details for the search query. |
-| `alexandria[].alexandriaId` | Unique hex-encoded tracking identifier assigned to the search execution. |
-| `alexandria[].capability` | The specific capability invoked, indicating 'jobs/search'. |
-| `alexandria[].error.code` | Machine-readable error string indicating why a request failed, such as 'missing_option'. |
-| `alexandria[].error.message` | Human-readable explanation of the validation or processing failure. |
-| `alexandria[].error.status` | HTTP status code associated with the error response, such as 400. |
-| `alexandria[].feedbackRef` | Short alphanumeric reference code used for support and tracing. |
-| `alexandria[].feedbackToken` | Signed token string containing trace metadata for the search operation. |
-| `alexandria[].provider` | Identifier of the upstream integration provider, set to 'greenhouse-io'. |
-
 ### Notes
 
-- Requests require exactly one identifier: either `board_token` (e.g., 'discord') or `url` pointing to a Greenhouse board domain (including EU variants).
-- Pagination is 1-based and serves 50 postings per page; pass the page index to `page` to advance through results.
-- Filtering values for `department_id` and `office_id` can be retrieved using [greenhouse/departments](/apis/greenhouse/departments) and [greenhouse/offices](/apis/greenhouse/offices).
 - Data comes from Greenhouse and is returned as the source publishes it.
 
 ### Pricing

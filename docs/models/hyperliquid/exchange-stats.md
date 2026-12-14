@@ -2,13 +2,15 @@
 
 `hyperliquid/exchange-stats` · data API · Hyperliquid · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 A quick health and size read of the exchange; the at-cap list tells which markets cannot take new open interest right now.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -70,18 +72,18 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "at_open_interest_cap": [
     "CANTO"
   ],
-  "daily_volume": 9840173626.534851,
-  "observed_at_ms": 1790118578959,
-  "open_interest": "18057612537.8566093445",
-  "total_volume": 5653190838511.517,
-  "user_count": 2610570
+  "daily_volume": 3528583918.3754587,
+  "observed_at_ms": 1797196932427,
+  "open_interest": "9996363130.1637115479",
+  "total_volume": 6443681461084.842,
+  "user_count": 3581447
 }
 ```
 

@@ -2,13 +2,15 @@
 
 `jlcpcb/get-part` · data API · JLCPCB · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 After search_parts, or when the caller already has a C-number, MPN or a JLCPCB part URL.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -59,14 +61,11 @@ Same call via the path form: `POST /v1/api/jlcpcb/get-part` with the body above 
 
 ## Details
 
-This API retrieves detailed specifications, stock levels, USD pricing breaks, attributes, and datasheet links for a single JLCPCB electronic component. It requires exactly one identifier: an LCSC C-number (`component_code`), a manufacturer part number (`mpn`), or a direct JLCPCB part URL (`url`). Requests without an identifier or targeting an unknown component return an error.
+Full detail for one part from its JLCPCB detail page: identity, category, package, basic/extended type, stock, assembly and buy price breaks (USD), order quantities, attributes, MSL, ECCN, datasheet and related parts. Address the part by LCSC C-number, by manufacturer part number (resolved through an exact-match search), or by a pasted jlcpcb.com/partdetail URL. An unknown C-number is a not_found failure.
 
-### Use cases
+### When to use
 
-- Look up real-time inventory and tiered USD pricing for a known LCSC C-number.
-- Resolve a manufacturer part number to its corresponding JLCPCB component specifications and package type.
-- Inspect component lifecycle parameters, MSL ratings, and ECCN classifications for a bill of materials.
-- Extract component metadata and datasheet links directly from a pasted JLCPCB part detail URL.
+After search_parts, or when the caller already has a C-number, MPN or a JLCPCB part URL.
 
 ### Request
 
@@ -89,50 +88,74 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "assembly_mode": "smtWeld",
+  "assembly_prices": [
     {
-      "alexandriaId": "dbebdd49c053a0d928880a671f1cb511de6e1a16f4ddfc0cc0ed58cb9518f81d",
-      "capability": "electronic-components/get_part",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: give exactly one of `component_code`, `mpn` or `url`",
-        "status": 400
-      },
-      "feedbackRef": "akvWMHIqT06",
-      "feedbackToken": "v1.WyJkYmViZGQ0OWMwNTNhMGQ5Mjg4ODBhNjcxZjFjYjUxMWRlNmUxYTE2ZjRkZGZjMGNjMGVkNThjYjk1MThmODFkIiwiamxjcGNiLWNvbSIsImVsZWN0cm9uaWMtY29tcG9uZW50cy9nZXRfcGFydCIsMT...",
-      "provider": "jlcpcb-com",
-      "providerRequestId": "eab6420c-d261-4d00-adc1-4ce0042f606c",
-      "workflowRunId": "eab6420c-d261-4d00-adc1-4ce0042f606c"
+      "max_qty": 999,
+      "min_qty": 1,
+      "price": 0.0046
     }
   ],
-  "creditsCost": 0
+  "attributes": [
+    {
+      "name": "Voltage Rating",
+      "value": "16V"
+    }
+  ],
+  "attrition_qty": 10,
+  "category": "Capacitors",
+  "category_id": 2,
+  "component_code": "C1525",
+  "consign_allowed": true,
+  "currency": "USD",
+  "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05B104KO5NNNC_C1525.pdf",
+  "description": "100nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+  "eccn": "EAR99",
+  "lcsc_url": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_samsung-electro-mechanics-cl05b104ko5nnnc_C1525.html",
+  "library_type": "basic",
+  "manufacturer": "Samsung Electro-Mechanics",
+  "min_assembly_qty": 20,
+  "min_order_qty": 1,
+  "mpn": "CL05B104KO5NNNC",
+  "msl": "MSL 1",
+  "observed_at_ms": 1791923070359,
+  "package": "0402",
+  "pre_order_min_qty": 2578,
+  "preferred": false,
+  "purchasable": true,
+  "purchase_prices": [
+    {
+      "max_qty": 999,
+      "min_qty": 1,
+      "price": 0.0044
+    }
+  ],
+  "reel_qty": 10000,
+  "related_parts": [
+    {
+      "component_code": "C307412",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL05A104MO5NNNC",
+      "price": 0.0065,
+      "stock": 0,
+      "url": "https://jlcpcb.com/partdetail/291086-CL05A104MO5NNNC/C307412"
+    }
+  ],
+  "rohs": true,
+  "stock": 23503516,
+  "subcategory": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+  "subcategory_id": 2929,
+  "title": "Samsung Electro-Mechanics CL05B104KO5NNNC",
+  "url": "https://jlcpcb.com/partdetail/C1525"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of response objects containing capability execution outputs and status details. |
-| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier for the query. |
-| `alexandria[].capability` | The specific service capability executed, such as electronic-components/get_part. |
-| `alexandria[].error` | Container object present when a request fails validation or lookup. |
-| `alexandria[].error.code` | Short machine-readable error string, such as invalid_option. |
-| `alexandria[].error.message` | Human-readable explanation of why the request failed. |
-| `alexandria[].error.status` | HTTP status code associated with the error (e.g., 400). |
-| `alexandria[].provider` | Source identifier for the component provider service. |
-| `creditsCost` | Number of platform query credits consumed by the request. |
-
 ### Notes
 
-- You must provide exactly one parameter from `component_code`, `mpn`, or `url`; providing none or multiple results in a 400 error.
-- The `component_code` parameter must match the regex pattern `^[Cc][0-9]{1,12}$` (e.g., C5358).
-- Searching by `mpn` requires an exact match; ambiguous MPNs automatically resolve to the first exact match and include a warning.
-- If you need to discover components by keyword or query multiple items, use [jlcpcb/search-parts](/apis/jlcpcb/search-parts) first.
 - Data comes from JLCPCB Parts and is returned as the source publishes it.
 
 ### Pricing

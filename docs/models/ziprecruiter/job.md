@@ -2,13 +2,15 @@
 
 `ziprecruiter/job` · data API · ZipRecruiter · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 After search_jobs or company_jobs, with a card's url.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -61,14 +63,11 @@ Same call via the path form: `POST /v1/api/ziprecruiter/job` with the body above
 
 ## Details
 
-The ZipRecruiter Job API retrieves full listing details from a specific ZipRecruiter job posting page. It requires a complete ZipRecruiter job detail URL containing the posting's 16-character hexadecimal job ID parameter. The returned payload includes employer attributes, compensation ranges, employment terms, O*NET categories, and the job description.
+One ZipRecruiter job posting from its detail page (/c/<Company>/Job/<Title>/-in-<City>,<ST>?jid=...): title, employer (name, ids, website, size, HQ, industries), location, salary range, employment/location types, benefits, active flag, posting and expiry dates, O*NET occupational category, full HTML description and apply routing, combining the page's JobPosting JSON-LD with its job details payload.
 
-### Use cases
+### When to use
 
-- Extracting structured salary ranges, employment types, and requirements for a specific job listing.
-- Fetching the full HTML job description and application routing details after discovering listings via search endpoints.
-- Checking whether a targeted job posting remains open or has expired and closed.
-- Collecting employer organizational metadata such as industry, size, and headquarters location from a posting.
+After search_jobs or company_jobs, with a card's url. Any pasted ziprecruiter.com /c/.../Job/... URL with a jid works.
 
 ### Request
 
@@ -89,66 +88,69 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "f80053967bd6e71b2add7dd327b1578ea3bac053f1c628d936b51285aed7bdde",
-      "capability": "jobs/job",
-      "error": {
-        "code": "not_found",
-        "message": "ziprecruiter: job d3beefb5d4f1b7ff has no posting data on its page, which the site marks noindex; the listing has closed or expired",
-        "status": 404
-      },
-      "feedbackRef": "a1NBB3R20xl",
-      "feedbackToken": "v1.WyJmODAwNTM5NjdiZDZlNzFiMmFkZDdkZDMyN2IxNTc4ZWEzYmFjMDUzZjFjNjI4ZDkzNmI1MTI4NWFlZDdiZGRlIiwiemlwcmVjcnVpdGVyLWNvbSIsImpvYnMvam9iIiwxNzk3MTY4MjM2XQ.OgI3pNo...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "ziprecruiter-com",
-      "providerRequestId": "d670363a-aac2-499a-9ae8-c820ce4c57e6",
-      "workflowRunId": "d670363a-aac2-499a-9ae8-c820ce4c57e6"
-    }
+  "apply": {
+    "destination": "EXTERNAL",
+    "direct_apply": null,
+    "type": "OPEN_EXTERNAL"
+  },
+  "benefits": [
+    "medical"
   ],
-  "creditsCost": 0
+  "company": {
+    "hiring_company_id": null,
+    "hq_location": null,
+    "industries": [],
+    "logo_url": "https://www.ziprecruiter.com/svc/fotomat/public-nosensitive-ziprecruiter-logos/company/4d9db335.png",
+    "name": "Cognizant Technology Solutions",
+    "size": null,
+    "url": "https://www.ziprecruiter.com/co/Cognizant-Technology-Solutions/Jobs",
+    "uuid": "ACSzdlPeQ0+8mklKYToo5jeL77E=",
+    "website": null
+  },
+  "date_posted": "2026-10-05T00:00:00Z",
+  "description_html": "Cognizant (NASDAQ: CTSH) is a leading provider of information technology, consulting, and business process outsourcing services, dedicated to helping the wor...",
+  "employment_types": [
+    "full_time"
+  ],
+  "industry": "Technology",
+  "is_active": true,
+  "jid": "3e027c01fe629570",
+  "listing_key": "35Az8K8CuK93lGyzOwwi9Q",
+  "location": {
+    "city": "Austin",
+    "country_code": "US",
+    "display_name": "Austin, TX US",
+    "state_code": "TX"
+  },
+  "location_type": null,
+  "location_types": [
+    "in_person"
+  ],
+  "observed_at_ms": 1789477200000,
+  "occupational_category": "15-1132.00: Software Developers, Applications",
+  "pay": {
+    "currency": "USD",
+    "interval": "year",
+    "max": 95000,
+    "max_annual": 95000,
+    "min": 90000,
+    "min_annual": 90000,
+    "source": "parsed",
+    "text": "$90K - $95K/yr"
+  },
+  "posted_at_utc": "2026-10-05T00:00:00Z",
+  "title": "SR Software Engineer- onsite",
+  "url": "https://www.ziprecruiter.com/c/Cognizant-Technology-Solutions/Job/SR-Software-Engineer-onsite/-in-Austin,TX?jid=3e027c01fe629570",
+  "valid_through": "2026-11-07"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique internal identifier string representing the processing task for the requested posting. |
-| `alexandria[].capability` | The capability name executed for the request, set to jobs/job. |
-| `alexandria[].error.code` | Machine-readable error classification string indicating why data was not returned, such as not_found. |
-| `alexandria[].error.message` | Human-readable description explaining the status or failure reason, including listing closure status. |
-| `alexandria[].error.status` | HTTP-style status code representing the outcome of the job lookup. |
-| `alexandria[].provider` | The domain source key associated with the job posting, set to ziprecruiter-com. |
-| `alexandria[].providerRequestId` | Unique identifier tracking the specific request execution. |
-
 ### Notes
 
-- The input url must follow the pattern `https://www.ziprecruiter.com/c/<Company>/Job/<Title>/-in-<City>,<ST>?jid=<16 hex>` containing an active 16-character hex job identifier.
-- Job postings can be initially discovered via [ziprecruiter/search-jobs](/apis/ziprecruiter/search-jobs) or [ziprecruiter/company-jobs](/apis/ziprecruiter/company-jobs) to obtain valid target URLs.
-- If a listing has expired, closed, or is marked noindex by ZipRecruiter, the endpoint returns an error object with status 404 and code `not_found`.
 - Data comes from ZipRecruiter and is returned as the source publishes it.
 
 ### Pricing

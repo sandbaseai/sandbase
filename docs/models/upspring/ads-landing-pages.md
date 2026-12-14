@@ -2,13 +2,15 @@
 
 `upspring/ads-landing-pages` · data API · Upspring · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.05 per call · **Modes:** sync
+**Price:** about $0.05 per call · **Modes:** sync
 
 Use to find the landing pages brands return their Meta ads to, by type, market or language.
 
 ## Pricing
 
-- **$0.05 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.05)`
 
 ## Call it
 
@@ -102,22 +104,48 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "page_id": "<page_id>",
-      "advertiser": {},
-      "url": "<url>",
-      "title": "<title>",
-      "page_type": {},
-      "traffic_share": 0,
-      "active_ad_count": 0,
-      "screenshots": {}
+      "active_ad_count": 427,
+      "advertiser": {
+        "advertiser_id": "335963307560",
+        "logo_url": "https://storage.googleapis.com/the-core-assets/the-core/brand/335963307560/profile.jpg",
+        "name": "AliExpress",
+        "vertical": "marketplace",
+        "vertical_label": "Marketplace"
+      },
+      "captured_at": "2026-11-05T14:59:40.960Z",
+      "destination_type": null,
+      "display_url": "aliexpress.com",
+      "fetched_at": "2026-11-05T14:58:54.120Z",
+      "is_active": true,
+      "page_id": "d2aa11f0e3baccbb",
+      "page_type": {
+        "id": "the_homepage",
+        "label": "Homepage"
+      },
+      "screenshots": {
+        "desktop": {
+          "full_url": "https://storage.googleapis.com/the-core-assets/the-core/lps/335933c18bd5/clean-desktop-full.jpg",
+          "preview_url": "https://storage.googleapis.com/the-core-assets/the-core/lps/335933c18bd5/clean-desktop-preview.jpg"
+        },
+        "mobile": {
+          "full_url": "https://storage.googleapis.com/the-core-assets/the-core/lps/335933c18bd5/mobile-full.jpg",
+          "preview_url": "https://storage.googleapis.com/the-core-assets/the-core/lps/335933c18bd5/mobile-preview.jpg"
+        }
+      },
+      "title": "AliExpress - Affordable Chinese Stores & Free Shipping - Online Shopping",
+      "traffic_share": 0.5030457,
+      "url": "http://www.aliexpress.com/"
     }
-  ]
+  ],
+  "meta": {
+    "next_cursor": "eyJ2IjoxLCJ0IjoiYiIsIm8iOjI1LCJmIjoiMjJiYTExYmJjZmMwYzZiYyJ9"
+  }
 }
 ```
 

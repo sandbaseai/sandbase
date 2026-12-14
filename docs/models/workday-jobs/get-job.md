@@ -2,13 +2,15 @@
 
 `workday-jobs/get-job` · data API · Workday · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 With a pasted Workday posting URL, or career_site plus an external_path from search_jobs.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -59,14 +61,11 @@ Same call via the path form: `POST /v1/api/workday-jobs/get-job` with the body a
 
 ## Details
 
-The Workday Jobs Get Job API extracts full details for a single job posting hosted on Workday, including titles, descriptions, locations, remote types, and requisition IDs. Requests require either a direct job posting URL or a base career site URL paired with an external job path.
+Read one Workday posting through the career site's CXS job API: title, requisition id, full description (text and HTML), primary and additional locations, country, time type, remote type, posting dates, apply URL and hiring entity.
 
-### Use cases
+### When to use
 
-- Extract full job descriptions and HTML formatting from a pasted Workday posting link.
-- Retrieve structured requisition IDs, hiring entities, and apply links for an automated job board ingestion pipeline.
-- Check location types, remote eligibility, and time commitments for specific Workday listings.
-- Fetch updated posting dates and job statuses using external paths discovered via search endpoints.
+With a pasted Workday posting URL, or career_site plus an external_path from search_jobs.
 
 ### Request
 
@@ -89,48 +88,46 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "6c6cd17e6eef78552ae70138fc173e7447cace1b8948c11965a4f16e45e45628",
-      "capability": "jobs/get_job",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: url: give a Workday posting url, or career_site with external_path",
-        "status": 400
-      },
-      "feedbackRef": "aWKkOsMjrYC",
-      "feedbackToken": "v1.WyI2YzZjZDE3ZTZlZWY3ODU1MmFlNzAxMzhmYzE3M2U3NDQ3Y2FjZTFiODk0OGMxMTk2NWE0ZjE2ZTQ1ZTQ1NjI4IiwibXl3b3JrZGF5am9icy1jb20iLCJqb2JzL2dldF9qb2IiLDE3OTcxNTA1OTdd.E...",
-      "provider": "myworkdayjobs-com",
-      "providerRequestId": "6f58ac42-19c3-4739-8605-6042c0d6f585",
-      "workflowRunId": "6f58ac42-19c3-4739-8605-6042c0d6f585"
-    }
-  ],
-  "creditsCost": 0
+  "additional_locations": [],
+  "apply_url": "https://ghr.wd1.myworkdayjobs.com/Lateral-US/job/Mercer-Island/Financial-Solutions-Advisor-Stage-II---Registration-Candidate--Evergreen-_24043384/apply",
+  "attribution": "Source: the named employer's Workday career site",
+  "can_apply": true,
+  "career_site": {
+    "host": "ghr.wd1.myworkdayjobs.com",
+    "instance": "wd1",
+    "site": "Lateral-US",
+    "tenant": "ghr",
+    "url": "https://ghr.wd1.myworkdayjobs.com/Lateral-US"
+  },
+  "country": {
+    "alpha2_code": "US",
+    "name": "United States of America"
+  },
+  "description_html": "<p style=\"text-align:left\"><b>Job Description:</b></p><p style=\"text-align:inherit\"></p><p style=\"text-align:inherit\"></p><p>At Bank of America, we are guide...",
+  "description_text": "Job Description:\nAt Bank of America, we are guided by a common purpose to help make financial lives better through the power of every connection. Responsible...",
+  "external_path": "/job/Mercer-Island/Financial-Solutions-Advisor-Stage-II---Registration-Candidate--Evergreen-_24043384",
+  "hiring_organization": "13-5674085 Merrill Lynch, Pierce, Fenner & Smith Inc",
+  "job_posting_id": "Financial-Solutions-Advisor-Stage-II---Registration-Candidate--Evergreen-_24043384",
+  "location": "Mercer Island",
+  "observed_at_ms": 1791509436610,
+  "posted_date": "2024-10-21",
+  "posted_on_text": "Posted 30+ Days Ago",
+  "posting_end_date": null,
+  "remote_type": null,
+  "requisition_id": "24043384",
+  "time_left_to_apply": null,
+  "time_type": "Full time",
+  "title": "Financial Solutions Advisor Stage II - Registration Candidate (Evergreen)",
+  "url": "https://ghr.wd1.myworkdayjobs.com/Lateral-US/job/Mercer-Island/Financial-Solutions-Advisor-Stage-II---Registration-Candidate--Evergreen-_24043384"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of response objects returned for the job extraction execution. |
-| `alexandria[].alexandriaId` | A unique 64-character hexadecimal identifier representing the platform transaction. |
-| `alexandria[].capability` | The specific operation executed by the API, such as jobs/get_job. |
-| `alexandria[].error.code` | Machine-readable string identifying the error category, such as invalid_option. |
-| `alexandria[].error.message` | Human-readable explanation of why the request failed and which input parameters were missing or invalid. |
-| `alexandria[].error.status` | HTTP status code integer associated with the execution error, such as 400. |
-| `alexandria[].provider` | The internal provider slug handling the request, such as myworkdayjobs-com. |
-| `alexandria[].workflowRunId` | UUID identifying the specific backend workflow execution run. |
-
 ### Notes
 
-- Requests require either a full Workday posting URL in 'url' or both 'career_site' and 'external_path' together.
-- Acceptable URL formats include standard myworkdayjobs.com domain patterns as well as myworkdaysite.com recruiting URLs.
-- Sending an empty JSON request body results in an invalid_option error with an HTTP 400 status.
 - Data comes from Workday Jobs and is returned as the source publishes it.
 
 ### Pricing

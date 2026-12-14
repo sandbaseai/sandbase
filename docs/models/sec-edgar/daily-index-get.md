@@ -2,13 +2,15 @@
 
 `sec-edgar/daily-index-get` · data API · SEC EDGAR · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Details of one accession seen in daily_index_list or daily_index_changes.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -62,14 +64,11 @@ Same call via the path form: `POST /v1/api/sec-edgar/daily-index-get` with the b
 
 ## Details
 
-This API retrieves metadata, filing items, primary document paths, acceptance timestamps, and directory documents for a specific SEC EDGAR filing. It requires a 20-character accession number and accepts an optional filer CIK. When a submission is processed by a third-party filing agent, passing the target company's CIK is required.
+One filing by accession number: located in the filer's submissions JSON (recent, then the older overflow pages), with items, primary document, acceptance time and the documents of its archive folder. The filer CIK defaults to the accession's first ten digits, which is right for self-filed filings; pass cik when a filing agent submitted it.
 
-### Use cases
+### When to use
 
-- Looking up primary document details for an accession number found in daily index feeds.
-- Accessing the full archive document list and acceptance time of a specific SEC submission.
-- Retrieving item codes and submission metadata for filings made through third-party filing agents.
-- Inspecting historical filings located in a company's submission overflow index.
+Details of one accession seen in daily_index_list or daily_index_changes.
 
 ### Request
 
@@ -91,67 +90,60 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "daily_index_url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261016.idx",
+  "document_count": 18,
+  "documents": [
     {
-      "alexandriaId": "f36b99787d83def5299b66b984b55664b92bf8117537bb0943bddeff27e87c43",
-      "capability": "filings/daily_index_get",
-      "error": {
-        "code": "not_found",
-        "message": "accession 0001620564-26-000012 is not among CIK 0000320193's filings; pass the filer's `cik` when the accession prefix is a filing agent",
-        "status": 404
-      },
-      "feedbackRef": "aVYNOi80pP3",
-      "feedbackToken": "v1.WyJmMzZiOTk3ODdkODNkZWY1Mjk5YjY2Yjk4NGI1NTY2NGI5MmJmODExNzUzN2JiMDk0M2JkZGVmZjI3ZTg3YzQzIiwic2VjLWdvdiIsImZpbGluZ3MvZGFpbHlfaW5kZXhfZ2V0IiwxNzk3MTI4OTQ4XQ...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "sec-gov",
-      "providerRequestId": "03117231-d201-421c-b191-ff51c98e9168",
-      "workflowRunId": "03117231-d201-421c-b191-ff51c98e9168"
+      "last_modified": "2026-10-16 09:47:38",
+      "name": "0001104659-26-116470-index-headers.html",
+      "size_bytes": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1058623/000110465926116470/0001104659-26-116470-index-headers.html"
     }
   ],
-  "creditsCost": 0
+  "observed_at_ms": 1792279446223,
+  "publication_id": "aa30fc9d9d450e7babe558ccabcec8bab4203c1cfd54552bbeeba2e47d6ad11b",
+  "record": {
+    "acceptance_datetime": "2026-10-16T17:47:38.000Z",
+    "accession": "0001104659-26-116470",
+    "act": "34",
+    "cik": "0001058623",
+    "co_filer_ciks": [],
+    "company_name": "CUMULUS MEDIA INC",
+    "complete_submission_url": "https://www.sec.gov/Archives/edgar/data/1058623/0001104659-26-116470.txt",
+    "file_number": "001-38108",
+    "filed": "2026-10-16",
+    "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1058623/000110465926116470/0001104659-26-116470-index.htm",
+    "form": "8-K",
+    "index_file_name": "edgar/data/1058623/0001104659-26-116470.txt",
+    "is_inline_xbrl": true,
+    "is_xbrl": true,
+    "items": [
+      {
+        "code": "1.01",
+        "title": "Entry into a Material Definitive Agreement"
+      }
+    ],
+    "items_source": "submissions",
+    "primary_document": "tm2625433d5_8k.htm",
+    "primary_document_description": "FORM 8-K",
+    "primary_document_url": "https://www.sec.gov/Archives/edgar/data/1058623/000110465926116470/tm2625433d5_8k.htm",
+    "publication_id": "aa30fc9d9d450e7babe558ccabcec8bab4203c1cfd54552bbeeba2e47d6ad11b",
+    "report_date": "2026-10-16",
+    "retrieved_at": "2026-10-17T23:24:06Z",
+    "size_bytes": 646111,
+    "source_record_id": "0001104659-26-116470",
+    "source_url": "https://data.sec.gov/submissions/CIK0001058623.json"
+  },
+  "source_url": "https://data.sec.gov/submissions/CIK0001058623.json"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing execution outputs and status reports for the filing query. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the internal execution record. |
-| `alexandria[].capability` | The specific capability name invoked, here filings/daily_index_get. |
-| `alexandria[].provider` | The upstream data source identifier, such as sec-gov. |
-| `alexandria[].providerRequestId` | UUID representing the unique upstream request transaction. |
-| `alexandria[].error.code` | Machine-readable error code string, such as not_found. |
-| `alexandria[].error.message` | Plain English explanation of why the accession could not be matched with the specified CIK. |
-| `alexandria[].error.status` | Standard HTTP-style integer status code representing the error state. |
-
 ### Notes
 
-- The accession parameter requires an exact 20-character format matching the pattern ^[0-9]{10}-[0-9]{2}-[0-9]{6}$.
-- By default, the filer CIK is inferred from the first ten digits of the accession number; supply cik explicitly when the filing was submitted by an agent.
-- Typically used to expand accession identifiers retrieved from [SEC EDGAR Daily Index List](/apis/sec-edgar/daily-index-list) or [SEC EDGAR Daily Index Changes](/apis/sec-edgar/daily-index-changes).
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

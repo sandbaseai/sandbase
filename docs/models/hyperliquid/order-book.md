@@ -2,13 +2,15 @@
 
 `hyperliquid/order-book` · data API · Hyperliquid · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Current liquidity for a coin from markets.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -88,29 +90,29 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "ask_count": 20,
   "asks": [
     {
-      "n": 29,
-      "px": "86472.0",
-      "sz": "6.87326"
+      "n": 16,
+      "px": "1479.0",
+      "sz": "104.9215"
     }
   ],
   "bid_count": 20,
   "bids": [
     {
-      "n": 12,
-      "px": "86471.0",
-      "sz": "71.93741"
+      "n": 47,
+      "px": "1478.9",
+      "sz": "309.3858"
     }
   ],
-  "coin": "BTC",
-  "observed_at_ms": 1790118552063,
-  "time": 1790118551558
+  "coin": "ETH",
+  "observed_at_ms": 1797196933642,
+  "time": 1797196933244
 }
 ```
 

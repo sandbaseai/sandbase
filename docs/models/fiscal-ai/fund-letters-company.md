@@ -2,13 +2,15 @@
 
 `fiscal-ai/fund-letters-company` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Call for the qualitative case on a company as professional investors put it, with the stance and conviction attached.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -64,14 +66,11 @@ Same call via the path form: `POST /v1/api/fiscal-ai/fund-letters-company` with 
 
 ## Details
 
-The Fiscal.ai Fund Letters Company endpoint returns qualitative commentary, investment theses, and conviction stances expressed about a specific company across published investor fund letters. Requests require at least one entity identifier, such as the proprietary `fscl` identifier, `companyKey`, `cik`, `isin`, `cusip`, `figi`, or a `ticker` combined with `exchange`. It provides institutional qualitative sentiment rather than raw financial reporting figures.
+Everything investors' letters say about one company.
 
-### Use cases
+### When to use
 
-- Compile historical bull and bear investment theses published by hedge funds and asset managers on an individual stock.
-- Track changes in professional investor sentiment and conviction levels across quarterly or annual fund updates.
-- Enrich equity research and investment committee memos with third-party qualitative perspectives on a company.
-- Analyze past investor perceptions and strategic concerns ahead of initiating a new position in a target firm.
+Call for the qualitative case on a company as professional investors put it, with the stance and conviction attached. The one capability here that answers what people think rather than what was reported.
 
 ### Request
 
@@ -99,47 +98,18 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "5aed9c737d408b19c492858e3c3a888201be5fe2957e38b62a25a39ad973ec8e",
-      "capability": "fund-letters/company",
-      "error": {
-        "code": "missing_option",
-        "message": "fund-letters/company requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
-        "status": 400
-      },
-      "feedbackRef": "aU_X_gU1qWV",
-      "feedbackToken": "v1.WyI1YWVkOWM3MzdkNDA4YjE5YzQ5Mjg1OGUzYzNhODg4MjAxYmU1ZmUyOTU3ZTM4YjYyYTI1YTM5YWQ5NzNlYzhlIiwiZmlzY2FsLWFpIiwiZnVuZC1sZXR0ZXJzL2NvbXBhbnkiLDE3OTcxNTA1Nzld.a...",
-      "provider": "fiscal-ai"
-    }
-  ],
-  "creditsCost": 0
+  "company": {},
+  "stats": {},
+  "theses": []
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing the capability execution results or error details for the query. |
-| `alexandria[].alexandriaId` | Hexadecimal identifier uniquely assigned to the specific query execution. |
-| `alexandria[].capability` | The capability name corresponding to this request, such as `fund-letters/company`. |
-| `alexandria[].error.code` | Machine-readable error classification string indicating why the request failed. |
-| `alexandria[].error.message` | Human-readable explanation of missing parameters or execution issues. |
-| `alexandria[].error.status` | HTTP status code representing the outcome of the capability request. |
-| `alexandria[].feedbackRef` | Alphanumeric reference string used for logging and tracking request feedback. |
-| `alexandria[].provider` | Internal source system name handling the capability execution. |
-
 ### Notes
 
-- Requests fail with a 400 status if at least one company identifier is not supplied: provide `fscl`, `companyKey`, `ticker`, `cusip`, `isin`, `figi`, or `cik`.
-- Prefer `fscl` for tracking companies through ticker symbol changes and exchange relistings, or format `companyKey` as `{EXCHANGE}_{TICKER}` (such as `NASDAQ_MSFT`).
-- If passing `ticker`, always pair it with the corresponding `exchange` code to prevent ambiguous symbol collisions.
-- Use [fiscal-ai/fund-letters-companies](/apis/fiscal-ai/fund-letters-companies) to check which companies have recorded fund letters, or fetch full letter texts via [fiscal-ai/fund-letters-detail](/apis/fiscal-ai/fund-letters-detail).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

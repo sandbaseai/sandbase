@@ -2,13 +2,15 @@
 
 `upspring/ads-detail` · data API · Upspring · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.1 per call · **Modes:** sync
+**Price:** about $0.1 per call · **Modes:** sync
 
 Use for everything about one ad: its scored creative dimensions, hook, offer, landing page URL and product data.
 
 ## Pricing
 
-- **$0.1 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.1)`
 
 ## Call it
 

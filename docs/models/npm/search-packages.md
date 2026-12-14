@@ -2,13 +2,15 @@
 
 `npm/search-packages` · data API · npm · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Find npm packages by words, keyword, author or scope before looking one up by name; the registry returns up to 250 hits per page and reports the total.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -90,48 +92,48 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "observed_at_ms": 1790282701720,
-  "query": "express",
+  "observed_at_ms": 1797196967145,
+  "query": "keywords:cli author:sindresorhus",
   "results": [
     {
-      "dependents": 108113,
-      "description": "Fast, unopinionated, minimalist web framework",
+      "dependents": 161205,
+      "description": "Terminal string styling done right",
       "downloads": {
-        "monthly": 459614879,
-        "weekly": 101489586
+        "monthly": 2867776326,
+        "weekly": 696282040
       },
       "insecure": false,
       "keywords": [
-        "express"
+        "color"
       ],
       "license": "MIT",
       "links": {
-        "bugs": "https://github.com/expressjs/express/issues",
-        "homepage": "https://expressjs.com/",
-        "npm": "https://www.npmjs.com/package/express",
-        "repository": "git+https://github.com/expressjs/express.git"
+        "bugs": "https://github.com/chalk/chalk/issues",
+        "homepage": "https://github.com/chalk/chalk#readme",
+        "npm": "https://www.npmjs.com/package/chalk",
+        "repository": "git+https://github.com/chalk/chalk.git"
       },
       "maintainers": [
-        "wesleytodd"
+        "sindresorhus"
       ],
-      "name": "express",
-      "published_at": "2025-12-01T20:49:43.268Z",
-      "publisher": "jonchurch",
+      "name": "chalk",
+      "published_at": "2026-09-27T03:40:44.397Z",
+      "publisher": "sindresorhus",
       "score": {
-        "final": 2375.884,
+        "final": 111.2078,
         "maintenance": 1,
         "popularity": 1,
         "quality": 1
       },
-      "version": "5.2.1"
+      "version": "6.0.1"
     }
   ],
-  "source_url": "https://registry.npmjs.org/-/v1/search?text=express&size=5&from=0",
-  "total": 75961
+  "source_url": "https://registry.npmjs.org/-/v1/search?text=keywords%3Acli+author%3Asindresorhus&size=20&from=0",
+  "total": 200
 }
 ```
 

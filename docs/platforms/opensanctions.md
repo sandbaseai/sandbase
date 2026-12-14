@@ -4,10 +4,10 @@ Call 4 OpenSanctions endpoints through SandBase with one API key: no separate ac
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`opensanctions/get-dataset`](../models/opensanctions/get-dataset.md) | With a dataset name from list_datasets, search facets or an entity's data sources. | $0.01 per call |
-| [`opensanctions/get-entity`](../models/opensanctions/get-entity.md) | After search_entities, with an entity_id. | $0.01 per call |
-| [`opensanctions/list-datasets`](../models/opensanctions/list-datasets.md) | To discover dataset names for search_entities (datasets / scope) and get_dataset. | $0.01 per call |
-| [`opensanctions/search-entities`](../models/opensanctions/search-entities.md) | Start here to find an entity_id for get_entity, or to browse a dataset or program with filters only (no q). | $0.01 per call |
+| [`opensanctions/get-dataset`](../models/opensanctions/get-dataset.md) | With a dataset name from list_datasets, search facets or an entity's data sources. | about $0.01 per call |
+| [`opensanctions/get-entity`](../models/opensanctions/get-entity.md) | After search_entities, with an entity_id. | about $0.01 per call |
+| [`opensanctions/list-datasets`](../models/opensanctions/list-datasets.md) | To discover dataset names for search_entities (datasets / scope) and get_dataset. | about $0.01 per call |
+| [`opensanctions/search-entities`](../models/opensanctions/search-entities.md) | Start here to find an entity_id for get_entity, or to browse a dataset or program with filters only (no q). | about $0.01 per call |
 
 ## Quick start
 

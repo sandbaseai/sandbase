@@ -2,13 +2,15 @@
 
 `particle/podcasts-transcript` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Use to read a whole episode rather than the excerpt a search returned.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -65,14 +67,11 @@ Same call via the path form: `POST /v1/api/particle/podcasts-transcript` with th
 
 ## Details
 
-The Particle Podcasts Transcript API retrieves the full dialogue or raw transcript for a specific podcast episode. It requires an episode ID or slug and supports filtering by speaker name and time offsets. Depending on the requested format, it returns structured, speaker-labeled JSON lines, plain text, or SRT subtitle data.
+In the dialogue format: the full transcript as ordered, numbered, speaker-labelled lines under lines, with episode_id, language and duration_seconds beside them. The text and srt formats answer with that format's body instead.
 
-### Use cases
+### When to use
 
-- Reading the full spoken conversation of an episode identified via search.
-- Exporting timestamped SRT subtitle files for video or podcast playback synchronization.
-- Extracting dialogue spoken exclusively by a single guest or host using the speaker filter.
-- Analyzing specific episode segments by clipping transcripts to start and end second offsets.
+Use to read a whole episode rather than the excerpt a search returned. For one passage, podcasts/segment/transcript is smaller and cheaper; for a moment, podcasts/transcript/preview.
 
 ### Request
 
@@ -97,68 +96,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "lines": [
     {
-      "alexandriaId": "17e55bc90502c6a4b3443faba013bb3935680c2c648f7d54d2d92ef4d4314665",
-      "capability": "podcasts/transcript",
-      "error": {
-        "code": "not_found",
-        "message": "Particle has no record with this id. Take ids and slugs from a search response.",
-        "status": 404
-      },
-      "feedbackRef": "aNmFTxgPYjH",
-      "feedbackToken": "v1.WyIxN2U1NWJjOTA1MDJjNmE0YjM0NDNmYWJhMDEzYmIzOTM1NjgwYzJjNjQ4ZjdkNTRkMmQ5MmVmNGQ0MzE0NjY1IiwicGFydGljbGUiLCJwb2RjYXN0cy90cmFuc2NyaXB0IiwxNzk3MTgwOTA0XQ.pxN...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "particle",
-      "providerRequestId": "17e72456-9cb8-4df1-8d25-507b1635f6bd"
+      "number": 0,
+      "speaker": "<speaker>",
+      "role": "<role>",
+      "text": "<text>",
+      "start_seconds": 0,
+      "end_seconds": 0
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing the response status, execution metadata, and payload details for the transcript query. |
-| `alexandria[].alexandriaId` | Unique internal identifier assigned to this query execution. |
-| `alexandria[].capability` | Name of the requested API capability, which is 'podcasts/transcript'. |
-| `alexandria[].error.code` | Machine-readable error string, such as 'not_found', returned when the requested episode is missing. |
-| `alexandria[].error.message` | Human-readable description explaining why the request failed. |
-| `alexandria[].error.status` | HTTP status code corresponding to the error, such as 404. |
-| `alexandria[].feedbackRef` | Alphanumeric reference key used to submit feedback about this specific request. |
-| `alexandria[].provider` | Identifier of the data provider fulfilling the request, such as 'particle'. |
-| `alexandria[].providerRequestId` | UUID assigned by the upstream provider for tracing the request. |
-
 ### Notes
 
-- The 'id' parameter must be an episode ID or slug (often retrieved from [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search)), not a top-level podcast show slug.
-- The 'format' parameter accepts 'dialogue' for speaker-attributed JSON lines, 'text' for plain speaker lines, and 'srt' for SubRip subtitle format.
-- Time filters ('start' and 'end') accept offsets defined in seconds to clip the returned transcript to a specific window.
-- If you only need a brief preview rather than the entire episode, use [particle/podcasts-transcript-preview](/apis/particle/podcasts-transcript-preview).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

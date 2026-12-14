@@ -2,13 +2,15 @@
 
 `particle/podcasts-episodes-search` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Use to find podcast episodes and conversations that discussed a topic, such as podcast conversations about AI agents, by searching what was said in the transcripts.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -73,14 +75,11 @@ Same call via the path form: `POST /v1/api/particle/podcasts-episodes-search` wi
 
 ## Details
 
-The Particle Podcasts Episodes Search API searches spoken dialogue within podcast transcripts to return matching transcript segments alongside compact episode records. Requests require at least one search query parameter: either `semantic_search` for topic-based concepts or `keyword_search` for exact terms. Search results exclude direct media links, requiring callers to use the returned episode identifier with other endpoints to retrieve full audio or web URLs.
+Matching transcript segments with compact episode records under data. Beside data the body carries the resolved entity or company block when one was passed, and a diagnostics block when nothing matched. Read episode.id and fetch podcasts/episode for the optional episode web URL or audio stream; search does not return those links.
 
-### Use cases
+### When to use
 
-- Find podcast episodes where guests discuss specific concepts like artificial intelligence agents using natural language search.
-- Track exact transcript mentions of technical ticker symbols, pharmaceutical drug names, or product codes.
-- Filter topical conversations to specific shows, hosts, or guest appearances by pairing text queries with entity or company IDs.
-- Collect episode IDs matching an industry topic to retrieve full episode details and audio streams.
+Use to find podcast episodes and conversations that discussed a topic, such as podcast conversations about AI agents, by searching what was said in the transcripts. This is the entry point: it returns ids the other podcast capabilities take. For every line about one person or company use podcasts/mentions instead.
 
 ### Request
 
@@ -117,47 +116,24 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "6b8eed45d1b0102eeb827add8532b04a718a2a817de114b9d7fb1e470521dfbb",
-      "capability": "podcasts/episodes/search",
-      "error": {
-        "code": "missing_option",
-        "message": "podcasts/episodes/search requires one of semantic_search or keyword_search.",
-        "status": 400
-      },
-      "feedbackRef": "aYhtVEvr-l_",
-      "feedbackToken": "v1.WyI2YjhlZWQ0NWQxYjAxMDJlZWI4MjdhZGQ4NTMyYjA0YTcxOGEyYTgxN2RlMTE0YjlkN2ZiMWU0NzA1MjFkZmJiIiwicGFydGljbGUiLCJwb2RjYXN0cy9lcGlzb2Rlcy9zZWFyY2giLDE3OTcxODA5MD...",
-      "provider": "particle"
+      "episode": {},
+      "segment": {},
+      "windows": [],
+      "match": {},
+      "clips": []
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing the operation execution records and API response metadata. |
-| `alexandria[].alexandriaId` | Unique string identifier for the execution record. |
-| `alexandria[].capability` | The specific capability endpoint invoked, such as podcasts/episodes/search. |
-| `alexandria[].error.code` | Short machine-readable error code identifying the validation or processing failure. |
-| `alexandria[].error.message` | Human-readable explanation of why the search request failed validation. |
-| `alexandria[].error.status` | HTTP status code associated with the execution error, such as 400. |
-| `alexandria[].feedbackRef` | Reference token string used to track and report issues for this specific request. |
-| `alexandria[].provider` | Name of the upstream service provider handling the query. |
-
 ### Notes
 
-- Requests require at least one of `semantic_search` or `keyword_search`; omitting both results in a 400 error.
-- Audio stream URLs and web links are not returned directly; use the resolved `episode.id` with [particle/podcasts-episode](/apis/particle/podcasts-episode) to fetch playback details.
-- To track every spoken mention of a specific person or company rather than topic-ranked segments, use [particle/podcasts-mentions](/apis/particle/podcasts-mentions).
-- Pagination is handled via an opaque `cursor` string, and page sizes can be limited up to the defined `limit` parameter.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

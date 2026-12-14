@@ -2,13 +2,15 @@
 
 `fda/records-complete-response-letters` · data API · FDA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Find CRLs issued in a time window, to a company, for an application or citing a deficiency such as "Form 483" or immunogenicity.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -96,41 +98,41 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results ar...",
-  "last_updated": "2026-08-13",
+  "last_updated": "2026-11-27",
   "letters": [
     {
       "application_numbers": [
-        "BLA761303"
+        "BLA125842"
       ],
       "application_status": "unapproved",
-      "company_name": "Regeneron Pharmaceuticals, Inc.",
-      "excerpt": "…FACILITY INSPECTIONS (1) Following a CGMP inspection of oe , listed in this application, FDA conveyed deficiencies to the representative of the facility. Th...",
-      "fda_center": "CDER",
+      "company_name": "Capricor, Inc.",
+      "excerpt": "…BACKGROUND We recognize that Duchenne muscular dystrophy (DMD) is a rare, progressive, and life- imiting, X-linked neuromuscular disease with a profound imp...",
+      "fda_center": "CBER",
       "fda_offices": [],
-      "letter_date": "2025-07-30",
+      "letter_date": "2026-11-20",
       "letter_type": "COMPLETE RESPONSE",
-      "pdf_url": "https://download.open.fda.gov/crl/CRL_BLA761303_20250730.pdf",
+      "pdf_url": "https://download.open.fda.gov/crl/CRL_BLA125842_20261120.pdf",
       "section_headings": [
-        "FACILITY INSPECTIONS"
+        "BACKGROUND"
       ],
       "signed_by": null,
       "signed_by_title": null,
-      "source_url": "https://api.fda.gov/transparency/crl.json?search=%28application_number%3ABLA%5C+761303*+OR+application_number%3ABL%5C+761303*%29+AND+letter_date%3A%5B2025073...",
+      "source_url": "https://api.fda.gov/transparency/crl.json?search=%28application_number%3ABLA%5C+125842*+OR+application_number%3ABL%5C+125842*%29+AND+letter_date%3A%5B2026112...",
       "submissions": [],
       "text_available": true
     }
   ],
-  "next_skip": null,
-  "observed_at_ms": 1793380055038,
+  "next_skip": 10,
+  "observed_at_ms": 1797196915780,
   "pagination_truncated": false,
   "skip": 0,
-  "source_url": "https://api.fda.gov/transparency/crl.json?search=company_name%3A%22Regeneron%22&sort=letter_date%3Adesc&skip=0&limit=10",
-  "total_matching": 5
+  "source_url": "https://api.fda.gov/transparency/crl.json?sort=letter_date%3Adesc&skip=0&limit=10",
+  "total_matching": 467
 }
 ```
 

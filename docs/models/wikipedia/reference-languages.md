@@ -2,13 +2,15 @@
 
 `wikipedia/reference-languages` · data API · Wikipedia · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.001 per call · **Modes:** sync
+**Price:** about $0.001 per call · **Modes:** sync
 
 List the language codes Wikimedia projects use, with names and writing direction, to choose the language option or build a project identifier.
 
 ## Pricing
 
-- **$0.001 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.001)`
 
 ## Call it
 
@@ -70,15 +72,15 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 [
   {
-    "identifier": "<identifier>",
-    "name": "<name>",
-    "alternate_name": "<alternate_name>",
-    "direction": "<direction>"
+    "alternate_name": "Gagauz",
+    "direction": "ltr",
+    "identifier": "gag",
+    "name": "Gagauz"
   }
 ]
 ```

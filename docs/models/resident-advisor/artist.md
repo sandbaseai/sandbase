@@ -2,13 +2,15 @@
 
 `resident-advisor/artist` · data API · Resident Advisor · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You have an artist id (from `search` or an event's `artists[].id`), an RA slug, or a pasted `https://ra.co/dj/{slug}` URL and need the profile or upcoming dates.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -60,14 +62,11 @@ Same call via the path form: `POST /v1/api/resident-advisor/artist` with the bod
 
 ## Details
 
-Returns profile details and up to 20 upcoming events for a Resident Advisor artist, including their name, biography, country, follower count, and external links. It requires exactly one identifier: an `artist_id`, an RA `slug`, or a full profile `url`. You can also configure the number of returned events using the `events_limit` parameter.
+A Resident Advisor artist profile by numeric id or RA slug: name, image, status, follower and upcoming-event counts, links, country and home area, biography, and up to 20 upcoming events with venue and area time zone.
 
-### Use cases
+### When to use
 
-- Display an artist's biography, country of origin, and follower counts on a booking profile.
-- Fetch an artist's tour schedule using an artist ID obtained from [resident-advisor/search](/apis/resident-advisor/search).
-- Resolve an artist's profile metadata directly from a pasted RA web URL.
-- Extract venue and timezone information for upcoming appearances from an event's artist lineup via [resident-advisor/event](/apis/resident-advisor/event).
+You have an artist id (from `search` or an event's `artists[].id`), an RA slug, or a pasted `https://ra.co/dj/{slug}` URL and need the profile or upcoming dates.
 
 ### Request
 
@@ -91,47 +90,72 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "area": {
+    "id": "23",
+    "name": "Los Angeles",
+    "url_name": "losangeles"
+  },
+  "biography": {
+    "blurb": "Based in Los Angeles, James Axon is a musically studied and deep-digging DJ known for introducing dance floors to new sounds and new music, equally often thr...",
+    "content": "James Axon is a DJ, musician, and creator of the LA-based queer underground party Planet Love, as well as a resident on Dublab with his radio show Hearing Co..."
+  },
+  "country": {
+    "code": "US",
+    "name": "United States of America"
+  },
+  "follower_count": 114,
+  "id": "107433",
+  "image_url": "https://static.ra.co/images/profiles/square/jamesaxon.jpg?dateUpdated=1649162854000",
+  "instagram": "https://www.instagram.com/james_axon_",
+  "name": "James Axon",
+  "observed_at_ms": 1790018820338,
+  "slug": "jamesaxon",
+  "soundcloud": "https://www.soundcloud.com/jamesaxon",
+  "source_url": "https://ra.co/dj/jamesaxon",
+  "status": "REGIONAL",
+  "upcoming_events": [
     {
-      "alexandriaId": "98de763e2d887731882743e51f2b2ff9fed356bf698e2422b4307fe072562e7e",
-      "capability": "events/artist",
-      "error": {
-        "code": "missing_option",
-        "message": "events/artist requires one of artist_id or slug or url.",
-        "status": 400
-      },
-      "feedbackRef": "aBIFT2IeQ6x",
-      "feedbackToken": "v1.WyI5OGRlNzYzZTJkODg3NzMxODgyNzQzZTUxZjJiMmZmOWZlZDM1NmJmNjk4ZTI0MjJiNDMwN2ZlMDcyNTYyZTdlIiwicmEtY28iLCJldmVudHMvYXJ0aXN0IiwxNzk3MTY4MTg5XQ.IlJmcjnMybfRkg7...",
-      "provider": "ra-co"
+      "artists": [
+        {
+          "id": "107433",
+          "name": "James Axon"
+        }
+      ],
+      "cost_display": "0",
+      "date": "2026-09-21",
+      "end_time": "2026-09-22T04:00:00",
+      "id": "2507323",
+      "is_ticketed": false,
+      "source_url": "https://ra.co/events/2507323",
+      "start_time": "2026-09-21T19:00:00",
+      "timezone": "America/New_York",
+      "title": "TELEPORT: 3 YEARS OF TELEMETRY",
+      "venue": {
+        "area": {
+          "country_code": "US",
+          "currency": "USD",
+          "id": "8",
+          "name": "New York City",
+          "timezone": "America/New_York",
+          "url_name": "newyorkcity"
+        },
+        "id": "71292",
+        "name": "Bossa Nova Civic Club",
+        "source_url": "https://ra.co/clubs/71292"
+      }
     }
   ],
-  "creditsCost": 0
+  "upcoming_events_count": 1,
+  "website": null
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | A list containing query execution results, status messages, and response metadata. |
-| `alexandria[].alexandriaId` | The unique internal tracking hash for the request execution. |
-| `alexandria[].capability` | The specific service endpoint that processed the request, such as `events/artist`. |
-| `alexandria[].error` | An object detailing error information if the query failed validation or execution. |
-| `alexandria[].error.code` | A machine-readable error classification string, such as `missing_option`. |
-| `alexandria[].error.message` | A human-readable explanation of why the query failed. |
-| `alexandria[].error.status` | The HTTP status code associated with the error result, such as 400. |
-| `alexandria[].provider` | The data source provider key corresponding to the requested endpoint, such as `ra-co`. |
-
 ### Notes
 
-- Exactly one of `artist_id`, `slug`, or `url` must be provided in the request body; omitting all three will trigger a 400 error.
-- `artist_id` accepts numeric strings up to 12 digits, while `slug` must match `^[A-Za-z0-9_-]{1,80}$`.
-- The `events_limit` parameter controls how many upcoming dates are returned, defaulting to 20.
-- Artist IDs can be located through [resident-advisor/search](/apis/resident-advisor/search) or extracted from individual listings via [resident-advisor/event](/apis/resident-advisor/event).
 - Data comes from Resident Advisor and is returned as the source publishes it.
 
 ### Pricing

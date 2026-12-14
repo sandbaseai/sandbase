@@ -2,13 +2,15 @@
 
 `particle/podcasts-episodes-lookup` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Use when you hold a Spotify or Apple Podcasts episode link, a platform episode id, or an RSS guid and need the Particle episode id to read its transcript.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -62,14 +64,11 @@ Same call via the path form: `POST /v1/api/particle/podcasts-episodes-lookup` wi
 
 ## Details
 
-This API maps external platform identifiers, episode links, and RSS GUIDs to Particle episode identifiers. It requires the identifier string and, when using bare IDs rather than URLs, the corresponding platform parameter. The returned records confirm transcript availability status and provide the episode ID needed for downstream endpoints.
+One result per identifier passed, echoing it beside the matched episode, whose transcript_status says whether its transcript can be read yet. An unresolved identifier has no episode field.
 
-### Use cases
+### When to use
 
-- Resolve Spotify or Apple Podcasts episode URLs into Particle IDs to fetch transcripts with particle/podcasts-transcript.
-- Check whether an episode's transcript is already available or if it must be requested.
-- Look up podcast episodes in bulk using hosting platform IDs from Omny, Megaphone, Acast, or Art19.
-- Match podcast feed items directly by their exact RSS GUID string.
+Use when you hold a Spotify or Apple Podcasts episode link, a platform episode id, or an RSS guid and need the Particle episode id to read its transcript. A transcript_status of transcribed means the transcript can be read now; requestable means it has not been transcribed yet. Guids match exactly as supplied.
 
 ### Request
 
@@ -91,47 +90,23 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "results": [
     {
-      "alexandriaId": "83834d218e089a5b2bce03a602fe6f995f8a6af6825788c3c865b2c799950b0f",
-      "capability": "podcasts/episodes/lookup",
-      "error": {
-        "code": "invalid_option",
-        "message": "platform is required for an identifier that is not an episode link: <identifier>.",
-        "status": 400
-      },
-      "feedbackRef": "actLVR0LBsr",
-      "feedbackToken": "v1.WyI4MzgzNGQyMThlMDg5YTViMmJjZTAzYTYwMmZlNmY5OTVmOGE2YWY2ODI1Nzg4YzNjODY1YjJjNzk5OTUwYjBmIiwicGFydGljbGUiLCJwb2RjYXN0cy9lcGlzb2Rlcy9sb29rdXAiLDE3OTcxODA5MT...",
-      "provider": "particle"
+      "identifier": "<identifier>",
+      "episode": {},
+      "episode.id": "<episode.id>",
+      "episode.transcript_status": "<episode.transcript_status>"
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing lookup results, statuses, or error objects for the submitted request. |
-| `alexandria[].alexandriaId` | Unique hex-encoded string identifying the execution record for this lookup call. |
-| `alexandria[].capability` | Identifies the API capability executed, set to podcasts/episodes/lookup. |
-| `alexandria[].error.code` | Machine-readable error type, such as invalid_option when parameter requirements are unmet. |
-| `alexandria[].error.message` | Text description explaining the reason for the error. |
-| `alexandria[].error.status` | HTTP-standard numeric status code for the error. |
-| `alexandria[].feedbackRef` | Alphanumeric tracking reference for tracing or reporting issues with the call. |
-| `alexandria[].provider` | Namespace of the provider handling the request, typically particle. |
-
 ### Notes
 
-- The identifier parameter accepts up to 100 comma-separated links or IDs per request.
-- The platform parameter is required for bare IDs, but can be omitted if all supplied identifiers are Spotify or Apple Podcasts URLs.
-- Supported platform values include apple, itunes, spotify, youtube, guid, podcastindex, megaphone, omny, acast, and art19.
-- Resolved Particle episode IDs can be passed directly to [particle/podcasts-transcript](/apis/particle/podcasts-transcript) or [particle/podcasts-episode](/apis/particle/podcasts-episode).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

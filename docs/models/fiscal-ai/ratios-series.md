@@ -2,13 +2,15 @@
 
 `fiscal-ai/ratios-series` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Call for valuation, margin and leverage ratios already computed against the reported statements, rather than recomputing them from financials and risking a different denominator.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -67,13 +69,11 @@ Same call via the path form: `POST /v1/api/fiscal-ai/ratios-series` with the bod
 
 ## Details
 
-The Fiscal.ai Ratios Series API provides historical valuation, margin, and leverage ratios calculated across reporting periods for a specific company. Requests require at least one valid company identifier, such as `fscl`, `companyKey`, `ticker`, or `cik`. Optional parameters allow filtering by period type, target currency, or specific ratio ID.
+Every supported ratio for a company, per reporting period. Dictionary and periods arrive together as one body, as with the statements.
 
-### Use cases
+### When to use
 
-- Retrieve historical operating and gross margin trends across consecutive annual reporting periods.
-- Evaluate changes in leverage and solvency ratios without manually recalculating balance sheet denominators.
-- Monitor quarterly return on equity and return on assets metrics for comparative financial modeling.
+Call for valuation, margin and leverage ratios already computed against the reported statements, rather than recomputing them from financials and risking a different denominator.
 
 ### Request
 
@@ -104,47 +104,17 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "3caf19cbda77d7b7949deeee13a7b64ee873b29047f33e403abf3b9fc4fbe8b5",
-      "capability": "ratios/series",
-      "error": {
-        "code": "missing_option",
-        "message": "ratios/series requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
-        "status": 400
-      },
-      "feedbackRef": "a-T9Dk2dgl0",
-      "feedbackToken": "v1.WyIzY2FmMTljYmRhNzdkN2I3OTQ5ZGVlZWUxM2E3YjY0ZWU4NzNiMjkwNDdmMzNlNDAzYWJmM2I5ZmM0ZmJlOGI1IiwiZmlzY2FsLWFpIiwicmF0aW9zL3NlcmllcyIsMTc5NzE1MDU2OV0.azXEO6iw85...",
-      "provider": "fiscal-ai"
-    }
-  ],
-  "creditsCost": 0
+  "metrics": [],
+  "data": []
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | Array containing response objects from the provider execution. |
-| `alexandria[].alexandriaId` | Unique hex-encoded string identifying the execution trace for the request. |
-| `alexandria[].capability` | The specific endpoint or capability executed, here returning `ratios/series`. |
-| `alexandria[].error` | Object containing error details if the request failed or was improperly parameterized. |
-| `alexandria[].error.code` | Machine-readable string categorizing the error, such as `missing_option`. |
-| `alexandria[].error.message` | Human-readable description explaining why the request failed and which required options are missing. |
-| `alexandria[].error.status` | HTTP status code representing the error condition, such as 400. |
-| `alexandria[].provider` | Identifier string of the downstream data provider, returning `fiscal-ai`. |
-
 ### Notes
 
-- At least one primary identifier is strictly required: `fscl`, `companyKey`, `ticker` (with `exchange`), `cusip`, `isin`, `figi`, or `cik`.
-- The `periodType` parameter accepts a comma-separated list of values such as `annual`, `quarterly`, `semi-annual`, `ltm`, `ytd`, or `latest`, defaulting to `annual`.
-- To look up valid identifiers for the `ratioId` filter parameter, use the [fiscal-ai/metrics-ratios-list](/apis/fiscal-ai/metrics-ratios-list) endpoint.
-- For daily valuation metrics rather than per-period reporting figures, see [fiscal-ai/ratios-daily](/apis/fiscal-ai/ratios-daily).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

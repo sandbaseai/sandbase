@@ -2,13 +2,15 @@
 
 `fiscal-ai/financials-balance-sheet` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.002 per call · **Modes:** sync
+**Price:** about $0.002 per call · **Modes:** sync
 
 Call when comparing companies, screening, or computing anything that has to mean the same thing across two filers.
 
 ## Pricing
 
-- **$0.002 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.002)`
 
 ## Call it
 
@@ -68,14 +70,11 @@ Same call via the path form: `POST /v1/api/fiscal-ai/financials-balance-sheet` w
 
 ## Details
 
-This API returns standardized balance sheet data, mapping reported assets, liabilities, and equity items onto a common cross-company schema. Each request requires at least one company identifier, such as a Fiscal.ai ID (`fscl`), ticker with exchange, CIK, or a security identifier like ISIN or CUSIP. Output values represent the latest reported or restated figures rather than point-in-time snapshots.
+Balance sheet mapped onto a common schema - assets, liabilities and equity - so figures line up across companies. The dictionary and the periods arrive together as one body; a period's values are keyed by the metric ids in `metrics`.
 
-### Use cases
+### When to use
 
-- Compare balance sheet leverage and capital structure metrics across companies operating under different reporting templates.
-- Screen for companies that meet specific liquidity, working capital, or asset thresholds across multiple global exchanges.
-- Audit standardized financial metrics by inspecting the original as-reported line items mapped behind each figure.
-- Extract latest restated annual or quarterly balance sheet histories for fundamental valuation models.
+Call when comparing companies, screening, or computing anything that has to mean the same thing across two filers. The mapping is visible: each standardized metric names the as-reported lines behind it, so a surprising figure can be traced rather than trusted. Values are the latest on file, not point-in-time: there is no as-of or vintage option, so when a later filing restates a period, the response returns the restated figure. `isRestated` flags such a period and `lastSourceFilingDate` names the filing it was last sourced from.
 
 ### Request
 
@@ -107,48 +106,18 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "763e1be21d69b64e7c30ba0d6867ac139590ecbdbd9b7d2ca81c33239670639b",
-      "capability": "financials/balance-sheet",
-      "error": {
-        "code": "missing_option",
-        "message": "financials/balance-sheet requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
-        "status": 400
-      },
-      "feedbackRef": "aWuGLrzsDMc",
-      "feedbackToken": "v1.WyI3NjNlMWJlMjFkNjliNjRlN2MzMGJhMGQ2ODY3YWMxMzk1OTBlY2JkYmQ5YjdkMmNhODFjMzMyMzk2NzA2MzliIiwiZmlzY2FsLWFpIiwiZmluYW5jaWFscy9iYWxhbmNlLXNoZWV0IiwxNzk3MTUwNT...",
-      "provider": "fiscal-ai"
-    }
-  ],
-  "creditsCost": 0
+  "reportingTemplate": "<reportingTemplate>",
+  "metrics": [],
+  "data": []
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | Array of result envelopes containing response metadata, status details, or error payloads for the requested operation. |
-| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier generated for the specific API transaction. |
-| `alexandria[].capability` | The specific capability invoked by the request, represented here as `financials/balance-sheet`. |
-| `alexandria[].error` | Object containing error details returned when a required parameter is missing or an execution failure occurs. |
-| `alexandria[].error.code` | Machine-readable string categorizing the error, such as `missing_option`. |
-| `alexandria[].error.message` | Human-readable explanation of why the request failed and which input identifiers were expected. |
-| `alexandria[].error.status` | Standard HTTP error status code representing the outcome of the request, such as 400. |
-| `alexandria[].feedbackRef` | Short diagnostic string used to reference this specific execution for support and tracing. |
-| `alexandria[].provider` | Name of the upstream data engine providing the financial balance sheet figures, returned as `fiscal-ai`. |
-
 ### Notes
 
-- Requests fail with HTTP 400 if you do not supply at least one valid identifier: `fscl`, `companyKey`, `ticker` (with `exchange`), `cusip`, `isin`, `figi`, or `cik`.
-- If point-in-time original filings without restatements are required, query [fiscal-ai/financials-balance-sheet-as-reported](/apis/fiscal-ai/financials-balance-sheet-as-reported) instead.
-- Period filters accept comma-separated tokens including `annual`, `quarterly`, `semi-annual`, `ltm`, `ytd`, and `latest`, defaulting to `annual` when omitted.
-- Currency conversion is supported by passing an ISO 4217 code into `currency`; otherwise, metrics are returned in the entity's native filing currency.
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

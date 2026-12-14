@@ -2,13 +2,15 @@
 
 `fiscal-ai/financials-income-statement-as-reported` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.06 per call · **Modes:** sync
+**Price:** about $0.06 per call · **Modes:** sync
 
 Call when fidelity to the filing matters more than comparability: the labels and groupings are the company's own, so two companies cannot be lined up against each other.
 
 ## Pricing
 
-- **$0.06 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.06)`
 
 ## Call it
 
@@ -66,14 +68,11 @@ Same call via the path form: `POST /v1/api/fiscal-ai/financials-income-statement
 
 ## Details
 
-Returns income statement line items exactly as reported by a company in its regulatory filings, preserving original labels and groupings. Each response provides a metrics dictionary alongside periods keyed by metric identifiers, reflecting the latest figures on file including any restatements. Requests require at least one company identifier, such as `fscl`, `companyKey`, `ticker`, `cik`, `isin`, `cusip`, or `figi`.
+Income statement line items exactly as the company disclosed them - revenue, costs and earnings - under its own labels. The dictionary and the periods arrive together as one body; a period's values are keyed by the metric ids in `metrics`, so neither half is readable alone.
 
-### Use cases
+### When to use
 
-- Verify specific income statement disclosures and line-item descriptions against original regulatory filings.
-- Trace reported revenue and expense breakdowns back to source filing pages via embedded document links.
-- Monitor restatements in historic accounting periods using `isRestated` flags and filing dates.
-- Inspect unique company-specific operational metrics that are excluded from standardized financial models.
+Call when fidelity to the filing matters more than comparability: the labels and groupings are the company's own, so two companies cannot be lined up against each other. Use the standardized view for that. Each value carries a link back to the filing page it came from. Values are the latest on file, not point-in-time: there is no as-of or vintage option, so when a later filing restates a period, the response returns the restated figure. `isRestated` flags such a period and `lastSourceFilingDate` names the filing it was last sourced from.
 
 ### Request
 
@@ -103,48 +102,17 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "1bea998725e74e20b834ab2eb1bda91d37d05a42ed76c41f6010be0e1ba6d0fd",
-      "capability": "financials/income-statement-as-reported",
-      "error": {
-        "code": "missing_option",
-        "message": "financials/income-statement-as-reported requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
-        "status": 400
-      },
-      "feedbackRef": "aSAlTIR7eKa",
-      "feedbackToken": "v1.WyIxYmVhOTk4NzI1ZTc0ZTIwYjgzNGFiMmViMWJkYTkxZDM3ZDA1YTQyZWQ3NmM0MWY2MDEwYmUwZTFiYTZkMGZkIiwiZmlzY2FsLWFpIiwiZmluYW5jaWFscy9pbmNvbWUtc3RhdGVtZW50LWFzLXJlcG...",
-      "provider": "fiscal-ai"
-    }
-  ],
-  "creditsCost": 0
+  "metrics": [],
+  "data": []
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing the capability execution results or error details for the query. |
-| `alexandria[].alexandriaId` | Unique tracking hash assigned to this specific execution request. |
-| `alexandria[].capability` | The specific API capability invoked, in this case `financials/income-statement-as-reported`. |
-| `alexandria[].error` | Object containing error details returned when required parameters are missing or invalid. |
-| `alexandria[].error.code` | Machine-readable string identifier for the error, such as `missing_option`. |
-| `alexandria[].error.message` | Human-readable explanation describing the cause of the request failure. |
-| `alexandria[].error.status` | Standard HTTP status code corresponding to the error, such as 400. |
-| `alexandria[].feedbackRef` | Short reference string used to identify this transaction in support or feedback inquiries. |
-| `alexandria[].feedbackToken` | Signed token encoding request metadata for debugging and feedback processing. |
-
 ### Notes
 
-- Requires at least one entity identifier: `fscl`, `companyKey`, `ticker` (with `exchange`), `cusip`, `isin`, `figi`, or `cik`.
-- Labels and structures match the company's disclosure directly and cannot be compared across different entities; use [fiscal-ai/financials-income-statement](/apis/fiscal-ai/financials-income-statement) for standardized comparison across companies.
-- Values represent the latest reported data on file rather than point-in-time snapshots; restated periods are marked by `isRestated` and reference `lastSourceFilingDate`.
-- `periodType` filters by period frequency (`annual`, `quarterly`, `semi-annual`, `ltm`, `ytd`, `latest`) and defaults to `annual`.
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

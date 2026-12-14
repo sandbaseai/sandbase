@@ -2,13 +2,15 @@
 
 `workable/employer-job` · data API · Workable · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Full text, application link and application questions for a job listed by employer_jobs.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -59,14 +61,11 @@ Same call via the path form: `POST /v1/api/workable/employer-job` with the body 
 
 ## Details
 
-This API retrieves complete job posting details from a Workable employer careers page, including HTML descriptions, requirements, benefits, location metadata, and application questions. It requires either a job URL or a combination of the employer account identifier and the 10-character job shortcode. The endpoint operates in read-only mode and does not submit applications.
+One posting on an employer's Workable careers page by account and shortcode, or a pasted apply.workable.com/<account>/j/<SHORTCODE>/ URL (application page included), apply.workable.com/j/<SHORTCODE> short link, or legacy <account>.workable.com/jobs/<id> link: full HTML description, requirements and benefits, locations, department, work type, post date, posting and application URLs, and the application form's questions.
 
-### Use cases
+### When to use
 
-- Extracting full HTML job descriptions and candidate requirements from specific Workable postings.
-- Cataloging the application questions and custom screening fields required by an employer.
-- Verifying location, department, and work-type classifications for individual job requisitions.
-- Resolving legacy or shortlink Workable URLs into direct posting and application links.
+Full text, application link and application questions for a job listed by employer_jobs. Read only: it never submits an application.
 
 ### Request
 
@@ -89,47 +88,69 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "account": "blueground",
+  "account_uid": "91dbb93a-9802-4b3d-89b7-80e7243d0ba2",
+  "application_form": [
     {
-      "alexandriaId": "4287d1fd96f8ec16522fc8b898ec7b396aa55ac9fb5ed574079973bce035b598",
-      "capability": "jobs/employer_job",
-      "error": {
-        "code": "missing_option",
-        "message": "jobs/employer_job requires one of account or shortcode or url.",
-        "status": 400
-      },
-      "feedbackRef": "ajlfSmAF6Ve",
-      "feedbackToken": "v1.WyI0Mjg3ZDFmZDk2ZjhlYzE2NTIyZmM4Yjg5OGVjN2IzOTZhYTU1YWM5ZmI1ZWQ1NzQwNzk5NzNiY2UwMzViNTk4Iiwid29ya2FibGUiLCJqb2JzL2VtcGxveWVyX2pvYiIsMTc5NzE1MDYzNF0.mQ67y7...",
-      "provider": "workable"
+      "fields": [
+        {
+          "file_types": null,
+          "helper": null,
+          "id": "firstname",
+          "label": "First name",
+          "max_length": 127,
+          "options": null,
+          "required": true,
+          "type": "text"
+        }
+      ],
+      "name": "Personal information"
     }
   ],
-  "creditsCost": 0
+  "application_url": "https://apply.workable.com/blueground/j/F31313C213/apply/",
+  "benefits_html": "<p><strong>our Benefits:</strong></p><ul> <li>Competitive salary &amp; up to 15% annual bonus</li> <li>Flexible Paid Time Off</li> <li>Group Health Insurance...",
+  "code": null,
+  "departments": [
+    "City Core"
+  ],
+  "description_html": "<h3>🌍 Redefining how people live.</h3><p>At <strong>Blueground,</strong> we believe that when your base is reliable, the world opens up. That’s why we’re bui...",
+  "id": 4813321,
+  "language": "en",
+  "location": {
+    "city": "Athens",
+    "country": "Greece",
+    "country_code": "GR",
+    "region": "Attica"
+  },
+  "locations": [
+    {
+      "city": "Athens",
+      "country": "Greece",
+      "country_code": "GR",
+      "region": "Attica"
+    }
+  ],
+  "observed_at_ms": 1789390000000,
+  "published_at": "2025-04-23T00:00:00.000Z",
+  "remote": false,
+  "requirements_html": "<ul><li>2–3 years of experience in a supervisory or team lead role—ideally in field ops, facilities, hospitality, or housekeeping</li></ul><ul> <li>Comfortab...",
+  "shortcode": "F31313C213",
+  "source": "workable.com",
+  "state": "published",
+  "terms_url": "https://www.workable.com/terms",
+  "title": "PitStop Leader (Maintenance Technician)",
+  "url": "https://apply.workable.com/blueground/j/F31313C213/",
+  "workplace": "on_site",
+  "worktype": "full"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of response objects containing query execution details, errors, and metadata. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the request execution. |
-| `alexandria[].capability` | The specific service capability that handled the request, here jobs/employer_job. |
-| `alexandria[].error.code` | Machine-readable error classification string returned when a request fails. |
-| `alexandria[].error.message` | Text explanation detailing why the request failed or what parameters were missing. |
-| `alexandria[].error.status` | Standard HTTP status code integer representing the error. |
-| `alexandria[].feedbackRef` | Short alphanumeric reference code assigned to this execution for troubleshooting. |
-| `alexandria[].feedbackToken` | Signed token string encoding request context and timestamp data. |
-| `alexandria[].provider` | The upstream platform serving the underlying data, set to workable. |
-
 ### Notes
 
-- Requests must include either a valid `url` parameter or both an `account` name and a 10-character hexadecimal `shortcode`.
-- Shortcodes and account names can be retrieved in bulk using [workable/employer-jobs](/apis/workable/employer-jobs).
-- Supported URL patterns include `apply.workable.com/<account>/j/<shortcode>/`, shortlinks matching `apply.workable.com/j/<shortcode>`, and legacy `<account>.workable.com/jobs/<id>` formats.
 - Data comes from Workable and is returned as the source publishes it.
 
 ### Pricing

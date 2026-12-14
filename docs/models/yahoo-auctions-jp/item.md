@@ -2,13 +2,15 @@
 
 `yahoo-auctions-jp/item` · data API · Yahoo! Auctions Japan · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Full detail for an auction id from search or a pasted auctions.yahoo.co.jp / page.auctions.yahoo.co.jp listing URL.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -60,14 +62,11 @@ Same call via the path form: `POST /v1/api/yahoo-auctions-jp/item` with the body
 
 ## Details
 
-This API retrieves detailed data for a single Yahoo! Auctions Japan listing, including pricing, bid counts, item condition, descriptions, media, seller information, and shipping options. Requests require either an auction ID or a full auction listing URL. It can also return destination-specific shipping fee calculations and recommended related listings.
+One Yahoo! Auctions listing by auction id or listing URL: title, status (open|closed), current/final price, buy-now price, bids, times, condition, description, images, category and brand paths, seller profile and rating, shipping methods and payment options. Optionally adds the shipping fee table for a destination prefecture and related listings.
 
-### Use cases
+### When to use
 
-- Retrieve complete product descriptions and high-resolution image URLs for a specific auction listing.
-- Check the real-time bid count, open/closed status, and current price of an item found via search.
-- Calculate shipping costs to a specific Japanese prefecture using a JIS prefecture code.
-- Inspect seller ratings and available payment methods before placing an automated bid or tracking a listing.
+Full detail for an auction id from search or a pasted auctions.yahoo.co.jp / page.auctions.yahoo.co.jp listing URL.
 
 ### Request
 
@@ -91,48 +90,98 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "auction_id": "b1247722169",
+  "bid_count": 1,
+  "bidder_count": 1,
+  "brand_path": [
     {
-      "alexandriaId": "193f41c3a4413ed13349e1517c80588ac4563b20f67c81b8a60794b37ca90386",
-      "capability": "listings/item",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: provide exactly one of auction_id or url",
-        "status": 400
-      },
-      "feedbackRef": "aqIEsf7fSzy",
-      "feedbackToken": "v1.WyIxOTNmNDFjM2E0NDEzZWQxMzM0OWUxNTE3YzgwNTg4YWM0NTYzYjIwZjY3YzgxYjhhNjA3OTRiMzdjYTkwMzg2IiwiYXVjdGlvbnMteWFob28tY28tanAiLCJsaXN0aW5ncy9pdGVtIiwxNzk3MTY3Nz...",
-      "provider": "auctions-yahoo-co-jp",
-      "providerRequestId": "24ff5676-d0d9-4db7-bc34-82bbc835b7bd",
-      "workflowRunId": "24ff5676-d0d9-4db7-bc34-82bbc835b7bd"
+      "id": 101345,
+      "name": "ニコン"
     }
   ],
-  "creditsCost": 0
+  "buy_now_price": 24000,
+  "category_path": [
+    {
+      "id": 0,
+      "name": "オークション"
+    }
+  ],
+  "charge_for_shipping": "winner",
+  "condition": "目立った傷や汚れなし",
+  "country": "JP",
+  "currency": "JPY",
+  "description_html": "ニコンFマウント用広角ズーム<SPAN STYLE=\" \">レンズ&nbsp;「AF-S NIKKOR 18-35mm f/3.5-4.5G ED」&nbsp;です。</SPAN><DIV>フルサイズようのレンズですが、ＡＰＳーＣフォーマットのカメラにも装着しても<SPAN STYLE=\" \">軽量なので取り回し...",
+  "description_text": "ニコンFマウント用広角ズームレンズ 「AF-S NIKKOR 18-35mm f/3.5-4.5G ED」 です。\nフルサイズようのレンズですが、ＡＰＳーＣフォーマットのカメラにも装着しても軽量なので取り回しは良いです。\n外観目立つキズや打痕、塗装剥がれ、スレ等ありません。\nレンズ内も、キズ、カビ、クモリ等なく、...",
+  "end_time": "2026-10-10T00:01:19+09:00",
+  "highest_bidders_total": 1,
+  "images": [
+    {
+      "height": 696,
+      "thumbnail_url": "https://auc-pctr.c.yimg.jp/i/auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0210/user/f84677dcdc16b2417d018d167862b960fee70a2cb17cc77776a005db...",
+      "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0210/user/f84677dcdc16b2417d018d167862b960fee70a2cb17cc77776a005db16825ea8/i-img1200x69...",
+      "width": 1200
+    }
+  ],
+  "init_price": 22000,
+  "is_automatic_extension": false,
+  "is_early_closing": true,
+  "is_fleamarket": false,
+  "is_offer": false,
+  "is_worldwide_delivery": false,
+  "left_time_seconds": -3534071.796,
+  "observed_at_ms": 1795092150894,
+  "payment": {
+    "credit_card": true,
+    "net_bank": true,
+    "paypay": true
+  },
+  "price": 24000,
+  "qa": {
+    "answered": 0,
+    "unanswered": 0
+  },
+  "quantity": 1,
+  "related_items": null,
+  "seller": {
+    "display_name": "ois********",
+    "good_rating": "99.5%",
+    "is_ekyc_verified": false,
+    "is_store": false,
+    "listings_url": "https://auctions.yahoo.co.jp/seller/9jcQUKebFGczJZLsPU7wMH4WLBWWZ?user_type=c",
+    "prefecture": "群馬県",
+    "prefecture_code": "10",
+    "rating_count": 1970,
+    "user_id": "9jcQUKebFGczJZLsPU7wMH4WLBWWZ"
+  },
+  "ship_schedule": "支払い手続きから1～2日で発送",
+  "shipping": {
+    "methods": [
+      {
+        "id": "YAMATO_TAKKYUBIN_EASY",
+        "is_flat_fee": false,
+        "is_official_delivery": true,
+        "name": "おてがる配送宅急便"
+      }
+    ],
+    "size": "TO_60CM",
+    "weight": "TO_2KG"
+  },
+  "shipping_fees": null,
+  "start_time": "2026-10-09T19:30:32+09:00",
+  "status": "closed",
+  "tax_rate": null,
+  "title": "ニコンレンズ「AF-S NIKKOR 18-35mm f/3.5-4.5G ED」美品",
+  "url": "https://auctions.yahoo.co.jp/jp/auction/b1247722169",
+  "watch_count": 1
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing the execution results and response details for the requested listing operation. |
-| `alexandria[].alexandriaId` | Unique internal identifier string assigned to the execution record. |
-| `alexandria[].capability` | The specific operation executed by the service, such as 'listings/item'. |
-| `alexandria[].error.code` | Error classification code, such as 'invalid_option' when parameters are missing or malformed. |
-| `alexandria[].error.message` | Text description explaining why the request failed or was rejected. |
-| `alexandria[].error.status` | HTTP status code integer representing the error, such as 400 for bad input. |
-| `alexandria[].provider` | Platform identifier string representing the target data source, such as 'auctions-yahoo-co-jp'. |
-| `creditsCost` | Integer cost in service credits deducted for executing this API call. |
-
 ### Notes
 
-- You must supply exactly one of 'auction_id' or 'url' in the request; passing neither or both results in a 400 error.
-- Auction IDs prefixed with 'z' belong to Yahoo! Flea Market items and will return an 'invalid_input' error instead of auction details; use IDs obtained from [yahoo-auctions-jp/search](/apis/yahoo-auctions-jp/search).
-- To calculate localized delivery fees, pass a JIS numerical prefecture code (e.g., 13 for Tokyo) in 'shipping_prefecture_code'.
 - Data comes from Yahoo Auctions Japan and is returned as the source publishes it.
 
 ### Pricing

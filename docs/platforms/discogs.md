@@ -4,12 +4,12 @@ Call 7 Discogs endpoints through SandBase with one API key: no separate account,
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`discogs/artist`](../models/discogs/artist.md) | One Discogs artist or group by artist ID: name, real name, profile text, name variations, aliases, members (for groups) or groups (for… | $0.01 per call |
-| [`discogs/artist-releases`](../models/discogs/artist-releases.md) | Releases by an artist (their discography as Discogs credits it), one page at a time: masters and standalone releases as discogs.com groups… | $0.01 per call |
-| [`discogs/label`](../models/discogs/label.md) | One Discogs label by label ID: name, profile, contact info, parent label, sublabels, external URLs and images. | $0.01 per call |
-| [`discogs/label-releases`](../models/discogs/label-releases.md) | A label's catalog, one page at a time: one row per catalog number, shown by its first release, with artist, title, format and year, in… | $0.01 per call |
-| [`discogs/master`](../models/discogs/master.md) | One Discogs master release (the grouping of all pressings of the same album or single) by master ID: title, artists, original year, main… | $0.01 per call |
-| [`discogs/release`](../models/discogs/release.md) | One Discogs release (a specific pressing or edition) by release ID: artists, labels with catalog numbers, companies and pressing plants,… | $0.01 per call |
+| [`discogs/artist`](../models/discogs/artist.md) | One Discogs artist or group by artist ID: name, real name, profile text, name variations, aliases, members (for groups) or groups (for… | about $0.01 per call |
+| [`discogs/artist-releases`](../models/discogs/artist-releases.md) | Releases by an artist (their discography as Discogs credits it), one page at a time: masters and standalone releases as discogs.com groups… | about $0.01 per call |
+| [`discogs/label`](../models/discogs/label.md) | One Discogs label by label ID: name, profile, contact info, parent label, sublabels, external URLs and images. | about $0.01 per call |
+| [`discogs/label-releases`](../models/discogs/label-releases.md) | A label's catalog, one page at a time: one row per catalog number, shown by its first release, with artist, title, format and year, in… | about $0.01 per call |
+| [`discogs/master`](../models/discogs/master.md) | One Discogs master release (the grouping of all pressings of the same album or single) by master ID: title, artists, original year, main… | about $0.01 per call |
+| [`discogs/release`](../models/discogs/release.md) | One Discogs release (a specific pressing or edition) by release ID: artists, labels with catalog numbers, companies and pressing plants,… | about $0.01 per call |
 | [`discogs/search`](../models/discogs/search.md) | Search the Discogs database for releases, masters, artists or labels by free text, artist, release title, track, label, catalog number or… | $0.01 per call |
 
 ## Quick start

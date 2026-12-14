@@ -2,13 +2,15 @@
 
 `influencers-club/dictionary-yt-topics` · data API · Influencers.club · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.001 per call · **Modes:** sync
+**Price:** about $0.001 per call · **Modes:** sync
 
 Youtube Topics.
 
 ## Pricing
 
-- **$0.001 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.001)`
 
 ## Call it
 
@@ -78,6 +80,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ```json
 [
   {
+    "filter": "youtube_topics",
     "sub_topic_details": [
       "Action game"
     ],

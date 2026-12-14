@@ -4,15 +4,15 @@ Call 9 SAM.gov endpoints through SandBase with one API key: no separate account,
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`sam-gov/detail`](../models/sam-gov/detail.md) | Fetch one US federal tender or solicitation (SAM.gov contract opportunity) by its 32-character notice id (the id in… | $0.01 per call |
-| [`sam-gov/entities-changes`](../models/sam-gov/entities-changes.md) | Collect registrations updated since the last run. | $0.01 per call |
-| [`sam-gov/entities-get`](../models/sam-gov/entities-get.md) | You have UEIs or CAGE codes and want the registration records. | $0.01 per call |
-| [`sam-gov/entities-search`](../models/sam-gov/entities-search.md) | Find registrants by name, NAICS or state; use entities_get when you already have a UEI or CAGE. | $0.01 per call |
-| [`sam-gov/entities-status`](../models/sam-gov/entities-status.md) | Learn whether a new monthly entity extract was published and get its URL, size, hash and record count before downloading it elsewhere. | $0.01 per call |
-| [`sam-gov/exclusions-get`](../models/sam-gov/exclusions-get.md) | Look up one exclusion record, or check whether a registrant is excluded. | $0.01 per call |
-| [`sam-gov/exclusions-list`](../models/sam-gov/exclusions-list.md) | Collect every active exclusion, or one classification, in pages. | $0.01 per call |
-| [`sam-gov/exclusions-status`](../models/sam-gov/exclusions-status.md) | Check for a new daily exclusions snapshot before exclusions_list, or to pin a publication. | $0.01 per call |
-| [`sam-gov/search`](../models/sam-gov/search.md) | Search US federal procurement tenders on SAM.gov: open solicitations, RFPs, RFQs, sources sought, presolicitations, special notices and… | $0.01 per call |
+| [`sam-gov/detail`](../models/sam-gov/detail.md) | Fetch one US federal tender or solicitation (SAM.gov contract opportunity) by its 32-character notice id (the id in… | about $0.01 per call |
+| [`sam-gov/entities-changes`](../models/sam-gov/entities-changes.md) | Collect registrations updated since the last run. | about $0.01 per call |
+| [`sam-gov/entities-get`](../models/sam-gov/entities-get.md) | You have UEIs or CAGE codes and want the registration records. | about $0.01 per call |
+| [`sam-gov/entities-search`](../models/sam-gov/entities-search.md) | Find registrants by name, NAICS or state; use entities_get when you already have a UEI or CAGE. | about $0.01 per call |
+| [`sam-gov/entities-status`](../models/sam-gov/entities-status.md) | Learn whether a new monthly entity extract was published and get its URL, size, hash and record count before downloading it elsewhere. | about $0.01 per call |
+| [`sam-gov/exclusions-get`](../models/sam-gov/exclusions-get.md) | Look up one exclusion record, or check whether a registrant is excluded. | about $0.01 per call |
+| [`sam-gov/exclusions-list`](../models/sam-gov/exclusions-list.md) | Collect every active exclusion, or one classification, in pages. | about $0.01 per call |
+| [`sam-gov/exclusions-status`](../models/sam-gov/exclusions-status.md) | Check for a new daily exclusions snapshot before exclusions_list, or to pin a publication. | about $0.01 per call |
+| [`sam-gov/search`](../models/sam-gov/search.md) | Search US federal procurement tenders on SAM.gov: open solicitations, RFPs, RFQs, sources sought, presolicitations, special notices and… | about $0.01 per call |
 
 ## Quick start
 

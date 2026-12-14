@@ -2,13 +2,15 @@
 
 `world-bank/countries` · data API · World Bank · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Resolve country codes for `data`, or enumerate the members of a region or income group.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -92,49 +94,45 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "aggregates_excluded": 0,
   "next_page": null,
-  "observed_at_ms": 1789999351501,
+  "observed_at_ms": 1797196887564,
   "page": 1,
   "pages": 1,
   "per_page": 300,
   "records": [
     {
-      "admin_region": {
-        "id": "SSA",
-        "iso2_code": "ZF",
-        "name": "Sub-Saharan Africa (excluding high income)"
-      },
-      "capital_city": "Bujumbura",
-      "country_id": "BDI",
+      "admin_region": null,
+      "capital_city": "Oranjestad",
+      "country_id": "ABW",
       "income_level": {
-        "id": "LIC",
-        "iso2_code": "XM",
-        "name": "Low income"
+        "id": "HIC",
+        "iso2_code": "XD",
+        "name": "High income"
       },
       "is_aggregate": false,
-      "iso2_code": "BI",
-      "latitude": -3.3784,
+      "iso2_code": "AW",
+      "latitude": 12.5167,
       "lending_type": {
-        "id": "IDX",
-        "iso2_code": "XI",
-        "name": "IDA"
+        "id": "LNX",
+        "iso2_code": "XX",
+        "name": "Not classified"
       },
-      "longitude": 29.3639,
-      "name": "Burundi",
+      "longitude": -70.0167,
+      "name": "Aruba",
       "region": {
-        "id": "SSF",
-        "iso2_code": "ZG",
-        "name": "Sub-Saharan Africa"
+        "id": "LCN",
+        "iso2_code": "ZJ",
+        "name": "Latin America & Caribbean"
       }
     }
   ],
-  "source_url": "https://api.worldbank.org/v2/country?format=json&per_page=300&page=1&region=SSF&incomeLevel=LIC",
-  "total": 21,
+  "source_url": "https://api.worldbank.org/v2/country?format=json&per_page=300&page=1",
+  "total": 296,
   "warnings": []
 }
 ```

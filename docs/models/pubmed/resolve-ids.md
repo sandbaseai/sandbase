@@ -2,13 +2,15 @@
 
 `pubmed/resolve-ids` · data API · PubMed · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Turn a DOI into a PMID before calling `article`, or a PMID into a PMCID before calling `full_text`.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -64,14 +66,11 @@ Same call via the path form: `POST /v1/api/pubmed/resolve-ids` with the body abo
 
 ## Details
 
-This API converts article identifiers between PMIDs, PMCIDs, DOIs, and NIHMS manuscript IDs using the PMC ID Converter. It requires an array of up to 200 identifiers of a single type, with an optional identifier type parameter if the format cannot be automatically inferred.
+Convert between PMIDs, PMCIDs, DOIs and NIHMS manuscript ids with the PMC ID Converter API (ep-25), up to 200 ids per call of one type. `idtype` is inferred when omitted (`PMC...` = pmcid, `10.x/...` = doi, digits = pmid). Each record carries every id PMC knows plus the PubMed and PMC page URLs; ids PMC does not know appear with `status: error` and in `unmatched`. When nothing resolves the result is `not_found`. Note the converter only knows articles that are in PMC: a valid PMID for an article without a PMC copy is reported as unmatched.
 
-### Use cases
+### When to use
 
-- Convert a list of DOIs into PMIDs before querying article metadata.
-- Translate a PMID into a PMCID to check for open-access availability before requesting full text.
-- Map NIHMS manuscript IDs to canonical PMCIDs and DOIs for institutional reporting.
-- Retrieve official PubMed and PMC article page URLs for a batch of known publication identifiers.
+Turn a DOI into a PMID before calling `article`, or a PMID into a PMCID before calling `full_text`.
 
 ### Request
 
@@ -93,50 +92,31 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "idtype": "pmid",
+  "matched_count": 2,
+  "observed_at_ms": 1790282923846,
+  "records": [
     {
-      "alexandriaId": "e4a1b6c73cce78b5cbd12d4919be7326af51fa6ddd3774fe2f9fc3bf54affa16",
-      "capability": "publications/resolve_ids",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: ids/0: cannot tell whether `[\"37742320\"]` is a PMID, PMCID, DOI or manuscript id; pass `idtype`",
-        "status": 400
-      },
-      "feedbackRef": "ajrqPS59Hnn",
-      "feedbackToken": "v1.WyJlNGExYjZjNzNjY2U3OGI1Y2JkMTJkNDkxOWJlNzMyNmFmNTFmYTZkZGQzNzc0ZmUyZjlmYzNiZjU0YWZmYTE2IiwicHVibWVkLW5jYmktbmxtLW5paC1nb3YiLCJwdWJsaWNhdGlvbnMvcmVzb2x2ZV...",
-      "provider": "pubmed-ncbi-nlm-nih-gov",
-      "providerRequestId": "69a7c137-7612-4415-b2f3-9d8064ba3789",
-      "workflowRunId": "69a7c137-7612-4415-b2f3-9d8064ba3789"
+      "doi": "10.64898/2026.09.14.751565",
+      "error": null,
+      "pmc_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13596310/",
+      "pmcid": "PMC13596310",
+      "pmid": "42779897",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42779897/",
+      "requested_id": "42779897",
+      "status": "ok"
     }
   ],
-  "creditsCost": 0
+  "unmatched": []
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | A list containing execution results, status reports, and error information for the request. |
-| `alexandria[].alexandriaId` | A unique 64-character hexadecimal identifier for the specific operation result. |
-| `alexandria[].capability` | The capability name corresponding to this endpoint, such as publications/resolve_ids. |
-| `alexandria[].error` | An object containing details about why the resolution failed, present when input or execution errors occur. |
-| `alexandria[].error.code` | The error classification string, such as invalid_option. |
-| `alexandria[].error.message` | A text message describing why the request or specific identifier input failed validation. |
-| `alexandria[].error.status` | The HTTP status code associated with the error, such as 400. |
-| `alexandria[].provider` | The upstream data source provider identifier, formatted as a domain string. |
-| `alexandria[].workflowRunId` | The UUID assigned to track the execution run of the conversion request. |
-
 ### Notes
 
-- Accepts a maximum of 200 identifiers per call, all belonging to the same identifier type.
-- Identifier type is inferred automatically for standard patterns (PMC prefix, DOI prefix 10.x, or pure digits for PMID), but must be explicitly specified via idtype if inference fails.
-- Only articles cataloged in PubMed Central (PMC) resolve successfully; valid PMIDs without a corresponding PMC record are returned as unmatched.
-- Use converted PMIDs with [pubmed/article](/apis/pubmed/article) or PMCIDs with [pubmed/full-text](/apis/pubmed/full-text) to retrieve publication details.
 - Data comes from PubMed and is returned as the source publishes it.
 
 ### Pricing

@@ -4,7 +4,7 @@ Call 1 Workday endpoints through SandBase with one API key: no separate account,
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`workday-jobs/get-job`](../models/workday-jobs/get-job.md) | With a pasted Workday posting URL, or career_site plus an external_path from search_jobs. | $0.01 per call |
+| [`workday-jobs/get-job`](../models/workday-jobs/get-job.md) | With a pasted Workday posting URL, or career_site plus an external_path from search_jobs. | about $0.01 per call |
 
 ## Quick start
 

@@ -2,13 +2,15 @@
 
 `ziprecruiter/salary` · data API · ZipRecruiter · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 salary benchmark for a title and city; not a posting's salary (that is on the job card).
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -62,14 +64,11 @@ Same call via the path form: `POST /v1/api/ziprecruiter/salary` with the body ab
 
 ## Details
 
-The ZipRecruiter Salary API returns annual base salary estimates in USD across standard percentiles (10th, 25th, median, 75th, and 90th) for a specified job title. It accepts a required job title and an optional US city and state combination to produce local or national benchmarks. This endpoint provides broad market salary estimates rather than the stated compensation of a specific job posting.
+ZipRecruiter's annual base salary estimate for a job title in a US city (or nationally): 10th/25th/median/75th/90th percentiles in USD per year, from the Occupation JSON-LD of the public /Salaries/<Title>-Salary-in-<City>,<ST> page.
 
-### Use cases
+### When to use
 
-- Benchmarking competitive compensation bands for newly created internal job requisitions.
-- Comparing local market salary percentiles against national compensation baselines.
-- Displaying estimated salary ranges on career guidance or job discovery portals.
-- Evaluating regional cost-of-labor variations for a specific job title across US metropolitan areas.
+salary benchmark for a title and city; not a posting's salary (that is on the job card).
 
 ### Request
 
@@ -91,66 +90,26 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "45539d52390fbcba0d4ca3296dc37c5719624f4f82e8c2a15f720493c2661f7f",
-      "capability": "jobs/salary",
-      "error": {
-        "code": "not_found",
-        "message": "The workflow could not find that resource.",
-        "status": 404
-      },
-      "feedbackRef": "a45hoM9EEb9",
-      "feedbackToken": "v1.WyI0NTUzOWQ1MjM5MGZiY2JhMGQ0Y2EzMjk2ZGMzN2M1NzE5NjI0ZjRmODJlOGMyYTE1ZjcyMDQ5M2MyNjYxZjdmIiwiemlwcmVjcnVpdGVyLWNvbSIsImpvYnMvc2FsYXJ5IiwxNzk3MTY4MjM4XQ.Vt1...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "ziprecruiter-com",
-      "providerRequestId": "f0c24346-8aeb-4b01-8cf0-65d0e749ab97",
-      "workflowRunId": "f0c24346-8aeb-4b01-8cf0-65d0e749ab97"
-    }
-  ],
-  "creditsCost": 0
+  "currency": "USD",
+  "location": "Austin, TX, US",
+  "median": 146227,
+  "observed_at_ms": 1789907496443,
+  "percentile_10": 94660,
+  "percentile_25": 118900,
+  "percentile_75": 171500,
+  "percentile_90": 203197,
+  "period": "P1Y",
+  "source_url": "https://www.ziprecruiter.com/Salaries/Software-Engineer-Salary-in-Austin,TX",
+  "title": "Software Engineer"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique string identifier assigned to the processed execution record. |
-| `alexandria[].capability` | The specific capability name invoked for the query, such as 'jobs/salary'. |
-| `alexandria[].error.code` | Machine-readable error classification string, such as 'not_found' when no salary data matches. |
-| `alexandria[].error.message` | Human-readable explanation describing why the request did not return data. |
-| `alexandria[].error.status` | HTTP status code representing the error state, such as 404. |
-| `alexandria[].provider` | Identifier string for the upstream data provider handling the request. |
-| `alexandria[].providerRequestId` | Tracking identifier for the specific request executed against the provider. |
-
 ### Notes
 
-- To retrieve city-specific estimates, format the location parameter strictly as 'City, ST' with a two-letter state code; omit it entirely to fetch national estimates.
-- If a title does not match an existing public salary record, the API returns an error object with status 404 and code 'not_found'.
-- Use [ziprecruiter/suggest-titles](/apis/ziprecruiter/suggest-titles) to identify standard title keywords, or [ziprecruiter/job](/apis/ziprecruiter/job) if you require the stated compensation listed directly on an individual job posting.
 - Data comes from ZipRecruiter and is returned as the source publishes it.
 
 ### Pricing

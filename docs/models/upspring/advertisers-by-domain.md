@@ -2,13 +2,15 @@
 
 `upspring/advertisers-by-domain` · data API · Upspring · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.1 per call · **Modes:** sync
+**Price:** about $0.1 per call · **Modes:** sync
 
 Use when all you have is a company's website: resolves it to one advertiser and returns the same brief as advertisers/brief, including its spend and traffic scale tiers, their percentile ranks and grades per country.
 
 ## Pricing
 
-- **$0.1 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.1)`
 
 ## Call it
 
@@ -92,33 +94,13 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": {
-    "id": "<id>",
-    "name": "<name>",
-    "status": "<status>",
-    "refetch_after": 0,
     "domain": "<domain>",
-    "vertical": {},
-    "category": {},
-    "summary": {},
-    "enrichment": {},
-    "grades_by_country": {},
-    "countries": [],
-    "active_ads_by_country": {},
-    "business_profile": {},
-    "keywords": {},
-    "landing_page_types": [],
-    "marketing_stack": {},
-    "social": {},
-    "reddit": {},
-    "signals": {},
-    "hook_themes": [],
-    "top_ads": [],
-    "ads": []
+    "status": "unavailable"
   }
 }
 ```

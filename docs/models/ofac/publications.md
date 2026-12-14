@@ -2,13 +2,15 @@
 
 `ofac/publications` · data API · OFAC · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Track when OFAC published list changes, or find the publication id of a change to fetch its delta.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -86,20 +88,14 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "observed_at_ms": 1791163813722,
-  "publications": [
-    {
-      "date_published": "2026-10-02T11:55:41.959593",
-      "delta_url": "https://sanctionslistservice.ofac.treas.gov/changes/1045",
-      "publication_id": 1045
-    }
-  ],
-  "source_url": "https://sanctionslistservice.ofac.treas.gov/changes/history/2026",
-  "year": 2026
+  "observed_at_ms": 1797196988430,
+  "publications": [],
+  "source_url": "https://sanctionslistservice.ofac.treas.gov/changes/history/1994",
+  "year": 1994
 }
 ```
 

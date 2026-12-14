@@ -2,13 +2,15 @@
 
 `espn/player-season-stats` · data API · ESPN · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Read a football (soccer) player's season line in one competition (appearances, minutes, goals, assists, shots, cards, saves), e.g.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -66,14 +68,11 @@ Same call via the path form: `POST /v1/api/espn/player-season-stats` with the bo
 
 ## Details
 
-This API retrieves a football (soccer) player's detailed seasonal statistics line for a specific competition, including general, offensive, defensive, and goalkeeping metrics. It requires an athlete identifier and a league slug, with an optional season year parameter. When no season is supplied, it defaults to the competition's current season.
+One football (soccer) player's statistics for one competition and season from ESPN's core API (`sports.core.api.espn.com/v2/sports/soccer/leagues/{league}[/seasons/{season}]/athletes/{athlete_id}` and the statistics it points to): ESPN's categories (general, offensive, defensive, goalKeeping) with each stat's name, display name, abbreviation, value and display value, 95 to 106 in all: appearances, starts, minutes, goals, assists, shots and shots on target, passes, tackles, fouls, yellow and red cards, saves, clean sheets, goals conceded and more. Also the athlete's name, position and club (team_id) that season. Without `season` ESPN's current season. ESPN sends wins, draws, losses, winPct and the four average ratings as 0 for every player observed; for a player with appearances those values are null with a `note` instead of a false 0. An athlete ESPN does not know, or a league or season without a statistics line for the player (Harry Kane in eng.1 or in the 2010 Bundesliga), is `not_found`; a sport other than soccer is `invalid_input`. The bio is `player`.
 
-### Use cases
+### When to use
 
-- Look up Harry Kane's goal and assist totals in the Bundesliga for the current campaign.
-- Retrieve goalkeeping metrics like saves and clean sheets for a goalkeeper in the UEFA Champions League.
-- Evaluate defensive metrics such as tackles and fouls committed by a midfielder in Premier League matches.
-- Verify appearances, minutes played, and disciplinary cards accumulated by a player across a domestic league season.
+Read a football (soccer) player's season line in one competition (appearances, minutes, goals, assists, shots, cards, saves), e.g. Harry Kane in the 2025-26 Bundesliga; find athlete_id with `leaders`, `roster`, `search` or event key plays.
 
 ### Request
 
@@ -97,69 +96,44 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "athlete": {
+    "athlete_id": "142200",
+    "display_name": "Harry Kane",
+    "position": "F",
+    "team_id": "132"
+  },
+  "categories": [
     {
-      "alexandriaId": "41ec2bb87a54d6b8f2545fe77749935349676c0d2390414b8994a11a517ec5ef",
-      "capability": "sports-data/player_season_stats",
-      "error": {
-        "code": "not_found",
-        "message": "The workflow could not find that resource.",
-        "status": 404
-      },
-      "feedbackRef": "aY8X5FyqJJd",
-      "feedbackToken": "v1.WyI0MWVjMmJiODdhNTRkNmI4ZjI1NDVmZTc3NzQ5OTM1MzQ5Njc2YzBkMjM5MDQxNGI4OTk0YTExYTUxN2VjNWVmIiwiZXNwbi1jb20iLCJzcG9ydHMtZGF0YS9wbGF5ZXJfc2Vhc29uX3N0YXRzIiwxNz...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
+      "display_name": "Defensive",
+      "name": "defensive",
+      "stats": [
+        {
+          "abbreviation": "SHBLK",
+          "display_name": "Shots Blocked",
+          "display_value": "28",
+          "name": "blockedShots",
+          "value": 28
         }
-      },
-      "provider": "espn-com",
-      "providerRequestId": "7f298411-b24e-4c14-8dce-b580acf53551",
-      "workflowRunId": "7f298411-b24e-4c14-8dce-b580acf53551"
+      ]
     }
   ],
-  "creditsCost": 0
+  "league": "ger.1",
+  "note": "ESPN sends wins, draws, losses, winPct, avgRatingFromCorrespondent, avgRatingFromDataFeed, avgRatingFromEditor, avgRatingFromUser as 0 for a player with 31 a...",
+  "observed_at_ms": 1795489733559,
+  "season": {
+    "year": 2025
+  },
+  "split": "Total",
+  "sport": "soccer"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | The list of response payloads and operational metadata returned for the query. |
-| `alexandria[].alexandriaId` | The unique hash identifying this specific data execution. |
-| `alexandria[].capability` | The capability name of the requested endpoint, such as sports-data/player_season_stats. |
-| `alexandria[].error` | An error object containing error details if the player, league, or season record is missing. |
-| `alexandria[].error.code` | The machine-readable error string, such as not_found. |
-| `alexandria[].error.message` | A human-readable explanation of why the request could not be fulfilled. |
-| `alexandria[].error.status` | The HTTP status code associated with the error condition, such as 404. |
-| `alexandria[].provider` | The source service provider supplying the underlying sports data. |
-| `alexandria[].workflowRunId` | The identifier of the workflow execution run for tracking purposes. |
-
 ### Notes
 
-- The endpoint only supports soccer; passing any other sport results in an invalid_input error.
-- Athlete IDs can be discovered via endpoints such as [espn/roster](/apis/espn/roster), [espn/leaders](/apis/espn/leaders), or match event key plays, while general biographical profiles are available in [espn/player](/apis/espn/player).
-- If a player has no recorded stats for the specified league and season combination, the API returns a not_found error.
-- ESPN reports wins, draws, losses, win percentage, and average ratings as 0 for all players; for players with appearances, these fields are returned as null accompanied by an explanatory note.
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

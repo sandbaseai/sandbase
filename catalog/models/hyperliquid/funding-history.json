@@ -56,8 +56,10 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.01
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
   },
   "readme": "# Hyperliquid Funding History API\n\nHistorical hourly funding rates for one perpetual over a time window, oldest first, up to 500 rows per page with a cursor for the next page.\n\n## When to use\n\nHistorical funding for a coin from markets. Give start_time (unix ms) and optionally end_time; follow next_cursor as cursor until page.continuation is exhausted.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hyperliquid/funding-history\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"coin\": \"ETH\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `coin` | string | Yes | Market name as Hyperliquid states it: a native perp such as BTC, a HIP-3 builder perp prefixed with its dex such as xyz:TSLA, or a spot pair such as PURR/USDC or @107. Pattern: ^[A-Za-z0-9@#][A-Za-z0-9:@#._/-]{0,63}$. |\n| `cursor` | string | No | next_cursor from the previous page: the millisecond start time of the next page. return it instead of start_time with the same other inputs. Pattern: ^[0-9]{1,16}$. |\n| `end_time` | number | No | Window end, unix milliseconds (inclusive). Defaults to now. |\n| `start_time` | number | No | Window start, unix milliseconds (inclusive). Either start_time or cursor is required. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"coin\": \"BTC\",\n  \"count\": 6,\n  \"end_time\": 1789531200000,\n  \"next_cursor\": null,\n  \"observed_at_ms\": 1790118454276,\n  \"rows\": [\n    {\n      \"coin\": \"BTC\",\n      \"funding_rate\": \"0.0000091338\",\n      \"premium\": \"-0.0004269295\",\n      \"time\": 1789509600043\n    }\n  ],\n  \"start_time\": 1789509600000\n}\n```\n\n## Notes\n\n- Data comes from Hyperliquid and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/hyperliquid/funding-history",

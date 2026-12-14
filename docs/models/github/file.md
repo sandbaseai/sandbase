@@ -2,13 +2,15 @@
 
 `github/file` · data API · GitHub · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.002 per call · **Modes:** sync
+**Price:** about $0.002 per call · **Modes:** sync
 
 The text of one file in a public GitHub repository at a branch, tag or commit, given as a raw.githubusercontent.com URL, a github.com blob URL, or repo plus path (ref defaults to HEAD, the default branch).
 
 ## Pricing
 
-- **$0.002 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.002)`
 
 ## Call it
 
@@ -61,14 +63,11 @@ Same call via the path form: `POST /v1/api/github/file` with the body above minu
 
 ## Details
 
-Returns the text contents of a single file from a public GitHub repository at a specific branch, tag, or commit. Requests require either a direct GitHub web or raw URL, or a repository identifier paired with a file path. Non-text or binary files trigger an error, and successful text payloads are capped at 1 MiB.
+The text of one file in a public GitHub repository at a branch, tag or commit, given as a raw.githubusercontent.com URL, a github.com blob URL, or repo plus path (ref defaults to HEAD, the default branch). One ranged GET to raw.githubusercontent.com, which does not use the REST API's 60/hour quota. Returns at most the first 1 MiB: size_bytes is the full size and truncated marks a cut file, reported as partial. A binary or non-UTF-8 file fails with invalid_input (not_text); a missing file, ref or repository is not_found.
 
-### Use cases
+### When to use
 
-- Read project metadata files like package.json or pyproject.toml directly from a repository.
-- Fetch README.md or markdown documentation to display or analyze file contents.
-- Inspect workflow YAML files in .github/workflows/ at a specific branch or commit SHA.
-- Retrieve configuration files from public repositories without cloning the full git tree.
+The text of one file in a public GitHub repository at a branch, tag or commit, given as a raw.githubusercontent.com URL, a github.com blob URL, or repo plus path (ref defaults to HEAD, the default branch). One ranged GET to raw.githubusercontent.com, which does not use the REST API's 60/hour quota. Returns at most the first 1 MiB: size_bytes is the full size and truncated marks a cut file, reported as partial. A binary or non-UTF-8 file fails with invalid_input (not_text); a missing file, ref or repository is not_found.
 
 ### Request
 
@@ -93,45 +92,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "5de31ecce98ee6c93c3a154d5d16204d782457b03c04db7d41e1e4143e9f1cff",
-      "capability": "repositories/file",
-      "error": {
-        "code": "missing_option",
-        "message": "repositories/file requires one of url or repo or path.",
-        "status": 400
-      },
-      "feedbackRef": "awxVmFEVvlx",
-      "feedbackToken": "v1.WyI1ZGUzMWVjY2U5OGVlNmM5M2MzYTE1NGQ1ZDE2MjA0ZDc4MjQ1N2IwM2MwNGRiN2Q0MWUxZTQxNDNlOWYxY2ZmIiwiZ2l0aHViLWNvbSIsInJlcG9zaXRvcmllcy9maWxlIiwxNzk3MTg0NDAwXQ.p2X...",
-      "provider": "github-com"
-    }
-  ],
-  "creditsCost": 0
+  "content": ".DS_Store\n/node_modules/\n/dist/\n.env\n*.csv\ndump.rdb\n/mongo-data\napps/js-sdk/node_modules/\n\napps/api/.env.local\n\napps/test-suite/node_modules/\n\n\napps/test-sui...",
+  "content_type": "text/plain; charset=utf-8",
+  "observed_at_ms": 1792172213215,
+  "path": ".gitignore",
+  "ref": "386330419c6924cc5d733e59abca9b857241acc4",
+  "repo": "firecrawl/firecrawl",
+  "returned_bytes": 982,
+  "size_bytes": 982,
+  "source_url": "https://github.com/firecrawl/firecrawl/blob/386330419c6924cc5d733e59abca9b857241acc4/.gitignore",
+  "truncated": false,
+  "upstream_requests": 1,
+  "url": "https://raw.githubusercontent.com/firecrawl/firecrawl/386330419c6924cc5d733e59abca9b857241acc4/.gitignore"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique tracking identifier assigned to the request execution. |
-| `alexandria[].capability` | Name of the capability executed, such as repositories/file. |
-| `alexandria[].error.code` | Machine-readable error identifier indicating why the request failed. |
-| `alexandria[].error.message` | Human-readable explanation of the validation or execution error. |
-| `alexandria[].error.status` | HTTP status code associated with the error condition. |
-| `alexandria[].feedbackRef` | Short reference code used to report issues or trace the execution. |
-| `alexandria[].provider` | Source provider identifier for the target service, such as github-com. |
-
 ### Notes
 
-- Supply either `url` (pointing to a github.com blob or raw.githubusercontent.com path) or both `repo` and `path`. The `ref` parameter defaults to the repository's default branch if omitted.
-- Files larger than 1 MiB are returned truncated, while binary or non-UTF-8 encoded files fail with an invalid_input error.
-- To find repository paths or names before retrieving files, use [github/search-repos](/apis/github/search-repos).
 - Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing

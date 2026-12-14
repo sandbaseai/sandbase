@@ -2,13 +2,15 @@
 
 `scrapecreators/truthsocial-user-posts` · data API · ScrapeCreators · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.002 per call · **Modes:** sync
+**Price:** about $0.002 per call · **Modes:** sync
 
 Fetches a paginated list of posts from a Truth Social user, returning text, id, created_at, url, content, account info, media_attachments, card link previews, replies_count, reblogs_count, and favourites_count.
 
 ## Pricing
 
-- **$0.002 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.002)`
 
 ## Call it
 
@@ -88,25 +90,12 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "posts": [
-    {
-      "id": "<id>",
-      "text": "<text>",
-      "created_at": "<created_at>",
-      "language": "<language>",
-      "url": "<url>",
-      "replies_count": 0,
-      "reblogs_count": 0,
-      "favourites_count": 0,
-      "upvotes_count": 0,
-      "downvotes_count": 0,
-      "media_attachments": []
-    }
-  ]
+  "posts": [],
+  "success": true
 }
 ```
 

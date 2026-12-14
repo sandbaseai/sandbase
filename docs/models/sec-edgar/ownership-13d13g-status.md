@@ -2,13 +2,15 @@
 
 `sec-edgar/ownership-13d13g-status` · data API · SEC EDGAR · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To learn which day's index exists and how many 13D/13G filings it holds before ownership_13d13g_list, or to pin a publication.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

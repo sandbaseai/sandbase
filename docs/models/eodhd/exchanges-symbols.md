@@ -2,13 +2,15 @@
 
 `eodhd/exchanges-symbols` · data API · EODHD · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.2 per call · **Modes:** sync
+**Price:** about $0.2 per call · **Modes:** sync
 
 List every active or delisted ticker on one exchange, or check whether specific codes are covered there with symbols.
 
 ## Pricing
 
-- **$0.2 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.2)`
 
 ## Call it
 
@@ -92,18 +94,18 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 [
   {
-    "Code": "<Code>",
-    "Name": "<Name>",
-    "Country": "<Country>",
-    "Exchange": "<Exchange>",
-    "Currency": "<Currency>",
-    "Type": "<Type>",
-    "Isin": "<Isin>"
+    "Code": "^MGTN",
+    "Country": "USA",
+    "Currency": "USD",
+    "Exchange": "US",
+    "Isin": null,
+    "Name": "CBOE MAGNIFICENT 10 INDEX",
+    "Type": "INDEX"
   }
 ]
 ```

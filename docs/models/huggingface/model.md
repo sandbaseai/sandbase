@@ -2,13 +2,15 @@
 
 `huggingface/model` · data API · Hugging Face · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 One model repository: canonical id, author, license(s), pipeline tag, library, 30-day and all-time downloads, likes, trending score, gating, tags, languages, base models, training datasets, file list, safetensors…
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -63,14 +65,11 @@ Same call via the path form: `POST /v1/api/huggingface/model` with the body abov
 
 ## Details
 
-This API retrieves metadata for a single Hugging Face model repository, including licensing, architecture configurations, download stats, file listings, and front matter. It requires an identifier provided through `repo_id` or one of its aliases such as `model`, `model_id`, or `url`.
+One model repository: canonical id, author, license(s), pipeline tag, library, 30-day and all-time downloads, likes, trending score, gating, tags, languages, base models, training datasets, file list, safetensors parameter counts, config architecture, inference providers and the parsed model-card front matter.
 
-### Use cases
+### When to use
 
-- Check model licensing, gating status, and usage constraints before deploying an architecture.
-- Retrieve safetensors parameter counts and architecture configs to evaluate hardware requirements.
-- Track download counts, likes, and trending scores to measure community adoption.
-- Extract base models, supported languages, and training dataset references for auditing purposes.
+One model repository: canonical id, author, license(s), pipeline tag, library, 30-day and all-time downloads, likes, trending score, gating, tags, languages, base models, training datasets, file list, safetensors parameter counts, config architecture, inference providers and the parsed model-card front matter.
 
 ### Request
 
@@ -97,48 +96,88 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "architectures": [
+    "BertForMaskedLM"
+  ],
+  "author": "google-bert",
+  "base_models": [],
+  "card_data": {
+    "datasets": [
+      "bookcorpus"
+    ],
+    "language": "en",
+    "license": "apache-2.0",
+    "tags": [
+      "exbert"
+    ]
+  },
+  "created_at": "2022-03-02T23:29:04.000Z",
+  "datasets": [
+    "bookcorpus"
+  ],
+  "disabled": false,
+  "downloads_30d": 46435111,
+  "downloads_all_time": 3226212301,
+  "file_count": 16,
+  "files": [
+    ".gitattributes"
+  ],
+  "gated": false,
+  "gated_mode": null,
+  "id": "google-bert/bert-base-uncased",
+  "inference_providers": [
     {
-      "alexandriaId": "74ba28a5c6b936215683ec8cd61d3dd4bdac272e289454314f3718d6abf259a3",
-      "capability": "hub/model",
-      "error": {
-        "code": "missing_option",
-        "message": "hub/model requires one of repo_id or model or model_id or url or id or name or repo.",
-        "status": 400
-      },
-      "feedbackRef": "anxQlh113TQ",
-      "feedbackToken": "v1.WyI3NGJhMjhhNWM2YjkzNjIxNTY4M2VjOGNkNjFkM2RkNGJkYWMyNzJlMjg5NDU0MzE0ZjM3MThkNmFiZjI1OWEzIiwiaHVnZ2luZ2ZhY2UtY28iLCJodWIvbW9kZWwiLDE3OTcxNjc4Mjdd.X52jAqIFO...",
-      "provider": "huggingface-co"
+      "provider": "hf-inference",
+      "provider_model_id": "google-bert/bert-base-uncased",
+      "status": "live",
+      "task": "fill-mask"
     }
   ],
-  "creditsCost": 0
+  "languages": [
+    "en"
+  ],
+  "last_modified": "2024-02-19T11:06:12.000Z",
+  "library_name": "transformers",
+  "license": "apache-2.0",
+  "license_link": null,
+  "license_name": null,
+  "licenses": [
+    "apache-2.0"
+  ],
+  "likes": 3337,
+  "model_type": "bert",
+  "observed_at_ms": 1789431350661,
+  "pipeline_tag": "fill-mask",
+  "private": false,
+  "requested_repo_id": "google-bert/bert-base-uncased",
+  "safetensors": {
+    "parameters_by_dtype": {
+      "F32": 110106428
+    },
+    "total_parameters": 110106428
+  },
+  "sha": "86b5e0934494bd15c9632b12f734a8a67f723594",
+  "source_url": "https://huggingface.co/google-bert/bert-base-uncased",
+  "tags": [
+    "transformers"
+  ],
+  "transformers_info": {
+    "auto_model": "AutoModelForMaskedLM",
+    "pipeline_tag": "fill-mask",
+    "processor": "AutoTokenizer"
+  },
+  "trending_score": 190,
+  "url": "https://huggingface.co/google-bert/bert-base-uncased",
+  "used_storage_bytes": 6722260570
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | The list of execution responses returned by the provider wrapper. |
-| `alexandria[].alexandriaId` | A unique identifier string assigned to this execution request. |
-| `alexandria[].capability` | The specific feature endpoint that handled the query, such as 'hub/model'. |
-| `alexandria[].error` | An object containing failure details when a request is missing required options or cannot be processed. |
-| `alexandria[].error.code` | A machine-readable error classification string, such as 'missing_option'. |
-| `alexandria[].error.message` | A human-readable description of why the request failed. |
-| `alexandria[].error.status` | The HTTP-style numeric status code representing the error state. |
-| `alexandria[].feedbackRef` | An alphanumeric reference identifier used for feedback tracking. |
-| `alexandria[].feedbackToken` | A signed token string associated with the specific request trace. |
-| `alexandria[].provider` | The target platform identifier, formatted as 'huggingface-co'. |
-
 ### Notes
 
-- You must supply at least one repo identifier using `repo_id`, `model`, `model_id`, `url`, `id`, `name`, or `repo`; if multiple are passed, they must refer to the same repository.
-- The identifier accepts standard Hub paths like `owner/name`, legacy names, or direct huggingface.co URLs (suffixes like `/tree` or `/blob` are ignored).
-- To search or list multiple model repositories instead of inspecting a single model, use [Hugging Face Models](/apis/huggingface/models).
 - Data comes from Hugging Face and is returned as the source publishes it.
 
 ### Pricing

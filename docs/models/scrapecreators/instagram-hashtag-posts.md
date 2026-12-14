@@ -2,13 +2,15 @@
 
 `scrapecreators/instagram-hashtag-posts` · data API · ScrapeCreators · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.002 per call · **Modes:** sync
+**Price:** about $0.002 per call · **Modes:** sync
 
 Use this when you know the exact hashtag and want Google-indexed public Instagram posts or reels, optional date filters, and pagination.
 
 ## Pricing
 
-- **$0.002 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.002)`
 
 ## Call it
 
@@ -92,34 +94,67 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "cursor": "2",
+  "hashtag": "coffee",
+  "media_type": "all",
   "posts": [
     {
-      "id": "<id>",
-      "__typename": "<__typename>",
-      "shortcode": "<shortcode>",
-      "url": "<url>",
-      "caption": "<caption>",
-      "thumbnail_src": "<thumbnail_src>",
-      "display_url": "<display_url>",
-      "video_url": "<video_url>",
-      "has_audio": false,
-      "accessibility_caption": "<accessibility_caption>",
-      "product_type": "<product_type>",
-      "video_duration": 0,
-      "clips_music_attribution_info": {},
-      "is_video": false,
-      "owner": {},
-      "taken_at": "<taken_at>",
+      "__typename": "XDTGraphVideo",
+      "caption": "Coffee ☕️\n\n#coffee #standup #comedian #uklife #caffeine",
+      "clips_music_attribution_info": {
+        "artist_name": "seannwalsh",
+        "audio_id": "29606205142400995",
+        "should_mute_audio": false,
+        "should_mute_audio_reason": "",
+        "song_name": "Original audio",
+        "uses_original_audio": true
+      },
+      "comment_count": 10,
+      "comments": [
+        {
+          "created_at": "2026-11-25T08:41:57.000Z",
+          "id": "18117063491599526",
+          "like_count": 0,
+          "owner": {
+            "full_name": "",
+            "id": "51810533829",
+            "is_verified": false,
+            "profile_pic_url": "https://scontent-phl2-1.cdninstagram.com/v/t51.2885-19/275158034_172245528460515_8457047159371191645_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlge...",
+            "username": "damir01420"
+          },
+          "text": "Your hilarious bro"
+        }
+      ],
+      "display_url": "https://scontent-phl2-1.cdninstagram.com/v/t51.71878-15/907558216_1024528530692375_4805847644706366605_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&_nc_map=urlgen_b...",
+      "has_audio": true,
+      "id": "4033289698346702750",
       "is_ad": false,
-      "like_count": 0,
-      "is_affiliate": false,
-      "is_paid_partnership": false
+      "is_paid_partnership": false,
+      "is_video": true,
+      "like_count": 493,
+      "location": null,
+      "owner": {
+        "full_name": "Seann Walsh",
+        "id": "244683741",
+        "is_verified": true,
+        "profile_pic_url": "https://scontent-phl2-1.cdninstagram.com/v/t51.75761-19/510443852_18508175611011742_7825495174324287634_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=104&_nc_map=ur...",
+        "username": "seannwalsh"
+      },
+      "product_type": "clips",
+      "shortcode": "Df5H5yCMpee",
+      "taken_at": "2026-11-18T18:14:28.000Z",
+      "thumbnail_src": "https://scontent-phl2-1.cdninstagram.com/v/t51.71878-15/907558216_1024528530692375_4805847644706366605_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&_nc_map=urlgen_b...",
+      "url": "https://www.instagram.com/reel/Df5H5yCMpee/",
+      "video_duration": 51.686,
+      "video_url": "https://scontent-phl2-1.cdninstagram.com/o1/v/t2/f2/m86/AQPftb45IfPIUbft3NKwaxoPkPj0OgP5-RK3MYgveD3qNbaV3YxRnwdmOx08lfzIzknvcXPrw2OgWT5YLbu7KryzFd9OhjyEnckBJ...",
+      "video_view_count": 8703
     }
-  ]
+  ],
+  "success": true
 }
 ```
 

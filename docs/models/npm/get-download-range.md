@@ -2,13 +2,15 @@
 
 `npm/get-download-range` · data API · npm · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Chart or trend a package's downloads day by day; periods up to 18 months per request.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -88,23 +90,23 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "days": [
     {
-      "day": "2026-09-15",
-      "downloads": 0
+      "day": "2026-11-13",
+      "downloads": 31867467
     }
   ],
-  "end": "2026-09-21",
-  "observed_at_ms": 1790282754576,
+  "end": "2026-12-12",
+  "observed_at_ms": 1797196964558,
   "package": "express",
-  "period": "last-week",
-  "source_url": "https://api.npmjs.org/downloads/range/last-week/express",
-  "start": "2026-09-15",
-  "total": 101489586
+  "period": "last-month",
+  "source_url": "https://api.npmjs.org/downloads/range/last-month/express",
+  "start": "2026-11-13",
+  "total": 900586543
 }
 ```
 

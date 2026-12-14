@@ -2,13 +2,15 @@
 
 `nike/search` · data API · Nike · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Search Nike US products with query or browse path.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -62,14 +64,11 @@ Same call via the path form: `POST /v1/api/nike/search` with the body above minu
 
 ## Details
 
-The Nike Search API searches and browses Nike US products, returning item listings, color group groupings, and available facets. It requires either a search query, a browse path, or a pagination cursor to retrieve results.
+Search or browse Nike US products, preserving color groups, facets, and one page of results.
 
-### Use cases
+### When to use
 
-- Find Nike footwear and apparel matching keyword search terms like 'jordans'.
-- Browse catalog categories using structured Nike /w directory paths.
-- Retrieve product color variations and search facets for catalog navigation.
-- Paginate through complete sets of search results using pagination tokens.
+Search Nike US products with query or browse path. For the first page, provide query or path and optionally count (24, 50 or 100; default 24). For the next page, return next_cursor as cursor without query, path or count. Use product for one known style.
 
 ### Request
 
@@ -95,47 +94,73 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "canonical_url": "https://www.nike.com/w",
+  "country": "US",
+  "facets": [
     {
-      "alexandriaId": "b5e8d0de1955eea03bd53b7f01a8b1209a5162d588a3fbea75ad370927cfc92e",
-      "capability": "products/search",
-      "error": {
-        "code": "invalid_option",
-        "message": "nike-com/search: data must have required property 'cursor', data must have required property 'query', data must have required property 'path', data must matc...",
-        "status": 400
-      },
-      "feedbackRef": "aDR-rrEDbuD",
-      "feedbackToken": "v1.WyJiNWU4ZDBkZTE5NTVlZWEwM2JkNTNiN2YwMWE4YjEyMDlhNTE2MmQ1ODhhM2ZiZWE3NWFkMzcwOTI3Y2ZjOTJlIiwibmlrZS1jb20iLCJwcm9kdWN0cy9zZWFyY2giLDE3OTcxNjc4NDld.SmLTFJq-L...",
-      "provider": "nike-com"
+      "id": "6de391eb-ab3d-4625-a5e7-d537e87f2bfa",
+      "label": "Sports",
+      "options": [
+        {
+          "id": "193af413-39b0-4d7e-ae34-558821381d3f",
+          "label": "Lifestyle",
+          "path": "/w/lifestyle-13jrm",
+          "result_count": 1473,
+          "selected": false
+        }
+      ]
     }
   ],
-  "creditsCost": 0
+  "group_count": 2,
+  "groups": [
+    {
+      "card_type": "default",
+      "variants": [
+        {
+          "attributes": [
+            "PROMOS_EXCLUDED"
+          ],
+          "badge": "Just In",
+          "color": "Black/Light Graphite/White",
+          "global_product_id": "73968531-13c5-476d-93a2-b531475220d3",
+          "group_key": "w8gbGIiw",
+          "images": {
+            "portrait": "https://static.nike.com/a/images/t_default/u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/8376dc9b-9370-4624-858d-017b...",
+            "square": "https://static.nike.com/a/images/t_default/u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/12304076-43a9-40e3-b65c-7b15..."
+          },
+          "merch_product_id": "b146f846-19f0-5f5b-b34e-10e7f58f7470",
+          "price": {
+            "currency": "USD",
+            "current": 215,
+            "discount_percent": 0,
+            "full": 215
+          },
+          "product_type": "FOOTWEAR",
+          "style_color": "305381-007",
+          "subtitle": "Men's Shoes",
+          "title": "Air Jordan 8 Retro \"Chrome\"",
+          "url": "https://www.nike.com/t/air-jordan-8-retro-chrome-mens-shoes-w8gbGIiw/305381-007"
+        }
+      ]
+    }
+  ],
+  "language": "en",
+  "next_cursor": "/discover/product_wall/v1/marketplace/US/language/en/consumerChannelId/d9a5bc42-4b9c-4976-858a-f159cf99c647?path=/w&searchTerms=jordans&queryType=PRODUCTS&an...",
+  "observed_at_ms": 1757300000000,
+  "query": "jordans",
+  "title": null,
+  "total_pages": 78,
+  "total_resources": 1862,
+  "variant_count": 7
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of response payloads generated for the requested search operation. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the specific API execution record. |
-| `alexandria[].capability` | The specific internal operational capability invoked, such as products/search. |
-| `alexandria[].error.code` | Machine-readable error classification code when a query validation fails. |
-| `alexandria[].error.message` | Detailed textual explanation describing why the submitted input parameters were rejected. |
-| `alexandria[].error.status` | HTTP status code integer representing the error state, such as 400. |
-| `alexandria[].feedbackRef` | Short tracking identifier string used for referencing this request. |
-| `alexandria[].feedbackToken` | Signed token string associated with the request execution. |
-| `alexandria[].provider` | The underlying data provider key string for the request, such as nike-com. |
-
 ### Notes
 
-- Requests for the first page must include either 'query' or 'path', and can optionally set 'count' to 24, 50, or 100.
-- When paginating with 'cursor', do not send 'query', 'path', or 'count' parameters.
-- To look up details for a single specific style discovered in search results, use the [nike/product](/apis/nike/product) API.
 - Data comes from Nike and is returned as the source publishes it.
 
 ### Pricing

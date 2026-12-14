@@ -2,13 +2,15 @@
 
 `fda/records-device-clearances` · data API · FDA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Search device 510(k) submission decision records and resolve a k_number.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -88,62 +90,62 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "dataset": "device_clearances",
   "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results ar...",
-  "last_updated": "2026-09-07",
-  "next_skip": 1,
-  "observed_at_ms": 1789509514341,
+  "last_updated": "2026-11-30",
+  "next_skip": 5,
+  "observed_at_ms": 1797196915685,
   "pagination_truncated": false,
   "records": [
     {
       "data": {
-        "address_1": "9705 International Ct. N.",
+        "address_1": "12744 San Fernando Rd.",
         "address_2": "",
-        "advisory_committee": "",
-        "advisory_committee_description": "Unknown",
-        "applicant": "Bioderm, Inc.",
-        "city": "St. Petersburg",
+        "advisory_committee": "HO",
+        "advisory_committee_description": "General Hospital",
+        "applicant": "Maersk Medical A/S",
+        "city": "Sylmar",
         "clearance_type": "Traditional",
-        "contact": "MARIE B TEIXEIRA",
+        "contact": "DON  SELVEY",
         "country_code": "US",
-        "date_received": "1998-08-21",
+        "date_received": "1999-05-24",
         "decision_code": "SESE",
-        "decision_date": "1998-10-13",
+        "decision_date": "1999-06-25",
         "decision_description": "Substantially Equivalent",
-        "device_name": "BTF THIN FILM WOUND DRESSING",
+        "device_name": "MAERSK MEDICAL CONTOUR INFUSION SET",
         "expedited_review_flag": "",
-        "k_number": "K982939",
+        "k_number": "K991759",
         "openfda": {
-          "device_class": "U",
-          "device_name": "Dressing, Wound And Burn, Occlusive",
+          "device_class": "2",
+          "device_name": "Set, Administration, Intravascular",
           "fei_number": [
-            "3014562978"
+            ""
           ],
-          "medical_specialty_description": "Unknown",
+          "medical_specialty_description": "General Hospital",
           "registration_number": [
-            "3014562978"
+            ""
           ],
-          "regulation_number": ""
+          "regulation_number": "880.5440"
         },
-        "postal_code": "33716",
-        "product_code": "MGP",
-        "review_advisory_committee": "SU",
-        "state": "FL",
+        "postal_code": "91342",
+        "product_code": "FPA",
+        "review_advisory_committee": "HO",
+        "state": "CA",
         "statement_or_summary": "Summary",
         "third_party_flag": "N",
-        "zip_code": "33716"
+        "zip_code": "91342"
       },
-      "record_id": "K982939",
-      "source_url": "https://api.fda.gov/device/510k.json?search=k_number%3A%22K982939%22&skip=0&limit=1"
+      "record_id": "K991759",
+      "source_url": "https://api.fda.gov/device/510k.json?search=k_number%3A%22K991759%22&skip=0&limit=1"
     }
   ],
   "skip": 0,
-  "source_url": "https://api.fda.gov/device/510k.json?skip=0&limit=1",
-  "total_matching": 176070
+  "source_url": "https://api.fda.gov/device/510k.json?skip=0&limit=5",
+  "total_matching": 176902
 }
 ```
 

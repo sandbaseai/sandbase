@@ -2,13 +2,15 @@
 
 `espn/injuries` · data API · ESPN · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Check NHL, NFL, NBA, MLB or WNBA injuries (Out, IR, day-to-day, questionable) before a game, for tonight's clubs, fantasy lineups or betting/props research; feed athlete_id to `player`.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -66,14 +68,11 @@ Same call via the path form: `POST /v1/api/espn/injuries` with the body above mi
 
 ## Details
 
-This API retrieves official injury reports across major sports leagues including the NFL, NBA, WNBA, MLB, NHL, and college football. It returns listed teams alongside injured player details, including injury status, comments, note dates, and athlete identifiers. Requests require the sport slug and corresponding league slug, with optional parameters to filter by team or injury status.
+NFL, NBA, WNBA, MLB, NHL and college football injury report (who is out, injured reserve, day-to-day, questionable) from `site.api.espn.com/apis/site/v2/sports/{sport}/{league}/injuries` (one keyless request): every team ESPN lists with its injured players, each with athlete_id, name, position, status (Out, Day-To-Day, Questionable, Injured Reserve, IL...), note date, short and long comment, injury type and details when ESPN gives them, and the ESPN player URL, plus the feed timestamp. ESPN omits teams with no injuries from the report (e.g. NHL: 31 of 32 clubs listed), so pass `team` (one or more ESPN team ids or abbreviations, comma-separated, e.g. `MIN,CAR,CBJ` for tonight's clubs): each named team is always returned, a healthy one with an empty list, `count: 0` and a note (one extra request resolves the names against the league's team list; an unknown team is `not_found`). Common abbreviations ESPN does not use resolve for the NBA (WAS, NYK, GSW, UTA, SAS, NOP) and the NFL (WAS, JAC). `status` filters players. Verified for basketball/nba, basketball/wnba, football/nfl, baseball/mlb, hockey/nhl and football/college-football; a league with no listed injuries (offseason, or one ESPN does not report, e.g. soccer) is an empty `teams` list with a `note`. An unknown sport/league, or a league ESPN keeps no injury report for (racing, golf, MMA), is `not_found`.
 
-### Use cases
+### When to use
 
-- Check game-day player availability before finalizing fantasy sport lineups.
-- Monitor injury designations like Out, Questionable, or Day-to-Day to adjust sports betting models and prop lines.
-- Track injury status history and details for specific clubs ahead of scheduled matchups.
-- Extract injured player identifiers to query profile details via [espn/player](/apis/espn/player).
+Check NHL, NFL, NBA, MLB or WNBA injuries (Out, IR, day-to-day, questionable) before a game, for tonight's clubs, fantasy lineups or betting/props research; feed athlete_id to `player`.
 
 ### Request
 
@@ -97,66 +96,70 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "feed_timestamp": "2026-10-14T19:10:49Z",
+  "league": "nba",
+  "note": null,
+  "observed_at_ms": 1792005055861,
+  "player_count": 139,
+  "season": {
+    "display_name": "2026-27",
+    "name": "Preseason",
+    "type": 1,
+    "year": 2027
+  },
+  "sport": "basketball",
+  "status_filter": null,
+  "team_count": 30,
+  "team_filter": null,
+  "teams": [
     {
-      "alexandriaId": "7a2b8680c6886ac6e4702bfc5fad8d0a011633b785b3f610b128182503930087",
-      "capability": "sports-data/injuries",
-      "error": {
-        "code": "not_found",
-        "message": "The workflow could not find that resource.",
-        "status": 404
-      },
-      "feedbackRef": "abhNomMVAuH",
-      "feedbackToken": "v1.WyI3YTJiODY4MGM2ODg2YWM2ZTQ3MDJiZmM1ZmFkOGQwYTAxMTYzM2I3ODViM2Y2MTBiMTI4MTgyNTAzOTMwMDg3IiwiZXNwbi1jb20iLCJzcG9ydHMtZGF0YS9pbmp1cmllcyIsMTc5NzE1MDU0Ml0.3C...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
+      "abbreviation": "ATL",
+      "count": 9,
+      "display_name": "Atlanta Hawks",
+      "injuries": [
+        {
+          "athlete_id": "4585618",
+          "current_team_id": "1",
+          "date": "2026-10-12T21:36Z",
+          "details": {
+            "detail": "Tendinitis",
+            "fantasy_status": "GTD",
+            "location": "Leg",
+            "return_date": "2026-10-16",
+            "side": "Left"
           },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
+          "display_name": "Keshon Gilbert",
+          "first_name": "Keshon",
+          "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4585618.png",
+          "injury_id": "534140",
+          "injury_type": "Knee",
+          "last_name": "Gilbert",
+          "long_comment": "Gilbert continues to deal with patella tendinitis. His last chance to appear this preseason is Friday against the Mavericks.",
+          "position": "G",
+          "position_name": "Guard",
+          "short_comment": "Gilbert (knee) won't play in Monday's preseason game against the Thunder, per Brad Rowland of the Locked On Podcast Network.",
+          "short_name": "K. Gilbert",
+          "status": "Day-To-Day",
+          "status_abbreviation": "DD",
+          "status_code": "INJURY_STATUS_DAYTODAY",
+          "url": "https://www.espn.com/nba/player/_/id/4585618/keshon-gilbert"
         }
-      },
-      "provider": "espn-com",
-      "providerRequestId": "6e84d080-6273-44ab-91a8-5d92e4662aa4",
-      "workflowRunId": "6e84d080-6273-44ab-91a8-5d92e4662aa4"
+      ],
+      "note": null,
+      "slug": "atlanta-hawks",
+      "team_id": "1",
+      "url": "https://www.espn.com/nba/team/_/name/atl/atlanta-hawks"
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].capability` | The specific service capability executed for the request, such as sports-data/injuries. |
-| `alexandria[].error.code` | The standard string error code returned when the lookup fails, such as not_found. |
-| `alexandria[].error.message` | A human-readable explanation describing why the requested injury data could not be located. |
-| `alexandria[].error.status` | The HTTP status code associated with the error result, such as 404. |
-| `alexandria[].provider` | The data provider identifier handling the request, formatted as a string. |
-| `alexandria[].workflowRunId` | The unique UUID assigned to track the execution run of the workflow. |
-
 ### Notes
 
-- Supported leagues include `nfl` and `college-football` under `football`, `nba` and `wnba` under `basketball`, `mlb` under `baseball`, and `nhl` under `hockey`; invalid sport and league combinations return a `not_found` error.
-- The `team` parameter accepts up to 40 comma-separated team IDs or abbreviations and ensures every specified team is returned, showing an empty list and count of zero if no injuries are reported.
-- Status filtering via the `status` parameter is case- and punctuation-insensitive and matches against common status names, codes, or abbreviations such as Out, DD, Questionable, or IR.
-- Player IDs returned in active injury reports can be used directly to fetch biographical and statistical details from [espn/player](/apis/espn/player).
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

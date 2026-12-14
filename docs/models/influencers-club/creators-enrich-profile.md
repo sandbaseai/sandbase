@@ -2,13 +2,15 @@
 
 `influencers-club/creators-enrich-profile` · data API · Influencers.club · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.1 per call · **Modes:** sync
+**Price:** about $0.1 per call · **Modes:** sync
 
 Enrich by handle profile.
 
 ## Pricing
 
-- **$0.1 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.1)`
 
 ## Call it
 
@@ -92,47 +94,60 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "result": {
-    "age_group": {
-      "max": 33,
-      "min": 25
+    "discord": {
+      "code": "nasa",
+      "expires_at": null,
+      "guild": {
+        "banner": null,
+        "description": null,
+        "icon": "a_49455399f71eaed18307ea1b9961acf9",
+        "id": "1527414693218619434",
+        "name": "# 𝗨𝗞",
+        "nsfw": false,
+        "nsfw_level": 0,
+        "premium_subscription_count": 14,
+        "premium_tier": 3,
+        "splash": null,
+        "vanity_url_code": "nasa",
+        "verification_level": 1
+      },
+      "id": "1527811468764909568",
+      "profile": {
+        "badge": 5,
+        "badge_color_primary": null,
+        "badge_color_secondary": null,
+        "badge_hash": "518d5b14c12e9f247bf5135da76a729f",
+        "banner_hash": null,
+        "custom_banner_hash": null,
+        "description": null,
+        "features": [
+          "COMMUNITY"
+        ],
+        "game_activity": {},
+        "game_application_ids": [],
+        "icon_hash": "a_49455399f71eaed18307ea1b9961acf9",
+        "id": "1527414693218619434",
+        "member_count": 869,
+        "name": "# 𝗨𝗞",
+        "online_count": 127,
+        "premium_subscription_count": 14,
+        "premium_tier": 3,
+        "tag": "１０１",
+        "traits": [],
+        "visibility": 1
+      },
+      "profile_picture": "https://pictures.influencersclub.workers.dev/img/15G8S-GOtDf3au7HC-z7qLAEgkvyZCPGTEbGwRkdaDFQcePUvt0qxtudhK_pMJFN_kG29LbbGctGprgVWa5zbNa2Y4w9yY8aWjcxMa5uWZtX...",
+      "profile_picture_hd": "https://pictures.influencersclub.workers.dev/img/QYISUogSJOzaBhaNmPeoelMAjqW8JmX5JVePSAzJhD0uKixKpA3oyqs0rrmAD7Lr2m5Yc39bntg4yqQUR260NopnbfIbkBvZ_CINaSuf7mEo...",
+      "type": 0
     },
-    "creator_has": {
-      "instagram": true,
-      "tiktok": true,
-      "twitter": true,
-      "youtube": true
-    },
-    "email_status": "valid",
-    "email_type": "role_based_email",
-    "gender": "male",
-    "has_brand_deals": true,
-    "instagram": {
-      "avg_comments": 1936.5,
-      "avg_likes": 215938,
-      "biography": "I promise I won't overdo the filters.",
-      "engagement_percent": 2.04,
-      "follower_count": 5302316,
-      "following_count": 583,
-      "full_name": "Marques Brownlee",
-      "is_verified": true,
-      "most_recent_post_date": "2026-10-27",
-      "niche_class": [
-        "Lifestyle"
-      ],
-      "username": "mkbhd"
-    },
-    "instagram_link": "https://www.instagram.com/mkbhd",
-    "is_creator": true,
-    "links_in_bio": [
-      "https://mkbhd.com/"
-    ],
-    "location": "New York City, New York, United States",
-    "speaking_language": "en"
+    "email": null,
+    "email_status": "no_email",
+    "email_type": null
   }
 }
 ```

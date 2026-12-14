@@ -2,13 +2,15 @@
 
 `fda/records-drug-applications` · data API · FDA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Search Drugs@FDA applications and submission histories, or resolve an application_number.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -88,56 +90,54 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "dataset": "drug_applications",
   "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results ar...",
-  "last_updated": "2026-09-15",
-  "next_skip": 1,
-  "observed_at_ms": 1789509514341,
+  "last_updated": "2026-12-11",
+  "next_skip": 5,
+  "observed_at_ms": 1797196917768,
   "pagination_truncated": false,
   "records": [
     {
       "data": {
-        "application_number": "ANDA088119",
+        "application_number": "ANDA076259",
         "products": [
           {
             "active_ingredients": [
               {
-                "name": "ISONIAZID",
-                "strength": "300MG"
+                "name": "MILRINONE LACTATE",
+                "strength": "EQ 20MG BASE/100ML (EQ 0.2MG BASE/ML)"
               }
             ],
-            "brand_name": "ISONIAZID",
-            "dosage_form": "TABLET",
+            "brand_name": "MILRINONE LACTATE IN DEXTROSE 5% IN PLASTIC CONTAINER",
+            "dosage_form": "INJECTABLE",
             "marketing_status": "Discontinued",
             "product_number": "001",
             "reference_drug": "No",
             "reference_standard": "No",
-            "route": "ORAL"
+            "route": "INJECTION"
           }
         ],
-        "sponsor_name": "DURAMED PHARMS BARR",
+        "sponsor_name": "BAXTER HLTHCARE",
         "submissions": [
           {
-            "submission_class_code": "LABELING",
-            "submission_class_code_description": "Labeling",
-            "submission_number": "15",
+            "submission_number": "1",
             "submission_status": "AP",
-            "submission_status_date": "19970512",
-            "submission_type": "SUPPL"
+            "submission_status_date": "20020808",
+            "submission_type": "ORIG"
           }
         ]
       },
-      "record_id": "ANDA088119",
-      "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22ANDA088119%22&skip=0&limit=1"
+      "record_id": "ANDA076259",
+      "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22ANDA076259%22&skip=0&limit=1"
     }
   ],
   "skip": 0,
-  "source_url": "https://api.fda.gov/drug/drugsfda.json?skip=0&limit=1",
-  "total_matching": 29329
+  "source_url": "https://api.fda.gov/drug/drugsfda.json?skip=0&limit=5",
+  "total_matching": 29516
 }
 ```
 

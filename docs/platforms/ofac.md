@@ -4,14 +4,14 @@ Call 8 OFAC endpoints through SandBase with one API key: no separate account, on
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`ofac/entity`](../models/ofac/entity.md) | You have an OFAC entity id (from `search`, `record` or elsewhere) and want the structured, machine-readable record instead of the HTML… | $0.01 per call |
-| [`ofac/publications`](../models/ofac/publications.md) | Track when OFAC published list changes, or find the publication id of a change to fetch its delta. | $0.01 per call |
-| [`ofac/record`](../models/ofac/record.md) | You have an entity_id from `search` (or an SLS entity id) and want the human-readable record as OFAC's search tool shows it. | $0.01 per call |
-| [`ofac/records-changes`](../models/ofac/records-changes.md) | Apply OFAC's own change history publication by publication instead of diffing snapshots. | $0.01 per call |
-| [`ofac/records-list`](../models/ofac/records-list.md) | Collect the whole SDN or Consolidated list record by record. | $0.01 per call |
-| [`ofac/reference-lists`](../models/ofac/reference-lists.md) | Before filtering by program, or to map a program code or list name seen in a record. | $0.01 per call |
-| [`ofac/search`](../models/ofac/search.md) | Screen a name, ID number, digital currency address or address against OFAC's lists, or list the records of a program / country / type, and… | $0.01 per call |
-| [`ofac/source-status`](../models/ofac/source-status.md) | Before `records_list` or `records_changes`, to decide whether the list moved (compare publication_id / sha256 with the last run) and to… | $0.01 per call |
+| [`ofac/entity`](../models/ofac/entity.md) | You have an OFAC entity id (from `search`, `record` or elsewhere) and want the structured, machine-readable record instead of the HTML… | about $0.01 per call |
+| [`ofac/publications`](../models/ofac/publications.md) | Track when OFAC published list changes, or find the publication id of a change to fetch its delta. | about $0.01 per call |
+| [`ofac/record`](../models/ofac/record.md) | You have an entity_id from `search` (or an SLS entity id) and want the human-readable record as OFAC's search tool shows it. | about $0.01 per call |
+| [`ofac/records-changes`](../models/ofac/records-changes.md) | Apply OFAC's own change history publication by publication instead of diffing snapshots. | about $0.01 per call |
+| [`ofac/records-list`](../models/ofac/records-list.md) | Collect the whole SDN or Consolidated list record by record. | about $0.01 per call |
+| [`ofac/reference-lists`](../models/ofac/reference-lists.md) | Before filtering by program, or to map a program code or list name seen in a record. | about $0.01 per call |
+| [`ofac/search`](../models/ofac/search.md) | Screen a name, ID number, digital currency address or address against OFAC's lists, or list the records of a program / country / type, and… | about $0.01 per call |
+| [`ofac/source-status`](../models/ofac/source-status.md) | Before `records_list` or `records_changes`, to decide whether the list moved (compare publication_id / sha256 with the last run) and to… | about $0.01 per call |
 
 ## Quick start
 

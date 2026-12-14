@@ -2,13 +2,15 @@
 
 `sunbiz/fictitious-name-events` · data API · Florida Sunbiz · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Inspect the amendments filed against a DBA registration; the detail function's events_filed says whether any exist.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

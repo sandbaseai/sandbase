@@ -2,13 +2,15 @@
 
 `reclame-aqui/complaint` · data API · Reclame Aqui · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Read one complaint's text, the company reply and the consumer's evaluation.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -59,14 +61,11 @@ Same call via the path form: `POST /v1/api/reclame-aqui/complaint` with the body
 
 ## Details
 
-This API retrieves detailed public data for a single complaint on Reclame Aqui, including its title, body, status, category, resolution metrics, public interactions, and company reputation snapshot. Requests require either the full complaint page URL or both the company shortname and the 16-character complaint ID. Missing or nonexistent complaint identifiers result in a not_found response.
+One public complaint by page URL or by company shortname plus complaint id (SSR complaint page, ComplaintReadingClient island props): title, full public text, status, solved/evaluated flags, consumer score and 'would deal again' answer, location, problem/product/category, every public interaction (company ANSWER, consumer FINAL_ANSWER and others) with its text and date, and a company summary with its current reputation. Unknown ids are not_found.
 
-### Use cases
+### When to use
 
-- Read the complete text and chronological reply history between a customer and a company.
-- Track whether a customer marked an issue as resolved and if they would do business again.
-- Verify consumer evaluation scores and timestamps on individual incident reports.
-- Fetch detailed complaint content using identifiers gathered from [reclame-aqui/company-complaints](/apis/reclame-aqui/company-complaints).
+Read one complaint's text, the company reply and the consumer's evaluation. Ids and URLs come from company_complaints or search_complaints.
 
 ### Request
 
@@ -89,49 +88,56 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "category": null,
+  "company": {
+    "id": "29266",
+    "name": "Magazine Luiza - Loja Online",
+    "reputation": "RA1000",
+    "score": 8.3,
+    "shortname": "magazine-luiza-loja-online",
+    "url": "https://www.reclameaqui.com.br/empresa/magazine-luiza-loja-online/"
+  },
+  "country": "BR",
+  "created": "2026-09-20T19:55:34.000Z",
+  "deal_again": true,
+  "description": "Cancelamento de compra! Recebi o produto dia 02/09 solicitei cancelamento pois nãos gostei dia 08:09 até hoje não houve o cancelamento o produto já foi receb...",
+  "evaluated": true,
+  "id": "vsmgTXfXsbIl9vqB",
+  "interactions": [
     {
-      "alexandriaId": "1ce61e0f1b35f36c40172f2c33c3ebb4fd577834c38403c57a6b504eeb594e56",
-      "capability": "complaints/complaint",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: give `url`, or both `company_shortname` and `complaint_id`",
-        "status": 400
-      },
-      "feedbackRef": "a28C8rSeVsl",
-      "feedbackToken": "v1.WyIxY2U2MWUwZjFiMzVmMzZjNDAxNzJmMmMzM2MzZWJiNGZkNTc3ODM0YzM4NDAzYzU3YTZiNTA0ZWViNTk0ZTU2IiwicmVjbGFtZWFxdWktY29tLWJyIiwiY29tcGxhaW50cy9jb21wbGFpbnQiLDE3OT...",
-      "provider": "reclameaqui-com-br",
-      "providerRequestId": "d135d9e8-fdd6-4d00-808d-0101f146380d",
-      "workflowRunId": "d135d9e8-fdd6-4d00-808d-0101f146380d"
+      "created": "2026-09-21T11:31:27",
+      "id": "FiY73QGfFEyjNHbl",
+      "message": "Olá, [nome], espero que esteja tudo bem!<br /><br />Meu nome é Maria Eduarda e faço parte da equipe Magalu, fiquei responsável por te ajudar a resolver a sua...",
+      "type": "ANSWER"
     }
   ],
-  "creditsCost": 0
+  "language": "pt-BR",
+  "legacy_id": 259571877,
+  "observed_at_ms": 1790047704061,
+  "problem_type": {
+    "id": "0000000000001227",
+    "name": "Não consigo cancelar"
+  },
+  "product_type": {
+    "id": null,
+    "name": "Produto"
+  },
+  "score": 10,
+  "solved": true,
+  "status": "SOLVED",
+  "title": "Não cancelaram minha compra e não fizeram o reembolso",
+  "url": "https://www.reclameaqui.com.br/magazine-luiza-loja-online/nao-cancelaram-minha-compra-e-nao-fizeram-o-reembolso_vsmgTXfXsbIl9vqB/",
+  "user_city": "São Paulo",
+  "user_state": "SP"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | List of execution result objects generated for the API request. |
-| `alexandria[].alexandriaId` | Internal unique hash identifying this specific execution job. |
-| `alexandria[].capability` | The capability or route executed, such as 'complaints/complaint'. |
-| `alexandria[].error.code` | Machine-readable error identifier indicating why the request could not be processed. |
-| `alexandria[].error.message` | Descriptive human-readable explanation of the validation or processing failure. |
-| `alexandria[].error.status` | Standard HTTP status code representing the error state, such as 400. |
-| `alexandria[].feedbackRef` | Reference identifier used for reporting issues or tracking feedback. |
-| `alexandria[].feedbackToken` | Cryptographic token string associated with the operation feedback session. |
-| `alexandria[].provider` | Target platform identifier for the service, set to 'reclameaqui-com-br'. |
-
 ### Notes
 
-- You must provide either the 'url' parameter or both 'company_shortname' and 'complaint_id'; sending an empty payload returns a 400 error.
-- The 'complaint_id' must be an exact 16-character alphanumeric string matching the regex pattern ^[A-Za-z0-9_-]{16}$.
-- Target complaint IDs and URLs can be retrieved via [reclame-aqui/company-complaints](/apis/reclame-aqui/company-complaints) or [reclame-aqui/search-complaints](/apis/reclame-aqui/search-complaints).
 - Data comes from Reclame Aqui and is returned as the source publishes it.
 
 ### Pricing

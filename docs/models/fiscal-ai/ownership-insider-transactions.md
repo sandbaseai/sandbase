@@ -2,13 +2,15 @@
 
 `fiscal-ai/ownership-insider-transactions` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Call to see insider activity over time.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -67,14 +69,11 @@ Same call via the path form: `POST /v1/api/fiscal-ai/ownership-insider-transacti
 
 ## Details
 
-This endpoint returns historical insider transaction records for a specified company, delivering one transaction per row alongside pagination metadata. Requests require at least one valid company identifier, such as a Fiscal identifier (`fscl`), ticker with exchange, CIK, CUSIP, ISIN, or FIGI. It is used to track insider buying, selling, option exercises, and tax-related share disposals over time.
+One insider transaction per row. Paginated: the body also carries a `pagination` block with page, pageSize, totalCount, totalPages, hasNextPage and hasPreviousPage.
 
-### Use cases
+### When to use
 
-- Track open-market share purchases by company executives and board members.
-- Distinguish non-market events like option exercises and tax withholdings from direct market sales.
-- Monitor aggregate executive sentiment across multiple reporting quarters.
-- Audit individual insider transactions to verify statutory regulatory filing consistency.
+Call to see insider activity over time. Read `transactionType` before drawing conclusions: an option exercise or a tax withholding is not a market sale, and they sit in the same series.
 
 ### Request
 
@@ -105,48 +104,35 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "0c92d3165cf9655023867fa99519f04b504a9d197f2175fef34a540bd84a665f",
-      "capability": "ownership/insider-transactions",
-      "error": {
-        "code": "missing_option",
-        "message": "ownership/insider-transactions requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
-        "status": 400
-      },
-      "feedbackRef": "ajJLTpbD6fz",
-      "feedbackToken": "v1.WyIwYzkyZDMxNjVjZjk2NTUwMjM4NjdmYTk5NTE5ZjA0YjUwNGE5ZDE5N2YyMTc1ZmVmMzRhNTQwYmQ4NGE2NjVmIiwiZmlzY2FsLWFpIiwib3duZXJzaGlwL2luc2lkZXItdHJhbnNhY3Rpb25zIiwxNz...",
-      "provider": "fiscal-ai"
+      "holderId": "<holderId>",
+      "holderName": "<holderName>",
+      "filingDate": "<filingDate>",
+      "relationship": [],
+      "title": "<title>",
+      "transactionDate": "<transactionDate>",
+      "transactionType": "<transactionType>",
+      "acquiredDisposed": "<acquiredDisposed>",
+      "shares": 0,
+      "priceLow": 0,
+      "priceHigh": 0,
+      "transactionValue": 0,
+      "currency": "<currency>",
+      "sharesAfter": 0,
+      "securityName": "<securityName>",
+      "sources": []
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | The list of response payloads returned by the provider wrapper for the requested operation. |
-| `alexandria[].alexandriaId` | Unique trace identifier generated for the specific API query execution. |
-| `alexandria[].capability` | The specific capability name executed, here `ownership/insider-transactions`. |
-| `alexandria[].error` | Error object populated when the request fails validation or processing. |
-| `alexandria[].error.code` | Machine-readable error identifier, such as `missing_option`. |
-| `alexandria[].error.message` | Plain text explanation of the validation or operational error. |
-| `alexandria[].error.status` | HTTP status code associated with the error response, formatted as an integer. |
-| `alexandria[].feedbackRef` | Short diagnostic reference identifier for tracking and reporting request issues. |
-| `alexandria[].provider` | Identifier of the data provider fulfilling the request (`fiscal-ai`). |
-
 ### Notes
 
-- You must provide at least one entity identifier: `fscl`, `companyKey`, `ticker` (with `exchange`), `cusip`, `isin`, `figi`, or `cik`.
-- Results are paginated up to 250 rows per request using `pageNumber` (1-indexed) and `pageSize`.
-- Examine the transaction type field on returned transactions before evaluating activity, as routine stock grants and tax withholdings are listed in the same series as open-market trades.
-- To review current position totals instead of transaction history, use [fiscal-ai/ownership-insider-holders](/apis/fiscal-ai/ownership-insider-holders).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

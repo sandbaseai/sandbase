@@ -2,13 +2,15 @@
 
 `npm/list-dependents` · data API · npm · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Find who uses a package (recent adopters, plugins, wrappers); the total dependents count is in `search_packages` results.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -88,31 +90,31 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "dependents": [
     {
-      "description": "Constructor MCP server — build and deploy web apps from natural language via Claude Code",
+      "description": "Turn your local AI coding agent logs (Claude Code, Codex, Antigravity, Cursor, Gemini CLI, Windsurf, OpenCode) into a 100% on-device 2026 Wrapped.",
       "dist_tags": [
         {
           "tag": "latest",
-          "version": "1.0.2"
+          "version": "1.0.4"
         }
       ],
       "maintainers": [
-        "esteban_dev"
+        "abdullahsajid0"
       ],
-      "name": "@useconstructor/mcp",
-      "package_url": "https://www.npmjs.com/package/@useconstructor/mcp",
-      "published_at": "2026-09-24T20:03:44.900Z",
-      "publisher": "esteban_dev",
+      "name": "@abdullahsajid0/agent-wrap",
+      "package_url": "https://www.npmjs.com/package/@abdullahsajid0/agent-wrap",
+      "published_at": "2026-12-13T20:23:10.288Z",
+      "publisher": "abdullahsajid0",
       "types_package": null,
-      "version": "1.0.2"
+      "version": "1.0.4"
     }
   ],
-  "observed_at_ms": 1790282772367,
+  "observed_at_ms": 1797196965962,
   "offset": 0,
   "package": "express",
   "page_size": 36,

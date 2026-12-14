@@ -2,13 +2,15 @@
 
 `particle/podcasts-episodes-feed` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Use to poll for new episodes of a set of shows or topics as they are transcribed: a resumable, strictly ordered pull.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -64,14 +66,11 @@ Same call via the path form: `POST /v1/api/particle/podcasts-episodes-feed` with
 
 ## Details
 
-The Particle Podcasts Episodes Feed API returns a strictly ordered, resumable stream of podcast episodes as they reach specific ingestion milestones such as transcription or segmentation. It requires at least one filtering criteria: a list of podcast IDs, topic paths, or a popularity threshold. Clients poll the feed incrementally by passing back an opaque cursor received from the previous response.
+Episodes that reached the milestone since the cursor, in ingestion order, with a cursor to poll again.
 
-### Use cases
+### When to use
 
-- Ingesting newly published podcast episodes into an internal search index as soon as they are fully transcribed.
-- Monitoring brand mentions or industry news across specific show IDs in near-real time.
-- Streaming newly segmented audio clips from top-charting podcasts based on popularity percentiles.
-- Synchronizing newly processed episodes categorized under specific topic taxonomies like sports or technology.
+Use to poll for new episodes of a set of shows or topics as they are transcribed: a resumable, strictly ordered pull. A filter is required. For a one-off list by date use podcasts/episodes/list.
 
 ### Request
 
@@ -99,49 +98,42 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "070de026f0f8a5745b94b26624d130daf588e679e8d3fb6e6ac4707c2dc56e5a",
-      "capability": "podcasts/episodes/feed",
-      "error": {
-        "code": "missing_option",
-        "message": "podcasts/episodes/feed requires one of podcast_ids or topic_ids or popularity_threshold.",
-        "status": 400
-      },
-      "feedbackRef": "a2be5Fw8wVk",
-      "feedbackToken": "v1.WyIwNzBkZTAyNmYwZjhhNTc0NWI5NGIyNjYyNGQxMzBkYWY1ODhlNjc5ZThkM2ZiNmU2YWM0NzA3YzJkYzU2ZTVhIiwicGFydGljbGUiLCJwb2RjYXN0cy9lcGlzb2Rlcy9mZWVkIiwxNzk3MTgwOTExXQ...",
-      "provider": "particle"
+      "id": "<id>",
+      "slug": "<slug>",
+      "title": "<title>",
+      "description": "<description>",
+      "published_at": "<published_at>",
+      "duration_seconds": 0,
+      "explicit": false,
+      "has_transcript": false,
+      "language": "<language>",
+      "episode_number": 0,
+      "image_url": "<image_url>",
+      "url": "<url>",
+      "audio_url": "<audio_url>",
+      "podcast": {},
+      "speakers": [],
+      "topics": [],
+      "segments": [],
+      "clips": [],
+      "transcript": {},
+      "videos": [],
+      "clip_count": 0,
+      "entity_count": 0,
+      "segment_count": 0
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing the response status, execution metadata, and data payloads or errors for the feed request. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier assigned to the specific query execution. |
-| `alexandria[].capability` | Name of the requested API endpoint capability, such as podcasts/episodes/feed. |
-| `alexandria[].error` | Object containing error details returned when the request fails validation or processing. |
-| `alexandria[].error.code` | Machine-readable string identifying the error category, such as missing_option. |
-| `alexandria[].error.message` | Human-readable description explaining why the feed request was rejected. |
-| `alexandria[].error.status` | HTTP status code representing the error state, such as 400 for bad requests. |
-| `alexandria[].feedbackRef` | Short alphanumeric reference string used for logging and tracking request diagnostics. |
-| `alexandria[].feedbackToken` | Opaque signed token used to provide feedback or trace telemetry for the API call. |
-| `alexandria[].provider` | Name of the underlying service provider fulfilling the query, such as particle. |
-
 ### Notes
 
-- Requests must include at least one filter: `podcast_ids` (maximum 100), `topic_ids`, or `popularity_threshold` (percentile between 0 and 1 covering up to 100 shows).
-- Pagination is handled via an opaque `cursor`; keep the same filter parameters across polling calls to ensure continuous ingestion ordering.
-- Use `since` with an ISO 8601 timestamp to set the initial starting point when no cursor is provided, or omit it to start polling from the current time.
-- For one-off date-range lookups rather than a polling stream, use [particle/podcasts-episodes-list](/apis/particle/podcasts-episodes-list).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -2,13 +2,15 @@
 
 `particle/podcasts-clip-transcript` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Use to quote a clip verbatim with speaker labels, or export it as subtitles with format srt.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -62,14 +64,11 @@ Same call via the path form: `POST /v1/api/particle/podcasts-clip-transcript` wi
 
 ## Details
 
-The Particle Podcasts Clip Transcript API retrieves the transcript for a specific podcast clip. It requires a clip identifier and can format output as structured dialogue lines, plain text, or SubRip subtitles. When requesting dialogue format, line numbers and timestamps are calculated relative to the start of the clip.
+In the dialogue format: the clip's lines, renumbered from 1 with timestamps relative to the clip's start. The text and srt formats answer with that format's body instead.
 
-### Use cases
+### When to use
 
-- Export clip subtitles in SRT format for video overlays and social sharing.
-- Quote spoken statements verbatim with corresponding speaker attribution labels.
-- Display synchronized audio text transcripts inside media player widgets.
-- Extract spoken text snippets from specific podcast clips for keyword indexing.
+Use to quote a clip verbatim with speaker labels, or export it as subtitles with format srt.
 
 ### Request
 
@@ -91,66 +90,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "lines": [
     {
-      "alexandriaId": "749de729e9e578fbad19279fb7783832e0a04cc5b6487062b65cd045d4598336",
-      "capability": "podcasts/clip/transcript",
-      "error": {
-        "code": "not_found",
-        "message": "Particle has no record with this id. Take ids and slugs from a search response.",
-        "status": 404
-      },
-      "feedbackRef": "avatltIUapL",
-      "feedbackToken": "v1.WyI3NDlkZTcyOWU5ZTU3OGZiYWQxOTI3OWZiNzc4MzgzMmUwYTA0Y2M1YjY0ODcwNjJiNjVjZDA0NWQ0NTk4MzM2IiwicGFydGljbGUiLCJwb2RjYXN0cy9jbGlwL3RyYW5zY3JpcHQiLDE3OTcxODA5MT...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "particle",
-      "providerRequestId": "ddd343dd-6695-42e5-93f2-9220226c7df7"
+      "number": 0,
+      "speaker": "<speaker>",
+      "role": "<role>",
+      "text": "<text>",
+      "start_seconds": 0,
+      "end_seconds": 0
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | A list containing the execution results and metadata for the requested clip transcript operation. |
-| `alexandria[].alexandriaId` | A unique 64-character hexadecimal identifier assigned to this transcript retrieval operation. |
-| `alexandria[].capability` | The specific service capability that processed the call, in this case 'podcasts/clip/transcript'. |
-| `alexandria[].error.code` | A short machine-readable string identifying the error type, such as 'not_found'. |
-| `alexandria[].error.message` | A human-readable explanation describing why the requested clip could not be located. |
-| `alexandria[].error.status` | The HTTP status code representing the error outcome, such as 404. |
-| `alexandria[].provider` | The name of the upstream service provider handling the request. |
-| `alexandria[].providerRequestId` | A UUID identifying the specific transaction within the upstream provider's systems. |
-| `creditsCost` | The numeric balance cost deducted for executing this request. |
-
 ### Notes
 
-- Valid values for the optional 'format' parameter are 'dialogue' (default structured JSON), 'text' (plain text with speaker names), and 'srt' (SubRip subtitles).
-- Clip IDs must be valid identifiers retrieved from clip listing endpoints like [particle/podcasts-episode-clips](/apis/particle/podcasts-episode-clips) or [particle/podcasts-clips](/apis/particle/podcasts-clips).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

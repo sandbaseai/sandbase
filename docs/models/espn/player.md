@@ -2,13 +2,15 @@
 
 `espn/player` · data API · ESPN · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Read a player's bio and season-by-season statistics after finding the athlete_id in roster or search.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -68,14 +70,11 @@ Same call via the path form: `POST /v1/api/espn/player` with the body above minu
 
 ## Details
 
-The ESPN Player API retrieves an athlete's public profile information, including biographical details, current team, position, and status. It can also return career statistics broken down by season when requested. Calls require the athlete's ESPN-specific ID alongside valid sport and league slugs.
+One athlete's public profile from `site.web.api.espn.com/apis/common/v3/sports/{sport}/{league}/athletes/{athlete_id}` (identity, position, current team, status, age, birth date/place, height, weight, experience, draft, college, headshot) and, unless `include_statistics` is false, career statistics by season from `.../athletes/{athlete_id}/stats`: ESPN's categories with labels, stat names, display names, per-season rows (team, position, values as ESPN prints them) and career totals. Stat names and units are sport-specific and kept verbatim; a player without a statistics page keeps `statistics: null` with a warning. `athlete_id` is ESPN's own athlete id (the number in an espn.com player URL, or from `search`, `roster`, `boxscore`), not MLB.com/MLBAM, Baseball-Reference or another site's id: an id ESPN does not know is `not_found` with a message that says so; resolve a name with `search` first. A football (soccer) player's full line for one competition and season (appearances, minutes, goals, assists, shots, cards, saves) is `player_season_stats`. ESPN's career statistics endpoint answers 404 for many soccer players (goalkeepers included); then `statistics` is null with `statistics_unavailable_reason`, and `season_summary` carries the bio's current-season headline stats (saves, clean sheets, goals against for a goalkeeper).
 
-### Use cases
+### When to use
 
-- Displaying biographical summaries and career stat tables on player detail pages.
-- Verifying an athlete's physical metrics, draft status, and collegiate background.
-- Checking current roster status and team affiliations after extracting an ID from game data.
-- Pulling historical career totals across seasons for multi-sport fantasy sports applications.
+Read a player's bio and season-by-season statistics after finding the athlete_id in roster or search.
 
 ### Request
 
@@ -99,66 +98,110 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "b27e1526516448d3e7854bd05e14cdca518a4173451517317a2009748fd77f97",
-      "capability": "sports-data/player",
-      "error": {
-        "code": "not_found",
-        "message": "The workflow could not find that resource.",
-        "status": 404
-      },
-      "feedbackRef": "ahACW5wBvM0",
-      "feedbackToken": "v1.WyJiMjdlMTUyNjUxNjQ0OGQzZTc4NTRiZDA1ZTE0Y2RjYTUxOGE0MTczNDUxNTE3MzE3YTIwMDk3NDhmZDc3Zjk3IiwiZXNwbi1jb20iLCJzcG9ydHMtZGF0YS9wbGF5ZXIiLDE3OTcxNTA1NDNd.hcbi8...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "espn-com",
-      "providerRequestId": "fab459ea-cf74-4559-a2b5-51c384422594",
-      "workflowRunId": "fab459ea-cf74-4559-a2b5-51c384422594"
-    }
-  ],
-  "creditsCost": 0
+  "athlete": {
+    "active": true,
+    "age": 31,
+    "athlete_id": "3139477",
+    "birth_place": "Whitehouse, TX",
+    "citizenship": null,
+    "college": "Texas Tech",
+    "date_of_birth": "9/17/1995",
+    "debut_year": 2017,
+    "display_name": "Patrick Mahomes",
+    "draft": "2017: Rd 1, Pk 10 (KC)",
+    "experience": "10th Season",
+    "first_name": "Patrick",
+    "full_name": "Patrick Mahomes",
+    "guid": "37d87523-280a-9d4a-0adb-22cfc6d3619c",
+    "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/3139477.png",
+    "height": "6' 2\"",
+    "jersey": "15",
+    "last_name": "Mahomes",
+    "position": {
+      "abbreviation": "QB",
+      "display_name": "Quarterback",
+      "id": "8",
+      "name": "Quarterback"
+    },
+    "status": "Active",
+    "team": {
+      "abbreviation": "KC",
+      "display_name": "Kansas City Chiefs",
+      "location": "Kansas City",
+      "slug": "kansas-city-chiefs",
+      "team_id": "12",
+      "uid": "s:20~l:28~t:12",
+      "url": "https://www.espn.com/nfl/team/_/name/kc/kansas-city-chiefs"
+    },
+    "uid": "s:20~l:28~a:3139477",
+    "url": "https://www.espn.com/nfl/player/_/id/3139477/patrick-mahomes",
+    "weight": "225 lbs"
+  },
+  "league": {
+    "id": "28",
+    "name": "National Football League",
+    "slug": "nfl"
+  },
+  "observed_at_ms": 1790018267623,
+  "season": {
+    "name": "Regular Season",
+    "type": 2,
+    "year": 2026
+  },
+  "season_summary": null,
+  "sport": "football",
+  "statistics": {
+    "categories": [
+      {
+        "descriptions": [
+          "Games Played"
+        ],
+        "display_name": "Passing",
+        "display_names": [
+          "Games Played"
+        ],
+        "labels": [
+          "GP"
+        ],
+        "name": "passing",
+        "names": [
+          "gamesPlayed"
+        ],
+        "seasons": [
+          {
+            "position": "QB",
+            "season_name": "2017",
+            "season_year": 2017,
+            "team_id": "12",
+            "team_slug": "kansas-city-chiefs",
+            "values": [
+              "1"
+            ]
+          }
+        ],
+        "totals": [
+          "128"
+        ]
+      }
+    ],
+    "glossary": [
+      {
+        "abbreviation": "1-19\t",
+        "displayName": "FGM 1-19 yards"
+      }
+    ],
+    "season_type": "2"
+  },
+  "statistics_unavailable_reason": null
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique internal identifier for the execution record of this capability request. |
-| `alexandria[].capability` | The specific capability invoked, here set to 'sports-data/player'. |
-| `alexandria[].error.code` | Machine-readable status string for the error, such as 'not_found'. |
-| `alexandria[].error.message` | Human-readable description explaining why the player request failed. |
-| `alexandria[].error.status` | HTTP-style status code representing the outcome of the request, such as 404. |
-| `alexandria[].provider` | The upstream data provider identifier, here 'espn-com'. |
-| `alexandria[].workflowRunId` | Unique UUID assigned to track the execution of this specific workflow run. |
-
 ### Notes
 
-- The `athlete_id` must be an ESPN numeric ID; IDs from MLBAM or Baseball-Reference are not supported and will return a `not_found` error.
-- If an athlete cannot be found or their statistics page does not exist, `error` fields are populated with a 404 status code.
-- Retrieve valid athlete IDs and roster listings from [espn/roster](/apis/espn/roster) or match game performers using [espn/boxscore](/apis/espn/boxscore).
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

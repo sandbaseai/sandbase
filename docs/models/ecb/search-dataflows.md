@@ -2,13 +2,15 @@
 
 `ecb/search-dataflows` · data API · European Central Bank · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Finding which ECB dataflow holds a statistic, or which dimension codes make up a series key, before calling series.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -90,7 +92,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -99,21 +101,21 @@ Example response published by the data provider, trimmed: lists keep their first
     {
       "agency": "ECB",
       "description": null,
-      "id": "EXR",
-      "name": "Exchange Rates",
-      "portal_url": "https://data.ecb.europa.eu/data/datasets/EXR",
-      "structure_id": "ECB_EXR1",
+      "id": "AGR",
+      "name": "AGR",
+      "portal_url": "https://data.ecb.europa.eu/data/datasets/AGR",
+      "structure_id": "ECB_BCS1",
       "version": "1.0"
     }
   ],
-  "match_count": 1,
+  "match_count": 106,
   "mode": "list",
-  "observed_at_ms": 1791674454009,
-  "query": "exchange rates",
+  "observed_at_ms": 1797196901479,
+  "query": "",
   "source_url": "https://data-api.ecb.europa.eu/service/dataflow/ECB",
   "structure": null,
   "terms_url": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html",
-  "total_dataflows": 105
+  "total_dataflows": 106
 }
 ```
 

@@ -2,13 +2,15 @@
 
 `courtlistener/dockets-search-dockets` · data API · CourtListener · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Search federal PACER dockets (RECAP archive) on CourtListener by party name, attorney, case name, docket number, judge, nature of suit, cause, court and filing dates, or look one docket up by docket_id.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -71,14 +73,11 @@ Same call via the path form: `POST /v1/api/courtlistener/dockets-search-dockets`
 
 ## Details
 
-This API searches federal PACER court dockets from the CourtListener RECAP archive and returns matching docket records, including docket IDs, case names, and courts. Requests require at least one search filter such as a docket number, case name, party name, or attorney name, or a direct lookup via docket ID. Unauthenticated queries return the 20 newest matching records.
+Search federal PACER dockets (RECAP archive) on CourtListener by party name, attorney, case name, docket number, judge, nature of suit, cause, court and filing dates, or look one docket up by docket_id. Keyless: returns the dockets behind the newest 20 matching RECAP documents, each with its docket_id (for docket_entries), case name and court; parties, judges, dates and further pages need a CourtListener API token.
 
-### Use cases
+### When to use
 
-- Look up a specific court case by its PACER docket number and court identifier.
-- Retrieve recent federal docket filings involving a specific company or individual party name.
-- Track ongoing litigation assigned to a particular federal judge.
-- Find a case's unique docket ID to retrieve its full history using the docket entries endpoint.
+Search federal PACER dockets (RECAP archive) on CourtListener by party name, attorney, case name, docket number, judge, nature of suit, cause, court and filing dates, or look one docket up by docket_id. Keyless: returns the dockets behind the newest 20 matching RECAP documents, each with its docket_id (for docket_entries), case name and court; parties, judges, dates and further pages need a CourtListener API token.
 
 ### Request
 
@@ -113,48 +112,51 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "count": 1,
+  "count_approximate": true,
+  "next_cursor": null,
+  "observed_at_ms": 1793628589000,
+  "previous_cursor": null,
+  "results": [
     {
-      "alexandriaId": "2489c354fe2181ff9a7bdbc4a837dadb73296472856edad18de7c029a2173300",
-      "capability": "dockets/search_dockets",
-      "error": {
-        "code": "missing_option",
-        "message": "dockets/search_dockets requires one of query or docket_id or docket_number or case_name or party_name or attorney_name or judge or nature_of_suit or cause or...",
-        "status": 400
-      },
-      "feedbackRef": "aC1s_hXGSAz",
-      "feedbackToken": "v1.WyIyNDg5YzM1NGZlMjE4MWZmOWE3YmRiYzRhODM3ZGFkYjczMjk2NDcyODU2ZWRhZDE4ZGU3YzAyOWEyMTczMzAwIiwiY291cnRsaXN0ZW5lci1jb20iLCJkb2NrZXRzL3NlYXJjaF9kb2NrZXRzIiwxNz...",
-      "provider": "courtlistener-com"
+      "assigned_to": null,
+      "assigned_to_id": null,
+      "attorneys": [],
+      "case_name": "Pierre-Louis v. United States",
+      "case_name_full": null,
+      "cause": null,
+      "chapter": null,
+      "court": "District Court, S.D. New York",
+      "court_citation_string": null,
+      "court_id": null,
+      "date_argued": null,
+      "date_filed": null,
+      "date_terminated": null,
+      "docket_id": 17068597,
+      "docket_number": null,
+      "firms": [],
+      "jurisdiction_type": null,
+      "jury_demand": null,
+      "nature_of_suit": null,
+      "pacer_case_id": null,
+      "parties": [],
+      "party_ids": [],
+      "referred_to": null,
+      "source_url": "https://www.courtlistener.com/docket/17068597/",
+      "trustee": null
     }
   ],
-  "creditsCost": 0
+  "returned": 1,
+  "source_url": "https://www.courtlistener.com/feed/search/?type=r&docket_number=1%3A20-cv-03010&court=nysd"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of response objects returned by the service provider for the requested operation. |
-| `alexandria[].alexandriaId` | Unique internal identifier string assigned to the specific query execution. |
-| `alexandria[].capability` | The specific API capability or endpoint that executed the request. |
-| `alexandria[].provider` | The underlying data provider serving the court record information. |
-| `alexandria[].feedbackRef` | Short reference code used to track request diagnostics and feedback. |
-| `alexandria[].feedbackToken` | Signed token string allowing reporting or follow-up on this specific query result. |
-| `alexandria[].error.code` | Machine-readable error classification code when a query is invalid. |
-| `alexandria[].error.message` | Human-readable explanation describing why the request failed to execute. |
-| `alexandria[].error.status` | Standard HTTP status code associated with the error condition. |
-
 ### Notes
 
-- Requests require at least one qualifying search parameter, such as `query`, `docket_id`, `docket_number`, `case_name`, or `party_name`; empty requests return a 400 error.
-- The `court` parameter requires valid CourtListener court identifier strings, which can be identified using [courtlistener/courts-courts](/apis/courtlistener/courts-courts).
-- Pagination via `cursor` is unavailable for unauthenticated requests, and sort order is limited to `score desc` and `dateFiled desc`.
-- Once a `docket_id` is obtained from search results, use [courtlistener/dockets-docket-entries](/apis/courtlistener/dockets-docket-entries) to inspect individual document filings.
 - Data comes from CourtListener and is returned as the source publishes it.
 
 ### Pricing

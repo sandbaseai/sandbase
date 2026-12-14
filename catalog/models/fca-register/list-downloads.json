@@ -34,10 +34,12 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.01
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
   },
-  "readme": "# FCA Register List Downloads API\n\nList the bulk CSV extracts the register offers on /s/resources (ShPo_LEX_Reg_SearchController.getDownloadsList): name, title, absolute download URL and last-modified time. The extracts refresh daily.\n\n## When to use\n\nYou want a whole register extract (investment firms, PSD/EMD agents, appointed representatives ...) rather than per-record calls.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fca-register/list-downloads\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 17,\n  \"downloads\": [\n    {\n      \"last_modified\": \"2017-10-20T13:50:39.000Z\",\n      \"name\": \"Readme\",\n      \"order\": 0,\n      \"title\": \"Downloads Description (DOC)\",\n      \"url\": \"https://register.fca.org.uk/servlet/servlet.FileDownload?file=015b0000006CXKz\"\n    }\n  ],\n  \"observed_at_ms\": 1791167142170\n}\n```\n\n## Notes\n\n- Data comes from FCA Register and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "readme": "# FCA Register List Downloads API\n\nList the bulk CSV extracts the register offers on /s/resources (ShPo_LEX_Reg_SearchController.getDownloadsList): name, title, absolute download URL and last-modified time. The extracts refresh daily.\n\n## When to use\n\nYou want a whole register extract (investment firms, PSD/EMD agents, appointed representatives ...) rather than per-record calls.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fca-register/list-downloads\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 17,\n  \"downloads\": [\n    {\n      \"last_modified\": \"2017-10-20T13:50:39.000Z\",\n      \"name\": \"Readme\",\n      \"order\": 0,\n      \"title\": \"Downloads Description (DOC)\",\n      \"url\": \"https://register.fca.org.uk/servlet/servlet.FileDownload?file=015b0000006CXKz\"\n    }\n  ],\n  \"observed_at_ms\": 1797196983919\n}\n```\n\n## Notes\n\n- Data comes from FCA Register and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/fca-register/list-downloads",
   "created_at": "2026-12-13T21:07:13.796Z"
 }

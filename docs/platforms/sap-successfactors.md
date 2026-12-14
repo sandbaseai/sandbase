@@ -4,8 +4,8 @@ Call 2 SAP SuccessFactors endpoints through SandBase with one API key: no separa
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`successfactors/get-job`](../models/successfactors/get-job.md) | With a pasted SuccessFactors posting URL (https://{site}/[...]/job/{slug}/{id}/), or career_site plus a search_jobs job_id. | $0.01 per call |
-| [`successfactors/search-jobs`](../models/successfactors/search-jobs.md) | Start here with any career-site URL running on SAP SuccessFactors / jobs2web (rmkcdn.successfactors.com assets, /job/{slug}/{id}/ posting… | $0.01 per call |
+| [`successfactors/get-job`](../models/successfactors/get-job.md) | With a pasted SuccessFactors posting URL (https://{site}/[...]/job/{slug}/{id}/), or career_site plus a search_jobs job_id. | about $0.01 per call |
+| [`successfactors/search-jobs`](../models/successfactors/search-jobs.md) | Start here with any career-site URL running on SAP SuccessFactors / jobs2web (rmkcdn.successfactors.com assets, /job/{slug}/{id}/ posting… | about $0.01 per call |
 
 ## Quick start
 

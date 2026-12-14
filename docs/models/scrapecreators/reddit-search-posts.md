@@ -2,13 +2,15 @@
 
 `scrapecreators/reddit-search-posts` · data API · ScrapeCreators · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.002 per call · **Modes:** sync
+**Price:** about $0.002 per call · **Modes:** sync
 
 Searches across all of Reddit for posts or comments matching a query.
 
 ## Pricing
 
-- **$0.002 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.002)`
 
 ## Call it
 
@@ -96,30 +98,112 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "after": "eyJ0eXBlIjoicmVkZGl0X2d1ZXN0X3NlYXJjaCIsImZpbHRlciI6InBvc3RzIiwiY3Vyc29yIjoiTWpRPSIsIm9mZnNldCI6MjV9",
   "posts": [
     {
-      "id": "<id>",
-      "author": "<author>",
-      "author_fullname": "<author_fullname>",
-      "subreddit": "<subreddit>",
-      "title": "<title>",
+      "author": "Serious_Koala_3714",
+      "author_fullname": "t2_h5s6diss",
+      "created": 1789578848,
+      "created_at_iso": "2026-09-16T17:14:08.000Z",
+      "created_utc": 1789578848,
       "downs": 0,
-      "name": "<name>",
-      "upvote_ratio": 0,
-      "ups": 0,
-      "total_awards_received": 0,
-      "score": 0,
-      "created": 0,
-      "num_comments": 0,
-      "url": "<url>",
+      "gallery_data": {
+        "items": [
+          {
+            "media_id": "uc97efep0xph1"
+          }
+        ]
+      },
+      "id": "1wi3emx",
+      "is_gallery": true,
       "is_video": false,
-      "created_utc": 0
+      "media_metadata": {
+        "s83lceep0xph1": {
+          "e": "Image",
+          "id": "s83lceep0xph1",
+          "m": "image/jpg",
+          "p": [
+            {
+              "u": "https://preview.redd.it/s83lceep0xph1.jpg?width=108&auto=webp&s=9ba46405cf39739c3c755d9a138f05284db5d157",
+              "x": 108,
+              "y": 192
+            }
+          ],
+          "s": {
+            "u": "https://i.redd.it/s83lceep0xph1.jpg",
+            "x": 4536,
+            "y": 8064
+          },
+          "status": "valid"
+        },
+        "uc97efep0xph1": {
+          "e": "Image",
+          "id": "uc97efep0xph1",
+          "m": "image/jpg",
+          "p": [
+            {
+              "u": "https://preview.redd.it/uc97efep0xph1.jpg?width=108&auto=webp&s=a551d46dce565349ce37ab8ba19de27c3aca70bb",
+              "x": 108,
+              "y": 192
+            }
+          ],
+          "s": {
+            "u": "https://i.redd.it/uc97efep0xph1.jpg",
+            "x": 4536,
+            "y": 8064
+          },
+          "status": "valid"
+        }
+      },
+      "name": "t3_1wi3emx",
+      "num_comments": 425,
+      "over_18": false,
+      "permalink": "/r/coffeeindia/comments/1wi3emx/best_coffee_suggestions_please/",
+      "position": 0,
+      "post_id": "t3_1wi3emx",
+      "preview": {
+        "enabled": true,
+        "images": [
+          {
+            "id": "uc97efep0xph1",
+            "resolutions": [
+              {
+                "height": 192,
+                "url": "https://preview.redd.it/uc97efep0xph1.jpg?width=108&auto=webp&s=a551d46dce565349ce37ab8ba19de27c3aca70bb",
+                "width": 108
+              }
+            ],
+            "source": {
+              "height": 8064,
+              "url": "https://i.redd.it/uc97efep0xph1.jpg",
+              "width": 4536
+            },
+            "variants": {}
+          }
+        ]
+      },
+      "relative_position": 0,
+      "score": 802,
+      "selftext": null,
+      "selftext_html": null,
+      "spoiler": false,
+      "subreddit": "coffeeindia",
+      "subreddit_subscribers": 25971,
+      "thumbnail": "https://preview.redd.it/uc97efep0xph1.jpg?width=140&height=140&crop=1%3A1%2Csmart&auto=webp&s=1f72b48027aebda1732f73aeeff2a29cf64b6ca4",
+      "thumbnail_blurred": false,
+      "title": "Best coffee suggestions. Please",
+      "total_awards_received": null,
+      "ups": 802,
+      "upvote_ratio": null,
+      "url": "https://www.reddit.com/r/coffeeindia/comments/1wi3emx/best_coffee_suggestions_please/",
+      "url_overridden_by_dest": "https://www.reddit.com/gallery/1wi3emx"
     }
-  ]
+  ],
+  "success": true
 }
 ```
 

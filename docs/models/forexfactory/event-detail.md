@@ -2,13 +2,15 @@
 
 `forexfactory/event-detail` · data API · Forex Factory · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 After list_events gave an event_id; for the full history use event_history (paged) or event_graph (numeric series).
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -61,14 +63,11 @@ Same call via the path form: `POST /v1/api/forexfactory/event-detail` with the b
 
 ## Details
 
-This API retrieves detailed specification metadata and the initial release history for a single economic calendar event. It requires a specific numerical `event_id` typically obtained from a calendar listing endpoint. The response includes indicator definitions, trader impact notes, and historical actual, forecast, and revised values.
+Details of one calendar release: the site's spec rows (Source, Measures, Usual Effect, Frequency, Next Release, FF Notes, Why Traders Care, Acro Expand) and the first page of the indicator's release history with actual, forecast, previous and revision values.
 
-### Use cases
+### When to use
 
-- Look up indicator specifications such as reporting agency, measurement units, and typical market impact for a given release.
-- Display the first page of historical release numbers alongside forecast and revision data on an event detail view.
-- Retrieve explanatory commentary and acronym breakdowns for a specific calendar indicator.
-- Check scheduled next release dates and reporting frequency for an economic metric.
+After list_events gave an event_id; for the full history use event_history (paged) or event_graph (numeric series).
 
 ### Request
 
@@ -89,67 +88,48 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "event_id": 148235,
+  "history": {
+    "events": [
+      {
+        "actual": "0.2%",
+        "actual_better_worse": null,
+        "date": "Aug 26, 2026",
+        "event_id": 148234,
+        "forecast": "0.2%",
+        "impact": "high",
+        "previous": "0.1%",
+        "revision": null,
+        "revision_better_worse": null,
+        "url": "https://www.forexfactory.com/calendar?day=aug26.2026#detail=148234"
+      }
+    ],
+    "has_data_values": true,
+    "has_more": true
+  },
+  "linked_thread_count": 0,
+  "next_release": {
+    "date": "Oct 29, 2026",
+    "event_id": 148236
+  },
+  "observed_at_ms": 1791018179422,
+  "source_url": "https://www.forexfactory.com/calendar/details/1-148235",
+  "specs": [
     {
-      "alexandriaId": "a4631e0eb65427ae731f134e072afd18e4c2e8949a848e66bbc39bf6ee65181f",
-      "capability": "economic-calendar/event_detail",
-      "error": {
-        "code": "not_found",
-        "message": "The workflow could not find that resource.",
-        "status": 404
-      },
-      "feedbackRef": "a0A3bDLHi42",
-      "feedbackToken": "v1.WyJhNDYzMWUwZWI2NTQyN2FlNzMxZjEzNGUwNzJhZmQxOGU0YzJlODk0OWE4NDhlNjZiYmMzOWJmNmVlNjUxODFmIiwiZm9yZXhmYWN0b3J5LWNvbSIsImVjb25vbWljLWNhbGVuZGFyL2V2ZW50X2RldG...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "forexfactory-com",
-      "providerRequestId": "bb6c34b0-bae7-4526-b855-12503ef178dc",
-      "workflowRunId": "bb6c34b0-bae7-4526-b855-12503ef178dc"
+      "html": "<a rel=\"nofollow noopener\" target=\"_blank\" href=\"https://www.bea.gov/\">Bureau of Economic Analysis</a> (<a rel=\"nofollow noopener\" target=\"_blank\" href=\"http...",
+      "text": "Bureau of Economic Analysis (latest release)",
+      "title": "Source"
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | A list of workflow execution result objects for the requested event lookup. |
-| `alexandria[].alexandriaId` | Unique internal identifier for the processed request. |
-| `alexandria[].capability` | The specific operation or capability executed, such as economic-calendar/event_detail. |
-| `alexandria[].error` | An error object populated when the requested event identifier cannot be resolved or found. |
-| `alexandria[].error.code` | Machine-readable error classification string, such as 'not_found'. |
-| `alexandria[].error.status` | HTTP-style status code representing the outcome of the detail lookup, such as 404. |
-| `alexandria[].provider` | Identifier of the upstream data platform providing the calendar details. |
-| `alexandria[].workflowRunId` | Identifier tracking the specific workflow run execution for the request. |
-
 ### Notes
 
-- Provide a valid release identifier in the `event_id` parameter, which can be discovered using [forexfactory/list-events](/apis/forexfactory/list-events).
-- This endpoint returns only the first page of historical data; use [forexfactory/event-history](/apis/forexfactory/event-history) for full pagination or [forexfactory/event-graph](/apis/forexfactory/event-graph) for raw numeric time series.
-- Invalid or missing identifiers return a 404 status inside the `error` object.
 - Data comes from Forex Factory and is returned as the source publishes it.
 
 ### Pricing

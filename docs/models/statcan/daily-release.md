@@ -2,13 +2,15 @@
 
 `statcan/daily-release` · data API · Statistics Canada · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To read or cite a StatCan release (CPI, Labour Force Survey, GDP) as published, and to find the tables behind it.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

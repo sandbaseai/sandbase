@@ -2,13 +2,15 @@
 
 `fiscal-ai/events-ir-events` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.06 per call · **Modes:** sync
+**Price:** about $0.06 per call · **Modes:** sync
 
 Call to find what exists for a quarter before asking for any of it - the deck, the release, the report, the transcript.
 
 ## Pricing
 
-- **$0.06 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.06)`
 
 ## Call it
 
@@ -64,14 +66,11 @@ Same call via the path form: `POST /v1/api/fiscal-ai/events-ir-events` with the 
 
 ## Details
 
-Returns the individual materials and resources associated with a company's earnings events, such as presentations, earnings releases, and reports, presented as one row per resource. The endpoint requires at least one company identifier, such as `fscl`, `companyKey`, `ticker` with `exchange`, `cik`, `cusip`, `isin`, or `figi`.
+The resources attached to a company's earnings events, one row per resource.
 
-### Use cases
+### When to use
 
-- Checking which earnings call assets (decks, press releases, audio) are available for a fiscal quarter before retrieving them.
-- Mapping multiple investor relations documents to their parent fiscal year and quarter event.
-- Locating earnings event materials for companies that have recently changed tickers using their stable `fscl` ID.
-- Fetching document links to pair with call transcripts retrieved via the [fiscal-ai/events-transcript](/apis/fiscal-ai/events-transcript) endpoint.
+Call to find what exists for a quarter before asking for any of it - the deck, the release, the report, the transcript. Rows sharing a fiscal year and quarter are one event, so group on that pair rather than on the date.
 
 ### Request
 
@@ -99,47 +98,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
-{
-  "alexandria": [
-    {
-      "alexandriaId": "9919b0fb63e64bde5e1dc67ac6a1b525c24c2f3ad28cd86d2fa375e9f80b027f",
-      "capability": "events/ir-events",
-      "error": {
-        "code": "missing_option",
-        "message": "events/ir-events requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
-        "status": 400
-      },
-      "feedbackRef": "amTrTVXL7TD",
-      "feedbackToken": "v1.WyI5OTE5YjBmYjYzZTY0YmRlNWUxZGM2N2FjNmExYjUyNWMyNGMyZjNhZDI4Y2Q4NmQyZmEzNzVlOWY4MGIwMjdmIiwiZmlzY2FsLWFpIiwiZXZlbnRzL2lyLWV2ZW50cyIsMTc5NzE1MDU3NV0.6j998M...",
-      "provider": "fiscal-ai"
-    }
-  ],
-  "creditsCost": 0
-}
+[
+  {
+    "eventType": "<eventType>",
+    "eventDate": "<eventDate>",
+    "fiscalYear": 0,
+    "fiscalQuarter": 0,
+    "resourceType": "<resourceType>",
+    "role": "<role>",
+    "resourceId": "<resourceId>",
+    "url": "<url>"
+  }
+]
 ```
-
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of response objects returned by the API execution platform. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal request identifier. |
-| `alexandria[].capability` | The specific service capability executed, in this case 'events/ir-events'. |
-| `alexandria[].error` | Container for error details when a request fails validation or execution. |
-| `alexandria[].error.code` | Short machine-readable error code, such as 'missing_option'. |
-| `alexandria[].error.message` | Human-readable description of why the request failed. |
-| `alexandria[].error.status` | HTTP status code corresponding to the error, such as 400. |
-| `alexandria[].feedbackRef` | Reference code for tracing and debugging the query. |
-| `alexandria[].provider` | Data provider servicing the request, returned as 'fiscal-ai'. |
 
 ### Notes
 
-- You must provide at least one valid identifier: `fscl`, `companyKey`, `ticker` (along with `exchange`), `cik`, `cusip`, `isin`, or `figi`.
-- Resources belonging to the same event share a fiscal year and quarter; group items by this pair rather than by calendar dates.
-- To plan future coverage or view scheduled event dates, use the [fiscal-ai/events-calendar](/apis/fiscal-ai/events-calendar) endpoint.
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

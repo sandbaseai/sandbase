@@ -2,13 +2,15 @@
 
 `statcan/daily-releases` · data API · Statistics Canada · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To see what Statistics Canada released most recently.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -70,20 +72,20 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "attribution": "Source: Statistics Canada. Reproduced and distributed on an \"as is\" basis under the Statistics Canada Open Licence.",
-  "count": 4,
-  "observed_at_ms": 1792968969133,
-  "release_day": "Friday, October 23, 2026",
+  "count": 6,
+  "observed_at_ms": 1797197049362,
+  "release_day": "Friday, December 11, 2026",
   "releases": [
     {
-      "summary": "Retail sales increased 1.2% to $74.6 billion in August. Sales were up in all nine subsectors, led by increases at motor vehicle and parts dealers.",
-      "theme": "Retail and wholesale",
-      "title": "Retail trade, August 2026",
-      "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261023/dq261023a-eng.htm"
+      "summary": "The net worth of Canadian households edged down in the third quarter of 2026, as liabilities outgrew assets, which were weighed down by softening real estate...",
+      "theme": "Economic accounts",
+      "title": "National balance sheet and financial flow accounts, third quarter 2026",
+      "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261211/dq261211a-eng.htm"
     }
   ],
   "source_url": "https://www150.statcan.gc.ca/n1/dai-quo/index-eng.htm"

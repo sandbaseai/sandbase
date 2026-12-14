@@ -2,13 +2,15 @@
 
 `oriane/youtube-profile-lookup` · data API · Oriane · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.084 per call · **Modes:** sync
+**Price:** about $0.084 per call · **Modes:** sync
 
 Pass a canonical YouTube profile URL to look up account details in Oriane's index.
 
 ## Pricing
 
-- **$0.084 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.084)`
 
 ## Call it
 
@@ -88,53 +90,53 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": {
     "aggregations": {
-      "totalFollowersCount": 525000000,
-      "averageFollowersCount": 525000000,
-      "totalFollowingCount": null,
+      "averageFollowersCount": 15200000,
       "averageFollowingCount": null,
-      "totalPostsCount": 1011,
-      "averagePostsCount": 1011,
+      "averageLikesCount": null,
+      "averagePostsCount": 6213,
+      "totalFollowersCount": 15200000,
+      "totalFollowingCount": null,
       "totalLikesCount": null,
-      "averageLikesCount": null
+      "totalPostsCount": 6213
     },
     "results": [
       {
-        "id": "prf_3fa3451ed320672bb7b9a41091f2",
-        "platform": "youtube",
-        "handle": "mrbeast",
-        "displayName": "MrBeast",
-        "followersCount": 525000000,
-        "platformId": "UCX6OQ3DkcsbYNE6H8uQQuVA",
-        "profilePictureUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/youtube/mrbeast/pfp.webp",
-        "bio": "SUBSCRIBE FOR A COOKIE!\nNew MrBeast or MrBeast Gaming video every single Saturday at noon eastern time!\nAccomplishments:\n- Raised $20,000,000 To Plant 20,000...",
-        "bioLink": "https://instagram.com/mrbeast",
+        "bio": "NASA's mission is to pioneer the future in space exploration, scientific discovery, and aeronautics research.\r\n\r\nTo do that, we have worked around the world—...",
+        "bioLink": "https://nasa.gov",
+        "displayName": "NASA",
+        "followersCount": 15200000,
+        "followingCount": null,
+        "handle": "nasa",
+        "id": "prf_8f60c2e1c94819faa0a9340baed1",
         "isPrivate": false,
         "isVerified": true,
-        "postsCount": 1011,
         "likesCount": null,
-        "followingCount": null,
-        "locationPlatformId": null,
-        "locationCompleteAddress": "United States",
+        "locationCompleteAddress": null,
         "locationLatitude": null,
         "locationLongitude": null,
-        "profileUrl": "https://www.youtube.com/@mrbeast"
+        "locationPlatformId": null,
+        "platform": "youtube",
+        "platformId": "UCLA_DiR1FfKNvjuUpBHmylQ",
+        "postsCount": 6213,
+        "profilePictureUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/youtube/nasa/pfp.webp",
+        "profileUrl": "https://www.youtube.com/@nasa"
       }
     ]
   },
   "metadata": {
+    "executionTime": 108,
     "pagination": {
-      "offset": 0,
       "limit": 1,
+      "offset": 0,
       "totalCount": 1
     },
-    "executionTime": 122,
-    "timestamp": 1796942102695
+    "timestamp": 1797196981962
   }
 }
 ```

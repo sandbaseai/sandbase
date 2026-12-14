@@ -2,13 +2,15 @@
 
 `usda-fooddata/search-foods-by-nutrient` · data API · USDA FoodData Central · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To find which foods have data for a specific nutrient, or the richest sources of it; `get_food` then gives the full record.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -65,14 +67,11 @@ Same call via the path form: `POST /v1/api/usda-fooddata/search-foods-by-nutrien
 
 ## Details
 
-Returns foods containing data for a specific nutrient, ordered by the amount present per 100 grams. It requires an internal FoodData Central nutrient ID and supports optional filtering by data type and pagination parameters.
+Nutrient-centric search (POST /portal-data/external/nutrientList/search, the web portal's 'Nutrient search'): the foods that carry a value for one nutrient, ranked by amount per 100 g, optionally restricted to data types. Takes the nutrient id from `list_nutrients` (e.g. 1176 Biotin, 1096 Chromium, 1102 Molybdenum, 1100 Iodine, 1210 Tryptophan, 1051 Water), not the nutrient number. Returns the nutrient's reference identity and unit, the matching foods with their FDC id, data type, native identifier (NDB number, UPC/GTIN or food code), value and the portal's household measure, plus `counts_by_data_type` (matching foods per data type across all types). This is the tool for coverage questions: which Foundation or SR Legacy foods have biotin at all. An unknown nutrient id is `not_found`; a nutrient no food carries is a valid empty result. 25 results per page by default (1-100).
 
-### Use cases
+### When to use
 
-- Identify which foods contain the highest concentration of a specific micronutrient like biotin or iodine.
-- Verify whether any Foundation or SR Legacy food items carry reported measurements for a target nutrient.
-- Retrieve the FDC identifiers for rich nutrient sources to look up full nutritional profiles via [usda-fooddata/get-food](/apis/usda-fooddata/get-food).
-- Inspect the distribution of reported nutrient data across different FoodData Central data types.
+To find which foods have data for a specific nutrient, or the richest sources of it; `get_food` then gives the full record.
 
 ### Request
 
@@ -97,64 +96,48 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "counts_by_data_type": {
+    "Branded": 1289,
+    "Foundation": 122
+  },
+  "data_types": [
+    "Foundation"
+  ],
+  "nutrient": {
+    "id": 1176,
+    "name": "Biotin",
+    "number": "416",
+    "unit": "µg"
+  },
+  "observed_at_ms": 1791014882278,
+  "page": 1,
+  "page_size": 25,
+  "results": [
     {
-      "alexandriaId": "06400cc7a4865c81a1ca958aa66d306c4cfc987af794b243ff0638bb715ea84f",
-      "capability": "foods/search_foods_by_nutrient",
-      "error": {
-        "code": "not_found",
-        "message": "nutrient id 10 is not in FoodData Central's nutrient list (use list_nutrients)",
-        "status": 404
-      },
-      "feedbackRef": "agpOho-gYJs",
-      "feedbackToken": "v1.WyIwNjQwMGNjN2E0ODY1YzgxYTFjYTk1OGFhNjZkMzA2YzRjZmM5ODdhZjc5NGIyNDNmZjA2MzhiYjcxNWVhODRmIiwiZmRjLW5hbC11c2RhLWdvdiIsImZvb2RzL3NlYXJjaF9mb29kc19ieV9udXRyaW...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "fdc-nal-usda-gov",
-      "providerRequestId": "14cb15ee-a2e4-49df-b1d8-a24ec8d037d1",
-      "workflowRunId": "14cb15ee-a2e4-49df-b1d8-a24ec8d037d1"
+      "data_type": "Foundation",
+      "description": "Sorghum bran, white, unenriched, dry, raw",
+      "fdc_id": 2710839,
+      "food_weight": 45,
+      "identifier": "100365",
+      "identifier_type": "NDB #",
+      "measure": "1 RACC",
+      "measure_value": 49,
+      "url": "https://fdc.nal.usda.gov/food-details/2710839/nutrients",
+      "value": 109
     }
   ],
-  "creditsCost": 0
+  "source_url": "https://fdc.nal.usda.gov/portal-data/external/nutrientList/search",
+  "total_hits": 122,
+  "total_pages": 5
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].capability` | The name of the executed capability, in this case 'foods/search_foods_by_nutrient'. |
-| `alexandria[].error.code` | The machine-readable error string, such as 'not_found' when querying an unrecognized nutrient ID. |
-| `alexandria[].error.message` | A human-readable explanation of the error indicating why the lookup failed. |
-| `alexandria[].error.status` | The HTTP status code corresponding to the error, such as 404 for a missing resource. |
-| `alexandria[].providerRequestId` | The unique request tracking identifier assigned by the provider. |
-
 ### Notes
 
-- The nutrient_id parameter requires the internal FoodData Central nutrient ID, which can be retrieved using [usda-fooddata/list-nutrients](/apis/usda-fooddata/list-nutrients), rather than the nutrient number.
-- Results default to 25 items per page sorted descending by nutrient value, with allowable page_size values between 1 and 100.
-- Querying an unknown nutrient ID results in a 404 not_found error, whereas a valid nutrient ID with no matching foods returns an empty result set.
 - Data comes from USDA FoodData and is returned as the source publishes it.
 
 ### Pricing

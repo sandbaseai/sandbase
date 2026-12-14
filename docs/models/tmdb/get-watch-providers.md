@@ -2,13 +2,15 @@
 
 `tmdb/get-watch-providers` · data API · TMDB · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Streaming availability: where to stream, rent or buy a title in a given country (ISO 3166-1 alpha-2, default US).
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

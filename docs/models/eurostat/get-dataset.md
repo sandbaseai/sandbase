@@ -2,13 +2,15 @@
 
 `eurostat/get-dataset` · data API · Eurostat · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 After search_datasets, to learn which dimensions and codes a dataset accepts before calling query_data.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -90,7 +92,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -98,7 +100,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "created": "2017-05-15T16:47:53+0200",
   "data_structure": {
     "id": "PRC_COLC_PPPTOT",
-    "version": "34.0"
+    "version": "37.0"
   },
   "dimensions": [
     {
@@ -118,17 +120,17 @@ Example response published by the data provider, trimmed: lists keep their first
   "lang": "en",
   "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/prc_colc_tot_esms.htm",
   "object_type": "DATASET",
-  "obs_count": 1204,
-  "observed_at_ms": 1790272628965,
-  "period_latest": "2026-S1",
+  "obs_count": 1262,
+  "observed_at_ms": 1797196896271,
+  "period_latest": "2026-S2",
   "period_oldest": "2010-S2",
   "source_urls": {
     "card": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/dataflow/ESTAT/prc_colc_ppptot?format=JSON&lang=en",
     "dimensions": "https://ec.europa.eu/eurostat/databrowser-backend/api/card/1.0/LIVE/json/en/prc_colc_ppptot/dimensions?stub=false&filtered=true"
   },
   "title": "Purchasing Power Parities in the European Union (Duty stations) - index (Brussels = 1)",
-  "update_data": "2026-06-17T23:00:00+0200",
-  "update_structure": "2026-06-17T23:00:00+0200",
+  "update_data": "2026-11-05T23:00:00+0100",
+  "update_structure": "2026-12-01T23:00:00+0100",
   "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_colc_ppptot/default/table?lang=en"
 }
 ```

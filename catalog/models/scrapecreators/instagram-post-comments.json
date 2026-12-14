@@ -46,8 +46,10 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.002
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.002)",
+    "formula_variables": [],
+    "reference_price": 0.002
   },
   "readme": "# ScrapeCreators Instagram Post Comments API\n\nA list under comments, one row per item. The response also carries success, cursor. Pass back as cursor for the next page. Fields are the vendor's own; vendor account fields are omitted.\n\n## When to use\n\nRetrieves comments on a public Instagram post or reel. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/scrapecreators/instagram-post-comments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"<url>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The URL of the post or reel to get comments from. |\n| `cursor` | string | No | The cursor to get more comments. Get 'cursor' from previous response. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"comments\": [\n    {\n      \"id\": \"<id>\",\n      \"text\": \"<text>\",\n      \"created_at\": \"<created_at>\",\n      \"comment_like_count\": 0,\n      \"child_comment_count\": 0,\n      \"replies\": [],\n      \"has_more_replies\": false,\n      \"user\": {}\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from ScrapeCreators and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/scrapecreators/instagram-post-comments",

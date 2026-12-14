@@ -2,13 +2,15 @@
 
 `pypi/release` · data API · PyPI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Check a specific version: dependency pins, Python compatibility, wheels/sdist available with hashes, whether it was yanked, and advisories for that exact version.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -65,14 +67,11 @@ Same call via the path form: `POST /v1/api/pypi/release` with the body above min
 
 ## Details
 
-This API retrieves metadata, distribution files, file hashes, and vulnerability advisories for an exact PyPI release. It requires a package name and a PEP 440 release version string, with an optional parameter to include the long description.
+One release from the JSON API (`/pypi/{project}/{version}/json`): that version's metadata (`requires_python`, `requires_dist`, license, classifiers, yanked state), its files with sizes, hashes and upload times, and vulnerabilities affecting it.
 
-### Use cases
+### When to use
 
-- Verify dependency specifications and supported Python versions for a target release.
-- Retrieve file sizes, upload timestamps, and checksums to validate downloaded wheel or source archives.
-- Check whether a specific release has been yanked or has associated security vulnerability advisories.
-- Inspect package license metadata and Trove classifiers prior to integrating a dependency.
+Check a specific version: dependency pins, Python compatibility, wheels/sdist available with hashes, whether it was yanked, and advisories for that exact version.
 
 ### Request
 
@@ -95,46 +94,84 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "author": "Kenneth Reitz",
+  "author_email": "me@kennethreitz.org",
+  "classifiers": [
+    "Development Status :: 5 - Production/Stable"
+  ],
+  "description_content_type": "text/markdown",
+  "files": [
     {
-      "alexandriaId": "3e76e5439d49d3e2d37d43fcd1c5915b6d781ff1a5f5315c889042d50ca69268",
-      "capability": "packages/release",
-      "error": {
-        "code": "invalid_option",
-        "message": "pypi-org/release: data/project must match pattern \"^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$\".",
-        "status": 400
-      },
-      "feedbackRef": "aFDSJ5IYKY9",
-      "feedbackToken": "v1.WyIzZTc2ZTU0MzlkNDlkM2UyZDM3ZDQzZmNkMWM1OTE1YjZkNzgxZmYxYTVmNTMxNWM4ODkwNDJkNTBjYTY5MjY4IiwicHlwaS1vcmciLCJwYWNrYWdlcy9yZWxlYXNlIiwxNzk3MTY4MTg3XQ.nQiyJSK...",
-      "provider": "pypi-org"
+      "blake2b_256": "f99b335f9764261e915ed497fcdeb11df5dfd6f7bf257d4a6a2a686d80da4d54",
+      "filename": "requests-2.32.3-py3-none-any.whl",
+      "md5": "83d50f7980b330c48f3bfe86372adcca",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.8",
+      "sha256": "70761cfe03c773ceb22aa2f671b4757976145175cdfca038c02654d061d6dcc6",
+      "size": 64928,
+      "upload_time": "2024-05-29T15:37:47.027275Z",
+      "url": "https://files.pythonhosted.org/packages/f9/9b/335f9764261e915ed497fcdeb11df5dfd6f7bf257d4a6a2a686d80da4d54/requests-2.32.3-py3-none-any.whl",
+      "yanked": false,
+      "yanked_reason": null
     }
   ],
-  "creditsCost": 0
+  "home_page": "https://requests.readthedocs.io",
+  "keywords": null,
+  "last_serial": 37059094,
+  "license": "Apache-2.0",
+  "license_expression": null,
+  "license_files": null,
+  "maintainer": null,
+  "maintainer_email": null,
+  "name": "requests",
+  "normalized_name": "requests",
+  "observed_at_ms": 1790032659930,
+  "project_url": "https://pypi.org/project/requests/",
+  "project_urls": [
+    {
+      "label": "Documentation",
+      "url": "https://requests.readthedocs.io"
+    }
+  ],
+  "provides_extra": [
+    "security"
+  ],
+  "release_url": "https://pypi.org/project/requests/2.32.3/",
+  "requires_dist": [
+    "charset-normalizer<4,>=2"
+  ],
+  "requires_python": ">=3.8",
+  "source_url": "https://pypi.org/pypi/requests/2.32.3/json",
+  "summary": "Python HTTP for Humans.",
+  "version": "2.32.3",
+  "vulnerabilities": [
+    {
+      "aliases": [
+        "CVE-2024-47081"
+      ],
+      "details": "### Impact\n\nDue to a URL parsing issue, Requests releases prior to 2.32.4 may leak .netrc credentials to third parties for specific maliciously-crafted URLs....",
+      "fixed_in": [
+        "2.32.4"
+      ],
+      "id": "GHSA-9hjg-9r4m-mvj7",
+      "link": "https://osv.dev/vulnerability/GHSA-9hjg-9r4m-mvj7",
+      "source": "osv",
+      "summary": null,
+      "withdrawn": null
+    }
+  ],
+  "yanked": false,
+  "yanked_reason": null
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing the operation execution records and result payloads. |
-| `alexandria[].alexandriaId` | Unique hex-encoded identifier for the execution record. |
-| `alexandria[].capability` | Identifier of the executed capability, indicating the package release operation. |
-| `alexandria[].error.code` | Machine-readable error classification string returned when a query fails validation. |
-| `alexandria[].error.message` | Detailed text explanation of the error, including violated pattern rules. |
-| `alexandria[].error.status` | Standard HTTP numeric status code corresponding to the error outcome. |
-| `alexandria[].feedbackRef` | Reference identifier used to log feedback or trace the specific execution. |
-| `alexandria[].provider` | Identifier of the data provider fulfilling the release request. |
-
 ### Notes
 
-- The project name must match the pattern ^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$ and undergoes standard PEP 503 normalization where case is ignored and periods, underscores, and hyphens are treated as equivalent.
-- The version string must follow PEP 440 format and conform to the pattern ^[A-Za-z0-9][A-Za-z0-9._+!~-]*$.
-- To view general project-level information across all releases, use [pypi/project](/apis/pypi/project), or use [pypi/files](/apis/pypi/files) to inspect archive downloads.
 - Data comes from PyPI and is returned as the source publishes it.
 
 ### Pricing

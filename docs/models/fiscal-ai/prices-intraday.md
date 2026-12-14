@@ -2,13 +2,15 @@
 
 `fiscal-ai/prices-intraday` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Call when the question is about movement within a session - a reaction to an announcement, say.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -66,14 +68,11 @@ Same call via the path form: `POST /v1/api/fiscal-ai/prices-intraday` with the b
 
 ## Details
 
-Returns intraday price records, providing one entry per trade rounded to two decimal places. Requests require at least one company or security identifier, such as `fscl`, `companyKey`, or `ticker`, and can be filtered by `startDate` and `endDate`.
+Intraday prices, one entry per trade.
 
-### Use cases
+### When to use
 
-- Plot intraday price movements following earnings announcements or breaking news events.
-- Analyze immediate market price reactions to regulatory disclosures during trading hours.
-- Inspect trade price trends across specific intraday windows for US-listed securities.
-- Calculate intraday high and low variations within a given trading session.
+Call when the question is about movement within a session - a reaction to an announcement, say. Rounded to two decimals, so it is not a tick feed for execution purposes. Fiscal.ai documents no exchange or date-range coverage for this series: a listing or window it holds no trades for answers an empty array, not an error, and that can be a coverage gap as much as a day without a session. Call prices/daily for the same listing and dates to tell the two apart, and fall back to it for a non-US listing.
 
 ### Request
 
@@ -103,48 +102,19 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
-{
-  "alexandria": [
-    {
-      "alexandriaId": "4f736e8145b88e9dc4da7c55b80ef01e01d39726c8783f8ae6c9c1da2590edb7",
-      "capability": "prices/intraday",
-      "error": {
-        "code": "missing_option",
-        "message": "prices/intraday requires one of fscl or companyKey or ticker or cusip or isin or figi or cik.",
-        "status": 400
-      },
-      "feedbackRef": "aFWIwQQ-TQs",
-      "feedbackToken": "v1.WyI0ZjczNmU4MTQ1Yjg4ZTlkYzRkYTdjNTViODBlZjAxZTAxZDM5NzI2Yzg3ODNmOGFlNmM5YzFkYTI1OTBlZGI3IiwiZmlzY2FsLWFpIiwicHJpY2VzL2ludHJhZGF5IiwxNzk3MTUwNTc1XQ.qLSScTl...",
-      "provider": "fiscal-ai"
-    }
-  ],
-  "creditsCost": 0
-}
+[
+  {
+    "datetime": "<datetime>",
+    "price": 0
+  }
+]
 ```
-
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing response data objects for the query. |
-| `alexandria[].alexandriaId` | Unique hex-encoded tracking identifier for this specific response item. |
-| `alexandria[].capability` | Name of the requested endpoint capability, here `prices/intraday`. |
-| `alexandria[].error.code` | Machine-readable string error code describing why the request failed. |
-| `alexandria[].error.message` | Human-readable explanation of the validation failure or request error. |
-| `alexandria[].error.status` | HTTP status code representing the error state, such as 400. |
-| `alexandria[].feedbackRef` | Short reference string used to identify this transaction for support or feedback. |
-| `alexandria[].provider` | Name of the data provider fulfilling the request. |
-| `creditsCost` | Number of credits billed for executing the request. |
 
 ### Notes
 
-- Requests must include at least one identifier among `fscl`, `companyKey`, `ticker`, `cusip`, `isin`, `figi`, or `cik`; if using `ticker`, also supply `exchange` to avoid ambiguity.
-- Dates must be formatted as ISO 8601 strings in `startDate` and `endDate`.
-- Uncovered listings, dates outside covered ranges, and non-trading days return an empty array rather than an explicit error.
-- Because coverage gaps can return empty trade arrays, cross-check against or fall back to [fiscal-ai/prices-daily](/apis/fiscal-ai/prices-daily) to verify whether trading occurred on that date.
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

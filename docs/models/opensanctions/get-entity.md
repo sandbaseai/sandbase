@@ -2,13 +2,15 @@
 
 `opensanctions/get-entity` · data API · OpenSanctions · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 After search_entities, with an entity_id.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -86,21 +88,21 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "api_equivalent_url": "https://api.opensanctions.org/entities/Q124822348?nested=true",
   "datasets": [
     {
-      "dataset": "gb_fcdo_sanctions",
-      "name": "UK FCDO Sanctions List",
+      "dataset": "nz_russia_sanctions",
+      "name": "New Zealand Russia Sanctions",
       "official": true,
-      "publisher_country": "United Kingdom",
-      "publisher_name": "Foreign, Commonwealth & Development Office",
-      "summary": "Official register of individuals, entities, and vessel subject to UK sanctions under regulations made pursuant to the Sanctions and Anti-Money Laundering Act...",
-      "target_count": 7007,
-      "url": "https://www.opensanctions.org/datasets/gb_fcdo_sanctions/"
+      "publisher_country": "New Zealand",
+      "publisher_name": "Ministry of Foreign Affairs and Trade",
+      "summary": "The New Zealand government's list of people and companies sanctioned in relation to the Russian attack on Ukraine.",
+      "target_count": 1902,
+      "url": "https://www.opensanctions.org/datasets/nz_russia_sanctions/"
     }
   ],
   "description": "Mikhail Evgenievich PUTIN is a citizen of Russia, who is sanctioned and a person of interest. View the full profile and source data on OpenSanctions.",
@@ -114,10 +116,10 @@ Example response published by the data provider, trimmed: lists keep their first
   ],
   "entity_id": "Q124822348",
   "first_seen": "2022-08-02T18:12:33",
-  "last_change": "2026-09-10T23:36:31",
-  "last_processed": "2026-09-29T06:43:02",
+  "last_change": "2026-11-16T09:16:10",
+  "last_processed": "2026-12-02T06:43:12",
   "name": "Mikhail Evgenievich PUTIN",
-  "observed_at_ms": 1791150982719,
+  "observed_at_ms": 1797196976063,
   "properties": [
     {
       "label": "Name",
@@ -152,7 +154,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "requested_id": "Q124822348",
   "schema_org_type": "Person",
   "source_ids": [
-    "gb-fcdo-rus1461"
+    "ca-sema-news-9ca5b95a83742ef42e305c66e5315414f8bbb4da"
   ],
   "topics": [
     "Sanctioned"

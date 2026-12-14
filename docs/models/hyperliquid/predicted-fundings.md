@@ -2,13 +2,15 @@
 
 `hyperliquid/predicted-fundings` · data API · Hyperliquid · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Compare upcoming funding across venues or fetch the next Hyperliquid funding for all coins in one call.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -82,20 +84,20 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 1,
-  "observed_at_ms": 1790118458248,
+  "count": 235,
+  "observed_at_ms": 1797196933962,
   "rows": [
     {
-      "coin": "BTC",
+      "coin": "0G",
       "venues": [
         {
-          "funding_interval_hours": 8,
-          "funding_rate": "-0.00000235",
-          "next_funding_time": 1790121600000,
+          "funding_interval_hours": 4,
+          "funding_rate": "0.00003177",
+          "next_funding_time": 1797206400000,
           "venue": "BinPerp"
         }
       ]

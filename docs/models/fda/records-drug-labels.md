@@ -2,13 +2,15 @@
 
 `fda/records-drug-labels` · data API · FDA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Search structured drug labeling and resolve a source label id.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -88,15 +90,15 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "dataset": "drug_labels",
   "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results ar...",
-  "last_updated": "2026-09-15",
-  "next_skip": 1,
-  "observed_at_ms": 1789509514341,
+  "last_updated": "2026-12-11",
+  "next_skip": 5,
+  "observed_at_ms": 1797196919580,
   "pagination_truncated": false,
   "records": [
     {
@@ -194,8 +196,8 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   ],
   "skip": 0,
-  "source_url": "https://api.fda.gov/drug/label.json?skip=0&limit=1",
-  "total_matching": 262883
+  "source_url": "https://api.fda.gov/drug/label.json?skip=0&limit=5",
+  "total_matching": 265657
 }
 ```
 

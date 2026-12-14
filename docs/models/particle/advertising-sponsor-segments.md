@@ -2,13 +2,15 @@
 
 `particle/advertising-sponsor-segments` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.05 per call · **Modes:** sync
+**Price:** about $0.05 per call · **Modes:** sync
 
 Use to read the actual ad reads for a sponsor, then podcasts/segment/transcript for the words of one.
 
 ## Pricing
 
-- **$0.05 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.05)`
 
 ## Call it
 
@@ -66,14 +68,11 @@ Same call via the path form: `POST /v1/api/particle/advertising-sponsor-segments
 
 ## Details
 
-Returns individual podcast ad read segments attributed to a specific sponsor, ordered newest first with network promos excluded. It requires a sponsor identifier, company slug, domain, or company ID. Results can be filtered by specific podcast shows and episode publication date ranges.
+The individual ad segments attributed to the sponsor, newest episode first. Network promos are excluded.
 
-### Use cases
+### When to use
 
-- Track all recent ad placements run across podcast shows by a target sponsor.
-- Identify individual ad read segment IDs to retrieve their spoken text via [particle/podcasts-segment-transcript](/apis/particle/podcasts-segment-transcript).
-- Monitor a sponsor's campaign frequency and timeline on a specific podcast show.
-- Audit competitor advertising presence and placement timing across historical date ranges.
+Use to read the actual ad reads for a sponsor, then podcasts/segment/transcript for the words of one.
 
 ### Request
 
@@ -99,67 +98,33 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "50e5e7e5cfd47afc80597908d3eb2473f6fe62623ebba56458d1ea38a2ef83c5",
-      "capability": "advertising/sponsor/segments",
-      "error": {
-        "code": "not_found",
-        "message": "Particle has no record with this id. Take ids and slugs from a search response.",
-        "status": 404
-      },
-      "feedbackRef": "aU2yXeE-oXO",
-      "feedbackToken": "v1.WyI1MGU1ZTdlNWNmZDQ3YWZjODA1OTc5MDhkM2ViMjQ3M2Y2ZmU2MjYyM2ViYmE1NjQ1OGQxZWEzOGEyZWY4M2M1IiwicGFydGljbGUiLCJhZHZlcnRpc2luZy9zcG9uc29yL3NlZ21lbnRzIiwxNzk3MT...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "particle",
-      "providerRequestId": "867f85b5-4bf7-4325-80f3-6c086dc57053"
+      "id": "<id>",
+      "number": 0,
+      "title": "<title>",
+      "type": "<type>",
+      "description": "<description>",
+      "summary": "<summary>",
+      "start_seconds": 0,
+      "end_seconds": 0,
+      "duration_seconds": 0,
+      "start_line": 0,
+      "end_line": 0,
+      "read_type": "<read_type>",
+      "audio_url": "<audio_url>",
+      "episode": {}
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | The list of result objects or status envelopes returned for the query. |
-| `alexandria[].alexandriaId` | Unique hex-encoded tracking identifier for this specific request. |
-| `alexandria[].capability` | The API capability name that processed the request, such as 'advertising/sponsor/segments'. |
-| `alexandria[].error.code` | Error code string, such as 'not_found', indicating why the lookup did not return segment records. |
-| `alexandria[].error.message` | Human-readable explanation of the error and guidance on finding valid identifiers. |
-| `alexandria[].error.status` | HTTP status code integer associated with the error response, such as 404. |
-| `alexandria[].feedbackToken` | Cryptographic token string used to submit feedback or report issues for this query. |
-| `alexandria[].provider` | The downstream data engine or provider that handled the segment query. |
-
 ### Notes
 
-- Accepts a sponsor ID, company slug, domain, or company ID via `id`; using a company reference aggregates segments across all associated sponsors.
-- Filter publication periods using ISO 8601 strings in `since` and `until`, where a bare date spans the entire UTC day.
-- Supports pagination via `cursor` and allows controlling page volume with `limit` (defaulting up to 25).
-- Pair segment IDs returned by this endpoint with [particle/podcasts-segment-transcript](/apis/particle/podcasts-segment-transcript) to read the full verbatim ad copy.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -2,13 +2,15 @@
 
 `forexfactory/list-events` · data API · Forex Factory · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To see what is scheduled or was released in a date window, or to find an event_id to pass to event_detail, event_history or event_graph.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

@@ -2,13 +2,15 @@
 
 `sunbiz/fictitious-names-by-owner` · data API · Florida Sunbiz · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Reverse lookup: from a Florida entity (document number or FEI/EIN) to the trade names it operates under.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -59,14 +61,11 @@ Same call via the path form: `POST /v1/api/sunbiz/fictitious-names-by-owner` wit
 
 ## Details
 
-This API lists all Florida fictitious names (doing-business-as trade names) registered to a specific corporate owner. Requests require exactly one owner identifier: either a Florida entity document number or an FEI/EIN. It serves as a reverse lookup tool to identify the trade names operated by a legal business entity.
+List every Florida fictitious name (DBA) registered to an owner, by the owner's Florida entity document number (from search/entity) or by the owner's FEI/EIN. Exactly one identifier. Fails with not_found when the registry lists no fictitious names for it (the source does not distinguish an unknown identifier from an owner without DBAs).
 
-### Use cases
+### When to use
 
-- Discover all registered operating trade names associated with a Florida parent company.
-- Verify business aliases and DBA registrations during corporate KYC and due diligence checks.
-- Map merchant trade names back to legal entities using federal employer identification numbers.
-- Audit business brand portfolios across Florida entity records.
+Reverse lookup: from a Florida entity (document number or FEI/EIN) to the trade names it operates under.
 
 ### Request
 
@@ -89,50 +88,35 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "list_title": "Fictitious Name Owner Document Number List",
+  "next_cursor": null,
+  "observed_at_ms": 1792257025616,
+  "owner_document_number": "P18000024094",
+  "owner_fei_ein": null,
+  "previous_cursor": null,
+  "records": [
     {
-      "alexandriaId": "a69dacea93a00dc5ca557f9c5c7621076608a267337ea307c007fef9caef22b7",
-      "capability": "entities/fictitious_names_by_owner",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: Supply exactly one of document_number or fei_ein",
-        "status": 400
-      },
-      "feedbackRef": "aug08Ipb9-K",
-      "feedbackToken": "v1.WyJhNjlkYWNlYTkzYTAwZGM1Y2E1NTdmOWM1Yzc2MjEwNzY2MDhhMjY3MzM3ZWEzMDdjMDA3ZmVmOWNhZWYyMmI3Iiwic2VhcmNoLXN1bmJpei1vcmciLCJlbnRpdGllcy9maWN0aXRpb3VzX25hbWVzX2...",
-      "provider": "search-sunbiz-org",
-      "providerRequestId": "381b9cac-ad70-4ede-9719-35e1bb1c9d51",
-      "workflowRunId": "381b9cac-ad70-4ede-9719-35e1bb1c9d51"
+      "address": "174 GLADES ROAD",
+      "city": "BOCA RATON",
+      "county": "PALM BEACH",
+      "name": "BOCA SIGNWORKS",
+      "registration_number": "G18000051189",
+      "source_url": "https://dos.sunbiz.org/scripts/ficidet.exe?action=DETCHR&docnum=G18000051189&chrnum=P18000024094&seq=000000001&rdocnum=G18000051189&rchrnum=P18000024094&rseq...",
+      "state": "FL",
+      "status": "E"
     }
   ],
-  "creditsCost": 0
+  "scope": "Every fictitious name the Florida registry links to this owner identifier, as listed by the source; status letters are the source's (A active, E expired obse...",
+  "source_url": "https://dos.sunbiz.org/scripts/ficchrl.exe"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing execution records and response outcomes for the request. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the request execution. |
-| `alexandria[].capability` | Identifier of the executed operation, such as entities/fictitious_names_by_owner. |
-| `alexandria[].error.code` | Short machine-readable error code returned when input validation fails. |
-| `alexandria[].error.message` | Explanation of why the request failed or was rejected. |
-| `alexandria[].error.status` | HTTP status code representing the error condition, such as 400. |
-| `alexandria[].feedbackRef` | Short alphanumeric identifier used to reference this specific execution for debugging. |
-| `alexandria[].provider` | System identifier indicating the data source engine that processed the query. |
-| `alexandria[].workflowRunId` | UUID identifying the specific workflow execution instance. |
-
 ### Notes
 
-- You must supply exactly one identifier: either document_number (1 to 12 alphanumeric characters) or fei_ein (9 digits, with or without a hyphen).
-- If the registry contains no fictitious names for the owner, the request fails with a not_found error; the registry does not distinguish between an unknown entity and an entity with no registered DBAs.
-- When results span multiple pages, pass the returned next_cursor string into the cursor parameter of the next request.
-- You can look up unknown entity document numbers using [sunbiz/search](/apis/sunbiz/search) or inspect entity profiles using [sunbiz/entity](/apis/sunbiz/entity).
 - Data comes from Florida Sunbiz and is returned as the source publishes it.
 
 ### Pricing

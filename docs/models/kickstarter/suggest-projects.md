@@ -2,13 +2,15 @@
 
 `kickstarter/suggest-projects` · data API · Kickstarter · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Resolve a project name to its id, creator and slug quickly; prefer search_projects for filtered, paginated discovery.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -86,82 +88,82 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 5,
-  "has_more": false,
-  "observed_at_ms": 1791175266283,
+  "count": 12,
+  "has_more": true,
+  "observed_at_ms": 1797196960363,
   "projects": [
     {
-      "backers_count": 2306,
-      "blurb": "Complete the Master Plan or bring about a revolution in the One-vs-Many strategy game set in the Victorian steampunk universe.",
+      "backers_count": 67,
+      "blurb": "A 5-song EP written by Austin Alexander Yount & friends, recorded and produced on the east side of Nashville, Tennessee.",
       "category": {
-        "id": 34,
-        "name": "Tabletop Games",
-        "parent_id": 12,
-        "parent_name": "Games",
-        "slug": "games/tabletop games"
+        "id": 14,
+        "name": "Music",
+        "parent_id": null,
+        "parent_name": null,
+        "slug": "music"
       },
-      "converted_pledged_amount": 164859,
+      "converted_pledged_amount": 6160,
       "country": "US",
       "country_displayable_name": "the United States",
-      "created_at": 1633014094,
+      "created_at": 1487719071,
       "creator": {
-        "id": 79975022,
-        "name": "CrowD Games",
-        "slug": "crowdgames",
-        "url": "https://www.kickstarter.com/profile/crowdgames"
+        "id": 1064735522,
+        "name": "Austin Alexander Yount",
+        "slug": null,
+        "url": "https://www.kickstarter.com/profile/1064735522"
       },
       "currency": "USD",
       "currency_symbol": "$",
       "current_currency": "USD",
-      "deadline": 1637353200,
-      "deadline_iso": "2021-11-19T20:20:00Z",
+      "deadline": 1499622613,
+      "deadline_iso": "2017-07-09T17:50:13Z",
       "fx_rate": 1,
-      "goal": 23500,
-      "id": 543943974,
+      "goal": 6000,
+      "id": 339723959,
       "is_in_post_campaign_pledging_phase": false,
       "is_launched": true,
-      "launched_at": 1634655602,
-      "launched_at_iso": "2021-10-19T15:00:02Z",
+      "launched_at": 1497030613,
+      "launched_at_iso": "2017-06-09T17:50:13Z",
       "location": {
         "country": "US",
-        "discover_url": "https://www.kickstarter.com/discover/places/tallahassee-fl",
-        "displayable_name": "Tallahassee, FL",
+        "discover_url": "https://www.kickstarter.com/discover/places/nashville-tn",
+        "displayable_name": "Nashville, TN",
         "expanded_country": "United States",
-        "id": 2503713,
+        "id": 2457170,
         "is_root": false,
-        "localized_name": "Tallahassee",
-        "name": "Tallahassee",
-        "short_name": "Tallahassee, FL",
-        "slug": "tallahassee-fl",
-        "state": "FL",
+        "localized_name": "Nashville",
+        "name": "Nashville",
+        "short_name": "Nashville, TN",
+        "slug": "nashville-tn",
+        "state": "TN",
         "type": "Town"
       },
-      "name": "City of the Great Machine",
-      "percent_funded": 701.5276595744681,
-      "photo_url": "https://i.kickstarter.com/assets/035/283/086/76b5b6de1955b24a4643323eade0fc50_original.jpg?anim=false&fit=cover&gravity=auto&height=315&origin=ugc&q=92&v=163...",
-      "pledged": 164859,
-      "prelaunch_activated": true,
-      "rewards_url": "https://www.kickstarter.com/projects/crowdgames/city-of-the-great-machine-rl/rewards",
-      "slug": "city-of-the-great-machine-rl",
+      "name": "Austin Alexander Yount EP",
+      "percent_funded": 102.66666666666666,
+      "photo_url": "https://i.kickstarter.com/assets/015/601/539/010c21186bb2fc0eaa02a148c2839b79_original.jpg?anim=false&fit=cover&gravity=auto&height=315&origin=ugc&q=92&v=148...",
+      "pledged": 6160,
+      "prelaunch_activated": false,
+      "rewards_url": "https://www.kickstarter.com/projects/1064735522/austin-alexander-yount-ep/rewards",
+      "slug": "austin-alexander-yount-ep",
       "spotlight": true,
       "staff_pick": false,
       "state": "successful",
-      "state_changed_at": 1637353200,
+      "state_changed_at": 1499622613,
       "static_usd_rate": 1,
-      "url": "https://www.kickstarter.com/projects/crowdgames/city-of-the-great-machine-rl",
-      "usd_pledged": 164859,
-      "video_url": "https://v2.kickstarter.com/1791131073-AH9oaSONOC4M7mhMKWOByejSXXdwKxN3MhBuIaENGRg%3D/projects/4248033/video-1128999-h264_high.mp4"
+      "url": "https://www.kickstarter.com/projects/1064735522/austin-alexander-yount-ep",
+      "usd_pledged": 6160,
+      "video_url": "https://v2.kickstarter.com/1797196959-LlA3c6l4NrTPf21ve3u5tX85EFEQOWfHur4Ddir%2FWa8%3D/projects/2849694/video-787161-h264_high.mp4"
     }
   ],
   "ref_tag": "discovery",
-  "search_url": "/discover?term=city+of+the+great+machine",
-  "term": "city of the great machine",
+  "search_url": "/discover?term=austin",
+  "term": "austin",
   "term_categories": [],
-  "total_hits": 5
+  "total_hits": 7509
 }
 ```
 

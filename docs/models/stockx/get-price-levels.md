@@ -2,13 +2,15 @@
 
 `stockx/get-price-levels` · data API · StockX · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Market depth for a product or one size variant.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -66,14 +68,11 @@ Same call via the path form: `POST /v1/api/stockx/get-price-levels` with the bod
 
 ## Details
 
-This API retrieves the open order book for a StockX product, detailing active ask (sell) or bid (buy) price levels along with order counts and associated sizes. It requires a product slug or UUID, with optional parameters to filter by size variant, transaction type, and market region.
+Order book of a StockX product: open ask (or bid) price levels with the number of orders at each level and the size they belong to.
 
-### Use cases
+### When to use
 
-- Analyzing market depth to evaluate active supply and buyer demand across different price tiers.
-- Tracking the distribution of open asks and bids for a specific shoe size variant.
-- Estimating the market price impact when purchasing or offloading multiple units of an item.
-- Visualizing liquidity and spread between buyers and sellers for collectible goods.
+Market depth for a product or one size variant. transaction_type ASK lists sell offers, BID lists buy offers. Paginate with page while next_page is set.
 
 ### Request
 
@@ -99,69 +98,35 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "count": 10,
+  "country": "US",
+  "currency": "USD",
+  "levels": [
     {
-      "alexandriaId": "0bea8db32c0f541eb144ecfb22dc216381af9ee42b52c46144dd602397621102",
-      "capability": "products/get_price_levels",
-      "error": {
-        "code": "not_found",
-        "message": "StockX has no product `featured`",
-        "status": 404
-      },
-      "feedbackRef": "a46UR3Arx3u",
-      "feedbackToken": "v1.WyIwYmVhOGRiMzJjMGY1NDFlYjE0NGVjZmIyMmRjMjE2MzgxYWY5ZWU0MmI1MmM0NjE0NGRkNjAyMzk3NjIxMTAyIiwic3RvY2t4LWNvbSIsInByb2R1Y3RzL2dldF9wcmljZV9sZXZlbHMiLDE3OTcxNT...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "stockx-com",
-      "providerRequestId": "7bda2c37-3cba-4e4f-9997-9042af4e5548",
-      "workflowRunId": "7bda2c37-3cba-4e4f-9997-9042af4e5548"
+      "amount": 160,
+      "available_for_flex": false,
+      "count": 4,
+      "size": "10",
+      "variant_id": "019c8c7c-35a4-7d52-80ee-9c35603d6300"
     }
   ],
-  "creditsCost": 0
+  "limit": 10,
+  "next_page": 2,
+  "observed_at_ms": 1791621816352,
+  "page": 1,
+  "product_id": "air-jordan-1-retro-high-og-royal-2026",
+  "resolved_id": "019c8c79-5b21-75a2-adb2-591768ff9b7c",
+  "transaction_type": "ASK",
+  "variant_id": null
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing execution metadata, provider status, and response details for the request. |
-| `alexandria[].alexandriaId` | Hexadecimal identifier string generated for the execution record. |
-| `alexandria[].capability` | The specific capability executed, formatted as 'products/get_price_levels'. |
-| `alexandria[].error.code` | Error classification code, such as 'not_found' when the product cannot be located. |
-| `alexandria[].error.message` | Human-readable description explaining why the request failed. |
-| `alexandria[].error.status` | HTTP status code representing the error state, such as 404. |
-| `alexandria[].provider` | Identifier string for the upstream service provider. |
-| `alexandria[].providerRequestId` | UUID assigned to trace the request within the provider system. |
-| `creditsCost` | The number of platform credits consumed by running this operation. |
-
 ### Notes
 
-- Specify 'ASK' in `transaction_type` to list open sell orders or 'BID' to list open buy orders.
-- To view levels for an individual shoe or apparel size, pass the UUID from [stockx/get-product](/apis/stockx/get-product) into `variant_id`.
-- Pagination is controlled using the 1-based `page` index and the `limit` parameter.
-- Setting `country` to 'US' returns values in USD, while 'GB' returns values in GBP.
 - Data comes from StockX and is returned as the source publishes it.
 
 ### Pricing

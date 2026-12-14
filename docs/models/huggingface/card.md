@@ -2,13 +2,15 @@
 
 `huggingface/card` · data API · Hugging Face · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 The README model or dataset card of one repository at a revision: raw YAML front matter, markdown body, section headings, word count and the Hub's parsed card data, plus license and gating.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -65,14 +67,11 @@ Same call via the path form: `POST /v1/api/huggingface/card` with the body above
 
 ## Details
 
-This API retrieves the README model or dataset card for a designated Hugging Face repository, including markdown body text, section headings, word counts, raw YAML front matter, parsed metadata, license terms, and gating status. It requires a repository identifier or URL, and optionally accepts a repository type and revision tag or commit hash.
+The README model or dataset card of one repository at a revision: raw YAML front matter, markdown body, section headings, word count and the Hub's parsed card data, plus license and gating. Works for gated repositories; `has_card` is false when the repository has no README.
 
-### Use cases
+### When to use
 
-- Extract YAML front matter and parsed tags to index model capabilities, architectures, and tasks.
-- Retrieve the raw markdown documentation and section headings to display model cards in an internal tool.
-- Verify licensing and gating access constraints before deploying or downloading a repository.
-- Audit documentation changes across specific git tags, branches, or commit hashes using the revision parameter.
+The README model or dataset card of one repository at a revision: raw YAML front matter, markdown body, section headings, word count and the Hub's parsed card data, plus license and gating. Works for gated repositories; `has_card` is false when the repository has no README.
 
 ### Request
 
@@ -101,46 +100,46 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "body": "# BERT base model (uncased)\n\nPretrained model on English language using a masked language modeling (MLM) objective. It was introduced in\n[this paper](https:/...",
+  "card_data": {
+    "datasets": [
+      "bookcorpus"
+    ],
+    "language": "en",
+    "license": "apache-2.0",
+    "tags": [
+      "exbert"
+    ]
+  },
+  "front_matter": "language: en\ntags:\n- exbert\nlicense: apache-2.0\ndatasets:\n- bookcorpus\n- wikipedia",
+  "gated": false,
+  "gated_mode": null,
+  "has_card": true,
+  "last_modified": "2024-02-19T11:06:12.000Z",
+  "license": "apache-2.0",
+  "observed_at_ms": 1789431352194,
+  "repo_id": "google-bert/bert-base-uncased",
+  "repo_type": "model",
+  "requested_repo_id": "google-bert/bert-base-uncased",
+  "revision": "main",
+  "sections": [
     {
-      "alexandriaId": "f09dda9fde6fcdacabb083b197c6b787efe1eaa00adc799518c43a46f3c548f7",
-      "capability": "hub/card",
-      "error": {
-        "code": "missing_option",
-        "message": "hub/card requires one of repo_id or model or model_id or url or id or name or repo.",
-        "status": 400
-      },
-      "feedbackRef": "aV-z4nRaoSP",
-      "feedbackToken": "v1.WyJmMDlkZGE5ZmRlNmZjZGFjYWJiMDgzYjE5N2M2Yjc4N2VmZTFlYWEwMGFkYzc5OTUxOGM0M2E0NmYzYzU0OGY3IiwiaHVnZ2luZ2ZhY2UtY28iLCJodWIvY2FyZCIsMTc5NzE2NzgyN10.enqDCLOEub...",
-      "provider": "huggingface-co"
+      "level": 1,
+      "title": "BERT base model (uncased)"
     }
   ],
-  "creditsCost": 0
+  "source_url": "https://huggingface.co/google-bert/bert-base-uncased/resolve/main/README.md",
+  "url": "https://huggingface.co/google-bert/bert-base-uncased",
+  "word_count": 1357
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of execution result objects returned for the query. |
-| `alexandria[].alexandriaId` | Unique hex-encoded identifier assigned to the specific API operation. |
-| `alexandria[].capability` | Name of the service capability invoked, such as hub/card. |
-| `alexandria[].error.code` | Machine-readable error string indicating the cause of a failure, such as missing_option. |
-| `alexandria[].error.message` | Human-readable description explaining the error and any missing required parameters. |
-| `alexandria[].error.status` | HTTP status code associated with the error response, such as 400. |
-| `alexandria[].provider` | The upstream platform identifier associated with the request, such as huggingface-co. |
-
 ### Notes
 
-- You must supply at least one identifier parameter from repo_id, model, model_id, url, id, name, or repo; if multiple are supplied, they must refer to the same repository.
-- A full huggingface.co or hf.co URL containing /datasets/ sets repo_type to dataset automatically unless explicitly overridden.
-- A specific branch, tag, or commit hash can be targeted via revision or directly within a /tree, /blob, or /resolve URL path.
-- For structured repository metadata instead of the documentation card, see [huggingface/model](/apis/huggingface/model) or [huggingface/dataset](/apis/huggingface/dataset).
 - Data comes from Hugging Face and is returned as the source publishes it.
 
 ### Pricing

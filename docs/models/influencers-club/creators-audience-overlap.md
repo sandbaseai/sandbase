@@ -2,13 +2,15 @@
 
 `influencers-club/creators-audience-overlap` · data API · Influencers.club · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.5 per call · **Modes:** sync
+**Price:** about $0.5 per call · **Modes:** sync
 
 Audience Overlap.
 
 ## Pricing
 
-- **$0.5 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.5)`
 
 ## Call it
 

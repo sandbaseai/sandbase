@@ -4,12 +4,12 @@ Call 6 Nike endpoints through SandBase with one API key: no separate account, on
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`nike/availability`](../models/nike/availability.md) | Stock bands per size for one style/color or a product family; no exact inventory counts. | $0.01 per call |
-| [`nike/product`](../models/nike/product.md) | One known style/color or a nike.com/t/ product URL. | $0.01 per call |
-| [`nike/review-summary`](../models/nike/review-summary.md) | Rating histogram and fit/comfort summary for a style; cheaper than paging reviews. | $0.01 per call |
-| [`nike/reviews`](../models/nike/reviews.md) | One page of recent public reviews; use review_summary for the histogram, review_photos for images. | $0.01 per call |
-| [`nike/search`](../models/nike/search.md) | Search Nike US products with query or browse path. | $0.01 per call |
-| [`nike/suggestions`](../models/nike/suggestions.md) | Autocomplete or popular searches; call before search when the query is uncertain. | $0.01 per call |
+| [`nike/availability`](../models/nike/availability.md) | Stock bands per size for one style/color or a product family; no exact inventory counts. | about $0.01 per call |
+| [`nike/product`](../models/nike/product.md) | One known style/color or a nike.com/t/ product URL. | about $0.01 per call |
+| [`nike/review-summary`](../models/nike/review-summary.md) | Rating histogram and fit/comfort summary for a style; cheaper than paging reviews. | about $0.01 per call |
+| [`nike/reviews`](../models/nike/reviews.md) | One page of recent public reviews; use review_summary for the histogram, review_photos for images. | about $0.01 per call |
+| [`nike/search`](../models/nike/search.md) | Search Nike US products with query or browse path. | about $0.01 per call |
+| [`nike/suggestions`](../models/nike/suggestions.md) | Autocomplete or popular searches; call before search when the query is uncertain. | about $0.01 per call |
 
 ## Quick start
 

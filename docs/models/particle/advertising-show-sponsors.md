@@ -2,13 +2,15 @@
 
 `particle/advertising-show-sponsors` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.05 per call · **Modes:** sync
+**Price:** about $0.05 per call · **Modes:** sync
 
 Use for every advertiser on one show with counts and recency, or one company's brands on it.
 
 ## Pricing
 
-- **$0.05 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.05)`
 
 ## Call it
 
@@ -66,14 +68,11 @@ Same call via the path form: `POST /v1/api/particle/advertising-show-sponsors` w
 
 ## Details
 
-This API returns sponsor activity on a specific podcast show, sorted with the highest volume advertisers first and network cross-promotions excluded. It requires a show identifier such as a Particle ID, verified slug, or Apple collection ID. Optional parameters filter results by parent company, date ranges, and page size.
+Per-sponsor activity on the show, most ads first. Network promos are excluded.
 
-### Use cases
+### When to use
 
-- List all commercial sponsors on a podcast show along with ad frequency and placement recency.
-- Inspect the footprint of a multi-brand corporation on a specific show using its company ID.
-- Analyze a podcast's advertising partners across a specific time window using ISO 8601 date ranges.
-- Prospect potential podcast advertisers by auditing sponsor trends on competing shows.
+Use for every advertiser on one show with counts and recency, or one company's brands on it. Set since and until on shows with extensive ad history to keep the query bounded.
 
 ### Request
 
@@ -99,67 +98,23 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "19cd4b45b79fbfe8160bf3603155834d790a84c5a41b8f046deedaec3965b885",
-      "capability": "advertising/show/sponsors",
-      "error": {
-        "code": "not_found",
-        "message": "Particle has no record with this id. Take ids and slugs from a search response.",
-        "status": 404
-      },
-      "feedbackRef": "a1gUn2ZhP2F",
-      "feedbackToken": "v1.WyIxOWNkNGI0NWI3OWZiZmU4MTYwYmYzNjAzMTU1ODM0ZDc5MGE4NGM1YTQxYjhmMDQ2ZGVlZGFlYzM5NjViODg1IiwicGFydGljbGUiLCJhZHZlcnRpc2luZy9zaG93L3Nwb25zb3JzIiwxNzk3MTgwOT...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "particle",
-      "providerRequestId": "8a0140a4-179c-4aa2-9708-9195a3bbd314"
+      "sponsor": {},
+      "ad_count": 0,
+      "episode_count": 0,
+      "last_seen_at": "<last_seen_at>"
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier for the request record. |
-| `alexandria[].capability` | The capability executed by the request, represented as advertising/show/sponsors. |
-| `alexandria[].error.code` | Machine-readable error string, such as not_found when an ID does not exist. |
-| `alexandria[].error.message` | Text description explaining the error condition and resolution steps. |
-| `alexandria[].error.status` | Standard HTTP status code representing the outcome of the capability call. |
-| `alexandria[].feedbackRef` | Short alphanumeric tracking token used to reference this specific execution. |
-| `alexandria[].provider` | Identifier of the data provider that processed the show sponsor query. |
-| `alexandria[].providerRequestId` | Provider-assigned UUID tracking the underlying service request. |
-
 ### Notes
 
-- The `id` parameter accepts a Particle ID, an Apple collection ID, or an exact slug returned by search endpoints like [particle/podcasts-search](/apis/particle/podcasts-search); manually generated slugs return a 404 error.
-- Date boundaries `since` and `until` require ISO 8601 formatted dates or timestamps to restrict which published episodes are evaluated.
-- Pagination is handled using the opaque `cursor` string, which must be passed alongside identical request filters to retrieve subsequent pages.
-- Cross-reference sponsor records against [particle/advertising-sponsor](/apis/particle/advertising-sponsor) for individual sponsor profiles and ad placement histories.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

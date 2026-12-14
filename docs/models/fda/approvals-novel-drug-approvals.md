@@ -2,13 +2,15 @@
 
 `fda/approvals-novel-drug-approvals` · data API · FDA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Launch tracking: which new drugs FDA approved this year or in a past year (2021 on), or when a given new drug was approved.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -88,33 +90,33 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "approvals": [
     {
-      "active_ingredient": "suzetrigine",
+      "active_ingredient": "sodium dichloroacetate",
       "application_number": null,
-      "approval_date": "2025-01-30",
-      "approved_use": "To treat moderate to severe acute pain",
-      "drug_name": "Journavx",
-      "number": 3,
-      "trials_snapshot_url": "https://www.fda.gov/drugs/drug-trials-snapshots/drug-trials-snapshots-journavx"
+      "approval_date": "2026-12-11",
+      "approved_use": "To treat primary pyruvate dehydrogenase complex deficiency (PDCD)",
+      "drug_name": "Kindosys",
+      "number": 59,
+      "trials_snapshot_url": null
     }
   ],
-  "content_current_as_of": "2026-07-08",
+  "content_current_as_of": "2026-12-11",
   "license": {
     "attribution": "Source: U.S. Food and Drug Administration (FDA), Novel Drug Approvals (CDER). Use does not imply FDA endorsement.",
     "name": "Public domain (U.S. Government work)",
     "url": "https://www.fda.gov/about-fda/about-website/website-policies"
   },
-  "next_skip": null,
-  "observed_at_ms": 1793393516201,
+  "next_skip": 25,
+  "observed_at_ms": 1797196927398,
   "skip": 0,
-  "source_url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2025",
-  "total_matching": 1,
-  "year": 2025
+  "source_url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+  "total_matching": 59,
+  "year": 2026
 }
 ```
 

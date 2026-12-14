@@ -2,13 +2,15 @@
 
 `etsy/similar-listings` · data API · Etsy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Fan out from one known listing to related listings.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -63,14 +65,11 @@ Same call via the path form: `POST /v1/api/etsy/similar-listings` with the body 
 
 ## Details
 
-Returns product cards recommended by Etsy as similar to a target seed listing, including titles, shops, and prices. The request requires a numeric `listing_id` and accepts optional `limit` and `currency` parameters. Because results are driven by recommendation models, returned items vary over time.
+Listings Etsy recommends as similar to a seed listing: up to `limit` listing cards with title, URL, price, state, shop and primary image. The only discovery surface reachable without a browser session; results are recommendation-driven and vary between calls. No pagination (the API ignores offsets).
 
-### Use cases
+### When to use
 
-- Discover alternative or competing products starting from a single known listing.
-- Traverse an item category by recursively crawling related product IDs.
-- Audit price distributions and seller overlap for recommended items within a niche.
-- Display related item carousels to shoppers viewing a specific product.
+Fan out from one known listing to related listings. Etsy keyword search is DataDome-gated and not available; use search_suggestions for query completions.
 
 ### Request
 
@@ -93,69 +92,50 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "count": 3,
+  "currency": "USD",
+  "listings": [
     {
-      "alexandriaId": "d7217c35e38f3f8ad568e29e7bd750ac836b037c636ffe2f8c0754ab33128f4c",
-      "capability": "listings/similar_listings",
-      "error": {
-        "code": "not_found",
-        "message": "The workflow could not find that resource.",
-        "status": 404
+      "category_path": "home_and_living.kitchen_and_dining.drink_and_barware.drinkware",
+      "discount_percent": null,
+      "favorites": 0,
+      "has_variation_pricing": false,
+      "image_url": "https://i.etsystatic.com/38814377/r/il/4d7354/4846729565/il_fullxfull.4846729565_4mbl.jpg",
+      "is_available": true,
+      "is_bestseller": false,
+      "is_digital": false,
+      "is_on_vacation": false,
+      "is_sold_out": false,
+      "listing_id": 1442564560,
+      "price": {
+        "amount": "15.00",
+        "amount_minor": 1500,
+        "currency": "USD",
+        "formatted": "$15.00"
       },
-      "feedbackRef": "aGB4s5_KeWx",
-      "feedbackToken": "v1.WyJkNzIxN2MzNWUzOGYzZjhhZDU2OGUyOWU3YmQ3NTBhYzgzNmIwMzdjNjM2ZmZlMmY4YzA3NTRhYjMzMTI4ZjRjIiwiZXRzeS1jb20iLCJsaXN0aW5ncy9zaW1pbGFyX2xpc3RpbmdzIiwxNzk3MTUwNT...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
+      "price_usd_minor": 1500,
+      "sale_price": null,
+      "sale_price_usd_minor": null,
+      "shop": {
+        "shop_id": 38814377,
+        "shop_name": "AMGDesignsNC"
       },
-      "provider": "etsy-com",
-      "providerRequestId": "bfd13518-e576-4c17-a1ba-3e273f0308ea",
-      "workflowRunId": "bfd13518-e576-4c17-a1ba-3e273f0308ea"
+      "state": "active",
+      "title": "Coffee Glass, Iced Coffee Glass, Beer Can Glass, Coffee Coffee Coffee, Coffee Glass Can",
+      "url": "https://www.etsy.com/listing/1442564560/coffee-glass-iced-coffee-glass-beer-can"
     }
   ],
-  "creditsCost": 0
+  "observed_at_ms": 1789767414592,
+  "seed_listing_id": 1442569696
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique identifier for the capability execution instance. |
-| `alexandria[].capability` | The API operation invoked, returned as listings/similar_listings. |
-| `alexandria[].error.code` | String code classifying the error, such as not_found. |
-| `alexandria[].error.message` | Human-readable description of why the request or resource resolution failed. |
-| `alexandria[].error.status` | Numeric HTTP-equivalent status code for the error, such as 404. |
-| `alexandria[].provider` | Name of the target platform provider, returned as etsy-com. |
-| `alexandria[].providerRequestId` | Unique execution request ID assigned to track the upstream query. |
-| `alexandria[].workflowRunId` | Identifier for the workflow execution run. |
-| `creditsCost` | Total platform request units consumed by this query. |
-
 ### Notes
 
-- Pagination is not supported; the endpoint accepts `limit` but ignores offsets.
-- Output varies between calls because results depend on Etsy recommendation algorithms rather than static search rankings.
-- If a listing does not exist or has no similar items, the endpoint returns an error object with status 404.
-- Free-form search is not available; use [etsy/search-suggestions](/apis/etsy/search-suggestions) for query terms or [etsy/listing](/apis/etsy/listing) to inspect details for individual seed IDs.
 - Data comes from Etsy and is returned as the source publishes it.
 
 ### Pricing

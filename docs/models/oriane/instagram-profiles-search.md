@@ -2,7 +2,7 @@
 
 `oriane/instagram-profiles-search` · data API · Oriane · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.42 per run, depending on parameters · **Modes:** sync
+**Price:** about $0.42 per call · **Modes:** sync
 
 Search Oriane's indexed Instagram profiles, bios and follower counts.
 
@@ -10,11 +10,7 @@ Search Oriane's indexed Instagram profiles, bios and follower counts.
 
 - Depends on parameters (`params.limit`).
 
-| parameters | USD |
-|---|---|
-| defaults | 0.42 |
-
-Formula: `0.042 * Math.max(1.0, Math.min(200.0, (params.limit ?? 10) * 1.0))`
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.042 * Math.max(1.0, Math.min(200.0, (params.limit ?? 10) * 1.0)))`
 
 ## Call it
 

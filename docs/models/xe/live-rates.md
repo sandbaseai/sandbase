@@ -2,13 +2,15 @@
 
 `xe/live-rates` · data API · XE · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Many rates against one base in one call.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -84,23 +86,23 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "base": "EUR",
-  "count": 4,
-  "observed_at_ms": 1791138129597,
-  "rate_timestamp": "2026-10-04T10:43:00Z",
-  "rate_timestamp_ms": 1791110580000,
+  "base": "USD",
+  "count": 226,
+  "observed_at_ms": 1797197077339,
+  "rate_timestamp": "2026-12-13T15:32:00Z",
+  "rate_timestamp_ms": 1797175920000,
   "rates": [
     {
-      "currency": "USD",
-      "inverse": 0.8881977461,
-      "rate": 1.1258754082533018
+      "currency": "ADA",
+      "inverse": 0.12380144970653281,
+      "rate": 8.077449839
     }
   ],
-  "source_url": "https://www.xe.com/en-us/currencyconverter/convert/?Amount=1&From=EUR&To=USD"
+  "source_url": "https://www.xe.com/en-us/currencyconverter/convert/?Amount=1&From=USD&To=EUR"
 }
 ```
 

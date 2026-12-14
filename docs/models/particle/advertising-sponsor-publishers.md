@@ -2,13 +2,15 @@
 
 `particle/advertising-sponsor-publishers` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.05 per call · **Modes:** sync
+**Price:** about $0.05 per call · **Modes:** sync
 
 Use to tell network buys from per-show buys: a sponsor at 60 to 100 percent coverage of several publishers is buying bundles.
 
 ## Pricing
 
-- **$0.05 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.05)`
 
 ## Call it
 
@@ -63,14 +65,11 @@ Same call via the path form: `POST /v1/api/particle/advertising-sponsor-publishe
 
 ## Details
 
-This API returns the podcast publishers that a sponsor advertises across, ranked by the number of shows within each catalogue containing ad placements. It accepts a sponsor identifier, company slug, domain, or company ID to aggregate placements across linked profiles.
+Publishers the sponsor advertises across, ordered by how many of each catalogue's shows it appears on. High coverage across a network is the signature of a network buy.
 
-### Use cases
+### When to use
 
-- Distinguishing whether a brand engages in network-level ad bundles or targets individual shows.
-- Benchmarking which podcast publishers receive the highest ad volume from specific competitors.
-- Mapping advertiser distribution to identify high-coverage brand relationships across publisher catalogues.
-- Finding new prospective publisher networks based on common advertiser buying patterns.
+Use to tell network buys from per-show buys: a sponsor at 60 to 100 percent coverage of several publishers is buying bundles.
 
 ### Request
 
@@ -93,65 +92,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "256474e10a906fcefe87541dc265e4bb0094eeab3aac699a6819fb59fcef01bf",
-      "capability": "advertising/sponsor/publishers",
-      "error": {
-        "code": "not_found",
-        "message": "Particle has no record with this id. Take ids and slugs from a search response.",
-        "status": 404
-      },
-      "feedbackRef": "aFgEpKzh1Fu",
-      "feedbackToken": "v1.WyIyNTY0NzRlMTBhOTA2ZmNlZmU4NzU0MWRjMjY1ZTRiYjAwOTRlZWFiM2FhYzY5OWE2ODE5ZmI1OWZjZWYwMWJmIiwicGFydGljbGUiLCJhZHZlcnRpc2luZy9zcG9uc29yL3B1Ymxpc2hlcnMiLDE3OT...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "particle",
-      "providerRequestId": "d41509e6-f2cb-4fb8-9858-6b134247f543"
+      "publisher": {},
+      "podcast_coverage": 0,
+      "publisher_podcast_count": 0,
+      "coverage_share": 0,
+      "ad_count": 0,
+      "episode_reach": 0,
+      "first_seen_at": "<first_seen_at>",
+      "last_seen_at": "<last_seen_at>"
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing the provider response metadata and result or error details for the execution. |
-| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier for the request. |
-| `alexandria[].capability` | Name of the capability executed, such as advertising/sponsor/publishers. |
-| `alexandria[].error.code` | String code describing the error condition, such as not_found. |
-| `alexandria[].error.message` | Detailed message explaining why the request failed and how to resolve it. |
-| `alexandria[].error.status` | HTTP status code integer representing the error result. |
-| `alexandria[].provider` | Data provider responsible for servicing the capability. |
-
 ### Notes
 
-- Sponsor and company identifiers can be discovered using [particle/companies-search](/apis/particle/companies-search) or [particle/advertising-sponsors](/apis/particle/advertising-sponsors).
-- Passing a company domain, ID, or slug aggregates publisher ad data across all child sponsor entities associated with that company.
-- Pagination is handled using the opaque `cursor` parameter from previous pages alongside an optional `limit` number.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -2,13 +2,15 @@
 
 `world-bank/metadata` · data API · World Bank · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Read the definition, license or methodology notes behind a series, or an economy's statistical profile.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -94,7 +96,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -105,11 +107,11 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   ],
   "concept": "Series",
-  "id": "NY.GDP.MKTP.CD",
-  "observed_at_ms": 1789999469425,
-  "source_id": "2",
-  "source_name": "World Development Indicators",
-  "source_url": "https://api.worldbank.org/v2/sources/2/series/NY.GDP.MKTP.CD/metadata?format=json"
+  "id": "BM.GSR.TOTL.CD",
+  "observed_at_ms": 1797196889827,
+  "source_id": "6",
+  "source_name": "International Debt Statistics",
+  "source_url": "https://api.worldbank.org/v2/sources/6/series/BM.GSR.TOTL.CD/metadata?format=json"
 }
 ```
 

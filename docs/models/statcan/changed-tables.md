@@ -2,13 +2,15 @@
 
 `statcan/changed-tables` · data API · Statistics Canada · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To see what was published on a given day, or to check whether a table was refreshed before re-reading it.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -86,7 +88,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -94,7 +96,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "count": 10,
   "date": "2026-10-23",
   "note": null,
-  "observed_at_ms": 1792968986421,
+  "observed_at_ms": 1797197044914,
   "source_url": "https://www150.statcan.gc.ca/t1/wds/rest/getChangedCubeList/2026-10-23",
   "tables": [
     {

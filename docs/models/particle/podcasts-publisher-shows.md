@@ -2,13 +2,15 @@
 
 `particle/podcasts-publisher-shows` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Use to walk a network's catalogue by audience.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -63,14 +65,11 @@ Same call via the path form: `POST /v1/api/particle/podcasts-publisher-shows` wi
 
 ## Details
 
-The Particle Podcasts Publisher Shows API returns a publisher's podcast catalogue sorted by audience popularity in descending order. It requires a publisher identifier or slug, such as 'iheartpodcasts' or 'bbc-radio-4'. Callers can optionally provide pagination limits and cursors to walk through the complete catalogue.
+The publisher's shows, most popular first.
 
-### Use cases
+### When to use
 
-- List all podcast shows owned by a specific publisher ordered by audience size.
-- Benchmark audience reach across a network's catalogue to identify their flagship titles.
-- Paginate through a podcast network's entire portfolio to catalog active productions.
-- Compare a publisher's popularity ranking against their ad volume using [particle/advertising-publisher-shows](/apis/particle/advertising-publisher-shows).
+Use to walk a network's catalogue by audience. For the same catalogue ranked by ad volume use advertising/publisher/shows.
 
 ### Request
 
@@ -93,68 +92,40 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "data": [
     {
-      "alexandriaId": "09c0e8d2ddb6ed3e08f3aaecdf4b1d23fe8d81892264d44f574bcb48ea398716",
-      "capability": "podcasts/publisher/shows",
-      "error": {
-        "code": "not_found",
-        "message": "Particle has no record with this id. Take ids and slugs from a search response.",
-        "status": 404
-      },
-      "feedbackRef": "aj8NeSbb4jn",
-      "feedbackToken": "v1.WyIwOWMwZThkMmRkYjZlZDNlMDhmM2FhZWNkZjRiMWQyM2ZlOGQ4MTg5MjI2NGQ0NGY1NzRiY2I0OGVhMzk4NzE2IiwicGFydGljbGUiLCJwb2RjYXN0cy9wdWJsaXNoZXIvc2hvd3MiLDE3OTcxODA5MD...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "particle",
-      "providerRequestId": "bea1974b-faa1-41ca-9ab2-8a872d6e7a35"
+      "id": "<id>",
+      "slug": "<slug>",
+      "title": "<title>",
+      "description": "<description>",
+      "language": "<language>",
+      "explicit": false,
+      "episode_count": 0,
+      "popularity": 0,
+      "image_url": "<image_url>",
+      "url": "<url>",
+      "publisher": {},
+      "topics": [],
+      "speakers": [],
+      "format": {},
+      "bias": "<bias>",
+      "political_context": "<political_context>",
+      "suitability_tier": "<suitability_tier>",
+      "match_quality": "<match_quality>",
+      "related": [],
+      "recommended_guests": [],
+      "recommended_sponsors": []
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of response objects containing operation status, metadata, or retrieved show data. |
-| `alexandria[].alexandriaId` | Unique hex-encoded tracking identifier for the processed request item. |
-| `alexandria[].capability` | The specific API capability executed, matching 'podcasts/publisher/shows'. |
-| `alexandria[].provider` | The underlying data provider servicing the request, such as 'particle'. |
-| `alexandria[].providerRequestId` | UUID assigned by the provider to identify this request execution. |
-| `alexandria[].feedbackRef` | Alphanumeric reference string used for logging feedback on this request. |
-| `alexandria[].feedbackToken` | Signed token string allowing authenticated submission of feedback for this operation. |
-| `alexandria[].error.code` | Machine-readable error classification string, such as 'not_found'. |
-| `alexandria[].error.status` | HTTP status code integer representing the error, such as 404. |
-
 ### Notes
 
-- Publisher IDs and slugs should be retrieved from podcast or publisher search endpoints like [particle/podcasts-publishers](/apis/particle/podcasts-publishers) before making this call.
-- Use the 'cursor' property from previous responses to walk subsequent pages without changing filter parameters.
-- The 'limit' parameter accepts a number defining the maximum count of show records to return per page.
-- If you require shows ranked by advertising volume instead of audience reach, use [particle/advertising-publisher-shows](/apis/particle/advertising-publisher-shows).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

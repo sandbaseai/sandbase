@@ -2,13 +2,15 @@
 
 `fda/records-drug-application-documents` · data API · FDA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Find an application's approval letters, labels or FDA reviews and their dates, e.g.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -86,7 +88,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -111,8 +113,8 @@ Example response published by the data provider, trimmed: lists keep their first
   ],
   "documents_total": 90,
   "drugs_at_fda_url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=020702",
-  "last_updated": "2026-10-16",
-  "observed_at_ms": 1792445912391,
+  "last_updated": "2026-12-11",
+  "observed_at_ms": 1797196917632,
   "source_url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA020702%22&limit=1",
   "sponsor_name": "UPJOHN"
 }

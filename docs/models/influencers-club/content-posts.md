@@ -2,13 +2,15 @@
 
 `influencers-club/content-posts` · data API · Influencers.club · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.02 per call · **Modes:** sync
+**Price:** about $0.02 per call · **Modes:** sync
 
 Creator Posts.
 
 ## Pricing
 
-- **$0.02 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.02)`
 
 ## Call it
 
@@ -94,27 +96,40 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "result": {
     "items": [
       {
-        "caption": "I guess is time to retire #learnfromkhaby #comedy 🥊",
+        "caption": "The Nancy Grace Roman Space Telescope’s first images are here! Scroll through to see these seven breathtaking images, starting with the Carina Nebula Complex...",
+        "device_timestamp": 1796671870000000,
         "engagement": {
-          "comments": 7623,
-          "likes": 309173,
-          "views": 4695998
+          "comments": 6235,
+          "likes": 1333355,
+          "views": 0
         },
-        "media_id": "7697307919943060767",
-        "taken_at": 1792161981,
-        "url": "https://www.tiktok.com/@khaby.lame/video/7697307919943060767?lang=en"
+        "image_versions": null,
+        "media_id": "4047108283276563394",
+        "media_type": 8,
+        "media_url": "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-15/946301959_18676285936049152_8966813607639299285_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_...",
+        "pk": "4047129633062088525",
+        "taken_at": 1796671870,
+        "thumbnails": {},
+        "title": null,
+        "url": "https://instagram.com/p/DgqSvVqn29N",
+        "user": {
+          "full_name": null,
+          "pk": "",
+          "profile_pic_url": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/29090066_159271188110124_1152068159029641216_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=1&ig_cache_key=GBL...",
+          "username": "nasa"
+        }
       }
     ],
     "more_available": true,
-    "next_token": "1791477076703",
-    "num_results": 2,
+    "next_token": "ih1.eyJ1IjoiNTI4ODE3MTUxIiwicCI6IjE3ODQxNDAxNDc0NTM4MjYyIiwibiI6Im5hc2EiLCJ2Ijp0cnVlLCJwaWMiOiJodHRwczovL3Njb250ZW50LWxnYTMtMi5jZG5pbnN0YWdyYW0uY29tL3YvdDUxL...",
+    "num_results": 12,
     "status": "ok"
   }
 }

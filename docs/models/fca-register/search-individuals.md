@@ -2,13 +2,15 @@
 
 `fca-register/search-individuals` · data API · FCA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You know an individual's name (or IRN) and need their status, roles, the firms they are approved at or the `individual_id` that get_individual takes.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -90,42 +92,18 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 1,
+  "count": 0,
   "next_page": null,
-  "observed_at_ms": 1791167099505,
+  "observed_at_ms": 1797196985891,
   "page": 1,
-  "page_size": 5,
-  "query": "Judith Currie",
-  "results": [
-    {
-      "active_involvement_count": 3,
-      "controlled_functions": [
-        {
-          "effective_date": "2018-01-31",
-          "end_date": "2021-10-06",
-          "firm_frn": "124431",
-          "firm_id": "001b000000MfF7xAAF",
-          "firm_name": "Barclays Capital Securities Limited",
-          "firm_status": "Authorised",
-          "function": "[FCA CF] CASS oversight function",
-          "status": "Withdrawn"
-        }
-      ],
-      "first_name": "Judith",
-      "individual_id": "0034G00002irDIFQA2",
-      "irn": "JXC70277",
-      "last_name": "Currie",
-      "name": "Judith Currie",
-      "role_type": "Hybrid",
-      "source_url": "https://register.fca.org.uk/s/individual?id=0034G00002irDIFQA2",
-      "status_code": "A"
-    }
-  ],
-  "total": 1
+  "page_size": 20,
+  "query": "122702",
+  "results": [],
+  "total": 0
 }
 ```
 
