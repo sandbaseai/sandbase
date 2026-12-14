@@ -1,0 +1,61 @@
+{
+  "name": "scrapecreators/facebook-group-posts",
+  "display_name": "ScrapeCreators Facebook Group Posts",
+  "type": "api",
+  "vendor": "ScrapeCreators",
+  "vendor_slug": "scrapecreators",
+  "description": "Fetches posts from a public Facebook group, limited to 3 posts per page due to API limitations.",
+  "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "scrapecreators",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/scrapecreators/facebook-group-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "The URL of the group."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "The cursor to paginate to the next page."
+      },
+      "sort_by": {
+        "type": "string",
+        "example": "TOP_POSTS",
+        "description": "How to sort the posts. Defaults to CHRONOLOGICAL."
+      },
+      "group_id": {
+        "type": "string",
+        "description": "The ID of the group."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.002
+  },
+  "readme": "# ScrapeCreators Facebook Group Posts API\n\nA list under posts, one row per item. The response also carries success, cursor. Pass back as cursor for the next page. Fields are the vendor's own; vendor account fields are omitted.\n\n## When to use\n\nFetches posts from a public Facebook group, limited to 3 posts per page due to API limitations. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/scrapecreators/facebook-group-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | No | The URL of the group. |\n| `group_id` | string | No | The ID of the group. |\n| `sort_by` | string | No | How to sort the posts. Defaults to CHRONOLOGICAL. |\n| `cursor` | string | No | The cursor to paginate to the next page. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"posts\": [\n    {\n      \"id\": \"<id>\",\n      \"shared_post_id\": \"<shared_post_id>\",\n      \"shared_post_url\": \"<shared_post_url>\",\n      \"url\": \"<url>\",\n      \"permalink\": \"<permalink>\",\n      \"author\": {},\n      \"reactionCount\": 0,\n      \"commentCount\": 0,\n      \"publishTime\": 0,\n      \"videoDetails\": {},\n      \"topComments\": []\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from ScrapeCreators and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/scrapecreators/facebook-group-posts",
+  "created_at": "2026-12-13T21:12:52.822Z"
+}

@@ -1,0 +1,67 @@
+{
+  "name": "world-bank/concept-values",
+  "display_name": "World Bank Concept Values",
+  "type": "api",
+  "vendor": "World Bank",
+  "vendor_slug": "world-bank",
+  "description": "Enumerate what a source can be queried by, e.g.",
+  "tags": [
+    "api",
+    "world-bank",
+    "economic-data"
+  ],
+  "capabilities": [
+    "api",
+    "world-bank",
+    "economic-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/world-bank/concept-values"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "concept",
+      "source_id"
+    ],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "1-based page number; pass `next_page` from the previous output to continue."
+      },
+      "concept": {
+        "type": "string",
+        "example": "source_concepts",
+        "description": "Concept id from `source_concepts`, case-insensitive: country, series, time, counterpart-area. Pattern: ^[A-Za-z-]{2,32}$."
+      },
+      "per_page": {
+        "type": "number",
+        "example": 50,
+        "description": "Rows per page (upstream `per_page`)."
+      },
+      "source_id": {
+        "type": "string",
+        "example": "6",
+        "description": "World Bank database (source) id as a string, exactly as the API returns it: 2 = World Development Indicators, 6 = International Debt Statistics, 15 = Global Economic Monitor, 40 = Population estimates and projections. Pattern: ^[0-9]{1,5}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# World Bank Concept Values API\n\nThe values of one dimension of a database, paged: the series of IDS (source 6), the counterpart areas (creditors) of IDS, the countries of a source, or its time periods.\n\n## When to use\n\nEnumerate what a source can be queried by, e.g. IDS creditor codes for `source_data`.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/world-bank/concept-values\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"concept\": \"source_concepts\", \"source_id\": \"6\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `concept` | string | Yes | Concept id from `source_concepts`, case-insensitive: country, series, time, counterpart-area. Pattern: ^[A-Za-z-]{2,32}$. |\n| `page` | number | No | 1-based page number; pass `next_page` from the previous output to continue. |\n| `per_page` | number | No | Rows per page (upstream `per_page`). |\n| `source_id` | string | Yes | World Bank database (source) id as a string, exactly as the API returns it: 2 = World Development Indicators, 6 = International Debt Statistics, 15 = Global Economic Monitor, 40 = Population estimates and projections. Pattern: ^[0-9]{1,5}$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"concept\": \"series\",\n  \"next_page\": 2,\n  \"observed_at_ms\": 1789999459549,\n  \"page\": 1,\n  \"pages\": 29,\n  \"per_page\": 20,\n  \"records\": [\n    {\n      \"id\": \"BM.GSR.TOTL.CD\",\n      \"name\": \"Imports of goods, services and primary income (current US$)\"\n    }\n  ],\n  \"source_id\": \"6\",\n  \"source_name\": \"International Debt Statistics\",\n  \"source_url\": \"https://api.worldbank.org/v2/sources/6/series?format=json&per_page=20&page=1\",\n  \"total\": 577,\n  \"warnings\": []\n}\n```\n\n## Notes\n\n- Data comes from World Bank and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/world-bank/concept-values",
+  "created_at": "2026-12-13T21:18:52.174Z"
+}

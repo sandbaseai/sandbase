@@ -1,0 +1,60 @@
+{
+  "name": "scrapecreators/linkedin-search-posts",
+  "display_name": "ScrapeCreators Linkedin Search Posts",
+  "type": "api",
+  "vendor": "ScrapeCreators",
+  "vendor_slug": "scrapecreators",
+  "description": "Finds public LinkedIn posts, feed updates, and Pulse articles by keyword using Google Search, then returns post details such as description, author, media, images, like count, comment count, and published date when…",
+  "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "scrapecreators",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/scrapecreators/linkedin-search-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "query": {
+        "type": "string",
+        "example": "coffee",
+        "description": "Keyword or phrase to search for in public LinkedIn posts."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "The cursor returned from the previous response. The maximum cursor is 11; cursor 12 or greater returns a 400 response."
+      },
+      "date_posted": {
+        "type": "string",
+        "example": "last-hour",
+        "description": "Google-indexed date window. One of: last-hour | last-day | last-week | last-month | last-year. Values like past-week / past-day are NOT accepted (provider rejects them)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.002
+  },
+  "readme": "# ScrapeCreators Linkedin Search Posts API\n\nA list under posts, one row per item. The response also carries success, query, cursor. Pass back as cursor for the next page. Fields are the vendor's own; vendor account fields are omitted.\n\n## When to use\n\nFinds public LinkedIn posts, feed updates, and Pulse articles by keyword using Google Search, then returns post details such as description, author, media, images, like count, comment count, and published date when LinkedIn exposes them. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/scrapecreators/linkedin-search-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"coffee\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query` | string | Yes | Keyword or phrase to search for in public LinkedIn posts. |\n| `date_posted` | string | No | Google-indexed date window. One of: last-hour / last-day / last-week / last-month / last-year. Values like past-week / past-day are NOT accepted (provider rejects them). |\n| `cursor` | string | No | The cursor returned from the previous response. The maximum cursor is 11; cursor 12 or greater returns a 400 response. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"posts\": [\n    {\n      \"url\": \"<url>\",\n      \"datePublished\": \"<datePublished>\",\n      \"description\": \"<description>\",\n      \"media\": \"<media>\",\n      \"images\": [],\n      \"image\": \"<image>\",\n      \"author\": {},\n      \"comments\": [],\n      \"likeCount\": 0,\n      \"commentCount\": 0\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from ScrapeCreators and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/scrapecreators/linkedin-search-posts",
+  "created_at": "2026-12-13T21:13:13.453Z"
+}

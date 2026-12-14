@@ -1,0 +1,60 @@
+{
+  "name": "scrapecreators/instagram-user-posts",
+  "display_name": "ScrapeCreators Instagram User Posts",
+  "type": "api",
+  "vendor": "ScrapeCreators",
+  "vendor_slug": "scrapecreators",
+  "description": "Returns a paginated feed of a user's public Instagram posts, including reels, photos, videos, and carousels.",
+  "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "scrapecreators",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/scrapecreators/instagram-user-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "handle"
+    ],
+    "properties": {
+      "trim": {
+        "type": "boolean",
+        "example": false,
+        "description": "Set to true to get a trimmed response."
+      },
+      "handle": {
+        "type": "string",
+        "example": "nasa",
+        "description": "Instagram handle."
+      },
+      "next_max_id": {
+        "type": "string",
+        "description": "Cursor to get next page of results."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.002
+  },
+  "readme": "# ScrapeCreators Instagram User Posts API\n\nA list under items, one row per item. The response also carries success, next_max_id, num_results, more_available, user. Pass back as next_max_id for the next page. Fields are the vendor's own; vendor account fields are omitted.\n\n## When to use\n\nReturns a paginated feed of a user's public Instagram posts, including reels, photos, videos, and carousels. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/scrapecreators/instagram-user-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"handle\": \"nasa\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `handle` | string | Yes | Instagram handle. |\n| `next_max_id` | string | No | Cursor to get next page of results. |\n| `trim` | boolean | No | Set to true to get a trimmed response. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"items\": [\n    {\n      \"id\": \"<id>\",\n      \"code\": \"<code>\",\n      \"media_type\": 0,\n      \"taken_at\": 0,\n      \"caption\": {},\n      \"play_count\": 0,\n      \"ig_play_count\": 0,\n      \"comment_count\": 0,\n      \"like_count\": 0,\n      \"display_uri\": \"<display_uri>\",\n      \"user\": {},\n      \"owner\": {},\n      \"image_versions2\": {},\n      \"product_type\": \"<product_type>\",\n      \"is_paid_partnership\": false,\n      \"video_sticker_locales\": [],\n      \"video_versions\": [],\n      \"video_duration\": 0,\n      \"has_audio\": false,\n      \"url\": \"<url>\"\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from ScrapeCreators and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/scrapecreators/instagram-user-posts",
+  "created_at": "2026-12-13T21:13:09.06Z"
+}

@@ -1,0 +1,53 @@
+{
+  "name": "tmdb/get-release-dates",
+  "display_name": "TMDB Get Release Dates",
+  "type": "api",
+  "vendor": "TMDB",
+  "vendor_slug": "tmdb",
+  "description": "Is a film out yet, where and when it was or will be released, and with which rating.",
+  "tags": [
+    "api",
+    "tmdb",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "tmdb",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tmdb/get-release-dates"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A themoviedb.org movie URL; alternative to tmdb_id."
+      },
+      "tmdb_id": {
+        "type": "number",
+        "example": 10,
+        "description": "TMDB movie id."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# TMDB Get Release Dates API\n\nA movie's release dates by country from its TMDB releases page: ISO date, certification, release type (Premiere, Theatrical, Theatrical (limited), Digital, Physical, TV), language and note for every row, grouped as the page groups them.\n\n## When to use\n\nIs a film out yet, where and when it was or will be released, and with which rating.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tmdb/get-release-dates\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `tmdb_id` | number | No | TMDB movie id. |\n| `url` | string | No | A themoviedb.org movie URL; alternative to tmdb_id. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"media_type\": \"movie\",\n  \"observed_at_ms\": 1791923486171,\n  \"releases\": [\n    {\n      \"certification\": \"R\",\n      \"country\": \"United States\",\n      \"country_code\": \"US\",\n      \"date\": \"2026-09-29\",\n      \"language\": null,\n      \"note\": \"AMC Lincoln Square 13 (New York City, New York)\",\n      \"type\": \"Premiere\"\n    }\n  ],\n  \"title\": \"Verity\",\n  \"tmdb_id\": 1283515,\n  \"total\": 56,\n  \"url\": \"https://www.themoviedb.org/movie/1283515-verity/releases\",\n  \"year\": 2026\n}\n```\n\n## Notes\n\n- Data comes from TMDB and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tmdb/get-release-dates",
+  "created_at": "2026-12-13T21:17:35.212Z"
+}

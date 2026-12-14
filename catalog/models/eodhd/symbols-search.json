@@ -1,0 +1,65 @@
+{
+  "name": "eodhd/symbols-search",
+  "display_name": "EODHD Symbols Search",
+  "type": "api",
+  "vendor": "EODHD",
+  "vendor_slug": "eodhd",
+  "description": "Resolve a company name, ticker, or ISIN to EODHD tickers, with exchange, type, country, currency, ISIN, primary-listing flag, and previous close.",
+  "tags": [
+    "api",
+    "eodhd",
+    "stocks"
+  ],
+  "capabilities": [
+    "api",
+    "eodhd",
+    "stocks"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/eodhd/symbols-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query_string"
+    ],
+    "properties": {
+      "type": {
+        "type": "string",
+        "example": "all",
+        "description": "Asset type filter."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Matches to return, 1 to 50. Default 15."
+      },
+      "exchange": {
+        "type": "string",
+        "description": "Exchange code filter, such as US, LSE, or FOREX."
+      },
+      "query_string": {
+        "type": "string",
+        "example": "AAPL",
+        "description": "Ticker, company name, or ISIN, such as AAPL, Apple Inc, or US0378331005."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.2
+  },
+  "readme": "# EODHD Symbols Search API\n\nMatches ranked by popularity. Code plus Exchange is the ticker other routes take. An empty list is still billed.\n\n## When to use\n\nResolve a company name, ticker, or ISIN to EODHD tickers, with exchange, type, country, currency, ISIN, primary-listing flag, and previous close. Searches active tickers only. A successful call costs 10 Firecrawl credits even when nothing matches. Join Code and Exchange as CODE.EXCHANGE for fundamentals/company, prices/eod, and corporate-actions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/eodhd/symbols-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query_string\": \"AAPL\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query_string` | string | Yes | Ticker, company name, or ISIN, such as AAPL, Apple Inc, or US0378331005. |\n| `limit` | number | No | Matches to return, 1 to 50. Default 15. |\n| `type` | string | No | Asset type filter. |\n| `exchange` | string | No | Exchange code filter, such as US, LSE, or FOREX. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n[\n  {\n    \"Code\": \"<Code>\",\n    \"Exchange\": \"<Exchange>\",\n    \"Name\": \"<Name>\",\n    \"Type\": \"<Type>\",\n    \"Country\": \"<Country>\",\n    \"Currency\": \"<Currency>\",\n    \"ISIN\": \"<ISIN>\",\n    \"isPrimary\": false,\n    \"previousClose\": 0,\n    \"previousCloseDate\": \"<previousCloseDate>\"\n  }\n]\n```\n\n## Notes\n\n- Data comes from EODHD and is returned as the source publishes it.\n\n## Pricing\n\n$0.2 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/eodhd/symbols-search",
+  "created_at": "2026-12-13T21:06:04.645Z"
+}

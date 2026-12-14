@@ -1,0 +1,68 @@
+{
+  "name": "coinbase-exchange/list-currencies",
+  "display_name": "Coinbase Exchange List Currencies",
+  "type": "api",
+  "vendor": "Coinbase Exchange",
+  "vendor_slug": "coinbase-exchange",
+  "description": "Find a currency id, or list every online crypto or fiat currency.",
+  "tags": [
+    "api",
+    "coinbase-exchange",
+    "crypto"
+  ],
+  "capabilities": [
+    "api",
+    "coinbase-exchange",
+    "crypto"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/coinbase-exchange/list-currencies"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "type": {
+        "type": "string",
+        "example": "crypto",
+        "description": "Type."
+      },
+      "limit": {
+        "type": "number",
+        "example": 100,
+        "description": "Rows per page (client-side paging; the exchange returns the whole list)."
+      },
+      "query": {
+        "type": "string",
+        "description": "Case-insensitive substring match on the id, name or display name."
+      },
+      "offset": {
+        "type": "number",
+        "example": 0,
+        "description": "Rows to skip; use `next_offset` from the previous page."
+      },
+      "status": {
+        "type": "string",
+        "example": "all",
+        "description": "Status."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Coinbase Exchange List Currencies API\n\nCurrencies known to Coinbase Exchange (`GET /currencies`, ~500 crypto and fiat) with client-side filters on type, status and a free-text match on id or name, sorted by id and paged. Rows carry status, precision, default network and network count; `get_currency` has the networks.\n\n## When to use\n\nFind a currency id, or list every online crypto or fiat currency.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/coinbase-exchange/list-currencies\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | number | No | Rows per page (client-side paging; the exchange returns the whole list). |\n| `offset` | number | No | Rows to skip; use `next_offset` from the previous page. |\n| `query` | string | No | Case-insensitive substring match on the id, name or display name. |\n| `status` | string | No | Status. |\n| `type` | string | No | Type. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 3,\n  \"currencies\": [\n    {\n      \"convertible_to\": [],\n      \"default_network\": \"bitcoincash\",\n      \"display_name\": \"BCH\",\n      \"id\": \"BCH\",\n      \"max_precision\": \"0.00000001\",\n      \"min_size\": \"0.00000001\",\n      \"name\": \"Bitcoin Cash\",\n      \"network_count\": 1,\n      \"status\": \"online\",\n      \"type\": \"crypto\",\n      \"url\": \"https://api.exchange.coinbase.com/currencies/BCH\"\n    }\n  ],\n  \"next_offset\": null,\n  \"observed_at_ms\": 1790268870358,\n  \"query\": {\n    \"limit\": 100,\n    \"offset\": 0,\n    \"query\": \"bitcoin\",\n    \"status\": \"all\",\n    \"type\": null\n  },\n  \"source_url\": \"https://api.exchange.coinbase.com/currencies\",\n  \"total_count\": 3\n}\n```\n\n## Notes\n\n- Data comes from Coinbase Exchange and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/coinbase-exchange/list-currencies",
+  "created_at": "2026-12-13T21:03:49.306Z"
+}

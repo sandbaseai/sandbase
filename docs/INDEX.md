@@ -1,8 +1,8 @@
 # SandBase capability index
 
-3615 capabilities · generated 2026-12-13T20:25:13Z
+3888 capabilities · generated 2026-12-14T00:52:03Z
 
-- [api](#api) (2822)
+- [api](#api) (3095)
 - [audio](#audio) (165)
 - [embedding](#embedding) (2)
 - [image](#image) (253)
@@ -44,6 +44,13 @@
 | [`accuweather/list-cities`](models/accuweather/list-cities.md) | 0.01 / call | async | List all provinces or major administrative divisions within a country by its ISO 2-letter code. Searches across… |
 | [`accuweather/search-locations`](models/accuweather/search-locations.md) | 0.01 / call | async | Search for location keys and metadata by query string. Returns matching cities with their AccuWeather location keys,… |
 | [`accuweather/weather`](models/accuweather/weather.md) | 0.05 / call | async | Get comprehensive weather data for a city including current conditions, daily and hourly forecasts, alerts, allergens,… |
+| [`adyntel/google-ads`](models/adyntel/google-ads.md) | 0.112 / call | sync | Read one page of Google search, image, or video ads for a company domain. |
+| [`adyntel/google-keywords`](models/adyntel/google-keywords.md) | 0.112 / call | sync | Compare paid and organic keyword counts, traffic, budget, and CPC for one domain. |
+| [`adyntel/linkedin-company-ads`](models/adyntel/linkedin-company-ads.md) | 0.112 / call | sync | Read one page of LinkedIn ads for a company domain or a LinkedIn page id. |
+| [`adyntel/linkedin-keyword-search`](models/adyntel/linkedin-keyword-search.md) | 0.112 / call | sync | Search the LinkedIn ad library by keyword and read one page. |
+| [`adyntel/meta-ads-library-advertiser`](models/adyntel/meta-ads-library-advertiser.md) | 0.112 / call | sync | Read one page of Facebook and Instagram ads for a company domain or a Facebook page. |
+| [`adyntel/meta-ads-library-search`](models/adyntel/meta-ads-library-search.md) | 0.112 / call | sync | Search the Meta ad library by keyword and read one page. |
+| [`adyntel/tiktok-ads-company`](models/adyntel/tiktok-ads-company.md) | 0.112 / call | sync | Read TikTok brand ads for a company domain. |
 | [`agoda/property-faq`](models/agoda/property-faq.md) | 0.01 / call | sync | Quick facts and policy Q&A for a known property id. |
 | [`agoda/property-reviews`](models/agoda/property-reviews.md) | 0.01 / call | sync | Review text and score breakdown for a known property id; Agoda-only counts with provider_id 332. |
 | [`agoda/property-rooms`](models/agoda/property-rooms.md) | 0.01 / call | sync | Exact-date, room-type-level, tax-inclusive totals with cancellation terms for a known property id. |
@@ -175,6 +182,17 @@
 | [`bbb/profile`](models/bbb/profile.md) | 0.002 / call | sync | One BBB business profile identified by its bbb.org profile URL or by bbb_id + business_id (from search): BBB letter… |
 | [`bbb/reviews`](models/bbb/reviews.md) | 0.002 / call | sync | One page (10) of BBB customer reviews for a business identified by profile URL or bbb_id + business_id: star rating,… |
 | [`bbb/search`](models/bbb/search.md) | 0.002 / call | sync | Find BBB business profiles by business name or category near a place (US or Canada). |
+| [`benzinga/calendar-consensus-ratings`](models/benzinga/calendar-consensus-ratings.md) | 0.06 / call | sync | Use for where analysts stand in aggregate right now on one company. |
+| [`benzinga/calendar-mergers-acquisitions`](models/benzinga/calendar-mergers-acquisitions.md) | 0.03 / call | sync | Use for who is buying whom, at what price, and whether the deal is pending or closed. |
+| [`benzinga/calendar-ratings`](models/benzinga/calendar-ratings.md) | 0.06 / call | sync | Use for how analysts have moved on a stock: upgrades, downgrades, initiations and target changes. |
+| [`benzinga/calendar-ratings-analysts`](models/benzinga/calendar-ratings-analysts.md) | 0.06 / call | sync | Use to resolve an analyst by name, or to judge how accurate a particular analyst has been, and to get the id you then… |
+| [`benzinga/calendar-ratings-firms`](models/benzinga/calendar-ratings-firms.md) | 0.06 / call | sync | Use to enumerate the covering firms or to turn a firm name into the id that calendar/ratings filters on as… |
+| [`benzinga/calendar-removed`](models/benzinga/calendar-removed.md) | 0.001 / call | sync | Use when you keep a copy of the ratings or M&A calendar and need to know which previously returned events have since… |
+| [`benzinga/news-press-releases`](models/benzinga/news-press-releases.md) | 0.03 / call | sync | Use this for company-issued announcements as distributed over the wires (PRNewswire, Globe Newswire, Business Wire,… |
+| [`benzinga/news-removed`](models/benzinga/news-removed.md) | 0.001 / call | sync | Use this when you keep a copy of Benzinga news and need to know which stories have been withdrawn so you can drop… |
+| [`benzinga/news-search`](models/benzinga/news-search.md) | 0.06 / call | sync | Use for what was reported about a company or subject, and when. |
+| [`benzinga/news-wiims`](models/benzinga/news-wiims.md) | 0.09 / call | sync | Use this to answer why a stock moved: WIIMs are the short attributed explanations Benzinga files against a ticker's… |
+| [`benzinga/signals-options-activity`](models/benzinga/signals-options-activity.md) | 0.09 / call | sync | Use for positioning: large directional bets before a catalyst. |
 | [`best-buy/product`](models/best-buy/product.md) | ~0.00085 | sync | Fetch a BestBuy.com product by URL and get title, price, brand, model, UPC, rating, description, and images in one… |
 | [`best-buy/reviews`](models/best-buy/reviews.md) | ~0.00085 | sync | Pull a page of 10 customer reviews for any BestBuy.com product by URL, newest first or by relevance, helpfulness, or… |
 | [`best-buy/search`](models/best-buy/search.md) | ~0.0009 | sync | Search BestBuy.com by keyword with optional sort, price-range, and page filters and get title, price, rating, and… |
@@ -301,6 +319,16 @@
 | [`channel3/websites`](models/channel3/websites.md) | 0 | async | List top retailers, optionally only those selling given categories, with cursor paging. |
 | [`channel3/websites-search`](models/channel3/websites-search.md) | 0 | async | Find retailers by name or domain, optionally within categories, to filter product search. |
 | [`chatgpt/search`](models/chatgpt/search.md) | ~0.0018 | sync | Ask ChatGPT a web-grounded question and receive an answer with source citations. ChatGPT composes each answer per… |
+| [`cisa-kev/aa-advisory`](models/cisa-kev/aa-advisory.md) | 0.01 / call | sync | You have an AA- alert code or a cisa.gov advisory or alert URL and need what CISA says: who is behind it, which CVEs… |
+| [`cisa-kev/aa-indicators`](models/cisa-kev/aa-indicators.md) | 0.01 / call | sync | You need the IOCs (IPs, hashes, domains) or the malware and techniques of a CISA advisory for detection or enrichment. |
+| [`cisa-kev/aa-latest`](models/cisa-kev/aa-latest.md) | 0.01 / call | sync | What did CISA post this week or this month: the latest joint advisories or alerts, with their CVEs. |
+| [`cisa-kev/aa-search`](models/cisa-kev/aa-search.md) | 0.01 / call | sync | You need the CISA advisories about an actor, malware, CVE, sector or period, or want to turn a filtered cisa.gov… |
+| [`cisa-kev/ics-advisory`](models/cisa-kev/ics-advisory.md) | 0.01 / call | sync | You have an ICSA-/ICSMA- id (ICSA-24-284-20) or a cisa.gov/news-events/ics-advisories or ics-medical-advisories URL… |
+| [`cisa-kev/ics-latest`](models/cisa-kev/ics-latest.md) | 0.01 / call | sync | What did CISA post or change for industrial control systems or medical devices this week? |
+| [`cisa-kev/ics-search`](models/cisa-kev/ics-search.md) | 0.01 / call | sync | Find CISA's advisories for an OT or medical vendor or product (Rockwell ControlLogix, Siemens SIMATIC, Baxter), for a… |
+| [`cisa-kev/kev-lookup`](models/cisa-kev/kev-lookup.md) | 0.01 / call | sync | You have CVE ids and need to know whether they are known exploited, whether ransomware uses them, and what CISA… |
+| [`cisa-kev/kev-recent`](models/cisa-kev/kev-recent.md) | 0.01 / call | sync | You need what CISA added to KEV today, this week or this month, or to answer a 'CISA adds N known exploited… |
+| [`cisa-kev/kev-search`](models/cisa-kev/kev-search.md) | 0.01 / call | sync | You want every known exploited vulnerability for a vendor or product, those used by ransomware, those added or due in… |
 | [`clarity-elections/get-contest-details`](models/clarity-elections/get-contest-details.md) | 0.01 / call | sync | Where a candidate or ballot question is winning or losing inside a county or state, precinct-level margins, or which… |
 | [`clarity-elections/get-results`](models/clarity-elections/get-results.md) | 0.01 / call | sync | Election-night or canvass results for a county or state on Clarity, including down-ballot and local races (city… |
 | [`clarity-elections/latest`](models/clarity-elections/latest.md) | 0.002 / call | sync | Polling official election-night results pages for updates: Iowa and Colorado statewide by default (open 2026 Senate… |
@@ -333,7 +361,28 @@
 | [`clutch/company-reviews`](models/clutch/company-reviews.md) | 0.01 / call | async | Get paginated reviews for a company. Returns review titles, ratings, dates, and project information (services, project… |
 | [`clutch/list-categories`](models/clutch/list-categories.md) | 0.01 / call | async | List top service categories available on Clutch.co. Returns a curated set of popular category slugs that can be used… |
 | [`clutch/search-companies`](models/clutch/search-companies.md) | 0.01 / call | async | Search for companies in a specific service category on Clutch.co. Returns a paginated list of company summaries. |
+| [`cme-group/contract-specs`](models/cme-group/contract-specs.md) | 0.01 / call | sync | Use to understand a product found with product_search before reading its quotes or settlements. |
+| [`cme-group/fedwatch-meetings`](models/cme-group/fedwatch-meetings.md) | 0.01 / call | sync | Start here for market-implied probabilities of the next FOMC rate decision and the list of meeting dates to pass to… |
+| [`cme-group/fedwatch-probability-history`](models/cme-group/fedwatch-probability-history.md) | 0.01 / call | sync | Use for the probabilities of a specific meeting (take latest) or for how they evolved over time. |
+| [`cme-group/futures-quotes`](models/cme-group/futures-quotes.md) | 0.01 / call | sync | Use for the current futures strip behind FedWatch (product 305, 30 Day Fed Funds) or any other CME futures product id… |
+| [`cme-group/futures-settlements`](models/cme-group/futures-settlements.md) | 0.01 / call | sync | Use for official daily settlement prices of the Fed Funds or SOFR futures strip, or any CME futures product. |
+| [`cme-group/futures-volume`](models/cme-group/futures-volume.md) | 0.01 / call | sync | Use for liquidity and positioning in the Fed Funds or SOFR futures contracts FedWatch is derived from. |
+| [`cme-group/product-search`](models/cme-group/product-search.md) | 0.01 / call | sync | Start here to find the product_id for futures_quotes, futures_settlements, futures_volume and contract_specs. |
+| [`cme-group/sofr-rates`](models/cme-group/sofr-rates.md) | 0.01 / call | sync | Use for the SOFR benchmark levels alongside FedWatch probabilities. |
+| [`cme-group/trading-hours-by-product`](models/cme-group/trading-hours-by-product.md) | 0.01 / call | sync | When you need the open, close or reopen times of specific CME products on specific dates, including holiday schedules… |
+| [`cme-group/trading-hours-holidays`](models/cme-group/trading-hours-holidays.md) | 0.01 / call | sync | To learn which dates are CME trading holidays and the asset_class_id / sub_group_id / exchange values for… |
+| [`cme-group/trading-hours-search`](models/cme-group/trading-hours-search.md) | 0.01 / call | sync | To find CME products (including options, which product_search omits) and their trading hours for a date window in one… |
 | [`cn-social/search`](models/cn-social/search.md) | 0.028571 / call | sync | Search recent posts and articles across Chinese news sites, Weibo, WeChat, Zhihu, Douyin, Xiaohongshu, Bilibili and… |
+| [`coinbase-exchange/get-candles`](models/coinbase-exchange/get-candles.md) | 0.01 / call | sync | Backtests and price history, e.g. |
+| [`coinbase-exchange/get-currency`](models/coinbase-exchange/get-currency.md) | 0.01 / call | sync | Networks and precision of an asset before interpreting sizes or addresses. |
+| [`coinbase-exchange/get-order-book`](models/coinbase-exchange/get-order-book.md) | 0.01 / call | sync | Liquidity and spread at a point in time; use `depth` to bound the payload. |
+| [`coinbase-exchange/get-product`](models/coinbase-exchange/get-product.md) | 0.01 / call | sync | Validate a product id or read its tick sizes before interpreting prices and sizes. |
+| [`coinbase-exchange/get-ticker`](models/coinbase-exchange/get-ticker.md) | 0.01 / call | sync | Current price and 24h range of a pair; poll it instead of the order book when you only need best bid/ask. |
+| [`coinbase-exchange/get-wrapped-asset`](models/coinbase-exchange/get-wrapped-asset.md) | 0.01 / call | sync | The cbETH:ETH conversion rate, APY and circulating supply. |
+| [`coinbase-exchange/list-currencies`](models/coinbase-exchange/list-currencies.md) | 0.01 / call | sync | Find a currency id, or list every online crypto or fiat currency. |
+| [`coinbase-exchange/list-products`](models/coinbase-exchange/list-products.md) | 0.01 / call | sync | Find the `product_id` (e.g. |
+| [`coinbase-exchange/list-trades`](models/coinbase-exchange/list-trades.md) | 0.01 / call | sync | Tick-level trade history; walk `next_after` backwards for a backfill, or poll with `before` set to the newest trade id… |
+| [`coinbase-exchange/list-volume-summary`](models/coinbase-exchange/list-volume-summary.md) | 0.01 / call | sync | Rank or screen markets by volume, or check whether a pair trades on the spot book, RFQ or conversions. |
 | [`coingecko/api-volume-chart`](models/coingecko/api-volume-chart.md) | 0.008 / call | sync | Get the historical volume chart data with time in UNIX and trading volume data in BTC based on exchange's ID |
 | [`coingecko/coins`](models/coingecko/coins.md) | 0.008 / call | sync | Get all the metadata (image, websites, socials, description, contract address, etc.) and market data (price, ATH,… |
 | [`coingecko/coins-categories`](models/coingecko/coins-categories.md) | 0.008 / call | sync | Get all the coins categories with market data (market cap, volume, ...) on CoinGecko |
@@ -530,6 +579,9 @@
 | [`dataforseo/v3/serp/youtube/video_comments/live/advanced`](models/dataforseo/v3/serp/youtube/video_comments/live/advanced.md) | ~0.002 | sync | Top-level comments on a YouTube video by video id, with author, text, likes, reply counts and timestamps. |
 | [`dataforseo/v3/serp/youtube/video_info/live/advanced`](models/dataforseo/v3/serp/youtube/video_info/live/advanced.md) | 0.006 / call | sync | Fetch metadata and stats for one YouTube video by id. Details of a YouTube video by video_id. |
 | [`dataforseo/v3/serp/youtube/video_subtitles/live/advanced`](models/dataforseo/v3/serp/youtube/video_subtitles/live/advanced.md) | 0.006 / call | sync | Fetch the subtitle track of a YouTube video with timestamps. Subtitles of a YouTube video by video_id and language. |
+| [`delaware-corps/entity`](models/delaware-corps/entity.md) | 0.01 / call | sync | You have a Delaware file number (from `search` or a filing) and need the registration record and registered agent. |
+| [`delaware-corps/registered-agents`](models/delaware-corps/registered-agents.md) | 0.01 / call | sync | You need the contact details of a Delaware registered agent named on an entity record, or the full list of agents the… |
+| [`delaware-corps/search`](models/delaware-corps/search.md) | 0.01 / call | sync | You know an entity name or a Delaware file number and need the matching registrations and their file numbers; follow… |
 | [`discogs/artist`](models/discogs/artist.md) | 0.01 / call | sync | One Discogs artist or group by artist ID: name, real name, profile text, name variations, aliases, members (for… |
 | [`discogs/artist-releases`](models/discogs/artist-releases.md) | 0.01 / call | sync | Releases by an artist (their discography as Discogs credits it), one page at a time: masters and standalone releases… |
 | [`discogs/label`](models/discogs/label.md) | 0.01 / call | sync | One Discogs label by label ID: name, profile, contact info, parent label, sublabels, external URLs and images. |
@@ -890,7 +942,19 @@
 | [`ebay/product`](models/ebay/product.md) | 0.015 / call | async | Get an eBay product by product ID: title, price, condition, quantity sold, item specifics, media, shipping, returns… |
 | [`ebay/search`](models/ebay/search.md) | 0.015 / call | async | Search eBay listings by keyword with price, condition, shipping, bids, time left and seller, plus condition, format,… |
 | [`ebay/sold-listings`](models/ebay/sold-listings.md) | ~0.003 | sync | Retrieve recently sold eBay listings for any keyword with optional price-range, condition, category, sold-date, and… |
+| [`ecb/fx-rates`](models/ecb/fx-rates.md) | 0.01 / call | sync | Official ECB EUR exchange rates (e.g. |
+| [`ecb/search-dataflows`](models/ecb/search-dataflows.md) | 0.01 / call | sync | Finding which ECB dataflow holds a statistic, or which dimension codes make up a series key, before calling series. |
+| [`ecb/series`](models/ecb/series.md) | 0.01 / call | sync | Euro area statistics from the ECB: €STR (EST B.EU000A2X2A25.WT), key ECB interest rates (FM B.U2.EUR.4F.KR.MRR_FR.LEV,… |
 | [`edinet/documents`](models/edinet/documents.md) | ~1e-05 | sync | List the corporate disclosure documents filed with Japan's EDINET on a given date, with document ID, filer, document… |
+| [`eodhd/calendar-earnings`](models/eodhd/calendar-earnings.md) | 0.2 / call | sync | Find who reports earnings when, or one company's reported and upcoming earnings with actual EPS, consensus estimate,… |
+| [`eodhd/calendar-ipos`](models/eodhd/calendar-ipos.md) | 0.2 / call | sync | List IPO filings, expected listings, and priced deals in a date window worldwide, with price range, offer price,… |
+| [`eodhd/corporate-actions-dividends`](models/eodhd/corporate-actions-dividends.md) | 0.2 / call | sync | List dividends paid by one stock or fund: ex-date, declaration, record and payment dates, adjusted and unadjusted… |
+| [`eodhd/corporate-actions-splits`](models/eodhd/corporate-actions-splits.md) | 0.2 / call | sync | List stock splits, reverse splits, and share reorganisations for one instrument with the exact ratio. |
+| [`eodhd/exchanges-list`](models/eodhd/exchanges-list.md) | 0.2 / call | sync | List the exchanges EODHD covers, about 70, with the exchange code used as the ticker suffix, operating MICs, country,… |
+| [`eodhd/exchanges-symbols`](models/eodhd/exchanges-symbols.md) | 0.2 / call | sync | List every active or delisted ticker on one exchange, or check whether specific codes are covered there with symbols. |
+| [`eodhd/fundamentals-company`](models/eodhd/fundamentals-company.md) | 0.2 / call | sync | Read company fundamentals for one listed stock, ETF, fund, or index on any of EODHD's 70+ exchanges, not only SEC… |
+| [`eodhd/prices-eod`](models/eodhd/prices-eod.md) | 0.2 / call | sync | Read daily, weekly, or monthly OHLCV history with a split- and dividend-adjusted close for one stock, ETF, fund,… |
+| [`eodhd/symbols-search`](models/eodhd/symbols-search.md) | 0.2 / call | sync | Resolve a company name, ticker, or ISIN to EODHD tickers, with exchange, type, country, currency, ISIN,… |
 | [`epic-games/browse-discounted-games`](models/epic-games/browse-discounted-games.md) | 0.03 / call | sync | Browses the Epic Games Store catalog filtered to discounted games only (priceTier=tierDiscounted). Supports the same… |
 | [`epic-games/browse-games`](models/epic-games/browse-games.md) | 0.03 / call | sync | Browses the Epic Games Store catalog with optional filtering and sorting. Returns paginated results with total count.… |
 | [`epic-games/discover-something-new`](models/epic-games/discover-something-new.md) | 0.03 / call | sync | Returns games from the Discover Something New section on the Epic Games Store homepage. These are recently highlighted… |
@@ -951,6 +1015,13 @@
 | [`europepmc/full-text`](models/europepmc/full-text.md) | 0.01 / call | sync | Read an article's methods, results or data-availability statement when `search` or `get` shows `full_text: available`. |
 | [`europepmc/get`](models/europepmc/get.md) | 0.01 / call | sync | Read one paper's abstract and metadata, check whether it was retracted or has a published version, or find which… |
 | [`europepmc/search`](models/europepmc/search.md) | 0.01 / call | sync | Start here to find papers or preprints on a topic, method, gene, dataset or grant, then call `get` for the abstract… |
+| [`eurostat/city-price-parities`](models/eurostat/city-price-parities.md) | 0.01 / call | sync | The 'how expensive is EU city X relative to Brussels' question at half-year granularity. |
+| [`eurostat/get-dataset`](models/eurostat/get-dataset.md) | 0.01 / call | sync | After search_datasets, to learn which dimensions and codes a dataset accepts before calling query_data. |
+| [`eurostat/goods-trade-by-product`](models/eurostat/goods-trade-by-product.md) | 0.01 / call | sync | Questions like 'EU imports of HS 8541 from China by month this year' or 'German exports of HS 870380 to the US since… |
+| [`eurostat/industrial-production-by-product`](models/eurostat/industrial-production-by-product.md) | 0.01 / call | sync | Questions like 'EU production value of plastic packaging by country' or 'how many tonnes of polyethylene bags did… |
+| [`eurostat/price-level-indices`](models/eurostat/price-level-indices.md) | 0.01 / call | sync | The 'how expensive is country X relative to the EU' question. |
+| [`eurostat/query-data`](models/eurostat/query-data.md) | 0.01 / call | sync | Any dataset code from search_datasets once get_dataset has shown its dimensions and codes. |
+| [`eurostat/search-datasets`](models/eurostat/search-datasets.md) | 0.01 / call | sync | Start here to find a dataset code (for example 'price level indices' -> prc_ppp_ind_1, tec00120) before calling… |
 | [`eventbrite/search`](models/eventbrite/search.md) | 0.01 / call | sync | Search Eventbrite events by keyword and location, with title, date, venue, price, organizer and event link. |
 | [`exa/answer`](models/exa/answer.md) | 0.0075 / call | sync | Returns direct answers and cited web sources for a given query. Supports custom retrieval modes, optional full page… |
 | [`exa/contents`](models/exa/contents.md) | 0.0045 / call | sync | Extract clean page contents for a list of URLs: full text, highlights, AI summaries and metadata, from cache or with a… |
@@ -983,6 +1054,41 @@
 | [`facebook/search-pages`](models/facebook/search-pages.md) | ~0.123 | sync | Search Facebook Pages by keyword, optionally narrowed to a location, and get structured page profiles (name, category,… |
 | [`facebook/search-post`](models/facebook/search-post.md) | 0.028571 / call | sync | Search public Facebook posts by keyword with optional inclusive date-range filters and cursor pagination. Use it to… |
 | [`facebook/search-posts`](models/facebook/search-posts.md) | ~0.03 | sync | Search public Facebook posts by keyword, optionally filtered by location, and get structured post records (text,… |
+| [`fca-register/get-firm`](models/fca-register/get-firm.md) | 0.01 / call | sync | You have a firm_id or FRN (from search_firms, a controlled function or a register URL) and need the full regulatory… |
+| [`fca-register/get-fund`](models/fca-register/get-fund.md) | 0.01 / call | sync | You have a fund_id (from search_funds, a sub-fund list or a register URL) and need the full record. |
+| [`fca-register/get-individual`](models/fca-register/get-individual.md) | 0.01 / call | sync | You have an individual_id (from search_individuals, a firm's individuals or a register URL) and need the full record. |
+| [`fca-register/list-downloads`](models/fca-register/list-downloads.md) | 0.01 / call | sync | You want a whole register extract (investment firms, PSD/EMD agents, appointed representatives ...) rather than… |
+| [`fca-register/list-register`](models/fca-register/list-register.md) | 0.01 / call | sync | You need the complete list of registered cryptoasset firms or of unregistered cryptoasset businesses the FCA warns… |
+| [`fca-register/search-firms`](models/fca-register/search-firms.md) | 0.01 / call | sync | You know (part of) a firm's name or its FRN and need its status, sectors, permission categories or the `firm_id` that… |
+| [`fca-register/search-funds`](models/fca-register/search-funds.md) | 0.01 / call | sync | You know (part of) a fund or umbrella name or a PRN and need its status, structure or the `fund_id` that get_fund takes. |
+| [`fca-register/search-individuals`](models/fca-register/search-individuals.md) | 0.01 / call | sync | You know an individual's name (or IRN) and need their status, roles, the firms they are approved at or the… |
+| [`fda/adverse-events-device-events`](models/fda/adverse-events-device-events.md) | 0.01 / call | sync | Post-market device safety: reports for a device or manufacturer in a period, deaths or injuries reported with a… |
+| [`fda/approvals-first-generics`](models/fda/approvals-first-generics.md) | 0.01 / call | sync | Loss of exclusivity in practice: when the first generic of a brand was approved and by whom. |
+| [`fda/approvals-novel-drug-approvals`](models/fda/approvals-novel-drug-approvals.md) | 0.01 / call | sync | Launch tracking: which new drugs FDA approved this year or in a past year (2021 on), or when a given new drug was… |
+| [`fda/biologics-cell-gene-therapies`](models/fda/biologics-cell-gene-therapies.md) | 0.01 / call | sync | Which cell and gene therapies FDA has approved, when, by whom, and when their exclusivities end. |
+| [`fda/biologics-purple-book`](models/fda/biologics-purple-book.md) | 0.01 / call | sync | Biologic loss of exclusivity: when a reference product's 12-year exclusivity ends, which biosimilars and… |
+| [`fda/devices-device-classifications`](models/fda/devices-device-classifications.md) | 0.01 / call | sync | What a product code means and how it is regulated, which product codes a regulation covers, or the class III codes for… |
+| [`fda/devices-device-udi`](models/fda/devices-device-udi.md) | 0.01 / call | sync | Identify a device from a UDI barcode or DI, list a brand's or company's GUDID versions and models, or link a marketed… |
+| [`fda/devices-pma-approvals`](models/fda/devices-pma-approvals.md) | 0.01 / call | sync | Class III device approvals: a PMA's supplement history (pma_number P160048), PMA approvals for a device, applicant or… |
+| [`fda/patent-challenges-paragraph-iv-certifications`](models/fda/patent-challenges-paragraph-iv-certifications.md) | 0.01 / call | sync | Small-molecule loss of exclusivity: whether generic makers have challenged a brand's patents and when, whether 180-day… |
+| [`fda/records-complete-response-letter`](models/fda/records-complete-response-letter.md) | 0.01 / call | sync | Read the deficiencies FDA cited and the steps it asked for in a CRL, after complete_response_letters or straight from… |
+| [`fda/records-complete-response-letters`](models/fda/records-complete-response-letters.md) | 0.01 / call | sync | Find CRLs issued in a time window, to a company, for an application or citing a deficiency such as "Form 483" or… |
+| [`fda/records-device-clearances`](models/fda/records-device-clearances.md) | 0.01 / call | sync | Search device 510(k) submission decision records and resolve a k_number. |
+| [`fda/records-device-recalls`](models/fda/records-device-recalls.md) | 0.01 / call | sync | Search medical device enforcement recall records and resolve a recall_number. |
+| [`fda/records-drug-application-documents`](models/fda/records-drug-application-documents.md) | 0.01 / call | sync | Find an application's approval letters, labels or FDA reviews and their dates, e.g. |
+| [`fda/records-drug-applications`](models/fda/records-drug-applications.md) | 0.01 / call | sync | Search Drugs@FDA applications and submission histories, or resolve an application_number. |
+| [`fda/records-drug-events`](models/fda/records-drug-events.md) | 0.01 / call | sync | FAERS drug adverse event reports: patient reactions, suspect and concomitant drugs, seriousness and reporter… |
+| [`fda/records-drug-labels`](models/fda/records-drug-labels.md) | 0.01 / call | sync | Search structured drug labeling and resolve a source label id. |
+| [`fda/records-drug-ndc`](models/fda/records-drug-ndc.md) | 0.01 / call | sync | NDC Directory product listings: product NDC, brand and generic names, labeler, dosage form, route, active ingredients,… |
+| [`fda/records-drug-recalls`](models/fda/records-drug-recalls.md) | 0.01 / call | sync | Search drug enforcement recall records, including classification, reason and recall status. |
+| [`fda/records-drug-shortages`](models/fda/records-drug-shortages.md) | 0.01 / call | sync | FDA drug shortage entries: generic name, company, presentation, status (Current, Resolved, To Be Discontinued),… |
+| [`fda/records-food-recalls`](models/fda/records-food-recalls.md) | 0.01 / call | sync | Search food enforcement recall records and resolve a recall_number. |
+| [`fda/records-orange-book`](models/fda/records-orange-book.md) | 0.01 / call | sync | Check generic equivalence ratings, patent expiries, patent use codes and exclusivities for a drug, e.g. |
+| [`fda/records-orphan-designation`](models/fda/records-orphan-designation.md) | 0.01 / call | sync | Get a clean record for a pasted OOPD page (detailedIndex.cfm?cfgridkey=...) or re-read a designation found with… |
+| [`fda/records-orphan-designations`](models/fda/records-orphan-designations.md) | 0.01 / call | sync | Find orphan designations for a disease or drug, a sponsor's orphan programs, orphan approvals in a time window, or… |
+| [`fda/records-warning-letter`](models/fda/records-warning-letter.md) | 0.01 / call | sync | Read the violations, cited regulations and requested corrective actions in a letter found with warning_letters, or a… |
+| [`fda/records-warning-letters`](models/fda/records-warning-letters.md) | 0.01 / call | sync | Find warning letters about a company, product, ingredient or violation type, or recent letters from one FDA center. |
+| [`fda/substances-substances`](models/fda/substances-substances.md) | 0.01 / call | sync | Resolve an ingredient to its UNII or a UNII to its names, map between CAS, ATC, MeSH and RxNorm codes, or find a… |
 | [`fec/candidates`](models/fec/candidates.md) | 0.01 / call | sync | Find a federal candidate's FEC candidate ID and principal campaign committee before asking for totals, filings or… |
 | [`fec/committee-totals`](models/fec/committee-totals.md) | 0.01 / call | sync | How much a campaign, PAC or party committee raised, spent and has on hand in a cycle. |
 | [`fec/committees`](models/fec/committees.md) | 0.01 / call | sync | Resolve a campaign, PAC or party committee to its FEC committee ID, or list the committees linked to a candidate. |
@@ -1274,6 +1380,18 @@
 | [`hunter/companies-find`](models/hunter/companies-find.md) | 0.0049 / call | async | Look up a company's full profile — industry, size, location, tech stack — from its domain. |
 | [`hunter/discover-ai`](models/hunter/discover-ai.md) | 0.1 / call | async | Describe target companies in plain language; an AI picks the filters and runs the search. |
 | [`hybrid/video-data`](models/hybrid/video-data.md) | 0.001 / call | sync | Parse a shared video link from Douyin, TikTok and other supported platforms and get the video details, author and… |
+| [`hyperliquid/account`](models/hyperliquid/account.md) | 0.01 / call | sync | Positions and liquidation prices for a trader, sub-account or vault address (from recent_trades users, account_fills… |
+| [`hyperliquid/account-fills`](models/hyperliquid/account-fills.md) | 0.01 / call | sync | Trade and liquidation history for an address. |
+| [`hyperliquid/account-funding`](models/hyperliquid/account-funding.md) | 0.01 / call | sync | Realized funding for a trader or vault. |
+| [`hyperliquid/account-ledger`](models/hyperliquid/account-ledger.md) | 0.01 / call | sync | Money movements and liquidation ledger entries for an address. |
+| [`hyperliquid/candles`](models/hyperliquid/candles.md) | 0.01 / call | sync | Price history for a coin from markets. |
+| [`hyperliquid/exchange-stats`](models/hyperliquid/exchange-stats.md) | 0.01 / call | sync | A quick health and size read of the exchange; the at-cap list tells which markets cannot take new open interest right… |
+| [`hyperliquid/funding-history`](models/hyperliquid/funding-history.md) | 0.01 / call | sync | Historical funding for a coin from markets. |
+| [`hyperliquid/markets`](models/hyperliquid/markets.md) | 0.01 / call | sync | Start here to discover coin identifiers and read live funding and open interest. |
+| [`hyperliquid/order-book`](models/hyperliquid/order-book.md) | 0.01 / call | sync | Current liquidity for a coin from markets. |
+| [`hyperliquid/predicted-fundings`](models/hyperliquid/predicted-fundings.md) | 0.01 / call | sync | Compare upcoming funding across venues or fetch the next Hyperliquid funding for all coins in one call. |
+| [`hyperliquid/recent-trades`](models/hyperliquid/recent-trades.md) | 0.01 / call | sync | Latest prints for a coin from markets. |
+| [`hyperliquid/vault`](models/hyperliquid/vault.md) | 0.01 / call | sync | Look up a vault such as HLP by its address. |
 | [`ikea/availability`](models/ikea/availability.md) | 0.01 / call | sync | Per-store stock and home-delivery or click-and-collect availability of an IKEA article in any IKEA market on… |
 | [`ikea/discover`](models/ikea/discover.md) | 0.01 / call | sync | Discover product cards on the first page of an IKEA category in any IKEA market on www.ikea.com… |
 | [`ikea/materials-care`](models/ikea/materials-care.md) | 0.01 / call | sync | Read component materials and care instructions of an IKEA product in any IKEA market on www.ikea.com… |
@@ -1301,6 +1419,14 @@
 | [`imdb/title-user-reviews-summary-query`](models/imdb/title-user-reviews-summary-query.md) | 0.007143 / call | sync | Get the IMDb user-reviews summary for a title ID using selected language and country preferences. Use it to review… |
 | [`indeed/company-profile`](models/indeed/company-profile.md) | 0.01 / call | async | Get a comprehensive company profile including overview, employee reviews, ratings by category, salary data by role,… |
 | [`indeed/jobs`](models/indeed/jobs.md) | 0.01 / call | sync | Search Indeed job listings by keyword and location, with title, company, location, salary, job type and posting date. |
+| [`influencers-club/content-details`](models/influencers-club/content-details.md) | 0.04 / call | sync | Post Details. |
+| [`influencers-club/content-posts`](models/influencers-club/content-posts.md) | 0.02 / call | sync | Creator Posts. |
+| [`influencers-club/creators-audience-overlap`](models/influencers-club/creators-audience-overlap.md) | 0.5 / call | sync | Audience Overlap. |
+| [`influencers-club/creators-connected-socials`](models/influencers-club/creators-connected-socials.md) | 0.25 / call | sync | Connected Socials. |
+| [`influencers-club/creators-enrich-analytics`](models/influencers-club/creators-enrich-analytics.md) | 0.4 / call | sync | Enrich by handle analytics. |
+| [`influencers-club/creators-enrich-full`](models/influencers-club/creators-enrich-full.md) | 0.5 / call | sync | Enrich by handle full. |
+| [`influencers-club/creators-enrich-profile`](models/influencers-club/creators-enrich-profile.md) | 0.1 / call | sync | Enrich by handle profile. |
+| [`influencers-club/creators-enrich-raw`](models/influencers-club/creators-enrich-raw.md) | 0.016 / call | sync | Enrich by handle raw. |
 | [`influencers-club/dictionary-audience-brand-categories`](models/influencers-club/dictionary-audience-brand-categories.md) | 0.001 / call | sync | Audience Brand Categories. |
 | [`influencers-club/dictionary-audience-brand-names`](models/influencers-club/dictionary-audience-brand-names.md) | 0.001 / call | sync | Audience Brand Names. |
 | [`influencers-club/dictionary-audience-interests`](models/influencers-club/dictionary-audience-interests.md) | 0.001 / call | sync | Audience Interests. |
@@ -1312,6 +1438,25 @@
 | [`influencers-club/dictionary-niche`](models/influencers-club/dictionary-niche.md) | 0.001 / call | sync | Niche. |
 | [`influencers-club/dictionary-sub-niche`](models/influencers-club/dictionary-sub-niche.md) | 0.001 / call | sync | Sub-Niche. |
 | [`influencers-club/dictionary-yt-topics`](models/influencers-club/dictionary-yt-topics.md) | 0.001 / call | sync | Youtube Topics. |
+| [`influencers-club/facebook-creator-enrich`](models/influencers-club/facebook-creator-enrich.md) | 0.1 / call | sync | Enrich by handle profile. |
+| [`influencers-club/instagram-connected-socials`](models/influencers-club/instagram-connected-socials.md) | 0.25 / call | sync | Connected Socials. |
+| [`influencers-club/instagram-creator-enrich`](models/influencers-club/instagram-creator-enrich.md) | 0.1 / call | sync | Enrich by handle profile. |
+| [`influencers-club/instagram-creator-posts`](models/influencers-club/instagram-creator-posts.md) | 0.016 / call | sync | Creator Posts. |
+| [`influencers-club/instagram-post-details`](models/influencers-club/instagram-post-details.md) | 0.032 / call | sync | Post Details. |
+| [`influencers-club/linkedin-creator-enrich`](models/influencers-club/linkedin-creator-enrich.md) | 0.1 / call | sync | Enrich by handle profile. |
+| [`influencers-club/pinterest-creator-enrich`](models/influencers-club/pinterest-creator-enrich.md) | 0.1 / call | sync | Enrich by handle profile. |
+| [`influencers-club/tiktok-connected-socials`](models/influencers-club/tiktok-connected-socials.md) | 0.25 / call | sync | Connected Socials. |
+| [`influencers-club/tiktok-creator-enrich`](models/influencers-club/tiktok-creator-enrich.md) | 0.1 / call | sync | Enrich by handle profile. |
+| [`influencers-club/tiktok-creator-posts`](models/influencers-club/tiktok-creator-posts.md) | 0.016 / call | sync | Creator Posts. |
+| [`influencers-club/tiktok-video-details`](models/influencers-club/tiktok-video-details.md) | 0.04 / call | sync | Post Details. |
+| [`influencers-club/twitch-connected-socials`](models/influencers-club/twitch-connected-socials.md) | 0.25 / call | sync | Connected Socials. |
+| [`influencers-club/twitch-creator-enrich`](models/influencers-club/twitch-creator-enrich.md) | 0.1 / call | sync | Enrich by handle profile. |
+| [`influencers-club/x-connected-socials`](models/influencers-club/x-connected-socials.md) | 0.25 / call | sync | Connected Socials. |
+| [`influencers-club/x-creator-enrich`](models/influencers-club/x-creator-enrich.md) | 0.1 / call | sync | Enrich by handle profile. |
+| [`influencers-club/youtube-connected-socials`](models/influencers-club/youtube-connected-socials.md) | 0.25 / call | sync | Connected Socials. |
+| [`influencers-club/youtube-creator-enrich`](models/influencers-club/youtube-creator-enrich.md) | 0.1 / call | sync | Enrich by handle profile. |
+| [`influencers-club/youtube-creator-posts`](models/influencers-club/youtube-creator-posts.md) | 0.016 / call | sync | Creator Posts. |
+| [`influencers-club/youtube-video-details`](models/influencers-club/youtube-video-details.md) | 0.04 / call | sync | Post Details. |
 | [`inpi/get-company`](models/inpi/get-company.md) | 0.01 / call | sync | When the 9-digit SIREN is known (from search_companies or a trademark holder's identifier). |
 | [`inpi/get-design`](models/inpi/get-design.md) | 0.01 / call | sync | When a design id from search_designs is known. |
 | [`inpi/get-patent`](models/inpi/get-patent.md) | 0.01 / call | sync | When the publication number with its country prefix is known. |
@@ -1454,6 +1599,12 @@
 | [`kbb/lease-deals`](models/kbb/lease-deals.md) | 0.01 / call | async | Retrieve the current '10 Best Lease Deals Around $200' editorial list from Kelley Blue Book in one round trip. Each… |
 | [`kbb/obd-codes`](models/kbb/obd-codes.md) | 0.01 / call | async | Retrieve OBD-II diagnostic trouble code descriptions from KBB. Currently supports powertrain (P) codes only. |
 | [`kbb/years`](models/kbb/years.md) | 0.01 / call | async | Retrieve all available vehicle model years from Kelley Blue Book in one round trip. Returns an array of integer years… |
+| [`kickstarter/get-project`](models/kickstarter/get-project.md) | 0.01 / call | sync | Full detail, reward tiers and add-ons for a project found with search_projects or suggest_projects, or from a pasted… |
+| [`kickstarter/get-project-stats`](models/kickstarter/get-project-stats.md) | 0.01 / call | sync | Refresh backers and pledged totals for a known project without re-reading the full page. |
+| [`kickstarter/list-categories`](models/kickstarter/list-categories.md) | 0.01 / call | sync | Find category ids and tag slugs for search_projects. |
+| [`kickstarter/search-locations`](models/kickstarter/search-locations.md) | 0.01 / call | sync | Turn a city or region name into a `woe_id` before filtering search_projects by location. |
+| [`kickstarter/search-projects`](models/kickstarter/search-projects.md) | 0.01 / call | sync | Discover projects before fetching one with get_project. |
+| [`kickstarter/suggest-projects`](models/kickstarter/suggest-projects.md) | 0.01 / call | sync | Resolve a project name to its id, creator and slug quickly; prefer search_projects for filtered, paginated discovery. |
 | [`kroger/product`](models/kroger/product.md) | 0.00015 / call | async | Get one Kroger grocery product by URL with title, price, size, images and store availability; pass a store ID for… |
 | [`kroger/search`](models/kroger/search.md) | 0.00015 / call | async | Search Kroger grocery products by keyword with price, size and product URL; pass a store ID for local pricing and stock. |
 | [`kuaishou/app/brand-top-list`](models/kuaishou/app/brand-top-list.md) | 0.001 / call | sync | Returns top brand rankings and related live stream links from Kuaishou. Allows filtering ranking data by sub-tab… |
@@ -1620,6 +1771,26 @@
 | [`nike/reviews`](models/nike/reviews.md) | 0.01 / call | sync | One page of recent public reviews; use review_summary for the histogram, review_photos for images. |
 | [`nike/search`](models/nike/search.md) | 0.01 / call | sync | Search Nike US products with query or browse path. |
 | [`nike/suggestions`](models/nike/suggestions.md) | 0.01 / call | sync | Autocomplete or popular searches; call before search when the query is uncertain. |
+| [`npm/get-download-range`](models/npm/get-download-range.md) | 0.01 / call | sync | Chart or trend a package's downloads day by day; periods up to 18 months per request. |
+| [`npm/get-downloads`](models/npm/get-downloads.md) | 0.01 / call | sync | Compare popularity of a few packages or get the weekly/monthly/yearly download total of one; use `get_download_range`… |
+| [`npm/get-package`](models/npm/get-package.md) | 0.01 / call | sync | Look up an npm package by name or pasted npmjs.com URL: what it is, who maintains it, which versions exist and which… |
+| [`npm/get-package-version`](models/npm/get-package-version.md) | 0.01 / call | sync | Resolve exactly what `name@version` (or `name@latest`, `name@next`) installs: its dependencies, engines, tarball and… |
+| [`npm/get-version-downloads`](models/npm/get-version-downloads.md) | 0.01 / call | sync | See which versions of a package are actually installed this week (major-version adoption, whether a deprecated line is… |
+| [`npm/list-dependents`](models/npm/list-dependents.md) | 0.01 / call | sync | Find who uses a package (recent adopters, plugins, wrappers); the total dependents count is in `search_packages`… |
+| [`npm/list-owner-packages`](models/npm/list-owner-packages.md) | 0.01 / call | sync | List everything a maintainer or an organization posts; provide exactly one of `user` or `org`. |
+| [`npm/search-packages`](models/npm/search-packages.md) | 0.01 / call | sync | Find npm packages by words, keyword, author or scope before looking one up by name; the registry returns up to 250… |
+| [`npm/suggest-packages`](models/npm/suggest-packages.md) | 0.01 / call | sync | Resolve a partial or misspelled package name to real package names quickly; use `search_packages` for full result pages. |
+| [`nvd/cve`](models/nvd/cve.md) | 0.01 / call | sync | You have a CVE id (CVE-2021-44228) or an nvd.nist.gov/vuln/detail URL and need its severity, weakness, affected… |
+| [`nvd/recent`](models/nvd/recent.md) | 0.01 / call | sync | Monitoring: what NVD published or changed recently, e.g. |
+| [`nvd/search`](models/nvd/search.md) | 0.01 / call | sync | Find CVEs affecting a product or version (cpe_match cpe:2.3:a:apache:log4j:2.14.1), with a weakness (CWE-79), that are… |
+| [`ofac/entity`](models/ofac/entity.md) | 0.01 / call | sync | You have an OFAC entity id (from `search`, `record` or elsewhere) and want the structured, machine-readable record… |
+| [`ofac/publications`](models/ofac/publications.md) | 0.01 / call | sync | Track when OFAC published list changes, or find the publication id of a change to fetch its delta. |
+| [`ofac/record`](models/ofac/record.md) | 0.01 / call | sync | You have an entity_id from `search` (or an SLS entity id) and want the human-readable record as OFAC's search tool… |
+| [`ofac/records-changes`](models/ofac/records-changes.md) | 0.01 / call | sync | Apply OFAC's own change history publication by publication instead of diffing snapshots. |
+| [`ofac/records-list`](models/ofac/records-list.md) | 0.01 / call | sync | Collect the whole SDN or Consolidated list record by record. |
+| [`ofac/reference-lists`](models/ofac/reference-lists.md) | 0.01 / call | sync | Before filtering by program, or to map a program code or list name seen in a record. |
+| [`ofac/search`](models/ofac/search.md) | 0.01 / call | sync | Screen a name, ID number, digital currency address or address against OFAC's lists, or list the records of a program /… |
+| [`ofac/source-status`](models/ofac/source-status.md) | 0.01 / call | sync | Before `records_list` or `records_changes`, to decide whether the list moved (compare publication_id / sha256 with the… |
 | [`open-meteo/air-quality`](models/open-meteo/air-quality.md) | 0.0001 / call | sync | Hourly air quality forecast for any coordinates: PM2.5, PM10, ozone, NO2, CO, dust, pollen and European/US AQI. |
 | [`open-meteo/archive`](models/open-meteo/archive.md) | 0.0001 / call | sync | Historical weather by coordinates and date range from the ERA5 reanalysis, back to 1940, with hourly and daily… |
 | [`open-meteo/climate`](models/open-meteo/climate.md) | 0.0001 / call | sync | Daily climate model projections to 2050 for any coordinates, from CMIP6 high-resolution models. |
@@ -1632,6 +1803,10 @@
 | [`open-meteo/marine`](models/open-meteo/marine.md) | 0.0001 / call | sync | Hourly and daily marine forecast by coordinates: wave height, direction and period, swell and ocean currents. |
 | [`open-meteo/previous-runs`](models/open-meteo/previous-runs.md) | 0.0001 / call | sync | Weather forecasts from earlier model runs for the same coordinates, to compare how forecasts changed day by day. |
 | [`open-meteo/seasonal`](models/open-meteo/seasonal.md) | 0.0001 / call | sync | Seasonal weather forecast up to several months ahead by coordinates, from the ECMWF seasonal model. |
+| [`opensanctions/get-dataset`](models/opensanctions/get-dataset.md) | 0.01 / call | sync | With a dataset name from list_datasets, search facets or an entity's data sources. |
+| [`opensanctions/get-entity`](models/opensanctions/get-entity.md) | 0.01 / call | sync | After search_entities, with an entity_id. |
+| [`opensanctions/list-datasets`](models/opensanctions/list-datasets.md) | 0.01 / call | sync | To discover dataset names for search_entities (datasets / scope) and get_dataset. |
+| [`opensanctions/search-entities`](models/opensanctions/search-entities.md) | 0.01 / call | sync | Start here to find an entity_id for get_entity, or to browse a dataset or program with filters only (no q). |
 | [`openstreetmap/changesets`](models/openstreetmap/changesets.md) | 0.01 / call | sync | See who edited an area recently and with which tools; auditing a local copy. |
 | [`openstreetmap/element-history`](models/openstreetmap/element-history.md) | 0.01 / call | sync | Audit how an element changed over time, or find who last edited it. |
 | [`openstreetmap/geocode`](models/openstreetmap/geocode.md) | 0.01 / call | sync | Start here to turn a place name (city, neighbourhood, street, POI) into OSM ids, coordinates, a bbox or a boundary… |
@@ -1645,6 +1820,16 @@
 | [`opoint/search-by-ids`](models/opoint/search-by-ids.md) | 0.06 / call | async | Fetch specific articles by their site and article id pairs. |
 | [`opoint/search-headlines`](models/opoint/search-headlines.md) | 0.06 / call | async | Search global news and return headlines only, without article text. |
 | [`opoint/suggest`](models/opoint/suggest.md) | 0 | async | Translate a country, site, language, or media name into a search filter id. |
+| [`oriane/instagram-posts-search`](models/oriane/instagram-posts-search.md) | 0.42 | sync | Search Oriane's indexed Instagram posts, captions and engagement. |
+| [`oriane/instagram-profile-lookup`](models/oriane/instagram-profile-lookup.md) | 0.084 / call | sync | Pass a canonical Instagram profile URL to look up account details in Oriane's index. |
+| [`oriane/instagram-profiles-search`](models/oriane/instagram-profiles-search.md) | 0.42 | sync | Search Oriane's indexed Instagram profiles, bios and follower counts. |
+| [`oriane/tiktok-posts-search`](models/oriane/tiktok-posts-search.md) | 0.42 | sync | Search Oriane's indexed TikTok posts, captions and engagement. |
+| [`oriane/tiktok-profile-lookup`](models/oriane/tiktok-profile-lookup.md) | 0.084 / call | sync | Pass a canonical TikTok profile URL to look up account details in Oriane's index. |
+| [`oriane/tiktok-profiles-search`](models/oriane/tiktok-profiles-search.md) | 0.42 | sync | Search Oriane's indexed TikTok profiles, bios and follower counts. |
+| [`oriane/youtube-posts-search`](models/oriane/youtube-posts-search.md) | 0.42 | sync | Search Oriane's indexed YouTube posts, captions and engagement. |
+| [`oriane/youtube-profile-lookup`](models/oriane/youtube-profile-lookup.md) | 0.084 / call | sync | Pass a canonical YouTube profile URL to look up account details in Oriane's index. |
+| [`oriane/youtube-profiles-search`](models/oriane/youtube-profiles-search.md) | 0.42 | sync | Search Oriane's indexed YouTube profiles, bios and follower counts. |
+| [`oriane/youtube-video-lookup`](models/oriane/youtube-video-lookup.md) | 0.084 / call | sync | Resolve a canonical YouTube post/video URL against Oriane's index. |
 | [`particle/advertising-co-occurrence`](models/particle/advertising-co-occurrence.md) | 0.05 / call | sync | Use for who a sponsor shares ad breaks with: the advertisers that buy the same inventory. |
 | [`particle/advertising-company`](models/particle/advertising-company.md) | 0.01 / call | sync | Use for the company record behind a sponsor, an entity or a companies/search hit. |
 | [`particle/advertising-company-overview`](models/particle/advertising-company-overview.md) | 0.05 / call | sync | Use for a company's podcast advertising footprint in one call, across all its brands. |
@@ -1918,6 +2103,47 @@
 | [`scholar/search-mixed`](models/scholar/search-mixed.md) | 0.0036 / call | sync | Returns scholarly and academic search results matching a query. Supports filtering by publication year range and… |
 | [`scholar/search-scholar`](models/scholar/search-scholar.md) | 0.0036 / call | sync | Search academic papers on Google Scholar: titles, authors, links, citation counts and snippets, with publication-year… |
 | [`scholar/search-web`](models/scholar/search-web.md) | 0.0036 / call | sync | Returns web search results tailored to academic and research topics. Supports filtering by publication year ranges and… |
+| [`scrapecreators/bluesky-post`](models/scrapecreators/bluesky-post.md) | 0.002 / call | sync | Fetches a single Bluesky post by URL, returning the post's record text, author info, embed content, replyCount,… |
+| [`scrapecreators/bluesky-user-posts`](models/scrapecreators/bluesky-user-posts.md) | 0.002 / call | sync | Fetches a paginated feed of posts from a Bluesky user, returning each post's uri, record text, author info, embed… |
+| [`scrapecreators/facebook-comment-replies`](models/scrapecreators/facebook-comment-replies.md) | 0.002 / call | sync | Get the replies to a comment with cursor-based pagination. |
+| [`scrapecreators/facebook-group-posts`](models/scrapecreators/facebook-group-posts.md) | 0.002 / call | sync | Fetches posts from a public Facebook group, limited to 3 posts per page due to API limitations. |
+| [`scrapecreators/facebook-post`](models/scrapecreators/facebook-post.md) | 0.002 / call | sync | Retrieves a single public Facebook post or reel by URL. |
+| [`scrapecreators/facebook-post-comments`](models/scrapecreators/facebook-post-comments.md) | 0.002 / call | sync | Fetches comments from a Facebook post or reel with cursor-based pagination. |
+| [`scrapecreators/facebook-profile-posts`](models/scrapecreators/facebook-profile-posts.md) | 0.002 / call | sync | Returns publicly visible Facebook profile posts, limited to 3 posts per page due to API limitations. |
+| [`scrapecreators/facebook-profile-reels`](models/scrapecreators/facebook-profile-reels.md) | 0.002 / call | sync | Fetches up to 10 reels per request from a public Facebook page. |
+| [`scrapecreators/instagram-hashtag-posts`](models/scrapecreators/instagram-hashtag-posts.md) | 0.002 / call | sync | Use this when you know the exact hashtag and want Google-indexed public Instagram posts or reels, optional date… |
+| [`scrapecreators/instagram-post`](models/scrapecreators/instagram-post.md) | 0.002 / call | sync | Fetches detailed metadata for a single Instagram post or reel by shortcode or URL. |
+| [`scrapecreators/instagram-post-comments`](models/scrapecreators/instagram-post-comments.md) | 0.002 / call | sync | Retrieves comments on a public Instagram post or reel. |
+| [`scrapecreators/instagram-search-reels`](models/scrapecreators/instagram-search-reels.md) | 0.002 / call | sync | Use this when you only want Google-indexed Instagram reels matching a keyword or phrase, with optional date filters… |
+| [`scrapecreators/instagram-user-posts`](models/scrapecreators/instagram-user-posts.md) | 0.002 / call | sync | Returns a paginated feed of a user's public Instagram posts, including reels, photos, videos, and carousels. |
+| [`scrapecreators/instagram-user-reels`](models/scrapecreators/instagram-user-reels.md) | 0.002 / call | sync | Returns a paginated list of a user's public Instagram reels (short-form videos). |
+| [`scrapecreators/linkedin-company-posts`](models/scrapecreators/linkedin-company-posts.md) | 0.002 / call | sync | Retrieves paginated posts from a LinkedIn company or school page, including each post's URL, ID, publication date, and… |
+| [`scrapecreators/linkedin-post`](models/scrapecreators/linkedin-post.md) | 0.002 / call | sync | Fetches a single LinkedIn post or article, returning the title, headline, full description text, author info with… |
+| [`scrapecreators/linkedin-search-posts`](models/scrapecreators/linkedin-search-posts.md) | 0.002 / call | sync | Finds public LinkedIn posts, feed updates, and Pulse articles by keyword using Google Search, then returns post… |
+| [`scrapecreators/pinterest-board`](models/scrapecreators/pinterest-board.md) | 0.002 / call | sync | Fetches a paginated list of pins from a Pinterest board by URL, returning each pin's id, description, title, images,… |
+| [`scrapecreators/pinterest-pin`](models/scrapecreators/pinterest-pin.md) | 0.002 / call | sync | Fetches detailed information about a single Pinterest pin by URL, returning title, description, link, dominantColor,… |
+| [`scrapecreators/pinterest-search-pins`](models/scrapecreators/pinterest-search-pins.md) | 0.002 / call | sync | Searches Pinterest for pins matching a query, returning results with id, url, title, description, images, link,… |
+| [`scrapecreators/reddit-post-comments`](models/scrapecreators/reddit-post-comments.md) | 0.002 / call | sync | Retrieves comments and post details from a Reddit post by URL. |
+| [`scrapecreators/reddit-search-posts`](models/scrapecreators/reddit-search-posts.md) | 0.002 / call | sync | Searches across all of Reddit for posts or comments matching a query. |
+| [`scrapecreators/reddit-subreddit-posts`](models/scrapecreators/reddit-subreddit-posts.md) | 0.002 / call | sync | Fetches posts from a subreddit with sorting and filtering options. |
+| [`scrapecreators/threads-post`](models/scrapecreators/threads-post.md) | 0.002 / call | sync | Fetches a single Threads post by URL, returning the post's caption, like_count, view_counts, reshare_count,… |
+| [`scrapecreators/threads-search-posts`](models/scrapecreators/threads-search-posts.md) | 0.002 / call | sync | Searches Threads for posts matching a keyword, returning up to 10 results with caption text, like_count,… |
+| [`scrapecreators/threads-user-posts`](models/scrapecreators/threads-user-posts.md) | 0.002 / call | sync | Fetches the most recent posts from a Threads user, returning id, caption text, code, like_count, reshare_count,… |
+| [`scrapecreators/tiktok-search-videos`](models/scrapecreators/tiktok-search-videos.md) | 0.002 / call | sync | Searches for TikTok videos by keyword or phrase — the general video search across all of TikTok. |
+| [`scrapecreators/tiktok-user-videos`](models/scrapecreators/tiktok-user-videos.md) | 0.002 / call | sync | Fetches videos posted by a TikTok user, sortable by latest or most popular — use this to get a creator's video feed or… |
+| [`scrapecreators/tiktok-video`](models/scrapecreators/tiktok-video.md) | 0.002 / call | sync | Fetches detailed data for a single TikTok video by URL, including its metadata and engagement stats. |
+| [`scrapecreators/tiktok-video-comments`](models/scrapecreators/tiktok-video-comments.md) | 0.002 / call | sync | Fetches comments on a TikTok video by URL — useful for reading audience reactions, replies, and engagement. |
+| [`scrapecreators/truthsocial-post`](models/scrapecreators/truthsocial-post.md) | 0.002 / call | sync | Fetches a single Truth Social post by URL, returning text, id, created_at, url, content, account details,… |
+| [`scrapecreators/truthsocial-user-posts`](models/scrapecreators/truthsocial-user-posts.md) | 0.002 / call | sync | Fetches a paginated list of posts from a Truth Social user, returning text, id, created_at, url, content, account… |
+| [`scrapecreators/x-community-posts`](models/scrapecreators/x-community-posts.md) | 0.002 / call | sync | Fetches tweets posted within a Twitter/X Community by URL. |
+| [`scrapecreators/x-post`](models/scrapecreators/x-post.md) | 0.002 / call | sync | Retrieves detailed information about a specific tweet by URL, including the author's profile and engagement metrics. |
+| [`scrapecreators/x-user-posts`](models/scrapecreators/x-user-posts.md) | 0.002 / call | sync | Fetches tweets from a Twitter user's profile by handle. |
+| [`scrapecreators/youtube-channel-videos`](models/scrapecreators/youtube-channel-videos.md) | 0.002 / call | sync | Fetches a paginated list of videos uploaded by a YouTube channel, including each video's title, URL, thumbnail, view… |
+| [`scrapecreators/youtube-community-post`](models/scrapecreators/youtube-community-post.md) | 0.002 / call | sync | Retrieves the full details of a YouTube community post, including its text content, attached images, like count, post… |
+| [`scrapecreators/youtube-community-posts`](models/scrapecreators/youtube-community-posts.md) | 0.002 / call | sync | Fetches community posts from a YouTube channel's Posts tab, including post ID, URL, content, images, attached video,… |
+| [`scrapecreators/youtube-search`](models/scrapecreators/youtube-search.md) | 0.002 / call | sync | Searches YouTube by keyword query and returns matching videos, channels, playlists, shorts, shelves, and live streams. |
+| [`scrapecreators/youtube-video`](models/scrapecreators/youtube-video.md) | 0.002 / call | sync | Fetches full details for a YouTube video or short, including title, description, thumbnail, view count (views), like… |
+| [`scrapecreators/youtube-video-comments`](models/scrapecreators/youtube-video-comments.md) | 0.002 / call | sync | Fetches comments and replies from a YouTube video, including each comment's text content, author details, like count,… |
 | [`sec-edgar/companies-get`](models/sec-edgar/companies-get.md) | 0.01 / call | sync | A single filer's profile or its complete filing history page by page. |
 | [`sec-edgar/companies-list`](models/sec-edgar/companies-list.md) | 0.01 / call | sync | Bulk collection of every listed filer's profile. |
 | [`sec-edgar/companies-status`](models/sec-edgar/companies-status.md) | 0.01 / call | sync | Before a bulk run of companies_list, or to detect that the ticker index changed. |
@@ -2035,6 +2261,13 @@
 | [`spotify/track`](models/spotify/track.md) | ~0.0012 | sync | Fetch a Spotify track's play count, popularity, duration, and album details by track URL or ID. |
 | [`sprouts/product`](models/sprouts/product.md) | 0.00015 / call | async | Get a Sprouts Farmers Market product by URL with name, price, size, description and store availability. |
 | [`sprouts/search`](models/sprouts/search.md) | 0.00015 / call | async | Search Sprouts Farmers Market grocery products by keyword with name, price, size and product URL, optionally for a… |
+| [`statcan/changed-tables`](models/statcan/changed-tables.md) | 0.01 / call | sync | To see what was published on a given day, or to check whether a table was refreshed before re-reading it. |
+| [`statcan/daily-release`](models/statcan/daily-release.md) | 0.01 / call | sync | To read or cite a StatCan release (CPI, Labour Force Survey, GDP) as published, and to find the tables behind it. |
+| [`statcan/daily-releases`](models/statcan/daily-releases.md) | 0.01 / call | sync | To see what Statistics Canada released most recently. |
+| [`statcan/search-tables`](models/statcan/search-tables.md) | 0.01 / call | sync | Start here to find the table for a topic (CPI, population estimates, labour force, farm cash receipts) or to resolve a… |
+| [`statcan/table-data`](models/statcan/table-data.md) | 0.01 / call | sync | To get numbers from a table: CPI for Edmonton, Alberta population, labour force by province, farm cash receipts. |
+| [`statcan/table-metadata`](models/statcan/table-metadata.md) | 0.01 / call | sync | After search_tables, to see a table's dimensions and member names before calling table_data; or to resolve a table… |
+| [`statcan/vector-data`](models/statcan/vector-data.md) | 0.01 / call | sync | When a vector id is already known (from table_data, a StatCan page or a citation), e.g. |
 | [`steam/app`](models/steam/app.md) | 0.00015 / call | async | Get a Steam game or app by app ID with title, price, discount, release date, developer, publisher, genres, review… |
 | [`steam/app-reviews`](models/steam/app-reviews.md) | 0.03 / call | sync | Get user reviews for a Steam product with filtering and cursor-based pagination. Returns reviews with author info… |
 | [`steam/featured`](models/steam/featured.md) | 0.03 / call | sync | Get featured, special, trending, and top-selling products from the Steam store. Returns products grouped by category… |
@@ -2303,6 +2536,13 @@
 | [`tiktok/web/user-profile`](models/tiktok/web/user-profile.md) | 0.001 / call (free quota) | sync | Returns public profile information for a specified TikTok user. Look up accounts by providing either the unique handle… |
 | [`tiktok/web/user-repost`](models/tiktok/web/user-repost.md) | 0.001 / call (free quota) | sync | Returns a list of reposted videos for a specified TikTok profile. Results include video metadata, author statistics,… |
 | [`tiktok/web/web-guest-cookie`](models/tiktok/web/web-guest-cookie.md) | 0.002 / call | sync | Returns guest session cookies for TikTok Web based on a specified browser user agent string. Helps maintain session… |
+| [`tmdb/get-credits`](models/tmdb/get-credits.md) | 0.01 / call | sync | Who is in a film or show and who made it, beyond the top-billed strip get_title returns. |
+| [`tmdb/get-person`](models/tmdb/get-person.md) | 0.01 / call | sync | Who someone is and what they have been in or worked on. |
+| [`tmdb/get-release-dates`](models/tmdb/get-release-dates.md) | 0.01 / call | sync | Is a film out yet, where and when it was or will be released, and with which rating. |
+| [`tmdb/get-season`](models/tmdb/get-season.md) | 0.01 / call | sync | Episode list and air dates of a season; is a new episode out yet. |
+| [`tmdb/get-title`](models/tmdb/get-title.md) | 0.01 / call | sync | Details of a known movie or show: when it came out, what it is about, who is in it, how it is rated, and whether TMDB… |
+| [`tmdb/get-watch-providers`](models/tmdb/get-watch-providers.md) | 0.01 / call | sync | Streaming availability: where to stream, rent or buy a title in a given country (ISO 3166-1 alpha-2, default US). |
+| [`tmdb/search`](models/tmdb/search.md) | 0.01 / call | sync | Resolve a title or person name to a TMDB id and media type before calling get_title, get_credits, get_watch_providers,… |
 | [`toutiao/app/article-info`](models/toutiao/app/article-info.md) | 0.001 / call | sync | Returns details and interface settings for a specified Toutiao post. Provide the post ID to inspect article properties… |
 | [`toutiao/app/comments`](models/toutiao/app/comments.md) | 0.001 / call | sync | Returns user comments and interaction metrics for a specific Toutiao post. Results can be paginated through comment… |
 | [`toutiao/app/user-id`](models/toutiao/app/user-id.md) | 0.001 / call | sync | Resolves a Toutiao user profile URL into numeric and secure user identifiers. Returns the user ID and sec_user_id… |
@@ -2393,7 +2633,18 @@
 | [`ungm/search-notices`](models/ungm/search-notices.md) | 0.01 / call | sync | Start here to find open UN tenders by keyword, agency (e.g. |
 | [`ungm/search-unspsc`](models/ungm/search-unspsc.md) | 0.01 / call | sync | To turn a product or service keyword (`solar`, `vaccines`, `consulting`) into UNSPSC node ids before filtering… |
 | [`unsplash/search-photos`](models/unsplash/search-photos.md) | ~0.0033 | sync | Search Unsplash for free stock photos by keyword. Returns image URLs in several sizes, dimensions, alt text, the… |
+| [`upspring/ads-breakdown`](models/upspring/ads-breakdown.md) | 0.05 / call | sync | Use for how a market advertises: the share of hooks, personas, offers or formats across a vertical, brand or filter. |
+| [`upspring/ads-browse`](models/upspring/ads-browse.md) | 0.05 / call | sync | Use to list a brand's or a vertical's ads by filter: what an advertiser is running now (advertiser_id +… |
+| [`upspring/ads-detail`](models/upspring/ads-detail.md) | 0.1 / call | sync | Use for everything about one ad: its scored creative dimensions, hook, offer, landing page URL and product data. |
+| [`upspring/ads-landing-page`](models/upspring/ads-landing-page.md) | 0.1 / call | sync | Use for one landing page in full, with comparable pages from other brands. |
+| [`upspring/ads-landing-pages`](models/upspring/ads-landing-pages.md) | 0.05 / call | sync | Use to find the landing pages brands return their Meta ads to, by type, market or language. |
+| [`upspring/ads-search`](models/upspring/ads-search.md) | 0.05 / call | sync | Use to find Meta ads matching a free-text idea, relevance-ranked across Upspring's competitor ad corpus, optionally in… |
+| [`upspring/ads-similar`](models/upspring/ads-similar.md) | 0.05 / call | sync | Use to find ads creatively like one ad, from the same brand and from its competitors. |
+| [`upspring/advertisers-brief`](models/upspring/advertisers-brief.md) | 0.1 / call | sync | Use for a brand's ad strategy at a glance: size grades, Facebook and Instagram followers, Reddit sentiment, its… |
+| [`upspring/advertisers-by-domain`](models/upspring/advertisers-by-domain.md) | 0.1 / call | sync | Use when all you have is a company's website: resolves it to one advertiser and returns the same brief as… |
 | [`upspring/advertisers-request`](models/upspring/advertisers-request.md) | 0.001 / call | sync | Use when advertisers/brief answers not found or status unavailable for an advertiser id you know exists: asks Upspring… |
+| [`upspring/advertisers-search`](models/upspring/advertisers-search.md) | 0.05 / call | sync | Use to find a brand's advertiser id by name, website or Facebook page, or to list and rank the advertisers in a… |
+| [`upspring/advertisers-similar`](models/upspring/advertisers-similar.md) | 0.05 / call | sync | Use for lookalike advertisers in one country: a brand's direct competitors (match_on=competitors), or brands built… |
 | [`upspring/taxonomy-vertical`](models/upspring/taxonomy-vertical.md) | 0.001 / call | sync | Use, free, before filtering ads by persona, hook or another dimension: lists the valid ids in one vertical. |
 | [`upspring/taxonomy-verticals`](models/upspring/taxonomy-verticals.md) | 0.001 / call | sync | Use first, free, to learn the vertical and category ids the ads and advertiser filters accept. |
 | [`upwork/jobs`](models/upwork/jobs.md) | ~0.007 | sync | Search Upwork job postings by keyword, with up to 25 fresh listings per request. |
@@ -2563,6 +2814,11 @@
 | [`wellfound/trending-startups`](models/wellfound/trending-startups.md) | 0.02 / call | async | Fetch trending startups currently hiring from the Wellfound homepage. Returns a curated list of startups that… |
 | [`whole-foods/product`](models/whole-foods/product.md) | 0.00015 / call | async | Get a Whole Foods Market product by URL with name, brand, price, size, ingredients, nutrition and dietary labels. |
 | [`whole-foods/search`](models/whole-foods/search.md) | 0.00015 / call | async | Search Whole Foods Market grocery products by keyword with name, brand, price, size and product URL, optionally for a… |
+| [`wikipedia/reference-languages`](models/wikipedia/reference-languages.md) | 0.001 / call | sync | List the language codes Wikimedia projects use, with names and writing direction, to choose the language option or… |
+| [`wikipedia/reference-projects`](models/wikipedia/reference-projects.md) | 0.001 / call | sync | List the Wikimedia projects available for lookup, to find the project identifier for a language and project type, such… |
+| [`wikipedia/wikidata-item`](models/wikipedia/wikidata-item.md) | 0.002 / call | sync | Read a Wikidata item by QID: labels, descriptions and aliases in every language, all statements (property values with… |
+| [`wikipedia/wikidata-labels`](models/wikipedia/wikidata-labels.md) | 0.002 / call | sync | Get the name of a Wikidata item or property in every language, keyed by language code. |
+| [`wikipedia/wikidata-property`](models/wikipedia/wikidata-property.md) | 0.002 / call | sync | Read a Wikidata property by PID: its labels, descriptions, datatype and statements. |
 | [`wipo/get-coverage`](models/wipo/get-coverage.md) | 0.01 / call | sync | To list the office codes accepted by search_trademarks and see how fresh each collection is. |
 | [`wipo/get-database-stats`](models/wipo/get-database-stats.md) | 0.01 / call | sync | For the size of the database and the distribution of records by office or country. |
 | [`wipo/get-trademark`](models/wipo/get-trademark.md) | 0.01 / call | sync | After search_trademarks, with a result's st13. |
@@ -2575,6 +2831,17 @@
 | [`workable/employer-jobs`](models/workable/employer-jobs.md) | 0.01 / call | sync | List an employer's open roles when you know its Workable account slug or careers URL. |
 | [`workable/search`](models/workable/search.md) | 0.002 / call | sync | Discovery across employers. |
 | [`workday-jobs/get-job`](models/workday-jobs/get-job.md) | 0.01 / call | sync | With a pasted Workday posting URL, or career_site plus an external_path from search_jobs. |
+| [`world-bank/concept-values`](models/world-bank/concept-values.md) | 0.01 / call | sync | Enumerate what a source can be queried by, e.g. |
+| [`world-bank/countries`](models/world-bank/countries.md) | 0.01 / call | sync | Resolve country codes for `data`, or enumerate the members of a region or income group. |
+| [`world-bank/country`](models/world-bank/country.md) | 0.01 / call | sync | Confirm a code and read its region, income level and lending type before querying data. |
+| [`world-bank/data`](models/world-bank/data.md) | 0.01 / call | sync | Fetch the actual numbers once you know the indicator id(s) and country code(s). |
+| [`world-bank/indicator`](models/world-bank/indicator.md) | 0.01 / call | sync | You have an indicator id and need its definition or its source before calling `data`. |
+| [`world-bank/indicators`](models/world-bank/indicators.md) | 0.01 / call | sync | Discover indicator ids for `indicator` and `data`; browse a topic (see `reference` kind topic) or a database. |
+| [`world-bank/metadata`](models/world-bank/metadata.md) | 0.01 / call | sync | Read the definition, license or methodology notes behind a series, or an economy's statistical profile. |
+| [`world-bank/reference`](models/world-bank/reference.md) | 0.01 / call | sync | Find valid `topic_id`, `region`, `income_level` or `lending_type` codes. |
+| [`world-bank/source-concepts`](models/world-bank/source-concepts.md) | 0.01 / call | sync | Before `concept_values` or `source_data` on an unfamiliar source. |
+| [`world-bank/source-data`](models/world-bank/source-data.md) | 0.01 / call | sync | Use for IDS (source 6) series, or when you want the dimension-keyed form of a series from any source. |
+| [`world-bank/sources`](models/world-bank/sources.md) | 0.01 / call | sync | Start here to find the source id of a database (2 WDI, 6 IDS, 15 GEM) or to read its vintage. |
 | [`x-rates/24h-percent-changes`](models/x-rates/24h-percent-changes.md) | 0.03 / call | sync | Extracts the 'Percent Change in the Last 24 Hours' widget data for major currency pairs from the homepage. Returns ~8… |
 | [`x-rates/convert-currency`](models/x-rates/convert-currency.md) | 0.03 / call | sync | Performs a currency conversion from one currency to another for a given amount. Returns the converted value and a text… |
 | [`x-rates/current-rates-table`](models/x-rates/current-rates-table.md) | 0.03 / call | sync | Fetches the current exchange rates table for a given base currency against all other supported currencies. Returns… |
@@ -2583,12 +2850,18 @@
 | [`x-rates/monthly-average`](models/x-rates/monthly-average.md) | 0.03 / call | sync | Retrieves monthly average exchange rates for a specific currency pair for a given year. Returns up to 12 monthly data… |
 | [`x-rates/supported-currencies`](models/x-rates/supported-currencies.md) | 0.03 / call | sync | Retrieves the full list of supported currencies and their codes from x-rates.com. Returns approximately 54 currencies… |
 | [`xe/all-rates`](models/xe/all-rates.md) | 0.06 / call | sync | Get all mid-market exchange rates relative to USD. Returns a timestamp and a rates object mapping every supported… |
+| [`xe/convert`](models/xe/convert.md) | 0.01 / call | sync | A single pair's current rate or a converted amount. |
 | [`xe/convert-currency`](models/xe/convert-currency.md) | 0.03 / call | sync | Convert a specific amount from source to target currency. Returns the same structure as get_live_exchange_rate with… |
 | [`xe/currency-details`](models/xe/currency-details.md) | 0.03 / call | sync | Get the ISO 2-letter country code associated with a specific currency. Useful for mapping currencies to their issuing… |
+| [`xe/currency-profile`](models/xe/currency-profile.md) | 0.01 / call | sync | Reference facts about a currency. |
 | [`xe/currency-symbols`](models/xe/currency-symbols.md) | 0.03 / call | sync | Get metadata and classification for all supported currencies. Each currency includes flags for obsolete status, crypto… |
 | [`xe/historical-chart-data`](models/xe/historical-chart-data.md) | 0.03 / call | sync | Retrieve historical exchange rate data points for a currency pair. Returns multiple time-series batches at different… |
+| [`xe/historical-table`](models/xe/historical-table.md) | 0.01 / call | sync | What a rate was on a given day, or a whole day's table. |
+| [`xe/list-currencies`](models/xe/list-currencies.md) | 0.01 / call | sync | Discover valid codes and slugs before calling the other functions. |
 | [`xe/live-exchange-rate`](models/xe/live-exchange-rate.md) | 0.03 / call | sync | Get the live mid-market exchange rate for a specific currency pair. Computes the cross-rate from USD-based rates. When… |
+| [`xe/live-rates`](models/xe/live-rates.md) | 0.01 / call | sync | Many rates against one base in one call. |
 | [`xe/popular-currency-pairings`](models/xe/popular-currency-pairings.md) | 0.03 / call | sync | Get popular currency pairings for a base currency with real-time rates and trend data including rate change,… |
+| [`xe/rate-history`](models/xe/rate-history.md) | 0.01 / call | sync | Charting or trend analysis of one pair. |
 | [`xianyu/item/detail`](models/xianyu/item/detail.md) | 0.028571 / call | sync | Get a Xianyu (Goofish) second-hand listing by item ID: title, price, description, images, seller and location. |
 | [`xianyu/search/items`](models/xianyu/search/items.md) | 0.028571 / call | sync | Search Xianyu (Goofish) second-hand listings by keyword, sorted by activity, recency, seller credit or price. |
 | [`xiaohongshu/app-v2/creator-hot-inspiration-feed`](models/xiaohongshu/app-v2/creator-hot-inspiration-feed.md) | 0.01 / call | sync | Retrieves creator center hot inspiration feed items with topic titles, popularity scores, and deeplinks. Supports… |

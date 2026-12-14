@@ -1,0 +1,69 @@
+{
+  "name": "eodhd/prices-eod",
+  "display_name": "EODHD Prices Eod",
+  "type": "api",
+  "vendor": "EODHD",
+  "vendor_slug": "eodhd",
+  "description": "Read daily, weekly, or monthly OHLCV history with a split- and dividend-adjusted close for one stock, ETF, fund, index, forex pair, or cryptocurrency on 70+ exchanges.",
+  "tags": [
+    "api",
+    "eodhd",
+    "stocks"
+  ],
+  "capabilities": [
+    "api",
+    "eodhd",
+    "stocks"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/eodhd/prices-eod"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "ticker"
+    ],
+    "properties": {
+      "to": {
+        "type": "string",
+        "description": "Window end, YYYY-MM-DD, inclusive."
+      },
+      "from": {
+        "type": "string",
+        "description": "Window start, YYYY-MM-DD, inclusive. Without from and to EODHD returns the whole history, which can be over 20,000 rows."
+      },
+      "order": {
+        "type": "string",
+        "example": "a",
+        "description": "a oldest first, d newest first. Default a."
+      },
+      "period": {
+        "type": "string",
+        "example": "d",
+        "description": "Bar size: d daily, w weekly, m monthly. Default d."
+      },
+      "ticker": {
+        "type": "string",
+        "example": "AAPL",
+        "description": "One ticker as SYMBOL.EXCHANGE, such as AAPL.US, BP.LSE, SAP.XETRA, EURUSD.FOREX, or BTC-USD.CC. A comma-separated list is not accepted."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.2
+  },
+  "readme": "# EODHD Prices Eod API\n\nOne row per bar. open, high, low, and close are as traded. adjusted_close is adjusted for splits and dividends; volume is split-adjusted. Weekly and monthly bars are dated on the first trading day of the period. The rows carry no link. The result's sourceAttribution.url (also in attribution) is the ticker's public summary page on eodhd.com, to cite beside the prices; it is present only when that page was confirmed to exist, and absent for delisted tickers, exchanges without summary pages (LSE, TSE, HK, MI, NSE, JSE, INDX among them), tickers without an exchange suffix, and empty answers. An empty list is still billed. A 404 costs nothing.\n\n## When to use\n\nRead daily, weekly, or monthly OHLCV history with a split- and dividend-adjusted close for one stock, ETF, fund, index, forex pair, or cryptocurrency on 70+ exchanges. Set from and to to bound the series. A successful call costs 10 Firecrawl credits, including an empty window. Use corporate-actions/dividends or corporate-actions/splits for the events behind the adjustment.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/eodhd/prices-eod\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"ticker\": \"AAPL\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `ticker` | string | Yes | One ticker as SYMBOL.EXCHANGE, such as AAPL.US, BP.LSE, SAP.XETRA, EURUSD.FOREX, or BTC-USD.CC. A comma-separated list is not accepted. |\n| `from` | string | No | Window start, YYYY-MM-DD, inclusive. Without from and to EODHD returns the whole history, which can be over 20,000 rows. |\n| `to` | string | No | Window end, YYYY-MM-DD, inclusive. |\n| `period` | string | No | Bar size: d daily, w weekly, m monthly. Default d. |\n| `order` | string | No | a oldest first, d newest first. Default a. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n[\n  {\n    \"date\": \"<date>\",\n    \"open\": 0,\n    \"high\": 0,\n    \"low\": 0,\n    \"close\": 0,\n    \"adjusted_close\": 0,\n    \"volume\": 0\n  }\n]\n```\n\n## Notes\n\n- Data comes from EODHD and is returned as the source publishes it.\n\n## Pricing\n\n$0.2 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/eodhd/prices-eod",
+  "created_at": "2026-12-13T21:05:59.643Z"
+}

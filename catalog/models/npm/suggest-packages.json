@@ -1,0 +1,51 @@
+{
+  "name": "npm/suggest-packages",
+  "display_name": "npm Suggest Packages",
+  "type": "api",
+  "vendor": "npm",
+  "vendor_slug": "npm",
+  "description": "Resolve a partial or misspelled package name to real package names quickly; use `search_packages` for full result pages.",
+  "tags": [
+    "api",
+    "npm",
+    "package-registry"
+  ],
+  "capabilities": [
+    "api",
+    "npm",
+    "package-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/npm/suggest-packages"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "query": {
+        "type": "string",
+        "example": "react-rout",
+        "description": "Prefix or words typed so far, e.g. `react-rout`."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# npm Suggest Packages API\n\nTypeahead suggestions from npmjs.com (`/search/suggestions?q=`): the handful of packages the site proposes for a prefix, each with latest version, description, publisher, post date, weekly/monthly downloads and dependents count.\n\n## When to use\n\nResolve a partial or misspelled package name to real package names quickly; use `search_packages` for full result pages.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/npm/suggest-packages\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"react-rout\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query` | string | Yes | Prefix or words typed so far, e.g. `react-rout`. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"observed_at_ms\": 1790282711039,\n  \"query\": \"react-rout\",\n  \"source_url\": \"https://www.npmjs.com/search/suggestions?q=react-rout\",\n  \"suggestions\": [\n    {\n      \"dependents\": 4122,\n      \"description\": \"Brand checking of React Elements.\",\n      \"downloads\": {\n        \"monthly\": 1303629462,\n        \"weekly\": 269865474\n      },\n      \"name\": \"react-is\",\n      \"package_url\": \"https://www.npmjs.com/package/react-is\",\n      \"published_at\": \"2026-09-09T17:17:33.743Z\",\n      \"publisher\": \"GitHub Actions\",\n      \"version\": \"19.3.0\"\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from npm and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/npm/suggest-packages",
+  "created_at": "2026-12-13T21:09:02.708Z"
+}

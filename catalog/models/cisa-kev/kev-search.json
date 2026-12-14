@@ -1,0 +1,99 @@
+{
+  "name": "cisa-kev/kev-search",
+  "display_name": "CISA KEV Search",
+  "type": "api",
+  "vendor": "CISA",
+  "vendor_slug": "cisa-kev",
+  "description": "You want every known exploited vulnerability for a vendor or product, those used by ransomware, those added or due in a date range, or the catalog page a user pasted.",
+  "tags": [
+    "api",
+    "cisa-kev",
+    "security"
+  ],
+  "capabilities": [
+    "api",
+    "cisa-kev",
+    "security"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/cisa-kev/kev-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "cwe": {
+        "type": "string",
+        "description": "CWE id, CWE-79 or 79. Pattern: ^\\s*([Cc][Ww][Ee]-)?[0-9]{1,6}\\s*$."
+      },
+      "url": {
+        "type": "string",
+        "description": "A pasted cisa.gov KEV catalog page, print page, /kev or feed URL; its search_api_fulltext and field_cve values join query. Pattern: ^https?://."
+      },
+      "query": {
+        "type": "string",
+        "description": "Words that must all appear (case-insensitive) in the CVE id, vendor, product, vulnerability name or description: 'Roundcube', 'remote code execution', 'CVE-2024'."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "next_cursor from a previous page of the same search."
+      },
+      "due_to": {
+        "type": "string",
+        "description": "Latest federal due date, YYYY-MM-DD, inclusive. Pattern: ^\\s*[0-9]{4}-[0-9]{2}-[0-9]{2}\\s*$."
+      },
+      "vendor": {
+        "type": "string",
+        "description": "Case-insensitive substring of the vendor or project: Ivanti, Microsoft, Apache."
+      },
+      "product": {
+        "type": "string",
+        "description": "Case-insensitive substring of the product: Connect Secure, Exchange Server, Log4j."
+      },
+      "added_to": {
+        "type": "string",
+        "description": "Latest date added, YYYY-MM-DD, inclusive. Pattern: ^\\s*[0-9]{4}-[0-9]{2}-[0-9]{2}\\s*$."
+      },
+      "due_from": {
+        "type": "string",
+        "description": "Earliest federal due date, YYYY-MM-DD, inclusive. Pattern: ^\\s*[0-9]{4}-[0-9]{2}-[0-9]{2}\\s*$."
+      },
+      "page_size": {
+        "type": "number",
+        "example": 25,
+        "description": "Page size."
+      },
+      "added_from": {
+        "type": "string",
+        "description": "Earliest date added, YYYY-MM-DD, inclusive. Pattern: ^\\s*[0-9]{4}-[0-9]{2}-[0-9]{2}\\s*$."
+      },
+      "forensic_triage": {
+        "type": "string",
+        "example": "Yes",
+        "description": "Yes keeps only CVEs that need forensic triage under BOD 26-04."
+      },
+      "known_ransomware_campaign_use": {
+        "type": "string",
+        "example": "Known",
+        "description": "Known keeps only CVEs CISA confirms are used in ransomware campaigns."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# CISA KEV Search API\n\nSearch and browse CISA's Known Exploited Vulnerabilities (KEV) catalog, read live from CISA's feed: filter by vendor, product, free text over CVE id, name and description, CWE, known ransomware campaign use, BOD 26-04 forensic triage, date-added range and due-date range; paged, newest additions first. Accepts a pasted cisa.gov/known-exploited-vulnerabilities-catalog URL including its ?search_api_fulltext= and ?field_cve= forms. What it adds over nvd-nist-gov and osv-dev: catalog-wide browsing and vendor or product grouping (all KEVs for Ivanti), ransomware and forensic triage filters and CISA's notes, none of which NVD or OSV can query.\n\n## When to use\n\nYou want every known exploited vulnerability for a vendor or product, those used by ransomware, those added or due in a date range, or the catalog page a user pasted.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/cisa-kev/kev-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `added_from` | string | No | Earliest date added, YYYY-MM-DD, inclusive. Pattern: ^\\s*[0-9]{4}-[0-9]{2}-[0-9]{2}\\s*$. |\n| `added_to` | string | No | Latest date added, YYYY-MM-DD, inclusive. Pattern: ^\\s*[0-9]{4}-[0-9]{2}-[0-9]{2}\\s*$. |\n| `cursor` | string | No | next_cursor from a previous page of the same search. |\n| `cwe` | string | No | CWE id, CWE-79 or 79. Pattern: ^\\s*([Cc][Ww][Ee]-)?[0-9]{1,6}\\s*$. |\n| `due_from` | string | No | Earliest federal due date, YYYY-MM-DD, inclusive. Pattern: ^\\s*[0-9]{4}-[0-9]{2}-[0-9]{2}\\s*$. |\n| `due_to` | string | No | Latest federal due date, YYYY-MM-DD, inclusive. Pattern: ^\\s*[0-9]{4}-[0-9]{2}-[0-9]{2}\\s*$. |\n| `forensic_triage` | string | No | Yes keeps only CVEs that need forensic triage under BOD 26-04. |\n| `known_ransomware_campaign_use` | string | No | Known keeps only CVEs CISA confirms are used in ransomware campaigns. |\n| `page_size` | number | No | Page size. |\n| `product` | string | No | Case-insensitive substring of the product: Connect Secure, Exchange Server, Log4j. |\n| `query` | string | No | Words that must all appear (case-insensitive) in the CVE id, vendor, product, vulnerability name or description: 'Roundcube', 'remote code execution', 'CVE-2024'. |\n| `url` | string | No | A pasted cisa.gov KEV catalog page, print page, /kev or feed URL; its search_api_fulltext and field_cve values join query. Pattern: ^https?://. |\n| `vendor` | string | No | Case-insensitive substring of the vendor or project: Ivanti, Microsoft, Apache. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"catalog\": {\n    \"catalog_version\": \"2026.10.23\",\n    \"count\": 1756,\n    \"date_released\": \"2026-10-23T19:30:18.9209Z\",\n    \"title\": \"CISA Catalog of Known Exploited Vulnerabilities\"\n  },\n  \"next_cursor\": \"2026-05-07.CVE-2026-6973\",\n  \"observed_at_ms\": 1792790027239,\n  \"results\": [\n    {\n      \"cve_id\": \"CVE-2026-104935\",\n      \"cwes\": [\n        \"CWE-290\"\n      ],\n      \"date_added\": \"2026-10-13\",\n      \"due_date\": \"2026-10-16\",\n      \"forensic_triage\": \"Yes\",\n      \"known_ransomware_campaign_use\": \"Unknown\",\n      \"note_urls\": [\n        \"https://nvd.nist.gov/vuln/detail/CVE-2026-104935\"\n      ],\n      \"notes\": \"https:/forums.ivanti.com/s/article/Security-Advisory-Ivanti-Connect-Secure-CVE-2026-104935 ; https://nvd.nist.gov/vuln/detail/CVE-2026-104935\",\n      \"product\": \"Connect Secure\",\n      \"required_action\": \"Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in N...\",\n      \"short_description\": \"Ivanti Connect Secure contains an authentication bypass by spoofing vulnerability that allows a remote unauthenticated attacker to execute arbitrary commands.\",\n      \"vendor_project\": \"Ivanti\",\n      \"vulnerability_name\": \"Ivanti Connect Secure Authentication Bypass by Spoofing Vulnerability\"\n    }\n  ],\n  \"source_url\": \"https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json\",\n  \"total_matches\": 36\n}\n```\n\n## Notes\n\n- Data comes from CISA KEV and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/cisa-kev/kev-search",
+  "created_at": "2026-12-13T21:01:41.861Z"
+}

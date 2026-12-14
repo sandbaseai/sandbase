@@ -1,0 +1,79 @@
+{
+  "name": "benzinga/calendar-ratings-analysts",
+  "display_name": "Benzinga Calendar Ratings Analysts",
+  "type": "api",
+  "vendor": "Benzinga",
+  "vendor_slug": "benzinga",
+  "description": "Use to resolve an analyst by name, or to judge how accurate a particular analyst has been, and to get the id you then pass to calendar/ratings as parameters[analyst_id].",
+  "tags": [
+    "api",
+    "benzinga",
+    "stocks"
+  ],
+  "capabilities": [
+    "api",
+    "benzinga",
+    "stocks"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/benzinga/calendar-ratings-analysts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "firm": {
+        "type": "string",
+        "description": "Firm identifier to restrict to. Set this to list only the analysts working at one research firm."
+      },
+      "page": {
+        "type": "number",
+        "example": 0,
+        "description": "Page offset, limited to 0-100000. Set this only when walking past the first page of the analyst roster."
+      },
+      "fields": {
+        "type": "string",
+        "description": "Comma-separated list of response fields to return. Set it to trim the payload when you only need names and ids and not the ratings_accuracy block."
+      },
+      "analyst": {
+        "type": "string",
+        "description": "Analyst identifier to look up. Set this when you already have an analyst_id from a ratings record and want that analyst's profile and accuracy."
+      },
+      "updated": {
+        "type": "number",
+        "example": 10,
+        "description": "Unix timestamp (UTC); only records updated at or after this are returned, and the sort order follows it. Set this to poll for roster changes since your last sync."
+      },
+      "pageSize": {
+        "type": "number",
+        "example": 100,
+        "description": "Number of analysts to return, limit 1000. Raise it when you want the roster in one call rather than paging."
+      },
+      "firm_name": {
+        "type": "string",
+        "description": "Firm name to match. Use it when the caller names the bank, for example Morgan Stanley, instead of supplying a firm id."
+      },
+      "analyst_name": {
+        "type": "string",
+        "description": "Analyst name to match. Set this when the caller names a person rather than supplying an id; the reference does not say whether matching is exact, so try the full name first."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.06
+  },
+  "readme": "# Benzinga Calendar Ratings Analysts API\n\nThe roster of analysts who issue ratings, each with their firm and, when present, a rank and ratings_accuracy block of historical hit rates. The docs list the top-level fields; the rank and ratings_accuracy objects are nested and their child attributes are collapsed in the reference.\n\n## When to use\n\nUse to resolve an analyst by name, or to judge how accurate a particular analyst has been, and to get the id you then pass to calendar/ratings as parameters[analyst_id]. For the ratings themselves use calendar/ratings; for the list of firms rather than people use calendar/ratings-firms.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/benzinga/calendar-ratings-analysts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page` | number | No | Page offset, limited to 0-100000. Set this only when walking past the first page of the analyst roster. |\n| `pageSize` | number | No | Number of analysts to return, limit 1000. Raise it when you want the roster in one call rather than paging. |\n| `fields` | string | No | Comma-separated list of response fields to return. Set it to trim the payload when you only need names and ids and not the ratings_accuracy block. |\n| `analyst` | string | No | Analyst identifier to look up. Set this when you already have an analyst_id from a ratings record and want that analyst's profile and accuracy. |\n| `analyst_name` | string | No | Analyst name to match. Set this when the caller names a person rather than supplying an id; the reference does not say whether matching is exact, so try the full name first. |\n| `firm` | string | No | Firm identifier to restrict to. Set this to list only the analysts working at one research firm. |\n| `firm_name` | string | No | Firm name to match. Use it when the caller names the bank, for example Morgan Stanley, instead of supplying a firm id. |\n| `updated` | number | No | Unix timestamp (UTC); only records updated at or after this are returned, and the sort order follows it. Set this to poll for roster changes since your last sync. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"analyst_ratings_analyst\": [\n    {\n      \"id\": \"<id>\",\n      \"name_full\": \"<name_full>\",\n      \"name_first\": \"<name_first>\",\n      \"name_last\": \"<name_last>\",\n      \"firm_id\": \"<firm_id>\",\n      \"firm_name\": \"<firm_name>\",\n      \"rank\": {},\n      \"ratings_accuracy\": {},\n      \"updated\": 0\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Benzinga and is returned as the source publishes it.\n\n## Pricing\n\n$0.06 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/benzinga/calendar-ratings-analysts",
+  "created_at": "2026-12-13T21:01:34.832Z"
+}

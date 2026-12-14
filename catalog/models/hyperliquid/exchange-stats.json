@@ -1,0 +1,43 @@
+{
+  "name": "hyperliquid/exchange-stats",
+  "display_name": "Hyperliquid Exchange Stats",
+  "type": "api",
+  "vendor": "Hyperliquid",
+  "vendor_slug": "hyperliquid",
+  "description": "A quick health and size read of the exchange; the at-cap list tells which markets cannot take new open interest right now.",
+  "tags": [
+    "api",
+    "hyperliquid",
+    "crypto"
+  ],
+  "capabilities": [
+    "api",
+    "hyperliquid",
+    "crypto"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hyperliquid/exchange-stats"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Hyperliquid Exchange Stats API\n\nExchange-wide totals (all-time and 24h volume, user count, open interest) and the perps currently at their open-interest cap.\n\n## When to use\n\nA quick health and size read of the exchange; the at-cap list tells which markets cannot take new open interest right now.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hyperliquid/exchange-stats\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"at_open_interest_cap\": [\n    \"CANTO\"\n  ],\n  \"daily_volume\": 9840173626.534851,\n  \"observed_at_ms\": 1790118578959,\n  \"open_interest\": \"18057612537.8566093445\",\n  \"total_volume\": 5653190838511.517,\n  \"user_count\": 2610570\n}\n```\n\n## Notes\n\n- Data comes from Hyperliquid and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hyperliquid/exchange-stats",
+  "created_at": "2026-12-13T21:06:49.032Z"
+}

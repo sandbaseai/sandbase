@@ -1,0 +1,71 @@
+{
+  "name": "world-bank/countries",
+  "display_name": "World Bank Countries",
+  "type": "api",
+  "vendor": "World Bank",
+  "vendor_slug": "world-bank",
+  "description": "Resolve country codes for `data`, or enumerate the members of a region or income group.",
+  "tags": [
+    "api",
+    "world-bank",
+    "economic-data"
+  ],
+  "capabilities": [
+    "api",
+    "world-bank",
+    "economic-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/world-bank/countries"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "1-based page number; pass `next_page` from the previous output to continue."
+      },
+      "region": {
+        "type": "string",
+        "description": "Region code, e.g. SSF, LCN, EAS. Pattern: ^[A-Za-z0-9]{2,3}$."
+      },
+      "per_page": {
+        "type": "number",
+        "example": 300,
+        "description": "Rows per page (upstream `per_page`)."
+      },
+      "income_level": {
+        "type": "string",
+        "description": "Income level id: LIC, LMC, UMC, HIC, ... Pattern: ^[A-Za-z]{2,3}$."
+      },
+      "lending_type": {
+        "type": "string",
+        "description": "Lending type id: IBD, IDB, IDX, LNX. Pattern: ^[A-Za-z]{2,3}$."
+      },
+      "include_aggregates": {
+        "type": "boolean",
+        "example": false,
+        "description": "Include aggregates."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# World Bank Countries API\n\nList economies and aggregates with ISO codes, region, admin region, income level, lending type, capital and coordinates. Filters `region`, `income_level` and `lending_type` (codes from `reference`) combine. `include_aggregates: false` drops regional and income groupings (region NA) from the page after fetching it.\n\n## When to use\n\nResolve country codes for `data`, or enumerate the members of a region or income group.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/world-bank/countries\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `include_aggregates` | boolean | No | Include aggregates. |\n| `income_level` | string | No | Income level id: LIC, LMC, UMC, HIC, ... Pattern: ^[A-Za-z]{2,3}$. |\n| `lending_type` | string | No | Lending type id: IBD, IDB, IDX, LNX. Pattern: ^[A-Za-z]{2,3}$. |\n| `page` | number | No | 1-based page number; pass `next_page` from the previous output to continue. |\n| `per_page` | number | No | Rows per page (upstream `per_page`). |\n| `region` | string | No | Region code, e.g. SSF, LCN, EAS. Pattern: ^[A-Za-z0-9]{2,3}$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"aggregates_excluded\": 0,\n  \"next_page\": null,\n  \"observed_at_ms\": 1789999351501,\n  \"page\": 1,\n  \"pages\": 1,\n  \"per_page\": 300,\n  \"records\": [\n    {\n      \"admin_region\": {\n        \"id\": \"SSA\",\n        \"iso2_code\": \"ZF\",\n        \"name\": \"Sub-Saharan Africa (excluding high income)\"\n      },\n      \"capital_city\": \"Bujumbura\",\n      \"country_id\": \"BDI\",\n      \"income_level\": {\n        \"id\": \"LIC\",\n        \"iso2_code\": \"XM\",\n        \"name\": \"Low income\"\n      },\n      \"is_aggregate\": false,\n      \"iso2_code\": \"BI\",\n      \"latitude\": -3.3784,\n      \"lending_type\": {\n        \"id\": \"IDX\",\n        \"iso2_code\": \"XI\",\n        \"name\": \"IDA\"\n      },\n      \"longitude\": 29.3639,\n      \"name\": \"Burundi\",\n      \"region\": {\n        \"id\": \"SSF\",\n        \"iso2_code\": \"ZG\",\n        \"name\": \"Sub-Saharan Africa\"\n      }\n    }\n  ],\n  \"source_url\": \"https://api.worldbank.org/v2/country?format=json&per_page=300&page=1&region=SSF&incomeLevel=LIC\",\n  \"total\": 21,\n  \"warnings\": []\n}\n```\n\n## Notes\n\n- Data comes from World Bank and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/world-bank/countries",
+  "created_at": "2026-12-13T21:19:16.26Z"
+}

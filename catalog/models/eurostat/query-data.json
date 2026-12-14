@@ -1,0 +1,78 @@
+{
+  "name": "eurostat/query-data",
+  "display_name": "Eurostat Query Data",
+  "type": "api",
+  "vendor": "Eurostat",
+  "vendor_slug": "eurostat",
+  "description": "Any dataset code from search_datasets once get_dataset has shown its dimensions and codes.",
+  "tags": [
+    "api",
+    "eurostat",
+    "economic-data"
+  ],
+  "capabilities": [
+    "api",
+    "eurostat",
+    "economic-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/eurostat/query-data"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "code"
+    ],
+    "properties": {
+      "code": {
+        "type": "string",
+        "example": "prc_colc_ppptot",
+        "description": "Dataset or table code (prc_ppp_ind_1, tec00120, urb_cecfi). Pattern: ^[A-Za-z0-9_]{1,64}$."
+      },
+      "lang": {
+        "type": "string",
+        "example": "en",
+        "description": "Lang."
+      },
+      "time": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Exact periods to keep (2024, 2025-S1, 2026-Q1, 2026-07)."
+      },
+      "since": {
+        "type": "string",
+        "description": "sinceTimePeriod: first period to include. Pattern: ^[0-9]{4}(-(S[12]|Q[1-4]|[0-9]{2}))?$."
+      },
+      "until": {
+        "type": "string",
+        "description": "untilTimePeriod: last period to include. Pattern: ^[0-9]{4}(-(S[12]|Q[1-4]|[0-9]{2}))?$."
+      },
+      "filters": {
+        "type": "object",
+        "description": "Dimension id (as listed by get_dataset, e.g. geo, indic_ppp, ppp_cat18, cities) -> codes to keep. An unknown dimension id is rejected upstream (400) and reported as invalid_input; an unknown code yields not_found."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Eurostat Query Data API\n\nFiltered data query on any Eurostat dataset through the statistics/1.0 JSON-stat endpoint. Filters are dimension id -> list of codes (OR within a dimension); time is sliced with time, since and until. The sparse JSON-stat cube is flattened into one observation per cell with the codes of every dimension, the value and the Eurostat status flag. Requests that are too large for a synchronous answer fail with upstream_error (413 ASYNCHRONOUS_RESPONSE): narrow the filters.\n\n## When to use\n\nAny dataset code from search_datasets once get_dataset has shown its dimensions and codes. For country price level indices or city purchasing power parities the typed wrappers are simpler.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/eurostat/query-data\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"code\": \"prc_colc_ppptot\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `code` | string | Yes | Dataset or table code (prc_ppp_ind_1, tec00120, urb_cecfi). Pattern: ^[A-Za-z0-9_]{1,64}$. |\n| `filters` | object | No | Dimension id (as listed by get_dataset, e.g. geo, indic_ppp, ppp_cat18, cities) -> codes to keep. An unknown dimension id is rejected upstream (400) and reported as invalid_input; an unknown code yields not_found. |\n| `lang` | string | No | Lang. |\n| `since` | string | No | sinceTimePeriod: first period to include. Pattern: ^[0-9]{4}(-(S[12]/Q[1-4]/[0-9]{2}))?$. |\n| `time` | array<string> | No | Exact periods to keep (2024, 2025-S1, 2026-Q1, 2026-07). |\n| `until` | string | No | untilTimePeriod: last period to include. Pattern: ^[0-9]{4}(-(S[12]/Q[1-4]/[0-9]{2}))?$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"code\": \"prc_ppp_ind_1\",\n  \"dimensions\": [\n    {\n      \"codes\": [\n        {\n          \"code\": \"A\",\n          \"label\": \"Annual\"\n        }\n      ],\n      \"id\": \"freq\",\n      \"label\": \"Time frequency\"\n    }\n  ],\n  \"lang\": \"en\",\n  \"observation_count\": 2,\n  \"observations\": [\n    {\n      \"key\": {\n        \"freq\": \"A\",\n        \"geo\": \"DE\",\n        \"indic_ppp\": \"PLI_EU27_2020\",\n        \"ppp_cat18\": \"A01\"\n      },\n      \"status\": null,\n      \"time\": \"2024\",\n      \"value\": 109.3\n    }\n  ],\n  \"observed_at_ms\": 1790272633140,\n  \"source_url\": \"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind_1?geo=DE&geo=FR&indic_ppp=PLI_EU27_2020&ppp_cat18=A01&time=2024&lang=en\",\n  \"title\": \"Purchasing power parities, price level indices, nominal and real expenditures by analytical categories - based on COICOP 2018\",\n  \"updated\": \"2026-07-09T23:00:00+0200\"\n}\n```\n\n## Notes\n\n- Data comes from Eurostat and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/eurostat/query-data",
+  "created_at": "2026-12-13T21:04:58.767Z"
+}

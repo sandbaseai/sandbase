@@ -1,0 +1,59 @@
+{
+  "name": "adyntel/meta-ads-library-search",
+  "display_name": "Adyntel Meta Ads Library Search",
+  "type": "api",
+  "vendor": "Adyntel",
+  "vendor_slug": "adyntel",
+  "description": "Search the Meta ad library by keyword and read one page.",
+  "tags": [
+    "api",
+    "adyntel",
+    "ads"
+  ],
+  "capabilities": [
+    "api",
+    "adyntel",
+    "ads"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/adyntel/meta-ads-library-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "running shoes",
+        "description": "Keyword to search in the Meta ad library."
+      },
+      "country_code": {
+        "type": "string",
+        "description": "One ISO country code, or ALL."
+      },
+      "continuation_token": {
+        "type": "string",
+        "description": "Token from the previous page."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.112
+  },
+  "readme": "# Adyntel Meta Ads Library Search API\n\nMatches in results. A recorded search page nests each collation as an array of ad objects. The page also has query, country_code, continuation_token, number_of_ads, and is_result_complete.\n\n## When to use\n\nSearch the Meta ad library by keyword and read one page. 5 credits when results is not empty. An empty page and HTTP 204 cost nothing.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/adyntel/meta-ads-library-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"running shoes\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Keyword to search in the Meta ad library. |\n| `country_code` | string | No | One ISO country code, or ALL. |\n| `continuation_token` | string | No | Token from the previous page. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"results\": [\n    {\n      \"ad_archive_id\": \"<ad_archive_id>\",\n      \"page_id\": \"<page_id>\",\n      \"page_name\": \"<page_name>\",\n      \"is_active\": false,\n      \"publisher_platform\": [],\n      \"snapshot\": {}\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Adyntel and is returned as the source publishes it.\n\n## Pricing\n\n$0.112 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/adyntel/meta-ads-library-search",
+  "created_at": "2026-12-13T21:01:39.865Z"
+}

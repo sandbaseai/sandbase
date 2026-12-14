@@ -1,0 +1,67 @@
+{
+  "name": "fda/approvals-first-generics",
+  "display_name": "FDA Approvals First Generics",
+  "type": "api",
+  "vendor": "FDA",
+  "vendor_slug": "fda",
+  "description": "Loss of exclusivity in practice: when the first generic of a brand was approved and by whom.",
+  "tags": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fda/approvals-first-generics"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "skip": {
+        "type": "number",
+        "example": 0,
+        "description": "Skip."
+      },
+      "year": {
+        "type": "number",
+        "example": 2016,
+        "description": "Calendar year, 2016 to the current year; default the current year."
+      },
+      "limit": {
+        "type": "number",
+        "example": 25,
+        "description": "Limit."
+      },
+      "query": {
+        "type": "string",
+        "description": "Generic, brand or indication words, e.g. sitagliptin or Januvia."
+      },
+      "applicant": {
+        "type": "string",
+        "description": "ANDA applicant words, e.g. Teva."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# FDA Approvals First Generics API\n\nList CDER's first generic drug approvals for one calendar year (2016 on), from FDA's First Generic Drug Approvals page for that year: ANDA number, generic name, ANDA applicant, brand (reference) product with its application number where FDA links it, approval date and indication. Newest approval first.\n\n## When to use\n\nLoss of exclusivity in practice: when the first generic of a brand was approved and by whom. One year per call, default the current year. Use paragraph_iv_certifications for patent challenges still pending, drug_applications for every ANDA, and novel_drug_approvals for new drugs.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fda/approvals-first-generics\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `applicant` | string | No | ANDA applicant words, e.g. Teva. |\n| `limit` | number | No | Limit. |\n| `query` | string | No | Generic, brand or indication words, e.g. sitagliptin or Januvia. |\n| `skip` | number | No | Skip. |\n| `year` | number | No | Calendar year, 2016 to the current year; default the current year. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"approvals\": [\n    {\n      \"anda_number\": \"202327\",\n      \"applicant\": \"Watson Laboratories Inc.\",\n      \"approval_date\": \"2025-12-30\",\n      \"brand_application_number\": \"021995\",\n      \"brand_name\": \"Januvia Tablet\",\n      \"generic_name\": \"Sitagliptin Phosphate Tablet\",\n      \"indication\": \"Indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.\",\n      \"number\": 91\n    }\n  ],\n  \"content_current_as_of\": \"2026-05-22\",\n  \"license\": {\n    \"attribution\": \"Source: U.S. Food and Drug Administration (FDA), First Generic Drug Approvals (CDER). Use does not imply FDA endorsement.\",\n    \"name\": \"Public domain (U.S. Government work)\",\n    \"url\": \"https://www.fda.gov/about-fda/about-website/website-policies\"\n  },\n  \"next_skip\": null,\n  \"observed_at_ms\": 1793392117564,\n  \"skip\": 0,\n  \"source_url\": \"https://www.fda.gov/drugs/drug-and-biologic-approval-and-ind-activity-reports/2025-first-generic-drug-approvals\",\n  \"total_matching\": 1,\n  \"year\": 2025\n}\n```\n\n## Notes\n\n- Data comes from FDA and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fda/approvals-first-generics",
+  "created_at": "2026-12-13T21:08:26.002Z"
+}

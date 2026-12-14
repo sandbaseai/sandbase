@@ -1,0 +1,125 @@
+# Delaware Corporations Entity API: pricing, parameters and code examples
+
+`delaware-corps/entity` · data API · Delaware Division of Corporations · callable with one SandBase API key from curl, Python, TypeScript and Go.
+
+**Price:** $0.01 per call · **Modes:** sync
+
+You have a Delaware file number (from `search` or a filing) and need the registration record and registered agent.
+
+## Pricing
+
+- **$0.01 per call** (USD)
+
+## Call it
+
+Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
+
+**curl**
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "delaware-corps/entity", "file_number": "6872331"}'
+```
+
+**Python** ([sdk/python](../../../sdk/python))
+
+```python
+from sandbase import SandBase
+
+result = SandBase().run('delaware-corps/entity', {'file_number': '6872331'})
+print(result["outputs"])
+```
+
+**TypeScript** ([sdk/typescript](../../../sdk/typescript))
+
+```ts
+import { SandBase } from "@sandbaseai/sdk";
+
+const result = await new SandBase().run("delaware-corps/entity", {
+  "file_number": "6872331"
+});
+console.log(result.outputs);
+```
+
+**Go** ([sdk/go](../../../sdk/go))
+
+```go
+c, _ := sandbase.NewClient("")
+run, err := c.Run(ctx, "delaware-corps/entity", sandbase.Params{
+	"file_number": "6872331",
+})
+```
+
+Same call via the path form: `POST /v1/api/delaware-corps/entity` with the body above minus `model`.
+
+## Parameters
+
+| name | type | required | description |
+|---|---|---|---|
+| `file_number` | string | yes | Delaware file number, digits only (e.g. 6872331). Pattern: ^[0-9]{1,10}$.  |
+
+## Details
+
+Free Delaware entity details for one file number (the ICIS 'Entity Details' page reached through the search postback): entity name, incorporation/formation date (M/D/YYYY as the site prints it), entity kind and type, residency, state, and the registered agent's name, address, city, county, state, postal code and phone. The site's paid status, franchise tax and filing history are not fetched. Fails with not_found when the registry reports 'No Records Found.' for the file number.
+
+### When to use
+
+You have a Delaware file number (from `search` or a filing) and need the registration record and registered agent.
+
+### Request
+
+```bash
+curl -X POST "https://api.sandbase.ai/v1/api/delaware-corps/entity" \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"file_number": "6872331"}'
+```
+
+The result is returned in `outputs[0].data`.
+
+### Parameters
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `file_number` | string | Yes | Delaware file number, digits only (e.g. 6872331). Pattern: ^[0-9]{1,10}$. |
+
+### Example response
+
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+
+```json
+{
+  "file_number": "6872331",
+  "incorporation_date": "6/22/2022",
+  "incorporation_date_format": "M/D/YYYY",
+  "kind": "Corporation",
+  "name": "SIDEGUIDE TECHNOLOGIES INC.",
+  "observed_at_ms": 1790283773379,
+  "registered_agent": {
+    "address": "850 NEW BURTON ROAD SUITE 201",
+    "city": "DOVER",
+    "county": "Kent",
+    "name": "COGENCY GLOBAL INC.",
+    "phone": "800-483-1140",
+    "postal_code": "19904",
+    "state": "DE"
+  },
+  "residency": "Domestic",
+  "source": "https://icis.corp.delaware.gov/ecorp/entitysearch/NameSearch.aspx",
+  "state": "DELAWARE",
+  "status_included": false,
+  "type": "General"
+}
+```
+
+### Notes
+
+- Data comes from Delaware Corporations and is returned as the source publishes it.
+
+### Pricing
+
+$0.01 per successful call. Failed calls are not charged.
+
+---
+Machine-readable: [`catalog/models/delaware-corps/entity.json`](../../../catalog/models/delaware-corps/entity.json) · Store page: https://www.sandbase.ai/model/delaware-corps/entity

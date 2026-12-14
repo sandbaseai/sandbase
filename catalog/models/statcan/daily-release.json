@@ -1,0 +1,57 @@
+{
+  "name": "statcan/daily-release",
+  "display_name": "Statistics Canada Daily Release",
+  "type": "api",
+  "vendor": "Statistics Canada",
+  "vendor_slug": "statcan",
+  "description": "To read or cite a StatCan release (CPI, Labour Force Survey, GDP) as published, and to find the tables behind it.",
+  "tags": [
+    "api",
+    "statcan",
+    "economic-data"
+  ],
+  "capabilities": [
+    "api",
+    "statcan",
+    "economic-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/statcan/daily-release"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A Daily article URL, e.g. https://www150.statcan.gc.ca/n1/daily-quotidien/261021/dq261021a-eng.htm."
+      },
+      "date": {
+        "type": "string",
+        "description": "Release day, YYYY-MM-DD, instead of url. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "letter": {
+        "type": "string",
+        "example": "a",
+        "description": "Which release of that day (a is the first). Pattern: ^[a-zA-Z]$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Statistics Canada Daily Release API\n\nOne article of The Daily, Statistics Canada's official release bulletin, by URL or by release date and letter (a, b, c... in publication order that day): title, release date, the headline indicator boxes (label, value, reference period, change and its basis, source tables), the article text (headings marked ##, chart and navigation panels left out, notes to readers kept), every table it cites with its viewer URL, and the links to its tables page, PDF and previous release. An article that does not exist is not_found.\n\n## When to use\n\nTo read or cite a StatCan release (CPI, Labour Force Survey, GDP) as published, and to find the tables behind it.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/statcan/daily-release\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `date` | string | No | Release day, YYYY-MM-DD, instead of url. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `letter` | string | No | Which release of that day (a is the first). Pattern: ^[a-zA-Z]$. |\n| `url` | string | No | A Daily article URL, e.g. https://www150.statcan.gc.ca/n1/daily-quotidien/261021/dq261021a-eng.htm. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"attribution\": \"Source: Statistics Canada. Reproduced and distributed on an \\\"as is\\\" basis under the Statistics Canada Open Licence.\",\n  \"indicators\": [\n    {\n      \"change\": \"0.1%\",\n      \"change_basis\": \"monthly change\",\n      \"change_direction\": \"increase\",\n      \"label\": \"Total investment in building construction\",\n      \"reference_period\": \"August 2026\",\n      \"source_tables\": [\n        {\n          \"product_id\": 34100293,\n          \"table_id\": \"34-10-0293-01\",\n          \"url\": \"https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410029301\"\n        }\n      ],\n      \"value\": \"$23.5 billion\"\n    }\n  ],\n  \"observed_at_ms\": 1792968969016,\n  \"pdf_url\": \"https://www150.statcan.gc.ca/n1/daily-quotidien/261021/dq261021a-eng.pdf\",\n  \"previous_release_url\": \"https://www150.statcan.gc.ca/n1/daily-quotidien/260921/dq260921b-eng.htm\",\n  \"release_date\": \"2026-10-21\",\n  \"source_url\": \"https://www150.statcan.gc.ca/n1/daily-quotidien/261021/dq261021a-eng.htm\",\n  \"tables\": [\n    {\n      \"product_id\": 34100293,\n      \"table_id\": \"34-10-0293-01\",\n      \"url\": \"https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410029301\"\n    }\n  ],\n  \"tables_page_url\": \"https://www150.statcan.gc.ca/n1/daily-quotidien/261021/dq261021a-cansim-eng.htm\",\n  \"text\": \"The total value of investment in building construction edged up $25.1 million (+0.1%) to $23.5 billion in August. An increase in the non-residential sector (...\",\n  \"title\": \"Investment in building construction, August 2026\",\n  \"url\": \"https://www150.statcan.gc.ca/n1/daily-quotidien/261021/dq261021a-eng.htm\"\n}\n```\n\n## Notes\n\n- Data comes from Statistics Canada and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/statcan/daily-release",
+  "created_at": "2026-12-13T21:15:44.661Z"
+}

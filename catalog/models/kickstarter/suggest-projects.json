@@ -1,0 +1,51 @@
+{
+  "name": "kickstarter/suggest-projects",
+  "display_name": "Kickstarter Suggest Projects",
+  "type": "api",
+  "vendor": "Kickstarter",
+  "vendor_slug": "kickstarter",
+  "description": "Resolve a project name to its id, creator and slug quickly; prefer search_projects for filtered, paginated discovery.",
+  "tags": [
+    "api",
+    "kickstarter",
+    "company-data"
+  ],
+  "capabilities": [
+    "api",
+    "kickstarter",
+    "company-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kickstarter/suggest-projects"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "term"
+    ],
+    "properties": {
+      "term": {
+        "type": "string",
+        "example": "austin",
+        "description": "Text typed into the Kickstarter search box."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Kickstarter Suggest Projects API\n\nKickstarter search-box suggestions (GET /projects/search.json?term=): the project cards Kickstarter proposes for a typed term, in every state (live, successful, canceled, ...), in one response without pagination. Same card shape as search_projects. The suggestion endpoint takes only a term and has no page or cursor: has_more and total_hits only say the term matches more projects than the suggestion box shows. To see them, call search_projects with the same term and page through it (page, next_cursor).\n\n## When to use\n\nResolve a project name to its id, creator and slug quickly; prefer search_projects for filtered, paginated discovery.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kickstarter/suggest-projects\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"term\": \"austin\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `term` | string | Yes | Text typed into the Kickstarter search box. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 5,\n  \"has_more\": false,\n  \"observed_at_ms\": 1791175266283,\n  \"projects\": [\n    {\n      \"backers_count\": 2306,\n      \"blurb\": \"Complete the Master Plan or bring about a revolution in the One-vs-Many strategy game set in the Victorian steampunk universe.\",\n      \"category\": {\n        \"id\": 34,\n        \"name\": \"Tabletop Games\",\n        \"parent_id\": 12,\n        \"parent_name\": \"Games\",\n        \"slug\": \"games/tabletop games\"\n      },\n      \"converted_pledged_amount\": 164859,\n      \"country\": \"US\",\n      \"country_displayable_name\": \"the United States\",\n      \"created_at\": 1633014094,\n      \"creator\": {\n        \"id\": 79975022,\n        \"name\": \"CrowD Games\",\n        \"slug\": \"crowdgames\",\n        \"url\": \"https://www.kickstarter.com/profile/crowdgames\"\n      },\n      \"currency\": \"USD\",\n      \"currency_symbol\": \"$\",\n      \"current_currency\": \"USD\",\n      \"deadline\": 1637353200,\n      \"deadline_iso\": \"2021-11-19T20:20:00Z\",\n      \"fx_rate\": 1,\n      \"goal\": 23500,\n      \"id\": 543943974,\n      \"is_in_post_campaign_pledging_phase\": false,\n      \"is_launched\": true,\n      \"launched_at\": 1634655602,\n      \"launched_at_iso\": \"2021-10-19T15:00:02Z\",\n      \"location\": {\n        \"country\": \"US\",\n        \"discover_url\": \"https://www.kickstarter.com/discover/places/tallahassee-fl\",\n        \"displayable_name\": \"Tallahassee, FL\",\n        \"expanded_country\": \"United States\",\n        \"id\": 2503713,\n        \"is_root\": false,\n        \"localized_name\": \"Tallahassee\",\n        \"name\": \"Tallahassee\",\n        \"short_name\": \"Tallahassee, FL\",\n        \"slug\": \"tallahassee-fl\",\n        \"state\": \"FL\",\n        \"type\": \"Town\"\n      },\n      \"name\": \"City of the Great Machine\",\n      \"percent_funded\": 701.5276595744681,\n      \"photo_url\": \"https://i.kickstarter.com/assets/035/283/086/76b5b6de1955b24a4643323eade0fc50_original.jpg?anim=false&fit=cover&gravity=auto&height=315&origin=ugc&q=92&v=163...\",\n      \"pledged\": 164859,\n      \"prelaunch_activated\": true,\n      \"rewards_url\": \"https://www.kickstarter.com/projects/crowdgames/city-of-the-great-machine-rl/rewards\",\n      \"slug\": \"city-of-the-great-machine-rl\",\n      \"spotlight\": true,\n      \"staff_pick\": false,\n      \"state\": \"successful\",\n      \"state_changed_at\": 1637353200,\n      \"static_usd_rate\": 1,\n      \"url\": \"https://www.kickstarter.com/projects/crowdgames/city-of-the-great-machine-rl\",\n      \"usd_pledged\": 164859,\n      \"video_url\": \"https://v2.kickstarter.com/1791131073-AH9oaSONOC4M7mhMKWOByejSXXdwKxN3MhBuIaENGRg%3D/projects/4248033/video-1128999-h264_high.mp4\"\n    }\n  ],\n  \"ref_tag\": \"discovery\",\n  \"search_url\": \"/discover?term=city+of+the+great+machine\",\n  \"term\": \"city of the great machine\",\n  \"term_categories\": [],\n  \"total_hits\": 5\n}\n```\n\n## Notes\n\n- Data comes from Kickstarter and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kickstarter/suggest-projects",
+  "created_at": "2026-12-13T21:11:26.356Z"
+}

@@ -1,10 +1,10 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-13T20:25:13Z",
+ "generated_at": "2026-12-14T00:52:03Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3615,
+ "count": 3888,
  "counts_by_type": {
-  "api": 2822,
+  "api": 3095,
   "image": 253,
   "video": 236,
   "audio": 165,
@@ -664,6 +664,153 @@
    "record": "catalog/models/accuweather/weather.json"
   },
   {
+   "name": "adyntel/google-ads",
+   "display_name": "Adyntel Google Ads",
+   "type": "api",
+   "vendor": "Adyntel",
+   "description": "Read one page of Google search, image, or video ads for a company domain.",
+   "tags": [
+    "api",
+    "adyntel",
+    "ads"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.112
+   },
+   "record": "catalog/models/adyntel/google-ads.json"
+  },
+  {
+   "name": "adyntel/google-keywords",
+   "display_name": "Adyntel Google Keywords",
+   "type": "api",
+   "vendor": "Adyntel",
+   "description": "Compare paid and organic keyword counts, traffic, budget, and CPC for one domain.",
+   "tags": [
+    "api",
+    "adyntel",
+    "ads"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.112
+   },
+   "record": "catalog/models/adyntel/google-keywords.json"
+  },
+  {
+   "name": "adyntel/linkedin-company-ads",
+   "display_name": "Adyntel Linkedin Company Ads",
+   "type": "api",
+   "vendor": "Adyntel",
+   "description": "Read one page of LinkedIn ads for a company domain or a LinkedIn page id.",
+   "tags": [
+    "api",
+    "adyntel",
+    "ads"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.112
+   },
+   "record": "catalog/models/adyntel/linkedin-company-ads.json"
+  },
+  {
+   "name": "adyntel/linkedin-keyword-search",
+   "display_name": "Adyntel Linkedin Keyword Search",
+   "type": "api",
+   "vendor": "Adyntel",
+   "description": "Search the LinkedIn ad library by keyword and read one page.",
+   "tags": [
+    "api",
+    "adyntel",
+    "ads"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.112
+   },
+   "record": "catalog/models/adyntel/linkedin-keyword-search.json"
+  },
+  {
+   "name": "adyntel/meta-ads-library-advertiser",
+   "display_name": "Adyntel Meta Ads Library Advertiser",
+   "type": "api",
+   "vendor": "Adyntel",
+   "description": "Read one page of Facebook and Instagram ads for a company domain or a Facebook page.",
+   "tags": [
+    "api",
+    "adyntel",
+    "ads"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.112
+   },
+   "record": "catalog/models/adyntel/meta-ads-library-advertiser.json"
+  },
+  {
+   "name": "adyntel/meta-ads-library-search",
+   "display_name": "Adyntel Meta Ads Library Search",
+   "type": "api",
+   "vendor": "Adyntel",
+   "description": "Search the Meta ad library by keyword and read one page.",
+   "tags": [
+    "api",
+    "adyntel",
+    "ads"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.112
+   },
+   "record": "catalog/models/adyntel/meta-ads-library-search.json"
+  },
+  {
+   "name": "adyntel/tiktok-ads-company",
+   "display_name": "Adyntel Tiktok Ads Company",
+   "type": "api",
+   "vendor": "Adyntel",
+   "description": "Read TikTok brand ads for a company domain.",
+   "tags": [
+    "api",
+    "adyntel",
+    "ads"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.112
+   },
+   "record": "catalog/models/adyntel/tiktok-ads-company.json"
+  },
+  {
    "name": "agoda/property-faq",
    "display_name": "Agoda Property Faq",
    "type": "api",
@@ -812,7 +959,7 @@
   },
   {
    "name": "ahrefs/domain-rating",
-   "display_name": "Ahrefs Ahrefs Domain Rating",
+   "display_name": "Ahrefs Domain Rating",
    "type": "api",
    "vendor": "Ahrefs",
    "description": "Return the Ahrefs Domain Rating (0-100 authority score) and Ahrefs Rank for a target domain on a given date. 4xx/5xx are not charged.",
@@ -959,7 +1106,7 @@
   },
   {
    "name": "ahrefs/metrics",
-   "display_name": "Ahrefs Ahrefs Site Metrics",
+   "display_name": "Ahrefs Site Metrics",
    "type": "api",
    "vendor": "Ahrefs",
    "description": "Return core Site Explorer metrics for a target domain on a given date: organic and paid keyword counts, top-3 keyword count, organic traffic, and traffic value. 4xx/5xx are not charged.",
@@ -3453,6 +3600,237 @@
     "usd_per_call": 0.002
    },
    "record": "catalog/models/bbb/search.json"
+  },
+  {
+   "name": "benzinga/calendar-consensus-ratings",
+   "display_name": "Benzinga Calendar Consensus Ratings",
+   "type": "api",
+   "vendor": "Benzinga",
+   "description": "Use for where analysts stand in aggregate right now on one company.",
+   "tags": [
+    "api",
+    "benzinga",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.06
+   },
+   "record": "catalog/models/benzinga/calendar-consensus-ratings.json"
+  },
+  {
+   "name": "benzinga/calendar-mergers-acquisitions",
+   "display_name": "Benzinga Calendar Mergers Acquisitions",
+   "type": "api",
+   "vendor": "Benzinga",
+   "description": "Use for who is buying whom, at what price, and whether the deal is pending or closed.",
+   "tags": [
+    "api",
+    "benzinga",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/benzinga/calendar-mergers-acquisitions.json"
+  },
+  {
+   "name": "benzinga/calendar-ratings",
+   "display_name": "Benzinga Calendar Ratings",
+   "type": "api",
+   "vendor": "Benzinga",
+   "description": "Use for how analysts have moved on a stock: upgrades, downgrades, initiations and target changes.",
+   "tags": [
+    "api",
+    "benzinga",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.06
+   },
+   "record": "catalog/models/benzinga/calendar-ratings.json"
+  },
+  {
+   "name": "benzinga/calendar-ratings-analysts",
+   "display_name": "Benzinga Calendar Ratings Analysts",
+   "type": "api",
+   "vendor": "Benzinga",
+   "description": "Use to resolve an analyst by name, or to judge how accurate a particular analyst has been, and to get the id you then pass to calendar/ratings as parameters[analyst_id].",
+   "tags": [
+    "api",
+    "benzinga",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.06
+   },
+   "record": "catalog/models/benzinga/calendar-ratings-analysts.json"
+  },
+  {
+   "name": "benzinga/calendar-ratings-firms",
+   "display_name": "Benzinga Calendar Ratings Firms",
+   "type": "api",
+   "vendor": "Benzinga",
+   "description": "Use to enumerate the covering firms or to turn a firm name into the id that calendar/ratings filters on as parameters[firm_id].",
+   "tags": [
+    "api",
+    "benzinga",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.06
+   },
+   "record": "catalog/models/benzinga/calendar-ratings-firms.json"
+  },
+  {
+   "name": "benzinga/calendar-removed",
+   "display_name": "Benzinga Calendar Removed",
+   "type": "api",
+   "vendor": "Benzinga",
+   "description": "Use when you keep a copy of the ratings or M&A calendar and need to know which previously returned events have since been withdrawn, which Schedule C.10 requires you to act on.",
+   "tags": [
+    "api",
+    "benzinga",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/benzinga/calendar-removed.json"
+  },
+  {
+   "name": "benzinga/news-press-releases",
+   "display_name": "Benzinga News Press Releases",
+   "type": "api",
+   "vendor": "Benzinga",
+   "description": "Use this for company-issued announcements as distributed over the wires (PRNewswire, Globe Newswire, Business Wire, ACCESS Newswire, Newsfile), the primary-source wording behind a story, including licensing,…",
+   "tags": [
+    "api",
+    "benzinga",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.03
+   },
+   "record": "catalog/models/benzinga/news-press-releases.json"
+  },
+  {
+   "name": "benzinga/news-removed",
+   "display_name": "Benzinga News Removed",
+   "type": "api",
+   "vendor": "Benzinga",
+   "description": "Use this when you keep a copy of Benzinga news and need to know which stories have been withdrawn so you can drop them, which Schedule C.10 requires.",
+   "tags": [
+    "api",
+    "benzinga",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/benzinga/news-removed.json"
+  },
+  {
+   "name": "benzinga/news-search",
+   "display_name": "Benzinga News Search",
+   "type": "api",
+   "vendor": "Benzinga",
+   "description": "Use for what was reported about a company or subject, and when.",
+   "tags": [
+    "api",
+    "benzinga",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.06
+   },
+   "record": "catalog/models/benzinga/news-search.json"
+  },
+  {
+   "name": "benzinga/news-wiims",
+   "display_name": "Benzinga News Wiims",
+   "type": "api",
+   "vendor": "Benzinga",
+   "description": "Use this to answer why a stock moved: WIIMs are the short attributed explanations Benzinga files against a ticker's price action.",
+   "tags": [
+    "api",
+    "benzinga",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.09
+   },
+   "record": "catalog/models/benzinga/news-wiims.json"
+  },
+  {
+   "name": "benzinga/signals-options-activity",
+   "display_name": "Benzinga Signals Options Activity",
+   "type": "api",
+   "vendor": "Benzinga",
+   "description": "Use for positioning: large directional bets before a catalyst.",
+   "tags": [
+    "api",
+    "benzinga",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.09
+   },
+   "record": "catalog/models/benzinga/signals-options-activity.json"
   },
   {
    "name": "best-buy/product",
@@ -6082,6 +6460,216 @@
    "record": "catalog/models/chatgpt/search.json"
   },
   {
+   "name": "cisa-kev/aa-advisory",
+   "display_name": "CISA KEV Aa Advisory",
+   "type": "api",
+   "vendor": "CISA",
+   "description": "You have an AA- alert code or a cisa.gov advisory or alert URL and need what CISA says: who is behind it, which CVEs and techniques, what to do.",
+   "tags": [
+    "api",
+    "cisa-kev",
+    "security"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cisa-kev/aa-advisory.json"
+  },
+  {
+   "name": "cisa-kev/aa-indicators",
+   "display_name": "CISA KEV Aa Indicators",
+   "type": "api",
+   "vendor": "CISA",
+   "description": "You need the IOCs (IPs, hashes, domains) or the malware and techniques of a CISA advisory for detection or enrichment.",
+   "tags": [
+    "api",
+    "cisa-kev",
+    "security"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cisa-kev/aa-indicators.json"
+  },
+  {
+   "name": "cisa-kev/aa-latest",
+   "display_name": "CISA KEV Aa Latest",
+   "type": "api",
+   "vendor": "CISA",
+   "description": "What did CISA post this week or this month: the latest joint advisories or alerts, with their CVEs.",
+   "tags": [
+    "api",
+    "cisa-kev",
+    "security"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cisa-kev/aa-latest.json"
+  },
+  {
+   "name": "cisa-kev/aa-search",
+   "display_name": "CISA KEV Aa Search",
+   "type": "api",
+   "vendor": "CISA",
+   "description": "You need the CISA advisories about an actor, malware, CVE, sector or period, or want to turn a filtered cisa.gov listing URL into data.",
+   "tags": [
+    "api",
+    "cisa-kev",
+    "security"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cisa-kev/aa-search.json"
+  },
+  {
+   "name": "cisa-kev/ics-advisory",
+   "display_name": "CISA KEV Ics Advisory",
+   "type": "api",
+   "vendor": "CISA",
+   "description": "You have an ICSA-/ICSMA- id (ICSA-24-284-20) or a cisa.gov/news-events/ics-advisories or ics-medical-advisories URL and need affected OT or medical device versions, fixes and mitigations.",
+   "tags": [
+    "api",
+    "cisa-kev",
+    "security"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cisa-kev/ics-advisory.json"
+  },
+  {
+   "name": "cisa-kev/ics-latest",
+   "display_name": "CISA KEV Ics Latest",
+   "type": "api",
+   "vendor": "CISA",
+   "description": "What did CISA post or change for industrial control systems or medical devices this week?",
+   "tags": [
+    "api",
+    "cisa-kev",
+    "security"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cisa-kev/ics-latest.json"
+  },
+  {
+   "name": "cisa-kev/ics-search",
+   "display_name": "CISA KEV Ics Search",
+   "type": "api",
+   "vendor": "CISA",
+   "description": "Find CISA's advisories for an OT or medical vendor or product (Rockwell ControlLogix, Siemens SIMATIC, Baxter), for a CVE, for a sector, or for a date range.",
+   "tags": [
+    "api",
+    "cisa-kev",
+    "security"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cisa-kev/ics-search.json"
+  },
+  {
+   "name": "cisa-kev/kev-lookup",
+   "display_name": "CISA KEV Lookup",
+   "type": "api",
+   "vendor": "CISA",
+   "description": "You have CVE ids and need to know whether they are known exploited, whether ransomware uses them, and what CISA requires and by when.",
+   "tags": [
+    "api",
+    "cisa-kev",
+    "security"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cisa-kev/kev-lookup.json"
+  },
+  {
+   "name": "cisa-kev/kev-recent",
+   "display_name": "CISA KEV Recent",
+   "type": "api",
+   "vendor": "CISA",
+   "description": "You need what CISA added to KEV today, this week or this month, or to answer a 'CISA adds N known exploited vulnerabilities' alert.",
+   "tags": [
+    "api",
+    "cisa-kev",
+    "security"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cisa-kev/kev-recent.json"
+  },
+  {
+   "name": "cisa-kev/kev-search",
+   "display_name": "CISA KEV Search",
+   "type": "api",
+   "vendor": "CISA",
+   "description": "You want every known exploited vulnerability for a vendor or product, those used by ransomware, those added or due in a date range, or the catalog page a user pasted.",
+   "tags": [
+    "api",
+    "cisa-kev",
+    "security"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cisa-kev/kev-search.json"
+  },
+  {
    "name": "clarity-elections/get-contest-details",
    "display_name": "Clarity Elections Get Contest Details",
    "type": "api",
@@ -6752,6 +7340,237 @@
    "record": "catalog/models/clutch/search-companies.json"
   },
   {
+   "name": "cme-group/contract-specs",
+   "display_name": "CME Group Contract Specs",
+   "type": "api",
+   "vendor": "CME Group",
+   "description": "Use to understand a product found with product_search before reading its quotes or settlements.",
+   "tags": [
+    "api",
+    "cme-group",
+    "market-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cme-group/contract-specs.json"
+  },
+  {
+   "name": "cme-group/fedwatch-meetings",
+   "display_name": "CME Group Fedwatch Meetings",
+   "type": "api",
+   "vendor": "CME Group",
+   "description": "Start here for market-implied probabilities of the next FOMC rate decision and the list of meeting dates to pass to fedwatch_probability_history.",
+   "tags": [
+    "api",
+    "cme-group",
+    "market-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cme-group/fedwatch-meetings.json"
+  },
+  {
+   "name": "cme-group/fedwatch-probability-history",
+   "display_name": "CME Group Fedwatch Probability History",
+   "type": "api",
+   "vendor": "CME Group",
+   "description": "Use for the probabilities of a specific meeting (take latest) or for how they evolved over time.",
+   "tags": [
+    "api",
+    "cme-group",
+    "market-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cme-group/fedwatch-probability-history.json"
+  },
+  {
+   "name": "cme-group/futures-quotes",
+   "display_name": "CME Group Futures Quotes",
+   "type": "api",
+   "vendor": "CME Group",
+   "description": "Use for the current futures strip behind FedWatch (product 305, 30 Day Fed Funds) or any other CME futures product id from product_search.",
+   "tags": [
+    "api",
+    "cme-group",
+    "market-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cme-group/futures-quotes.json"
+  },
+  {
+   "name": "cme-group/futures-settlements",
+   "display_name": "CME Group Futures Settlements",
+   "type": "api",
+   "vendor": "CME Group",
+   "description": "Use for official daily settlement prices of the Fed Funds or SOFR futures strip, or any CME futures product.",
+   "tags": [
+    "api",
+    "cme-group",
+    "market-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cme-group/futures-settlements.json"
+  },
+  {
+   "name": "cme-group/futures-volume",
+   "display_name": "CME Group Futures Volume",
+   "type": "api",
+   "vendor": "CME Group",
+   "description": "Use for liquidity and positioning in the Fed Funds or SOFR futures contracts FedWatch is derived from.",
+   "tags": [
+    "api",
+    "cme-group",
+    "market-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cme-group/futures-volume.json"
+  },
+  {
+   "name": "cme-group/product-search",
+   "display_name": "CME Group Product Search",
+   "type": "api",
+   "vendor": "CME Group",
+   "description": "Start here to find the product_id for futures_quotes, futures_settlements, futures_volume and contract_specs.",
+   "tags": [
+    "api",
+    "cme-group",
+    "market-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cme-group/product-search.json"
+  },
+  {
+   "name": "cme-group/sofr-rates",
+   "display_name": "CME Group Sofr Rates",
+   "type": "api",
+   "vendor": "CME Group",
+   "description": "Use for the SOFR benchmark levels alongside FedWatch probabilities.",
+   "tags": [
+    "api",
+    "cme-group",
+    "market-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cme-group/sofr-rates.json"
+  },
+  {
+   "name": "cme-group/trading-hours-by-product",
+   "display_name": "CME Group Trading Hours by Product",
+   "type": "api",
+   "vendor": "CME Group",
+   "description": "When you need the open, close or reopen times of specific CME products on specific dates, including holiday schedules and historical dates.",
+   "tags": [
+    "api",
+    "cme-group",
+    "market-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cme-group/trading-hours-by-product.json"
+  },
+  {
+   "name": "cme-group/trading-hours-holidays",
+   "display_name": "CME Group Trading Hours Holidays",
+   "type": "api",
+   "vendor": "CME Group",
+   "description": "To learn which dates are CME trading holidays and the asset_class_id / sub_group_id / exchange values for trading_hours_search.",
+   "tags": [
+    "api",
+    "cme-group",
+    "market-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cme-group/trading-hours-holidays.json"
+  },
+  {
+   "name": "cme-group/trading-hours-search",
+   "display_name": "CME Group Trading Hours Search",
+   "type": "api",
+   "vendor": "CME Group",
+   "description": "To find CME products (including options, which product_search omits) and their trading hours for a date window in one call, or to discover product ids for trading_hours_by_product.",
+   "tags": [
+    "api",
+    "cme-group",
+    "market-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/cme-group/trading-hours-search.json"
+  },
+  {
    "name": "cn-social/search",
    "display_name": "China Social Media Search",
    "type": "api",
@@ -6771,6 +7590,216 @@
     "usd_per_call": 0.028571
    },
    "record": "catalog/models/cn-social/search.json"
+  },
+  {
+   "name": "coinbase-exchange/get-candles",
+   "display_name": "Coinbase Exchange Get Candles",
+   "type": "api",
+   "vendor": "Coinbase Exchange",
+   "description": "Backtests and price history, e.g.",
+   "tags": [
+    "api",
+    "coinbase-exchange",
+    "crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/coinbase-exchange/get-candles.json"
+  },
+  {
+   "name": "coinbase-exchange/get-currency",
+   "display_name": "Coinbase Exchange Get Currency",
+   "type": "api",
+   "vendor": "Coinbase Exchange",
+   "description": "Networks and precision of an asset before interpreting sizes or addresses.",
+   "tags": [
+    "api",
+    "coinbase-exchange",
+    "crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/coinbase-exchange/get-currency.json"
+  },
+  {
+   "name": "coinbase-exchange/get-order-book",
+   "display_name": "Coinbase Exchange Get Order Book",
+   "type": "api",
+   "vendor": "Coinbase Exchange",
+   "description": "Liquidity and spread at a point in time; use `depth` to bound the payload.",
+   "tags": [
+    "api",
+    "coinbase-exchange",
+    "crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/coinbase-exchange/get-order-book.json"
+  },
+  {
+   "name": "coinbase-exchange/get-product",
+   "display_name": "Coinbase Exchange Get Product",
+   "type": "api",
+   "vendor": "Coinbase Exchange",
+   "description": "Validate a product id or read its tick sizes before interpreting prices and sizes.",
+   "tags": [
+    "api",
+    "coinbase-exchange",
+    "crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/coinbase-exchange/get-product.json"
+  },
+  {
+   "name": "coinbase-exchange/get-ticker",
+   "display_name": "Coinbase Exchange Get Ticker",
+   "type": "api",
+   "vendor": "Coinbase Exchange",
+   "description": "Current price and 24h range of a pair; poll it instead of the order book when you only need best bid/ask.",
+   "tags": [
+    "api",
+    "coinbase-exchange",
+    "crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/coinbase-exchange/get-ticker.json"
+  },
+  {
+   "name": "coinbase-exchange/get-wrapped-asset",
+   "display_name": "Coinbase Exchange Get Wrapped Asset",
+   "type": "api",
+   "vendor": "Coinbase Exchange",
+   "description": "The cbETH:ETH conversion rate, APY and circulating supply.",
+   "tags": [
+    "api",
+    "coinbase-exchange",
+    "crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/coinbase-exchange/get-wrapped-asset.json"
+  },
+  {
+   "name": "coinbase-exchange/list-currencies",
+   "display_name": "Coinbase Exchange List Currencies",
+   "type": "api",
+   "vendor": "Coinbase Exchange",
+   "description": "Find a currency id, or list every online crypto or fiat currency.",
+   "tags": [
+    "api",
+    "coinbase-exchange",
+    "crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/coinbase-exchange/list-currencies.json"
+  },
+  {
+   "name": "coinbase-exchange/list-products",
+   "display_name": "Coinbase Exchange List Products",
+   "type": "api",
+   "vendor": "Coinbase Exchange",
+   "description": "Find the `product_id` (e.g.",
+   "tags": [
+    "api",
+    "coinbase-exchange",
+    "crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/coinbase-exchange/list-products.json"
+  },
+  {
+   "name": "coinbase-exchange/list-trades",
+   "display_name": "Coinbase Exchange List Trades",
+   "type": "api",
+   "vendor": "Coinbase Exchange",
+   "description": "Tick-level trade history; walk `next_after` backwards for a backfill, or poll with `before` set to the newest trade id you have.",
+   "tags": [
+    "api",
+    "coinbase-exchange",
+    "crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/coinbase-exchange/list-trades.json"
+  },
+  {
+   "name": "coinbase-exchange/list-volume-summary",
+   "display_name": "Coinbase Exchange List Volume Summary",
+   "type": "api",
+   "vendor": "Coinbase Exchange",
+   "description": "Rank or screen markets by volume, or check whether a pair trades on the spot book, RFQ or conversions.",
+   "tags": [
+    "api",
+    "coinbase-exchange",
+    "crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/coinbase-exchange/list-volume-summary.json"
   },
   {
    "name": "coingecko/api-volume-chart",
@@ -10897,6 +11926,69 @@
     "usd_per_call": 0.006
    },
    "record": "catalog/models/dataforseo/v3/serp/youtube/video_subtitles/live/advanced.json"
+  },
+  {
+   "name": "delaware-corps/entity",
+   "display_name": "Delaware Corporations Entity",
+   "type": "api",
+   "vendor": "Delaware Division of Corporations",
+   "description": "You have a Delaware file number (from `search` or a filing) and need the registration record and registered agent.",
+   "tags": [
+    "api",
+    "delaware-corps",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/delaware-corps/entity.json"
+  },
+  {
+   "name": "delaware-corps/registered-agents",
+   "display_name": "Delaware Corporations Registered Agents",
+   "type": "api",
+   "vendor": "Delaware Division of Corporations",
+   "description": "You need the contact details of a Delaware registered agent named on an entity record, or the full list of agents the Division posts.",
+   "tags": [
+    "api",
+    "delaware-corps",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/delaware-corps/registered-agents.json"
+  },
+  {
+   "name": "delaware-corps/search",
+   "display_name": "Delaware Corporations Search",
+   "type": "api",
+   "vendor": "Delaware Division of Corporations",
+   "description": "You know an entity name or a Delaware file number and need the matching registrations and their file numbers; follow up with `entity` for the free details.",
+   "tags": [
+    "api",
+    "delaware-corps",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/delaware-corps/search.json"
   },
   {
    "name": "discogs/artist",
@@ -18251,6 +19343,69 @@
    "record": "catalog/models/ebay/sold-listings.json"
   },
   {
+   "name": "ecb/fx-rates",
+   "display_name": "ECB Fx Rates",
+   "type": "api",
+   "vendor": "European Central Bank",
+   "description": "Official ECB EUR exchange rates (e.g.",
+   "tags": [
+    "api",
+    "ecb",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ecb/fx-rates.json"
+  },
+  {
+   "name": "ecb/search-dataflows",
+   "display_name": "ECB Search Dataflows",
+   "type": "api",
+   "vendor": "European Central Bank",
+   "description": "Finding which ECB dataflow holds a statistic, or which dimension codes make up a series key, before calling series.",
+   "tags": [
+    "api",
+    "ecb",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ecb/search-dataflows.json"
+  },
+  {
+   "name": "ecb/series",
+   "display_name": "ECB Series",
+   "type": "api",
+   "vendor": "European Central Bank",
+   "description": "Euro area statistics from the ECB: €STR (EST B.EU000A2X2A25.WT), key ECB interest rates (FM B.U2.EUR.4F.KR.MRR_FR.LEV, DFR, MLFR), HICP inflation (ICP M.U2.N.000000.4.ANR), M3 (BSI M.U2.Y.V.M30.X.1.U2.2300.Z01.E), bank…",
+   "tags": [
+    "api",
+    "ecb",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ecb/series.json"
+  },
+  {
    "name": "edinet/documents",
    "display_name": "EDINET Filing List",
    "type": "api",
@@ -18271,6 +19426,195 @@
     "usd_reference": 1e-05
    },
    "record": "catalog/models/edinet/documents.json"
+  },
+  {
+   "name": "eodhd/calendar-earnings",
+   "display_name": "EODHD Calendar Earnings",
+   "type": "api",
+   "vendor": "EODHD",
+   "description": "Find who reports earnings when, or one company's reported and upcoming earnings with actual EPS, consensus estimate, and surprise.",
+   "tags": [
+    "api",
+    "eodhd",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.2
+   },
+   "record": "catalog/models/eodhd/calendar-earnings.json"
+  },
+  {
+   "name": "eodhd/calendar-ipos",
+   "display_name": "EODHD Calendar Ipos",
+   "type": "api",
+   "vendor": "EODHD",
+   "description": "List IPO filings, expected listings, and priced deals in a date window worldwide, with price range, offer price, shares, and deal status.",
+   "tags": [
+    "api",
+    "eodhd",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.2
+   },
+   "record": "catalog/models/eodhd/calendar-ipos.json"
+  },
+  {
+   "name": "eodhd/corporate-actions-dividends",
+   "display_name": "EODHD Corporate Actions Dividends",
+   "type": "api",
+   "vendor": "EODHD",
+   "description": "List dividends paid by one stock or fund: ex-date, declaration, record and payment dates, adjusted and unadjusted amount, and currency.",
+   "tags": [
+    "api",
+    "eodhd",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.2
+   },
+   "record": "catalog/models/eodhd/corporate-actions-dividends.json"
+  },
+  {
+   "name": "eodhd/corporate-actions-splits",
+   "display_name": "EODHD Corporate Actions Splits",
+   "type": "api",
+   "vendor": "EODHD",
+   "description": "List stock splits, reverse splits, and share reorganisations for one instrument with the exact ratio.",
+   "tags": [
+    "api",
+    "eodhd",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.2
+   },
+   "record": "catalog/models/eodhd/corporate-actions-splits.json"
+  },
+  {
+   "name": "eodhd/exchanges-list",
+   "display_name": "EODHD Exchanges List",
+   "type": "api",
+   "vendor": "EODHD",
+   "description": "List the exchanges EODHD covers, about 70, with the exchange code used as the ticker suffix, operating MICs, country, and currency.",
+   "tags": [
+    "api",
+    "eodhd",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.2
+   },
+   "record": "catalog/models/eodhd/exchanges-list.json"
+  },
+  {
+   "name": "eodhd/exchanges-symbols",
+   "display_name": "EODHD Exchanges Symbols",
+   "type": "api",
+   "vendor": "EODHD",
+   "description": "List every active or delisted ticker on one exchange, or check whether specific codes are covered there with symbols.",
+   "tags": [
+    "api",
+    "eodhd",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.2
+   },
+   "record": "catalog/models/eodhd/exchanges-symbols.json"
+  },
+  {
+   "name": "eodhd/fundamentals-company",
+   "display_name": "EODHD Fundamentals Company",
+   "type": "api",
+   "vendor": "EODHD",
+   "description": "Read company fundamentals for one listed stock, ETF, fund, or index on any of EODHD's 70+ exchanges, not only SEC filers: profile, highlights, valuation, share stats, holders, earnings history and trend, and yearly or…",
+   "tags": [
+    "api",
+    "eodhd",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.2
+   },
+   "record": "catalog/models/eodhd/fundamentals-company.json"
+  },
+  {
+   "name": "eodhd/prices-eod",
+   "display_name": "EODHD Prices Eod",
+   "type": "api",
+   "vendor": "EODHD",
+   "description": "Read daily, weekly, or monthly OHLCV history with a split- and dividend-adjusted close for one stock, ETF, fund, index, forex pair, or cryptocurrency on 70+ exchanges.",
+   "tags": [
+    "api",
+    "eodhd",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.2
+   },
+   "record": "catalog/models/eodhd/prices-eod.json"
+  },
+  {
+   "name": "eodhd/symbols-search",
+   "display_name": "EODHD Symbols Search",
+   "type": "api",
+   "vendor": "EODHD",
+   "description": "Resolve a company name, ticker, or ISIN to EODHD tickers, with exchange, type, country, currency, ISIN, primary-listing flag, and previous close.",
+   "tags": [
+    "api",
+    "eodhd",
+    "stocks"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.2
+   },
+   "record": "catalog/models/eodhd/symbols-search.json"
   },
   {
    "name": "epic-games/browse-discounted-games",
@@ -19537,6 +20881,153 @@
    "record": "catalog/models/europepmc/search.json"
   },
   {
+   "name": "eurostat/city-price-parities",
+   "display_name": "Eurostat City Price Parities",
+   "type": "api",
+   "vendor": "Eurostat",
+   "description": "The 'how expensive is EU city X relative to Brussels' question at half-year granularity.",
+   "tags": [
+    "api",
+    "eurostat",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/eurostat/city-price-parities.json"
+  },
+  {
+   "name": "eurostat/get-dataset",
+   "display_name": "Eurostat Get Dataset",
+   "type": "api",
+   "vendor": "Eurostat",
+   "description": "After search_datasets, to learn which dimensions and codes a dataset accepts before calling query_data.",
+   "tags": [
+    "api",
+    "eurostat",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/eurostat/get-dataset.json"
+  },
+  {
+   "name": "eurostat/goods-trade-by-product",
+   "display_name": "Eurostat Goods Trade by Product",
+   "type": "api",
+   "vendor": "Eurostat",
+   "description": "Questions like 'EU imports of HS 8541 from China by month this year' or 'German exports of HS 870380 to the US since January'.",
+   "tags": [
+    "api",
+    "eurostat",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/eurostat/goods-trade-by-product.json"
+  },
+  {
+   "name": "eurostat/industrial-production-by-product",
+   "display_name": "Eurostat Industrial Production by Product",
+   "type": "api",
+   "vendor": "Eurostat",
+   "description": "Questions like 'EU production value of plastic packaging by country' or 'how many tonnes of polyethylene bags did Italy produce in 2024'.",
+   "tags": [
+    "api",
+    "eurostat",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/eurostat/industrial-production-by-product.json"
+  },
+  {
+   "name": "eurostat/price-level-indices",
+   "display_name": "Eurostat Price Level Indices",
+   "type": "api",
+   "vendor": "Eurostat",
+   "description": "The 'how expensive is country X relative to the EU' question.",
+   "tags": [
+    "api",
+    "eurostat",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/eurostat/price-level-indices.json"
+  },
+  {
+   "name": "eurostat/query-data",
+   "display_name": "Eurostat Query Data",
+   "type": "api",
+   "vendor": "Eurostat",
+   "description": "Any dataset code from search_datasets once get_dataset has shown its dimensions and codes.",
+   "tags": [
+    "api",
+    "eurostat",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/eurostat/query-data.json"
+  },
+  {
+   "name": "eurostat/search-datasets",
+   "display_name": "Eurostat Search Datasets",
+   "type": "api",
+   "vendor": "Eurostat",
+   "description": "Start here to find a dataset code (for example 'price level indices' -> prc_ppp_ind_1, tec00120) before calling get_dataset or query_data.",
+   "tags": [
+    "api",
+    "eurostat",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/eurostat/search-datasets.json"
+  },
+  {
    "name": "eventbrite/search",
    "display_name": "Eventbrite Search",
    "type": "api",
@@ -20203,6 +21694,741 @@
     "usd_reference": 0.03
    },
    "record": "catalog/models/facebook/search-posts.json"
+  },
+  {
+   "name": "fca-register/get-firm",
+   "display_name": "FCA Register Get Firm",
+   "type": "api",
+   "vendor": "FCA",
+   "description": "You have a firm_id or FRN (from search_firms, a controlled function or a register URL) and need the full regulatory record.",
+   "tags": [
+    "api",
+    "fca-register",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fca-register/get-firm.json"
+  },
+  {
+   "name": "fca-register/get-fund",
+   "display_name": "FCA Register Get Fund",
+   "type": "api",
+   "vendor": "FCA",
+   "description": "You have a fund_id (from search_funds, a sub-fund list or a register URL) and need the full record.",
+   "tags": [
+    "api",
+    "fca-register",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fca-register/get-fund.json"
+  },
+  {
+   "name": "fca-register/get-individual",
+   "display_name": "FCA Register Get Individual",
+   "type": "api",
+   "vendor": "FCA",
+   "description": "You have an individual_id (from search_individuals, a firm's individuals or a register URL) and need the full record.",
+   "tags": [
+    "api",
+    "fca-register",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fca-register/get-individual.json"
+  },
+  {
+   "name": "fca-register/list-downloads",
+   "display_name": "FCA Register List Downloads",
+   "type": "api",
+   "vendor": "FCA",
+   "description": "You want a whole register extract (investment firms, PSD/EMD agents, appointed representatives ...) rather than per-record calls.",
+   "tags": [
+    "api",
+    "fca-register",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fca-register/list-downloads.json"
+  },
+  {
+   "name": "fca-register/list-register",
+   "display_name": "FCA Register List Register",
+   "type": "api",
+   "vendor": "FCA",
+   "description": "You need the complete list of registered cryptoasset firms or of unregistered cryptoasset businesses the FCA warns about.",
+   "tags": [
+    "api",
+    "fca-register",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fca-register/list-register.json"
+  },
+  {
+   "name": "fca-register/search-firms",
+   "display_name": "FCA Register Search Firms",
+   "type": "api",
+   "vendor": "FCA",
+   "description": "You know (part of) a firm's name or its FRN and need its status, sectors, permission categories or the `firm_id` that get_firm takes.",
+   "tags": [
+    "api",
+    "fca-register",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fca-register/search-firms.json"
+  },
+  {
+   "name": "fca-register/search-funds",
+   "display_name": "FCA Register Search Funds",
+   "type": "api",
+   "vendor": "FCA",
+   "description": "You know (part of) a fund or umbrella name or a PRN and need its status, structure or the `fund_id` that get_fund takes.",
+   "tags": [
+    "api",
+    "fca-register",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fca-register/search-funds.json"
+  },
+  {
+   "name": "fca-register/search-individuals",
+   "display_name": "FCA Register Search Individuals",
+   "type": "api",
+   "vendor": "FCA",
+   "description": "You know an individual's name (or IRN) and need their status, roles, the firms they are approved at or the `individual_id` that get_individual takes.",
+   "tags": [
+    "api",
+    "fca-register",
+    "business-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fca-register/search-individuals.json"
+  },
+  {
+   "name": "fda/adverse-events-device-events",
+   "display_name": "FDA Adverse Events Device Events",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "Post-market device safety: reports for a device or manufacturer in a period, deaths or injuries reported with a device, which problems are reported most (count_by), or one report by MDR key or report number.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/adverse-events-device-events.json"
+  },
+  {
+   "name": "fda/approvals-first-generics",
+   "display_name": "FDA Approvals First Generics",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "Loss of exclusivity in practice: when the first generic of a brand was approved and by whom.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/approvals-first-generics.json"
+  },
+  {
+   "name": "fda/approvals-novel-drug-approvals",
+   "display_name": "FDA Approvals Novel Drug Approvals",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "Launch tracking: which new drugs FDA approved this year or in a past year (2021 on), or when a given new drug was approved.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/approvals-novel-drug-approvals.json"
+  },
+  {
+   "name": "fda/biologics-cell-gene-therapies",
+   "display_name": "FDA Biologics Cell Gene Therapies",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "Which cell and gene therapies FDA has approved, when, by whom, and when their exclusivities end.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/biologics-cell-gene-therapies.json"
+  },
+  {
+   "name": "fda/biologics-purple-book",
+   "display_name": "FDA Biologics Purple Book",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "Biologic loss of exclusivity: when a reference product's 12-year exclusivity ends, which biosimilars and interchangeables cite a reference product, or what a BLA licenses.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/biologics-purple-book.json"
+  },
+  {
+   "name": "fda/devices-device-classifications",
+   "display_name": "FDA Devices Device Classifications",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "What a product code means and how it is regulated, which product codes a regulation covers, or the class III codes for a device type.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/devices-device-classifications.json"
+  },
+  {
+   "name": "fda/devices-device-udi",
+   "display_name": "FDA Devices Device Udi",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "Identify a device from a UDI barcode or DI, list a brand's or company's GUDID versions and models, or link a marketed device to its 510(k) or PMA.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/devices-device-udi.json"
+  },
+  {
+   "name": "fda/devices-pma-approvals",
+   "display_name": "FDA Devices Pma Approvals",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "Class III device approvals: a PMA's supplement history (pma_number P160048), PMA approvals for a device, applicant or product code in a period, or what a supplement changed.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/devices-pma-approvals.json"
+  },
+  {
+   "name": "fda/patent-challenges-paragraph-iv-certifications",
+   "display_name": "FDA Patent Challenges Paragraph Iv Certifications",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "Small-molecule loss of exclusivity: whether generic makers have challenged a brand's patents and when, whether 180-day exclusivity is still possible, and when the last qualifying patent expires.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/patent-challenges-paragraph-iv-certifications.json"
+  },
+  {
+   "name": "fda/records-complete-response-letter",
+   "display_name": "FDA Records Complete Response Letter",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "Read the deficiencies FDA cited and the steps it asked for in a CRL, after complete_response_letters or straight from an NDA or BLA number.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/records-complete-response-letter.json"
+  },
+  {
+   "name": "fda/records-complete-response-letters",
+   "display_name": "FDA Records Complete Response Letters",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "Find CRLs issued in a time window, to a company, for an application or citing a deficiency such as \"Form 483\" or immunogenicity.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/records-complete-response-letters.json"
+  },
+  {
+   "name": "fda/records-device-clearances",
+   "display_name": "FDA Records Device Clearances",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "Search device 510(k) submission decision records and resolve a k_number.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/records-device-clearances.json"
+  },
+  {
+   "name": "fda/records-device-recalls",
+   "display_name": "FDA Records Device Recalls",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "Search medical device enforcement recall records and resolve a recall_number.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/records-device-recalls.json"
+  },
+  {
+   "name": "fda/records-drug-application-documents",
+   "display_name": "FDA Records Drug Application Documents",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "Find an application's approval letters, labels or FDA reviews and their dates, e.g.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/records-drug-application-documents.json"
+  },
+  {
+   "name": "fda/records-drug-applications",
+   "display_name": "FDA Records Drug Applications",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "Search Drugs@FDA applications and submission histories, or resolve an application_number.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/records-drug-applications.json"
+  },
+  {
+   "name": "fda/records-drug-events",
+   "display_name": "FDA Records Drug Events",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "FAERS drug adverse event reports: patient reactions, suspect and concomitant drugs, seriousness and reporter qualification.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/records-drug-events.json"
+  },
+  {
+   "name": "fda/records-drug-labels",
+   "display_name": "FDA Records Drug Labels",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "Search structured drug labeling and resolve a source label id.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/records-drug-labels.json"
+  },
+  {
+   "name": "fda/records-drug-ndc",
+   "display_name": "FDA Records Drug Ndc",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "NDC Directory product listings: product NDC, brand and generic names, labeler, dosage form, route, active ingredients, marketing category and packages.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/records-drug-ndc.json"
+  },
+  {
+   "name": "fda/records-drug-recalls",
+   "display_name": "FDA Records Drug Recalls",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "Search drug enforcement recall records, including classification, reason and recall status.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/records-drug-recalls.json"
+  },
+  {
+   "name": "fda/records-drug-shortages",
+   "display_name": "FDA Records Drug Shortages",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "FDA drug shortage entries: generic name, company, presentation, status (Current, Resolved, To Be Discontinued), therapeutic category and posting and change dates.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/records-drug-shortages.json"
+  },
+  {
+   "name": "fda/records-food-recalls",
+   "display_name": "FDA Records Food Recalls",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "Search food enforcement recall records and resolve a recall_number.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/records-food-recalls.json"
+  },
+  {
+   "name": "fda/records-orange-book",
+   "display_name": "FDA Records Orange Book",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "Check generic equivalence ratings, patent expiries, patent use codes and exclusivities for a drug, e.g.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/records-orange-book.json"
+  },
+  {
+   "name": "fda/records-orphan-designation",
+   "display_name": "FDA Records Orphan Designation",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "Get a clean record for a pasted OOPD page (detailedIndex.cfm?cfgridkey=...) or re-read a designation found with orphan_designations.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/records-orphan-designation.json"
+  },
+  {
+   "name": "fda/records-orphan-designations",
+   "display_name": "FDA Records Orphan Designations",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "Find orphan designations for a disease or drug, a sponsor's orphan programs, orphan approvals in a time window, or when a drug's orphan exclusivity ends.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/records-orphan-designations.json"
+  },
+  {
+   "name": "fda/records-warning-letter",
+   "display_name": "FDA Records Warning Letter",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "Read the violations, cited regulations and requested corrective actions in a letter found with warning_letters, or a pasted fda.gov warning letter URL.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/records-warning-letter.json"
+  },
+  {
+   "name": "fda/records-warning-letters",
+   "display_name": "FDA Records Warning Letters",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "Find warning letters about a company, product, ingredient or violation type, or recent letters from one FDA center.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/records-warning-letters.json"
+  },
+  {
+   "name": "fda/substances-substances",
+   "display_name": "FDA Substances",
+   "type": "api",
+   "vendor": "FDA",
+   "description": "Resolve an ingredient to its UNII or a UNII to its names, map between CAS, ATC, MeSH and RxNorm codes, or find a salt's active moiety.",
+   "tags": [
+    "api",
+    "fda",
+    "public-records"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/fda/substances-substances.json"
   },
   {
    "name": "fec/candidates",
@@ -26401,6 +28627,258 @@
    "record": "catalog/models/hybrid/video-data.json"
   },
   {
+   "name": "hyperliquid/account",
+   "display_name": "Hyperliquid Account",
+   "type": "api",
+   "vendor": "Hyperliquid",
+   "description": "Positions and liquidation prices for a trader, sub-account or vault address (from recent_trades users, account_fills or a vault).",
+   "tags": [
+    "api",
+    "hyperliquid",
+    "crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/hyperliquid/account.json"
+  },
+  {
+   "name": "hyperliquid/account-fills",
+   "display_name": "Hyperliquid Account Fills",
+   "type": "api",
+   "vendor": "Hyperliquid",
+   "description": "Trade and liquidation history for an address.",
+   "tags": [
+    "api",
+    "hyperliquid",
+    "crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/hyperliquid/account-fills.json"
+  },
+  {
+   "name": "hyperliquid/account-funding",
+   "display_name": "Hyperliquid Account Funding",
+   "type": "api",
+   "vendor": "Hyperliquid",
+   "description": "Realized funding for a trader or vault.",
+   "tags": [
+    "api",
+    "hyperliquid",
+    "crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/hyperliquid/account-funding.json"
+  },
+  {
+   "name": "hyperliquid/account-ledger",
+   "display_name": "Hyperliquid Account Ledger",
+   "type": "api",
+   "vendor": "Hyperliquid",
+   "description": "Money movements and liquidation ledger entries for an address.",
+   "tags": [
+    "api",
+    "hyperliquid",
+    "crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/hyperliquid/account-ledger.json"
+  },
+  {
+   "name": "hyperliquid/candles",
+   "display_name": "Hyperliquid Candles",
+   "type": "api",
+   "vendor": "Hyperliquid",
+   "description": "Price history for a coin from markets.",
+   "tags": [
+    "api",
+    "hyperliquid",
+    "crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/hyperliquid/candles.json"
+  },
+  {
+   "name": "hyperliquid/exchange-stats",
+   "display_name": "Hyperliquid Exchange Stats",
+   "type": "api",
+   "vendor": "Hyperliquid",
+   "description": "A quick health and size read of the exchange; the at-cap list tells which markets cannot take new open interest right now.",
+   "tags": [
+    "api",
+    "hyperliquid",
+    "crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/hyperliquid/exchange-stats.json"
+  },
+  {
+   "name": "hyperliquid/funding-history",
+   "display_name": "Hyperliquid Funding History",
+   "type": "api",
+   "vendor": "Hyperliquid",
+   "description": "Historical funding for a coin from markets.",
+   "tags": [
+    "api",
+    "hyperliquid",
+    "crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/hyperliquid/funding-history.json"
+  },
+  {
+   "name": "hyperliquid/markets",
+   "display_name": "Hyperliquid Markets",
+   "type": "api",
+   "vendor": "Hyperliquid",
+   "description": "Start here to discover coin identifiers and read live funding and open interest.",
+   "tags": [
+    "api",
+    "hyperliquid",
+    "crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/hyperliquid/markets.json"
+  },
+  {
+   "name": "hyperliquid/order-book",
+   "display_name": "Hyperliquid Order Book",
+   "type": "api",
+   "vendor": "Hyperliquid",
+   "description": "Current liquidity for a coin from markets.",
+   "tags": [
+    "api",
+    "hyperliquid",
+    "crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/hyperliquid/order-book.json"
+  },
+  {
+   "name": "hyperliquid/predicted-fundings",
+   "display_name": "Hyperliquid Predicted Fundings",
+   "type": "api",
+   "vendor": "Hyperliquid",
+   "description": "Compare upcoming funding across venues or fetch the next Hyperliquid funding for all coins in one call.",
+   "tags": [
+    "api",
+    "hyperliquid",
+    "crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/hyperliquid/predicted-fundings.json"
+  },
+  {
+   "name": "hyperliquid/recent-trades",
+   "display_name": "Hyperliquid Recent Trades",
+   "type": "api",
+   "vendor": "Hyperliquid",
+   "description": "Latest prints for a coin from markets.",
+   "tags": [
+    "api",
+    "hyperliquid",
+    "crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/hyperliquid/recent-trades.json"
+  },
+  {
+   "name": "hyperliquid/vault",
+   "display_name": "Hyperliquid Vault",
+   "type": "api",
+   "vendor": "Hyperliquid",
+   "description": "Look up a vault such as HLP by its address.",
+   "tags": [
+    "api",
+    "hyperliquid",
+    "crypto"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/hyperliquid/vault.json"
+  },
+  {
    "name": "ikea/availability",
    "display_name": "IKEA Availability",
    "type": "api",
@@ -26970,6 +29448,174 @@
    "record": "catalog/models/indeed/jobs.json"
   },
   {
+   "name": "influencers-club/content-details",
+   "display_name": "Influencers.club Content Details",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Post Details.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.04
+   },
+   "record": "catalog/models/influencers-club/content-details.json"
+  },
+  {
+   "name": "influencers-club/content-posts",
+   "display_name": "Influencers.club Content Posts",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Creator Posts.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.02
+   },
+   "record": "catalog/models/influencers-club/content-posts.json"
+  },
+  {
+   "name": "influencers-club/creators-audience-overlap",
+   "display_name": "Influencers.club Creators Audience Overlap",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Audience Overlap.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.5
+   },
+   "record": "catalog/models/influencers-club/creators-audience-overlap.json"
+  },
+  {
+   "name": "influencers-club/creators-connected-socials",
+   "display_name": "Influencers.club Creators Connected Socials",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Connected Socials.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.25
+   },
+   "record": "catalog/models/influencers-club/creators-connected-socials.json"
+  },
+  {
+   "name": "influencers-club/creators-enrich-analytics",
+   "display_name": "Influencers.club Creators Enrich Analytics",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Enrich by handle analytics.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.4
+   },
+   "record": "catalog/models/influencers-club/creators-enrich-analytics.json"
+  },
+  {
+   "name": "influencers-club/creators-enrich-full",
+   "display_name": "Influencers.club Creators Enrich Full",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Enrich by handle full.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.5
+   },
+   "record": "catalog/models/influencers-club/creators-enrich-full.json"
+  },
+  {
+   "name": "influencers-club/creators-enrich-profile",
+   "display_name": "Influencers.club Creators Enrich Profile",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Enrich by handle profile.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.1
+   },
+   "record": "catalog/models/influencers-club/creators-enrich-profile.json"
+  },
+  {
+   "name": "influencers-club/creators-enrich-raw",
+   "display_name": "Influencers.club Creators Enrich Raw",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Enrich by handle raw.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.016
+   },
+   "record": "catalog/models/influencers-club/creators-enrich-raw.json"
+  },
+  {
    "name": "influencers-club/dictionary-audience-brand-categories",
    "display_name": "Influencers.club Dictionary Audience Brand Categories",
    "type": "api",
@@ -27199,6 +29845,405 @@
     "usd_per_call": 0.001
    },
    "record": "catalog/models/influencers-club/dictionary-yt-topics.json"
+  },
+  {
+   "name": "influencers-club/facebook-creator-enrich",
+   "display_name": "Influencers.club Facebook Creator Enrich",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Enrich by handle profile.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.1
+   },
+   "record": "catalog/models/influencers-club/facebook-creator-enrich.json"
+  },
+  {
+   "name": "influencers-club/instagram-connected-socials",
+   "display_name": "Influencers.club Instagram Connected Socials",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Connected Socials.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.25
+   },
+   "record": "catalog/models/influencers-club/instagram-connected-socials.json"
+  },
+  {
+   "name": "influencers-club/instagram-creator-enrich",
+   "display_name": "Influencers.club Instagram Creator Enrich",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Enrich by handle profile.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.1
+   },
+   "record": "catalog/models/influencers-club/instagram-creator-enrich.json"
+  },
+  {
+   "name": "influencers-club/instagram-creator-posts",
+   "display_name": "Influencers.club Instagram Creator Posts",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Creator Posts.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.016
+   },
+   "record": "catalog/models/influencers-club/instagram-creator-posts.json"
+  },
+  {
+   "name": "influencers-club/instagram-post-details",
+   "display_name": "Influencers.club Instagram Post Details",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Post Details.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.032
+   },
+   "record": "catalog/models/influencers-club/instagram-post-details.json"
+  },
+  {
+   "name": "influencers-club/linkedin-creator-enrich",
+   "display_name": "Influencers.club Linkedin Creator Enrich",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Enrich by handle profile.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.1
+   },
+   "record": "catalog/models/influencers-club/linkedin-creator-enrich.json"
+  },
+  {
+   "name": "influencers-club/pinterest-creator-enrich",
+   "display_name": "Influencers.club Pinterest Creator Enrich",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Enrich by handle profile.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.1
+   },
+   "record": "catalog/models/influencers-club/pinterest-creator-enrich.json"
+  },
+  {
+   "name": "influencers-club/tiktok-connected-socials",
+   "display_name": "Influencers.club Tiktok Connected Socials",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Connected Socials.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.25
+   },
+   "record": "catalog/models/influencers-club/tiktok-connected-socials.json"
+  },
+  {
+   "name": "influencers-club/tiktok-creator-enrich",
+   "display_name": "Influencers.club Tiktok Creator Enrich",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Enrich by handle profile.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.1
+   },
+   "record": "catalog/models/influencers-club/tiktok-creator-enrich.json"
+  },
+  {
+   "name": "influencers-club/tiktok-creator-posts",
+   "display_name": "Influencers.club Tiktok Creator Posts",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Creator Posts.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.016
+   },
+   "record": "catalog/models/influencers-club/tiktok-creator-posts.json"
+  },
+  {
+   "name": "influencers-club/tiktok-video-details",
+   "display_name": "Influencers.club Tiktok Video Details",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Post Details.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.04
+   },
+   "record": "catalog/models/influencers-club/tiktok-video-details.json"
+  },
+  {
+   "name": "influencers-club/twitch-connected-socials",
+   "display_name": "Influencers.club Twitch Connected Socials",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Connected Socials.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.25
+   },
+   "record": "catalog/models/influencers-club/twitch-connected-socials.json"
+  },
+  {
+   "name": "influencers-club/twitch-creator-enrich",
+   "display_name": "Influencers.club Twitch Creator Enrich",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Enrich by handle profile.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.1
+   },
+   "record": "catalog/models/influencers-club/twitch-creator-enrich.json"
+  },
+  {
+   "name": "influencers-club/x-connected-socials",
+   "display_name": "Influencers.club X Connected Socials",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Connected Socials.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.25
+   },
+   "record": "catalog/models/influencers-club/x-connected-socials.json"
+  },
+  {
+   "name": "influencers-club/x-creator-enrich",
+   "display_name": "Influencers.club X Creator Enrich",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Enrich by handle profile.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.1
+   },
+   "record": "catalog/models/influencers-club/x-creator-enrich.json"
+  },
+  {
+   "name": "influencers-club/youtube-connected-socials",
+   "display_name": "Influencers.club Youtube Connected Socials",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Connected Socials.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.25
+   },
+   "record": "catalog/models/influencers-club/youtube-connected-socials.json"
+  },
+  {
+   "name": "influencers-club/youtube-creator-enrich",
+   "display_name": "Influencers.club Youtube Creator Enrich",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Enrich by handle profile.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.1
+   },
+   "record": "catalog/models/influencers-club/youtube-creator-enrich.json"
+  },
+  {
+   "name": "influencers-club/youtube-creator-posts",
+   "display_name": "Influencers.club Youtube Creator Posts",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Creator Posts.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.016
+   },
+   "record": "catalog/models/influencers-club/youtube-creator-posts.json"
+  },
+  {
+   "name": "influencers-club/youtube-video-details",
+   "display_name": "Influencers.club Youtube Video Details",
+   "type": "api",
+   "vendor": "Influencers.club",
+   "description": "Post Details.",
+   "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.04
+   },
+   "record": "catalog/models/influencers-club/youtube-video-details.json"
   },
   {
    "name": "inpi/get-company",
@@ -30124,6 +33169,132 @@
     "usd_per_call": 0.01
    },
    "record": "catalog/models/kbb/years.json"
+  },
+  {
+   "name": "kickstarter/get-project",
+   "display_name": "Kickstarter Get Project",
+   "type": "api",
+   "vendor": "Kickstarter",
+   "description": "Full detail, reward tiers and add-ons for a project found with search_projects or suggest_projects, or from a pasted kickstarter.com/projects URL.",
+   "tags": [
+    "api",
+    "kickstarter",
+    "company-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/kickstarter/get-project.json"
+  },
+  {
+   "name": "kickstarter/get-project-stats",
+   "display_name": "Kickstarter Get Project Stats",
+   "type": "api",
+   "vendor": "Kickstarter",
+   "description": "Refresh backers and pledged totals for a known project without re-reading the full page.",
+   "tags": [
+    "api",
+    "kickstarter",
+    "company-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/kickstarter/get-project-stats.json"
+  },
+  {
+   "name": "kickstarter/list-categories",
+   "display_name": "Kickstarter List Categories",
+   "type": "api",
+   "vendor": "Kickstarter",
+   "description": "Find category ids and tag slugs for search_projects.",
+   "tags": [
+    "api",
+    "kickstarter",
+    "company-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/kickstarter/list-categories.json"
+  },
+  {
+   "name": "kickstarter/search-locations",
+   "display_name": "Kickstarter Search Locations",
+   "type": "api",
+   "vendor": "Kickstarter",
+   "description": "Turn a city or region name into a `woe_id` before filtering search_projects by location.",
+   "tags": [
+    "api",
+    "kickstarter",
+    "company-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/kickstarter/search-locations.json"
+  },
+  {
+   "name": "kickstarter/search-projects",
+   "display_name": "Kickstarter Search Projects",
+   "type": "api",
+   "vendor": "Kickstarter",
+   "description": "Discover projects before fetching one with get_project.",
+   "tags": [
+    "api",
+    "kickstarter",
+    "company-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/kickstarter/search-projects.json"
+  },
+  {
+   "name": "kickstarter/suggest-projects",
+   "display_name": "Kickstarter Suggest Projects",
+   "type": "api",
+   "vendor": "Kickstarter",
+   "description": "Resolve a project name to its id, creator and slug quickly; prefer search_projects for filtered, paginated discovery.",
+   "tags": [
+    "api",
+    "kickstarter",
+    "company-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/kickstarter/suggest-projects.json"
   },
   {
    "name": "kroger/product",
@@ -33575,6 +36746,426 @@
    "record": "catalog/models/nike/suggestions.json"
   },
   {
+   "name": "npm/get-download-range",
+   "display_name": "npm Get Download Range",
+   "type": "api",
+   "vendor": "npm",
+   "description": "Chart or trend a package's downloads day by day; periods up to 18 months per request.",
+   "tags": [
+    "api",
+    "npm",
+    "package-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/npm/get-download-range.json"
+  },
+  {
+   "name": "npm/get-downloads",
+   "display_name": "npm Get Downloads",
+   "type": "api",
+   "vendor": "npm",
+   "description": "Compare popularity of a few packages or get the weekly/monthly/yearly download total of one; use `get_download_range` for a daily series.",
+   "tags": [
+    "api",
+    "npm",
+    "package-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/npm/get-downloads.json"
+  },
+  {
+   "name": "npm/get-package",
+   "display_name": "npm Get Package",
+   "type": "api",
+   "vendor": "npm",
+   "description": "Look up an npm package by name or pasted npmjs.com URL: what it is, who maintains it, which versions exist and which tag points where.",
+   "tags": [
+    "api",
+    "npm",
+    "package-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/npm/get-package.json"
+  },
+  {
+   "name": "npm/get-package-version",
+   "display_name": "npm Get Package Version",
+   "type": "api",
+   "vendor": "npm",
+   "description": "Resolve exactly what `name@version` (or `name@latest`, `name@next`) installs: its dependencies, engines, tarball and integrity hash.",
+   "tags": [
+    "api",
+    "npm",
+    "package-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/npm/get-package-version.json"
+  },
+  {
+   "name": "npm/get-version-downloads",
+   "display_name": "npm Get Version Downloads",
+   "type": "api",
+   "vendor": "npm",
+   "description": "See which versions of a package are actually installed this week (major-version adoption, whether a deprecated line is still in use).",
+   "tags": [
+    "api",
+    "npm",
+    "package-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/npm/get-version-downloads.json"
+  },
+  {
+   "name": "npm/list-dependents",
+   "display_name": "npm List Dependents",
+   "type": "api",
+   "vendor": "npm",
+   "description": "Find who uses a package (recent adopters, plugins, wrappers); the total dependents count is in `search_packages` results.",
+   "tags": [
+    "api",
+    "npm",
+    "package-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/npm/list-dependents.json"
+  },
+  {
+   "name": "npm/list-owner-packages",
+   "display_name": "npm List Owner Packages",
+   "type": "api",
+   "vendor": "npm",
+   "description": "List everything a maintainer or an organization posts; provide exactly one of `user` or `org`.",
+   "tags": [
+    "api",
+    "npm",
+    "package-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/npm/list-owner-packages.json"
+  },
+  {
+   "name": "npm/search-packages",
+   "display_name": "npm Search Packages",
+   "type": "api",
+   "vendor": "npm",
+   "description": "Find npm packages by words, keyword, author or scope before looking one up by name; the registry returns up to 250 hits per page and reports the total.",
+   "tags": [
+    "api",
+    "npm",
+    "package-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/npm/search-packages.json"
+  },
+  {
+   "name": "npm/suggest-packages",
+   "display_name": "npm Suggest Packages",
+   "type": "api",
+   "vendor": "npm",
+   "description": "Resolve a partial or misspelled package name to real package names quickly; use `search_packages` for full result pages.",
+   "tags": [
+    "api",
+    "npm",
+    "package-registry"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/npm/suggest-packages.json"
+  },
+  {
+   "name": "nvd/cve",
+   "display_name": "NVD Cve",
+   "type": "api",
+   "vendor": "NIST NVD",
+   "description": "You have a CVE id (CVE-2021-44228) or an nvd.nist.gov/vuln/detail URL and need its severity, weakness, affected products, exploitation status or advisories.",
+   "tags": [
+    "api",
+    "nvd",
+    "security"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/nvd/cve.json"
+  },
+  {
+   "name": "nvd/recent",
+   "display_name": "NVD Recent",
+   "type": "api",
+   "vendor": "NIST NVD",
+   "description": "Monitoring: what NVD published or changed recently, e.g.",
+   "tags": [
+    "api",
+    "nvd",
+    "security"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/nvd/recent.json"
+  },
+  {
+   "name": "nvd/search",
+   "display_name": "NVD Search",
+   "type": "api",
+   "vendor": "NIST NVD",
+   "description": "Find CVEs affecting a product or version (cpe_match cpe:2.3:a:apache:log4j:2.14.1), with a weakness (CWE-79), that are actively exploited (in_kev), or matching words.",
+   "tags": [
+    "api",
+    "nvd",
+    "security"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/nvd/search.json"
+  },
+  {
+   "name": "ofac/entity",
+   "display_name": "OFAC Sanctions Entity",
+   "type": "api",
+   "vendor": "OFAC",
+   "description": "You have an OFAC entity id (from `search`, `record` or elsewhere) and want the structured, machine-readable record instead of the HTML details page.",
+   "tags": [
+    "api",
+    "ofac",
+    "screening"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ofac/entity.json"
+  },
+  {
+   "name": "ofac/publications",
+   "display_name": "OFAC Sanctions Publications",
+   "type": "api",
+   "vendor": "OFAC",
+   "description": "Track when OFAC published list changes, or find the publication id of a change to fetch its delta.",
+   "tags": [
+    "api",
+    "ofac",
+    "screening"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ofac/publications.json"
+  },
+  {
+   "name": "ofac/record",
+   "display_name": "OFAC Sanctions Record",
+   "type": "api",
+   "vendor": "OFAC",
+   "description": "You have an entity_id from `search` (or an SLS entity id) and want the human-readable record as OFAC's search tool shows it.",
+   "tags": [
+    "api",
+    "ofac",
+    "screening"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ofac/record.json"
+  },
+  {
+   "name": "ofac/records-changes",
+   "display_name": "OFAC Sanctions Records Changes",
+   "type": "api",
+   "vendor": "OFAC",
+   "description": "Apply OFAC's own change history publication by publication instead of diffing snapshots.",
+   "tags": [
+    "api",
+    "ofac",
+    "screening"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ofac/records-changes.json"
+  },
+  {
+   "name": "ofac/records-list",
+   "display_name": "OFAC Sanctions Records List",
+   "type": "api",
+   "vendor": "OFAC",
+   "description": "Collect the whole SDN or Consolidated list record by record.",
+   "tags": [
+    "api",
+    "ofac",
+    "screening"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ofac/records-list.json"
+  },
+  {
+   "name": "ofac/reference-lists",
+   "display_name": "OFAC Sanctions Reference Lists",
+   "type": "api",
+   "vendor": "OFAC",
+   "description": "Before filtering by program, or to map a program code or list name seen in a record.",
+   "tags": [
+    "api",
+    "ofac",
+    "screening"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ofac/reference-lists.json"
+  },
+  {
+   "name": "ofac/search",
+   "display_name": "OFAC Sanctions Search",
+   "type": "api",
+   "vendor": "OFAC",
+   "description": "Screen a name, ID number, digital currency address or address against OFAC's lists, or list the records of a program / country / type, and get entity ids for `record` or `entity`.",
+   "tags": [
+    "api",
+    "ofac",
+    "screening"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ofac/search.json"
+  },
+  {
+   "name": "ofac/source-status",
+   "display_name": "OFAC Sanctions Source Status",
+   "type": "api",
+   "vendor": "OFAC",
+   "description": "Before `records_list` or `records_changes`, to decide whether the list moved (compare publication_id / sha256 with the last run) and to hand the SDN bulk file to a downloader.",
+   "tags": [
+    "api",
+    "ofac",
+    "screening"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/ofac/source-status.json"
+  },
+  {
    "name": "open-meteo/air-quality",
    "display_name": "Open-Meteo Air Quality",
    "type": "api",
@@ -33825,6 +37416,90 @@
     "usd_per_call": 0.0001
    },
    "record": "catalog/models/open-meteo/seasonal.json"
+  },
+  {
+   "name": "opensanctions/get-dataset",
+   "display_name": "OpenSanctions Get Dataset",
+   "type": "api",
+   "vendor": "OpenSanctions",
+   "description": "With a dataset name from list_datasets, search facets or an entity's data sources.",
+   "tags": [
+    "api",
+    "opensanctions",
+    "screening"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/opensanctions/get-dataset.json"
+  },
+  {
+   "name": "opensanctions/get-entity",
+   "display_name": "OpenSanctions Get Entity",
+   "type": "api",
+   "vendor": "OpenSanctions",
+   "description": "After search_entities, with an entity_id.",
+   "tags": [
+    "api",
+    "opensanctions",
+    "screening"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/opensanctions/get-entity.json"
+  },
+  {
+   "name": "opensanctions/list-datasets",
+   "display_name": "OpenSanctions List Datasets",
+   "type": "api",
+   "vendor": "OpenSanctions",
+   "description": "To discover dataset names for search_entities (datasets / scope) and get_dataset.",
+   "tags": [
+    "api",
+    "opensanctions",
+    "screening"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/opensanctions/list-datasets.json"
+  },
+  {
+   "name": "opensanctions/search-entities",
+   "display_name": "OpenSanctions Search Entities",
+   "type": "api",
+   "vendor": "OpenSanctions",
+   "description": "Start here to find an entity_id for get_entity, or to browse a dataset or program with filters only (no q).",
+   "tags": [
+    "api",
+    "opensanctions",
+    "screening"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/opensanctions/search-entities.json"
   },
   {
    "name": "openstreetmap/changesets",
@@ -34100,6 +37775,222 @@
     "usd_to": 0
    },
    "record": "catalog/models/opoint/suggest.json"
+  },
+  {
+   "name": "oriane/instagram-posts-search",
+   "display_name": "Oriane Instagram Posts Search",
+   "type": "api",
+   "vendor": "Oriane",
+   "description": "Search Oriane's indexed Instagram posts, captions and engagement.",
+   "tags": [
+    "api",
+    "oriane",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.42,
+    "usd_to": 0.42
+   },
+   "record": "catalog/models/oriane/instagram-posts-search.json"
+  },
+  {
+   "name": "oriane/instagram-profile-lookup",
+   "display_name": "Oriane Instagram Profile Lookup",
+   "type": "api",
+   "vendor": "Oriane",
+   "description": "Pass a canonical Instagram profile URL to look up account details in Oriane's index.",
+   "tags": [
+    "api",
+    "oriane",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.084
+   },
+   "record": "catalog/models/oriane/instagram-profile-lookup.json"
+  },
+  {
+   "name": "oriane/instagram-profiles-search",
+   "display_name": "Oriane Instagram Profiles Search",
+   "type": "api",
+   "vendor": "Oriane",
+   "description": "Search Oriane's indexed Instagram profiles, bios and follower counts.",
+   "tags": [
+    "api",
+    "oriane",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.42,
+    "usd_to": 0.42
+   },
+   "record": "catalog/models/oriane/instagram-profiles-search.json"
+  },
+  {
+   "name": "oriane/tiktok-posts-search",
+   "display_name": "Oriane Tiktok Posts Search",
+   "type": "api",
+   "vendor": "Oriane",
+   "description": "Search Oriane's indexed TikTok posts, captions and engagement.",
+   "tags": [
+    "api",
+    "oriane",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.42,
+    "usd_to": 0.42
+   },
+   "record": "catalog/models/oriane/tiktok-posts-search.json"
+  },
+  {
+   "name": "oriane/tiktok-profile-lookup",
+   "display_name": "Oriane Tiktok Profile Lookup",
+   "type": "api",
+   "vendor": "Oriane",
+   "description": "Pass a canonical TikTok profile URL to look up account details in Oriane's index.",
+   "tags": [
+    "api",
+    "oriane",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.084
+   },
+   "record": "catalog/models/oriane/tiktok-profile-lookup.json"
+  },
+  {
+   "name": "oriane/tiktok-profiles-search",
+   "display_name": "Oriane Tiktok Profiles Search",
+   "type": "api",
+   "vendor": "Oriane",
+   "description": "Search Oriane's indexed TikTok profiles, bios and follower counts.",
+   "tags": [
+    "api",
+    "oriane",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.42,
+    "usd_to": 0.42
+   },
+   "record": "catalog/models/oriane/tiktok-profiles-search.json"
+  },
+  {
+   "name": "oriane/youtube-posts-search",
+   "display_name": "Oriane Youtube Posts Search",
+   "type": "api",
+   "vendor": "Oriane",
+   "description": "Search Oriane's indexed YouTube posts, captions and engagement.",
+   "tags": [
+    "api",
+    "oriane",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.42,
+    "usd_to": 0.42
+   },
+   "record": "catalog/models/oriane/youtube-posts-search.json"
+  },
+  {
+   "name": "oriane/youtube-profile-lookup",
+   "display_name": "Oriane Youtube Profile Lookup",
+   "type": "api",
+   "vendor": "Oriane",
+   "description": "Pass a canonical YouTube profile URL to look up account details in Oriane's index.",
+   "tags": [
+    "api",
+    "oriane",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.084
+   },
+   "record": "catalog/models/oriane/youtube-profile-lookup.json"
+  },
+  {
+   "name": "oriane/youtube-profiles-search",
+   "display_name": "Oriane Youtube Profiles Search",
+   "type": "api",
+   "vendor": "Oriane",
+   "description": "Search Oriane's indexed YouTube profiles, bios and follower counts.",
+   "tags": [
+    "api",
+    "oriane",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.42,
+    "usd_to": 0.42
+   },
+   "record": "catalog/models/oriane/youtube-profiles-search.json"
+  },
+  {
+   "name": "oriane/youtube-video-lookup",
+   "display_name": "Oriane Youtube Video Lookup",
+   "type": "api",
+   "vendor": "Oriane",
+   "description": "Resolve a canonical YouTube post/video URL against Oriane's index.",
+   "tags": [
+    "api",
+    "oriane",
+    "influencers"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.084
+   },
+   "record": "catalog/models/oriane/youtube-video-lookup.json"
   },
   {
    "name": "particle/advertising-co-occurrence",
@@ -39815,6 +43706,867 @@
    "record": "catalog/models/scholar/search-web.json"
   },
   {
+   "name": "scrapecreators/bluesky-post",
+   "display_name": "ScrapeCreators Bluesky Post",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Fetches a single Bluesky post by URL, returning the post's record text, author info, embed content, replyCount, repostCount, likeCount, and quoteCount.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/bluesky-post.json"
+  },
+  {
+   "name": "scrapecreators/bluesky-user-posts",
+   "display_name": "ScrapeCreators Bluesky User Posts",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Fetches a paginated feed of posts from a Bluesky user, returning each post's uri, record text, author info, embed content, replyCount, repostCount, likeCount, quoteCount, and indexedAt.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/bluesky-user-posts.json"
+  },
+  {
+   "name": "scrapecreators/facebook-comment-replies",
+   "display_name": "ScrapeCreators Facebook Comment Replies",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Get the replies to a comment with cursor-based pagination.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/facebook-comment-replies.json"
+  },
+  {
+   "name": "scrapecreators/facebook-group-posts",
+   "display_name": "ScrapeCreators Facebook Group Posts",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Fetches posts from a public Facebook group, limited to 3 posts per page due to API limitations.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/facebook-group-posts.json"
+  },
+  {
+   "name": "scrapecreators/facebook-post",
+   "display_name": "ScrapeCreators Facebook Post",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Retrieves a single public Facebook post or reel by URL.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/facebook-post.json"
+  },
+  {
+   "name": "scrapecreators/facebook-post-comments",
+   "display_name": "ScrapeCreators Facebook Post Comments",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Fetches comments from a Facebook post or reel with cursor-based pagination.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/facebook-post-comments.json"
+  },
+  {
+   "name": "scrapecreators/facebook-profile-posts",
+   "display_name": "ScrapeCreators Facebook Profile Posts",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Returns publicly visible Facebook profile posts, limited to 3 posts per page due to API limitations.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/facebook-profile-posts.json"
+  },
+  {
+   "name": "scrapecreators/facebook-profile-reels",
+   "display_name": "ScrapeCreators Facebook Profile Reels",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Fetches up to 10 reels per request from a public Facebook page.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/facebook-profile-reels.json"
+  },
+  {
+   "name": "scrapecreators/instagram-hashtag-posts",
+   "display_name": "ScrapeCreators Instagram Hashtag Posts",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Use this when you know the exact hashtag and want Google-indexed public Instagram posts or reels, optional date filters, and pagination.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/instagram-hashtag-posts.json"
+  },
+  {
+   "name": "scrapecreators/instagram-post",
+   "display_name": "ScrapeCreators Instagram Post",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Fetches detailed metadata for a single Instagram post or reel by shortcode or URL.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/instagram-post.json"
+  },
+  {
+   "name": "scrapecreators/instagram-post-comments",
+   "display_name": "ScrapeCreators Instagram Post Comments",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Retrieves comments on a public Instagram post or reel.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/instagram-post-comments.json"
+  },
+  {
+   "name": "scrapecreators/instagram-search-reels",
+   "display_name": "ScrapeCreators Instagram Search Reels",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Use this when you only want Google-indexed Instagram reels matching a keyword or phrase, with optional date filters and pagination.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/instagram-search-reels.json"
+  },
+  {
+   "name": "scrapecreators/instagram-user-posts",
+   "display_name": "ScrapeCreators Instagram User Posts",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Returns a paginated feed of a user's public Instagram posts, including reels, photos, videos, and carousels.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/instagram-user-posts.json"
+  },
+  {
+   "name": "scrapecreators/instagram-user-reels",
+   "display_name": "ScrapeCreators Instagram User Reels",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Returns a paginated list of a user's public Instagram reels (short-form videos).",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/instagram-user-reels.json"
+  },
+  {
+   "name": "scrapecreators/linkedin-company-posts",
+   "display_name": "ScrapeCreators Linkedin Company Posts",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Retrieves paginated posts from a LinkedIn company or school page, including each post's URL, ID, publication date, and full text content.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/linkedin-company-posts.json"
+  },
+  {
+   "name": "scrapecreators/linkedin-post",
+   "display_name": "ScrapeCreators Linkedin Post",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Fetches a single LinkedIn post or article, returning the title, headline, full description text, author info with follower count, publication date, like count (reactions), comment count, and individual comments.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/linkedin-post.json"
+  },
+  {
+   "name": "scrapecreators/linkedin-search-posts",
+   "display_name": "ScrapeCreators Linkedin Search Posts",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Finds public LinkedIn posts, feed updates, and Pulse articles by keyword using Google Search, then returns post details such as description, author, media, images, like count, comment count, and published date when…",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/linkedin-search-posts.json"
+  },
+  {
+   "name": "scrapecreators/pinterest-board",
+   "display_name": "ScrapeCreators Pinterest Board",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Fetches a paginated list of pins from a Pinterest board by URL, returning each pin's id, description, title, images, board info, pin_join annotations, and aggregated_pin_data.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/pinterest-board.json"
+  },
+  {
+   "name": "scrapecreators/pinterest-pin",
+   "display_name": "ScrapeCreators Pinterest Pin",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Fetches detailed information about a single Pinterest pin by URL, returning title, description, link, dominantColor, originPinner, pinner, images at multiple resolutions (imageSpec_236x through imageSpec_orig), and…",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/pinterest-pin.json"
+  },
+  {
+   "name": "scrapecreators/pinterest-search-pins",
+   "display_name": "ScrapeCreators Pinterest Search Pins",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Searches Pinterest for pins matching a query, returning results with id, url, title, description, images, link, domain, board info, and pinner details.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/pinterest-search-pins.json"
+  },
+  {
+   "name": "scrapecreators/reddit-post-comments",
+   "display_name": "ScrapeCreators Reddit Post Comments",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Retrieves comments and post details from a Reddit post by URL.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/reddit-post-comments.json"
+  },
+  {
+   "name": "scrapecreators/reddit-search-posts",
+   "display_name": "ScrapeCreators Reddit Search Posts",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Searches across all of Reddit for posts or comments matching a query.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/reddit-search-posts.json"
+  },
+  {
+   "name": "scrapecreators/reddit-subreddit-posts",
+   "display_name": "ScrapeCreators Reddit Subreddit Posts",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Fetches posts from a subreddit with sorting and filtering options.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/reddit-subreddit-posts.json"
+  },
+  {
+   "name": "scrapecreators/threads-post",
+   "display_name": "ScrapeCreators Threads Post",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Fetches a single Threads post by URL, returning the post's caption, like_count, view_counts, reshare_count, direct_reply_count, image_versions2, text_post_app_info, and taken_at.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/threads-post.json"
+  },
+  {
+   "name": "scrapecreators/threads-search-posts",
+   "display_name": "ScrapeCreators Threads Search Posts",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Searches Threads for posts matching a keyword, returning up to 10 results with caption text, like_count, reshare_count, direct_reply_count, user info, and image_versions2.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/threads-search-posts.json"
+  },
+  {
+   "name": "scrapecreators/threads-user-posts",
+   "display_name": "ScrapeCreators Threads User Posts",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Fetches the most recent posts from a Threads user, returning id, caption text, code, like_count, reshare_count, direct_reply_count, repost_count, image_versions2, video_versions, and taken_at.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/threads-user-posts.json"
+  },
+  {
+   "name": "scrapecreators/tiktok-search-videos",
+   "display_name": "ScrapeCreators Tiktok Search Videos",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Searches for TikTok videos by keyword or phrase — the general video search across all of TikTok.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/tiktok-search-videos.json"
+  },
+  {
+   "name": "scrapecreators/tiktok-user-videos",
+   "display_name": "ScrapeCreators Tiktok User Videos",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Fetches videos posted by a TikTok user, sortable by latest or most popular — use this to get a creator's video feed or TikToks.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/tiktok-user-videos.json"
+  },
+  {
+   "name": "scrapecreators/tiktok-video",
+   "display_name": "ScrapeCreators Tiktok Video",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Fetches detailed data for a single TikTok video by URL, including its metadata and engagement stats.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/tiktok-video.json"
+  },
+  {
+   "name": "scrapecreators/tiktok-video-comments",
+   "display_name": "ScrapeCreators Tiktok Video Comments",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Fetches comments on a TikTok video by URL — useful for reading audience reactions, replies, and engagement.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/tiktok-video-comments.json"
+  },
+  {
+   "name": "scrapecreators/truthsocial-post",
+   "display_name": "ScrapeCreators Truthsocial Post",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Fetches a single Truth Social post by URL, returning text, id, created_at, url, content, account details, media_attachments, card link previews, replies_count, reblogs_count, and favourites_count.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/truthsocial-post.json"
+  },
+  {
+   "name": "scrapecreators/truthsocial-user-posts",
+   "display_name": "ScrapeCreators Truthsocial User Posts",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Fetches a paginated list of posts from a Truth Social user, returning text, id, created_at, url, content, account info, media_attachments, card link previews, replies_count, reblogs_count, and favourites_count.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/truthsocial-user-posts.json"
+  },
+  {
+   "name": "scrapecreators/x-community-posts",
+   "display_name": "ScrapeCreators X Community Posts",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Fetches tweets posted within a Twitter/X Community by URL.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/x-community-posts.json"
+  },
+  {
+   "name": "scrapecreators/x-post",
+   "display_name": "ScrapeCreators X Post",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Retrieves detailed information about a specific tweet by URL, including the author's profile and engagement metrics.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/x-post.json"
+  },
+  {
+   "name": "scrapecreators/x-user-posts",
+   "display_name": "ScrapeCreators X User Posts",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Fetches tweets from a Twitter user's profile by handle.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/x-user-posts.json"
+  },
+  {
+   "name": "scrapecreators/youtube-channel-videos",
+   "display_name": "ScrapeCreators Youtube Channel Videos",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Fetches a paginated list of videos uploaded by a YouTube channel, including each video's title, URL, thumbnail, view count (views), post date, duration, and description.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/youtube-channel-videos.json"
+  },
+  {
+   "name": "scrapecreators/youtube-community-post",
+   "display_name": "ScrapeCreators Youtube Community Post",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Retrieves the full details of a YouTube community post, including its text content, attached images, like count, post date, and associated channel info.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/youtube-community-post.json"
+  },
+  {
+   "name": "scrapecreators/youtube-community-posts",
+   "display_name": "ScrapeCreators Youtube Community Posts",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Fetches community posts from a YouTube channel's Posts tab, including post ID, URL, content, images, attached video, like count, post time, channel info, and a continuationToken when YouTube has more results.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/youtube-community-posts.json"
+  },
+  {
+   "name": "scrapecreators/youtube-search",
+   "display_name": "ScrapeCreators Youtube Search",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Searches YouTube by keyword query and returns matching videos, channels, playlists, shorts, shelves, and live streams.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/youtube-search.json"
+  },
+  {
+   "name": "scrapecreators/youtube-video",
+   "display_name": "ScrapeCreators Youtube Video",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Fetches full details for a YouTube video or short, including title, description, thumbnail, view count (views), like count (likes), comment count, post date, duration, genre, keywords, chapters, collaborators, and…",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/youtube-video.json"
+  },
+  {
+   "name": "scrapecreators/youtube-video-comments",
+   "display_name": "ScrapeCreators Youtube Video Comments",
+   "type": "api",
+   "vendor": "ScrapeCreators",
+   "description": "Fetches comments and replies from a YouTube video, including each comment's text content, author details, like count, reply count, and post date.",
+   "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/scrapecreators/youtube-video-comments.json"
+  },
+  {
    "name": "sec-edgar/companies-get",
    "display_name": "SEC EDGAR Companies Get",
    "type": "api",
@@ -42289,6 +47041,153 @@
     "usd_per_call": 0.00015
    },
    "record": "catalog/models/sprouts/search.json"
+  },
+  {
+   "name": "statcan/changed-tables",
+   "display_name": "Statistics Canada Changed Tables",
+   "type": "api",
+   "vendor": "Statistics Canada",
+   "description": "To see what was published on a given day, or to check whether a table was refreshed before re-reading it.",
+   "tags": [
+    "api",
+    "statcan",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/statcan/changed-tables.json"
+  },
+  {
+   "name": "statcan/daily-release",
+   "display_name": "Statistics Canada Daily Release",
+   "type": "api",
+   "vendor": "Statistics Canada",
+   "description": "To read or cite a StatCan release (CPI, Labour Force Survey, GDP) as published, and to find the tables behind it.",
+   "tags": [
+    "api",
+    "statcan",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/statcan/daily-release.json"
+  },
+  {
+   "name": "statcan/daily-releases",
+   "display_name": "Statistics Canada Daily Releases",
+   "type": "api",
+   "vendor": "Statistics Canada",
+   "description": "To see what Statistics Canada released most recently.",
+   "tags": [
+    "api",
+    "statcan",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/statcan/daily-releases.json"
+  },
+  {
+   "name": "statcan/search-tables",
+   "display_name": "Statistics Canada Search Tables",
+   "type": "api",
+   "vendor": "Statistics Canada",
+   "description": "Start here to find the table for a topic (CPI, population estimates, labour force, farm cash receipts) or to resolve a table number; then call table_metadata for its dimensions or table_data for values.",
+   "tags": [
+    "api",
+    "statcan",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/statcan/search-tables.json"
+  },
+  {
+   "name": "statcan/table-data",
+   "display_name": "Statistics Canada Table Data",
+   "type": "api",
+   "vendor": "Statistics Canada",
+   "description": "To get numbers from a table: CPI for Edmonton, Alberta population, labour force by province, farm cash receipts.",
+   "tags": [
+    "api",
+    "statcan",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/statcan/table-data.json"
+  },
+  {
+   "name": "statcan/table-metadata",
+   "display_name": "Statistics Canada Table Metadata",
+   "type": "api",
+   "vendor": "Statistics Canada",
+   "description": "After search_tables, to see a table's dimensions and member names before calling table_data; or to resolve a table number pasted from a page.",
+   "tags": [
+    "api",
+    "statcan",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/statcan/table-metadata.json"
+  },
+  {
+   "name": "statcan/vector-data",
+   "display_name": "Statistics Canada Vector Data",
+   "type": "api",
+   "vendor": "Statistics Canada",
+   "description": "When a vector id is already known (from table_data, a StatCan page or a citation), e.g.",
+   "tags": [
+    "api",
+    "statcan",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/statcan/vector-data.json"
   },
   {
    "name": "steam/app",
@@ -47809,6 +52708,153 @@
    "record": "catalog/models/tiktok/web/web-guest-cookie.json"
   },
   {
+   "name": "tmdb/get-credits",
+   "display_name": "TMDB Get Credits",
+   "type": "api",
+   "vendor": "TMDB",
+   "description": "Who is in a film or show and who made it, beyond the top-billed strip get_title returns.",
+   "tags": [
+    "api",
+    "tmdb",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/tmdb/get-credits.json"
+  },
+  {
+   "name": "tmdb/get-person",
+   "display_name": "TMDB Get Person",
+   "type": "api",
+   "vendor": "TMDB",
+   "description": "Who someone is and what they have been in or worked on.",
+   "tags": [
+    "api",
+    "tmdb",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/tmdb/get-person.json"
+  },
+  {
+   "name": "tmdb/get-release-dates",
+   "display_name": "TMDB Get Release Dates",
+   "type": "api",
+   "vendor": "TMDB",
+   "description": "Is a film out yet, where and when it was or will be released, and with which rating.",
+   "tags": [
+    "api",
+    "tmdb",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/tmdb/get-release-dates.json"
+  },
+  {
+   "name": "tmdb/get-season",
+   "display_name": "TMDB Get Season",
+   "type": "api",
+   "vendor": "TMDB",
+   "description": "Episode list and air dates of a season; is a new episode out yet.",
+   "tags": [
+    "api",
+    "tmdb",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/tmdb/get-season.json"
+  },
+  {
+   "name": "tmdb/get-title",
+   "display_name": "TMDB Get Title",
+   "type": "api",
+   "vendor": "TMDB",
+   "description": "Details of a known movie or show: when it came out, what it is about, who is in it, how it is rated, and whether TMDB shows it as streaming.",
+   "tags": [
+    "api",
+    "tmdb",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/tmdb/get-title.json"
+  },
+  {
+   "name": "tmdb/get-watch-providers",
+   "display_name": "TMDB Get Watch Providers",
+   "type": "api",
+   "vendor": "TMDB",
+   "description": "Streaming availability: where to stream, rent or buy a title in a given country (ISO 3166-1 alpha-2, default US).",
+   "tags": [
+    "api",
+    "tmdb",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/tmdb/get-watch-providers.json"
+  },
+  {
+   "name": "tmdb/search",
+   "display_name": "TMDB Search",
+   "type": "api",
+   "vendor": "TMDB",
+   "description": "Resolve a title or person name to a TMDB id and media type before calling get_title, get_credits, get_watch_providers, get_release_dates, get_person or get_season.",
+   "tags": [
+    "api",
+    "tmdb",
+    "entertainment"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/tmdb/search.json"
+  },
+  {
    "name": "toutiao/app/article-info",
    "display_name": "Toutiao Article Details (App)",
    "type": "api",
@@ -49686,6 +54732,195 @@
    "record": "catalog/models/unsplash/search-photos.json"
   },
   {
+   "name": "upspring/ads-breakdown",
+   "display_name": "Upspring Ads Breakdown",
+   "type": "api",
+   "vendor": "Upspring",
+   "description": "Use for how a market advertises: the share of hooks, personas, offers or formats across a vertical, brand or filter.",
+   "tags": [
+    "api",
+    "upspring",
+    "ads"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/upspring/ads-breakdown.json"
+  },
+  {
+   "name": "upspring/ads-browse",
+   "display_name": "Upspring Ads Browse",
+   "type": "api",
+   "vendor": "Upspring",
+   "description": "Use to list a brand's or a vertical's ads by filter: what an advertiser is running now (advertiser_id + is_active=true), the winners in a category (order_by=best, min_impressions=4), or the ads running in a country or…",
+   "tags": [
+    "api",
+    "upspring",
+    "ads"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/upspring/ads-browse.json"
+  },
+  {
+   "name": "upspring/ads-detail",
+   "display_name": "Upspring Ads Detail",
+   "type": "api",
+   "vendor": "Upspring",
+   "description": "Use for everything about one ad: its scored creative dimensions, hook, offer, landing page URL and product data.",
+   "tags": [
+    "api",
+    "upspring",
+    "ads"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.1
+   },
+   "record": "catalog/models/upspring/ads-detail.json"
+  },
+  {
+   "name": "upspring/ads-landing-page",
+   "display_name": "Upspring Ads Landing Page",
+   "type": "api",
+   "vendor": "Upspring",
+   "description": "Use for one landing page in full, with comparable pages from other brands.",
+   "tags": [
+    "api",
+    "upspring",
+    "ads"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.1
+   },
+   "record": "catalog/models/upspring/ads-landing-page.json"
+  },
+  {
+   "name": "upspring/ads-landing-pages",
+   "display_name": "Upspring Ads Landing Pages",
+   "type": "api",
+   "vendor": "Upspring",
+   "description": "Use to find the landing pages brands return their Meta ads to, by type, market or language.",
+   "tags": [
+    "api",
+    "upspring",
+    "ads"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/upspring/ads-landing-pages.json"
+  },
+  {
+   "name": "upspring/ads-search",
+   "display_name": "Upspring Ads Search",
+   "type": "api",
+   "vendor": "Upspring",
+   "description": "Use to find Meta ads matching a free-text idea, relevance-ranked across Upspring's competitor ad corpus, optionally in given countries.",
+   "tags": [
+    "api",
+    "upspring",
+    "ads"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/upspring/ads-search.json"
+  },
+  {
+   "name": "upspring/ads-similar",
+   "display_name": "Upspring Ads Similar",
+   "type": "api",
+   "vendor": "Upspring",
+   "description": "Use to find ads creatively like one ad, from the same brand and from its competitors.",
+   "tags": [
+    "api",
+    "upspring",
+    "ads"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/upspring/ads-similar.json"
+  },
+  {
+   "name": "upspring/advertisers-brief",
+   "display_name": "Upspring Advertisers Brief",
+   "type": "api",
+   "vendor": "Upspring",
+   "description": "Use for a brand's ad strategy at a glance: size grades, Facebook and Instagram followers, Reddit sentiment, its creative fingerprint (personas, mechanisms, hooks, media mix, funnel), hook themes and its top ads.",
+   "tags": [
+    "api",
+    "upspring",
+    "ads"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.1
+   },
+   "record": "catalog/models/upspring/advertisers-brief.json"
+  },
+  {
+   "name": "upspring/advertisers-by-domain",
+   "display_name": "Upspring Advertisers by Domain",
+   "type": "api",
+   "vendor": "Upspring",
+   "description": "Use when all you have is a company's website: resolves it to one advertiser and returns the same brief as advertisers/brief, including its spend and traffic scale tiers, their percentile ranks and grades per country.",
+   "tags": [
+    "api",
+    "upspring",
+    "ads"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.1
+   },
+   "record": "catalog/models/upspring/advertisers-by-domain.json"
+  },
+  {
    "name": "upspring/advertisers-request",
    "display_name": "Upspring Advertisers Request",
    "type": "api",
@@ -49705,6 +54940,48 @@
     "usd_per_call": 0.001
    },
    "record": "catalog/models/upspring/advertisers-request.json"
+  },
+  {
+   "name": "upspring/advertisers-search",
+   "display_name": "Upspring Advertisers Search",
+   "type": "api",
+   "vendor": "Upspring",
+   "description": "Use to find a brand's advertiser id by name, website or Facebook page, or to list and rank the advertisers in a vertical, category or country: the top ad spenders in US skincare (vertical=skincare, countries=US,…",
+   "tags": [
+    "api",
+    "upspring",
+    "ads"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/upspring/advertisers-search.json"
+  },
+  {
+   "name": "upspring/advertisers-similar",
+   "display_name": "Upspring Advertisers Similar",
+   "type": "api",
+   "vendor": "Upspring",
+   "description": "Use for lookalike advertisers in one country: a brand's direct competitors (match_on=competitors), or brands built like it in any industry for prospecting (match_on=same_profile).",
+   "tags": [
+    "api",
+    "upspring",
+    "ads"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.05
+   },
+   "record": "catalog/models/upspring/advertisers-similar.json"
   },
   {
    "name": "upspring/taxonomy-vertical",
@@ -53211,6 +58488,111 @@
    "record": "catalog/models/whole-foods/search.json"
   },
   {
+   "name": "wikipedia/reference-languages",
+   "display_name": "Wikipedia Reference Languages",
+   "type": "api",
+   "vendor": "Wikipedia",
+   "description": "List the language codes Wikimedia projects use, with names and writing direction, to choose the language option or build a project identifier.",
+   "tags": [
+    "api",
+    "wikipedia",
+    "knowledge-base"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/wikipedia/reference-languages.json"
+  },
+  {
+   "name": "wikipedia/reference-projects",
+   "display_name": "Wikipedia Reference Projects",
+   "type": "api",
+   "vendor": "Wikipedia",
+   "description": "List the Wikimedia projects available for lookup, to find the project identifier for a language and project type, such as `ptwiki` for Portuguese Wikipedia or `frwiktionary`.",
+   "tags": [
+    "api",
+    "wikipedia",
+    "knowledge-base"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.001
+   },
+   "record": "catalog/models/wikipedia/reference-projects.json"
+  },
+  {
+   "name": "wikipedia/wikidata-item",
+   "display_name": "Wikipedia Wikidata Item",
+   "type": "api",
+   "vendor": "Wikipedia",
+   "description": "Read a Wikidata item by QID: labels, descriptions and aliases in every language, all statements (property values with qualifiers and references) and links to its article on each wiki.",
+   "tags": [
+    "api",
+    "wikipedia",
+    "knowledge-base"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/wikipedia/wikidata-item.json"
+  },
+  {
+   "name": "wikipedia/wikidata-labels",
+   "display_name": "Wikipedia Wikidata Labels",
+   "type": "api",
+   "vendor": "Wikipedia",
+   "description": "Get the name of a Wikidata item or property in every language, keyed by language code.",
+   "tags": [
+    "api",
+    "wikipedia",
+    "knowledge-base"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/wikipedia/wikidata-labels.json"
+  },
+  {
+   "name": "wikipedia/wikidata-property",
+   "display_name": "Wikipedia Wikidata Property",
+   "type": "api",
+   "vendor": "Wikipedia",
+   "description": "Read a Wikidata property by PID: its labels, descriptions, datatype and statements.",
+   "tags": [
+    "api",
+    "wikipedia",
+    "knowledge-base"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.002
+   },
+   "record": "catalog/models/wikipedia/wikidata-property.json"
+  },
+  {
    "name": "wipo/get-coverage",
    "display_name": "WIPO Brand Database Get Coverage",
    "type": "api",
@@ -53463,6 +58845,237 @@
    "record": "catalog/models/workday-jobs/get-job.json"
   },
   {
+   "name": "world-bank/concept-values",
+   "display_name": "World Bank Concept Values",
+   "type": "api",
+   "vendor": "World Bank",
+   "description": "Enumerate what a source can be queried by, e.g.",
+   "tags": [
+    "api",
+    "world-bank",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/world-bank/concept-values.json"
+  },
+  {
+   "name": "world-bank/countries",
+   "display_name": "World Bank Countries",
+   "type": "api",
+   "vendor": "World Bank",
+   "description": "Resolve country codes for `data`, or enumerate the members of a region or income group.",
+   "tags": [
+    "api",
+    "world-bank",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/world-bank/countries.json"
+  },
+  {
+   "name": "world-bank/country",
+   "display_name": "World Bank Country",
+   "type": "api",
+   "vendor": "World Bank",
+   "description": "Confirm a code and read its region, income level and lending type before querying data.",
+   "tags": [
+    "api",
+    "world-bank",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/world-bank/country.json"
+  },
+  {
+   "name": "world-bank/data",
+   "display_name": "World Bank Data",
+   "type": "api",
+   "vendor": "World Bank",
+   "description": "Fetch the actual numbers once you know the indicator id(s) and country code(s).",
+   "tags": [
+    "api",
+    "world-bank",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/world-bank/data.json"
+  },
+  {
+   "name": "world-bank/indicator",
+   "display_name": "World Bank Indicator",
+   "type": "api",
+   "vendor": "World Bank",
+   "description": "You have an indicator id and need its definition or its source before calling `data`.",
+   "tags": [
+    "api",
+    "world-bank",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/world-bank/indicator.json"
+  },
+  {
+   "name": "world-bank/indicators",
+   "display_name": "World Bank Indicators",
+   "type": "api",
+   "vendor": "World Bank",
+   "description": "Discover indicator ids for `indicator` and `data`; browse a topic (see `reference` kind topic) or a database.",
+   "tags": [
+    "api",
+    "world-bank",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/world-bank/indicators.json"
+  },
+  {
+   "name": "world-bank/metadata",
+   "display_name": "World Bank Metadata",
+   "type": "api",
+   "vendor": "World Bank",
+   "description": "Read the definition, license or methodology notes behind a series, or an economy's statistical profile.",
+   "tags": [
+    "api",
+    "world-bank",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/world-bank/metadata.json"
+  },
+  {
+   "name": "world-bank/reference",
+   "display_name": "World Bank Reference",
+   "type": "api",
+   "vendor": "World Bank",
+   "description": "Find valid `topic_id`, `region`, `income_level` or `lending_type` codes.",
+   "tags": [
+    "api",
+    "world-bank",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/world-bank/reference.json"
+  },
+  {
+   "name": "world-bank/source-concepts",
+   "display_name": "World Bank Source Concepts",
+   "type": "api",
+   "vendor": "World Bank",
+   "description": "Before `concept_values` or `source_data` on an unfamiliar source.",
+   "tags": [
+    "api",
+    "world-bank",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/world-bank/source-concepts.json"
+  },
+  {
+   "name": "world-bank/source-data",
+   "display_name": "World Bank Source Data",
+   "type": "api",
+   "vendor": "World Bank",
+   "description": "Use for IDS (source 6) series, or when you want the dimension-keyed form of a series from any source.",
+   "tags": [
+    "api",
+    "world-bank",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/world-bank/source-data.json"
+  },
+  {
+   "name": "world-bank/sources",
+   "display_name": "World Bank Sources",
+   "type": "api",
+   "vendor": "World Bank",
+   "description": "Start here to find the source id of a database (2 WDI, 6 IDS, 15 GEM) or to read its vintage.",
+   "tags": [
+    "api",
+    "world-bank",
+    "economic-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/world-bank/sources.json"
+  },
+  {
    "name": "x-rates/24h-percent-changes",
    "display_name": "X-Rates 24H Percent Changes",
    "type": "api",
@@ -53639,6 +59252,27 @@
    "record": "catalog/models/xe/all-rates.json"
   },
   {
+   "name": "xe/convert",
+   "display_name": "XE Currency Convert",
+   "type": "api",
+   "vendor": "XE",
+   "description": "A single pair's current rate or a converted amount.",
+   "tags": [
+    "api",
+    "xe",
+    "market-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/xe/convert.json"
+  },
+  {
    "name": "xe/convert-currency",
    "display_name": "XE Convert Currency",
    "type": "api",
@@ -53681,6 +59315,27 @@
     "usd_per_call": 0.03
    },
    "record": "catalog/models/xe/currency-details.json"
+  },
+  {
+   "name": "xe/currency-profile",
+   "display_name": "XE Currency Profile",
+   "type": "api",
+   "vendor": "XE",
+   "description": "Reference facts about a currency.",
+   "tags": [
+    "api",
+    "xe",
+    "market-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/xe/currency-profile.json"
   },
   {
    "name": "xe/currency-symbols",
@@ -53727,6 +59382,48 @@
    "record": "catalog/models/xe/historical-chart-data.json"
   },
   {
+   "name": "xe/historical-table",
+   "display_name": "XE Currency Historical Table",
+   "type": "api",
+   "vendor": "XE",
+   "description": "What a rate was on a given day, or a whole day's table.",
+   "tags": [
+    "api",
+    "xe",
+    "market-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/xe/historical-table.json"
+  },
+  {
+   "name": "xe/list-currencies",
+   "display_name": "XE Currency List Currencies",
+   "type": "api",
+   "vendor": "XE",
+   "description": "Discover valid codes and slugs before calling the other functions.",
+   "tags": [
+    "api",
+    "xe",
+    "market-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/xe/list-currencies.json"
+  },
+  {
    "name": "xe/live-exchange-rate",
    "display_name": "XE Live Exchange Rate",
    "type": "api",
@@ -53749,6 +59446,27 @@
    "record": "catalog/models/xe/live-exchange-rate.json"
   },
   {
+   "name": "xe/live-rates",
+   "display_name": "XE Currency Live Rates",
+   "type": "api",
+   "vendor": "XE",
+   "description": "Many rates against one base in one call.",
+   "tags": [
+    "api",
+    "xe",
+    "market-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/xe/live-rates.json"
+  },
+  {
    "name": "xe/popular-currency-pairings",
    "display_name": "XE Popular Currency Pairings",
    "type": "api",
@@ -53769,6 +59487,27 @@
     "usd_per_call": 0.03
    },
    "record": "catalog/models/xe/popular-currency-pairings.json"
+  },
+  {
+   "name": "xe/rate-history",
+   "display_name": "XE Currency Rate History",
+   "type": "api",
+   "vendor": "XE",
+   "description": "Charting or trend analysis of one pair.",
+   "tags": [
+    "api",
+    "xe",
+    "market-data"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_call",
+    "usd_per_call": 0.01
+   },
+   "record": "catalog/models/xe/rate-history.json"
   },
   {
    "name": "xianyu/item/detail",

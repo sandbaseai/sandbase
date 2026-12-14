@@ -1,0 +1,51 @@
+{
+  "name": "xe/currency-profile",
+  "display_name": "XE Currency Profile",
+  "type": "api",
+  "vendor": "XE",
+  "vendor_slug": "xe",
+  "description": "Reference facts about a currency.",
+  "tags": [
+    "api",
+    "xe",
+    "market-data"
+  ],
+  "capabilities": [
+    "api",
+    "xe",
+    "market-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/xe/currency-profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "currency"
+    ],
+    "properties": {
+      "currency": {
+        "type": "string",
+        "example": "JPY",
+        "description": "Currency code (EUR) or encyclopedia slug (eur-euro) as in list_currencies or historical_table rows."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# XE Currency Profile API\n\nXE's currency encyclopedia entry for one currency: code, slug, name and plural, issuing country and the countries that use it, symbol and minor unit, coins and banknotes in circulation, central bank (name, URL, policy rate), inflation rate, nicknames, XE's top conversion, tradability, the encyclopedia text as HTML, and the popular live rates XE shows on the page. `currency` is a code (EUR) or the page slug (eur-euro).\n\n## When to use\n\nReference facts about a currency. For rates use convert, live_rates or historical_table.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/xe/currency-profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"currency\": \"JPY\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `currency` | string | Yes | Currency code (EUR) or encyclopedia slug (eur-euro) as in list_currencies or historical_table rows. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"banknotes\": [\n    {\n      \"frequency\": \"freq\",\n      \"unit\": \"major\",\n      \"value\": \"5\"\n    }\n  ],\n  \"central_bank\": {\n    \"name\": \"European Central Bank\",\n    \"url\": \"https://www.ecb.eu\"\n  },\n  \"central_bank_rate\": 0.0425,\n  \"code\": \"EUR\",\n  \"coins\": [\n    {\n      \"frequency\": \"freq\",\n      \"unit\": \"minor\",\n      \"value\": \"5\"\n    }\n  ],\n  \"country\": \"Euro Member Countries\",\n  \"description_html\": \"<p>\\r\\nThe central bank in Europe is called the European Central Bank (ECB). Currently, 17 EU member states have adopted the Euro. It is the second-most traded...\",\n  \"inflation_rate\": 0.015,\n  \"is_crypto\": false,\n  \"is_tradable\": true,\n  \"minor_unit\": {\n    \"label\": \"1/100 = cent\",\n    \"symbol\": \"cent\",\n    \"symbol_on_right\": true\n  },\n  \"name\": \"Euro\",\n  \"nicknames\": [\n    \"Ege (Finnish)\"\n  ],\n  \"observed_at_ms\": 1791138157658,\n  \"plural_name\": \"Euros\",\n  \"popular_rates\": [\n    {\n      \"from\": \"EUR\",\n      \"percentage_change\": 4.5365354305984166e-05,\n      \"rate\": 1.1257833595765894,\n      \"rate_change\": 5.106924420461567e-05,\n      \"to\": \"USD\",\n      \"trend\": \"up\"\n    }\n  ],\n  \"slug\": \"eur-euro\",\n  \"source_url\": \"https://www.xe.com/en-us/currency/eur-euro/\",\n  \"symbol\": \"€\",\n  \"symbol_on_right\": false,\n  \"top_conversion\": {\n    \"from\": \"EUR\",\n    \"to\": \"USD\"\n  },\n  \"users\": [\n    \"Euro Member Countries\"\n  ]\n}\n```\n\n## Notes\n\n- Data comes from XE Currency and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/xe/currency-profile",
+  "created_at": "2026-12-13T21:17:49.248Z"
+}

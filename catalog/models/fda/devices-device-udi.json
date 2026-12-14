@@ -1,0 +1,74 @@
+{
+  "name": "fda/devices-device-udi",
+  "display_name": "FDA Devices Device Udi",
+  "type": "api",
+  "vendor": "FDA",
+  "vendor_slug": "fda",
+  "description": "Identify a device from a UDI barcode or DI, list a brand's or company's GUDID versions and models, or link a marketed device to its 510(k) or PMA.",
+  "tags": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fda/devices-device-udi"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "skip": {
+        "type": "number",
+        "example": 0,
+        "description": "Skip."
+      },
+      "brand": {
+        "type": "string",
+        "description": "Brand name words, matched as a phrase, e.g. Dexcom G7."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Limit."
+      },
+      "model": {
+        "type": "string",
+        "description": "Version or model number, e.g. 9500-161."
+      },
+      "company": {
+        "type": "string",
+        "description": "Labeler company words, e.g. Dexcom."
+      },
+      "product_code": {
+        "type": "string",
+        "description": "Three-letter FDA product code, e.g. QBJ. Pattern: ^ *[A-Za-z]{3} *$."
+      },
+      "device_identifier": {
+        "type": "string",
+        "description": "Device identifier, e.g. 00386270003935, or a GS1 UDI in human-readable form, e.g. (01)00386270003935(17)251031(10)1824129005."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# FDA Devices Device Udi API\n\nLook up devices in FDA's Global Unique Device Identification Database (GUDID) through openFDA by device identifier (DI) or full GS1 UDI, brand, company, model or product code: primary DI and the other identifiers with packaging, brand, version or model, catalog number, company and DUNS, description, commercial distribution status, product codes with class and regulation, premarket submissions (510(k) or PMA numbers), and Rx/OTC, kit, combination product, single use, sterility, MRI safety and latex labelling. A GS1 UDI's lot, serial, expiry and manufacturing date come back as production_identifiers. Newest published first. GMDN terms are not returned: GMDN content is licensed by The GMDN Agency and is not public domain.\n\n## When to use\n\nIdentify a device from a UDI barcode or DI, list a brand's or company's GUDID versions and models, or link a marketed device to its 510(k) or PMA. Use device_classifications for product codes and device_events for reports that cite a UDI-DI.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fda/devices-device-udi\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `brand` | string | No | Brand name words, matched as a phrase, e.g. Dexcom G7. |\n| `company` | string | No | Labeler company words, e.g. Dexcom. |\n| `device_identifier` | string | No | Device identifier, e.g. 00386270003935, or a GS1 UDI in human-readable form, e.g. (01)00386270003935(17)251031(10)1824129005. |\n| `limit` | number | No | Limit. |\n| `model` | string | No | Version or model number, e.g. 9500-161. |\n| `product_code` | string | No | Three-letter FDA product code, e.g. QBJ. Pattern: ^ *[A-Za-z]{3} *$. |\n| `skip` | number | No | Skip. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"devices\": [\n    {\n      \"brand_name\": \"Dexcom G7 GSS (161)\",\n      \"catalog_number\": null,\n      \"commercial_distribution_end_date\": null,\n      \"commercial_distribution_status\": \"In Commercial Distribution\",\n      \"company_name\": \"Dexcom, Inc.\",\n      \"device_count_in_base_package\": 1,\n      \"device_description\": \"G7 GSS AR Patch\",\n      \"identifiers\": [\n        {\n          \"id\": \"00386270003935\",\n          \"issuing_agency\": \"GS1\",\n          \"package_status\": null,\n          \"quantity_per_package\": null,\n          \"type\": \"Primary\"\n        }\n      ],\n      \"is_combination_product\": false,\n      \"is_kit\": false,\n      \"is_otc\": false,\n      \"is_rx\": true,\n      \"is_single_use\": true,\n      \"is_sterile\": true,\n      \"labeled_contains_natural_rubber_latex\": false,\n      \"labeler_duns_number\": \"123160736\",\n      \"mri_safety\": \"MR Unsafe\",\n      \"premarket_exempt\": false,\n      \"premarket_submissions\": [],\n      \"primary_di\": \"00386270003935\",\n      \"product_codes\": [\n        {\n          \"code\": \"QBJ\",\n          \"device_class\": \"2\",\n          \"name\": \"Integrated Continuous Glucose Monitoring System, Factory Calibrated\",\n          \"regulation_number\": \"862.1355\"\n        }\n      ],\n      \"public_version_date\": \"2025-07-14\",\n      \"publish_date\": \"2023-09-12\",\n      \"record_status\": \"Published\",\n      \"source_url\": \"https://api.fda.gov/device/udi.json?search=identifiers.id%3A%2200386270003935%22&limit=1\",\n      \"sterilize_before_use\": false,\n      \"version_or_model_number\": \"9500-161\"\n    }\n  ],\n  \"disclaimer\": \"Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results ar...\",\n  \"last_updated\": \"2026-10-01\",\n  \"license\": {\n    \"attribution\": \"Data provided by the U.S. Food and Drug Administration (https://open.fda.gov): Global Unique Device Identification Database, GUDID (device/udi), without GMDN...\",\n    \"name\": \"Public domain (CC0 1.0 Universal)\",\n    \"url\": \"https://open.fda.gov/license/\"\n  },\n  \"next_skip\": null,\n  \"observed_at_ms\": 1793395070810,\n  \"pagination_truncated\": false,\n  \"production_identifiers\": {\n    \"expiration_date\": \"2025-10-31\",\n    \"lot\": \"1824129005\",\n    \"manufacturing_date\": null,\n    \"serial\": null\n  },\n  \"skip\": 0,\n  \"source_url\": \"https://api.fda.gov/device/udi.json?search=identifiers.id%3A%2200386270003935%22&sort=publish_date%3Adesc&skip=0&limit=10\",\n  \"total_matching\": 1\n}\n```\n\n## Notes\n\n- Data comes from FDA and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fda/devices-device-udi",
+  "created_at": "2026-12-13T21:08:31.806Z"
+}

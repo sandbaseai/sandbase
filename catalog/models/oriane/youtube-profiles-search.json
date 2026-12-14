@@ -1,0 +1,85 @@
+{
+  "name": "oriane/youtube-profiles-search",
+  "display_name": "Oriane Youtube Profiles Search",
+  "type": "api",
+  "vendor": "Oriane",
+  "vendor_slug": "oriane",
+  "description": "Search Oriane's indexed YouTube profiles, bios and follower counts.",
+  "tags": [
+    "api",
+    "oriane",
+    "influencers"
+  ],
+  "capabilities": [
+    "api",
+    "oriane",
+    "influencers"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/oriane/youtube-profiles-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "bio": {
+        "type": "string",
+        "description": "Text to match in the bio. Provide this or another search field; multiple fields must all match."
+      },
+      "sort": {
+        "type": "string",
+        "description": "Comma-separated sort fields with optional :asc or :desc. Profiles: followersCount, createdAt, updatedAt. Posts: viewsCount, likesCount, sharesCount, commentsCount, interactionsCount, engagementRatePerViews, engagementRatePerFollowers, profileFollowersCount, publishedAt, visualSimilarity, transcriptRelevance."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Maximum rows, 1 to 100, default 10. Each returned row is charged; the call reserves limit times the row price before it runs."
+      },
+      "handle": {
+        "type": "string",
+        "description": "Account username to match exactly, for example mrbeast. A leading @ is optional; usernames are matched without regard to case. Provide this or another search field; multiple fields must all match."
+      },
+      "offset": {
+        "type": "number",
+        "example": 10,
+        "description": "Result offset, default 0. Exact handle searches return at most one profile and require offset 0; paginate displayName or bio searches instead."
+      },
+      "projection": {
+        "type": "string",
+        "example": "default",
+        "description": "Response detail and price per returned row: 2 credits per returned row at basic projection, 21 at default, 42 at full. Empty results cost zero."
+      },
+      "displayName": {
+        "type": "string",
+        "description": "Text to match in the display name. Provide this or another search field; multiple fields must all match."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.042 * Math.max(1.0, Math.min(200.0, (params.limit ?? 10) * 1.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.42,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.42
+      }
+    ]
+  },
+  "readme": "# Oriane Youtube Profiles Search API\n\nIndexed YouTube profiles. Fields depend on projection: basic identity, default adds bio, account counts and location, full adds language, public email and timestamps. Includes profileUrl.\n\n## When to use\n\nSearch Oriane's indexed YouTube profiles, bios and follower counts. Platform is fixed to YouTube. Coverage and freshness depend on the existing index; this is not a complete live feed. Results include profileUrl; an empty result does not trigger ingestion. Priced per returned row: 2 credits per returned row at basic projection, 21 at default, 42 at full. Limit is at most 100 and defaults to 10; a default search (10 rows, default projection) costs up to 210 credits. Empty results cost zero.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/oriane/youtube-profiles-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `handle` | string | No | Account username to match exactly, for example mrbeast. A leading @ is optional; usernames are matched without regard to case. Provide this or another search field; multiple fields must all match. |\n| `displayName` | string | No | Text to match in the display name. Provide this or another search field; multiple fields must all match. |\n| `bio` | string | No | Text to match in the bio. Provide this or another search field; multiple fields must all match. |\n| `limit` | number | No | Maximum rows, 1 to 100, default 10. Each returned row is charged; the call reserves limit times the row price before it runs. |\n| `offset` | number | No | Result offset, default 0. Exact handle searches return at most one profile and require offset 0; paginate displayName or bio searches instead. |\n| `sort` | string | No | Comma-separated sort fields with optional :asc or :desc. Profiles: followersCount, createdAt, updatedAt. Posts: viewsCount, likesCount, sharesCount, commentsCount, interactionsCount, engagementRatePerViews, engagementRatePerFollowers, profileFollowersCount, publishedAt, visualSimilarity, transcriptRelevance. |\n| `projection` | string | No | Response detail and price per returned row: 2 credits per returned row at basic projection, 21 at default, 42 at full. Empty results cost zero. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"aggregations\": {\n      \"totalFollowersCount\": 525000000,\n      \"averageFollowersCount\": 525000000,\n      \"totalFollowingCount\": null,\n      \"averageFollowingCount\": null,\n      \"totalPostsCount\": 1011,\n      \"averagePostsCount\": 1011,\n      \"totalLikesCount\": null,\n      \"averageLikesCount\": null\n    },\n    \"results\": [\n      {\n        \"id\": \"prf_3fa3451ed320672bb7b9a41091f2\",\n        \"platform\": \"youtube\",\n        \"handle\": \"mrbeast\",\n        \"displayName\": \"MrBeast\",\n        \"followersCount\": 525000000,\n        \"platformId\": \"UCX6OQ3DkcsbYNE6H8uQQuVA\",\n        \"profilePictureUrl\": \"https://social-catalog-static.oriane.xyz/oriane-handles/youtube/mrbeast/pfp.webp\",\n        \"bio\": \"SUBSCRIBE FOR A COOKIE!\\nNew MrBeast or MrBeast Gaming video every single Saturday at noon eastern time!\\nAccomplishments:\\n- Raised $20,000,000 To Plant 20,000...\",\n        \"bioLink\": \"https://instagram.com/mrbeast\",\n        \"isPrivate\": false,\n        \"isVerified\": true,\n        \"postsCount\": 1011,\n        \"likesCount\": null,\n        \"followingCount\": null,\n        \"locationPlatformId\": null,\n        \"locationCompleteAddress\": \"United States\",\n        \"locationLatitude\": null,\n        \"locationLongitude\": null,\n        \"profileUrl\": \"https://www.youtube.com/@mrbeast\"\n      }\n    ]\n  },\n  \"metadata\": {\n    \"pagination\": {\n      \"offset\": 0,\n      \"limit\": 1,\n      \"totalCount\": 1\n    },\n    \"executionTime\": 122,\n    \"timestamp\": 1796942102695\n  }\n}\n```\n\n## Notes\n\n- Data comes from Oriane and is returned as the source publishes it.\n\n## Pricing\n\n$0.042 per row returned, up to 200 per call ($8.4). Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/oriane/youtube-profiles-search",
+  "created_at": "2026-12-13T21:15:45.984Z"
+}

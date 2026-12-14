@@ -1,0 +1,86 @@
+{
+  "name": "cisa-kev/aa-search",
+  "display_name": "CISA KEV Aa Search",
+  "type": "api",
+  "vendor": "CISA",
+  "vendor_slug": "cisa-kev",
+  "description": "You need the CISA advisories about an actor, malware, CVE, sector or period, or want to turn a filtered cisa.gov listing URL into data.",
+  "tags": [
+    "api",
+    "cisa-kev",
+    "security"
+  ],
+  "capabilities": [
+    "api",
+    "cisa-kev",
+    "security"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/cisa-kev/aa-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A pasted www.cisa.gov/news-events/cybersecurity-advisories listing URL; search_api_fulltext and f[] facet filters are applied, explicit inputs win."
+      },
+      "kind": {
+        "type": "string",
+        "example": "cybersecurity_advisory",
+        "description": "Default cybersecurity_advisory (AA-); any includes alerts, analysis reports and other listing types."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Results per call, default 10."
+      },
+      "query": {
+        "type": "string",
+        "description": "Words for cisa.gov's full-text search, e.g. Volt Typhoon, ransomware, CVE-2023-4966."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "next_cursor of a previous call."
+      },
+      "sector": {
+        "type": "string",
+        "description": "A critical infrastructure sector as CISA tags it, e.g. Energy, Water and Wastewater Systems, Healthcare and Public Health (case-insensitive, a unique part suffices)."
+      },
+      "partner": {
+        "type": "string",
+        "description": "A co-sealer tag, e.g. Federal Bureau of Investigation, National Security Agency, Five Eyes, International."
+      },
+      "published_to": {
+        "type": "string",
+        "description": "Latest release date, YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "threat_actor": {
+        "type": "string",
+        "description": "China, Iran, North Korea or Russia (case-insensitive)."
+      },
+      "published_from": {
+        "type": "string",
+        "description": "Earliest release date, YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# CISA KEV Aa Search API\n\nSearch CISA's cybersecurity advisories, alerts and analysis reports through the JSON index behind www.cisa.gov's advisories listing (about 5,000 items since 2004, 180 AA- advisories), newest first: full-text query words (threat actor names like Volt Typhoon, malware, CVE ids, vendors), kind (default cybersecurity_advisory), nation-state threat_actor (China, Iran, North Korea, Russia), critical infrastructure sector, co-sealing partner (FBI, NSA, Five Eyes) and release dates. Each result carries its alert code, title, URL, release date and CISA's actor, sector, partner and ATT&CK tactic tags; a pasted listing URL keeps its search words and facet filters. Not ICS advisories: ICSA-/ICSMA- ids are ics_advisory. What it adds over nvd-nist-gov, osv-dev and KEV: the threat context (actors, TTPs, IOCs, mitigations) CISA and its partners post about exploitation, not vulnerability records.\n\n## When to use\n\nYou need the CISA advisories about an actor, malware, CVE, sector or period, or want to turn a filtered cisa.gov listing URL into data.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/cisa-kev/aa-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cursor` | string | No | next_cursor of a previous call. |\n| `kind` | string | No | Default cybersecurity_advisory (AA-); any includes alerts, analysis reports and other listing types. |\n| `limit` | number | No | Results per call, default 10. |\n| `partner` | string | No | A co-sealer tag, e.g. Federal Bureau of Investigation, National Security Agency, Five Eyes, International. |\n| `published_from` | string | No | Earliest release date, YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `published_to` | string | No | Latest release date, YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `query` | string | No | Words for cisa.gov's full-text search, e.g. Volt Typhoon, ransomware, CVE-2023-4966. |\n| `sector` | string | No | A critical infrastructure sector as CISA tags it, e.g. Energy, Water and Wastewater Systems, Healthcare and Public Health (case-insensitive, a unique part suffices). |\n| `threat_actor` | string | No | China, Iran, North Korea or Russia (case-insensitive). |\n| `url` | string | No | A pasted www.cisa.gov/news-events/cybersecurity-advisories listing URL; search_api_fulltext and f[] facet filters are applied, explicit inputs win. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 8,\n  \"index_pages_read\": 1,\n  \"next_cursor\": null,\n  \"observed_at_ms\": 1793205779964,\n  \"results\": [\n    {\n      \"id\": \"AA26-281A\",\n      \"kind\": \"cybersecurity_advisory\",\n      \"kind_label\": \"Cybersecurity Advisory\",\n      \"mitre_attack_tactics\": [],\n      \"partners\": [],\n      \"release_date\": \"2026-10-08\",\n      \"sectors\": [],\n      \"threat_actors\": [],\n      \"title\": \"Chinese Government-linked Cyber Threat Actors Combine Automated and Hands-on Hacking Tools to Steal Sensitive Data\",\n      \"url\": \"https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-281a\"\n    }\n  ],\n  \"source_url\": \"https://www.cisa.gov/index/advisories?search_api_fulltext=Volt+Typhoon\"\n}\n```\n\n## Notes\n\n- Data comes from CISA KEV and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/cisa-kev/aa-search",
+  "created_at": "2026-12-13T21:01:35.252Z"
+}

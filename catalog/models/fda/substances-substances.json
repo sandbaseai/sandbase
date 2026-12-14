@@ -1,0 +1,66 @@
+{
+  "name": "fda/substances-substances",
+  "display_name": "FDA Substances",
+  "type": "api",
+  "vendor": "FDA",
+  "vendor_slug": "fda",
+  "description": "Resolve an ingredient to its UNII or a UNII to its names, map between CAS, ATC, MeSH and RxNorm codes, or find a salt's active moiety.",
+  "tags": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fda/substances-substances"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "code": {
+        "type": "string",
+        "description": "One code from another system, e.g. CAS 103-90-2 or RXCUI 161."
+      },
+      "name": {
+        "type": "string",
+        "description": "Exact substance name, e.g. acetaminophen or sodium chloride; tried as typed and in upper, lower, title and sentence case."
+      },
+      "skip": {
+        "type": "number",
+        "example": 0,
+        "description": "Skip."
+      },
+      "unii": {
+        "type": "string",
+        "description": "UNII, e.g. 362O9ITL9D. Pattern: ^ *[A-Za-z0-9]{10} *$."
+      },
+      "limit": {
+        "type": "number",
+        "example": 5,
+        "description": "Limit."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# FDA Substances API\n\nLook up FDA's substance registry (UNIIs from the Global Substance Registration System) through openFDA by UNII, name or code: display name, substance class, definition level, molecular formula, weight, SMILES and stereochemistry for chemicals, every name with its type (official, systematic, brand, common, code), codes in other systems (CAS, WHO-ATC, MeSH, RxNorm RXCUI, NCI Thesaurus, PubChem and others) and related substances such as active moieties, salts and metabolites.\n\n## When to use\n\nResolve an ingredient to its UNII or a UNII to its names, map between CAS, ATC, MeSH and RxNorm codes, or find a salt's active moiety. A name must equal one of a substance's names apart from casing, so partial names find nothing; use unii when you have it. Use drug_labels or drug_ndc for products containing the substance.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fda/substances-substances\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `code` | string | No | One code from another system, e.g. CAS 103-90-2 or RXCUI 161. |\n| `limit` | number | No | Limit. |\n| `name` | string | No | Exact substance name, e.g. acetaminophen or sodium chloride; tried as typed and in upper, lower, title and sentence case. |\n| `skip` | number | No | Skip. |\n| `unii` | string | No | UNII, e.g. 362O9ITL9D. Pattern: ^ *[A-Za-z0-9]{10} *$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"disclaimer\": \"Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results ar...\",\n  \"last_updated\": \"2026-09-09\",\n  \"license\": {\n    \"attribution\": \"Data provided by the U.S. Food and Drug Administration (https://open.fda.gov): Substance data, UNII (other/substance). Use does not imply FDA endorsement.\",\n    \"name\": \"Public domain (CC0 1.0 Universal)\",\n    \"url\": \"https://open.fda.gov/license/\"\n  },\n  \"next_skip\": null,\n  \"observed_at_ms\": 1793395070816,\n  \"pagination_truncated\": false,\n  \"skip\": 0,\n  \"source_url\": \"https://api.fda.gov/other/substance.json?search=unii%3A%22362O9ITL9D%22&skip=0&limit=5\",\n  \"substances\": [\n    {\n      \"codes\": [\n        {\n          \"code\": \"N02BE01\",\n          \"code_system\": \"WHO-ATC\",\n          \"type\": \"PRIMARY\"\n        }\n      ],\n      \"definition_level\": \"COMPLETE\",\n      \"molecular_formula\": \"C8H9NO2\",\n      \"molecular_weight\": 151.1629,\n      \"name\": \"Acetaminophen\",\n      \"names\": [\n        {\n          \"name\": \"4′-Hydroxyacetanilide\",\n          \"type\": \"sys\"\n        }\n      ],\n      \"relationships\": [\n        {\n          \"name\": \"Acetaminophen\",\n          \"type\": \"ACTIVE MOIETY\",\n          \"unii\": \"362O9ITL9D\"\n        }\n      ],\n      \"smiles\": \"CC(=O)Nc1ccc(cc1)O\",\n      \"source_url\": \"https://api.fda.gov/other/substance.json?search=unii%3A%22362O9ITL9D%22&limit=1\",\n      \"stereochemistry\": \"ACHIRAL\",\n      \"substance_class\": \"chemical\",\n      \"unii\": \"362O9ITL9D\",\n      \"version\": \"163\"\n    }\n  ],\n  \"total_matching\": 1\n}\n```\n\n## Notes\n\n- Data comes from FDA and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fda/substances-substances",
+  "created_at": "2026-12-13T21:09:02.383Z"
+}

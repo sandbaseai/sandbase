@@ -1,0 +1,61 @@
+{
+  "name": "cme-group/product-search",
+  "display_name": "CME Group Product Search",
+  "type": "api",
+  "vendor": "CME Group",
+  "vendor_slug": "cme-group",
+  "description": "Start here to find the product_id for futures_quotes, futures_settlements, futures_volume and contract_specs.",
+  "tags": [
+    "api",
+    "cme-group",
+    "market-data"
+  ],
+  "capabilities": [
+    "api",
+    "cme-group",
+    "market-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/cme-group/product-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "Page."
+      },
+      "query": {
+        "type": "string",
+        "example": "fed funds",
+        "description": "Name or code substring, e.g. 'fed funds', 'sofr', 'ZQ'."
+      },
+      "page_size": {
+        "type": "number",
+        "example": 20,
+        "description": "Page size."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# CME Group Product Search API\n\nSearch CME's product slate (futures, all venues) by name or code and get numeric product ids with Globex/clearing codes, group, exchange, volume and open interest, ranked by CME's rank; paged with page / page_size.\n\n## When to use\n\nStart here to find the product_id for futures_quotes, futures_settlements, futures_volume and contract_specs.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/cme-group/product-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"fed funds\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page` | number | No | Page. |\n| `page_size` | number | No | Page size. |\n| `query` | string | Yes | Name or code substring, e.g. 'fed funds', 'sofr', 'ZQ'. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 20,\n  \"next_page\": 2,\n  \"observed_at_ms\": 1790908504083,\n  \"page\": 1,\n  \"page_total\": 91,\n  \"products\": [\n    {\n      \"cleared_as\": \"Futures\",\n      \"clearing_code\": \"FFV\",\n      \"exchange\": \"CME\",\n      \"globex_code\": \"FFV\",\n      \"group\": \"Interest Rate\",\n      \"name\": \"Fed Funds Variation Futures\",\n      \"open_interest\": 0,\n      \"product_id\": 10743,\n      \"sub_group\": \"Stirs\",\n      \"url\": \"https://www.cmegroup.com/markets/interest-rates/stirs/fed-funds-variation_contract_specifications.html\",\n      \"venues\": \"Globex ClearPort\",\n      \"volume\": 0\n    }\n  ],\n  \"query\": \"fed funds\"\n}\n```\n\n## Notes\n\n- Data comes from CME Group and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/cme-group/product-search",
+  "created_at": "2026-12-13T21:03:30.906Z"
+}

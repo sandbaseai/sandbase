@@ -1,6 +1,6 @@
 {
   "name": "ahrefs/metrics",
-  "display_name": "Ahrefs Ahrefs Site Metrics",
+  "display_name": "Ahrefs Site Metrics",
   "type": "api",
   "vendor": "Ahrefs",
   "vendor_slug": "ahrefs",

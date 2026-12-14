@@ -1,6 +1,6 @@
 {
   "name": "ahrefs/domain-rating",
-  "display_name": "Ahrefs Ahrefs Domain Rating",
+  "display_name": "Ahrefs Domain Rating",
   "type": "api",
   "vendor": "Ahrefs",
   "vendor_slug": "ahrefs",

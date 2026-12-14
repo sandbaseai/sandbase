@@ -1,0 +1,73 @@
+{
+  "name": "scrapecreators/tiktok-user-videos",
+  "display_name": "ScrapeCreators Tiktok User Videos",
+  "type": "api",
+  "vendor": "ScrapeCreators",
+  "vendor_slug": "scrapecreators",
+  "description": "Fetches videos posted by a TikTok user, sortable by latest or most popular — use this to get a creator's video feed or TikToks.",
+  "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "scrapecreators",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/scrapecreators/tiktok-user-videos"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "handle"
+    ],
+    "properties": {
+      "trim": {
+        "type": "boolean",
+        "example": false,
+        "description": "Set to true for a trimmed down version of the response."
+      },
+      "handle": {
+        "type": "string",
+        "example": "nasa",
+        "description": "TikTok handle."
+      },
+      "region": {
+        "type": "string",
+        "description": "Country code passed to the profile-feed source. Defaults to US. If a profile should have videos but returns none, try another relevant two-letter country code. Changing this value does not guarantee that region-restricted posts will appear."
+      },
+      "sort_by": {
+        "type": "string",
+        "example": "latest",
+        "description": "What to sort by."
+      },
+      "user_id": {
+        "type": "string",
+        "description": "TikTok user id. Use this for faster responses."
+      },
+      "max_cursor": {
+        "type": "string",
+        "description": "Cursor to get more videos. Get 'max_cursor' from previous response."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.002
+  },
+  "readme": "# ScrapeCreators Tiktok User Videos API\n\nOne object. Fields are the vendor's own; vendor account fields are omitted.\n\n## When to use\n\nFetches videos posted by a TikTok user, sortable by latest or most popular — use this to get a creator's video feed or TikToks. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/scrapecreators/tiktok-user-videos\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"handle\": \"nasa\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `handle` | string | Yes | TikTok handle. |\n| `user_id` | string | No | TikTok user id. Use this for faster responses. |\n| `sort_by` | string | No | What to sort by. |\n| `max_cursor` | string | No | Cursor to get more videos. Get 'max_cursor' from previous response. |\n| `region` | string | No | Country code passed to the profile-feed source. Defaults to US. If a profile should have videos but returns none, try another relevant two-letter country code. Changing this value does not guarantee that region-restricted posts will appear. |\n| `trim` | boolean | No | Set to true for a trimmed down version of the response. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"success\": false,\n  \"aweme_list\": [],\n  \"max_cursor\": 0\n}\n```\n\n## Notes\n\n- Data comes from ScrapeCreators and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/scrapecreators/tiktok-user-videos",
+  "created_at": "2026-12-13T21:13:29.709Z"
+}

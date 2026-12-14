@@ -1,0 +1,71 @@
+{
+  "name": "statcan/search-tables",
+  "display_name": "Statistics Canada Search Tables",
+  "type": "api",
+  "vendor": "Statistics Canada",
+  "vendor_slug": "statcan",
+  "description": "Start here to find the table for a topic (CPI, population estimates, labour force, farm cash receipts) or to resolve a table number; then call table_metadata for its dimensions or table_data for values.",
+  "tags": [
+    "api",
+    "statcan",
+    "economic-data"
+  ],
+  "capabilities": [
+    "api",
+    "statcan",
+    "economic-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/statcan/search-tables"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 20,
+        "description": "Limit."
+      },
+      "query": {
+        "type": "string",
+        "example": "consumer price index monthly",
+        "description": "Words to find in the table title (all must match, any order), or a table / CANSIM id."
+      },
+      "offset": {
+        "type": "number",
+        "example": 0,
+        "description": "Rows to skip; the previous page's next_offset."
+      },
+      "frequency": {
+        "type": "string",
+        "example": "Daily",
+        "description": "Only tables published at this frequency."
+      },
+      "include_archived": {
+        "type": "boolean",
+        "example": false,
+        "description": "Also return archived tables that are no longer updated."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Statistics Canada Search Tables API\n\nFind Statistics Canada data tables by words or id. Downloads the WDS table list (getAllCubesListLite, every one of ~8,300 tables, ~5 MB) and filters it client-side: every word of the query must appear in the English or French title (case and accents ignored), or the query is a table id in any spelling (18100004, 1810000401, 18-10-0004-01) or a CANSIM id (326-0020). Exact-phrase hits rank first, then current tables, then shorter titles. Archived tables are excluded unless include_archived; frequency narrows to one cadence. Each row carries the product_id that table_metadata and table_data take, the printed table number, dates, last release time and the table-viewer URL. Paged with limit/offset; no match is a valid empty result.\n\n## When to use\n\nStart here to find the table for a topic (CPI, population estimates, labour force, farm cash receipts) or to resolve a table number; then call table_metadata for its dimensions or table_data for values.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/statcan/search-tables\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"consumer price index monthly\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `frequency` | string | No | Only tables published at this frequency. |\n| `include_archived` | boolean | No | Also return archived tables that are no longer updated. |\n| `limit` | number | No | Limit. |\n| `offset` | number | No | Rows to skip; the previous page's next_offset. |\n| `query` | string | Yes | Words to find in the table title (all must match, any order), or a table / CANSIM id. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"attribution\": \"Source: Statistics Canada. Reproduced and distributed on an \\\"as is\\\" basis under the Statistics Canada Open Licence.\",\n  \"count\": 2,\n  \"frequency\": null,\n  \"include_archived\": false,\n  \"limit\": 20,\n  \"next_offset\": null,\n  \"observed_at_ms\": 1792968984749,\n  \"offset\": 0,\n  \"query\": \"consumer price index monthly\",\n  \"source_url\": \"https://www150.statcan.gc.ca/t1/wds/rest/getAllCubesListLite\",\n  \"tables\": [\n    {\n      \"archived\": false,\n      \"cansim_id\": \"326-0022\",\n      \"end_date\": \"2026-09-01\",\n      \"frequency\": \"Monthly\",\n      \"product_id\": 18100006,\n      \"release_time\": \"2026-10-19T12:30:00Z\",\n      \"start_date\": \"1992-01-01\",\n      \"subject_codes\": [\n        \"18\"\n      ],\n      \"survey_codes\": [\n        \"2301\"\n      ],\n      \"table_id\": \"18-10-0006-01\",\n      \"title_en\": \"Consumer Price Index, monthly, seasonally adjusted\",\n      \"title_fr\": \"Indice des prix à la consommation, mensuel, désaisonnalisé\",\n      \"url\": \"https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000601\"\n    }\n  ],\n  \"total_matches\": 2,\n  \"total_tables\": 8279\n}\n```\n\n## Notes\n\n- Data comes from Statistics Canada and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/statcan/search-tables",
+  "created_at": "2026-12-13T21:15:46.912Z"
+}

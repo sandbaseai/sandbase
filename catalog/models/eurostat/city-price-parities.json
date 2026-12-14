@@ -1,0 +1,67 @@
+{
+  "name": "eurostat/city-price-parities",
+  "display_name": "Eurostat City Price Parities",
+  "type": "api",
+  "vendor": "Eurostat",
+  "vendor_slug": "eurostat",
+  "description": "The 'how expensive is EU city X relative to Brussels' question at half-year granularity.",
+  "tags": [
+    "api",
+    "eurostat",
+    "economic-data"
+  ],
+  "capabilities": [
+    "api",
+    "eurostat",
+    "economic-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/eurostat/city-price-parities"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "since": {
+        "type": "string",
+        "description": "First half-year period to include (2025-S1). Pattern: ^[0-9]{4}-S[12]$."
+      },
+      "until": {
+        "type": "string",
+        "description": "Pattern: ^[0-9]{4}-S[12]$."
+      },
+      "cities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "geo codes of the dataset (BE_CAP, DE_CAP, FR_CAP, ...). Omit for all cities."
+      },
+      "coicop": {
+        "type": "string",
+        "example": "TOTAL",
+        "description": "TOTAL or TOT_X_CP041_042 (total except actual rents)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Eurostat City Price Parities API\n\nSemi-annual purchasing power parities for 33 EU/UK capital and duty-station cities relative to Brussels (= 1) from dataset prc_colc_ppptot: the only city-level price comparison Eurostat posts. It is the staff-remuneration correction-coefficient dataset (COICOP TOTAL or TOTAL except actual rents), not a general consumer price level index. City codes are Eurostat geo codes such as BE_CAP (Brussels), DE_CAP (Berlin), DE_DEL2 (Munich), FR_CAP (Paris), IT_DEL (Varese), NL_DEL (Den Haag).\n\n## When to use\n\nThe 'how expensive is EU city X relative to Brussels' question at half-year granularity. Omit cities for all 33; use since/until for a period range.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/eurostat/city-price-parities\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cities` | array<string> | No | geo codes of the dataset (BE_CAP, DE_CAP, FR_CAP, ...). Omit for all cities. |\n| `coicop` | string | No | TOTAL or TOT_X_CP041_042 (total except actual rents). |\n| `since` | string | No | First half-year period to include (2025-S1). Pattern: ^[0-9]{4}-S[12]$. |\n| `until` | string | No | Pattern: ^[0-9]{4}-S[12]$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"coicop\": \"TOTAL\",\n  \"coicop_label\": \"Total\",\n  \"count\": 2,\n  \"dataset\": \"prc_colc_ppptot\",\n  \"observed_at_ms\": 1790272641302,\n  \"rows\": [\n    {\n      \"city_code\": \"DE_CAP\",\n      \"city_label\": \"Berlin\",\n      \"index_brussels_1\": 1.027,\n      \"period\": \"2025-S2\",\n      \"status\": null\n    }\n  ],\n  \"source_url\": \"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_colc_ppptot?coicop=TOTAL&geo=DE_CAP&geo=FR_CAP&sinceTimePeriod=2025-S1&lang=en\",\n  \"title\": \"Purchasing Power Parities in the European Union (Duty stations) - index (Brussels = 1)\",\n  \"updated\": \"2026-06-17T23:00:00+0200\",\n  \"url\": \"https://ec.europa.eu/eurostat/databrowser/view/prc_colc_ppptot/default/table?lang=en\"\n}\n```\n\n## Notes\n\n- Data comes from Eurostat and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/eurostat/city-price-parities",
+  "created_at": "2026-12-13T21:04:28.009Z"
+}

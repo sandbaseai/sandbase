@@ -1,0 +1,51 @@
+{
+  "name": "upspring/advertisers-brief",
+  "display_name": "Upspring Advertisers Brief",
+  "type": "api",
+  "vendor": "Upspring",
+  "vendor_slug": "upspring",
+  "description": "Use for a brand's ad strategy at a glance: size grades, Facebook and Instagram followers, Reddit sentiment, its creative fingerprint (personas, mechanisms, hooks, media mix, funnel), hook themes and its top ads.",
+  "tags": [
+    "api",
+    "upspring",
+    "ads"
+  ],
+  "capabilities": [
+    "api",
+    "upspring",
+    "ads"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/upspring/advertisers-brief"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "<id>",
+        "description": "Advertiser id from advertisers/search, advertisers/by-domain or an ad's advertiser.id. It is the brand's Facebook page id."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.1
+  },
+  "readme": "# Upspring Advertisers Brief API\n\n{data: brief}. status is ready, pending (partial: poll again after refetch_after seconds) or unavailable (minimal {domain, status}, not charged). Fields of a ready brief can still fill in over time.\n\n## When to use\n\nUse for a brand's ad strategy at a glance: size grades, Facebook and Instagram followers, Reddit sentiment, its creative fingerprint (personas, mechanisms, hooks, media mix, funnel), hook themes and its top ads.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/upspring/advertisers-brief\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"<id>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | Advertiser id from advertisers/search, advertisers/by-domain or an ad's advertiser.id. It is the brand's Facebook page id. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"id\": \"<id>\",\n    \"name\": \"<name>\",\n    \"status\": \"<status>\",\n    \"refetch_after\": 0,\n    \"domain\": \"<domain>\",\n    \"vertical\": {},\n    \"category\": {},\n    \"summary\": {},\n    \"enrichment\": {},\n    \"grades_by_country\": {},\n    \"countries\": [],\n    \"active_ads_by_country\": {},\n    \"business_profile\": {},\n    \"keywords\": {},\n    \"landing_page_types\": [],\n    \"marketing_stack\": {},\n    \"social\": {},\n    \"reddit\": {},\n    \"signals\": {},\n    \"hook_themes\": [],\n    \"top_ads\": []\n  }\n}\n```\n\n## Notes\n\n- Data comes from Upspring and is returned as the source publishes it.\n\n## Pricing\n\n$0.1 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/upspring/advertisers-brief",
+  "created_at": "2026-12-13T21:15:45.368Z"
+}

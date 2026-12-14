@@ -1,0 +1,97 @@
+{
+  "name": "cme-group/trading-hours-search",
+  "display_name": "CME Group Trading Hours Search",
+  "type": "api",
+  "vendor": "CME Group",
+  "vendor_slug": "cme-group",
+  "description": "To find CME products (including options, which product_search omits) and their trading hours for a date window in one call, or to discover product ids for trading_hours_by_product.",
+  "tags": [
+    "api",
+    "cme-group",
+    "market-data"
+  ],
+  "capabilities": [
+    "api",
+    "cme-group",
+    "market-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/cme-group/trading-hours-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "from"
+    ],
+    "properties": {
+      "to": {
+        "type": "string",
+        "description": "Last calendar day (inclusive); defaults to `from`. At most 366 days after `from`. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "from": {
+        "type": "string",
+        "description": "First calendar day of the window (YYYY-MM-DD). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "Page."
+      },
+      "sort": {
+        "type": "string",
+        "example": "most-active",
+        "description": "Sort."
+      },
+      "query": {
+        "type": "string",
+        "description": "Optional product name or Globex code substring, e.g. 'gold', 'fed funds', 'ES'."
+      },
+      "exchange": {
+        "type": "string",
+        "description": "Exchange code: CBOT, CME, COMEX, DME or NYMEX (trading_hours_holidays.exchanges)."
+      },
+      "page_size": {
+        "type": "number",
+        "example": 20,
+        "description": "Page size."
+      },
+      "cleared_as": {
+        "type": "string",
+        "example": "Futures",
+        "description": "Restrict to futures or to options; both when omitted."
+      },
+      "sub_group_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Sub-group id from trading_hours_holidays.asset_classes[].sub_groups (e.g. 35 = Precious)."
+      },
+      "asset_class_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Asset class id from trading_hours_holidays.asset_classes (e.g. 8 = Metals, 1 = Interest Rate)."
+      },
+      "sort_ascending": {
+        "type": "boolean",
+        "example": false,
+        "description": "Sort ascending."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# CME Group Trading Hours Search API\n\nList CME products (futures and options, all exchanges) with their Globex trading-hours events over a calendar-date window, filtered by name/code substring, Futures/Options, exchange, asset class and sub-group, and sorted by CME's most-active rank or by name; paged with page / page_size. Each product carries the same per-day event schedule as trading_hours_by_product. Use the three-day holiday window (start_period..end_period from trading_hours_holidays) to see holiday hours across a market segment.\n\n## When to use\n\nTo find CME products (including options, which product_search omits) and their trading hours for a date window in one call, or to discover product ids for trading_hours_by_product.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/cme-group/trading-hours-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"from\": \"2026-10-11\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `asset_class_id` | number | No | Asset class id from trading_hours_holidays.asset_classes (e.g. 8 = Metals, 1 = Interest Rate). |\n| `cleared_as` | string | No | Restrict to futures or to options; both when omitted. |\n| `exchange` | string | No | Exchange code: CBOT, CME, COMEX, DME or NYMEX (trading_hours_holidays.exchanges). |\n| `from` | string | Yes | First calendar day of the window (YYYY-MM-DD). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `page` | number | No | Page. |\n| `page_size` | number | No | Page size. |\n| `query` | string | No | Optional product name or Globex code substring, e.g. 'gold', 'fed funds', 'ES'. |\n| `sort` | string | No | Sort. |\n| `sort_ascending` | boolean | No | Sort ascending. |\n| `sub_group_id` | number | No | Sub-group id from trading_hours_holidays.asset_classes[].sub_groups (e.g. 35 = Precious). |\n| `to` | string | No | Last calendar day (inclusive); defaults to `from`. At most 366 days after `from`. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"asset_class_id\": null,\n  \"cleared_as\": \"Futures\",\n  \"count\": 7,\n  \"exchange\": null,\n  \"from\": \"2026-11-25\",\n  \"next_page\": 2,\n  \"observed_at_ms\": 1793970954232,\n  \"page\": 1,\n  \"page_size\": 7,\n  \"page_total\": 3,\n  \"products\": [\n    {\n      \"cleared_as\": \"Futures\",\n      \"contract_spec_url\": \"https://www.cmegroup.com/markets/metals/precious/gold_contract_specifications.html\",\n      \"event_day_count\": 3,\n      \"globex\": \"GC\",\n      \"name\": \"Gold Futures\",\n      \"product_group\": \"GC\",\n      \"product_id\": 437,\n      \"schedules\": [\n        {\n          \"event_count\": 3,\n          \"event_date\": \"2026-11-25\",\n          \"events\": [\n            {\n              \"at\": \"2026-11-25T16:00:00-06:00\",\n              \"time\": \"16:00\",\n              \"trading_date\": \"2026-11-25\",\n              \"type\": \"closed\"\n            }\n          ],\n          \"group_code\": \"GC\"\n        }\n      ]\n    }\n  ],\n  \"query\": \"gold\",\n  \"sort\": \"most-active\",\n  \"sort_ascending\": true,\n  \"source_url\": \"https://www.cmegroup.com/trading-hours.html\",\n  \"sub_group_id\": null,\n  \"timezone\": \"America/Chicago\",\n  \"to\": \"2026-11-27\",\n  \"total\": 17\n}\n```\n\n## Notes\n\n- Data comes from CME Group and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/cme-group/trading-hours-search",
+  "created_at": "2026-12-13T21:03:35.238Z"
+}

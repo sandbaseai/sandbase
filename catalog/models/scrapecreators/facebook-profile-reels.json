@@ -1,0 +1,59 @@
+{
+  "name": "scrapecreators/facebook-profile-reels",
+  "display_name": "ScrapeCreators Facebook Profile Reels",
+  "type": "api",
+  "vendor": "ScrapeCreators",
+  "vendor_slug": "scrapecreators",
+  "description": "Fetches up to 10 reels per request from a public Facebook page.",
+  "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "scrapecreators",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/scrapecreators/facebook-profile-reels"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "<url>",
+        "description": "Facebook page URL."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "To paginate through to the next page."
+      },
+      "next_page_id": {
+        "type": "string",
+        "description": "To paginate through to the next page."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.002
+  },
+  "readme": "# ScrapeCreators Facebook Profile Reels API\n\nA list under reels, one row per item. The response also carries success, cursor, next_page_id. Pass back as cursor for the next page. Fields are the vendor's own; vendor account fields are omitted.\n\n## When to use\n\nFetches up to 10 reels per request from a public Facebook page. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/scrapecreators/facebook-profile-reels\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"<url>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Facebook page URL. |\n| `next_page_id` | string | No | To paginate through to the next page. |\n| `cursor` | string | No | To paginate through to the next page. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"reels\": [\n    {\n      \"id\": \"<id>\",\n      \"post_id\": \"<post_id>\",\n      \"creation_time\": \"<creation_time>\",\n      \"url\": \"<url>\",\n      \"view_count\": 0,\n      \"feedback_id\": \"<feedback_id>\",\n      \"description\": \"<description>\",\n      \"video_id\": \"<video_id>\",\n      \"thumbnail\": \"<thumbnail>\",\n      \"play_time_in_ms\": 0,\n      \"video_url\": \"<video_url>\",\n      \"music\": {},\n      \"author\": {}\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from ScrapeCreators and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/scrapecreators/facebook-profile-reels",
+  "created_at": "2026-12-13T21:13:02.432Z"
+}

@@ -1,0 +1,82 @@
+{
+  "name": "fda/records-warning-letters",
+  "display_name": "FDA Records Warning Letters",
+  "type": "api",
+  "vendor": "FDA",
+  "vendor_slug": "fda",
+  "description": "Find warning letters about a company, product, ingredient or violation type, or recent letters from one FDA center.",
+  "tags": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fda/records-warning-letters"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "skip": {
+        "type": "number",
+        "example": 0,
+        "description": "Skip."
+      },
+      "sort": {
+        "type": "string",
+        "example": "posted_desc",
+        "description": "Sort."
+      },
+      "year": {
+        "type": "number",
+        "example": 1990,
+        "description": "Letter issue year."
+      },
+      "limit": {
+        "type": "number",
+        "example": 25,
+        "description": "Limit."
+      },
+      "query": {
+        "type": "string",
+        "description": "Full-text search over company, subject and letter text, e.g. semaglutide or \"SCA Pharmaceuticals\" in double quotes for a phrase."
+      },
+      "issuing_office": {
+        "type": "string",
+        "description": "Issuing office words, e.g. Center for Drug Evaluation and Research or CDER."
+      },
+      "issued_within_days": {
+        "type": "number",
+        "example": 7,
+        "description": "Letters issued in the last 7, 30, 60 or 90 days."
+      },
+      "posted_within_days": {
+        "type": "number",
+        "example": 7,
+        "description": "Letters posted on fda.gov in the last 7, 30, 60 or 90 days."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# FDA Records Warning Letters API\n\nSearch FDA warning letters posted on fda.gov: company, letter issue and posted dates, issuing office, subject, links to any posted response or close-out letter, and a matching excerpt. Filter by full-text query (company, subject or letter text), issuing office, issue year, or letters issued or posted in the last 7, 30, 60 or 90 days. The fda.gov listing holds letters posted since January 2021; older letters are in FDA's archive and not searched.\n\n## When to use\n\nFind warning letters about a company, product, ingredient or violation type, or recent letters from one FDA center. Read a letter's full text with warning_letter.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fda/records-warning-letters\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `issued_within_days` | number | No | Letters issued in the last 7, 30, 60 or 90 days. |\n| `issuing_office` | string | No | Issuing office words, e.g. Center for Drug Evaluation and Research or CDER. |\n| `limit` | number | No | Limit. |\n| `posted_within_days` | number | No | Letters posted on fda.gov in the last 7, 30, 60 or 90 days. |\n| `query` | string | No | Full-text search over company, subject and letter text, e.g. semaglutide or \"SCA Pharmaceuticals\" in double quotes for a phrase. |\n| `skip` | number | No | Skip. |\n| `sort` | string | No | Sort. |\n| `year` | number | No | Letter issue year. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"letters\": [\n    {\n      \"closeout_letter\": null,\n      \"company_name\": \"SCA Pharmaceuticals, LLC\",\n      \"excerpt\": \"… SCA Pharmaceuticals, LLC … WARNING LETTER WL # 724202 September … 30, 2025, an FDA investigator inspected your facility, SCA Pharmaceuticals, LLC located a...\",\n      \"issuing_office\": \"Center for Drug Evaluation and Research (CDER)\",\n      \"letter_id\": \"sca-pharmaceuticals-llc-724202-09142026\",\n      \"letter_issue_date\": \"2026-09-14\",\n      \"posted_date\": \"2026-10-13\",\n      \"response_letter\": null,\n      \"subject\": \"CGMP/Finished Pharmaceuticals/Adulterated\",\n      \"url\": \"https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/sca-pharmaceuticals-llc-724202-09142026\"\n    }\n  ],\n  \"next_skip\": null,\n  \"observed_at_ms\": 1792445847163,\n  \"pagination_truncated\": false,\n  \"skip\": 0,\n  \"source_url\": \"https://www.fda.gov/datatables/views/ajax?_drupal_ajax=1&_wrapper_format=drupal_ajax&pager_element=0&view_args=&view_base_path=inspections-compliance-enforce...\",\n  \"total_matching\": 1\n}\n```\n\n## Notes\n\n- Data comes from FDA and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fda/records-warning-letters",
+  "created_at": "2026-12-13T21:09:01.221Z"
+}

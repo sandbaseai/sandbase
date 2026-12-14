@@ -1,0 +1,60 @@
+{
+  "name": "npm/search-packages",
+  "display_name": "npm Search Packages",
+  "type": "api",
+  "vendor": "npm",
+  "vendor_slug": "npm",
+  "description": "Find npm packages by words, keyword, author or scope before looking one up by name; the registry returns up to 250 hits per page and reports the total.",
+  "tags": [
+    "api",
+    "npm",
+    "package-registry"
+  ],
+  "capabilities": [
+    "api",
+    "npm",
+    "package-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/npm/search-packages"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "size": {
+        "type": "number",
+        "example": 20,
+        "description": "Hits per page (registry maximum 250)."
+      },
+      "query": {
+        "type": "string",
+        "example": "keywords:cli author:sindresorhus",
+        "description": "Search text; qualifiers such as `keywords:cli author:sindresorhus` are passed through unchanged."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "`next_cursor` from a previous page (the registry `from` offset). Pattern: ^[0-9]+$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# npm Search Packages API\n\nFull-text package search on the npm registry (`registry.npmjs.org/-/v1/search`): every hit with its latest version, description, keywords, license, publisher and maintainers, post date, links, weekly and monthly downloads, dependents count and npm's quality/popularity/maintenance score. Supports the registry's query qualifiers (`keywords:cli`, `author:sindresorhus`, `scope:types`, `not:deprecated`, `is:unstable`). Pages of `size` hits; `cursor` is the offset of the next page.\n\n## When to use\n\nFind npm packages by words, keyword, author or scope before looking one up by name; the registry returns up to 250 hits per page and reports the total.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/npm/search-packages\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"keywords:cli author:sindresorhus\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cursor` | string | No | `next_cursor` from a previous page (the registry `from` offset). Pattern: ^[0-9]+$. |\n| `query` | string | Yes | Search text; qualifiers such as `keywords:cli author:sindresorhus` are passed through unchanged. |\n| `size` | number | No | Hits per page (registry maximum 250). |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"observed_at_ms\": 1790282701720,\n  \"query\": \"express\",\n  \"results\": [\n    {\n      \"dependents\": 108113,\n      \"description\": \"Fast, unopinionated, minimalist web framework\",\n      \"downloads\": {\n        \"monthly\": 459614879,\n        \"weekly\": 101489586\n      },\n      \"insecure\": false,\n      \"keywords\": [\n        \"express\"\n      ],\n      \"license\": \"MIT\",\n      \"links\": {\n        \"bugs\": \"https://github.com/expressjs/express/issues\",\n        \"homepage\": \"https://expressjs.com/\",\n        \"npm\": \"https://www.npmjs.com/package/express\",\n        \"repository\": \"git+https://github.com/expressjs/express.git\"\n      },\n      \"maintainers\": [\n        \"wesleytodd\"\n      ],\n      \"name\": \"express\",\n      \"published_at\": \"2025-12-01T20:49:43.268Z\",\n      \"publisher\": \"jonchurch\",\n      \"score\": {\n        \"final\": 2375.884,\n        \"maintenance\": 1,\n        \"popularity\": 1,\n        \"quality\": 1\n      },\n      \"version\": \"5.2.1\"\n    }\n  ],\n  \"source_url\": \"https://registry.npmjs.org/-/v1/search?text=express&size=5&from=0\",\n  \"total\": 75961\n}\n```\n\n## Notes\n\n- Data comes from npm and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/npm/search-packages",
+  "created_at": "2026-12-13T21:09:01.611Z"
+}

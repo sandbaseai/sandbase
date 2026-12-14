@@ -1,0 +1,71 @@
+{
+  "name": "coinbase-exchange/list-volume-summary",
+  "display_name": "Coinbase Exchange List Volume Summary",
+  "type": "api",
+  "vendor": "Coinbase Exchange",
+  "vendor_slug": "coinbase-exchange",
+  "description": "Rank or screen markets by volume, or check whether a pair trades on the spot book, RFQ or conversions.",
+  "tags": [
+    "api",
+    "coinbase-exchange",
+    "crypto"
+  ],
+  "capabilities": [
+    "api",
+    "coinbase-exchange",
+    "crypto"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/coinbase-exchange/list-volume-summary"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 100,
+        "description": "Rows per page (client-side paging; the exchange returns the whole list)."
+      },
+      "query": {
+        "type": "string",
+        "description": "Case-insensitive substring match on the id, display name, base or quote currency."
+      },
+      "offset": {
+        "type": "number",
+        "example": 0,
+        "description": "Rows to skip; use `next_offset` from the previous page."
+      },
+      "market_type": {
+        "type": "string",
+        "example": "spot",
+        "description": "Keep only markets whose `market_types` include this value."
+      },
+      "base_currency": {
+        "type": "string",
+        "description": "Currency code, e.g. `USD`, `BTC`. Case-insensitive. Pattern: ^[A-Za-z0-9]{1,20}$."
+      },
+      "quote_currency": {
+        "type": "string",
+        "description": "Currency code, e.g. `USD`, `BTC`. Case-insensitive. Pattern: ^[A-Za-z0-9]{1,20}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Coinbase Exchange List Volume Summary API\n\n24-hour and 30-day traded volume for every Coinbase Exchange market (`GET /products/volume-summary`, ~3100 rows including RFQ-only and conversion markets), with client-side filters on market type, base/quote currency and a free-text match, sorted by id and paged.\n\n## When to use\n\nRank or screen markets by volume, or check whether a pair trades on the spot book, RFQ or conversions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/coinbase-exchange/list-volume-summary\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `base_currency` | string | No | Currency code, e.g. `USD`, `BTC`. Case-insensitive. Pattern: ^[A-Za-z0-9]{1,20}$. |\n| `limit` | number | No | Rows per page (client-side paging; the exchange returns the whole list). |\n| `market_type` | string | No | Keep only markets whose `market_types` include this value. |\n| `offset` | number | No | Rows to skip; use `next_offset` from the previous page. |\n| `query` | string | No | Case-insensitive substring match on the id, display name, base or quote currency. |\n| `quote_currency` | string | No | Currency code, e.g. `USD`, `BTC`. Case-insensitive. Pattern: ^[A-Za-z0-9]{1,20}$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 5,\n  \"markets\": [\n    {\n      \"base_currency\": \"BTC\",\n      \"conversion_volume_24hour\": \"0\",\n      \"conversion_volume_30day\": \"0\",\n      \"display_name\": \"BTC-EUR\",\n      \"id\": \"BTC-EUR\",\n      \"market_types\": [\n        \"spot\"\n      ],\n      \"quote_currency\": \"EUR\",\n      \"rfq_volume_24hour\": \"6.386197\",\n      \"rfq_volume_30day\": \"226.455482\",\n      \"spot_volume_24hour\": \"206.26514919\",\n      \"spot_volume_30day\": \"7280.79231347\"\n    }\n  ],\n  \"next_offset\": null,\n  \"observed_at_ms\": 1790268854011,\n  \"query\": {\n    \"base_currency\": \"BTC\",\n    \"limit\": 10,\n    \"market_type\": \"spot\",\n    \"offset\": 0,\n    \"query\": null,\n    \"quote_currency\": null\n  },\n  \"source_url\": \"https://api.exchange.coinbase.com/products/volume-summary\",\n  \"total_count\": 5\n}\n```\n\n## Notes\n\n- Data comes from Coinbase Exchange and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/coinbase-exchange/list-volume-summary",
+  "created_at": "2026-12-13T21:03:52.652Z"
+}

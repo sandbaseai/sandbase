@@ -1,0 +1,71 @@
+{
+  "name": "coinbase-exchange/list-products",
+  "display_name": "Coinbase Exchange List Products",
+  "type": "api",
+  "vendor": "Coinbase Exchange",
+  "vendor_slug": "coinbase-exchange",
+  "description": "Find the `product_id` (e.g.",
+  "tags": [
+    "api",
+    "coinbase-exchange",
+    "crypto"
+  ],
+  "capabilities": [
+    "api",
+    "coinbase-exchange",
+    "crypto"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/coinbase-exchange/list-products"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 100,
+        "description": "Rows per page (client-side paging; the exchange returns the whole list)."
+      },
+      "query": {
+        "type": "string",
+        "description": "Case-insensitive substring match on the id, display name, base or quote currency."
+      },
+      "offset": {
+        "type": "number",
+        "example": 0,
+        "description": "Rows to skip; use `next_offset` from the previous page."
+      },
+      "status": {
+        "type": "string",
+        "example": "all",
+        "description": "Filter on the exchange status; `all` includes delisted pairs."
+      },
+      "base_currency": {
+        "type": "string",
+        "description": "Currency code, e.g. `USD`, `BTC`. Case-insensitive. Pattern: ^[A-Za-z0-9]{1,20}$."
+      },
+      "quote_currency": {
+        "type": "string",
+        "description": "Currency code, e.g. `USD`, `BTC`. Case-insensitive. Pattern: ^[A-Za-z0-9]{1,20}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Coinbase Exchange List Products API\n\nList Coinbase Exchange trading pairs (`GET /products`) with client-side filters on base/quote currency, status and a free-text match, sorted by id and paged with limit/offset. Each product carries its increments, minimum funds, status and trading flags. This is the discovery step for every `product_id`.\n\n## When to use\n\nFind the `product_id` (e.g. `BTC-USD`) for tickers, order books, trades and candles, or list every market quoted in a currency.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/coinbase-exchange/list-products\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `base_currency` | string | No | Currency code, e.g. `USD`, `BTC`. Case-insensitive. Pattern: ^[A-Za-z0-9]{1,20}$. |\n| `limit` | number | No | Rows per page (client-side paging; the exchange returns the whole list). |\n| `offset` | number | No | Rows to skip; use `next_offset` from the previous page. |\n| `query` | string | No | Case-insensitive substring match on the id, display name, base or quote currency. |\n| `quote_currency` | string | No | Currency code, e.g. `USD`, `BTC`. Case-insensitive. Pattern: ^[A-Za-z0-9]{1,20}$. |\n| `status` | string | No | Filter on the exchange status; `all` includes delisted pairs. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 5,\n  \"next_offset\": null,\n  \"observed_at_ms\": 1790268766109,\n  \"products\": [\n    {\n      \"auction_mode\": false,\n      \"base_currency\": \"BTC\",\n      \"base_increment\": \"0.00000001\",\n      \"cancel_only\": false,\n      \"display_name\": \"BTC-EUR\",\n      \"fx_stablecoin\": false,\n      \"high_bid_limit_percentage\": null,\n      \"id\": \"BTC-EUR\",\n      \"limit_only\": false,\n      \"margin_enabled\": false,\n      \"max_slippage_percentage\": \"0.03000000\",\n      \"min_market_funds\": \"0.84\",\n      \"post_only\": false,\n      \"quote_currency\": \"EUR\",\n      \"quote_increment\": \"0.01\",\n      \"status\": \"online\",\n      \"status_message\": null,\n      \"trading_disabled\": false,\n      \"url\": \"https://api.exchange.coinbase.com/products/BTC-EUR\"\n    }\n  ],\n  \"query\": {\n    \"base_currency\": \"BTC\",\n    \"limit\": 100,\n    \"offset\": 0,\n    \"query\": null,\n    \"quote_currency\": null,\n    \"status\": \"online\"\n  },\n  \"source_url\": \"https://api.exchange.coinbase.com/products\",\n  \"total_count\": 5\n}\n```\n\n## Notes\n\n- Data comes from Coinbase Exchange and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/coinbase-exchange/list-products",
+  "created_at": "2026-12-13T21:03:50.414Z"
+}

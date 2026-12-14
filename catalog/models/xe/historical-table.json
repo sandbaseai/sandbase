@@ -1,0 +1,66 @@
+{
+  "name": "xe/historical-table",
+  "display_name": "XE Currency Historical Table",
+  "type": "api",
+  "vendor": "XE",
+  "vendor_slug": "xe",
+  "description": "What a rate was on a given day, or a whole day's table.",
+  "tags": [
+    "api",
+    "xe",
+    "market-data"
+  ],
+  "capabilities": [
+    "api",
+    "xe",
+    "market-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/xe/historical-table"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "base",
+      "date"
+    ],
+    "properties": {
+      "base": {
+        "type": "string",
+        "example": "USD",
+        "description": "Base currency code."
+      },
+      "date": {
+        "type": "string",
+        "description": "Calendar date, YYYY-MM-DD. Pattern: ^\\d{4}-\\d{2}-\\d{2}$."
+      },
+      "quotes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Only these quote currencies."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# XE Currency Historical Table API\n\nXE's historical rate table for a base currency as of a past date (UTC close, the page's `timestamp` says when): one row per currency with the rate (units per 1 `base`), its inverse and the currency's encyclopedia slug, plus the central-bank policy rates XE lists beside the table. An unknown currency or a date outside XE's series is `not_found`. `quotes` restricts the rows.\n\n## When to use\n\nWhat a rate was on a given day, or a whole day's table. For a time series of one pair use rate_history.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/xe/historical-table\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"base\": \"USD\", \"date\": \"2026-09-15\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `base` | string | Yes | Base currency code. |\n| `date` | string | Yes | Calendar date, YYYY-MM-DD. Pattern: ^\\d{4}-\\d{2}-\\d{2}$. |\n| `quotes` | array<string> | No | Only these quote currencies. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"base\": \"USD\",\n  \"central_bank_rates\": [\n    {\n      \"currency\": \"JPY\",\n      \"rate_percent\": 0.75,\n      \"slug\": \"jpy-japanese-yen\"\n    }\n  ],\n  \"count\": 4,\n  \"date\": \"2026-09-15\",\n  \"observed_at_ms\": 1791138139144,\n  \"rate_timestamp\": \"2026-09-15T16:00:00Z\",\n  \"rates\": [\n    {\n      \"currency\": \"EUR\",\n      \"inverse\": 1.1542064070309253,\n      \"rate\": 0.8663961609539103,\n      \"slug\": \"eur-euro\"\n    }\n  ],\n  \"source_url\": \"https://www.xe.com/en-us/currencytables/?from=USD&date=2026-09-15\"\n}\n```\n\n## Notes\n\n- Data comes from XE Currency and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/xe/historical-table",
+  "created_at": "2026-12-13T21:17:50.47Z"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "xe/list-currencies",
+  "display_name": "XE Currency List Currencies",
+  "type": "api",
+  "vendor": "XE",
+  "vendor_slug": "xe",
+  "description": "Discover valid codes and slugs before calling the other functions.",
+  "tags": [
+    "api",
+    "xe",
+    "market-data"
+  ],
+  "capabilities": [
+    "api",
+    "xe",
+    "market-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/xe/list-currencies"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# XE Currency List Currencies API\n\nEvery currency in XE's encyclopedia index (about 180 ISO currencies, metals and crypto): code, encyclopedia slug (the `currency_profile` identifier), XE's popularity rank and the index group, sorted by code; plus XE's `popular` shortlist in its order.\n\n## When to use\n\nDiscover valid codes and slugs before calling the other functions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/xe/list-currencies\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 180,\n  \"currencies\": [\n    {\n      \"code\": \"ADA\",\n      \"group\": \"A\",\n      \"popularity\": 172,\n      \"slug\": \"ada-cardano\"\n    }\n  ],\n  \"observed_at_ms\": 1791138166820,\n  \"popular\": [\n    \"USD\"\n  ],\n  \"source_url\": \"https://www.xe.com/en-us/currency/\"\n}\n```\n\n## Notes\n\n- Data comes from XE Currency and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/xe/list-currencies",
+  "created_at": "2026-12-13T21:17:51.595Z"
+}

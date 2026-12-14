@@ -1,0 +1,94 @@
+{
+  "name": "opensanctions/search-entities",
+  "display_name": "OpenSanctions Search Entities",
+  "type": "api",
+  "vendor": "OpenSanctions",
+  "vendor_slug": "opensanctions",
+  "description": "Start here to find an entity_id for get_entity, or to browse a dataset or program with filters only (no q).",
+  "tags": [
+    "api",
+    "opensanctions",
+    "screening"
+  ],
+  "capabilities": [
+    "api",
+    "opensanctions",
+    "screening"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/opensanctions/search-entities"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "q": {
+        "type": "string",
+        "description": "Free-text name query. Optional when at least one filter is given."
+      },
+      "scope": {
+        "type": "string",
+        "description": "Dataset or collection to search within (default: the site's 'default' collection). Pattern: ^[a-z0-9_]{2,80}$."
+      },
+      "schema": {
+        "type": "string",
+        "description": "FollowTheMoney schema name: Person, Company, Organization, LegalEntity, PublicBody, Vessel, Airplane, Address, CryptoWallet, Security. Pattern: ^[A-Z][A-Za-z]{2,40}$."
+      },
+      "topics": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "FollowTheMoney topic codes, e.g. sanction, sanction.linked, role.pep, role.rca, poi, wanted, crime, debarment, export.control. Several values are combined with AND by the site (an entity must carry every listed topic), never OR: for any-of screening make one call per topic."
+      },
+      "datasets": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Restrict to entities present in these dataset names (us_ofac_sdn, eu_fsf, wikidata, ...). Several values are combined with AND by the site (the entity must appear in every listed dataset), never OR."
+      },
+      "countries": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Lower-case country codes as OpenSanctions uses them, including historic/territory codes (ru, ua, suhh, ua-cri, eu). Several values are combined with AND by the site (the entity must be linked to every listed country), never OR."
+      },
+      "program_id": {
+        "type": "string",
+        "description": "Sanctions program code (EU-UKR, US-IRAN, GB-RUS, ...); sent as filter=properties.programId:<id>. Pattern: ^[A-Z0-9][A-Z0-9-]{1,40}$."
+      },
+      "continuation": {
+        "type": "string",
+        "description": "Value of next_continuation from a previous page (the site's offset). Pattern: ^[0-9]{1,6}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# OpenSanctions Search Entities API\n\nSearch OpenSanctions entities (people, companies, vessels, ...) by name with optional topic, country, dataset, schema and sanctions-program filters. Returns one page of 25 results with the total count, the facet counts the site shows (topics, datasets, countries) and an offset continuation.\n\n## When to use\n\nStart here to find an entity_id for get_entity, or to browse a dataset or program with filters only (no q).\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/opensanctions/search-entities\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `continuation` | string | No | Value of next_continuation from a previous page (the site's offset). Pattern: ^[0-9]{1,6}$. |\n| `countries` | array<string> | No | Lower-case country codes as OpenSanctions uses them, including historic/territory codes (ru, ua, suhh, ua-cri, eu). Several values are combined with AND by the site (the entity must be linked to every listed country), never OR. |\n| `datasets` | array<string> | No | Restrict to entities present in these dataset names (us_ofac_sdn, eu_fsf, wikidata, ...). Several values are combined with AND by the site (the entity must appear in every listed dataset), never OR. |\n| `program_id` | string | No | Sanctions program code (EU-UKR, US-IRAN, GB-RUS, ...); sent as filter=properties.programId:<id>. Pattern: ^[A-Z0-9][A-Z0-9-]{1,40}$. |\n| `q` | string | No | Free-text name query. Optional when at least one filter is given. |\n| `schema` | string | No | FollowTheMoney schema name: Person, Company, Organization, LegalEntity, PublicBody, Vessel, Airplane, Address, CryptoWallet, Security. Pattern: ^[A-Z][A-Za-z]{2,40}$. |\n| `scope` | string | No | Dataset or collection to search within (default: the site's 'default' collection). Pattern: ^[a-z0-9_]{2,80}$. |\n| `topics` | array<string> | No | FollowTheMoney topic codes, e.g. sanction, sanction.linked, role.pep, role.rca, poi, wanted, crime, debarment, export.control. Several values are combined with AND by the site (an entity must carry every listed topic), never OR: for any-of screening make one call per topic. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"api_equivalent_url\": \"https://api.opensanctions.org/search/default?q=Vladimir%20Putin&topics=sanction\",\n  \"data_current_as_of\": \"2026-10-04T17:41:04\",\n  \"facets\": {\n    \"countries\": [\n      {\n        \"count\": 496,\n        \"id\": \"ru\",\n        \"label\": \"Russia\"\n      }\n    ],\n    \"datasets\": [\n      {\n        \"count\": 482,\n        \"id\": \"ua_nsdc_sanctions\",\n        \"label\": \"Ukraine NSDC State Register of Sanctions\"\n      }\n    ],\n    \"topics\": [\n      {\n        \"count\": 472,\n        \"id\": \"poi\",\n        \"label\": \"Person of interest\"\n      }\n    ]\n  },\n  \"next_continuation\": \"25\",\n  \"observed_at_ms\": 1791150978072,\n  \"offset\": 0,\n  \"page_size\": 25,\n  \"results\": [\n    {\n      \"country_names\": [\n        \"Russia\"\n      ],\n      \"entity_id\": \"Q7747\",\n      \"name\": \"Vladimir Putin\",\n      \"schema_label\": \"Person\",\n      \"topic_labels\": [\n        \"Export controlled\"\n      ],\n      \"url\": \"https://www.opensanctions.org/entities/Q7747/\"\n    }\n  ],\n  \"source_url\": \"https://www.opensanctions.org/search/?q=Vladimir+Putin&topics=sanction\",\n  \"total\": 503\n}\n```\n\n## Notes\n\n- Data comes from OpenSanctions and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/opensanctions/search-entities",
+  "created_at": "2026-12-13T21:13:53.108Z"
+}

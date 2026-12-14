@@ -1,0 +1,62 @@
+{
+  "name": "fda/records-device-clearances",
+  "display_name": "FDA Records Device Clearances",
+  "type": "api",
+  "vendor": "FDA",
+  "vendor_slug": "fda",
+  "description": "Search device 510(k) submission decision records and resolve a k_number.",
+  "tags": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fda/records-device-clearances"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "skip": {
+        "type": "number",
+        "example": 0,
+        "description": "Skip."
+      },
+      "limit": {
+        "type": "number",
+        "example": 5,
+        "description": "Limit."
+      },
+      "query": {
+        "type": "string",
+        "description": "Plain openFDA search expression, e.g. product_description:aspirin or report_date:[20250101 TO 20251231]. Use spaces around AND, OR and TO; do not URL-encode the expression or use + as a space. Literal plus signs are preserved. Mutually exclusive with record_id. Omit both to browse source default order."
+      },
+      "record_id": {
+        "type": "string",
+        "description": "Source identifier returned by this dataset. Exact quoted lookup; mutually exclusive with query. Pattern: ^[A-Za-z0-9-]{1,100}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# FDA Records Device Clearances API\n\nSearch device 510(k) submission decision records and resolve a k_number. Preserve decision_code and decision_date; do not equate every returned submission with clearance or PMA approval.\n\n## When to use\n\nSearch device 510(k) submission decision records and resolve a k_number. Preserve decision_code and decision_date; do not equate every returned submission with clearance or PMA approval.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fda/records-device-clearances\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | number | No | Limit. |\n| `query` | string | No | Plain openFDA search expression, e.g. product_description:aspirin or report_date:[20250101 TO 20251231]. Use spaces around AND, OR and TO; do not URL-encode the expression or use + as a space. Literal plus signs are preserved. Mutually exclusive with record_id. Omit both to browse source default order. |\n| `record_id` | string | No | Source identifier returned by this dataset. Exact quoted lookup; mutually exclusive with query. Pattern: ^[A-Za-z0-9-]{1,100}$. |\n| `skip` | number | No | Skip. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"dataset\": \"device_clearances\",\n  \"disclaimer\": \"Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results ar...\",\n  \"last_updated\": \"2026-09-07\",\n  \"next_skip\": 1,\n  \"observed_at_ms\": 1789509514341,\n  \"pagination_truncated\": false,\n  \"records\": [\n    {\n      \"data\": {\n        \"address_1\": \"9705 International Ct. N.\",\n        \"address_2\": \"\",\n        \"advisory_committee\": \"\",\n        \"advisory_committee_description\": \"Unknown\",\n        \"applicant\": \"Bioderm, Inc.\",\n        \"city\": \"St. Petersburg\",\n        \"clearance_type\": \"Traditional\",\n        \"contact\": \"MARIE B TEIXEIRA\",\n        \"country_code\": \"US\",\n        \"date_received\": \"1998-08-21\",\n        \"decision_code\": \"SESE\",\n        \"decision_date\": \"1998-10-13\",\n        \"decision_description\": \"Substantially Equivalent\",\n        \"device_name\": \"BTF THIN FILM WOUND DRESSING\",\n        \"expedited_review_flag\": \"\",\n        \"k_number\": \"K982939\",\n        \"openfda\": {\n          \"device_class\": \"U\",\n          \"device_name\": \"Dressing, Wound And Burn, Occlusive\",\n          \"fei_number\": [\n            \"3014562978\"\n          ],\n          \"medical_specialty_description\": \"Unknown\",\n          \"registration_number\": [\n            \"3014562978\"\n          ],\n          \"regulation_number\": \"\"\n        },\n        \"postal_code\": \"33716\",\n        \"product_code\": \"MGP\",\n        \"review_advisory_committee\": \"SU\",\n        \"state\": \"FL\",\n        \"statement_or_summary\": \"Summary\",\n        \"third_party_flag\": \"N\",\n        \"zip_code\": \"33716\"\n      },\n      \"record_id\": \"K982939\",\n      \"source_url\": \"https://api.fda.gov/device/510k.json?search=k_number%3A%22K982939%22&skip=0&limit=1\"\n    }\n  ],\n  \"skip\": 0,\n  \"source_url\": \"https://api.fda.gov/device/510k.json?skip=0&limit=1\",\n  \"total_matching\": 176070\n}\n```\n\n## Notes\n\n- Data comes from FDA and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fda/records-device-clearances",
+  "created_at": "2026-12-13T21:08:37.636Z"
+}

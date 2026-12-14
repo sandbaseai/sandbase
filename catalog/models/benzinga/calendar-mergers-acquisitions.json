@@ -1,0 +1,85 @@
+{
+  "name": "benzinga/calendar-mergers-acquisitions",
+  "display_name": "Benzinga Calendar Mergers Acquisitions",
+  "type": "api",
+  "vendor": "Benzinga",
+  "vendor_slug": "benzinga",
+  "description": "Use for who is buying whom, at what price, and whether the deal is pending or closed.",
+  "tags": [
+    "api",
+    "benzinga",
+    "stocks"
+  ],
+  "capabilities": [
+    "api",
+    "benzinga",
+    "stocks"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/benzinga/calendar-mergers-acquisitions"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 0,
+        "description": "Zero-based page offset, capped at 100000. Prefer narrowing by date over paging deep."
+      },
+      "pagesize": {
+        "type": "number",
+        "example": 10,
+        "description": "Number of records to return, limit 1000."
+      },
+      "parameters[date]": {
+        "type": "string",
+        "description": "A single date, YYYY-MM-DD, as shorthand when date_from and date_to would be the same. Leave unset to get the latest deals."
+      },
+      "parameters[date_to]": {
+        "type": "string",
+        "description": "Latest date, YYYY-MM-DD, interpreted against date_sort."
+      },
+      "parameters[tickers]": {
+        "type": "string",
+        "description": "Comma-separated ticker symbols, maximum 50. Set this when the caller asks whether a named company is acquiring or being acquired."
+      },
+      "parameters[updated]": {
+        "type": "number",
+        "example": 10,
+        "description": "Unix timestamp in UTC; returns only records updated at or after it. Set this when polling for changes since a previous call."
+      },
+      "parameters[date_from]": {
+        "type": "string",
+        "description": "Earliest date, YYYY-MM-DD, interpreted against date_sort."
+      },
+      "parameters[date_sort]": {
+        "type": "string",
+        "example": "expected",
+        "description": "Which deal date to sort on. Use announced for a chronology of new deals, expected for pending closes, or completed for deals that have closed."
+      },
+      "parameters[importance]": {
+        "type": "number",
+        "example": 0,
+        "description": "Minimum importance level, matched as greater than or equal to the value given. Raise it when the caller only wants large or notable deals."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.03
+  },
+  "readme": "# Benzinga Calendar Mergers Acquisitions API\n\nMerger and acquisition deals with both sides of the transaction, the deal size and terms, and its announced, expected and completed dates.\n\n## When to use\n\nUse for who is buying whom, at what price, and whether the deal is pending or closed. For the coverage and commentary around a deal use news/search.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/benzinga/calendar-mergers-acquisitions\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `parameters[tickers]` | string | No | Comma-separated ticker symbols, maximum 50. Set this when the caller asks whether a named company is acquiring or being acquired. |\n| `parameters[date]` | string | No | A single date, YYYY-MM-DD, as shorthand when date_from and date_to would be the same. Leave unset to get the latest deals. |\n| `parameters[date_from]` | string | No | Earliest date, YYYY-MM-DD, interpreted against date_sort. |\n| `parameters[date_to]` | string | No | Latest date, YYYY-MM-DD, interpreted against date_sort. |\n| `parameters[date_sort]` | string | No | Which deal date to sort on. Use announced for a chronology of new deals, expected for pending closes, or completed for deals that have closed. |\n| `parameters[importance]` | number | No | Minimum importance level, matched as greater than or equal to the value given. Raise it when the caller only wants large or notable deals. |\n| `parameters[updated]` | number | No | Unix timestamp in UTC; returns only records updated at or after it. Set this when polling for changes since a previous call. |\n| `page` | number | No | Zero-based page offset, capped at 100000. Prefer narrowing by date over paging deep. |\n| `pagesize` | number | No | Number of records to return, limit 1000. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"ma\": [\n    {\n      \"id\": \"<id>\",\n      \"date\": \"<date>\",\n      \"date_expected\": \"<date_expected>\",\n      \"date_completed\": \"<date_completed>\",\n      \"deal_status\": \"<deal_status>\",\n      \"deal_type\": \"<deal_type>\",\n      \"deal_size\": \"<deal_size>\",\n      \"deal_payment_type\": \"<deal_payment_type>\",\n      \"deal_terms_extra\": \"<deal_terms_extra>\",\n      \"currency\": \"<currency>\",\n      \"acquirer_name\": \"<acquirer_name>\",\n      \"acquirer_ticker\": \"<acquirer_ticker>\",\n      \"acquirer_exchange\": \"<acquirer_exchange>\",\n      \"acquirer_cusip\": \"<acquirer_cusip>\",\n      \"acquirer_isin\": \"<acquirer_isin>\",\n      \"target_name\": \"<target_name>\",\n      \"target_ticker\": \"<target_ticker>\",\n      \"target_exchange\": \"<target_exchange>\",\n      \"importance\": 0,\n      \"notes\": \"<notes>\",\n      \"updated\": 0\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Benzinga and is returned as the source publishes it.\n\n## Pricing\n\n$0.03 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/benzinga/calendar-mergers-acquisitions",
+  "created_at": "2026-12-13T21:01:30.011Z"
+}

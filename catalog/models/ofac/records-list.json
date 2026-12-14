@@ -1,0 +1,60 @@
+{
+  "name": "ofac/records-list",
+  "display_name": "OFAC Sanctions Records List",
+  "type": "api",
+  "vendor": "OFAC",
+  "vendor_slug": "ofac",
+  "description": "Collect the whole SDN or Consolidated list record by record.",
+  "tags": [
+    "api",
+    "ofac",
+    "screening"
+  ],
+  "capabilities": [
+    "api",
+    "ofac",
+    "screening"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ofac/records-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "list"
+    ],
+    "properties": {
+      "list": {
+        "type": "string",
+        "example": "sdn",
+        "description": "Which OFAC list: `sdn` (Specially Designated Nationals, export files SDN_ENHANCED.XML / SDN.XML) or `consolidated` (the Consolidated non-SDN list: SSI, FSE, CAPTA, PLC, MBS, CMIC..., export files CONS_ENHANCED.XML / CONSOLIDATED.XML)."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "The `next_cursor` of the previous page; omit for the first page."
+      },
+      "page_size": {
+        "type": "number",
+        "example": 100,
+        "description": "Maximum records per page (pages may be shorter)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# OFAC Sanctions Records List API\n\nThe full current list, one page of records at a time, read from the official Enhanced XML export (GET /api/PublicationPreview/exports/SDN_ENHANCED.XML or CONS_ENHANCED.XML, 302 to the presigned S3 object) with HTTP Range windows so every fetch stays under the 32 MiB cap: a page fetches one byte window (page_size x 16 KiB, 256 KiB to 8 MiB, grown up to 24 MiB when a single entity is larger), shapes the complete <entity> elements in it (at most page_size; a page may be shorter than page_size, never empty before the end) and returns a cursor holding the byte offset after the last record. The cursor is pinned to the S3 object (x-amz-meta-publication-id, ETag, byte size): when OFAC posts a new file between pages the next call fails with invalid_input, issue code `publication_changed` at /cursor, instead of mixing publications; start again without a cursor. The Consolidated list (481 records, 3.8 MB) takes five pages of 100; the SDN list (about 19,500 records, 110 MB) about 200. Records are in file order and carry source_record_id, source_url, publication_id and retrieved_at.\n\n## When to use\n\nCollect the whole SDN or Consolidated list record by record. Use `source_status` first to learn the publication and skip unchanged lists; use `records_changes` for deltas.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ofac/records-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"list\": \"sdn\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cursor` | string | No | The `next_cursor` of the previous page; omit for the first page. |\n| `list` | string | Yes | Which OFAC list: `sdn` (Specially Designated Nationals, export files SDN_ENHANCED.XML / SDN.XML) or `consolidated` (the Consolidated non-SDN list: SSI, FSE, CAPTA, PLC, MBS, CMIC..., export files CONS_ENHANCED.XML / CONSOLIDATED.XML). |\n| `page_size` | number | No | Maximum records per page (pages may be shorter). |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data_as_of\": \"2026-09-14T00:00:00\",\n  \"etag\": \"\\\"c3c6cc83b5526fc19c9b638ea999313f\\\"\",\n  \"file_name\": \"CONS_ENHANCED.XML\",\n  \"file_size\": 3829359,\n  \"list\": \"consolidated\",\n  \"next_cursor\": \"v1|consolidated|1054|\\\"c3c6cc83b5526fc19c9b638ea999313f\\\"|3829359|147440|2026-09-14T00:00:00\",\n  \"next_offset\": 147440,\n  \"observed_at_ms\": 1792279367689,\n  \"publication_id\": 1054,\n  \"records\": [\n    {\n      \"addresses\": [\n        {\n          \"address_id\": 12813,\n          \"city\": null,\n          \"country\": null,\n          \"lines\": [],\n          \"other_parts\": [],\n          \"postal_code\": null,\n          \"state_province\": null\n        }\n      ],\n      \"birth_dates\": [\n        {\n          \"approximate\": false,\n          \"from\": \"1951-01-01\",\n          \"is_range\": false,\n          \"to\": \"1951-12-31\",\n          \"value\": \"1951\"\n        }\n      ],\n      \"birth_places\": [\n        \"Umm Tuba\"\n      ],\n      \"citizenships\": [],\n      \"delisted\": null,\n      \"entity_type\": \"person\",\n      \"entity_type_raw\": \"Individual\",\n      \"extra\": {\n        \"features\": []\n      },\n      \"identifiers\": [],\n      \"identity_id\": 1979,\n      \"legal_basis\": [\n        \"General License 4 Under EO 13224 (Terrorism)\"\n      ],\n      \"listed_on\": \"2006-04-12\",\n      \"lists\": [\n        {\n          \"listed_on\": \"2006-04-12\",\n          \"name\": \"Non-SDN Palestinian Legislative Council List\"\n        }\n      ],\n      \"measures\": [\n        \"other\"\n      ],\n      \"names\": [\n        {\n          \"alias_type\": null,\n          \"is_low_quality\": false,\n          \"name\": \"ABU TEIR, Mohammed\",\n          \"script\": \"Latin\",\n          \"type\": \"primary\"\n        }\n      ],\n      \"nationalities\": [],\n      \"primary_name\": \"ABU TEIR, Mohammed\",\n      \"programs\": [\n        \"NS-PLC\"\n      ],\n      \"publication_id\": 1054,\n      \"relationships\": [],\n      \"remarks\": null,\n      \"retrieved_at\": \"2026-10-17T23:22:43Z\",\n      \"sanctions_types\": [\n        \"Reject\"\n      ],\n      \"source_id\": 9640,\n      \"source_record_id\": \"ofac:9640\",\n      \"source_url\": \"https://sanctionslistservice.ofac.treas.gov/entities/9640\",\n      \"un_reference\": null\n    }\n  ],\n  \"retrieved_at\": \"2026-10-17T23:22:43Z\",\n  \"source_url\": \"https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/CONS_ENHANCED.XML\"\n}\n```\n\n## Notes\n\n- Data comes from OFAC Sanctions and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ofac/records-list",
+  "created_at": "2026-12-13T21:13:29.662Z"
+}

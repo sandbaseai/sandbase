@@ -1,0 +1,72 @@
+{
+  "name": "influencers-club/creators-enrich-full",
+  "display_name": "Influencers.club Creators Enrich Full",
+  "type": "api",
+  "vendor": "Influencers.club",
+  "vendor_slug": "influencers-club",
+  "description": "Enrich by handle full.",
+  "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+  ],
+  "capabilities": [
+    "api",
+    "influencers-club",
+    "influencers"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/influencers-club/creators-enrich-full"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "handle",
+      "platform"
+    ],
+    "properties": {
+      "handle": {
+        "type": "string",
+        "example": "nasa",
+        "description": "Handle."
+      },
+      "platform": {
+        "type": "string",
+        "example": "discord",
+        "description": "Platform."
+      },
+      "email_required": {
+        "type": "string",
+        "example": "must_have",
+        "description": "email required"
+      },
+      "include_lookalikes": {
+        "type": "boolean",
+        "example": false,
+        "description": "include lookalikes"
+      },
+      "include_audience_data": {
+        "type": "boolean",
+        "example": false,
+        "description": "include audience data"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.5
+  },
+  "readme": "# Influencers.club Creators Enrich Full API\n\nComplete upstream JSON response; pagination is explicit and optional fields may be absent or null.\n\n## When to use\n\nEnrich by handle full. One upstream call, 250 Firecrawl credits per call. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/enrich-by-handle-full/public_v1_creators_enrich_handle_full_create\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/influencers-club/creators-enrich-full\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"handle\": \"nasa\", \"platform\": \"discord\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `handle` | string | Yes | Handle. |\n| `platform` | string | Yes | Platform. |\n| `email_required` | string | No | email required |\n| `include_lookalikes` | boolean | No | include lookalikes |\n| `include_audience_data` | boolean | No | include audience data |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"result\": {}\n}\n```\n\n## Notes\n\n- Data comes from Influencers.club and is returned as the source publishes it.\n\n## Pricing\n\n$0.5 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/influencers-club/creators-enrich-full",
+  "created_at": "2026-12-13T21:09:26.911Z"
+}

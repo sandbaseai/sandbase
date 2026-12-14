@@ -1,0 +1,66 @@
+{
+  "name": "fda/biologics-cell-gene-therapies",
+  "display_name": "FDA Biologics Cell Gene Therapies",
+  "type": "api",
+  "vendor": "FDA",
+  "vendor_slug": "fda",
+  "description": "Which cell and gene therapies FDA has approved, when, by whom, and when their exclusivities end.",
+  "tags": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fda/biologics-cell-gene-therapies"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "skip": {
+        "type": "number",
+        "example": 0,
+        "description": "Skip."
+      },
+      "limit": {
+        "type": "number",
+        "example": 25,
+        "description": "Limit."
+      },
+      "query": {
+        "type": "string",
+        "description": "Product, trade, proper name or manufacturer words, e.g. Zolgensma, CAR-T makers like Kite, or autotemcel."
+      },
+      "approved_to": {
+        "type": "string",
+        "description": "Latest first approval date, YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "approved_from": {
+        "type": "string",
+        "description": "Earliest first approval date, YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# FDA Biologics Cell Gene Therapies API\n\nList CBER's approved cellular and gene therapy products, the list FDA maintains, joined to the CBER BLAs in the Purple Book's monthly data file: product and trade name, proper name, manufacturer, FDA product page, first approval date, and per BLA the applicant, proprietary names, licensure, reference product and orphan exclusivity end dates. Newest approval first.\n\n## When to use\n\nWhich cell and gene therapies FDA has approved, when, by whom, and when their exclusivities end. A curated subset of purple_book with center CBER, which also lists vaccines, blood products and other CBER biologics.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fda/biologics-cell-gene-therapies\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `approved_from` | string | No | Earliest first approval date, YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `approved_to` | string | No | Latest first approval date, YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `limit` | number | No | Limit. |\n| `query` | string | No | Product, trade, proper name or manufacturer words, e.g. Zolgensma, CAR-T makers like Kite, or autotemcel. |\n| `skip` | number | No | Skip. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"content_current_as_of\": \"2026-09-17\",\n  \"license\": {\n    \"attribution\": \"Source: U.S. Food and Drug Administration (FDA), Approved Cellular and Gene Therapy Products (CBER) joined to the Purple Book monthly data file. Use does not...\",\n    \"name\": \"Public domain (U.S. Government work)\",\n    \"url\": \"https://www.fda.gov/about-fda/about-website/website-policies\"\n  },\n  \"next_skip\": null,\n  \"observed_at_ms\": 1793392117048,\n  \"products\": [\n    {\n      \"blas\": [\n        {\n          \"applicant\": \"Novartis Gene Therapies, Inc.\",\n          \"bla_number\": \"125694\",\n          \"first_approval_date\": \"2019-05-24\",\n          \"licensure\": [\n            \"Licensed\"\n          ],\n          \"orphan_exclusivity_expires\": [\n            \"2026-11-24\"\n          ],\n          \"proper_name\": \"onasemnogene abeparvovec-xioi\",\n          \"proprietary_names\": [\n            \"Zolgensma\"\n          ],\n          \"reference_product_exclusivity_expires\": \"2031-11-24\"\n        }\n      ],\n      \"first_approval_date\": \"2019-05-24\",\n      \"manufacturer\": \"Novartis Gene Therapies, Inc.\",\n      \"name\": \"ZOLGENSMA (onasemnogene abeparvovec-xioi)\",\n      \"product_url\": \"https://www.fda.gov/vaccines-blood-biologics/zolgensma\",\n      \"proper_name\": \"onasemnogene abeparvovec-xioi\",\n      \"trade_name\": \"ZOLGENSMA\"\n    }\n  ],\n  \"purple_book_file_url\": \"https://www.accessdata.fda.gov/drugsatfda_docs/PurpleBook/2026/purplebook-search-October-data-download.csv\",\n  \"purple_book_release\": \"2026-10\",\n  \"skip\": 0,\n  \"source_url\": \"https://www.fda.gov/vaccines-blood-biologics/cellular-gene-therapy-products/approved-cellular-and-gene-therapy-products\",\n  \"total_matching\": 1\n}\n```\n\n## Notes\n\n- Data comes from FDA and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fda/biologics-cell-gene-therapies",
+  "created_at": "2026-12-13T21:08:28.148Z"
+}

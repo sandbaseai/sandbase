@@ -1,0 +1,58 @@
+{
+  "name": "cisa-kev/kev-recent",
+  "display_name": "CISA KEV Recent",
+  "type": "api",
+  "vendor": "CISA",
+  "vendor_slug": "cisa-kev",
+  "description": "You need what CISA added to KEV today, this week or this month, or to answer a 'CISA adds N known exploited vulnerabilities' alert.",
+  "tags": [
+    "api",
+    "cisa-kev",
+    "security"
+  ],
+  "capabilities": [
+    "api",
+    "cisa-kev",
+    "security"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/cisa-kev/kev-recent"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "days": {
+        "type": "number",
+        "example": 7,
+        "description": "Window length in days, ending today on CISA's US Eastern calendar; 1 means added today. CISA adds entries most weekdays, not every day."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "next_cursor from a previous page; it keeps that page's window."
+      },
+      "page_size": {
+        "type": "number",
+        "example": 100,
+        "description": "Page size."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# CISA KEV Recent API\n\nCVEs CISA added to its Known Exploited Vulnerabilities (KEV) catalog in the last N days (default 7, 1 for today), read live from CISA's feed, newest first, with each full KEV entry (ransomware use, forensic triage, due date, required action, notes) and the catalog version, release time and count. What it adds over nvd-nist-gov and osv-dev: NVD's KEV fields appear only after NVD syncs, so new additions are missing or partial there for hours to days, and neither NVD nor OSV can list what CISA added on a given day.\n\n## When to use\n\nYou need what CISA added to KEV today, this week or this month, or to answer a 'CISA adds N known exploited vulnerabilities' alert.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/cisa-kev/kev-recent\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cursor` | string | No | next_cursor from a previous page; it keeps that page's window. |\n| `days` | number | No | Window length in days, ending today on CISA's US Eastern calendar; 1 means added today. CISA adds entries most weekdays, not every day. |\n| `page_size` | number | No | Page size. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"catalog\": {\n    \"catalog_version\": \"2026.10.23\",\n    \"count\": 1756,\n    \"date_released\": \"2026-10-23T19:30:18.9209Z\",\n    \"title\": \"CISA Catalog of Known Exploited Vulnerabilities\"\n  },\n  \"next_cursor\": \"2026-09-24.2026-10-23.2026-10-20.CVE-2026-110936\",\n  \"observed_at_ms\": 1792790027242,\n  \"results\": [\n    {\n      \"cve_id\": \"CVE-2026-114625\",\n      \"cwes\": [\n        \"CWE-89\"\n      ],\n      \"date_added\": \"2026-10-23\",\n      \"due_date\": \"2026-10-26\",\n      \"forensic_triage\": \"Yes\",\n      \"known_ransomware_campaign_use\": \"Unknown\",\n      \"note_urls\": [\n        \"https://www.arista.com/en/support/advisories-notices/security-advisory/24838-security-advisory-0199\"\n      ],\n      \"notes\": \"https://www.arista.com/en/support/advisories-notices/security-advisory/24838-security-advisory-0199 ; ; BOD 26-04: https://www.cisa.gov/news-events/directive...\",\n      \"product\": \"VeloCloud Orchestrator\",\n      \"required_action\": \"Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in N...\",\n      \"short_description\": \"Arista VeloCloud Orchestrator on-prem contains a SQL injection vulnerability that may allow a remote attacker to access privileged internal functionality and...\",\n      \"vendor_project\": \"Arista\",\n      \"vulnerability_name\": \"Arista VeloCloud Orchestrator SQL Injection Vulnerability\"\n    }\n  ],\n  \"source_url\": \"https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json\",\n  \"total_matches\": 35,\n  \"window\": {\n    \"days\": 30,\n    \"from\": \"2026-09-24\",\n    \"to\": \"2026-10-23\"\n  }\n}\n```\n\n## Notes\n\n- Data comes from CISA KEV and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/cisa-kev/kev-recent",
+  "created_at": "2026-12-13T21:01:40.715Z"
+}

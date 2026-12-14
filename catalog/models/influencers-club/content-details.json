@@ -1,0 +1,64 @@
+{
+  "name": "influencers-club/content-details",
+  "display_name": "Influencers.club Content Details",
+  "type": "api",
+  "vendor": "Influencers.club",
+  "vendor_slug": "influencers-club",
+  "description": "Post Details.",
+  "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+  ],
+  "capabilities": [
+    "api",
+    "influencers-club",
+    "influencers"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/influencers-club/content-details"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "platform",
+      "post_id"
+    ],
+    "properties": {
+      "post_id": {
+        "type": "string",
+        "description": "post id"
+      },
+      "platform": {
+        "type": "string",
+        "example": "instagram",
+        "description": "Platform."
+      },
+      "content_type": {
+        "type": "string",
+        "description": "What to return for the post: data (default; post stats, author, caption), comments, transcript (video or Reels), or audio (Instagram Reels and TikTok)."
+      },
+      "pagination_token": {
+        "type": "string",
+        "description": "pagination token"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.04
+  },
+  "readme": "# Influencers.club Content Details API\n\nComplete upstream JSON response; pagination is explicit and optional fields may be absent or null.\n\n## When to use\n\nPost Details. One upstream call, 10 Firecrawl credits per call (20 for a TikTok transcript, 0 when it comes back empty). Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/post-details/public_v1_creators_content_details_create\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/influencers-club/content-details\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"platform\": \"instagram\", \"post_id\": \"4017953995096374853\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `platform` | string | Yes | Platform. |\n| `content_type` | string | No | What to return for the post: data (default; post stats, author, caption), comments, transcript (video or Reels), or audio (Instagram Reels and TikTok). |\n| `post_id` | string | Yes | post id |\n| `pagination_token` | string | No | pagination token |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"result\": {\n    \"author\": {\n      \"id\": \"127905465618821121\",\n      \"nickname\": \"Khabane lame\",\n      \"unique_id\": \"khaby.lame\"\n    },\n    \"collect_count\": 16444,\n    \"comment_count\": 7625,\n    \"create_time\": 1792169181,\n    \"digg_count\": 309174,\n    \"duration\": 9,\n    \"id\": \"7697307919943060767\",\n    \"play_count\": 4696021,\n    \"region\": \"US\",\n    \"share_count\": 32747,\n    \"title\": \"I guess is time to retire #learnfromkhaby #comedy 🥊\"\n  }\n}\n```\n\n## Notes\n\n- Data comes from Influencers.club and is returned as the source publishes it.\n\n## Pricing\n\n$0.04 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/influencers-club/content-details",
+  "created_at": "2026-12-13T21:09:21.506Z"
+}

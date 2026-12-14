@@ -1,0 +1,66 @@
+{
+  "name": "statcan/table-metadata",
+  "display_name": "Statistics Canada Table Metadata",
+  "type": "api",
+  "vendor": "Statistics Canada",
+  "vendor_slug": "statcan",
+  "description": "After search_tables, to see a table's dimensions and member names before calling table_data; or to resolve a table number pasted from a page.",
+  "tags": [
+    "api",
+    "statcan",
+    "economic-data"
+  ],
+  "capabilities": [
+    "api",
+    "statcan",
+    "economic-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/statcan/table-metadata"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A StatCan table-viewer URL (https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401), instead of table."
+      },
+      "table": {
+        "type": "string",
+        "description": "Table id in any StatCan spelling: 18100004, 1810000401, 18-10-0004-01 or 18-10-0004."
+      },
+      "max_members": {
+        "type": "number",
+        "example": 200,
+        "description": "Members listed per dimension at most."
+      },
+      "member_query": {
+        "type": "string",
+        "description": "Only members whose English or French name contains this text."
+      },
+      "include_footnotes": {
+        "type": "boolean",
+        "example": false,
+        "description": "Include footnotes."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Statistics Canada Table Metadata API\n\nDescribe one Statistics Canada table: title, frequency, coverage dates, last release, archive status, series and data-point counts, and every dimension with its members (member_id, parent, English and French names, geographic classification code, unit). This is how to find the member names or ids table_data takes (e.g. Geography = Edmonton, Alberta; Products and product groups = All-items). member_query keeps only members whose name contains the text (case and accents ignored), and max_members caps each dimension's list (members_truncated says when). Footnotes are counted and returned with include_footnotes. WDS getCubeMetadata plus getCodeSets for unit names. An unknown table id is not_found.\n\n## When to use\n\nAfter search_tables, to see a table's dimensions and member names before calling table_data; or to resolve a table number pasted from a page.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/statcan/table-metadata\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `include_footnotes` | boolean | No | Include footnotes. |\n| `max_members` | number | No | Members listed per dimension at most. |\n| `member_query` | string | No | Only members whose English or French name contains this text. |\n| `table` | string | No | Table id in any StatCan spelling: 18100004, 1810000401, 18-10-0004-01 or 18-10-0004. |\n| `url` | string | No | A StatCan table-viewer URL (https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401), instead of table. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"archive_status\": \"CURRENT - a cube available to the public and that is current\",\n  \"archived\": false,\n  \"attribution\": \"Source: Statistics Canada. Reproduced and distributed on an \\\"as is\\\" basis under the Statistics Canada Open Licence.\",\n  \"cansim_id\": \"326-0020\",\n  \"datapoint_count\": 1154918,\n  \"dimensions\": [\n    {\n      \"has_unit\": false,\n      \"matching_count\": 3,\n      \"member_count\": 30,\n      \"members\": [\n        {\n          \"classification_code\": \"48\",\n          \"geo_level\": 2,\n          \"member_id\": 23,\n          \"name_en\": \"Alberta\",\n          \"name_fr\": \"Alberta\",\n          \"parent_member_id\": 2,\n          \"terminated\": false,\n          \"unit\": null\n        }\n      ],\n      \"members_truncated\": false,\n      \"name_en\": \"Geography\",\n      \"name_fr\": \"Géographie\",\n      \"position\": 1\n    }\n  ],\n  \"end_date\": \"2026-09-01\",\n  \"footnote_count\": 79,\n  \"footnotes\": null,\n  \"frequency\": \"Monthly\",\n  \"member_query\": \"alberta\",\n  \"observed_at_ms\": 1792968985032,\n  \"product_id\": 18100004,\n  \"release_time\": \"2026-10-19T08:30\",\n  \"series_count\": 2139,\n  \"source_url\": \"https://www150.statcan.gc.ca/t1/wds/rest/getCubeMetadata\",\n  \"start_date\": \"1914-01-01\",\n  \"subject_codes\": [\n    \"1802\"\n  ],\n  \"survey_codes\": [\n    \"2301\"\n  ],\n  \"table_id\": \"18-10-0004-01\",\n  \"title_en\": \"Consumer Price Index, monthly, not seasonally adjusted\",\n  \"title_fr\": \"Indice des prix à la consommation mensuel, non désaisonnalisé\",\n  \"url\": \"https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401\"\n}\n```\n\n## Notes\n\n- Data comes from Statistics Canada and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/statcan/table-metadata",
+  "created_at": "2026-12-13T21:15:49.213Z"
+}

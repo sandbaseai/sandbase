@@ -1,0 +1,61 @@
+{
+  "name": "fca-register/search-funds",
+  "display_name": "FCA Register Search Funds",
+  "type": "api",
+  "vendor": "FCA",
+  "vendor_slug": "fca-register",
+  "description": "You know (part of) a fund or umbrella name or a PRN and need its status, structure or the `fund_id` that get_fund takes.",
+  "tags": [
+    "api",
+    "fca-register",
+    "business-registry"
+  ],
+  "capabilities": [
+    "api",
+    "fca-register",
+    "business-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fca-register/search-funds"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 10,
+        "description": "1-based page of the client-side slice"
+      },
+      "query": {
+        "type": "string",
+        "example": "122702",
+        "description": "Fund name or product reference number (PRN); matched case-insensitively"
+      },
+      "page_size": {
+        "type": "number",
+        "example": 10,
+        "description": "Rows per page (default 20)"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# FCA Register Search Funds API\n\nSearch funds / collective investment schemes (ShPo_LEX_Reg_SearchController.getProducts) by name or product reference number. The register returns every match at once; `page`/`page_size` slice that list (default 20 rows). No match is a successful empty result (total 0).\n\n## When to use\n\nYou know (part of) a fund or umbrella name or a PRN and need its status, structure or the `fund_id` that get_fund takes.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fca-register/search-funds\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"122702\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page` | number | No | 1-based page of the client-side slice |\n| `page_size` | number | No | Rows per page (default 20) |\n| `query` | string | Yes | Fund name or product reference number (PRN); matched case-insensitively |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 5,\n  \"next_page\": 2,\n  \"observed_at_ms\": 1791167110468,\n  \"page\": 1,\n  \"page_size\": 5,\n  \"query\": \"Vanguard\",\n  \"results\": [\n    {\n      \"fund_id\": \"a3hSk000000N8sxIAC\",\n      \"legislative_reference\": \"Section 271A Recognition of a CIS (Overseas Funds Regime)\",\n      \"long_name\": \"Vanguard Funds PLC\",\n      \"name\": \"Vanguard Funds PLC\",\n      \"prn\": \"1059349\",\n      \"product_type\": \"SICAV\",\n      \"register_status\": \"Recognised\",\n      \"source_url\": \"https://register.fca.org.uk/s/product?id=a3hSk000000N8sxIAC\",\n      \"status\": \"Recognised\",\n      \"structure_type\": \"Umbrella\"\n    }\n  ],\n  \"total\": 144\n}\n```\n\n## Notes\n\n- Data comes from FCA Register and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fca-register/search-funds",
+  "created_at": "2026-12-13T21:07:17.139Z"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "ofac/publications",
+  "display_name": "OFAC Sanctions Publications",
+  "type": "api",
+  "vendor": "OFAC",
+  "vendor_slug": "ofac",
+  "description": "Track when OFAC published list changes, or find the publication id of a change to fetch its delta.",
+  "tags": [
+    "api",
+    "ofac",
+    "screening"
+  ],
+  "capabilities": [
+    "api",
+    "ofac",
+    "screening"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ofac/publications"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "year"
+    ],
+    "properties": {
+      "year": {
+        "type": "number",
+        "example": 1994,
+        "description": "Year."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# OFAC Sanctions Publications API\n\nSanctions List Service publication history for one year (GET /changes/history/{year}): every list publication's id and timestamp, newest first as the service orders them, plus the URL of the service's delta file for that publication (/changes/{publicationID}, a 302 to a presigned S3 object that expires after one hour, so it is a URL to follow at call time, not to store). `date_published` is the service's naive timestamp (US Eastern, no zone). A year with no publications is a successful empty result.\n\n## When to use\n\nTrack when OFAC published list changes, or find the publication id of a change to fetch its delta.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ofac/publications\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"year\": 1994}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `year` | number | Yes | Year. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"observed_at_ms\": 1791163813722,\n  \"publications\": [\n    {\n      \"date_published\": \"2026-10-02T11:55:41.959593\",\n      \"delta_url\": \"https://sanctionslistservice.ofac.treas.gov/changes/1045\",\n      \"publication_id\": 1045\n    }\n  ],\n  \"source_url\": \"https://sanctionslistservice.ofac.treas.gov/changes/history/2026\",\n  \"year\": 2026\n}\n```\n\n## Notes\n\n- Data comes from OFAC Sanctions and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ofac/publications",
+  "created_at": "2026-12-13T21:13:26.397Z"
+}

@@ -1,0 +1,61 @@
+{
+  "name": "scrapecreators/instagram-search-reels",
+  "display_name": "ScrapeCreators Instagram Search Reels",
+  "type": "api",
+  "vendor": "ScrapeCreators",
+  "vendor_slug": "scrapecreators",
+  "description": "Use this when you only want Google-indexed Instagram reels matching a keyword or phrase, with optional date filters and pagination.",
+  "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "scrapecreators",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/scrapecreators/instagram-search-reels"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 10,
+        "description": "The page number to return. Must be between 1 and 11; page 12 or greater returns a 400 response."
+      },
+      "query": {
+        "type": "string",
+        "example": "coffee",
+        "description": "The keyword to search for."
+      },
+      "date_posted": {
+        "type": "string",
+        "example": "last-week",
+        "description": "Google-indexed date window (last-week, last-month, last-year). Hour/day windows are not supported; Google does not index Instagram reels reliably enough in those windows."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.002
+  },
+  "readme": "# ScrapeCreators Instagram Search Reels API\n\nA list under reels, one row per item. The response also carries success. Fields are the vendor's own; vendor account fields are omitted.\n\n## When to use\n\nUse this when you only want Google-indexed Instagram reels matching a keyword or phrase, with optional date filters and pagination. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/scrapecreators/instagram-search-reels\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"coffee\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query` | string | Yes | The keyword to search for. |\n| `date_posted` | string | No | Google-indexed date window (last-week, last-month, last-year). Hour/day windows are not supported; Google does not index Instagram reels reliably enough in those windows. |\n| `page` | number | No | The page number to return. Must be between 1 and 11; page 12 or greater returns a 400 response. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"reels\": [\n    {\n      \"id\": \"<id>\",\n      \"__typename\": \"<__typename>\",\n      \"shortcode\": \"<shortcode>\",\n      \"url\": \"<url>\",\n      \"caption\": \"<caption>\",\n      \"thumbnail_src\": \"<thumbnail_src>\",\n      \"display_url\": \"<display_url>\",\n      \"video_url\": \"<video_url>\",\n      \"has_audio\": false,\n      \"accessibility_caption\": \"<accessibility_caption>\",\n      \"product_type\": \"<product_type>\",\n      \"video_duration\": 0,\n      \"clips_music_attribution_info\": {},\n      \"is_video\": false,\n      \"owner\": {},\n      \"taken_at\": \"<taken_at>\",\n      \"is_ad\": false,\n      \"like_count\": 0,\n      \"is_affiliate\": false,\n      \"is_paid_partnership\": false\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from ScrapeCreators and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/scrapecreators/instagram-search-reels",
+  "created_at": "2026-12-13T21:13:07.946Z"
+}

@@ -1,0 +1,97 @@
+{
+  "name": "world-bank/data",
+  "display_name": "World Bank Data",
+  "type": "api",
+  "vendor": "World Bank",
+  "vendor_slug": "world-bank",
+  "description": "Fetch the actual numbers once you know the indicator id(s) and country code(s).",
+  "tags": [
+    "api",
+    "world-bank",
+    "economic-data"
+  ],
+  "capabilities": [
+    "api",
+    "world-bank",
+    "economic-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/world-bank/data"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "indicator_ids"
+    ],
+    "properties": {
+      "mrv": {
+        "type": "string",
+        "description": "Most recent N periods with a value per series. Exclusive with `date`. A numeric string is accepted."
+      },
+      "date": {
+        "type": "string",
+        "example": "start:end",
+        "description": "A period or `start:end` range; both ends in the same frequency. Exclusive with `mrv`. A year number or a two-element list (2015 and 2024) is accepted."
+      },
+      "page": {
+        "type": "string",
+        "description": "1-based page number; pass `next_page` from the previous output to continue. A numeric string is accepted."
+      },
+      "gapfill": {
+        "type": "boolean",
+        "example": false,
+        "description": "With `mrv`: carry the latest earlier value into periods with no value."
+      },
+      "footnote": {
+        "type": "boolean",
+        "example": false,
+        "description": "Ask upstream for per-observation footnotes."
+      },
+      "per_page": {
+        "type": "string",
+        "description": "Rows per page (upstream `per_page`). A numeric string is accepted."
+      },
+      "source_id": {
+        "type": "string",
+        "description": "World Bank database id (2 = World Development Indicators). A number is accepted (2 -> \"2\")."
+      },
+      "country_codes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "ISO3/ISO2 or aggregate codes, or the single value `all`. A single code or a comma- or semicolon-separated string is accepted."
+      },
+      "indicator_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "One or more indicator codes from one database. A single code or a comma-separated string is accepted."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# World Bank Data API\n\nObservations for one or more indicators and economies through the classic `country/{codes}/indicator/{ids}` path. `date` is a period or range in upstream syntax (2015:2024, 2023, 2023Q1:2024Q4, 2024M01:2024M06; quarterly and monthly periods exist only on sources such as 15 GEM). `mrv` returns the N most recent periods with a value instead (optional `gapfill`). Several indicators need `source_id`. Numbers are upstream's; `value` null means the period is listed without a value. A selection with no rows at all is a successful empty page with a warning. International Debt Statistics (source 6) series need `source_data`; upstream refuses them here. `indicator_ids` and `country_codes` may be one code or a comma-separated string; `date` and `source_id` may be numbers (a two-year list becomes 2015:2024). Unknown options are rejected by name.\n\n## When to use\n\nFetch the actual numbers once you know the indicator id(s) and country code(s).\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/world-bank/data\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"indicator_ids\": [\"[]\"]}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country_codes` | array<string> | No | ISO3/ISO2 or aggregate codes, or the single value `all`. A single code or a comma- or semicolon-separated string is accepted. |\n| `date` | string | No | A period or `start:end` range; both ends in the same frequency. Exclusive with `mrv`. A year number or a two-element list (2015 and 2024) is accepted. |\n| `footnote` | boolean | No | Ask upstream for per-observation footnotes. |\n| `gapfill` | boolean | No | With `mrv`: carry the latest earlier value into periods with no value. |\n| `indicator_ids` | array<string> | Yes | One or more indicator codes from one database. A single code or a comma-separated string is accepted. |\n| `mrv` | string | No | Most recent N periods with a value per series. Exclusive with `date`. A numeric string is accepted. |\n| `page` | string | No | 1-based page number; pass `next_page` from the previous output to continue. A numeric string is accepted. |\n| `per_page` | string | No | Rows per page (upstream `per_page`). A numeric string is accepted. |\n| `source_id` | string | No | World Bank database id (2 = World Development Indicators). A number is accepted (2 -> \"2\"). |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"last_updated\": \"2026-07-13\",\n  \"next_page\": null,\n  \"observed_at_ms\": 1789999364434,\n  \"page\": 1,\n  \"pages\": 1,\n  \"per_page\": 50,\n  \"records\": [\n    {\n      \"country_id\": \"BR\",\n      \"country_iso3\": \"BRA\",\n      \"country_name\": \"Brazil\",\n      \"date\": \"2024\",\n      \"decimal\": 0,\n      \"footnote\": null,\n      \"indicator_id\": \"NY.GDP.MKTP.CD\",\n      \"indicator_name\": \"GDP (current US$)\",\n      \"obs_status\": null,\n      \"unit\": null,\n      \"value\": 2185821610689.31\n    }\n  ],\n  \"source_id\": \"2\",\n  \"source_url\": \"https://api.worldbank.org/v2/country/BRA/indicator/NY.GDP.MKTP.CD?format=json&per_page=50&page=1&date=2015:2024\",\n  \"total\": 10,\n  \"warnings\": []\n}\n```\n\n## Notes\n\n- Data comes from World Bank and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/world-bank/data",
+  "created_at": "2026-12-13T21:19:18.424Z"
+}

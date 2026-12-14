@@ -1,0 +1,95 @@
+{
+  "name": "ofac/search",
+  "display_name": "OFAC Sanctions Search",
+  "type": "api",
+  "vendor": "OFAC",
+  "vendor_slug": "ofac",
+  "description": "Screen a name, ID number, digital currency address or address against OFAC's lists, or list the records of a program / country / type, and get entity ids for `record` or `entity`.",
+  "tags": [
+    "api",
+    "ofac",
+    "screening"
+  ],
+  "capabilities": [
+    "api",
+    "ofac",
+    "screening"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ofac/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "city": {
+        "type": "string",
+        "description": "City."
+      },
+      "list": {
+        "type": "string",
+        "example": "SDN",
+        "description": "List."
+      },
+      "name": {
+        "type": "string",
+        "example": "id_number",
+        "description": "Name (fuzzy, scored against the min_score threshold). A digital currency address typed here is screened as `id_number` (the name search never matches wallets)."
+      },
+      "type": {
+        "type": "string",
+        "example": "Aircraft",
+        "description": "Type."
+      },
+      "state": {
+        "type": "string",
+        "description": "State or province; U.S. states as the two-letter USPS abbreviation (the site's own rule)."
+      },
+      "country": {
+        "type": "string",
+        "description": "Country name exactly as the form's country list spells it (Cuba, Russia, Korea, North ...)."
+      },
+      "programs": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"reference_lists\"]"
+        ],
+        "description": "Program codes as the form lists them (CUBA, RUSSIA-EO14024, UKRAINE-EO13662 ...; see `reference_lists`). Unknown codes fail with invalid_input."
+      },
+      "id_number": {
+        "type": "string",
+        "description": "ID number or digital currency address (passport, tax id, registration number, wallet address ...), exact and case-insensitive."
+      },
+      "min_score": {
+        "type": "number",
+        "example": 100,
+        "description": "Minimum name match score (the slider); 100 returns exact-ish matches only."
+      },
+      "address_param": {
+        "type": "string",
+        "example": "id_number",
+        "description": "Street address line (the site's Address box). A digital currency address typed here is screened as `id_number`: the Address box never matches wallets, so the call would otherwise return a false `total: 0`."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# OFAC Sanctions Search API\n\nSanctions List Search: one WebForms postback (GET the form for its __VIEWSTATE, POST the criteria) returning every matching row of the SDN and Non-SDN lists at once (the site has no pager). Only `name` is fuzzy; `min_score` (default 100) is the minimum match score for name matches; `id_number` matches ID numbers and digital currency addresses exactly and rows then carry no score. A digital currency address given as `name` or `address` is screened as `id_number` too (the Name and Address boxes never match wallets), and `query` echoes the criteria as sent. `programs`, `country`, `type` and `list` must be values the form offers (the function validates them against the live option lists and fails with invalid_input otherwise). Each row carries the OFAC entity id shared with `record` and `entity`. A search that matches nothing is a successful empty result (total 0).\n\n## When to use\n\nScreen a name, ID number, digital currency address or address against OFAC's lists, or list the records of a program / country / type, and get entity ids for `record` or `entity`.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ofac/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `address_param` | string | No | Street address line (the site's Address box). A digital currency address typed here is screened as `id_number`: the Address box never matches wallets, so the call would otherwise return a false `total: 0`. |\n| `city` | string | No | City. |\n| `country` | string | No | Country name exactly as the form's country list spells it (Cuba, Russia, Korea, North ...). |\n| `id_number` | string | No | ID number or digital currency address (passport, tax id, registration number, wallet address ...), exact and case-insensitive. |\n| `list` | string | No | List. |\n| `min_score` | number | No | Minimum name match score (the slider); 100 returns exact-ish matches only. |\n| `name` | string | No | Name (fuzzy, scored against the min_score threshold). A digital currency address typed here is screened as `id_number` (the name search never matches wallets). |\n| `programs` | array<string> | No | Program codes as the form lists them (CUBA, RUSSIA-EO14024, UKRAINE-EO13662 ...; see `reference_lists`). Unknown codes fail with invalid_input. |\n| `state` | string | No | State or province; U.S. states as the two-letter USPS abbreviation (the site's own rule). |\n| `type` | string | No | Type. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"non_sdn_list_updated\": \"9/14/2026 2:35:42 PM\",\n  \"observed_at_ms\": 1791163786484,\n  \"query\": {\n    \"id_number\": \"7736050003\",\n    \"min_score\": 100\n  },\n  \"results\": [\n    {\n      \"address\": \"2/3 Lakhtinsky Avenue; Bldg. 1\",\n      \"detail_url\": \"https://sanctionssearch.ofac.treas.gov/Details.aspx?id=17250\",\n      \"entity_id\": 17250,\n      \"list\": \"Non-SDN\",\n      \"name\": \"PUBLIC JOINT STOCK COMPANY GAZPROM\",\n      \"programs\": [\n        \"RUSSIA-EO14024\"\n      ],\n      \"score\": null,\n      \"type\": \"Entity\"\n    }\n  ],\n  \"sdn_list_updated\": \"10/2/2026 11:55:41 AM\",\n  \"source_url\": \"https://sanctionssearch.ofac.treas.gov/\",\n  \"total\": 1\n}\n```\n\n## Notes\n\n- Data comes from OFAC Sanctions and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ofac/search",
+  "created_at": "2026-12-13T21:13:31.836Z"
+}

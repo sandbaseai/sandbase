@@ -1,4 +1,4 @@
-# Ahrefs Ahrefs Site Metrics API: pricing, parameters and code examples
+# Ahrefs Site Metrics API: pricing, parameters and code examples
 
 `ahrefs/metrics` · data API · Ahrefs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

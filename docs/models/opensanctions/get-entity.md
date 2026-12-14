@@ -1,0 +1,173 @@
+# OpenSanctions Get Entity API: pricing, parameters and code examples
+
+`opensanctions/get-entity` · data API · OpenSanctions · callable with one SandBase API key from curl, Python, TypeScript and Go.
+
+**Price:** $0.01 per call · **Modes:** sync
+
+After search_entities, with an entity_id.
+
+## Pricing
+
+- **$0.01 per call** (USD)
+
+## Call it
+
+Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
+
+**curl**
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "opensanctions/get-entity", "entity_id": "Q124822348"}'
+```
+
+**Python** ([sdk/python](../../../sdk/python))
+
+```python
+from sandbase import SandBase
+
+result = SandBase().run('opensanctions/get-entity', {'entity_id': 'Q124822348'})
+print(result["outputs"])
+```
+
+**TypeScript** ([sdk/typescript](../../../sdk/typescript))
+
+```ts
+import { SandBase } from "@sandbaseai/sdk";
+
+const result = await new SandBase().run("opensanctions/get-entity", {
+  "entity_id": "Q124822348"
+});
+console.log(result.outputs);
+```
+
+**Go** ([sdk/go](../../../sdk/go))
+
+```go
+c, _ := sandbase.NewClient("")
+run, err := c.Run(ctx, "opensanctions/get-entity", sandbase.Params{
+	"entity_id": "Q124822348",
+})
+```
+
+Same call via the path form: `POST /v1/api/opensanctions/get-entity` with the body above minus `model`.
+
+## Parameters
+
+| name | type | required | description |
+|---|---|---|---|
+| `entity_id` | string | yes | OpenSanctions entity id or a full https://www.opensanctions.org/entities/<id>/ URL.  |
+
+## Details
+
+Full public profile of one OpenSanctions entity: name, topics, every property with its values and source count, descriptions quoted from sources, relationship tables (sanctions, positions, family, ownership, ...), the data sources that mention it, source data identifiers and first-seen / last-change timestamps.
+
+### When to use
+
+After search_entities, with an entity_id. Accepts canonical ids (Q7747, NK-..., addr-...) and source identifiers (ofac-35096), which the site redirects to the canonical entity.
+
+### Request
+
+```bash
+curl -X POST "https://api.sandbase.ai/v1/api/opensanctions/get-entity" \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"entity_id": "Q124822348"}'
+```
+
+The result is returned in `outputs[0].data`.
+
+### Parameters
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `entity_id` | string | Yes | OpenSanctions entity id or a full https://www.opensanctions.org/entities/<id>/ URL. |
+
+### Example response
+
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+
+```json
+{
+  "api_equivalent_url": "https://api.opensanctions.org/entities/Q124822348?nested=true",
+  "datasets": [
+    {
+      "dataset": "gb_fcdo_sanctions",
+      "name": "UK FCDO Sanctions List",
+      "official": true,
+      "publisher_country": "United Kingdom",
+      "publisher_name": "Foreign, Commonwealth & Development Office",
+      "summary": "Official register of individuals, entities, and vessel subject to UK sanctions under regulations made pursuant to the Sanctions and Anti-Money Laundering Act...",
+      "target_count": 7007,
+      "url": "https://www.opensanctions.org/datasets/gb_fcdo_sanctions/"
+    }
+  ],
+  "description": "Mikhail Evgenievich PUTIN is a citizen of Russia, who is sanctioned and a person of interest. View the full profile and source data on OpenSanctions.",
+  "descriptions": [
+    {
+      "dataset": "au_dfat_sanctions",
+      "dataset_name": "Australian Sanctions Consolidated List",
+      "date": "2023-04-20T12:10:15",
+      "text": "Deputy Chairman of the Management Board of Sogaz Insurance and Gazprom, and relative of President Putin"
+    }
+  ],
+  "entity_id": "Q124822348",
+  "first_seen": "2022-08-02T18:12:33",
+  "last_change": "2026-09-10T23:36:31",
+  "last_processed": "2026-09-29T06:43:02",
+  "name": "Mikhail Evgenievich PUTIN",
+  "observed_at_ms": 1791150982719,
+  "properties": [
+    {
+      "label": "Name",
+      "source_count": 9,
+      "value_count": 9,
+      "values": [
+        "Mikhail Evgenievich PUTIN"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "columns": [
+        "Country"
+      ],
+      "more_count": null,
+      "more_url": null,
+      "property": "sanctions",
+      "rows": [
+        {
+          "cells": [
+            {
+              "href": null,
+              "text": "Canada"
+            }
+          ]
+        }
+      ],
+      "title": "Sanctions"
+    }
+  ],
+  "requested_id": "Q124822348",
+  "schema_org_type": "Person",
+  "source_ids": [
+    "gb-fcdo-rus1461"
+  ],
+  "topics": [
+    "Sanctioned"
+  ],
+  "url": "https://www.opensanctions.org/entities/Q124822348/"
+}
+```
+
+### Notes
+
+- Data comes from OpenSanctions and is returned as the source publishes it.
+
+### Pricing
+
+$0.01 per successful call. Failed calls are not charged.
+
+---
+Machine-readable: [`catalog/models/opensanctions/get-entity.json`](../../../catalog/models/opensanctions/get-entity.json) · Store page: https://www.sandbase.ai/model/opensanctions/get-entity

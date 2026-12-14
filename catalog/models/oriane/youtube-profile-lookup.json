@@ -1,0 +1,56 @@
+{
+  "name": "oriane/youtube-profile-lookup",
+  "display_name": "Oriane Youtube Profile Lookup",
+  "type": "api",
+  "vendor": "Oriane",
+  "vendor_slug": "oriane",
+  "description": "Pass a canonical YouTube profile URL to look up account details in Oriane's index.",
+  "tags": [
+    "api",
+    "oriane",
+    "influencers"
+  ],
+  "capabilities": [
+    "api",
+    "oriane",
+    "influencers"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/oriane/youtube-profile-lookup"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.youtube.com/@NASA",
+        "description": "Canonical YouTube profile URL."
+      },
+      "projection": {
+        "type": "string",
+        "example": "default",
+        "description": "Response detail and price per returned row: 2 credits per returned row at basic projection, 21 at default, 42 at full. Empty results cost zero."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.084
+  },
+  "readme": "# Oriane Youtube Profile Lookup API\n\nIndexed YouTube profiles. Fields depend on projection: basic identity, default adds bio, account counts and location, full adds language, public email and timestamps. Includes profileUrl.\n\n## When to use\n\nPass a canonical YouTube profile URL to look up account details in Oriane's index. Returns profileUrl with each match. Short links and post URLs are unsupported; empty results do not trigger ingestion. Priced per returned row: 2 credits per returned row at basic projection, 21 at default, 42 at full. A lookup returns at most one row, so a default lookup costs up to 21 credits. Empty results cost zero.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/oriane/youtube-profile-lookup\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.youtube.com/@NASA\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Canonical YouTube profile URL. |\n| `projection` | string | No | Response detail and price per returned row: 2 credits per returned row at basic projection, 21 at default, 42 at full. Empty results cost zero. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"aggregations\": {\n      \"totalFollowersCount\": 525000000,\n      \"averageFollowersCount\": 525000000,\n      \"totalFollowingCount\": null,\n      \"averageFollowingCount\": null,\n      \"totalPostsCount\": 1011,\n      \"averagePostsCount\": 1011,\n      \"totalLikesCount\": null,\n      \"averageLikesCount\": null\n    },\n    \"results\": [\n      {\n        \"id\": \"prf_3fa3451ed320672bb7b9a41091f2\",\n        \"platform\": \"youtube\",\n        \"handle\": \"mrbeast\",\n        \"displayName\": \"MrBeast\",\n        \"followersCount\": 525000000,\n        \"platformId\": \"UCX6OQ3DkcsbYNE6H8uQQuVA\",\n        \"profilePictureUrl\": \"https://social-catalog-static.oriane.xyz/oriane-handles/youtube/mrbeast/pfp.webp\",\n        \"bio\": \"SUBSCRIBE FOR A COOKIE!\\nNew MrBeast or MrBeast Gaming video every single Saturday at noon eastern time!\\nAccomplishments:\\n- Raised $20,000,000 To Plant 20,000...\",\n        \"bioLink\": \"https://instagram.com/mrbeast\",\n        \"isPrivate\": false,\n        \"isVerified\": true,\n        \"postsCount\": 1011,\n        \"likesCount\": null,\n        \"followingCount\": null,\n        \"locationPlatformId\": null,\n        \"locationCompleteAddress\": \"United States\",\n        \"locationLatitude\": null,\n        \"locationLongitude\": null,\n        \"profileUrl\": \"https://www.youtube.com/@mrbeast\"\n      }\n    ]\n  },\n  \"metadata\": {\n    \"pagination\": {\n      \"offset\": 0,\n      \"limit\": 1,\n      \"totalCount\": 1\n    },\n    \"executionTime\": 122,\n    \"timestamp\": 1796942102695\n  }\n}\n```\n\n## Notes\n\n- Data comes from Oriane and is returned as the source publishes it.\n\n## Pricing\n\n$0.084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/oriane/youtube-profile-lookup",
+  "created_at": "2026-12-13T21:15:44.917Z"
+}

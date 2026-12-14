@@ -1,0 +1,62 @@
+{
+  "name": "influencers-club/creators-audience-overlap",
+  "display_name": "Influencers.club Creators Audience Overlap",
+  "type": "api",
+  "vendor": "Influencers.club",
+  "vendor_slug": "influencers-club",
+  "description": "Audience Overlap.",
+  "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+  ],
+  "capabilities": [
+    "api",
+    "influencers-club",
+    "influencers"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/influencers-club/creators-audience-overlap"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "platform",
+      "creators"
+    ],
+    "properties": {
+      "creators": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Creators."
+      },
+      "platform": {
+        "type": "string",
+        "example": "instagram",
+        "description": "Platform."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.5
+  },
+  "readme": "# Influencers.club Creators Audience Overlap API\n\nComplete upstream JSON response; pagination is explicit and optional fields may be absent or null.\n\n## When to use\n\nAudience Overlap. One upstream call, 250 Firecrawl credits per call. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/audience-overlap/public_v1_creators_audience_overlap_create\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/influencers-club/creators-audience-overlap\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"platform\": \"instagram\", \"creators\": [\"[]\"]}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `platform` | string | Yes | Platform. |\n| `creators` | array<string> | Yes | Creators. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"basics\": {\n    \"total_followers\": 8119164,\n    \"total_unique_followers\": 6933271\n  },\n  \"details\": [\n    {\n      \"followers\": 2816855,\n      \"overlapping_percentage\": 0.420999,\n      \"unique_percentage\": 0.579001,\n      \"username\": \"unboxtherapy\",\n      \"user_id\": \"30588147\"\n    }\n  ],\n  \"status\": true,\n  \"success\": true\n}\n```\n\n## Notes\n\n- Data comes from Influencers.club and is returned as the source publishes it.\n\n## Pricing\n\n$0.5 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/influencers-club/creators-audience-overlap",
+  "created_at": "2026-12-13T21:09:23.629Z"
+}

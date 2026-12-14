@@ -1,0 +1,62 @@
+{
+  "name": "fda/records-drug-ndc",
+  "display_name": "FDA Records Drug Ndc",
+  "type": "api",
+  "vendor": "FDA",
+  "vendor_slug": "fda",
+  "description": "NDC Directory product listings: product NDC, brand and generic names, labeler, dosage form, route, active ingredients, marketing category and packages.",
+  "tags": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fda/records-drug-ndc"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "skip": {
+        "type": "number",
+        "example": 0,
+        "description": "Skip."
+      },
+      "limit": {
+        "type": "number",
+        "example": 5,
+        "description": "Limit."
+      },
+      "query": {
+        "type": "string",
+        "description": "Plain openFDA search expression, e.g. product_description:aspirin or report_date:[20250101 TO 20251231]. Use spaces around AND, OR and TO; do not URL-encode the expression or use + as a space. Literal plus signs are preserved. Mutually exclusive with record_id. Omit both to browse source default order."
+      },
+      "record_id": {
+        "type": "string",
+        "description": "Source identifier returned by this dataset. Exact quoted lookup; mutually exclusive with query. Pattern: ^[A-Za-z0-9-]{1,100}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# FDA Records Drug Ndc API\n\nNDC Directory product listings: product NDC, brand and generic names, labeler, dosage form, route, active ingredients, marketing category and packages. Search e.g. brand_name:Lipitor, generic_name:atorvastatin or labeler_name:Pfizer, or resolve a product_ndc using record_id. A listing is not proof of FDA approval.\n\n## When to use\n\nNDC Directory product listings: product NDC, brand and generic names, labeler, dosage form, route, active ingredients, marketing category and packages. Search e.g. brand_name:Lipitor, generic_name:atorvastatin or labeler_name:Pfizer, or resolve a product_ndc using record_id. A listing is not proof of FDA approval.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fda/records-drug-ndc\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | number | No | Limit. |\n| `query` | string | No | Plain openFDA search expression, e.g. product_description:aspirin or report_date:[20250101 TO 20251231]. Use spaces around AND, OR and TO; do not URL-encode the expression or use + as a space. Literal plus signs are preserved. Mutually exclusive with record_id. Omit both to browse source default order. |\n| `record_id` | string | No | Source identifier returned by this dataset. Exact quoted lookup; mutually exclusive with query. Pattern: ^[A-Za-z0-9-]{1,100}$. |\n| `skip` | number | No | Skip. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"dataset\": \"drug_ndc\",\n  \"disclaimer\": \"Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results ar...\",\n  \"last_updated\": \"2026-09-25\",\n  \"next_skip\": 1,\n  \"observed_at_ms\": 1790553970428,\n  \"pagination_truncated\": false,\n  \"records\": [\n    {\n      \"data\": {\n        \"active_ingredients\": [\n          {\n            \"name\": \"ALCOHOL\",\n            \"strength\": \"67 mL/100mL\"\n          }\n        ],\n        \"application_number\": \"505G(a)(3)\",\n        \"brand_name\": \"Antiseptic Gel Handwash\",\n        \"brand_name_base\": \"Antiseptic Gel Handwash\",\n        \"dosage_form\": \"LIQUID\",\n        \"finished\": true,\n        \"generic_name\": \"Antiseptic Gel Handwash\",\n        \"labeler_name\": \"SafeSpace Co.\",\n        \"listing_expiration_date\": \"20261231\",\n        \"marketing_category\": \"OTC MONOGRAPH DRUG\",\n        \"marketing_start_date\": \"20200130\",\n        \"openfda\": {\n          \"is_original_packager\": [\n            true\n          ],\n          \"manufacturer_name\": [\n            \"SafeSpace Co.\"\n          ],\n          \"spl_set_id\": [\n            \"bd969c73-af6c-6bb3-e053-2995a90a6a3f\"\n          ],\n          \"unii\": [\n            \"3K9958V90M\"\n          ],\n          \"upc\": [\n            \"0857783001096\"\n          ]\n        },\n        \"packaging\": [\n          {\n            \"description\": \"118 mL in 1 BOTTLE, PLASTIC (81471-693-01)\",\n            \"marketing_start_date\": \"20200130\",\n            \"package_ndc\": \"81471-693-01\",\n            \"sample\": false\n          }\n        ],\n        \"product_id\": \"81471-693_28c54937-a2fb-a331-e063-6294a90a81b3\",\n        \"product_ndc\": \"81471-693\",\n        \"product_type\": \"HUMAN OTC DRUG\",\n        \"route\": [\n          \"TOPICAL\"\n        ],\n        \"spl_id\": \"28c54937-a2fb-a331-e063-6294a90a81b3\"\n      },\n      \"record_id\": \"81471-693\",\n      \"source_url\": \"https://api.fda.gov/drug/ndc.json?search=product_ndc%3A%2281471-693%22&skip=0&limit=1\"\n    }\n  ],\n  \"skip\": 0,\n  \"source_url\": \"https://api.fda.gov/drug/ndc.json?skip=0&limit=1\",\n  \"total_matching\": 138259\n}\n```\n\n## Notes\n\n- Data comes from FDA and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fda/records-drug-ndc",
+  "created_at": "2026-12-13T21:08:45.879Z"
+}

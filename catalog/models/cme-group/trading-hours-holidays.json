@@ -1,0 +1,43 @@
+{
+  "name": "cme-group/trading-hours-holidays",
+  "display_name": "CME Group Trading Hours Holidays",
+  "type": "api",
+  "vendor": "CME Group",
+  "vendor_slug": "cme-group",
+  "description": "To learn which dates are CME trading holidays and the asset_class_id / sub_group_id / exchange values for trading_hours_search.",
+  "tags": [
+    "api",
+    "cme-group",
+    "market-data"
+  ],
+  "capabilities": [
+    "api",
+    "cme-group",
+    "market-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/cme-group/trading-hours-holidays"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# CME Group Trading Hours Holidays API\n\nCME Globex holiday calendar from the trading-hours page: each upcoming holiday with its date and the start/end of the affected period (the window to pass to trading_hours_by_product), plus the exchange, asset-class/sub-group and Futures/Options filter vocabularies trading_hours_search accepts. Forward-looking only: CME lists upcoming holidays (about a year ahead), never past ones. Columbus Day and Veterans Day are not CME Globex holidays and do not appear.\n\n## When to use\n\nTo learn which dates are CME trading holidays and the asset_class_id / sub_group_id / exchange values for trading_hours_search. For hours on a specific date (past or future) call trading_hours_by_product directly.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/cme-group/trading-hours-holidays\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"as_of\": \"2026-11-06T13:15:43.243Z\",\n  \"asset_classes\": [\n    {\n      \"id\": 2,\n      \"name\": \"Agriculture\",\n      \"sub_groups\": [\n        {\n          \"id\": 1,\n          \"name\": \"Commodity Indices\"\n        }\n      ]\n    }\n  ],\n  \"cleared_options\": [\n    {\n      \"label\": \"Futures\",\n      \"value\": \"F\"\n    }\n  ],\n  \"exchanges\": [\n    {\n      \"id\": \"CBOT\",\n      \"name\": \"CBOT\"\n    }\n  ],\n  \"holiday_count\": 14,\n  \"holidays\": [\n    {\n      \"date\": \"2026-09-07\",\n      \"end_period\": \"2026-09-08\",\n      \"name\": \"Labor Day\",\n      \"start_period\": \"2026-09-06\"\n    }\n  ],\n  \"observed_at_ms\": 1793970943337,\n  \"source_url\": \"https://www.cmegroup.com/trading-hours.html\",\n  \"timezone\": \"America/Chicago\"\n}\n```\n\n## Notes\n\n- Data comes from CME Group and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/cme-group/trading-hours-holidays",
+  "created_at": "2026-12-13T21:03:34.144Z"
+}

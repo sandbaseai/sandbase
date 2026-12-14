@@ -1,0 +1,61 @@
+{
+  "name": "wikipedia/wikidata-item",
+  "display_name": "Wikipedia Wikidata Item",
+  "type": "api",
+  "vendor": "Wikipedia",
+  "vendor_slug": "wikipedia",
+  "description": "Read a Wikidata item by QID: labels, descriptions and aliases in every language, all statements (property values with qualifiers and references) and links to its article on each wiki.",
+  "tags": [
+    "api",
+    "wikipedia",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "wikipedia",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/wikipedia/wikidata-item"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "identifier"
+    ],
+    "properties": {
+      "fields": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"entity.labels.en\"]"
+        ],
+        "description": "Return only these fields, in dot notation, for example `entity.labels.en` or `entity.statements.P569`. Omit for the full record."
+      },
+      "identifier": {
+        "type": "string",
+        "example": "Q42",
+        "description": "Wikidata item ID (QID), for example `Q42`. An article's main_entity.identifier is its QID."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.002
+  },
+  "readme": "# Wikipedia Wikidata Item API\n\nOne Wikidata item, latest revision. Entity data is CC0.\n\n## When to use\n\nRead a Wikidata item by QID: labels, descriptions and aliases in every language, all statements (property values with qualifiers and references) and links to its article on each wiki. Use for structured facts such as dates, identifiers and relationships, or to find an entity's article title in another language through sitelinks. Beta upstream; a very large item can fail.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/wikipedia/wikidata-item\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"identifier\": \"Q42\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `identifier` | string | Yes | Wikidata item ID (QID), for example `Q42`. An article's main_entity.identifier is its QID. |\n| `fields` | array<string> | No | Return only these fields, in dot notation, for example `entity.labels.en` or `entity.statements.P569`. Omit for the full record. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"name\": \"<name>\",\n  \"url\": \"<url>\",\n  \"date_modified\": \"<date_modified>\",\n  \"entity\": {},\n  \"version\": {},\n  \"license\": []\n}\n```\n\n## Notes\n\n- Data comes from Wikipedia and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/wikipedia/wikidata-item",
+  "created_at": "2026-12-13T21:17:33.683Z"
+}

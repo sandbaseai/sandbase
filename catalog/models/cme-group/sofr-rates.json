@@ -1,0 +1,43 @@
+{
+  "name": "cme-group/sofr-rates",
+  "display_name": "CME Group Sofr Rates",
+  "type": "api",
+  "vendor": "CME Group",
+  "vendor_slug": "cme-group",
+  "description": "Use for the SOFR benchmark levels alongside FedWatch probabilities.",
+  "tags": [
+    "api",
+    "cme-group",
+    "market-data"
+  ],
+  "capabilities": [
+    "api",
+    "cme-group",
+    "market-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/cme-group/sofr-rates"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# CME Group Sofr Rates API\n\nCME Term SOFR reference rates (1M, 3M, 6M, 1Y fixings), 30/90/180-day SOFR averages and the SOFR index for recent business days, plus the latest SOFR swap and SOFR-Fed Funds basis curves, from cmegroup.com's sofr-strip-rates service.\n\n## When to use\n\nUse for the SOFR benchmark levels alongside FedWatch probabilities.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/cme-group/sofr-rates\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"curve_sent_at\": \"2026-10-01 15:12:35\",\n  \"curves\": [\n    {\n      \"date\": \"2026-10-01\",\n      \"sofr_fed_funds_basis\": [\n        {\n          \"rate\": -2.361,\n          \"term\": \"1Y\"\n        }\n      ],\n      \"sofr_swap_rates\": [\n        {\n          \"rate\": 4.4432,\n          \"term\": \"1Y\"\n        }\n      ]\n    }\n  ],\n  \"days\": [\n    {\n      \"average_180_day\": 3.67646,\n      \"average_30_day\": 3.75414,\n      \"average_90_day\": 3.68473,\n      \"date\": \"2026-10-01\",\n      \"index\": 1.26099341,\n      \"overnight\": null,\n      \"term_sofr_fixings\": [\n        {\n          \"rate\": 3.91628,\n          \"term\": \"1M\",\n          \"timestamp\": \"2026-10-01T10:00:00.335+00:00\"\n        }\n      ]\n    }\n  ],\n  \"observed_at_ms\": 1790908517711,\n  \"source_url\": \"https://www.cmegroup.com/services/sofr-strip-rates/\",\n  \"strip_sent_at\": \"2026-10-01 05:00:00\"\n}\n```\n\n## Notes\n\n- Data comes from CME Group and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/cme-group/sofr-rates",
+  "created_at": "2026-12-13T21:03:31.964Z"
+}

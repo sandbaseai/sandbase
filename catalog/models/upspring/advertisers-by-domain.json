@@ -1,0 +1,65 @@
+{
+  "name": "upspring/advertisers-by-domain",
+  "display_name": "Upspring Advertisers by Domain",
+  "type": "api",
+  "vendor": "Upspring",
+  "vendor_slug": "upspring",
+  "description": "Use when all you have is a company's website: resolves it to one advertiser and returns the same brief as advertisers/brief, including its spend and traffic scale tiers, their percentile ranks and grades per country.",
+  "tags": [
+    "api",
+    "upspring",
+    "ads"
+  ],
+  "capabilities": [
+    "api",
+    "upspring",
+    "ads"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/upspring/advertisers-by-domain"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "domain"
+    ],
+    "properties": {
+      "sync": {
+        "type": "string",
+        "example": "true",
+        "description": "true (default) waits a few seconds for a brand Upspring has to fetch; false answers pending at once."
+      },
+      "domain": {
+        "type": "string",
+        "example": "<domain>",
+        "description": "Company domain or URL, for example mudwtr.com; normalized to the root domain."
+      },
+      "country": {
+        "type": "string",
+        "description": "ISO country code, for example US or GB (UK reads as GB): match the domain in that market. Omit for all countries."
+      },
+      "include": {
+        "type": "string",
+        "example": "ads",
+        "description": "ads also returns the advertiser's newest ads as ads (some may be raw while it refreshes)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.1
+  },
+  "readme": "# Upspring Advertisers by Domain API\n\n{data: brief}. status is ready, pending (partial: poll again after refetch_after seconds) or unavailable (minimal {domain, status}, not charged). Fields of a ready brief can still fill in over time. A pending answer is {domain, status, refetch_after}. With include=ads it adds ads and, while pending, retry_after_seconds.\n\n## When to use\n\nUse when all you have is a company's website: resolves it to one advertiser and returns the same brief as advertisers/brief, including its spend and traffic scale tiers, their percentile ranks and grades per country. Add country to match in one market and include=ads for its newest ads. Never 404s; a domain Upspring cannot source answers status unavailable and is not charged.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/upspring/advertisers-by-domain\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"domain\": \"<domain>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `domain` | string | Yes | Company domain or URL, for example mudwtr.com; normalized to the root domain. |\n| `sync` | string | No | true (default) waits a few seconds for a brand Upspring has to fetch; false answers pending at once. |\n| `country` | string | No | ISO country code, for example US or GB (UK reads as GB): match the domain in that market. Omit for all countries. |\n| `include` | string | No | ads also returns the advertiser's newest ads as ads (some may be raw while it refreshes). |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"id\": \"<id>\",\n    \"name\": \"<name>\",\n    \"status\": \"<status>\",\n    \"refetch_after\": 0,\n    \"domain\": \"<domain>\",\n    \"vertical\": {},\n    \"category\": {},\n    \"summary\": {},\n    \"enrichment\": {},\n    \"grades_by_country\": {},\n    \"countries\": [],\n    \"active_ads_by_country\": {},\n    \"business_profile\": {},\n    \"keywords\": {},\n    \"landing_page_types\": [],\n    \"marketing_stack\": {},\n    \"social\": {},\n    \"reddit\": {},\n    \"signals\": {},\n    \"hook_themes\": [],\n    \"top_ads\": [],\n    \"ads\": []\n  }\n}\n```\n\n## Notes\n\n- Data comes from Upspring and is returned as the source publishes it.\n\n## Pricing\n\n$0.1 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/upspring/advertisers-by-domain",
+  "created_at": "2026-12-13T21:15:46.425Z"
+}

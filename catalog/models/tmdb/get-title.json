@@ -1,0 +1,58 @@
+{
+  "name": "tmdb/get-title",
+  "display_name": "TMDB Get Title",
+  "type": "api",
+  "vendor": "TMDB",
+  "vendor_slug": "tmdb",
+  "description": "Details of a known movie or show: when it came out, what it is about, who is in it, how it is rated, and whether TMDB shows it as streaming.",
+  "tags": [
+    "api",
+    "tmdb",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "tmdb",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tmdb/get-title"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A themoviedb.org movie or TV URL (https://www.themoviedb.org/movie/220-east-of-eden); alternative to media_type + tmdb_id."
+      },
+      "tmdb_id": {
+        "type": "number",
+        "example": 10,
+        "description": "TMDB id of the movie or show."
+      },
+      "media_type": {
+        "type": "string",
+        "example": "movie",
+        "description": "Required with tmdb_id when no url is given."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# TMDB Get Title API\n\nOne movie or TV show from its TMDB page: title, original title, year, release / first and last air dates, tagline, overview, status, genres, certification, runtime, user score (percent and 0-10 average with vote count), poster and backdrop, homepage and JustWatch links, keywords, top-billed cast, featured crew (directors, writers, creators), networks and episode count for TV, budget and revenue for movies, and the page's streaming summary (e.g. 'Now Streaming on Netflix'). Addressed by media_type + tmdb_id or by a pasted themoviedb.org URL.\n\n## When to use\n\nDetails of a known movie or show: when it came out, what it is about, who is in it, how it is rated, and whether TMDB shows it as streaming.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tmdb/get-title\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `media_type` | string | No | Required with tmdb_id when no url is given. |\n| `tmdb_id` | number | No | TMDB id of the movie or show. |\n| `url` | string | No | A themoviedb.org movie or TV URL (https://www.themoviedb.org/movie/220-east-of-eden); alternative to media_type + tmdb_id. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"backdrop_url\": \"https://media.themoviedb.org/t/p/w780/u7i1XtbOubq0xwRy2Zbgmox6g9W.jpg\",\n  \"budget_usd\": 2,\n  \"certification\": \"PG\",\n  \"featured_crew\": [\n    {\n      \"jobs\": [\n        \"Director\"\n      ],\n      \"name\": \"Elia Kazan\",\n      \"person_id\": 2746,\n      \"url\": \"https://www.themoviedb.org/person/2746-elia-kazan\"\n    }\n  ],\n  \"first_air_date\": null,\n  \"genres\": [\n    \"Drama\"\n  ],\n  \"homepage\": \"https://www.warnerbros.com/movies/east-eden\",\n  \"justwatch_url\": \"https://www.justwatch.com/us/movie/east-of-eden\",\n  \"keywords\": [\n    \"individual\"\n  ],\n  \"last_air_date\": null,\n  \"media_type\": \"movie\",\n  \"networks\": [],\n  \"number_of_episodes\": null,\n  \"observed_at_ms\": 1791923458854,\n  \"original_language\": \"English\",\n  \"original_title\": null,\n  \"overview\": \"In the Salinas Valley in and around World War I, Cal Trask feels he must compete against overwhelming odds with his brother for the love of their father. Cal...\",\n  \"poster_url\": \"https://media.themoviedb.org/t/p/w500/xv1MZVIop0SQqwLUymgE5eb2LFl.jpg\",\n  \"release_date\": \"1955-04-10\",\n  \"revenue_usd\": 5000000,\n  \"runtime_minutes\": 115,\n  \"status\": \"Released\",\n  \"tagline\": \"Sometimes you can't tell who's good and who's bad! ...\",\n  \"title\": \"East of Eden\",\n  \"tmdb_id\": 220,\n  \"top_cast\": [\n    {\n      \"character\": \"Cal Trask\",\n      \"name\": \"James Dean\",\n      \"person_id\": 2749,\n      \"url\": \"https://www.themoviedb.org/person/2749-james-dean\"\n    }\n  ],\n  \"type\": null,\n  \"url\": \"https://www.themoviedb.org/movie/220-east-of-eden\",\n  \"user_score_percent\": 75,\n  \"vote_average\": 7.527,\n  \"vote_count\": 842,\n  \"watch_summary\": {\n    \"label\": \"Available to Rent or Buy\",\n    \"provider_name\": \"Google Play Movies\",\n    \"watch_url\": \"https://www.themoviedb.org/movie/220-east-of-eden/watch\"\n  },\n  \"year\": 1955\n}\n```\n\n## Notes\n\n- Data comes from TMDB and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tmdb/get-title",
+  "created_at": "2026-12-13T21:17:37.35Z"
+}

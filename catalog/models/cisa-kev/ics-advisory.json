@@ -1,0 +1,52 @@
+{
+  "name": "cisa-kev/ics-advisory",
+  "display_name": "CISA KEV Ics Advisory",
+  "type": "api",
+  "vendor": "CISA",
+  "vendor_slug": "cisa-kev",
+  "description": "You have an ICSA-/ICSMA- id (ICSA-24-284-20) or a cisa.gov/news-events/ics-advisories or ics-medical-advisories URL and need affected OT or medical device versions, fixes and mitigations.",
+  "tags": [
+    "api",
+    "cisa-kev",
+    "security"
+  ],
+  "capabilities": [
+    "api",
+    "cisa-kev",
+    "security"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/cisa-kev/ics-advisory"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A cisa.gov ICS or ICS medical advisory page, e.g. https://www.cisa.gov/news-events/ics-advisories/icsa-24-284-20, or a cisagov/CSAF file URL on github.com or raw.githubusercontent.com. Pattern: ^https?://."
+      },
+      "advisory_id": {
+        "type": "string",
+        "description": "ICSA-24-284-20 or ICSMA-24-249-01 (case-insensitive). Give advisory_id or url. Pattern: ^\\s*[Ii][Cc][Ss]([Aa]|[Mm][Aa])-[0-9]{2}-[0-9]{3}-[0-9]{2}[A-Za-z]?(-[0-9]{1,2})?\\s*$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# CISA KEV Ics Advisory API\n\nOne CISA ICS (ICSA) or ICS medical (ICSMA) advisory by id or cisa.gov advisory URL, normalised from CISA's CSAF 2.0 document: title, vendor, every affected product with version or range, each CVE with CWE, CVSS v3 (v4 and v2 where CISA gives them), SSVC, affected/fixed product lists and remediations (vendor fixes, mitigations, workarounds), critical infrastructure sectors, countries deployed, vendor headquarters, CISA's recommended practices, acknowledgements and revision history. CISA coordinates disclosure for OT and medical vendors (Siemens, Rockwell, Schneider Electric, Hitachi Energy, Baxter and others) whose products NVD CPEs and OSV package ecosystems match poorly; these advisories add the vendor's own product and firmware version ranges, critical infrastructure sectors, deployment countries and CISA's mitigations.\n\n## When to use\n\nYou have an ICSA-/ICSMA- id (ICSA-24-284-20) or a cisa.gov/news-events/ics-advisories or ics-medical-advisories URL and need affected OT or medical device versions, fixes and mitigations. For a CVE's NVD record use nvd-nist-gov; for open-source package vulnerabilities use osv-dev.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/cisa-kev/ics-advisory\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `advisory_id` | string | No | ICSA-24-284-20 or ICSMA-24-249-01 (case-insensitive). Give advisory_id or url. Pattern: ^\\s*[Ii][Cc][Ss]([Aa]/[Mm][Aa])-[0-9]{2}-[0-9]{3}-[0-9]{2}[A-Za-z]?(-[0-9]{1,2})?\\s*$. |\n| `url` | string | No | A cisa.gov ICS or ICS medical advisory page, e.g. https://www.cisa.gov/news-events/ics-advisories/icsa-24-284-20, or a cisagov/CSAF file URL on github.com or raw.githubusercontent.com. Pattern: ^https?://. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"advisory\": {\n    \"acknowledgments\": [\n      {\n        \"names\": [\n          \"Trevor Flynn\"\n        ],\n        \"organization\": null,\n        \"summary\": \"reporting this vulnerability to CISA\"\n      }\n    ],\n    \"advisory_url\": \"https://www.cisa.gov/news-events/ics-advisories/icsa-24-284-20\",\n    \"countries\": [\n      \"Worldwide\"\n    ],\n    \"csaf_url\": \"https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2024/icsa-24-284-20.json\",\n    \"current_release_date\": \"2024-10-10T06:00:00.000000Z\",\n    \"headquarters\": \"United States\",\n    \"id\": \"ICSA-24-284-20\",\n    \"initial_release_date\": \"2024-10-10T06:00:00.000000Z\",\n    \"kind\": \"ics\",\n    \"legal_notices\": [\n      {\n        \"text\": \"All information products included in https://us-cert.cisa.gov/ics are provided \\\"as is\\\" for informational purposes only. The Department of Homeland Security (...\",\n        \"title\": \"Legal Notice\"\n      }\n    ],\n    \"max_cvss_v3\": {\n      \"base_score\": 7.5,\n      \"severity\": \"HIGH\"\n    },\n    \"products\": [\n      {\n        \"family\": null,\n        \"name\": \"Rockwell Automation ControlLogix 5580: <V33.017_V34.014_V35.013_V36.011\",\n        \"product\": \"ControlLogix 5580\",\n        \"product_id\": \"CSAFPID-0001\",\n        \"vendor\": \"Rockwell Automation\",\n        \"version\": \"<V33.017_V34.014_V35.013_V36.011\",\n        \"version_kind\": \"range\"\n      }\n    ],\n    \"prose_withheld\": false,\n    \"recommended_practices\": [\n      \"CISA recommends users take defensive measures to minimize the risk of exploitation of this vulnerability, such as:\"\n    ],\n    \"references\": [\n      {\n        \"summary\": \"Recommended Practices\",\n        \"url\": \"https://www.cisa.gov/uscert/ics/alerts/ICS-ALERT-10-301-01\"\n      }\n    ],\n    \"revision_history\": [\n      {\n        \"date\": \"2024-10-10T06:00:00.000000Z\",\n        \"number\": \"1\",\n        \"summary\": \"Initial Publication\"\n      }\n    ],\n    \"risk_evaluation\": \"Successful exploitation of this vulnerability could allow an attacker to send a specially crafted CIP message and cause a denial-of-service condition on the ...\",\n    \"sectors\": [\n      \"Critical Manufacturing\"\n    ],\n    \"status\": \"final\",\n    \"title\": \"Rockwell Automation ControlLogix\",\n    \"tlp\": \"WHITE\",\n    \"vendors\": [\n      \"Rockwell Automation\"\n    ],\n    \"version\": \"1\",\n    \"vulnerabilities\": [\n      {\n        \"cve\": \"CVE-2024-6207\",\n        \"cvss_v2\": null,\n        \"cvss_v3\": {\n          \"base_score\": 7.5,\n          \"severity\": \"HIGH\",\n          \"vector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H\",\n          \"version\": \"3.1\"\n        },\n        \"cvss_v4\": {\n          \"base_score\": null,\n          \"severity\": null,\n          \"vector\": \"CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N\"\n        },\n        \"cwe\": {\n          \"id\": \"CWE-20\",\n          \"name\": \"Improper Input Validation\"\n        },\n        \"fixed\": [],\n        \"known_affected\": [\n          \"Rockwell Automation ControlLogix 5580: <V33.017_V34.014_V35.013_V36.011\"\n        ],\n        \"known_not_affected\": [],\n        \"references\": [\n          {\n            \"summary\": \"www.cve.org\",\n            \"url\": \"https://www.cve.org/CVERecord?id=CVE-2024-6207\"\n          }\n        ],\n        \"remediations\": [\n          {\n            \"category\": \"mitigation\",\n            \"details\": \"Rockwell Automations recommends users update to V33.017, V34.014, V35.013, or V36.011.\",\n            \"products\": [\n              \"Rockwell Automation ControlLogix 5580: <V33.017_V34.014_V35.013_V36.011\"\n            ],\n            \"url\": null\n          }\n        ],\n        \"ssvc\": null,\n        \"summary\": \"A denial-of-service vulnerability exists in the affected products that will cause the device to result in a major nonrecoverable fault (MNRF) when it receive...\",\n        \"title\": null\n      }\n    ],\n    \"vulnerability_count\": 1\n  },\n  \"observed_at_ms\": 1792790936868,\n  \"source_url\": \"https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2024/icsa-24-284-20.json\"\n}\n```\n\n## Notes\n\n- Data comes from CISA KEV and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/cisa-kev/ics-advisory",
+  "created_at": "2026-12-13T21:01:36.355Z"
+}

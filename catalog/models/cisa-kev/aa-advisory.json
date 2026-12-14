@@ -1,0 +1,57 @@
+{
+  "name": "cisa-kev/aa-advisory",
+  "display_name": "CISA KEV Aa Advisory",
+  "type": "api",
+  "vendor": "CISA",
+  "vendor_slug": "cisa-kev",
+  "description": "You have an AA- alert code or a cisa.gov advisory or alert URL and need what CISA says: who is behind it, which CVEs and techniques, what to do.",
+  "tags": [
+    "api",
+    "cisa-kev",
+    "security"
+  ],
+  "capabilities": [
+    "api",
+    "cisa-kev",
+    "security"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/cisa-kev/aa-advisory"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A pasted cisa.gov page: /news-events/cybersecurity-advisories/aa26-293a, /news-events/alerts/2026/10/21/<slug>, /news-events/analysis-reports/<slug>, or a legacy us-cert /ncas/alerts/aa20-352a path."
+      },
+      "text_chars": {
+        "type": "number",
+        "example": 10,
+        "description": "Body text characters to return, default 20,000; 0 returns no text."
+      },
+      "advisory_id": {
+        "type": "string",
+        "description": "Alert code of a cybersecurity advisory, e.g. AA26-293A (case-insensitive). Pattern: ^\\s*[Aa][Aa][0-9]{2}-[0-9]{3}[A-Za-z]\\s*$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# CISA KEV Aa Advisory API\n\nOne CISA cybersecurity advisory (AA- joint advisory: nation-state actors, #StopRansomware, cross-sector threats), alert or analysis report from its www.cisa.gov page, by alert code (AA26-293A) or pasted URL: title, release and last revised dates, topics, executive summary, CVEs, CWEs and MITRE ATT&CK technique ids mentioned, STIX indicator download links, PDF links, section headings, revision history and the body text. Not ICS advisories: ICSA-/ICSMA- ids are ics_advisory. What it adds over nvd-nist-gov, osv-dev and KEV: the threat context (actors, TTPs, IOCs, mitigations) CISA and its partners post about exploitation, not vulnerability records.\n\n## When to use\n\nYou have an AA- alert code or a cisa.gov advisory or alert URL and need what CISA says: who is behind it, which CVEs and techniques, what to do.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/cisa-kev/aa-advisory\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `advisory_id` | string | No | Alert code of a cybersecurity advisory, e.g. AA26-293A (case-insensitive). Pattern: ^\\s*[Aa][Aa][0-9]{2}-[0-9]{3}[A-Za-z]\\s*$. |\n| `text_chars` | number | No | Body text characters to return, default 20,000; 0 returns no text. |\n| `url` | string | No | A pasted cisa.gov page: /news-events/cybersecurity-advisories/aa26-293a, /news-events/alerts/2026/10/21/<slug>, /news-events/analysis-reports/<slug>, or a legacy us-cert /ncas/alerts/aa20-352a path. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"advisory\": {\n    \"cves\": [],\n    \"cwes\": [],\n    \"headings\": [\n      \"Summary\"\n    ],\n    \"id\": \"AA20-352A\",\n    \"kind\": \"cybersecurity_advisory\",\n    \"last_revised\": \"2021-04-15\",\n    \"mitre_attack_techniques\": [\n      \"T1101.001\"\n    ],\n    \"pdf_urls\": [\n      \"https://media.defense.gov/2020/Dec/17/2002554125/-1/-1/0/AUTHENTICATION_MECHANISMS_CSA_U_OO_198854_20.PDF\"\n    ],\n    \"release_date\": null,\n    \"revisions\": [\n      \"Initial version: December 17, 2020\"\n    ],\n    \"stix_files\": [\n      {\n        \"format\": \"xml\",\n        \"url\": \"https://www.cisa.gov/sites/default/files/publications/AA20-352A.stix.xml\"\n      }\n    ],\n    \"summary\": \"Updated April 15, 2021: The U.S. Government attributes this activity to the Russian Foreign Intelligence Service (SVR). Additional information may be found i...\",\n    \"text\": \"Summary\\nUpdated April 15, 2021: The U.S. Government attributes this activity to the Russian Foreign Intelligence Service (SVR). Additional information may be...\",\n    \"text_truncated\": true,\n    \"title\": \"Advanced Persistent Threat Compromise of Government Agencies, Critical Infrastructure, and Private Sector Organizations\",\n    \"topics\": [],\n    \"url\": \"https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-352a\"\n  },\n  \"observed_at_ms\": 1793205779938,\n  \"source_url\": \"https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-352a\"\n}\n```\n\n## Notes\n\n- Data comes from CISA KEV and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/cisa-kev/aa-advisory",
+  "created_at": "2026-12-13T21:01:02.421Z"
+}

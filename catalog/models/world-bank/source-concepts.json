@@ -1,0 +1,51 @@
+{
+  "name": "world-bank/source-concepts",
+  "display_name": "World Bank Source Concepts",
+  "type": "api",
+  "vendor": "World Bank",
+  "vendor_slug": "world-bank",
+  "description": "Before `concept_values` or `source_data` on an unfamiliar source.",
+  "tags": [
+    "api",
+    "world-bank",
+    "economic-data"
+  ],
+  "capabilities": [
+    "api",
+    "world-bank",
+    "economic-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/world-bank/source-concepts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "source_id"
+    ],
+    "properties": {
+      "source_id": {
+        "type": "string",
+        "example": "6",
+        "description": "World Bank database (source) id as a string, exactly as the API returns it: 2 = World Development Indicators, 6 = International Debt Statistics, 15 = Global Economic Monitor, 40 = Population estimates and projections. Pattern: ^[0-9]{1,5}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# World Bank Source Concepts API\n\nThe dimensions (concepts) of one database: Country, Series and Time for most sources; International Debt Statistics adds Counterpart-Area. Concept ids are the values `concept_values` and `metadata` take.\n\n## When to use\n\nBefore `concept_values` or `source_data` on an unfamiliar source.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/world-bank/source-concepts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"source_id\": \"6\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `source_id` | string | Yes | World Bank database (source) id as a string, exactly as the API returns it: 2 = World Development Indicators, 6 = International Debt Statistics, 15 = Global Economic Monitor, 40 = Population estimates and projections. Pattern: ^[0-9]{1,5}$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"concepts\": [\n    {\n      \"id\": \"Country\",\n      \"name\": \"Country\"\n    }\n  ],\n  \"observed_at_ms\": 1789999372501,\n  \"source_id\": \"6\",\n  \"source_name\": \"International Debt Statistics\",\n  \"source_url\": \"https://api.worldbank.org/v2/sources/6/concepts?format=json\"\n}\n```\n\n## Notes\n\n- Data comes from World Bank and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/world-bank/source-concepts",
+  "created_at": "2026-12-13T21:19:23.855Z"
+}

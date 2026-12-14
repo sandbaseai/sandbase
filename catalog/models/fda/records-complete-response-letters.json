@@ -1,0 +1,79 @@
+{
+  "name": "fda/records-complete-response-letters",
+  "display_name": "FDA Records Complete Response Letters",
+  "type": "api",
+  "vendor": "FDA",
+  "vendor_slug": "fda",
+  "description": "Find CRLs issued in a time window, to a company, for an application or citing a deficiency such as \"Form 483\" or immunogenicity.",
+  "tags": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fda/records-complete-response-letters"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "skip": {
+        "type": "number",
+        "example": 0,
+        "description": "Skip."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Limit."
+      },
+      "query": {
+        "type": "string",
+        "description": "Words that must all appear in the letter text; wrap a phrase in double quotes, e.g. \"Form 483\" or immunogenicity."
+      },
+      "company_name": {
+        "type": "string",
+        "description": "Company name words, e.g. Regeneron."
+      },
+      "letter_date_to": {
+        "type": "string",
+        "description": "Latest letter date, YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "letter_date_from": {
+        "type": "string",
+        "description": "Earliest letter date, YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "application_number": {
+        "type": "string",
+        "description": "NDA or BLA number, e.g. NDA218705, BLA 761303 or 761303. Pattern: ^ *([Nn][Dd][Aa]|[Bb][Ll][Aa]?)? *[0-9]{6} *$."
+      },
+      "application_status": {
+        "type": "string",
+        "example": "approved",
+        "description": "approved: FDA has since approved the application; unapproved: it has not."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# FDA Records Complete Response Letters API\n\nSearch FDA complete response letters (CRLs), the letters FDA sends when it will not approve an NDA or BLA as submitted, as published in openFDA. Filter by letter date range, words in the letter, company, application number and whether the application was later approved; newest first. Each letter has its date, type, company, application numbers, review office and signatory, the letter's own section headings, a short excerpt and the PDF link. FDA posts CRLs in batches, so last_updated is the dataset date and a letter a sponsor has announced may not be published yet.\n\n## When to use\n\nFind CRLs issued in a time window, to a company, for an application or citing a deficiency such as \"Form 483\" or immunogenicity. Read a letter in full with complete_response_letter; join to drug_applications and drug_application_documents through application_numbers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fda/records-complete-response-letters\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `application_number` | string | No | NDA or BLA number, e.g. NDA218705, BLA 761303 or 761303. Pattern: ^ *([Nn][Dd][Aa]/[Bb][Ll][Aa]?)? *[0-9]{6} *$. |\n| `application_status` | string | No | approved: FDA has since approved the application; unapproved: it has not. |\n| `company_name` | string | No | Company name words, e.g. Regeneron. |\n| `letter_date_from` | string | No | Earliest letter date, YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `letter_date_to` | string | No | Latest letter date, YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `limit` | number | No | Limit. |\n| `query` | string | No | Words that must all appear in the letter text; wrap a phrase in double quotes, e.g. \"Form 483\" or immunogenicity. |\n| `skip` | number | No | Skip. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"disclaimer\": \"Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results ar...\",\n  \"last_updated\": \"2026-08-13\",\n  \"letters\": [\n    {\n      \"application_numbers\": [\n        \"BLA761303\"\n      ],\n      \"application_status\": \"unapproved\",\n      \"company_name\": \"Regeneron Pharmaceuticals, Inc.\",\n      \"excerpt\": \"…FACILITY INSPECTIONS (1) Following a CGMP inspection of oe , listed in this application, FDA conveyed deficiencies to the representative of the facility. Th...\",\n      \"fda_center\": \"CDER\",\n      \"fda_offices\": [],\n      \"letter_date\": \"2025-07-30\",\n      \"letter_type\": \"COMPLETE RESPONSE\",\n      \"pdf_url\": \"https://download.open.fda.gov/crl/CRL_BLA761303_20250730.pdf\",\n      \"section_headings\": [\n        \"FACILITY INSPECTIONS\"\n      ],\n      \"signed_by\": null,\n      \"signed_by_title\": null,\n      \"source_url\": \"https://api.fda.gov/transparency/crl.json?search=%28application_number%3ABLA%5C+761303*+OR+application_number%3ABL%5C+761303*%29+AND+letter_date%3A%5B2025073...\",\n      \"submissions\": [],\n      \"text_available\": true\n    }\n  ],\n  \"next_skip\": null,\n  \"observed_at_ms\": 1793380055038,\n  \"pagination_truncated\": false,\n  \"skip\": 0,\n  \"source_url\": \"https://api.fda.gov/transparency/crl.json?search=company_name%3A%22Regeneron%22&sort=letter_date%3Adesc&skip=0&limit=10\",\n  \"total_matching\": 5\n}\n```\n\n## Notes\n\n- Data comes from FDA and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fda/records-complete-response-letters",
+  "created_at": "2026-12-13T21:08:36.558Z"
+}

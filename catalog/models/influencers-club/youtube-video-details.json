@@ -1,0 +1,59 @@
+{
+  "name": "influencers-club/youtube-video-details",
+  "display_name": "Influencers.club Youtube Video Details",
+  "type": "api",
+  "vendor": "Influencers.club",
+  "vendor_slug": "influencers-club",
+  "description": "Post Details.",
+  "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+  ],
+  "capabilities": [
+    "api",
+    "influencers-club",
+    "influencers"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/influencers-club/youtube-video-details"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.instagram.com/mkbhd",
+        "description": "Canonical YouTube video URL, such as https://www.youtube.com/watch?v=dQw4w9WgXcQ. Short links are unsupported."
+      },
+      "content_type": {
+        "type": "string",
+        "description": "What to return for the video: data (default; video stats, author, caption), comments, or transcript."
+      },
+      "pagination_token": {
+        "type": "string",
+        "description": "pagination token"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.04
+  },
+  "readme": "# Influencers.club Youtube Video Details API\n\nComplete upstream JSON response; pagination is explicit and optional fields may be absent or null.\n\n## When to use\n\nPost Details. One upstream call, 10 Firecrawl credits per call (20 for a TikTok transcript, 0 when it comes back empty). Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/post-details/public_v1_creators_content_details_create Platform is fixed to YouTube; pass the canonical YouTube video URL as url.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/influencers-club/youtube-video-details\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.instagram.com/mkbhd\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Canonical YouTube video URL, such as https://www.youtube.com/watch?v=dQw4w9WgXcQ. Short links are unsupported. |\n| `content_type` | string | No | What to return for the video: data (default; video stats, author, caption), comments, or transcript. |\n| `pagination_token` | string | No | pagination token |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"result\": {}\n}\n```\n\n## Notes\n\n- Data comes from Influencers.club and is returned as the source publishes it.\n\n## Pricing\n\n$0.04 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/influencers-club/youtube-video-details",
+  "created_at": "2026-12-13T21:10:09.703Z"
+}

@@ -1,0 +1,67 @@
+{
+  "name": "xe/rate-history",
+  "display_name": "XE Currency Rate History",
+  "type": "api",
+  "vendor": "XE",
+  "vendor_slug": "xe",
+  "description": "Charting or trend analysis of one pair.",
+  "tags": [
+    "api",
+    "xe",
+    "market-data"
+  ],
+  "capabilities": [
+    "api",
+    "xe",
+    "market-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/xe/rate-history"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "from",
+      "to"
+    ],
+    "properties": {
+      "to": {
+        "type": "string",
+        "example": "BRL",
+        "description": "To."
+      },
+      "from": {
+        "type": "string",
+        "example": "USD",
+        "description": "From."
+      },
+      "range": {
+        "type": "string",
+        "example": "1D",
+        "description": "How far back from XE's latest point. Default 1M."
+      },
+      "interval": {
+        "type": "string",
+        "example": "day",
+        "description": "One closing value per UTC day (default) or per hour (ranges up to 1M)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# XE Currency Rate History API\n\nA time series of XE's mid-market rate for one pair over the last 1 day to 10 years, decoded from XE's charting API and collapsed to one closing value per UTC day (`interval` day, default) or per hour (`hour`, ranges up to 1M). Points are `{time, rate}` with `rate` in units of `to` per 1 `from`. Ranges: 1D, 1W, 1M, 3M, 6M, 1Y, 2Y, 5Y, 10Y.\n\n## When to use\n\nCharting or trend analysis of one pair. For a single past date across all currencies use historical_table.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/xe/rate-history\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"from\": \"USD\", \"to\": \"BRL\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `from` | string | Yes | From. |\n| `interval` | string | No | One closing value per UTC day (default) or per hour (ranges up to 1M). |\n| `range` | string | No | How far back from XE's latest point. Default 1M. |\n| `to` | string | Yes | To. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 31,\n  \"from\": \"EUR\",\n  \"interval\": \"day\",\n  \"observed_at_ms\": 1791138149116,\n  \"points\": [\n    {\n      \"rate\": 181.5467827188504,\n      \"time\": \"2026-09-04T23:00:00Z\"\n    }\n  ],\n  \"range\": \"1M\",\n  \"series_timestamp\": \"2026-10-04T18:22:00Z\",\n  \"source_url\": \"https://www.xe.com/en-us/currencycharts/?from=EUR&to=JPY\",\n  \"to\": \"JPY\"\n}\n```\n\n## Notes\n\n- Data comes from XE Currency and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/xe/rate-history",
+  "created_at": "2026-12-13T21:17:54.006Z"
+}

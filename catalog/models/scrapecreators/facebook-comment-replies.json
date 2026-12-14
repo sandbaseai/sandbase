@@ -1,0 +1,61 @@
+{
+  "name": "scrapecreators/facebook-comment-replies",
+  "display_name": "ScrapeCreators Facebook Comment Replies",
+  "type": "api",
+  "vendor": "ScrapeCreators",
+  "vendor_slug": "scrapecreators",
+  "description": "Get the replies to a comment with cursor-based pagination.",
+  "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "scrapecreators",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/scrapecreators/facebook-comment-replies"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "feedback_id",
+      "expansion_token"
+    ],
+    "properties": {
+      "cursor": {
+        "type": "string",
+        "description": "The cursor to paginate to the next page."
+      },
+      "feedback_id": {
+        "type": "string",
+        "example": "<feedback_id>",
+        "description": "The *feedback_id* of the comment. Be careful, this is not the comment id. You can get the feedback_id from the /v1/facebook/post/comments endpoint."
+      },
+      "expansion_token": {
+        "type": "string",
+        "example": "<expansion_token>",
+        "description": "Pass the comment's complete, fresh expansion_token from /v1/facebook/post/comments with sort=all for unfiltered replies. Do not reuse a token from the Most relevant view."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.002
+  },
+  "readme": "# ScrapeCreators Facebook Comment Replies API\n\nA list under replies, one row per item. The response also carries success, cursor, has_next_page. Pass back as cursor for the next page. Fields are the vendor's own; vendor account fields are omitted.\n\n## When to use\n\nGet the replies to a comment with cursor-based pagination. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/scrapecreators/facebook-comment-replies\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"feedback_id\": \"<feedback_id>\", \"expansion_token\": \"<expansion_token>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `feedback_id` | string | Yes | The *feedback_id* of the comment. Be careful, this is not the comment id. You can get the feedback_id from the /v1/facebook/post/comments endpoint. |\n| `expansion_token` | string | Yes | Pass the comment's complete, fresh expansion_token from /v1/facebook/post/comments with sort=all for unfiltered replies. Do not reuse a token from the Most relevant view. |\n| `cursor` | string | No | The cursor to paginate to the next page. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"replies\": [\n    {\n      \"id\": \"<id>\",\n      \"text\": \"<text>\",\n      \"created_at\": \"<created_at>\",\n      \"reply_count\": 0,\n      \"reaction_count\": 0,\n      \"reactions\": {},\n      \"author\": {},\n      \"feedback_id\": \"<feedback_id>\",\n      \"expansion_token\": \"<expansion_token>\"\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from ScrapeCreators and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/scrapecreators/facebook-comment-replies",
+  "created_at": "2026-12-13T21:12:51.784Z"
+}

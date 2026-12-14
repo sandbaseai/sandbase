@@ -1,0 +1,71 @@
+{
+  "name": "benzinga/calendar-consensus-ratings",
+  "display_name": "Benzinga Calendar Consensus Ratings",
+  "type": "api",
+  "vendor": "Benzinga",
+  "vendor_slug": "benzinga",
+  "description": "Use for where analysts stand in aggregate right now on one company.",
+  "tags": [
+    "api",
+    "benzinga",
+    "stocks"
+  ],
+  "capabilities": [
+    "api",
+    "benzinga",
+    "stocks"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/benzinga/calendar-consensus-ratings"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "pagesize": {
+        "type": "number",
+        "example": 10,
+        "description": "Records to return. Limit 1000."
+      },
+      "simplify": {
+        "type": "boolean",
+        "example": false,
+        "description": "Collapse the aggregate to BUY, HOLD and SELL rather than the five-step scale."
+      },
+      "aggregate_type": {
+        "type": "string",
+        "example": "number",
+        "description": "Whether each rating bucket is reported as a count of analysts or as a percentage of them."
+      },
+      "parameters[date_to]": {
+        "type": "string",
+        "description": "Latest date, YYYY-MM-DD."
+      },
+      "parameters[tickers]": {
+        "type": "string",
+        "description": "Exactly one ticker symbol to aggregate for; the endpoint takes a single ticker, not a list. Call once per company."
+      },
+      "parameters[date_from]": {
+        "type": "string",
+        "description": "Earliest date, YYYY-MM-DD."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.06
+  },
+  "readme": "# Benzinga Calendar Consensus Ratings API\n\nThe analyst consensus for a ticker as counts per rating bucket, plus consensus price targets. When the call names one ticker and a consensus comes back, source_url beside it is that ticker's public price-target page on benzinga.com, to cite beside the figures; it is absent otherwise. Note this endpoint sits outside the calendar family and takes no page parameter.\n\n## When to use\n\nUse for where analysts stand in aggregate right now on one company. For the individual changes that moved the consensus, use calendar/ratings instead.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/benzinga/calendar-consensus-ratings\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `parameters[tickers]` | string | No | Exactly one ticker symbol to aggregate for; the endpoint takes a single ticker, not a list. Call once per company. |\n| `parameters[date_from]` | string | No | Earliest date, YYYY-MM-DD. |\n| `parameters[date_to]` | string | No | Latest date, YYYY-MM-DD. |\n| `simplify` | boolean | No | Collapse the aggregate to BUY, HOLD and SELL rather than the five-step scale. |\n| `aggregate_type` | string | No | Whether each rating bucket is reported as a count of analysts or as a percentage of them. |\n| `pagesize` | number | No | Records to return. Limit 1000. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"aggregate_ratings\": {\n    \"ticker\": \"<ticker>\",\n    \"strong_buy\": 0,\n    \"buy\": 0,\n    \"hold\": 0,\n    \"sell\": 0,\n    \"strong-sell\": 0\n  }\n}\n```\n\n## Notes\n\n- Data comes from Benzinga and is returned as the source publishes it.\n\n## Pricing\n\n$0.06 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/benzinga/calendar-consensus-ratings",
+  "created_at": "2026-12-13T21:00:59.811Z"
+}

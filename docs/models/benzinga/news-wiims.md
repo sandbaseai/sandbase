@@ -1,0 +1,157 @@
+# Benzinga News Wiims API: pricing, parameters and code examples
+
+`benzinga/news-wiims` · data API · Benzinga · callable with one SandBase API key from curl, Python, TypeScript and Go.
+
+**Price:** $0.09 per call · **Modes:** sync
+
+Use this to answer why a stock moved: WIIMs are the short attributed explanations Benzinga files against a ticker's price action.
+
+## Pricing
+
+- **$0.09 per call** (USD)
+
+## Call it
+
+Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
+
+**curl**
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "benzinga/news-wiims"}'
+```
+
+**Python** ([sdk/python](../../../sdk/python))
+
+```python
+from sandbase import SandBase
+
+result = SandBase().run('benzinga/news-wiims', {})
+print(result["outputs"])
+```
+
+**TypeScript** ([sdk/typescript](../../../sdk/typescript))
+
+```ts
+import { SandBase } from "@sandbaseai/sdk";
+
+const result = await new SandBase().run("benzinga/news-wiims", {});
+console.log(result.outputs);
+```
+
+**Go** ([sdk/go](../../../sdk/go))
+
+```go
+c, _ := sandbase.NewClient("")
+run, err := c.Run(ctx, "benzinga/news-wiims", sandbase.Params{})
+```
+
+Same call via the path form: `POST /v1/api/benzinga/news-wiims` with the body above minus `model`.
+
+## Parameters
+
+| name | type | required | description |
+|---|---|---|---|
+| `date` | string |  | A single day to query, yyyy-mm-dd. Use it when the caller asks why a stock moved on a specific date.  |
+| `isin` | string |  | Comma-separated ISINs, maximum 50. Use when the caller identifies companies by ISIN.  |
+| `page` | number |  | Page offset, limited to 0-100000. Increase it to page further back rather than widening the date range.  |
+| `sort` | string |  | Sort order as field:direction. Use created:asc to read a session forwards.  |
+| `cusips` | string |  | Comma-separated CUSIPs, maximum 50; requires a license agreement.  |
+| `dateTo` | string |  | Latest publication date, yyyy-mm-dd. Pair it with dateFrom to bound a period.  |
+| `format` | string |  | Desired response format. Set text only when you want plain text rather than JSON structures.  |
+| `region` | string |  | Region filter, for example 'ca' or 'canada' for Canadian content.  |
+| `topics` | string |  | Comma-separated words or phrases matched against title, tags and body in that order of priority.  |
+| `authors` | string |  | Comma-separated authors. Set it to restrict to a particular desk.  |
+| `tickers` | string |  | Comma-separated ticker symbols, maximum 50. Set this whenever the caller names a company.  |
+| `dateFrom` | string |  | Earliest publication date, yyyy-mm-dd. Set it when the caller asks about a period.  |
+| `pageSize` | number |  | Number of WIIM items returned, maximum 100. Raise it when scanning a whole session's movers.  |
+| `importance` | string |  | Importance level filter. Set it when the caller wants only the more significant move explanations.  |
+| `updatedSince` | number |  | Unix timestamp in UTC; set it to your last sync time to pull only items updated since then.  |
+| `content_types` | string |  | Comma-separated content types. Set it when you need to keep the feed to a specific content type.  |
+| `displayOutput` | string |  | How much of each item to return: headline only, abstract (headline plus teaser) or full body. WIIMs are short, so abstract is usually enough.  |
+| `importanceRank` | number |  | Importance rank from 1 to 5. Set a low number to keep only the highest-ranked items.  |
+| `primaryTickers` | string |  | Comma-separated primary ticker symbols; use it to keep only items whose primary subject is that company.  |
+| `publishedSince` | number |  | Unix timestamp in UTC; set it to pull and sort by items published since that moment, which suits intraday polling.  |
+| `topic_group_by` | string |  | Logical operator for the topics query. Set and when every topic must appear.  |
+
+## Details
+
+Why Is It Moving items, newest first, each a short explanation filed against the tickers it concerns.
+
+### When to use
+
+Use this to answer why a stock moved: WIIMs are the short attributed explanations Benzinga files against a ticker's price action. For the underlying coverage use news/search, and for the company's own announcement use news/press-releases.
+
+### Request
+
+```bash
+curl -X POST "https://api.sandbase.ai/v1/api/benzinga/news-wiims" \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{}'
+```
+
+The result is returned in `outputs[0].data`.
+
+### Parameters
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `page` | number | No | Page offset, limited to 0-100000. Increase it to page further back rather than widening the date range. |
+| `pageSize` | number | No | Number of WIIM items returned, maximum 100. Raise it when scanning a whole session's movers. |
+| `displayOutput` | string | No | How much of each item to return: headline only, abstract (headline plus teaser) or full body. WIIMs are short, so abstract is usually enough. |
+| `date` | string | No | A single day to query, yyyy-mm-dd. Use it when the caller asks why a stock moved on a specific date. |
+| `dateFrom` | string | No | Earliest publication date, yyyy-mm-dd. Set it when the caller asks about a period. |
+| `dateTo` | string | No | Latest publication date, yyyy-mm-dd. Pair it with dateFrom to bound a period. |
+| `updatedSince` | number | No | Unix timestamp in UTC; set it to your last sync time to pull only items updated since then. |
+| `publishedSince` | number | No | Unix timestamp in UTC; set it to pull and sort by items published since that moment, which suits intraday polling. |
+| `sort` | string | No | Sort order as field:direction. Use created:asc to read a session forwards. |
+| `isin` | string | No | Comma-separated ISINs, maximum 50. Use when the caller identifies companies by ISIN. |
+| `cusips` | string | No | Comma-separated CUSIPs, maximum 50; requires a license agreement. |
+| `tickers` | string | No | Comma-separated ticker symbols, maximum 50. Set this whenever the caller names a company. |
+| `primaryTickers` | string | No | Comma-separated primary ticker symbols; use it to keep only items whose primary subject is that company. |
+| `topics` | string | No | Comma-separated words or phrases matched against title, tags and body in that order of priority. |
+| `topic_group_by` | string | No | Logical operator for the topics query. Set and when every topic must appear. |
+| `authors` | string | No | Comma-separated authors. Set it to restrict to a particular desk. |
+| `content_types` | string | No | Comma-separated content types. Set it when you need to keep the feed to a specific content type. |
+| `format` | string | No | Desired response format. Set text only when you want plain text rather than JSON structures. |
+| `importance` | string | No | Importance level filter. Set it when the caller wants only the more significant move explanations. |
+| `importanceRank` | number | No | Importance rank from 1 to 5. Set a low number to keep only the highest-ranked items. |
+| `region` | string | No | Region filter, for example 'ca' or 'canada' for Canadian content. |
+
+### Example response
+
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+
+```json
+[
+  {
+    "id": 0,
+    "author": "<author>",
+    "created": "<created>",
+    "updated": "<updated>",
+    "title": "<title>",
+    "teaser": "<teaser>",
+    "body": "<body>",
+    "url": "<url>",
+    "image": [],
+    "channels": [],
+    "stocks": [],
+    "tags": [],
+    "importance_rank": 0,
+    "original_id": 0
+  }
+]
+```
+
+### Notes
+
+- Data comes from Benzinga and is returned as the source publishes it.
+
+### Pricing
+
+$0.09 per successful call. Failed calls are not charged.
+
+---
+Machine-readable: [`catalog/models/benzinga/news-wiims.json`](../../../catalog/models/benzinga/news-wiims.json) · Store page: https://www.sandbase.ai/model/benzinga/news-wiims

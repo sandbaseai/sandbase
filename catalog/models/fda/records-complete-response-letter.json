@@ -1,0 +1,59 @@
+{
+  "name": "fda/records-complete-response-letter",
+  "display_name": "FDA Records Complete Response Letter",
+  "type": "api",
+  "vendor": "FDA",
+  "vendor_slug": "fda",
+  "description": "Read the deficiencies FDA cited and the steps it asked for in a CRL, after complete_response_letters or straight from an NDA or BLA number.",
+  "tags": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fda/records-complete-response-letter"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "application_number"
+    ],
+    "properties": {
+      "submission": {
+        "type": "string",
+        "description": "Only needed when an application has two letters on one day, e.g. Original 1 or Original 2 for BLA761303 on 2024-03-22."
+      },
+      "letter_date": {
+        "type": "string",
+        "description": "Letter date, YYYY-MM-DD; omit for the most recent letter. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "application_number": {
+        "type": "string",
+        "example": "NDA020702",
+        "description": "NDA or BLA number, e.g. NDA218705, BLA 761303 or 761303. An application with no published CRL is not_found. Pattern: ^ *([Nn][Dd][Aa]|[Bb][Ll][Aa]?)? *[0-9]{6} *$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# FDA Records Complete Response Letter API\n\nRead one FDA complete response letter in full from openFDA: the fields complete_response_letters returns plus the letter's OCR text and a list of the application's other published CRLs. Without letter_date it returns the application's most recent letter.\n\n## When to use\n\nRead the deficiencies FDA cited and the steps it asked for in a CRL, after complete_response_letters or straight from an NDA or BLA number.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fda/records-complete-response-letter\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"application_number\": \"NDA020702\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `application_number` | string | Yes | NDA or BLA number, e.g. NDA218705, BLA 761303 or 761303. An application with no published CRL is not_found. Pattern: ^ *([Nn][Dd][Aa]/[Bb][Ll][Aa]?)? *[0-9]{6} *$. |\n| `letter_date` | string | No | Letter date, YYYY-MM-DD; omit for the most recent letter. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `submission` | string | No | Only needed when an application has two letters on one day, e.g. Original 1 or Original 2 for BLA761303 on 2024-03-22. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"application_numbers\": [\n    \"BLA761303\"\n  ],\n  \"application_status\": \"unapproved\",\n  \"company_name\": \"Regeneron Pharmaceuticals, Inc.\",\n  \"disclaimer\": \"Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results ar...\",\n  \"fda_center\": null,\n  \"fda_offices\": [],\n  \"last_updated\": \"2026-08-13\",\n  \"letter_date\": \"2024-03-22\",\n  \"letter_type\": \"COMPLETE RESPONSE\",\n  \"observed_at_ms\": 1793380063190,\n  \"other_letters\": [\n    {\n      \"application_status\": \"unapproved\",\n      \"letter_date\": \"2025-07-30\",\n      \"letter_type\": \"COMPLETE RESPONSE\",\n      \"submissions\": []\n    }\n  ],\n  \"pdf_url\": \"https://download.open.fda.gov/crl/CRL_BLA761303Original2_20240322.pdf\",\n  \"section_headings\": [\n    \"CLINICAL\"\n  ],\n  \"signed_by\": null,\n  \"signed_by_title\": null,\n  \"source_url\": \"https://api.fda.gov/transparency/crl.json?search=%28application_number%3ABLA%5C+761303*+OR+application_number%3ABL%5C+761303*%29+AND+letter_date%3A%5B2024032...\",\n  \"submissions\": [\n    \"Original 2\"\n  ],\n  \"text\": \"ADMINISTRATION\\n\\no FN U.S. FOOD & DRUG\\n&\\n\\nBLA 761303/Original 2\\nCOMPLETE RESPONSE\\n\\nRegeneron Pharmaceuticals, Inc.\\nAttention: Hsiao-Chi Lo, PhD\\nDirector, Regu...\",\n  \"text_available\": true\n}\n```\n\n## Notes\n\n- Data comes from FDA and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fda/records-complete-response-letter",
+  "created_at": "2026-12-13T21:08:35.498Z"
+}

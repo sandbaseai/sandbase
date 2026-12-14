@@ -1,0 +1,63 @@
+{
+  "name": "adyntel/linkedin-keyword-search",
+  "display_name": "Adyntel Linkedin Keyword Search",
+  "type": "api",
+  "vendor": "Adyntel",
+  "vendor_slug": "adyntel",
+  "description": "Search the LinkedIn ad library by keyword and read one page.",
+  "tags": [
+    "api",
+    "adyntel",
+    "ads"
+  ],
+  "capabilities": [
+    "api",
+    "adyntel",
+    "ads"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/adyntel/linkedin-keyword-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "country": {
+        "type": "string",
+        "description": "One ISO country code."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "running shoes",
+        "description": "Keyword to search in the LinkedIn ad library."
+      },
+      "dateOption": {
+        "type": "string",
+        "description": "Date window: current-month, current-year, last-30-days, last-year. A custom range is not on this call."
+      },
+      "continuation_token": {
+        "type": "string",
+        "description": "Token from the previous page."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.112
+  },
+  "readme": "# Adyntel Linkedin Keyword Search API\n\nAds in ads. The page also has total_ads, has_more, and continuation_token.\n\n## When to use\n\nSearch the LinkedIn ad library by keyword and read one page. 5 credits when ads is not empty. An empty page and HTTP 204 cost nothing.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/adyntel/linkedin-keyword-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"running shoes\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Keyword to search in the LinkedIn ad library. |\n| `country` | string | No | One ISO country code. |\n| `dateOption` | string | No | Date window: current-month, current-year, last-30-days, last-year. A custom range is not on this call. |\n| `continuation_token` | string | No | Token from the previous page. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"ads\": [\n    {\n      \"ad_id\": \"<ad_id>\",\n      \"type\": \"<type>\",\n      \"creative_type\": \"<creative_type>\",\n      \"advertiser\": {},\n      \"commentary\": {},\n      \"view_details_link\": \"<view_details_link>\"\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Adyntel and is returned as the source publishes it.\n\n## Pricing\n\n$0.112 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/adyntel/linkedin-keyword-search",
+  "created_at": "2026-12-13T21:01:37.649Z"
+}

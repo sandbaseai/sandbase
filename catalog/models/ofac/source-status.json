@@ -1,0 +1,51 @@
+{
+  "name": "ofac/source-status",
+  "display_name": "OFAC Sanctions Source Status",
+  "type": "api",
+  "vendor": "OFAC",
+  "vendor_slug": "ofac",
+  "description": "Before `records_list` or `records_changes`, to decide whether the list moved (compare publication_id / sha256 with the last run) and to hand the SDN bulk file to a downloader.",
+  "tags": [
+    "api",
+    "ofac",
+    "screening"
+  ],
+  "capabilities": [
+    "api",
+    "ofac",
+    "screening"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ofac/source-status"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "list"
+    ],
+    "properties": {
+      "list": {
+        "type": "string",
+        "example": "sdn",
+        "description": "Which OFAC list: `sdn` (Specially Designated Nationals, export files SDN_ENHANCED.XML / SDN.XML) or `consolidated` (the Consolidated non-SDN list: SSI, FSE, CAPTA, PLC, MBS, CMIC..., export files CONS_ENHANCED.XML / CONSOLIDATED.XML)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# OFAC Sanctions Source Status API\n\nCheap version check of one OFAC list for collectors: the latest publication (GET /changes/history/{year}: publicationID and datePublished), the export catalogue (POST /api/PublicationPreview/SdnList or /ConsolidatedList: every file with size, lastUpdated and OFAC's posted SHA-256 / SHA-384 / SHA-512, the hashes shown under 'File Signatures' on sanctionslist.ofac.treas.gov), the legacy XML header read with a 2 KB Range request (publshInformation Publish_Date and Record_Count) and the Enhanced XML object's S3 metadata read with a 4 KB Range request (x-amz-meta-publication-id, ETag, byte size, dataAsOf). `bulk_file` is the hand-off for the SDN list (110 MB, above the 32 MiB fetch cap): URL, size, posted SHA-256, publication id; `fits_single_fetch` says whether one fetch can read it. Four requests, no file download.\n\n## When to use\n\nBefore `records_list` or `records_changes`, to decide whether the list moved (compare publication_id / sha256 with the last run) and to hand the SDN bulk file to a downloader.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ofac/source-status\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"list\": \"sdn\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `list` | string | Yes | Which OFAC list: `sdn` (Specially Designated Nationals, export files SDN_ENHANCED.XML / SDN.XML) or `consolidated` (the Consolidated non-SDN list: SSI, FSE, CAPTA, PLC, MBS, CMIC..., export files CONS_ENHANCED.XML / CONSOLIDATED.XML). |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"bulk_file\": {\n    \"delta_name\": \"2026-10-15_delta.xml\",\n    \"etag\": \"\\\"c3c6cc83b5526fc19c9b638ea999313f\\\"\",\n    \"file_name\": \"CONS_ENHANCED.XML\",\n    \"fits_single_fetch\": true,\n    \"s3_publication_id\": 1054,\n    \"sha256\": \"bcba5118a5ca4b643ee47311864a3333d76875454ed5b82d3198b38e3679da18\",\n    \"sha384\": \"e22b6a7efb5104fbf68beb49f82db02717613658ffa93bab3da490ec00d32b9477d015d4dca968b322671048cf7ce17c\",\n    \"sha512\": \"73fd1a932369de62660984780f2c42e3a7c21d3a4149d95def8096f710cb673a969d27439ae154491393ab56ab173cd5ffc8c118c3bb2a636b4d6afb1d96d2ad\",\n    \"size\": 3829359,\n    \"url\": \"https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/CONS_ENHANCED.XML\",\n    \"zip_file_name\": \"CONS_ENHANCED.ZIP\",\n    \"zip_size\": 220934,\n    \"zip_url\": \"https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/CONS_ENHANCED.ZIP\"\n  },\n  \"content_hash\": \"sha256:bcba5118a5ca4b643ee47311864a3333d76875454ed5b82d3198b38e3679da18\",\n  \"data_as_of\": \"2026-09-14T00:00:00\",\n  \"files\": [\n    {\n      \"description\": \"Compressed XML version of the Consolidated Sanctions List that conforms to the enhanced data standard\",\n      \"download_link\": \"Published/b4ccfc9a-f3cd-4ba0-8a0e-be09e84b4581/2026-10-15/717f0934-c28b-4824-bcb9-7060a8fae1af/CONS_ENHANCED.ZIP\",\n      \"external\": false,\n      \"file_name\": \"CONS_ENHANCED.ZIP\",\n      \"last_updated\": \"2026-09-14T00:00:00\",\n      \"sha256\": null,\n      \"sha384\": null,\n      \"sha512\": null,\n      \"size\": 220934,\n      \"url\": \"https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/CONS_ENHANCED.ZIP\"\n    }\n  ],\n  \"list\": \"consolidated\",\n  \"list_last_updated\": \"2026-09-14T00:00:00\",\n  \"list_name\": \"Consolidated List\",\n  \"observed_at_ms\": 1792279336522,\n  \"publication_id\": 1054,\n  \"publish_date\": \"09/14/2026\",\n  \"published_at\": \"2026-10-15T12:34:27.87183\",\n  \"record_count\": 481,\n  \"retrieved_at\": \"2026-10-17T23:22:13Z\",\n  \"source_url\": \"https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/ConsolidatedList\"\n}\n```\n\n## Notes\n\n- Data comes from OFAC Sanctions and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ofac/source-status",
+  "created_at": "2026-12-13T21:13:32.911Z"
+}

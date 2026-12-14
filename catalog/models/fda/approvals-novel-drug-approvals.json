@@ -1,0 +1,63 @@
+{
+  "name": "fda/approvals-novel-drug-approvals",
+  "display_name": "FDA Approvals Novel Drug Approvals",
+  "type": "api",
+  "vendor": "FDA",
+  "vendor_slug": "fda",
+  "description": "Launch tracking: which new drugs FDA approved this year or in a past year (2021 on), or when a given new drug was approved.",
+  "tags": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fda/approvals-novel-drug-approvals"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "skip": {
+        "type": "number",
+        "example": 0,
+        "description": "Skip."
+      },
+      "year": {
+        "type": "number",
+        "example": 2021,
+        "description": "Calendar year, 2021 to the current year; default the current year."
+      },
+      "limit": {
+        "type": "number",
+        "example": 25,
+        "description": "Limit."
+      },
+      "query": {
+        "type": "string",
+        "description": "Drug name, active ingredient or approved use words, e.g. suzetrigine or breast cancer."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# FDA Approvals Novel Drug Approvals API\n\nList CDER's novel drug approvals (new molecular entities and new therapeutic biologics) for one calendar year, from FDA's yearly Novel Drug Approvals page: drug and active ingredient, approval date, the FDA-approved use on that date, FDA's running number, the Drug Trials Snapshot link when posted, and the application number where FDA links it. Newest approval first.\n\n## When to use\n\nLaunch tracking: which new drugs FDA approved this year or in a past year (2021 on), or when a given new drug was approved. One year per call, default the current year; filter with query. Use drug_applications for any approval including supplements, first_generics for first generic approvals, and cell_gene_therapies for CBER cell and gene therapies.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fda/approvals-novel-drug-approvals\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | number | No | Limit. |\n| `query` | string | No | Drug name, active ingredient or approved use words, e.g. suzetrigine or breast cancer. |\n| `skip` | number | No | Skip. |\n| `year` | number | No | Calendar year, 2021 to the current year; default the current year. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"approvals\": [\n    {\n      \"active_ingredient\": \"suzetrigine\",\n      \"application_number\": null,\n      \"approval_date\": \"2025-01-30\",\n      \"approved_use\": \"To treat moderate to severe acute pain\",\n      \"drug_name\": \"Journavx\",\n      \"number\": 3,\n      \"trials_snapshot_url\": \"https://www.fda.gov/drugs/drug-trials-snapshots/drug-trials-snapshots-journavx\"\n    }\n  ],\n  \"content_current_as_of\": \"2026-07-08\",\n  \"license\": {\n    \"attribution\": \"Source: U.S. Food and Drug Administration (FDA), Novel Drug Approvals (CDER). Use does not imply FDA endorsement.\",\n    \"name\": \"Public domain (U.S. Government work)\",\n    \"url\": \"https://www.fda.gov/about-fda/about-website/website-policies\"\n  },\n  \"next_skip\": null,\n  \"observed_at_ms\": 1793393516201,\n  \"skip\": 0,\n  \"source_url\": \"https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2025\",\n  \"total_matching\": 1,\n  \"year\": 2025\n}\n```\n\n## Notes\n\n- Data comes from FDA and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fda/approvals-novel-drug-approvals",
+  "created_at": "2026-12-13T21:08:27.083Z"
+}

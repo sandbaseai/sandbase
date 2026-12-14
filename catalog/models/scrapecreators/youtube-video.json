@@ -1,0 +1,55 @@
+{
+  "name": "scrapecreators/youtube-video",
+  "display_name": "ScrapeCreators Youtube Video",
+  "type": "api",
+  "vendor": "ScrapeCreators",
+  "vendor_slug": "scrapecreators",
+  "description": "Fetches full details for a YouTube video or short, including title, description, thumbnail, view count (views), like count (likes), comment count, post date, duration, genre, keywords, chapters, collaborators, and…",
+  "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "scrapecreators",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/scrapecreators/youtube-video"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "<url>",
+        "description": "YouTube video or short URL."
+      },
+      "language": {
+        "type": "string",
+        "description": "Preferred response language (mapped to Accept-Language header; not guaranteed due to YouTube localization behavior). 2 letter language code, ie 'en', 'es', 'fr' etc."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.002
+  },
+  "readme": "# ScrapeCreators Youtube Video API\n\nOne object. Fields are the vendor's own; vendor account fields are omitted.\n\n## When to use\n\nFetches full details for a YouTube video or short, including title, description, thumbnail, view count (views), like count (likes), comment count, post date, duration, genre, keywords, chapters, collaborators, and available caption track URLs (captionTracks). Transcript text is not included. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/scrapecreators/youtube-video\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"<url>\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | YouTube video or short URL. |\n| `language` | string | No | Preferred response language (mapped to Accept-Language header; not guaranteed due to YouTube localization behavior). 2 letter language code, ie 'en', 'es', 'fr' etc. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"success\": false,\n  \"id\": \"<id>\",\n  \"thumbnail\": \"<thumbnail>\",\n  \"url\": \"<url>\",\n  \"publishDate\": \"<publishDate>\",\n  \"type\": \"<type>\",\n  \"title\": \"<title>\",\n  \"descriptionLinks\": [],\n  \"commentCountText\": \"<commentCountText>\",\n  \"commentCountInt\": 0,\n  \"likeCountText\": \"<likeCountText>\",\n  \"likeCountInt\": 0\n}\n```\n\n## Notes\n\n- Data comes from ScrapeCreators and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/scrapecreators/youtube-video",
+  "created_at": "2026-12-13T21:13:43.87Z"
+}

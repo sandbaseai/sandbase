@@ -1,0 +1,52 @@
+{
+  "name": "delaware-corps/search",
+  "display_name": "Delaware Corporations Search",
+  "type": "api",
+  "vendor": "Delaware Division of Corporations",
+  "vendor_slug": "delaware-corps",
+  "description": "You know an entity name or a Delaware file number and need the matching registrations and their file numbers; follow up with `entity` for the free details.",
+  "tags": [
+    "api",
+    "delaware-corps",
+    "business-registry"
+  ],
+  "capabilities": [
+    "api",
+    "delaware-corps",
+    "business-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/delaware-corps/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Entity name or name fragment. Wrap the whole name in double quotes for the site's exact-name search. Exactly one of `name` or `file_number`."
+      },
+      "file_number": {
+        "type": "string",
+        "description": "Delaware file number (digits only, e.g. 6872331). Exactly one of `name` or `file_number`. Pattern: ^[0-9]{1,10}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Delaware Corporations Search API\n\nSearch the Delaware ICIS entity registry by entity name (substring, case-insensitive; wrap the name in double quotes for the site's exact-name search) or by file number. Returns up to 50 rows of file number and entity name; the site caps a query at 50 rows without pagination, reported as `truncated: true` with the site's notice. No legal status is included (the site sells that separately).\n\n## When to use\n\nYou know an entity name or a Delaware file number and need the matching registrations and their file numbers; follow up with `entity` for the free details.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/delaware-corps/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `file_number` | string | No | Delaware file number (digits only, e.g. 6872331). Exactly one of `name` or `file_number`. Pattern: ^[0-9]{1,10}$. |\n| `name` | string | No | Entity name or name fragment. Wrap the whole name in double quotes for the site's exact-name search. Exactly one of `name` or `file_number`. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 3,\n  \"entities\": [\n    {\n      \"details_available\": true,\n      \"file_number\": \"5271344\",\n      \"name\": \"SIDEGUIDE INC.\"\n    }\n  ],\n  \"notice\": null,\n  \"observed_at_ms\": 1790283762263,\n  \"query\": {\n    \"file_number\": null,\n    \"name\": \"sideguide\"\n  },\n  \"source\": \"https://icis.corp.delaware.gov/ecorp/entitysearch/NameSearch.aspx\",\n  \"status_included\": false,\n  \"truncated\": false\n}\n```\n\n## Notes\n\n- Data comes from Delaware Corporations and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/delaware-corps/search",
+  "created_at": "2026-12-13T21:03:20.391Z"
+}

@@ -1,0 +1,70 @@
+{
+  "name": "hyperliquid/account-fills",
+  "display_name": "Hyperliquid Account Fills",
+  "type": "api",
+  "vendor": "Hyperliquid",
+  "vendor_slug": "hyperliquid",
+  "description": "Trade and liquidation history for an address.",
+  "tags": [
+    "api",
+    "hyperliquid",
+    "crypto"
+  ],
+  "capabilities": [
+    "api",
+    "hyperliquid",
+    "crypto"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hyperliquid/account-fills"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "address_param"
+    ],
+    "properties": {
+      "cursor": {
+        "type": "string",
+        "description": "next_cursor from the previous page: the millisecond start time of the next page. return it instead of start_time with the same other inputs. Pattern: ^[0-9]{1,16}$."
+      },
+      "end_time": {
+        "type": "number",
+        "example": 10,
+        "description": "Window end, unix milliseconds (inclusive). Defaults to now."
+      },
+      "start_time": {
+        "type": "number",
+        "example": 10,
+        "description": "Window start, unix milliseconds (inclusive). Either start_time or cursor is required."
+      },
+      "address_param": {
+        "type": "string",
+        "example": "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303",
+        "description": "0x-prefixed 40-hex address (user, sub-account or vault). Case-insensitive; normalized to lowercase in the output. Pattern: ^0x[0-9a-fA-F]{40}$."
+      },
+      "aggregate_by_time": {
+        "type": "boolean",
+        "example": false,
+        "description": "Combine partial fills of one order at the same time into one row, as the API offers."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Hyperliquid Account Fills API\n\nFills for an address in a time window, oldest first, up to 2000 per page; each fill that was a liquidation carries the liquidated user, mark price and method.\n\n## When to use\n\nTrade and liquidation history for an address. Give start_time (unix ms) and optionally end_time; follow next_cursor as cursor. This is the only per-event liquidation record in the public API.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hyperliquid/account-fills\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"address_param\": \"0xdfc24b077bc1425ad1dea75bcb6f8158e10df303\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `address_param` | string | Yes | 0x-prefixed 40-hex address (user, sub-account or vault). Case-insensitive; normalized to lowercase in the output. Pattern: ^0x[0-9a-fA-F]{40}$. |\n| `aggregate_by_time` | boolean | No | Combine partial fills of one order at the same time into one row, as the API offers. |\n| `cursor` | string | No | next_cursor from the previous page: the millisecond start time of the next page. return it instead of start_time with the same other inputs. Pattern: ^[0-9]{1,16}$. |\n| `end_time` | number | No | Window end, unix milliseconds (inclusive). Defaults to now. |\n| `start_time` | number | No | Window start, unix milliseconds (inclusive). Either start_time or cursor is required. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"address\": \"0xab112398e16f586bd2be0bbe490b9c08ca08f86e\",\n  \"count\": 6,\n  \"end_time\": 1790101150000,\n  \"fills\": [\n    {\n      \"builder_fee\": null,\n      \"cloid\": \"0x0000000000000023000001a0ca4e609e\",\n      \"closed_pnl\": \"0.3784\",\n      \"coin\": \"ETH\",\n      \"crossed\": false,\n      \"dir\": \"Close Long\",\n      \"fee\": \"0.070825\",\n      \"fee_token\": \"USDC\",\n      \"hash\": \"0x20db88b15c78ee2a22550444fa32d70201c40096f77c0cfcc4a434041b7cc814\",\n      \"liquidation\": null,\n      \"oid\": 553275566228,\n      \"px\": \"2752.5\",\n      \"side\": \"A\",\n      \"start_position\": \"1.5132\",\n      \"sz\": \"0.7568\",\n      \"tid\": 343569771423886,\n      \"time\": 1790100533456,\n      \"twap_id\": null,\n      \"url\": \"https://app.hyperliquid.xyz/explorer/tx/0x20db88b15c78ee2a22550444fa32d70201c40096f77c0cfcc4a434041b7cc814\"\n    }\n  ],\n  \"liquidation_count\": 0,\n  \"next_cursor\": null,\n  \"observed_at_ms\": 1790118563448,\n  \"start_time\": 1790100000000\n}\n```\n\n## Notes\n\n- Data comes from Hyperliquid and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hyperliquid/account-fills",
+  "created_at": "2026-12-13T21:06:44.748Z"
+}

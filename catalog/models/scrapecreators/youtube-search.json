@@ -1,0 +1,83 @@
+{
+  "name": "scrapecreators/youtube-search",
+  "display_name": "ScrapeCreators Youtube Search",
+  "type": "api",
+  "vendor": "ScrapeCreators",
+  "vendor_slug": "scrapecreators",
+  "description": "Searches YouTube by keyword query and returns matching videos, channels, playlists, shorts, shelves, and live streams.",
+  "tags": [
+    "api",
+    "scrapecreators",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "scrapecreators",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/scrapecreators/youtube-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "type": {
+        "type": "string",
+        "example": "videos",
+        "description": "Type of content to search for. Plural forms: videos | shorts | channels | playlists (not video/channel)."
+      },
+      "query": {
+        "type": "string",
+        "example": "coffee",
+        "description": "Search query. For stricter title matching, use YouTube's intitle: operator, for example intitle:\"Foursquare Swarm\". Quoted queries by themselves may still be broadened by YouTube when no fresh exact matches are available."
+      },
+      "region": {
+        "type": "string",
+        "description": "2 letter country code of the country to put the proxy in."
+      },
+      "sortBy": {
+        "type": "string",
+        "example": "relevance",
+        "description": "Only relevance|popular work. view_count, upload_date, and rating are NOT accepted (HTTP 400)."
+      },
+      "duration": {
+        "type": "string",
+        "example": "under_3_min",
+        "description": "Duration of the video. Only applies to videos (not shorts). One of: under_3_min | between_3_and_20_min | over_20_min."
+      },
+      "uploadDate": {
+        "type": "string",
+        "example": "today",
+        "description": "Filter by upload date. One of: today | this_week | this_month | this_year."
+      },
+      "includeExtras": {
+        "type": "string",
+        "description": "This will get you the like + comment count and the description. To get the full details of the video, use the /v1/youtube/video endpoint. *This will slow down the response slightly.*."
+      },
+      "continuationToken": {
+        "type": "string",
+        "description": "Continuation token to get more videos. Get 'continuationToken' from previous response."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.002
+  },
+  "readme": "# ScrapeCreators Youtube Search API\n\nA list under videos, one row per item. The response also carries success, channels, playlists, shorts, shelves, lives, continuationToken. Pass back as continuationToken for the next page. Fields are the vendor's own; vendor account fields are omitted.\n\n## When to use\n\nSearches YouTube by keyword query and returns matching videos, channels, playlists, shorts, shelves, and live streams. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/scrapecreators/youtube-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"coffee\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query` | string | Yes | Search query. For stricter title matching, use YouTube's intitle: operator, for example intitle:\"Foursquare Swarm\". Quoted queries by themselves may still be broadened by YouTube when no fresh exact matches are available. |\n| `uploadDate` | string | No | Filter by upload date. One of: today / this_week / this_month / this_year. |\n| `sortBy` | string | No | Only relevance/popular work. view_count, upload_date, and rating are NOT accepted (HTTP 400). |\n| `type` | string | No | Type of content to search for. Plural forms: videos / shorts / channels / playlists (not video/channel). |\n| `duration` | string | No | Duration of the video. Only applies to videos (not shorts). One of: under_3_min / between_3_and_20_min / over_20_min. |\n| `region` | string | No | 2 letter country code of the country to put the proxy in. |\n| `continuationToken` | string | No | Continuation token to get more videos. Get 'continuationToken' from previous response. |\n| `includeExtras` | string | No | This will get you the like + comment count and the description. To get the full details of the video, use the /v1/youtube/video endpoint. *This will slow down the response slightly.*. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"videos\": [\n    {\n      \"type\": \"<type>\",\n      \"id\": \"<id>\",\n      \"url\": \"<url>\",\n      \"title\": \"<title>\",\n      \"thumbnail\": \"<thumbnail>\",\n      \"channel\": {},\n      \"viewCountText\": \"<viewCountText>\",\n      \"viewCountInt\": 0,\n      \"publishedTimeText\": \"<publishedTimeText>\",\n      \"publishedTime\": \"<publishedTime>\",\n      \"lengthText\": \"<lengthText>\",\n      \"lengthSeconds\": 0,\n      \"badges\": []\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from ScrapeCreators and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/scrapecreators/youtube-search",
+  "created_at": "2026-12-13T21:13:42.052Z"
+}

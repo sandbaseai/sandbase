@@ -1,0 +1,51 @@
+{
+  "name": "hyperliquid/account",
+  "display_name": "Hyperliquid Account",
+  "type": "api",
+  "vendor": "Hyperliquid",
+  "vendor_slug": "hyperliquid",
+  "description": "Positions and liquidation prices for a trader, sub-account or vault address (from recent_trades users, account_fills or a vault).",
+  "tags": [
+    "api",
+    "hyperliquid",
+    "crypto"
+  ],
+  "capabilities": [
+    "api",
+    "hyperliquid",
+    "crypto"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hyperliquid/account"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "address_param"
+    ],
+    "properties": {
+      "address_param": {
+        "type": "string",
+        "example": "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303",
+        "description": "0x-prefixed 40-hex address (user, sub-account or vault). Case-insensitive; normalized to lowercase in the output. Pattern: ^0x[0-9a-fA-F]{40}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Hyperliquid Account API\n\nPerpetual account state for an address: margin summaries, withdrawable balance and open positions with entry, liquidation price, leverage and cumulative funding.\n\n## When to use\n\nPositions and liquidation prices for a trader, sub-account or vault address (from recent_trades users, account_fills or a vault). An address the chain has never seen is not_found; an empty account is a success with no positions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hyperliquid/account\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"address_param\": \"0xdfc24b077bc1425ad1dea75bcb6f8158e10df303\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `address_param` | string | Yes | 0x-prefixed 40-hex address (user, sub-account or vault). Case-insensitive; normalized to lowercase in the output. Pattern: ^0x[0-9a-fA-F]{40}$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"address\": \"0xdfc24b077bc1425ad1dea75bcb6f8158e10df303\",\n  \"cross_maintenance_margin_used\": \"0.0\",\n  \"cross_margin_summary\": {\n    \"account_value\": \"45198916.2830799967\",\n    \"total_margin_used\": \"0.0\",\n    \"total_ntl_pos\": \"0.0\",\n    \"total_raw_usd\": \"45198916.2830799967\"\n  },\n  \"margin_summary\": {\n    \"account_value\": \"45199394.1504769996\",\n    \"total_margin_used\": \"477.867397\",\n    \"total_ntl_pos\": \"0.0\",\n    \"total_raw_usd\": \"45199394.1504769996\"\n  },\n  \"observed_at_ms\": 1790118559561,\n  \"position_count\": 0,\n  \"positions\": [],\n  \"time\": 1790118559212,\n  \"url\": \"https://app.hyperliquid.xyz/explorer/address/0xdfc24b077bc1425ad1dea75bcb6f8158e10df303\",\n  \"withdrawable\": \"45198916.2830799967\"\n}\n```\n\n## Notes\n\n- Data comes from Hyperliquid and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hyperliquid/account",
+  "created_at": "2026-12-13T21:06:15.452Z"
+}

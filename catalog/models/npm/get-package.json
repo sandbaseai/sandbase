@@ -1,0 +1,62 @@
+{
+  "name": "npm/get-package",
+  "display_name": "npm Get Package",
+  "type": "api",
+  "vendor": "npm",
+  "vendor_slug": "npm",
+  "description": "Look up an npm package by name or pasted npmjs.com URL: what it is, who maintains it, which versions exist and which tag points where.",
+  "tags": [
+    "api",
+    "npm",
+    "package-registry"
+  ],
+  "capabilities": [
+    "api",
+    "npm",
+    "package-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/npm/get-package"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A pasted https://www.npmjs.com/package/{name} URL; alternative to `name`."
+      },
+      "name": {
+        "type": "string",
+        "description": "Package name as on npm, e.g. `express` or `@types/node` (scoped names unencoded). Pattern: ^(@[A-Za-z0-9~-][A-Za-z0-9._~-]*/)?[A-Za-z0-9~-][A-Za-z0-9._~-]*$."
+      },
+      "include_readme": {
+        "type": "boolean",
+        "example": false,
+        "description": "Also return the README markdown (often tens of KB)."
+      },
+      "include_versions": {
+        "type": "boolean",
+        "example": false,
+        "description": "Also return `versions[]` (one entry per published version; thousands for long-lived packages)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# npm Get Package API\n\nOne package's registry document (`registry.npmjs.org/{name}`): identity, description, license, homepage, repository and bug tracker, keywords, author and maintainers, every dist-tag, the latest version and its post time, creation and last-modified times, the version count and how many versions are deprecated. Optionally every version with post time, license and deprecation notice, and the README.\n\n## When to use\n\nLook up an npm package by name or pasted npmjs.com URL: what it is, who maintains it, which versions exist and which tag points where. Use `get_package_version` for one version's dependencies and tarball.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/npm/get-package\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `include_readme` | boolean | No | Also return the README markdown (often tens of KB). |\n| `include_versions` | boolean | No | Also return `versions[]` (one entry per published version; thousands for long-lived packages). |\n| `name` | string | No | Package name as on npm, e.g. `express` or `@types/node` (scoped names unencoded). Pattern: ^(@[A-Za-z0-9~-][A-Za-z0-9._~-]*/)?[A-Za-z0-9~-][A-Za-z0-9._~-]*$. |\n| `url` | string | No | A pasted https://www.npmjs.com/package/{name} URL; alternative to `name`. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"author\": \"TJ Holowaychuk\",\n  \"bugs_url\": \"https://github.com/expressjs/express/issues\",\n  \"created\": \"2010-12-29T19:38:25.450Z\",\n  \"deprecated_version_count\": 173,\n  \"description\": \"Fast, unopinionated, minimalist web framework\",\n  \"dist_tags\": [\n    {\n      \"tag\": \"latest\",\n      \"version\": \"5.2.1\"\n    }\n  ],\n  \"homepage\": \"https://expressjs.com/\",\n  \"keywords\": [\n    \"express\"\n  ],\n  \"latest_published_at\": \"2025-12-01T20:49:43.268Z\",\n  \"latest_version\": \"5.2.1\",\n  \"license\": \"MIT\",\n  \"maintainers\": [\n    \"wesleytodd\"\n  ],\n  \"modified\": \"2026-09-18T05:35:08.686Z\",\n  \"name\": \"express\",\n  \"observed_at_ms\": 1790282715838,\n  \"package_url\": \"https://www.npmjs.com/package/express\",\n  \"repository_url\": \"git+https://github.com/expressjs/express.git\",\n  \"scope\": null,\n  \"source_url\": \"https://registry.npmjs.org/express\",\n  \"version_count\": 289\n}\n```\n\n## Notes\n\n- Data comes from npm and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/npm/get-package",
+  "created_at": "2026-12-13T21:08:55.947Z"
+}

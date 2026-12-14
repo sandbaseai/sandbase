@@ -1,0 +1,51 @@
+{
+  "name": "coinbase-exchange/get-wrapped-asset",
+  "display_name": "Coinbase Exchange Get Wrapped Asset",
+  "type": "api",
+  "vendor": "Coinbase Exchange",
+  "vendor_slug": "coinbase-exchange",
+  "description": "The cbETH:ETH conversion rate, APY and circulating supply.",
+  "tags": [
+    "api",
+    "coinbase-exchange",
+    "crypto"
+  ],
+  "capabilities": [
+    "api",
+    "coinbase-exchange",
+    "crypto"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/coinbase-exchange/get-wrapped-asset"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "wrapped_asset_id"
+    ],
+    "properties": {
+      "wrapped_asset_id": {
+        "type": "string",
+        "example": "CBETH",
+        "description": "Wrapped asset id, e.g. `CBETH`. Case-insensitive. Pattern: ^[A-Za-z0-9]{1,20}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Coinbase Exchange Get Wrapped Asset API\n\nSupply, staking yield and conversion rate of a Coinbase wrapped asset such as cbETH (`GET /wrapped-assets/{id}` and `GET /wrapped-assets/{id}/conversion-rate`). Only the assets the exchange wraps exist (currently CBETH); anything else is `not_found`.\n\n## When to use\n\nThe cbETH:ETH conversion rate, APY and circulating supply.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/coinbase-exchange/get-wrapped-asset\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"wrapped_asset_id\": \"CBETH\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `wrapped_asset_id` | string | Yes | Wrapped asset id, e.g. `CBETH`. Case-insensitive. Pattern: ^[A-Za-z0-9]{1,20}$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"apy\": \"0.0235\",\n  \"circulating_supply\": \"167296.476800791553903118\",\n  \"conversion_rate\": \"1.140196904717719\",\n  \"conversion_rate_now\": \"1.140196904717719046\",\n  \"conversion_rate_url\": \"https://api.exchange.coinbase.com/wrapped-assets/CBETH/conversion-rate\",\n  \"id\": \"CBETH\",\n  \"observed_at_ms\": 1790268900091,\n  \"redeem_time_estimate_days\": \"10.54\",\n  \"source_url\": \"https://api.exchange.coinbase.com/wrapped-assets/CBETH\",\n  \"total_supply\": \"373334.0782232124394134\"\n}\n```\n\n## Notes\n\n- Data comes from Coinbase Exchange and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/coinbase-exchange/get-wrapped-asset",
+  "created_at": "2026-12-13T21:03:48.25Z"
+}

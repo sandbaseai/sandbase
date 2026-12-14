@@ -1,0 +1,62 @@
+{
+  "name": "influencers-club/creators-enrich-analytics",
+  "display_name": "Influencers.club Creators Enrich Analytics",
+  "type": "api",
+  "vendor": "Influencers.club",
+  "vendor_slug": "influencers-club",
+  "description": "Enrich by handle analytics.",
+  "tags": [
+    "api",
+    "influencers-club",
+    "influencers"
+  ],
+  "capabilities": [
+    "api",
+    "influencers-club",
+    "influencers"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/influencers-club/creators-enrich-analytics"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "handle",
+      "platform"
+    ],
+    "properties": {
+      "handle": {
+        "type": "string",
+        "example": "nasa",
+        "description": "Handle."
+      },
+      "platform": {
+        "type": "string",
+        "example": "instagram",
+        "description": "Platform."
+      },
+      "include_lookalikes": {
+        "type": "boolean",
+        "example": false,
+        "description": "include lookalikes"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.4
+  },
+  "readme": "# Influencers.club Creators Enrich Analytics API\n\nComplete upstream JSON response; pagination is explicit and optional fields may be absent or null.\n\n## When to use\n\nEnrich by handle analytics. One upstream call, 200 Firecrawl credits per call. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/enrich-by-handle-analytics/public_v1_creators_enrich_handle_analytics_create\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/influencers-club/creators-enrich-analytics\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"handle\": \"nasa\", \"platform\": \"instagram\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `handle` | string | Yes | Handle. |\n| `platform` | string | Yes | Platform. |\n| `include_lookalikes` | boolean | No | include lookalikes |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"result\": {\n    \"tiktok\": {\n      \"audience\": {\n        \"audience_commenters\": {\n          \"error\": \"empty_audience\",\n          \"success\": false\n        },\n        \"audience_credibility_followers_histogram\": null,\n        \"audience_credibility_likers_histogram\": null,\n        \"audience_followers\": {\n          \"data\": {\n            \"audience_ages\": [\n              {\n                \"code\": \"13-17\",\n                \"weight\": 0.087768\n              }\n            ],\n            \"audience_genders\": [\n              {\n                \"code\": \"FEMALE\",\n                \"weight\": 0.370899\n              }\n            ],\n            \"audience_genders_per_age\": [\n              {\n                \"code\": \"13-17\",\n                \"female\": 0.040926,\n                \"male\": 0.046841\n              }\n            ],\n            \"audience_geo\": {\n              \"countries\": [\n                {\n                  \"code\": \"US\",\n                  \"id\": 148838,\n                  \"name\": \"United States\",\n                  \"weight\": 0.100066\n                }\n              ]\n            },\n            \"audience_languages\": [\n              {\n                \"code\": \"en\",\n                \"name\": \"English\",\n                \"weight\": 0.308491\n              }\n            ],\n            \"audience_lookalikes\": [\n              {\n                \"engagements\": 1108516,\n                \"followers\": 86900000,\n                \"fullname\": \"Zach King\",\n                \"geo\": {\n                  \"country\": {\n                    \"code\": \"US\",\n                    \"coords\": {\n                      \"lat\": 38.89511,\n                      \"lon\": -77.03637\n                    },\n                    \"id\": 148838,\n                    \"name\": \"United States\"\n                  }\n                },\n                \"is_verified\": true,\n                \"picture\": \"https://img.onsocial.ai/v2?9gRRkBbg4nctjMDXek72QaD1Z6ujEs9fS8Aa10L%2B0D8gQQMpLWaQYL0e7nkOKdaBjMUdJVc9RKUNUgJJkyqewaG6W%2FqY%2FhwargowASb5RVU%2BegOmeJJHFQN%2F...\",\n                \"score\": 0.261151,\n                \"stats\": [\n                  {\n                    \"engagements\": 1108516,\n                    \"post_type\": \"all\"\n                  }\n                ],\n                \"url\": \"https://www.tiktok.com/share/user/68616495085350913\",\n                \"user_id\": \"68616495085350913\",\n                \"username\": \"zachking\"\n              }\n            ],\n            \"audience_reachability\": [\n              {\n                \"code\": \"-500\",\n                \"weight\": 0.461134\n              }\n            ],\n            \"notable_users\": [\n              {\n                \"engagements\": 110,\n                \"followers\": 521100,\n                \"fullname\": \"shexo.saleh\",\n                \"geo\": {\n                  \"country\": {\n                    \"code\": \"DE\",\n                    \"coords\": {\n                      \"lat\": 52.52437,\n                      \"lon\": 13.41053\n                    },\n                    \"id\": 51477,\n                    \"name\": \"Germany\"\n                  }\n                },\n                \"is_verified\": false,\n                \"picture\": \"https://img.onsocial.ai/v2?4e7GkPsCtkrXRAYTZgKXbafNZS%2FbrLmKITU21vToT5mzWQ%2B7IYXnWjwc3JR2GJogeTugkJ%2FmNONkmk3kv%2BZ2bh1kLcT4cWFQd3R6dsOkzy9EW1QTy%2F1oQyy6...\",\n                \"stats\": [\n                  {\n                    \"engagements\": 110,\n                    \"post_type\": \"all\"\n                  }\n                ],\n                \"url\": \"https://www.tiktok.com/share/user/222554343773003776\",\n                \"user_id\": \"222554343773003776\",\n                \"username\": \"shexo.saleh\"\n              }\n            ],\n            \"notable_users_ratio\": 0.13729\n          },\n          \"success\": true\n        },\n        \"audience_likers\": {\n          \"error\": \"empty_audience\",\n          \"success\": false\n        }\n      },\n      \"brands_found\": [\n        \"007\"\n      ],\n      \"challenges_list\": [],\n      \"comment_count_avg\": 19805.48,\n      \"comments_median\": 12700,\n      \"creator_follower_growth\": {\n        \"12_months_ago\": 0.9100000262260436,\n        \"3_months_ago\": 0.6700000166893005,\n        \"6_months_ago\": 1.6699999570846558,\n        \"9_months_ago\": 1.340000033378601\n      },\n      \"duration_avg\": 28.7,\n      \"has_merch\": false,\n      \"hashtags\": [\n        \"comedy\"\n      ],\n      \"likes_median\": 1103613,\n      \"niche_sub_class\": [\n        \"water sports\"\n      ],\n      \"play_count_avg\": 24982785.3,\n      \"play_count_median\": 12286502,\n      \"posting_frequency\": 0,\n      \"posting_frequency_recent_months\": 7,\n      \"promotes_affiliate_links\": false,\n      \"reach_score\": 66266644.7,\n      \"reach_score_list\": [\n        20886922\n      ],\n      \"saves_count_list\": [\n        16446\n      ],\n      \"saves_median\": 45221,\n      \"shares_median\": 20038,\n      \"tagged\": [],\n      \"total_likes\": 2691128175,\n      \"total_saves\": 2393025,\n      \"total_shares\": 1928271\n    }\n  }\n}\n```\n\n## Notes\n\n- Data comes from Influencers.club and is returned as the source publishes it.\n\n## Pricing\n\n$0.4 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/influencers-club/creators-enrich-analytics",
+  "created_at": "2026-12-13T21:09:25.863Z"
+}

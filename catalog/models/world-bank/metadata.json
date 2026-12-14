@@ -1,0 +1,63 @@
+{
+  "name": "world-bank/metadata",
+  "display_name": "World Bank Metadata",
+  "type": "api",
+  "vendor": "World Bank",
+  "vendor_slug": "world-bank",
+  "description": "Read the definition, license or methodology notes behind a series, or an economy's statistical profile.",
+  "tags": [
+    "api",
+    "world-bank",
+    "economic-data"
+  ],
+  "capabilities": [
+    "api",
+    "world-bank",
+    "economic-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/world-bank/metadata"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "concept",
+      "id",
+      "source_id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "BM.GSR.TOTL.CD",
+        "description": "Series code (NY.GDP.MKTP.CD) or economy code (BRA). Pattern: ^[A-Za-z0-9._-]+$."
+      },
+      "concept": {
+        "type": "string",
+        "example": "series",
+        "description": "Which dimension the id belongs to."
+      },
+      "source_id": {
+        "type": "string",
+        "example": "6",
+        "description": "World Bank database (source) id as a string, exactly as the API returns it: 2 = World Development Indicators, 6 = International Debt Statistics, 15 = Global Economic Monitor, 40 = Population estimates and projections. Pattern: ^[0-9]{1,5}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# World Bank Metadata API\n\nExtended metadata attributes for one series (definition, aggregation method, periodicity, license type, statistical concept, ...) or one economy (currency, income group, national accounts base year, census years, ...) within a database. Attribute ids are upstream's `metatype` ids.\n\n## When to use\n\nRead the definition, license or methodology notes behind a series, or an economy's statistical profile.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/world-bank/metadata\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"concept\": \"series\", \"id\": \"BM.GSR.TOTL.CD\", \"source_id\": \"6\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `concept` | string | Yes | Which dimension the id belongs to. |\n| `id` | string | Yes | Series code (NY.GDP.MKTP.CD) or economy code (BRA). Pattern: ^[A-Za-z0-9._-]+$. |\n| `source_id` | string | Yes | World Bank database (source) id as a string, exactly as the API returns it: 2 = World Development Indicators, 6 = International Debt Statistics, 15 = Global Economic Monitor, 40 = Population estimates and projections. Pattern: ^[0-9]{1,5}$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"attributes\": [\n    {\n      \"id\": \"Aggregationmethod\",\n      \"value\": \"Gap-filled total\"\n    }\n  ],\n  \"concept\": \"Series\",\n  \"id\": \"NY.GDP.MKTP.CD\",\n  \"observed_at_ms\": 1789999469425,\n  \"source_id\": \"2\",\n  \"source_name\": \"World Development Indicators\",\n  \"source_url\": \"https://api.worldbank.org/v2/sources/2/series/NY.GDP.MKTP.CD/metadata?format=json\"\n}\n```\n\n## Notes\n\n- Data comes from World Bank and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/world-bank/metadata",
+  "created_at": "2026-12-13T21:19:21.765Z"
+}

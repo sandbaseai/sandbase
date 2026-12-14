@@ -1,0 +1,92 @@
+{
+  "name": "fda/adverse-events-device-events",
+  "display_name": "FDA Adverse Events Device Events",
+  "type": "api",
+  "vendor": "FDA",
+  "vendor_slug": "fda",
+  "description": "Post-market device safety: reports for a device or manufacturer in a period, deaths or injuries reported with a device, which problems are reported most (count_by), or one report by MDR key or report number.",
+  "tags": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fda/adverse-events-device-events"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "skip": {
+        "type": "number",
+        "example": 0,
+        "description": "Skip."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Limit."
+      },
+      "query": {
+        "type": "string",
+        "description": "Words that must all appear in the narratives; wrap a phrase in double quotes, e.g. \"sensor error\" adhesive."
+      },
+      "device": {
+        "type": "string",
+        "description": "Brand or generic name words, matched as a phrase, e.g. Dexcom G7 or insulin pump."
+      },
+      "count_by": {
+        "type": "string",
+        "example": "event_type",
+        "description": "Return counts of matching reports by this field instead of reports; limit caps the number of terms (not months), and skip must be 0."
+      },
+      "report_id": {
+        "type": "string",
+        "description": "MDR report key, e.g. 23938785, or report number, e.g. 3004753838-2025-353233."
+      },
+      "event_type": {
+        "type": "string",
+        "example": "death",
+        "description": "Event type."
+      },
+      "received_to": {
+        "type": "string",
+        "description": "Latest date FDA received the report, YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "manufacturer": {
+        "type": "string",
+        "description": "Device manufacturer words, e.g. Medtronic."
+      },
+      "product_code": {
+        "type": "string",
+        "description": "Three-letter FDA product code, e.g. QBJ. Pattern: ^ *[A-Za-z]{3} *$."
+      },
+      "received_from": {
+        "type": "string",
+        "description": "Earliest date FDA received the report, YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# FDA Adverse Events Device Events API\n\nSearch MAUDE, FDA's database of medical device reports (adverse events and malfunctions), through openFDA. One row per report: MDR report key and number, dates received and of the event, event type (death, injury, malfunction, other), report source, the devices involved (brand, generic name, manufacturer, model, lot, product code, device class, UDI-DI), product and patient problems, patient outcomes, remedial actions, the event description and the manufacturer narrative. Newest received first. With count_by it returns counts instead of reports: by event type, product problem, patient problem, manufacturer, brand name, product code or month received. Names, addresses and phone numbers of reporters and contacts are left out.\n\n## When to use\n\nPost-market device safety: reports for a device or manufacturer in a period, deaths or injuries reported with a device, which problems are reported most (count_by), or one report by MDR key or report number. MAUDE reports are unverified and cannot show that a device caused an event or how often events happen. Use device_recalls for recalls, device_clearances for 510(k)s, pma_approvals for PMAs, device_udi to identify a device from its UDI, and drug_events for drug adverse events.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fda/adverse-events-device-events\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `count_by` | string | No | Return counts of matching reports by this field instead of reports; limit caps the number of terms (not months), and skip must be 0. |\n| `device` | string | No | Brand or generic name words, matched as a phrase, e.g. Dexcom G7 or insulin pump. |\n| `event_type` | string | No | Event type. |\n| `limit` | number | No | Limit. |\n| `manufacturer` | string | No | Device manufacturer words, e.g. Medtronic. |\n| `product_code` | string | No | Three-letter FDA product code, e.g. QBJ. Pattern: ^ *[A-Za-z]{3} *$. |\n| `query` | string | No | Words that must all appear in the narratives; wrap a phrase in double quotes, e.g. \"sensor error\" adhesive. |\n| `received_from` | string | No | Earliest date FDA received the report, YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `received_to` | string | No | Latest date FDA received the report, YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `report_id` | string | No | MDR report key, e.g. 23938785, or report number, e.g. 3004753838-2025-353233. |\n| `skip` | number | No | Skip. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count_by\": \"event_type\",\n  \"counts\": [\n    {\n      \"count\": 220783,\n      \"term\": \"Malfunction\"\n    }\n  ],\n  \"disclaimer\": \"Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results ar...\",\n  \"last_updated\": \"2026-10-13\",\n  \"license\": {\n    \"attribution\": \"Data provided by the U.S. Food and Drug Administration (https://open.fda.gov): MAUDE medical device adverse event reports (device/event). Use does not imply ...\",\n    \"name\": \"Public domain (CC0 1.0 Universal)\",\n    \"url\": \"https://open.fda.gov/license/\"\n  },\n  \"next_skip\": null,\n  \"observed_at_ms\": 1793395070796,\n  \"pagination_truncated\": false,\n  \"reports\": [],\n  \"skip\": 0,\n  \"source_url\": \"https://api.fda.gov/device/event.json?search=%28device.brand_name%3A%22Dexcom+G7%22+OR+device.generic_name%3A%22Dexcom+G7%22%29+AND+date_received%3A%5B202601...\",\n  \"total_matching\": 226057\n}\n```\n\n## Notes\n\n- Data comes from FDA and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fda/adverse-events-device-events",
+  "created_at": "2026-12-13T21:07:39.193Z"
+}

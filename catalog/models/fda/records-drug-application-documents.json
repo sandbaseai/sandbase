@@ -1,0 +1,51 @@
+{
+  "name": "fda/records-drug-application-documents",
+  "display_name": "FDA Records Drug Application Documents",
+  "type": "api",
+  "vendor": "FDA",
+  "vendor_slug": "fda",
+  "description": "Find an application's approval letters, labels or FDA reviews and their dates, e.g.",
+  "tags": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fda/records-drug-application-documents"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "application_number"
+    ],
+    "properties": {
+      "application_number": {
+        "type": "string",
+        "example": "NDA020702",
+        "description": "Drugs@FDA application, e.g. NDA020702, ANDA076477 or BLA761069. No match is not_found. Pattern: ^(NDA|ANDA|BLA)[0-9]{6}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# FDA Records Drug Application Documents API\n\nDrugs@FDA documents for one NDA, ANDA or BLA: approval and action letters, labels, reviews, summary reviews, medication guides and other documents with type, date and URL, newest first, each with its submission (type, number, status, status date, class). Read from openFDA's Drugs@FDA dataset, whose documents match the Drugs@FDA application page. A document's presence is not proof that the product is currently approved or marketed.\n\n## When to use\n\nFind an application's approval letters, labels or FDA reviews and their dates, e.g. the original approval letter or the latest label PDF. Use the application_number from orange_book or drug_applications.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fda/records-drug-application-documents\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"application_number\": \"NDA020702\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `application_number` | string | Yes | Drugs@FDA application, e.g. NDA020702, ANDA076477 or BLA761069. No match is not_found. Pattern: ^(NDA/ANDA/BLA)[0-9]{6}$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"application_number\": \"NDA020702\",\n  \"brand_names\": [\n    \"LIPITOR\"\n  ],\n  \"disclaimer\": \"Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results ar...\",\n  \"documents\": [\n    {\n      \"date\": \"2024-04-03\",\n      \"document_id\": \"78041\",\n      \"submission_class\": \"Labeling\",\n      \"submission_number\": \"81\",\n      \"submission_status\": \"AP\",\n      \"submission_status_date\": \"2024-04-02\",\n      \"submission_type\": \"SUPPL\",\n      \"title\": null,\n      \"type\": \"Letter\",\n      \"url\": \"https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/020702Orig1s081ltr.pdf\"\n    }\n  ],\n  \"documents_total\": 90,\n  \"drugs_at_fda_url\": \"https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=020702\",\n  \"last_updated\": \"2026-10-16\",\n  \"observed_at_ms\": 1792445912391,\n  \"source_url\": \"https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA020702%22&limit=1\",\n  \"sponsor_name\": \"UPJOHN\"\n}\n```\n\n## Notes\n\n- Data comes from FDA and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fda/records-drug-application-documents",
+  "created_at": "2026-12-13T21:08:40.309Z"
+}

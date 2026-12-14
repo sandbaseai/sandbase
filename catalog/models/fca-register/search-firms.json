@@ -1,0 +1,66 @@
+{
+  "name": "fca-register/search-firms",
+  "display_name": "FCA Register Search Firms",
+  "type": "api",
+  "vendor": "FCA",
+  "vendor_slug": "fca-register",
+  "description": "You know (part of) a firm's name or its FRN and need its status, sectors, permission categories or the `firm_id` that get_firm takes.",
+  "tags": [
+    "api",
+    "fca-register",
+    "business-registry"
+  ],
+  "capabilities": [
+    "api",
+    "fca-register",
+    "business-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fca-register/search-firms"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 10,
+        "description": "1-based page; the response's `next_page` is the continuation"
+      },
+      "query": {
+        "type": "string",
+        "example": "122702",
+        "description": "Firm name or firm reference number (FRN), e.g. `Barclays` or `122702`"
+      },
+      "page_size": {
+        "type": "number",
+        "example": 10,
+        "description": "Rows per page (default 20)"
+      },
+      "include_unauthorised": {
+        "type": "boolean",
+        "example": false,
+        "description": "Also list unauthorised firms, clones and scam warnings the register hides by default (default false)"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# FCA Register Search Firms API\n\nSearch the register's firms (ShPo_LEX_Reg_SearchController.getFirmDetails) by name or firm reference number, one server page at a time (default 20 rows). Unauthorised and clone firms are hidden unless `include_unauthorised` is true. A query that matches nothing is a successful empty page (total 0).\n\n## When to use\n\nYou know (part of) a firm's name or its FRN and need its status, sectors, permission categories or the `firm_id` that get_firm takes.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fca-register/search-firms\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"122702\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `include_unauthorised` | boolean | No | Also list unauthorised firms, clones and scam warnings the register hides by default (default false) |\n| `page` | number | No | 1-based page; the response's `next_page` is the continuation |\n| `page_size` | number | No | Rows per page (default 20) |\n| `query` | string | Yes | Firm name or firm reference number (FRN), e.g. `Barclays` or `122702` |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 1,\n  \"include_unauthorised\": false,\n  \"next_page\": null,\n  \"observed_at_ms\": 1791167058704,\n  \"page\": 1,\n  \"page_size\": 20,\n  \"query\": \"122702\",\n  \"results\": [\n    {\n      \"firm_id\": \"001b000000MfF1EAAV\",\n      \"frn\": \"122702\",\n      \"name\": \"Barclays Bank Plc\",\n      \"permission_categories\": [\n        \"CBTL\"\n      ],\n      \"postcode\": \"E14 5HP\",\n      \"register_status\": \"Authorised\",\n      \"sectors\": [\n        \"Investment\"\n      ],\n      \"source_url\": \"https://register.fca.org.uk/s/firm?id=001b000000MfF1EAAV\",\n      \"status\": \"Authorised\",\n      \"sub_status\": null,\n      \"town\": \"London\",\n      \"trading_names\": [\n        \"Barclays Investment Bank\"\n      ]\n    }\n  ],\n  \"total\": 1\n}\n```\n\n## Notes\n\n- Data comes from FCA Register and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fca-register/search-firms",
+  "created_at": "2026-12-13T21:07:16.044Z"
+}

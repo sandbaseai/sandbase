@@ -1,0 +1,75 @@
+{
+  "name": "fda/devices-device-classifications",
+  "display_name": "FDA Devices Device Classifications",
+  "type": "api",
+  "vendor": "FDA",
+  "vendor_slug": "fda",
+  "description": "What a product code means and how it is regulated, which product codes a regulation covers, or the class III codes for a device type.",
+  "tags": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fda/devices-device-classifications"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "skip": {
+        "type": "number",
+        "example": 0,
+        "description": "Skip."
+      },
+      "limit": {
+        "type": "number",
+        "example": 25,
+        "description": "Limit."
+      },
+      "device": {
+        "type": "string",
+        "description": "Device name words, matched as a phrase, e.g. glucose monitor."
+      },
+      "specialty": {
+        "type": "string",
+        "description": "Medical specialty words, e.g. Clinical Chemistry or Cardiovascular."
+      },
+      "device_class": {
+        "type": "string",
+        "example": "1",
+        "description": "Device class."
+      },
+      "product_code": {
+        "type": "string",
+        "description": "Three-letter FDA product code, e.g. QBJ. Pattern: ^ *[A-Za-z]{3} *$."
+      },
+      "regulation_number": {
+        "type": "string",
+        "description": "21 CFR regulation number, e.g. 862.1355. Pattern: ^ *[0-9]{3}\\.[0-9]{1,4} *$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# FDA Devices Device Classifications API\n\nLook up FDA's medical device product classification database through openFDA: product code, device name, device class (1, 2, 3, U unclassified, N not classified, F HDE), 21 CFR regulation number and definition, medical specialty and review panel, the premarket path the code needs (510(k), PMA, 510(k) exempt or Contact ODE), and implant, life-sustaining, GMP-exempt, third-party review and summary malfunction reporting flags.\n\n## When to use\n\nWhat a product code means and how it is regulated, which product codes a regulation covers, or the class III codes for a device type. Product codes join device_events, device_clearances, pma_approvals and device_udi.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fda/devices-device-classifications\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `device` | string | No | Device name words, matched as a phrase, e.g. glucose monitor. |\n| `device_class` | string | No | Device class. |\n| `limit` | number | No | Limit. |\n| `product_code` | string | No | Three-letter FDA product code, e.g. QBJ. Pattern: ^ *[A-Za-z]{3} *$. |\n| `regulation_number` | string | No | 21 CFR regulation number, e.g. 862.1355. Pattern: ^ *[0-9]{3}\\.[0-9]{1,4} *$. |\n| `skip` | number | No | Skip. |\n| `specialty` | string | No | Medical specialty words, e.g. Clinical Chemistry or Cardiovascular. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"classifications\": [\n    {\n      \"definition\": \"An integrated continuous glucose monitoring system (iCGM) is intended to automatically measure glucose in bodily fluids continuously or frequently for a spec...\",\n      \"device_class\": \"2\",\n      \"device_name\": \"Integrated Continuous Glucose Monitoring System, Factory Calibrated\",\n      \"gmp_exempt\": false,\n      \"implant\": false,\n      \"life_sustaining\": false,\n      \"medical_specialty\": \"Clinical Chemistry\",\n      \"product_code\": \"QBJ\",\n      \"regulation_number\": \"862.1355\",\n      \"review_panel\": \"CH\",\n      \"source_url\": \"https://api.fda.gov/device/classification.json?search=product_code%3AQBJ&limit=1\",\n      \"submission_type\": \"510(k)\",\n      \"summary_malfunction_reporting\": \"Ineligible\",\n      \"third_party_review\": false,\n      \"unclassified_reason\": null\n    }\n  ],\n  \"disclaimer\": \"Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results ar...\",\n  \"last_updated\": \"2026-10-19\",\n  \"license\": {\n    \"attribution\": \"Data provided by the U.S. Food and Drug Administration (https://open.fda.gov): Product classification database (device/classification). Use does not imply FD...\",\n    \"name\": \"Public domain (CC0 1.0 Universal)\",\n    \"url\": \"https://open.fda.gov/license/\"\n  },\n  \"next_skip\": null,\n  \"observed_at_ms\": 1793395070807,\n  \"pagination_truncated\": false,\n  \"skip\": 0,\n  \"source_url\": \"https://api.fda.gov/device/classification.json?search=product_code%3AQBJ&skip=0&limit=25\",\n  \"total_matching\": 1\n}\n```\n\n## Notes\n\n- Data comes from FDA and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fda/devices-device-classifications",
+  "created_at": "2026-12-13T21:08:30.754Z"
+}

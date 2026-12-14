@@ -1,0 +1,43 @@
+{
+  "name": "statcan/daily-releases",
+  "display_name": "Statistics Canada Daily Releases",
+  "type": "api",
+  "vendor": "Statistics Canada",
+  "vendor_slug": "statcan",
+  "description": "To see what Statistics Canada released most recently.",
+  "tags": [
+    "api",
+    "statcan",
+    "economic-data"
+  ],
+  "capabilities": [
+    "api",
+    "statcan",
+    "economic-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/statcan/daily-releases"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Statistics Canada Daily Releases API\n\nThe Daily's 'In the news' page: the latest release day and each release published that day, with its theme, one-paragraph summary and article URL for daily_release.\n\n## When to use\n\nTo see what Statistics Canada released most recently.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/statcan/daily-releases\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"attribution\": \"Source: Statistics Canada. Reproduced and distributed on an \\\"as is\\\" basis under the Statistics Canada Open Licence.\",\n  \"count\": 4,\n  \"observed_at_ms\": 1792968969133,\n  \"release_day\": \"Friday, October 23, 2026\",\n  \"releases\": [\n    {\n      \"summary\": \"Retail sales increased 1.2% to $74.6 billion in August. Sales were up in all nine subsectors, led by increases at motor vehicle and parts dealers.\",\n      \"theme\": \"Retail and wholesale\",\n      \"title\": \"Retail trade, August 2026\",\n      \"url\": \"https://www150.statcan.gc.ca/n1/daily-quotidien/261023/dq261023a-eng.htm\"\n    }\n  ],\n  \"source_url\": \"https://www150.statcan.gc.ca/n1/dai-quo/index-eng.htm\"\n}\n```\n\n## Notes\n\n- Data comes from Statistics Canada and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/statcan/daily-releases",
+  "created_at": "2026-12-13T21:15:45.798Z"
+}

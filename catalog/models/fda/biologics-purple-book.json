@@ -1,0 +1,88 @@
+{
+  "name": "fda/biologics-purple-book",
+  "display_name": "FDA Biologics Purple Book",
+  "type": "api",
+  "vendor": "FDA",
+  "vendor_slug": "fda",
+  "description": "Biologic loss of exclusivity: when a reference product's 12-year exclusivity ends, which biosimilars and interchangeables cite a reference product, or what a BLA licenses.",
+  "tags": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "fda",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fda/biologics-purple-book"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Proper or proprietary name words, e.g. adalimumab or Humira."
+      },
+      "skip": {
+        "type": "number",
+        "example": 0,
+        "description": "Skip."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Limit."
+      },
+      "center": {
+        "type": "string",
+        "example": "CDER",
+        "description": "Center."
+      },
+      "applicant": {
+        "type": "string",
+        "description": "Applicant name words, e.g. Amgen."
+      },
+      "bla_number": {
+        "type": "string",
+        "description": "BLA number, e.g. 125057 or BLA 125057."
+      },
+      "approved_to": {
+        "type": "string",
+        "description": "Latest first approval date, YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "license_type": {
+        "type": "string",
+        "example": "351(a)",
+        "description": "351(a): reference products and other stand-alone BLAs; 351(k): biosimilars, or those also found interchangeable."
+      },
+      "approved_from": {
+        "type": "string",
+        "description": "Earliest first approval date, YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
+      },
+      "reference_product": {
+        "type": "string",
+        "description": "Reference product name words: biosimilars and interchangeables citing it, e.g. Stelara."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# FDA Biologics Purple Book API\n\nSearch the Purple Book, FDA's database of licensed biological products (CDER and CBER), from its latest monthly data file. One row per BLA: applicant, proper and proprietary names, license types (351(a) reference product, 351(k) biosimilar or interchangeable), the reference product a biosimilar cites, first approval date, date of first licensure, reference product, first interchangeable and orphan exclusivity end dates, whether a patent list was provided, and every licensed presentation with strength, dosage form, route, marketing status and approval dates. Newest first approval first.\n\n## When to use\n\nBiologic loss of exclusivity: when a reference product's 12-year exclusivity ends, which biosimilars and interchangeables cite a reference product, or what a BLA licenses. Use orange_book for small-molecule patents and exclusivities, cell_gene_therapies for CBER's curated cell and gene therapy list, and paragraph_iv_certifications for generic patent challenges. Words match at word starts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fda/biologics-purple-book\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `applicant` | string | No | Applicant name words, e.g. Amgen. |\n| `approved_from` | string | No | Earliest first approval date, YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `approved_to` | string | No | Latest first approval date, YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$. |\n| `bla_number` | string | No | BLA number, e.g. 125057 or BLA 125057. |\n| `center` | string | No | Center. |\n| `license_type` | string | No | 351(a): reference products and other stand-alone BLAs; 351(k): biosimilars, or those also found interchangeable. |\n| `limit` | number | No | Limit. |\n| `name` | string | No | Proper or proprietary name words, e.g. adalimumab or Humira. |\n| `reference_product` | string | No | Reference product name words: biosimilars and interchangeables citing it, e.g. Stelara. |\n| `skip` | number | No | Skip. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"biologics\": [\n    {\n      \"applicant\": \"AbbVie Inc.\",\n      \"bla_number\": \"125057\",\n      \"center\": \"CDER\",\n      \"date_notes\": [],\n      \"date_of_first_licensure\": null,\n      \"first_approval_date\": \"2002-12-31\",\n      \"first_interchangeable_exclusivity_expires\": [],\n      \"license_number\": \"1889\",\n      \"license_types\": [\n        \"351(a)\"\n      ],\n      \"orphan_exclusivity_expires\": [\n        \"2028-02-24\"\n      ],\n      \"patent_list_provided\": true,\n      \"products\": [\n        {\n          \"approval_date\": \"2002-12-31\",\n          \"dosage_form\": \"Injection\",\n          \"interchangeable_approval_date\": null,\n          \"license_type\": \"351(a)\",\n          \"licensure\": \"Licensed\",\n          \"marketing_status\": \"Rx\",\n          \"presentation\": \"Autoinjector\",\n          \"product_number\": \"001\",\n          \"proprietary_name\": \"Humira\",\n          \"release_change\": null,\n          \"route\": \"Subcutaneous\",\n          \"strength\": \"40MG/0.8ML\",\n          \"submission_type\": \"Original\",\n          \"supplement_number\": null\n        }\n      ],\n      \"proper_name\": \"adalimumab\",\n      \"proprietary_names\": [\n        \"Humira\"\n      ],\n      \"reference_product\": null,\n      \"reference_product_exclusivity_expires\": null\n    }\n  ],\n  \"file_release\": \"2026-10\",\n  \"file_url\": \"https://www.accessdata.fda.gov/drugsatfda_docs/PurpleBook/2026/purplebook-search-October-data-download.csv\",\n  \"license\": {\n    \"attribution\": \"Source: U.S. Food and Drug Administration (FDA), Purple Book: Database of Licensed Biological Products (monthly data file). Use does not imply FDA endorsement.\",\n    \"name\": \"Public domain (U.S. Government work)\",\n    \"url\": \"https://www.fda.gov/about-fda/about-website/website-policies\"\n  },\n  \"next_skip\": null,\n  \"observed_at_ms\": 1793392115622,\n  \"skip\": 0,\n  \"source_url\": \"https://purplebooksearch.fda.gov/downloads\",\n  \"total_matching\": 1\n}\n```\n\n## Notes\n\n- Data comes from FDA and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fda/biologics-purple-book",
+  "created_at": "2026-12-13T21:08:29.647Z"
+}

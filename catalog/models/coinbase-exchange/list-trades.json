@@ -1,0 +1,65 @@
+{
+  "name": "coinbase-exchange/list-trades",
+  "display_name": "Coinbase Exchange List Trades",
+  "type": "api",
+  "vendor": "Coinbase Exchange",
+  "vendor_slug": "coinbase-exchange",
+  "description": "Tick-level trade history; walk `next_after` backwards for a backfill, or poll with `before` set to the newest trade id you have.",
+  "tags": [
+    "api",
+    "coinbase-exchange",
+    "crypto"
+  ],
+  "capabilities": [
+    "api",
+    "coinbase-exchange",
+    "crypto"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/coinbase-exchange/list-trades"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "product_id"
+    ],
+    "properties": {
+      "after": {
+        "type": "number",
+        "description": "Return trades with an id lower than this (older). Use `next_after` from the previous page. Mutually exclusive with `before`."
+      },
+      "limit": {
+        "type": "number",
+        "example": 100,
+        "description": "Trades per page."
+      },
+      "before": {
+        "type": "number",
+        "example": 10,
+        "description": "Return trades with an id higher than this (newer). Mutually exclusive with `after`."
+      },
+      "product_id": {
+        "type": "string",
+        "example": "BASE-QUOTE",
+        "description": "Trading pair id `BASE-QUOTE` as listed by `list_products`, e.g. `BTC-USD`, `USELESS-USD`. Case-insensitive; the canonical upper-case id is returned. Pattern: ^[A-Za-z0-9]{1,20}-[A-Za-z0-9]{1,20}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Coinbase Exchange List Trades API\n\nRecent trades for one trading pair (`GET /products/{product_id}/trades`), newest first, up to 1000 per page. Cursor pagination follows the exchange's `cb-after`/`cb-before` headers: pass `after` (a trade id) to get older trades, `before` to get newer ones. `next_after` is the cursor for the next older page.\n\n## When to use\n\nTick-level trade history; walk `next_after` backwards for a backfill, or poll with `before` set to the newest trade id you have.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/coinbase-exchange/list-trades\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"product_id\": \"BASE-QUOTE\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `after` | number | No | Return trades with an id lower than this (older). Use `next_after` from the previous page. Mutually exclusive with `before`. |\n| `before` | number | No | Return trades with an id higher than this (newer). Mutually exclusive with `after`. |\n| `limit` | number | No | Trades per page. |\n| `product_id` | string | Yes | Trading pair id `BASE-QUOTE` as listed by `list_products`, e.g. `BTC-USD`, `USELESS-USD`. Case-insensitive; the canonical upper-case id is returned. Pattern: ^[A-Za-z0-9]{1,20}-[A-Za-z0-9]{1,20}$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"after\": null,\n  \"before\": null,\n  \"count\": 5,\n  \"limit\": 5,\n  \"newest_before\": 1097948935,\n  \"next_after\": 1097948931,\n  \"observed_at_ms\": 1790268831436,\n  \"product_id\": \"BTC-USD\",\n  \"source_url\": \"https://api.exchange.coinbase.com/products/BTC-USD/trades?limit=5\",\n  \"trades\": [\n    {\n      \"price\": \"84497.16000000\",\n      \"side\": \"buy\",\n      \"size\": \"0.00000024\",\n      \"time\": \"2026-09-24T16:53:46.462964Z\",\n      \"trade_id\": 1097948935\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Coinbase Exchange and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/coinbase-exchange/list-trades",
+  "created_at": "2026-12-13T21:03:51.574Z"
+}

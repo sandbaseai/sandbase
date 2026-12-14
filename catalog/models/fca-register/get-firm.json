@@ -1,0 +1,63 @@
+{
+  "name": "fca-register/get-firm",
+  "display_name": "FCA Register Get Firm",
+  "type": "api",
+  "vendor": "FCA",
+  "vendor_slug": "fca-register",
+  "description": "You have a firm_id or FRN (from search_firms, a controlled function or a register URL) and need the full regulatory record.",
+  "tags": [
+    "api",
+    "fca-register",
+    "business-registry"
+  ],
+  "capabilities": [
+    "api",
+    "fca-register",
+    "business-registry"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fca-register/get-firm"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "frn": {
+        "type": "string",
+        "example": "122702",
+        "description": "Firm reference number (`122702`); resolved with one search call first Pattern: ^[0-9]{1,7}$."
+      },
+      "url": {
+        "type": "string",
+        "description": "A register firm URL, https://register.fca.org.uk/s/firm?id=..."
+      },
+      "firm_id": {
+        "type": "string",
+        "example": "001b000000MfF1EAAV",
+        "description": "Register id of the firm (`001b000000MfF1EAAV`) Pattern: ^[A-Za-z0-9]{15}([A-Za-z0-9]{3})?$."
+      },
+      "max_individuals": {
+        "type": "number",
+        "example": 10,
+        "description": "How many current individuals to list (default 50, max 500); counts are always complete"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# FCA Register Get Firm API\n\nRead one firm's register record (ShPo_LEX_Reg_FirmDetailController.initMethod) by register id, by FRN (resolved through the firm search) or from a pasted /s/firm?id= URL: identity and status, dates, Companies House number, client money permission, PSD/e-money/CBTL statuses, names, principal address, complaints contact address, regulators, permissions with their investment/customer-type conditions, requirements, disciplinary history, waivers, appointed representatives (current and previous), passport countries, clone firms and the firm's current individuals (first `max_individuals`, counts for the rest).\n\n## When to use\n\nYou have a firm_id or FRN (from search_firms, a controlled function or a register URL) and need the full regulatory record.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fca-register/get-firm\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `firm_id` | string | No | Register id of the firm (`001b000000MfF1EAAV`) Pattern: ^[A-Za-z0-9]{15}([A-Za-z0-9]{3})?$. |\n| `frn` | string | No | Firm reference number (`122702`); resolved with one search call first Pattern: ^[0-9]{1,7}$. |\n| `max_individuals` | number | No | How many current individuals to list (default 50, max 500); counts are always complete |\n| `url` | string | No | A register firm URL, https://register.fca.org.uk/s/firm?id=... |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"appointed_representatives\": {\n    \"current\": [],\n    \"current_count\": 0,\n    \"previous\": [],\n    \"previous_count\": 0\n  },\n  \"business_type\": \"Regulated\",\n  \"cbtl_status\": null,\n  \"client_money_permission\": \"Not hold and not control client money\",\n  \"clone_firms\": [],\n  \"companies_house_number\": \"10825314\",\n  \"complaints_contact\": {\n    \"country\": \"UNITED KINGDOM\",\n    \"county\": null,\n    \"email\": null,\n    \"lines\": [\n      \"Barclays Bank UK PLC\"\n    ],\n    \"phone\": \"+44 02071169000\",\n    \"postcode\": \"L7 9PQ\",\n    \"town\": \"Liverpool\",\n    \"website\": null\n  },\n  \"country_of_incorporation\": \"UNITED KINGDOM\",\n  \"disciplinary_history\": [],\n  \"dual_regulated\": false,\n  \"emoney_status\": \"Authorised\",\n  \"firm_id\": \"001b000003rt5wcAAA\",\n  \"first_authorisation_date\": \"2017-08-18\",\n  \"frn\": \"783115\",\n  \"individuals\": {\n    \"current\": [\n      {\n        \"controlled_functions\": [\n          \"SMF3 Executive Director\"\n        ],\n        \"individual_id\": \"0034G00002irDIFQA2\",\n        \"irn\": \"JXC70277\",\n        \"name\": \"Judith Currie\",\n        \"role_type\": \"Hybrid\",\n        \"source_url\": \"https://register.fca.org.uk/s/individual?id=0034G00002irDIFQA2\",\n        \"status\": \"Approved by regulator;Certified / assessed by firm\",\n        \"status_code\": \"A\"\n      }\n    ],\n    \"current_count\": 3,\n    \"historic_count\": 11\n  },\n  \"name\": \"Barclays Security Trustee Limited\",\n  \"observed_at_ms\": 1791167073560,\n  \"other_names\": [\n    {\n      \"effective_from\": \"2017-08-18\",\n      \"effective_to\": null,\n      \"name\": \"Barclays Security Trustee Limited\",\n      \"type\": \"Registered\"\n    }\n  ],\n  \"passport_countries\": [],\n  \"permissions\": [\n    {\n      \"activity\": \"Debt Administration\",\n      \"category\": \"Consumer credit\",\n      \"conditions\": [],\n      \"effective_date\": \"2017-08-18\"\n    }\n  ],\n  \"previous_names\": [],\n  \"principal_address\": {\n    \"country\": \"UNITED KINGDOM\",\n    \"county\": null,\n    \"email\": \"enquires@barclays.com\",\n    \"lines\": [\n      \"1 Churchill Place\"\n    ],\n    \"phone\": \"+44 02071161000\",\n    \"postcode\": \"E14 5HP\",\n    \"town\": \"London\",\n    \"website\": \"http://www.barclays.com\"\n  },\n  \"psd_status\": null,\n  \"register_status\": \"Authorised\",\n  \"regulated_activity_category\": \"Consumer Credit\",\n  \"regulators\": [\n    {\n      \"effective_date\": \"2017-08-18\",\n      \"name\": \"Financial Conduct Authority\",\n      \"termination_date\": null\n    }\n  ],\n  \"requirements\": [],\n  \"smcr_category\": null,\n  \"source_url\": \"https://register.fca.org.uk/s/firm?id=001b000003rt5wcAAA\",\n  \"status\": \"Authorised\",\n  \"status_description\": \"A firm that is given permission to provide regulated products and services.\",\n  \"status_effective_date\": \"2017-08-18\",\n  \"trading_names\": [],\n  \"waivers\": []\n}\n```\n\n## Notes\n\n- Data comes from FCA Register and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fca-register/get-firm",
+  "created_at": "2026-12-13T21:06:35.584Z"
+}

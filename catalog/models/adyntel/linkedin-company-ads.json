@@ -1,0 +1,65 @@
+{
+  "name": "adyntel/linkedin-company-ads",
+  "display_name": "Adyntel Linkedin Company Ads",
+  "type": "api",
+  "vendor": "Adyntel",
+  "vendor_slug": "adyntel",
+  "description": "Read one page of LinkedIn ads for a company domain or a LinkedIn page id.",
+  "tags": [
+    "api",
+    "adyntel",
+    "ads"
+  ],
+  "capabilities": [
+    "api",
+    "adyntel",
+    "ads"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/adyntel/linkedin-company-ads"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "extract": {
+        "type": "string",
+        "description": "Set to number_of_ads to return the count instead of the ad page."
+      },
+      "live_ads": {
+        "type": "boolean",
+        "example": false,
+        "description": "When true, only ads that are live. Omit it for the default, which is false."
+      },
+      "company_domain": {
+        "type": "string",
+        "description": "Company hostname, such as hubspot.com. return this or linkedin_page_id."
+      },
+      "linkedin_page_id": {
+        "type": "string",
+        "description": "LinkedIn page id. Sent as a string. return this or company_domain."
+      },
+      "continuation_token": {
+        "type": "string",
+        "description": "Token from the previous page."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.112
+  },
+  "readme": "# Adyntel Linkedin Company Ads API\n\nAds in ads. The page also has page_id, total_ads, continuation_token, and is_last_page. extract=number_of_ads can return a count without an ad list.\n\n## When to use\n\nRead one page of LinkedIn ads for a company domain or a LinkedIn page id. 5 credits when ads is not empty, or when extract is number_of_ads. An empty ad list and HTTP 204 cost nothing.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/adyntel/linkedin-company-ads\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company_domain` | string | No | Company hostname, such as hubspot.com. return this or linkedin_page_id. |\n| `linkedin_page_id` | string | No | LinkedIn page id. Sent as a string. return this or company_domain. |\n| `continuation_token` | string | No | Token from the previous page. |\n| `extract` | string | No | Set to number_of_ads to return the count instead of the ad page. |\n| `live_ads` | boolean | No | When true, only ads that are live. Omit it for the default, which is false. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"ads\": [\n    {\n      \"ad_id\": \"<ad_id>\",\n      \"type\": \"<type>\",\n      \"creative_type\": \"<creative_type>\",\n      \"advertiser\": {},\n      \"commentary\": {},\n      \"view_details_link\": \"<view_details_link>\"\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Adyntel and is returned as the source publishes it.\n\n## Pricing\n\n$0.112 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/adyntel/linkedin-company-ads",
+  "created_at": "2026-12-13T21:01:36.595Z"
+}

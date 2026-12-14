@@ -1,0 +1,43 @@
+{
+  "name": "kickstarter/list-categories",
+  "display_name": "Kickstarter List Categories",
+  "type": "api",
+  "vendor": "Kickstarter",
+  "vendor_slug": "kickstarter",
+  "description": "Find category ids and tag slugs for search_projects.",
+  "tags": [
+    "api",
+    "kickstarter",
+    "company-data"
+  ],
+  "capabilities": [
+    "api",
+    "kickstarter",
+    "company-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kickstarter/list-categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Kickstarter List Categories API\n\nKickstarter's category tree and featured tag collections from the home page (GET /, `data-subcategories`, `data-tags`, `data-metrics`): 15 top-level categories with their subcategories (ids for `category_id`, slugs, discover URLs), the open-call / spotlight / on-our-radar tag slugs (for `tag`), and site-wide pledge totals.\n\n## When to use\n\nFind category ids and tag slugs for search_projects.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kickstarter/list-categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"categories\": [\n    {\n      \"id\": 1,\n      \"name\": \"Art\",\n      \"slug\": \"art\",\n      \"subcategories\": [\n        {\n          \"id\": 287,\n          \"name\": \"Ceramics\",\n          \"parent_id\": 1,\n          \"slug\": \"ceramics\",\n          \"url\": \"https://www.kickstarter.com/discover/categories/art/ceramics\"\n        }\n      ],\n      \"url\": \"https://www.kickstarter.com/discover/categories/art\"\n    }\n  ],\n  \"category_count\": 15,\n  \"metrics\": {\n    \"number_of_pledges\": 112325365,\n    \"number_of_projects\": 307271,\n    \"total_dollars_pledged\": 10220463696\n  },\n  \"observed_at_ms\": 1791175281710,\n  \"source_url\": \"https://www.kickstarter.com/\",\n  \"subcategory_count\": 154,\n  \"tags\": {\n    \"on_our_radar\": [\n      {\n        \"id\": 699,\n        \"name\": \"Collectibles\",\n        \"slug\": \"collectibles\",\n        \"url\": \"https://www.kickstarter.com/discover/tags/collectibles\"\n      }\n    ],\n    \"open_calls\": [\n      {\n        \"id\": 218,\n        \"name\": \"Make 100\",\n        \"slug\": \"make-100\",\n        \"url\": \"https://www.kickstarter.com/discover/tags/make-100\"\n      }\n    ],\n    \"spotlights\": [\n      {\n        \"id\": 637,\n        \"name\": \"AANHPI Creators\",\n        \"slug\": \"spotlight-on-aanhpi-creators\",\n        \"url\": \"https://www.kickstarter.com/discover/tags/spotlight-on-aanhpi-creators\"\n      }\n    ]\n  }\n}\n```\n\n## Notes\n\n- Data comes from Kickstarter and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kickstarter/list-categories",
+  "created_at": "2026-12-13T21:11:22.809Z"
+}

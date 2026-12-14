@@ -1,0 +1,91 @@
+{
+  "name": "upspring/ads-landing-pages",
+  "display_name": "Upspring Ads Landing Pages",
+  "type": "api",
+  "vendor": "Upspring",
+  "vendor_slug": "upspring",
+  "description": "Use to find the landing pages brands return their Meta ads to, by type, market or language.",
+  "tags": [
+    "api",
+    "upspring",
+    "ads"
+  ],
+  "capabilities": [
+    "api",
+    "upspring",
+    "ads"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/upspring/ads-landing-pages"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "q": {
+        "type": "string",
+        "description": "Free text up to 100 characters: brand names, domains and URLs, page titles and page types."
+      },
+      "sort": {
+        "type": "string",
+        "example": "rank",
+        "description": "rank (strongest first, default), share of the brand's active ads, or recent."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Pages per page, 1 to 50. Default 25."
+      },
+      "active": {
+        "type": "string",
+        "example": "true",
+        "description": "true (default) for pages with a running ad, all to include the rest."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "meta.next_cursor from the previous page, verbatim. return the same filters with it; a cursor replayed with changed filters is refused."
+      },
+      "category": {
+        "type": "string",
+        "description": "One category id within a vertical, from taxonomy/verticals."
+      },
+      "language": {
+        "type": "string",
+        "description": "Comma-separated page languages: de, en, es, fr, it, nl, pt."
+      },
+      "vertical": {
+        "type": "string",
+        "description": "One vertical id."
+      },
+      "countries": {
+        "type": "string",
+        "description": "Comma-separated ISO country codes, for example US or US,GB: only pages with an active ad in those markets or one that runs everywhere. Omit for every market."
+      },
+      "page_type": {
+        "type": "string",
+        "description": "One page type id, for example the_pdp_classic."
+      },
+      "advertiser_id": {
+        "type": "string",
+        "description": "Only this advertiser's pages."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.05
+  },
+  "readme": "# Upspring Ads Landing Pages API\n\n{data: pages, meta: {next_cursor}}.\n\n## When to use\n\nUse to find the landing pages brands return their Meta ads to, by type, market or language.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/upspring/ads-landing-pages\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `q` | string | No | Free text up to 100 characters: brand names, domains and URLs, page titles and page types. |\n| `advertiser_id` | string | No | Only this advertiser's pages. |\n| `vertical` | string | No | One vertical id. |\n| `category` | string | No | One category id within a vertical, from taxonomy/verticals. |\n| `page_type` | string | No | One page type id, for example the_pdp_classic. |\n| `countries` | string | No | Comma-separated ISO country codes, for example US or US,GB: only pages with an active ad in those markets or one that runs everywhere. Omit for every market. |\n| `language` | string | No | Comma-separated page languages: de, en, es, fr, it, nl, pt. |\n| `active` | string | No | true (default) for pages with a running ad, all to include the rest. |\n| `sort` | string | No | rank (strongest first, default), share of the brand's active ads, or recent. |\n| `limit` | number | No | Pages per page, 1 to 50. Default 25. |\n| `cursor` | string | No | meta.next_cursor from the previous page, verbatim. return the same filters with it; a cursor replayed with changed filters is refused. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": [\n    {\n      \"page_id\": \"<page_id>\",\n      \"advertiser\": {},\n      \"url\": \"<url>\",\n      \"title\": \"<title>\",\n      \"page_type\": {},\n      \"traffic_share\": 0,\n      \"active_ad_count\": 0,\n      \"screenshots\": {}\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Upspring and is returned as the source publishes it.\n\n## Pricing\n\n$0.05 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/upspring/ads-landing-pages",
+  "created_at": "2026-12-13T21:15:38.456Z"
+}

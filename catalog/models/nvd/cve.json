@@ -1,0 +1,56 @@
+{
+  "name": "nvd/cve",
+  "display_name": "NVD Cve",
+  "type": "api",
+  "vendor": "NIST NVD",
+  "vendor_slug": "nvd",
+  "description": "You have a CVE id (CVE-2021-44228) or an nvd.nist.gov/vuln/detail URL and need its severity, weakness, affected products, exploitation status or advisories.",
+  "tags": [
+    "api",
+    "nvd",
+    "security"
+  ],
+  "capabilities": [
+    "api",
+    "nvd",
+    "security"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/nvd/cve"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "An https://nvd.nist.gov/vuln/detail/CVE-... URL. Mutually exclusive with cve_id. Pattern: ^https?://."
+      },
+      "cve_id": {
+        "type": "string",
+        "description": "CVE id, e.g. CVE-2021-44228 (case-insensitive). Give cve_id or url. Pattern: ^\\s*[Cc][Vv][Ee]-[0-9]{4}-[0-9]{4,19}\\s*$."
+      },
+      "api_key_param": {
+        "type": "string",
+        "description": "Optional NVD API key (raises NVD's limit from 5 to 50 requests per 30 seconds). Sent only in the apiKey header; never placed in URLs or output. Pattern: ^[A-Za-z0-9-]{16,64}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# NVD Cve API\n\nOne CVE record from NIST's National Vulnerability Database by CVE id or NVD detail-page URL: English description, NVD status, publication and modification dates, every CVSS v4.0/v3.1/v3.0/v2 metric with a headline score, CWE weaknesses, all CPE applicability matches with version ranges, the CISA Known Exploited Vulnerabilities (KEV) flag with date added, due date and required action, and all references with tags. Carries NVD's required notice.\n\n## When to use\n\nYou have a CVE id (CVE-2021-44228) or an nvd.nist.gov/vuln/detail URL and need its severity, weakness, affected products, exploitation status or advisories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/nvd/cve\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `api_key_param` | string | No | Optional NVD API key (raises NVD's limit from 5 to 50 requests per 30 seconds). Sent only in the apiKey header; never placed in URLs or output. Pattern: ^[A-Za-z0-9-]{16,64}$. |\n| `cve_id` | string | No | CVE id, e.g. CVE-2021-44228 (case-insensitive). Give cve_id or url. Pattern: ^\\s*[Cc][Vv][Ee]-[0-9]{4}-[0-9]{4,19}\\s*$. |\n| `url` | string | No | An https://nvd.nist.gov/vuln/detail/CVE-... URL. Mutually exclusive with cve_id. Pattern: ^https?://. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"cve\": {\n    \"cpe_match_count\": 11,\n    \"cpe_matches\": [\n      {\n        \"configuration\": 0,\n        \"configuration_operator\": null,\n        \"criteria\": \"cpe:2.3:a:ivanti:connect_secure:22.7:r2:*:*:*:*:*:*\",\n        \"match_criteria_id\": \"247E71F8-A03B-4097-B7BF-09F8BF3ED4D6\",\n        \"node_negate\": false,\n        \"node_operator\": \"OR\",\n        \"version_end_excluding\": null,\n        \"version_end_including\": null,\n        \"version_start_excluding\": null,\n        \"version_start_including\": null,\n        \"vulnerable\": true\n      }\n    ],\n    \"cpe_matches_truncated\": false,\n    \"cve_id\": \"CVE-2025-0282\",\n    \"cve_tags\": [],\n    \"cvss\": {\n      \"base_score\": 9,\n      \"base_severity\": \"CRITICAL\",\n      \"source\": \"nvd@nist.gov\",\n      \"type\": \"Primary\",\n      \"vector\": \"CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H\",\n      \"version\": \"3.1\"\n    },\n    \"cvss_metrics\": [\n      {\n        \"base_score\": 9,\n        \"base_severity\": \"CRITICAL\",\n        \"exploitability_score\": 2.2,\n        \"impact_score\": 6,\n        \"source\": \"3c1d8aa1-5a33-4ea4-8992-aadd6440af75\",\n        \"type\": \"Secondary\",\n        \"vector\": \"CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H\",\n        \"version\": \"3.1\"\n      }\n    ],\n    \"cwes\": [\n      {\n        \"cwe_id\": \"CWE-121\",\n        \"source\": \"3c1d8aa1-5a33-4ea4-8992-aadd6440af75\",\n        \"type\": \"Secondary\"\n      }\n    ],\n    \"description\": \"A stack-based buffer overflow in Ivanti Connect Secure before version 22.7R2.5, Ivanti Policy Secure before version 22.7R1.2, and Ivanti Neurons for ZTA gate...\",\n    \"in_kev\": true,\n    \"kev\": {\n      \"action_due\": \"2025-01-15\",\n      \"date_added\": \"2025-01-08\",\n      \"required_action\": \"Apply mitigations as set forth in the CISA instructions linked below to include conducting hunt activities, taking remediation actions if applicable, and app...\",\n      \"vulnerability_name\": \"Ivanti Connect Secure, Policy Secure, and ZTA Gateways Stack-Based Buffer Overflow Vulnerability\"\n    },\n    \"last_modified\": \"2026-10-01T19:17:15.743\",\n    \"nvd_url\": \"https://nvd.nist.gov/vuln/detail/CVE-2025-0282\",\n    \"published\": \"2025-01-08T23:15:09.763\",\n    \"reference_count\": 7,\n    \"references\": [\n      {\n        \"source\": \"3c1d8aa1-5a33-4ea4-8992-aadd6440af75\",\n        \"tags\": [\n          \"Vendor Advisory\"\n        ],\n        \"url\": \"https://forums.ivanti.com/s/article/Security-Advisory-Ivanti-Connect-Secure-Policy-Secure-ZTA-Gateways-CVE-2025-0282-CVE-2025-0283\"\n      }\n    ],\n    \"source_identifier\": \"3c1d8aa1-5a33-4ea4-8992-aadd6440af75\",\n    \"status\": \"Analyzed\"\n  },\n  \"notice\": \"This product uses the NVD API but is not endorsed or certified by the NVD.\",\n  \"nvd_timestamp\": \"2026-10-08T01:25:05.420\",\n  \"observed_at_ms\": 1791423210641,\n  \"source_url\": \"https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-0282\"\n}\n```\n\n## Notes\n\n- Data comes from NVD and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/nvd/cve",
+  "created_at": "2026-12-13T21:11:33.817Z"
+}

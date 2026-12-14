@@ -1,0 +1,64 @@
+{
+  "name": "adyntel/google-ads",
+  "display_name": "Adyntel Google Ads",
+  "type": "api",
+  "vendor": "Adyntel",
+  "vendor_slug": "adyntel",
+  "description": "Read one page of Google search, image, or video ads for a company domain.",
+  "tags": [
+    "api",
+    "adyntel",
+    "ads"
+  ],
+  "capabilities": [
+    "api",
+    "adyntel",
+    "ads"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/adyntel/google-ads"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "company_domain"
+    ],
+    "properties": {
+      "media_type": {
+        "type": "string",
+        "description": "Creative filter: text, image, video. Omit it for every type. all is not a separate value on this call."
+      },
+      "extract_text": {
+        "type": "boolean",
+        "example": false,
+        "description": "When true, include text read from the creatives. Costs one extra credit only when ads are returned. The Google guide spells this extract-text; this call sends extract_text."
+      },
+      "company_domain": {
+        "type": "string",
+        "example": "tesla",
+        "description": "Company hostname, such as tesla.com."
+      },
+      "continuation_token": {
+        "type": "string",
+        "description": "Token from the previous page. return the same filters again with it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.112
+  },
+  "readme": "# Adyntel Google Ads API\n\nAds in ads. The page also has continuation_token, country_code, and total_ad_count. total_ad_count 0 is an empty page and costs nothing.\n\n## When to use\n\nRead one page of Google search, image, or video ads for a company domain. 5 credits when ads is not empty, or 10 when extract_text is true and ads come back. An empty page, total_ad_count 0, and HTTP 204 cost nothing.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/adyntel/google-ads\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"company_domain\": \"tesla\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company_domain` | string | Yes | Company hostname, such as tesla.com. |\n| `media_type` | string | No | Creative filter: text, image, video. Omit it for every type. all is not a separate value on this call. |\n| `continuation_token` | string | No | Token from the previous page. return the same filters again with it. |\n| `extract_text` | boolean | No | When true, include text read from the creatives. Costs one extra credit only when ads are returned. The Google guide spells this extract-text; this call sends extract_text. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"ads\": [\n    {\n      \"advertiser_id\": \"<advertiser_id>\",\n      \"advertiser_name\": \"<advertiser_name>\",\n      \"creative_id\": \"<creative_id>\",\n      \"format\": \"<format>\",\n      \"start\": \"<start>\",\n      \"last_seen\": \"<last_seen>\",\n      \"original_url\": \"<original_url>\",\n      \"variants\": []\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Adyntel and is returned as the source publishes it.\n\n## Pricing\n\n$0.112 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/adyntel/google-ads",
+  "created_at": "2026-12-13T21:01:05.038Z"
+}

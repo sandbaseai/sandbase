@@ -1,0 +1,234 @@
+{
+  "name": "upspring/ads-browse",
+  "display_name": "Upspring Ads Browse",
+  "type": "api",
+  "vendor": "Upspring",
+  "vendor_slug": "upspring",
+  "description": "Use to list a brand's or a vertical's ads by filter: what an advertiser is running now (advertiser_id + is_active=true), the winners in a category (order_by=best, min_impressions=4), or the ads running in a country or…",
+  "tags": [
+    "api",
+    "upspring",
+    "ads"
+  ],
+  "capabilities": [
+    "api",
+    "upspring",
+    "ads"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/upspring/ads-browse"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Ads per page, 1 to 100. Default 25."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "meta.next_cursor from the previous page, verbatim. return the same filters with it; a cursor replayed with changed filters is refused."
+      },
+      "funnel": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Only ads with this funnel id (OR across values). Ids from taxonomy/vertical's dimensions."
+      },
+      "include": {
+        "type": "string",
+        "description": "media adds durable {video_url, image_url, thumbnail_url, width, height} per ad. descriptors is still accepted but returns nothing extra."
+      },
+      "persona": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Only ads with this persona id (OR across values). Ids from taxonomy/vertical's dimensions."
+      },
+      "category": {
+        "type": "string",
+        "description": "One category id within a vertical, from taxonomy/verticals."
+      },
+      "language": {
+        "type": "string",
+        "description": "Comma-separated languages, for example de or es,pt: only ads in those languages (the voiceover's, else the ad copy's). Supported: de, en, es, fr, it, nl, pt."
+      },
+      "order_by": {
+        "type": "string",
+        "example": "random",
+        "description": "random (a fresh sample each call), recent, or best (performance-signal ranked)."
+      },
+      "vertical": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Vertical id(s), for example beverages or skincare. Ids come from taxonomy/verticals."
+      },
+      "archetype": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Only ads with this archetype id (OR across values). Ids from taxonomy/vertical's dimensions."
+      },
+      "countries": {
+        "type": "string",
+        "description": "Comma-separated ISO country codes, for example US or US,GB: only ads found in any of those markets, plus ads that run everywhere. Omit for every market."
+      },
+      "is_active": {
+        "type": "string",
+        "example": "true",
+        "description": "true for ads running now, false for stopped ones. Omit for both."
+      },
+      "mechanism": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Only ads with this mechanism id (OR across values). Ids from taxonomy/vertical's dimensions."
+      },
+      "claim_type": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Only ads that use this claim type (an ad can carry several). Ids from taxonomy/vertical's dimensions."
+      },
+      "media_type": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Only ads with this media type id (OR across values). Ids from taxonomy/vertical's dimensions."
+      },
+      "offer_type": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Only ads with this offer type id (OR across values). Ids from taxonomy/vertical's dimensions."
+      },
+      "has_product": {
+        "type": "string",
+        "example": "true",
+        "description": "true for ads whose landing page has store data (price, vendor), false for ads without. Omit for both."
+      },
+      "positioning": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Only ads with this positioning id (OR across values). Ids from taxonomy/vertical's dimensions."
+      },
+      "recency_days": {
+        "type": "number",
+        "example": 10,
+        "description": "Only ads first seen in the last N days (1 to 365)."
+      },
+      "advertiser_id": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Only ads from these advertiser ids."
+      },
+      "evidence_type": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Only ads that use this evidence type (an ad can carry several). Ids from taxonomy/vertical's dimensions."
+      },
+      "hook_polarity": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Only ads with this hook polarity id (OR across values). Ids from taxonomy/vertical's dimensions."
+      },
+      "hook_archetype": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Only ads with this hook archetype id (OR across values). Ids from taxonomy/vertical's dimensions."
+      },
+      "min_impressions": {
+        "type": "number",
+        "example": 5,
+        "description": "Winners-only floor on Meta's 1 to 5 delivery-strength indicator. Excludes ads without one."
+      },
+      "persuasion_technique": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Only ads that use this persuasion technique (an ad can carry several). Ids from taxonomy/vertical's dimensions."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.05
+  },
+  "readme": "# Upspring Ads Browse API\n\n{data: ads, meta: {order, note, next_cursor}}. Pass meta.next_cursor back as cursor for the next page; null on the last. With exactly one advertiser_id, meta also carries status (ready, pending: retry after meta.retry_after_seconds, or unavailable).\n\n## When to use\n\nUse to list a brand's or a vertical's ads by filter: what an advertiser is running now (advertiser_id + is_active=true), the winners in a category (order_by=best, min_impressions=4), or the ads running in a country or language (countries=DE, language=de).\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/upspring/ads-browse\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `vertical` | array<string> | No | Vertical id(s), for example beverages or skincare. Ids come from taxonomy/verticals. |\n| `category` | string | No | One category id within a vertical, from taxonomy/verticals. |\n| `advertiser_id` | array<string> | No | Only ads from these advertiser ids. |\n| `countries` | string | No | Comma-separated ISO country codes, for example US or US,GB: only ads found in any of those markets, plus ads that run everywhere. Omit for every market. |\n| `is_active` | string | No | true for ads running now, false for stopped ones. Omit for both. |\n| `recency_days` | number | No | Only ads first seen in the last N days (1 to 365). |\n| `has_product` | string | No | true for ads whose landing page has store data (price, vendor), false for ads without. Omit for both. |\n| `min_impressions` | number | No | Winners-only floor on Meta's 1 to 5 delivery-strength indicator. Excludes ads without one. |\n| `media_type` | array<string> | No | Only ads with this media type id (OR across values). Ids from taxonomy/vertical's dimensions. |\n| `hook_archetype` | array<string> | No | Only ads with this hook archetype id (OR across values). Ids from taxonomy/vertical's dimensions. |\n| `hook_polarity` | array<string> | No | Only ads with this hook polarity id (OR across values). Ids from taxonomy/vertical's dimensions. |\n| `funnel` | array<string> | No | Only ads with this funnel id (OR across values). Ids from taxonomy/vertical's dimensions. |\n| `persona` | array<string> | No | Only ads with this persona id (OR across values). Ids from taxonomy/vertical's dimensions. |\n| `archetype` | array<string> | No | Only ads with this archetype id (OR across values). Ids from taxonomy/vertical's dimensions. |\n| `mechanism` | array<string> | No | Only ads with this mechanism id (OR across values). Ids from taxonomy/vertical's dimensions. |\n| `positioning` | array<string> | No | Only ads with this positioning id (OR across values). Ids from taxonomy/vertical's dimensions. |\n| `offer_type` | array<string> | No | Only ads with this offer type id (OR across values). Ids from taxonomy/vertical's dimensions. |\n| `persuasion_technique` | array<string> | No | Only ads that use this persuasion technique (an ad can carry several). Ids from taxonomy/vertical's dimensions. |\n| `claim_type` | array<string> | No | Only ads that use this claim type (an ad can carry several). Ids from taxonomy/vertical's dimensions. |\n| `evidence_type` | array<string> | No | Only ads that use this evidence type (an ad can carry several). Ids from taxonomy/vertical's dimensions. |\n| `language` | string | No | Comma-separated languages, for example de or es,pt: only ads in those languages (the voiceover's, else the ad copy's). Supported: de, en, es, fr, it, nl, pt. |\n| `order_by` | string | No | random (a fresh sample each call), recent, or best (performance-signal ranked). |\n| `limit` | number | No | Ads per page, 1 to 100. Default 25. |\n| `include` | string | No | media adds durable {video_url, image_url, thumbnail_url, width, height} per ad. descriptors is still accepted but returns nothing extra. |\n| `cursor` | string | No | meta.next_cursor from the previous page, verbatim. return the same filters with it; a cursor replayed with changed filters is refused. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": [\n    {\n      \"id\": \"<id>\",\n      \"advertiser\": {},\n      \"media_type\": \"<media_type>\",\n      \"is_active\": false,\n      \"started_at\": \"<started_at>\",\n      \"dimensions\": {},\n      \"one_line\": \"<one_line>\",\n      \"hook_text\": \"<hook_text>\",\n      \"strength\": {},\n      \"ad_library_url\": \"<ad_library_url>\",\n      \"countries\": [],\n      \"media\": {},\n      \"raw\": false\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Upspring and is returned as the source publishes it.\n\n## Pricing\n\n$0.05 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/upspring/ads-browse",
+  "created_at": "2026-12-13T21:15:35.109Z"
+}

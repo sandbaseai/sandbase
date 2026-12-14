@@ -1,4 +1,4 @@
-# Ahrefs Ahrefs Domain Rating API: pricing, parameters and code examples
+# Ahrefs Domain Rating API: pricing, parameters and code examples
 
 `ahrefs/domain-rating` · data API · Ahrefs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

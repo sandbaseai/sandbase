@@ -1,0 +1,48 @@
+{
+  "name": "hyperliquid/predicted-fundings",
+  "display_name": "Hyperliquid Predicted Fundings",
+  "type": "api",
+  "vendor": "Hyperliquid",
+  "vendor_slug": "hyperliquid",
+  "description": "Compare upcoming funding across venues or fetch the next Hyperliquid funding for all coins in one call.",
+  "tags": [
+    "api",
+    "hyperliquid",
+    "crypto"
+  ],
+  "capabilities": [
+    "api",
+    "hyperliquid",
+    "crypto"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hyperliquid/predicted-fundings"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "coin": {
+        "type": "string",
+        "description": "Market name as Hyperliquid states it: a native perp such as BTC, a HIP-3 builder perp prefixed with its dex such as xyz:TSLA, or a spot pair such as PURR/USDC or @107. Pattern: ^[A-Za-z0-9@#][A-Za-z0-9:@#._/-]{0,63}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Hyperliquid Predicted Fundings API\n\nPredicted next funding rate per coin on Hyperliquid alongside Binance and Bybit perps, with each venue's next funding time and interval.\n\n## When to use\n\nCompare upcoming funding across venues or fetch the next Hyperliquid funding for all coins in one call. Pass coin to filter to one market.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hyperliquid/predicted-fundings\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `coin` | string | No | Market name as Hyperliquid states it: a native perp such as BTC, a HIP-3 builder perp prefixed with its dex such as xyz:TSLA, or a spot pair such as PURR/USDC or @107. Pattern: ^[A-Za-z0-9@#][A-Za-z0-9:@#._/-]{0,63}$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 1,\n  \"observed_at_ms\": 1790118458248,\n  \"rows\": [\n    {\n      \"coin\": \"BTC\",\n      \"venues\": [\n        {\n          \"funding_interval_hours\": 8,\n          \"funding_rate\": \"-0.00000235\",\n          \"next_funding_time\": 1790121600000,\n          \"venue\": \"BinPerp\"\n        }\n      ]\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Hyperliquid and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hyperliquid/predicted-fundings",
+  "created_at": "2026-12-13T21:06:58.313Z"
+}

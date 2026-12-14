@@ -1,0 +1,82 @@
+{
+  "name": "eurostat/goods-trade-by-product",
+  "display_name": "Eurostat Goods Trade by Product",
+  "type": "api",
+  "vendor": "Eurostat",
+  "vendor_slug": "eurostat",
+  "description": "Questions like 'EU imports of HS 8541 from China by month this year' or 'German exports of HS 870380 to the US since January'.",
+  "tags": [
+    "api",
+    "eurostat",
+    "economic-data"
+  ],
+  "capabilities": [
+    "api",
+    "eurostat",
+    "economic-data"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/eurostat/goods-trade-by-product"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "partners",
+      "product",
+      "since"
+    ],
+    "properties": {
+      "flow": {
+        "type": "string",
+        "example": "imports",
+        "description": "Flow."
+      },
+      "since": {
+        "type": "string",
+        "example": "2025-01",
+        "description": "First month to include (2026-01). Pattern: ^[0-9]{4}-(0[1-9]|1[0-2])$."
+      },
+      "until": {
+        "type": "string",
+        "description": "Last month to include; omit for every month published since since. Pattern: ^[0-9]{4}-(0[1-9]|1[0-2])$."
+      },
+      "product": {
+        "type": "string",
+        "example": "8541",
+        "description": "HS chapter (85), heading (8541), subheading (854143) or CN8 code (85414300). Pattern: ^[0-9]{2}([0-9]{2}){0,3}$."
+      },
+      "partners": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[]"
+        ],
+        "description": "Partner countries as ISO 3166 alpha-2 codes (CN, US, JP), or EXT_EU27_2020 (all non-EU partners), INT_EU27_2020 (other member states), WORLD (all partners; member-state reporters only)."
+      },
+      "reporter": {
+        "type": "string",
+        "example": "EU27_2020",
+        "description": "EU27_2020 for the European Union, or a member state (DE, FR, ...)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.01
+  },
+  "readme": "# Eurostat Goods Trade by Product API\n\nMonthly EU international trade in goods from Eurostat's Comext database (dataset DS-045409, EU trade since 1988 by HS2-4-6 and CN8): value in euro, quantity in 100 kg and supplementary quantity (pieces, litres, ... where the product has one) for one product, one EU reporter, one flow and one or more partner countries, month by month from since. product is an HS chapter (85), heading (8541), subheading (854143) or 8-digit CN code. Months without declared trade and months after the latest release (about six weeks behind) are omitted rather than reported as zero. Only EU declarants are served: Eurostat's reuse notice excludes trade declared by non-EU countries, and CN8 detail declared by Austria, from commercial reuse.\n\n## When to use\n\nQuestions like 'EU imports of HS 8541 from China by month this year' or 'German exports of HS 870380 to the US since January'. For the extra-EU total pass partner EXT_EU27_2020 with reporter EU27_2020; for a member state's total pass WORLD.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/eurostat/goods-trade-by-product\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"partners\": [\"[]\"], \"product\": \"8541\", \"since\": \"2025-01\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `flow` | string | No | Flow. |\n| `partners` | array<string> | Yes | Partner countries as ISO 3166 alpha-2 codes (CN, US, JP), or EXT_EU27_2020 (all non-EU partners), INT_EU27_2020 (other member states), WORLD (all partners; member-state reporters only). |\n| `product` | string | Yes | HS chapter (85), heading (8541), subheading (854143) or CN8 code (85414300). Pattern: ^[0-9]{2}([0-9]{2}){0,3}$. |\n| `reporter` | string | No | EU27_2020 for the European Union, or a member state (DE, FR, ...). |\n| `since` | string | Yes | First month to include (2026-01). Pattern: ^[0-9]{4}-(0[1-9]/1[0-2])$. |\n| `until` | string | No | Last month to include; omit for every month published since since. Pattern: ^[0-9]{4}-(0[1-9]/1[0-2])$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 6,\n  \"dataset\": \"DS-045409\",\n  \"flow\": \"imports\",\n  \"observed_at_ms\": 1795303481061,\n  \"product\": \"8541\",\n  \"product_label\": \"Diodes, transistors and similar semiconductor devices; photosensitive semiconductor devices, incl. photovoltaic cells whether or not assembled in modules or ...\",\n  \"reporter\": \"EU27_2020\",\n  \"reporter_label\": \"European Union - 27 countries (AT, BE, BG, CY, CZ, DE, DK, EE, ES, FI, FR, GR, HR, HU, IE, IT, LT, LU, LV, MT, NL, PL, PT, RO, SE, SI, SK)\",\n  \"rows\": [\n    {\n      \"partner\": \"CN\",\n      \"partner_label\": \"China\",\n      \"period\": \"2026-01\",\n      \"quantity_100kg\": 3164511.11,\n      \"supplementary_quantity\": null,\n      \"value_eur\": 748732923\n    }\n  ],\n  \"source_url\": \"https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?freq=M&reporter=EU27_2020&partner=CN&product=8541&flow=1&indicators=VALU...\",\n  \"title\": \"EU trade since 1988 by HS2-4-6 and CN8\",\n  \"updated\": \"2026-11-13T11:00:00+0100\"\n}\n```\n\n## Notes\n\n- Data comes from Eurostat and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/eurostat/goods-trade-by-product",
+  "created_at": "2026-12-13T21:04:55.545Z"
+}
