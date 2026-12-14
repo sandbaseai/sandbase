@@ -42,8 +42,10 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.001
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001
   },
   "readme": "# Firecrawl Trends Suggestions API\n\nThis API retrieves Knowledge Graph topic suggestions and identifiers for a partial or complete search query. It requires a single string parameter containing the term to look up. The resulting entity IDs can be used in downstream trends queries to track interest across topic variants and languages rather than literal search terms.\n\n## Use cases\n\n- Disambiguate terms with multiple meanings, such as separating a company name from a generic word, before comparing search metrics.\n- Resolve entity identifiers to pass into trend tracking endpoints for aggregate topic analysis.\n- Build search auto-suggest dropdowns that map partial user inputs to recognized Knowledge Graph topics.\n- Check whether a specific brand, place, or concept has an established Knowledge Graph topic entry.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/firecrawl/trends-suggestions\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"pizz\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query` | string | Yes | Partial or full term to look up. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"observed_at_ms\": 1797128261589,\n  \"query\": \"pizz\",\n  \"suggestions\": []\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `observed_at_ms` | Unix timestamp in milliseconds indicating when the suggestion data was retrieved. |\n| `query` | The search term or prefix that was submitted in the request. |\n| `suggestions` | List of matching Knowledge Graph topics found for the query term. |\n\n## Notes\n\n- The `query` parameter accepts both full words and partial strings for autocompletion.\n- The `suggestions` array returns empty if no recognized entities or topics match the submitted query string.\n- Data comes from Firecrawl Trends and is returned as the source publishes it.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/firecrawl/trends-suggestions",

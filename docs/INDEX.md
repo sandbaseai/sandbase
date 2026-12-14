@@ -1,12 +1,12 @@
 # SandBase capability index
 
-3888 capabilities · generated 2026-12-14T12:33:53Z
+3889 capabilities · generated 2026-12-14T16:27:27Z
 
 - [api](#api) (3095)
 - [audio](#audio) (165)
 - [embedding](#embedding) (2)
 - [image](#image) (253)
-- [llm](#llm) (137)
+- [llm](#llm) (138)
 - [video](#video) (236)
 
 ## api
@@ -1128,17 +1128,17 @@
 | [`firecrawl/batch/scrape`](models/firecrawl/batch/scrape.md) | 0.0075 | async | Scrape multiple URLs in a single batch job. Submit a list of URLs and poll for results as each page completes. |
 | [`firecrawl/crawl`](models/firecrawl/crawl.md) | 0.0075 | async | Crawl an entire website starting from a URL. Discovers and scrapes all reachable pages, returning clean markdown for… |
 | [`firecrawl/map`](models/firecrawl/map.md) | 0.0075 / call | sync | Discovers and returns URLs found across a target website. Provide an HTTPS target address and define the maximum link… |
-| [`firecrawl/maps-directions`](models/firecrawl/maps-directions.md) | 0.01 / call | sync | Routes between two addresses, place names, or coordinate pairs. |
+| [`firecrawl/maps-directions`](models/firecrawl/maps-directions.md) | ~0.01 | sync | Routes between two addresses, place names, or coordinate pairs. |
 | [`firecrawl/maps-rating-trend`](models/firecrawl/maps-rating-trend.md) | 0.01 / call | sync | Monthly rating trend for one business from its newest 60 reviews (one request): per calendar month the review count,… |
 | [`firecrawl/maps-reviews`](models/firecrawl/maps-reviews.md) | 0.02 / call | sync | Public reviews (e.g. |
 | [`firecrawl/maps-search`](models/firecrawl/maps-search.md) | 0.02 / call | sync | Find businesses such as restaurants, cafes, hotels and shops on Maps by free-text query (name and/or 'category in… |
 | [`firecrawl/scrape`](models/firecrawl/scrape.md) | 0.0075 / call | sync | Scrapes content from target web pages with automatic handling of JavaScript rendering. Returns extracted page data… |
 | [`firecrawl/search`](models/firecrawl/search.md) | 0.015 / call | sync | Searches the web using a text query and returns relevant pages with their titles, descriptions, and source URLs.… |
-| [`firecrawl/trends-interest-by-region`](models/firecrawl/trends-interest-by-region.md) | 0.01 / call | sync | Where a term is most popular: top states, countries, metros or cities. |
-| [`firecrawl/trends-interest-over-time`](models/firecrawl/trends-interest-over-time.md) | 0.01 / call | sync | Trend lines, seasonality, or comparing popularity of terms over a period. |
-| [`firecrawl/trends-related-queries`](models/firecrawl/trends-related-queries.md) | 0.01 / call | sync | Keyword research: what else people search alongside a term, and what is newly rising. |
-| [`firecrawl/trends-suggestions`](models/firecrawl/trends-suggestions.md) | 0.001 / call | sync | Disambiguate a term (Apple the company vs the fruit) before comparing interest. |
-| [`firecrawl/trends-trending-now`](models/firecrawl/trends-trending-now.md) | 0.01 / call | sync | What people are searching for right now in a country; news and breakout topics. |
+| [`firecrawl/trends-interest-by-region`](models/firecrawl/trends-interest-by-region.md) | ~0.01 | sync | Where a term is most popular: top states, countries, metros or cities. |
+| [`firecrawl/trends-interest-over-time`](models/firecrawl/trends-interest-over-time.md) | ~0.01 | sync | Trend lines, seasonality, or comparing popularity of terms over a period. |
+| [`firecrawl/trends-related-queries`](models/firecrawl/trends-related-queries.md) | ~0.01 | sync | Keyword research: what else people search alongside a term, and what is newly rising. |
+| [`firecrawl/trends-suggestions`](models/firecrawl/trends-suggestions.md) | ~0.001 | sync | Disambiguate a term (Apple the company vs the fruit) before comparing interest. |
+| [`firecrawl/trends-trending-now`](models/firecrawl/trends-trending-now.md) | ~0.01 | sync | What people are searching for right now in a country; news and breakout topics. |
 | [`fireround/companies-profile`](models/fireround/companies-profile.md) | ~0.01 | sync | One recently funded startup's profile and venture funding, when Fireround holds it: its headquarters (location), its… |
 | [`fireround/companies-rounds`](models/fireround/companies-rounds.md) | ~0.01 | sync | Every funding round Fireround holds for one recently funded startup, as full round records, newest first: each with… |
 | [`fireround/companies-search`](models/fireround/companies-search.md) | ~0.01 | sync | Find startups and other venture-backed private companies by sector, stage, location (headquarters city or country),… |
@@ -2034,9 +2034,9 @@
 | [`querit/search`](models/querit/search.md) | ~0.0048 | sync | Search the web with Querit and get ranked results with title, URL, snippet and optional page content chunks for AI… |
 | [`realtor/property`](models/realtor/property.md) | 0.00015 / call | async | Get a Realtor.com property by listing URL with price, history, beds, baths, size, lot, year built, schools, agent and… |
 | [`realtor/search`](models/realtor/search.md) | 0.00015 / call | async | Get Realtor.com listings from a search results URL with address, price, beds, baths, size, status and listing link. |
-| [`recherche-entreprises/get-company`](models/recherche-entreprises/get-company.md) | 0.01 / call | sync | Due diligence or M&A screening on one French company: SIREN, headcount band, revenue and executives in one call. |
-| [`recherche-entreprises/search-companies`](models/recherche-entreprises/search-companies.md) | 0.01 / call | sync | Screening and prospect lists of French companies: e.g. |
-| [`recherche-entreprises/search-near-point`](models/recherche-entreprises/search-near-point.md) | 0.01 / call | sync | Local market mapping: which companies operate establishments around an address or coordinates, e.g. |
+| [`recherche-entreprises/get-company`](models/recherche-entreprises/get-company.md) | ~0.01 | sync | Due diligence or M&A screening on one French company: SIREN, headcount band, revenue and executives in one call. |
+| [`recherche-entreprises/search-companies`](models/recherche-entreprises/search-companies.md) | ~0.01 | sync | Screening and prospect lists of French companies: e.g. |
+| [`recherche-entreprises/search-near-point`](models/recherche-entreprises/search-near-point.md) | ~0.01 | sync | Local market mapping: which companies operate establishments around an address or coordinates, e.g. |
 | [`reclame-aqui/company`](models/reclame-aqui/company.md) | ~0.01 | sync | Look up a company's reputation and identity when you know its shortname (from search_companies or a pasted profile URL). |
 | [`reclame-aqui/company-complaints`](models/reclame-aqui/company-complaints.md) | ~0.01 | sync | List or paginate a company's complaints. |
 | [`reclame-aqui/complaint`](models/reclame-aqui/complaint.md) | ~0.01 | sync | Read one complaint's text, the company reply and the consumer's evaluation. |
@@ -2246,10 +2246,10 @@
 | [`similarweb/website-traffic-trend`](models/similarweb/website-traffic-trend.md) | 0.45 / call | sync | Get a website's monthly traffic trend for chosen metrics over a date range. |
 | [`slickdeals/deal`](models/slickdeals/deal.md) | ~0.00213 | sync | Fetch one Slickdeals deal by URL and get title, price, list price, store, coupon code, score, views, comments, and… |
 | [`slickdeals/search`](models/slickdeals/search.md) | ~0.00213 | sync | Search Slickdeals deals by keyword with optional sort, price, discount, and page filters and get title, price, list… |
-| [`smartrecruiters/find-companies`](models/smartrecruiters/find-companies.md) | 0.01 / call | sync | When you know an employer's name but not its SmartRecruiters identifier. |
-| [`smartrecruiters/get-job`](models/smartrecruiters/get-job.md) | 0.01 / call | sync | For a pasted posting URL in any SmartRecruiters shape (jobs.smartrecruiters.com/<company>/<id>-<slug>,… |
-| [`smartrecruiters/list-company-jobs`](models/smartrecruiters/list-company-jobs.md) | 0.01 / call | sync | To enumerate a company's openings, e.g. |
-| [`smartrecruiters/search-jobs`](models/smartrecruiters/search-jobs.md) | 0.01 / call | sync | Start here for a keyword or cross-company search, or for a company's newest openings. |
+| [`smartrecruiters/find-companies`](models/smartrecruiters/find-companies.md) | ~0.01 | sync | When you know an employer's name but not its SmartRecruiters identifier. |
+| [`smartrecruiters/get-job`](models/smartrecruiters/get-job.md) | ~0.01 | sync | For a pasted posting URL in any SmartRecruiters shape (jobs.smartrecruiters.com/<company>/<id>-<slug>,… |
+| [`smartrecruiters/list-company-jobs`](models/smartrecruiters/list-company-jobs.md) | ~0.01 | sync | To enumerate a company's openings, e.g. |
+| [`smartrecruiters/search-jobs`](models/smartrecruiters/search-jobs.md) | ~0.01 | sync | Start here for a keyword or cross-company search, or for a company's newest openings. |
 | [`snapchat/profile`](models/snapchat/profile.md) | ~0.0011 | sync | Fetch a Snapchat user's public profile by username: display name, bio, subscriber count, and recent public content. |
 | [`soundcloud/track`](models/soundcloud/track.md) | 0.00015 / call | async | Get a SoundCloud track by artist and track slug with title, duration, plays, likes, reposts, comments, genre, artwork… |
 | [`spotify/album`](models/spotify/album.md) | ~0.0012 | sync | Fetch a Spotify album's tracklist, play counts, label, and release details by album URL or ID. |
@@ -3589,6 +3589,7 @@
 | [`deepseek/deepseek-v4-pro`](models/deepseek/deepseek-v4-pro.md) | 1.32 / 3.96 per 1M tok | sync | DeepSeek V4 Pro is the large tier of DeepSeek's V4 family, a 1.6T-parameter mixture-of-experts model with 49B active… |
 | [`deepseek/deepseek-v4-pro-0813`](models/deepseek/deepseek-v4-pro-0813.md) | 1.32 / 3.96 per 1M tok | sync | DeepSeek V4 Pro 0813 is the pinned GA release of DeepSeek V4 Pro from August 2026, for workloads that need a fixed… |
 | [`deepseek/deepseek-v4.1-flash`](models/deepseek/deepseek-v4.1-flash.md) | 0.3 / 1.2 per 1M tok | sync | DeepSeek V4.1 Flash is the smallest model in DeepSeek's V4.1 architecture family, released in September 2026 with… |
+| [`deepseek/deepseek-v4.1-flash-1214`](models/deepseek/deepseek-v4.1-flash-1214.md) | 0.3 / 1.2 per 1M tok | sync | DeepSeek V4.1 Flash 1214 is the December 14, 2026 checkpoint of DeepSeek V4.1 Flash, keeping the same 552B-parameter… |
 | [`deepseek/deepseek-v4.1-flash-economy`](models/deepseek/deepseek-v4.1-flash-economy.md) | 0.3 / 1.2 per 1M tok | sync | DeepSeek V4.1 Flash Economy is a lower-cost service tier of the October 17, 2026 snapshot of DeepSeek V4.1 Flash,… |
 | [`deepseek/deepseek-v4.1-flash:free`](models/deepseek/deepseek-v4.1-flash:free.md) | 0 / 0 per 1M tok | sync | DeepSeek V4.1 Flash is the smallest model in DeepSeek's V4.1 architecture family, released in September 2026 with… |
 | [`google/gemini-2.5-flash-lite`](models/google/gemini-2.5-flash-lite.md) | 0.1 / 0.4 per 1M tok | sync | Gemini 2.5 Flash-Lite is the lightweight tier of Google's Gemini 2.5 family, released in July 2025 and described by… |

@@ -2,13 +2,15 @@
 
 `recherche-entreprises/get-company` · data API · Recherche d'entreprises · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Due diligence or M&A screening on one French company: SIREN, headcount band, revenue and executives in one call.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -58,14 +60,11 @@ Same call via the path form: `POST /v1/api/recherche-entreprises/get-company` wi
 
 ## Details
 
-This API retrieves detailed official records for a single French legal entity using its 9-digit SIREN identifier or an Annuaire des Entreprises URL. The response includes legal registration metadata, NAF activity classifications, headcount ranges, head office details, published executives, and recent financial figures. It returns an error or not-found status if the entity does not exist or has non-diffusible open data status.
+One French legal unit by SIREN (or a pasted annuaire-entreprises.data.gouv.fr link): name, legal name, acronym, legal form with label, NAF activity with label, salaried headcount band decoded to a range, INSEE category, creation and cessation dates, status, head office (SIRET, address, postcode, commune, department, region, coordinates, activity, headcount), establishment counts, executives as published (natural persons with role, birth year/month and nationality when the source posts them; legal entities such as auditors with their SIREN), latest published revenue and net income, VAT numbers, RNA id and public labels. not_found when the SIREN is unknown or not diffusible in open data.
 
-### Use cases
+### When to use
 
-- Verify legal status, registration dates, and registered address during vendor onboarding.
-- Screen company executives, corporate officers, and appointed statutory auditors for compliance checks.
-- Extract recent revenue, net income, and headcount bands for M&A target evaluations.
-- Validate VAT numbers and establishment counts for French business partners.
+Due diligence or M&A screening on one French company: SIREN, headcount band, revenue and executives in one call. Use search_companies first when you only have a name.
 
 ### Request
 
@@ -73,7 +72,7 @@ This API retrieves detailed official records for a single French legal entity us
 curl -X POST "https://api.sandbase.ai/v1/api/recherche-entreprises/get-company" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"siren": "344366315"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -91,44 +90,104 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "31e3201ff60472a39d1b708f97fa6256700d8d37896d637c29fd11cf730643fb",
-      "capability": "companies/get_company",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: siren: give `siren` or `url`",
-        "status": 400
+  "company": {
+    "acronym": null,
+    "activity": {
+      "naf25_code": "69.20Y",
+      "naf_code": "69.20Z",
+      "naf_label": "Activités comptables",
+      "section": "M",
+      "section_label": "Activités spécialisées, scientifiques et techniques"
+    },
+    "association_id": null,
+    "category": {
+      "code": "GE",
+      "label": "Large enterprise (GE)",
+      "year": 2024
+    },
+    "ceased_on": null,
+    "created_on": "1987-12-11",
+    "diffusion_status": "O",
+    "establishments_count": 52,
+    "executives": [
+      {
+        "birth_month": "1971-04",
+        "birth_year": 1971,
+        "first_names": "JEAN-ROCH MICHEL",
+        "kind": "person",
+        "last_name": "VARON",
+        "name": null,
+        "nationality": null,
+        "role": "Président de SAS",
+        "siren": null
+      }
+    ],
+    "finances": [
+      {
+        "net_income": 14192161,
+        "revenue": 257129495,
+        "year": 2024
+      }
+    ],
+    "head_office": {
+      "address": "1 2 PLACE DES SAISONS 92400 COURBEVOIE",
+      "closed_on": null,
+      "commune": "COURBEVOIE",
+      "commune_code": "92026",
+      "created_on": "2012-01-01",
+      "department": "92",
+      "foreign_country": null,
+      "headcount": {
+        "band": "NN",
+        "label": "Non-employer unit (no employees during the reference year)",
+        "max": 0,
+        "min": 0,
+        "year": null
       },
-      "feedbackRef": "ah5vXfW9Uif",
-      "feedbackToken": "v1.WyIzMWUzMjAxZmY2MDQ3MmEzOWQxYjcwOGY5N2ZhNjI1NjcwMGQ4ZDM3ODk2ZDYzN2MyOWZkMTFjZjczMDY0M2ZiIiwicmVjaGVyY2hlLWVudHJlcHJpc2VzLWFwaS1nb3V2LWZyIiwiY29tcGFuaWVzL2...",
-      "provider": "recherche-entreprises-api-gouv-fr",
-      "providerRequestId": "18985058-7508-4dc3-8ec8-3997d1a0208a",
-      "workflowRunId": "18985058-7508-4dc3-8ec8-3997d1a0208a"
-    }
-  ],
-  "creditsCost": 0
+      "is_head_office": true,
+      "latitude": 48.8890440233734,
+      "longitude": 2.2518609509217,
+      "naf_code": "69.20Z",
+      "postal_code": "92400",
+      "region": "Île-de-France",
+      "region_code": "11",
+      "signs": [],
+      "siret": "34436631500440",
+      "status": "active",
+      "trade_name": null
+    },
+    "headcount": {
+      "band": "NN",
+      "label": "Non-employer unit (no employees during the reference year)",
+      "max": 0,
+      "min": 0,
+      "year": null
+    },
+    "labels": [
+      "egapro"
+    ],
+    "legal_form": {
+      "code": "5710",
+      "label": "SAS, société par actions simplifiée"
+    },
+    "legal_name": "ERNST & YOUNG AUDIT",
+    "name": "ERNST & YOUNG AUDIT",
+    "open_establishments_count": 14,
+    "siren": "344366315",
+    "status": "active",
+    "updated_at": "2026-12-13T09:49:22",
+    "vat_numbers": [
+      "FR69344366315"
+    ]
+  },
+  "notice": "Source: API Recherche d'entreprises (DINUM, annuaire-entreprises.data.gouv.fr), compiled from INSEE Sirene, INPI RNE and other French public registers; Licen...",
+  "observed_at_ms": 1797239616299,
+  "source_url": "https://recherche-entreprises.api.gouv.fr/search?q=344366315&page=1&per_page=5"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | Array containing the execution results and response status for the requested company lookup. |
-| `alexandria[].alexandriaId` | Unique internal tracking identifier for the processed request execution. |
-| `alexandria[].capability` | The specific operation invoked, such as companies/get_company. |
-| `alexandria[].error.code` | Machine-readable error classification string indicating why a request failed. |
-| `alexandria[].error.message` | Human-readable explanation describing the error condition or missing parameters. |
-| `alexandria[].error.status` | Standard HTTP error status code represented as an integer. |
-| `alexandria[].provider` | Identifier of the service provider fulfilling the request. |
-| `alexandria[].workflowRunId` | Unique UUID assigned to track the execution workflow. |
-
 ### Notes
 
-- You must provide either a 9-digit `siren` (validated against the Luhn algorithm, spaces allowed) or a valid Annuaire des Entreprises `url`.
-- When you only possess a company name rather than an identifier, look up the SIREN first using [recherche-entreprises/search-companies](/apis/recherche-entreprises/search-companies).
-- Returns an error status if the company record is marked as non-diffusible or not found in the national registry.
 - Data comes from French Company Search and is returned as the source publishes it.
 
 ### Pricing

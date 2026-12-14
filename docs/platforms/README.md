@@ -78,12 +78,12 @@
 | [Benzinga](benzinga.md) | 11 | data API |
 | [Channel3](channel3.md) | 11 | data API |
 | [CME Group](cme-group.md) | 11 | data API |
+| [DeepSeek](deepseek.md) | 11 | LLM |
 | [Eastmoney](eastmoney.md) | 11 | data API |
 | [World Bank](world-bank.md) | 11 | data API |
 | [Brave](brave.md) | 10 | data API |
 | [CISA](cisa.md) | 10 | data API |
 | [Coinbase Exchange](coinbase-exchange.md) | 10 | data API |
-| [DeepSeek](deepseek.md) | 10 | LLM |
 | [GetApp](getapp.md) | 10 | data API |
 | [Lightricks](lightricks.md) | 10 | video generation model |
 | [Meta](meta.md) | 10 | LLM, audio model, image generation model |

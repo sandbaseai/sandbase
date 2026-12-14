@@ -2,13 +2,15 @@
 
 `smartrecruiters/get-job` · data API · SmartRecruiters · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 For a pasted posting URL in any SmartRecruiters shape (jobs.smartrecruiters.com/<company>/<id>-<slug>, /ni/<company>/<uuid>, /oneclick-ui/company/<company>/publication/<uuid>, www.smartrecruiters.com/<company>/<id>,…
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -59,14 +61,11 @@ Same call via the path form: `POST /v1/api/smartrecruiters/get-job` with the bod
 
 ## Details
 
-This API retrieves detailed information for a single job posting hosted on SmartRecruiters, including the title, requisition reference, structured location, salary data, description text, and apply links. Requests require either a direct posting or publication URL, or both a company identifier and a job ID or publication UUID. It accepts URLs from standard posting pages, career portals, and one-click application links.
+One posting from its jobs.smartrecruiters.com page, given a numeric posting id or a publication UUID (from apply links and /ni/ URLs): title, employer, requisition reference, posting date, employment type, structured location with workplace type, salary when published, the extra details the employer lists, description sections as text and HTML, and the apply and canonical URLs.
 
-### Use cases
+### When to use
 
-- Extract structured descriptions and salary disclosures from a pasted SmartRecruiters candidate URL.
-- Fetch workplace details and requisition data using job IDs discovered via smartrecruiters/search-jobs.
-- Synchronize application links and posting dates into an internal hiring tracker.
-- Resolve publication UUIDs from one-click application pages to access full job specifications.
+For a pasted posting URL in any SmartRecruiters shape (jobs.smartrecruiters.com/<company>/<id>-<slug>, /ni/<company>/<uuid>, /oneclick-ui/company/<company>/publication/<uuid>, www.smartrecruiters.com/<company>/<id>, api.smartrecruiters.com/v1/companies/<company>/postings/<id>), or a company and id from list_company_jobs or search_jobs.
 
 ### Request
 
@@ -89,45 +88,50 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "apply_url": "https://jobs.smartrecruiters.com/oneclick-ui/company/FeldcoFactoryDirect/publication/691933bb-f655-450b-8c5e-a1e282798944?dcr_ci=FeldcoFactoryDirect",
+  "company": "FeldcoFactoryDirect",
+  "company_name": "Feldco Factory Direct",
+  "date_posted": "2016-02-18T16:41:51.000Z",
+  "details": [],
+  "employment_type": "Full-time",
+  "id": "89581892",
+  "industry": "Construction",
+  "job_ad_id": "cb49a325-5451-4fff-9866-b90b20ba99d5",
+  "location": {
+    "country": "United States",
+    "formatted_address": "Evergreen Park, IL",
+    "locality": "Evergreen Park",
+    "postal_code": null,
+    "region": "Illinois",
+    "street_address": null,
+    "workplace_type": "on_site"
+  },
+  "logo_url": "https://c.smartrecruiters.com/sr-company-logo-prod-aws-dc5/531737f1e4b072ac11a2859d/huge?r=s3-eu-central-1&_1408021629187",
+  "observed_at_ms": 1792696302966,
+  "publication_id": "691933bb-f655-450b-8c5e-a1e282798944",
+  "reference": null,
+  "salary": null,
+  "sections": [
     {
-      "alexandriaId": "9748ed8470b34d249e41ec058e914407d693822c6415d58fd98e1461b737c04a",
-      "capability": "jobs/get_job",
-      "error": {
-        "code": "missing_option",
-        "message": "jobs/get_job requires one of company or job_id or url.",
-        "status": 400
-      },
-      "feedbackRef": "aweKNJAPa-0",
-      "feedbackToken": "v1.WyI5NzQ4ZWQ4NDcwYjM0ZDI0OWU0MWVjMDU4ZTkxNDQwN2Q2OTM4MjJjNjQxNWQ1OGZkOThlMTQ2MWI3MzdjMDRhIiwic21hcnRyZWNydWl0ZXJzLWNvbSIsImpvYnMvZ2V0X2pvYiIsMTc5NzE1MDYxNF...",
-      "provider": "smartrecruiters-com"
+      "heading": "Company Description",
+      "html": "<p>Feldco is a leading home renewal company specializing in delighting our customers through our products: windows, siding, and doors.</p>",
+      "key": "companyDescription",
+      "text": "Feldco is a leading home renewal company specializing in delighting our customers through our products: windows, siding, and doors."
     }
   ],
-  "creditsCost": 0
+  "source": "smartrecruiters.com",
+  "title": "Outside Sales Representative - No Cold Calling",
+  "updated_at": "2016-02-18T16:41:51.000Z",
+  "url": "https://jobs.smartrecruiters.com/FeldcoFactoryDirect/89581892-outside-sales-representative-no-cold-calling"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | A list of execution payloads and response objects returned for the query. |
-| `alexandria[].alexandriaId` | A unique hex identifier representing the specific execution record. |
-| `alexandria[].capability` | The specific internal capability executed, such as 'jobs/get_job'. |
-| `alexandria[].provider` | The platform identifier for the source system, returned as 'smartrecruiters-com'. |
-| `alexandria[].error.code` | A machine-readable error token describing the failure condition, such as 'missing_option'. |
-| `alexandria[].error.message` | A descriptive error message explaining missing or invalid request parameters. |
-| `alexandria[].error.status` | The numeric HTTP status code associated with the error condition, such as 400. |
-
 ### Notes
 
-- Requests require either a valid SmartRecruiters URL in `url` or both `company` and `job_id`; omitting both causes a 400 validation error.
-- The `job_id` parameter accepts both numeric IDs (6 to 20 digits) and 36-character publication UUIDs.
-- You can discover valid company slugs and job IDs by using [smartrecruiters/list-company-jobs](/apis/smartrecruiters/list-company-jobs) or [smartrecruiters/search-jobs](/apis/smartrecruiters/search-jobs).
 - Data comes from SmartRecruiters and is returned as the source publishes it.
 
 ### Pricing

@@ -2,13 +2,15 @@
 
 `firecrawl/trends-interest-over-time` · data API · Firecrawl · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Trend lines, seasonality, or comparing popularity of terms over a period.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -19,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "firecrawl/trends-interest-over-time", "keywords": ["[]"]}'
+  -d '{"model": "firecrawl/trends-interest-over-time", "keywords": ["pizza"]}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -27,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('firecrawl/trends-interest-over-time', {'keywords': ['[]']})
+result = SandBase().run('firecrawl/trends-interest-over-time', {'keywords': ['pizza']})
 print(result["outputs"])
 ```
 
@@ -38,7 +40,7 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("firecrawl/trends-interest-over-time", {
   "keywords": [
-    "[]"
+    "pizza"
   ]
 });
 console.log(result.outputs);
@@ -49,7 +51,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "firecrawl/trends-interest-over-time", sandbase.Params{
-	"keywords": []any{"[]"},
+	"keywords": []any{"pizza"},
 })
 ```
 
@@ -67,14 +69,11 @@ Same call via the path form: `POST /v1/api/firecrawl/trends-interest-over-time` 
 
 ## Details
 
-This API retrieves search interest over time for 1 to 5 terms or topic IDs normalized on a relative 0 to 100 scale. It accepts search keywords alongside optional filters for geography, category, search property, and custom or preset time windows. Returned data breaks down relative trend lines into minute, hourly, daily, weekly, or monthly time buckets based on the requested duration.
+Search interest over time for 1-5 terms or topics (Trends Explore 'Interest over time'). Each point has a UTC time, 's label and a 0-100 value per keyword, relative to the highest point across all keywords in the range; values are relative, not absolute search counts (does not post absolute volume). Bucket size (resolution) follows the range: MINUTE/EIGHT_MINUTE for hours, HOUR for 1-7 days, DAY up to ~9 months, WEEK up to 5 years, MONTH beyond. `partial` marks the incomplete latest bucket. aligns buckets to whole days, weeks (Sunday start) or months, so with a custom date range the first or last bucket can cover days outside it; `extends_beyond_range` marks those buckets (values are 's, not clipped). Averages are given only when comparing several keywords. Low-volume queries (niche terms, small countries, short ranges) are not errors: when has too little data, points are empty or carry value 0 with has_data false; `data_status` is insufficient_volume when no keyword has any data, and `warnings` names each keyword without data (insufficient_search_volume) or with gaps (partial_search_volume). Such zeros mean too little data, not zero demand.
 
-### Use cases
+### When to use
 
-- Track multi-year seasonality trends and cyclical demand peaks for specific product categories.
-- Compare the historical search popularity of up to five competing brand names over time.
-- Evaluate short-term interest spikes for breaking events using hourly or minute-level resolutions.
-- Analyze historical adoption trajectories for technology terms starting from 2004 to present.
+Trend lines, seasonality, or comparing popularity of terms over a period.
 
 ### Request
 
@@ -82,7 +81,7 @@ This API retrieves search interest over time for 1 to 5 terms or topic IDs norma
 curl -X POST "https://api.sandbase.ai/v1/api/firecrawl/trends-interest-over-time" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"keywords": ["[]"]}'
+  -d '{"keywords": ["pizza"]}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -103,46 +102,39 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ```json
 {
-  "alexandria": [
+  "averages": [],
+  "category": 0,
+  "data_status": "ok",
+  "geo": "",
+  "keywords": [
+    "pizza"
+  ],
+  "observed_at_ms": 1797239257004,
+  "points": [
     {
-      "alexandriaId": "9e987dcfde6e4bc7cf45176d1a063d5b40260c0deec8fd29a9b520375c41706f",
-      "capability": "trends/interest_over_time",
-      "error": {
-        "code": "provider_error",
-        "message": "The data source changed what it returns, and this provider can no longer read it. Retrying will not help until the provider is updated. Nothing was charged.",
-        "status": 502
-      },
-      "feedbackRef": "afbpY32bpk3",
-      "feedbackToken": "v1.WyI5ZTk4N2RjZmRlNmU0YmM3Y2Y0NTE3NmQxYTA2M2Q1YjQwMjYwYzBkZWVjOGZkMjlhOWI1MjAzNzVjNDE3MDZmIiwiZmlyZWNyYXdsLXRyZW5kcyIsInRyZW5kcy9pbnRlcmVzdF9vdmVyX3RpbWUiLD...",
-      "provider": "firecrawl-trends",
-      "providerRequestId": "09c2ad3c-6510-43cd-be5b-48d4cc4c0122",
-      "workflowRunId": "09c2ad3c-6510-43cd-be5b-48d4cc4c0122"
+      "extends_beyond_range": false,
+      "has_data": [
+        true
+      ],
+      "label": "Dec 14 – 20, 2025",
+      "partial": false,
+      "time": "2025-12-14T00:00:00Z",
+      "timestamp": 1765670400,
+      "values": [
+        40
+      ]
     }
   ],
-  "creditsCost": 0
+  "property": "web",
+  "resolution": "WEEK",
+  "source_url": "https://trends.firecrawl.dev/explore?q=pizza&date=today+12-m",
+  "time": "today 12-m",
+  "warnings": []
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of execution result objects corresponding to the requested capability. |
-| `alexandria[].alexandriaId` | Unique hex-encoded identifier for the specific execution item. |
-| `alexandria[].capability` | Name of the capability executed, such as trends/interest_over_time. |
-| `alexandria[].error` | Details regarding any upstream failure encountered during execution. |
-| `alexandria[].error.code` | Short machine-readable error string indicating the failure category. |
-| `alexandria[].error.message` | Descriptive explanation of the error returned by the execution service. |
-| `alexandria[].error.status` | HTTP status code representing the error state, such as 502. |
-| `alexandria[].feedbackToken` | Opaque token string used to submit feedback or report issues for this run. |
-| `alexandria[].providerRequestId` | Unique UUID assigned to track the execution request with the provider. |
-| `creditsCost` | Total billing credits consumed by the API request. |
-
 ### Notes
 
-- Accepts between 1 and 5 search terms or topic IDs in the `keywords` array, returning relative values rather than absolute search volume counts.
-- The `time` parameter accepts presets like `today 12-m`, `now 7-d`, `all`, or formatted date intervals `YYYY-MM-DD YYYY-MM-DD` starting as early as 2004-01-01.
-- Low search volumes do not raise system errors; terms with insufficient activity return zero values marked with missing data flags.
 - Data comes from Firecrawl Trends and is returned as the source publishes it.
 
 ### Pricing

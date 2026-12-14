@@ -2,13 +2,15 @@
 
 `smartrecruiters/list-company-jobs` · data API · SmartRecruiters · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To enumerate a company's openings, e.g.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -61,14 +63,11 @@ Same call via the path form: `POST /v1/api/smartrecruiters/list-company-jobs` wi
 
 ## Details
 
-This API retrieves active job postings for a specific company hosted on SmartRecruiters, with optional keyword and location filters. Requests require either a company identifier or a SmartRecruiters careers URL, returning job postings along with pagination tokens for large organizations.
+Every posting of one SmartRecruiters company, with keyword and location filters. A company whose openings all fit in SmartRecruiters search (100 or fewer) comes back in one call with posting dates and structured locations; larger ones are walked through the company's career site group by group (groups are usually locations), up to 8 site pages per call, with a resumable cursor until next_cursor is null.
 
-### Use cases
+### When to use
 
-- Enumerate all active job postings for an employer from a pasted SmartRecruiters career site URL.
-- Filter a target company's current job openings by specific city or job title keywords.
-- Collect posting IDs from an organization to retrieve full descriptions using [smartrecruiters/get-job](/apis/smartrecruiters/get-job).
-- Track hiring volume and location expansion for specific target employers over time.
+To enumerate a company's openings, e.g. from a pasted careers.smartrecruiters.com/<company> or api.smartrecruiters.com/v1/companies/<company>/postings URL. Pass next_cursor back as cursor until it is null; use get_job for a posting's full text and salary.
 
 ### Request
 
@@ -93,44 +92,47 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "careers_url": "https://jobs.smartrecruiters.com/ServiceNow",
+  "company": "ServiceNow",
+  "count": 128,
+  "cursor": null,
+  "items": [
     {
-      "alexandriaId": "fa6771310c66cf485d236a352705ceec7713a73b07a8a7394909bad45fc31c91",
-      "capability": "jobs/list_company_jobs",
-      "error": {
-        "code": "missing_option",
-        "message": "jobs/list_company_jobs requires one of company or url.",
-        "status": 400
+      "employment_type": null,
+      "group": "Addison, Texas",
+      "group_size": 6,
+      "id": "744000156841854",
+      "location": {
+        "city": null,
+        "country": null,
+        "hybrid": null,
+        "label": "Addison, Texas",
+        "region": null,
+        "remote": null
       },
-      "feedbackRef": "aFss8EgWPEZ",
-      "feedbackToken": "v1.WyJmYTY3NzEzMTBjNjZjZjQ4NWQyMzZhMzUyNzA1Y2VlYzc3MTNhNzNiMDdhOGE3Mzk0OTA5YmFkNDVmYzMxYzkxIiwic21hcnRyZWNydWl0ZXJzLWNvbSIsImpvYnMvbGlzdF9jb21wYW55X2pvYnMiLD...",
-      "provider": "smartrecruiters-com"
+      "reference": "JB0076403",
+      "released_at": null,
+      "tags": [],
+      "title": "Director, Regional Product Management",
+      "url": "https://jobs.smartrecruiters.com/ServiceNow/744000156841854-director-regional-product-management"
     }
   ],
-  "creditsCost": 0
+  "listing": "career_site",
+  "location": null,
+  "next_cursor": "5",
+  "observed_at_ms": 1792696298457,
+  "query": null,
+  "source": "smartrecruiters.com",
+  "total_found": 700
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier assigned to the capability execution. |
-| `alexandria[].capability` | The internal capability name executed for the query, such as 'jobs/list_company_jobs'. |
-| `alexandria[].provider` | The platform identifier targeted by the capability, e.g., 'smartrecruiters-com'. |
-| `alexandria[].error.code` | Machine-readable error identifier indicating why the request failed, such as 'missing_option'. |
-| `alexandria[].error.message` | Plain text description of the error and which parameters are missing or invalid. |
-| `alexandria[].error.status` | HTTP status code representing the error state, such as 400 for bad input parameters. |
-
 ### Notes
 
-- Exactly one of 'company' or 'url' must be provided; use [smartrecruiters/find-companies](/apis/smartrecruiters/find-companies) to look up company identifiers.
-- Companies with 100 or fewer postings return in a single call; larger catalogs paginate up to 8 site pages per request using 'cursor' until 'next_cursor' is null.
-- To access full role descriptions, structured requirements, and salary details for retrieved openings, pass the posting IDs to [smartrecruiters/get-job](/apis/smartrecruiters/get-job).
 - Data comes from SmartRecruiters and is returned as the source publishes it.
 
 ### Pricing

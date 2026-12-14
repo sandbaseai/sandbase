@@ -1,14 +1,14 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-14T12:33:53Z",
+ "generated_at": "2026-12-14T16:27:27Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3888,
+ "count": 3889,
  "counts_by_type": {
   "api": 3095,
   "image": 253,
   "video": 236,
   "audio": 165,
-  "llm": 137,
+  "llm": 138,
   "embedding": 2
  },
  "models": [
@@ -23272,8 +23272,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/firecrawl/maps-directions.json"
   },
@@ -23397,8 +23397,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/firecrawl/trends-interest-by-region.json"
   },
@@ -23418,8 +23418,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/firecrawl/trends-interest-over-time.json"
   },
@@ -23439,8 +23439,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/firecrawl/trends-related-queries.json"
   },
@@ -23460,8 +23460,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.001
+    "model": "formula",
+    "usd_reference": 0.001
    },
    "record": "catalog/models/firecrawl/trends-suggestions.json"
   },
@@ -23481,8 +23481,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/firecrawl/trends-trending-now.json"
   },
@@ -42289,8 +42289,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/recherche-entreprises/get-company.json"
   },
@@ -42310,8 +42310,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/recherche-entreprises/search-companies.json"
   },
@@ -42331,8 +42331,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/recherche-entreprises/search-near-point.json"
   },
@@ -46728,8 +46728,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/smartrecruiters/find-companies.json"
   },
@@ -46749,8 +46749,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/smartrecruiters/get-job.json"
   },
@@ -46770,8 +46770,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/smartrecruiters/list-company-jobs.json"
   },
@@ -46791,8 +46791,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/smartrecruiters/search-jobs.json"
   },
@@ -74160,6 +74160,32 @@
     }
    },
    "record": "catalog/models/deepseek/deepseek-v4.1-flash.json"
+  },
+  {
+   "name": "deepseek/deepseek-v4.1-flash-1214",
+   "display_name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+   "type": "llm",
+   "vendor": "DeepSeek",
+   "description": "DeepSeek V4.1 Flash 1214 is the December 14, 2026 checkpoint of DeepSeek V4.1 Flash, keeping the same 552B-parameter mixture-of-experts Causal Encoder-Decoder architecture and native visual understanding. It is tuned for coding agents and computer use: it can call independent…",
+   "tags": [
+    "chat",
+    "vision",
+    "reasoning",
+    "structured_output",
+    "function_calling"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/chat/completions",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 0.3,
+     "output": 1.2
+    }
+   },
+   "record": "catalog/models/deepseek/deepseek-v4.1-flash-1214.json"
   },
   {
    "name": "deepseek/deepseek-v4.1-flash-economy",

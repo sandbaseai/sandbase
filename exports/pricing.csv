@@ -765,6 +765,7 @@ deepseek/deepseek-v4-flash-vision-exp,llm,DeepSeek,per_token,,0.3,1.2,,,,sync,PO
 deepseek/deepseek-v4-pro,llm,DeepSeek,per_token,,1.32,3.96,,,,sync,POST /v1/chat/completions
 deepseek/deepseek-v4-pro-0813,llm,DeepSeek,per_token,,1.32,3.96,,,,sync,POST /v1/chat/completions
 deepseek/deepseek-v4.1-flash,llm,DeepSeek,per_token,,0.3,1.2,,,,sync,POST /v1/chat/completions
+deepseek/deepseek-v4.1-flash-1214,llm,DeepSeek,per_token,,0.3,1.2,,,,sync,POST /v1/chat/completions
 deepseek/deepseek-v4.1-flash-economy,llm,DeepSeek,per_token,,0.3,1.2,,,,sync,POST /v1/chat/completions
 deepseek/deepseek-v4.1-flash:free,llm,DeepSeek,per_token,,0,0,,,,sync,POST /v1/chat/completions
 delaware-corps/entity,api,Delaware Division of Corporations,formula,,,,0.01,0.01,,sync,POST /v1/run
@@ -1333,17 +1334,17 @@ finviz/ticker-sectors,api,Finviz,per_call,0.01,,,,,,async,POST /v1/run
 firecrawl/batch/scrape,api,Firecrawl,formula,,,,0.0075,0.0075,,async,POST /v1/run
 firecrawl/crawl,api,Firecrawl,formula,,,,0.0075,0.0075,,async,POST /v1/run
 firecrawl/map,api,Firecrawl,per_call,0.0075,,,,,,sync,POST /v1/run
-firecrawl/maps-directions,api,Firecrawl,per_call,0.01,,,,,,sync,POST /v1/run
+firecrawl/maps-directions,api,Firecrawl,formula,,,,0.01,0.01,,sync,POST /v1/run
 firecrawl/maps-rating-trend,api,Firecrawl,per_call,0.01,,,,,,sync,POST /v1/run
 firecrawl/maps-reviews,api,Firecrawl,per_call,0.02,,,,,,sync,POST /v1/run
 firecrawl/maps-search,api,Firecrawl,per_call,0.02,,,,,,sync,POST /v1/run
 firecrawl/scrape,api,Firecrawl,per_call,0.0075,,,,,,sync,POST /v1/run
 firecrawl/search,api,Firecrawl,per_call,0.015,,,,,,sync,POST /v1/run
-firecrawl/trends-interest-by-region,api,Firecrawl,per_call,0.01,,,,,,sync,POST /v1/run
-firecrawl/trends-interest-over-time,api,Firecrawl,per_call,0.01,,,,,,sync,POST /v1/run
-firecrawl/trends-related-queries,api,Firecrawl,per_call,0.01,,,,,,sync,POST /v1/run
-firecrawl/trends-suggestions,api,Firecrawl,per_call,0.001,,,,,,sync,POST /v1/run
-firecrawl/trends-trending-now,api,Firecrawl,per_call,0.01,,,,,,sync,POST /v1/run
+firecrawl/trends-interest-by-region,api,Firecrawl,formula,,,,0.01,0.01,,sync,POST /v1/run
+firecrawl/trends-interest-over-time,api,Firecrawl,formula,,,,0.01,0.01,,sync,POST /v1/run
+firecrawl/trends-related-queries,api,Firecrawl,formula,,,,0.01,0.01,,sync,POST /v1/run
+firecrawl/trends-suggestions,api,Firecrawl,formula,,,,0.001,0.001,,sync,POST /v1/run
+firecrawl/trends-trending-now,api,Firecrawl,formula,,,,0.01,0.01,,sync,POST /v1/run
 fireround/companies-profile,api,Fireround,formula,,,,0.01,0.01,,sync,POST /v1/run
 fireround/companies-rounds,api,Fireround,formula,,,,0.01,0.01,,sync,POST /v1/run
 fireround/companies-search,api,Fireround,formula,,,,0.01,0.01,,sync,POST /v1/run
@@ -2635,9 +2636,9 @@ pypi/user-projects,api,PyPI,formula,,,,0.01,0.01,,sync,POST /v1/run
 querit/search,api,Querit,usage_based,,,,0.0048,0.0048,,sync,POST /v1/run
 realtor/property,api,Realtor.com,per_call,0.00015,,,,,,async,POST /v1/run
 realtor/search,api,Realtor.com,per_call,0.00015,,,,,,async,POST /v1/run
-recherche-entreprises/get-company,api,Recherche d'entreprises,per_call,0.01,,,,,,sync,POST /v1/run
-recherche-entreprises/search-companies,api,Recherche d'entreprises,per_call,0.01,,,,,,sync,POST /v1/run
-recherche-entreprises/search-near-point,api,Recherche d'entreprises,per_call,0.01,,,,,,sync,POST /v1/run
+recherche-entreprises/get-company,api,Recherche d'entreprises,formula,,,,0.01,0.01,,sync,POST /v1/run
+recherche-entreprises/search-companies,api,Recherche d'entreprises,formula,,,,0.01,0.01,,sync,POST /v1/run
+recherche-entreprises/search-near-point,api,Recherche d'entreprises,formula,,,,0.01,0.01,,sync,POST /v1/run
 reclame-aqui/company,api,Reclame Aqui,formula,,,,0.01,0.01,,sync,POST /v1/run
 reclame-aqui/company-complaints,api,Reclame Aqui,formula,,,,0.01,0.01,,sync,POST /v1/run
 reclame-aqui/complaint,api,Reclame Aqui,formula,,,,0.01,0.01,,sync,POST /v1/run
@@ -2879,10 +2880,10 @@ similarweb/website-traffic-snapshot,api,Similarweb,per_call,0.3,,,,,,sync,POST /
 similarweb/website-traffic-trend,api,Similarweb,per_call,0.45,,,,,,sync,POST /v1/run
 slickdeals/deal,api,Slickdeals,usage_based,,,,0.00213,0.00213,,sync,POST /v1/run
 slickdeals/search,api,Slickdeals,usage_based,,,,0.00213,0.00213,,sync,POST /v1/run
-smartrecruiters/find-companies,api,SmartRecruiters,per_call,0.01,,,,,,sync,POST /v1/run
-smartrecruiters/get-job,api,SmartRecruiters,per_call,0.01,,,,,,sync,POST /v1/run
-smartrecruiters/list-company-jobs,api,SmartRecruiters,per_call,0.01,,,,,,sync,POST /v1/run
-smartrecruiters/search-jobs,api,SmartRecruiters,per_call,0.01,,,,,,sync,POST /v1/run
+smartrecruiters/find-companies,api,SmartRecruiters,formula,,,,0.01,0.01,,sync,POST /v1/run
+smartrecruiters/get-job,api,SmartRecruiters,formula,,,,0.01,0.01,,sync,POST /v1/run
+smartrecruiters/list-company-jobs,api,SmartRecruiters,formula,,,,0.01,0.01,,sync,POST /v1/run
+smartrecruiters/search-jobs,api,SmartRecruiters,formula,,,,0.01,0.01,,sync,POST /v1/run
 snapchat/profile,api,Snapchat,usage_based,,,,0.0011,0.0011,,sync,POST /v1/run
 sonilo/1.1/text-to-music,audio,Sonilo,formula,,,,0.0025,1.5,,async,POST /v1/run
 sonilo/1.1/text-to-sound-effects,audio,Sonilo,formula,,,,0.0018,0.324,,async,POST /v1/run
