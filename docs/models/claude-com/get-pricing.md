@@ -2,13 +2,15 @@
 
 `claude-com/get-pricing` · data API · Claude · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To answer what a Claude plan costs, what each plan includes, how Team seats are priced, or what a Claude model costs per token as claude.com shows it.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

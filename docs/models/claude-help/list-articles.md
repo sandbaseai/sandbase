@@ -2,13 +2,15 @@
 
 `claude-help/list-articles` · data API · Claude Help Center · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To browse one area of the Claude Help Center, for example all Team and Enterprise plan articles or all Claude Code articles, before reading them with get_article.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -61,14 +63,11 @@ Same call via the path form: `POST /v1/api/claude-help/list-articles` with the b
 
 ## Details
 
-This API returns all articles within a specified Claude Help Center collection, flattening subcollections in page order with section paths and breadcrumbs. It requires either a collection identifier or a collection URL in the request. Pagination is handled using limit and offset parameters.
+Every article in one Claude Help Center collection (GET /{locale}/collections/{id}.json, the collection page's JSON twin), subcollections flattened in page order with each article's section path, plus the collection's breadcrumb and subcollections. Paginated with `limit`/`offset`.
 
-### Use cases
+### When to use
 
-- List all article metadata within a collection before downloading individual article contents.
-- Map the full topic hierarchy and section breadcrumbs for a specific Claude documentation category.
-- Export all articles in a localized collection by setting the locale parameter.
-- Check for newly added articles across Claude Code or Team and Enterprise plan categories.
+To browse one area of the Claude Help Center, for example all Team and Enterprise plan articles or all Claude Code articles, before reading them with get_article.
 
 ### Request
 
@@ -93,46 +92,57 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "articles": [
     {
-      "alexandriaId": "2d527617c351a6c5ef353e9f0cb40f5927f804210c7898caa979bced9de56ea2",
-      "capability": "help-center/list_articles",
-      "error": {
-        "code": "missing_option",
-        "message": "help-center/list_articles requires one of collection or url.",
-        "status": 400
-      },
-      "feedbackRef": "a7QPiO7Y8MA",
-      "feedbackToken": "v1.WyIyZDUyNzYxN2MzNTFhNmM1ZWYzNTNlOWYwY2I0MGY1OTI3ZjgwNDIxMGM3ODk4Y2FhOTc5YmNlZDlkZTU2ZWEyIiwic3VwcG9ydC1jbGF1ZGUtY29tIiwiaGVscC1jZW50ZXIvbGlzdF9hcnRpY2xlcy...",
-      "provider": "support-claude-com"
+      "article_id": "12138966",
+      "collection_id": "4078531",
+      "section": null,
+      "section_path": [],
+      "summary": null,
+      "title": "Release notes",
+      "updated_at": "2026-10-21T19:10:59Z",
+      "url": "https://support.claude.com/en/articles/12138966-release-notes"
     }
   ],
-  "creditsCost": 0
+  "collection": {
+    "article_count": 85,
+    "breadcrumbs": [],
+    "collection_id": "4078531",
+    "description": "Get started with Claude across everyday conversations, projects, and files.",
+    "name": "Claude",
+    "slug": "claude",
+    "url": "https://support.claude.com/en/collections/4078531-claude"
+  },
+  "count": 20,
+  "locale": "en",
+  "next_offset": 20,
+  "observed_at_ms": 1792694082328,
+  "query": {
+    "limit": 20,
+    "offset": 0
+  },
+  "source_url": "https://support.claude.com/en/collections/4078531-claude.json",
+  "subcollections": [
+    {
+      "article_count": 8,
+      "collection_id": "9811058",
+      "description": null,
+      "name": "Get started with Claude",
+      "parent_collection_id": "4078531",
+      "slug": "get-started-with-claude",
+      "url": "https://support.claude.com/en/collections/9811058-get-started-with-claude"
+    }
+  ],
+  "total_count": 85
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing operation execution results or error details. |
-| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier string. |
-| `alexandria[].capability` | The capability called by the request, such as help-center/list_articles. |
-| `alexandria[].error.code` | Error code string returned when request parameters are invalid. |
-| `alexandria[].error.message` | Human-readable description explaining the request error. |
-| `alexandria[].error.status` | HTTP status code integer associated with the failure. |
-| `alexandria[].provider` | Domain identifier string of the provider responding to the call. |
-
 ### Notes
 
-- Requests must include either a `collection` (such as `4078531` or `/en/collections/4078531-claude`) or a `url` starting with `http://` or `https://`.
-- Results support pagination via `limit` (defaults to 100) and `offset` (defaults to 0).
-- Collection identifiers can be discovered in advance using [claude-help/list-collections](/apis/claude-help/list-collections).
-- Individual article content can be fetched using [claude-help/get-article](/apis/claude-help/get-article) once article IDs are collected.
 - Data comes from Claude Help Center and is returned as the source publishes it.
 
 ### Pricing

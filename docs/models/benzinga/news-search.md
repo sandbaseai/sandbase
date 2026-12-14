@@ -2,13 +2,15 @@
 
 `benzinga/news-search` · data API · Benzinga · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.06 per call · **Modes:** sync
+**Price:** about $0.06 per call · **Modes:** sync
 
 Use for what was reported about a company or subject, and when.
 
 ## Pricing
 
-- **$0.06 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.06)`
 
 ## Call it
 
@@ -124,18 +126,44 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 [
   {
-    "id": 0,
-    "title": "<title>",
-    "teaser": "<teaser>",
-    "created": "<created>",
-    "url": "<url>",
-    "stocks": [],
-    "channels": []
+    "author": "Kaustubh Bagalkote",
+    "channels": [
+      {
+        "name": "Markets"
+      }
+    ],
+    "created": "Sun, 13 Dec 2026 17:18:26 -0400",
+    "id": 64105469,
+    "image": [
+      {
+        "alt": "A Micron computer chip with gold contacts sits on a dark circuit board, representing technology and innovation.",
+        "size": "thumb",
+        "url": "https://cdn.benzinga.com/files/images/story/2026/12/13/Image-Of-A-Micron-High-Bandwidth-Memory-.jpg?width=250&height=187"
+      }
+    ],
+    "importance_rank": 2,
+    "stocks": [
+      {
+        "exchange": "NYSE",
+        "gics": "Information Technology/Software & Services/Software/Systems Software",
+        "gics_code": "45103020",
+        "name": "ORCL",
+        "sector": "Information Technology"
+      }
+    ],
+    "tags": [
+      {
+        "name": "Why It's Moving"
+      }
+    ],
+    "title": "Micron Technology Could Swing $94.9 Billion After Earnings",
+    "updated": "Sun, 13 Dec 2026 17:18:26 -0400",
+    "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64105469/micron-technology-could-swing-94-9-billion-after-earnings"
   }
 ]
 ```

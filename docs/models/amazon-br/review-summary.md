@@ -2,13 +2,15 @@
 
 `amazon-br/review-summary` · data API · Amazon Brazil · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Get the review summary the public Amazon.com.br product page shows: average rating, rating count, the 5-to-1 star histogram and the top reviews on the page (text, stars, date, verified buy).
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -58,14 +60,11 @@ Same call via the path form: `POST /v1/api/amazon-br/review-summary` with the bo
 
 ## Details
 
-This API retrieves customer review summaries from Amazon.com.br product pages, including the overall rating, total review count, star distribution breakdown, and the top featured reviews. It requires either a 10-character ASIN or a canonical Amazon Brazil product URL. It extracts data only from the public product detail page and does not paginate full review listings.
+Get the review summary the public Amazon.com.br product page shows: average rating, rating count, the 5-to-1 star histogram and the top reviews on the page (text, stars, date, verified buy). Paginated review lists need sign-in and are not read.
 
-### Use cases
+### When to use
 
-- Displaying verified buyer feedback and star ratings on external product comparison pages.
-- Tracking shifts in customer satisfaction and star rating distributions for competitor products in Brazil.
-- Evaluating sentiment and recurring issues mentioned in top customer reviews for catalog optimization.
-- Auditing product rating counts before onboarding third-party items to a sales platform.
+Get the review summary the public Amazon.com.br product page shows: average rating, rating count, the 5-to-1 star histogram and the top reviews on the page (text, stars, date, verified buy). Paginated review lists need sign-in and are not read.
 
 ### Request
 
@@ -87,45 +86,50 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "asin": "B09B8VGCR8",
+  "count": 8,
+  "count_text": "(95.186)",
+  "country": "BR",
+  "coverage": "product_page_sample",
+  "histogram": [
     {
-      "alexandriaId": "bdab832091d5e5f8b91d6df1962f62fd06e9c531f1b79e91ea8621c96f84108a",
-      "capability": "products/review_summary",
-      "error": {
-        "code": "missing_option",
-        "message": "products/review_summary requires one of asin or url.",
-        "status": 400
-      },
-      "feedbackRef": "ag2YBaKXS_Q",
-      "feedbackToken": "v1.WyJiZGFiODMyMDkxZDVlNWY4YjkxZDZkZjE5NjJmNjJmZDA2ZTljNTMxZjFiNzllOTFlYTg2MjFjOTZmODQxMDhhIiwiYW1hem9uLWNvbS1iciIsInByb2R1Y3RzL3Jldmlld19zdW1tYXJ5IiwxNzk3MT...",
-      "provider": "amazon-com-br"
+      "percent": 90,
+      "stars": 5
     }
   ],
-  "creditsCost": 0
+  "observed_at_ms": 1792380348130,
+  "rating": 4.8,
+  "rating_count": 95186,
+  "rating_text": "4,8 de 5 estrelas",
+  "title": "Echo Dot (Geração mais recente) | Smart speaker com Alexa, som vibrante e potente, Wi-Fi e Bluetooth | Cor Preta, com Acesso Antecipado à Alexa+",
+  "top_reviews": [
+    {
+      "author": "Diele",
+      "country": "Brasil",
+      "date": "2026-10-18",
+      "date_text": "Avaliado no Brasil em 18 de outubro de 2026",
+      "helpful_votes": null,
+      "id": "RY3CITMXG9A1L",
+      "rating": 5,
+      "text": "Estou gostando, entrega super rápida prevista para dia 29/10 chegou dia 17/10. Ela tem um som muito gostoso de ouvir to bem apaixonada até o momento, não con...",
+      "title": "Perfeitinha",
+      "url": "https://www.amazon.com.br/gp/customer-reviews/RY3CITMXG9A1L",
+      "variation": [
+        "Cor: Preto"
+      ],
+      "verified_purchase": true
+    }
+  ],
+  "url": "https://www.amazon.com.br/dp/B09B8VGCR8"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | A unique internal tracking hash for the request execution. |
-| `alexandria[].capability` | The specific operation executed, such as products/review_summary. |
-| `alexandria[].provider` | The target domain identifier, set to amazon-com-br. |
-| `alexandria[].error.code` | Machine-readable error identifier indicating failure causes, such as missing_option. |
-| `alexandria[].error.message` | Human-readable description explaining the error and parameter requirements. |
-| `alexandria[].error.status` | HTTP status code integer representing the error state, such as 400. |
-| `alexandria[].feedbackRef` | Short reference string used to report or track issues with this specific execution. |
-
 ### Notes
 
-- Requests require either 'asin' (a 10-character alphanumeric code or ISBN-10) or 'url' (a standard amazon.com.br product page URL).
-- Only the primary review summary and top featured reviews shown directly on the product detail page are returned; full paginated review lists are not accessible.
-- To retrieve core product details such as title, images, and category metadata, use [amazon-br/product](/apis/amazon-br/product).
 - Data comes from Amazon Brazil and is returned as the source publishes it.
 
 ### Pricing

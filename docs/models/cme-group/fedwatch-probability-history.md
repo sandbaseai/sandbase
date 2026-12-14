@@ -2,13 +2,15 @@
 
 `cme-group/fedwatch-probability-history` · data API · CME Group · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Use for the probabilities of a specific meeting (take latest) or for how they evolved over time.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -90,30 +92,30 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "export_url": "https://cmegroup-tools.quikstrike.net/User/Export/FedWatch/MeetingExport.aspx?MeetingDate=20261209",
   "latest": {
-    "date": "2026-09-25",
+    "date": "2026-12-09",
     "probabilities": [
       {
         "probability": 0,
-        "range_bps": "125-150"
+        "range_bps": "250-275"
       }
     ]
   },
   "meeting_date": "2026-12-09",
-  "observed_at_ms": 1790908474597,
-  "row_count": 5,
+  "observed_at_ms": 1797196876043,
+  "row_count": 248,
   "rows": [
     {
-      "date": "2026-09-21",
+      "date": "2025-12-15",
       "probabilities": [
         {
           "probability": 0,
-          "range_bps": "125-150"
+          "range_bps": "0-25"
         }
       ]
     }

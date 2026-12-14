@@ -2,13 +2,15 @@
 
 `claude-com/list-marketplace` · data API · Claude · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To find which connectors or plugins exist for a tool or task (for example a CRM, Google Drive or code review), who posts them, which Claude surfaces they work with and their MCP server URLs, or to look up one entry…
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

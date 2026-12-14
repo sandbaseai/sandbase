@@ -2,13 +2,15 @@
 
 `coinbase-exchange/list-products` · data API · Coinbase Exchange · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Find the `product_id` (e.g.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -92,46 +94,46 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 5,
-  "next_offset": null,
-  "observed_at_ms": 1790268766109,
+  "count": 100,
+  "next_offset": 100,
+  "observed_at_ms": 1797196851441,
   "products": [
     {
       "auction_mode": false,
-      "base_currency": "BTC",
-      "base_increment": "0.00000001",
+      "base_currency": "00",
+      "base_increment": "0.01",
       "cancel_only": false,
-      "display_name": "BTC-EUR",
+      "display_name": "00-USD",
       "fx_stablecoin": false,
       "high_bid_limit_percentage": null,
-      "id": "BTC-EUR",
-      "limit_only": false,
+      "id": "00-USD",
+      "limit_only": true,
       "margin_enabled": false,
       "max_slippage_percentage": "0.03000000",
-      "min_market_funds": "0.84",
+      "min_market_funds": "1",
       "post_only": false,
-      "quote_currency": "EUR",
-      "quote_increment": "0.01",
+      "quote_currency": "USD",
+      "quote_increment": "0.00000001",
       "status": "online",
       "status_message": null,
       "trading_disabled": false,
-      "url": "https://api.exchange.coinbase.com/products/BTC-EUR"
+      "url": "https://api.exchange.coinbase.com/products/00-USD"
     }
   ],
   "query": {
-    "base_currency": "BTC",
+    "base_currency": null,
     "limit": 100,
     "offset": 0,
     "query": null,
     "quote_currency": null,
-    "status": "online"
+    "status": "all"
   },
   "source_url": "https://api.exchange.coinbase.com/products",
-  "total_count": 5
+  "total_count": 847
 }
 ```
 

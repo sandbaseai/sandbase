@@ -2,13 +2,15 @@
 
 `amazon-br/product` · data API · Amazon Brazil · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Get public Amazon.com.br product details by ASIN or URL: title, brand, BRL price and list price, stock text, buy-box seller and shipper ('Vendido por' / 'Enviado por'), rating summary, images, feature bullets,…
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -58,14 +60,11 @@ Same call via the path form: `POST /v1/api/amazon-br/product` with the body abov
 
 ## Details
 
-The Amazon Brazil Product API retrieves detailed product data from Amazon.com.br, including titles, brands, BRL pricing, stock status, seller information, and specifications. Requests require either a 10-character ASIN or a valid Amazon Brazil product URL.
+Get public Amazon.com.br product details by ASIN or URL: title, brand, BRL price and list price, stock text, buy-box seller and shipper ('Vendido por' / 'Enviado por'), rating summary, images, feature bullets, specifications and variations.
 
-### Use cases
+### When to use
 
-- Tracking product pricing and stock availability in Brazilian Reais over time.
-- Checking whether the buy box is held by Amazon or a third-party merchant.
-- Importing product images, features, and technical specifications into a catalog.
-- Auditing product variation groupings and listing details on Amazon Brazil.
+Get public Amazon.com.br product details by ASIN or URL: title, brand, BRL price and list price, stock text, buy-box seller and shipper ('Vendido por' / 'Enviado por'), rating summary, images, feature bullets, specifications and variations.
 
 ### Request
 
@@ -87,46 +86,83 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "asin": "B09B8VGCR8",
+  "availability_text": "Em estoque",
+  "brand": "Amazon",
+  "byline": "Marca: Amazon",
+  "country": "BR",
+  "features": [
+    "SOM VIBRANTE E POTENTE - Experimente um áudio aprimorado — vocais mais nítidos, graves mais potentes — para uma experiência Echo Dot ainda mais imersiva."
+  ],
+  "fulfilled_by_amazon": true,
+  "in_stock": true,
+  "list_price": {
+    "amount": null,
+    "currency": null,
+    "display": null
+  },
+  "observed_at_ms": 1792380341074,
+  "photos": [
     {
-      "alexandriaId": "8055f64f2e0a995617f37de0f1f3de6591e91e8a6de9d6089ebcc58bd62610f9",
-      "capability": "products/product",
-      "error": {
-        "code": "missing_option",
-        "message": "products/product requires one of asin or url.",
-        "status": 400
-      },
-      "feedbackRef": "ahIx3Qqk2wO",
-      "feedbackToken": "v1.WyI4MDU1ZjY0ZjJlMGE5OTU2MTdmMzdkZTBmMWYzZGU2NTkxZTkxZThhNmRlOWQ2MDg5ZWJjYzU4YmQ2MjYxMGY5IiwiYW1hem9uLWNvbS1iciIsInByb2R1Y3RzL3Byb2R1Y3QiLDE3OTcxNjc3MjVd.V...",
-      "provider": "amazon-com-br"
+      "thumbnail_url": "https://m.media-amazon.com/images/I/41FmyNu2sAL._AC_US40_.jpg",
+      "url": "https://m.media-amazon.com/images/I/61evEYmxBZL._AC_SL1000_.jpg"
     }
   ],
-  "creditsCost": 0
+  "price": {
+    "amount": 584.09,
+    "currency": "BRL",
+    "display": "R$ 584,09"
+  },
+  "review_summary": {
+    "count_text": "(95.186)",
+    "rating": 4.8,
+    "rating_count": 95186,
+    "rating_text": "4,8 de 5 estrelas"
+  },
+  "savings_percent": null,
+  "seller": "Amazon.com.br",
+  "seller_id": null,
+  "ships_from": "Amazon.com.br",
+  "sold_by_amazon": true,
+  "specifications": [
+    {
+      "name": "Tamanho",
+      "value": "100 mm x 100 mm x 89 mm"
+    }
+  ],
+  "title": "Echo Dot (Geração mais recente) | Smart speaker com Alexa, som vibrante e potente, Wi-Fi e Bluetooth | Cor Preta, com Acesso Antecipado à Alexa+",
+  "url": "https://www.amazon.com.br/dp/B09B8VGCR8",
+  "variations": {
+    "dimensions": [
+      {
+        "key": "color_name",
+        "label": "Cor",
+        "values": [
+          "Azul"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "asin": "B09B8VGCR8",
+        "attributes": {
+          "color_name": "Preto",
+          "configuration": "Echo Dot"
+        },
+        "selected": true,
+        "url": "https://www.amazon.com.br/dp/B09B8VGCR8"
+      }
+    ]
+  }
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique identifier for the specific execution of the query. |
-| `alexandria[].capability` | The specific feature endpoint executed, such as products/product. |
-| `alexandria[].provider` | The source platform code targeted by the query, such as amazon-com-br. |
-| `alexandria[].feedbackRef` | A short reference string associated with the response execution. |
-| `alexandria[].feedbackToken` | An encoded token string used for tracking and feedback submissions. |
-| `alexandria[].error.code` | Machine-readable error classification string indicating why a request failed. |
-| `alexandria[].error.message` | Human-readable description explaining the cause of the request error. |
-| `alexandria[].error.status` | HTTP status code associated with the error condition. |
-
 ### Notes
 
-- You must provide either an `asin` (a 10-character alphanumeric string) or a valid Amazon Brazil product `url`; omitting both results in a 400 error.
-- To discover ASINs by keyword search before retrieving full details, use [amazon-br/search](/apis/amazon-br/search).
-- To inspect alternative marketplace sellers and non-buy-box offers for an ASIN, query [amazon-br/offer](/apis/amazon-br/offer).
 - Data comes from Amazon Brazil and is returned as the source publishes it.
 
 ### Pricing

@@ -2,13 +2,15 @@
 
 `clarity-elections/list-elections` · data API · Clarity Elections · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Find the election id of a county's or state's election (e.g.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -59,14 +61,11 @@ Same call via the path form: `POST /v1/api/clarity-elections/list-elections` wit
 
 ## Details
 
-The Clarity Elections List Elections API retrieves a chronological list of elections published by a specific Clarity Election Night Reporting (ENR) site, ordered newest first. It returns election identifiers, names, dates, and results URLs for state-level or county-level jurisdictions. Requests require either a two-letter US state code (with an optional county name) or a full Clarity ENR URL.
+Elections a Clarity ENR site lists, newest first: election id, name, date and results URL. A state site (state only, e.g. IA) or a county site (state plus county, e.g. NJ + Cumberland). One GET of elections.json.
 
-### Use cases
+### When to use
 
-- Look up the election ID for a specific county or state contest before calling the results endpoint.
-- Determine whether a specific US county or state publishes its election data on Clarity ENR.
-- Extract the exact results URL for past or newly posted elections in a target jurisdiction.
-- Audit available historical election datasets across county-level election reporting sites.
+Find the election id of a county's or state's election (e.g. the 2026 General Election) before get_results, or check whether a jurisdiction posts on Clarity at all (not_found when it has no Clarity site).
 
 ### Request
 
@@ -89,48 +88,31 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "count": 25,
+  "county": "Cumberland",
+  "elections": [
     {
-      "alexandriaId": "de555fe3cb5ec7125a9e56ac3ba83de84378a56e58efa5bdbaa975f1f37c2f79",
-      "capability": "elections/list_elections",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: state: pass state (two letters) or url",
-        "status": 400
-      },
-      "feedbackRef": "aiWI5bhXKK6",
-      "feedbackToken": "v1.WyJkZTU1NWZlM2NiNWVjNzEyNWE5ZTU2YWMzYmE4M2RlODQzNzhhNTZlNThlZmE1YmRiYWE5NzVmMWYzN2MyZjc5IiwicmVzdWx0cy1lbnItY2xhcml0eWVsZWN0aW9ucy1jb20iLCJlbGVjdGlvbnMvbG...",
-      "provider": "results-enr-clarityelections-com",
-      "providerRequestId": "25b95bfe-26bb-47c9-9a6c-3af0d051ceea",
-      "workflowRunId": "25b95bfe-26bb-47c9-9a6c-3af0d051ceea"
+      "county": "Cumberland",
+      "date": "2026-11-03",
+      "election_id": "127562",
+      "name": "2026 GENERAL ELECTION",
+      "results_url": "https://results.enr.clarityelections.com/NJ/Cumberland/127562/",
+      "state": "NJ"
     }
   ],
-  "creditsCost": 0
+  "observed_at_ms": 1793104503731,
+  "site_level": "county",
+  "source_url": "https://results.enr.clarityelections.com/NJ/Cumberland/elections.json",
+  "state": "NJ"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | A list of execution records generated for the requested capability call. |
-| `alexandria[].alexandriaId` | A unique 64-character hexadecimal identifier representing the platform execution record. |
-| `alexandria[].capability` | The specific operation executed, formatted as 'elections/list_elections'. |
-| `alexandria[].error.code` | A machine-readable error classification string, such as 'invalid_option'. |
-| `alexandria[].error.message` | A human-readable description of why the request failed or what parameters were missing. |
-| `alexandria[].error.status` | The HTTP status code associated with the error condition, such as 400. |
-| `alexandria[].provider` | The identifier of the underlying service domain, such as 'results-enr-clarityelections-com'. |
-| `alexandria[].workflowRunId` | A UUID string identifying the workflow instance run. |
-
 ### Notes
 
-- Requests require either a two-letter 'state' code (pattern ^[A-Za-z]{2}$) or a complete 'url'; if 'url' is provided, it overrides both 'state' and 'county'.
-- When querying a county site, 'county' path segments are case-sensitive and must replace spaces with underscores (e.g., 'Black_Hawk').
-- Once an election ID is retrieved, use [clarity-elections/get-results](/apis/clarity-elections/get-results) to fetch contest outcomes or [clarity-elections/latest](/apis/clarity-elections/latest) to inspect the most recent election directly.
 - Data comes from Clarity Elections and is returned as the source publishes it.
 
 ### Pricing

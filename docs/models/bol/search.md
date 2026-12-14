@@ -2,13 +2,15 @@
 
 `bol/search` · data API · bol.com · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Search bol.com (Dutch storefront) by keyword and return one result page (about 24 products): product id, title, brand, EUR price and reference price, buy-box seller, rating and review count, delivery text and date,…
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

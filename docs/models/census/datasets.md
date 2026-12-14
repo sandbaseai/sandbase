@@ -2,13 +2,15 @@
 
 `census/datasets` · data API · US Census Bureau · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Search the Census Data API catalog.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -60,14 +62,11 @@ Same call via the path form: `POST /v1/api/census/datasets` with the body above 
 
 ## Details
 
-The US Census Datasets API searches the Census Data API catalog and returns matching datasets by path, title, and description. Each record provides dataset endpoints, metadata URLs, publication dates, and supported geography levels. Requests require at least one parameter: a text search query or a specific vintage year.
+Search the Census Data API catalog. Input: free-text query over dataset path, title and description plus an optional vintage (year). Returns one record per dataset/vintage with its API endpoint, metadata links, publication date and supported geography levels.
 
-### Use cases
+### When to use
 
-- Find available Census API datasets and endpoints for a specific survey topic like housing or poverty.
-- List all Census datasets published for a specific vintage year.
-- Locate the base API endpoint and documentation links for a target dataset.
-- Identify supported geographic breakdown levels available within a specific dataset before querying data.
+Search the Census Data API catalog. Input: free-text query over dataset path, title and description plus an optional vintage (year). Returns one record per dataset/vintage with its API endpoint, metadata links, publication date and supported geography levels.
 
 ### Request
 
@@ -91,47 +90,51 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "complete": true,
+  "count": 1,
+  "next_cursor": null,
+  "observed_at_ms": 1789084800000,
+  "query": "acs5",
+  "records": [
     {
-      "alexandriaId": "2cda0ad607ae3b394c0e6b7d13a1686627b8e5c41744b00fdc1d1d203b2203fe",
-      "capability": "census/datasets",
-      "error": {
-        "code": "missing_option",
-        "message": "census/datasets requires one of vintage or query.",
-        "status": 400
-      },
-      "feedbackRef": "a10R_3QNF3L",
-      "feedbackToken": "v1.WyIyY2RhMGFkNjA3YWUzYjM5NGMwZTZiN2QxM2ExNjg2NjI3YjhlNWM0MTc0NGIwMGZkYzFkMWQyMDNiMjIwM2ZlIiwiY2Vuc3VzLWdvdiIsImNlbnN1cy9kYXRhc2V0cyIsMTc5NzE2Nzc0NF0.R-KkJ7...",
-      "provider": "census-gov"
+      "dataset": "acs/acs5",
+      "description": "The American Community Survey (ACS) is an ongoing survey that provides data every year -- giving communities the current information they need to plan invest...",
+      "examples_url": "https://api.census.gov/data/2023/acs/acs5/examples.json",
+      "geography_levels": [
+        "us"
+      ],
+      "geography_url": "https://api.census.gov/data/2023/acs/acs5/geography.json",
+      "groups_url": "https://api.census.gov/data/2023/acs/acs5/groups.json",
+      "identifier": "https://api.census.gov/data/id/ACSDT5Y2023",
+      "is_aggregate": true,
+      "is_available": true,
+      "is_microdata": false,
+      "is_timeseries": false,
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": "2024-09-06T17:27:47Z",
+      "source_url": "https://api.census.gov/data/2023/acs/acs5",
+      "supported_by_data": true,
+      "title": "ACS 5-Year Detailed Tables",
+      "variables_url": "https://api.census.gov/data/2023/acs/acs5/variables.json",
+      "vintage": 2023
     }
   ],
-  "creditsCost": 0
+  "retrieved_at": "2026-09-11T00:00:00Z",
+  "schema_version": "1.0.0",
+  "source_updated_at": null,
+  "source_url": "https://api.census.gov/data/2023.json",
+  "total": 1,
+  "vintage": 2023,
+  "warnings": []
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | The list of dataset catalog search results or status records. |
-| `alexandria[].alexandriaId` | A unique identifier string for the catalog operation or record. |
-| `alexandria[].capability` | The specific capability name executed, such as census/datasets. |
-| `alexandria[].provider` | The data source provider identifier, here census-gov. |
-| `alexandria[].error` | Error details returned when a required query parameter is missing or invalid. |
-| `alexandria[].error.code` | Machine-readable error classification string, such as missing_option. |
-| `alexandria[].error.message` | Human-readable explanation of why the catalog request failed. |
-| `alexandria[].error.status` | The numeric HTTP status code associated with the error. |
-
 ### Notes
 
-- You must provide either a 'vintage' year or a 'query' string of at least 2 characters; sending an empty object triggers a 400 error.
-- Supplying 'vintage' restricts the search to that year and responds significantly faster (~0.5 s) than searching the entire multi-megabyte catalog (~5-10 s).
-- Results support cursor-based pagination using 'cursor' and 'page_size'.
-- To inspect available dimensions or spatial breakdowns for a found dataset, use [census/variables](/apis/census/variables) or [census/geographies](/apis/census/geographies).
 - Data comes from US Census and is returned as the source publishes it.
 
 ### Pricing

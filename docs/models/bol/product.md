@@ -2,13 +2,15 @@
 
 `bol/product` · data API · bol.com · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Get public bol.com product details by product id or URL: title, brand, EAN, buy-box EUR price and reference price, seller, delivery promise and shipping cost, availability, rating and review count, category path,…
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -58,13 +60,11 @@ Same call via the path form: `POST /v1/api/bol/product` with the body above minu
 
 ## Details
 
-The bol.com Product API retrieves comprehensive listing details from bol.com, including product titles, brands, EANs, buy-box pricing, seller information, and specifications. Requests require either a valid numeric product ID or a direct bol.com product URL.
+Get public bol.com product details by product id or URL: title, brand, EAN, buy-box EUR price and reference price, seller, delivery promise and shipping cost, availability, rating and review count, category path, specifications and images.
 
-### Use cases
+### When to use
 
-- Monitor stock availability and shipping lead times for specific SKUs.
-- Extract technical specifications, brand names, and EAN barcodes for catalog enrichment.
-- Audit customer feedback metrics including average ratings and total review counts.
+Get public bol.com product details by product id or URL: title, brand, EAN, buy-box EUR price and reference price, seller, delivery promise and shipping cost, availability, rating and review count, category path, specifications and images.
 
 ### Request
 
@@ -86,46 +86,49 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "availability": "InStock",
+  "availability_text": "Op voorraad. Voor 23:59 uur besteld, maandag in huis",
+  "available": true,
+  "brand": "999 Games",
+  "category_path": [
+    "Speelgoed"
+  ],
+  "country": "NL",
+  "currency": "EUR",
+  "delivery_date": "2026-10-26",
+  "ean": "8717249196235",
+  "id": "1004004012362052",
+  "images": [
+    "https://media.s-bol.com/3n2QVp1KOz2n/mZmwlAR/1133x1200.jpg"
+  ],
+  "list_price": 44.99,
+  "list_price_label": "Adviesprijs",
+  "observed_at_ms": 1792807200000,
+  "price": 34.99,
+  "rating": 4.7,
+  "review_count": 1300,
+  "seller": "bol",
+  "seller_id": "0",
+  "seller_rating": null,
+  "shipping_cost": 0,
+  "specifications": [
     {
-      "alexandriaId": "f4e8cd35c4bef8bbaa265fc7efd24bf0b00f23c4252a2abd12f64247aabd208e",
-      "capability": "products/product",
-      "error": {
-        "code": "missing_option",
-        "message": "products/product requires one of product_id or url.",
-        "status": 400
-      },
-      "feedbackRef": "aXBo3REtMt8",
-      "feedbackToken": "v1.WyJmNGU4Y2QzNWM0YmVmOGJiYWEyNjVmYzdlZmQyNGJmMGIwMGYyM2M0MjUyYTJhYmQxMmY2NDI0N2FhYmQyMDhlIiwiYm9sLWNvbSIsInByb2R1Y3RzL3Byb2R1Y3QiLDE3OTcxNjc3NDFd.6zhuXwCLU...",
-      "provider": "bol-com"
+      "group": "Afmetingen & Maten",
+      "name": "Verpakkingsgewicht",
+      "value": "1.31 kg"
     }
   ],
-  "creditsCost": 0
+  "title": "999 Games - Catan - Basisspel - Bordspel - Het populaire handelsspel - 15+ spellenprijzen wereldwijd - Gezelschapsspel - Familiespel",
+  "url": "https://www.bol.com/nl/nl/p/999games-catan-basisspel/1004004012362052/"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing execution responses and metadata for the requested query. |
-| `alexandria[].alexandriaId` | Unique alphanumeric identifier generated for the specific operation. |
-| `alexandria[].capability` | Identifier of the executed capability, such as products/product. |
-| `alexandria[].error.code` | Machine-readable error classification string indicating why the request failed. |
-| `alexandria[].error.message` | Plain text explanation of the error requirement or failure condition. |
-| `alexandria[].error.status` | HTTP status code representing the outcome of the operation, such as 400. |
-| `alexandria[].feedbackRef` | Reference key used to track the request in diagnostic and feedback systems. |
-| `alexandria[].provider` | Name of the target platform provider, returning bol-com. |
-
 ### Notes
 
-- Requests must include at least one identifier: a 10-to-20 digit string for product_id or a full bol.com HTTPS product URL.
-- Accepted URLs must follow the bol.com path format containing regional codes nl or be and language codes nl or fr.
-- To find relevant product IDs or URLs from keyword queries, refer to the [bol/search](/apis/bol/search) API.
 - Data comes from bol.com and is returned as the source publishes it.
 
 ### Pricing

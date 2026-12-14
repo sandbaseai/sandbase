@@ -2,13 +2,15 @@
 
 `cisa-kev/ics-search` · data API · CISA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Find CISA's advisories for an OT or medical vendor or product (Rockwell ControlLogix, Siemens SIMATIC, Baxter), for a CVE, for a sector, or for a date range.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -98,28 +100,28 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 1,
-  "feed_updated": "2026-10-22T15:03:29.993513Z",
-  "next_cursor": null,
-  "observed_at_ms": 1792790937314,
+  "count": 20,
+  "feed_updated": "2026-12-10T17:35:03.022991Z",
+  "next_cursor": "20",
+  "observed_at_ms": 1797196871207,
   "results": [
     {
-      "advisory_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-24-284-20",
-      "csaf_url": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2024/icsa-24-284-20.json",
-      "current_release_date": "2024-10-10T06:00:00.000000Z",
-      "id": "ICSA-24-284-20",
-      "initial_release_date": "2024-10-10T06:00:00.000000Z",
-      "kind": "ics",
-      "title": "Rockwell Automation ControlLogix"
+      "advisory_url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-344-01",
+      "csaf_url": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsma-26-344-01.json",
+      "current_release_date": "2026-12-10T06:00:00.000000Z",
+      "id": "ICSMA-26-344-01",
+      "initial_release_date": "2026-12-10T06:00:00.000000Z",
+      "kind": "ics_medical",
+      "title": "Mindray TE5, TE7, TE7 Max Ultrasound Machines"
     }
   ],
   "scanned": null,
   "source_url": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/cisa-csaf-ot-feed-tlp-white.json",
-  "total_candidates": 1
+  "total_candidates": 4036
 }
 ```
 

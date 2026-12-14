@@ -4,11 +4,11 @@ Call 5 BidNet Direct endpoints through SandBase with one API key: no separate ac
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`bidnet/get-solicitation`](../models/bidnet/get-solicitation.md) | Read the detail of a solicitation found through `search_solicitations`, or of a pasted bidnetdirect.com solicitation URL. | $0.01 per call |
-| [`bidnet/list-agencies`](../models/bidnet/list-agencies.md) | Enumerate the buyers (school districts, cities, counties, utilities) that post through a state purchasing group. | $0.01 per call |
-| [`bidnet/list-categories`](../models/bidnet/list-categories.md) | Look up a sector's `category_id` or compare open-bid volume across sectors. | $0.01 per call |
-| [`bidnet/list-locations`](../models/bidnet/list-locations.md) | Look up a state's `location_id` or compare open-bid volume across states. | $0.01 per call |
-| [`bidnet/search-solicitations`](../models/bidnet/search-solicitations.md) | Find solicitations by keyword, state or category; pass a row's `id` and `kind` (or `detail_url`) to `get_solicitation`. | $0.01 per call |
+| [`bidnet/get-solicitation`](../models/bidnet/get-solicitation.md) | Read the detail of a solicitation found through `search_solicitations`, or of a pasted bidnetdirect.com solicitation URL. | about $0.01 per call |
+| [`bidnet/list-agencies`](../models/bidnet/list-agencies.md) | Enumerate the buyers (school districts, cities, counties, utilities) that post through a state purchasing group. | about $0.01 per call |
+| [`bidnet/list-categories`](../models/bidnet/list-categories.md) | Look up a sector's `category_id` or compare open-bid volume across sectors. | about $0.01 per call |
+| [`bidnet/list-locations`](../models/bidnet/list-locations.md) | Look up a state's `location_id` or compare open-bid volume across states. | about $0.01 per call |
+| [`bidnet/search-solicitations`](../models/bidnet/search-solicitations.md) | Find solicitations by keyword, state or category; pass a row's `id` and `kind` (or `detail_url`) to `get_solicitation`. | about $0.01 per call |
 
 ## Quick start
 

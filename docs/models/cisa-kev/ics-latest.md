@@ -2,13 +2,15 @@
 
 `cisa-kev/ics-latest` · data API · CISA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 What did CISA post or change for industrial control systems or medical devices this week?
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -84,40 +86,40 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 3,
-  "observed_at_ms": 1792790938392,
+  "count": 10,
+  "observed_at_ms": 1797196870942,
   "results": [
     {
-      "advisory_url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-295-01",
+      "advisory_url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-344-01",
       "countries": [
         "Worldwide"
       ],
-      "csaf_url": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsma-26-295-01.json",
-      "current_release_date": "2026-10-22T06:00:00.000000Z",
+      "csaf_url": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsma-26-344-01.json",
+      "current_release_date": "2026-12-10T06:00:00.000000Z",
       "cves": [
-        "CVE-2026-111594"
+        "CVE-2026-130825"
       ],
-      "id": "ICSMA-26-295-01",
-      "initial_release_date": "2026-10-22T06:00:00.000000Z",
+      "id": "ICSMA-26-344-01",
+      "initial_release_date": "2026-12-10T06:00:00.000000Z",
       "is_revision": false,
       "kind": "ics_medical",
       "max_cvss_v3": {
-        "base_score": 8.1,
+        "base_score": 7.5,
         "severity": "HIGH"
       },
       "products": [
-        "InterSystems Corporation InterSystems IRIS for Health: 2026.2.0.221"
+        "Mindray TE7 Max <=5.9.0"
       ],
       "sectors": [
         "Healthcare and Public Health"
       ],
-      "title": "InterSystems Corporation InterSystems IRIS for Health",
+      "title": "Mindray TE5, TE7, TE7 Max Ultrasound Machines",
       "vendors": [
-        "InterSystems Corporation"
+        "Mindray"
       ],
       "version": "1"
     }

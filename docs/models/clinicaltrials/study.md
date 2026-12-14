@@ -2,13 +2,15 @@
 
 `clinicaltrials/study` · data API · ClinicalTrials.gov · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You have an NCT number (from search, a pasted clinicaltrials.gov/study URL or elsewhere) and need the full protocol, eligibility, locations, outcomes or posted results.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -60,14 +62,11 @@ Same call via the path form: `POST /v1/api/clinicaltrials/study` with the body a
 
 ## Details
 
-Returns the complete study record for a clinical trial from ClinicalTrials.gov, including protocol specifications, eligibility criteria, study locations, and optional posted results. It requires either an NCT identifier or a full study URL to locate the record. You can optionally restrict the output to specific modules or sections to minimize payload size.
+One study record by NCT number (GET /api/v2/studies/{nctId}). Returns the raw registry record (protocolSection, derivedSection, documentSection, annotationSection; resultsSection only when include_results is true) plus the status dates lifted out. Use fields to request a subset of module or field pieces (e.g. ["StatusModule"]) and keep the response small.
 
-### Use cases
+### When to use
 
-- Fetch detailed patient eligibility criteria and study site locations for a specific trial identifier.
-- Parse the full study protocol and design specifications discovered via [clinicaltrials/search](/apis/clinicaltrials/search).
-- Extract posted clinical trial outcome measures and statistical results by enabling the results section.
-- Resolve study data directly from user-submitted clinicaltrials.gov links.
+You have an NCT number (from search, a pasted clinicaltrials.gov/study URL or elsewhere) and need the full protocol, eligibility, locations, outcomes or posted results.
 
 ### Request
 
@@ -91,49 +90,81 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "89fb55eaf79da7ce0569cea003632e98b6b6b77afdd39e5cf225db668f213a62",
-      "capability": "clinical-trials/study",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: nct_id: give nct_id or url",
-        "status": 400
+  "api_url": "https://clinicaltrials.gov/api/v2/studies/NCT05159778?fields=IdentificationModule,StatusModule,HasResults,NCTId",
+  "brief_title": "Phase 2 Study of Imprime PGG and Pembrolizumab in Patients With HR+/HER2- Metastatic Breast Cancer (mBCA)",
+  "completion_date": {
+    "date": "2023-04-12",
+    "type": "ACTUAL"
+  },
+  "has_results": false,
+  "nct_id": "NCT05159778",
+  "observed_at_ms": 1790705145940,
+  "overall_status": "COMPLETED",
+  "primary_completion_date": {
+    "date": "2023-03-22",
+    "type": "ACTUAL"
+  },
+  "record": {
+    "hasResults": false,
+    "protocolSection": {
+      "identificationModule": {
+        "briefTitle": "Phase 2 Study of Imprime PGG and Pembrolizumab in Patients With HR+/HER2- Metastatic Breast Cancer (mBCA)",
+        "nctId": "NCT05159778",
+        "officialTitle": "A Multicenter, Open-label, Phase 2 Study of Imprime PGG and Pembrolizumab in Patients With Metastatic Breast Cancer (mBCA) Who Have Progressed Through Prior ...",
+        "orgStudyIdInfo": {
+          "id": "PGG-BCA2121 / MK-3475-C99"
+        },
+        "organization": {
+          "class": "INDUSTRY",
+          "fullName": "HiberCell, Inc."
+        }
       },
-      "feedbackRef": "aG2oDFAJECQ",
-      "feedbackToken": "v1.WyI4OWZiNTVlYWY3OWRhN2NlMDU2OWNlYTAwMzYzMmU5OGI2YjZiNzdhZmRkMzllNWNmMjI1ZGI2NjhmMjEzYTYyIiwiY2xpbmljYWx0cmlhbHMtZ292IiwiY2xpbmljYWwtdHJpYWxzL3N0dWR5IiwxNz...",
-      "provider": "clinicaltrials-gov",
-      "providerRequestId": "6b0085fb-e0e5-4de9-a5a2-9c89b8c388b7",
-      "workflowRunId": "6b0085fb-e0e5-4de9-a5a2-9c89b8c388b7"
+      "statusModule": {
+        "completionDateStruct": {
+          "date": "2023-04-12",
+          "type": "ACTUAL"
+        },
+        "expandedAccessInfo": {
+          "hasExpandedAccess": false
+        },
+        "lastUpdatePostDateStruct": {
+          "date": "2023-06-22",
+          "type": "ACTUAL"
+        },
+        "lastUpdateSubmitDate": "2023-06-19",
+        "overallStatus": "COMPLETED",
+        "primaryCompletionDateStruct": {
+          "date": "2023-03-22",
+          "type": "ACTUAL"
+        },
+        "startDateStruct": {
+          "date": "2021-11-09",
+          "type": "ACTUAL"
+        },
+        "statusVerifiedDate": "2022-07",
+        "studyFirstPostDateStruct": {
+          "date": "2021-12-16",
+          "type": "ACTUAL"
+        },
+        "studyFirstSubmitDate": "2021-11-10",
+        "studyFirstSubmitQcDate": "2021-12-02"
+      }
     }
-  ],
-  "creditsCost": 0
+  },
+  "source_url": "https://clinicaltrials.gov/study/NCT05159778",
+  "start_date": {
+    "date": "2021-11-09",
+    "type": "ACTUAL"
+  }
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing the execution results or error details for the requested study lookup. |
-| `alexandria[].alexandriaId` | Hexadecimal string identifying the specific platform execution record. |
-| `alexandria[].capability` | Name of the invoked endpoint capability, such as 'clinical-trials/study'. |
-| `alexandria[].error.code` | Machine-readable error category string, returned when input validation fails. |
-| `alexandria[].error.message` | Human-readable description explaining why the study query failed validation. |
-| `alexandria[].error.status` | HTTP status code representing the error response, formatted as an integer. |
-| `alexandria[].provider` | Identifier string representing the underlying data source service. |
-| `alexandria[].workflowRunId` | UUID tracking the execution run of the request. |
-| `creditsCost` | Total integer balance consumed by executing the request. |
-
 ### Notes
 
-- You must supply exactly one target using either `nct_id` (matching format `^[Nn][Cc][Tt][0-9]{8}$`) or `url`; providing both or neither will result in a 400 error.
-- Posted results are omitted by default to reduce payload size; set `include_results` to `true` or specify `ResultsSection` in `fields` to include them.
-- To retrieve only timeline milestones instead of full protocols, use [clinicaltrials/study-dates](/apis/clinicaltrials/study-dates).
 - Data comes from ClinicalTrials.gov and is returned as the source publishes it.
 
 ### Pricing

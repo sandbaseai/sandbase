@@ -4,12 +4,12 @@ Call 6 Ballotpedia endpoints through SandBase with one API key: no separate acco
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`ballotpedia/ballot-measure-details`](../models/ballotpedia/ballot-measure-details.md) | After ballot_for_date or districts_for_coordinate, with a ballot measure id. | $0.01 per call |
-| [`ballotpedia/districts-for-coordinate`](../models/ballotpedia/districts-for-coordinate.md) | Coordinate to district identifiers and date-specific boundaries. | $0.01 per call |
-| [`ballotpedia/geocode-address`](../models/ballotpedia/geocode-address.md) | Start here when you have an address; every other function takes a coordinate or an id. | $0.01 per call |
-| [`ballotpedia/latest`](../models/ballotpedia/latest.md) | Polling Ballotpedia for new election coverage around the 2026 midterms: results reports, battleground and race analysis, ballot measure… | $0.002 per call |
-| [`ballotpedia/officeholders-for-coordinate`](../models/ballotpedia/officeholders-for-coordinate.md) | Who represents this location right now. | $0.01 per call |
-| [`ballotpedia/statewide-races`](../models/ballotpedia/statewide-races.md) | Questions like 'who is running for governor of New Hampshire', 'who is the Democratic nominee for NH governor', 'which candidates are on… | $0.01 per call |
+| [`ballotpedia/ballot-measure-details`](../models/ballotpedia/ballot-measure-details.md) | After ballot_for_date or districts_for_coordinate, with a ballot measure id. | about $0.01 per call |
+| [`ballotpedia/districts-for-coordinate`](../models/ballotpedia/districts-for-coordinate.md) | Coordinate to district identifiers and date-specific boundaries. | about $0.01 per call |
+| [`ballotpedia/geocode-address`](../models/ballotpedia/geocode-address.md) | Start here when you have an address; every other function takes a coordinate or an id. | about $0.01 per call |
+| [`ballotpedia/latest`](../models/ballotpedia/latest.md) | Polling Ballotpedia for new election coverage around the 2026 midterms: results reports, battleground and race analysis, ballot measure… | about $0.002 per call |
+| [`ballotpedia/officeholders-for-coordinate`](../models/ballotpedia/officeholders-for-coordinate.md) | Who represents this location right now. | about $0.01 per call |
+| [`ballotpedia/statewide-races`](../models/ballotpedia/statewide-races.md) | Questions like 'who is running for governor of New Hampshire', 'who is the Democratic nominee for NH governor', 'which candidates are on… | about $0.01 per call |
 
 ## Quick start
 

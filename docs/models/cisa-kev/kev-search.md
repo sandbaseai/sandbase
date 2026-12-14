@@ -2,13 +2,15 @@
 
 `cisa-kev/kev-search` · data API · CISA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You want every known exploited vulnerability for a vendor or product, those used by ransomware, those added or due in a date range, or the catalog page a user pasted.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -106,41 +108,41 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "catalog": {
-    "catalog_version": "2026.10.23",
-    "count": 1756,
-    "date_released": "2026-10-23T19:30:18.9209Z",
+    "catalog_version": "2026.12.11",
+    "count": 1826,
+    "date_released": "2026-12-11T20:18:40.5654Z",
     "title": "CISA Catalog of Known Exploited Vulnerabilities"
   },
-  "next_cursor": "2026-05-07.CVE-2026-6973",
-  "observed_at_ms": 1792790027239,
+  "next_cursor": "2026-11-25.CVE-2026-133311",
+  "observed_at_ms": 1797196872325,
   "results": [
     {
-      "cve_id": "CVE-2026-104935",
+      "cve_id": "CVE-2026-140097",
       "cwes": [
-        "CWE-290"
+        "CWE-116"
       ],
-      "date_added": "2026-10-13",
-      "due_date": "2026-10-16",
+      "date_added": "2026-12-11",
+      "due_date": "2026-12-14",
       "forensic_triage": "Yes",
       "known_ransomware_campaign_use": "Unknown",
       "note_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-104935"
+        "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7"
       ],
-      "notes": "https:/forums.ivanti.com/s/article/Security-Advisory-Ivanti-Connect-Secure-CVE-2026-104935 ; https://nvd.nist.gov/vuln/detail/CVE-2026-104935",
-      "product": "Connect Secure",
+      "notes": "This vulnerability could affect an open-source component, third-party library, protocol, or proprietary implementation that could be used by different produc...",
+      "product": "Vite",
       "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in N...",
-      "short_description": "Ivanti Connect Secure contains an authentication bypass by spoofing vulnerability that allows a remote unauthenticated attacker to execute arbitrary commands.",
-      "vendor_project": "Ivanti",
-      "vulnerability_name": "Ivanti Connect Secure Authentication Bypass by Spoofing Vulnerability"
+      "short_description": "Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module i...",
+      "vendor_project": "Vite",
+      "vulnerability_name": "Vite Improper Encoding or Escaping of Output Vulnerability"
     }
   ],
   "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-  "total_matches": 36
+  "total_matches": 1826
 }
 ```
 

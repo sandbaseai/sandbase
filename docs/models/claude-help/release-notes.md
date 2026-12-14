@@ -2,13 +2,15 @@
 
 `claude-help/release-notes` · data API · Claude Help Center · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To answer what changed in Claude and when: new features, model launches and plan changes since a date, or the latest release notes.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

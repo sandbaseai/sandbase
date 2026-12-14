@@ -2,13 +2,15 @@
 
 `delaware-corps/search` · data API · Delaware Division of Corporations · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You know an entity name or a Delaware file number and need the matching registrations and their file numbers; follow up with `entity` for the free details.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

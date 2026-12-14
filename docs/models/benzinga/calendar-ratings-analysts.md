@@ -2,13 +2,15 @@
 
 `benzinga/calendar-ratings-analysts` · data API · Benzinga · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.06 per call · **Modes:** sync
+**Price:** about $0.06 per call · **Modes:** sync
 
 Use to resolve an analyst by name, or to judge how accurate a particular analyst has been, and to get the id you then pass to calendar/ratings as parameters[analyst_id].
 
 ## Pricing
 
-- **$0.06 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.06)`
 
 ## Call it
 
@@ -96,21 +98,58 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "analyst_ratings_analyst": [
     {
-      "id": "<id>",
-      "name_full": "<name_full>",
-      "name_first": "<name_first>",
-      "name_last": "<name_last>",
-      "firm_id": "<firm_id>",
-      "firm_name": "<firm_name>",
-      "rank": {},
-      "ratings_accuracy": {},
-      "updated": 0
+      "firm_id": "6a99782c09a06000012646d5",
+      "firm_name": "StoneX",
+      "id": "6ad75eaed20ad83d41b07c3e",
+      "name_first": "Alex",
+      "name_full": "Alex Lavigne",
+      "name_last": "Lavigne",
+      "ratings_accuracy": {
+        "1m_average_return": "0.0",
+        "1m_smart_score": "1.64",
+        "1m_stdev": "0.0",
+        "1m_success_rate": "0.0",
+        "1y_average_return": "-43.31",
+        "1y_loss_count": 1,
+        "1y_smart_score": "16.98",
+        "1y_stdev": "0.0",
+        "1y_success_rate": "0.0",
+        "2y_average_return": "-43.31",
+        "2y_loss_count": 1,
+        "2y_smart_score": "13.9",
+        "2y_stdev": "0.0",
+        "2y_success_rate": "0.0",
+        "3m_average_return": "-43.31",
+        "3m_loss_count": 1,
+        "3m_smart_score": "20.14",
+        "3m_stdev": "0.0",
+        "3m_success_rate": "0.0",
+        "3y_average_return": "-43.31",
+        "3y_loss_count": 1,
+        "3y_smart_score": "11.37",
+        "3y_stdev": "0.0",
+        "3y_success_rate": "0.0",
+        "9m_average_return": "-43.31",
+        "9m_loss_count": 1,
+        "9m_smart_score": "17.65",
+        "9m_stdev": "0.0",
+        "9m_success_rate": "0.0",
+        "overall_average_return": "-43.31",
+        "overall_avg_return_percentile": "3.78",
+        "overall_loss_count": 1,
+        "overall_stdev": "0.0",
+        "overall_success_rate": "0.0",
+        "smart_score": "3.49",
+        "total_ratings": 1,
+        "total_ratings_percentile": "7.24"
+      },
+      "updated": 1797168420
     }
   ]
 }

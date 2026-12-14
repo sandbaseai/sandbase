@@ -2,13 +2,15 @@
 
 `amazon-br/offer` · data API · Amazon Brazil · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Get the featured buy-box offer for one Amazon.com.br ASIN or product URL: BRL price, list price and discount, stock state and text, seller and shipper, delivery promise and the other-offers summary.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -59,14 +61,11 @@ Same call via the path form: `POST /v1/api/amazon-br/offer` with the body above 
 
 ## Details
 
-This API retrieves featured buy-box offer details for an item on Amazon.com.br, including BRL pricing, list discounts, stock availability, seller and shipper identities, and delivery estimates. It requires either a 10-character `asin` or a direct Amazon.com.br product `url`. An optional boolean flag allows you to also retrieve the first page of secondary seller offers.
+Get the featured buy-box offer for one Amazon.com.br ASIN or product URL: BRL price, list price and discount, stock state and text, seller and shipper, delivery promise and the other-offers summary. Set include_other_offers to also read the first page of other sellers' offers from the public all-offers drawer.
 
-### Use cases
+### When to use
 
-- Track buy-box pricing adjustments, discounts, and winning merchant names on Amazon.com.br.
-- Monitor real-time inventory status and stock alert text for specified products.
-- Compare the featured buy-box offer against up to 10 secondary merchant listings.
-- Verify shipping fulfillment channels and estimated delivery dates across Amazon Brazil listings.
+Get the featured buy-box offer for one Amazon.com.br ASIN or product URL: BRL price, list price and discount, stock state and text, seller and shipper, delivery promise and the other-offers summary. Set include_other_offers to also read the first page of other sellers' offers from the public all-offers drawer.
 
 ### Request
 
@@ -89,45 +88,64 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "b399395ea65ad4056d2e1538c72bb13e9aefad565abe924b27a3d708db0edfda",
-      "capability": "products/offer",
-      "error": {
-        "code": "missing_option",
-        "message": "products/offer requires one of asin or url.",
-        "status": 400
-      },
-      "feedbackRef": "akZPZwsEoR7",
-      "feedbackToken": "v1.WyJiMzk5Mzk1ZWE2NWFkNDA1NmQyZTE1MzhjNzJiYjEzZTlhZWZhZDU2NWFiZTkyNGIyN2EzZDcwOGRiMGVkZmRhIiwiYW1hem9uLWNvbS1iciIsInByb2R1Y3RzL29mZmVyIiwxNzk3MTY3NzI1XQ.bOj...",
-      "provider": "amazon-com-br"
-    }
-  ],
-  "creditsCost": 0
+  "asin": "8550801488",
+  "availability_text": "Em estoque",
+  "country": "BR",
+  "delivery_date_text": "Sexta-feira, 23 de Outubro",
+  "delivery_price_text": "GRÁTIS",
+  "delivery_text": "Entrega GRÁTIS Sexta-feira, 23 de Outubro no seu primeiro pedido",
+  "fulfilled_by_amazon": true,
+  "in_stock": true,
+  "list_price": {
+    "amount": 79.9,
+    "currency": "BRL",
+    "display": "R$ 79,90"
+  },
+  "observed_at_ms": 1792380346525,
+  "offer_state": "featured_offer",
+  "other_offers": {
+    "count": 10,
+    "offers": [
+      {
+        "condition": "Usado - Bom",
+        "delivery_text": "Entrega GRÁTIS Sexta-feira, 23 de Outubro. Se pedir dentro de 6 hrs 34 mins.",
+        "fulfilled_by_amazon": true,
+        "price": {
+          "amount": 39.5,
+          "currency": "BRL",
+          "display": "R$ 39,50"
+        },
+        "seller": "Estação Cultural Americana",
+        "seller_id": "A2PWREFGX3TU7P",
+        "ships_from": "Amazon",
+        "sold_by_amazon": false
+      }
+    ],
+    "total_count": 130
+  },
+  "other_offers_text": "Comparar outras 131 ofertas a partir de R$39,50 Entrega GRÁTIS.",
+  "price": {
+    "amount": 44.18,
+    "currency": "BRL",
+    "display": "R$ 44,18"
+  },
+  "savings_percent": null,
+  "secondary_delivery_text": null,
+  "seller": "Amazon.com.br",
+  "seller_id": null,
+  "ships_from": "Amazon.com.br",
+  "sold_by_amazon": true,
+  "title": "Pai rico, pai pobre: Edição de 20 anos atualizada e ampliada",
+  "url": "https://www.amazon.com.br/dp/8550801488"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | Array containing execution results, metadata, and offer payloads or error objects. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier assigned to the execution call. |
-| `alexandria[].capability` | The specific capability endpoint executed, such as 'products/offer'. |
-| `alexandria[].error.code` | Machine-readable string identifying the error condition when a request fails. |
-| `alexandria[].error.message` | Human-readable explanation of why the query could not be completed. |
-| `alexandria[].error.status` | Numeric HTTP-style error code returned by the capability processor. |
-| `alexandria[].provider` | Identifier of the platform and regional marketplace queried, such as 'amazon-com-br'. |
-
 ### Notes
 
-- Requests require either a 10-character `asin` (or ISBN-10) or a standard HTTPS `url` pointing to an Amazon.com.br product page.
-- Setting `include_other_offers` to true retrieves up to 10 additional competitor offers from the public drawer in addition to the buy-box offer.
-- For static product attributes and specifications without live offer information, consider using [amazon-br/product](/apis/amazon-br/product).
 - Data comes from Amazon Brazil and is returned as the source publishes it.
 
 ### Pricing

@@ -2,13 +2,15 @@
 
 `cme-group/trading-hours-search` · data API · CME Group · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To find CME products (including options, which product_search omits) and their trading hours for a date window in one call, or to discover product ids for trading_hours_by_product.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -106,54 +108,54 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "asset_class_id": null,
-  "cleared_as": "Futures",
-  "count": 7,
+  "cleared_as": null,
+  "count": 20,
   "exchange": null,
-  "from": "2026-11-25",
+  "from": "2026-10-11",
   "next_page": 2,
-  "observed_at_ms": 1793970954232,
+  "observed_at_ms": 1797196879593,
   "page": 1,
-  "page_size": 7,
-  "page_total": 3,
+  "page_size": 20,
+  "page_total": 201,
   "products": [
     {
-      "cleared_as": "Futures",
-      "contract_spec_url": "https://www.cmegroup.com/markets/metals/precious/gold_contract_specifications.html",
-      "event_day_count": 3,
-      "globex": "GC",
-      "name": "Gold Futures",
-      "product_group": "GC",
-      "product_id": 437,
+      "cleared_as": "Options",
+      "contract_spec_url": "https://www.cmegroup.com/markets/interest-rates/stirs/three-month-sofr_contractSpecs_options.html?optionProductId=8849",
+      "event_day_count": 1,
+      "globex": "SR3",
+      "name": "Options on Three-Month SOFR Futures",
+      "product_group": "JE",
+      "product_id": 8849,
       "schedules": [
         {
-          "event_count": 3,
-          "event_date": "2026-11-25",
+          "event_count": 2,
+          "event_date": "2026-10-11",
           "events": [
             {
-              "at": "2026-11-25T16:00:00-06:00",
+              "at": "2026-10-11T16:00:00-05:00",
               "time": "16:00",
-              "trading_date": "2026-11-25",
-              "type": "closed"
+              "trading_date": "2026-10-12",
+              "type": "preopen"
             }
           ],
-          "group_code": "GC"
+          "group_code": "JE"
         }
       ]
     }
   ],
-  "query": "gold",
+  "query": null,
   "sort": "most-active",
   "sort_ascending": true,
   "source_url": "https://www.cmegroup.com/trading-hours.html",
   "sub_group_id": null,
   "timezone": "America/Chicago",
-  "to": "2026-11-27",
-  "total": 17
+  "to": "2026-10-11",
+  "total": 4003
 }
 ```
 

@@ -2,13 +2,15 @@
 
 `ashby/jobs` · data API · Ashby · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Start here with a board slug to enumerate openings.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -67,14 +69,11 @@ Same call via the path form: `POST /v1/api/ashby/jobs` with the body above minus
 
 ## Details
 
-Returns all active job postings published on an organization's Ashby job board, including location details, publish dates, application links, and salary compensation tiers. Requests require either the job board slug or the full Ashby board URL. Results can be filtered by keyword, department, team, workplace type, or remote status and paginated via limit and offset parameters.
+Every listed posting on an employer's Ashby board from the public Posting API (GET api.ashbyhq.com/posting-api/job-board/<board>?includeCompensation=true, unpaginated upstream), served in pages of per_page with optional case-insensitive filters (keyword over title, department, team, location, employment_type, workplace_type, remote) applied by this program. Each item carries the primary and secondary locations with their postal-address fragments, post date, job and apply URLs, and the employer's published compensation (tiers with numeric salary components). Descriptions are left to job.
 
-### Use cases
+### When to use
 
-- Enumerate all open roles for an employer using their Ashby board slug.
-- Filter an organization's job openings by department, employment type, or remote eligibility.
-- Retrieve published salary and compensation tier breakdowns across an employer's open roles.
-- Build a job search interface that queries positions matching title keywords and geographic locations.
+Start here with a board slug to enumerate openings. Pass next_page back as page. Use job for the description, compensation philosophy and deadline of one posting.
 
 ### Request
 
@@ -105,47 +104,105 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "api_version": "1",
+  "board": "ashby",
+  "board_url": "https://jobs.ashbyhq.com/ashby",
+  "count": 3,
+  "filters": {
+    "department": null,
+    "employment_type": null,
+    "keyword": null,
+    "location": null,
+    "remote": null,
+    "team": null,
+    "workplace_type": null
+  },
+  "items": [
     {
-      "alexandriaId": "9768cbe36ca6e65e9d2ecc25b91f404f437be83ec0fdc171fec8d5ca3d106947",
-      "capability": "jobs/jobs",
-      "error": {
-        "code": "missing_option",
-        "message": "jobs/jobs requires one of board or url.",
-        "status": 400
+      "address": {
+        "country": "European Union",
+        "locality": null,
+        "postal_code": null,
+        "region": null
       },
-      "feedbackRef": "aPyUjd6pHPT",
-      "feedbackToken": "v1.WyI5NzY4Y2JlMzZjYTZlNjVlOWQyZWNjMjViOTFmNDA0ZjQzN2JlODNlYzBmZGMxNzFmZWM4ZDVjYTNkMTA2OTQ3IiwiYXNoYnlocS1jb20iLCJqb2JzL2pvYnMiLDE3OTcxNTA1MjNd.pDIrRNqc1sYr-...",
-      "provider": "ashbyhq-com"
+      "apply_url": "https://jobs.ashbyhq.com/ashby/7458d4e9-da2e-47bd-98cb-adfda43d42b2/application",
+      "compensation": {
+        "salary_summary": "€110K - €185K",
+        "summary_components": [
+          {
+            "currency": "EUR",
+            "id": null,
+            "interval": "1 YEAR",
+            "max_value": null,
+            "min_value": null,
+            "summary": null,
+            "type": "Bonus"
+          }
+        ],
+        "tier_summary": "€110K – €185K • Offers Equity • Offers Bonus",
+        "tiers": [
+          {
+            "additional_information": null,
+            "components": [
+              {
+                "currency": "EUR",
+                "id": "04679796-e0e4-4d9b-a5c0-0cad3ff8ae95",
+                "interval": "1 YEAR",
+                "max_value": null,
+                "min_value": null,
+                "summary": "Offers Bonus",
+                "type": "Bonus"
+              }
+            ],
+            "id": "f1284fac-20e9-4ed0-9a10-776d526a636c",
+            "tier_summary": "€110K – €185K • Offers Equity • Offers Bonus",
+            "title": "EU"
+          }
+        ]
+      },
+      "department": "Engineering",
+      "employment_type": "FullTime",
+      "id": "7458d4e9-da2e-47bd-98cb-adfda43d42b2",
+      "is_listed": true,
+      "is_remote": true,
+      "job_url": "https://jobs.ashbyhq.com/ashby/7458d4e9-da2e-47bd-98cb-adfda43d42b2",
+      "location": "Remote - European Union",
+      "published_at": "2024-03-04T14:29:08.532+00:00",
+      "secondary_locations": [
+        {
+          "address": {
+            "country": "Spain",
+            "locality": "Spain",
+            "postal_code": null,
+            "region": "Spain"
+          },
+          "location": "Spain"
+        }
+      ],
+      "show_compensation": true,
+      "team": "EMEA Engineering",
+      "title": "Engineering Manager - EU",
+      "workplace_type": "Remote"
     }
   ],
-  "creditsCost": 0
+  "matched": 66,
+  "next_page": 2,
+  "observed_at_ms": 1790495438635,
+  "page": 1,
+  "per_page": 3,
+  "source": "ashbyhq.com",
+  "source_url": "https://api.ashbyhq.com/posting-api/job-board/ashby?includeCompensation=true",
+  "total": 66,
+  "total_pages": 22
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of execution result items or error reports returned for the request. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the specific API execution record. |
-| `alexandria[].capability` | Identifier of the API endpoint or operation that handled the request, such as 'jobs/jobs'. |
-| `alexandria[].error` | Error container object present when the request fails validation or processing. |
-| `alexandria[].error.code` | Machine-readable string error code indicating the failure reason, such as 'missing_option'. |
-| `alexandria[].error.message` | Human-readable explanation of why the API request failed validation. |
-| `alexandria[].error.status` | HTTP status code corresponding to the error, formatted as an integer. |
-| `alexandria[].provider` | Identifier of the service provider target, such as 'ashbyhq-com'. |
-
 ### Notes
 
-- Exactly one of 'board' or 'url' must be supplied; submitting neither returns a 400 'missing_option' error.
-- Pagination is 1-based using the 'page' parameter, and 'per_page' accepts values up to 1000 to fetch an entire board in a single call.
-- Valid values for 'employment_type' are FullTime, PartTime, Intern, Contract, and Temporary, while 'workplace_type' accepts Remote, Hybrid, or OnSite.
-- Use [ashby/job](/apis/ashby/job) to retrieve the full job description, deadline, and compensation philosophy for a single posting.
 - Data comes from Ashby and is returned as the source publishes it.
 
 ### Pricing

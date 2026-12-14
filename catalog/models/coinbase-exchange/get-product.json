@@ -42,8 +42,10 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.01
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
   },
   "readme": "# Coinbase Exchange Get Product API\n\nOne trading pair's definition (`GET /products/{product_id}`): base and quote currency, price and size increments, minimum order funds, status and trading flags. Unknown ids are `not_found`.\n\n## When to use\n\nValidate a product id or read its tick sizes before interpreting prices and sizes.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/coinbase-exchange/get-product\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"product_id\": \"BASE-QUOTE\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `product_id` | string | Yes | Trading pair id `BASE-QUOTE` as listed by `list_products`, e.g. `BTC-USD`, `USELESS-USD`. Case-insensitive; the canonical upper-case id is returned. Pattern: ^[A-Za-z0-9]{1,20}-[A-Za-z0-9]{1,20}$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"auction_mode\": false,\n  \"base_currency\": \"BTC\",\n  \"base_increment\": \"0.00000001\",\n  \"cancel_only\": false,\n  \"display_name\": \"BTC-USD\",\n  \"fx_stablecoin\": false,\n  \"high_bid_limit_percentage\": null,\n  \"id\": \"BTC-USD\",\n  \"limit_only\": false,\n  \"margin_enabled\": false,\n  \"max_slippage_percentage\": \"0.02000000\",\n  \"min_market_funds\": \"1\",\n  \"observed_at_ms\": 1790268775997,\n  \"post_only\": false,\n  \"quote_currency\": \"USD\",\n  \"quote_increment\": \"0.01\",\n  \"source_url\": \"https://api.exchange.coinbase.com/products/BTC-USD\",\n  \"status\": \"online\",\n  \"status_message\": null,\n  \"trading_disabled\": false,\n  \"url\": \"https://api.exchange.coinbase.com/products/BTC-USD\"\n}\n```\n\n## Notes\n\n- Data comes from Coinbase Exchange and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/coinbase-exchange/get-product",

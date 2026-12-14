@@ -2,13 +2,15 @@
 
 `cargurus/model-owner-reviews` · data API · CarGurus · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Research on a model's owner satisfaction, keyed by the model_id of a search result or suggestion.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -61,14 +63,11 @@ Same call via the path form: `POST /v1/api/cargurus/model-owner-reviews` with th
 
 ## Details
 
-This API retrieves recent CarGurus owner reviews for a specific vehicle model. Requests require an entity_id parameter corresponding to the model's CarGurus ontology identifier. Aggregated rating summaries and distributions currently return null or empty values.
+Latest owner reviews for one CarGurus model (entity id d<n>) as the site shows them. The site no longer serves the rating summary, so total_ratings, average_rating and rating_counts are null and ratings_by_year is empty unless it returns. A model the site does not know is not_found.
 
-### Use cases
+### When to use
 
-- Evaluating user satisfaction and sentiment for a specific vehicle model based on real owner reviews.
-- Displaying customer feedback on vehicle detail pages alongside listings discovered through cargurus/search-listings.
-- Comparing qualitative feedback across competing vehicle models identified via cargurus/list-models.
-- Monitoring common mechanical or ergonomic complaints reported by vehicle owners across model years.
+Research on a model's owner satisfaction, keyed by the model_id of a search result or suggestion.
 
 ### Request
 
@@ -89,48 +88,34 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "average_rating": null,
+  "count": 5,
+  "entity_id": "d292",
+  "observed_at_ms": 1794096000000,
+  "rating_counts": null,
+  "ratings_by_year": [],
+  "reviews": [
     {
-      "alexandriaId": "3f5dfeaa96df883708b4c90aa5f0c0c644ee95ddc3693e05cc0c750cfe7c4705",
-      "capability": "vehicles/model_owner_reviews",
-      "error": {
-        "code": "invalid_option",
-        "message": "cargurus-com/model_owner_reviews: data/entity_id must match pattern \"^d[0-9]{1,9}$\".",
-        "status": 400
-      },
-      "feedbackRef": "aVoZsAhaHF5",
-      "feedbackToken": "v1.WyIzZjVkZmVhYTk2ZGY4ODM3MDhiNGM5MGFhNWYwYzBjNjQ0ZWU5NWRkYzM2OTNlMDVjYzBjNzUwY2ZlN2M0NzA1IiwiY2FyZ3VydXMtY29tIiwidmVoaWNsZXMvbW9kZWxfb3duZXJfcmV2aWV3cyIsMT...",
-      "provider": "cargurus-com"
+      "author": "Jaime M",
+      "content": "I absolutely love my 2021 Toyota Camry. From the moment I got it, I honestly fell in love with it. The car looks sporty and modern, but at the same time it’s...",
+      "posted_at_ms": 1775192895000,
+      "rating": 5,
+      "review_id": 370050,
+      "title": "Review",
+      "vehicle": "2021 Toyota SE FWD"
     }
   ],
-  "creditsCost": 0
+  "source_url": "https://www.cargurus.com/search/resource/auto-show/user-reviews?entityId=d292",
+  "total_ratings": null
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | List containing the execution results and metadata for the requested model review capability. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier assigned to the execution task. |
-| `alexandria[].capability` | Identifier of the specific vendor feature invoked, such as 'vehicles/model_owner_reviews'. |
-| `alexandria[].error` | Object containing details if the request failed or if parameters failed validation. |
-| `alexandria[].error.code` | Machine-readable error category, such as 'invalid_option'. |
-| `alexandria[].error.message` | Human-readable description explaining the reason for the validation or processing failure. |
-| `alexandria[].error.status` | HTTP status code representing the error state, such as 400 for bad requests. |
-| `alexandria[].provider` | Code identifier for the platform handling the data lookup, e.g., 'cargurus-com'. |
-| `creditsCost` | Integer indicating the total balance charged for executing the API call. |
-
 ### Notes
 
-- The entity_id must strictly match the regex pattern ^d[0-9]{1,9}$ (such as d292 for a Toyota Camry); identifiers starting with other letters will result in a 400 error.
-- Model identifiers can be retrieved in advance using [cargurus/list-models](/apis/cargurus/list-models) or [cargurus/suggest-vehicles](/apis/cargurus/suggest-vehicles).
-- If the provided entity_id is not recognized by the source, the response status returns as not_found.
-- Rating summaries, including total_ratings, average_rating, and rating_counts, are currently returned as null by the underlying source.
 - Data comes from CarGurus and is returned as the source publishes it.
 
 ### Pricing

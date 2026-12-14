@@ -2,13 +2,15 @@
 
 `benzinga/signals-options-activity` · data API · Benzinga · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.09 per call · **Modes:** sync
+**Price:** about $0.09 per call · **Modes:** sync
 
 Use for positioning: large directional bets before a catalyst.
 
 ## Pricing
 
-- **$0.09 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.09)`
 
 ## Call it
 
@@ -98,39 +100,27 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "option_activity": [
     {
-      "id": "<id>",
-      "date": "<date>",
-      "time": "<time>",
-      "ticker": "<ticker>",
-      "exchange": "<exchange>",
-      "underlying_type": "<underlying_type>",
-      "underlying_price": "<underlying_price>",
-      "option_symbol": "<option_symbol>",
-      "put_call": "<put_call>",
-      "strike_price": "<strike_price>",
-      "date_expiration": "<date_expiration>",
-      "option_activity_type": "<option_activity_type>",
-      "sentiment": "<sentiment>",
-      "aggressor_ind": "<aggressor_ind>",
-      "execution_estimate": "<execution_estimate>",
-      "price": "<price>",
-      "bid": "<bid>",
-      "ask": "<ask>",
-      "midpoint": "<midpoint>",
-      "size": "<size>",
-      "cost_basis": "<cost_basis>",
-      "trade_count": 0,
-      "open_interest": "<open_interest>",
-      "volume": "<volume>",
-      "description": "<description>",
-      "description_extended": "<description_extended>",
-      "updated": 0
+      "date": "2026-12-11",
+      "date_expiration": "2028-06-16",
+      "exchange": "NASDAQ",
+      "id": "6b1c6c89a0c589620658096a",
+      "option_activity_type": "TRADE",
+      "option_symbol": "MU280616P00470000",
+      "put_call": "PUT",
+      "sentiment": "BEARISH",
+      "strike_price": "470.00",
+      "ticker": "MU",
+      "time": "16:35:05",
+      "trade_count": 1,
+      "underlying_type": "STOCK",
+      "updated": 1797024905,
+      "volume": "100"
     }
   ]
 }

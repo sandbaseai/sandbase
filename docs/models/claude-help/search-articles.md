@@ -2,13 +2,15 @@
 
 `claude-help/search-articles` · data API · Claude Help Center · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To find the Claude Help Center article that answers a question about Claude plans and what they include, billing, seats, promotional or API credits, usage and length limits, rate limits, SSO and SCIM, privacy, Claude…
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

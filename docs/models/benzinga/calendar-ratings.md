@@ -2,13 +2,15 @@
 
 `benzinga/calendar-ratings` · data API · Benzinga · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.06 per call · **Modes:** sync
+**Price:** about $0.06 per call · **Modes:** sync
 
 Use for how analysts have moved on a stock: upgrades, downgrades, initiations and target changes.
 
 ## Pricing
 
-- **$0.06 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.06)`
 
 ## Call it
 
@@ -106,39 +108,38 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "ratings": [
     {
-      "id": "<id>",
-      "ticker": "<ticker>",
-      "exchange": "<exchange>",
-      "name": "<name>",
-      "cusip": "<cusip>",
-      "isin": "<isin>",
-      "date": "<date>",
-      "time": "<time>",
-      "analyst": "<analyst>",
-      "analyst_id": "<analyst_id>",
-      "analyst_name": "<analyst_name>",
-      "firm_id": "<firm_id>",
-      "action_company": "<action_company>",
-      "action_pt": "<action_pt>",
-      "rating_prior": "<rating_prior>",
-      "rating_current": "<rating_current>",
-      "pt_prior": "<pt_prior>",
-      "pt_current": "<pt_current>",
-      "adjusted_pt_prior": "<adjusted_pt_prior>",
-      "adjusted_pt_current": "<adjusted_pt_current>",
-      "currency": "<currency>",
-      "importance": 0,
-      "notes": "<notes>",
-      "url": "<url>",
-      "url_calendar": "<url_calendar>",
-      "url_news": "<url_news>",
-      "updated": 0
+      "action_company": "Maintains",
+      "action_pt": "Lowers",
+      "adjusted_pt_current": "55.00",
+      "adjusted_pt_prior": "60.00",
+      "analyst": "Jefferies",
+      "analyst_id": "58a724eb43eaaa00011d80c5",
+      "analyst_name": "Chris LaFemina",
+      "currency": "USD",
+      "date": "2026-12-11",
+      "exchange": "NYSE",
+      "firm_id": "6065ca27a93f970001f2c7fe",
+      "id": "6b1c67d3a0c589620658092f",
+      "importance": 3,
+      "name": "Alcoa",
+      "notes": "",
+      "pt_current": "55.0000",
+      "pt_pct_change": "-8.33",
+      "pt_prior": "60.0000",
+      "rating_current": "Buy",
+      "rating_prior": "Buy",
+      "ticker": "AA",
+      "time": "16:14:59",
+      "updated": 1797023722,
+      "url": "https://www.benzinga.com/quote/AA/analyst-ratings",
+      "url_calendar": "https://www.benzinga.com/quote/AA/analyst-ratings",
+      "url_news": "https://www.benzinga.com/stock-articles/AA/analyst-ratings"
     }
   ]
 }

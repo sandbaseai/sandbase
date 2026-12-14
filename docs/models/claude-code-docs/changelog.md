@@ -2,13 +2,15 @@
 
 `claude-code-docs/changelog` · data API · Claude Code Docs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To check when a Claude Code feature, flag or fix shipped, or what changed since a given version.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

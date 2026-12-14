@@ -47,8 +47,10 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.112
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.112)",
+    "formula_variables": [],
+    "reference_price": 0.112
   },
   "readme": "# Adyntel Tiktok Ads Company API\n\nBrand ads in brand_ads. The page also has handle, advertiser_data, and continuation_tokens. influencers is present only when influencer_ads was true.\n\n## When to use\n\nRead TikTok brand ads for a company domain. 5 credits when brand ads come back, or 10 when influencer_ads is true and ads come back. HTTP 204 and a page with no ads cost nothing. The next-page token is returned but is not sent back on this call.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/adyntel/tiktok-ads-company\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"company_domain\": \"gymshark\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company_domain` | string | Yes | The brand's own hostname, such as gymshark.com. tiktok.com is rejected. |\n| `influencer_ads` | boolean | No | When true, also return influencers posting sponsored content, each with a sample ad. Costs one extra credit when any ads come back. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"brand_ads\": [\n    {\n      \"aweme_id\": \"<aweme_id>\",\n      \"url\": \"<url>\",\n      \"desc\": \"<desc>\",\n      \"is_ad\": false,\n      \"region\": \"<region>\",\n      \"stats\": {}\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Adyntel and is returned as the source publishes it.\n\n## Pricing\n\n$0.112 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/adyntel/tiktok-ads-company",

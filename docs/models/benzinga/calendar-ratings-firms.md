@@ -2,13 +2,15 @@
 
 `benzinga/calendar-ratings-firms` · data API · Benzinga · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.06 per call · **Modes:** sync
+**Price:** about $0.06 per call · **Modes:** sync
 
 Use to enumerate the covering firms or to turn a firm name into the id that calendar/ratings filters on as parameters[firm_id].
 
 ## Pricing
 
-- **$0.06 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.06)`
 
 ## Call it
 
@@ -90,17 +92,14 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "analyst_ratings_firm": [
     {
-      "id": "<id>",
-      "name": "<name>",
-      "currency": "<currency>",
-      "homepage": "<homepage>",
-      "updated": 0
+      "id": "6ae434f938f31cbf68ffa25b",
+      "name": "Z2 Capital, LLC"
     }
   ]
 }

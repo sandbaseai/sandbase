@@ -2,13 +2,15 @@
 
 `ballotpedia/districts-for-coordinate` · data API · Ballotpedia · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Coordinate to district identifiers and date-specific boundaries.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -65,14 +67,11 @@ Same call via the path form: `POST /v1/api/ballotpedia/districts-for-coordinate`
 
 ## Details
 
-This API returns all political districts covering a specific geographic coordinate across federal, state, municipal, judicial, and school levels. It takes a latitude and longitude pair in decimal degrees and can optionally return historical election districts dating back to 2022. The output provides boundaries aligned to election dates alongside a deduplicated list of districts.
+Every political district Ballotpedia places a coordinate in, per election date: federal, state, congressional, state legislative, county, county subdivision, city/town, city council ward, school district, judicial district and their subdivisions. Districts are listed per election (boundaries as they applied on that date) and as a deduplicated set with the election dates each district appears on. Upcoming elections only by default; include_historical adds every election since 2022.
 
-### Use cases
+### When to use
 
-- Identify all voting districts—such as congressional, state legislative, and school board—that apply to a specific latitude and longitude.
-- Retrieve upcoming election dates associated with a coordinate to query subsequent ballot and candidate details.
-- Inspect redistricting changes by retrieving historical boundary assignments for elections since 2022.
-- Confirm municipal and judicial district jurisdictions for local voter turnout tools.
+Coordinate to district identifiers and date-specific boundaries. Use the election dates returned here as input to ballot_for_date.
 
 ### Request
 
@@ -95,67 +94,55 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "district_count": 11,
+  "districts": [
     {
-      "alexandriaId": "a70e54feb0beb0257472cfaff88585f7519e80b93780b4597a265da378e646ed",
-      "capability": "districts/districts_for_coordinate",
-      "error": {
-        "code": "not_found",
-        "message": "Ballotpedia has no district coverage at lat 10, long 10 (outside the US or unmapped)",
-        "status": 404
-      },
-      "feedbackRef": "a_5ZK4B5-T7",
-      "feedbackToken": "v1.WyJhNzBlNTRmZWIwYmViMDI1NzQ3MmNmYWZmODg1ODVmNzUxOWU4MGI5Mzc4MGI0NTk3YTI2NWRhMzc4ZTY0NmVkIiwiYmFsbG90cGVkaWEtb3JnIiwiZGlzdHJpY3RzL2Rpc3RyaWN0c19mb3JfY29vcm...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
-        }
-      },
-      "provider": "ballotpedia-org",
-      "providerRequestId": "c4bcbc26-f584-4297-b770-cc24d0bdad2e",
-      "workflowRunId": "c4bcbc26-f584-4297-b770-cc24d0bdad2e"
+      "election_dates": [
+        "2022-11-08"
+      ],
+      "id": 430,
+      "name": "Wisconsin District 2",
+      "precise_boundary": true,
+      "type": "Congress"
     }
   ],
-  "creditsCost": 0
+  "election_count": 14,
+  "elections": [
+    {
+      "candidate_lists_complete": true,
+      "date": "2022-11-08",
+      "districts": [
+        {
+          "ballot_measure_count": 3,
+          "id": 13889,
+          "name": "Dane",
+          "precise_boundary": true,
+          "race_count": 2,
+          "type": "County"
+        }
+      ]
+    }
+  ],
+  "include_historical": true,
+  "lat": 43.07545298388,
+  "long": -89.388080960786,
+  "observed_at_ms": 1790230413569,
+  "polling_place_locator_url": "https://myvote.wi.gov/en-us/Find-My-Polling-Place",
+  "source_url": "https://api4.ballotpedia.org/myvote_redistricting_with_historical?long=-89.388080960786&lat=43.07545298388&include_volunteer=true&include_historical=true",
+  "state": {
+    "abbreviation": "WI",
+    "id": 562,
+    "name": "Wisconsin"
+  }
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of response objects containing operation results, errors, and provider metadata. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the specific API execution record. |
-| `alexandria[].capability` | Name of the capability executed, such as districts/districts_for_coordinate. |
-| `alexandria[].error.code` | Short machine-readable error classification string, such as not_found. |
-| `alexandria[].error.message` | Human-readable description explaining why the district lookup failed. |
-| `alexandria[].error.status` | HTTP status code integer representing the error state, such as 404. |
-| `alexandria[].provider` | Slug identifier of the upstream data provider handling the query. |
-| `alexandria[].providerRequestId` | UUID tracking the query across the provider system. |
-
 ### Notes
 
-- Coordinates must be supplied as decimal degrees (WGS84) in the `lat` and `long` parameters.
-- If starting with a physical street address, convert it to coordinates first using [ballotpedia/geocode-address](/apis/ballotpedia/geocode-address).
-- Setting `include_historical` to true expands the result to cover past district boundaries and election dates dating back to 2022.
 - Data comes from Ballotpedia and is returned as the source publishes it.
 
 ### Pricing

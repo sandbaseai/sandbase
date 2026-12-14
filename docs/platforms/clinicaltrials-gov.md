@@ -4,11 +4,11 @@ Call 5 ClinicalTrials.gov endpoints through SandBase with one API key: no separa
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`clinicaltrials/field-values`](../models/clinicaltrials/field-values.md) | You need the valid values of a registry field or the distribution of a field across all studies. | $0.01 per call |
-| [`clinicaltrials/search`](../models/clinicaltrials/search.md) | Discover NCT numbers for a topic before calling study or study_dates; list trials by sponsor, status or location. | $0.01 per call |
-| [`clinicaltrials/study`](../models/clinicaltrials/study.md) | You have an NCT number (from search, a pasted clinicaltrials.gov/study URL or elsewhere) and need the full protocol, eligibility,… | $0.01 per call |
-| [`clinicaltrials/study-dates`](../models/clinicaltrials/study-dates.md) | You already have NCT numbers and need to know whether their start and primary completion dates are actual or estimated, or their current… | $0.01 per call |
-| [`clinicaltrials/suggest`](../models/clinicaltrials/suggest.md) | Normalize a drug, condition, sponsor or facility name to the spelling the registry uses before searching. | $0.01 per call |
+| [`clinicaltrials/field-values`](../models/clinicaltrials/field-values.md) | You need the valid values of a registry field or the distribution of a field across all studies. | about $0.01 per call |
+| [`clinicaltrials/search`](../models/clinicaltrials/search.md) | Discover NCT numbers for a topic before calling study or study_dates; list trials by sponsor, status or location. | about $0.01 per call |
+| [`clinicaltrials/study`](../models/clinicaltrials/study.md) | You have an NCT number (from search, a pasted clinicaltrials.gov/study URL or elsewhere) and need the full protocol, eligibility,… | about $0.01 per call |
+| [`clinicaltrials/study-dates`](../models/clinicaltrials/study-dates.md) | You already have NCT numbers and need to know whether their start and primary completion dates are actual or estimated, or their current… | about $0.01 per call |
+| [`clinicaltrials/suggest`](../models/clinicaltrials/suggest.md) | Normalize a drug, condition, sponsor or facility name to the spelling the registry uses before searching. | about $0.01 per call |
 
 ## Quick start
 

@@ -2,13 +2,15 @@
 
 `cme-group/fedwatch-meetings` · data API · CME Group · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Start here for market-implied probabilities of the next FOMC rate decision and the list of meeting dates to pass to fedwatch_probability_history.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -70,40 +72,40 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "data_as_of": "6 Nov 2026 04:47:00 CT",
-  "data_as_of_iso": "2026-11-06T16:47:00-06:00",
+  "data_as_of": "13 Dec 2026 03:07:48 CT",
+  "data_as_of_iso": "2026-12-13T15:07:48-06:00",
   "meetings": [
     {
       "index": 0,
-      "label": "9 Dec26",
-      "meeting_date": "2026-12-09",
+      "label": "27 Jan27",
+      "meeting_date": "2027-01-27",
       "selected": true
     }
   ],
   "note": "1/1/2028 and forward are projected meeting dates",
-  "observed_at_ms": 1794005971169,
+  "observed_at_ms": 1797196874863,
   "selected_meeting": {
     "comparison_dates": {
-      "one_day": "2026-11-05",
-      "one_month": "2026-10-06",
-      "one_week": "2026-10-30"
+      "one_day": "2026-12-11",
+      "one_month": "2026-11-13",
+      "one_week": "2026-12-04"
     },
-    "contract": "ZQZ6",
-    "current_target_range_bps": "375-400",
-    "expires": "2026-12-31",
+    "contract": "ZQF7",
+    "current_target_range_bps": "400-425",
+    "expires": "2027-01-29",
     "index": 0,
-    "meeting_date": "2026-12-09",
-    "mid_price": 95.9825,
-    "prior_open_interest": 310608,
-    "prior_volume": 45622,
+    "meeting_date": "2027-01-27",
+    "mid_price": 95.8375,
+    "prior_open_interest": 593023,
+    "prior_volume": 89388,
     "probabilities_pct": {
       "ease": 0,
-      "hike": 78,
-      "no_change": 22
+      "hike": 82.7,
+      "no_change": 17.3
     },
     "target_rates": [
       {
@@ -111,7 +113,7 @@ Example response published by the data provider, trimmed: lists keep their first
         "now_pct": null,
         "one_day_pct": null,
         "one_month_pct": 0,
-        "one_week_pct": null,
+        "one_week_pct": 0,
         "range_bps": "125-150"
       }
     ]

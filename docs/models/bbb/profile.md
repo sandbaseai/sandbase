@@ -2,13 +2,15 @@
 
 `bbb/profile` · data API · BBB · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.002 per call · **Modes:** sync
+**Price:** about $0.002 per call · **Modes:** sync
 
 One BBB business profile identified by its bbb.org profile URL or by bbb_id + business_id (from search): BBB letter grade with reasons, accreditation status and dates, file-opened/start/incorporation dates, years in…
 
 ## Pricing
 
-- **$0.002 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.002)`
 
 ## Call it
 
@@ -60,14 +62,11 @@ Same call via the path form: `POST /v1/api/bbb/profile` with the body above minu
 
 ## Details
 
-This API retrieves detailed Better Business Bureau (BBB) company profiles, including accreditation status, BBB letter grades, operational dates, contact information, and complaint and review summaries. Each lookup requires either a full bbb.org profile URL or a combination of a 4-digit BBB office ID and a numeric business ID. It is designed to verify company legitimacy and pull structured business reputation records.
+One BBB business profile identified by its bbb.org profile URL or by bbb_id + business_id (from search): BBB letter grade with reasons, accreditation status and dates, file-opened/start/incorporation dates, years in business, entity type, categories, address, coordinates, contacts, websites, social links, local BBB office, alerts, and complaint and customer-review totals.
 
-### Use cases
+### When to use
 
-- Verify merchant accreditation and BBB letter grades during supplier due diligence.
-- Extract incorporation dates and years in business to assess counterparty risk.
-- Monitor active consumer alerts and dispute volumes across vendor portfolios.
-- Enrich business records with verified headquarters addresses, phone numbers, and official websites.
+One BBB business profile identified by its bbb.org profile URL or by bbb_id + business_id (from search): BBB letter grade with reasons, accreditation status and dates, file-opened/start/incorporation dates, years in business, entity type, categories, address, coordinates, contacts, websites, social links, local BBB office, alerts, and complaint and customer-review totals.
 
 ### Request
 
@@ -91,45 +90,60 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "befc1e5bacfffa1b3157dc7b377d24839ed2c9b7fff1eaaa840ccfffee94da14",
-      "capability": "businesses/profile",
-      "error": {
-        "code": "missing_option",
-        "message": "businesses/profile requires one of url or bbb_id.",
-        "status": 400
-      },
-      "feedbackRef": "aPD-DemcExF",
-      "feedbackToken": "v1.WyJiZWZjMWU1YmFjZmZmYTFiMzE1N2RjN2IzNzdkMjQ4MzllZDJjOWI3ZmZmMWVhYWE4NDBjY2ZmZmVlOTRkYTE0IiwiYmJiLWJ1c2luZXNzLXByb2ZpbGVzLXJhdGluZ3MtY29tcGxhaW50IiwiYnVzaW...",
-      "provider": "bbb-business-profiles-ratings-complaint"
-    }
-  ],
-  "creditsCost": 0
+  "id": "<id>",
+  "bbb_id": "<bbb_id>",
+  "business_id": "<business_id>",
+  "name": "<name>",
+  "alternate_names": [],
+  "profile_url": "<profile_url>",
+  "complaints_url": "<complaints_url>",
+  "reviews_url": "<reviews_url>",
+  "website": "<website>",
+  "additional_websites": [],
+  "phone": "<phone>",
+  "additional_phones": [],
+  "email": "<email>",
+  "rating": {},
+  "accreditation": {},
+  "dates": {},
+  "years_in_business": 0,
+  "entity_type": "<entity_type>",
+  "number_of_employees": 0,
+  "is_out_of_business": false,
+  "is_hq": false,
+  "is_multi_location": false,
+  "hq_information": {},
+  "business_description": "<business_description>",
+  "products_and_services": "<products_and_services>",
+  "primary_category": "<primary_category>",
+  "primary_category_id": "<primary_category_id>",
+  "categories": [],
+  "has_high_risk_category": false,
+  "address": {},
+  "latitude": 0,
+  "longitude": 0,
+  "service_area_descriptions": [],
+  "service_area_postal_codes": [],
+  "contacts": [],
+  "social_media": [],
+  "local_bbb": {},
+  "reviews_summary": {},
+  "complaints_summary": {},
+  "alerts": [],
+  "latest_reviews": [],
+  "payment_methods": [],
+  "license": {},
+  "source_url": "<source_url>",
+  "observed_at_ms": 0
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal tracking hash for the request execution. |
-| `alexandria[].capability` | Name of the service capability invoked for the request, such as businesses/profile. |
-| `alexandria[].error.code` | Machine-readable error category string indicating the failure reason, such as missing_option. |
-| `alexandria[].error.message` | Human-readable explanation of why the request could not be processed. |
-| `alexandria[].error.status` | HTTP status code associated with the operation error. |
-| `alexandria[].feedbackRef` | Short alphanumeric reference code used for debugging and operational tracking. |
-| `alexandria[].provider` | Identifier of the internal data service handling the profile query. |
-
 ### Notes
 
-- You must provide either a valid bbb.org profile URL in `url` or both `bbb_id` and `business_id` together; submitting an empty body returns a 400 error.
-- Target business IDs and office IDs can be located using [bbb/search](/apis/bbb/search).
-- To access individual customer feedback and dispute details, query [bbb/reviews](/apis/bbb/reviews) or [bbb/complaints](/apis/bbb/complaints).
 - Data comes from BBB and is returned as the source publishes it.
 
 ### Pricing

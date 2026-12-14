@@ -2,13 +2,15 @@
 
 `cisa-kev/kev-lookup` · data API · CISA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You have CVE ids and need to know whether they are known exploited, whether ransomware uses them, and what CISA requires and by when.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 

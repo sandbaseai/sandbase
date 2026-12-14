@@ -2,13 +2,15 @@
 
 `bbb/reviews` · data API · BBB · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.002 per call · **Modes:** sync
+**Price:** about $0.002 per call · **Modes:** sync
 
 One page (10) of BBB customer reviews for a business identified by profile URL or bbb_id + business_id: star rating, reviewer display name, date, text and business/customer follow-up responses, plus the profile's…
 
 ## Pricing
 
-- **$0.002 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.002)`
 
 ## Call it
 
@@ -61,14 +63,11 @@ Same call via the path form: `POST /v1/api/bbb/reviews` with the body above minu
 
 ## Details
 
-This API retrieves a page of 10 customer reviews, overall star ratings, review counts, and response threads from Better Business Bureau (BBB) profiles. Requests require either a full BBB profile URL or a combination of the BBB office ID and business ID. It supports paginating through up to 100 pages of customer reviews sorted newest first.
+One page (10) of BBB customer reviews for a business identified by profile URL or bbb_id + business_id: star rating, reviewer display name, date, text and business/customer follow-up responses, plus the profile's review total and average star rating.
 
-### Use cases
+### When to use
 
-- Monitor recent BBB customer feedback and rating trends for a specific business.
-- Track business responses and resolutions to negative customer reviews.
-- Aggregate star ratings and total review counts for business reputation dashboards.
-- Audit customer satisfaction and sentiment across multiple regional competitors.
+One page (10) of BBB customer reviews for a business identified by profile URL or bbb_id + business_id: star rating, reviewer display name, date, text and business/customer follow-up responses, plus the profile's review total and average star rating.
 
 ### Request
 
@@ -93,48 +92,25 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "reviews": [
     {
-      "alexandriaId": "83c6d66d2526b6893ffad52c890d23da92495598c18b885684c6a55df100fa01",
-      "capability": "businesses/reviews",
-      "error": {
-        "code": "missing_option",
-        "message": "businesses/reviews requires one of url or bbb_id.",
-        "status": 400
-      },
-      "feedbackRef": "agwHvfFeueq",
-      "feedbackToken": "v1.WyI4M2M2ZDY2ZDI1MjZiNjg5M2ZmYWQ1MmM4OTBkMjNkYTkyNDk1NTk4YzE4Yjg4NTY4NGM2YTU1ZGYxMDBmYTAxIiwiYmJiLWJ1c2luZXNzLXByb2ZpbGVzLXJhdGluZ3MtY29tcGxhaW50IiwiYnVzaW...",
-      "provider": "bbb-business-profiles-ratings-complaint"
+      "id": "<id>",
+      "star_rating": 0,
+      "display_name": "<display_name>",
+      "date": "<date>",
+      "text": "<text>",
+      "responses": []
     }
-  ],
-  "creditsCost": 0
+  ]
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | The list of result objects returned by the query. |
-| `alexandria[].alexandriaId` | Unique internal identifier string assigned to the execution request. |
-| `alexandria[].capability` | The specific capability invoked, indicating the reviews endpoint. |
-| `alexandria[].error` | Error object populated when the request fails validation or execution. |
-| `alexandria[].error.code` | Machine-readable error classification code. |
-| `alexandria[].error.message` | Human-readable explanation of why the request failed. |
-| `alexandria[].error.status` | HTTP-style status code representing the error state, such as 400. |
-| `alexandria[].feedbackRef` | Reference key used to trace feedback or execution issues. |
-| `alexandria[].feedbackToken` | Encoded feedback token string associated with the operation. |
-| `alexandria[].provider` | The internal upstream provider handle that processed the request. |
-
 ### Notes
 
-- You must supply either the full `url` parameter or both `bbb_id` and `business_id` together, which can be discovered using [bbb/search](/apis/bbb/search).
-- Pagination is handled via the `page` parameter, supporting integer values from 1 to 100 with 10 reviews returned per page.
-- For general business details or formal complaint filings, use [bbb/profile](/apis/bbb/profile) or [bbb/complaints](/apis/bbb/complaints).
 - Data comes from BBB and is returned as the source publishes it.
 
 ### Pricing

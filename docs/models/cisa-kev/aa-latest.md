@@ -2,13 +2,15 @@
 
 `cisa-kev/aa-latest` · data API · CISA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 What did CISA post this week or this month: the latest joint advisories or alerts, with their CVEs.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -84,13 +86,13 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 3,
+  "count": 5,
   "kind": "cybersecurity_advisory",
-  "observed_at_ms": 1793205780088,
+  "observed_at_ms": 1797196869611,
   "results": [
     {
       "cves": [

@@ -2,13 +2,15 @@
 
 `cargurus/get-listing` · data API · CarGurus · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 After search_listings, to read the full record of one vehicle.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -59,13 +61,11 @@ Same call via the path form: `POST /v1/api/cargurus/get-listing` with the body a
 
 ## Details
 
-This API retrieves the complete details of a single vehicle inventory listing from CarGurus, including pricing, deal ratings, specifications, VIN, vehicle history, and selling dealer information. Each request requires exactly one lookup method: a numeric listing ID, a listing URL, or a search parameter object to fetch the first organic result. Listings that have sold or expired return a not-found status.
+Read one CarGurus listing by its listing id, a pasted /details/{id} URL, or as the first organic result of a search near a ZIP: title, VIN, year/make/model/trim, price and base price in USD with CarGurus' expected price, deal rating and score, mileage, description, options, pictures, listing and vehicle history, NHTSA safety ratings, fuel economy, disclosed dealer fees, the site's specification sections and the selling dealer (address, coordinates, phone, website, hours, rating). A listing that has sold or expired is not_found.
 
-### Use cases
+### When to use
 
-- Fetching full vehicle options, mileage, and dealer fees after selecting a listing from cargurus/search-listings.
-- Extracting dealer contact information, address, and operating hours from a pasted CarGurus listing URL.
-- Checking NHTSA safety ratings, accident records, and vehicle history details for a specific listing.
+After search_listings, to read the full record of one vehicle. Also accepts a pasted https://www.cargurus.com/details/{id} URL.
 
 ### Request
 
@@ -88,47 +88,121 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "base_price": 36886,
+  "body_style": "sedan",
+  "body_type_group_id": "bg6",
+  "cargo_volume": "15 cu ft",
+  "condition": "NEW",
+  "country": "US",
+  "currency": "USD",
+  "deal_rating": "NA",
+  "deal_score": null,
+  "dealer_fees": [
     {
-      "alexandriaId": "e5343b6f539bdb59f4cce25d9cc4788ab4d4db2cbf54ab2bb2baf51299148f80",
-      "capability": "vehicles/get_listing",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: provide exactly one of listing_id, url or first_result_of",
-        "status": 400
-      },
-      "feedbackRef": "a9xqzLl7xQs",
-      "feedbackToken": "v1.WyJlNTM0M2I2ZjUzOWJkYjU5ZjRjY2UyNWQ5Y2M0Nzg4YWI0ZDRkYjJjYmY1NGFiMmJiMmJhZjUxMjk5MTQ4ZjgwIiwiY2FyZ3VydXMtY29tIiwidmVoaWNsZXMvZ2V0X2xpc3RpbmciLDE3OTcxNTA1Mz...",
-      "provider": "cargurus-com",
-      "providerRequestId": "2885d9c2-10e9-4311-9f84-1405fd183315",
-      "workflowRunId": "2885d9c2-10e9-4311-9f84-1405fd183315"
+      "amount": 595,
+      "name": "Documentation Fee",
+      "type": "PrimaryDealerFee"
     }
   ],
-  "creditsCost": 0
+  "description": "This 2027 Toyota Camry SE Sedan brings modern efficiency and refined comfort to your daily commute. With its responsive 2.5L I-4 Hybrid engine and eCVT trans...",
+  "doors": "4 doors",
+  "drivetrain": "Front-Wheel Drive",
+  "engine": "2.5L I4 Hybrid",
+  "entity_id": "t121713",
+  "expected_price": null,
+  "exterior_color": "Reservoir Blue",
+  "fuel_economy": {
+    "city": null,
+    "combined": null,
+    "highway": null,
+    "unit": null
+  },
+  "fuel_tank_capacity_gallons": 13,
+  "fuel_type": "Hybrid",
+  "listing_history": {
+    "days_at_dealer": 6,
+    "days_on_cargurus": 6
+  },
+  "listing_id": 465979252,
+  "make": "Toyota",
+  "make_id": "m7",
+  "mileage": 0,
+  "model": "Camry",
+  "model_id": "d292",
+  "observed_at_ms": 1796910000000,
+  "options": [
+    "Alloy Wheels"
+  ],
+  "pictures": [
+    "https://static.cargurus.com/images/forsale/2026/12/04/09/00/2027_toyota_camry-pic-5631262218188051363-1024x768.jpeg"
+  ],
+  "postal_code": "03062",
+  "price": 37481,
+  "price_differential": null,
+  "price_plus_fees": 37481,
+  "safety_ratings": {
+    "front_crash": null,
+    "overall": null,
+    "rollover": null,
+    "side_crash": null
+  },
+  "saved_count": 0,
+  "seller": {
+    "average_rating": 4.333333333333333,
+    "city": "Nashua",
+    "country": "US",
+    "hours": [
+      {
+        "close": "5:00 PM",
+        "day": "Sun",
+        "open": "11:00 AM"
+      }
+    ],
+    "inventory_url": "https://www.cargurus.com/Cars/m-Toyota-of-Nashua-sp327343",
+    "is_franchise_dealer": true,
+    "latitude": 42.7295,
+    "longitude": -71.4462,
+    "name": "Toyota of Nashua",
+    "phone": "+1 877-372-3043",
+    "postal_code": "03062",
+    "region": "NH",
+    "review_count": 21,
+    "seller_type": "DEALER",
+    "service_provider_id": 327343,
+    "street": "10 Marmon Drive",
+    "website": "https://www.toyotaofnashua.com/?utm_source=cargurus.com&utm_medium=referral&utm_campaign=cargurus_listings",
+    "website_domain": "www.toyotaofnashua.com"
+  },
+  "specifications": [
+    {
+      "category": "Overview",
+      "items": [
+        {
+          "key": "make",
+          "label": "Make",
+          "value": "Toyota"
+        }
+      ]
+    }
+  ],
+  "status": "OPEN",
+  "stock_number": "N29848",
+  "title": "2027 Toyota Camry SE FWD",
+  "transmission": "Continuously Variable Transmission",
+  "trim": "SE FWD",
+  "url": "https://www.cargurus.com/details/465979252",
+  "vehicle_history": null,
+  "vin": "4T1DAACK5VU397248",
+  "year": 2027
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the execution record. |
-| `alexandria[].capability` | Internal operation name indicating the action executed, such as vehicles/get_listing. |
-| `alexandria[].error.code` | Short machine-readable error string identifying the failure reason. |
-| `alexandria[].error.message` | Text explanation describing the validation failure or error condition. |
-| `alexandria[].error.status` | HTTP status code representing the outcome of the capability execution. |
-| `alexandria[].provider` | Target service identifier for the data source, cargurus-com. |
-| `alexandria[].workflowRunId` | UUID assigned to track the specific execution workflow. |
-
 ### Notes
 
-- Requests must provide exactly one of listing_id, url, or first_result_of; omitting all or passing multiple parameters triggers a 400 invalid_option error.
-- To obtain listing IDs from a search query before requesting details, use [cargurus/search-listings](/apis/cargurus/search-listings).
-- Listings that have been sold or have expired cannot be retrieved and return a not_found error.
 - Data comes from CarGurus and is returned as the source publishes it.
 
 ### Pricing

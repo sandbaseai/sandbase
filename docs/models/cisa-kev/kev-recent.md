@@ -2,13 +2,15 @@
 
 `cisa-kev/kev-recent` · data API · CISA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You need what CISA added to KEV today, this week or this month, or to answer a 'CISA adds N known exploited vulnerabilities' alert.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -86,45 +88,45 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "catalog": {
-    "catalog_version": "2026.10.23",
-    "count": 1756,
-    "date_released": "2026-10-23T19:30:18.9209Z",
+    "catalog_version": "2026.12.11",
+    "count": 1826,
+    "date_released": "2026-12-11T20:18:40.5654Z",
     "title": "CISA Catalog of Known Exploited Vulnerabilities"
   },
-  "next_cursor": "2026-09-24.2026-10-23.2026-10-20.CVE-2026-110936",
-  "observed_at_ms": 1792790027242,
+  "next_cursor": null,
+  "observed_at_ms": 1797196872331,
   "results": [
     {
-      "cve_id": "CVE-2026-114625",
+      "cve_id": "CVE-2026-140097",
       "cwes": [
-        "CWE-89"
+        "CWE-116"
       ],
-      "date_added": "2026-10-23",
-      "due_date": "2026-10-26",
+      "date_added": "2026-12-11",
+      "due_date": "2026-12-14",
       "forensic_triage": "Yes",
       "known_ransomware_campaign_use": "Unknown",
       "note_urls": [
-        "https://www.arista.com/en/support/advisories-notices/security-advisory/24838-security-advisory-0199"
+        "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7"
       ],
-      "notes": "https://www.arista.com/en/support/advisories-notices/security-advisory/24838-security-advisory-0199 ; ; BOD 26-04: https://www.cisa.gov/news-events/directive...",
-      "product": "VeloCloud Orchestrator",
+      "notes": "This vulnerability could affect an open-source component, third-party library, protocol, or proprietary implementation that could be used by different produc...",
+      "product": "Vite",
       "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in N...",
-      "short_description": "Arista VeloCloud Orchestrator on-prem contains a SQL injection vulnerability that may allow a remote attacker to access privileged internal functionality and...",
-      "vendor_project": "Arista",
-      "vulnerability_name": "Arista VeloCloud Orchestrator SQL Injection Vulnerability"
+      "short_description": "Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module i...",
+      "vendor_project": "Vite",
+      "vulnerability_name": "Vite Improper Encoding or Escaping of Output Vulnerability"
     }
   ],
   "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-  "total_matches": 35,
+  "total_matches": 12,
   "window": {
-    "days": 30,
-    "from": "2026-09-24",
-    "to": "2026-10-23"
+    "days": 7,
+    "from": "2026-12-07",
+    "to": "2026-12-13"
   }
 }
 ```

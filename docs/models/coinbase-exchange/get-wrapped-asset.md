@@ -2,13 +2,15 @@
 
 `coinbase-exchange/get-wrapped-asset` · data API · Coinbase Exchange · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 The cbETH:ETH conversion rate, APY and circulating supply.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -86,18 +88,18 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "apy": "0.0235",
-  "circulating_supply": "167296.476800791553903118",
-  "conversion_rate": "1.140196904717719",
-  "conversion_rate_now": "1.140196904717719046",
+  "apy": "0.026",
+  "circulating_supply": "171456.445075513769498388",
+  "conversion_rate": "1.146491448299568",
+  "conversion_rate_now": "1.146491448299567979",
   "conversion_rate_url": "https://api.exchange.coinbase.com/wrapped-assets/CBETH/conversion-rate",
   "id": "CBETH",
-  "observed_at_ms": 1790268900091,
-  "redeem_time_estimate_days": "10.54",
+  "observed_at_ms": 1797196851683,
+  "redeem_time_estimate_days": "32.58",
   "source_url": "https://api.exchange.coinbase.com/wrapped-assets/CBETH",
   "total_supply": "373334.0782232124394134"
 }

@@ -2,13 +2,15 @@
 
 `cme-group/sofr-rates` · data API · CME Group · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Use for the SOFR benchmark levels alongside FedWatch probabilities.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -70,23 +72,23 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "curve_sent_at": "2026-10-01 15:12:35",
+  "curve_sent_at": "2026-12-11 15:15:57",
   "curves": [
     {
-      "date": "2026-10-01",
+      "date": "2026-12-11",
       "sofr_fed_funds_basis": [
         {
-          "rate": -2.361,
+          "rate": -3.3194,
           "term": "1Y"
         }
       ],
       "sofr_swap_rates": [
         {
-          "rate": 4.4432,
+          "rate": 4.6635,
           "term": "1Y"
         }
       ]
@@ -94,24 +96,24 @@ Example response published by the data provider, trimmed: lists keep their first
   ],
   "days": [
     {
-      "average_180_day": 3.67646,
-      "average_30_day": 3.75414,
-      "average_90_day": 3.68473,
-      "date": "2026-10-01",
-      "index": 1.26099341,
+      "average_180_day": 3.79806,
+      "average_30_day": 3.94574,
+      "average_90_day": 3.91317,
+      "date": "2026-12-11",
+      "index": 1.27077266,
       "overnight": null,
       "term_sofr_fixings": [
         {
-          "rate": 3.91628,
+          "rate": 4.18396,
           "term": "1M",
-          "timestamp": "2026-10-01T10:00:00.335+00:00"
+          "timestamp": "2026-12-11T11:00:00.390+00:00"
         }
       ]
     }
   ],
-  "observed_at_ms": 1790908517711,
+  "observed_at_ms": 1797196878994,
   "source_url": "https://www.cmegroup.com/services/sofr-strip-rates/",
-  "strip_sent_at": "2026-10-01 05:00:00"
+  "strip_sent_at": "2026-12-11 05:00:00"
 }
 ```
 

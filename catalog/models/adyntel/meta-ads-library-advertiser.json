@@ -59,8 +59,10 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.112
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.112)",
+    "formula_variables": [],
+    "reference_price": 0.112
   },
   "readme": "# Adyntel Meta Ads Library Advertiser API\n\nAds in results. The page also has page_id, country_code, continuation_token, number_of_ads, and is_result_complete. A company lookup's recorded page uses ad objects.\n\n## When to use\n\nRead one page of Facebook and Instagram ads for a company domain or a Facebook page. 5 credits when results is not empty. An empty page and HTTP 204 cost nothing. return continuation_token for the next page.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/adyntel/meta-ads-library-advertiser\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company_domain` | string | No | Company hostname, such as nike.com. No scheme, path, or www prefix. return this or facebook_url. |\n| `facebook_url` | string | No | Facebook page URL starting with https://. return this or company_domain. |\n| `country_code` | string | No | One ISO country code, or ALL. A list of countries is a separate webhook job and is not accepted here. |\n| `continuation_token` | string | No | Token from the previous page. One page is returned per call. |\n| `media_type` | string | No | Creative filter: image, meme, image_and_meme, video. |\n| `active_status` | string | No | inactive or all. Omit it for active ads only. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"results\": [\n    {\n      \"ad_archive_id\": \"<ad_archive_id>\",\n      \"page_id\": \"<page_id>\",\n      \"page_name\": \"<page_name>\",\n      \"is_active\": false,\n      \"publisher_platform\": [],\n      \"snapshot\": {}\n    }\n  ]\n}\n```\n\n## Notes\n\n- Data comes from Adyntel and is returned as the source publishes it.\n\n## Pricing\n\n$0.112 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/adyntel/meta-ads-library-advertiser",

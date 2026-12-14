@@ -2,13 +2,15 @@
 
 `adyntel/google-ads` · data API · Adyntel · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.112 per call · **Modes:** sync
+**Price:** about $0.112 per call · **Modes:** sync
 
 Read one page of Google search, image, or video ads for a company domain.
 
 ## Pricing
 
-- **$0.112 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.112)`
 
 ## Call it
 

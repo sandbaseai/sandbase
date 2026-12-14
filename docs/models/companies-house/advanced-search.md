@@ -2,13 +2,15 @@
 
 `companies-house/advanced-search` · data API · Companies House · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Search companies by name, free-text registered-office address, dates, status, type and one SIC code.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -68,14 +70,11 @@ Same call via the path form: `POST /v1/api/companies-house/advanced-search` with
 
 ## Details
 
-This API searches UK companies using multi-criteria filters such as name substrings, registered office locations, incorporation and dissolution date ranges, company statuses, and industry codes. At least one substantive filter is required to perform a search. It returns matching company records on a paginated basis, with historical dissolution data available from 2010 onward.
+Search companies by name, free-text registered-office address, dates, status, type and one SIC code. Returns one page; source limits access to 10,000 results and dissolved coverage to 2010 onward.
 
-### Use cases
+### When to use
 
-- Identify companies incorporated within a specific date window under a targeted 5-digit SIC code.
-- Filter entities located in a specific postal town or street using registered office address keywords.
-- Locate dissolved businesses matching specific corporate structures and status criteria since 2010.
-- Screen corporate names by including required keywords while filtering out specific naming variations.
+Search companies by name, free-text registered-office address, dates, status, type and one SIC code. Returns one page; source limits access to 10,000 results and dissolved coverage to 2010 onward.
 
 ### Request
 
@@ -107,48 +106,53 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "dissolved_coverage_from": "2010-01-01",
+  "observed_at_ms": 1789834000000,
+  "pagination": {
+    "end_reason": null,
+    "limited_by_source": false,
+    "next_cursor": null,
+    "next_page": 2,
+    "next_url": "https://find-and-update.company-information.service.gov.uk/advanced-search/get-results?companyNameIncludes=tesco&incorporationFromDay=&incorporationFromMonth...",
+    "page": 1,
+    "previous_cursor": null,
+    "previous_page": null,
+    "previous_url": null,
+    "source_result_limit": 10000,
+    "total_reported": 102
+  },
+  "records": [
     {
-      "alexandriaId": "95592b75cb839091e95961c0fddcbd7da4ff6748d272bf25abeb9bf53f3c3c89",
-      "capability": "companies/advanced_search",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: name_includes: at least one substantive search filter is required",
-        "status": 400
-      },
-      "feedbackRef": "adlW1AP4yf8",
-      "feedbackToken": "v1.WyI5NTU5MmI3NWNiODM5MDkxZTk1OTYxYzBmZGRjYmQ3ZGE0ZmY2NzQ4ZDI3MmJmMjVhYmViOWJmNTNmM2MzYzg5IiwiZmluZC1hbmQtdXBkYXRlLWNvbXBhbnktaW5mb3JtYXRpb24tc2VydmljZS1nb3...",
-      "provider": "find-and-update-company-information-service-gov-uk",
-      "providerRequestId": "bacc241a-c9a1-4bd6-8c1a-43dd75cb87c4",
-      "workflowRunId": "bacc241a-c9a1-4bd6-8c1a-43dd75cb87c4"
+      "address": null,
+      "company_number": "SA000044",
+      "company_type": "Assurance company",
+      "disqualification_id": null,
+      "disqualification_kind": null,
+      "dissolved_on": null,
+      "incorporated_on": null,
+      "kind": "company",
+      "matching_previous_names": [],
+      "name": "TESCO PERSONAL FINANCE LIFE LIMITED",
+      "officer_id": null,
+      "sic_codes": [],
+      "status": "Active",
+      "subtype": null,
+      "summary": "TESCO PERSONAL FINANCE LIFE LIMITED Active Assurance company SA000044",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/SA000044"
     }
   ],
-  "creditsCost": 0
+  "returned": 20,
+  "source_url": "https://find-and-update.company-information.service.gov.uk/advanced-search/get-results?companyNameIncludes=tesco&status=active&incorporationFromDay=&incorpor...",
+  "state": "found"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique internal identifier for the execution record. |
-| `alexandria[].capability` | The capability or search operation that was executed. |
-| `alexandria[].error.code` | String code indicating the category of query or validation failure. |
-| `alexandria[].error.message` | Description of the validation failure, including the specific missing or rejected filters. |
-| `alexandria[].error.status` | HTTP status code associated with the query execution error. |
-| `alexandria[].provider` | Identifier of the upstream registry service that processed the search. |
-| `alexandria[].workflowRunId` | Unique execution identifier for tracking the workflow run. |
-
 ### Notes
 
-- At least one substantive search parameter (such as `name_includes` or `sic_code`) must be provided; sending an empty payload returns a 400 validation error.
-- Results return up to 20 records per page via the `page` parameter, with total accessible results capped at 10,000.
-- Dissolution search filters only cover records from 2010 onward, and all dates must use `YYYY-MM-DD` format.
-- For basic text search without multi-criteria filters, refer to [companies-house/search](/apis/companies-house/search) or [companies-house/dissolved-search](/apis/companies-house/dissolved-search).
 - Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing

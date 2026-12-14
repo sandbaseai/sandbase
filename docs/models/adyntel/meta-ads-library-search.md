@@ -2,13 +2,15 @@
 
 `adyntel/meta-ads-library-search` · data API · Adyntel · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.112 per call · **Modes:** sync
+**Price:** about $0.112 per call · **Modes:** sync
 
 Search the Meta ad library by keyword and read one page.
 
 ## Pricing
 
-- **$0.112 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.112)`
 
 ## Call it
 
@@ -90,20 +92,139 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "active_status": "active",
+  "ad_type": "all",
+  "continuation_token": "AQHTLQw9nAmUMjy-7hG3FuTEOQk71Lx1t3uwEPLO5loWnUTwBlPe7hQFsUCUzr1gMnHU",
+  "country_code": "ALL",
+  "is_result_complete": false,
+  "media_types": "all",
+  "number_of_ads": 50001,
+  "platform": [
+    "facebook"
+  ],
+  "query": "running shoes",
   "results": [
-    {
-      "ad_archive_id": "<ad_archive_id>",
-      "page_id": "<page_id>",
-      "page_name": "<page_name>",
-      "is_active": false,
-      "publisher_platform": [],
-      "snapshot": {}
-    }
-  ]
+    [
+      {
+        "ad_archive_id": "953573607005202",
+        "ad_id": null,
+        "archive_types": null,
+        "categories": [
+          "UNKNOWN"
+        ],
+        "collation_count": null,
+        "collation_id": null,
+        "contains_digital_created_media": false,
+        "contains_sensitive_content": false,
+        "currency": "",
+        "end_date": 1797148800,
+        "entity_type": null,
+        "fev_info": null,
+        "gated_type": "ELIGIBLE",
+        "has_user_reported": false,
+        "hidden_safety_data": null,
+        "hide_data_status": "NONE",
+        "impressions_with_index": {
+          "impressions_index": -1,
+          "impressions_text": null
+        },
+        "is_aaa_eligible": false,
+        "is_active": true,
+        "is_profile_page": null,
+        "menu_items": [],
+        "page_id": "269617286730030",
+        "page_is_deleted": false,
+        "page_name": "Meesho",
+        "political_countries": null,
+        "publisher_platform": [
+          "FACEBOOK"
+        ],
+        "reach_estimate": null,
+        "regional_regulation_data": {
+          "finserv": {
+            "is_deemed_finserv": false,
+            "is_limited_delivery": false
+          },
+          "tw_anti_scam": {
+            "is_limited_delivery": false
+          }
+        },
+        "report_count": null,
+        "snapshot": {
+          "additional_info": null,
+          "body": {
+            "text": "Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns 💰 Instant refunds"
+          },
+          "branded_content": null,
+          "brazil_tax_id": null,
+          "byline": null,
+          "caption": "meesho.com",
+          "cards": [
+            {
+              "body": "Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns 💰 Instant refunds",
+              "caption": "meesho.com",
+              "cta_text": "Shop Now",
+              "cta_type": "SHOP_NOW",
+              "image_crops": [],
+              "link_description": "",
+              "link_url": "https://www.meesho.com/Beautiful%20Solid%20Dial%20Designer%20Metal%20Analog%20Women%20Watches%20for%20Girls/p/60GLR",
+              "original_image_url": "https://scontent.fsyq9-1.fna.fbcdn.net/v/t39.35426-6/719210419_1396220725896808_2914333168443133969_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_s...",
+              "resized_image_url": "https://scontent.fsyq9-1.fna.fbcdn.net/v/t39.35426-6/719210419_1396220725896808_2914333168443133969_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=108&_nc_map=urlgen...",
+              "title": "Beautiful Solid Dial Designer Metal Analog Women Watches for Girls",
+              "video_hd_url": null,
+              "video_preview_image_url": null,
+              "video_sd_url": null,
+              "watermarked_resized_image_url": "",
+              "watermarked_video_hd_url": null,
+              "watermarked_video_sd_url": null
+            }
+          ],
+          "country_iso_code": null,
+          "cta_text": "Shop now",
+          "cta_type": "SHOP_NOW",
+          "current_page_name": null,
+          "disclaimer_label": null,
+          "display_format": "DPA",
+          "ec_certificates": [],
+          "event": null,
+          "extra_images": [],
+          "extra_links": [],
+          "extra_texts": [],
+          "extra_videos": [],
+          "images": [],
+          "is_reshared": false,
+          "link_description": null,
+          "link_url": "http://Meesho.com/",
+          "page_categories": [
+            "Shopping"
+          ],
+          "page_entity_type": null,
+          "page_id": "269617286730030",
+          "page_is_deleted": false,
+          "page_is_profile_page": null,
+          "page_like_count": 1891584,
+          "page_name": "Meesho",
+          "page_profile_picture_url": "https://scontent.fsyq9-1.fna.fbcdn.net/v/t39.35426-6/720616121_999236822844645_3944833976755217805_n.jpg?stp=dst-jpg_s60x60_tt6&_nc_cat=101&_nc_map=urlgen_bu...",
+          "page_profile_uri": "https://facebook.com/meeshosupply",
+          "root_reshared_post": null,
+          "title": "{{product.name}}",
+          "videos": []
+        },
+        "spend": null,
+        "start_date": 1788332400,
+        "state_media_run_label": null,
+        "targeted_or_reached_countries": [],
+        "total_active_time": null
+      }
+    ]
+  ],
+  "search_type": "keyword_unordered",
+  "start_max_date": "2026-12-11T08:00:00Z",
+  "start_min_date": "2025-11-05T08:00:00Z"
 }
 ```
 

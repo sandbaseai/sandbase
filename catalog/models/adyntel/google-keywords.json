@@ -51,8 +51,10 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.112
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.112)",
+    "formula_variables": [],
+    "reference_price": 0.112
   },
   "readme": "# Adyntel Google Keywords API\n\nOne overview. organic and paid hold counts, traffic, and, for paid, estimated budget and CPC. The percentage objects split those counts.\n\n## When to use\n\nCompare paid and organic keyword counts, traffic, budget, and CPC for one domain. 10 credits when the overview comes back. HTTP 204 costs nothing. The page size is 1.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/adyntel/google-keywords\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"company_domain\": \"tesla\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company_domain` | string | Yes | Company hostname, such as tesla.com. |\n| `language` | string | No | Language name for the overview. Omit it to return English. |\n| `limit` | number | No | Must be 1. Omit it to return 1. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"organic\": {},\n  \"organic_percentages\": {},\n  \"paid\": {},\n  \"paid_percentages\": {}\n}\n```\n\n## Notes\n\n- Data comes from Adyntel and is returned as the source publishes it.\n\n## Pricing\n\n$0.112 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/adyntel/google-keywords",

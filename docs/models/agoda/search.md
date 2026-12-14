@@ -2,13 +2,15 @@
 
 `agoda/search` · data API · Agoda · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Compare properties for exact dates and guests; get property ids for the detail functions.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -68,13 +70,11 @@ Same call via the path form: `POST /v1/api/agoda/search` with the body above min
 
 ## Details
 
-The Agoda Search API returns dated accommodation listings, including pricing, availability, review scores, and coordinates for properties in a target city or near a specific landmark. Requests require either a city ID or a landmark ID, with optional configurations for dates, guest counts, currency, and pagination. It provides property identifiers that connect to deeper property-level detail endpoints.
+Dated property listing near a landmark (`landmark_id`) or in a city (`city_id`) through Agoda's GraphQL landmarkSearch / citySearch: name, stars, type, page URL, address, coordinates, overall and Agoda-only review score and count, availability, cancellation type and free-cancellation deadline, and the cheapest offer's per-night and whole-stay price both excluding and including taxes and fees, in the requested currency. Paginated by `page`.
 
-### Use cases
+### When to use
 
-- Locate properties within proximity of a specific landmark using a landmark identifier.
-- Retrieve property IDs to fetch room configurations and amenities from downstream endpoints.
-- Filter accommodations based on guest party composition, including adult and child counts.
+Compare properties for exact dates and guests; get property ids for the detail functions.
 
 ### Request
 
@@ -106,48 +106,88 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "adults": 2,
+  "check_in": "2026-11-19",
+  "check_out": "2026-11-21",
+  "children": 0,
+  "city_id": 13170,
+  "city_name": "Ho Chi Minh City",
+  "count": 11,
+  "currency": "USD",
+  "is_complete": true,
+  "landmark_id": 1518284,
+  "next_page": 2,
+  "nights": 2,
+  "observed_at_ms": 1792518164746,
+  "page": 1,
+  "page_size": 10,
+  "properties": [
     {
-      "alexandriaId": "544e38f41b99e56f9d05c166c2ce384dc6934d5a163ac6080d61630f1fc7a44e",
-      "capability": "hotels/search",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: landmark_id: one of `landmark_id` or `city_id` is required",
-        "status": 400
+      "accommodation_type_id": 29,
+      "agoda_review_count": 658,
+      "agoda_review_score": 7.5,
+      "area": "Bình Thạnh",
+      "area_id": 61314,
+      "bathrooms": 1,
+      "bedrooms": null,
+      "beds": 1,
+      "cancellation_type": "FreeCancellation",
+      "city": "Ho Chi Minh City",
+      "city_id": 13170,
+      "country": "Vietnam",
+      "country_code": "VN",
+      "default_name": "Landmark 81 & Vinhomes - ZEN Saigon Citypoint",
+      "free_cancellation_until": "2026-11-17T00:00:00.000+07:00",
+      "image_url": "https://pix8.agoda.net/hotelImages/66755965/0/e637908a96ebf4117bb7e0022bf89318.jpeg?ce=3",
+      "is_available": true,
+      "is_ready": true,
+      "is_sponsored": false,
+      "latitude": 10.795099258422852,
+      "longitude": 106.72203063964844,
+      "name": "Landmark 81 & Vinhomes - ZEN Saigon Citypoint",
+      "nearest_landmark": {
+        "distance_m": 2924.76,
+        "name": "Saigon Opera House (Ho Chi Minh Municipal Theater)"
       },
-      "feedbackRef": "atKvEAyXScy",
-      "feedbackToken": "v1.WyI1NDRlMzhmNDFiOTllNTZmOWQwNWMxNjZjMmNlMzg0ZGM2OTM0ZDVhMTYzYWM2MDgwZDYxNjMwZjFmYzdhNDRlIiwiYWdvZGEtY29tIiwiaG90ZWxzL3NlYXJjaCIsMTc5NzE1MDUxNF0.sSnXjS5qrt...",
-      "provider": "agoda-com",
-      "providerRequestId": "248fa22d-a682-4355-8556-954b272ce21e",
-      "workflowRunId": "248fa22d-a682-4355-8556-954b272ce21e"
+      "pay_at_hotel": false,
+      "pay_later": true,
+      "price": {
+        "currency": "USD",
+        "per_night_exclusive": 50.44,
+        "per_night_exclusive_original": 50.44,
+        "per_night_inclusive": 54.48,
+        "per_night_inclusive_original": 54.48,
+        "total_exclusive": 100.88,
+        "total_inclusive": 108.96,
+        "total_inclusive_crossed_out": null
+      },
+      "property_id": 66755965,
+      "property_type": "NonHotel",
+      "result_type": "NormalProperty",
+      "review_count": 658,
+      "review_score": 7.5,
+      "room_size_sqm": 59,
+      "rooms_left": 1,
+      "star_rating": 5,
+      "supplier_id": 332,
+      "url": "https://www.agoda.com/celavie-serviced-apartment-the-landmark-81/hotel/ho-chi-minh-city-vn.html"
     }
   ],
-  "creditsCost": 0
+  "rooms": 1,
+  "scope": "landmark",
+  "scope_name": "Landmark 81 SkyView",
+  "sort": "recommended",
+  "source_url": "https://www.agoda.com/search?poi=1518284&city=13170&checkIn=2026-11-19&los=2&rooms=1&adults=2&children=0&currency=USD",
+  "total_properties": 395
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[].alexandriaId` | Unique internal execution identifier for the request operation. |
-| `alexandria[].capability` | The capability name executed, indicating hotels search functionality. |
-| `alexandria[].error.code` | Machine-readable error classification code when a query fails validation. |
-| `alexandria[].error.message` | Human-readable description explaining why the search parameters were rejected. |
-| `alexandria[].error.status` | HTTP status code integer representing the error state. |
-| `alexandria[].provider` | Identifier indicating the service provider handling the query. |
-| `alexandria[].workflowRunId` | Unique identifier tracking the specific execution run of the workflow. |
-
 ### Notes
 
-- Requests must include at least one of `city_id` or `landmark_id`, which can be retrieved using [agoda/suggest](/apis/agoda/suggest).
-- The `check_in` parameter requires a `YYYY-MM-DD` date format set to today or later, defaulting to 30 days ahead if omitted.
-- Pagination is configured using `page` and `page_size`, though results may include additional sponsored placements on top of the requested size.
-- Property IDs retrieved from search results can be passed to [agoda/property-rooms](/apis/agoda/property-rooms) for room inventory.
 - Data comes from Agoda and is returned as the source publishes it.
 
 ### Pricing

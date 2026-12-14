@@ -2,13 +2,15 @@
 
 `claude-com/get-page` · data API · Claude · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To read a claude.com page an agent was given or found: a customer story, an announcement article, a product page such as /product/claude-code, a solutions page, or a claude.com help docs page (connectors, plugins,…
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -60,14 +62,11 @@ Same call via the path form: `POST /v1/api/claude-com/get-page` with the body ab
 
 ## Details
 
-Retrieves the content of any public claude.com page formatted as clean Markdown along with page metadata and a heading outline. Requests require either a full claude.com URL or a relative site path, with optional parameters to target specific heading sections or truncate character counts.
+Any public claude.com page as clean Markdown: product, solution, feature and pricing pages, resources articles and guides, customer stories, marketplace connector and plugin pages, event and program pages (/code-with-claude, /programs/startups), localized copies (/de/..., /ja/...), and the claude.com help docs under /docs (read from their Markdown twins). Returns the title, meta description, publication date (articles), page facts (article category, product, date and reading time; customer industry, size, product and location; connector maker), an outline of headings (level, text, anchor) and the content. Pass `section` (heading text or anchor, case-insensitive) for one heading's subtree and `max_chars` to cap the content. Unknown pages, pages that redirect off claude.com (unknown paths redirect to claude.ai) and unknown sections are `not_found`.
 
-### Use cases
+### When to use
 
-- Read the full Markdown content and metadata of a specific customer case study.
-- Extract specific subheadings from documentation pages like connector guides or API overviews.
-- Inspect product announcements and resource guides discovered via [claude-com/search-resources](/apis/claude-com/search-resources).
-- Load complete profile details for a specific marketplace connector using its page slug.
+To read a claude.com page an agent was given or found: a customer story, an announcement article, a product page such as /product/claude-code, a solutions page, or a claude.com help docs page (connectors, plugins, skills, Claude Tag, Claude Science, government). Also reads one marketplace entry's full page (/marketplace/connectors/{slug}). For structured prices use get_pricing; for lists use search_resources, list_customers and list_marketplace.
 
 ### Request
 
@@ -91,48 +90,40 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "chars": 3627,
+  "content": "# Claude Sonnet 4 now supports 1M tokens of context\n\n***Update:** Now available on Google Cloud's Vertex AI (Aug 26, 2025)*\n\nClaude Sonnet 4 now supports up ...",
+  "description": "Claude Sonnet 4 now supports up to 1 million tokens of context—a 5x increase that lets you process entire codebases, synthesize extensive document sets, and ...",
+  "facts": [
     {
-      "alexandriaId": "dd41b3b06c0df3b633880147c3ef963a2ce8fb53819a43bf2181465636732319",
-      "capability": "product-website/get_page",
-      "error": {
-        "code": "missing_option",
-        "message": "product-website/get_page requires one of url or path.",
-        "status": 400
-      },
-      "feedbackRef": "aBcJngrDX2t",
-      "feedbackToken": "v1.WyJkZDQxYjNiMDZjMGRmM2I2MzM4ODAxNDdjM2VmOTYzYTJjZThmYjUzODE5YTQzYmYyMTgxNDY1NjM2NzMyMzE5IiwiY2xhdWRlLWNvbSIsInByb2R1Y3Qtd2Vic2l0ZS9nZXRfcGFnZSIsMTc5NzE2Nz...",
-      "provider": "claude-com"
+      "label": "Category",
+      "value": "Announcements"
     }
   ],
-  "creditsCost": 0
+  "kind": "article",
+  "markdown_url": null,
+  "observed_at_ms": 1792694709524,
+  "outline": [
+    {
+      "anchor": "longer-context-more-use-cases",
+      "level": 3,
+      "text": "Longer context, more use cases"
+    }
+  ],
+  "path": "resources/articles/1m-context",
+  "published_date": "2025-08-12",
+  "section": null,
+  "title": "Claude Sonnet 4 now supports 1M tokens of context",
+  "truncated": true,
+  "url": "https://claude.com/resources/articles/1m-context"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of capability execution results and metadata records returned by the service. |
-| `alexandria[].alexandriaId` | A unique hex-encoded string identifying the execution trace for the request. |
-| `alexandria[].capability` | The specific internal provider operation executed, such as product-website/get_page. |
-| `alexandria[].provider` | The provider identifier for the source website, here claude-com. |
-| `alexandria[].error` | An error object present when the operation fails or required inputs are omitted. |
-| `alexandria[].error.code` | A machine-readable string code indicating the specific error type, such as missing_option. |
-| `alexandria[].error.message` | A human-readable description explaining why the request failed. |
-| `alexandria[].error.status` | The HTTP status code associated with the error condition, such as 400. |
-| `alexandria[].feedbackToken` | An encoded token string used to report feedback or reference execution state. |
-
 ### Notes
 
-- Requests must supply either `url` or `path`; sending an empty request results in a 400 `missing_option` error.
-- URLs must use the HTTP or HTTPS protocol and point strictly to claude.com; hosts like claude.ai are rejected.
-- Provide `section` using either plain heading text or an anchor slug to isolate a specific subtree, and use `max_chars` to truncate text output.
-- For structured pricing data instead of raw Markdown, use [claude-com/get-pricing](/apis/claude-com/get-pricing).
 - Data comes from Claude.com and is returned as the source publishes it.
 
 ### Pricing

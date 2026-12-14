@@ -2,13 +2,15 @@
 
 `claude-code-docs/get-page` · data API · Claude Code Docs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To read primary Claude Code documentation such as hooks, memory (CLAUDE.md), skills, settings, permissions, headless mode and authentication.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -61,14 +63,11 @@ Same call via the path form: `POST /v1/api/claude-code-docs/get-page` with the b
 
 ## Details
 
-This API retrieves a single Claude Code documentation page rendered as clean Markdown, including its title, description, content, and an outline of headings with anchors. It requires either a page path (such as `hooks` or `agent-sdk/overview`) or a full docs URL to specify the target document. You can also specify an optional section name or character limit to retrieve targeted portions of a page.
+One Claude Code docs page as clean Markdown (GET /docs/{language}/{path}.md, the docs' agent-facing rendering) with title, description, an outline of headings with anchors, and the content. `section` (heading text or anchor, case-insensitive) returns only that heading and its subsections. Accepts a page path or a docs URL; an anchor in the URL selects that section. Unknown pages and sections are `not_found`.
 
-### Use cases
+### When to use
 
-- Fetch hook and lifecycle documentation to configure pre-tool execution rules in Claude Code.
-- Retrieve CLAUDE.md memory guidelines and format specifications to set up project-level assistant instructions.
-- Read the headless mode and authentication documentation to automate agent workflows in CI/CD environments.
-- Inspect page heading outlines using a small character limit before requesting specific section content.
+To read primary Claude Code documentation such as hooks, memory (CLAUDE.md), skills, settings, permissions, headless mode and authentication. Call without `section` (with a small `max_chars`) to see the outline, then fetch the section you need.
 
 ### Request
 
@@ -93,47 +92,38 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "chars": 3750,
+  "content": "#### PreToolUse decision control\n\n`PreToolUse` hooks can control whether a tool call proceeds. Unlike other hooks that use a top-level `decision` field, PreT...",
+  "description": "Reference for Claude Code hook events, configuration schema, JSON input/output formats, exit codes, async hooks, HTTP hooks, prompt hooks, and MCP tool hooks.",
+  "language": "en",
+  "markdown_url": "https://code.claude.com/docs/en/hooks.md",
+  "observed_at_ms": 1792515875889,
+  "outline": [
     {
-      "alexandriaId": "cd2080b209ea5acbcaabb3e5fa1f5645792f3d75631fd8326af53d71b33c06b3",
-      "capability": "developer-documentation/get_page",
-      "error": {
-        "code": "missing_option",
-        "message": "developer-documentation/get_page requires one of path or url.",
-        "status": 400
-      },
-      "feedbackRef": "agv6dLcF9hR",
-      "feedbackToken": "v1.WyJjZDIwODBiMjA5ZWE1YWNiY2FhYmIzZTVmYTFmNTY0NTc5MmYzZDc1NjMxZmQ4MzI2YWY1M2Q3MWIzM2MwNmIzIiwiY29kZS1jbGF1ZGUtY29tIiwiZGV2ZWxvcGVyLWRvY3VtZW50YXRpb24vZ2V0X3...",
-      "provider": "code-claude-com"
+      "anchor": "pretooluse-decision-control",
+      "level": 4,
+      "text": "PreToolUse decision control"
     }
   ],
-  "creditsCost": 0
+  "path": "hooks",
+  "section": {
+    "anchor": "pretooluse-decision-control",
+    "level": 4,
+    "text": "PreToolUse decision control",
+    "url": "https://code.claude.com/docs/en/hooks#pretooluse-decision-control"
+  },
+  "title": "Hooks reference",
+  "truncated": true,
+  "url": "https://code.claude.com/docs/en/hooks"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | Array containing response objects or execution statuses for the documentation request. |
-| `alexandria[].alexandriaId` | Unique hex-encoded execution identifier for the request operation. |
-| `alexandria[].capability` | The specific internal capability or tool invoked, such as `developer-documentation/get_page`. |
-| `alexandria[].error` | Object containing error details if the request failed or was missing required parameters. |
-| `alexandria[].error.code` | Short machine-readable error code describing the failure reason, such as `missing_option`. |
-| `alexandria[].error.message` | Human-readable explanation of the validation or execution error. |
-| `alexandria[].error.status` | HTTP status code representing the error state, such as 400. |
-| `alexandria[].feedbackRef` | Short alphanumeric reference string for the operation feedback log. |
-| `alexandria[].provider` | Identifier of the documentation domain or service provider, such as `code-claude-com`. |
-
 ### Notes
 
-- You must supply at least one of `path` or `url` in your request; omitting both returns a 400 `missing_option` error.
-- You can target a specific heading using the `section` parameter or by appending an anchor tag directly to the `path` or `url`.
-- To find valid paths and pages before calling this endpoint, inspect available documents with [claude-code-docs/list-pages](/apis/claude-code-docs/list-pages) or search text with [claude-code-docs/search-docs](/apis/claude-code-docs/search-docs).
 - Data comes from Claude Code Docs and is returned as the source publishes it.
 
 ### Pricing

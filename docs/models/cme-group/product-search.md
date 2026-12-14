@@ -2,13 +2,15 @@
 
 `cme-group/product-search` · data API · CME Group · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Start here to find the product_id for futures_quotes, futures_settlements, futures_volume and contract_specs.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -90,15 +92,15 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "count": 20,
   "next_page": 2,
-  "observed_at_ms": 1790908504083,
+  "observed_at_ms": 1797196877169,
   "page": 1,
-  "page_total": 91,
+  "page_total": 115,
   "products": [
     {
       "cleared_as": "Futures",

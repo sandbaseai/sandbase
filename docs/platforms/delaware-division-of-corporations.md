@@ -4,9 +4,9 @@ Call 3 Delaware Division of Corporations endpoints through SandBase with one API
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`delaware-corps/entity`](../models/delaware-corps/entity.md) | You have a Delaware file number (from `search` or a filing) and need the registration record and registered agent. | $0.01 per call |
-| [`delaware-corps/registered-agents`](../models/delaware-corps/registered-agents.md) | You need the contact details of a Delaware registered agent named on an entity record, or the full list of agents the Division posts. | $0.01 per call |
-| [`delaware-corps/search`](../models/delaware-corps/search.md) | You know an entity name or a Delaware file number and need the matching registrations and their file numbers; follow up with `entity` for… | $0.01 per call |
+| [`delaware-corps/entity`](../models/delaware-corps/entity.md) | You have a Delaware file number (from `search` or a filing) and need the registration record and registered agent. | about $0.01 per call |
+| [`delaware-corps/registered-agents`](../models/delaware-corps/registered-agents.md) | You need the contact details of a Delaware registered agent named on an entity record, or the full list of agents the Division posts. | about $0.01 per call |
+| [`delaware-corps/search`](../models/delaware-corps/search.md) | You know an entity name or a Delaware file number and need the matching registrations and their file numbers; follow up with `entity` for… | about $0.01 per call |
 
 ## Quick start
 

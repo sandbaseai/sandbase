@@ -2,13 +2,15 @@
 
 `benzinga/calendar-mergers-acquisitions` · data API · Benzinga · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Use for who is buying whom, at what price, and whether the deal is pending or closed.
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -98,33 +100,31 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "ma": [
     {
-      "id": "<id>",
-      "date": "<date>",
-      "date_expected": "<date_expected>",
-      "date_completed": "<date_completed>",
-      "deal_status": "<deal_status>",
-      "deal_type": "<deal_type>",
-      "deal_size": "<deal_size>",
-      "deal_payment_type": "<deal_payment_type>",
-      "deal_terms_extra": "<deal_terms_extra>",
-      "currency": "<currency>",
-      "acquirer_name": "<acquirer_name>",
-      "acquirer_ticker": "<acquirer_ticker>",
-      "acquirer_exchange": "<acquirer_exchange>",
-      "acquirer_cusip": "<acquirer_cusip>",
-      "acquirer_isin": "<acquirer_isin>",
-      "target_name": "<target_name>",
-      "target_ticker": "<target_ticker>",
-      "target_exchange": "<target_exchange>",
-      "importance": 0,
-      "notes": "<notes>",
-      "updated": 0
+      "acquirer_exchange": "NASDAQ",
+      "acquirer_name": "Agilysys",
+      "acquirer_ticker": "AGYS",
+      "currency": "USD",
+      "date": "2026-12-11",
+      "date_completed": "",
+      "date_expected": "2027-Q4",
+      "deal_payment_type": "",
+      "deal_size": "",
+      "deal_status": "Announced",
+      "deal_terms_extra": "The transaction is expected to close in Agilysys fiscal 2027 fourth quarter, subject to customary closing conditions. Agilysys expects to fund the transactio...",
+      "deal_type": "Acquisition",
+      "id": "6b1bf541a0c5896206571b4d",
+      "importance": 3,
+      "notes": "",
+      "target_exchange": "",
+      "target_name": "Kappture",
+      "target_ticker": "",
+      "updated": 1796994409
     }
   ]
 }

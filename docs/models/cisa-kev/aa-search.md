@@ -2,13 +2,15 @@
 
 `cisa-kev/aa-search` · data API · CISA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You need the CISA advisories about an actor, malware, CVE, sector or period, or want to turn a filtered cisa.gov listing URL into data.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -100,29 +102,33 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 8,
+  "count": 10,
   "index_pages_read": 1,
-  "next_cursor": null,
-  "observed_at_ms": 1793205779964,
+  "next_cursor": "0:163",
+  "observed_at_ms": 1797196869611,
   "results": [
     {
-      "id": "AA26-281A",
+      "id": "AA26-293A",
       "kind": "cybersecurity_advisory",
       "kind_label": "Cybersecurity Advisory",
-      "mitre_attack_tactics": [],
-      "partners": [],
-      "release_date": "2026-10-08",
+      "mitre_attack_tactics": [
+        "Initial Access (TA0001)"
+      ],
+      "partners": [
+        "Federal Bureau of Investigation"
+      ],
+      "release_date": "2026-10-20",
       "sectors": [],
       "threat_actors": [],
-      "title": "Chinese Government-linked Cyber Threat Actors Combine Automated and Hands-on Hacking Tools to Steal Sensitive Data",
-      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-281a"
+      "title": "#StopRansomware: SafePay Ransomware",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-293a"
     }
   ],
-  "source_url": "https://www.cisa.gov/index/advisories?search_api_fulltext=Volt+Typhoon"
+  "source_url": "https://www.cisa.gov/index/advisories"
 }
 ```
 

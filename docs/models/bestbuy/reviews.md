@@ -2,13 +2,15 @@
 
 `bestbuy/reviews` · data API · Best Buy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Page through all customer reviews of one Best Buy US product (SKU or product/review URL), 20 per source page, via the endpoint Best Buy's own review pages call.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -61,14 +63,11 @@ Same call via the path form: `POST /v1/api/bestbuy/reviews` with the body above 
 
 ## Details
 
-The Best Buy Reviews API retrieves customer reviews, overall ratings, and rating distributions for a specific Best Buy product. It requires either a numeric product SKU or a valid Best Buy product or review URL. It supports cursor-based pagination and multiple sorting strategies to support full exports and incremental updates.
+Page through all customer reviews of one Best Buy US product (SKU or product/review URL), 20 per source page, via the endpoint Best Buy's own review pages call. Each review: stable review_id, 1-5 rating, title, text, author display name, submitted_at (ISO 8601), verified_purchase, incentivized, recommended, helpful/unhelpful votes, pros/cons, attribute ratings, photo URLs and the purchased variant. Also total_reviews, average_rating and the 1-5 star rating_distribution. sort: newest (default), oldest, most_helpful, highest, lowest, relevant. Pass next_cursor back as cursor until it is null to read every review (pages=1-10 fetches that many source pages per call). Incremental sync: sort=newest and stop at the first review_id or submitted_at already stored; for a backfill under live writes prefer sort=oldest, whose offsets do not shift when new reviews arrive.
 
-### Use cases
+### When to use
 
-- Perform incremental syncing of newly submitted product reviews by sorting by newest until finding an existing review ID.
-- Backfill a complete historical review dataset without skipping items during live writes by sorting by oldest.
-- Analyze consumer sentiment and feature satisfaction using review text, star ratings, and custom attribute scores.
-- Filter verified and incentivized customer feedback to evaluate review authenticity.
+Page through all customer reviews of one Best Buy US product (SKU or product/review URL), 20 per source page, via the endpoint Best Buy's own review pages call. Each review: stable review_id, 1-5 rating, title, text, author display name, submitted_at (ISO 8601), verified_purchase, incentivized, recommended, helpful/unhelpful votes, pros/cons, attribute ratings, photo URLs and the purchased variant. Also total_reviews, average_rating and the 1-5 star rating_distribution. sort: newest (default), oldest, most_helpful, highest, lowest, relevant. Pass next_cursor back as cursor until it is null to read every review (pages=1-10 fetches that many source pages per call). Incremental sync: sort=newest and stop at the first review_id or submitted_at already stored; for a backfill under live writes prefer sort=oldest, whose offsets do not shift when new reviews arrive.
 
 ### Request
 
@@ -93,48 +92,60 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "average_rating": 4.7,
+  "country": "US",
+  "next_cursor": "bb1.6507524.newest.2",
+  "observed_at_ms": 1791504000000,
+  "page": 1,
+  "page_size": 20,
+  "pages_fetched": 1,
+  "rating_distribution": [
     {
-      "alexandriaId": "0f1ee2e4141daed5f265eb391d1f932b1e9af1f88869d7febc57939f0a105b23",
-      "capability": "products/reviews",
-      "error": {
-        "code": "missing_option",
-        "message": "products/reviews requires one of sku or url.",
-        "status": 400
-      },
-      "feedbackRef": "aPp8fnRXezT",
-      "feedbackToken": "v1.WyIwZjFlZTJlNDE0MWRhZWQ1ZjI2NWViMzkxZDFmOTMyYjFlOWFmMWY4ODg2OWQ3ZmViYzU3OTM5ZjBhMTA1YjIzIiwiYmVzdGJ1eS1jb20iLCJwcm9kdWN0cy9yZXZpZXdzIiwxNzk3MTUwNTI4XQ.gVG...",
-      "provider": "bestbuy-com"
+      "count": 560,
+      "stars": 5
     }
   ],
-  "creditsCost": 0
+  "recommended_percent": 96,
+  "reviews": [
+    {
+      "author": "Joe7",
+      "brand_response_count": 0,
+      "comment_count": 0,
+      "cons": [],
+      "days_of_ownership": 47,
+      "helpful_votes": 0,
+      "incentivized": true,
+      "photo_count": 0,
+      "photo_urls": [],
+      "pros": [],
+      "rating": 5,
+      "recommended": true,
+      "review_id": "749a2e5b-9d50-38e1-a2ad-81f324dfba46",
+      "secondary_ratings": [],
+      "submitted_at": "2026-10-07T11:44:26.000-05:00",
+      "text": "Will recommend cheap options compare with other models",
+      "title": "Better than i thought",
+      "unhelpful_votes": 0,
+      "variant_name": null,
+      "variant_sku": null,
+      "verified_purchase": true
+    }
+  ],
+  "sku": "6507524",
+  "sort": "newest",
+  "source_url": "https://www.bestbuy.com/ugc/v2/reviews?page=1&pageSize=20&sku=6507524&sort=MOST_RECENT",
+  "total_pages": 34,
+  "total_reviews": 670,
+  "verified_purchase_count": 659
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | Array containing operation execution results or error details for the requested product reviews. |
-| `alexandria[].alexandriaId` | Unique hex-encoded trace identifier for the API execution. |
-| `alexandria[].capability` | The specific operation invoked, returned as 'products/reviews'. |
-| `alexandria[].provider` | The source platform identifier, such as 'bestbuy-com'. |
-| `alexandria[].feedbackRef` | Alphanumeric reference string used to track and report issues with this specific execution. |
-| `alexandria[].feedbackToken` | Signed token string allowing feedback or error tracing for the request. |
-| `alexandria[].error.code` | Machine-readable error classification string indicating why the request failed. |
-| `alexandria[].error.message` | Human-readable explanation of the request error, describing missing or invalid options. |
-| `alexandria[].error.status` | HTTP status code integer representing the error state, such as 400. |
-
 ### Notes
 
-- Requests require either 'sku' (a 6-to-8 digit string) or a valid Best Buy 'url'; omitting both results in a 400 error.
-- Pagination is handled by passing the returned 'next_cursor' back into the 'cursor' parameter until it evaluates to null.
-- The 'pages' parameter controls how many 20-review batches are combined per request, accepting integers from 1 to 10.
-- For high-level ratings without pagination overhead, consider using [bestbuy/review-summary](/apis/bestbuy/review-summary).
 - Data comes from Best Buy and is returned as the source publishes it.
 
 ### Pricing

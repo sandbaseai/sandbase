@@ -2,13 +2,15 @@
 
 `adyntel/linkedin-keyword-search` · data API · Adyntel · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.112 per call · **Modes:** sync
+**Price:** about $0.112 per call · **Modes:** sync
 
 Search the LinkedIn ad library by keyword and read one page.
 
 ## Pricing
 
-- **$0.112 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.112)`
 
 ## Call it
 
@@ -92,20 +94,50 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "ads": [
     {
-      "ad_id": "<ad_id>",
-      "type": "<type>",
-      "creative_type": "<creative_type>",
-      "advertiser": {},
-      "commentary": {},
-      "view_details_link": "<view_details_link>"
+      "ad_id": "1718130936",
+      "advertiser": {
+        "logo_url": "https://media.licdn.com/dms/image/v2/D5603AQGU1eX3zSheWQ/profile-displayphoto-shrink_100_100/profile-displayphoto-shrink_100_100/0/1721056369884?e=1798675200...",
+        "name": "Dain Ehring",
+        "promoted": true
+      },
+      "carousel": null,
+      "commentary": {
+        "link": "https://www.linkedin.com/in/vic-pepe",
+        "text": "During an appearance on the Ten Thousand Miles podcast, host Vic Pepe asked, “Is artificial intelligence truly intellige…"
+      },
+      "creative_type": "SPONSORED_UPDATE_LINKEDIN_ARTICLE",
+      "cta": null,
+      "destinationUrl": null,
+      "eu_transparency": {
+        "adDuration": null,
+        "endDate": null,
+        "impressionsByCountry": [],
+        "startDate": null,
+        "targeting": {},
+        "totalImpressions": null
+      },
+      "headline": {
+        "description": "Spy satellites, Steve Jobs, cloud-based financial ecosystems, and auditable AI | Chronicled in Valley of Death | Founder and investor building software insti...",
+        "title": null
+      },
+      "image": {
+        "alt_text": "“Is AI Intelligent?” Is the Wrong Question",
+        "url": "https://media.licdn.com/dms/image/v2/D5612AQGj-lKqdShMXQ/article-cover_image-shrink_720_1280/B56aI_IlTfHMAU-/0/1796355548760?e=2147483647&v=beta&t=pGl9i_Sm67..."
+      },
+      "raw": null,
+      "type": "image",
+      "view_details_link": "https://www.linkedin.com/ad-library/detail/1718130936"
     }
-  ]
+  ],
+  "continuation_token": "1661040403-1796898981599",
+  "has_more": true,
+  "total_ads": 3304
 }
 ```
 

@@ -2,13 +2,15 @@
 
 `benzinga/news-wiims` · data API · Benzinga · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.09 per call · **Modes:** sync
+**Price:** about $0.09 per call · **Modes:** sync
 
 Use this to answer why a stock moved: WIIMs are the short attributed explanations Benzinga files against a ticker's price action.
 
 ## Pricing
 
-- **$0.09 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.09)`
 
 ## Call it
 
@@ -122,25 +124,36 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 [
   {
-    "id": 0,
-    "author": "<author>",
-    "created": "<created>",
-    "updated": "<updated>",
-    "title": "<title>",
-    "teaser": "<teaser>",
-    "body": "<body>",
-    "url": "<url>",
+    "author": "Benzinga Newsdesk",
+    "body": "",
+    "channels": [
+      {
+        "name": "WIIM"
+      }
+    ],
+    "created": "Fri, 11 Dec 2026 17:41:42 -0400",
+    "id": 64099372,
     "image": [],
-    "channels": [],
-    "stocks": [],
+    "importance_rank": 1,
+    "stocks": [
+      {
+        "exchange": "NASDAQ",
+        "gics": "Health Care/Health Care Equipment & Services/Health Care Providers & Services/Health Care Services",
+        "gics_code": "35102015",
+        "name": "RDNT",
+        "sector": "Health Care"
+      }
+    ],
     "tags": [],
-    "importance_rank": 0,
-    "original_id": 0
+    "teaser": "",
+    "title": "RadNet shares are trading lower after the company disclosed  cybersecurity incidents affecting DeepHealth. The company announced it incurred, and expects to ...",
+    "updated": "Fri, 11 Dec 2026 17:41:42 -0400",
+    "url": "https://www.benzinga.com/quote/RDNT"
   }
 ]
 ```

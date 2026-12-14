@@ -2,13 +2,15 @@
 
 `delaware-corps/entity` · data API · Delaware Division of Corporations · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You have a Delaware file number (from `search` or a filing) and need the registration record and registered agent.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -86,7 +88,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -95,7 +97,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "incorporation_date_format": "M/D/YYYY",
   "kind": "Corporation",
   "name": "SIDEGUIDE TECHNOLOGIES INC.",
-  "observed_at_ms": 1790283773379,
+  "observed_at_ms": 1797196893937,
   "registered_agent": {
     "address": "850 NEW BURTON ROAD SUITE 201",
     "city": "DOVER",

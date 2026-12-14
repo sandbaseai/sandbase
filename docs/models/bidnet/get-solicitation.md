@@ -2,13 +2,15 @@
 
 `bidnet/get-solicitation` · data API · BidNet Direct · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Read the detail of a solicitation found through `search_solicitations`, or of a pasted bidnetdirect.com solicitation URL.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -59,14 +61,11 @@ Same call via the path form: `POST /v1/api/bidnet/get-solicitation` with the bod
 
 ## Details
 
-The BidNet Get Solicitation API retrieves detailed information for a specific public procurement solicitation or notice. It requires either an internal solicitation or notice reference identifier (`id`) or the direct page `url` from bidnetdirect.com. For closed solicitations, it returns complete details such as buyer contacts, dates, and requirements, while open listings return teaser information alongside a list of locked fields.
+One solicitation or notice detail page. Give `id` (the 10-digit reference number of a BidNet-hosted solicitation such as 0000411581, or the 12-digit id of an aggregated statewide/federal notice such as 444172273888; `kind` disambiguates ids of other lengths) or the detail page `url` from `search_solicitations`. Closed BidNet-hosted solicitations return the full public notice: reference number, issuing organization, type, solicitation number, source id, location, delivery point, piggyback flag, description, publication / question / closing dates, buyer contact, requirements, submission type, instructions and the NIGP and/or NAICS categories (one extra request). Open solicitations and notices are teasers: title, location, publication and closing dates (notices also an AI overview, closed notices also the description and the originating portal's `source_url`); fields the site shows to registered members only are null and named in `locked_fields`, with partial coverage. An unknown id is `not_found`.
 
-### Use cases
+### When to use
 
-- Fetch complete procurement specifications, dates, and buyer contact details for closed bids identified via search.
-- Parse solicitation data directly from user-supplied bidnetdirect.com URLs.
-- Retrieve NIGP and NAICS category classifications associated with a specific solicitation.
-- Verify whether specific solicitation fields are publicly accessible or restricted behind membership locks.
+Read the detail of a solicitation found through `search_solicitations`, or of a pasted bidnetdirect.com solicitation URL.
 
 ### Request
 
@@ -89,49 +88,63 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "additional_instructions": "Submit by email to purchasing@asd20.org",
+  "ai_overview": null,
+  "award_requirements": [
+    "All or None Award"
+  ],
+  "bid_intent": "Not Available",
+  "bid_submission_type": "Physical Bid Submission",
+  "closing_date": "2026-03-03",
+  "closing_date_text": "03/03/2026 02:00 PM MST",
+  "contact": {
+    "email": "zoran.vidic@asd20.org",
+    "name": "Zoran Vidic",
+    "phone": "7192341275"
+  },
+  "delivery_point": "1110 Chapel Hills Drive, Colorado Springs, CO 80920",
+  "description": "The Academy District 20 IT Department is seeking proposals from experienced Internet Service Providers (ISPs) to provide internet connectivity to and from ou...",
+  "documents_count": 2,
+  "general_requirements": [
+    "Insurance Required"
+  ],
+  "id": "0000411581",
+  "issuing_organization": "Academy District 20",
+  "issuing_organization_url": "https://www.bidnetdirect.com/academy-school-district-twenty",
+  "kind": "solicitation",
+  "location": "United States, Colorado, El Paso County",
+  "locked_fields": [],
+  "nigp_categories": [
     {
-      "alexandriaId": "d3bbdb617354a4388aa369beb84a9bf767c79d3e82e309d8caadfd4affc9a532",
-      "capability": "public-tenders/get_solicitation",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: id: give `id` (a reference number such as 0000411581 or a notice id such as 444172273888) or the detail page `url`",
-        "status": 400
-      },
-      "feedbackRef": "aTe3-l30s2-",
-      "feedbackToken": "v1.WyJkM2JiZGI2MTczNTRhNDM4OGFhMzY5YmViODRhOWJmNzY3Yzc5ZDNlODJlMzA5ZDhjYWFkZmQ0YWZmYzlhNTMyIiwiYmlkbmV0ZGlyZWN0LWNvbSIsInB1YmxpYy10ZW5kZXJzL2dldF9zb2xpY2l0YX...",
-      "provider": "bidnetdirect-com",
-      "providerRequestId": "0a42472d-2a4a-4e51-9e3f-0585b5a50c79",
-      "workflowRunId": "0a42472d-2a4a-4e51-9e3f-0585b5a50c79"
+      "code": "208",
+      "depth": 1,
+      "name": "COMPUTER SOFTWARE FOR MICROCOMPUTERS, SYSTEMS, INCLUDING CLOUD-BASED (PREPROGRAMMED)"
     }
   ],
-  "creditsCost": 0
+  "observed_at_ms": 1791631956798,
+  "piggyback_contract": "No",
+  "publication_date": "2026-02-03",
+  "publication_date_text": "02/03/2026 02:50 PM MST",
+  "purchasing_group_id": "8409951",
+  "question_deadline_text": "02/11/2026 02:00 PM MST",
+  "questions_online": "No",
+  "reference_number": "0000411581",
+  "solicitation_number": "RFP 26-ZV-0202",
+  "solicitation_type": "RFP - Request for Proposal (Formal)",
+  "source_id": "PU.AG.USA.1987.C18115751",
+  "source_url": null,
+  "status": "closed",
+  "title": "RFP 26-ZV-0202 - Internet Service Provider for EAC Data Center",
+  "url": "https://www.bidnetdirect.com/colorado/academy-school-district-twenty/solicitations/Internet-Service-Provider-for-EAC-Data-Center/0000411581"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | The list of execution results and response payloads for the submitted request. |
-| `alexandria[].alexandriaId` | The unique hex-encoded identifier assigned to this specific execution result. |
-| `alexandria[].capability` | The API operation identifier, formatted as 'public-tenders/get_solicitation'. |
-| `alexandria[].error.code` | The machine-readable error string, such as 'invalid_option' when required inputs are missing. |
-| `alexandria[].error.message` | A human-readable explanation describing why the request failed validation. |
-| `alexandria[].error.status` | The numeric HTTP status code associated with the operation error, such as 400. |
-| `alexandria[].provider` | The procurement data provider identifier, returned as 'bidnetdirect-com'. |
-| `alexandria[].workflowRunId` | The unique UUID assigned to track the platform workflow execution. |
-
 ### Notes
 
-- You must supply either `id` (a numeric string of 1 to 20 digits) or `url`; leaving both empty results in a 400 error.
-- Identifiers with 10 digits represent BidNet-hosted solicitations, while 12-digit identifiers denote aggregated notices; provide `kind` to manually specify the type for other lengths.
-- Solicitation identifiers and URLs can be retrieved using [bidnet/search-solicitations](/apis/bidnet/search-solicitations).
-- Open listings omit member-only fields, returning them as null and enumerating them within `locked_fields`.
 - Data comes from BidNet and is returned as the source publishes it.
 
 ### Pricing

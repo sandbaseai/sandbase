@@ -42,8 +42,10 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_call",
-    "per_call": 0.01
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
   },
   "readme": "# Coinbase Exchange Get Ticker API\n\nMarket snapshot for one trading pair: last trade price, size, id and time, best bid and ask and 24h volume (`GET /products/{product_id}/ticker`) together with the 24h/30d statistics (`GET /products/{product_id}/stats`: open, high, low, last, volume). Prices and sizes are decimal strings in the pair's quote and base currency.\n\n## When to use\n\nCurrent price and 24h range of a pair; poll it instead of the order book when you only need best bid/ask.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/coinbase-exchange/get-ticker\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"product_id\": \"BASE-QUOTE\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `product_id` | string | Yes | Trading pair id `BASE-QUOTE` as listed by `list_products`, e.g. `BTC-USD`, `USELESS-USD`. Case-insensitive; the canonical upper-case id is returned. Pattern: ^[A-Za-z0-9]{1,20}-[A-Za-z0-9]{1,20}$. |\n\n## Example response\n\nExample response published by the data provider, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"ask\": \"84528.11\",\n  \"bid\": \"84525.99\",\n  \"observed_at_ms\": 1790268797121,\n  \"price\": \"84525.99\",\n  \"product_id\": \"BTC-USD\",\n  \"rfq_volume\": \"44.427295\",\n  \"size\": \"0.00000054\",\n  \"source_url\": \"https://api.exchange.coinbase.com/products/BTC-USD/ticker\",\n  \"stats\": {\n    \"high\": \"84929.78\",\n    \"last\": \"84510.6\",\n    \"low\": \"82708.96\",\n    \"open\": \"84030.1\",\n    \"rfq_volume_24hour\": \"44.406101\",\n    \"rfq_volume_30day\": \"3072.450663\",\n    \"volume\": \"7401.34907045\",\n    \"volume_30day\": \"192387.3321936\"\n  },\n  \"stats_url\": \"https://api.exchange.coinbase.com/products/BTC-USD/stats\",\n  \"time\": \"2026-09-24T16:53:16.482700292Z\",\n  \"trade_id\": 1097948756,\n  \"volume\": \"7384.66321691\"\n}\n```\n\n## Notes\n\n- Data comes from Coinbase Exchange and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
   "page_url": "https://www.sandbase.ai/model/coinbase-exchange/get-ticker",

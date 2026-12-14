@@ -2,13 +2,15 @@
 
 `coinbase-exchange/list-currencies` · data API · Coinbase Exchange · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Find a currency id, or list every online crypto or fiat currency.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -90,37 +92,37 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 3,
+  "count": 100,
   "currencies": [
     {
       "convertible_to": [],
-      "default_network": "bitcoincash",
-      "display_name": "BCH",
-      "id": "BCH",
+      "default_network": "ethereum",
+      "display_name": "00",
+      "id": "00",
       "max_precision": "0.00000001",
       "min_size": "0.00000001",
-      "name": "Bitcoin Cash",
+      "name": "00 Token",
       "network_count": 1,
       "status": "online",
       "type": "crypto",
-      "url": "https://api.exchange.coinbase.com/currencies/BCH"
+      "url": "https://api.exchange.coinbase.com/currencies/00"
     }
   ],
-  "next_offset": null,
-  "observed_at_ms": 1790268870358,
+  "next_offset": 100,
+  "observed_at_ms": 1797196851848,
   "query": {
     "limit": 100,
     "offset": 0,
-    "query": "bitcoin",
+    "query": null,
     "status": "all",
     "type": null
   },
   "source_url": "https://api.exchange.coinbase.com/currencies",
-  "total_count": 3
+  "total_count": 517
 }
 ```
 

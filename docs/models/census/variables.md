@@ -2,13 +2,15 @@
 
 `census/variables` · data API · US Census Bureau · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 List variables of one dataset vintage.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -68,14 +70,11 @@ Same call via the path form: `POST /v1/api/census/variables` with the body above
 
 ## Details
 
-This API returns variable metadata for a specified US Census dataset and vintage, including variable names, concepts, groups, and labels. Requests require a dataset path and vintage year, along with either a group table identifier or a search query. It enables programmatic discovery of variable codes needed to construct data queries.
+List variables of one dataset vintage. Input: dataset path and vintage, plus a group (table id such as B01003 or DP05) and/or a free-text query matched against group descriptions and variable labels. Returns variable name, verbatim label, concept, predicate type, group and the unit phrase the label carries.
 
-### Use cases
+### When to use
 
-- Look up all variable identifiers and labels within an American Community Survey table such as DP05 or B01003.
-- Search for variables across a dataset vintage by keyword to locate metrics covering specific demographic or economic attributes.
-- Identify predicate types and units of measurement for census metrics before querying tabular data endpoints.
-- Explore variable changes across different vintage years for a given survey program.
+List variables of one dataset vintage. Input: dataset path and vintage, plus a group (table id such as B01003 or DP05) and/or a free-text query matched against group descriptions and variable labels. Returns variable name, verbatim label, concept, predicate type, group and the unit phrase the label carries.
 
 ### Request
 
@@ -101,47 +100,45 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "complete": true,
+  "count": 1,
+  "dataset": "acs/acs5",
+  "group": "B01003",
+  "next_cursor": null,
+  "observed_at_ms": 1789084800000,
+  "records": [
     {
-      "alexandriaId": "605c09d2ba8c2afce03e4ac3c78da8f8574f3eff90dd31bd27fe657599521e4c",
-      "capability": "census/variables",
-      "error": {
-        "code": "missing_option",
-        "message": "census/variables requires one of query or group.",
-        "status": 400
-      },
-      "feedbackRef": "aqW9TIpXOFQ",
-      "feedbackToken": "v1.WyI2MDVjMDlkMmJhOGMyYWZjZTAzZTRhYzNjNzhkYThmODU3NGYzZWZmOTBkZDMxYmQyN2ZlNjU3NTk5NTIxZTRjIiwiY2Vuc3VzLWdvdiIsImNlbnN1cy92YXJpYWJsZXMiLDE3OTcxNjc3NThd.dd8Cd...",
-      "provider": "census-gov"
+      "attributes": [],
+      "concept": "Total Population",
+      "dataset": "acs/acs5",
+      "group": "B01003",
+      "label": "Estimate!!Total",
+      "limit": 0,
+      "name": "B01003_001E",
+      "predicate_only": true,
+      "predicate_type": "int",
+      "scale": null,
+      "source_url": "https://api.census.gov/data/2023/acs/acs5/groups/B01003.json",
+      "unit": null,
+      "vintage": 2023
     }
   ],
-  "creditsCost": 0
+  "retrieved_at": "2026-09-11T00:00:00Z",
+  "schema_version": "1.0.0",
+  "source_updated_at": null,
+  "source_url": "https://api.census.gov/data/2023/acs/acs5/groups/B01003.json",
+  "total": 6,
+  "vintage": 2023,
+  "warnings": []
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria` | An array containing execution results or error details for the census variable request. |
-| `alexandria[].alexandriaId` | A unique hex-encoded identifier for the variable query execution. |
-| `alexandria[].capability` | The specific capability name invoked, here 'census/variables'. |
-| `alexandria[].error.code` | The machine-readable error classification string returned when a request fails validation. |
-| `alexandria[].error.message` | A human-readable explanation of why the request failed, such as a missing query or group parameter. |
-| `alexandria[].error.status` | The HTTP status code associated with the error, such as 400 for bad requests. |
-| `alexandria[].feedbackRef` | A short reference string used for logging and tracking the API request. |
-| `alexandria[].feedbackToken` | A signed security and feedback token associated with the execution result. |
-| `alexandria[].provider` | The data provider identifier corresponding to the upstream source, such as 'census-gov'. |
-
 ### Notes
 
-- Requests require a valid `dataset` path (such as `acs/acs5`) and a `vintage` year, plus at least one of `group` or `query`.
-- Pagination is controlled using the `page_size` parameter (numeric) and the `cursor` string.
-- You can find valid dataset paths and available years using the [census/datasets](/apis/census/datasets) endpoint.
 - Data comes from US Census and is returned as the source publishes it.
 
 ### Pricing

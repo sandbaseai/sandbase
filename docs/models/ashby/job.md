@@ -2,13 +2,15 @@
 
 `ashby/job` · data API · Ashby · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 When you have a posting id from jobs (items[].id) or a pasted jobs.ashbyhq.com posting or /application URL and need the description, compensation details or the questions the application form asks.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -60,14 +62,11 @@ Same call via the path form: `POST /v1/api/ashby/job` with the body above minus 
 
 ## Details
 
-This API retrieves detailed data for a specific Ashby job posting, including job descriptions in HTML and plain text, compensation tiers, schema.org metadata, and application deadlines. It can also fetch structured application form questions when configured. Requests require either a direct posting URL or a combination of the board slug and posting UUID.
+One posting from its server-rendered page on jobs.ashbyhq.com (GET /<board>/<job_id>): title, department, teams, locations, employment and workplace type, the full description as HTML and plain text, compensation summary and tiers, compensation philosophy, application deadline and limits, plus the page's schema.org JobPosting data (date posted, structured base salary, applicant location requirements) and the application URL; with application_form (or a pasted /application URL) also the application form's sections and questions (title, type, required flag, options) from jobs.ashbyhq.com's non-user GraphQL (ApiJobPosting). Read only: nothing is ever submitted.
 
-### Use cases
+### When to use
 
-- Extract full HTML job descriptions and structured compensation tiers for posting pages.
-- Retrieve the exact questions, question types, and required fields from an application form.
-- Parse structured schema.org JobPosting salary and location requirements for automated indexing.
-- Verify application deadlines and workplace policies directly from a pasted Ashby URL.
+When you have a posting id from jobs (items[].id) or a pasted jobs.ashbyhq.com posting or /application URL and need the description, compensation details or the questions the application form asks.
 
 ### Request
 
@@ -91,46 +90,63 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
-    {
-      "alexandriaId": "abccaa2b268537749a7871d81631f4a41ce65e4cd655a113f87c2284918f2bac",
-      "capability": "jobs/job",
-      "error": {
-        "code": "missing_option",
-        "message": "jobs/job requires one of board or job_id or url.",
-        "status": 400
-      },
-      "feedbackRef": "aJDrnorbBbz",
-      "feedbackToken": "v1.WyJhYmNjYWEyYjI2ODUzNzc0OWE3ODcxZDgxNjMxZjRhNDFjZTY1ZTRjZDY1NWExMTNmODdjMjI4NDkxOGYyYmFjIiwiYXNoYnlocS1jb20iLCJqb2JzL2pvYiIsMTc5NzE1MDUyM10.vdmipUiw5CkSOb...",
-      "provider": "ashbyhq-com"
-    }
+  "applicant_location_requirements": [
+    "Canada"
   ],
-  "creditsCost": 0
+  "application_deadline": null,
+  "application_limit_callout_html": "<p>Please note: to ensure that candidates select the most relevant jobs for their skills, we have set up limits to the number of times candidates can apply. ...",
+  "apply_url": "https://jobs.ashbyhq.com/ashby/38281574-0880-473a-a4f1-bfbb7eedfa18/application",
+  "base_salary": null,
+  "board": "ashby",
+  "board_url": "https://jobs.ashbyhq.com/ashby",
+  "compensation": {
+    "philosophy_html": "<p style=\"min-height:1.5em\">The posted range represents the typical compensation range for this role. To determine actual compensation we review the market r...",
+    "salary_summary": "$110K - $161K",
+    "tier_guide_url": null,
+    "tier_summary": "$110K – $161K • Offers Equity • Multiple Ranges",
+    "tiers": [
+      {
+        "id": "aa6e92e0-d18a-4169-87f5-29ac2d33ddc1",
+        "tier_summary": "Salary (no variable/bonus) $110K – $140K • Offers Equity",
+        "title": "US Average"
+      }
+    ]
+  },
+  "date_posted": "2026-06-24",
+  "department": "Customer Success",
+  "department_external_name": "Customer Success",
+  "description_html": "<h2><strong>About this Role</strong></h2><p style=\"min-height:1.5em\">Hi, I’m <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.linkedin...",
+  "description_text": "About this Role\nHi, I’m Denise, and I’m the Head of High-Touch (Mid-Market) Customer Success at Ashby. Our team is passionate about shaping and scaling an ex...",
+  "employment_type": "FullTime",
+  "id": "38281574-0880-473a-a4f1-bfbb7eedfa18",
+  "is_confidential": false,
+  "is_listed": true,
+  "job_location_type": "TELECOMMUTE",
+  "job_url": "https://jobs.ashbyhq.com/ashby/38281574-0880-473a-a4f1-bfbb7eedfa18",
+  "location": "Remote - US",
+  "location_address": null,
+  "observed_at_ms": 1795969000000,
+  "organization_id": "4ea5f68e-c33e-4ac9-831a-e732bee4a303",
+  "organization_name": "Ashby",
+  "secondary_locations": [
+    "Remote - Canada"
+  ],
+  "source": "ashbyhq.com",
+  "source_url": "https://jobs.ashbyhq.com/ashby/38281574-0880-473a-a4f1-bfbb7eedfa18",
+  "team_names": [
+    "Customer Success"
+  ],
+  "title": "Mid-Market Customer Success Manager - Americas",
+  "workplace_type": "Remote"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing the execution results or error details for the requested operation. |
-| `alexandria[].alexandriaId` | Unique internal identifier for the execution record. |
-| `alexandria[].capability` | The specific service capability executed, such as 'jobs/job'. |
-| `alexandria[].error.code` | Machine-readable error identifier indicating why the request failed. |
-| `alexandria[].error.message` | Human-readable explanation describing the parameter requirement or failure cause. |
-| `alexandria[].error.status` | HTTP status code representing the error state, such as 400 for bad requests. |
-| `alexandria[].provider` | Identifier of the platform target handled by the endpoint, such as 'ashbyhq-com'. |
-
 ### Notes
 
-- You must supply either `url` or both `board` and `job_id`; job IDs can be discovered using [ashby/jobs](/apis/ashby/jobs).
-- The `job_id` parameter must strictly match a standard 36-character UUID format.
-- Passing a URL ending in `/application` automatically sets `application_form` to true to return the form questions.
-- Company board slugs can be verified against [ashby/board](/apis/ashby/board).
 - Data comes from Ashby and is returned as the source publishes it.
 
 ### Pricing

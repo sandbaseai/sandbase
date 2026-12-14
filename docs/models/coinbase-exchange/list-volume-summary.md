@@ -2,13 +2,15 @@
 
 `coinbase-exchange/list-volume-summary` · data API · Coinbase Exchange · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Rank or screen markets by volume, or check whether a pair trades on the spot book, RFQ or conversions.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -92,40 +94,40 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 5,
+  "count": 100,
   "markets": [
     {
-      "base_currency": "BTC",
+      "base_currency": "00",
       "conversion_volume_24hour": "0",
       "conversion_volume_30day": "0",
-      "display_name": "BTC-EUR",
-      "id": "BTC-EUR",
+      "display_name": "00-ACS",
+      "id": "00-ACS",
       "market_types": [
-        "spot"
+        "rfq"
       ],
-      "quote_currency": "EUR",
-      "rfq_volume_24hour": "6.386197",
-      "rfq_volume_30day": "226.455482",
-      "spot_volume_24hour": "206.26514919",
-      "spot_volume_30day": "7280.79231347"
+      "quote_currency": "ACS",
+      "rfq_volume_24hour": "0",
+      "rfq_volume_30day": "60.842693",
+      "spot_volume_24hour": null,
+      "spot_volume_30day": null
     }
   ],
-  "next_offset": null,
-  "observed_at_ms": 1790268854011,
+  "next_offset": 100,
+  "observed_at_ms": 1797196853490,
   "query": {
-    "base_currency": "BTC",
-    "limit": 10,
-    "market_type": "spot",
+    "base_currency": null,
+    "limit": 100,
+    "market_type": null,
     "offset": 0,
     "query": null,
     "quote_currency": null
   },
   "source_url": "https://api.exchange.coinbase.com/products/volume-summary",
-  "total_count": 5
+  "total_count": 3412
 }
 ```
 

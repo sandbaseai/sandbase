@@ -2,13 +2,15 @@
 
 `courtlistener/opinions-search-opinions` · data API · CourtListener · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Search published case law (opinions) from federal and state courts on CourtListener by full text, citation, case name, judge, docket number, court and filing date.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -68,14 +70,11 @@ Same call via the path form: `POST /v1/api/courtlistener/opinions-search-opinion
 
 ## Details
 
-This endpoint searches published opinions across United States federal and state courts via CourtListener. Requests require at least one search filter, such as a full-text query, court ID, case name, judge, citation, or docket number. Matching responses provide up to 20 recent opinion clusters including filing dates, case titles, courts, text snippets, and links.
+Search published case law (opinions) from federal and state courts on CourtListener by full text, citation, case name, judge, docket number, court and filing date. Keyless: returns the newest 20 matching opinion clusters by filing date with cluster id, case name, court, date filed, a text snippet and the opinion page link; citations, cite counts and further pages need a CourtListener API token.
 
-### Use cases
+### When to use
 
-- Find court opinions citing a specific legal statute or prior landmark case.
-- Retrieve recent decisions filed by a specific judge within a federal or state court.
-- Track published opinions associated with a specific docket number or case name.
-- Filter court rulings delivered within a specific jurisdiction and date range.
+Search published case law (opinions) from federal and state courts on CourtListener by full text, citation, case name, judge, docket number, court and filing date. Keyless: returns the newest 20 matching opinion clusters by filing date with cluster id, case name, court, date filed, a text snippet and the opinion page link; citations, cite counts and further pages need a CourtListener API token.
 
 ### Request
 
@@ -107,49 +106,51 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "count": 20,
+  "count_approximate": true,
+  "next_cursor": null,
+  "observed_at_ms": 1793628589000,
+  "previous_cursor": null,
+  "results": [
     {
-      "alexandriaId": "f534a196318d2dba4b9ced22a6d421115580f2d05bdfc9484aae5dfce97f7b5d",
-      "capability": "opinions/search_opinions",
-      "error": {
-        "code": "missing_option",
-        "message": "opinions/search_opinions requires one of query or court or case_name or judge or citation or docket_number.",
-        "status": 400
-      },
-      "feedbackRef": "aFhoQhuiHvX",
-      "feedbackToken": "v1.WyJmNTM0YTE5NjMxOGQyZGJhNGI5Y2VkMjJhNmQ0MjExMTU1ODBmMmQwNWJkZmM5NDg0YWFlNWRmY2U5N2Y3YjVkIiwiY291cnRsaXN0ZW5lci1jb20iLCJvcGluaW9ucy9zZWFyY2hfb3BpbmlvbnMiLD...",
-      "provider": "courtlistener-com"
+      "attorney": null,
+      "case_name": "1 Community Compact v. City of Fresno",
+      "case_name_full": null,
+      "citations": [],
+      "cite_count": null,
+      "cluster_id": 10954924,
+      "court": "California Court of Appeal",
+      "court_citation_string": null,
+      "court_id": null,
+      "date_argued": null,
+      "date_filed": "2026-08-21",
+      "docket_id": null,
+      "docket_number": null,
+      "judge": null,
+      "lexis_citation": null,
+      "nature_of_suit": null,
+      "neutral_citation": null,
+      "opinions": [],
+      "panel_names": [],
+      "posture": null,
+      "scdb_id": null,
+      "snippet": "Constitutions and City’s liability therefor (42 U.S.C. § 1983); (4) waste of public funds (Code Civ. Proc",
+      "source_url": "https://www.courtlistener.com/opinion/10954924/1-community-compact-v-city-of-fresno/",
+      "status": null,
+      "syllabus": null
     }
   ],
-  "creditsCost": 0
+  "returned": 20,
+  "source_url": "https://www.courtlistener.com/feed/search/?type=o&q=%2242+U.S.C.+%C2%A7+1983%22&court=cal+calctapp"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List of provider-level execution results and status payloads. |
-| `alexandria[].alexandriaId` | Unique request execution identifier string. |
-| `alexandria[].capability` | The specific endpoint operation that was invoked (opinions/search_opinions). |
-| `alexandria[].error.code` | Machine-readable error category, such as missing_option when required parameters are omitted. |
-| `alexandria[].error.message` | Human-readable explanation of why the search request failed validation. |
-| `alexandria[].error.status` | HTTP-style numerical status code indicating the request outcome. |
-| `alexandria[].feedbackRef` | Alphanumeric reference string assigned to this response execution. |
-| `alexandria[].feedbackToken` | Opaque encoded token containing request tracking and provider metadata. |
-| `alexandria[].provider` | Data provider key name handling the query (courtlistener-com). |
-| `creditsCost` | Numeric billing cost consumed by the request execution. |
-
 ### Notes
 
-- At least one filter parameter—`query`, `court`, `case_name`, `judge`, `citation`, or `docket_number`—is required to execute a search.
-- Court identifiers in the `court` array must match official CourtListener IDs (e.g., `scotus`, `ca9`, `nysd`); you can discover valid identifiers using [courtlistener/courts-courts](/apis/courtlistener/courts-courts).
-- Keyless requests only retrieve the latest 20 results sorted by `score desc` or `dateFiled desc`; requesting subsequent pages with `cursor` or custom sorts results in an upstream blocking error.
-- Dates passed to `filed_after` and `filed_before` must strictly use the `YYYY-MM-DD` format.
 - Data comes from CourtListener and is returned as the source publishes it.
 
 ### Pricing

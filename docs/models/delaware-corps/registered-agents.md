@@ -2,13 +2,15 @@
 
 `delaware-corps/registered-agents` · data API · Delaware Division of Corporations · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 You need the contact details of a Delaware registered agent named on an entity record, or the full list of agents the Division posts.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -82,29 +84,29 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "agents": [
     {
       "address_lines": [
-        "850 New Burton Road, Suite 201"
+        "8 The Green, Suite E"
       ],
       "city": "Dover",
-      "county": "Kent County",
-      "email": "delaware.orders@cogencyglobal.com",
-      "fax": "(800)253-5177",
-      "name": "Cogency Global Inc.",
-      "phone": "(800)483-1140",
-      "postal_code": "19904",
+      "county": null,
+      "email": "agent@abestregisteredagent.com",
+      "fax": null,
+      "name": "A Best Registered Agent LLC",
+      "phone": "(302) 546-5526",
+      "postal_code": "19901",
       "state": "DE",
-      "website": "http://www.cogencyglobal.com"
+      "website": "https://www.abestregisteredagent.com/"
     }
   ],
-  "count": 1,
-  "observed_at_ms": 1790283785750,
-  "query": "cogency",
+  "count": 112,
+  "observed_at_ms": 1797196893630,
+  "query": null,
   "source": "https://corp.delaware.gov/agents/",
   "total": 112
 }

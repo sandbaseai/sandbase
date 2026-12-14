@@ -2,13 +2,15 @@
 
 `cme-group/trading-hours-holidays` · data API · CME Group · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To learn which dates are CME trading holidays and the asset_class_id / sub_group_id / exchange values for trading_hours_search.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -70,11 +72,11 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "as_of": "2026-11-06T13:15:43.243Z",
+  "as_of": "2026-12-13T21:21:18.913Z",
   "asset_classes": [
     {
       "id": 2,
@@ -108,7 +110,7 @@ Example response published by the data provider, trimmed: lists keep their first
       "start_period": "2026-09-06"
     }
   ],
-  "observed_at_ms": 1793970943337,
+  "observed_at_ms": 1797196878961,
   "source_url": "https://www.cmegroup.com/trading-hours.html",
   "timezone": "America/Chicago"
 }

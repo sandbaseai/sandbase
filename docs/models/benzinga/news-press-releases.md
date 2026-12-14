@@ -2,13 +2,15 @@
 
 `benzinga/news-press-releases` · data API · Benzinga · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.03 per call · **Modes:** sync
+**Price:** about $0.03 per call · **Modes:** sync
 
 Use this for company-issued announcements as distributed over the wires (PRNewswire, Globe Newswire, Business Wire, ACCESS Newswire, Newsfile), the primary-source wording behind a story, including licensing,…
 
 ## Pricing
 
-- **$0.03 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.03)`
 
 ## Call it
 
@@ -118,24 +120,32 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 [
   {
-    "id": 0,
-    "author": "<author>",
-    "created": "<created>",
-    "updated": "<updated>",
-    "title": "<title>",
-    "teaser": "<teaser>",
-    "body": "<body>",
-    "url": "<url>",
+    "author": "PRNewswire",
+    "body": "",
+    "channels": [
+      {
+        "name": "Press Releases"
+      }
+    ],
+    "created": "Sun, 13 Dec 2026 17:18:00 -0400",
+    "id": 64105470,
     "image": [],
-    "channels": [],
+    "importance_rank": 1,
     "stocks": [],
-    "tags": [],
-    "original_id": 0
+    "tags": [
+      {
+        "name": "Obituary"
+      }
+    ],
+    "teaser": "",
+    "title": "A statement on the passing of the Right Honourable Paul Martin",
+    "updated": "Sun, 13 Dec 2026 17:18:41 -0400",
+    "url": "https://www.benzinga.com/pressreleases/26/12/n64105470/statement-passing-right-honourable-paul-martin"
   }
 ]
 ```

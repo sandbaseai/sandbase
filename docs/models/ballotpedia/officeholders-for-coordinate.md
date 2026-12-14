@@ -2,13 +2,15 @@
 
 `ballotpedia/officeholders-for-coordinate` · data API · Ballotpedia · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Who represents this location right now.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -64,14 +66,11 @@ Same call via the path form: `POST /v1/api/ballotpedia/officeholders-for-coordin
 
 ## Details
 
-This API returns the current elected officials representing a given location across US congressional, state legislative, state, and covered local districts. It accepts latitude and longitude coordinates and returns the sitting officeholders along with their party affiliations, Ballotpedia article URLs, and photos. Coordinates located outside of Ballotpedia's coverage area return a not_found response.
+Current officeholders for a coordinate from Ballotpedia's Who Represents Me: districts (congressional, state legislative, state, and local where Ballotpedia covers it) with their offices and the people currently holding them, with party, Ballotpedia article URL and photo. Returns not_found for a coordinate outside Ballotpedia's US coverage.
 
-### Use cases
+### When to use
 
-- Displaying the current federal, state, and local representatives for a user's GPS coordinates.
-- Targeting constituent messaging by identifying the sitting officials for a specific location.
-- Enriching civic portals with profile photos and Ballotpedia article links for active representatives.
-- Verifying the party affiliation and district offices of incumbents for geographic reporting.
+Who represents this location right now. For districts and elections use districts_for_coordinate.
 
 ### Request
 
@@ -93,69 +92,51 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "district_count": 4,
+  "districts": [
     {
-      "alexandriaId": "56b00983bfb61aaa0ee15e00fc69e62c09627a395352f91550a641e1ef085b58",
-      "capability": "districts/officeholders_for_coordinate",
-      "error": {
-        "code": "not_found",
-        "message": "Ballotpedia's Who Represents Me has no districts at lat 10, long 10",
-        "status": 404
-      },
-      "feedbackRef": "a4zj4_c4Tgv",
-      "feedbackToken": "v1.WyI1NmIwMDk4M2JmYjYxYWFhMGVlMTVlMDBmYzY5ZTYyYzA5NjI3YTM5NTM1MmY5MTU1MGE2NDFlMWVmMDg1YjU4IiwiYmFsbG90cGVkaWEtb3JnIiwiZGlzdHJpY3RzL29mZmljZWhvbGRlcnNfZm9yX2...",
-      "nextStep": {
-        "ifNotFound": {
-          "call": {
-            "capability": "report-missing-data",
-            "options": {
-              "need": "<exactly what data you needed>",
-              "tried": [
-                {
-                  "input": "<exactly what you asked it>",
-                  "outcome": "<what came back, or how it failed>",
-                  "used": "<what you used>"
-                }
-              ]
-            },
-            "provider": "firecrawl"
-          },
-          "note": "If you have already tried everything you could to find this data and still could not find it, you can report it with firecrawl/report-missing-data. It is free."
+      "id": 430,
+      "name": "Wisconsin District 2",
+      "offices": [
+        {
+          "branch": "Legislative",
+          "id": 10859,
+          "level": "Federal",
+          "name": "U.S. House Wisconsin District 2",
+          "officeholders": [
+            {
+              "last_name": "Pocan",
+              "name": "Mark Pocan",
+              "partisan_affiliation_code": 2,
+              "party": "Democratic Party",
+              "person_id": 37193,
+              "photo_url": "https://s3.amazonaws.com/ballotpedia-api4/files/thumbs/200/300/400px-Mark_Pocan_official_photo.jpg",
+              "status": "Current",
+              "url": "https://ballotpedia.org/Mark_Pocan"
+            }
+          ]
         }
-      },
-      "provider": "ballotpedia-org",
-      "providerRequestId": "56887163-ac97-4acb-b3f7-62546d0bef62",
-      "workflowRunId": "56887163-ac97-4acb-b3f7-62546d0bef62"
+      ],
+      "precise_boundary": true,
+      "state": "WI",
+      "type": "Congress"
     }
   ],
-  "creditsCost": 0
+  "lat": 43.07545298388,
+  "long": -89.388080960786,
+  "observed_at_ms": 1790230423973,
+  "office_count": 11,
+  "officeholder_count": 18,
+  "source_url": "https://api4.ballotpedia.org/wrm_redistricting?long=-89.388080960786&lat=43.07545298388"
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | List containing execution details and query results for the requested coordinates. |
-| `alexandria[].alexandriaId` | Unique 64-character hexadecimal identifier for the request execution. |
-| `alexandria[].capability` | The specific capability executed, here 'districts/officeholders_for_coordinate'. |
-| `alexandria[].error.code` | Machine-readable error string, such as 'not_found' when no districts exist at the location. |
-| `alexandria[].error.message` | Text explanation of the error, specifying the coordinates queried. |
-| `alexandria[].error.status` | Numeric HTTP error code, such as 404 for missing district coverage. |
-| `alexandria[].provider` | Identifier string for the source provider, set to 'ballotpedia-org'. |
-| `alexandria[].providerRequestId` | UUID tracking the query execution with the upstream provider. |
-| `alexandria[].workflowRunId` | UUID identifying the specific workflow run. |
-
 ### Notes
 
-- Coordinates must be supplied as decimal numbers in the `lat` and `long` request body parameters.
-- Coordinates outside of covered United States jurisdictions will return a 404 status with a 'not_found' error code.
-- If you only have a street address, resolve it to coordinates first using [ballotpedia/geocode-address](/apis/ballotpedia/geocode-address).
-- To view upcoming elections and district boundaries for coordinates instead of current officeholders, use [ballotpedia/districts-for-coordinate](/apis/ballotpedia/districts-for-coordinate).
 - Data comes from Ballotpedia and is returned as the source publishes it.
 
 ### Pricing

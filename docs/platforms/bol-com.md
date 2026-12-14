@@ -4,8 +4,8 @@ Call 2 bol.com endpoints through SandBase with one API key: no separate account,
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`bol/product`](../models/bol/product.md) | Get public bol.com product details by product id or URL: title, brand, EAN, buy-box EUR price and reference price, seller, delivery… | $0.01 per call |
-| [`bol/search`](../models/bol/search.md) | Search bol.com (Dutch storefront) by keyword and return one result page (about 24 products): product id, title, brand, EUR price and… | $0.01 per call |
+| [`bol/product`](../models/bol/product.md) | Get public bol.com product details by product id or URL: title, brand, EAN, buy-box EUR price and reference price, seller, delivery… | about $0.01 per call |
+| [`bol/search`](../models/bol/search.md) | Search bol.com (Dutch storefront) by keyword and return one result page (about 24 products): product id, title, brand, EUR price and… | about $0.01 per call |
 
 ## Quick start
 

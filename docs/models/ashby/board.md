@@ -2,13 +2,15 @@
 
 `ashby/board` · data API · Ashby · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 To confirm a board slug exists on Ashby and read the employer's name, teams and posting count before listing openings with jobs.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -58,14 +60,11 @@ Same call via the path form: `POST /v1/api/ashby/board` with the body above minu
 
 ## Details
 
-The Ashby Board API retrieves metadata and organizational details for an employer's hosted Ashby job board. It returns organization identity, branding assets, board configuration, and the team structure with posting counts. Requests require providing either the board slug or the full Ashby job board URL.
+Describe an employer's Ashby job board: organization identity, public website, timezone, indexing policy, board intro/outro text, logo URLs, and its team tree with the number of listed postings per team, from jobs.ashbyhq.com's non-user GraphQL (ApiOrganizationFromHostedJobsPageName + ApiJobBoardWithTeams).
 
-### Use cases
+### When to use
 
-- Verify that an Ashby board slug or URL is valid and active before making job listing queries.
-- Retrieve an employer's official name, website, timezone, and branding logos.
-- Map out an organization's department and team hierarchy along with active posting counts per team.
-- Extract valid team names to use as filtering parameters when querying [ashby/jobs](/apis/ashby/jobs).
+To confirm a board slug exists on Ashby and read the employer's name, teams and posting count before listing openings with jobs. Team names here match the team/department filters of jobs.
 
 ### Request
 
@@ -87,45 +86,45 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "alexandria": [
+  "allow_job_post_indexing": true,
+  "board": "ashby",
+  "board_url": "https://jobs.ashbyhq.com/ashby",
+  "custom_jobs_page_url": "https://www.ashbyhq.com/careers",
+  "description_bottom_html": "<h1>Don't See a Fitting Open Role? Join our <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://jobs.ashbyhq.com/Ashby/form/ashby-talent-comm...",
+  "description_top_html": "<h1>Where we're coming from</h1><p style=\"min-height:1.5em\"><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.linkedin.com/in/abhikpram...",
+  "hosted_jobs_page_slug": "Ashby",
+  "is_demo_org": false,
+  "job_count": 66,
+  "logo_url": "https://app.ashbyhq.com/api/images/org-theme-logo/4ea5f68e-c33e-4ac9-831a-e732bee4a303/64810b5d-c23a-403d-8681-24bc4e8a77a2/a1d9b646-5e96-4366-b094-059d21b23...",
+  "name": "Ashby",
+  "observed_at_ms": 1790495433388,
+  "organization_id": "4ea5f68e-c33e-4ac9-831a-e732bee4a303",
+  "public_website": "https://www.ashbyhq.com",
+  "show_job_filters": true,
+  "show_location_address": false,
+  "show_teams": true,
+  "source": "ashbyhq.com",
+  "source_url": "https://jobs.ashbyhq.com/api/non-user-graphql?op=ApiOrganizationFromHostedJobsPageName",
+  "teams": [
     {
-      "alexandriaId": "4a29bfc49e17f41793eadf4a4e316df48a9460a435c166512268b12ade1c55c1",
-      "capability": "jobs/board",
-      "error": {
-        "code": "missing_option",
-        "message": "jobs/board requires one of board or url.",
-        "status": 400
-      },
-      "feedbackRef": "aNzLeI3dbTC",
-      "feedbackToken": "v1.WyI0YTI5YmZjNDllMTdmNDE3OTNlYWRmNGE0ZTMxNmRmNDhhOTQ2MGE0MzVjMTY2NTEyMjY4YjEyYWRlMWM1NWMxIiwiYXNoYnlocS1jb20iLCJqb2JzL2JvYXJkIiwxNzk3MTUwNTIzXQ.5-d3x55xfus...",
-      "provider": "ashbyhq-com"
+      "external_name": null,
+      "id": "b67880f0-4e2f-4352-8f74-9e49582a0dbf",
+      "job_count": 0,
+      "name": "Marketing",
+      "parent_id": null
     }
   ],
-  "creditsCost": 0
+  "timezone": "America/Los_Angeles",
+  "wordmark_url": "https://app.ashbyhq.com/api/images/org-theme-wordmark/4ea5f68e-c33e-4ac9-831a-e732bee4a303/64810b5d-c23a-403d-8681-24bc4e8a77a2/89073957-f9a9-466c-9ff3-e2b48..."
 }
 ```
 
-### Response fields
-
-| Field | Meaning |
-|---|---|
-| `alexandria[]` | A list containing the execution results and metadata for the requested capability. |
-| `alexandria[].alexandriaId` | A unique internal string identifier for the processed request. |
-| `alexandria[].capability` | The specific capability executed, represented as a string path such as jobs/board. |
-| `alexandria[].error.code` | A machine-readable error code string identifying the failure reason when a request is invalid. |
-| `alexandria[].error.message` | A human-readable explanation of why the request failed. |
-| `alexandria[].error.status` | The HTTP status code integer representing the error, such as 400. |
-| `alexandria[].provider` | The source platform identifier string, such as ashbyhq-com. |
-
 ### Notes
 
-- You must provide exactly one of `board` (the slug, e.g., 'openai') or `url` (e.g., 'https://jobs.ashbyhq.com/openai'); omitting both returns a 400 error.
-- The board slug is case-insensitive and can be URL-encoded for names containing spaces or special characters.
-- Team names returned by this endpoint can be used directly as department and team filters when querying [ashby/jobs](/apis/ashby/jobs).
 - Data comes from Ashby and is returned as the source publishes it.
 
 ### Pricing
